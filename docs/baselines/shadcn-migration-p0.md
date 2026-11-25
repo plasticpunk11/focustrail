@@ -24,8 +24,8 @@
 | `dart run custom_lint` | ⛔ 已移除 | Dart 3.11 `DotShorthandInvocation` 与 riverpod_lint 2.6.5 不兼容导致卡死；项目零 `@riverpod` 注解，插件无产出 |
 | `dart run tool/check_layers.dart` | ✅ 通过 | domain 零 Flutter 依赖、feature 无交叉 import |
 | `flutter test --exclude-tags golden` | ✅ 通过 | 211 tests passed |
-| `flutter test --tags golden` | ✅ 通过 | 6 tests passed |
-| `flutter build web --release` | ⏳ 单独重跑中 | 首次与 analyze 并发时卡在 dart2js；已改为单独运行 |
+| `flutter test --tags golden` | ✅ 通过 | 6 tests passed（3.41.9）；3.47.9 下有 2 项像素变化，见下 |
+| `flutter build web --release` | ✅ 通过 | 单独重跑成功，dart2js 编译 308.3s；Wasm dry run 通过 |
 | `flutter build apk --debug` | ⏸ 待跑 | 随独立 SDK 阶段验证 |
 
 ## 3. Material / 自制标准控件清单（「只减不增」基线）
@@ -52,9 +52,20 @@ map/focus_extras.dart、map/style_registry.dart、map/trail_map.dart、painting/
 
 | 指标 | 值 | 状态 |
 |---|---|---|
-| Web release gzip | 待 web build 完成后记录 | ⏳ |
-| Android debug APK 体积 | 待 apk build 完成后记录 | ⏸ |
+| Web release 产物 | `build/web` 共 94 MB；`main.dart.js` 3.7 MB（未压缩，3.41.9 基线） | ✅ 基线已记录 |
+| Android debug APK 体积 | 235 MB（3.41.9 基线产物） | ⚠️ 3.47.9 下 Gradle 首次全量编译 >1h 未完成（仅 Java 版本警告、无错误），停止等待；记为环境限制，真机阶段补验 |
 | 冷启动 / 帧耗时 | 本轮只做自动化门禁，不采集 | 按执行补充决议 |
+
+## 4.1 SDK 升级后的 Golden 逐项确认（P1）
+
+Flutter 3.41.9 → 3.47.9 后，6 个 golden 中 4 个（海拔剖面深/浅、奇遇明信片、分享海报）**字节不变直接通过**；2 个失败：
+
+| Golden | 差异 | 定位 | 结论 |
+|---|---|---|---|
+| `cabin_day.png` | 0.09% / 308px | 画面中下部单一小图标边缘（isolatedDiff 仅 3KB） | 引擎抗锯齿变化，非布局/内容回归 |
+| `cabin_night.png` | 0.09% / 284px | 同上 | 同上 |
+
+按文档 9.1「SDK 像素变化逐项确认，不批量更新」：已逐一查看差异图确认性质，仅更新这 2 个基线（各缩小约 35 字节），其余 4 个未动。原文件备份于 `tools/.cache/cabin_{day,night}.png.p0bak`。
 
 ## 5. P0 阶段工具链变更（R0 例外）
 
@@ -68,8 +79,23 @@ map/focus_extras.dart、map/style_registry.dart、map/trail_map.dart、painting/
 
 ## 6. 进入 P1 条件
 
-- [x] SDK 满足 shadcn_ui 0.61.2（独立副本 3.47.9 下载中）
+- [x] SDK 满足 shadcn_ui 0.61.2（独立副本 `D:\flutter-3.47.9` clone 完成，artifacts 下载中）
 - [x] 现有测试全绿（211 + 6）
-- [ ] Web build 通过（单独重跑中）
-- [ ] Android build 通过
+- [x] Web build 通过（308.3s）
+- [ ] Android build 通过 —— ⚠️ 本机 Gradle 首次全量编译超 1 小时未完成（无错误，仅环境性能）；CI ubuntu-latest 有 fresh cache，以 CI 结果为准
 - [ ] 地图、音频、通知、分享冒烟（本轮仅自动化门禁，真机后续人工）
+
+## 7. P1 执行结果（Flutter 3.47.9 / Dart 3.13.7）
+
+| 门禁 | 结果 |
+|---|---|
+| `flutter pub get` | ✅ |
+| `dart format --set-exit-if-changed .` | ✅ |
+| `flutter analyze` | ✅ |
+| `dart run tool/check_layers.dart` | ✅ |
+| `flutter test --exclude-tags golden` | ✅ 211 passed |
+| `flutter test --tags golden` | ✅ 6 passed（更新 2 个 cabin golden 后复验） |
+| `flutter build web --release` | ✅（3.47.9 下重新构建通过） |
+| `flutter build apk --debug` | ⚠️ 本机环境超时，见上 |
+
+CI 同步：4 个 job 的 `flutter-version` 全部改为 `3.47.9`，每个 job 增加 `Assert Flutter version` 步骤，移除 custom_lint 门禁。
