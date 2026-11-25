@@ -229,7 +229,7 @@ void main() {
         tester,
         () => find.text('山行日记 (3)').evaluate().isNotEmpty,
       );
-      await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
+      await tester.tap(find.byKey(const Key('fullscreen-back')));
       await tester.pump();
       await _pumpUntil(tester, () => find.text('山行日记 (3)').evaluate().isEmpty);
 
@@ -240,7 +240,7 @@ void main() {
         tester,
         () => find.text('纪念品收藏册 (2/10)').evaluate().isNotEmpty,
       );
-      await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
+      await tester.tap(find.byKey(const Key('fullscreen-back')));
       await tester.pump();
       await _pumpUntil(
         tester,
@@ -261,7 +261,7 @@ void main() {
           tester,
           () => find.text(entry.value).evaluate().isNotEmpty,
         );
-        await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
+        await tester.tap(find.byKey(const Key('fullscreen-back')));
         await tester.pump();
         await _pumpUntil(
           tester,

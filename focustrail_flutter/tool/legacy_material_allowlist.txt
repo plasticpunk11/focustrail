@@ -1,0 +1,39 @@
+# 迁移期 Material 临时基线（check_layers.dart §10.1）
+# 每迁移一个 feature / 控件，删除对应行；P11 后本文件必须为空。
+# 格式：<path> -> <import1> ; <import2> | APIs: <api1> ; <api2>（- 表示无 import）
+lib/core/widgets/bottom_nav.dart -> package:flutter/material.dart
+lib/core/widgets/bottom_sheet.dart -> package:flutter/material.dart
+lib/core/widgets/feature_placeholder.dart -> package:flutter/material.dart
+lib/core/widgets/inverted_image.dart -> package:flutter/material.dart
+lib/core/widgets/modal_ui.dart -> package:flutter/material.dart
+lib/core/widgets/primary_button.dart -> package:flutter/material.dart
+lib/shared/map/focus_extras.dart -> package:flutter/material.dart
+lib/shared/map/style_registry.dart -> package:flutter/material.dart
+lib/shared/map/trail_map.dart -> package:flutter/material.dart
+lib/shared/painting/elevation_profile_painter.dart -> package:flutter/material.dart
+lib/shared/painting/postcard_painter.dart -> package:flutter/material.dart
+lib/shared/painting/share_poster_painter.dart -> package:flutter/material.dart
+lib/features/archive/ui/archive_view.dart -> package:flutter/material.dart APIs: ScaffoldMessenger ; SnackBar
+lib/features/archive/ui/trek_report_view.dart -> package:flutter/material.dart
+lib/features/archive/ui/widgets/focus_analytics_panel.dart -> package:flutter/material.dart
+lib/features/cabin/ui/cabin_view.dart -> package:flutter/material.dart
+lib/features/cabin/ui/modals/base_stats_modal.dart -> package:flutter/material.dart
+lib/features/cabin/ui/modals/journal_modal.dart -> package:flutter/material.dart
+lib/features/cabin/ui/modals/photo_album_modal.dart -> package:flutter/material.dart
+lib/features/cabin/ui/scene/cabin_palette.dart -> package:flutter/material.dart
+lib/features/collection/ui/achievement_book_view.dart -> package:flutter/material.dart
+lib/features/collection/ui/encounter_book_view.dart -> package:flutter/material.dart APIs: ScaffoldMessenger ; SnackBar
+lib/features/collection/ui/souvenir_book_view.dart -> package:flutter/material.dart
+lib/features/collection/ui/widgets/encounter_postcard_card.dart -> package:flutter/material.dart
+lib/features/explore/ui/explore_view.dart -> package:flutter/material.dart
+lib/features/explore/ui/route_detail_sheet.dart -> package:flutter/material.dart
+lib/features/explore/ui/widgets/explore_filter_sheet.dart -> package:flutter/material.dart
+lib/features/explore/ui/widgets/explore_search_panel.dart -> package:flutter/material.dart
+lib/features/explore/ui/widgets/route_bubble.dart -> package:flutter/material.dart
+lib/features/focus_session/ui/departure_config_sheet.dart -> package:flutter/material.dart
+lib/features/focus_session/ui/focus_session_view.dart -> package:flutter/material.dart
+lib/features/home/ui/home_view.dart -> package:flutter/material.dart
+lib/features/onboarding/ui/onboarding_flow.dart -> package:flutter/material.dart
+lib/features/settings/ui/settings_view.dart -> package:flutter/material.dart
+lib/features/settlement/ui/settlement_view.dart -> package:flutter/material.dart APIs: ScaffoldMessenger ; SnackBar
+lib/features/store/ui/store_view.dart -> package:flutter/material.dart

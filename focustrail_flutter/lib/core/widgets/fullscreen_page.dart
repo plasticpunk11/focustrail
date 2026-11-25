@@ -1,7 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../app/theme/app_theme.dart';
 import '../../app/theme/design_tokens.dart';
+import 'app_icon_button.dart';
 
 /// 全屏覆盖层骨架：返回头 + 430dp 正文约束 + 安全区。
 ///
@@ -42,18 +44,13 @@ class FullscreenPage extends StatelessWidget {
               height: 56,
               child: Row(
                 children: <Widget>[
-                  Semantics(
-                    button: true,
+                  AppIconButton(
+                    key: const Key('fullscreen-back'),
+                    icon: LucideIcons.arrowLeft,
                     label: '返回',
-                    child: InkResponse(
-                      onTap: onClose ?? () => Navigator.of(context).maybePop(),
-                      radius: 24,
-                      child: const SizedBox(
-                        width: 44,
-                        height: 44,
-                        child: Icon(Icons.arrow_back_ios_new, size: 18),
-                      ),
-                    ),
+                    size: 20,
+                    onPressed:
+                        onClose ?? () => Navigator.of(context).maybePop(),
                   ),
                   const SizedBox(width: 4),
                   Expanded(

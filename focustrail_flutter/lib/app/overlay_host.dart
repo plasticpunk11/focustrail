@@ -88,6 +88,10 @@ class OverlayHost extends ConsumerWidget {
           BaseModalKind.photo => const PhotoAlbumModal(),
           BaseModalKind.handbook => const BaseStatsModal(),
         };
+      // 确认框由 OverlayPresenter 用 route 级 showShadDialog 呈现，
+      // 不在 Stack 中渲染（迁移计划 §3.2 规则 4）。
+      case ConfirmOverlay():
+        return const SizedBox.shrink();
     }
   }
 }

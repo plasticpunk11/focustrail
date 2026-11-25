@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/models/active_focus_snapshot.dart';
@@ -81,6 +83,27 @@ final class SettingsOverlay extends AppOverlay {
 
   @override
   String get title => '设置';
+}
+
+/// 统一确认框（短暂模态栈）：由 OverlayPresenter 呈现 shadcn alert dialog，
+/// 返回后同步 controller，不进入 GoRouter 路由（迁移计划 §5.6）。
+final class ConfirmOverlay extends AppOverlay {
+  const ConfirmOverlay({
+    required this.title,
+    required this.message,
+    this.confirmLabel = '确认',
+    this.cancelLabel = '取消',
+    this.destructive = false,
+    this.completer,
+  });
+
+  @override
+  final String title;
+  final String message;
+  final String confirmLabel;
+  final String cancelLabel;
+  final bool destructive;
+  final Completer<bool>? completer;
 }
 
 /// 3 本图鉴。
