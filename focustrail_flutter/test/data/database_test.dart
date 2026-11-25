@@ -1,0 +1,250 @@
+import 'dart:io';
+
+import 'package:drift/drift.dart' hide isNotNull, isNull;
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:focustrail_flutter/data/database/app_database.dart';
+import 'package:path/path.dart' as p;
+import 'package:sqlite3/sqlite3.dart' as sqlite;
+
+import '../helpers/sqlite_native.dart';
+
+void main() {
+  setUpAll(configureTestSqlite);
+
+  group('drift schema', () {
+    late AppDatabase db;
+
+    setUp(() {
+      db = AppDatabase.memory();
+    });
+
+    tearDown(() async {
+      await db.close();
+    });
+
+    test('单行表默认值（settings / app_state）', () async {
+      final AppSettingsRow settings = await db
+          .select(db.appSettings)
+          .getSingle();
+      expect(settings.theme, 'dark');
+      expect(settings.mapStyle, 'auto');
+      expect(settings.convertRate, 100);
+      expect(settings.dailyGoalMinutes, 60);
+      expect(settings.graceSeconds, 20);
+      expect(settings.screenAlwaysOn, isTrue);
+
+      final AppStateRow state = await db.select(db.appState).getSingle();
+      expect(state.hasSeenOnboarding, isFalse);
+      expect(state.isPro, isFalse);
+      expect(state.lastTagId, 'tag-work');
+      expect(state.lastTimerMode, 'countdown');
+      expect(state.activeFocusSnapshot, isNull);
+    });
+
+    test('treks CRUD', () async {
+      await db
+          .into(db.treks)
+          .insert(
+            TreksCompanion.insert(
+              id: 'trek-1',
+              routeId: 'wugongshan-classic',
+              status: 'active',
+              walkedMeters: 1200,
+              focusSecondsTotal: 720,
+              distractionCount: 1,
+              abandonCount: 0,
+              startedAt: '2026-11-20T10:00:00.000Z',
+              updatedAt: '2026-11-21T10:00:00.000Z',
+            ),
+          );
+
+      final TrekRow row = await db.select(db.treks).getSingle();
+      expect(row.walkedMeters, 1200);
+      expect(row.hitMilestoneIndices, '[]');
+
+      await (db.update(db.treks)..where((t) => t.id.equals('trek-1'))).write(
+        const TreksCompanion(
+          walkedMeters: Value(2400),
+          status: Value('paused'),
+        ),
+      );
+      final TrekRow updated = await db.select(db.treks).getSingle();
+      expect(updated.walkedMeters, 2400);
+      expect(updated.status, 'paused');
+
+      await db.delete(db.treks).go();
+      expect(await db.select(db.treks).get(), isEmpty);
+    });
+
+    test(
+      'sessions / journals / photos / encounters / tags / unlocks 写入',
+      () async {
+        await db
+            .into(db.focusSessions)
+            .insert(
+              FocusSessionsCompanion.insert(
+                id: 's-1',
+                trekId: 'trek-1',
+                routeId: 'wugongshan-classic',
+                startedAt: '2026-11-21T09:00:00.000Z',
+                endedAt: '2026-11-21T09:25:00.000Z',
+                effectiveSeconds: 1500,
+                metersEarned: 2500,
+                pauseSeconds: 0,
+                distractSeconds: 0,
+                distractCount: 0,
+                convertRate: 100,
+                tagId: const Value('tag-work'),
+                timerMode: const Value('countdown'),
+              ),
+            );
+        await db
+            .into(db.journalEntries)
+            .insert(
+              JournalEntriesCompanion.insert(
+                id: 'j-1',
+                routeId: 'wugongshan-classic',
+                title: '日记',
+                content: '内容',
+                mood: '沉静',
+                weather: '晴',
+                createdAt: '2026-11-21T09:25:00.000Z',
+              ),
+            );
+        await db
+            .into(db.tripPhotos)
+            .insert(
+              TripPhotosCompanion.insert(
+                id: 'p-1',
+                routeId: 'wugongshan-classic',
+                imageUrl: 'assets/images/a.jpg',
+                caption: '照片',
+                locationLabel: '江西 · 武功山',
+                takenAt: '2026-11-21T09:25:00.000Z',
+              ),
+            );
+        await db
+            .into(db.unlockedEncounters)
+            .insert(
+              UnlockedEncountersCompanion.insert(
+                encounterId: 'enc-1',
+                routeId: 'wugongshan-classic',
+                obtainedAt: '2026-11-21T09:25:00.000Z',
+                focusSecondsAtUnlock: 1500,
+              ),
+            );
+        await db
+            .into(db.focusTags)
+            .insert(
+              FocusTagsCompanion.insert(
+                id: 'tag-x',
+                name: '自定义',
+                iconKey: 'spark',
+                isCustom: const Value(true),
+              ),
+            );
+        await db
+            .into(db.unlockedRoutes)
+            .insert(
+              const UnlockedRoutesCompanion(routeId: Value('fuji-yoshida')),
+            );
+        await db
+            .into(db.souvenirs)
+            .insert(
+              const SouvenirsCompanion(souvenirId: Value('souvenir-fuji')),
+            );
+
+        expect(await db.select(db.focusSessions).get(), hasLength(1));
+        expect(await db.select(db.journalEntries).get(), hasLength(1));
+        expect(await db.select(db.tripPhotos).get(), hasLength(1));
+        expect(await db.select(db.unlockedEncounters).get(), hasLength(1));
+        expect(await db.select(db.focusTags).get(), hasLength(1));
+        expect(await db.select(db.unlockedRoutes).get(), hasLength(1));
+        expect(await db.select(db.souvenirs).get(), hasLength(1));
+      },
+    );
+
+    test('clearAllData 清空业务数据但保留单行表', () async {
+      await db
+          .into(db.treks)
+          .insert(
+            TreksCompanion.insert(
+              id: 'trek-1',
+              routeId: 'wugongshan-classic',
+              status: 'active',
+              walkedMeters: 0,
+              focusSecondsTotal: 0,
+              distractionCount: 0,
+              abandonCount: 0,
+              startedAt: '2026-11-20T10:00:00.000Z',
+              updatedAt: '2026-11-20T10:00:00.000Z',
+            ),
+          );
+      await db.clearAllData();
+      expect(await db.select(db.treks).get(), isEmpty);
+      expect(await db.select(db.appSettings).get(), hasLength(1));
+      expect(await db.select(db.appState).get(), hasLength(1));
+    });
+
+    test('v1 → v2 迁移补齐 screen_always_on 列', () async {
+      final Directory temp = await Directory.systemTemp.createTemp(
+        'focustrail_migration',
+      );
+      final String path = p.join(temp.path, 'migrate.sqlite');
+
+      final sqlite.Database raw = sqlite.sqlite3.open(path);
+      raw.execute('''
+        CREATE TABLE app_settings (
+          id INTEGER NOT NULL DEFAULT 1,
+          theme TEXT NOT NULL DEFAULT 'dark',
+          map_style TEXT NOT NULL DEFAULT 'auto',
+          convert_rate INTEGER NOT NULL DEFAULT 100,
+          daily_goal_minutes INTEGER NOT NULL DEFAULT 60,
+          grace_seconds INTEGER NOT NULL DEFAULT 20,
+          lock_screen_counts_as_distraction INTEGER NOT NULL DEFAULT 1,
+          focus_mode_sync INTEGER NOT NULL DEFAULT 1,
+          daily_reminder_enabled INTEGER NOT NULL DEFAULT 0,
+          daily_reminder_time TEXT NOT NULL DEFAULT '21:00',
+          animation_quality TEXT NOT NULL DEFAULT 'high',
+          nickname TEXT NOT NULL DEFAULT '山行者',
+          cloud_synced_email TEXT NULL,
+          last_synced_at TEXT NULL,
+          PRIMARY KEY (id)
+        )
+      ''');
+      raw.execute('''
+        CREATE TABLE focus_tags (
+          id TEXT NOT NULL PRIMARY KEY,
+          name TEXT NOT NULL,
+          icon_key TEXT NOT NULL,
+          is_custom INTEGER NOT NULL DEFAULT 0
+        )
+      ''');
+      raw.execute('INSERT INTO app_settings (id) VALUES (1)');
+      raw.execute('''
+        INSERT INTO focus_tags (id, name, icon_key)
+        VALUES ('tag-work', '深度工作', 'work')
+      ''');
+      raw.execute('PRAGMA user_version = 1');
+      raw.dispose();
+
+      final AppDatabase migrated = AppDatabase(NativeDatabase(File(path)));
+      addTearDown(() async {
+        await migrated.close();
+        await temp.delete(recursive: true);
+      });
+
+      final AppSettingsRow row = await migrated
+          .select(migrated.appSettings)
+          .getSingle();
+      expect(row.screenAlwaysOn, isTrue);
+      expect(row.theme, 'dark');
+
+      final FocusTagRow tag = await migrated
+          .select(migrated.focusTags)
+          .getSingle();
+      expect(tag.sortOrder, 0);
+    });
+  });
+}

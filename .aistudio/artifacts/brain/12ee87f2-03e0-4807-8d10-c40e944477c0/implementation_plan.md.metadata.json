@@ -1,0 +1,6 @@
+{
+  "summary":  "Redesign plan for the FocusTrail Base (\"基地\") page: transitions from a crowded 3D isometric box to a refined 2D top-down hand-drawn architectural floorplan illustration, replaces overlapping pill labels and duplicate bottom dock with minimal glowing anchor dots and a contextual bottom inspector bar, adds tactile per-furniture click animations, integrates real user photos/trophies/progression into the cabin, and unifies day/night framing with the bottom navigation bar.",
+  "updatedAt":  "2026-11-21T12:43:22.276730011Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

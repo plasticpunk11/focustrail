@@ -1,0 +1,6 @@
+tags:
+  golden:
+    description: >-
+      CustomPainter / 导出图像的视觉基准。基准由 Windows 参考环境生成，
+      CI 使用独立 Windows job 运行 `flutter test --tags golden`；
+      其他 job 使用 `--exclude-tags golden`。

@@ -1,0 +1,661 @@
+import 'dart:ui';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../app/theme/app_theme.dart';
+import '../../../core/services/notification_permission.dart';
+import '../controller/onboarding_controller.dart';
+
+/// 引导流程（对应 `components/OnboardingFlow.tsx`）。
+///
+/// 3 页、页面内淡入上移动画、可选的通知权限请求；完成后写
+/// `hasSeenOnboarding=true` 并落 demo seed。
+class OnboardingFlow extends ConsumerStatefulWidget {
+  const OnboardingFlow({super.key});
+
+  @override
+  ConsumerState<OnboardingFlow> createState() => _OnboardingFlowState();
+}
+
+class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
+  static const Color _bg = Color(0xFF09090A);
+  static const Color _fg = Color(0xFFF5F5F3);
+  static const String _splashArtwork =
+      'assets/images/splash_mist_forest_1795256401111.jpg';
+
+  static const List<_OnboardingSlide> _slides = <_OnboardingSlide>[
+    _OnboardingSlide(
+      kicker: 'FOCUSTRAIL · 专注徒步',
+      title: '让每一次专注\n都走在真实的路上',
+      body: '选择一条真实世界徒步路线。开始专注，屏幕上的旅者便沿 1:1 地图轨迹一步步向前行进。',
+      visual: _SlideVisual.splash,
+    ),
+    _OnboardingSlide(
+      kicker: '1 分钟 = 100 米',
+      title: '温和的断点保留\n不设焦虑惩罚',
+      body: '短暂切出 20 秒内无惩罚；中途放弃也会保留已走断点。随时停下扎营，下次从原地继续出发。',
+      visual: _SlideVisual.rule,
+    ),
+    _OnboardingSlide(
+      kicker: '零门槛 · 本地优先',
+      title: '无需注册与定位\n把山野收进你的基地',
+      body: '走完路线解锁专属纪念品，陈列在 2.5D 室内基地。专注结束提醒仅作本地提示，不采集任何位置隐私。',
+      visual: _SlideVisual.ready,
+    ),
+  ];
+
+  int _step = 0;
+  bool _notifyRequested = false;
+
+  _OnboardingSlide get _current => _slides[_step];
+
+  bool get _isLast => _step == _slides.length - 1;
+
+  Future<void> _requestNotificationPermission() async {
+    if (_notifyRequested) {
+      return;
+    }
+    await ref.read(notificationPermissionRequesterProvider).request();
+    if (!mounted) {
+      return;
+    }
+    setState(() => _notifyRequested = true);
+  }
+
+  Future<void> _finish() async {
+    await ref.read(onboardingControllerProvider.notifier).complete();
+  }
+
+  void _next() {
+    if (_isLast) {
+      _finish();
+    } else {
+      setState(() => _step += 1);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AsyncValue<void> completion = ref.watch(onboardingControllerProvider);
+    final bool busy = completion.isLoading;
+
+    return Material(
+      color: _bg,
+      child: Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          Positioned.fill(
+            child: Opacity(
+              opacity: 0.55,
+              child: Image.asset(
+                _splashArtwork,
+                cacheWidth: 860,
+                fit: BoxFit.cover,
+                alignment: Alignment.center,
+                errorBuilder:
+                    (BuildContext context, Object error, StackTrace? stack) =>
+                        const ColoredBox(color: Color(0xFF141618)),
+              ),
+            ),
+          ),
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: <Color>[
+                  Color(0xBF09090A),
+                  Color(0x7309090A),
+                  Color(0xFF09090A),
+                ],
+              ),
+            ),
+          ),
+          SafeArea(
+            child: Column(
+              children: <Widget>[
+                _TopBar(onSkip: busy ? null : _finish, foreground: _fg),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: Center(
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 250),
+                        switchInCurve: Curves.easeOutCubic,
+                        switchOutCurve: Curves.easeInCubic,
+                        transitionBuilder:
+                            (Widget child, Animation<double> animation) {
+                              final Animation<Offset> offset = Tween<Offset>(
+                                begin: const Offset(0, 0.035),
+                                end: Offset.zero,
+                              ).animate(animation);
+                              return FadeTransition(
+                                opacity: animation,
+                                child: SlideTransition(
+                                  position: offset,
+                                  child: child,
+                                ),
+                              );
+                            },
+                        child: KeyedSubtree(
+                          key: ValueKey<int>(_step),
+                          child: _StageVisual(
+                            visual: _current.visual,
+                            notifyRequested: _notifyRequested,
+                            onRequestNotification:
+                                _requestNotificationPermission,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    24,
+                    8,
+                    24,
+                    MediaQuery.paddingOf(context).bottom + 40,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        _current.kicker,
+                        style: AppTextStyles.sans(
+                          size: 11,
+                          weight: FontWeight.w500,
+                          letterSpacing: 2,
+                          color: _fg.withValues(alpha: 0.6),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        _current.title,
+                        style: AppTextStyles.editorial(
+                          size: 30,
+                          weight: FontWeight.w600,
+                          height: 1.2,
+                          color: _fg,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 320),
+                        child: Text(
+                          _current.body,
+                          style: AppTextStyles.sans(
+                            size: 14,
+                            height: 1.6,
+                            color: _fg.withValues(alpha: 0.7),
+                          ),
+                        ),
+                      ),
+                      if (completion.hasError) ...<Widget>[
+                        const SizedBox(height: 10),
+                        Text(
+                          '初始化失败，请重试（${completion.error}）',
+                          style: AppTextStyles.sans(
+                            size: 11,
+                            color: const Color(0xFFFF8A80),
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 24),
+                      Row(
+                        children: <Widget>[
+                          _Dots(
+                            count: _slides.length,
+                            current: _step,
+                            onSelect: busy
+                                ? null
+                                : (int index) => setState(() => _step = index),
+                          ),
+                          const Spacer(),
+                          _CtaButton(
+                            label: _isLast ? '踏上旅程' : '继续',
+                            busy: busy,
+                            onTap: _next,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+enum _SlideVisual { splash, rule, ready }
+
+class _OnboardingSlide {
+  const _OnboardingSlide({
+    required this.kicker,
+    required this.title,
+    required this.body,
+    required this.visual,
+  });
+
+  final String kicker;
+  final String title;
+  final String body;
+  final _SlideVisual visual;
+}
+
+class _TopBar extends StatelessWidget {
+  const _TopBar({required this.onSkip, required this.foreground});
+
+  final VoidCallback? onSkip;
+  final Color foreground;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 24, 16, 0),
+      child: Row(
+        children: <Widget>[
+          Container(
+            width: 20,
+            height: 1,
+            color: foreground.withValues(alpha: 0.4),
+          ),
+          const SizedBox(width: 8),
+          Text(
+            'FOCUSTRAIL',
+            style: AppTextStyles.sans(
+              size: 11,
+              weight: FontWeight.w500,
+              letterSpacing: 2.4,
+              color: foreground.withValues(alpha: 0.7),
+            ),
+          ),
+          const Spacer(),
+          Semantics(
+            button: true,
+            label: '跳过引导',
+            child: InkResponse(
+              onTap: onSkip,
+              radius: 24,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: SizedBox(
+                  height: 44,
+                  child: Center(
+                    child: Text(
+                      '跳过',
+                      style: AppTextStyles.sans(
+                        size: 12,
+                        color: foreground.withValues(alpha: 0.65),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _StageVisual extends StatelessWidget {
+  const _StageVisual({
+    required this.visual,
+    required this.notifyRequested,
+    required this.onRequestNotification,
+  });
+
+  final _SlideVisual visual;
+  final bool notifyRequested;
+  final Future<void> Function() onRequestNotification;
+
+  @override
+  Widget build(BuildContext context) {
+    return switch (visual) {
+      _SlideVisual.splash => Align(
+        alignment: Alignment.centerLeft,
+        child: Container(
+          width: 48,
+          height: 48,
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
+          ),
+          child: const Icon(
+            Icons.explore_outlined,
+            size: 24,
+            color: Color(0xFFF5F5F3),
+          ),
+        ),
+      ),
+      _SlideVisual.rule => const _RuleCard(),
+      _SlideVisual.ready => _ReadyCard(
+        notifyRequested: notifyRequested,
+        onRequestNotification: onRequestNotification,
+      ),
+    };
+  }
+}
+
+class _FrostedCard extends StatelessWidget {
+  const _FrostedCard({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(16),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: Colors.black.withValues(alpha: 0.55),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
+          ),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
+class _RuleCard extends StatelessWidget {
+  const _RuleCard();
+
+  @override
+  Widget build(BuildContext context) {
+    const Color muted = Color(0xB3FFFFFF);
+    return _FrostedCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Text('专注换算', style: AppTextStyles.sans(size: 11, color: muted)),
+              const Spacer(),
+              Text('标准档位', style: AppTextStyles.mono(size: 11, color: muted)),
+            ],
+          ),
+          const SizedBox(height: 16),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: <Widget>[
+                Text(
+                  '25:00',
+                  style: AppTextStyles.mono(
+                    size: 30,
+                    weight: FontWeight.w600,
+                    color: const Color(0xFFF5F5F3),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Text('→', style: AppTextStyles.sans(size: 12, color: muted)),
+                const SizedBox(width: 8),
+                Text(
+                  '2.50 km',
+                  style: AppTextStyles.mono(
+                    size: 20,
+                    weight: FontWeight.w500,
+                    color: const Color(0xFFF5F5F3),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(999),
+            child: SizedBox(
+              height: 4,
+              child: Stack(
+                children: <Widget>[
+                  ColoredBox(
+                    color: Colors.white.withValues(alpha: 0.15),
+                    child: const SizedBox.expand(),
+                  ),
+                  const FractionallySizedBox(
+                    widthFactor: 0.6,
+                    child: ColoredBox(
+                      color: Colors.white,
+                      child: SizedBox.expand(),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          Text(
+            '宽限期 20 秒内切出不计分心 · 断点坐标自动保存',
+            style: AppTextStyles.sans(size: 11, height: 1.5, color: muted),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ReadyCard extends StatelessWidget {
+  const _ReadyCard({
+    required this.notifyRequested,
+    required this.onRequestNotification,
+  });
+
+  final bool notifyRequested;
+  final Future<void> Function() onRequestNotification;
+
+  @override
+  Widget build(BuildContext context) {
+    const Color muted = Color(0xB3FFFFFF);
+    return _FrostedCard(
+      child: Column(
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.2),
+                  ),
+                ),
+                child: const Icon(
+                  Icons.terrain,
+                  size: 20,
+                  color: Color(0xFFF5F5F3),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      '无需定位权限',
+                      style: AppTextStyles.sans(
+                        size: 14,
+                        weight: FontWeight.w500,
+                        color: const Color(0xFFF5F5F3),
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '纯专注时长驱动 · 零位置采集',
+                      style: AppTextStyles.sans(size: 11, color: muted),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Semantics(
+            button: true,
+            label: '开启专注结束通知',
+            child: InkWell(
+              onTap: notifyRequested ? null : onRequestNotification,
+              borderRadius: BorderRadius.circular(12),
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 44),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.2),
+                  ),
+                ),
+                child: Row(
+                  children: <Widget>[
+                    const Icon(
+                      Icons.notifications_none,
+                      size: 16,
+                      color: Color(0xFFF5F5F3),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        notifyRequested ? '已开启专注结束提醒' : '开启专注结束通知（可选）',
+                        style: AppTextStyles.sans(
+                          size: 12,
+                          color: const Color(0xFFF5F5F3),
+                        ),
+                      ),
+                    ),
+                    Text(
+                      notifyRequested ? '✓' : '授权',
+                      style: AppTextStyles.sans(
+                        size: 12,
+                        color: Colors.white.withValues(alpha: 0.7),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Dots extends StatelessWidget {
+  const _Dots({
+    required this.count,
+    required this.current,
+    required this.onSelect,
+  });
+
+  final int count;
+  final int current;
+  final ValueChanged<int>? onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: <Widget>[
+        for (int index = 0; index < count; index++)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+            child: Semantics(
+              button: onSelect != null,
+              label: '第 ${index + 1} 页',
+              selected: index == current,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: onSelect == null ? null : () => onSelect!(index),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  curve: Curves.easeOut,
+                  width: index == current ? 24 : 6,
+                  height: 6,
+                  decoration: BoxDecoration(
+                    color: index == current
+                        ? Colors.white
+                        : Colors.white.withValues(alpha: 0.3),
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _CtaButton extends StatelessWidget {
+  const _CtaButton({
+    required this.label,
+    required this.busy,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool busy;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.white,
+      elevation: 8,
+      shadowColor: Colors.black.withValues(alpha: 0.5),
+      shape: const StadiumBorder(),
+      child: InkWell(
+        customBorder: const StadiumBorder(),
+        onTap: busy ? null : onTap,
+        child: Container(
+          height: 48,
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Text(
+                busy ? '正在准备…' : label,
+                style: AppTextStyles.sans(
+                  size: 14,
+                  weight: FontWeight.w500,
+                  color: _OnboardingFlowState._bg,
+                ),
+              ),
+              const SizedBox(width: 10),
+              SizedBox(
+                width: 16,
+                height: 16,
+                child: busy
+                    ? const CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: _OnboardingFlowState._bg,
+                      )
+                    : const Icon(
+                        Icons.arrow_forward,
+                        size: 16,
+                        color: _OnboardingFlowState._bg,
+                      ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

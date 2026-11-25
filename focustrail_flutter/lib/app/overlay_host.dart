@@ -1,0 +1,93 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../features/archive/ui/trek_report_view.dart';
+import '../features/cabin/ui/modals/base_stats_modal.dart';
+import '../features/cabin/ui/modals/journal_modal.dart';
+import '../features/cabin/ui/modals/photo_album_modal.dart';
+import '../features/collection/ui/achievement_book_view.dart';
+import '../features/collection/ui/encounter_book_view.dart';
+import '../features/collection/ui/souvenir_book_view.dart';
+import '../features/explore/ui/route_detail_sheet.dart';
+import '../features/focus_session/ui/departure_config_sheet.dart';
+import '../features/focus_session/ui/focus_session_view.dart';
+import '../features/settings/ui/settings_view.dart';
+import '../features/settlement/ui/settlement_view.dart';
+import '../features/store/ui/store_view.dart';
+import 'overlay_controller.dart';
+
+/// 覆盖层挂载点：读取 `overlayControllerProvider` 的栈并渲染。
+///
+/// Phase 7 起所有覆盖层均为真实页面，仍保持「单一状态源」结构。
+class OverlayHost extends ConsumerWidget {
+  const OverlayHost({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppOverlayState overlay = ref.watch(overlayControllerProvider);
+    if (overlay.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
+    return Stack(
+      children: <Widget>[
+        for (final AppOverlay layer in overlay.layers)
+          Positioned.fill(child: _buildLayer(layer)),
+      ],
+    );
+  }
+
+  Widget _buildLayer(AppOverlay layer) {
+    switch (layer) {
+      case DepartureConfigOverlay(:final String routeId):
+        return DepartureConfigSheet(
+          key: ValueKey<String>('departure-$routeId'),
+          routeId: routeId,
+        );
+      case FocusSessionOverlay(
+        :final String routeId,
+        :final config,
+        :final restoredSnapshot,
+      ):
+        return FocusSessionView(
+          key: ValueKey<String>(
+            'focus-$routeId-${restoredSnapshot?.savedAtMs ?? 0}',
+          ),
+          routeId: routeId,
+          config: config,
+          restoredSnapshot: restoredSnapshot,
+        );
+      case SettlementOverlay(:final result):
+        return SettlementView(
+          key: ValueKey<String>('settlement-${result.session.id}'),
+          result: result,
+        );
+      case RouteDetailOverlay(:final String routeId):
+        return RouteDetailSheet(
+          key: ValueKey<String>('detail-$routeId'),
+          routeId: routeId,
+        );
+      case TrekReportOverlay(:final String trekId):
+        return TrekReportView(
+          key: ValueKey<String>('report-$trekId'),
+          trekId: trekId,
+        );
+      case StoreOverlay():
+        return const StoreView();
+      case SettingsOverlay():
+        return const SettingsView();
+      case BookOverlay(:final BookKind kind):
+        return switch (kind) {
+          BookKind.souvenir => const SouvenirBookView(),
+          BookKind.achievement => const AchievementBookView(),
+          BookKind.encounter => const EncounterBookView(),
+        };
+      case BaseModalOverlay(:final BaseModalKind kind):
+        return switch (kind) {
+          BaseModalKind.journal => const JournalModal(),
+          BaseModalKind.photo => const PhotoAlbumModal(),
+          BaseModalKind.handbook => const BaseStatsModal(),
+        };
+    }
+  }
+}

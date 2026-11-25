@@ -1,0 +1,23 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Flutter
+focustrail_flutter/.dart_tool/
+focustrail_flutter/.flutter-plugins
+focustrail_flutter/.flutter-plugins-dependencies
+focustrail_flutter/.packages
+focustrail_flutter/build/
+focustrail_flutter/coverage/
+focustrail_flutter/.idea/
+focustrail_flutter/*.iml
+focustrail_flutter/android/.gradle/
+focustrail_flutter/android/local.properties
+focustrail_flutter/ios/Pods/
+focustrail_flutter/ios/.symlinks/
+tools/.cache/

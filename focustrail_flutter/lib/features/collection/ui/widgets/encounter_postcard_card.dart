@@ -1,0 +1,194 @@
+import 'package:flutter/material.dart';
+
+import '../../../../app/theme/app_theme.dart';
+import '../../../../app/theme/design_tokens.dart';
+import '../../../../core/widgets/modal_ui.dart';
+import '../../../../domain/models/encounter.dart';
+import '../../../../domain/models/enums.dart';
+import '../../../../shared/painting/postcard_painter.dart';
+
+/// 奇遇明信片卡片（对齐 Web `EncounterPostcard.tsx`）。
+class EncounterPostcardCard extends StatelessWidget {
+  const EncounterPostcardCard({
+    super.key,
+    required this.encounter,
+    this.routeName,
+    this.obtainedAt,
+    this.compact = false,
+  });
+
+  final TrailEncounter encounter;
+  final String? routeName;
+  final String? obtainedAt;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    final Color skyTop = encounterColor(encounter.palette.skyTop);
+    final Color skyBottom = encounterColor(encounter.palette.skyBottom);
+    final bool wildlife = encounter.kind == EncounterKind.wildlife;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: tokens.bgSurface,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: tokens.hairline),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          SizedBox(
+            height: compact ? 128 : 176,
+            child: Stack(
+              fit: StackFit.expand,
+              children: <Widget>[
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: <Color>[skyTop, skyBottom],
+                    ),
+                  ),
+                ),
+                CustomPaint(
+                  painter: EncounterPostcardArtPainter(
+                    palette: encounter.palette,
+                    motif: encounter.motif,
+                  ),
+                ),
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.bottomCenter,
+                      end: Alignment.topCenter,
+                      colors: <Color>[
+                        Colors.black.withValues(alpha: 0.55),
+                        Colors.transparent,
+                        Colors.black.withValues(alpha: 0.2),
+                      ],
+                      stops: const <double>[0, 0.5, 1],
+                    ),
+                  ),
+                ),
+                Positioned(
+                  left: 14,
+                  right: 14,
+                  top: 12,
+                  child: Row(
+                    children: <Widget>[
+                      Icon(
+                        wildlife
+                            ? Icons.visibility_outlined
+                            : Icons.terrain_outlined,
+                        size: 13,
+                        color: Colors.white.withValues(alpha: 0.9),
+                      ),
+                      const SizedBox(width: 5),
+                      Expanded(
+                        child: Text(
+                          wildlife ? '沿途野生物' : '山野风光',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTextStyles.sans(
+                            size: 11,
+                            weight: FontWeight.w500,
+                            color: Colors.white.withValues(alpha: 0.9),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        '${encounter.elevationM.round()} m',
+                        style: AppTextStyles.mono(
+                          size: 11,
+                          color: Colors.white.withValues(alpha: 0.9),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Positioned(
+                  left: 14,
+                  right: 14,
+                  bottom: 12,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        '${encounter.milestoneName} · ${encounter.subtitle}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.mono(
+                          size: 10,
+                          color: Colors.white.withValues(alpha: 0.8),
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        encounter.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.editorial(
+                          size: 18,
+                          weight: FontWeight.w600,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (!compact)
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    encounter.story,
+                    style: AppTextStyles.sans(
+                      size: 12,
+                      height: 1.6,
+                      color: tokens.inkSecondary,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Divider(height: 1, color: tokens.hairline),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: Text(
+                          routeName ?? '山野路线',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTextStyles.sans(
+                            size: 11,
+                            color: tokens.inkMuted,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        obtainedAt == null
+                            ? '本次新收录'
+                            : modalDateLabel(obtainedAt!),
+                        style: AppTextStyles.mono(
+                          size: 11,
+                          color: tokens.inkMuted,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

@@ -1,0 +1,283 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../domain/models/enums.dart';
+import '../../../domain/models/landmark.dart';
+import '../../../domain/models/route.dart';
+
+/// 地区筛选。
+enum RegionFilter { all, china, intl }
+
+/// 难度筛选（1-2 / 3 / 4-5）。
+enum DifficultyFilter { all, easy, mid, hard }
+
+/// 解锁方式筛选。
+enum PriceFilter { all, free, paid }
+
+/// 地图聚焦请求（转换为 `MapFocusTarget`）。
+class MapFocusRequest {
+  const MapFocusRequest({
+    required this.lat,
+    required this.lng,
+    required this.zoom,
+    required this.nonce,
+  });
+
+  final double lat;
+  final double lng;
+  final double zoom;
+  final int nonce;
+}
+
+/// 区域预设跳转请求（转换为 `MapFocusBounds`）。
+class MapFocusBoundsRequest {
+  const MapFocusBoundsRequest({
+    required this.bounds,
+    required this.maxZoom,
+    required this.nonce,
+  });
+
+  final GeoBounds bounds;
+  final double maxZoom;
+  final int nonce;
+}
+
+/// 探索页瞬态状态（对应 Web `ExploreMapView` 的 useState 集合）。
+///
+/// 地图优先布局：首屏只有搜索胶囊；筛选、区域预设与路线列表收进搜索面板；
+/// 选中路线用内联气泡；拖动地图时底栏与地图控件让位。
+class ExploreState {
+  const ExploreState({
+    this.searchQuery = '',
+    this.regionFilter = RegionFilter.all,
+    this.difficultyFilter = DifficultyFilter.all,
+    this.priceFilter = PriceFilter.all,
+    this.selectedRouteId,
+    this.visibleRouteIds = const <String>[],
+    this.searchOpen = false,
+    this.chromeHidden = false,
+    this.activeRegionId = 'global',
+    this.focusTarget,
+    this.focusBounds,
+    this.focusNonce = 0,
+  });
+
+  final String searchQuery;
+  final RegionFilter regionFilter;
+  final DifficultyFilter difficultyFilter;
+  final PriceFilter priceFilter;
+  final String? selectedRouteId;
+
+  /// 当前视野内路线（由地图 `onVisibleRoutesChange` 回写）。
+  final List<String> visibleRouteIds;
+
+  /// 搜索面板是否展开。
+  final bool searchOpen;
+
+  /// 底栏与地图控件是否让位（拖动地图期间）。
+  final bool chromeHidden;
+
+  final String activeRegionId;
+  final MapFocusRequest? focusTarget;
+  final MapFocusBoundsRequest? focusBounds;
+  final int focusNonce;
+
+  int get activeFilterCount =>
+      (regionFilter == RegionFilter.all ? 0 : 1) +
+      (difficultyFilter == DifficultyFilter.all ? 0 : 1) +
+      (priceFilter == PriceFilter.all ? 0 : 1);
+
+  ExploreState copyWith({
+    String? searchQuery,
+    RegionFilter? regionFilter,
+    DifficultyFilter? difficultyFilter,
+    PriceFilter? priceFilter,
+    String? selectedRouteId,
+    bool clearSelectedRoute = false,
+    List<String>? visibleRouteIds,
+    bool? searchOpen,
+    bool? chromeHidden,
+    String? activeRegionId,
+    MapFocusRequest? focusTarget,
+    bool clearFocusTarget = false,
+    MapFocusBoundsRequest? focusBounds,
+    bool clearFocusBounds = false,
+    int? focusNonce,
+  }) => ExploreState(
+    searchQuery: searchQuery ?? this.searchQuery,
+    regionFilter: regionFilter ?? this.regionFilter,
+    difficultyFilter: difficultyFilter ?? this.difficultyFilter,
+    priceFilter: priceFilter ?? this.priceFilter,
+    selectedRouteId: clearSelectedRoute
+        ? null
+        : (selectedRouteId ?? this.selectedRouteId),
+    visibleRouteIds: visibleRouteIds ?? this.visibleRouteIds,
+    searchOpen: searchOpen ?? this.searchOpen,
+    chromeHidden: chromeHidden ?? this.chromeHidden,
+    activeRegionId: activeRegionId ?? this.activeRegionId,
+    focusTarget: clearFocusTarget ? null : (focusTarget ?? this.focusTarget),
+    focusBounds: clearFocusBounds ? null : (focusBounds ?? this.focusBounds),
+    focusNonce: focusNonce ?? this.focusNonce,
+  );
+}
+
+/// 探索页控制器（Feature Controller，仅瞬态 UI 状态）。
+class ExploreController extends Notifier<ExploreState> {
+  @override
+  ExploreState build() => const ExploreState();
+
+  void setSearchQuery(String value) {
+    state = state.copyWith(searchQuery: value);
+  }
+
+  void setVisibleRouteIds(List<String> ids) {
+    state = state.copyWith(visibleRouteIds: ids);
+  }
+
+  void openSearch() {
+    state = state.copyWith(searchOpen: true, chromeHidden: false);
+  }
+
+  void closeSearch() {
+    state = state.copyWith(searchOpen: false);
+  }
+
+  void setChromeHidden(bool hidden) {
+    if (state.chromeHidden == hidden) return;
+    state = state.copyWith(chromeHidden: hidden);
+  }
+
+  void setRegionFilter(RegionFilter value) {
+    state = state.copyWith(regionFilter: value);
+  }
+
+  void setDifficultyFilter(DifficultyFilter value) {
+    state = state.copyWith(difficultyFilter: value);
+  }
+
+  void setPriceFilter(PriceFilter value) {
+    state = state.copyWith(priceFilter: value);
+  }
+
+  void resetFilters() {
+    state = state.copyWith(
+      regionFilter: RegionFilter.all,
+      difficultyFilter: DifficultyFilter.all,
+      priceFilter: PriceFilter.all,
+    );
+  }
+
+  /// 选中路线：同时把地图飞到路线中点（zoom 9，保持区域上下文）。
+  void selectRoute(Route route) {
+    if (route.coordinates.isEmpty) {
+      state = state.copyWith(selectedRouteId: route.id, searchOpen: false);
+      return;
+    }
+    final LatLngPoint mid = route.coordinates[route.coordinates.length ~/ 2];
+    final int nonce = state.focusNonce + 1;
+    state = state.copyWith(
+      selectedRouteId: route.id,
+      searchOpen: false,
+      chromeHidden: false,
+      focusTarget: MapFocusRequest(
+        lat: mid.lat,
+        lng: mid.lng,
+        zoom: 9,
+        nonce: nonce,
+      ),
+      focusNonce: nonce,
+    );
+  }
+
+  void clearSelection() {
+    state = state.copyWith(clearSelectedRoute: true, clearFocusTarget: true);
+  }
+
+  /// 全球全览（对齐 Web `onResetGlobal`）。
+  void resetToGlobal() {
+    state = state.copyWith(
+      activeRegionId: 'global',
+      clearSelectedRoute: true,
+      clearFocusTarget: true,
+      clearFocusBounds: true,
+    );
+  }
+
+  void jumpToPreset(MapRegionPreset preset) {
+    final int nonce = state.focusNonce + 1;
+    state = state.copyWith(
+      activeRegionId: preset.id,
+      searchOpen: false,
+      clearSelectedRoute: true,
+      clearFocusTarget: true,
+      focusBounds: MapFocusBoundsRequest(
+        bounds: preset.bounds,
+        maxZoom: (preset.maxZoom ?? 10).toDouble(),
+        nonce: nonce,
+      ),
+      focusNonce: nonce,
+    );
+  }
+}
+
+final NotifierProvider<ExploreController, ExploreState>
+exploreControllerProvider = NotifierProvider<ExploreController, ExploreState>(
+  ExploreController.new,
+);
+
+/// 纯函数：搜索 + 地区/难度/价格筛选（对齐 Web `filteredRoutes`）。
+List<Route> filterRoutes(List<Route> routes, ExploreState state) {
+  final String query = state.searchQuery.trim().toLowerCase();
+  return routes
+      .where((Route route) {
+        if (query.isNotEmpty) {
+          final String hay =
+              '${route.name} ${route.englishName} ${route.region} '
+                      '${route.themes.join(' ')}'
+                  .toLowerCase();
+          if (!hay.contains(query)) return false;
+        }
+        if (state.regionFilter == RegionFilter.china && route.country != '中国') {
+          return false;
+        }
+        if (state.regionFilter == RegionFilter.intl && route.country == '中国') {
+          return false;
+        }
+        switch (state.difficultyFilter) {
+          case DifficultyFilter.easy:
+            if (route.difficulty > 2) return false;
+          case DifficultyFilter.mid:
+            if (route.difficulty != 3) return false;
+          case DifficultyFilter.hard:
+            if (route.difficulty < 4) return false;
+          case DifficultyFilter.all:
+            break;
+        }
+        if (state.priceFilter == PriceFilter.free &&
+            route.priceType != RoutePriceType.free) {
+          return false;
+        }
+        if (state.priceFilter == PriceFilter.paid &&
+            route.priceType == RoutePriceType.free) {
+          return false;
+        }
+        return true;
+      })
+      .toList(growable: false);
+}
+
+/// 视野内筛选结果（搜索面板 / 计数使用）。
+List<Route> visibleFilteredRoutes({
+  required List<Route> filtered,
+  required List<String> visibleRouteIds,
+}) {
+  final List<Route> inView = filtered
+      .where((Route route) => visibleRouteIds.contains(route.id))
+      .toList(growable: false);
+  return inView.isNotEmpty ? inView : filtered;
+}
+
+/// 地图是否可交互（同一时刻只允许一个实例）。
+bool mapInteractionAllowed({
+  required bool tabActive,
+  required bool overlayEmpty,
+}) => tabActive && overlayEmpty;

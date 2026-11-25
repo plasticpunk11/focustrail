@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>FocusTrail · 在真实世界地图上徒步专注</title>
+    <meta name="description" content="开始专注，即踏上真实徒步路线；专注时长化为里程，在 1:1 真实地图上一步步走完全程。" />
+    <meta property="og:title" content="FocusTrail · 在真实世界地图上徒步专注" />
+    <meta property="og:description" content="开始专注，即踏上真实徒步路线；专注时长化为里程，在 1:1 真实地图上一步步走完全程。" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      html, body { background-color: #0a0a0b; color: #f5f5f3; }
+      html:not(.dark), html:not(.dark) body { background-color: #f6f6f4; color: #111112; }
+    </style>
+    <script>
+      try {
+        var raw = localStorage.getItem('focustrail_demo_state_v1');
+        if (raw && JSON.parse(raw).settings.theme === 'light') {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+  </head>
+  <body class="antialiased selection:bg-neutral-500/30">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

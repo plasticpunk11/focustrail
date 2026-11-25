@@ -1,0 +1,45 @@
+import 'package:flutter/material.dart';
+
+import 'theme/design_tokens.dart';
+
+/// 移动优先的 430dp 居中画框（对应 Web 的 `max-w-[430px]`）。
+///
+/// 手机上全宽；平板/折叠屏上居中并显示左右 hairline 分隔。
+class AppFrame extends StatelessWidget {
+  const AppFrame({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+
+    return ColoredBox(
+      color: tokens.bgCanvas,
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints constraints) {
+          final bool wide = constraints.maxWidth > 430;
+          return Center(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: 430,
+                maxHeight: constraints.maxHeight,
+              ),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  border: wide
+                      ? Border(
+                          left: BorderSide(color: tokens.hairline),
+                          right: BorderSide(color: tokens.hairline),
+                        )
+                      : null,
+                ),
+                child: child,
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

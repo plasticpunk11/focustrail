@@ -1,0 +1,436 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>探索页 · Map-First 设计稿</title>
+<style>
+  :root{
+    --ink:#1d1d1f; --muted:#8e8e93; --hair:rgba(0,0,0,.07);
+    --surface:rgba(255,255,255,.9); --canvas:#f6f6f4;
+  }
+  *{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+  html,body{margin:0}
+  body{
+    background:#ececeb;color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+    padding:40px 36px 56px;
+  }
+  header{max-width:1720px}
+  h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em}
+  .sub{margin:7px 0 0;color:#6f6f74;font-size:13px;line-height:1.6}
+  .sub b{color:var(--ink);font-weight:600}
+  .legend{display:flex;gap:18px;margin-top:16px;font-size:11px;color:#6f6f74;flex-wrap:wrap}
+  .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+  .grid{display:flex;gap:30px;margin-top:34px;flex-wrap:wrap;align-items:flex-start}
+  figure{margin:0;width:390px}
+  figcaption{margin-top:14px;font-size:12px;color:#6f6f74;line-height:1.55}
+  figcaption strong{display:block;color:var(--ink);font-size:13px;font-weight:600;margin-bottom:2px}
+
+  /* ---------- phone ---------- */
+  .phone{
+    position:relative;width:390px;height:844px;border-radius:40px;overflow:hidden;
+    background:#adcbe4;isolation:isolate;
+    box-shadow:0 26px 64px rgba(0,0,0,.20),0 0 0 1px rgba(0,0,0,.07);
+  }
+  .map{position:absolute;inset:0}
+  .map svg{display:block;width:100%;height:100%}
+  .statusbar{
+    position:absolute;top:0;left:0;right:0;height:47px;z-index:6;
+    display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;
+    font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink);
+  }
+  .statusbar .right{display:flex;align-items:center;gap:5px}
+  .statusbar svg{display:block}
+
+  /* ---------- chrome ---------- */
+  .search{
+    position:absolute;top:55px;left:16px;right:16px;height:44px;z-index:7;
+    display:flex;align-items:center;gap:8px;padding:0 8px 0 14px;
+    border-radius:999px;background:rgba(255,255,255,.9);border:1px solid var(--hair);
+    box-shadow:0 4px 14px rgba(0,0,0,.12);
+  }
+  .search .ph{flex:1;font-size:12px;color:var(--muted);letter-spacing:0}
+  .fbtn{
+    width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    position:relative;
+  }
+  .fbtn .dot{position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:#1d1d1f}
+
+  .cluster{
+    position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;
+    background:rgba(255,255,255,.97);border:1px solid rgba(0,0,0,.14);
+    box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;
+    font:600 11px/1 ui-monospace,Consolas,monospace;color:var(--ink);z-index:5;
+  }
+  .pt{position:absolute;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;
+    background:var(--ink);box-shadow:0 0 0 2.5px #fff,0 2px 5px rgba(0,0,0,.25);z-index:5}
+  .pt.hollow{background:#fff;border:1.5px solid var(--ink);box-shadow:0 0 0 2px #fff,0 2px 5px rgba(0,0,0,.18)}
+  .pt.sel{width:14px;height:14px;box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(29,29,31,.16),0 3px 8px rgba(0,0,0,.28);z-index:8}
+  .pt.fade{opacity:.4}
+
+  .controls{position:absolute;right:16px;bottom:112px;z-index:7;display:flex;flex-direction:column;gap:8px;
+    transition:transform .22s ease,opacity .22s ease}
+  .rbtn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);
+    border:1px solid var(--hair);box-shadow:0 4px 12px rgba(0,0,0,.11);
+    display:flex;align-items:center;justify-content:center}
+  .controls.hid{transform:translateY(18px);opacity:0}
+
+  .tabbar{
+    position:absolute;left:16px;right:16px;bottom:42px;height:56px;z-index:8;
+    display:flex;align-items:center;border-radius:24px;
+    background:rgba(255,255,255,.9);border:1px solid rgba(0,0,0,.05);
+    box-shadow:0 8px 24px rgba(0,0,0,.13);
+    transition:transform .22s ease,opacity .22s ease;
+  }
+  .tabbar.hid{transform:translateY(74px);opacity:0}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+    font-size:10px;line-height:1;color:var(--muted);font-weight:500}
+  .tab .ico{width:36px;height:28px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+  .tab.on{color:var(--ink);font-weight:600}
+  .tab.on .ico{background:#111}
+  .tab.on svg *{stroke:#fff}
+
+  .credit{position:absolute;left:16px;bottom:104px;z-index:6;font:500 9.5px/1.2 ui-monospace,Consolas,monospace;
+    color:rgba(29,29,31,.42);letter-spacing:.01em}
+
+  /* ---------- bubble ---------- */
+  .bubble{
+    position:absolute;width:240px;z-index:9;padding:10px 12px;border-radius:12px;
+    background:rgba(255,255,255,.97);box-shadow:0 6px 20px rgba(0,0,0,.18);
+    border:1px solid rgba(0,0,0,.04);
+  }
+  .bubble::after{
+    content:"";position:absolute;left:50%;bottom:-5.5px;width:11px;height:11px;
+    background:rgba(255,255,255,.97);transform:translateX(-50%) rotate(45deg);
+    border-radius:2px;box-shadow:2px 2px 5px rgba(0,0,0,.05);
+  }
+  .bubble .top{display:flex;align-items:center;gap:8px}
+  .bubble .name{flex:1;font-size:13px;font-weight:600;letter-spacing:-.01em;font-family:"Songti SC","Noto Serif SC",serif}
+  .bubble .meta{margin-top:4px;font:500 10px/1.3 ui-monospace,Consolas,monospace;color:var(--muted)}
+  .bubble .go{font-size:11px;color:#b0b0b5}
+
+  /* ---------- annotations ---------- */
+  .annot{
+    position:absolute;z-index:20;font-size:10px;color:#4a4a4f;background:rgba(255,255,255,.86);
+    border:1px dashed rgba(0,0,0,.18);border-radius:8px;padding:4px 8px;line-height:1.4;
+  }
+  .ghost{
+    position:absolute;left:16px;right:16px;bottom:42px;height:56px;border-radius:24px;
+    border:1px dashed rgba(255,255,255,.9);background:rgba(255,255,255,.18);z-index:4;
+  }
+  .touch{
+    position:absolute;width:68px;height:68px;border-radius:50%;z-index:10;
+    border:2px solid rgba(255,255,255,.92);background:rgba(255,255,255,.28);
+    box-shadow:0 6px 18px rgba(0,0,0,.12);
+  }
+  .touch i{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;
+    border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+
+  /* ---------- search sheet ---------- */
+  .scrim{position:absolute;inset:0;z-index:10;background:rgba(246,246,244,.5);backdrop-filter:blur(7px)}
+  .sheet{position:absolute;inset:0;z-index:11;background:var(--canvas);display:flex;flex-direction:column}
+  .sheet .statusbar{color:var(--ink)}
+  .sheet .body{padding:12px 16px 0;flex:1}
+  .srow{height:44px;border-radius:999px;background:#fff;border:1px solid var(--hair);
+    box-shadow:0 2px 8px rgba(0,0,0,.05);display:flex;align-items:center;gap:8px;padding:0 12px 0 14px}
+  .srow .val{flex:1;font-size:13px}
+  .caret{display:inline-block;width:1.5px;height:15px;background:#1d1d1f;vertical-align:-3px;margin-left:1px}
+  .cancel{font-size:12px;color:var(--muted);padding:4px 2px 4px 6px}
+  .chips{display:flex;gap:6px;margin-top:14px;overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 86%,transparent 100%);
+    mask-image:linear-gradient(90deg,#000 0,#000 86%,transparent 100%)}
+  .chip{height:30px;padding:0 10px;border-radius:999px;display:flex;align-items:center;
+    font-size:11px;font-weight:500;color:var(--ink);background:#fff;border:1px solid var(--hair);white-space:nowrap}
+  .chip.on{background:#111;color:#fff;border-color:#111}
+  .reshead{display:flex;align-items:baseline;justify-content:space-between;margin:18px 2px 6px}
+  .reshead .l{font-size:11px;color:var(--muted);letter-spacing:.01em}
+  .reshead .r{font-size:11px;font-weight:600;color:var(--ink)}
+  .row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.045)}
+  .row:last-child{border-bottom:0}
+  .thumb{width:44px;height:44px;border-radius:10px;flex:none;overflow:hidden;position:relative;
+    background:linear-gradient(155deg,#2c2c2c 0%,#6b6b6b 38%,#d8d8d2 62%,#8f8f8b 100%)}
+  .thumb::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(120deg,transparent 42%,rgba(255,255,255,.55) 46%,transparent 50%)}
+  .row .t{flex:1;min-width:0}
+  .row .n{font-size:13px;font-weight:600;letter-spacing:-.01em}
+  .row .m{margin-top:3px;font:500 10px/1.2 ui-monospace,Consolas,monospace;color:var(--muted)}
+  .row .cv{color:#b6b6ba;font-size:14px}
+  .hint{margin-top:18px;font-size:10.5px;color:#9a9aa0;line-height:1.6}
+  .note{max-width:1720px;margin-top:26px;font-size:11px;color:#7c7c81;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <h1>探索页 · Map-First</h1>
+  <p class="sub">首屏只保留 <b>搜索胶囊</b>；路线数量与列表收进搜索面板；点标记用 <b>内联气泡</b>；底栏改为悬浮、拖图时让位。基准 390×844，SafeArea 47 / 34。</p>
+  <div class="legend">
+    <span><i style="background:#1d1d1f"></i>常驻：搜索 · 标记 · 悬浮底栏</span>
+    <span><i style="background:#b9b9bd"></i>按需：气泡 · 搜索面板 · 图层菜单</span>
+    <span><i style="background:#fff;box-shadow:0 0 0 1px #bbb"></i>移除：区域标签条 · 顶部速览卡 · 底部轮播</span>
+  </div>
+</header>
+
+<div class="grid">
+
+  <!-- ============ A ============ -->
+  <figure>
+    <div class="phone">
+      <div class="map" data-map="globe"></div>
+      <div class="statusbar"><span>9:41</span><span class="right">
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="#1d1d1f"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+        <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"><path d="M1 3.4C3 1.5 5.4.7 8 .7s5 .8 7 2.7"/><path d="M3.4 5.8C4.7 4.6 6.2 4 8 4s3.3.6 4.6 1.8"/><path d="M5.9 8.2C6.5 7.6 7.2 7.3 8 7.3s1.5.3 2.1.9"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".6" y=".6" width="21" height="10.8" rx="3" stroke="#1d1d1f" stroke-opacity=".4"/><rect x="2.4" y="2.4" width="14" height="7.2" rx="1.8" fill="#1d1d1f"/><path d="M23.2 4.2v3.6c.9-.3 1.4-1 1.4-1.8s-.5-1.5-1.4-1.8z" fill="#1d1d1f" fill-opacity=".45"/></svg>
+      </span></div>
+
+      <!-- markers -->
+      <div class="cluster" style="left:196px;top:330px">6</div>
+      <div class="pt hollow" style="left:330px;top:286px"></div>
+      <div class="pt" style="left:120px;top:402px"></div>
+
+      <div class="search">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#8e8e93" stroke-width="1.7" stroke-linecap="round"><circle cx="6.6" cy="6.6" r="4.6"/><path d="M10.2 10.2L14 14"/></svg>
+        <span class="ph">搜索路线、山脉或地区...</span>
+        <span class="fbtn">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"><path d="M2 4.5h5.2M10.4 4.5H14M2 11.5h2.4M7.6 11.5H14"/><circle cx="9" cy="4.5" r="1.7"/><circle cx="6.2" cy="11.5" r="1.7"/></svg>
+        </span>
+      </div>
+
+      <div class="controls">
+        <div class="rbtn"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="#1d1d1f" stroke-width="1.4" stroke-linejoin="round"><path d="M9 2.2l6 3.2-6 3.2-6-3.2z"/><path d="M3 9.2l6 3.2 6-3.2"/><path d="M3 12.6l6 3.2 6-3.2"/></svg></div>
+        <div class="rbtn"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="#1d1d1f" stroke-width="1.4"><circle cx="9" cy="9" r="6.4"/><path d="M2.6 9h12.8M9 2.6c2 1.7 3 4 3 6.4s-1 4.7-3 6.4c-2-1.7-3-4-3-6.4s1-4.7 3-6.4z"/></svg></div>
+      </div>
+
+      <div class="credit">OpenFreeMap © OpenMapTiles · Data from OpenStreetMap</div>
+
+      <div class="tabbar">
+        <div class="tab"><span class="ico"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="#8e8e93" stroke-width="1.5"><circle cx="9" cy="9" r="6.6"/><path d="M11.6 6.4L10 10 6.4 11.6 8 8z"/></svg></span>旅程</div>
+        <div class="tab on"><span class="ico"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="#1d1d1f" stroke-width="1.5" stroke-linejoin="round"><path d="M2.2 5.2l4.3-1.8 5 1.8 4.3-1.8v9.4l-4.3 1.8-5-1.8-4.3 1.8z"/><path d="M6.5 3.4v9.4M11.5 5.2v9.4"/></svg></span>探索</div>
+        <div class="tab"><span class="ico"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="#8e8e93" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.2" cy="3.9" r="1.8"/><path d="M7.4 8.2l2.6-1 2.2 2.2 2 1.2M9.9 7.4l-2 3.4 1.5 1.4.7 3M9.4 10.8L7 12.2l-.8 3"/></svg></span>足迹</div>
+        <div class="tab"><span class="ico"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="#8e8e93" stroke-width="1.5" stroke-linejoin="round"><path d="M3 8.4L9 3l6 5.4V15H3z"/><path d="M7.2 15v-3.6h3.6V15"/></svg></span>基地</div>
+      </div>
+
+      <div class="annot" style="left:16px;top:112px">唯一常驻浮层：搜索胶囊（筛选并入右端）</div>
+    </div>
+    <figcaption><strong>① 默认首屏</strong>地图可交互区 99–746px，占 77%（现状 50%）。全球视图 6 条中国路线聚成「6」簇，远点不带文字。</figcaption>
+  </figure>
+
+  <!-- ============ B ============ -->
+  <figure>
+    <div class="phone">
+      <div class="map" data-map="close"></div>
+      <div class="statusbar"><span>9:41</span><span class="right">
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="#1d1d1f"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+        <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"><path d="M1 3.4C3 1.5 5.4.7 8 .7s5 .8 7 2.7"/><path d="M3.4 5.8C4.7 4.6 6.2 4 8 4s3.3.6 4.6 1.8"/><path d="M5.9 8.2C6.5 7.6 7.2 7.3 8 7.3s1.5.3 2.1.9"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".6" y=".6" width="21" height="10.8" rx="3" stroke="#1d1d1f" stroke-opacity=".4"/><rect x="2.4" y="2.4" width="14" height="7.2" rx="1.8" fill="#1d1d1f"/><path d="M23.2 4.2v3.6c.9-.3 1.4-1 1.4-1.8s-.5-1.5-1.4-1.8z" fill="#1d1d1f" fill-opacity=".45"/></svg>
+      </span></div>
+
+      <div class="pt fade hollow" style="left:152px;top:344px"></div>
+      <div class="pt fade" style="left:302px;top:356px"></div>
+      <div class="pt sel" style="left:232px;top:314px"></div>
+
+      <div class="bubble" style="left:112px;top:228px">
+        <div class="top">
+          <span class="name">梅里雪山</span>
+          <span class="go">›</span>
+        </div>
+        <div class="meta">云南迪庆 · 12.8 km · ★★★</div>
+      </div>
+
+      <div class="search">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#8e8e93" stroke-width="1.7" stroke-linecap="round"><circle cx="6.6" cy="6.6" r="4.6"/><path d="M10.2 10.2L14 14"/></svg>
+        <span class="ph">搜索路线、山脉或地区...</span>
+        <span class="fbtn">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"><path d="M2 4.5h5.2M10.4 4.5H14M2 11.5h2.4M7.6 11.5H14"/><circle cx="9" cy="4.5" r="1.7"/><circle cx="6.2" cy="11.5" r="1.7"/></svg>
+        </span>
+      </div>
+
+      <div class="controls">
+        <div class="rbtn"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="#1d1d1f" stroke-width="1.4" stroke-linejoin="round"><path d="M9 2.2l6 3.2-6 3.2-6-3.2z"/><path d="M3 9.2l6 3.2 6-3.2"/><path d="M3 12.6l6 3.2 6-3.2"/></svg></div>
+        <div class="rbtn"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="#1d1d1f" stroke-width="1.4"><circle cx="9" cy="9" r="6.4"/><path d="M2.6 9h12.8M9 2.6c2 1.7 3 4 3 6.4s-1 4.7-3 6.4c-2-1.7-3-4-3-6.4s1-4.7 3-6.4z"/></svg></div>
+      </div>
+
+      <div class="credit">OpenFreeMap © OpenMapTiles · Data from OpenStreetMap</div>
+
+      <div class="tabbar">
+        <div class="tab"><span class="ico"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="#8e8e93" stroke-width="1.5"><circle cx="9" cy="9" r="6.6"/><path d="M11.6 6.4L10 10 6.4 11.6 8 8z"/></svg></span>旅程</div>
+        <div class="tab on"><span class="ico"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="#1d1d1f" stroke-width="1.5" stroke-linejoin="round"><path d="M2.2 5.2l4.3-1.8 5 1.8 4.3-1.8v9.4l-4.3 1.8-5-1.8-4.3 1.8z"/><path d="M6.5 3.4v9.4M11.5 5.2v9.4"/></svg></span>探索</div>
+        <div class="tab"><span class="ico"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="#8e8e93" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.2" cy="3.9" r="1.8"/><path d="M7.4 8.2l2.6-1 2.2 2.2 2 1.2M9.9 7.4l-2 3.4 1.5 1.4.7 3M9.4 10.8L7 12.2l-.8 3"/></svg></span>足迹</div>
+        <div class="tab"><span class="ico"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="#8e8e93" stroke-width="1.5" stroke-linejoin="round"><path d="M3 8.4L9 3l6 5.4V15H3z"/><path d="M7.2 15v-3.6h3.6V15"/></svg></span>基地</div>
+      </div>
+
+      <div class="annot" style="left:16px;top:474px;width:196px">仅选中项显示气泡，其余标记 40% 淡出</div>
+    </div>
+    <figcaption><strong>② 点标记 · 内联气泡</strong>相机 zoom 9；气泡 240px、三行内信息；点气泡进详情。替代原「顶部速览卡 + 底部轮播」两套 UI。</figcaption>
+  </figure>
+
+  <!-- ============ C ============ -->
+  <figure>
+    <div class="phone">
+      <div class="map" data-map="globe"></div>
+      <div class="statusbar"><span>9:41</span><span class="right">
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="#1d1d1f"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+        <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"><path d="M1 3.4C3 1.5 5.4.7 8 .7s5 .8 7 2.7"/><path d="M3.4 5.8C4.7 4.6 6.2 4 8 4s3.3.6 4.6 1.8"/><path d="M5.9 8.2C6.5 7.6 7.2 7.3 8 7.3s1.5.3 2.1.9"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".6" y=".6" width="21" height="10.8" rx="3" stroke="#1d1d1f" stroke-opacity=".4"/><rect x="2.4" y="2.4" width="14" height="7.2" rx="1.8" fill="#1d1d1f"/><path d="M23.2 4.2v3.6c.9-.3 1.4-1 1.4-1.8s-.5-1.5-1.4-1.8z" fill="#1d1d1f" fill-opacity=".45"/></svg>
+      </span></div>
+
+      <div class="cluster" style="left:196px;top:330px">6</div>
+      <div class="pt hollow" style="left:330px;top:286px"></div>
+      <div class="pt" style="left:120px;top:402px"></div>
+
+      <div class="search">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#8e8e93" stroke-width="1.7" stroke-linecap="round"><circle cx="6.6" cy="6.6" r="4.6"/><path d="M10.2 10.2L14 14"/></svg>
+        <span class="ph">搜索路线、山脉或地区...</span>
+        <span class="fbtn">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"><path d="M2 4.5h5.2M10.4 4.5H14M2 11.5h2.4M7.6 11.5H14"/><circle cx="9" cy="4.5" r="1.7"/><circle cx="6.2" cy="11.5" r="1.7"/></svg>
+        </span>
+      </div>
+
+      <div class="ghost"></div>
+      <div class="controls hid">
+        <div class="rbtn"></div><div class="rbtn"></div>
+      </div>
+
+      <div class="touch" style="left:170px;top:392px"><i></i></div>
+      <div class="annot" style="left:16px;top:506px;width:214px">拖动中：搜索保留；底栏与右下控件 220ms 让位，停手 1.2s 恢复</div>
+    </div>
+    <figcaption><strong>③ 拖动地图</strong>底栏下移 74px + 淡出，右下控件同步；底栏隐藏期间不可点击。搜索胶囊始终在场，作为唯一导航入口。</figcaption>
+  </figure>
+
+  <!-- ============ D ============ -->
+  <figure>
+    <div class="phone">
+      <div class="map" data-map="globe"></div>
+      <div class="scrim"></div>
+      <div class="sheet">
+        <div class="statusbar"><span>9:41</span><span class="right">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="#1d1d1f"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"><path d="M1 3.4C3 1.5 5.4.7 8 .7s5 .8 7 2.7"/><path d="M3.4 5.8C4.7 4.6 6.2 4 8 4s3.3.6 4.6 1.8"/><path d="M5.9 8.2C6.5 7.6 7.2 7.3 8 7.3s1.5.3 2.1.9"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".6" y=".6" width="21" height="10.8" rx="3" stroke="#1d1d1f" stroke-opacity=".4"/><rect x="2.4" y="2.4" width="14" height="7.2" rx="1.8" fill="#1d1d1f"/><path d="M23.2 4.2v3.6c.9-.3 1.4-1 1.4-1.8s-.5-1.5-1.4-1.8z" fill="#1d1d1f" fill-opacity=".45"/></svg>
+        </span></div>
+        <div class="body">
+          <div class="srow">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#8e8e93" stroke-width="1.7" stroke-linecap="round"><circle cx="6.6" cy="6.6" r="4.6"/><path d="M10.2 10.2L14 14"/></svg>
+            <span class="val">喜马拉雅<span class="caret"></span></span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#b0b0b5" stroke-width="1.4" stroke-linecap="round"><circle cx="7" cy="7" r="6" /><path d="M4.4 4.4l5.2 5.2M9.6 4.4l-5.2 5.2"/></svg>
+            <span class="cancel">取消</span>
+          </div>
+          <div class="chips">
+            <span class="chip">全球全览</span>
+            <span class="chip on">喜马拉雅</span>
+            <span class="chip">中国山野</span>
+            <span class="chip">富士山</span>
+            <span class="chip">阿尔卑斯</span>
+          </div>
+          <div class="reshead"><span class="l">此区域 7 条路线</span><span class="r">筛选 (1)</span></div>
+          <div class="row">
+            <span class="thumb"></span>
+            <span class="t"><div class="n">冈仁波齐</div><div class="m">西藏阿里 · 52.0 km · ★★★★★</div></span>
+            <span class="cv">›</span>
+          </div>
+          <div class="row">
+            <span class="thumb"></span>
+            <span class="t"><div class="n">库拉岗日</div><div class="m">西藏山南 · 32.4 km · ★★★★</div></span>
+            <span class="cv">›</span>
+          </div>
+          <div class="row">
+            <span class="thumb"></span>
+            <span class="t"><div class="n">梅里雪山</div><div class="m">云南迪庆 · 12.8 km · ★★★</div></span>
+            <span class="cv">›</span>
+          </div>
+          <div class="row">
+            <span class="thumb"></span>
+            <span class="t"><div class="n">香巴拉 · 北京西山</div><div class="m">北京西山 · 8.6 km · ★★</div></span>
+            <span class="cv">›</span>
+          </div>
+          <div class="hint">点结果 → 关闭面板 → 相机飞到路线 → 弹内联气泡（不直接进详情）。</div>
+        </div>
+      </div>
+    </div>
+    <figcaption><strong>④ 搜索面板</strong>地图保留空间记忆（opacity .55 + blur 7）；区域 chips、结果计数、筛选、列表全部收在这里。z 高于底栏，故不显示底栏。</figcaption>
+  </figure>
+
+</div>
+
+<p class="note">规范：搜索胶囊 h44 / r999 / inset 16 / top = safeTop+8；气泡 maxW 240 / r12 / 指针 8；标记点 10（选中 14 + 外环）/ 聚合簇 30；右下圆钮 40 / 间距 8；悬浮底栏 h56 / r24 / bottom = safeBottom+8；所有命中区 ≥ 44。标记 LOD：zoom&lt;5 聚合、5–7.9 单点、≥8 点+避让标签。</p>
+
+<script>
+const GLOBE = `
+<svg viewBox="0 0 390 844" xmlns="http://www.w3.org/2000/svg">
+  <rect width="390" height="844" fill="#aecbe3"/>
+  <g fill="#e9e9d8">
+    <path d="M0,128 C34,110 74,112 104,130 C128,144 134,174 162,184 C190,194 200,222 226,232 C252,242 262,268 286,276 C312,284 330,266 352,272 L390,288 L390,344 C358,356 336,344 316,356 C292,370 272,362 254,382 C236,402 214,396 200,418 C190,434 196,452 180,464 C160,478 142,458 130,436 C116,408 98,400 80,374 C60,344 32,338 10,312 C-2,296 -4,232 0,200 Z"/>
+    <path d="M168,358 C184,352 202,364 208,384 C214,404 202,430 188,440 C174,450 160,432 158,410 C156,390 156,366 168,358 Z"/>
+    <path d="M250,352 C258,348 264,356 262,366 C260,376 252,382 247,374 C242,366 244,356 250,352 Z" opacity=".9"/>
+    <path d="M232,378 C238,374 244,380 242,388 C240,396 233,398 230,392 C227,386 228,380 232,378 Z" opacity=".9"/>
+    <path d="M282,668 C310,652 344,660 356,686 C368,712 348,738 320,740 C292,742 268,718 272,694 C274,680 276,674 282,668 Z"/>
+    <path d="M320,258 C328,250 336,262 332,274 C330,284 322,292 316,284 C312,276 314,264 320,258 Z"/>
+    <path d="M344,236 C348,232 352,238 350,244 C348,250 343,252 341,246 C339,240 341,239 344,236 Z" opacity=".85"/>
+    <path d="M226,438 C232,434 240,440 238,448 C236,456 228,458 224,450 C221,444 222,441 226,438 Z" opacity=".9"/>
+    <path d="M258,446 C264,442 270,448 268,454 C266,460 258,462 255,456 C252,450 254,448 258,446 Z" opacity=".85"/>
+    <path d="M300,430 C306,426 312,432 310,438 C308,444 300,446 297,440 C294,434 296,432 300,430 Z" opacity=".85"/>
+    <path d="M340,470 C346,466 352,472 350,478 C348,484 340,486 337,480 C334,474 336,472 340,470 Z" opacity=".8"/>
+    <path d="M148,486 C153,483 158,487 157,492 C156,497 150,499 147,494 C144,490 145,488 148,486 Z" opacity=".85"/>
+    <path d="M318,800 C330,794 344,800 346,810 C348,820 334,826 322,820 C312,815 310,806 318,800 Z" opacity=".9"/>
+  </g>
+  <g fill="#d7e2cd" opacity=".85">
+    <path d="M120,300 C136,292 154,298 158,312 C162,326 146,338 130,332 C116,327 110,309 120,300 Z"/>
+    <path d="M182,420 C194,414 208,420 210,430 C212,440 200,446 190,442 C180,438 176,426 182,420 Z"/>
+    <path d="M300,700 C318,694 336,700 338,712 C340,724 322,730 308,724 C296,719 292,706 300,700 Z"/>
+    <path d="M236,250 C248,246 260,252 260,262 C260,272 246,276 238,270 C230,264 230,254 236,250 Z"/>
+  </g>
+  <g stroke="#b9d3e8" stroke-width=".6" opacity=".55">
+    <path d="M65,0V844M130,0V844M195,0V844M260,0V844M325,0V844"/>
+    <path d="M0,120H390M0,240H390M0,360H390M0,480H390M0,600H390M0,720H390"/>
+  </g>
+  <g fill="none" stroke="#1b1b1b" stroke-width="1.6" opacity=".45" stroke-linecap="round">
+    <path d="M203,286 C207,292 211,298 216,304"/>
+    <path d="M200,326 C204,330 208,334 210,338"/>
+    <path d="M176,326 C181,331 186,336 190,340"/>
+    <path d="M168,334 C171,338 173,344 175,349"/>
+    <path d="M186,320 C190,324 193,329 195,334"/>
+    <path d="M328,280 C331,284 330,289 327,292"/>
+  </g>
+  <g fill="#7c8078" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <text x="92" y="198" font-size="9">Mongolia</text>
+    <text x="150" y="308" font-size="11" font-weight="600" fill="#6c7068">中国 China</text>
+    <text x="146" y="350" font-size="8">Nepal</text>
+    <text x="120" y="412" font-size="9">India</text>
+    <text x="196" y="396" font-size="8">Myanmar</text>
+    <text x="214" y="434" font-size="8">Vietnam</text>
+    <text x="296" y="450" font-size="8">Philippines</text>
+    <text x="316" y="272" font-size="9">日本</text>
+    <text x="286" y="714" font-size="9">Australia</text>
+    <text x="306" y="524" font-size="9" font-style="italic" fill="#86a6bd">Pacific Ocean</text>
+    <text x="60" y="560" font-size="9" font-style="italic" fill="#86a6bd">Indian Ocean</text>
+  </g>
+</svg>`;
+
+const CLOSE = `
+<svg viewBox="0 0 390 844" xmlns="http://www.w3.org/2000/svg">
+  <rect width="390" height="844" fill="#b4d0e6"/>
+  <path d="M0,300 C52,272 104,282 150,304 C196,326 226,300 270,314 C310,326 340,360 350,392 L390,410 L390,844 L0,844 Z" fill="#e9e9d8"/>
+  <path d="M-10,520 C60,492 130,500 196,522 C262,544 318,536 390,558" fill="none" stroke="#dcdcc9" stroke-width="2.4"/>
+  <path d="M-10,586 C64,556 136,566 204,588 C272,610 326,600 390,622" fill="none" stroke="#dcdcc9" stroke-width="2"/>
+  <path d="M-10,650 C70,622 142,632 210,652 C278,672 330,664 390,684" fill="none" stroke="#dcdcc9" stroke-width="1.8"/>
+  <path d="M-10,716 C74,690 148,698 216,718 C284,738 334,730 390,748" fill="none" stroke="#dcdcc9" stroke-width="1.6"/>
+  <path d="M60,844 C96,780 130,742 168,706 C206,670 244,640 296,616" fill="none" stroke="#d7e2cd" stroke-width="16" opacity=".7"/>
+  <path d="M318,470 C334,462 352,470 356,484 C360,498 342,508 326,502 C310,496 306,482 318,470 Z" fill="#d7e2cd" opacity=".8"/>
+  <g stroke="#c3dae9" stroke-width=".6" opacity=".4">
+    <path d="M65,0V844M130,0V844M195,0V844M260,0V844M325,0V844"/>
+    <path d="M0,120H390M0,240H390M0,360H390M0,480H390M0,600H390M0,720H390"/>
+  </g>
+  <path d="M116,332 C150,306 178,346 212,330 C244,315 258,352 292,346 C316,342 324,362 338,368" fill="none" stroke="#111" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M116,332 C150,306 178,346 212,330 C244,315 258,352 292,346 C316,342 324,362 338,368" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="6 7" opacity=".55"/>
+  <g fill="#7c8078" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <text x="86" y="470" font-size="11" fill="#6c7068">横断山脉</text>
+    <text x="240" y="492" font-size="9">云南 Yunnan</text>
+    <text x="58" y="640" font-size="9">Myanmar</text>
+  </g>
+</svg>`;
+
+document.querySelectorAll('[data-map]').forEach(el => {
+  el.innerHTML = el.dataset.map === 'close' ? CLOSE : GLOBE;
+});
+</script>
+</body>
+</html>

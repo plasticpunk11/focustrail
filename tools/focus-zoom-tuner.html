@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focustrail 专注相机缩放调参工具</title>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+  body { display: flex; flex-direction: column; background: #0f172a; color: #e2e8f0; }
+
+  header { padding: 10px 16px; background: #1e293b; border-bottom: 1px solid #334155; }
+  header h1 { font-size: 15px; font-weight: 600; }
+  header p { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+
+  .tier-bar { display: flex; gap: 8px; padding: 10px 16px; background: #1e293b; flex-wrap: wrap; align-items: center; }
+  .tier-btn { padding: 7px 12px; border-radius: 8px; border: 1px solid #475569; background: transparent;
+              color: #cbd5e1; cursor: pointer; font-size: 13px; }
+  .tier-btn:hover { border-color: #0ea5e9; }
+  .tier-btn.active { background: #0ea5e9; border-color: #0ea5e9; color: #fff; font-weight: 600; }
+  .view-toggle { margin-left: auto; display: flex; gap: 0; border: 1px solid #475569; border-radius: 8px; overflow: hidden; }
+  .view-toggle button { padding: 7px 12px; border: none; background: transparent; color: #cbd5e1; cursor: pointer; font-size: 13px; }
+  .view-toggle button.active { background: #475569; color: #fff; }
+
+  #map { flex: 1; min-height: 0; }
+
+  .controls { padding: 12px 16px; background: #1e293b; border-top: 1px solid #334155; }
+  .readouts { display: flex; gap: 24px; margin-bottom: 10px; flex-wrap: wrap; }
+  .readout .label { font-size: 11px; color: #94a3b8; }
+  .readout .value { font-size: 20px; font-weight: 700; color: #38bdf8; font-variant-numeric: tabular-nums; }
+  .readout .value small { font-size: 12px; font-weight: 400; color: #94a3b8; margin-left: 2px; }
+  #zoomSlider { width: 100%; height: 6px; accent-color: #0ea5e9; cursor: pointer; }
+  .hint { font-size: 12px; color: #94a3b8; margin-top: 8px; line-height: 1.6; }
+
+  .output { position: fixed; right: 16px; top: 110px; width: 340px; max-height: 46vh; overflow: auto;
+            background: rgba(15, 23, 42, 0.92); border: 1px solid #334155; border-radius: 10px;
+            padding: 12px; font-size: 12px; backdrop-filter: blur(4px); z-index: 10; }
+  .output h2 { font-size: 13px; margin-bottom: 8px; color: #38bdf8; }
+  .output table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+  .output td { padding: 4px 6px; border-bottom: 1px solid #1e293b; }
+  .output td.tier { color: #94a3b8; }
+  .output td.val { text-align: right; font-weight: 700; color: #38bdf8; font-variant-numeric: tabular-nums; }
+  .output td.diff { text-align: right; font-size: 11px; color: #fbbf24; }
+  pre { background: #0b1220; border: 1px solid #1e293b; border-radius: 6px; padding: 8px;
+        font-size: 11px; line-height: 1.5; overflow-x: auto; color: #a5f3fc; white-space: pre; }
+  .copy-btn { margin-top: 8px; width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #0ea5e9;
+              background: #0ea5e9; color: #fff; font-size: 13px; cursor: pointer; font-weight: 600; }
+  .copy-btn:active { transform: translateY(1px); }
+  .minimize { position: absolute; right: 8px; top: 8px; background: none; border: none; color: #64748b;
+              cursor: pointer; font-size: 16px; line-height: 1; }
+  .output.min { max-height: none; }
+  .output.min .body { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>专注相机缩放调参工具（对齐 Flutter FocusCamera.zoomForRoute）</h1>
+  <p>底图 OpenFreeMap Liberty · pitch 62° · 与专注页同款观感。拖动滑块（或用滚轮缩放）选出合适的视野，四档分别调，最后复制 Dart 代码发给我。</p>
+</header>
+
+<div class="tier-bar">
+  <span style="font-size:12px;color:#94a3b8;">里程档：</span>
+  <button class="tier-btn" data-tier="0">≤10 km<br><span style="font-size:11px;opacity:.75">格底斯峡谷 10</span></button>
+  <button class="tier-btn" data-tier="1">≤18 km<br><span style="font-size:11px;opacity:.75">香八拉 12</span></button>
+  <button class="tier-btn" data-tier="2">≤30 km<br><span style="font-size:11px;opacity:.75">武功山 24.6</span></button>
+  <button class="tier-btn" data-tier="3">&gt;30 km<br><span style="font-size:11px;opacity:.75">冈仁波齐 52</span></button>
+  <div class="view-toggle">
+    <button id="viewFollow" class="active">跟随视角（专注页）</button>
+    <button id="viewOverview">俯视全图</button>
+  </div>
+</div>
+
+<div id="map"></div>
+
+<div class="controls">
+  <div class="readouts">
+    <div class="readout"><div class="label">当前档 zoom</div><div class="value" id="zoomVal">–</div></div>
+    <div class="readout"><div class="label">与 Flutter 当前值</div><div class="value" id="diffVal">–</div></div>
+    <div class="readout"><div class="label">视野横向宽度（约）</div><div class="value" id="widthVal">–<small>km</small></div></div>
+    <div class="readout"><div class="label">视野纵深（约）</div><div class="value" id="depthVal">–<small>km</small></div></div>
+  </div>
+  <input type="range" id="zoomSlider" min="10" max="15" step="0.05" value="13.8">
+  <div class="hint">提示：① 切档后调各自 zoom，右侧面板实时记录；② 「跟随视角」模拟真实专注页（相机在轨迹起点、沿前进方向、62° 俯仰）；「俯视全图」用于查看整条轨迹的占比；③ 数字均为约值，最终以真机为准。</div>
+</div>
+
+<div class="output" id="outputPanel">
+  <button class="minimize" id="minBtn" title="收起/展开">–</button>
+  <h2>调参结果</h2>
+  <div class="body">
+    <table>
+      <tr><td class="tier">≤10 km</td><td class="val" id="out0">14</td><td class="diff" id="d0"></td></tr>
+      <tr><td class="tier">≤18 km</td><td class="val" id="out1">13.6</td><td class="diff" id="d1"></td></tr>
+      <tr><td class="tier">≤30 km</td><td class="val" id="out2">13</td><td class="diff" id="d2"></td></tr>
+      <tr><td class="tier">&gt;30 km</td><td class="val" id="out3">12.4</td><td class="diff" id="d3"></td></tr>
+    </table>
+    <pre id="dartCode"></pre>
+    <button class="copy-btn" id="copyBtn">复制 Dart 代码</button>
+  </div>
+</div>
+
+<script>
+// —— 与 Flutter FocusCamera 对齐的当前分档（调整基线）——
+const CURRENT_TIERS = [14, 13.6, 13, 12.4];
+const ROUTES = [
+  { name: '格底斯峡谷轻徒步', km: 10,  coords: [[101.6621,30.1812],[101.6562,30.1874],[101.6498,30.1945],[101.6431,30.2018],[101.6375,30.2089]] },
+  { name: '京郊香八拉轻穿越', km: 12,  coords: [[116.1912,39.9924],[116.1835,39.9901],[116.1762,39.9865],[116.1704,39.9812],[116.1668,39.9746],[116.1695,39.9675],[116.1742,39.9608],[116.1788,39.9542],[116.1831,39.9486]] },
+  { name: '武功山经典穿越',   km: 24.6, coords: [[114.2368,27.4312],[114.2289,27.4368],[114.2194,27.4425],[114.2112,27.4481],[114.2015,27.4522],[114.1924,27.4559],[114.1842,27.4591],[114.1765,27.4608],[114.1691,27.4619],[114.1612,27.4628],[114.1544,27.4637],[114.1476,27.4648]] },
+  { name: '冈仁波齐外圈转山', km: 52,  coords: [[81.2815,30.9742],[81.2421,31.0156],[81.2584,31.0642],[81.3012,31.1045],[81.3518,31.0982],[81.3682,31.0456],[81.3315,30.9885],[81.2842,30.9748]] },
+];
+
+const state = { tier: 0, zooms: [...CURRENT_TIERS], view: 'follow' };
+
+const map = new maplibregl.Map({
+  container: 'map',
+  style: 'https://tiles.openfreemap.org/styles/liberty',
+  center: ROUTES[0].coords[0],
+  zoom: CURRENT_TIERS[0],
+  pitch: 62,
+  bearing: bearingAt(ROUTES[0].coords),
+  attributionControl: { compact: true },
+});
+map.addControl(new maplibregl.NavigationControl({ showCompass: true }), 'bottom-right');
+map.touchZoomRotate.disableRotation();
+
+// terrarium DEM 山体阴影（对齐专注页 focus-hillshade）
+map.on('load', () => {
+  map.addSource('dem', {
+    type: 'raster-dem',
+    tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+    tileSize: 256, encoding: 'terrarium', maxzoom: 15,
+    attribution: 'Terrain data © Mapzen, OpenStreetMap',
+  });
+  map.addLayer({
+    id: 'hillshade', type: 'hillshade', source: 'dem',
+    paint: { 'hillshade-exaggeration': 0.45, 'hillshade-shadow-color': '#0b121c',
+             'hillshade-highlight-color': '#2e4159', 'hillshade-accent-color': '#1a2738' },
+  });
+  drawRoute();
+  applyFollow();
+  syncUI();
+});
+
+function bearingAt(coords) {
+  const [a, b] = [coords[0], coords[1]];
+  const dy = b[1] - a[1], dx = (b[0] - a[0]) * Math.cos(a[1] * Math.PI / 180);
+  return (Math.atan2(dx, dy) * 180 / Math.PI + 360) % 360;
+}
+
+let currentRoute = null;
+function drawRoute() {
+  if (currentRoute) {
+    for (const id of ['trail-halo', 'trail-remaining', 'start-dot']) {
+      if (map.getLayer(id)) map.removeLayer(id);
+    }
+    if (map.getSource('trail')) map.removeSource('trail');
+  }
+  currentRoute = ROUTES[state.tier];
+  const line = { type: 'Feature', geometry: { type: 'LineString', coordinates: currentRoute.coords } };
+  const startPt = { type: 'Feature', geometry: { type: 'Point', coordinates: currentRoute.coords[0] } };
+  map.addSource('trail', { type: 'geojson', data: { type: 'FeatureCollection', features: [line, startPt] } });
+  map.addLayer({ id: 'trail-halo', type: 'line', source: 'trail', filter: ['==', ['geometry-type'], 'LineString'],
+    paint: { 'line-color': '#0EA5E9', 'line-width': 12, 'line-blur': 3, 'line-opacity': 0.26 } });
+  map.addLayer({ id: 'trail-remaining', type: 'line', source: 'trail', filter: ['==', ['geometry-type'], 'LineString'],
+    paint: { 'line-color': '#1E293B', 'line-width': 3.5, 'line-opacity': 0.45,
+             'line-dasharray': [2, 2.2] } });
+  map.addLayer({ id: 'start-dot', type: 'circle', source: 'trail', filter: ['==', ['geometry-type'], 'Point'],
+    paint: { 'circle-radius': 7, 'circle-color': '#0EA5E9', 'circle-stroke-color': '#fff',
+             'circle-stroke-width': 2.5 } });
+}
+
+function applyFollow() {
+  const c = ROUTES[state.tier].coords;
+  map.jumpTo({ center: c[0], zoom: state.zooms[state.tier],
+               pitch: 62, bearing: bearingAt(c) });
+}
+function applyOverview() {
+  const c = ROUTES[state.tier].coords;
+  const lons = c.map(p => p[0]), lats = c.map(p => p[1]);
+  map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]],
+    { padding: 60, pitch: 0, bearing: 0, duration: 400 });
+}
+
+// —— UI 同步 ——
+const slider = document.getElementById('zoomSlider');
+function syncUI() {
+  const z = state.zooms[state.tier];
+  document.getElementById('zoomVal').textContent = z.toFixed(2);
+  const cur = CURRENT_TIERS[state.tier], d = z - cur;
+  document.getElementById('diffVal').textContent = (d === 0 ? '不变' : (d > 0 ? '+' : '') + d.toFixed(2) + (d > 0 ? '（拉近）' : '（拉远）'));
+  const b = map.getBounds();
+  const midLat = (b.getNorth() + b.getSouth()) / 2;
+  const kmPerDegLat = 111.32;
+  const kmPerDegLon = 111.32 * Math.cos(midLat * Math.PI / 180);
+  const wKm = (b.getEast() - b.getWest()) * kmPerDegLon;
+  const dKm = (b.getNorth() - b.getSouth()) * kmPerDegLat;
+  document.getElementById('widthVal').innerHTML = wKm.toFixed(1) + '<small>km</small>';
+  document.getElementById('depthVal').innerHTML = dKm.toFixed(1) + '<small>km</small>';
+  for (let i = 0; i < 4; i++) {
+    document.getElementById('out' + i).textContent = state.zooms[i].toFixed(2);
+    const dd = state.zooms[i] - CURRENT_TIERS[i];
+    document.getElementById('d' + i).textContent = dd === 0 ? '（不变）' : (dd > 0 ? '+' : '') + dd.toFixed(2);
+  }
+  document.getElementById('dartCode').textContent =
+`static double zoomForRoute(Route route) {
+  final double km = route.distanceKm;
+  if (km <= 10) return ${state.zooms[0].toFixed(2)};
+  if (km <= 18) return ${state.zooms[1].toFixed(2)};
+  if (km <= 30) return ${state.zooms[2].toFixed(2)};
+  return ${state.zooms[3].toFixed(2)};
+}`;
+}
+
+slider.addEventListener('input', () => {
+  state.zooms[state.tier] = parseFloat(slider.value);
+  if (state.view === 'follow') map.jumpTo({ zoom: state.zooms[state.tier] });
+  syncUI();
+});
+map.on('zoom', () => {
+  if (state.view === 'follow') {
+    state.zooms[state.tier] = map.getZoom();
+    slider.value = map.getZoom();
+  }
+  syncUI();
+});
+map.on('move', syncUI);
+
+document.querySelectorAll('.tier-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelector('.tier-btn.active').classList.remove('active');
+    btn.classList.add('active');
+    state.tier = parseInt(btn.dataset.tier);
+    drawRoute();
+    if (state.view === 'follow') { applyFollow(); slider.value = state.zooms[state.tier]; }
+    else applyOverview();
+    syncUI();
+  });
+});
+
+const vFollow = document.getElementById('viewFollow'), vOver = document.getElementById('viewOverview');
+vFollow.addEventListener('click', () => {
+  state.view = 'follow'; vFollow.classList.add('active'); vOver.classList.remove('active');
+  applyFollow(); slider.value = state.zooms[state.tier]; syncUI();
+});
+vOver.addEventListener('click', () => {
+  state.view = 'over'; vOver.classList.add('active'); vFollow.classList.remove('active');
+  applyOverview(); syncUI();
+});
+
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  const text = document.getElementById('dartCode').textContent;
+  try { await navigator.clipboard.writeText(text); }
+  catch { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t);
+          t.select(); document.execCommand('copy'); t.remove(); }
+  const btn = document.getElementById('copyBtn');
+  btn.textContent = '已复制 ✓';
+  setTimeout(() => btn.textContent = '复制 Dart 代码', 1200);
+});
+document.getElementById('minBtn').addEventListener('click', () => {
+  document.getElementById('outputPanel').classList.toggle('min');
+});
+
+syncUI();
+</script>
+</body>
+</html>
