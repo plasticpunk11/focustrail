@@ -11,6 +11,7 @@
 > - **SDK 隔离方式**：本地 Flutter 为全局共享，升级采用独立副本目录，仅本工程使用；CI 锁定同一版本。
 > - **custom_lint 阻塞处理**：P0 基线实测发现 `dart run custom_lint` 卡死，根因是 Dart 3.11 新增 `DotShorthandInvocation` AST 节点与 `riverpod_lint 2.6.5`（`analyzer ^7`）不兼容。经核实项目零 `@riverpod` 注解（Riverpod 2.x 传统 Provider API），该插件无实际检查产出。决议：从 dev_dependencies 与 analysis_options.yaml plugins 中移除 `riverpod_lint`/`custom_lint`，保留 Riverpod 业务代码零改动。`custom_lint` 门禁项相应移除并在 CI 同步；本决议为 P0 工具链修复，不属 UI 迁移范围。
 > - **真机验收**：本轮只做自动化门禁（analyze/test/golden/Web+Android build）；真机与多浏览器验收后续人工进行。
+> - **P2 根集成实测决议**：保留文档原方案 `ShadApp.router + routerConfig`（不改用 custom）。但因 shadcn_ui 0.61.2 依赖独立 `material_ui`，同名类型与 flutter/material 不兼容，需三处适配：① `themeMode` 传 `material_ui.ThemeMode`（从 flutter ThemeMode 转换）；② `localizationsDelegates` 显式注入 flutter 版 `GlobalMaterialLocalizations` 等三个 delegate（否则旧 TextField/DropdownButton 抛 `No MaterialLocalizations found`）；③ builder 内包 flutter `Theme(data: AppTheme)` 兼容 49 处旧页面。实测：漏掉②③会导致 16 个 feature 测试失败。详见 §3.1。
 
 ---
 
@@ -92,14 +93,17 @@
 
 ### 3.1 应用根
 
+> **P2 实测适配（2026-11-25）**：保留 `ShadApp.router`（它用 WidgetsApp.router，天然提供 Directionality、HeroControllerScope）。但 `shadcn_ui 0.61.2` 依赖独立 `material_ui` 包，其 `ThemeMode`/`MaterialLocalizations` 与 `flutter/material.dart` **同名不同类型**，需三处适配（缺任一都会让 feature 测试大面积失败）：① `themeMode` 传转换后的 `material_ui.ThemeMode`；② `localizationsDelegates` 显式注入 flutter 版三个默认 delegate；③ builder 内包 flutter `Theme(data: AppTheme)`。曾尝试 `ShadApp.custom + 裸 Router`，因缺 Directionality/Localizations 导致 16 个测试失败，已否决。
+
 使用 `ShadApp.router` 作为唯一应用根节点：
 
-- 接入现有 `routerConfig`。
-- 使用 `AppShadTheme.light/dark`。
-- 继续使用 `appThemeModeProvider`。
-- 根级挂载 `ShadSonner`。
-- 保留 `AppFrame` 的 430dp 居中画框。
-- 迁移期 `materialThemeBuilder` 同时服务尚未迁移的 Material 页面和插件；主题必须从 `DesignTokens` 派生。P11 完成后再移除业务兼容。
+- 接入现有 `routerConfig`（GoRouter）。`ShadApp` 内部自动挂载 `ShadToaster + ShadSonner`，无需手动包。
+- 使用 `AppShadTheme.light/dark`（`ShadThemeData` 工厂，从 `DesignTokens` 派生）。
+- 继续使用 `appThemeModeProvider`；`themeMode` 传 `material_ui.ThemeMode`（从 flutter `ThemeMode` switch 三值转换，因类型不兼容）。
+- **必须显式传 `localizationsDelegates`**：`GlobalMaterialLocalizations.delegate`、`GlobalWidgetsLocalizations.delegate`、`GlobalCupertinoLocalizations.delegate`（来自 `flutter_localizations`，需加入直接依赖）。shadcn 自带的 `GlobalMaterialLocalizations` 属 `material_ui`，旧 `TextField`/`DropdownButton` 找不到 flutter 版会抛 `No MaterialLocalizations found`。`supportedLocales` 含 `zh_CN` / `en_US`。
+- builder 内包 flutter `Theme(data: AppTheme.light/dark)` 作为迁移期兼容桥——49 处旧 `Theme.of(context)` 仍从同一份 `DesignTokens` 派生。P11 业务 Material 清零后移除。
+- 保留 `AppFrame` 的 430dp 居中画框（在 builder 的 Theme 内）。
+- 原计划的 `materialThemeBuilder` 参数不采用：它返回 `material_ui.ThemeData`，无法服务 flutter/material 旧页面；由上述显式 flutter `Theme` 替代。
 
 ### 3.2 覆盖层
 
@@ -120,11 +124,12 @@ main.dart
       └─ ShadApp.router
          ├─ routerConfig：现有 GoRouter
          ├─ theme / darkTheme：AppShadTheme
-         ├─ materialThemeBuilder：迁移期旧页面/插件兼容桥
-         └─ builder
-            └─ AppFrame：430dp 居中画框
-               └─ DesignTokensScope
-                  └─ ShadSonner
+         ├─ themeMode：material_ui.ThemeMode（转换自 appThemeModeProvider）
+         ├─ localizationsDelegates：flutter 版三个默认 delegate（P2 适配）
+         └─ builder（ShadToaster + ShadSonner 由 ShadApp 自动挂载）
+            └─ Theme(data: AppTheme)：迁移期 flutter Material 兼容桥
+               └─ AppFrame：430dp 居中画框
+                  └─ DesignTokensScope
                      └─ GoRouter Router
                         └─ StatefulNavigationShell
                            ├─ PopScope：优先关闭业务覆盖层
