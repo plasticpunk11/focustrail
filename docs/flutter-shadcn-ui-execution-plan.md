@@ -12,6 +12,7 @@
 > - **custom_lint 阻塞处理**：P0 基线实测发现 `dart run custom_lint` 卡死，根因是 Dart 3.11 新增 `DotShorthandInvocation` AST 节点与 `riverpod_lint 2.6.5`（`analyzer ^7`）不兼容。经核实项目零 `@riverpod` 注解（Riverpod 2.x 传统 Provider API），该插件无实际检查产出。决议：从 dev_dependencies 与 analysis_options.yaml plugins 中移除 `riverpod_lint`/`custom_lint`，保留 Riverpod 业务代码零改动。`custom_lint` 门禁项相应移除并在 CI 同步；本决议为 P0 工具链修复，不属 UI 迁移范围。
 > - **真机验收**：本轮只做自动化门禁（analyze/test/golden/Web+Android build）；真机与多浏览器验收后续人工进行。
 > - **P2 根集成实测决议**：保留文档原方案 `ShadApp.router + routerConfig`（不改用 custom）。但因 shadcn_ui 0.61.2 依赖独立 `material_ui`，同名类型与 flutter/material 不兼容，需三处适配：① `themeMode` 传 `material_ui.ThemeMode`（从 flutter ThemeMode 转换）；② `localizationsDelegates` 显式注入 flutter 版 `GlobalMaterialLocalizations` 等三个 delegate（否则旧 TextField/DropdownButton 抛 `No MaterialLocalizations found`）；③ builder 内包 flutter `Theme(data: AppTheme)` 兼容 49 处旧页面。实测：漏掉②③会导致 16 个 feature 测试失败。详见 §3.1。
+> - **P3 兼容层时序修订（2026-11-25，第一性原理复盘后确认）**：原 §7.1 P3 第 4 项要求"移除 Material `Scaffold`"存在时序错误。`Scaffold` 是整套 Material 基础设施的宿主（ink 渲染祖先、SnackBar Messenger、SafeArea 语义）；业务 Material 控件要到 P11 才清零，若在 P3 提前移除，P3–P10 形成"兼容层真空"，实测导致 33 个测试失败（`InkWell`/`DropdownButton`/`Slider` 抛 `No Material widget found`）。**修订决议**：Material `Scaffold` 保留为过渡期兼容宿主直到 P11；`AppScaffold` 在 P3 建好但不启用，P11 与 flutter `Theme` 桥一起原子切换并移除。此决议替代 §7.1 P3 第 4 项原文；§3.3 架构图与 §12 P3 DoD 已同步。尝试过的"透明 Material 桥"补丁方案已否决（虽能把失败从 33 降到 2，但引入新 hack，不如保留原生 Scaffold 干净）。
 
 ---
 
@@ -102,6 +103,7 @@
 - 继续使用 `appThemeModeProvider`；`themeMode` 传 `material_ui.ThemeMode`（从 flutter `ThemeMode` switch 三值转换，因类型不兼容）。
 - **必须显式传 `localizationsDelegates`**：`GlobalMaterialLocalizations.delegate`、`GlobalWidgetsLocalizations.delegate`、`GlobalCupertinoLocalizations.delegate`（来自 `flutter_localizations`，需加入直接依赖）。shadcn 自带的 `GlobalMaterialLocalizations` 属 `material_ui`，旧 `TextField`/`DropdownButton` 找不到 flutter 版会抛 `No MaterialLocalizations found`。`supportedLocales` 含 `zh_CN` / `en_US`。
 - builder 内包 flutter `Theme(data: AppTheme.light/dark)` 作为迁移期兼容桥——49 处旧 `Theme.of(context)` 仍从同一份 `DesignTokens` 派生。P11 业务 Material 清零后移除。
+- **Material `Scaffold` 作为过渡期兼容宿主保留到 P11**（见文首 P3 时序修订）：`app_shell.dart` 在 P3–P10 继续用 Material `Scaffold` 提供 ink 祖先 / SnackBar Messenger / SafeArea；`AppScaffold` 已建好但暂不接管。P11 原子执行 `Scaffold → AppScaffold` 并移除 Theme 桥。
 - 保留 `AppFrame` 的 430dp 居中画框（在 builder 的 Theme 内）。
 - 原计划的 `materialThemeBuilder` 参数不采用：它返回 `material_ui.ThemeData`，无法服务 flutter/material 旧页面；由上述显式 flutter `Theme` 替代。
 
@@ -134,7 +136,7 @@ main.dart
                         └─ StatefulNavigationShell
                            ├─ PopScope：优先关闭业务覆盖层
                            └─ Stack
-                              ├─ AppScaffold
+                              ├─ Material Scaffold（P3–P10 兼容宿主，P11 → AppScaffold）
                               │  ├─ 当前 Tab 页面
                               │  │  └─ AppPage / FullscreenPage
                               │  └─ BottomNav：保留自定义胶囊视觉
@@ -281,7 +283,7 @@ app/platform/compat
 | `lib/core/widgets/app_page.dart` | 普通页面容器；统一滚动、padding、loading/error/empty 插槽 |
 | `lib/core/widgets/fullscreen_page.dart` | 保留 56dp 头部、44dp 返回热区、标题、trailing、bottomBar 和 430dp 正文约束 |
 | `lib/app/app_frame.dart` | 保留现有 430dp 居中画框 |
-| `lib/app/app_shell.dart` | 只负责 Tab、AppScaffold、BottomNav、OverlayHost、OnboardingFlow 和 PopScope 组合 |
+| `lib/app/app_shell.dart` | 只负责 Tab、Scaffold（P3–P10 兼容宿主，P11 → AppScaffold）、BottomNav、OverlayHost、OnboardingFlow 和 PopScope 组合 |
 
 ### 5.5 标准控件公共层
 
@@ -389,7 +391,7 @@ app/platform/compat
 1. `lib/app/app.dart` 切换到 `ShadApp.router`。
 2. 保留 GoRouter、`AppFrame`、主题模式 provider 和 debug banner 配置。
 3. 完成 `AppShadTheme`、`DesignTokensScope`、`AppScaffold`、`AppPage`、`FullscreenPage`。
-4. `lib/app/app_shell.dart` 移除 Material `Scaffold`，保留 Stack、Tab、BottomNav、OverlayHost、OnboardingFlow。
+4. ~~`lib/app/app_shell.dart` 移除 Material `Scaffold`~~ → **修订**：保留 Material `Scaffold` 作为过渡期兼容宿主到 P11（见文首 P3 时序修订），`AppScaffold` 已建好但不启用；保留 Stack、Tab、BottomNav、OverlayHost、OnboardingFlow。
 5. 保留覆盖层优先消费返回事件的 `PopScope` 行为。
 6. 建立 overlay/dialog/sheet/toast 公共入口。
 7. 建立组件画廊：Button、IconButton、SegmentedControl、Switch、Surface、Progress、Confirm、Toast 的唯一参考样式。
@@ -431,7 +433,7 @@ Settings 禁止事项：
 
 | 编号 | 改造项 | 执行决策 | 验收点 |
 |---|---|---|---|
-| H1 | 页面骨架 | 使用 `AppPage/AppScaffold` | 无 Material Scaffold/AppBar |
+| H1 | 页面骨架 | 使用 `AppPage`（外壳 Scaffold 兼容宿主保留到 P11） | 页面自身无 Material Scaffold/AppBar |
 | H2 | `_CircleIconButton` | 替换为 `AppIconButton` | 设置入口 44dp 热区、焦点、语义正常 |
 | H3 | 继续徒步、挑选路线、恢复计时 | 使用 `AppButton(primary)` | 保留 48dp 主 CTA 和业务条件 |
 | H4 | 换一条路线 | 使用 `AppButton(outline)` | 与主 CTA 层级清晰 |
@@ -556,7 +558,8 @@ Home 验收重点：
 4. 检查 `uses-material-design`；仅插件或构建确需时保留。
 5. 删除测试中的 MaterialApp/Scaffold Harness。
 6. 移除 layer checker 全部临时 legacy allowlist。
-7. 补齐 shadcn_ui MIT 许可证声明。
+7. **原子切换**：`app_shell.dart` 的 Material `Scaffold → AppScaffold`，同时移除 `app.dart` builder 内的 flutter `Theme(data: AppTheme)` 兼容桥（见文首 P3 时序修订）。此时业务 Material 控件已清零，页面不会失去 ink 祖先。
+8. 补齐 shadcn_ui MIT 许可证声明。
 
 ---
 
@@ -765,7 +768,7 @@ Home 验收重点：
 | P0 基线 | 现有测试和构建全绿；记录 SDK、锁文件、控件清单、性能和包体基线 |
 | P1 SDK | 本地与 CI 一致；满足 shadcn 最低版本；现有功能无回归 |
 | P2 技术验证 | 0.61.2 精确锁定；GoRouter、主题、Sonner、Sheet、Dialog、插件冒烟通过 |
-| P3 基础架构 | ShadApp.router 根迁移；AppScaffold 无 Material；overlay/toast 单一入口；Harness 切换 |
+| P3 基础架构 | ShadApp.router 根迁移；AppScaffold 建好但不启用（Scaffold 兼容宿主保留到 P11）；overlay/toast 单一入口；组件画廊；Harness 切换 |
 | P4 Settings | S1–S14 完成；无私有标准控件；设置流程、Semantics、Golden、Web/真机通过 |
 | P5 Home | H1–H13 完成；四种业务状态通过；目标环和业务动画保留；Web/真机通过 |
 | P6 Explore | 搜索、详情、地图、海拔图通过；shared 无 Material；键盘和 Sheet 手势无冲突 |
@@ -773,7 +776,7 @@ Home 验收重点：
 | P8 结果与档案 | SnackBar 清零；海报不变；Toast 层级和重复消息测试通过 |
 | P9 Collection/Cabin | 木屋绘制保留；标准控件迁移；Modal 焦点和输入测试通过 |
 | P10 Onboarding/Store | 首次启动、购买恢复、商店覆盖层和错误反馈通过 |
-| P11 收口 | 全仓零业务 Material import；legacy allowlist 为空；旧封装和 Material Harness 删除 |
+| P11 收口 | 全仓零业务 Material import；legacy allowlist 为空；原子执行 `Scaffold → AppScaffold` 并移除 flutter Theme 兼容桥；旧封装和 Material Harness 删除 |
 
 ---
 
