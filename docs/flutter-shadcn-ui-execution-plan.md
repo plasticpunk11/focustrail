@@ -5,6 +5,12 @@
 > 目标：统一标准控件、提升交互质量、建立单一 UI 设计系统<br>
 > 实施方式：分阶段提交，每阶段独立验证、独立回滚<br>
 > 本轮执行范围：P0–P5（基础、Settings、Home 试点）；P6–P11 暂缓
+>
+> v1.1 执行补充决议（2026-11-25，经权威源核实后确认）：
+> - **目标 Flutter 版本改为 `3.47.9`（Dart 3.13.7）**，替代原 P1 的 3.50.0。version="3.50.0" 存在静默构建缺陷（点号资源不进 APK、split APK 版本号重复），3.50.1 虽修复但发布仅 5 天、观察期不足；3.47.9 含证书安全修复、已稳定 25 天，且满足 shadcn_ui 0.61.2 的 `flutter >=3.47.0` 约束。
+> - **SDK 隔离方式**：本地 Flutter 为全局共享，升级采用独立副本目录，仅本工程使用；CI 锁定同一版本。
+> - **custom_lint 阻塞处理**：P0 基线实测发现 `dart run custom_lint` 卡死，根因是 Dart 3.11 新增 `DotShorthandInvocation` AST 节点与 `riverpod_lint 2.6.5`（`analyzer ^7`）不兼容。经核实项目零 `@riverpod` 注解（Riverpod 2.x 传统 Provider API），该插件无实际检查产出。决议：从 dev_dependencies 与 analysis_options.yaml plugins 中移除 `riverpod_lint`/`custom_lint`，保留 Riverpod 业务代码零改动。`custom_lint` 门禁项相应移除并在 CI 同步；本决议为 P0 工具链修复，不属 UI 迁移范围。
+> - **真机验收**：本轮只做自动化门禁（analyze/test/golden/Web+Android build）；真机与多浏览器验收后续人工进行。
 
 ---
 
@@ -161,7 +167,7 @@ app/platform/compat
 2. 在未改 UI 的状态下运行：
    - `dart format --set-exit-if-changed .`
    - `flutter analyze`
-   - `dart run custom_lint`
+   - ~~`dart run custom_lint`~~（见执行补充决议：Dart 3.11 与 riverpod_lint 2.6.5 不兼容导致卡死，已移除该门禁）
    - `dart run tool/check_layers.dart`
    - `flutter test --exclude-tags golden`
    - `flutter test --tags golden`
@@ -175,8 +181,8 @@ app/platform/compat
 
 ### 4.3 P1：升级 Flutter，暂不引入 shadcn_ui
 
-1. 本地和 CI 优先验证 Flutter `3.50.0`。
-2. 若 `3.50.0` 与现有插件不兼容，则使用满足最低要求的 `3.47.x` 稳定版本。
+1. 本地（独立副本）和 CI 统一锁定 Flutter `3.47.9`（Dart 3.13.7）——见文首执行补充决议。
+2. 若 `3.47.9` 与现有插件不兼容，再评估 `3.47.x` 其他补丁或 `3.50.1`（需重新评估稳定性）；不得回退 `3.50.0`。
 3. 不得继续使用 `3.41.9` 绕过依赖约束。
 4. CI 四个现有 job 统一锁定同一版本，并增加版本断言。
 5. 升级后重新执行 P0 全部门禁。
@@ -700,7 +706,7 @@ Home 验收重点：
 | Job | 平台 | 触发 |
 |---|---|---|
 | analyze-test | Linux 或 Windows | 每个 PR |
-| layer/custom-lint | 与 analyze-test 同 job | 每个 PR |
+| layer check | 与 analyze-test 同 job | 每个 PR |
 | golden-regression | Windows | 每个 PR |
 | build-web | Web release | 每个 PR |
 | build-android | Android debug APK | 每个 PR |
@@ -713,7 +719,7 @@ Home 验收重点：
 
 - format。
 - analyze 无 error/warning。
-- custom_lint。
+- ~~custom_lint~~（见执行补充决议：已移除）。
 - layer check。
 - 非 Golden 全量测试。
 - Windows Golden。
@@ -729,7 +735,7 @@ Home 验收重点：
 
 | 风险 | 等级 | 触发信号 | 缓解措施 | 停止/回滚条件 |
 |---|---|---|---|---|
-| Flutter SDK 升级破坏插件 | 高 | 地图、音频、通知、分享失败 | 先只升级 SDK；3.50.0 失败则验证 3.47.x | SDK 阶段回退 |
+| Flutter SDK 升级破坏插件 | 高 | 地图、音频、通知、分享失败 | 先只升级 SDK；3.47.9 失败则评估 3.47.x 其他补丁 | SDK 阶段回退 |
 | shadcn 与 GoRouter 根集成冲突 | 高 | URI、Tab、深链接或返回变化 | P2 独立验证；保留 routerConfig 和导航测试 | 不合并根迁移 |
 | 纯 shadcn 缺少 Scaffold | 高 | 键盘遮挡、SafeArea、焦点或返回异常 | AppScaffold 独立实现并建立测试矩阵 | 阻塞试点，不退回 feature Scaffold |
 | 地图插件依赖 Material 类型 | 高 | shared/map 被迫 import Material | `app/platform/compat` 类型桥，由 app 注入 | 暂停 Explore 批次 |
@@ -798,7 +804,7 @@ Home 验收重点：
 - [ ] Explore、Focus、Settlement、Archive、Collection、Cabin、Onboarding、Store 全量迁移。
 - [ ] SnackBar、Material Dialog、Material BottomSheet、Material 标准控件清零。
 - [ ] Widget、Semantics、Golden、导航、覆盖层、持续动画测试通过。
-- [ ] CI analyze/test/custom_lint/layer/golden/Web/Android/iOS 门禁通过。
+- [ ] CI analyze/test/layer/golden/Web/Android/iOS 门禁通过（custom_lint 按执行补充决议移除）。
 
 ### 13.4 Web 与真机
 

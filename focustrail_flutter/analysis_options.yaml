@@ -9,8 +9,10 @@ analyzer:
     - build/**
     - '**/*.g.dart'
     - '**/*.freezed.dart'
-  plugins:
-    - custom_lint
+  # custom_lint / riverpod_lint 已移除：
+  # Dart 3.11 新增 DotShorthandInvocation AST 节点，riverpod_lint 2.6.5
+  # 的 ThrowingAstVisitor 未实现该访问方法，导致 custom_lint 分析卡死。
+  # 本项目使用 Riverpod 2.x 传统 Provider API，零 @riverpod 注解，该插件无实际产出。
 
 linter:
   rules:
