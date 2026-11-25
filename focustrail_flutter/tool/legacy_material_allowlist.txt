@@ -34,6 +34,5 @@ lib/features/focus_session/ui/departure_config_sheet.dart -> package:flutter/mat
 lib/features/focus_session/ui/focus_session_view.dart -> package:flutter/material.dart
 lib/features/home/ui/home_view.dart -> package:flutter/material.dart
 lib/features/onboarding/ui/onboarding_flow.dart -> package:flutter/material.dart
-lib/features/settings/ui/settings_view.dart -> package:flutter/material.dart
 lib/features/settlement/ui/settlement_view.dart -> package:flutter/material.dart APIs: ScaffoldMessenger ; SnackBar
 lib/features/store/ui/store_view.dart -> package:flutter/material.dart

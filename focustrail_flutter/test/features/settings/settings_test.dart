@@ -7,6 +7,7 @@ import 'package:focustrail_flutter/data/repositories/settings_repository.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/user_settings.dart';
 import 'package:focustrail_flutter/features/settings/ui/settings_view.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../../helpers/app_harness.dart';
 import '../../helpers/sqlite_native.dart';
@@ -58,8 +59,9 @@ void main() {
     await tester.pumpAndSettle();
     saved = await SettingsRepository(harness.db).get();
     expect(saved.theme, AppThemeMode.light);
+    // 主题切换同步到 ShadTheme（P2 根集成管线），而非 flutter Theme。
     expect(
-      Theme.of(tester.element(find.text('设置'))).brightness,
+      ShadTheme.of(tester.element(find.text('设置'))).brightness,
       Brightness.light,
     );
   });
@@ -67,12 +69,12 @@ void main() {
   testWidgets('设置：每日目标夹取 15~240、宽限秒与换算率持久化', (WidgetTester tester) async {
     final AppHarness harness = await openSettings(tester);
 
-    await tester.tap(find.byIcon(Icons.add));
+    await tester.tap(find.byKey(const Key('settings-goal-increment')));
     await tester.pumpAndSettle();
     UserSettings saved = await SettingsRepository(harness.db).get();
     expect(saved.dailyGoalMinutes, 75);
 
-    await tester.tap(find.byIcon(Icons.remove));
+    await tester.tap(find.byKey(const Key('settings-goal-decrement')));
     await tester.pumpAndSettle();
     saved = await SettingsRepository(harness.db).get();
     expect(saved.dailyGoalMinutes, 60);

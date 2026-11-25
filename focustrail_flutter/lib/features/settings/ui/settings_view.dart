@@ -1,14 +1,24 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../app/feedback/toast.dart';
+import '../../../app/overlay/app_confirm.dart';
 import '../../../app/overlay_controller.dart';
 import '../../../app/providers.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/design_tokens.dart';
+import '../../../core/widgets/app_action_row.dart';
+import '../../../core/widgets/app_icon_button.dart';
+import '../../../core/widgets/app_section_header.dart';
+import '../../../core/widgets/app_segmented_control.dart';
+import '../../../core/widgets/app_separator.dart';
+import '../../../core/widgets/app_spinner.dart';
+import '../../../core/widgets/app_surface.dart';
+import '../../../core/widgets/app_switch.dart';
 import '../../../core/widgets/fullscreen_page.dart';
-import '../../../core/widgets/modal_ui.dart';
 import '../../../domain/models/app_state_data.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/encounter.dart';
@@ -22,6 +32,9 @@ import '../../../domain/models/user_settings.dart';
 import '../../../shared/painting/export.dart';
 
 /// 设置（对齐 `SettingsModal.tsx` 的 12 项设置）。
+///
+/// 全部控件来自 core 公共层（P3），本页面零 Material 引用；
+/// provider 与持久化逻辑与迁移前保持一致（S14）。
 class SettingsView extends ConsumerStatefulWidget {
   const SettingsView({super.key});
 
@@ -30,9 +43,8 @@ class SettingsView extends ConsumerStatefulWidget {
 }
 
 class _SettingsViewState extends ConsumerState<SettingsView> {
-  String? _notice;
-  bool _confirmReset = false;
-  bool _confirmClear = false;
+  bool _exporting = false;
+  bool _restoring = false;
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +56,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
     if (catalog == null) {
       return ColoredBox(
         color: tokens.bgCanvas,
-        child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+        child: const Center(child: AppSpinner(size: 24)),
       );
     }
 
@@ -54,380 +66,285 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
         children: <Widget>[
-          if (_notice != null) ...<Widget>[
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              decoration: BoxDecoration(
-                color: tokens.bgSurface,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: tokens.inkPrimary.withValues(alpha: 0.4),
-                ),
-              ),
-              child: Text(
-                _notice!,
-                style: AppTextStyles.sans(size: 12, color: tokens.inkPrimary),
-              ),
-            ),
-            const SizedBox(height: 16),
-          ],
-
           // 1. 显示与地图
-          const ModalSectionTitle(text: '显示与地图'),
+          const AppSectionHeader(title: '显示与地图', showDivider: false),
           const SizedBox(height: 8),
-          _Group(
-            tokens: tokens,
-            children: <Widget>[
-              _LabelRow(
-                label: '极简黑白主题',
-                tokens: tokens,
-                trailing: _SegmentedPair(
+          AppSurface(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              children: <Widget>[
+                _LabelRow(
+                  label: '极简黑白主题',
                   tokens: tokens,
-                  first: _Choice(
-                    label: '深色黑曜',
-                    icon: Icons.dark_mode_outlined,
-                    selected: settings.theme == AppThemeMode.dark,
-                    onTap: () => _setTheme(AppThemeMode.dark),
-                  ),
-                  second: _Choice(
-                    label: '浅色素纸',
-                    icon: Icons.light_mode_outlined,
-                    selected: settings.theme == AppThemeMode.light,
-                    onTap: () => _setTheme(AppThemeMode.light),
-                  ),
-                ),
-              ),
-              _RowDivider(tokens: tokens),
-              _LabelRow(
-                label: '地图底图',
-                tokens: tokens,
-                trailing: Text(
-                  '标准路网 · Liberty',
-                  style: AppTextStyles.sans(
-                    size: 12,
-                    weight: FontWeight.w500,
-                    color: tokens.inkPrimary,
+                  trailing: AppSegmentedControl<AppThemeMode>(
+                    label: '极简黑白主题',
+                    options: const <AppThemeMode, String>{
+                      AppThemeMode.dark: '深色黑曜',
+                      AppThemeMode.light: '浅色素纸',
+                    },
+                    icons: const <AppThemeMode, IconData>{
+                      AppThemeMode.dark: LucideIcons.moon,
+                      AppThemeMode.light: LucideIcons.sun,
+                    },
+                    value: settings.theme,
+                    onChanged: (AppThemeMode theme) => _setTheme(theme),
                   ),
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(0, 0, 0, 12),
-                child: Text(
-                  '底图统一为 OpenFreeMap Liberty 标准路网（OpenStreetMap 数据，免授权、无 API key）；卫星 / 地形等栅格底图不提供。',
-                  style: AppTextStyles.sans(size: 10, color: tokens.inkMuted),
-                ),
-              ),
-              _RowDivider(tokens: tokens),
-              _LabelRow(
-                label: '基地微动画',
-                tokens: tokens,
-                trailing: GestureDetector(
-                  onTap: () => _update(
-                    (UserSettings current) => current.copyWith(
-                      animationQuality:
-                          current.animationQuality == AnimationQuality.high
-                          ? AnimationQuality.low
-                          : AnimationQuality.high,
-                    ),
-                  ),
-                  child: Text(
-                    settings.animationQuality == AnimationQuality.high
-                        ? '开启 (高)'
-                        : '节能 (关闭)',
-                    style: AppTextStyles.mono(
+                const AppSeparator(),
+                _LabelRow(
+                  label: '地图底图',
+                  tokens: tokens,
+                  trailing: Text(
+                    '标准路网 · Liberty',
+                    style: AppTextStyles.sans(
                       size: 12,
-                      color: tokens.inkSecondary,
+                      weight: FontWeight.w500,
+                      color: tokens.inkPrimary,
                     ),
                   ),
                 ),
-              ),
-            ],
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(0, 0, 0, 12),
+                  child: Text(
+                    '底图统一为 OpenFreeMap Liberty 标准路网（OpenStreetMap 数据，免授权、无 API key）；卫星 / 地形等栅格底图不提供。',
+                    style: AppTextStyles.sans(size: 10, color: tokens.inkMuted),
+                  ),
+                ),
+                const AppSeparator(),
+                _LabelRow(
+                  label: '基地微动画',
+                  tokens: tokens,
+                  trailing: AppSegmentedControl<AnimationQuality>(
+                    label: '基地微动画',
+                    options: const <AnimationQuality, String>{
+                      AnimationQuality.high: '开启 (高)',
+                      AnimationQuality.low: '节能 (关闭)',
+                    },
+                    value: settings.animationQuality,
+                    onChanged: (AnimationQuality quality) => _update(
+                      (UserSettings current) =>
+                          current.copyWith(animationQuality: quality),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 20),
 
           // 2. 专注规则
-          const ModalSectionTitle(text: '专注规则'),
+          const AppSectionHeader(title: '专注规则', showDivider: false),
           const SizedBox(height: 8),
-          _Group(
-            tokens: tokens,
-            children: <Widget>[
-              _LabelRow(
-                label: '换算档位',
-                tokens: tokens,
-                trailing: _SegmentedPair(
+          AppSurface(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              children: <Widget>[
+                _LabelRow(
+                  label: '换算档位',
                   tokens: tokens,
-                  first: _Choice(
-                    label: '50m',
-                    selected: settings.convertRate == ConvertRate.rate50,
-                    onTap: () => _update(
+                  trailing: AppSegmentedControl<ConvertRate>(
+                    label: '换算档位',
+                    options: const <ConvertRate, String>{
+                      ConvertRate.rate50: '50m',
+                      ConvertRate.rate100: '100m',
+                      ConvertRate.rate200: '200m',
+                    },
+                    value: settings.convertRate,
+                    onChanged: (ConvertRate rate) => _update(
                       (UserSettings current) =>
-                          current.copyWith(convertRate: ConvertRate.rate50),
-                    ),
-                  ),
-                  second: _Choice(
-                    label: '100m',
-                    selected: settings.convertRate == ConvertRate.rate100,
-                    onTap: () => _update(
-                      (UserSettings current) =>
-                          current.copyWith(convertRate: ConvertRate.rate100),
+                          current.copyWith(convertRate: rate),
                     ),
                   ),
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: _Choice(
-                    label: '200m',
-                    selected: settings.convertRate == ConvertRate.rate200,
-                    tokens: tokens,
-                    small: true,
-                    onTap: () => _update(
-                      (UserSettings current) =>
-                          current.copyWith(convertRate: ConvertRate.rate200),
-                    ),
-                  ),
-                ),
-              ),
-              _RowDivider(tokens: tokens),
-              _LabelRow(
-                label: '每日专注目标',
-                tokens: tokens,
-                trailing: Row(
-                  children: <Widget>[
-                    _StepButton(
-                      tokens: tokens,
-                      icon: Icons.remove,
-                      onTap: () => _update(
-                        (UserSettings current) => current.copyWith(
-                          dailyGoalMinutes: (current.dailyGoalMinutes - 15)
-                              .clamp(15, 240),
-                        ),
+                const AppSeparator(),
+                _LabelRow(
+                  label: '每日专注目标',
+                  tokens: tokens,
+                  trailing: Row(
+                    children: <Widget>[
+                      AppIconButton(
+                        key: const Key('settings-goal-decrement'),
+                        icon: LucideIcons.minus,
+                        label: '减少 15 分钟',
+                        size: 14,
+                        onPressed: settings.dailyGoalMinutes <= 15
+                            ? null
+                            : () => _update(
+                                (UserSettings current) => current.copyWith(
+                                  dailyGoalMinutes:
+                                      (current.dailyGoalMinutes - 15).clamp(
+                                        15,
+                                        240,
+                                      ),
+                                ),
+                              ),
                       ),
-                    ),
-                    SizedBox(
-                      width: 64,
-                      child: Text(
-                        '${settings.dailyGoalMinutes} 分',
-                        textAlign: TextAlign.center,
-                        style: AppTextStyles.mono(
-                          size: 12,
-                          color: tokens.inkPrimary,
-                        ),
-                      ),
-                    ),
-                    _StepButton(
-                      tokens: tokens,
-                      icon: Icons.add,
-                      onTap: () => _update(
-                        (UserSettings current) => current.copyWith(
-                          dailyGoalMinutes: (current.dailyGoalMinutes + 15)
-                              .clamp(15, 240),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              _RowDivider(tokens: tokens),
-              _LabelRow(
-                label: '切出宽限期',
-                tokens: tokens,
-                trailing: Row(
-                  children: <Widget>[
-                    for (final int seconds in <int>[10, 20, 60, 0])
-                      Padding(
-                        padding: const EdgeInsets.only(left: 6),
-                        child: _Choice(
-                          label: seconds == 0 ? '关' : '${seconds}s',
-                          selected: settings.graceSeconds == seconds,
-                          tokens: tokens,
-                          small: true,
-                          onTap: () => _update(
-                            (UserSettings current) =>
-                                current.copyWith(graceSeconds: seconds),
+                      SizedBox(
+                        width: 64,
+                        child: Text(
+                          '${settings.dailyGoalMinutes} 分',
+                          textAlign: TextAlign.center,
+                          style: AppTextStyles.mono(
+                            size: 12,
+                            color: tokens.inkPrimary,
                           ),
                         ),
                       ),
-                  ],
-                ),
-              ),
-              _RowDivider(tokens: tokens),
-              _LabelRow(
-                label: '分心宽限判定',
-                tokens: tokens,
-                trailing: _Switch(
-                  tokens: tokens,
-                  value: settings.focusModeSync,
-                  onChanged: (bool value) => _update(
-                    (UserSettings current) =>
-                        current.copyWith(focusModeSync: value),
+                      AppIconButton(
+                        key: const Key('settings-goal-increment'),
+                        icon: LucideIcons.plus,
+                        label: '增加 15 分钟',
+                        size: 14,
+                        onPressed: settings.dailyGoalMinutes >= 240
+                            ? null
+                            : () => _update(
+                                (UserSettings current) => current.copyWith(
+                                  dailyGoalMinutes:
+                                      (current.dailyGoalMinutes + 15).clamp(
+                                        15,
+                                        240,
+                                      ),
+                                ),
+                              ),
+                      ),
+                    ],
                   ),
                 ),
-              ),
-              _RowDivider(tokens: tokens),
-              _LabelRow(
-                label: '专注时屏幕常亮',
-                tokens: tokens,
-                trailing: _Switch(
+                const AppSeparator(),
+                _LabelRow(
+                  label: '切出宽限期',
                   tokens: tokens,
-                  value: settings.screenAlwaysOn,
-                  onChanged: (bool value) => _update(
-                    (UserSettings current) =>
-                        current.copyWith(screenAlwaysOn: value),
+                  trailing: AppSegmentedControl<int>(
+                    label: '切出宽限期',
+                    options: const <int, String>{
+                      10: '10s',
+                      20: '20s',
+                      60: '60s',
+                      0: '关',
+                    },
+                    value: settings.graceSeconds,
+                    onChanged: (int seconds) => _update(
+                      (UserSettings current) =>
+                          current.copyWith(graceSeconds: seconds),
+                    ),
                   ),
                 ),
-              ),
-            ],
+                const AppSeparator(),
+                _LabelRow(
+                  label: '分心宽限判定',
+                  tokens: tokens,
+                  trailing: AppSwitch(
+                    label: '分心宽限判定',
+                    showLabel: false,
+                    value: settings.focusModeSync,
+                    onChanged: (bool value) => _update(
+                      (UserSettings current) =>
+                          current.copyWith(focusModeSync: value),
+                    ),
+                  ),
+                ),
+                const AppSeparator(),
+                _LabelRow(
+                  label: '专注时屏幕常亮',
+                  tokens: tokens,
+                  trailing: AppSwitch(
+                    label: '专注时屏幕常亮',
+                    showLabel: false,
+                    value: settings.screenAlwaysOn,
+                    onChanged: (bool value) => _update(
+                      (UserSettings current) =>
+                          current.copyWith(screenAlwaysOn: value),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 20),
 
           // 3. 账号与云同步
-          const ModalSectionTitle(text: '账号与云同步'),
+          const AppSectionHeader(title: '账号与云同步', showDivider: false),
           const SizedBox(height: 8),
-          _Group(
-            tokens: tokens,
-            padding: const EdgeInsets.all(16),
-            children: <Widget>[
-              Row(
-                children: <Widget>[
-                  Icon(Icons.cloud_outlined, size: 17, color: tokens.inkMuted),
-                  const SizedBox(width: 9),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Text(
-                          settings.cloudSyncedEmail ?? '本地单机运行中',
-                          style: AppTextStyles.sans(
-                            size: 12,
-                            weight: FontWeight.w500,
-                            color: tokens.inkPrimary,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          settings.lastSyncedAt == null
-                              ? '不登录不影响任何核心功能'
-                              : '上次同步：${_timeLabel(settings.lastSyncedAt!)}',
+          AppSurface(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: AppActionRow(
+              leadingIcon: LucideIcons.cloud,
+              label: settings.cloudSyncedEmail ?? '本地单机运行中',
+              subtitle: settings.lastSyncedAt == null
+                  ? '不登录不影响任何核心功能'
+                  : '上次同步：${_timeLabel(settings.lastSyncedAt!)}',
+              trailing: Text(
+                settings.cloudSyncedEmail == null ? '演示登录' : '退出',
+                style: AppTextStyles.sans(size: 11, color: tokens.inkSecondary),
+              ),
+              onTap: () => _toggleCloudSync(settings),
+            ),
+          ),
+          const SizedBox(height: 20),
+
+          // 4. 数据与关于
+          const AppSectionHeader(title: '数据与关于', showDivider: false),
+          const SizedBox(height: 8),
+          AppSurface(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Column(
+              children: <Widget>[
+                AppActionRow(
+                  leadingIcon: LucideIcons.download,
+                  label: '导出旅程记录 (JSON)',
+                  trailing: _exporting
+                      ? const AppSpinner(size: 14, semanticsLabel: '导出中')
+                      : Text(
+                          '分享',
                           style: AppTextStyles.sans(
                             size: 11,
                             color: tokens.inkMuted,
                           ),
                         ),
-                      ],
-                    ),
+                  onTap: _exportJson,
+                  enabled: !_exporting,
+                ),
+                const AppSeparator(),
+                AppActionRow(
+                  leadingIcon: LucideIcons.rotateCcw,
+                  label: '重看首次引导页',
+                  trailing: Text(
+                    '查看',
+                    style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
                   ),
-                  GestureDetector(
-                    onTap: () => _update(
-                      (UserSettings current) => current.cloudSyncedEmail == null
-                          ? current.copyWith(
-                              cloudSyncedEmail: 'walker@focustrail.app',
-                              lastSyncedAt: DateTime.now()
-                                  .toUtc()
-                                  .toIso8601String(),
-                            )
-                          : current.copyWith(
-                              clearCloudSyncedEmail: true,
-                              clearLastSyncedAt: true,
-                            ),
-                    ),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 7,
-                      ),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: tokens.hairline),
-                      ),
-                      child: Text(
-                        settings.cloudSyncedEmail == null ? '演示登录' : '退出',
-                        style: AppTextStyles.sans(
-                          size: 12,
-                          weight: FontWeight.w500,
-                          color: tokens.inkPrimary,
+                  onTap: _replayOnboarding,
+                ),
+                const AppSeparator(),
+                AppActionRow(
+                  leadingIcon: LucideIcons.refreshCw,
+                  label: '恢复购买',
+                  trailing: _restoring
+                      ? const AppSpinner(size: 14, semanticsLabel: '验证中')
+                      : Text(
+                          '同步权益',
+                          style: AppTextStyles.sans(
+                            size: 11,
+                            color: tokens.inkMuted,
+                          ),
                         ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-          const SizedBox(height: 20),
-
-          // 4. 数据与关于
-          const ModalSectionTitle(text: '数据与关于'),
-          const SizedBox(height: 8),
-          _Group(
-            tokens: tokens,
-            children: <Widget>[
-              _ActionRow(
-                icon: Icons.download_outlined,
-                label: '导出旅程记录 (JSON)',
-                trailing: '分享',
-                tokens: tokens,
-                onTap: _exportJson,
-              ),
-              _RowDivider(tokens: tokens),
-              _ActionRow(
-                icon: Icons.replay,
-                label: '重看首次引导页',
-                trailing: '查看',
-                tokens: tokens,
-                onTap: _replayOnboarding,
-              ),
-              _RowDivider(tokens: tokens),
-              _ActionRow(
-                icon: Icons.restore,
-                label: '恢复购买',
-                trailing: '同步权益',
-                tokens: tokens,
-                onTap: _restorePurchases,
-              ),
-              _RowDivider(tokens: tokens),
-              if (!_confirmReset)
-                _ActionRow(
-                  icon: Icons.restore_from_trash_outlined,
+                  onTap: _restorePurchases,
+                  enabled: !_restoring,
+                ),
+                const AppSeparator(),
+                AppActionRow(
+                  leadingIcon: LucideIcons.undo2,
                   label: '重置 Demo 初始数据',
-                  tokens: tokens,
-                  muted: true,
-                  onTap: () => setState(() {
-                    _confirmReset = true;
-                    _confirmClear = false;
-                  }),
-                )
-              else
-                _ConfirmRow(
-                  tokens: tokens,
-                  text: '确认重置为初始示例状态？',
-                  confirmLabel: '确认',
-                  onCancel: () => setState(() => _confirmReset = false),
-                  onConfirm: _resetDemo,
+                  onTap: _resetDemo,
                 ),
-              _RowDivider(tokens: tokens),
-              if (!_confirmClear)
-                _ActionRow(
-                  icon: Icons.delete_outline,
+                const AppSeparator(),
+                AppActionRow(
+                  leadingIcon: LucideIcons.trash2,
                   label: '清空全部数据（空态走查）',
-                  tokens: tokens,
-                  muted: true,
-                  onTap: () => setState(() {
-                    _confirmClear = true;
-                    _confirmReset = false;
-                  }),
-                )
-              else
-                _ConfirmRow(
-                  tokens: tokens,
-                  text: '确认清空全部旅程、日记与照片？',
-                  confirmLabel: '清空',
-                  onCancel: () => setState(() => _confirmClear = false),
-                  onConfirm: _clearAll,
+                  destructive: true,
+                  onTap: _clearAll,
                 ),
-            ],
+              ],
+            ),
           ),
           const SizedBox(height: 16),
           Text(
@@ -466,7 +383,37 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
     });
   }
 
+  /// 登录 / 退出演示账号：退出前经统一确认框（危险操作不静默执行）。
+  Future<void> _toggleCloudSync(UserSettings settings) async {
+    if (settings.cloudSyncedEmail != null) {
+      final bool confirmed = await showAppConfirm(
+        context: context,
+        title: '退出演示账号',
+        message: '退出后将停止云同步演示，本地数据不受影响。',
+        confirmLabel: '退出',
+        destructive: true,
+      );
+      if (!confirmed || !mounted) return;
+      await _update(
+        (UserSettings current) => current.copyWith(
+          clearCloudSyncedEmail: true,
+          clearLastSyncedAt: true,
+        ),
+      );
+      _toast('已退出演示账号');
+      return;
+    }
+    await _update(
+      (UserSettings current) => current.copyWith(
+        cloudSyncedEmail: 'walker@focustrail.app',
+        lastSyncedAt: DateTime.now().toUtc().toIso8601String(),
+      ),
+    );
+    _toast('已登录演示账号');
+  }
+
   Future<void> _exportJson() async {
+    setState(() => _exporting = true);
     final List<Trek> treks =
         ref.read(treksProvider).valueOrNull ?? const <Trek>[];
     final List<FocusSession> sessions =
@@ -521,9 +468,11 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
             '${now.year}-${now.month.toString().padLeft(2, '0')}-'
             '${now.day.toString().padLeft(2, '0')}.json',
       );
-      if (mounted) _toast('已导出专注与旅程数据 (JSON)');
+      _toast('已导出专注与旅程数据 (JSON)');
     } catch (error) {
-      if (mounted) _toast('导出失败：$error');
+      _toast('导出失败：$error', destructive: true);
+    } finally {
+      if (mounted) setState(() => _exporting = false);
     }
   }
 
@@ -533,23 +482,48 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
   }
 
   Future<void> _restorePurchases() async {
-    final int count = await ref.read(focusStoreProvider).restorePurchases();
-    if (mounted) _toast('已验证 $count 条已解锁路线权益');
+    setState(() => _restoring = true);
+    try {
+      final int count = await ref.read(focusStoreProvider).restorePurchases();
+      _toast('已验证 $count 条已解锁路线权益');
+    } catch (error) {
+      _toast('恢复购买失败：$error', destructive: true);
+    } finally {
+      if (mounted) setState(() => _restoring = false);
+    }
   }
 
+  /// 重置 Demo：统一确认框（初始焦点在取消），确认后执行并反馈。
   Future<void> _resetDemo() async {
-    setState(() => _confirmReset = false);
+    final bool confirmed = await showAppConfirm(
+      context: context,
+      title: '重置 Demo 数据',
+      message: '确认重置为初始示例状态？当前所有改动将被覆盖。',
+      confirmLabel: '确认',
+    );
+    if (!confirmed || !mounted) return;
     await ref.read(focusStoreProvider).resetDemoData();
-    if (mounted) _toast('已重置为初始 Demo 数据');
+    _toast('已重置为初始 Demo 数据');
   }
 
+  /// 清空全部数据：统一确认框，危险操作红色语义，确认后执行并反馈。
   Future<void> _clearAll() async {
-    setState(() => _confirmClear = false);
+    final bool confirmed = await showAppConfirm(
+      context: context,
+      title: '清空全部数据',
+      message: '确认清空全部旅程、日记与照片？',
+      confirmLabel: '清空',
+      destructive: true,
+    );
+    if (!confirmed || !mounted) return;
     await ref.read(focusStoreProvider).clearAllData();
-    if (mounted) _toast('已清空全部数据');
+    _toast('已清空全部数据');
   }
 
-  void _toast(String message) => setState(() => _notice = message);
+  void _toast(String message, {bool destructive = false}) {
+    if (!mounted) return;
+    showAppToast(context, message: message, destructive: destructive);
+  }
 
   void _close() {
     ref
@@ -558,41 +532,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
   }
 }
 
-class _Group extends StatelessWidget {
-  const _Group({
-    required this.tokens,
-    required this.children,
-    this.padding = const EdgeInsets.symmetric(horizontal: 16),
-  });
-
-  final DesignTokens tokens;
-  final List<Widget> children;
-  final EdgeInsets padding;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: padding,
-      decoration: BoxDecoration(
-        color: tokens.bgSurface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: tokens.hairline),
-      ),
-      child: Column(children: children),
-    );
-  }
-}
-
-class _RowDivider extends StatelessWidget {
-  const _RowDivider({required this.tokens});
-
-  final DesignTokens tokens;
-
-  @override
-  Widget build(BuildContext context) =>
-      Divider(height: 1, color: tokens.hairline);
-}
-
+/// 行布局助手：左 label、右控件（非标准控件，仅供本页组合使用）。
 class _LabelRow extends StatelessWidget {
   const _LabelRow({
     required this.label,
@@ -622,281 +562,6 @@ class _LabelRow extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           trailing,
-        ],
-      ),
-    );
-  }
-}
-
-class _SegmentedPair extends StatelessWidget {
-  const _SegmentedPair({
-    required this.tokens,
-    required this.first,
-    required this.second,
-  });
-
-  final DesignTokens tokens;
-  final _Choice first;
-  final _Choice second;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: tokens.hairline),
-      ),
-      child: Row(
-        children: <Widget>[
-          _Choice(
-            label: first.label,
-            icon: first.icon,
-            selected: first.selected,
-            tokens: tokens,
-            onTap: first.onTap,
-            small: true,
-          ),
-          Container(width: 1, height: 30, color: tokens.hairline),
-          _Choice(
-            label: second.label,
-            icon: second.icon,
-            selected: second.selected,
-            tokens: tokens,
-            onTap: second.onTap,
-            small: true,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Choice extends StatelessWidget {
-  const _Choice({
-    required this.label,
-    required this.selected,
-    this.tokens,
-    this.onTap,
-    this.icon,
-    this.small = false,
-  });
-
-  final String label;
-  final bool selected;
-  final DesignTokens? tokens;
-  final VoidCallback? onTap;
-  final IconData? icon;
-  final bool small;
-
-  @override
-  Widget build(BuildContext context) {
-    final DesignTokens t = tokens ?? context.tokens;
-    final Widget content = Container(
-      padding: EdgeInsets.symmetric(horizontal: small ? 10 : 12, vertical: 7),
-      color: selected ? t.ctaBg : Colors.transparent,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          if (icon != null) ...<Widget>[
-            Icon(icon, size: 12, color: selected ? t.ctaInk : t.inkMuted),
-            const SizedBox(width: 4),
-          ],
-          Text(
-            label,
-            style: AppTextStyles.sans(
-              size: 11,
-              weight: selected ? FontWeight.w500 : FontWeight.w400,
-              color: selected ? t.ctaInk : t.inkMuted,
-            ),
-          ),
-        ],
-      ),
-    );
-    if (onTap == null) return content;
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: content,
-    );
-  }
-}
-
-class _StepButton extends StatelessWidget {
-  const _StepButton({
-    required this.tokens,
-    required this.icon,
-    required this.onTap,
-  });
-
-  final DesignTokens tokens;
-  final IconData icon;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Container(
-        width: 28,
-        height: 28,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: tokens.hairline),
-        ),
-        child: Icon(icon, size: 14, color: tokens.inkSecondary),
-      ),
-    );
-  }
-}
-
-class _Switch extends StatelessWidget {
-  const _Switch({
-    required this.tokens,
-    required this.value,
-    required this.onChanged,
-  });
-
-  final DesignTokens tokens;
-  final bool value;
-  final ValueChanged<bool> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () => onChanged(!value),
-      behavior: HitTestBehavior.opaque,
-      child: Container(
-        width: 42,
-        height: 24,
-        padding: const EdgeInsets.all(2),
-        decoration: BoxDecoration(
-          color: value ? tokens.ctaBg : tokens.bgElevated,
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: tokens.hairline),
-        ),
-        child: Align(
-          alignment: value ? Alignment.centerRight : Alignment.centerLeft,
-          child: Container(
-            width: 18,
-            height: 18,
-            decoration: BoxDecoration(
-              color: value ? tokens.ctaInk : tokens.inkMuted,
-              borderRadius: BorderRadius.circular(999),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ActionRow extends StatelessWidget {
-  const _ActionRow({
-    required this.icon,
-    required this.label,
-    required this.tokens,
-    required this.onTap,
-    this.trailing,
-    this.muted = false,
-  });
-
-  final IconData icon;
-  final String label;
-  final DesignTokens tokens;
-  final VoidCallback onTap;
-  final String? trailing;
-  final bool muted;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        child: Row(
-          children: <Widget>[
-            Icon(icon, size: 16, color: tokens.inkMuted),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                label,
-                style: AppTextStyles.sans(
-                  size: 12,
-                  color: muted ? tokens.inkMuted : tokens.inkPrimary,
-                ),
-              ),
-            ),
-            if (trailing != null)
-              Text(
-                trailing!,
-                style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _ConfirmRow extends StatelessWidget {
-  const _ConfirmRow({
-    required this.tokens,
-    required this.text,
-    required this.confirmLabel,
-    required this.onCancel,
-    required this.onConfirm,
-  });
-
-  final DesignTokens tokens;
-  final String text;
-  final String confirmLabel;
-  final VoidCallback onCancel;
-  final VoidCallback onConfirm;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      child: Row(
-        children: <Widget>[
-          Expanded(
-            child: Text(
-              text,
-              style: AppTextStyles.sans(size: 12, color: tokens.inkPrimary),
-            ),
-          ),
-          GestureDetector(
-            onTap: onCancel,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: tokens.hairline),
-              ),
-              child: Text(
-                '取消',
-                style: AppTextStyles.sans(size: 11, color: tokens.inkSecondary),
-              ),
-            ),
-          ),
-          const SizedBox(width: 8),
-          GestureDetector(
-            onTap: onConfirm,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(
-                color: tokens.ctaBg,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Text(
-                confirmLabel,
-                style: AppTextStyles.sans(size: 11, color: tokens.ctaInk),
-              ),
-            ),
-          ),
         ],
       ),
     );

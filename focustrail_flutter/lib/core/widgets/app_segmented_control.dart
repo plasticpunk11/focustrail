@@ -5,18 +5,24 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 ///
 /// 用于 2–4 个短文案选项（主题、换算、宽限期等），提供组语义、
 /// 方向键导航与选中态；当前值变化时通过 `ValueKey<T>` 重建同步。
+/// 图标统一为 Lucide（由调用方传入 [icons]）。
 class AppSegmentedControl<T extends Object> extends StatelessWidget {
   const AppSegmentedControl({
     super.key,
     required this.options,
     required this.value,
     required this.onChanged,
+    this.icons,
     this.label,
     this.enabled = true,
   });
 
   /// 选项值到展示文案的映射（顺序即显示顺序）。
   final Map<T, String> options;
+
+  /// 选项值到 Lucide 图标的可选映射（与 [options] 同 key）。
+  final Map<T, IconData>? icons;
+
   final T value;
   final ValueChanged<T> onChanged;
   final String? label;
@@ -38,7 +44,19 @@ class AppSegmentedControl<T extends Object> extends StatelessWidget {
         },
         items: <ShadToggleGroupItem<T>>[
           for (final MapEntry<T, String> entry in options.entries)
-            ShadToggleGroupItem<T>(value: entry.key, child: Text(entry.value)),
+            ShadToggleGroupItem<T>(
+              value: entry.key,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  if (icons?[entry.key] != null) ...<Widget>[
+                    Icon(icons![entry.key], size: 14),
+                    const SizedBox(width: 4),
+                  ],
+                  Text(entry.value),
+                ],
+              ),
+            ),
         ],
       ),
     );
