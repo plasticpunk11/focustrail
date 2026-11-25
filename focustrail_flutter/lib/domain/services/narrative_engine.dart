@@ -255,8 +255,7 @@ class NarrativeEngine {
       final TimeOfDayLabel tod = timeOfDayLabel(momentTime);
       final int variant = moment.momentIndex >= 0 ? moment.momentIndex : idx;
 
-      String title =
-          seg.journalTitles[variant % seg.journalTitles.length];
+      String title = seg.journalTitles[variant % seg.journalTitles.length];
       if (usedTitles.contains(title)) {
         title = '${seg.placeLabel} · ${tod.label}手记';
       }

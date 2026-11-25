@@ -109,9 +109,10 @@ abstract final class MapStyleRegistry {
     ),
   ];
 
-  static MapStyleOption optionFor(MapStyle style) => layerOptions
-      .firstWhere((MapStyleOption option) => option.style == style,
-          orElse: () => layerOptions.first);
+  static MapStyleOption optionFor(MapStyle style) => layerOptions.firstWhere(
+    (MapStyleOption option) => option.style == style,
+    orElse: () => layerOptions.first,
+  );
 
   /// 解析当前 mapStyle。
   ///

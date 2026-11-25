@@ -35,9 +35,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(configureTestSqlite);
 
-  testWidgets('探索：搜索 / 筛选 / 轮播 → 详情 → 出发配置', (
-    WidgetTester tester,
-  ) async {
+  testWidgets('探索：搜索 / 筛选 / 轮播 → 详情 → 出发配置', (WidgetTester tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -134,10 +132,7 @@ void main() {
     await tester.tap(find.byKey(const Key('route-bubble-wugongshan-classic')));
     await _pumpUntil(
       tester,
-      () => find
-          .byKey(const Key('route-detail-start'))
-          .evaluate()
-          .isNotEmpty,
+      () => find.byKey(const Key('route-detail-start')).evaluate().isNotEmpty,
     );
     await tester.pumpAndSettle();
     expect(find.text('预计专注耗时'), findsOneWidget);
@@ -163,10 +158,7 @@ void main() {
     );
 
     await tester.tap(find.byKey(const Key('route-detail-start')));
-    await _pumpUntil(
-      tester,
-      () => find.text('出发配置').evaluate().isNotEmpty,
-    );
+    await _pumpUntil(tester, () => find.text('出发配置').evaluate().isNotEmpty);
     await tester.pumpAndSettle();
     expect(find.text('出发配置'), findsOneWidget);
 
@@ -249,10 +241,7 @@ void main() {
         .open(const RouteDetailOverlay(routeId: 'yubeng-trek'));
     await _pumpUntil(
       tester,
-      () => find
-          .byKey(const Key('route-detail-start'))
-          .evaluate()
-          .isNotEmpty,
+      () => find.byKey(const Key('route-detail-start')).evaluate().isNotEmpty,
     );
     await tester.pumpAndSettle();
 
@@ -267,19 +256,13 @@ void main() {
     container
         .read(overlayControllerProvider.notifier)
         .open(const RouteDetailOverlay(routeId: 'camino-sarria'));
-    await _pumpUntil(
-      tester,
-      () => find.text('从这里出发').evaluate().isNotEmpty,
-    );
+    await _pumpUntil(tester, () => find.text('从这里出发').evaluate().isNotEmpty);
     await tester.pumpAndSettle();
 
     // camino 无既有 trek，且有 active 路线 + 3 条搁置 → 触发上限文案。
     await tester.tap(find.byKey(const Key('route-detail-start')));
     await tester.pumpAndSettle();
-    expect(
-      find.textContaining('免费版最多同时搁置 3 条路线'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('免费版最多同时搁置 3 条路线'), findsOneWidget);
     expect(find.text('升级 Pro'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());

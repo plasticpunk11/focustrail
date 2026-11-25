@@ -1338,20 +1338,17 @@ class _MomentTile extends StatelessWidget {
                   cacheWidth: 520,
                   fit: BoxFit.cover,
                   errorBuilder:
-                      (
-                        BuildContext context,
-                        Object error,
-                        StackTrace? stack,
-                      ) => ColoredBox(
-                        color: tokens.bgElevated,
-                        child: Center(
-                          child: Icon(
-                            Icons.landscape_outlined,
-                            size: 20,
-                            color: tokens.inkMuted,
+                      (BuildContext context, Object error, StackTrace? stack) =>
+                          ColoredBox(
+                            color: tokens.bgElevated,
+                            child: Center(
+                              child: Icon(
+                                Icons.landscape_outlined,
+                                size: 20,
+                                color: tokens.inkMuted,
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
                 ),
               ),
               Padding(

@@ -59,9 +59,7 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
   static double _heroHeightFor(BuildContext context) {
     final double screenHeight = MediaQuery.sizeOf(context).height;
     final double topInset = MediaQuery.paddingOf(context).top;
-    return (screenHeight * 0.60 - topInset)
-        .clamp(360.0, 560.0)
-        .toDouble();
+    return (screenHeight * 0.60 - topInset).clamp(360.0, 560.0).toDouble();
   }
 
   void _handleScroll() {
@@ -129,11 +127,7 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                             ),
                           ),
                   ),
-                  Positioned(
-                    top: topInset + 8,
-                    left: 12,
-                    child: backButton,
-                  ),
+                  Positioned(top: topInset + 8, left: 12, child: backButton),
                 ],
               ),
             ),
@@ -307,8 +301,7 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                             ],
                             const SizedBox(height: 26),
                             _SectionHeader(
-                              title:
-                                  '沿途里程碑 (${route.milestones.length})',
+                              title: '沿途里程碑 (${route.milestones.length})',
                               trailing: '点节点定位',
                               tokens: tokens,
                             ),
@@ -491,9 +484,7 @@ class _CoverHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     final List<Shadow>? photoShadows = isDark
-        ? const <Shadow>[
-            Shadow(color: Color(0x66000000), blurRadius: 8),
-          ]
+        ? const <Shadow>[Shadow(color: Color(0x66000000), blurRadius: 8)]
         : null;
     return Stack(
       fit: StackFit.expand,
@@ -608,9 +599,7 @@ class _MetricsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final double focusSeconds =
-        route.totalMeters /
-        settings.convertRate.metersPerMinute *
-        60;
+        route.totalMeters / settings.convertRate.metersPerMinute * 60;
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 4),
       decoration: BoxDecoration(
@@ -677,10 +666,7 @@ class _MetricCell extends StatelessWidget {
         Text(
           label,
           maxLines: 1,
-          style: AppTextStyles.sans(
-            size: 11,
-            color: tokens.inkSecondary,
-          ),
+          style: AppTextStyles.sans(size: 11, color: tokens.inkSecondary),
         ),
       ],
     );
@@ -723,10 +709,7 @@ class _DifficultyMetric extends StatelessWidget {
         Text(
           '难度 · ${_difficultyLabel(difficulty)}',
           maxLines: 1,
-          style: AppTextStyles.sans(
-            size: 11,
-            color: tokens.inkSecondary,
-          ),
+          style: AppTextStyles.sans(size: 11, color: tokens.inkSecondary),
         ),
       ],
     );
@@ -781,18 +764,11 @@ class _SectionHeader extends StatelessWidget {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Icon(
-              Icons.place_outlined,
-              size: 11,
-              color: tokens.inkMuted,
-            ),
+            Icon(Icons.place_outlined, size: 11, color: tokens.inkMuted),
             const SizedBox(width: 4),
             Text(
               trailing,
-              style: AppTextStyles.sans(
-                size: 10.5,
-                color: tokens.inkSecondary,
-              ),
+              style: AppTextStyles.sans(size: 10.5, color: tokens.inkSecondary),
             ),
           ],
         ),
@@ -977,10 +953,7 @@ class _ProgressCard extends StatelessWidget {
               const Spacer(),
               Text(
                 '总长 ${route.distanceKm.toStringAsFixed(2)} km',
-                style: AppTextStyles.mono(
-                  size: 10.5,
-                  color: tokens.inkMuted,
-                ),
+                style: AppTextStyles.mono(size: 10.5, color: tokens.inkMuted),
               ),
             ],
           ),
@@ -988,10 +961,7 @@ class _ProgressCard extends StatelessWidget {
           Text(
             '累计专注 ${formatDurationCompact(trek.focusSecondsTotal)} · '
             '分心 ${trek.distractionCount} 次 · 放弃 ${trek.abandonCount} 次',
-            style: AppTextStyles.mono(
-              size: 10.5,
-              color: tokens.inkSecondary,
-            ),
+            style: AppTextStyles.mono(size: 10.5, color: tokens.inkSecondary),
           ),
         ],
       ),
@@ -1106,9 +1076,7 @@ class _MilestoneRow extends StatelessWidget {
                     ),
                   ),
                   child: Icon(
-                    reached
-                        ? Icons.check_rounded
-                        : _milestoneIcon(milestone),
+                    reached ? Icons.check_rounded : _milestoneIcon(milestone),
                     size: reached ? 12 : 11,
                     color: reached
                         ? tokens.ctaInk
@@ -1215,11 +1183,7 @@ class _Disclaimer extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Icon(
-            Icons.info_outline_rounded,
-            size: 14,
-            color: tokens.inkMuted,
-          ),
+          Icon(Icons.info_outline_rounded, size: 14, color: tokens.inkMuted),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -1274,7 +1238,12 @@ class _BottomCta extends StatelessWidget {
     final double safeBottom = MediaQuery.paddingOf(context).bottom;
 
     return Container(
-      padding: EdgeInsets.fromLTRB(16, 24, 16, safeBottom < 20 ? 20 : safeBottom),
+      padding: EdgeInsets.fromLTRB(
+        16,
+        24,
+        16,
+        safeBottom < 20 ? 20 : safeBottom,
+      ),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
@@ -1366,9 +1335,7 @@ class _BottomCta extends StatelessWidget {
 
 String _formatKm(double km) {
   final String fixed = km.toStringAsFixed(1);
-  return fixed.endsWith('.0')
-      ? fixed.substring(0, fixed.length - 2)
-      : fixed;
+  return fixed.endsWith('.0') ? fixed.substring(0, fixed.length - 2) : fixed;
 }
 
 String _difficultyLabel(int difficulty) {
