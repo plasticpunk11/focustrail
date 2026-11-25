@@ -1,16 +1,26 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart' hide Route;
+import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/navigation_tab.dart';
+import '../../../app/overlay/app_confirm.dart';
 import '../../../app/overlay_controller.dart';
 import '../../../app/providers.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/design_tokens.dart';
 import '../../../core/utils/format.dart';
+import '../../../core/widgets/app_action_row.dart';
+import '../../../core/widgets/app_action_surface.dart';
+import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_icon_button.dart';
+import '../../../core/widgets/app_page.dart';
+import '../../../core/widgets/app_progress.dart';
+import '../../../core/widgets/app_separator.dart';
+import '../../../core/widgets/app_surface.dart';
 import '../../../core/widgets/inverted_image.dart';
 import '../../../domain/models/active_focus_snapshot.dart';
 import '../../../domain/models/app_state_data.dart';
@@ -22,6 +32,9 @@ import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
 
 /// 旅程 Tab（Phase 3：快照恢复 + 当前旅程 + 今日目标环 + 出发入口）。
+///
+/// 标准控件全部来自 core 公共层（P5 / H1–H13）；目标环与地图等
+/// 特色绘制原样保留（§6.1）。
 class HomeView extends ConsumerWidget {
   const HomeView({super.key});
 
@@ -72,174 +85,138 @@ class HomeView extends ConsumerWidget {
       color: tokens.bgCanvas,
       child: SafeArea(
         bottom: false,
-        child: ListView(
+        child: AppPage(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 120),
-          children: <Widget>[
-            Row(
-              children: <Widget>[
-                Text(
-                  'FocusTrail.',
-                  style: AppTextStyles.editorial(
-                    size: 20,
-                    weight: FontWeight.w600,
-                    letterSpacing: -0.3,
-                    color: tokens.inkPrimary,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Text(
+                    'FocusTrail.',
+                    style: AppTextStyles.editorial(
+                      size: 20,
+                      weight: FontWeight.w600,
+                      letterSpacing: -0.3,
+                      color: tokens.inkPrimary,
+                    ),
                   ),
+                  const Spacer(),
+                  AppIconButton(
+                    key: const Key('home-settings-entry'),
+                    icon: LucideIcons.settings,
+                    label: '打开设置',
+                    size: 18,
+                    variant: AppIconButtonVariant.outline,
+                    onPressed: () => ref
+                        .read(overlayControllerProvider.notifier)
+                        .open(const SettingsOverlay()),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 22),
+              Text(
+                '少一点喧嚣，\n多一步山野。',
+                style: AppTextStyles.editorial(
+                  size: 28,
+                  weight: FontWeight.w600,
+                  height: 1.22,
+                  letterSpacing: -0.4,
+                  color: tokens.inkPrimary,
                 ),
-                const Spacer(),
-                _CircleIconButton(
-                  icon: Icons.settings_outlined,
+              ),
+              const SizedBox(height: 6),
+              Text(
+                '${_todayLabel(DateTime.now())} · 把专注时长换算成里程',
+                style: AppTextStyles.sans(
+                  size: 12,
+                  letterSpacing: 0.3,
+                  color: tokens.inkMuted,
+                ),
+              ),
+              if (snapshot != null && snapshotRoute != null) ...<Widget>[
+                const SizedBox(height: 18),
+                _SnapshotCard(
+                  snapshot: snapshot,
+                  route: snapshotRoute,
+                  onDiscard: () {
+                    unawaited(ref.read(focusStoreProvider).clearSnapshot());
+                  },
+                  onResume: () {
+                    ref
+                        .read(overlayControllerProvider.notifier)
+                        .open(
+                          FocusSessionOverlay(
+                            routeId: snapshot.routeId,
+                            config: snapshot.config,
+                            restoredSnapshot: snapshot,
+                          ),
+                        );
+                  },
+                ),
+              ],
+              const SizedBox(height: 18),
+              if (activeTrek != null && activeRoute != null)
+                _ActiveJourneyCard(
+                  trek: activeTrek,
+                  route: activeRoute,
+                  nextMilestone: nextMilestone,
+                  progressPct: progressPct,
                   onTap: () => ref
                       .read(overlayControllerProvider.notifier)
-                      .open(const SettingsOverlay()),
-                  tokens: tokens,
-                ),
-              ],
-            ),
-            const SizedBox(height: 22),
-            Text(
-              '少一点喧嚣，\n多一步山野。',
-              style: AppTextStyles.editorial(
-                size: 28,
-                weight: FontWeight.w600,
-                height: 1.22,
-                letterSpacing: -0.4,
-                color: tokens.inkPrimary,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              '${_todayLabel(DateTime.now())} · 把专注时长换算成里程',
-              style: AppTextStyles.sans(
-                size: 12,
-                letterSpacing: 0.3,
-                color: tokens.inkMuted,
-              ),
-            ),
-            if (snapshot != null && snapshotRoute != null) ...<Widget>[
-              const SizedBox(height: 18),
-              _SnapshotCard(
-                snapshot: snapshot,
-                route: snapshotRoute,
-                onDiscard: () {
-                  unawaited(ref.read(focusStoreProvider).clearSnapshot());
-                },
-                onResume: () {
-                  ref
+                      .open(RouteDetailOverlay(routeId: activeRoute.id)),
+                )
+              else
+                _StarterCard(
+                  routes: starterRoutes,
+                  onSelect: (Route route) => ref
                       .read(overlayControllerProvider.notifier)
-                      .open(
-                        FocusSessionOverlay(
-                          routeId: snapshot.routeId,
-                          config: snapshot.config,
-                          restoredSnapshot: snapshot,
-                        ),
-                      );
-                },
-                tokens: tokens,
+                      .open(DepartureConfigOverlay(routeId: route.id)),
+                ),
+              const SizedBox(height: 18),
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    flex: 3,
+                    child: AppButton(
+                      label: activeRoute != null ? '继续徒步' : '挑选路线',
+                      expand: true,
+                      icon: const Icon(LucideIcons.arrowUpRight, size: 16),
+                      onPressed: () {
+                        if (activeRoute != null) {
+                          ref
+                              .read(overlayControllerProvider.notifier)
+                              .open(
+                                DepartureConfigOverlay(routeId: activeRoute.id),
+                              );
+                        } else {
+                          context.go(AppTab.explore.path);
+                        }
+                      },
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    flex: 2,
+                    child: AppButton(
+                      label: '换一条路线',
+                      expand: true,
+                      variant: AppButtonVariant.outline,
+                      onPressed: () => context.go(AppTab.explore.path),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 18),
+              _TodayFocusCard(
+                todayMinutes: todayMinutes,
+                dailyGoal: dailyGoal,
+                streakDays: appState?.streakDays ?? 0,
+                convertRate: settings.convertRate.metersPerMinute,
+                ringProgress: ringProgress,
               ),
             ],
-            const SizedBox(height: 18),
-            if (activeTrek != null && activeRoute != null)
-              _ActiveJourneyCard(
-                trek: activeTrek,
-                route: activeRoute,
-                nextMilestone: nextMilestone,
-                progressPct: progressPct,
-                onTap: () => ref
-                    .read(overlayControllerProvider.notifier)
-                    .open(RouteDetailOverlay(routeId: activeRoute.id)),
-                tokens: tokens,
-              )
-            else
-              _StarterCard(
-                routes: starterRoutes,
-                onSelect: (Route route) => ref
-                    .read(overlayControllerProvider.notifier)
-                    .open(DepartureConfigOverlay(routeId: route.id)),
-                tokens: tokens,
-              ),
-            const SizedBox(height: 18),
-            Row(
-              children: <Widget>[
-                Expanded(
-                  flex: 3,
-                  child: FilledButton(
-                    onPressed: () {
-                      if (activeRoute != null) {
-                        ref
-                            .read(overlayControllerProvider.notifier)
-                            .open(
-                              DepartureConfigOverlay(routeId: activeRoute.id),
-                            );
-                      } else {
-                        context.go(AppTab.explore.path);
-                      }
-                    },
-                    style: FilledButton.styleFrom(
-                      backgroundColor: tokens.ctaBg,
-                      foregroundColor: tokens.ctaInk,
-                      minimumSize: const Size.fromHeight(48),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        Text(
-                          activeRoute != null ? '继续徒步' : '挑选路线',
-                          style: AppTextStyles.sans(
-                            size: 14,
-                            weight: FontWeight.w600,
-                            color: tokens.ctaInk,
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        Icon(
-                          Icons.arrow_outward,
-                          size: 16,
-                          color: tokens.ctaInk,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  flex: 2,
-                  child: OutlinedButton(
-                    onPressed: () => context.go(AppTab.explore.path),
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size.fromHeight(48),
-                      backgroundColor: tokens.bgSurface,
-                      foregroundColor: tokens.inkPrimary,
-                      side: BorderSide(color: tokens.hairline),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                    ),
-                    child: Text(
-                      '换一条路线',
-                      style: AppTextStyles.sans(
-                        size: 14,
-                        weight: FontWeight.w600,
-                        color: tokens.inkPrimary,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 18),
-            _TodayFocusCard(
-              todayMinutes: todayMinutes,
-              dailyGoal: dailyGoal,
-              streakDays: appState?.streakDays ?? 0,
-              convertRate: settings.convertRate.metersPerMinute,
-              ringProgress: ringProgress,
-              tokens: tokens,
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -274,66 +251,26 @@ String _todayLabel(DateTime date) {
   return '${date.month}月${date.day}日 ${weekdays[date.weekday - 1]}';
 }
 
-class _CircleIconButton extends StatelessWidget {
-  const _CircleIconButton({
-    required this.icon,
-    required this.onTap,
-    required this.tokens,
-  });
-
-  final IconData icon;
-  final VoidCallback onTap;
-  final DesignTokens tokens;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: tokens.bgSurface,
-      shape: const CircleBorder(side: BorderSide.none),
-      child: InkWell(
-        onTap: onTap,
-        customBorder: const CircleBorder(),
-        child: Container(
-          width: 44,
-          height: 44,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: tokens.hairline),
-          ),
-          child: Icon(icon, size: 18, color: tokens.inkPrimary),
-        ),
-      ),
-    );
-  }
-}
-
 class _SnapshotCard extends StatelessWidget {
   const _SnapshotCard({
     required this.snapshot,
     required this.route,
     required this.onDiscard,
     required this.onResume,
-    required this.tokens,
   });
 
   final ActiveFocusSnapshot snapshot;
   final Route route;
   final VoidCallback onDiscard;
   final VoidCallback onResume;
-  final DesignTokens tokens;
 
   @override
   Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
     final int minutes = math
         .max(1, (snapshot.effectiveSeconds / 60).round())
         .toInt();
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: tokens.bgSurface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: tokens.inkPrimary.withValues(alpha: 0.35)),
-      ),
+    return AppSurface(
       child: Row(
         children: <Widget>[
           Expanded(
@@ -359,41 +296,29 @@ class _SnapshotCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 10),
-          TextButton(
-            onPressed: onDiscard,
-            style: TextButton.styleFrom(
-              minimumSize: const Size(44, 32),
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              foregroundColor: tokens.inkMuted,
-            ),
-            child: Text(
-              '丢弃',
-              style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
-            ),
+          AppButton(
+            label: '丢弃',
+            variant: AppButtonVariant.ghost,
+            height: 32,
+            semanticsLabel: '丢弃未结算专注',
+            onPressed: () => _confirmDiscard(context, minutes),
           ),
-          FilledButton(
-            onPressed: onResume,
-            style: FilledButton.styleFrom(
-              backgroundColor: tokens.ctaBg,
-              foregroundColor: tokens.ctaInk,
-              minimumSize: const Size(88, 32),
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-            child: Text(
-              '恢复计时',
-              style: AppTextStyles.sans(
-                size: 11,
-                weight: FontWeight.w600,
-                color: tokens.ctaInk,
-              ),
-            ),
-          ),
+          AppButton(label: '恢复计时', height: 32, onPressed: onResume),
         ],
       ),
     );
+  }
+
+  /// 丢弃会丢失未结算分钟：危险操作经统一确认框（H5）。
+  Future<void> _confirmDiscard(BuildContext context, int minutes) async {
+    final bool confirmed = await showAppConfirm(
+      context: context,
+      title: '丢弃未结算专注',
+      message: '确认丢弃？已记录的 $minutes 分钟不会计入旅程。',
+      confirmLabel: '丢弃',
+      destructive: true,
+    );
+    if (confirmed) onDiscard();
   }
 }
 
@@ -404,7 +329,6 @@ class _ActiveJourneyCard extends StatelessWidget {
     required this.nextMilestone,
     required this.progressPct,
     required this.onTap,
-    required this.tokens,
   });
 
   final Trek trek;
@@ -412,159 +336,147 @@ class _ActiveJourneyCard extends StatelessWidget {
   final Milestone? nextMilestone;
   final double progressPct;
   final VoidCallback onTap;
-  final DesignTokens tokens;
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: tokens.bgSurface,
-      borderRadius: BorderRadius.circular(24),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(24),
-        child: Container(
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: tokens.hairline),
-          ),
-          child: Column(
-            children: <Widget>[
-              SizedBox(
-                height: 176,
-                width: double.infinity,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: <Widget>[
-                    InvertedImage(
-                      assetPath: route.coverImage,
-                      cacheWidth: 860,
-                      invertInDark: false,
+    final DesignTokens tokens = context.tokens;
+    return AppActionSurface(
+      onTap: onTap,
+      radius: 16,
+      semanticsLabel:
+          '当前旅程：${route.name}，进度 ${progressPct.toStringAsFixed(1)}%',
+      child: Column(
+        children: <Widget>[
+          SizedBox(
+            height: 176,
+            width: double.infinity,
+            child: Stack(
+              fit: StackFit.expand,
+              children: <Widget>[
+                InvertedImage(
+                  assetPath: route.coverImage,
+                  cacheWidth: 860,
+                  invertInDark: false,
+                ),
+                const DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: <Color>[
+                        Color(0x00000000),
+                        Color(0x66000000),
+                        Color(0xCC000000),
+                      ],
+                      stops: <double>[0, 0.55, 1],
                     ),
-                    const DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: <Color>[
-                            Color(0x00000000),
-                            Color(0x66000000),
-                            Color(0xCC000000),
-                          ],
-                          stops: <double>[0, 0.55, 1],
+                  ),
+                ),
+                Positioned(
+                  top: 14,
+                  left: 16,
+                  right: 16,
+                  child: Row(
+                    children: <Widget>[
+                      Text(
+                        '正在行进',
+                        style: AppTextStyles.sans(
+                          size: 11,
+                          weight: FontWeight.w600,
+                          letterSpacing: 0.4,
+                          color: const Color(
+                            0xFFFFFFFF,
+                          ).withValues(alpha: 0.85),
                         ),
                       ),
-                    ),
-                    Positioned(
-                      top: 14,
-                      left: 16,
-                      right: 16,
-                      child: Row(
+                      const Spacer(),
+                      Text(
+                        route.region,
+                        style: AppTextStyles.mono(
+                          size: 11,
+                          color: const Color(
+                            0xFFFFFFFF,
+                          ).withValues(alpha: 0.85),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
+            child: Column(
+              children: <Widget>[
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: <Widget>[
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           Text(
-                            '正在行进',
-                            style: AppTextStyles.sans(
-                              size: 11,
+                            route.name,
+                            style: AppTextStyles.editorial(
+                              size: 20,
                               weight: FontWeight.w600,
-                              letterSpacing: 0.4,
-                              color: Colors.white.withValues(alpha: 0.85),
+                              color: tokens.inkPrimary,
                             ),
                           ),
-                          const Spacer(),
+                          const SizedBox(height: 2),
                           Text(
-                            route.region,
-                            style: AppTextStyles.mono(
-                              size: 11,
-                              color: Colors.white.withValues(alpha: 0.85),
+                            nextMilestone == null
+                                ? '即将抵达终点'
+                                : '距「${nextMilestone!.name}」还差 '
+                                      '${formatDistance(_positive(nextMilestone!.km * 1000 - trek.walkedMeters))}',
+                            style: AppTextStyles.sans(
+                              size: 12,
+                              color: tokens.inkMuted,
                             ),
                           ),
                         ],
                       ),
                     ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
-                child: Column(
-                  children: <Widget>[
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: <Widget>[
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              Text(
-                                route.name,
-                                style: AppTextStyles.editorial(
-                                  size: 20,
-                                  weight: FontWeight.w600,
-                                  color: tokens.inkPrimary,
-                                ),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                nextMilestone == null
-                                    ? '即将抵达终点'
-                                    : '距「${nextMilestone!.name}」还差 '
-                                          '${formatDistance(_positive(nextMilestone!.km * 1000 - trek.walkedMeters))}',
-                                style: AppTextStyles.sans(
-                                  size: 12,
-                                  color: tokens.inkMuted,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Text(
-                          '${progressPct.toStringAsFixed(1)}%',
-                          style: AppTextStyles.mono(
-                            size: 18,
-                            weight: FontWeight.w600,
-                            color: tokens.inkPrimary,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(999),
-                      child: LinearProgressIndicator(
-                        value: progressPct / 100,
-                        minHeight: 6,
-                        backgroundColor: tokens.bgElevated,
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                          tokens.inkPrimary,
-                        ),
+                    Text(
+                      '${progressPct.toStringAsFixed(1)}%',
+                      style: AppTextStyles.mono(
+                        size: 18,
+                        weight: FontWeight.w600,
+                        color: tokens.inkPrimary,
                       ),
                     ),
-                    const SizedBox(height: 6),
-                    Row(
-                      children: <Widget>[
-                        Text(
-                          '已走 ${(trek.walkedMeters / 1000).toStringAsFixed(2)} km',
-                          style: AppTextStyles.mono(
-                            size: 11,
-                            color: tokens.inkMuted,
-                          ),
-                        ),
-                        const Spacer(),
-                        Text(
-                          '全程 ${route.distanceKm.toStringAsFixed(1)} km',
-                          style: AppTextStyles.mono(
-                            size: 11,
-                            color: tokens.inkMuted,
-                          ),
-                        ),
-                      ],
+                  ],
+                ),
+                const SizedBox(height: 12),
+                AppProgress(
+                  value: progressPct / 100,
+                  semanticsLabel: '旅程进度 ${progressPct.toStringAsFixed(1)}%',
+                ),
+                const SizedBox(height: 6),
+                Row(
+                  children: <Widget>[
+                    Text(
+                      '已走 ${(trek.walkedMeters / 1000).toStringAsFixed(2)} km',
+                      style: AppTextStyles.mono(
+                        size: 11,
+                        color: tokens.inkMuted,
+                      ),
+                    ),
+                    const Spacer(),
+                    Text(
+                      '全程 ${route.distanceKm.toStringAsFixed(1)} km',
+                      style: AppTextStyles.mono(
+                        size: 11,
+                        color: tokens.inkMuted,
+                      ),
                     ),
                   ],
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -573,25 +485,16 @@ class _ActiveJourneyCard extends StatelessWidget {
 }
 
 class _StarterCard extends StatelessWidget {
-  const _StarterCard({
-    required this.routes,
-    required this.onSelect,
-    required this.tokens,
-  });
+  const _StarterCard({required this.routes, required this.onSelect});
 
   final List<Route> routes;
   final ValueChanged<Route> onSelect;
-  final DesignTokens tokens;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    final DesignTokens tokens = context.tokens;
+    return AppSurface(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: tokens.bgSurface,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: tokens.hairline),
-      ),
       child: Column(
         children: <Widget>[
           Row(
@@ -604,7 +507,7 @@ class _StarterCard extends StatelessWidget {
                   border: Border.all(color: tokens.hairline),
                 ),
                 child: Icon(
-                  Icons.explore_outlined,
+                  LucideIcons.compass,
                   size: 20,
                   color: tokens.inkPrimary,
                 ),
@@ -630,43 +533,20 @@ class _StarterCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          for (final Route route in routes)
-            InkWell(
-              onTap: () => onSelect(route),
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                decoration: BoxDecoration(
-                  border: Border(top: BorderSide(color: tokens.hairline)),
-                ),
-                child: Row(
-                  children: <Widget>[
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            route.name,
-                            style: AppTextStyles.sans(
-                              size: 14,
-                              weight: FontWeight.w600,
-                              color: tokens.inkPrimary,
-                            ),
-                          ),
-                          Text(
-                            '${route.region} · ${route.distanceKm.toStringAsFixed(1)} km',
-                            style: AppTextStyles.sans(
-                              size: 11,
-                              color: tokens.inkMuted,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Icon(Icons.arrow_outward, size: 16, color: tokens.inkMuted),
-                  ],
-                ),
+          for (int i = 0; i < routes.length; i++) ...<Widget>[
+            if (i > 0) const AppSeparator(),
+            AppActionRow(
+              label: routes[i].name,
+              subtitle:
+                  '${routes[i].region} · ${routes[i].distanceKm.toStringAsFixed(1)} km',
+              trailing: Icon(
+                LucideIcons.arrowUpRight,
+                size: 16,
+                color: tokens.inkMuted,
               ),
+              onTap: () => onSelect(routes[i]),
             ),
+          ],
         ],
       ),
     );
@@ -680,7 +560,6 @@ class _TodayFocusCard extends StatelessWidget {
     required this.streakDays,
     required this.convertRate,
     required this.ringProgress,
-    required this.tokens,
   });
 
   final int todayMinutes;
@@ -688,17 +567,12 @@ class _TodayFocusCard extends StatelessWidget {
   final int streakDays;
   final int convertRate;
   final double ringProgress;
-  final DesignTokens tokens;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    final DesignTokens tokens = context.tokens;
+    return AppSurface(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: tokens.bgSurface,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: tokens.hairline),
-      ),
       child: Row(
         children: <Widget>[
           Expanded(
@@ -740,7 +614,11 @@ class _TodayFocusCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Row(
                   children: <Widget>[
-                    Icon(Icons.auto_awesome, size: 14, color: tokens.inkMuted),
+                    Icon(
+                      LucideIcons.sparkles,
+                      size: 14,
+                      color: tokens.inkMuted,
+                    ),
                     const SizedBox(width: 4),
                     Flexible(
                       child: Text(
@@ -758,37 +636,41 @@ class _TodayFocusCard extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(
-            width: 88,
-            height: 88,
-            child: CustomPaint(
-              painter: _FocusRingPainter(
-                progress: ringProgress,
-                trackColor: tokens.bgElevated,
-                progressColor: tokens.inkPrimary,
-              ),
-              child: Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Text(
-                      '$streakDays',
-                      style: AppTextStyles.mono(
-                        size: 16,
-                        weight: FontWeight.w600,
-                        height: 1,
-                        color: tokens.inkPrimary,
+          Semantics(
+            label: '今日专注目标环',
+            value: '${(ringProgress * 100).round()}%',
+            child: SizedBox(
+              width: 88,
+              height: 88,
+              child: CustomPaint(
+                painter: _FocusRingPainter(
+                  progress: ringProgress,
+                  trackColor: tokens.bgElevated,
+                  progressColor: tokens.inkPrimary,
+                ),
+                child: Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Text(
+                        '$streakDays',
+                        style: AppTextStyles.mono(
+                          size: 16,
+                          weight: FontWeight.w600,
+                          height: 1,
+                          color: tokens.inkPrimary,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      '连续天',
-                      style: AppTextStyles.sans(
-                        size: 10,
-                        color: tokens.inkMuted,
+                      const SizedBox(height: 3),
+                      Text(
+                        '连续天',
+                        style: AppTextStyles.sans(
+                          size: 10,
+                          color: tokens.inkMuted,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
