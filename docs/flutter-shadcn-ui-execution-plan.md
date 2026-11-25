@@ -1,9 +1,10 @@
 # FocusTrail Flutter × shadcn_ui 迁移执行计划
 
-> 版本：v1.0  
-> 适用范围：`focustrail_flutter/`  
-> 目标：统一标准控件、提升交互质量、建立单一 UI 设计系统  
-> 实施方式：分阶段提交，每阶段独立验证、独立回滚
+> 版本：v1.1<br>
+> 适用范围：`focustrail_flutter/`<br>
+> 目标：统一标准控件、提升交互质量、建立单一 UI 设计系统<br>
+> 实施方式：分阶段提交，每阶段独立验证、独立回滚<br>
+> 本轮执行范围：P0–P5（基础、Settings、Home 试点）；P6–P11 暂缓
 
 ---
 
@@ -12,12 +13,12 @@
 | 决策项 | 结论 |
 |---|---|
 | 目标项目 | 仅 Flutter 端；根目录 React Web 项目不改 |
-| 组件系统 | `shadcn_ui` 作为唯一通用视觉控件系统 |
-| Material 边界 | 业务代码不直接使用 Material/Cupertino 组件、主题或覆盖层 API |
+| 组件系统 | `shadcn_ui` 作为标准控件底座，项目只保留有业务含义的薄封装 |
+| Material 边界 | 业务代码不直接使用 Material/Cupertino 组件、主题或覆盖层 API；迁移期由根级兼容桥服务旧页面 |
 | Flutter 基础设施 | 保留 `Focus`、`Semantics`、`MediaQuery`、`Navigator`、`PopScope` |
 | 路由 | 保留 GoRouter、现有 URI、Tab 状态和覆盖层不注册路由的约定 |
 | 页面骨架 | 自建 `AppScaffold`、`AppPage`、`FullscreenPage` |
-| 视觉方向 | 适度采用 shadcn：保留黑白品牌、现有字体、编辑感排版 |
+| 视觉方向 | 品牌化 shadcn：采用其结构、状态与交互能力，通过 FocusTrail token 定制黑白品牌；不像素级恢复现有样式 |
 | 首个试点 | 设置页 `SettingsView` + 旅程页 `HomeView` |
 | 后续范围 | 完整迁移所有标准控件 |
 | 特色界面 | 地图、海拔图、木屋、专注 HUD、目标环、结算海报继续自定义 |
@@ -26,11 +27,26 @@
 
 ### 1.1 最终架构原则
 
-1. **一套视觉语言**：所有按钮、输入、选择、弹窗、抽屉、提示使用 shadcn。
+1. **一套视觉语言**：所有标准按钮、输入、选择、弹窗、抽屉、提示使用 shadcn 或项目薄封装。
 2. **一套主题来源**：颜色、字体、圆角、尺寸、状态只从 `DesignTokens` 和 `AppShadTheme` 派生。
 3. **一套覆盖层入口**：业务覆盖层仍由 `OverlayController` 单一状态源管理。
 4. **特色界面不强组件化**：自定义绘制区域只替换其中的标准控件与交互语义。
-5. **业务逻辑零改动**：Riverpod、drift、计时、路线、购买、同步、导出逻辑保持不变。
+5. **业务规则零改动**：Riverpod、drift、计时、路线、购买、同步、导出规则保持不变；UI 状态与生命周期可在隔离层调整。
+
+### 1.2 组件分层
+
+| 层级 | 范围 | 实现约束 |
+|---|---|---|
+| 标准控件 | Button、IconButton、Input、Select、Switch、Slider、Dialog、Sheet、Toast | shadcn + 项目薄封装；feature 不直接使用 raw shadcn |
+| 项目复合组件 | SectionHeader、ActionRow、Surface、页面头部、导航 | 基于标准控件与统一 token 组合 |
+| 特色交互表面 | 地图、海拔图、木屋、HUD、目标环、海报、BottomNav 几何 | 保留自定义视觉，但复用尺寸、状态、动效与 Semantics |
+
+### 1.3 品牌化策略
+
+- **采用 shadcn**：组件结构、variant、状态模型、焦点/键盘能力、覆盖层行为。
+- **定制 FocusTrail**：颜色、字体、圆角、密度、图标族、hover/pressed/focused/selected 状态。
+- **保留自定义**：品牌插画、地图、HUD、目标环、木屋、海报、BottomNav 几何。
+- **禁止**：feature 内复刻标准按钮/输入/弹窗；默认蓝紫配色、Geist 字体和默认大圆角直接进入生产主题。
 
 ---
 
@@ -56,11 +72,13 @@
 ### 2.3 最终成功标准
 
 - 业务 feature 零直接 Material/Cupertino import。
-- 所有标准控件由 shadcn 或项目薄封装提供。
+- 所有标准控件由 shadcn 或项目薄封装提供，且与组件画廊一致。
 - 原黑白 token、五族字体和 430dp 画框保留。
 - 设置页和旅程页率先达到验收标准。
+- 核心流程的默认、加载、空态、错误、成功、禁用状态完整且反馈一致。
+- Web 键盘、Android TalkBack、320/390/430dp、横屏和 200% 文字下主要流程可完成。
 - Web、Android 真机、iOS 真机完成对应验收。
-- CI 能阻止新增 Material 控件和绕过公共入口的覆盖层调用。
+- CI 能阻止新增 Material 控件、页面内硬编码样式和绕过公共入口的覆盖层调用。
 
 ---
 
@@ -75,13 +93,14 @@
 - 继续使用 `appThemeModeProvider`。
 - 根级挂载 `ShadSonner`。
 - 保留 `AppFrame` 的 430dp 居中画框。
-- 如地图插件确实需要 Material `ThemeData`，仅通过根级 `materialThemeBuilder` 注入兼容桥。
+- 迁移期 `materialThemeBuilder` 同时服务尚未迁移的 Material 页面和插件；主题必须从 `DesignTokens` 派生。P11 完成后再移除业务兼容。
 
 ### 3.2 覆盖层
 
-- 全屏业务页面继续由 `OverlayController + OverlayHost`  declaratively 渲染。
-- Dialog/Sheet 通过统一 `OverlayPresenter` 调用 `showShadDialog` / `showShadSheet` 呈现。
-- `OverlayPresenter` 监听控制器状态，并在结果返回后同步关闭对应层。
+- **全屏业务页面栈**：由 `OverlayController + OverlayHost` declaratively 渲染，保持现有 URI 不变。
+- **短暂模态栈**：确认框、标准 Sheet 由统一 `OverlayPresenter` 调用 `showShadDialog` / `showShadSheet` 呈现。
+- 每个覆盖层有稳定 id 和类别；同一类别按明确规则去重，不允许 controller 与 Navigator route 各自成为真相源。
+- 关闭按钮、barrier、Android 返回、Web 返回和 route pop 都必须同步 controller；关闭后焦点返回触发元素。
 - 不直接把 `ShadDialog` 或 `ShadSheet` 当作普通子 Widget 塞进 `Stack`，避免缺少 barrier、焦点陷阱和路由返回行为。
 - Dialog/Sheet 不改变 GoRouter URI，不进入 GoRouter 路由表。
 - Toast 不属于业务覆盖层栈，只通过根级 Sonner 显示。
@@ -95,7 +114,7 @@ main.dart
       └─ ShadApp.router
          ├─ routerConfig：现有 GoRouter
          ├─ theme / darkTheme：AppShadTheme
-         ├─ materialThemeBuilder：仅根部插件兼容桥
+         ├─ materialThemeBuilder：迁移期旧页面/插件兼容桥
          └─ builder
             └─ AppFrame：430dp 居中画框
                └─ DesignTokensScope
@@ -113,7 +132,7 @@ main.dart
                               └─ OnboardingFlow
 
 feature
-├─ 使用 shadcn 标准组件或 core 薄封装
+├─ 使用 core 薄封装，不直接使用 raw shadcn
 ├─ 通过 OverlayAPI 打开页面、Sheet、Dialog
 └─ 不直接 import Material，不直接调用 Material 覆盖层 API
 
@@ -180,10 +199,11 @@ app/platform/compat
 4. 验证：
    - `ShadApp.router + routerConfig` 与 GoRouter 共用。
    - 明暗主题与现有主题模式 provider。
-   - `ShadThemeData` 颜色、字体、圆角和尺寸。
-   - 根级 `ShadSonner`。
+   - `ShadThemeData` 颜色、字体、圆角、尺寸和 `ShadTextTheme` 映射。
+   - 根级 `ShadSonner` 与中文 `ShadLocalizations`。
    - `ShadSheet` 的滚动、拖动关闭、安全区和键盘 inset。
-   - `showShadDialog` / `showShadSheet` 与 `OverlayController` 的状态同步。
+   - `showShadDialog` alert 变体 / `showShadSheet` 与 `OverlayController` 的状态同步。
+   - Material/Shadcn 混合渲染期间，旧页面主题不漂移。
    - MapLibre、通知、音频、分享在 Web/Android 正常初始化。
 5. 验证 Dialog/Sheet 的焦点、barrier、返回键和 Semantics 不逃逸到下层页面。
 
@@ -197,13 +217,14 @@ app/platform/compat
 
 | 路径 | 职责 |
 |---|---|
-| `lib/app/theme/design_tokens.dart` | 保留现有 9 个颜色 token；增加间距、圆角、控件高度、focus ring、destructive 等语义 token |
+| `lib/app/theme/design_tokens.dart` | 保留现有 9 个颜色 token；增加间距、圆角、控件高度和交互状态语义 token |
 | `lib/app/theme/app_text_styles.dart` | 从现有 `app_theme.dart` 提取字体和 `AppTextStyles`，作为唯一字体定义源 |
-| `lib/app/theme/app_theme.dart` | 改为生产 `ShadThemeData` 的 `AppShadTheme` 工厂 |
+| `lib/app/theme/app_shad_theme.dart` | 生产 `ShadThemeData` 的 `AppShadTheme` 工厂 |
 | `lib/app/theme/shad_color_scheme.dart` | 将 FocusTrail token 映射为 `ShadColorScheme` |
-| `lib/app/theme/design_tokens_scope.dart` | 通过 `InheritedWidget` 向自定义绘制提供同一份 token |
-| `lib/app/theme/motion.dart` | 保留现有动效曲线；shadcn 控件动效向其收敛 |
-| `lib/app/platform/compat/material_theme_bridge.dart` | 唯一 Material ThemeData 兼容桥，仅供应用根和插件使用 |
+| `lib/app/theme/design_tokens_scope.dart` | 通过 `InheritedWidget` 向自定义绘制和旧页面提供同一份 token |
+| `lib/app/theme/motion.dart` | 语义化动效 token；标准控件与特色动效向其收敛 |
+| `lib/app/theme/app_theme.dart` | 迁移期 Material ThemeData 兼容工厂，只从 `DesignTokens` 派生；P11 移除 |
+| `lib/app/platform/compat/material_theme_bridge.dart` | 唯一 Material ThemeData 根级兼容桥，迁移期服务旧页面和插件 |
 
 ### 5.2 颜色映射
 
@@ -223,23 +244,23 @@ app/platform/compat
 
 - `focusRing`：键盘焦点环。
 - `scrim`：覆盖层遮罩。
+- `hover` / `pressed` / `selected`：交互状态。
 - `destructive` / `destructiveForeground`：清空、重置、丢弃。
-- `success`：成功反馈。
+- `success` / `successForeground`：成功反馈。
 
 正文和重要控件文字使用 `inkSecondary` 或更高对比度颜色；`inkMuted` 不用于关键正文。
 
 ### 5.3 尺寸与动效
 
 - 间距：4 / 8 / 12 / 16 / 24 / 32dp。
-- 输入和普通控件圆角：10–12dp。
-- 卡片圆角：16dp。
-- 特色容器圆角：24dp。
-- 移动端标准点击区域：至少 44dp；主 CTA：48dp。
+- 输入和普通控件圆角：10–12dp；卡片 16dp；特色容器 24dp；胶囊只用于导航和标签。
+- Android 标准点击区域至少 48dp，iOS 至少 44pt；主 CTA 48dp。
 - 36dp 以下紧凑控件只允许出现在宽屏指针环境，并保留外层点击热区。
-- 普通状态切换：120–180ms。
-- Sheet/Dialog：进入约 250ms，退出约 200ms。
-- 尊重 `MediaQuery.disableAnimations` 和系统减少动态效果设置。
-- 图标统一迁移到 Lucide；导航 24dp，常规 20dp，紧凑操作 18dp。
+- 动效使用语义 token：`press`、`hover`、`selection`、`overlayEnter`、`overlayExit`、`pageTransition`、`continuousAmbient`。
+- 普通状态切换 120–180ms；Sheet/Dialog 进入约 250ms、退出约 200ms；退出不快于进入。
+- 只动画 `opacity/transform` 等非布局属性；按压反馈不改变控件布局边界。
+- `MediaQuery.disableAnimations` 与用户 `animationQuality` 共同决定是否降级；系统减少动效优先。
+- 图标统一迁移到 Lucide；导航 24dp，常规 20dp，紧凑操作 18dp，并统一线宽。
 
 ### 5.4 页面骨架
 
@@ -265,16 +286,18 @@ app/platform/compat
 - `lib/core/widgets/app_progress.dart`
 - `lib/core/widgets/app_spinner.dart`
 - `lib/core/widgets/app_surface.dart`
+- `lib/core/widgets/app_action_surface.dart`
 - `lib/core/widgets/app_action_row.dart`
 - `lib/core/widgets/app_separator.dart`
+- `lib/core/widgets/app_section_header.dart`
 - `lib/core/widgets/app_typography.dart`
 
 规则：
 
-- feature 不自行组合出第二套按钮、输入框或弹窗样式。
-- 自定义可点击卡片使用 `AppSurface + Focus + Semantics + GestureDetector`。
+- feature 不自行组合出第二套按钮、输入框或弹窗样式，也不直接使用 raw shadcn 组件。
+- 自定义可点击卡片使用 `AppActionSurface`，由公共层统一 Focus、Semantics、键盘和按压反馈。
 - `primary_button.dart`、`modal_ui.dart`、`bottom_sheet.dart` 完成引用迁移后删除。
-- 不为 shadcn 的每个组件创建无业务含义的转发层。
+- 只为有项目默认值、语义或业务组合的组件创建封装；纯转发层不进入公共 API。
 
 ### 5.6 Overlay、Dialog、Sheet、Toast 公共入口
 
@@ -284,6 +307,7 @@ app/platform/compat
 | `lib/app/overlay/overlay_host.dart` | 渲染全屏业务页面 |
 | `lib/app/overlay/overlay_presenter.dart` | 监听状态并调用 `showShadDialog` / `showShadSheet`，返回后同步状态 |
 | `lib/app/overlay/overlay_api.dart` | feature 唯一入口：打开页面、Sheet、确认框、关闭栈顶 |
+| `lib/app/overlay/app_confirm.dart` | `AppConfirm` 统一封装 alert 变体、初始焦点和危险操作语义 |
 | `lib/app/feedback/toast.dart` | `showAppToast`，只委托给 ShadSonner |
 | `lib/app/app.dart` | 根级挂载 ShadSonner |
 
@@ -307,7 +331,7 @@ app/platform/compat
 | `FilledButton` | `AppButton(primary)` → `ShadButton` |
 | `OutlinedButton` | `AppButton(outline)` |
 | `TextButton` | `AppButton(ghost)`；低强调链接使用 link 变体 |
-| `IconButton` | `AppIconButton` → ghost 风格 `ShadButton` |
+| `IconButton` | `AppIconButton` → `ShadIconButton` |
 | `TextField` | `AppInput` → `ShadInput` |
 | 多行输入 | `ShadTextarea` |
 | `DropdownButton` / `ModalDropdown` | `AppSelect` → `ShadSelect` |
@@ -322,7 +346,7 @@ app/platform/compat
 | `InkWell` / `InkResponse` | `AppActionSurface` 或 shadcn Button |
 | `showModalBottomSheet` / `AppBottomSheet` | `AppSheet` → `ShadSheet` |
 | Material Drawer 需求 | 不使用 Drawer；统一使用 `ShadSheet` |
-| `showDialog` / `_ConfirmRow` | `AppConfirm` → `ShadAlertDialog` |
+| `showDialog` / `_ConfirmRow` | `AppConfirm` → `showShadDialog(variant: ShadDialogVariant.alert)` |
 | `SnackBar` / `ScaffoldMessenger` / `_notice` | `showAppToast` → `ShadSonner + ShadToast` |
 | Material Icons | Lucide 图标；测试改按 key/语义定位 |
 | `Theme.of(context)` | `ShadTheme.of(context)` 或 `DesignTokensScope` |
@@ -357,7 +381,8 @@ app/platform/compat
 4. `lib/app/app_shell.dart` 移除 Material `Scaffold`，保留 Stack、Tab、BottomNav、OverlayHost、OnboardingFlow。
 5. 保留覆盖层优先消费返回事件的 `PopScope` 行为。
 6. 建立 overlay/dialog/sheet/toast 公共入口。
-7. 测试 Harness 从 Material 测试壳切换到 Shadcn 测试壳。
+7. 建立组件画廊：Button、IconButton、SegmentedControl、Switch、Surface、Progress、Confirm、Toast 的唯一参考样式。
+8. 测试 Harness 从 Material 测试壳切换到 Shadcn 测试壳。
 
 **回滚点 R3：** 根节点、主题和骨架作为独立提交整体回退；业务 feature 尚未开始迁移。
 
@@ -541,7 +566,7 @@ Home 验收重点：
 
 ### 9.2 Widget 测试
 
-每个迁移后的标准控件至少覆盖：
+先以组件画廊确定唯一参考样式，再迁移页面。每个迁移后的标准控件至少覆盖：
 
 - 默认、hover、pressed、focused、disabled、loading。
 - 明暗主题。
@@ -760,7 +785,9 @@ Home 验收重点：
 - [ ] 原 9 个颜色 token 和黑白基调保留。
 - [ ] 五族现有字体保留，无 Material TextTheme 业务依赖。
 - [ ] 430dp 居中画框保留。
+- [ ] 组件画廊成为标准控件的唯一参考样式。
 - [ ] 按钮、输入、选择、弹窗、抽屉、Toast 的尺寸、状态和动效统一。
+- [ ] 核心流程的加载、空态、错误、成功和禁用状态反馈一致。
 - [ ] 地图、海拔图、木屋、专注 HUD、目标环、海报保持自定义绘制。
 - [ ] BottomNav 自定义几何保留，交互和 Semantics 已迁移。
 
