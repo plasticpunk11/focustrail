@@ -13,6 +13,8 @@
 > - **真机验收**：本轮只做自动化门禁（analyze/test/golden/Web+Android build）；真机与多浏览器验收后续人工进行。
 > - **P2 根集成实测决议**：保留文档原方案 `ShadApp.router + routerConfig`（不改用 custom）。但因 shadcn_ui 0.61.2 依赖独立 `material_ui`，同名类型与 flutter/material 不兼容，需三处适配：① `themeMode` 传 `material_ui.ThemeMode`（从 flutter ThemeMode 转换）；② `localizationsDelegates` 显式注入 flutter 版 `GlobalMaterialLocalizations` 等三个 delegate（否则旧 TextField/DropdownButton 抛 `No MaterialLocalizations found`）；③ builder 内包 flutter `Theme(data: AppTheme)` 兼容 49 处旧页面。实测：漏掉②③会导致 16 个 feature 测试失败。详见 §3.1。
 > - **P3 兼容层时序修订（2026-11-25，第一性原理复盘后确认）**：原 §7.1 P3 第 4 项要求"移除 Material `Scaffold`"存在时序错误。`Scaffold` 是整套 Material 基础设施的宿主（ink 渲染祖先、SnackBar Messenger、SafeArea 语义）；业务 Material 控件要到 P11 才清零，若在 P3 提前移除，P3–P10 形成"兼容层真空"，实测导致 33 个测试失败（`InkWell`/`DropdownButton`/`Slider` 抛 `No Material widget found`）。**修订决议**：Material `Scaffold` 保留为过渡期兼容宿主直到 P11；`AppScaffold` 在 P3 建好但不启用，P11 与 flutter `Theme` 桥一起原子切换并移除。此决议替代 §7.1 P3 第 4 项原文；§3.3 架构图与 §12 P3 DoD 已同步。尝试过的"透明 Material 桥"补丁方案已否决（虽能把失败从 33 降到 2，但引入新 hack，不如保留原生 Scaffold 干净）。
+> - **一键门禁脚本（2026-11-26，P7 后新增）**：全部自动化门禁统一通过 `focustrail_flutter/tool/run_gates.mjs` 执行（在 `focustrail_flutter/` 目录下 `node tool/run_gates.mjs [--skip-builds]`），不要逐条手敲命令。脚本特性：串行执行（**严禁并发跑两个 flutter test/build——P7 实测并发会争抢 .dart_tool build 锁导致进程挂死 47 分钟**）、每步独立超时 + 日志落盘 `gates_log/`、golden 挂死自动 kill 重试一次、test/analyze 用 `--no-pub`。详见 §10.0。
+> - **P7 实测决议**：`AppSlider` 改为受控实现（`ShadSliderController` + `didUpdateWidget` 同步，替代 P3 的 ValueKey 重建——实测会在连续拖动时中断手势）；ShadSlider 轨道只有 tap 定位、pan 只绑 thumb、`onPanUpdate` 需第二个 move 事件才触发（widget 测试拖动必须分两步 move）。详见 §8.3。
 
 ---
 
@@ -171,7 +173,7 @@ app/platform/compat
 执行清单：
 
 1. 记录当前 Flutter、Dart、`pubspec.lock` 和 Git 基线。
-2. 在未改 UI 的状态下运行：
+2. 在未改 UI 的状态下运行（实际执行统一走 `tool/run_gates.mjs`，见 §10.0；下列命令仅列门禁清单）：
    - `dart format --set-exit-if-changed .`
    - `flutter analyze`
    - ~~`dart run custom_lint`~~（见执行补充决议：Dart 3.11 与 riverpod_lint 2.6.5 不兼容导致卡死，已移除该门禁）
@@ -678,6 +680,26 @@ Home 验收重点：
 ---
 
 ## 10. CI 门禁
+
+### 10.0 一键门禁脚本 `tool/run_gates.mjs`（P7 后新增，本地执行首选）
+
+所有阶段（P0–P11）的自动化门禁统一通过此脚本执行，**不要逐条手敲命令**：
+
+```bash
+cd focustrail_flutter
+node tool/run_gates.mjs              # 全量（含 web/apk 构建，约 25 分钟）
+node tool/run_gates.mjs --skip-builds  # 快速门禁（pub/format/analyze/layers/tests/golden，约 6 分钟）
+```
+
+环境变量可覆盖 SDK 路径：`FLUTTER_BIN` / `DART_BIN`（默认 `D:/flutter-3.47.9/bin/*.bat`）。
+
+行为约定：
+
+1. **严格串行**。两个 `flutter test`/`build` 并发会争抢 `.dart_tool` build 锁，可能把兄弟进程挂死在 loading 阶段（P7 实测挂死 47 分钟）。等待门禁结果时也不要并行手工再跑 flutter 命令。
+2. 每步独立超时 + 完整日志落盘 `gates_log/<时间戳>-<步骤>.log`（已 gitignore）。`flutter test` 卡在 loading（进程 CPU 近乎为 0）即视为挂死，超时后自动 `taskkill /T /F` 并重试；仅 golden 步骤允许超时重试一次，其余步骤失败立即中止后续步骤。
+3. 步骤顺序：pub-get → format-check → analyze → check-layers → tests（非 golden，`--no-pub`）→ golden（`--no-pub`）→ build-web → build-apk。`--no-pub` 依赖首步 pub-get 保证 package_config 一致；改动 pubspec 后直接跑脚本即可。
+4. 任一步骤失败先读 `gates_log/` 对应日志再修，不要凭 exit code 猜。
+5. 本脚本只覆盖自动化门禁；真机/多浏览器验收仍按 §10.3 物理设备冒烟人工执行。
 
 ### 10.1 `tool/check_layers.dart` 新规则
 
