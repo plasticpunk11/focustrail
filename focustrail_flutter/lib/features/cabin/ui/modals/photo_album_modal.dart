@@ -1,15 +1,34 @@
-import 'package:flutter/material.dart' hide Route;
+import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../../../../app/overlay_controller.dart';
 import '../../../../app/providers.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../../../app/theme/design_tokens.dart';
+import '../../../../core/widgets/app_button.dart';
+import '../../../../core/widgets/app_input.dart';
+import '../../../../core/widgets/app_select.dart';
+import '../../../../core/widgets/app_spinner.dart';
+import '../../../../core/widgets/app_surface.dart';
 import '../../../../core/widgets/fullscreen_page.dart';
-import '../../../../core/widgets/modal_ui.dart';
 import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/route.dart';
 import '../../../../domain/models/trip_photo.dart';
+
+/// 表单校验错误文案颜色：来自主题 destructive，保持单一主题来源。
+Color _formErrorColor(BuildContext context) =>
+    ShadTheme.of(context).colorScheme.destructive;
+
+/// 模态表单字段标签（原 ModalFieldLabel 的排版）。
+Widget _fieldLabel(String text, DesignTokens tokens) => Text(
+  text,
+  style: AppTextStyles.sans(
+    size: 12,
+    weight: FontWeight.w500,
+    color: tokens.inkMuted,
+  ),
+);
 
 /// 影集可选预设图（移动端不做本地上传，见附录 A）。
 const List<(String, String)> kPresetImages = <(String, String)>[
@@ -56,7 +75,7 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
     if (catalog == null) {
       return ColoredBox(
         color: tokens.bgCanvas,
-        child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+        child: const Center(child: AppSpinner(size: 20)),
       );
     }
     _routeId ??= catalog.routes.first.id;
@@ -76,12 +95,15 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
       subtitle: '照片墙 · 记忆定格',
       onClose: _close,
       trailing: selected == null
-          ? ModalPillButton(
+          ? AppButton(
               label: _adding ? '返回影集' : '挂上新照片',
-              icon: _adding
-                  ? Icons.arrow_back
-                  : Icons.add_photo_alternate_outlined,
-              onTap: () => setState(() {
+              variant: AppButtonVariant.outline,
+              height: 40,
+              icon: Icon(
+                _adding ? LucideIcons.arrowLeft : LucideIcons.imagePlus,
+                size: 14,
+              ),
+              onPressed: () => setState(() {
                 _adding = !_adding;
                 _error = null;
               }),
@@ -100,7 +122,7 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
       children: <Widget>[
-        const ModalFieldLabel(text: '选择照片画面'),
+        _fieldLabel('选择照片画面', tokens),
         const SizedBox(height: 8),
         ClipRRect(
           borderRadius: BorderRadius.circular(16),
@@ -177,13 +199,13 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
           ],
         ),
         const SizedBox(height: 16),
-        const ModalFieldLabel(text: '关联路线'),
+        _fieldLabel('关联路线', tokens),
         const SizedBox(height: 6),
-        ModalDropdown<String>(
-          value: _routeId!,
-          items: <(String, String)>[
-            for (final Route route in catalog.routes) (route.id, route.name),
-          ],
+        AppSelect<String>(
+          initialValue: _routeId,
+          options: <String, String>{
+            for (final Route route in catalog.routes) route.id: route.name,
+          },
           onChanged: (String value) => setState(() => _routeId = value),
         ),
         const SizedBox(height: 16),
@@ -195,11 +217,11 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  const ModalFieldLabel(text: '地点标注'),
+                  _fieldLabel('地点标注', tokens),
                   const SizedBox(height: 6),
-                  ModalTextField(
+                  AppInput(
                     controller: _location,
-                    hint: '例如：四姑娘山 · 长坪沟',
+                    placeholder: '例如：四姑娘山 · 长坪沟',
                     maxLength: 28,
                   ),
                 ],
@@ -210,11 +232,11 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  const ModalFieldLabel(text: '海拔 (m)'),
+                  _fieldLabel('海拔 (m)', tokens),
                   const SizedBox(height: 6),
-                  ModalTextField(
+                  AppInput(
                     controller: _elevation,
-                    hint: '3400',
+                    placeholder: '3400',
                     keyboardType: TextInputType.number,
                   ),
                 ],
@@ -223,27 +245,30 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
           ],
         ),
         const SizedBox(height: 16),
-        const ModalFieldLabel(text: '照片配文'),
+        _fieldLabel('照片配文', tokens),
         const SizedBox(height: 6),
-        ModalTextField(
+        AppInput(
           controller: _caption,
-          hint: '写下这张照片背后的风景与时刻…',
+          placeholder: '写下这张照片背后的风景与时刻…',
           maxLength: 180,
           maxLines: 3,
-          minLines: 3,
         ),
         if (_error != null) ...<Widget>[
           const SizedBox(height: 10),
           Text(
             _error!,
-            style: AppTextStyles.sans(size: 12, color: modalErrorColor),
+            style: AppTextStyles.sans(
+              size: 12,
+              color: _formErrorColor(context),
+            ),
           ),
         ],
         const SizedBox(height: 20),
-        ModalPrimaryAction(
-          label: _saving ? '保存中…' : '挂到基地照片墙',
-          enabled: !_saving,
-          onTap: _save,
+        AppButton(
+          label: '挂到基地照片墙',
+          expand: true,
+          isBusy: _saving,
+          onPressed: _save,
         ),
       ],
     );
@@ -282,11 +307,7 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
                 ),
                 child: Row(
                   children: <Widget>[
-                    Icon(
-                      Icons.delete_outline,
-                      size: 14,
-                      color: tokens.inkMuted,
-                    ),
+                    Icon(LucideIcons.trash2, size: 14, color: tokens.inkMuted),
                     const SizedBox(width: 5),
                     Text(
                       '取下照片',
@@ -332,7 +353,7 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
                     Row(
                       children: <Widget>[
                         Icon(
-                          Icons.place_outlined,
+                          LucideIcons.mapPin,
                           size: 12,
                           color: tokens.inkMuted,
                         ),
@@ -398,15 +419,11 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
       return ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
         children: <Widget>[
-          ModalCard(
+          AppSurface(
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
             child: Column(
               children: <Widget>[
-                Icon(
-                  Icons.photo_camera_outlined,
-                  size: 26,
-                  color: tokens.inkMuted,
-                ),
+                Icon(LucideIcons.camera, size: 26, color: tokens.inkMuted),
                 const SizedBox(height: 8),
                 Text(
                   '照片墙还是空的',

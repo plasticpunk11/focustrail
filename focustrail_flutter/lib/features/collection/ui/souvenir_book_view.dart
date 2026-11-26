@@ -1,10 +1,12 @@
-import 'package:flutter/material.dart' hide Route;
+import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/overlay_controller.dart';
 import '../../../app/providers.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/design_tokens.dart';
+import '../../../core/widgets/app_spinner.dart';
 import '../../../core/widgets/fullscreen_page.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/route.dart';
@@ -25,7 +27,7 @@ class SouvenirBookView extends ConsumerWidget {
     if (catalog == null) {
       return ColoredBox(
         color: tokens.bgCanvas,
-        child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+        child: const Center(child: AppSpinner(size: 20)),
       );
     }
 
@@ -129,7 +131,7 @@ class SouvenirBookView extends ConsumerWidget {
                   border: Border.all(color: tokens.hairline),
                 ),
                 child: Icon(
-                  Icons.auto_awesome_outlined,
+                  LucideIcons.sparkles,
                   size: 28,
                   color: tokens.inkPrimary,
                 ),
@@ -238,7 +240,7 @@ class _SouvenirTile extends StatelessWidget {
                   border: Border.all(color: tokens.hairline),
                 ),
                 child: Icon(
-                  owned ? Icons.auto_awesome_outlined : Icons.lock_outline,
+                  owned ? LucideIcons.sparkles : LucideIcons.lock,
                   size: 17,
                   color: owned ? tokens.inkPrimary : tokens.inkMuted,
                 ),

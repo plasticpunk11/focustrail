@@ -1,11 +1,14 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/derived_providers.dart';
 import '../../../app/overlay_controller.dart';
 import '../../../app/providers.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/design_tokens.dart';
+import '../../../core/widgets/app_progress.dart';
+import '../../../core/widgets/app_spinner.dart';
 import '../../../core/widgets/fullscreen_page.dart';
 import '../../../domain/models/achievement.dart';
 import '../../../domain/models/catalog.dart';
@@ -25,7 +28,7 @@ class AchievementBookView extends ConsumerWidget {
     if (catalog == null) {
       return ColoredBox(
         color: tokens.bgCanvas,
-        child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+        child: const Center(child: AppSpinner(size: 20)),
       );
     }
 
@@ -98,14 +101,14 @@ class _AchievementCard extends StatelessWidget {
                 width: 36,
                 height: 36,
                 decoration: BoxDecoration(
-                  color: unlocked ? tokens.ctaBg : Colors.transparent,
+                  color: unlocked ? tokens.ctaBg : const Color(0x00000000),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: unlocked ? Colors.transparent : tokens.hairline,
+                    color: unlocked ? const Color(0x00000000) : tokens.hairline,
                   ),
                 ),
                 child: Icon(
-                  unlocked ? Icons.check : Icons.workspace_premium_outlined,
+                  unlocked ? LucideIcons.check : LucideIcons.award,
                   size: 17,
                   color: unlocked ? tokens.ctaInk : tokens.inkMuted,
                 ),
@@ -143,14 +146,11 @@ class _AchievementCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: LinearProgressIndicator(
-              value: pct / 100,
-              minHeight: 4,
-              backgroundColor: tokens.bgElevated,
-              valueColor: AlwaysStoppedAnimation<Color>(tokens.inkPrimary),
-            ),
+          AppProgress(
+            value: pct / 100,
+            height: 4,
+            semanticsLabel:
+                '${achievement.title}进度 $current/${achievement.target}',
           ),
         ],
       ),

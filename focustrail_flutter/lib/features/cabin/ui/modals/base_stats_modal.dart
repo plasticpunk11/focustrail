@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show TextInputAction;
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../app/derived_providers.dart';
 import '../../../../app/overlay_controller.dart';
@@ -7,8 +9,12 @@ import '../../../../app/providers.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/utils/format.dart';
+import '../../../../core/widgets/app_input.dart';
+import '../../../../core/widgets/app_section_header.dart';
+import '../../../../core/widgets/app_separator.dart';
+import '../../../../core/widgets/app_spinner.dart';
+import '../../../../core/widgets/app_surface.dart';
 import '../../../../core/widgets/fullscreen_page.dart';
-import '../../../../core/widgets/modal_ui.dart';
 import '../../../../domain/models/achievement.dart';
 import '../../../../domain/models/app_state_data.dart';
 import '../../../../domain/models/catalog.dart';
@@ -50,7 +56,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
     if (catalog == null) {
       return ColoredBox(
         color: tokens.bgCanvas,
-        child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+        child: const Center(child: AppSpinner(size: 20)),
       );
     }
 
@@ -71,7 +77,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
         children: <Widget>[
-          ModalCard(
+          AppSurface(
             child: Column(
               children: <Widget>[
                 Row(
@@ -100,7 +106,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
                       ),
                     ),
                     const Icon(
-                      Icons.local_fire_department,
+                      LucideIcons.flame,
                       size: 16,
                       color: Color(0xFFF59E0B),
                     ),
@@ -115,7 +121,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
                   ],
                 ),
                 const SizedBox(height: 12),
-                Divider(height: 1, color: tokens.hairline),
+                const AppSeparator(),
                 const SizedBox(height: 12),
                 Row(
                   children: <Widget>[
@@ -132,7 +138,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
                         children: <Widget>[
                           SizedBox(
                             width: 112,
-                            child: ModalTextField(
+                            child: AppInput(
                               controller: _name,
                               maxLength: 12,
                               textInputAction: TextInputAction.done,
@@ -150,7 +156,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: Icon(
-                                Icons.check,
+                                LucideIcons.check,
                                 size: 16,
                                 color: tokens.ctaInk,
                               ),
@@ -177,7 +183,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
                             ),
                             const SizedBox(width: 4),
                             Icon(
-                              Icons.edit_outlined,
+                              LucideIcons.penLine,
                               size: 14,
                               color: tokens.inkMuted,
                             ),
@@ -190,7 +196,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
             ),
           ),
           const SizedBox(height: 16),
-          ModalCard(
+          AppSurface(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
             child: Row(
               children: <Widget>[
@@ -218,13 +224,13 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
             ),
           ),
           const SizedBox(height: 20),
-          const ModalSectionTitle(text: '室内物件索引'),
+          const AppSectionHeader(title: '室内物件索引', showDivider: false),
           const SizedBox(height: 8),
           Row(
             children: <Widget>[
               Expanded(
                 child: _IndexTile(
-                  icon: Icons.menu_book_outlined,
+                  icon: LucideIcons.bookOpen,
                   label: '书桌 · 日记',
                   count: '${stats.journalCount}',
                   tokens: tokens,
@@ -236,7 +242,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
               const SizedBox(width: 10),
               Expanded(
                 child: _IndexTile(
-                  icon: Icons.photo_camera_outlined,
+                  icon: LucideIcons.camera,
                   label: '照片墙 · 影集',
                   count: '${stats.photoCount}',
                   tokens: tokens,
@@ -251,7 +257,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
             children: <Widget>[
               Expanded(
                 child: _IndexTile(
-                  icon: Icons.auto_awesome_outlined,
+                  icon: LucideIcons.sparkles,
                   label: '陈列柜 · 纪念品',
                   count: '${stats.souvenirCount}/${catalog.routes.length}',
                   tokens: tokens,
@@ -262,7 +268,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
               const SizedBox(width: 10),
               Expanded(
                 child: _IndexTile(
-                  icon: Icons.workspace_premium_outlined,
+                  icon: LucideIcons.award,
                   label: '壁炉 · 成就',
                   count: '$unlockedAchievements/${achievements.length}',
                   tokens: tokens,
@@ -274,7 +280,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
           ),
           const SizedBox(height: 10),
           _IndexTile(
-            icon: Icons.visibility_outlined,
+            icon: LucideIcons.eye,
             label: '明信片架 · 沿途野生物与风景奇遇',
             count: '${stats.encounterCount}/${catalog.encounters.length}',
             tokens: tokens,
@@ -284,11 +290,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              Icon(
-                Icons.calendar_today_outlined,
-                size: 13,
-                color: tokens.inkMuted,
-              ),
+              Icon(LucideIcons.calendar, size: 13, color: tokens.inkMuted),
               const SizedBox(width: 5),
               Flexible(
                 child: Text(

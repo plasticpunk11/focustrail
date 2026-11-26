@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:focustrail_flutter/app/overlay_controller.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
 import 'package:focustrail_flutter/data/repositories/settings_repository.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/user_settings.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../helpers/app_harness.dart';
 import '../../helpers/sqlite_native.dart';
@@ -36,7 +36,8 @@ void main() {
     await tester.tap(find.text('写一篇日记'));
     await tester.pumpAndSettle();
 
-    final Finder fields = find.byType(TextField);
+    // AppInput（ShadInput/ShadTextarea）内部统一走 EditableText。
+    final Finder fields = find.byType(EditableText);
     expect(fields, findsNWidgets(2));
     await tester.enterText(fields.at(0), '测试日记 · 山脊黄昏');
     await tester.enterText(fields.at(1), '今天专注了两小时，风穿过林线的时候心很静。');
@@ -58,7 +59,7 @@ void main() {
     );
 
     // 删除刚建的那篇。
-    await tester.tap(find.byIcon(Icons.delete_outline).first);
+    await tester.tap(find.byIcon(LucideIcons.trash2).first);
     await tester.pumpAndSettle();
     expect(find.text('山行日记 (3)'), findsOneWidget);
     final List<JournalEntryRow> after = await harness.db
@@ -100,7 +101,7 @@ void main() {
     await tester.tap(find.text('挂上新照片'));
     await tester.pumpAndSettle();
 
-    final Finder fields = find.byType(TextField);
+    final Finder fields = find.byType(EditableText);
     expect(fields, findsNWidgets(3));
     await tester.enterText(fields.at(0), '川西 · 测试山谷');
     await tester.enterText(fields.at(1), '3400');
@@ -145,10 +146,10 @@ void main() {
     expect(find.text('Lv.2 · 山脊基地'), findsOneWidget);
     expect(find.text('壁炉 Lv.2'), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.edit_outlined));
+    await tester.tap(find.byIcon(LucideIcons.penLine));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), '雪线行者');
-    await tester.tap(find.byIcon(Icons.check));
+    await tester.enterText(find.byType(EditableText), '雪线行者');
+    await tester.tap(find.byIcon(LucideIcons.check));
     await tester.pumpAndSettle();
 
     final UserSettings saved = await SettingsRepository(harness.db).get();

@@ -1,8 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../app/theme/app_theme.dart';
 import '../../../../app/theme/design_tokens.dart';
-import '../../../../core/widgets/modal_ui.dart';
+import '../../../../core/utils/format.dart';
+import '../../../../core/widgets/app_separator.dart';
 import '../../../../domain/models/encounter.dart';
 import '../../../../domain/models/enums.dart';
 import '../../../../shared/painting/postcard_painter.dart';
@@ -65,9 +67,9 @@ class EncounterPostcardCard extends StatelessWidget {
                       begin: Alignment.bottomCenter,
                       end: Alignment.topCenter,
                       colors: <Color>[
-                        Colors.black.withValues(alpha: 0.55),
-                        Colors.transparent,
-                        Colors.black.withValues(alpha: 0.2),
+                        const Color(0xFF000000).withValues(alpha: 0.55),
+                        const Color(0x00000000),
+                        const Color(0xFF000000).withValues(alpha: 0.2),
                       ],
                       stops: const <double>[0, 0.5, 1],
                     ),
@@ -80,11 +82,9 @@ class EncounterPostcardCard extends StatelessWidget {
                   child: Row(
                     children: <Widget>[
                       Icon(
-                        wildlife
-                            ? Icons.visibility_outlined
-                            : Icons.terrain_outlined,
+                        wildlife ? LucideIcons.eye : LucideIcons.mountain,
                         size: 13,
-                        color: Colors.white.withValues(alpha: 0.9),
+                        color: const Color(0xFFFFFFFF).withValues(alpha: 0.9),
                       ),
                       const SizedBox(width: 5),
                       Expanded(
@@ -95,7 +95,9 @@ class EncounterPostcardCard extends StatelessWidget {
                           style: AppTextStyles.sans(
                             size: 11,
                             weight: FontWeight.w500,
-                            color: Colors.white.withValues(alpha: 0.9),
+                            color: const Color(
+                              0xFFFFFFFF,
+                            ).withValues(alpha: 0.9),
                           ),
                         ),
                       ),
@@ -104,7 +106,7 @@ class EncounterPostcardCard extends StatelessWidget {
                         '${encounter.elevationM.round()} m',
                         style: AppTextStyles.mono(
                           size: 11,
-                          color: Colors.white.withValues(alpha: 0.9),
+                          color: const Color(0xFFFFFFFF).withValues(alpha: 0.9),
                         ),
                       ),
                     ],
@@ -123,7 +125,7 @@ class EncounterPostcardCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.mono(
                           size: 10,
-                          color: Colors.white.withValues(alpha: 0.8),
+                          color: const Color(0xFFFFFFFF).withValues(alpha: 0.8),
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -134,7 +136,7 @@ class EncounterPostcardCard extends StatelessWidget {
                         style: AppTextStyles.editorial(
                           size: 18,
                           weight: FontWeight.w600,
-                          color: Colors.white,
+                          color: const Color(0xFFFFFFFF),
                         ),
                       ),
                     ],
@@ -158,7 +160,7 @@ class EncounterPostcardCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  Divider(height: 1, color: tokens.hairline),
+                  const AppSeparator(),
                   const SizedBox(height: 8),
                   Row(
                     children: <Widget>[
@@ -176,7 +178,7 @@ class EncounterPostcardCard extends StatelessWidget {
                       Text(
                         obtainedAt == null
                             ? '本次新收录'
-                            : modalDateLabel(obtainedAt!),
+                            : formatDateZh(obtainedAt!),
                         style: AppTextStyles.mono(
                           size: 11,
                           color: tokens.inkMuted,

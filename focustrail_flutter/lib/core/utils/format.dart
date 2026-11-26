@@ -29,3 +29,11 @@ String formatTimerMmSs(double totalSeconds) {
 
 /// `M月D日`。
 String formatMonthDay(DateTime date) => '${date.month}月${date.day}日';
+
+/// Web `toLocaleDateString('zh-CN', {year, month: 'short', day})` 的等价物。
+/// 非 ISO 输入原样截断返回前 10 位。
+String formatDateZh(String iso) {
+  final DateTime? date = DateTime.tryParse(iso)?.toLocal();
+  if (date == null) return iso.length >= 10 ? iso.substring(0, 10) : iso;
+  return '${date.year}年${date.month}月${date.day}日';
+}

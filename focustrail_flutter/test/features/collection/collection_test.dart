@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart' show Scrollable;
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:focustrail_flutter/app/overlay_controller.dart';
 
 import '../../helpers/app_harness.dart';
@@ -27,8 +26,14 @@ void main() {
     expect(find.text('未获得纪念品'), findsNWidgets(8));
     expect(find.text('已获得'), findsNothing);
 
-    // 点击已获得的纪念品（第一枚）→ 详情含故事与路线入口。
-    await tester.tap(find.byIcon(Icons.auto_awesome_outlined).first);
+    // 点击已获得的纪念品（种子解锁「西山松果刻章」）→ 详情含故事与路线入口。
+    final Finder ownedTile = find.text('西山松果刻章');
+    await tester.scrollUntilVisible(
+      ownedTile,
+      160,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(ownedTile);
     await tester.pumpAndSettle();
     expect(find.textContaining('查看对应路线'), findsOneWidget);
 

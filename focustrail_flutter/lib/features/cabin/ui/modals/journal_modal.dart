@@ -1,15 +1,36 @@
-import 'package:flutter/material.dart' hide Route;
+import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../../../../app/overlay_controller.dart';
 import '../../../../app/providers.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../../../app/theme/design_tokens.dart';
+import '../../../../core/utils/format.dart';
+import '../../../../core/widgets/app_button.dart';
+import '../../../../core/widgets/app_input.dart';
+import '../../../../core/widgets/app_select.dart';
+import '../../../../core/widgets/app_separator.dart';
+import '../../../../core/widgets/app_spinner.dart';
+import '../../../../core/widgets/app_surface.dart';
 import '../../../../core/widgets/fullscreen_page.dart';
-import '../../../../core/widgets/modal_ui.dart';
 import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/journal_entry.dart';
 import '../../../../domain/models/route.dart';
+
+/// 表单校验错误文案颜色：来自主题 destructive，保持单一主题来源。
+Color _formErrorColor(BuildContext context) =>
+    ShadTheme.of(context).colorScheme.destructive;
+
+/// 模态表单字段标签（原 ModalFieldLabel 的排版）。
+Widget _fieldLabel(String text, DesignTokens tokens) => Text(
+  text,
+  style: AppTextStyles.sans(
+    size: 12,
+    weight: FontWeight.w500,
+    color: tokens.inkMuted,
+  ),
+);
 
 const List<String> kMoodPresets = <String>[
   '沉静心流',
@@ -63,7 +84,7 @@ class _JournalModalState extends ConsumerState<JournalModal> {
     if (catalog == null) {
       return ColoredBox(
         color: tokens.bgCanvas,
-        child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+        child: const Center(child: AppSpinner(size: 20)),
       );
     }
 
@@ -73,10 +94,15 @@ class _JournalModalState extends ConsumerState<JournalModal> {
       title: '山行日记 (${entries.length})',
       subtitle: '书桌 · 旅途日记本',
       onClose: _close,
-      trailing: ModalPillButton(
+      trailing: AppButton(
         label: _composing ? '返回阅读' : '写一篇日记',
-        icon: _composing ? Icons.arrow_back : Icons.add,
-        onTap: () => setState(() {
+        variant: AppButtonVariant.outline,
+        height: 40,
+        icon: Icon(
+          _composing ? LucideIcons.arrowLeft : LucideIcons.plus,
+          size: 14,
+        ),
+        onPressed: () => setState(() {
           _composing = !_composing;
           _error = null;
         }),
@@ -88,25 +114,26 @@ class _JournalModalState extends ConsumerState<JournalModal> {
   }
 
   Widget _buildCompose(TrailCatalog catalog) {
+    final DesignTokens tokens = context.tokens;
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
       children: <Widget>[
-        const ModalFieldLabel(text: '关联路线'),
+        _fieldLabel('关联路线', tokens),
         const SizedBox(height: 6),
-        ModalDropdown<String>(
-          value: _routeId!,
-          items: <(String, String)>[
+        AppSelect<String>(
+          initialValue: _routeId,
+          options: <String, String>{
             for (final Route route in catalog.routes)
-              (route.id, '${route.name} · ${route.region}'),
-          ],
+              route.id: '${route.name} · ${route.region}',
+          },
           onChanged: (String value) => setState(() => _routeId = value),
         ),
         const SizedBox(height: 16),
-        const ModalFieldLabel(text: '日记标题'),
+        _fieldLabel('日记标题', tokens),
         const SizedBox(height: 6),
-        ModalTextField(
+        AppInput(
           controller: _title,
-          hint: '例如：翻过山脊后的静谧黄昏',
+          placeholder: '例如：翻过山脊后的静谧黄昏',
           maxLength: 40,
         ),
         const SizedBox(height: 16),
@@ -117,14 +144,13 @@ class _JournalModalState extends ConsumerState<JournalModal> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  const ModalFieldLabel(text: '心境'),
+                  _fieldLabel('心境', tokens),
                   const SizedBox(height: 6),
-                  ModalDropdown<String>(
-                    value: _mood,
-                    compact: true,
-                    items: <(String, String)>[
-                      for (final String mood in kMoodPresets) (mood, mood),
-                    ],
+                  AppSelect<String>(
+                    options: <String, String>{
+                      for (final String mood in kMoodPresets) mood: mood,
+                    },
+                    initialValue: _mood,
                     onChanged: (String value) => setState(() => _mood = value),
                   ),
                 ],
@@ -135,15 +161,14 @@ class _JournalModalState extends ConsumerState<JournalModal> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  const ModalFieldLabel(text: '天气'),
+                  _fieldLabel('天气', tokens),
                   const SizedBox(height: 6),
-                  ModalDropdown<String>(
-                    value: _weather,
-                    compact: true,
-                    items: <(String, String)>[
+                  AppSelect<String>(
+                    options: <String, String>{
                       for (final String weather in kWeatherPresets)
-                        (weather, weather),
-                    ],
+                        weather: weather,
+                    },
+                    initialValue: _weather,
                     onChanged: (String value) =>
                         setState(() => _weather = value),
                   ),
@@ -153,27 +178,30 @@ class _JournalModalState extends ConsumerState<JournalModal> {
           ],
         ),
         const SizedBox(height: 16),
-        const ModalFieldLabel(text: '日记正文'),
+        _fieldLabel('日记正文', tokens),
         const SizedBox(height: 6),
-        ModalTextField(
+        AppInput(
           controller: _content,
-          hint: '写下这段专注旅程的心绪、断点时刻或灵感片段…',
+          placeholder: '写下这段专注旅程的心绪、断点时刻或灵感片段…',
           maxLength: 500,
           maxLines: 5,
-          minLines: 5,
         ),
         if (_error != null) ...<Widget>[
           const SizedBox(height: 10),
           Text(
             _error!,
-            style: AppTextStyles.sans(size: 12, color: modalErrorColor),
+            style: AppTextStyles.sans(
+              size: 12,
+              color: _formErrorColor(context),
+            ),
           ),
         ],
         const SizedBox(height: 20),
-        ModalPrimaryAction(
-          label: _saving ? '保存中…' : '合上日记本并保存',
-          enabled: !_saving,
-          onTap: _save,
+        AppButton(
+          label: '合上日记本并保存',
+          expand: true,
+          isBusy: _saving,
+          onPressed: _save,
         ),
       ],
     );
@@ -221,15 +249,11 @@ class _JournalModalState extends ConsumerState<JournalModal> {
         ),
         const SizedBox(height: 12),
         if (filtered.isEmpty)
-          ModalCard(
+          AppSurface(
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
             child: Column(
               children: <Widget>[
-                Icon(
-                  Icons.menu_book_outlined,
-                  size: 26,
-                  color: tokens.inkMuted,
-                ),
+                Icon(LucideIcons.bookOpen, size: 26, color: tokens.inkMuted),
                 const SizedBox(height: 8),
                 Text(
                   '书桌上还没有这一线的笔记',
@@ -326,7 +350,7 @@ class _JournalCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ModalCard(
+    return AppSurface(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -338,7 +362,7 @@ class _JournalCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      '${modalDateLabel(entry.createdAt)} · ${entry.mood} · '
+                      '${formatDateZh(entry.createdAt)} · ${entry.mood} · '
                       '${entry.weather}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -370,7 +394,7 @@ class _JournalCard extends StatelessWidget {
                     border: Border.all(color: tokens.hairline),
                   ),
                   child: Icon(
-                    Icons.delete_outline,
+                    LucideIcons.trash2,
                     size: 16,
                     color: tokens.inkMuted,
                   ),
@@ -389,7 +413,7 @@ class _JournalCard extends StatelessWidget {
           ),
           if (route != null) ...<Widget>[
             const SizedBox(height: 10),
-            Divider(height: 1, color: tokens.hairline),
+            const AppSeparator(),
             const SizedBox(height: 8),
             Row(
               children: <Widget>[
@@ -446,7 +470,7 @@ class _FilterChip extends StatelessWidget {
             color: selected ? tokens.ctaBg : tokens.bgSurface,
             borderRadius: BorderRadius.circular(999),
             border: Border.all(
-              color: selected ? Colors.transparent : tokens.hairline,
+              color: selected ? const Color(0x00000000) : tokens.hairline,
             ),
           ),
           child: Text(

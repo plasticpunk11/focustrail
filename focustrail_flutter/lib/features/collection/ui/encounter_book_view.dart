@@ -1,14 +1,18 @@
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart' hide Route;
+import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../app/feedback/toast.dart';
 import '../../../app/overlay_controller.dart';
 import '../../../app/providers.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/design_tokens.dart';
+import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_segmented_control.dart';
+import '../../../core/widgets/app_spinner.dart';
 import '../../../core/widgets/fullscreen_page.dart';
-import '../../../core/widgets/modal_ui.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/encounter.dart';
 import '../../../domain/models/enums.dart';
@@ -45,7 +49,7 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
     if (catalog == null) {
       return ColoredBox(
         color: tokens.bgCanvas,
-        child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+        child: const Center(child: AppSpinner(size: 20)),
       );
     }
 
@@ -69,12 +73,14 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
       onClose: _close,
       trailing: selected == null
           ? null
-          : ModalPillButton(
-              label: _saving ? '生成中…' : '保存明信片 PNG',
-              icon: Icons.download_outlined,
-              filled: false,
-              enabled: !_saving,
-              onTap: () => _savePostcard(selected!, catalog, settings.nickname),
+          : AppButton(
+              label: '保存明信片 PNG',
+              variant: AppButtonVariant.outline,
+              height: 40,
+              icon: const Icon(LucideIcons.download, size: 14),
+              isBusy: _saving,
+              onPressed: () =>
+                  _savePostcard(selected!, catalog, settings.nickname),
             ),
       child: selected != null
           ? _buildDetail(selected, catalog, obtainedAt, tokens)
@@ -120,38 +126,16 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: tokens.hairline),
           ),
-          child: Row(
-            children: <Widget>[
+          child: AppSegmentedControl<EncounterBookFilter>(
+            label: '明信片筛选',
+            expand: true,
+            value: filter,
+            options: <EncounterBookFilter, String>{
               for (final EncounterBookFilter item in EncounterBookFilter.values)
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () => ref
-                        .read(encounterBookFilterProvider.notifier)
-                        .select(item),
-                    behavior: HitTestBehavior.opaque,
-                    child: Container(
-                      constraints: const BoxConstraints(minHeight: 36),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: filter == item
-                            ? tokens.ctaBg
-                            : Colors.transparent,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Text(
-                        item.label,
-                        style: AppTextStyles.sans(
-                          size: 12,
-                          weight: FontWeight.w500,
-                          color: filter == item
-                              ? tokens.ctaInk
-                              : tokens.inkMuted,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-            ],
+                item: item.label,
+            },
+            onChanged: (EncounterBookFilter item) =>
+                ref.read(encounterBookFilterProvider.notifier).select(item),
           ),
         ),
         const SizedBox(height: 12),
@@ -165,11 +149,7 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
             ),
             child: Column(
               children: <Widget>[
-                Icon(
-                  Icons.visibility_outlined,
-                  size: 26,
-                  color: tokens.inkMuted,
-                ),
+                Icon(LucideIcons.eye, size: 26, color: tokens.inkMuted),
                 const SizedBox(height: 8),
                 Text(
                   '暂无已解锁的明信片',
@@ -278,11 +258,7 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
                 ),
                 child: Row(
                   children: <Widget>[
-                    Icon(
-                      Icons.share_outlined,
-                      size: 14,
-                      color: tokens.inkPrimary,
-                    ),
+                    Icon(LucideIcons.share, size: 14, color: tokens.inkPrimary),
                     const SizedBox(width: 5),
                     Text(
                       '分享',
@@ -382,9 +358,7 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
   }
 
   void _toast(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
-    );
+    showAppToast(context, message: message);
   }
 
   void _close() {
@@ -427,14 +401,12 @@ class _LockedEncounterTile extends StatelessWidget {
               Row(
                 children: <Widget>[
                   Icon(
-                    wildlife
-                        ? Icons.visibility_outlined
-                        : Icons.terrain_outlined,
+                    wildlife ? LucideIcons.eye : LucideIcons.mountain,
                     size: 14,
                     color: tokens.inkMuted,
                   ),
                   const Spacer(),
-                  Icon(Icons.lock_outline, size: 14, color: tokens.inkMuted),
+                  Icon(LucideIcons.lock, size: 14, color: tokens.inkMuted),
                 ],
               ),
               const SizedBox(height: 26),

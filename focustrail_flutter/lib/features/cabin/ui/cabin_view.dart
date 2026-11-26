@@ -1,8 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/navigation_tab.dart';
 import '../../../app/overlay_controller.dart';
@@ -184,59 +185,49 @@ class _CabinViewState extends ConsumerState<CabinView>
         offset: Offset(centerX, screen.dy),
         child: FractionalTranslation(
           translation: const Offset(-0.5, -0.5),
-          child: Material(
-            color: hud.background,
-            borderRadius: BorderRadius.circular(12),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(12),
-              onTapDown: (_) => _motion.setActive(spec.id),
-              onTap: () {
-                _motion.setActive(null);
-                _select(spec.id);
-              },
-              onTapCancel: () => _motion.setActive(null),
-              child: Container(
-                constraints: const BoxConstraints(minHeight: 34),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 6,
-                ),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: hud.border),
-                  boxShadow: <BoxShadow>[
-                    BoxShadow(
-                      color: Colors.black.withValues(
-                        alpha: hud.isNight ? 0.3 : 0.08,
-                      ),
-                      blurRadius: 8,
-                      offset: const Offset(0, 3),
+          child: GestureDetector(
+            onTapDown: (_) => _motion.setActive(spec.id),
+            onTap: () {
+              _motion.setActive(null);
+              _select(spec.id);
+            },
+            onTapCancel: () => _motion.setActive(null),
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 34),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(
+                color: hud.background,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: hud.border),
+                boxShadow: <BoxShadow>[
+                  BoxShadow(
+                    color: const Color(
+                      0xFF000000,
+                    ).withValues(alpha: hud.isNight ? 0.3 : 0.08),
+                    blurRadius: 8,
+                    offset: const Offset(0, 3),
+                  ),
+                ],
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Text(
+                    spec.id.label,
+                    style: AppTextStyles.sans(
+                      size: 11,
+                      weight: FontWeight.w500,
+                      color: hud.ink,
                     ),
-                  ],
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
+                  ),
+                  if (badge != null) ...<Widget>[
+                    const SizedBox(width: 4),
                     Text(
-                      spec.id.label,
-                      style: AppTextStyles.sans(
-                        size: 11,
-                        weight: FontWeight.w500,
-                        color: hud.ink,
-                      ),
+                      badge,
+                      style: AppTextStyles.mono(size: 11, color: hud.inkMuted),
                     ),
-                    if (badge != null) ...<Widget>[
-                      const SizedBox(width: 4),
-                      Text(
-                        badge,
-                        style: AppTextStyles.mono(
-                          size: 11,
-                          color: hud.inkMuted,
-                        ),
-                      ),
-                    ],
                   ],
-                ),
+                ],
               ),
             ),
           ),
@@ -320,7 +311,7 @@ class _CabinViewState extends ConsumerState<CabinView>
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               Icon(
-                Icons.sell_outlined,
+                LucideIcons.tag,
                 size: 14,
                 color: hud.ink.withValues(alpha: 0.85),
               ),
@@ -346,7 +337,7 @@ class _CabinViewState extends ConsumerState<CabinView>
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               Icon(
-                Icons.shopping_bag_outlined,
+                LucideIcons.shoppingBag,
                 size: 14,
                 color: hud.ink.withValues(alpha: 0.85),
               ),
@@ -414,13 +405,13 @@ class _CabinViewState extends ConsumerState<CabinView>
   }
 
   IconData _dockIcon(CabinObjectId id) => switch (id) {
-    CabinObjectId.desk => Icons.book_outlined,
-    CabinObjectId.cabinet => Icons.auto_awesome_outlined,
-    CabinObjectId.postcardrack => Icons.travel_explore,
-    CabinObjectId.photos => Icons.photo_camera_outlined,
-    CabinObjectId.sofa => Icons.weekend_outlined,
-    CabinObjectId.fireplace => Icons.local_fire_department_outlined,
-    CabinObjectId.maptable => Icons.map_outlined,
+    CabinObjectId.desk => LucideIcons.book,
+    CabinObjectId.cabinet => LucideIcons.sparkles,
+    CabinObjectId.postcardrack => LucideIcons.globe,
+    CabinObjectId.photos => LucideIcons.camera,
+    CabinObjectId.sofa => LucideIcons.armchair,
+    CabinObjectId.fireplace => LucideIcons.flame,
+    CabinObjectId.maptable => LucideIcons.map,
   };
 
   /// 物件动作映射（与 Web `handleSelectObject` 一一对应）。
@@ -461,7 +452,7 @@ class _HudSurface {
   Color get inkMuted => ink.withValues(alpha: 0.62);
 
   Color get border => isNight
-      ? Colors.white.withValues(alpha: 0.15)
+      ? const Color(0xFFFFFFFF).withValues(alpha: 0.15)
       : const Color(0xFF23211E).withValues(alpha: 0.15);
 }
 
@@ -480,33 +471,29 @@ class _HudButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: hud.background,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: onTap,
-        child: Container(
-          constraints: BoxConstraints(minHeight: dense ? 44 : 44),
-          padding: EdgeInsets.symmetric(
-            horizontal: dense ? 10 : 12,
-            vertical: dense ? 8 : 9,
-          ),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: hud.border),
-            boxShadow: <BoxShadow>[
-              BoxShadow(
-                color: Colors.black.withValues(
-                  alpha: hud.isNight ? 0.28 : 0.07,
-                ),
-                blurRadius: 8,
-                offset: const Offset(0, 3),
-              ),
-            ],
-          ),
-          child: child,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        constraints: BoxConstraints(minHeight: dense ? 44 : 44),
+        padding: EdgeInsets.symmetric(
+          horizontal: dense ? 10 : 12,
+          vertical: dense ? 8 : 9,
         ),
+        decoration: BoxDecoration(
+          color: hud.background,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: hud.border),
+          boxShadow: <BoxShadow>[
+            BoxShadow(
+              color: const Color(
+                0xFF000000,
+              ).withValues(alpha: hud.isNight ? 0.28 : 0.07),
+              blurRadius: 8,
+              offset: const Offset(0, 3),
+            ),
+          ],
+        ),
+        child: child,
       ),
     );
   }
