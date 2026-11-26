@@ -1,14 +1,19 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart' hide Route;
+import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/design_tokens.dart';
 import '../../../core/utils/format.dart';
 import '../../../core/utils/geo.dart';
+import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_icon_button.dart';
+import '../../../core/widgets/app_slider.dart';
+import '../../../core/widgets/app_spinner.dart';
 import '../../../domain/models/active_focus_snapshot.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/departure_config.dart';
@@ -23,17 +28,21 @@ import '../controller/focus_session_controller.dart';
 
 const List<({AmbientSoundChannel channel, String label, IconData icon})>
 _soundChannels = <({AmbientSoundChannel channel, String label, IconData icon})>[
-  (channel: AmbientSoundChannel.wind, label: '山风', icon: Icons.air),
-  (channel: AmbientSoundChannel.stream, label: '溪流', icon: Icons.waves),
+  (channel: AmbientSoundChannel.wind, label: '山风', icon: LucideIcons.wind),
+  (channel: AmbientSoundChannel.stream, label: '溪流', icon: LucideIcons.waves),
+  (channel: AmbientSoundChannel.campfire, label: '营火', icon: LucideIcons.flame),
   (
-    channel: AmbientSoundChannel.campfire,
-    label: '营火',
-    icon: Icons.local_fire_department,
+    channel: AmbientSoundChannel.rain,
+    label: '细雨',
+    icon: LucideIcons.cloudDrizzle,
   ),
-  (channel: AmbientSoundChannel.rain, label: '细雨', icon: Icons.grain),
 ];
 
 /// 专注会话（全屏页，对齐 `FocusSessionView.tsx`）。
+///
+/// P7 迁移说明：按钮/图标按钮/滑块/加载态走 core 薄封装，图标统一
+/// Lucide；专注 HUD、地图、顶部进度条、结束确认与放弃抽屉的视觉保持
+/// 自定义实现，业务状态机零改动。
 ///
 /// Phase 3 地图位置为占位视图；Phase 5 接入 maplibre 专注模式。
 class FocusSessionView extends ConsumerStatefulWidget {
@@ -66,7 +75,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
     if (catalogState.isLoading) {
       return ColoredBox(
         color: tokens.bgCanvas,
-        child: const Center(child: CircularProgressIndicator()),
+        child: const Center(child: AppSpinner(size: 22)),
       );
     }
 
@@ -278,7 +287,6 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
                 children: <Widget>[
                   if (state.awayNotice != null)
                     _NoticeBanner(
-                      icon: Icons.warning_amber_rounded,
                       title: state.awayNotice!,
                       actionLabel: '知道了',
                       onAction: controller.dismissAwayNotice,
@@ -341,7 +349,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
             const Positioned.fill(
               child: ColoredBox(
                 color: Color(0x99000000),
-                child: Center(child: CircularProgressIndicator()),
+                child: Center(child: AppSpinner(size: 22)),
               ),
             ),
         ],
@@ -415,67 +423,85 @@ class _TopStatusStrip extends StatelessWidget {
                 ),
               ),
             ),
-            GestureDetector(
+            _SpeedPill(
+              multiplier: speedMultiplier,
               onTap: onToggleSpeed,
-              child: Container(
-                height: 30,
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                decoration: BoxDecoration(
-                  color: speedMultiplier == 60
-                      ? tokens.ctaBg
-                      : Colors.transparent,
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(
-                    color: speedMultiplier == 60
-                        ? Colors.transparent
-                        : tokens.hairline,
-                  ),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Icon(
-                      Icons.bolt,
-                      size: 12,
-                      color: speedMultiplier == 60
-                          ? tokens.ctaInk
-                          : tokens.inkMuted,
-                    ),
-                    const SizedBox(width: 3),
-                    Text(
-                      '$speedMultiplier×',
-                      style: AppTextStyles.mono(
-                        size: 11,
-                        color: speedMultiplier == 60
-                            ? tokens.ctaInk
-                            : tokens.inkMuted,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              tokens: tokens,
             ),
             const SizedBox(width: 4),
-            IconButton(
+            AppIconButton(
+              key: const Key('focus-mixer-toggle'),
+              icon: muted || !hasSound
+                  ? LucideIcons.volumeX
+                  : LucideIcons.volume2,
+              size: 18,
+              label: '环境音混音',
               onPressed: onOpenMixer,
-              icon: Icon(
-                muted || !hasSound
-                    ? Icons.volume_off_outlined
-                    : Icons.volume_up_outlined,
-                size: 18,
-              ),
-              color: hasSound && !muted ? tokens.inkPrimary : tokens.inkMuted,
-              visualDensity: VisualDensity.compact,
-              tooltip: '环境音混音',
             ),
-            IconButton(
+            AppIconButton(
+              key: const Key('focus-more-toggle'),
+              icon: LucideIcons.moreHorizontal,
+              size: 18,
+              label: '更多选项',
               onPressed: onOpenMore,
-              icon: const Icon(Icons.more_horiz, size: 18),
-              color: tokens.inkMuted,
-              visualDensity: VisualDensity.compact,
-              tooltip: '更多选项',
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Demo 倍速切换胶囊：紧凑自定义视觉，键盘 Enter/Space 与语义可达。
+class _SpeedPill extends StatelessWidget {
+  const _SpeedPill({
+    required this.multiplier,
+    required this.onTap,
+    required this.tokens,
+  });
+
+  final int multiplier;
+  final VoidCallback onTap;
+  final DesignTokens tokens;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool active = multiplier == 60;
+    return Semantics(
+      button: true,
+      label: 'Demo 倍速 $multiplier×，点击切换',
+      child: GestureDetector(
+        key: const Key('focus-speed-pill'),
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: Container(
+          height: 30,
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          decoration: BoxDecoration(
+            color: active ? tokens.ctaBg : const Color(0x00000000),
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(
+              color: active ? const Color(0x00000000) : tokens.hairline,
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Icon(
+                LucideIcons.zap,
+                size: 12,
+                color: active ? tokens.ctaInk : tokens.inkMuted,
+              ),
+              const SizedBox(width: 3),
+              Text(
+                '$multiplier×',
+                style: AppTextStyles.mono(
+                  size: 11,
+                  color: active ? tokens.ctaInk : tokens.inkMuted,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -504,7 +530,7 @@ class _SensoryStrip extends StatelessWidget {
           border: Border.all(color: tokens.hairline),
           boxShadow: <BoxShadow>[
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.18),
+              color: const Color(0xFF000000).withValues(alpha: 0.18),
               blurRadius: 8,
               offset: const Offset(0, 2),
             ),
@@ -513,7 +539,7 @@ class _SensoryStrip extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Icon(Icons.explore_outlined, size: 14, color: tokens.inkMuted),
+            Icon(LucideIcons.compass, size: 14, color: tokens.inkMuted),
             const SizedBox(width: 6),
             Text(
               '海拔 ${elevationM.round()}m',
@@ -540,7 +566,7 @@ class _PauseMask extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ColoredBox(
-      color: Colors.black.withValues(alpha: 0.55),
+      color: const Color(0xFF000000).withValues(alpha: 0.55),
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -550,7 +576,7 @@ class _PauseMask extends StatelessWidget {
               style: AppTextStyles.editorial(
                 size: 20,
                 weight: FontWeight.w600,
-                color: Colors.white,
+                color: const Color(0xFFFFFFFF),
               ),
             ),
             const SizedBox(height: 4),
@@ -558,7 +584,7 @@ class _PauseMask extends StatelessWidget {
               '旅者正在原地休整，点击继续按钮恢复',
               style: AppTextStyles.sans(
                 size: 12,
-                color: Colors.white.withValues(alpha: 0.7),
+                color: const Color(0xFFFFFFFF).withValues(alpha: 0.7),
               ),
             ),
           ],
@@ -671,49 +697,26 @@ class _PrimaryActions extends StatelessWidget {
       child: Row(
         children: <Widget>[
           Expanded(
-            child: OutlinedButton.icon(
+            child: AppButton(
+              key: const Key('focus-toggle-pause'),
+              label: paused ? '继续行进' : '暂停',
+              variant: AppButtonVariant.outline,
+              icon: Icon(
+                paused ? LucideIcons.play : LucideIcons.pause,
+                size: 15,
+              ),
+              expand: true,
               onPressed: onTogglePause,
-              style: OutlinedButton.styleFrom(
-                backgroundColor: tokens.bgSurface,
-                foregroundColor: tokens.inkPrimary,
-                minimumSize: const Size(double.infinity, 48),
-                side: BorderSide(color: tokens.hairline),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-              ),
-              icon: Icon(paused ? Icons.play_arrow : Icons.pause, size: 15),
-              label: Text(
-                paused ? '继续行进' : '暂停',
-                style: AppTextStyles.sans(
-                  size: 14,
-                  weight: FontWeight.w600,
-                  color: tokens.inkPrimary,
-                ),
-              ),
             ),
           ),
           const SizedBox(width: 12),
           Expanded(
-            child: FilledButton.icon(
+            child: AppButton(
+              key: const Key('focus-end'),
+              label: '结束专注',
+              icon: const Icon(LucideIcons.square, size: 14),
+              expand: true,
               onPressed: onEnd,
-              style: FilledButton.styleFrom(
-                backgroundColor: tokens.ctaBg,
-                foregroundColor: tokens.ctaInk,
-                minimumSize: const Size(double.infinity, 48),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-              ),
-              icon: const Icon(Icons.stop, size: 14),
-              label: Text(
-                '结束专注',
-                style: AppTextStyles.sans(
-                  size: 14,
-                  weight: FontWeight.w600,
-                  color: tokens.ctaInk,
-                ),
-              ),
             ),
           ),
         ],
@@ -749,7 +752,7 @@ class _MixerPopover extends StatelessWidget {
         border: Border.all(color: tokens.hairline),
         boxShadow: <BoxShadow>[
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.25),
+            color: const Color(0xFF000000).withValues(alpha: 0.25),
             blurRadius: 24,
             offset: const Offset(0, 8),
           ),
@@ -768,33 +771,19 @@ class _MixerPopover extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              TextButton(
+              AppButton(
+                key: const Key('mixer-toggle-mute'),
+                label: muted ? '取消静音' : '全部静音',
+                variant: AppButtonVariant.ghost,
+                height: 32,
                 onPressed: onToggleMute,
-                style: TextButton.styleFrom(
-                  foregroundColor: tokens.inkMuted,
-                  minimumSize: const Size(44, 28),
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                ),
-                child: Text(
-                  muted ? '取消静音' : '全部静音',
-                  style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
-                ),
               ),
-              TextButton(
+              AppButton(
+                key: const Key('mixer-done'),
+                label: '完成',
+                variant: AppButtonVariant.ghost,
+                height: 32,
                 onPressed: onDone,
-                style: TextButton.styleFrom(
-                  foregroundColor: tokens.inkPrimary,
-                  minimumSize: const Size(44, 28),
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                ),
-                child: Text(
-                  '完成',
-                  style: AppTextStyles.sans(
-                    size: 11,
-                    weight: FontWeight.w600,
-                    color: tokens.inkPrimary,
-                  ),
-                ),
               ),
             ],
           ),
@@ -849,20 +838,13 @@ class _MixRow extends StatelessWidget {
           ),
         ),
         Expanded(
-          child: SliderTheme(
-            data: SliderTheme.of(context).copyWith(
-              activeTrackColor: tokens.inkPrimary,
-              inactiveTrackColor: tokens.bgElevated,
-              thumbColor: tokens.inkPrimary,
-              trackHeight: 3,
-            ),
-            child: Slider(
-              value: level.clamp(0.0, 1.0).toDouble(),
-              min: 0,
-              max: 1,
-              divisions: 20,
-              onChanged: onChanged,
-            ),
+          child: AppSlider(
+            value: level.clamp(0.0, 1.0).toDouble(),
+            min: 0,
+            max: 1,
+            divisions: 20,
+            semanticsLabel: '$label 音量，百分比',
+            onChanged: onChanged,
           ),
         ),
         SizedBox(
@@ -880,14 +862,12 @@ class _MixRow extends StatelessWidget {
 
 class _NoticeBanner extends StatelessWidget {
   const _NoticeBanner({
-    required this.icon,
     required this.title,
     required this.actionLabel,
     required this.onAction,
     required this.tokens,
   });
 
-  final IconData icon;
   final String title;
   final String actionLabel;
   final VoidCallback onAction;
@@ -905,7 +885,7 @@ class _NoticeBanner extends StatelessWidget {
       ),
       child: Row(
         children: <Widget>[
-          Icon(icon, size: 16, color: tokens.inkPrimary),
+          Icon(LucideIcons.triangleAlert, size: 16, color: tokens.inkPrimary),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -913,17 +893,11 @@ class _NoticeBanner extends StatelessWidget {
               style: AppTextStyles.sans(size: 12, color: tokens.inkPrimary),
             ),
           ),
-          TextButton(
+          AppButton(
+            label: actionLabel,
+            variant: AppButtonVariant.ghost,
+            height: 32,
             onPressed: onAction,
-            style: TextButton.styleFrom(
-              minimumSize: const Size(44, 28),
-              padding: EdgeInsets.zero,
-              foregroundColor: tokens.inkPrimary,
-            ),
-            child: Text(
-              actionLabel,
-              style: AppTextStyles.sans(size: 11, color: tokens.inkPrimary),
-            ),
           ),
         ],
       ),
@@ -953,7 +927,7 @@ class _EncounterToast extends StatelessWidget {
       ),
       child: Row(
         children: <Widget>[
-          Icon(Icons.visibility_outlined, size: 16, color: tokens.ctaInk),
+          Icon(LucideIcons.eye, size: 16, color: tokens.ctaInk),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -1034,45 +1008,22 @@ class _TargetPrompt extends StatelessWidget {
           Row(
             children: <Widget>[
               Expanded(
-                child: OutlinedButton(
+                child: AppButton(
+                  label: '继续心流前行',
+                  variant: AppButtonVariant.outline,
+                  height: 36,
+                  expand: true,
                   onPressed: onContinue,
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(36),
-                    side: BorderSide(color: tokens.hairline),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: Text(
-                    '继续心流前行',
-                    style: AppTextStyles.sans(
-                      size: 12,
-                      weight: FontWeight.w600,
-                      color: tokens.inkPrimary,
-                    ),
-                  ),
                 ),
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: FilledButton(
+                child: AppButton(
+                  key: const Key('focus-settle'),
+                  label: '扎营并结算',
+                  height: 36,
+                  expand: true,
                   onPressed: onSettle,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: tokens.ctaBg,
-                    foregroundColor: tokens.ctaInk,
-                    minimumSize: const Size.fromHeight(36),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: Text(
-                    '扎营并结算',
-                    style: AppTextStyles.sans(
-                      size: 12,
-                      weight: FontWeight.w600,
-                      color: tokens.ctaInk,
-                    ),
-                  ),
                 ),
               ),
             ],
@@ -1099,7 +1050,7 @@ class _ErrorBanner extends StatelessWidget {
       ),
       child: Text(
         message,
-        style: AppTextStyles.sans(size: 12, color: Colors.white),
+        style: AppTextStyles.sans(size: 12, color: const Color(0xFFFFFFFF)),
       ),
     );
   }
@@ -1129,7 +1080,7 @@ class _EndConfirmDialog extends StatelessWidget {
       child: GestureDetector(
         onTap: onCancel,
         child: ColoredBox(
-          color: Colors.black.withValues(alpha: 0.65),
+          color: const Color(0xFF000000).withValues(alpha: 0.65),
           child: Center(
             child: GestureDetector(
               onTap: () {},
@@ -1168,45 +1119,22 @@ class _EndConfirmDialog extends StatelessWidget {
                     Row(
                       children: <Widget>[
                         Expanded(
-                          child: OutlinedButton(
+                          child: AppButton(
+                            label: '继续专注',
+                            variant: AppButtonVariant.outline,
+                            height: 44,
+                            expand: true,
                             onPressed: onCancel,
-                            style: OutlinedButton.styleFrom(
-                              minimumSize: const Size.fromHeight(44),
-                              side: BorderSide(color: tokens.hairline),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            child: Text(
-                              '继续专注',
-                              style: AppTextStyles.sans(
-                                size: 12,
-                                weight: FontWeight.w600,
-                                color: tokens.inkPrimary,
-                              ),
-                            ),
                           ),
                         ),
                         const SizedBox(width: 10),
                         Expanded(
-                          child: FilledButton(
+                          child: AppButton(
+                            key: const Key('focus-settle-confirm'),
+                            label: '确认结算',
+                            height: 44,
+                            expand: true,
                             onPressed: onConfirm,
-                            style: FilledButton.styleFrom(
-                              backgroundColor: tokens.ctaBg,
-                              foregroundColor: tokens.ctaInk,
-                              minimumSize: const Size.fromHeight(44),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            child: Text(
-                              '确认结算',
-                              style: AppTextStyles.sans(
-                                size: 12,
-                                weight: FontWeight.w600,
-                                color: tokens.ctaInk,
-                              ),
-                            ),
                           ),
                         ),
                       ],
@@ -1241,7 +1169,7 @@ class _MoreMenu extends StatelessWidget {
       child: GestureDetector(
         onTap: onClose,
         child: ColoredBox(
-          color: Colors.black.withValues(alpha: 0.65),
+          color: const Color(0xFF000000).withValues(alpha: 0.65),
           child: Align(
             alignment: Alignment.bottomCenter,
             child: GestureDetector(
@@ -1312,38 +1240,21 @@ class _MoreMenu extends StatelessWidget {
                         ),
                       ],
                     ),
-                    SliderTheme(
-                      data: SliderTheme.of(context).copyWith(
-                        activeTrackColor: tokens.inkPrimary,
-                        inactiveTrackColor: tokens.bgElevated,
-                        thumbColor: tokens.inkPrimary,
-                        trackHeight: 4,
-                      ),
-                      child: Slider(
-                        value: slide,
-                        min: 0,
-                        max: 100,
-                        onChanged: onSlide,
-                      ),
+                    AppSlider(
+                      key: const Key('abandon-slide'),
+                      value: slide,
+                      min: 0,
+                      max: 100,
+                      semanticsLabel: '放弃确认进度，百分比',
+                      onChanged: onSlide,
                     ),
                     const SizedBox(height: 8),
-                    OutlinedButton(
+                    AppButton(
+                      label: '返回专注',
+                      variant: AppButtonVariant.outline,
+                      height: 44,
+                      expand: true,
                       onPressed: onClose,
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size.fromHeight(44),
-                        side: BorderSide(color: tokens.hairline),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: Text(
-                        '返回专注',
-                        style: AppTextStyles.sans(
-                          size: 12,
-                          weight: FontWeight.w600,
-                          color: tokens.inkPrimary,
-                        ),
-                      ),
                     ),
                   ],
                 ),

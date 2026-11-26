@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -6,6 +7,7 @@ import 'package:focustrail_flutter/app/app.dart';
 import 'package:focustrail_flutter/app/overlay_controller.dart';
 import 'package:focustrail_flutter/app/providers_io.dart';
 import 'package:focustrail_flutter/core/clock.dart';
+import 'package:focustrail_flutter/core/widgets/app_input.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
 import 'package:focustrail_flutter/data/repositories/settings_repository.dart';
 import 'package:focustrail_flutter/data/seed/demo_seeder.dart';
@@ -15,6 +17,7 @@ import 'package:focustrail_flutter/domain/models/departure_config.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/features/focus_session/ui/focus_session_view.dart';
 import 'package:focustrail_flutter/shared/map/trail_map.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../helpers/catalog_fixture.dart';
 import '../../helpers/sqlite_native.dart';
@@ -96,18 +99,126 @@ void main() {
 
     await tester.tap(find.text('新建标签'));
     await tester.pump();
-    await tester.enterText(find.byType(TextField), '论文修改');
+    await tester.enterText(find.byType(AppInput), '论文修改');
     await tester.tap(find.text('添加'));
     await tester.pumpAndSettle();
 
     expect(find.text('论文修改'), findsOneWidget);
     expect(await db.select(db.focusTags).get(), hasLength(6));
 
-    await tester.tap(find.byIcon(Icons.close));
+    await tester.tap(find.byIcon(LucideIcons.x));
     await tester.pumpAndSettle();
     expect(await db.select(db.focusTags).get(), hasLength(5));
 
-    await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
+    await tester.tap(find.byKey(const Key('fullscreen-back')));
+    await tester.pumpAndSettle();
+    expect(container.read(overlayControllerProvider).isEmpty, isTrue);
+    await tester.pumpWidget(const SizedBox.shrink());
+    container.dispose();
+    await tester.pump(const Duration(milliseconds: 10));
+  });
+
+  testWidgets('时长滑块：键盘方向键增减与边界值钳制', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(390, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final DateTime now = DateTime(2026, 11, 21, 10);
+    final AppDatabase db = AppDatabase.memory();
+    addTearDown(db.close);
+    final TrailCatalog catalog = loadCatalogFromDisk();
+    await DemoSeeder(
+      db: db,
+      catalog: catalog,
+    ).seed(now: now, hasSeenOnboarding: true);
+
+    final ProviderContainer container = ProviderContainer(
+      overrides: <Override>[
+        databaseProvider.overrideWithValue(db),
+        catalogProvider.overrideWith((ref) async => catalog),
+        clockProvider.overrideWithValue(() => now),
+      ],
+    );
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const FocusTrailApp(),
+      ),
+    );
+    await _pumpUntil(tester, () => find.text('出发配置').evaluate().isEmpty);
+
+    container
+        .read(overlayControllerProvider.notifier)
+        .open(const DepartureConfigOverlay(routeId: 'wugongshan-classic'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('倒计时（目标冲刺）'));
+    await tester.pump();
+    expect(find.text('25 分钟'), findsOneWidget);
+
+    final Finder slider = find.byKey(const Key('departure-duration-slider'));
+    expect(slider, findsOneWidget);
+
+    // 键盘：步长 = (240 - 5) / 47 = 5 分钟。
+    // ShadSlider 的 Focus 节点在其内部（AppSlider 之上没有 Focus 祖先），
+    // 因此取其下方子元素的 context 再 Focus.of.requestFocus。
+    final BuildContext sliderContext = tester.element(
+      find
+          .descendant(
+            of: slider,
+            matching: find.byWidgetPredicate(
+              (Widget w) => w is ValueListenableBuilder<double>,
+            ),
+          )
+          .first,
+    );
+    Focus.of(sliderContext).requestFocus();
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pump();
+    expect(find.text('30 分钟'), findsOneWidget);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.pump();
+    expect(find.text('20 分钟'), findsOneWidget);
+
+    // 边界值：轨道 tap 最右 / 最左，钳制在 [5, 240]。
+    // ShadSlider 的 pan 手势只绑定在 thumb 上，轨道仅响应 tap 定位，
+    // 因此拖动用例从 thumb 位置起手（对齐真实交互路径）。
+    final RenderBox sliderBox = tester.renderObject<RenderBox>(slider);
+    final Size sliderSize = sliderBox.size;
+    final Offset leftMid = sliderBox.localToGlobal(
+      Offset(0, sliderSize.height / 2),
+    );
+    final Offset rightMid = sliderBox.localToGlobal(
+      Offset(sliderSize.width - 1, sliderSize.height / 2),
+    );
+
+    await tester.tapAt(rightMid);
+    await tester.pump();
+    expect(find.text('240 分钟'), findsOneWidget);
+
+    await tester.tapAt(leftMid);
+    await tester.pump();
+    expect(find.text('5 分钟'), findsOneWidget);
+
+    // 从 thumb 起手拖到最右：pan 连续更新并钳制上界。
+    // 注：PanGestureRecognizer 在首个越过 slop 的 move 上仅完成 arena
+    // 裁决并回调 onPanStart；onPanUpdate 需要后续 move 事件，因此这里
+    // 分两步移动，对齐真实拖动的连续事件流。
+    final Offset thumbStart = sliderBox.localToGlobal(
+      Offset(1, sliderSize.height / 2),
+    );
+    final TestGesture gesture = await tester.startGesture(thumbStart);
+    await gesture.moveBy(const Offset(50, 0));
+    await gesture.moveBy(const Offset(550, 0));
+    await gesture.up();
+    await tester.pump();
+    expect(find.text('240 分钟'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('fullscreen-back')));
     await tester.pumpAndSettle();
     expect(container.read(overlayControllerProvider).isEmpty, isTrue);
     await tester.pumpWidget(const SizedBox.shrink());

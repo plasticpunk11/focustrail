@@ -3,10 +3,12 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// 标准滑块：shadcn ShadSlider 的薄封装。
 ///
-/// [value] 为当前值，配合 [key] 由业务侧控制；ShadSlider 的 initialValue
-/// 是内部状态，直接改 value 不会同步，因此封装层用 ValueKey 重建。
-/// 提供 value / min / max 语义，键盘与拖动由 shadcn 处理。
-class AppSlider extends StatelessWidget {
+/// [value] 为受控值：内部持有 [ShadSliderController]，拖动时由 shadcn
+/// 更新内部值并回调 [onChanged]；外部值变化（如预设按钮、重置）通过
+/// didUpdateWidget 同步到 controller，不重建元素，保证连续拖动手势
+/// 不中断（迁移计划 P7 验收项「Slider 拖动与滚动」）。
+/// 焦点 + 方向键增减由 ShadSlider 内建支持（§9.1 键盘可达）。
+class AppSlider extends StatefulWidget {
   const AppSlider({
     super.key,
     required this.value,
@@ -29,20 +31,44 @@ class AppSlider extends StatelessWidget {
   final String? semanticsLabel;
 
   @override
+  State<AppSlider> createState() => _AppSliderState();
+}
+
+class _AppSliderState extends State<AppSlider> {
+  late final ShadSliderController _controller = ShadSliderController(
+    initialValue: widget.value,
+  );
+
+  @override
+  void didUpdateWidget(covariant AppSlider oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // 外部值变化时同步 controller；拖动回调引起的重建中二者相等，跳过，
+    // 避免拖动过程中被外部写入打断。
+    if (widget.value != oldWidget.value && _controller.value != widget.value) {
+      _controller.value = widget.value.clamp(widget.min, widget.max);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return ShadSlider(
-      key: ValueKey<double>(value),
-      initialValue: value,
-      min: min,
-      max: max,
-      divisions: divisions,
-      label: label,
-      enabled: enabled,
-      semanticFormatterCallback: semanticsLabel == null
+      controller: _controller,
+      min: widget.min,
+      max: widget.max,
+      divisions: widget.divisions,
+      label: widget.label,
+      enabled: widget.enabled,
+      semanticFormatterCallback: widget.semanticsLabel == null
           ? null
-          : (double v) => '$semanticsLabel ${v.round()}',
+          : (double v) => '${widget.semanticsLabel} ${v.round()}',
       onChanged: (double? v) {
-        if (v != null) onChanged(v);
+        if (v != null) widget.onChanged(v);
       },
     );
   }

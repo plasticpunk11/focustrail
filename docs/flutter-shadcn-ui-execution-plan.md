@@ -490,6 +490,12 @@ Home 验收重点：
 
 ### 8.3 P7：Focus Session
 
+> **P7 实测决议（2026-11-26）**：
+> - **AppSlider 改为受控实现**：原 P3 版本用 `ValueKey<double>(value)` 重建 ShadSlider 同步外部值，实测会在连续拖动时每次回调都重建元素、中断手势。改为 StatefulWidget 内部持有 `ShadSliderController`，外部值变化经 `didUpdateWidget` 同步（值相等时跳过），拖动不中断；键盘方向键增减由 ShadSlider 内建支持。AppSlider 此前零消费方，本阶段为首次启用。
+> - **ShadSlider 交互模型**：轨道仅响应 tap 定位（`onTapDown`），pan 手势只绑定在 thumb 上；且首个越过 slop 的 move 事件只完成 arena 裁决（`onPanStart`），`onPanUpdate` 从第二个 move 事件起连续触发。测试的边界钳制用轨道 tap（tapAt 左右端内缩 1px）+ thumb 起手两步 move 验证。
+> - **出发配置骨架**：DepartureConfigSheet 为全屏覆盖层页（非底部抽屉），统一骨架落地为 `FullscreenPage`（返回 44dp AppIconButton，key `fullscreen-back`）；倒计时遮罩保留为 Stack 顶层。原 §8.3 第 3 条「使用统一 AppSheet」按此解释执行，信息架构零改动。
+> - **测试定位迁移**：focus_flow_test 的 `TextField→AppInput`、`Icons.close→LucideIcons.x`、`arrow_back_ios_new→Key('fullscreen-back')`；新增「时长滑块：键盘方向键增减与边界值钳制」用例（§9.1）。explore_flow_test 的返回按钮定位同步修正。
+
 文件：
 
 - `lib/features/focus_session/ui/departure_config_sheet.dart`
@@ -499,9 +505,9 @@ Home 验收重点：
 
 1. `TextField/FilledButton/TextButton/Divider` 全部迁移。
 2. Slider 和 `SliderTheme` 迁移为 `AppSlider`。
-3. 出发配置使用统一 AppSheet。
+3. 出发配置统一骨架（全屏页走 `FullscreenPage`，见上方 P7 实测决议）。
 4. 专注 HUD 保留自定义绘制。
-5. 验证 Slider 拖动与滚动、计时返回、loading 防重复、Web 键盘和真机触摸。
+5. 验证 Slider 拖动与滚动、计时返回、loading 防重复、Web 键盘和真机触摸（自动化部分已过；真机后续人工验收）。
 
 ### 8.4 P8：Settlement / Archive / TrekReport
 

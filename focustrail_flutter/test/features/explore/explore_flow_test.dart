@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -163,7 +163,7 @@ void main() {
     expect(find.text('出发配置'), findsOneWidget);
 
     // 关闭出发配置 → 详情 → 探索。
-    await tester.tap(find.byIcon(Icons.arrow_back_ios_new).last);
+    await tester.tap(find.byKey(const Key('fullscreen-back')));
     await tester.pumpAndSettle();
     expect(container.read(overlayControllerProvider).isEmpty, isFalse);
     await tester.tap(find.byKey(const Key('route-detail-back')));
