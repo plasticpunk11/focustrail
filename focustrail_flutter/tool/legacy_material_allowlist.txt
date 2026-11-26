@@ -10,5 +10,3 @@ lib/shared/map/trail_map.dart -> package:flutter/material.dart
 lib/shared/painting/elevation_profile_painter.dart -> package:flutter/material.dart
 lib/shared/painting/postcard_painter.dart -> package:flutter/material.dart
 lib/shared/painting/share_poster_painter.dart -> package:flutter/material.dart
-lib/features/onboarding/ui/onboarding_flow.dart -> package:flutter/material.dart
-lib/features/store/ui/store_view.dart -> package:flutter/material.dart

@@ -1,12 +1,14 @@
-import 'dart:async';
-
-import 'package:flutter/material.dart' hide Route;
+import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../app/feedback/toast.dart';
 import '../../../app/overlay_controller.dart';
 import '../../../app/providers.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/design_tokens.dart';
+import '../../../core/widgets/app_separator.dart';
+import '../../../core/widgets/app_spinner.dart';
 import '../../../core/widgets/fullscreen_page.dart';
 import '../../../domain/models/app_state_data.dart';
 import '../../../domain/models/catalog.dart';
@@ -24,14 +26,6 @@ class StoreView extends ConsumerStatefulWidget {
 
 class _StoreViewState extends ConsumerState<StoreView> {
   bool _annual = true;
-  String? _toast;
-  Timer? _toastTimer;
-
-  @override
-  void dispose() {
-    _toastTimer?.cancel();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +39,7 @@ class _StoreViewState extends ConsumerState<StoreView> {
     if (catalog == null) {
       return ColoredBox(
         color: tokens.bgCanvas,
-        child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+        child: const Center(child: AppSpinner(size: 20)),
       );
     }
 
@@ -65,7 +59,7 @@ class _StoreViewState extends ConsumerState<StoreView> {
         behavior: HitTestBehavior.opaque,
         child: Row(
           children: <Widget>[
-            Icon(Icons.restore, size: 12, color: tokens.inkMuted),
+            Icon(LucideIcons.rotateCcw, size: 12, color: tokens.inkMuted),
             const SizedBox(width: 3),
             Text(
               '恢复购买',
@@ -77,23 +71,6 @@ class _StoreViewState extends ConsumerState<StoreView> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
         children: <Widget>[
-          if (_toast != null) ...<Widget>[
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              decoration: BoxDecoration(
-                color: tokens.bgSurface,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: tokens.inkPrimary.withValues(alpha: 0.4),
-                ),
-              ),
-              child: Text(
-                _toast!,
-                style: AppTextStyles.sans(size: 12, color: tokens.inkPrimary),
-              ),
-            ),
-            const SizedBox(height: 16),
-          ],
           _ProCard(
             tokens: tokens,
             isPro: isPro,
@@ -154,7 +131,7 @@ class _StoreViewState extends ConsumerState<StoreView> {
             child: Column(
               children: <Widget>[
                 for (int i = 0; i < freeRoutes.length; i += 1) ...<Widget>[
-                  if (i > 0) Divider(height: 1, color: tokens.hairline),
+                  if (i > 0) const AppSeparator(),
                   GestureDetector(
                     onTap: () {
                       _close();
@@ -217,11 +194,7 @@ class _StoreViewState extends ConsumerState<StoreView> {
   }
 
   void _showToast(String message) {
-    _toastTimer?.cancel();
-    setState(() => _toast = message);
-    _toastTimer = Timer(const Duration(seconds: 3), () {
-      if (mounted) setState(() => _toast = null);
-    });
+    showAppToast(context, message: message);
   }
 
   void _close() {
@@ -285,11 +258,7 @@ class _ProCard extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(
-                Icons.auto_awesome_outlined,
-                size: 20,
-                color: tokens.inkPrimary,
-              ),
+              Icon(LucideIcons.sparkles, size: 20, color: tokens.inkPrimary),
             ],
           ),
           const SizedBox(height: 12),
@@ -394,7 +363,7 @@ class _BillingOption extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: selected ? tokens.bgElevated : Colors.transparent,
+          color: selected ? tokens.bgElevated : const Color(0x00000000),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: selected ? tokens.inkPrimary : tokens.hairline,
@@ -479,7 +448,7 @@ class _PaidRouteRow extends StatelessWidget {
           if (unlocked)
             Row(
               children: <Widget>[
-                Icon(Icons.check, size: 14, color: tokens.inkMuted),
+                Icon(LucideIcons.check, size: 14, color: tokens.inkMuted),
                 const SizedBox(width: 3),
                 Text(
                   '已解锁',
@@ -523,7 +492,7 @@ class _PaidRouteRow extends StatelessWidget {
                 ),
                 child: Row(
                   children: <Widget>[
-                    Icon(Icons.lock_outline, size: 12, color: tokens.ctaInk),
+                    Icon(LucideIcons.lock, size: 12, color: tokens.ctaInk),
                     const SizedBox(width: 4),
                     Text(
                       '¥${route.priceYuan ?? 0}',

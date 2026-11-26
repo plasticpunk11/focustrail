@@ -1,10 +1,12 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/theme/app_theme.dart';
 import '../../../core/services/notification_permission.dart';
+import '../../../core/widgets/app_spinner.dart';
 import '../controller/onboarding_controller.dart';
 
 /// 引导流程（对应 `components/OnboardingFlow.tsx`）。
@@ -80,7 +82,7 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
     final AsyncValue<void> completion = ref.watch(onboardingControllerProvider);
     final bool busy = completion.isLoading;
 
-    return Material(
+    return ColoredBox(
       color: _bg,
       child: Stack(
         fit: StackFit.expand,
@@ -279,9 +281,9 @@ class _TopBar extends StatelessWidget {
           Semantics(
             button: true,
             label: '跳过引导',
-            child: InkResponse(
+            child: GestureDetector(
               onTap: onSkip,
-              radius: 24,
+              behavior: HitTestBehavior.opaque,
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 child: SizedBox(
@@ -325,12 +327,14 @@ class _StageVisual extends StatelessWidget {
           width: 48,
           height: 48,
           decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.1),
+            color: const Color(0xFFFFFFFF).withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
+            border: Border.all(
+              color: const Color(0xFFFFFFFF).withValues(alpha: 0.2),
+            ),
           ),
           child: const Icon(
-            Icons.explore_outlined,
+            LucideIcons.compass,
             size: 24,
             color: Color(0xFFF5F5F3),
           ),
@@ -360,9 +364,11 @@ class _FrostedCard extends StatelessWidget {
           width: double.infinity,
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: Colors.black.withValues(alpha: 0.55),
+            color: const Color(0xFF000000).withValues(alpha: 0.55),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
+            border: Border.all(
+              color: const Color(0xFFFFFFFF).withValues(alpha: 0.15),
+            ),
           ),
           child: child,
         ),
@@ -425,13 +431,13 @@ class _RuleCard extends StatelessWidget {
               child: Stack(
                 children: <Widget>[
                   ColoredBox(
-                    color: Colors.white.withValues(alpha: 0.15),
+                    color: const Color(0xFFFFFFFF).withValues(alpha: 0.15),
                     child: const SizedBox.expand(),
                   ),
                   const FractionallySizedBox(
                     widthFactor: 0.6,
                     child: ColoredBox(
-                      color: Colors.white,
+                      color: Color(0xFFFFFFFF),
                       child: SizedBox.expand(),
                     ),
                   ),
@@ -473,11 +479,11 @@ class _ReadyCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.2),
+                    color: const Color(0xFFFFFFFF).withValues(alpha: 0.2),
                   ),
                 ),
                 child: const Icon(
-                  Icons.terrain,
+                  LucideIcons.mountainSnow,
                   size: 20,
                   color: Color(0xFFF5F5F3),
                 ),
@@ -509,23 +515,23 @@ class _ReadyCard extends StatelessWidget {
           Semantics(
             button: true,
             label: '开启专注结束通知',
-            child: InkWell(
+            child: GestureDetector(
               onTap: notifyRequested ? null : onRequestNotification,
-              borderRadius: BorderRadius.circular(12),
+              behavior: HitTestBehavior.opaque,
               child: Container(
                 constraints: const BoxConstraints(minHeight: 44),
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.1),
+                  color: const Color(0xFFFFFFFF).withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.2),
+                    color: const Color(0xFFFFFFFF).withValues(alpha: 0.2),
                   ),
                 ),
                 child: Row(
                   children: <Widget>[
                     const Icon(
-                      Icons.notifications_none,
+                      LucideIcons.bell,
                       size: 16,
                       color: Color(0xFFF5F5F3),
                     ),
@@ -543,7 +549,7 @@ class _ReadyCard extends StatelessWidget {
                       notifyRequested ? '✓' : '授权',
                       style: AppTextStyles.sans(
                         size: 12,
-                        color: Colors.white.withValues(alpha: 0.7),
+                        color: const Color(0xFFFFFFFF).withValues(alpha: 0.7),
                       ),
                     ),
                   ],
@@ -589,8 +595,8 @@ class _Dots extends StatelessWidget {
                   height: 6,
                   decoration: BoxDecoration(
                     color: index == current
-                        ? Colors.white
-                        : Colors.white.withValues(alpha: 0.3),
+                        ? const Color(0xFFFFFFFF)
+                        : const Color(0xFFFFFFFF).withValues(alpha: 0.3),
                     borderRadius: BorderRadius.circular(999),
                   ),
                 ),
@@ -615,45 +621,47 @@ class _CtaButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.white,
-      elevation: 8,
-      shadowColor: Colors.black.withValues(alpha: 0.5),
-      shape: const StadiumBorder(),
-      child: InkWell(
-        customBorder: const StadiumBorder(),
-        onTap: busy ? null : onTap,
-        child: Container(
-          height: 48,
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Text(
-                busy ? '正在准备…' : label,
-                style: AppTextStyles.sans(
-                  size: 14,
-                  weight: FontWeight.w500,
-                  color: _OnboardingFlowState._bg,
-                ),
+    return GestureDetector(
+      onTap: busy ? null : onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        height: 48,
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFFFFF),
+          borderRadius: BorderRadius.circular(999),
+          boxShadow: <BoxShadow>[
+            BoxShadow(
+              color: const Color(0xFF000000).withValues(alpha: 0.5),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Text(
+              busy ? '正在准备…' : label,
+              style: AppTextStyles.sans(
+                size: 14,
+                weight: FontWeight.w500,
+                color: _OnboardingFlowState._bg,
               ),
-              const SizedBox(width: 10),
-              SizedBox(
-                width: 16,
-                height: 16,
-                child: busy
-                    ? const CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: _OnboardingFlowState._bg,
-                      )
-                    : const Icon(
-                        Icons.arrow_forward,
-                        size: 16,
-                        color: _OnboardingFlowState._bg,
-                      ),
-              ),
-            ],
-          ),
+            ),
+            const SizedBox(width: 10),
+            SizedBox(
+              width: 16,
+              height: 16,
+              child: busy
+                  ? const AppSpinner(size: 16, color: _OnboardingFlowState._bg)
+                  : const Icon(
+                      LucideIcons.arrowRight,
+                      size: 16,
+                      color: _OnboardingFlowState._bg,
+                    ),
+            ),
+          ],
         ),
       ),
     );
