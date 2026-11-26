@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../app/navigation_tab.dart';
 import '../../app/theme/app_theme.dart';
@@ -74,12 +74,12 @@ class BottomNav extends StatelessWidget {
                   borderRadius: BorderRadius.circular(_barHeight / 2),
                   boxShadow: <BoxShadow>[
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.14),
+                      color: const Color(0xFF000000).withValues(alpha: 0.14),
                       blurRadius: 28,
                       offset: const Offset(0, 10),
                     ),
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.06),
+                      color: const Color(0xFF000000).withValues(alpha: 0.06),
                       blurRadius: 8,
                       offset: const Offset(0, 3),
                     ),
@@ -201,138 +201,141 @@ class _NavItemState extends State<_NavItem> {
       label: widget.tab.label,
       excludeSemantics: true,
       child: SizedBox.expand(
-        child: InkResponse(
-          onTap: widget.onTap,
-          onTapDown: (TapDownDetails details) => _setPressed(true),
-          onTapUp: (TapUpDetails details) => _setPressed(false),
-          onTapCancel: () => _setPressed(false),
-          onHover: _setHovered,
-          focusNode: _focusNode,
-          canRequestFocus: true,
-          mouseCursor: SystemMouseCursors.click,
-          radius: 24,
-          containedInkWell: false,
-          child: AnimatedScale(
-            scale: _pressed && animate ? 0.96 : 1,
-            duration: animate ? BottomNav._pressDuration : Duration.zero,
-            curve: Curves.easeOut,
-            child: AnimatedContainer(
-              duration: animate ? BottomNav._pressDuration : Duration.zero,
-              curve: Curves.easeOut,
-              decoration: BoxDecoration(
-                color: showInteraction
-                    ? tokens.bgElevated.withValues(alpha: 0.55)
-                    : Colors.transparent,
-                borderRadius: BorderRadius.circular(18),
-                border: _focusNode.hasFocus
-                    ? Border.all(
-                        color: tokens.inkPrimary.withValues(alpha: 0.7),
-                        width: 2,
-                      )
-                    : null,
-              ),
-              child: Center(
-                child: SizedBox(
-                  width: BottomNav._activeGroupWidth,
-                  height: BottomNav._indicatorSize,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      AnimatedSlide(
-                        offset: Offset(
-                          widget.isActive ? 0 : BottomNav._iconShift,
-                          0,
-                        ),
-                        duration: selectionDuration,
-                        curve: BottomNav._selectionCurve,
-                        child: SizedBox(
-                          width: BottomNav._indicatorSize,
-                          height: BottomNav._indicatorSize,
-                          child: Stack(
-                            alignment: Alignment.center,
-                            children: <Widget>[
-                              Positioned.fill(
-                                child: AnimatedScale(
-                                  scale: widget.isActive ? 1 : 0.88,
-                                  duration: selectionDuration,
-                                  curve: BottomNav._emphasisCurve,
-                                  child: AnimatedContainer(
-                                    key: ValueKey<String>(
-                                      'nav-indicator-${widget.tab.label}',
+        child: MouseRegion(
+          cursor: SystemMouseCursors.click,
+          onEnter: (_) => _setHovered(true),
+          onExit: (_) => _setHovered(false),
+          child: Focus(
+            focusNode: _focusNode,
+            child: GestureDetector(
+              onTap: widget.onTap,
+              onTapDown: (_) => _setPressed(true),
+              onTapUp: (_) => _setPressed(false),
+              onTapCancel: () => _setPressed(false),
+              behavior: HitTestBehavior.opaque,
+              child: AnimatedScale(
+                scale: _pressed && animate ? 0.96 : 1,
+                duration: animate ? BottomNav._pressDuration : Duration.zero,
+                curve: Curves.easeOut,
+                child: AnimatedContainer(
+                  duration: animate ? BottomNav._pressDuration : Duration.zero,
+                  curve: Curves.easeOut,
+                  decoration: BoxDecoration(
+                    color: showInteraction
+                        ? tokens.bgElevated.withValues(alpha: 0.55)
+                        : const Color(0x00000000),
+                    borderRadius: BorderRadius.circular(18),
+                    border: _focusNode.hasFocus
+                        ? Border.all(
+                            color: tokens.inkPrimary.withValues(alpha: 0.7),
+                            width: 2,
+                          )
+                        : null,
+                  ),
+                  child: Center(
+                    child: SizedBox(
+                      width: BottomNav._activeGroupWidth,
+                      height: BottomNav._indicatorSize,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          AnimatedSlide(
+                            offset: Offset(
+                              widget.isActive ? 0 : BottomNav._iconShift,
+                              0,
+                            ),
+                            duration: selectionDuration,
+                            curve: BottomNav._selectionCurve,
+                            child: SizedBox(
+                              width: BottomNav._indicatorSize,
+                              height: BottomNav._indicatorSize,
+                              child: Stack(
+                                alignment: Alignment.center,
+                                children: <Widget>[
+                                  Positioned.fill(
+                                    child: AnimatedScale(
+                                      scale: widget.isActive ? 1 : 0.88,
+                                      duration: selectionDuration,
+                                      curve: BottomNav._emphasisCurve,
+                                      child: AnimatedContainer(
+                                        key: ValueKey<String>(
+                                          'nav-indicator-${widget.tab.label}',
+                                        ),
+                                        duration: colorDuration,
+                                        curve: Curves.easeOut,
+                                        decoration: BoxDecoration(
+                                          color: widget.isActive
+                                              ? tokens.ctaBg
+                                              : const Color(0x00000000),
+                                          shape: BoxShape.circle,
+                                        ),
+                                      ),
                                     ),
+                                  ),
+                                  TweenAnimationBuilder<Color?>(
+                                    tween: ColorTween(end: iconColor),
                                     duration: colorDuration,
                                     curve: Curves.easeOut,
-                                    decoration: BoxDecoration(
-                                      color: widget.isActive
-                                          ? tokens.ctaBg
-                                          : Colors.transparent,
-                                      shape: BoxShape.circle,
-                                    ),
+                                    builder:
+                                        (
+                                          BuildContext context,
+                                          Color? color,
+                                          Widget? child,
+                                        ) => Icon(
+                                          widget.tab.icon,
+                                          key: ValueKey<String>(
+                                            'nav-icon-${widget.tab.label}',
+                                          ),
+                                          size: BottomNav._iconSize,
+                                          color: color ?? iconColor,
+                                        ),
                                   ),
-                                ),
+                                ],
                               ),
-                              TweenAnimationBuilder<Color?>(
-                                tween: ColorTween(end: iconColor),
-                                duration: colorDuration,
-                                curve: Curves.easeOut,
-                                builder:
-                                    (
-                                      BuildContext context,
-                                      Color? color,
-                                      Widget? child,
-                                    ) => Icon(
-                                      widget.tab.icon,
-                                      key: ValueKey<String>(
-                                        'nav-icon-${widget.tab.label}',
+                            ),
+                          ),
+                          const SizedBox(width: BottomNav._iconLabelGap),
+                          SizedBox(
+                            width: BottomNav._labelSlotWidth,
+                            height: 18,
+                            child: AnimatedOpacity(
+                              key: ValueKey<String>(
+                                'nav-label-${widget.tab.label}',
+                              ),
+                              opacity: widget.isActive ? 1 : 0,
+                              duration: labelDuration,
+                              curve: Curves.easeOut,
+                              child: AnimatedSlide(
+                                offset: widget.isActive
+                                    ? Offset.zero
+                                    : const Offset(
+                                        -BottomNav._iconLabelGap /
+                                            BottomNav._labelSlotWidth,
+                                        0,
                                       ),
-                                      size: BottomNav._iconSize,
-                                      color: color ?? iconColor,
+                                duration: labelDuration,
+                                curve: BottomNav._selectionCurve,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(
+                                    widget.tab.label,
+                                    maxLines: 1,
+                                    softWrap: false,
+                                    style: AppTextStyles.sans(
+                                      size: 11,
+                                      weight: FontWeight.w600,
+                                      height: 1,
+                                      color: tokens.inkPrimary,
                                     ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: BottomNav._iconLabelGap),
-                      SizedBox(
-                        width: BottomNav._labelSlotWidth,
-                        height: 18,
-                        child: AnimatedOpacity(
-                          key: ValueKey<String>(
-                            'nav-label-${widget.tab.label}',
-                          ),
-                          opacity: widget.isActive ? 1 : 0,
-                          duration: labelDuration,
-                          curve: Curves.easeOut,
-                          child: AnimatedSlide(
-                            offset: widget.isActive
-                                ? Offset.zero
-                                : const Offset(
-                                    -BottomNav._iconLabelGap /
-                                        BottomNav._labelSlotWidth,
-                                    0,
                                   ),
-                            duration: labelDuration,
-                            curve: BottomNav._selectionCurve,
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              alignment: Alignment.centerLeft,
-                              child: Text(
-                                widget.tab.label,
-                                maxLines: 1,
-                                softWrap: false,
-                                style: AppTextStyles.sans(
-                                  size: 11,
-                                  weight: FontWeight.w600,
-                                  height: 1,
-                                  color: tokens.inkPrimary,
                                 ),
                               ),
                             ),
                           ),
-                        ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),

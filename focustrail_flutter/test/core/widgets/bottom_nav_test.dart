@@ -1,12 +1,12 @@
-import 'dart:ui' show Tristate;
+import 'dart:ui' show Brightness, Tristate;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart' show SemanticsNode;
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:focustrail_flutter/app/navigation_tab.dart';
-import 'package:focustrail_flutter/app/theme/app_theme.dart';
 import 'package:focustrail_flutter/app/theme/design_tokens.dart';
+import 'package:focustrail_flutter/app/theme/design_tokens_scope.dart';
 import 'package:focustrail_flutter/core/widgets/bottom_nav.dart';
 
 Future<ValueNotifier<int>> _pumpNav(
@@ -30,26 +30,36 @@ Future<ValueNotifier<int>> _pumpNav(
   addTearDown(currentIndex.dispose);
 
   await tester.pumpWidget(
-    MaterialApp(
-      theme: brightness == Brightness.dark ? AppTheme.dark : AppTheme.light,
-      home: MediaQuery(
-        data: MediaQueryData(
-          size: size,
-          disableAnimations: disableAnimations,
-          textScaler: TextScaler.linear(textScale),
-        ),
-        child: Scaffold(
-          body: Align(
-            alignment: Alignment.bottomCenter,
-            child: ValueListenableBuilder<int>(
-              valueListenable: currentIndex,
-              builder: (BuildContext context, int index, Widget? child) {
-                return BottomNav(
-                  currentIndex: index,
-                  hidden: hidden,
-                  onSelect: (int value) => currentIndex.value = value,
-                );
-              },
+    Directionality(
+      textDirection: TextDirection.ltr,
+      child: DesignTokensScope(
+        tokens: brightness == Brightness.dark
+            ? DesignTokens.dark
+            : DesignTokens.light,
+        child: MediaQuery(
+          data: MediaQueryData(
+            size: size,
+            disableAnimations: disableAnimations,
+            textScaler: TextScaler.linear(textScale),
+          ),
+          child: ColoredBox(
+            color:
+                (brightness == Brightness.dark
+                        ? DesignTokens.dark
+                        : DesignTokens.light)
+                    .bgCanvas,
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: ValueListenableBuilder<int>(
+                valueListenable: currentIndex,
+                builder: (BuildContext context, int index, Widget? child) {
+                  return BottomNav(
+                    currentIndex: index,
+                    hidden: hidden,
+                    onSelect: (int value) => currentIndex.value = value,
+                  );
+                },
+              ),
             ),
           ),
         ),
@@ -124,7 +134,7 @@ void main() {
         final Size hitSize = tester.getSize(
           find.descendant(
             of: _tabKey(AppTab.explore.label),
-            matching: find.byType(InkResponse),
+            matching: find.byType(GestureDetector),
           ),
         );
         expect(hitSize.height, greaterThanOrEqualTo(48));

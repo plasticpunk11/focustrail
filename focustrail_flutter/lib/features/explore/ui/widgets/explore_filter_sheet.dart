@@ -7,7 +7,7 @@ import '../../../../app/theme/app_theme.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_separator.dart';
-import '../../../../core/widgets/bottom_sheet.dart';
+import '../../../../core/widgets/app_sheet.dart';
 import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/route.dart';
 import '../../controller/explore_controller.dart';
@@ -16,7 +16,7 @@ import '../../controller/explore_controller.dart';
 class ExploreFilterSheet extends ConsumerWidget {
   const ExploreFilterSheet({super.key});
 
-  static Future<void> show(BuildContext context) => showAppBottomSheet<void>(
+  static Future<void> show(BuildContext context) => showAppSheet<void>(
     context,
     builder: (BuildContext sheetContext) => const ExploreFilterSheet(),
   );
@@ -33,7 +33,7 @@ class ExploreFilterSheet extends ConsumerWidget {
         ? const <Route>[]
         : filterRoutes(catalog.routes, state);
 
-    return AppBottomSheet(
+    return AppSheet(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[

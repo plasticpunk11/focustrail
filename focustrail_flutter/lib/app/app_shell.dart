@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -11,7 +11,7 @@ import 'navigation_tab.dart';
 import 'overlay_controller.dart';
 import 'overlay_host.dart';
 import 'providers.dart';
-import 'theme/design_tokens.dart';
+import 'scaffolding/app_scaffold.dart';
 
 /// 4 Tab 的应用外壳。
 ///
@@ -24,7 +24,6 @@ class AppShell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final DesignTokens tokens = context.tokens;
     final AppOverlayState overlay = ref.watch(overlayControllerProvider);
     final AsyncValue<AppStateData> appState = ref.watch(appStateProvider);
     final bool exploreChromeHidden = ref.watch(
@@ -45,8 +44,7 @@ class AppShell extends ConsumerWidget {
           ref.read(overlayControllerProvider.notifier).closeTop();
         }
       },
-      child: Scaffold(
-        backgroundColor: tokens.bgCanvas,
+      child: AppScaffold(
         body: Stack(
           children: <Widget>[
             Positioned.fill(

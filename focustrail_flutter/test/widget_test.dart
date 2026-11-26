@@ -1,23 +1,34 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:focustrail_flutter/app/app.dart';
+import 'package:focustrail_flutter/app/theme/app_shad_theme.dart';
 import 'package:focustrail_flutter/app/theme/app_theme.dart';
 import 'package:focustrail_flutter/app/theme/design_tokens.dart';
+import 'package:focustrail_flutter/app/theme/design_tokens_scope.dart';
 import 'package:focustrail_flutter/dev/theme_preview_page.dart';
+import 'package:focustrail_flutter/domain/models/enums.dart';
+// ignore: depend_on_referenced_packages
+import 'package:material_ui/material_ui.dart' as mui;
+import 'package:shadcn_ui/shadcn_ui.dart';
 
-/// Phase 0 主题基线的回归测试（不再依赖应用入口）。
+/// 主题基线回归测试（P11 起不再依赖 Material Harness）。
 class _ThemeHarness extends ConsumerWidget {
   const _ThemeHarness();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return MaterialApp(
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: ref.watch(themeModeProvider),
-      home: const ThemePreviewPage(),
+    final AppThemeMode mode = ref.watch(themeModeProvider);
+    final bool dark = mode == AppThemeMode.dark;
+    return ShadApp(
+      debugShowCheckedModeBanner: false,
+      theme: AppShadTheme.light,
+      darkTheme: AppShadTheme.dark,
+      themeMode: dark ? mui.ThemeMode.dark : mui.ThemeMode.light,
+      home: DesignTokensScope(
+        tokens: dark ? DesignTokens.dark : DesignTokens.light,
+        child: const ThemePreviewPage(),
+      ),
     );
   }
 }
@@ -30,9 +41,9 @@ void main() {
     expect(find.text('9 个设计 token'), findsOneWidget);
     expect(find.text('三族字体'), findsOneWidget);
 
-    final BuildContext context = tester.element(find.byType(Scaffold));
+    final BuildContext context = tester.element(find.byType(ThemePreviewPage));
     expect(DesignTokens.of(context).bgCanvas, DesignTokens.dark.bgCanvas);
-    expect(Theme.of(context).brightness, Brightness.dark);
+    expect(DesignTokens.of(context).isDark, isTrue);
 
     final Text sans = tester.widget<Text>(find.text('在真实世界地图上徒步专注'));
     expect(sans.style?.fontFamily, AppFonts.sans);
@@ -56,13 +67,12 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: _ThemeHarness()));
     await tester.pump();
 
-    await tester.tap(find.byIcon(Icons.light_mode_outlined));
+    await tester.tap(find.bySemanticsLabel('切换到浅色'));
     await tester.pumpAndSettle();
 
-    final BuildContext context = tester.element(find.byType(Scaffold));
+    final BuildContext context = tester.element(find.byType(ThemePreviewPage));
     expect(DesignTokens.of(context).bgCanvas, DesignTokens.light.bgCanvas);
-    expect(Theme.of(context).brightness, Brightness.light);
-    expect(find.byIcon(Icons.dark_mode_outlined), findsOneWidget);
+    expect(DesignTokens.of(context).isDark, isFalse);
   });
 
   testWidgets('内容宽度不超过 430dp', (WidgetTester tester) async {

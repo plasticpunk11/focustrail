@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' show PathMetric;
 
-import 'package:flutter/material.dart' hide Route;
+import 'package:flutter/widgets.dart' hide Route;
 
 import '../../app/theme/app_theme.dart';
 import '../../app/theme/design_tokens.dart';

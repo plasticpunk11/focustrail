@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:focustrail_flutter/app/feedback/toast.dart';
@@ -59,8 +59,6 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.byType(LinearProgressIndicator), findsNothing);
-    expect(find.byType(CircularProgressIndicator), findsNothing);
 
     // 同一文案连点只保留一条；Toast 挂在根级 Sonner，关闭覆盖层后仍可见。
     final BuildContext context = tester.element(find.byType(SettlementView));

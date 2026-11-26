@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 
+import '../app/theme/app_theme.dart';
 import '../app/theme/design_tokens.dart';
 
 /// 地图样式冒烟页：验证 4 份 asset 样式能被 MapLibre 原生/Web 正确加载，
@@ -59,9 +61,9 @@ class _MapStyleSmokePageState extends State<MapStyleSmokePage> {
     final DesignTokens tokens = context.tokens;
     final bool nav = _variant.startsWith('nav_');
 
-    return Scaffold(
-      backgroundColor: tokens.bgCanvas,
-      body: Stack(
+    return ColoredBox(
+      color: tokens.bgCanvas,
+      child: Stack(
         children: <Widget>[
           MapLibreMap(
             key: ValueKey<String>('map-$_variant'),
@@ -170,85 +172,93 @@ class _InfoPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
-    final TextTheme text = Theme.of(context).textTheme;
     final Color accent = passed
         ? const Color(0xFF4E9A6A)
         : const Color(0xFFB0664A);
 
-    return Material(
-      color: tokens.bgSurface.withValues(alpha: 0.94),
-      borderRadius: BorderRadius.circular(16),
-      elevation: 0,
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: tokens.hairline),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Row(
-              children: <Widget>[
-                Expanded(child: Text('地图样式冒烟', style: text.titleSmall)),
-                InkWell(
-                  onTap: onClose,
-                  child: Icon(
-                    Icons.close,
-                    size: 18,
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+      decoration: BoxDecoration(
+        color: tokens.bgSurface.withValues(alpha: 0.94),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: tokens.hairline),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: Text(
+                  '地图样式冒烟',
+                  style: AppTextStyles.sans(
+                    size: 14,
+                    weight: FontWeight.w600,
+                    color: tokens.inkPrimary,
+                  ),
+                ),
+              ),
+              GestureDetector(
+                onTap: onClose,
+                behavior: HitTestBehavior.opaque,
+                child: Icon(
+                  LucideIcons.x,
+                  size: 18,
+                  color: tokens.inkSecondary,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: <Widget>[
+              for (final String item in _MapStyleSmokePageState._variants)
+                _VariantChip(
+                  label: item,
+                  selected: item == variant,
+                  tokens: tokens,
+                  onTap: () => onSelect(item),
+                ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Container(
+                width: 6,
+                height: 6,
+                margin: const EdgeInsets.only(top: 5),
+                decoration: BoxDecoration(
+                  color: accent,
+                  shape: BoxShape.circle,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  status,
+                  style: AppTextStyles.sans(
+                    size: 12,
                     color: tokens.inkSecondary,
                   ),
                 ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: <Widget>[
-                for (final String item in _MapStyleSmokePageState._variants)
-                  _VariantChip(
-                    label: item,
-                    selected: item == variant,
-                    tokens: tokens,
-                    onTap: () => onSelect(item),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Container(
-                  width: 6,
-                  height: 6,
-                  margin: const EdgeInsets.only(top: 5),
-                  decoration: BoxDecoration(
-                    color: accent,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    status,
-                    style: text.bodySmall?.copyWith(color: tokens.inkSecondary),
-                  ),
-                ),
-              ],
-            ),
-            if (layerIds.isNotEmpty) ...<Widget>[
-              const SizedBox(height: 6),
-              Text(
-                '${layerIds.take(14).join(' · ')}${layerIds.length > 14 ? ' …' : ''}',
-                style: text.labelSmall?.copyWith(color: tokens.inkMuted),
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
               ),
             ],
+          ),
+          if (layerIds.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 6),
+            Text(
+              '${layerIds.take(14).join(' · ')}${layerIds.length > 14 ? ' …' : ''}',
+              style: AppTextStyles.mono(size: 10, color: tokens.inkMuted),
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+            ),
           ],
-        ),
+        ],
       ),
     );
   }
@@ -269,9 +279,9 @@ class _VariantChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    return GestureDetector(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(999),
+      behavior: HitTestBehavior.opaque,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(

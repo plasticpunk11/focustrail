@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 import 'design_tokens.dart';
@@ -39,7 +39,7 @@ abstract final class ShadColorSchemeMapper {
       selection: t.inkPrimary.withValues(alpha: 0.18),
       custom: <String, Color>{
         'focusRing': t.inkPrimary,
-        'scrim': Colors.black.withValues(alpha: dark ? 0.62 : 0.32),
+        'scrim': const Color(0xFF000000).withValues(alpha: dark ? 0.62 : 0.32),
         'hover': t.bgElevated,
         'pressed': t.hairline,
         'selected': t.bgElevated,

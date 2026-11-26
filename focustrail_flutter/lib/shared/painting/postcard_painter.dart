@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../domain/models/encounter.dart';
 import '../../domain/models/enums.dart';
@@ -57,7 +57,7 @@ class EncounterPostcardArtPainter extends CustomPainter {
     final Paint contour = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1
-      ..color = Colors.white.withValues(alpha: 0.16);
+      ..color = const Color(0xFFFFFFFF).withValues(alpha: 0.16);
     final Path contourA = Path()
       ..moveTo(0, 95)
       ..cubicTo(20, 80, 65, 78, 110, 85)
@@ -74,7 +74,7 @@ class EncounterPostcardArtPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1
-        ..color = Colors.white.withValues(alpha: 0.12),
+        ..color = const Color(0xFFFFFFFF).withValues(alpha: 0.12),
     );
 
     // 后山脊

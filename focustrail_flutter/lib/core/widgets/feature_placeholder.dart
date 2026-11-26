@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../app/theme/app_theme.dart';
 import '../../app/theme/design_tokens.dart';
@@ -28,7 +28,6 @@ class FeaturePlaceholder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
-    final TextTheme text = Theme.of(context).textTheme;
     final double bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return ColoredBox(
@@ -78,13 +77,21 @@ class FeaturePlaceholder extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
-                            Text(title, style: text.displaySmall),
+                            Text(
+                              title,
+                              style: AppTextStyles.editorial(
+                                size: 32,
+                                weight: FontWeight.w600,
+                                color: tokens.inkPrimary,
+                              ),
+                            ),
                             const SizedBox(height: 6),
                             Text(
                               subtitle,
-                              style: text.bodyMedium?.copyWith(
-                                color: tokens.inkSecondary,
+                              style: AppTextStyles.sans(
+                                size: 14,
                                 height: 1.5,
+                                color: tokens.inkSecondary,
                               ),
                             ),
                           ],

@@ -1,9 +1,26 @@
-// DesignTokens 访问入口（迁移计划 §5.1 路径占位）。
-//
-// 实现决策：项目采用 Flutter ThemeExtension<DesignTokens> 注入，
-// 由 AppTheme.light/dark 与 AppShadTheme 同源派生，比另建 InheritedWidget
-// 少一层且已支撑全部 context.tokens 调用。本文件只做门面：
-// - 继续导出 DesignTokens 与 DesignTokensContext，避免 feature 直接依赖
-//   app_theme.dart 的 Material ThemeData 实现细节。
-// - 后期若需替换注入机制，只改此文件，feature 零改动。
-export 'design_tokens.dart' show DesignTokens, DesignTokensContext;
+import 'package:flutter/widgets.dart';
+
+import 'design_tokens.dart';
+
+/// 根级 token 注入入口（迁移计划 §5.1 / §3.3）。
+///
+/// P11 移除 flutter `Theme(data: AppTheme)` 兼容桥后，token 改由本
+/// InheritedWidget 在 `ShadApp.router` builder 内挂载，向自定义绘制、
+/// core 薄封装与测试 Harness 提供同一份 [DesignTokens]。
+/// 读取入口仍是 `context.tokens`（[DesignTokens.of] 先查 scope）。
+class DesignTokensScope extends InheritedWidget {
+  const DesignTokensScope({
+    super.key,
+    required this.tokens,
+    required super.child,
+  });
+
+  final DesignTokens tokens;
+
+  static DesignTokensScope? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<DesignTokensScope>();
+
+  @override
+  bool updateShouldNotify(DesignTokensScope oldWidget) =>
+      tokens != oldWidget.tokens;
+}

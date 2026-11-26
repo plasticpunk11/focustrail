@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'design_tokens_scope.dart';
+
 /// 设计 token：与 Web 端 `src/index.css` 的 9 个 CSS 变量逐项对应。
 ///
 /// 变量名映射：
@@ -87,6 +89,12 @@ class DesignTokens extends ThemeExtension<DesignTokens> {
   };
 
   static DesignTokens of(BuildContext context) {
+    // P11 起 token 由根级 [DesignTokensScope]（InheritedWidget）注入，
+    // 不再依赖 Material Theme 的 extension；scope 缺席时回退读取
+    // Theme extension（测试 Harness / 旧注入路径）。
+    final DesignTokensScope? scope = context
+        .dependOnInheritedWidgetOfExactType<DesignTokensScope>();
+    if (scope != null) return scope.tokens;
     final ThemeData theme = Theme.of(context);
     return theme.extension<DesignTokens>() ??
         (theme.brightness == Brightness.dark ? dark : light);

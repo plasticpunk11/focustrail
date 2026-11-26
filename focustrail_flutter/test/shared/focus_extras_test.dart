@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart' hide Route;
+import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focustrail_flutter/app/theme/app_theme.dart';
+import 'package:focustrail_flutter/app/theme/design_tokens.dart';
+import 'package:focustrail_flutter/app/theme/design_tokens_scope.dart';
 import 'package:focustrail_flutter/core/utils/geo.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
@@ -117,19 +118,23 @@ void main() {
 
   testWidgets('专注页挂载 TrailMap 且离线环境仍有轨迹示意', (WidgetTester tester) async {
     await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.dark,
-        home: Scaffold(
-          body: SizedBox(
-            width: 390,
-            height: 420,
-            child: TrailMap(
-              mode: TrailMapMode.focus,
-              mapStyle: MapStyle.auto,
-              theme: AppThemeMode.dark,
-              route: route,
-              landmarks: catalog.landmarks,
-              walkedMeters: 4200,
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: DesignTokensScope(
+          tokens: DesignTokens.dark,
+          child: ColoredBox(
+            color: DesignTokens.dark.bgCanvas,
+            child: SizedBox(
+              width: 390,
+              height: 420,
+              child: TrailMap(
+                mode: TrailMapMode.focus,
+                mapStyle: MapStyle.auto,
+                theme: AppThemeMode.dark,
+                route: route,
+                landmarks: catalog.landmarks,
+                walkedMeters: 4200,
+              ),
             ),
           ),
         ),

@@ -2,7 +2,8 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' show PathMetric;
 
-import 'package:flutter/material.dart' hide Route;
+import 'package:flutter/widgets.dart' hide Route;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 
 import '../../app/theme/app_theme.dart';
@@ -1288,7 +1289,7 @@ class _TrailMapState extends State<TrailMap>
               if (hasStyleSwitch) ...<Widget>[
                 _CircleToolbarButton(
                   tokens: tokens,
-                  icon: Icons.layers_outlined,
+                  icon: LucideIcons.layers,
                   label: '地图样式：$styleLabel',
                   onTap: () => setState(() => _showLayerMenu = !_showLayerMenu),
                 ),
@@ -1308,7 +1309,7 @@ class _TrailMapState extends State<TrailMap>
               if (showGlobe)
                 _CircleToolbarButton(
                   tokens: tokens,
-                  icon: Icons.public,
+                  icon: LucideIcons.globe,
                   label: '全球全览',
                   onTap: () {
                     widget.onResetGlobal?.call();
@@ -1343,7 +1344,7 @@ class _TrailMapState extends State<TrailMap>
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
                         Icon(
-                          Icons.layers_outlined,
+                          LucideIcons.layers,
                           size: 14,
                           color: tokens.inkPrimary,
                         ),
@@ -1430,9 +1431,9 @@ class _ClusterMarker extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color background = palette.isDarkSurface
         ? const Color(0xFF1C1C1E)
-        : Colors.white;
+        : const Color(0xFFFFFFFF);
     final Color foreground = palette.isDarkSurface
-        ? Colors.white
+        ? const Color(0xFFFFFFFF)
         : palette.strokePrimary;
     return Container(
       width: 30,
@@ -1444,7 +1445,7 @@ class _ClusterMarker extends StatelessWidget {
         border: Border.all(color: palette.labelBorder),
         boxShadow: <BoxShadow>[
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.18),
+            color: const Color(0xFF000000).withValues(alpha: 0.18),
             blurRadius: 6,
             offset: const Offset(0, 2),
           ),
@@ -1514,7 +1515,7 @@ class _CircleToolbarButton extends StatelessWidget {
             border: Border.all(color: tokens.hairline),
             boxShadow: <BoxShadow>[
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.1),
+                color: const Color(0xFF000000).withValues(alpha: 0.1),
                 blurRadius: 12,
                 offset: const Offset(0, 4),
               ),
@@ -1545,7 +1546,9 @@ class _EndpointMarker extends StatelessWidget {
     final Color ring = palette.strokePrimary;
     final Color core = filled
         ? ring
-        : (palette.isDarkSurface ? const Color(0xFF18181B) : Colors.white);
+        : (palette.isDarkSurface
+              ? const Color(0xFF18181B)
+              : const Color(0xFFFFFFFF));
     final double coreSize = size * 0.38;
     return Container(
       width: size,
@@ -1561,7 +1564,7 @@ class _EndpointMarker extends StatelessWidget {
             spreadRadius: 3,
           ),
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.30),
+            color: const Color(0xFF000000).withValues(alpha: 0.30),
             blurRadius: 6,
             offset: const Offset(0, 2),
           ),
@@ -1605,7 +1608,9 @@ class _LabelBadge extends StatelessWidget {
         ? palette.strokePrimary
         : palette.labelSurface;
     final Color textColor = highlighted
-        ? (palette.isDarkSurface ? const Color(0xFF0A0A0B) : Colors.white)
+        ? (palette.isDarkSurface
+              ? const Color(0xFF0A0A0B)
+              : const Color(0xFFFFFFFF))
         : palette.labelText;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
@@ -1617,7 +1622,7 @@ class _LabelBadge extends StatelessWidget {
         ),
         boxShadow: <BoxShadow>[
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.26),
+            color: const Color(0xFF000000).withValues(alpha: 0.26),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -1712,12 +1717,12 @@ class _HikerMarker extends StatelessWidget {
             border: Border.all(
               color: palette.isDarkSurface
                   ? const Color(0xFF0A0A0B)
-                  : Colors.white,
+                  : const Color(0xFFFFFFFF),
               width: 2.5,
             ),
             boxShadow: <BoxShadow>[
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.45),
+                color: const Color(0xFF000000).withValues(alpha: 0.45),
                 blurRadius: 8,
                 offset: const Offset(0, 2),
               ),
@@ -1765,21 +1770,18 @@ class _ToolbarButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: tokens.bgSurface.withValues(alpha: 0.9),
-      borderRadius: BorderRadius.circular(12),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 38),
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: tokens.hairline),
-          ),
-          child: Center(child: child),
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 38),
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        decoration: BoxDecoration(
+          color: tokens.bgSurface.withValues(alpha: 0.9),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: tokens.hairline),
         ),
+        child: Center(child: child),
       ),
     );
   }
@@ -1808,7 +1810,7 @@ class _LayerMenu extends StatelessWidget {
         border: Border.all(color: tokens.hairline),
         boxShadow: <BoxShadow>[
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.22),
+            color: const Color(0xFF000000).withValues(alpha: 0.22),
             blurRadius: 18,
             offset: const Offset(0, 6),
           ),
@@ -1818,9 +1820,9 @@ class _LayerMenu extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           for (final MapStyleOption option in MapStyleRegistry.layerOptions)
-            InkWell(
+            GestureDetector(
               onTap: () => onSelect(option.style),
-              borderRadius: BorderRadius.circular(10),
+              behavior: HitTestBehavior.opaque,
               child: Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 10,
@@ -1829,7 +1831,7 @@ class _LayerMenu extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: option.style == activeStyle
                       ? tokens.ctaBg
-                      : Colors.transparent,
+                      : const Color(0x00000000),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Column(
@@ -1888,8 +1890,9 @@ class _ZoomControls extends StatelessWidget {
     Widget button(IconData icon, String label, VoidCallback onTap) => Semantics(
       button: true,
       label: label,
-      child: InkWell(
+      child: GestureDetector(
         onTap: onTap,
+        behavior: HitTestBehavior.opaque,
         child: SizedBox(
           width: 36,
           height: 36,
@@ -1907,12 +1910,12 @@ class _ZoomControls extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          button(Icons.add, '放大地图', onZoomIn),
+          button(LucideIcons.plus, '放大地图', onZoomIn),
           Container(height: 1, color: tokens.hairline),
-          button(Icons.remove, '缩小地图', onZoomOut),
+          button(LucideIcons.minus, '缩小地图', onZoomOut),
           if (showGlobe) ...<Widget>[
             Container(height: 1, color: tokens.hairline),
-            button(Icons.public, '全球全览', onGlobe),
+            button(LucideIcons.globe, '全球全览', onGlobe),
           ],
         ],
       ),

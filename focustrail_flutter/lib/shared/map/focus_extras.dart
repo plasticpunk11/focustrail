@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide Route;
+import 'package:flutter/widgets.dart' hide Route;
 import 'package:maplibre_gl/maplibre_gl.dart';
 
 import '../../core/utils/geo.dart';

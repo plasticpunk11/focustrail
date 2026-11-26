@@ -1,11 +1,14 @@
-import 'package:flutter/material.dart';
-
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../app/app.dart';
 import '../app/theme/app_theme.dart';
 import '../app/theme/design_tokens.dart';
 import '../app/theme/motion.dart';
+import '../core/widgets/app_button.dart';
+import '../core/widgets/app_icon_button.dart';
+import '../domain/models/enums.dart';
 import 'map_style_smoke_page.dart';
 
 /// Phase 0 的主题基线页：核对 9 个 token、三族字体与明暗切换。
@@ -16,13 +19,12 @@ class ThemePreviewPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final ThemeMode mode = ref.watch(themeModeProvider);
+    final AppThemeMode mode = ref.watch(themeModeProvider);
     final DesignTokens tokens = context.tokens;
-    final TextTheme text = Theme.of(context).textTheme;
 
-    return Scaffold(
-      backgroundColor: tokens.bgCanvas,
-      body: SafeArea(
+    return ColoredBox(
+      color: tokens.bgCanvas,
+      child: SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 430),
@@ -38,24 +40,32 @@ class ThemePreviewPage extends ConsumerWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
-                            Text('FocusTrail', style: text.displaySmall),
+                            Text(
+                              'FocusTrail',
+                              style: AppTextStyles.editorial(
+                                size: 32,
+                                weight: FontWeight.w600,
+                                color: tokens.inkPrimary,
+                              ),
+                            ),
                             const SizedBox(height: 4),
                             Text(
                               'Phase 0 · 主题基线 / Design tokens',
-                              style: text.labelMedium,
+                              style: AppTextStyles.sans(
+                                size: 12,
+                                color: tokens.inkSecondary,
+                              ),
                             ),
                           ],
                         ),
                       ),
-                      IconButton(
-                        tooltip: mode == ThemeMode.dark ? '切换到浅色' : '切换到深色',
+                      AppIconButton(
+                        icon: mode == AppThemeMode.dark
+                            ? LucideIcons.sun
+                            : LucideIcons.moon,
+                        label: mode == AppThemeMode.dark ? '切换到浅色' : '切换到深色',
                         onPressed: () =>
                             ref.read(themeModeProvider.notifier).toggle(),
-                        icon: Icon(
-                          mode == ThemeMode.dark
-                              ? Icons.light_mode_outlined
-                              : Icons.dark_mode_outlined,
-                        ),
                       ),
                     ],
                   ),
@@ -86,14 +96,23 @@ class _SectionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
-    final TextTheme text = Theme.of(context).textTheme;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Text(title, style: text.titleMedium),
+        Text(
+          title,
+          style: AppTextStyles.sans(
+            size: 16,
+            weight: FontWeight.w600,
+            color: tokens.inkPrimary,
+          ),
+        ),
         const SizedBox(height: 2),
-        Text(caption, style: text.labelSmall?.copyWith(color: tokens.inkMuted)),
+        Text(
+          caption,
+          style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+        ),
       ],
     );
   }
@@ -192,8 +211,6 @@ class _TypographySection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final TextTheme text = Theme.of(context).textTheme;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -214,9 +231,19 @@ class _TypographySection extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text('在真实世界地图上徒步专注', style: text.headlineMedium),
+              Text(
+                '在真实世界地图上徒步专注',
+                style: AppTextStyles.sans(
+                  size: 22,
+                  weight: FontWeight.w600,
+                  color: tokens.inkPrimary,
+                ),
+              ),
               const SizedBox(height: 6),
-              Text('把专注时长换算成里程，沿着真实路线一步步走完全程。', style: text.bodyMedium),
+              Text(
+                '把专注时长换算成里程，沿着真实路线一步步走完全程。',
+                style: AppTextStyles.sans(size: 14, color: tokens.inkPrimary),
+              ),
               const SizedBox(height: 14),
               Text(
                 'The quiet ridge before sunrise',
@@ -273,8 +300,6 @@ class _MotionSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final TextTheme text = Theme.of(context).textTheme;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -322,7 +347,10 @@ class _MotionSection extends StatelessWidget {
               Expanded(
                 child: Text(
                   '脉冲 ${FtMotion.hikerPulse.inMilliseconds} ms · 曲线 ${FtMotion.hikerPulseCurve}',
-                  style: text.bodySmall,
+                  style: AppTextStyles.sans(
+                    size: 12,
+                    color: tokens.inkSecondary,
+                  ),
                 ),
               ),
             ],
@@ -340,8 +368,6 @@ class _MapEntry extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final TextTheme text = Theme.of(context).textTheme;
-
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
@@ -353,26 +379,31 @@ class _MapEntry extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text('地图样式冒烟（Web / 真机）', style: text.titleSmall),
+          Text(
+            '地图样式冒烟（Web / 真机）',
+            style: AppTextStyles.sans(
+              size: 14,
+              weight: FontWeight.w600,
+              color: tokens.inkPrimary,
+            ),
+          ),
           const SizedBox(height: 4),
           Text(
             '加载 soft_dark 与 nav_dark，用 getLayerIds 核验 water / park / road / building / place。',
-            style: text.bodySmall,
+            style: AppTextStyles.sans(size: 12, color: tokens.inkSecondary),
           ),
           const SizedBox(height: 12),
-          FilledButton(
+          AppButton(
+            label: '打开地图冒烟页',
             onPressed: () {
               Navigator.of(context).push<void>(
-                MaterialPageRoute<void>(
-                  builder: (_) => const MapStyleSmokePage(),
+                PageRouteBuilder<void>(
+                  pageBuilder: (_, _, _) => const MapStyleSmokePage(),
+                  transitionsBuilder: (_, animation, _, child) =>
+                      FadeTransition(opacity: animation, child: child),
                 ),
               );
             },
-            style: FilledButton.styleFrom(
-              backgroundColor: tokens.ctaBg,
-              foregroundColor: tokens.ctaInk,
-            ),
-            child: const Text('打开地图冒烟页'),
           ),
         ],
       ),

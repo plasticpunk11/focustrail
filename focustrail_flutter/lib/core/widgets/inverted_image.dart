@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../app/theme/design_tokens.dart';
 
 /// 暗色下可选反相（对齐 Web 的 `dark:invert dark:opacity-85`）。
 ///
@@ -32,7 +34,7 @@ class InvertedImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final bool isDark = context.tokens.isDark;
     Widget image = Image.asset(
       assetPath,
       fit: fit,
