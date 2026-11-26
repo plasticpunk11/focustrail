@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart' hide Route;
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/overlay_controller.dart';
 import '../../../app/providers.dart';
@@ -8,6 +9,10 @@ import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/design_tokens.dart';
 import '../../../core/utils/format.dart';
 import '../../../core/utils/geo.dart';
+import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_progress.dart';
+import '../../../core/widgets/app_separator.dart';
+import '../../../core/widgets/app_spinner.dart';
 import '../../../core/widgets/inverted_image.dart';
 import '../../../domain/models/app_state_data.dart';
 import '../../../domain/models/catalog.dart';
@@ -26,6 +31,10 @@ import 'route_cover_credit.dart';
 ///
 /// 首屏以当地风景大图为主视觉，叠加标题与三项核心指标；下滑后展示
 /// 真实轨迹预览、个人进度与沿途里程碑。海拔剖面在此页不再展示。
+///
+/// P6 迁移说明：原 Material `SliverAppBar` 改为 CustomScrollView + 自绘
+/// 固定标题栏（收起淡入），返回按钮改 `AppIconButton` 语义等价实现，
+/// 标准控件统一走 core 薄封装；头图、渐变与地图保持自定义视觉。
 class RouteDetailSheet extends ConsumerStatefulWidget {
   const RouteDetailSheet({super.key, required this.routeId});
 
@@ -42,6 +51,9 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
   bool _starting = false;
   bool _collapsed = false;
   final ScrollController _scrollController = ScrollController();
+
+  /// 顶部固定标题栏高度（对齐原 kToolbarHeight）。
+  static const double _barHeight = 56;
 
   @override
   void initState() {
@@ -68,7 +80,7 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
     final double heroHeight = _heroHeightFor(context) + topInset;
     final bool collapsed =
         _scrollController.hasClients &&
-        _scrollController.offset > heroHeight - kToolbarHeight - 40;
+        _scrollController.offset > heroHeight - _barHeight - 40;
     if (collapsed != _collapsed) {
       setState(() => _collapsed = collapsed);
     }
@@ -101,6 +113,7 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
     final double bottomInset = MediaQuery.paddingOf(context).bottom;
     final double heroHeight = _heroHeightFor(context);
     final Widget backButton = _RoundBackButton(
+      key: const Key('route-detail-back'),
       tokens: tokens,
       collapsed: _collapsed,
       onTap: close,
@@ -118,7 +131,7 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                 children: <Widget>[
                   Center(
                     child: catalog == null
-                        ? const CircularProgressIndicator(strokeWidth: 2)
+                        ? const AppSpinner(size: 22)
                         : Text(
                             '未找到路线 ${widget.routeId}',
                             style: AppTextStyles.sans(
@@ -153,42 +166,191 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
 
     return ColoredBox(
       color: tokens.bgCanvas,
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 430),
-          child: Stack(
-            children: <Widget>[
-              Positioned.fill(
-                child: CustomScrollView(
-                  key: const Key('route-detail-scroll'),
-                  controller: _scrollController,
-                  slivers: <Widget>[
-                    SliverAppBar(
-                      pinned: true,
-                      expandedHeight: expandedHeight,
-                      backgroundColor: tokens.bgCanvas,
-                      surfaceTintColor: Colors.transparent,
-                      elevation: 0,
-                      scrolledUnderElevation: 0,
-                      automaticallyImplyLeading: false,
-                      centerTitle: true,
-                      titleSpacing: 0,
-                      systemOverlayStyle: _collapsed
-                          ? (Theme.of(context).brightness == Brightness.dark
-                                ? SystemUiOverlayStyle.light
-                                : SystemUiOverlayStyle.dark)
-                          : SystemUiOverlayStyle.light,
-                      leadingWidth: 64,
-                      leading: Padding(
-                        padding: const EdgeInsets.only(left: 12),
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: backButton,
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: _collapsed
+            ? (tokens.isDark
+                  ? SystemUiOverlayStyle.light
+                  : SystemUiOverlayStyle.dark)
+            : SystemUiOverlayStyle.light,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 430),
+            child: Stack(
+              children: <Widget>[
+                Positioned.fill(
+                  child: CustomScrollView(
+                    key: const Key('route-detail-scroll'),
+                    controller: _scrollController,
+                    slivers: <Widget>[
+                      SliverToBoxAdapter(
+                        child: SizedBox(
+                          height: expandedHeight,
+                          child: _CoverHeader(
+                            route: route,
+                            tokens: tokens,
+                            topInset: topInset,
+                          ),
                         ),
                       ),
-                      title: AnimatedOpacity(
-                        opacity: _collapsed ? 1 : 0,
-                        duration: const Duration(milliseconds: 160),
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              _MetricsRow(
+                                route: route,
+                                settings: settings,
+                                tokens: tokens,
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.only(top: 8, left: 2),
+                                child: Row(
+                                  children: <Widget>[
+                                    Icon(
+                                      LucideIcons.slidersHorizontal,
+                                      size: 11,
+                                      color: tokens.inkMuted,
+                                    ),
+                                    const SizedBox(width: 4),
+                                    Expanded(
+                                      child: Text(
+                                        '按当前 ${settings.convertRate.metersPerMinute} '
+                                        '米/分钟换算 · 可在设置中调整',
+                                        style: AppTextStyles.sans(
+                                          size: 10,
+                                          height: 1.4,
+                                          color: tokens.inkSecondary,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(height: 20),
+                              Text(
+                                route.intro,
+                                style: AppTextStyles.sans(
+                                  size: 13,
+                                  height: 1.75,
+                                  color: tokens.inkSecondary,
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              Text(
+                                '最佳季节：${route.bestSeason}',
+                                style: AppTextStyles.sans(
+                                  size: 12,
+                                  height: 1.5,
+                                  color: tokens.inkSecondary,
+                                ),
+                              ),
+                              const SizedBox(height: 26),
+                              _SectionHeader(
+                                title: '真实轨迹预览',
+                                trailing: '点节点定位',
+                                tokens: tokens,
+                              ),
+                              const SizedBox(height: 10),
+                              _MapCard(
+                                route: route,
+                                catalog: catalog,
+                                settings: settings,
+                                walkedMeters: walkedMeters,
+                                unlocked: unlocked,
+                                isTop: isTop,
+                                focusTarget: _focusTarget,
+                                onChangeMapStyle: (MapStyle style) {
+                                  ref
+                                      .read(focusStoreProvider)
+                                      .updateSettings(
+                                        (UserSettings current) =>
+                                            current.copyWith(mapStyle: style),
+                                      );
+                                },
+                                onUnlock: () => ref
+                                    .read(overlayControllerProvider.notifier)
+                                    .open(const StoreOverlay()),
+                              ),
+                              if (existingTrek != null) ...<Widget>[
+                                const SizedBox(height: 16),
+                                _ProgressCard(
+                                  route: route,
+                                  trek: existingTrek,
+                                  walkedMeters: walkedMeters,
+                                  progressPct: progressPct,
+                                  tokens: tokens,
+                                ),
+                              ],
+                              const SizedBox(height: 26),
+                              _SectionHeader(
+                                title: '沿途里程碑 (${route.milestones.length})',
+                                trailing: '点节点定位',
+                                tokens: tokens,
+                              ),
+                              const SizedBox(height: 10),
+                              _MilestoneTimeline(
+                                route: route,
+                                walkedMeters: walkedMeters,
+                                tokens: tokens,
+                                onTap: (Milestone milestone) {
+                                  final TrackPosition position =
+                                      getPositionAtMeters(
+                                        buildCumulativeTrack(
+                                          route.coordinates,
+                                          route.distanceKm,
+                                        ),
+                                        milestone.km * 1000,
+                                      );
+                                  setState(() {
+                                    _focusNonce += 1;
+                                    _focusTarget = MapFocusTarget(
+                                      lat: position.lat,
+                                      lng: position.lng,
+                                      zoom: 13,
+                                      nonce: _focusNonce,
+                                    );
+                                  });
+                                },
+                              ),
+                              const SizedBox(height: 24),
+                              _Disclaimer(route: route, tokens: tokens),
+                              if (credit != null) ...<Widget>[
+                                const SizedBox(height: 18),
+                                const AppSeparator(),
+                                const SizedBox(height: 10),
+                                Text(
+                                  '封面照片：${credit.summary}',
+                                  style: AppTextStyles.sans(
+                                    size: 9,
+                                    height: 1.4,
+                                    color: tokens.inkMuted,
+                                  ),
+                                ),
+                              ],
+                              SizedBox(height: 168 + bottomInset),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                // 收起后的固定标题栏（替代 SliverAppBar pinned）。
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: 0,
+                  child: IgnorePointer(
+                    ignoring: !_collapsed,
+                    child: AnimatedOpacity(
+                      opacity: _collapsed ? 1 : 0,
+                      duration: const Duration(milliseconds: 160),
+                      child: Container(
+                        height: topInset + _barHeight,
+                        padding: EdgeInsets.only(top: topInset),
+                        color: tokens.bgCanvas,
+                        alignment: Alignment.center,
                         child: Text(
                           route.name,
                           maxLines: 1,
@@ -200,183 +362,35 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                           ),
                         ),
                       ),
-                      flexibleSpace: FlexibleSpaceBar(
-                        collapseMode: CollapseMode.parallax,
-                        background: _CoverHeader(
-                          route: route,
-                          tokens: tokens,
-                          topInset: topInset,
-                        ),
-                      ),
                     ),
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            _MetricsRow(
-                              route: route,
-                              settings: settings,
-                              tokens: tokens,
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.only(top: 8, left: 2),
-                              child: Row(
-                                children: <Widget>[
-                                  Icon(
-                                    Icons.tune_rounded,
-                                    size: 11,
-                                    color: tokens.inkMuted,
-                                  ),
-                                  const SizedBox(width: 4),
-                                  Expanded(
-                                    child: Text(
-                                      '按当前 ${settings.convertRate.metersPerMinute} '
-                                      '米/分钟换算 · 可在设置中调整',
-                                      style: AppTextStyles.sans(
-                                        size: 10,
-                                        height: 1.4,
-                                        color: tokens.inkSecondary,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 20),
-                            Text(
-                              route.intro,
-                              style: AppTextStyles.sans(
-                                size: 13,
-                                height: 1.75,
-                                color: tokens.inkSecondary,
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            Text(
-                              '最佳季节：${route.bestSeason}',
-                              style: AppTextStyles.sans(
-                                size: 12,
-                                height: 1.5,
-                                color: tokens.inkSecondary,
-                              ),
-                            ),
-                            const SizedBox(height: 26),
-                            _SectionHeader(
-                              title: '真实轨迹预览',
-                              trailing: '点节点定位',
-                              tokens: tokens,
-                            ),
-                            const SizedBox(height: 10),
-                            _MapCard(
-                              route: route,
-                              catalog: catalog,
-                              settings: settings,
-                              walkedMeters: walkedMeters,
-                              unlocked: unlocked,
-                              isTop: isTop,
-                              focusTarget: _focusTarget,
-                              onChangeMapStyle: (MapStyle style) {
-                                ref
-                                    .read(focusStoreProvider)
-                                    .updateSettings(
-                                      (UserSettings current) =>
-                                          current.copyWith(mapStyle: style),
-                                    );
-                              },
-                              onUnlock: () => ref
-                                  .read(overlayControllerProvider.notifier)
-                                  .open(const StoreOverlay()),
-                            ),
-                            if (existingTrek != null) ...<Widget>[
-                              const SizedBox(height: 16),
-                              _ProgressCard(
-                                route: route,
-                                trek: existingTrek,
-                                walkedMeters: walkedMeters,
-                                progressPct: progressPct,
-                                tokens: tokens,
-                              ),
-                            ],
-                            const SizedBox(height: 26),
-                            _SectionHeader(
-                              title: '沿途里程碑 (${route.milestones.length})',
-                              trailing: '点节点定位',
-                              tokens: tokens,
-                            ),
-                            const SizedBox(height: 10),
-                            _MilestoneTimeline(
-                              route: route,
-                              walkedMeters: walkedMeters,
-                              tokens: tokens,
-                              onTap: (Milestone milestone) {
-                                final TrackPosition position =
-                                    getPositionAtMeters(
-                                      buildCumulativeTrack(
-                                        route.coordinates,
-                                        route.distanceKm,
-                                      ),
-                                      milestone.km * 1000,
-                                    );
-                                setState(() {
-                                  _focusNonce += 1;
-                                  _focusTarget = MapFocusTarget(
-                                    lat: position.lat,
-                                    lng: position.lng,
-                                    zoom: 13,
-                                    nonce: _focusNonce,
-                                  );
-                                });
-                              },
-                            ),
-                            const SizedBox(height: 24),
-                            _Disclaimer(route: route, tokens: tokens),
-                            if (credit != null) ...<Widget>[
-                              const SizedBox(height: 18),
-                              Divider(height: 1, color: tokens.hairline),
-                              const SizedBox(height: 10),
-                              Text(
-                                '封面照片：${credit.summary}',
-                                style: AppTextStyles.sans(
-                                  size: 9,
-                                  height: 1.4,
-                                  color: tokens.inkMuted,
-                                ),
-                              ),
-                            ],
-                            SizedBox(height: 168 + bottomInset),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: _BottomCta(
-                  tokens: tokens,
-                  unlocked: unlocked,
-                  isCompleted: isCompleted,
-                  walkedMeters: walkedMeters,
-                  route: route,
-                  limitNotice: _limitNotice,
-                  starting: _starting,
-                  onStart: () => _handleStart(
-                    route: route,
+                Positioned(top: topInset + 8, left: 12, child: backButton),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: _BottomCta(
+                    tokens: tokens,
                     unlocked: unlocked,
                     isCompleted: isCompleted,
-                    isPro: appState?.isPro ?? false,
+                    walkedMeters: walkedMeters,
+                    route: route,
+                    limitNotice: _limitNotice,
+                    starting: _starting,
+                    onStart: () => _handleStart(
+                      route: route,
+                      unlocked: unlocked,
+                      isCompleted: isCompleted,
+                      isPro: appState?.isPro ?? false,
+                    ),
+                    onUpgrade: () => ref
+                        .read(overlayControllerProvider.notifier)
+                        .open(const StoreOverlay()),
                   ),
-                  onUpgrade: () => ref
-                      .read(overlayControllerProvider.notifier)
-                      .open(const StoreOverlay()),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -424,8 +438,10 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
   }
 }
 
+/// 返回按钮：圆形玻璃底（未收起时），焦点可达、Enter/Space 触发。
 class _RoundBackButton extends StatelessWidget {
   const _RoundBackButton({
+    super.key,
     required this.tokens,
     required this.collapsed,
     required this.onTap,
@@ -440,25 +456,32 @@ class _RoundBackButton extends StatelessWidget {
     return Semantics(
       button: true,
       label: '返回',
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 160),
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: collapsed
-              ? Colors.transparent
-              : tokens.bgCanvas.withValues(alpha: 0.8),
-          border: collapsed ? null : Border.all(color: tokens.hairline),
-        ),
-        child: Material(
-          color: Colors.transparent,
-          shape: const CircleBorder(),
-          child: InkWell(
-            onTap: onTap,
-            customBorder: const CircleBorder(),
+      child: Focus(
+        onKeyEvent: (FocusNode node, KeyEvent event) {
+          if (event is KeyDownEvent &&
+              (event.logicalKey == LogicalKeyboardKey.enter ||
+                  event.logicalKey == LogicalKeyboardKey.space)) {
+            onTap();
+            return KeyEventResult.handled;
+          }
+          return KeyEventResult.ignored;
+        },
+        child: GestureDetector(
+          onTap: onTap,
+          behavior: HitTestBehavior.opaque,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 160),
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: collapsed
+                  ? const Color(0x00000000)
+                  : tokens.bgCanvas.withValues(alpha: 0.8),
+              border: collapsed ? null : Border.all(color: tokens.hairline),
+            ),
             child: Icon(
-              Icons.arrow_back_ios_new,
+              LucideIcons.chevronLeft,
               size: 17,
               color: tokens.inkPrimary,
             ),
@@ -482,7 +505,7 @@ class _CoverHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final bool isDark = tokens.isDark;
     final List<Shadow>? photoShadows = isDark
         ? const <Shadow>[Shadow(color: Color(0x66000000), blurRadius: 8)]
         : null;
@@ -507,8 +530,8 @@ class _CoverHeader extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: <Color>[
-                  Colors.black.withValues(alpha: 0.42),
-                  Colors.transparent,
+                  const Color(0xFF000000).withValues(alpha: 0.42),
+                  const Color(0x00000000),
                 ],
               ),
             ),
@@ -693,9 +716,7 @@ class _DifficultyMetric extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 0.3),
                   child: Icon(
-                    i < difficulty
-                        ? Icons.star_rounded
-                        : Icons.star_outline_rounded,
+                    LucideIcons.star,
                     size: 12,
                     color: i < difficulty
                         ? tokens.inkPrimary
@@ -764,7 +785,7 @@ class _SectionHeader extends StatelessWidget {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Icon(Icons.place_outlined, size: 11, color: tokens.inkMuted),
+            Icon(LucideIcons.mapPin, size: 11, color: tokens.inkMuted),
             const SizedBox(width: 4),
             Text(
               trailing,
@@ -838,15 +859,15 @@ class _MapCard extends StatelessWidget {
                     vertical: 8,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: 0.75),
+                    color: const Color(0xFF000000).withValues(alpha: 0.75),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Row(
                     children: <Widget>[
                       const Icon(
-                        Icons.lock_outline,
+                        LucideIcons.lock,
                         size: 14,
-                        color: Colors.white,
+                        color: Color(0xFFFFFFFF),
                       ),
                       const SizedBox(width: 6),
                       Expanded(
@@ -854,7 +875,7 @@ class _MapCard extends StatelessWidget {
                           '未解锁路线仅展示起点预览',
                           style: AppTextStyles.sans(
                             size: 11,
-                            color: Colors.white,
+                            color: const Color(0xFFFFFFFF),
                           ),
                         ),
                       ),
@@ -865,7 +886,7 @@ class _MapCard extends StatelessWidget {
                           style: AppTextStyles.sans(
                             size: 11,
                             weight: FontWeight.w600,
-                            color: Colors.white,
+                            color: const Color(0xFFFFFFFF),
                           ).copyWith(decoration: TextDecoration.underline),
                         ),
                       ),
@@ -931,14 +952,10 @@ class _ProgressCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(2),
-            child: LinearProgressIndicator(
-              value: progressPct / 100,
-              minHeight: 4,
-              backgroundColor: tokens.bgElevated,
-              valueColor: AlwaysStoppedAnimation<Color>(tokens.ctaBg),
-            ),
+          AppProgress(
+            value: progressPct / 100,
+            height: 4,
+            semanticsLabel: '徒步进度 ${progressPct.toStringAsFixed(1)}%',
           ),
           const SizedBox(height: 8),
           Row(
@@ -1047,118 +1064,133 @@ class _MilestoneRow extends StatelessWidget {
     final String? badge = isNext
         ? (milestone.isFinish ? '终点' : '下一站')
         : (milestone.isFinish ? '终点' : null);
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            SizedBox(
-              width: 26,
-              child: Center(
-                child: Container(
-                  width: 22,
-                  height: 22,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: reached
-                        ? tokens.ctaBg
-                        : (isNext
-                              ? tokens.ctaBg.withValues(alpha: 0.12)
-                              : tokens.bgSurface),
-                    border: Border.all(
-                      color: reached
-                          ? Colors.transparent
-                          : (isNext ? tokens.ctaBg : tokens.hairline),
-                      width: isNext ? 1.6 : 1,
+    return Semantics(
+      button: true,
+      label: '${milestone.name}，$distanceLabel',
+      child: Focus(
+        onKeyEvent: (FocusNode node, KeyEvent event) {
+          if (event is KeyDownEvent &&
+              (event.logicalKey == LogicalKeyboardKey.enter ||
+                  event.logicalKey == LogicalKeyboardKey.space)) {
+            onTap();
+            return KeyEventResult.handled;
+          }
+          return KeyEventResult.ignored;
+        },
+        child: GestureDetector(
+          onTap: onTap,
+          behavior: HitTestBehavior.opaque,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                SizedBox(
+                  width: 26,
+                  child: Center(
+                    child: Container(
+                      width: 22,
+                      height: 22,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: reached
+                            ? tokens.ctaBg
+                            : (isNext
+                                  ? tokens.ctaBg.withValues(alpha: 0.12)
+                                  : tokens.bgSurface),
+                        border: Border.all(
+                          color: reached
+                              ? const Color(0x00000000)
+                              : (isNext ? tokens.ctaBg : tokens.hairline),
+                          width: isNext ? 1.6 : 1,
+                        ),
+                      ),
+                      child: Icon(
+                        reached ? LucideIcons.check : _milestoneIcon(milestone),
+                        size: reached ? 12 : 11,
+                        color: reached
+                            ? tokens.ctaInk
+                            : (isNext ? tokens.inkPrimary : tokens.inkMuted),
+                      ),
                     ),
                   ),
-                  child: Icon(
-                    reached ? Icons.check_rounded : _milestoneIcon(milestone),
-                    size: reached ? 12 : 11,
-                    color: reached
-                        ? tokens.ctaInk
-                        : (isNext ? tokens.inkPrimary : tokens.inkMuted),
-                  ),
                 ),
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Text(
-                          milestone.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.sans(
-                            size: 14,
-                            weight: FontWeight.w500,
-                            color: tokens.inkPrimary,
-                          ),
-                        ),
-                      ),
-                      Text(
-                        distanceLabel,
-                        style: AppTextStyles.mono(
-                          size: 10.5,
-                          color: tokens.inkMuted,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 2),
-                  Row(
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      if (badge != null) ...<Widget>[
-                        Container(
-                          margin: const EdgeInsets.only(top: 1),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: isNext && !reached
-                                ? tokens.ctaBg
-                                : tokens.bgElevated.withValues(alpha: 0.6),
-                            borderRadius: BorderRadius.circular(999),
-                          ),
-                          child: Text(
-                            badge,
-                            style: AppTextStyles.sans(
-                              size: 9,
-                              weight: FontWeight.w600,
-                              color: isNext && !reached
-                                  ? tokens.ctaInk
-                                  : tokens.inkMuted,
+                      Row(
+                        children: <Widget>[
+                          Expanded(
+                            child: Text(
+                              milestone.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTextStyles.sans(
+                                size: 14,
+                                weight: FontWeight.w500,
+                                color: tokens.inkPrimary,
+                              ),
                             ),
                           ),
-                        ),
-                        const SizedBox(width: 6),
-                      ],
-                      Expanded(
-                        child: Text(
-                          milestone.note,
-                          style: AppTextStyles.sans(
-                            size: 11.5,
-                            height: 1.55,
-                            color: tokens.inkSecondary,
+                          Text(
+                            distanceLabel,
+                            style: AppTextStyles.mono(
+                              size: 10.5,
+                              color: tokens.inkMuted,
+                            ),
                           ),
-                        ),
+                        ],
+                      ),
+                      const SizedBox(height: 2),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          if (badge != null) ...<Widget>[
+                            Container(
+                              margin: const EdgeInsets.only(top: 1),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: isNext && !reached
+                                    ? tokens.ctaBg
+                                    : tokens.bgElevated.withValues(alpha: 0.6),
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Text(
+                                badge,
+                                style: AppTextStyles.sans(
+                                  size: 9,
+                                  weight: FontWeight.w600,
+                                  color: isNext && !reached
+                                      ? tokens.ctaInk
+                                      : tokens.inkMuted,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                          ],
+                          Expanded(
+                            child: Text(
+                              milestone.note,
+                              style: AppTextStyles.sans(
+                                size: 11.5,
+                                height: 1.55,
+                                color: tokens.inkSecondary,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
@@ -1183,7 +1215,7 @@ class _Disclaimer extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Icon(Icons.info_outline_rounded, size: 14, color: tokens.inkMuted),
+          Icon(LucideIcons.info, size: 14, color: tokens.inkMuted),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -1294,38 +1326,14 @@ class _BottomCta extends StatelessWidget {
               ),
             ),
           ],
-          SizedBox(
-            width: double.infinity,
-            height: 48,
-            child: FilledButton(
-              key: const Key('route-detail-start'),
-              onPressed: starting ? null : onStart,
-              style: FilledButton.styleFrom(
-                backgroundColor: tokens.ctaBg,
-                foregroundColor: tokens.ctaInk,
-                disabledBackgroundColor: tokens.ctaBg.withValues(alpha: 0.6),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  if (!unlocked) ...<Widget>[
-                    Icon(Icons.lock_outline, size: 15, color: tokens.ctaInk),
-                    const SizedBox(width: 6),
-                  ],
-                  Text(
-                    label,
-                    style: AppTextStyles.sans(
-                      size: 14,
-                      weight: FontWeight.w600,
-                      color: tokens.ctaInk,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+          AppButton(
+            key: const Key('route-detail-start'),
+            label: label,
+            variant: AppButtonVariant.primary,
+            expand: true,
+            isBusy: starting,
+            icon: !unlocked ? const Icon(LucideIcons.lock, size: 15) : null,
+            onPressed: starting ? null : onStart,
           ),
         ],
       ),
@@ -1345,17 +1353,17 @@ String _difficultyLabel(int difficulty) {
 }
 
 IconData _milestoneIcon(Milestone milestone) {
-  if (milestone.isFinish) return Icons.flag_rounded;
+  if (milestone.isFinish) return LucideIcons.flag;
   switch (milestone.icon) {
     case MilestoneIcon.start:
-      return Icons.flag_outlined;
+      return LucideIcons.flag;
     case MilestoneIcon.village:
-      return Icons.home_outlined;
+      return LucideIcons.house;
     case MilestoneIcon.camp:
-      return Icons.night_shelter_outlined;
+      return LucideIcons.tent;
     case MilestoneIcon.pass:
-      return Icons.landscape_outlined;
+      return LucideIcons.mountain;
     case MilestoneIcon.peak:
-      return Icons.terrain;
+      return LucideIcons.mountainSnow;
   }
 }

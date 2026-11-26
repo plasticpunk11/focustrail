@@ -1,9 +1,13 @@
-﻿import 'package:flutter/material.dart' hide Route;
+﻿import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../app/providers.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../../../app/theme/design_tokens.dart';
+import '../../../../core/widgets/app_button.dart';
+import '../../../../core/widgets/app_input.dart';
+import '../../../../core/widgets/app_separator.dart';
 import '../../../../core/widgets/inverted_image.dart';
 import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/landmark.dart';
@@ -58,7 +62,7 @@ class _ExploreSearchPanelState extends ConsumerState<ExploreSearchPanel> {
             visibleRouteIds: state.visibleRouteIds,
           );
 
-    return Material(
+    return ColoredBox(
       color: tokens.bgCanvas,
       child: SafeArea(
         bottom: false,
@@ -68,88 +72,44 @@ class _ExploreSearchPanelState extends ConsumerState<ExploreSearchPanel> {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: <Widget>[
                   Expanded(
-                    child: Container(
-                      height: 44,
-                      padding: const EdgeInsets.only(left: 14, right: 8),
-                      decoration: BoxDecoration(
-                        color: tokens.bgSurface,
-                        borderRadius: BorderRadius.circular(999),
-                        border: Border.all(color: tokens.hairline),
-                        boxShadow: <BoxShadow>[
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.06),
-                            blurRadius: 8,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: Row(
-                        children: <Widget>[
-                          Icon(Icons.search, size: 16, color: tokens.inkMuted),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: TextField(
-                              key: const Key('explore-search'),
-                              controller: _input,
-                              autofocus: true,
-                              onChanged: controller.setSearchQuery,
-                              textAlignVertical: TextAlignVertical.center,
-                              style: AppTextStyles.sans(
-                                size: 13,
-                                color: tokens.inkPrimary,
-                              ),
-                              cursorColor: tokens.inkPrimary,
-                              decoration: InputDecoration(
-                                isDense: true,
-                                border: InputBorder.none,
-                                contentPadding: EdgeInsets.zero,
-                                hintText: '搜索路线、山脉或地区...',
-                                hintStyle: AppTextStyles.sans(
-                                  size: 12,
-                                  color: tokens.inkMuted,
-                                ),
-                              ),
-                            ),
-                          ),
-                          if (state.searchQuery.isNotEmpty)
-                            GestureDetector(
-                              onTap: () {
-                                _input.clear();
-                                controller.setSearchQuery('');
-                              },
-                              child: Padding(
-                                padding: const EdgeInsets.all(6),
-                                child: Icon(
-                                  Icons.close,
-                                  size: 14,
-                                  color: tokens.inkMuted,
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
+                    child: AppInput(
+                      key: const Key('explore-search'),
+                      controller: _input,
+                      autofocus: true,
+                      onChanged: controller.setSearchQuery,
+                      placeholder: '搜索路线、山脉或地区...',
                     ),
                   ),
-                  const SizedBox(width: 6),
-                  GestureDetector(
-                    key: const Key('explore-search-cancel'),
-                    behavior: HitTestBehavior.opaque,
-                    onTap: controller.closeSearch,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 12,
-                      ),
-                      child: Text(
-                        '取消',
-                        style: AppTextStyles.sans(
-                          size: 12,
-                          color: tokens.inkMuted,
+                  if (state.searchQuery.isNotEmpty)
+                    GestureDetector(
+                      key: const Key('explore-search-clear'),
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () {
+                        _input.clear();
+                        controller.setSearchQuery('');
+                      },
+                      child: Semantics(
+                        button: true,
+                        label: '清空搜索',
+                        child: Padding(
+                          padding: const EdgeInsets.all(8),
+                          child: Icon(
+                            LucideIcons.x,
+                            size: 14,
+                            color: tokens.inkMuted,
+                          ),
                         ),
                       ),
                     ),
+                  AppButton(
+                    key: const Key('explore-search-cancel'),
+                    label: '取消',
+                    variant: AppButtonVariant.ghost,
+                    height: 36,
+                    onPressed: controller.closeSearch,
                   ),
                 ],
               ),
@@ -181,7 +141,7 @@ class _ExploreSearchPanelState extends ConsumerState<ExploreSearchPanel> {
                           borderRadius: BorderRadius.circular(999),
                           border: Border.all(
                             color: active
-                                ? Colors.transparent
+                                ? const Color(0x00000000)
                                 : tokens.hairline,
                           ),
                         ),
@@ -259,7 +219,7 @@ class _ExploreSearchPanelState extends ConsumerState<ExploreSearchPanel> {
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
                       itemCount: results.length,
                       separatorBuilder: (BuildContext context, int index) =>
-                          Divider(height: 1, color: tokens.hairline),
+                          const AppSeparator(),
                       itemBuilder: (BuildContext context, int index) {
                         final Route route = results[index];
                         return _RouteResultRow(
@@ -292,54 +252,61 @@ class _RouteResultRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: SizedBox(
-        height: 64,
-        child: Row(
-          children: <Widget>[
-            ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: SizedBox(
-                width: 44,
-                height: 44,
-                child: InvertedImage(
-                  assetPath: route.coverImage,
-                  cacheWidth: 160,
-                  invertInDark: false,
+    return Semantics(
+      button: true,
+      label: '${route.name}，${route.region}',
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: SizedBox(
+          height: 64,
+          child: Row(
+            children: <Widget>[
+              ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: SizedBox(
+                  width: 44,
+                  height: 44,
+                  child: InvertedImage(
+                    assetPath: route.coverImage,
+                    cacheWidth: 160,
+                    invertInDark: false,
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    route.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.editorial(
-                      size: 13,
-                      weight: FontWeight.w600,
-                      color: tokens.inkPrimary,
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      route.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.editorial(
+                        size: 13,
+                        weight: FontWeight.w600,
+                        color: tokens.inkPrimary,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${route.region} · ${route.distanceKm.toStringAsFixed(1)} km'
-                    ' · ${'★' * route.difficulty}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.mono(size: 10, color: tokens.inkMuted),
-                  ),
-                ],
+                    const SizedBox(height: 4),
+                    Text(
+                      '${route.region} · ${route.distanceKm.toStringAsFixed(1)} km'
+                      ' · ${'★' * route.difficulty}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.mono(
+                        size: 10,
+                        color: tokens.inkMuted,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            Icon(Icons.chevron_right, size: 16, color: tokens.inkMuted),
-          ],
+              Icon(LucideIcons.chevronRight, size: 16, color: tokens.inkMuted),
+            ],
+          ),
         ),
       ),
     );

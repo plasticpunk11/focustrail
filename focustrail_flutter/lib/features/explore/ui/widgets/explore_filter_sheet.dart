@@ -1,9 +1,12 @@
-import 'package:flutter/material.dart' hide Route;
+import 'package:flutter/services.dart' show KeyDownEvent, LogicalKeyboardKey;
+import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/providers.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../../../app/theme/design_tokens.dart';
+import '../../../../core/widgets/app_button.dart';
+import '../../../../core/widgets/app_separator.dart';
 import '../../../../core/widgets/bottom_sheet.dart';
 import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/route.dart';
@@ -45,16 +48,11 @@ class ExploreFilterSheet extends ConsumerWidget {
                 ),
               ),
               const Spacer(),
-              TextButton(
+              AppButton(
+                label: '重置',
+                variant: AppButtonVariant.ghost,
+                height: 36,
                 onPressed: controller.resetFilters,
-                style: TextButton.styleFrom(
-                  foregroundColor: tokens.inkMuted,
-                  minimumSize: const Size(44, 36),
-                ),
-                child: Text(
-                  '重置',
-                  style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
-                ),
               ),
             ],
           ),
@@ -145,7 +143,7 @@ class ExploreFilterSheet extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 16),
-          Divider(color: tokens.hairline, height: 1),
+          const AppSeparator(),
           const SizedBox(height: 14),
           Row(
             children: <Widget>[
@@ -172,27 +170,11 @@ class ExploreFilterSheet extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 16),
-          SizedBox(
-            width: double.infinity,
-            height: 48,
-            child: FilledButton(
-              onPressed: () => Navigator.of(context).pop(),
-              style: FilledButton.styleFrom(
-                backgroundColor: tokens.ctaBg,
-                foregroundColor: tokens.ctaInk,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-              ),
-              child: Text(
-                '查看 ${filtered.length} 条路线',
-                style: AppTextStyles.sans(
-                  size: 14,
-                  weight: FontWeight.w600,
-                  color: tokens.ctaInk,
-                ),
-              ),
-            ),
+          AppButton(
+            label: '查看 ${filtered.length} 条路线',
+            variant: AppButtonVariant.primary,
+            expand: true,
+            onPressed: () => Navigator.of(context).pop(),
           ),
         ],
       ),
@@ -243,6 +225,8 @@ class _FilterGroup extends StatelessWidget {
   }
 }
 
+/// 筛选选项 chip：公共层暂无对应标准控件（§5.5），由 Semantics + Focus +
+/// GestureDetector 组合提供选中语义与键盘可达；样式仍来自 token。
 class _OptionChip extends StatelessWidget {
   const _OptionChip({
     required this.label,
@@ -258,23 +242,39 @@ class _OptionChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
-          color: selected ? tokens.ctaBg : Colors.transparent,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: selected ? Colors.transparent : tokens.hairline,
-          ),
-        ),
-        child: Text(
-          label,
-          style: AppTextStyles.sans(
-            size: 12,
-            color: selected ? tokens.ctaInk : tokens.inkSecondary,
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: Focus(
+        onKeyEvent: (FocusNode node, KeyEvent event) {
+          if (event is KeyDownEvent &&
+              (event.logicalKey == LogicalKeyboardKey.enter ||
+                  event.logicalKey == LogicalKeyboardKey.space)) {
+            onTap();
+            return KeyEventResult.handled;
+          }
+          return KeyEventResult.ignored;
+        },
+        child: GestureDetector(
+          onTap: onTap,
+          behavior: HitTestBehavior.opaque,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: selected ? tokens.ctaBg : const Color(0x00000000),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: selected ? const Color(0x00000000) : tokens.hairline,
+              ),
+            ),
+            child: Text(
+              label,
+              style: AppTextStyles.sans(
+                size: 12,
+                color: selected ? tokens.ctaInk : tokens.inkSecondary,
+              ),
+            ),
           ),
         ),
       ),

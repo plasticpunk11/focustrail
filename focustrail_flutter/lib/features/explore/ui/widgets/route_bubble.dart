@@ -1,6 +1,7 @@
-﻿import 'dart:math' as math;
+import 'dart:math' as math;
 
-import 'package:flutter/material.dart' hide Route;
+import 'package:flutter/widgets.dart' hide Route;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../app/theme/app_theme.dart';
 import '../../../../app/theme/design_tokens.dart';
@@ -41,7 +42,7 @@ class RouteBubble extends StatelessWidget {
               border: Border.all(color: tokens.hairline),
               boxShadow: <BoxShadow>[
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.18),
+                  color: const Color(0xFF000000).withValues(alpha: 0.18),
                   blurRadius: 20,
                   offset: const Offset(0, 6),
                 ),
@@ -80,7 +81,11 @@ class RouteBubble extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 4),
-                Icon(Icons.chevron_right, size: 16, color: tokens.inkMuted),
+                Icon(
+                  LucideIcons.chevronRight,
+                  size: 16,
+                  color: tokens.inkMuted,
+                ),
               ],
             ),
           ),

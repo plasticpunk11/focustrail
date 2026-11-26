@@ -166,7 +166,7 @@ void main() {
     await tester.tap(find.byIcon(Icons.arrow_back_ios_new).last);
     await tester.pumpAndSettle();
     expect(container.read(overlayControllerProvider).isEmpty, isFalse);
-    await tester.tap(find.byIcon(Icons.arrow_back_ios_new).last);
+    await tester.tap(find.byKey(const Key('route-detail-back')));
     await tester.pumpAndSettle();
     expect(container.read(overlayControllerProvider).isEmpty, isTrue);
 

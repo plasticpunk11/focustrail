@@ -54,6 +54,13 @@ class DesignTokens extends ThemeExtension<DesignTokens> {
   final Color ctaBg;
   final Color ctaInk;
 
+  /// 当前 token 集是否为深色主题。
+  ///
+  /// 迁移期替代 feature 内的 `Theme.of(context).brightness`（§10.1 禁止
+  /// feature 直接 import material）：tokens 与主题同源派生，同一 token
+  /// 集唯一对应一个亮度。以 bgCanvas 判定，避免依赖 identity。
+  bool get isDark => bgCanvas == dark.bgCanvas;
+
   /// token 顺序固定，供主题 Demo 与单测使用。
   static const List<String> tokenOrder = <String>[
     'bg-canvas',

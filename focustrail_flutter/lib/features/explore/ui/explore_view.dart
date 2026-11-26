@@ -1,8 +1,9 @@
 import 'dart:async';
 import 'dart:ui' show ImageFilter;
 
-import 'package:flutter/material.dart' hide Route;
+import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/app_tab_scope.dart';
 import '../../../app/navigation_tab.dart';
@@ -10,6 +11,7 @@ import '../../../app/overlay_controller.dart';
 import '../../../app/providers.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/design_tokens.dart';
+import '../../../core/widgets/app_spinner.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/route.dart';
@@ -86,14 +88,7 @@ class _ExploreViewState extends ConsumerState<ExploreView> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                SizedBox(
-                  width: 22,
-                  height: 22,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: tokens.inkMuted,
-                  ),
-                ),
+                const AppSpinner(size: 22),
                 const SizedBox(height: 12),
                 Text(
                   '正在加载路线…',
@@ -325,7 +320,7 @@ class _SearchCapsule extends StatelessWidget {
             border: Border.all(color: tokens.hairline),
             boxShadow: <BoxShadow>[
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.12),
+                color: const Color(0xFF000000).withValues(alpha: 0.12),
                 blurRadius: 14,
                 offset: const Offset(0, 4),
               ),
@@ -340,7 +335,11 @@ class _SearchCapsule extends StatelessWidget {
                   onTap: onOpen,
                   child: Row(
                     children: <Widget>[
-                      Icon(Icons.search, size: 16, color: tokens.inkMuted),
+                      Icon(
+                        LucideIcons.search,
+                        size: 16,
+                        color: tokens.inkMuted,
+                      ),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
@@ -369,7 +368,11 @@ class _SearchCapsule extends StatelessWidget {
                   child: Stack(
                     alignment: Alignment.center,
                     children: <Widget>[
-                      Icon(Icons.tune, size: 15, color: tokens.inkPrimary),
+                      Icon(
+                        LucideIcons.slidersHorizontal,
+                        size: 15,
+                        color: tokens.inkPrimary,
+                      ),
                       if (filterCount > 0)
                         Positioned(
                           top: 8,
