@@ -15,6 +15,7 @@ class AppSegmentedControl<T extends Object> extends StatelessWidget {
     this.icons,
     this.label,
     this.enabled = true,
+    this.expand = false,
   });
 
   /// 选项值到展示文案的映射（顺序即显示顺序）。
@@ -28,37 +29,58 @@ class AppSegmentedControl<T extends Object> extends StatelessWidget {
   final String? label;
   final bool enabled;
 
+  /// 为 true 时让每个选项等分可用宽度（归档/统计页整条分段栏使用）。
+  /// 默认 false 保持既有设置页的紧凑布局不变。
+  final bool expand;
+
   @override
   Widget build(BuildContext context) {
     return Semantics(
       label: label ?? '选项',
       enabled: enabled,
-      child: ShadToggleGroup<T>(
-        key: ValueKey<T>(value),
-        initialValue: value,
-        allowDeselection: false,
-        enabled: enabled,
-        axis: Axis.horizontal,
-        onChanged: (T? next) {
-          if (next != null) onChanged(next);
-        },
-        items: <ShadToggleGroupItem<T>>[
-          for (final MapEntry<T, String> entry in options.entries)
-            ShadToggleGroupItem<T>(
-              value: entry.key,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  if (icons?[entry.key] != null) ...<Widget>[
-                    Icon(icons![entry.key], size: 14),
-                    const SizedBox(width: 4),
-                  ],
-                  Text(entry.value),
+      child: expand
+          ? LayoutBuilder(
+              builder: (BuildContext context, BoxConstraints constraints) {
+                final int count = options.length;
+                final double? itemWidth =
+                    count == 0 || !constraints.hasBoundedWidth
+                    ? null
+                    : constraints.maxWidth / count;
+                return _buildGroup(itemWidth);
+              },
+            )
+          : _buildGroup(null),
+    );
+  }
+
+  Widget _buildGroup(double? itemWidth) {
+    return ShadToggleGroup<T>(
+      key: ValueKey<T>(value),
+      initialValue: value,
+      allowDeselection: false,
+      enabled: enabled,
+      axis: Axis.horizontal,
+      spacing: 0,
+      onChanged: (T? next) {
+        if (next != null) onChanged(next);
+      },
+      items: <ShadToggleGroupItem<T>>[
+        for (final MapEntry<T, String> entry in options.entries)
+          ShadToggleGroupItem<T>(
+            value: entry.key,
+            width: itemWidth,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                if (icons?[entry.key] != null) ...<Widget>[
+                  Icon(icons![entry.key], size: 14),
+                  const SizedBox(width: 4),
                 ],
-              ),
+                Text(entry.value),
+              ],
             ),
-        ],
-      ),
+          ),
+      ],
     );
   }
 }

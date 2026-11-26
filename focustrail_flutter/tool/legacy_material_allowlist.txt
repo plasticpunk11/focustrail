@@ -13,9 +13,6 @@ lib/shared/map/trail_map.dart -> package:flutter/material.dart
 lib/shared/painting/elevation_profile_painter.dart -> package:flutter/material.dart
 lib/shared/painting/postcard_painter.dart -> package:flutter/material.dart
 lib/shared/painting/share_poster_painter.dart -> package:flutter/material.dart
-lib/features/archive/ui/archive_view.dart -> package:flutter/material.dart APIs: ScaffoldMessenger ; SnackBar
-lib/features/archive/ui/trek_report_view.dart -> package:flutter/material.dart
-lib/features/archive/ui/widgets/focus_analytics_panel.dart -> package:flutter/material.dart
 lib/features/cabin/ui/cabin_view.dart -> package:flutter/material.dart
 lib/features/cabin/ui/modals/base_stats_modal.dart -> package:flutter/material.dart
 lib/features/cabin/ui/modals/journal_modal.dart -> package:flutter/material.dart
@@ -26,5 +23,4 @@ lib/features/collection/ui/encounter_book_view.dart -> package:flutter/material.
 lib/features/collection/ui/souvenir_book_view.dart -> package:flutter/material.dart
 lib/features/collection/ui/widgets/encounter_postcard_card.dart -> package:flutter/material.dart
 lib/features/onboarding/ui/onboarding_flow.dart -> package:flutter/material.dart
-lib/features/settlement/ui/settlement_view.dart -> package:flutter/material.dart APIs: ScaffoldMessenger ; SnackBar
 lib/features/store/ui/store_view.dart -> package:flutter/material.dart

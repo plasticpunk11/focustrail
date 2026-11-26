@@ -1,10 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/providers.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../../../app/theme/design_tokens.dart';
 import '../../../../core/utils/format.dart';
+import '../../../../core/widgets/app_progress.dart';
+import '../../../../core/widgets/app_segmented_control.dart';
+import '../../../../core/widgets/app_separator.dart';
 import '../../../../domain/models/enums.dart';
 import '../../../../domain/models/focus_tag.dart';
 import '../../../../domain/services/analytics_engine.dart';
@@ -14,12 +17,12 @@ import '../../controller/archive_controller.dart';
 class FocusAnalyticsPanel extends ConsumerWidget {
   const FocusAnalyticsPanel({super.key});
 
-  static const List<(StatsRange, String)> _ranges = <(StatsRange, String)>[
-    (StatsRange.day, '日'),
-    (StatsRange.week, '周'),
-    (StatsRange.month, '月'),
-    (StatsRange.year, '年'),
-  ];
+  static const Map<StatsRange, String> _ranges = <StatsRange, String>{
+    StatsRange.day: '日',
+    StatsRange.week: '周',
+    StatsRange.month: '月',
+    StatsRange.year: '年',
+  };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -64,26 +67,12 @@ class FocusAnalyticsPanel extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Container(
-          padding: const EdgeInsets.all(4),
-          decoration: BoxDecoration(
-            color: tokens.bgSurface,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: tokens.hairline),
-          ),
-          child: Row(
-            children: <Widget>[
-              for (final (StatsRange range, String label) in _ranges)
-                Expanded(
-                  child: _SegmentButton(
-                    label: label,
-                    selected: filter.range == range,
-                    tokens: tokens,
-                    onTap: () => controller.selectRange(range),
-                  ),
-                ),
-            ],
-          ),
+        AppSegmentedControl<StatsRange>(
+          label: '统计范围',
+          expand: true,
+          options: _ranges,
+          value: filter.range,
+          onChanged: controller.selectRange,
         ),
         const SizedBox(height: 10),
         SizedBox(
@@ -132,7 +121,7 @@ class FocusAnalyticsPanel extends ConsumerWidget {
       child: Column(
         children: <Widget>[
           for (int row = 0; row < 2; row += 1) ...<Widget>[
-            if (row > 0) Divider(height: 1, color: tokens.hairline),
+            if (row > 0) const AppSeparator(),
             Row(
               children: <Widget>[
                 for (int col = 0; col < 2; col += 1) ...<Widget>[
@@ -368,8 +357,9 @@ class FocusAnalyticsPanel extends ConsumerWidget {
                                 onTap: () =>
                                     controller.toggleCell(cell.dateKey),
                                 behavior: HitTestBehavior.opaque,
-                                child: Tooltip(
-                                  message: '${cell.label}: ${cell.minutes} 分钟',
+                                child: Semantics(
+                                  label: '${cell.label}: ${cell.minutes} 分钟',
+                                  button: true,
                                   child: Container(
                                     decoration: BoxDecoration(
                                       color: _heatColor(cell.level, tokens),
@@ -462,16 +452,10 @@ class FocusAnalyticsPanel extends ConsumerWidget {
                       ],
                     ),
                     const SizedBox(height: 6),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(3),
-                      child: LinearProgressIndicator(
-                        value: (item.pct.clamp(4, 100)) / 100,
-                        minHeight: 6,
-                        backgroundColor: tokens.bgElevated,
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                          tokens.inkPrimary,
-                        ),
-                      ),
+                    AppProgress(
+                      value: (item.pct.clamp(4, 100)) / 100,
+                      height: 6,
+                      semanticsLabel: '${item.name} 占比 ${item.pct}%',
                     ),
                   ],
                 ),
@@ -631,44 +615,6 @@ class _Card extends StatelessWidget {
   }
 }
 
-class _SegmentButton extends StatelessWidget {
-  const _SegmentButton({
-    required this.label,
-    required this.selected,
-    required this.tokens,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final DesignTokens tokens;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 38),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: selected ? tokens.ctaBg : Colors.transparent,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Text(
-          label,
-          style: AppTextStyles.sans(
-            size: 12,
-            weight: FontWeight.w500,
-            color: selected ? tokens.ctaInk : tokens.inkMuted,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _TagChip extends StatelessWidget {
   const _TagChip({
     required this.label,
@@ -697,7 +643,7 @@ class _TagChip extends StatelessWidget {
             color: selected ? tokens.ctaBg : tokens.bgSurface,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: selected ? Colors.transparent : tokens.hairline,
+              color: selected ? const Color(0x00000000) : tokens.hairline,
             ),
           ),
           child: Text(

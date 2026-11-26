@@ -15,6 +15,7 @@
 > - **P3 兼容层时序修订（2026-11-25，第一性原理复盘后确认）**：原 §7.1 P3 第 4 项要求"移除 Material `Scaffold`"存在时序错误。`Scaffold` 是整套 Material 基础设施的宿主（ink 渲染祖先、SnackBar Messenger、SafeArea 语义）；业务 Material 控件要到 P11 才清零，若在 P3 提前移除，P3–P10 形成"兼容层真空"，实测导致 33 个测试失败（`InkWell`/`DropdownButton`/`Slider` 抛 `No Material widget found`）。**修订决议**：Material `Scaffold` 保留为过渡期兼容宿主直到 P11；`AppScaffold` 在 P3 建好但不启用，P11 与 flutter `Theme` 桥一起原子切换并移除。此决议替代 §7.1 P3 第 4 项原文；§3.3 架构图与 §12 P3 DoD 已同步。尝试过的"透明 Material 桥"补丁方案已否决（虽能把失败从 33 降到 2，但引入新 hack，不如保留原生 Scaffold 干净）。
 > - **一键门禁脚本（2026-11-26，P7 后新增）**：全部自动化门禁统一通过 `focustrail_flutter/tool/run_gates.mjs` 执行（在 `focustrail_flutter/` 目录下 `node tool/run_gates.mjs [--skip-builds]`），不要逐条手敲命令。脚本特性：串行执行（**严禁并发跑两个 flutter test/build——P7 实测并发会争抢 .dart_tool build 锁导致进程挂死 47 分钟**）、每步独立超时 + 日志落盘 `gates_log/`、golden 挂死自动 kill 重试一次、test/analyze 用 `--no-pub`。详见 §10.0。
 > - **P7 实测决议**：`AppSlider` 改为受控实现（`ShadSliderController` + `didUpdateWidget` 同步，替代 P3 的 ValueKey 重建——实测会在连续拖动时中断手势）；ShadSlider 轨道只有 tap 定位、pan 只绑 thumb、`onPanUpdate` 需第二个 move 事件才触发（widget 测试拖动必须分两步 move）。详见 §8.3。
+> - **P8 实测决议（2026-11-26）**：① `AppSegmentedControl` 新增 `expand`（按可用宽度等分），统计范围「日/周/月/年」与足迹「统计洞察/旅程档案」改用 shadcn ToggleGroup；默认 false，设置页布局不变。② `showAppToast` 增加同 key 1.5s 真实时间去重（不使用 Timer，避免给 widget 测试留下挂起计时器），仅用于防连击；窗口后再次触发仍正常显示。③ 旅程报告骨架迁移到 `FullscreenPage`（返回 key `fullscreen-back`），archive_test 返回定位同步；热力图原 Material `Tooltip` 因移除 Material import 改为 `Semantics` 标签，点击热力图查看详情的路径不变。④ 海报预览按钮改 `AppButton`，容器改 `maxWidth + Wrap` 自适应（320dp 不溢出）；海报导出绘制零改动。详见 §8.4。
 
 ---
 
@@ -525,6 +526,8 @@ Home 验收重点：
 2. 按钮、进度、加载、可点击行统一迁移。
 3. 结算海报与分享导出绘制保持不变。
 4. 验证 Toast 在覆盖层关闭后仍可见、不重复、不遮挡底部主动作。
+
+> **P8 落地说明**：`settlement_view` 的 `ScaffoldMessenger/SnackBar` 全部替换为 `showAppToast`（失败提示用 `destructive`）；可点击卡片改 `AppActionSurface`，统计折叠行改 `AppActionRow`，进度改 `AppProgress`，海报预览按钮改 `AppButton`。`archive_view` 骨架改 `AppPage`，列表分段改 `AppSegmentedControl(expand: true)`，旅程卡片改 `AppActionSurface`；`trek_report_view` 骨架改 `FullscreenPage`，滑块改 `AppSlider`，分割线改 `AppSeparator`。四个文件的 Material import 与 legacy allowlist 条目已同步移除。
 
 ### 8.5 P9：Collection / Cabin
 

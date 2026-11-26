@@ -1,16 +1,23 @@
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../app/feedback/toast.dart';
 import '../../../app/navigation_tab.dart';
 import '../../../app/overlay_controller.dart';
 import '../../../app/providers.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/design_tokens.dart';
 import '../../../core/utils/format.dart';
+import '../../../core/widgets/app_action_row.dart';
+import '../../../core/widgets/app_action_surface.dart';
+import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_progress.dart';
+import '../../../core/widgets/app_spinner.dart';
 import '../../../domain/models/encounter.dart';
 import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/settlement_result.dart';
@@ -121,7 +128,7 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
                     if (result.newlyUnlockedEncounters.isNotEmpty) ...<Widget>[
                       const SizedBox(height: 20),
                       _SectionHeader(
-                        icon: Icons.visibility_outlined,
+                        icon: LucideIcons.eye,
                         label:
                             '沿途奇遇明信片 (${result.newlyUnlockedEncounters.length})',
                         trailing: '已收入奇遇图鉴',
@@ -224,7 +231,7 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
       if (!mounted) return;
       setState(() => _posterBytes = bytes);
     } on Object catch (error) {
-      _showMessage('海报生成失败：$error');
+      _showMessage('海报生成失败：$error', destructive: true);
     } finally {
       if (mounted) setState(() => _posterBusy = false);
     }
@@ -253,7 +260,7 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
       );
       _showMessage('已保存到相册');
     } on Object catch (error) {
-      _showMessage('保存失败：$error');
+      _showMessage('保存失败：$error', destructive: true);
     } finally {
       if (mounted) setState(() => _posterBusy = false);
     }
@@ -272,7 +279,7 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
             '本次行进 +${formatDistance(_result.session.metersEarned)}',
       );
     } on Object catch (error) {
-      _showMessage('分享失败：$error');
+      _showMessage('分享失败：$error', destructive: true);
     } finally {
       if (mounted) setState(() => _posterBusy = false);
     }
@@ -297,11 +304,9 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
     context.go(goCabin ? AppTab.cabin.path : AppTab.home.path);
   }
 
-  void _showMessage(String message) {
+  void _showMessage(String message, {bool destructive = false}) {
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
+    showAppToast(context, message: message, destructive: destructive);
   }
 }
 
@@ -331,7 +336,7 @@ class _CampHeader extends StatelessWidget {
             border: Border.all(color: tokens.hairline),
           ),
           child: Icon(
-            Icons.check_circle_outline,
+            LucideIcons.circleCheck,
             size: 24,
             color: tokens.inkPrimary,
           ),
@@ -419,14 +424,10 @@ class _StatsCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 6),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(999),
-            child: LinearProgressIndicator(
-              value: progressPct / 100,
-              minHeight: 6,
-              backgroundColor: tokens.bgElevated,
-              valueColor: AlwaysStoppedAnimation<Color>(tokens.inkPrimary),
-            ),
+          AppProgress(
+            value: (progressPct / 100).clamp(0.0, 1.0),
+            height: 6,
+            semanticsLabel: '累计进度 ${progressPct.toStringAsFixed(1)}%',
           ),
           const SizedBox(height: 6),
           Row(
@@ -558,11 +559,7 @@ class _MilestoneCard extends StatelessWidget {
               color: tokens.ctaBg,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(
-              Icons.emoji_events_outlined,
-              size: 20,
-              color: tokens.ctaInk,
-            ),
+            child: Icon(LucideIcons.trophy, size: 20, color: tokens.ctaInk),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -606,85 +603,78 @@ class _SouvenirCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: tokens.bgSurface,
-      borderRadius: BorderRadius.circular(24),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(24),
-        child: Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: tokens.inkPrimary.withValues(alpha: 0.4)),
-          ),
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 300),
-            child: flipped
-                ? Column(
-                    key: const ValueKey<String>('back'),
-                    children: <Widget>[
-                      Text(
-                        result.route.souvenir.subtitle,
-                        textAlign: TextAlign.center,
-                        style: AppTextStyles.mono(
-                          size: 11,
-                          color: tokens.inkMuted,
-                        ),
+    return AppActionSurface(
+      radius: 24,
+      semanticsLabel: flipped ? '路线纪念卡背面' : '路线纪念卡，轻触翻开',
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 300),
+          child: flipped
+              ? Column(
+                  key: const ValueKey<String>('back'),
+                  children: <Widget>[
+                    Text(
+                      result.route.souvenir.subtitle,
+                      textAlign: TextAlign.center,
+                      style: AppTextStyles.mono(
+                        size: 11,
+                        color: tokens.inkMuted,
                       ),
-                      const SizedBox(height: 6),
-                      Text(
-                        result.route.souvenir.name,
-                        textAlign: TextAlign.center,
-                        style: AppTextStyles.editorial(
-                          size: 20,
-                          weight: FontWeight.w600,
-                          color: tokens.inkPrimary,
-                        ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      result.route.souvenir.name,
+                      textAlign: TextAlign.center,
+                      style: AppTextStyles.editorial(
+                        size: 20,
+                        weight: FontWeight.w600,
+                        color: tokens.inkPrimary,
                       ),
-                      const SizedBox(height: 8),
-                      Text(
-                        result.route.souvenir.story,
-                        textAlign: TextAlign.center,
-                        style: AppTextStyles.sans(
-                          size: 12,
-                          height: 1.6,
-                          color: tokens.inkSecondary,
-                        ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      result.route.souvenir.story,
+                      textAlign: TextAlign.center,
+                      style: AppTextStyles.sans(
+                        size: 12,
+                        height: 1.6,
+                        color: tokens.inkSecondary,
                       ),
-                    ],
-                  )
-                : Column(
-                    key: const ValueKey<String>('front'),
-                    children: <Widget>[
-                      Text(
-                        '路线纪念品已送达',
-                        style: AppTextStyles.sans(
-                          size: 11,
-                          letterSpacing: 2,
-                          color: tokens.inkMuted,
-                        ),
+                    ),
+                  ],
+                )
+              : Column(
+                  key: const ValueKey<String>('front'),
+                  children: <Widget>[
+                    Text(
+                      '路线纪念品已送达',
+                      style: AppTextStyles.sans(
+                        size: 11,
+                        letterSpacing: 2,
+                        color: tokens.inkMuted,
                       ),
-                      const SizedBox(height: 6),
-                      Text(
-                        '轻触翻开纪念卡',
-                        style: AppTextStyles.editorial(
-                          size: 20,
-                          weight: FontWeight.w600,
-                          color: tokens.inkPrimary,
-                        ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      '轻触翻开纪念卡',
+                      style: AppTextStyles.editorial(
+                        size: 20,
+                        weight: FontWeight.w600,
+                        color: tokens.inkPrimary,
                       ),
-                      const SizedBox(height: 6),
-                      Text(
-                        '将自动陈列于「基地」陈列柜中',
-                        style: AppTextStyles.sans(
-                          size: 12,
-                          color: tokens.inkMuted,
-                        ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      '将自动陈列于「基地」陈列柜中',
+                      style: AppTextStyles.sans(
+                        size: 12,
+                        color: tokens.inkMuted,
                       ),
-                    ],
-                  ),
-          ),
+                    ),
+                  ],
+                ),
         ),
       ),
     );
@@ -746,7 +736,7 @@ class EncounterPostcardCard extends StatelessWidget {
                     routeName,
                     style: AppTextStyles.mono(
                       size: 10,
-                      color: Colors.white.withValues(alpha: 0.7),
+                      color: const Color(0xB3FFFFFF),
                     ),
                   ),
                 ),
@@ -761,7 +751,7 @@ class EncounterPostcardCard extends StatelessWidget {
                         encounter.subtitle,
                         style: AppTextStyles.mono(
                           size: 10,
-                          color: Colors.white.withValues(alpha: 0.85),
+                          color: const Color(0xD9FFFFFF),
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -770,7 +760,7 @@ class EncounterPostcardCard extends StatelessWidget {
                         style: AppTextStyles.editorial(
                           size: 20,
                           weight: FontWeight.w600,
-                          color: Colors.white,
+                          color: const Color(0xFFFFFFFF),
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -779,7 +769,7 @@ class EncounterPostcardCard extends StatelessWidget {
                         '${encounter.milestoneName}',
                         style: AppTextStyles.mono(
                           size: 10,
-                          color: Colors.white.withValues(alpha: 0.8),
+                          color: const Color(0xCCFFFFFF),
                         ),
                       ),
                     ],
@@ -847,8 +837,8 @@ class _PhotoLightbox extends StatelessWidget {
                           ) => const SizedBox(
                             height: 200,
                             child: Icon(
-                              Icons.landscape_outlined,
-                              color: Colors.white54,
+                              LucideIcons.image,
+                              color: Color(0x8AFFFFFF),
                               size: 32,
                             ),
                           ),
@@ -863,7 +853,7 @@ class _PhotoLightbox extends StatelessWidget {
                             '${photo.elevationM == null ? '' : ' · ${photo.elevationM!.round()}m'}',
                             style: AppTextStyles.mono(
                               size: 11,
-                              color: Colors.white.withValues(alpha: 0.65),
+                              color: const Color(0xA6FFFFFF),
                             ),
                           ),
                           const SizedBox(height: 6),
@@ -872,7 +862,7 @@ class _PhotoLightbox extends StatelessWidget {
                             style: AppTextStyles.sans(
                               size: 14,
                               height: 1.6,
-                              color: Colors.white,
+                              color: const Color(0xFFFFFFFF),
                             ),
                           ),
                         ],
@@ -906,6 +896,7 @@ class _PosterPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
     return Positioned.fill(
       child: GestureDetector(
         onTap: onClose,
@@ -914,57 +905,60 @@ class _PosterPreview extends StatelessWidget {
           child: Center(
             child: GestureDetector(
               onTap: () {},
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(18),
-                    child: Image.memory(bytes, width: 300, fit: BoxFit.contain),
-                  ),
-                  const SizedBox(height: 16),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      FilledButton.icon(
-                        onPressed: busy ? null : () => unawaited(onSave()),
-                        style: FilledButton.styleFrom(
-                          backgroundColor: Colors.white,
-                          foregroundColor: Colors.black,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(999),
-                          ),
-                        ),
-                        icon: const Icon(Icons.download, size: 14),
-                        label: const Text('保存卡片'),
+              child: Container(
+                constraints: const BoxConstraints(maxWidth: 348),
+                margin: const EdgeInsets.symmetric(horizontal: 20),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: tokens.bgSurface,
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(color: tokens.hairline),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(18),
+                      child: Image.memory(
+                        bytes,
+                        width: double.infinity,
+                        fit: BoxFit.contain,
                       ),
-                      const SizedBox(width: 10),
-                      OutlinedButton.icon(
-                        onPressed: busy ? null : () => unawaited(onShare()),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: Colors.white,
-                          side: const BorderSide(color: Color(0x66FFFFFF)),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(999),
-                          ),
-                        ),
-                        icon: const Icon(Icons.share_outlined, size: 14),
-                        label: const Text('分享'),
-                      ),
-                      const SizedBox(width: 10),
-                      TextButton(
-                        onPressed: busy ? null : onClose,
-                        style: TextButton.styleFrom(
-                          foregroundColor: Colors.white,
-                        ),
-                        child: const Text('关闭'),
-                      ),
-                    ],
-                  ),
-                  if (busy) ...<Widget>[
+                    ),
                     const SizedBox(height: 12),
-                    const CircularProgressIndicator(color: Colors.white),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 10,
+                      runSpacing: 8,
+                      children: <Widget>[
+                        AppButton(
+                          label: '保存卡片',
+                          height: 40,
+                          icon: const Icon(LucideIcons.download, size: 14),
+                          isBusy: busy,
+                          onPressed: () => unawaited(onSave()),
+                        ),
+                        AppButton(
+                          label: '分享',
+                          variant: AppButtonVariant.outline,
+                          height: 40,
+                          icon: const Icon(LucideIcons.share, size: 14),
+                          onPressed: busy ? null : () => unawaited(onShare()),
+                        ),
+                        AppButton(
+                          label: '关闭',
+                          variant: AppButtonVariant.ghost,
+                          height: 40,
+                          onPressed: busy ? null : onClose,
+                        ),
+                      ],
+                    ),
+                    if (busy) ...<Widget>[
+                      const SizedBox(height: 12),
+                      const AppSpinner(size: 20),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),
@@ -1018,74 +1012,31 @@ class _BottomActions extends StatelessWidget {
             Row(
               children: <Widget>[
                 Expanded(
-                  child: OutlinedButton.icon(
+                  child: AppButton(
+                    label: '再来一次',
+                    variant: AppButtonVariant.outline,
+                    icon: const Icon(LucideIcons.refreshCw, size: 14),
                     onPressed: onReplay,
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size.fromHeight(48),
-                      backgroundColor: tokens.bgSurface,
-                      foregroundColor: tokens.inkPrimary,
-                      side: BorderSide(color: tokens.hairline),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                    ),
-                    icon: const Icon(Icons.refresh, size: 14),
-                    label: Text(
-                      '再来一次',
-                      style: AppTextStyles.sans(
-                        size: 12,
-                        weight: FontWeight.w600,
-                        color: tokens.inkPrimary,
-                      ),
-                    ),
                   ),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: posterBusy ? null : () => unawaited(onPoster()),
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size.fromHeight(48),
-                      backgroundColor: tokens.bgSurface,
-                      foregroundColor: tokens.inkPrimary,
-                      side: BorderSide(color: tokens.hairline),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                    ),
-                    icon: const Icon(Icons.share_outlined, size: 14),
-                    label: Text(
-                      '生成分享卡',
-                      style: AppTextStyles.sans(
-                        size: 12,
-                        weight: FontWeight.w600,
-                        color: tokens.inkPrimary,
-                      ),
-                    ),
+                  child: AppButton(
+                    label: '生成分享卡',
+                    variant: AppButtonVariant.outline,
+                    icon: const Icon(LucideIcons.share, size: 14),
+                    isBusy: posterBusy,
+                    onPressed: () => unawaited(onPoster()),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 10),
-            FilledButton.icon(
+            AppButton(
+              label: continueLabel,
+              expand: true,
+              icon: const Icon(LucideIcons.house, size: 16),
               onPressed: onContinue,
-              style: FilledButton.styleFrom(
-                backgroundColor: tokens.ctaBg,
-                foregroundColor: tokens.ctaInk,
-                minimumSize: const Size(double.infinity, 48),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-              ),
-              icon: const Icon(Icons.home_outlined, size: 16),
-              label: Text(
-                continueLabel,
-                style: AppTextStyles.sans(
-                  size: 14,
-                  weight: FontWeight.w600,
-                  color: tokens.ctaInk,
-                ),
-              ),
             ),
           ],
         ),
@@ -1145,7 +1096,7 @@ class _DayPageCard extends StatelessWidget {
                             color: tokens.bgElevated,
                             child: Center(
                               child: Icon(
-                                Icons.landscape_outlined,
+                                LucideIcons.image,
                                 color: tokens.inkMuted,
                               ),
                             ),
@@ -1315,74 +1266,61 @@ class _MomentTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: tokens.bgSurface,
-      borderRadius: BorderRadius.circular(20),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
-        child: Container(
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: tokens.hairline),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              SizedBox(
-                height: 118,
-                width: double.infinity,
-                child: Image.asset(
-                  moment.photo.imageUrl,
-                  cacheWidth: 520,
-                  fit: BoxFit.cover,
-                  errorBuilder:
-                      (BuildContext context, Object error, StackTrace? stack) =>
-                          ColoredBox(
-                            color: tokens.bgElevated,
-                            child: Center(
-                              child: Icon(
-                                Icons.landscape_outlined,
-                                size: 20,
-                                color: tokens.inkMuted,
-                              ),
-                            ),
+    return AppActionSurface(
+      radius: 20,
+      semanticsLabel: '${moment.journal.title}，${moment.placeLabel}',
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          SizedBox(
+            height: 118,
+            width: double.infinity,
+            child: Image.asset(
+              moment.photo.imageUrl,
+              cacheWidth: 520,
+              fit: BoxFit.cover,
+              errorBuilder:
+                  (BuildContext context, Object error, StackTrace? stack) =>
+                      ColoredBox(
+                        color: tokens.bgElevated,
+                        child: Center(
+                          child: Icon(
+                            LucideIcons.image,
+                            size: 20,
+                            color: tokens.inkMuted,
                           ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      moment.journal.title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.editorial(
-                        size: 14,
-                        weight: FontWeight.w600,
-                        height: 1.35,
-                        color: tokens.inkPrimary,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      '${moment.placeLabel} · ${moment.timeLabel}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.mono(
-                        size: 10,
-                        color: tokens.inkMuted,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+            ),
           ),
-        ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  moment.journal.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.editorial(
+                    size: 14,
+                    weight: FontWeight.w600,
+                    height: 1.35,
+                    color: tokens.inkPrimary,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  '${moment.placeLabel} · ${moment.timeLabel}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.mono(size: 10, color: tokens.inkMuted),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -1412,34 +1350,24 @@ class _CollapsibleStatsState extends State<_CollapsibleStats> {
     final DesignTokens tokens = widget.tokens;
     return Column(
       children: <Widget>[
-        InkWell(
-          borderRadius: BorderRadius.circular(14),
+        AppActionRow(
+          key: const Key('settlement-stats-toggle'),
+          label: '本次行程数据',
           onTap: () => setState(() => _open = !_open),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
-            child: Row(
-              children: <Widget>[
-                Text(
-                  '本次行程数据',
-                  style: AppTextStyles.sans(
-                    size: 12,
-                    weight: FontWeight.w600,
-                    color: tokens.inkSecondary,
-                  ),
-                ),
-                const Spacer(),
-                Text(
-                  _open ? '收起' : '展开',
-                  style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
-                ),
-                const SizedBox(width: 4),
-                Icon(
-                  _open ? Icons.expand_less : Icons.expand_more,
-                  size: 16,
-                  color: tokens.inkMuted,
-                ),
-              ],
-            ),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Text(
+                _open ? '收起' : '展开',
+                style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+              ),
+              const SizedBox(width: 4),
+              Icon(
+                _open ? LucideIcons.chevronUp : LucideIcons.chevronDown,
+                size: 16,
+                color: tokens.inkMuted,
+              ),
+            ],
           ),
         ),
         AnimatedCrossFade(

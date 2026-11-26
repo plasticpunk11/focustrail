@@ -1,14 +1,21 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart' hide Route;
+import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/overlay_controller.dart';
 import '../../../app/providers.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/design_tokens.dart';
 import '../../../core/utils/format.dart';
+import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_section_header.dart';
+import '../../../core/widgets/app_separator.dart';
+import '../../../core/widgets/app_slider.dart';
+import '../../../core/widgets/app_spinner.dart';
+import '../../../core/widgets/fullscreen_page.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/focus_session.dart';
@@ -67,7 +74,7 @@ class _TrekReportViewState extends ConsumerState<TrekReportView> {
     if (catalog == null) {
       return ColoredBox(
         color: tokens.bgCanvas,
-        child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+        child: const Center(child: AppSpinner(size: 24)),
       );
     }
     if (trek == null || route == null) {
@@ -84,253 +91,149 @@ class _TrekReportViewState extends ConsumerState<TrekReportView> {
         .where((FocusSession s) => s.trekId == trek!.id)
         .toList(growable: false);
 
-    return ColoredBox(
-      color: tokens.bgCanvas,
-      child: SafeArea(
-        bottom: false,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 430),
-            child: Column(
-              children: <Widget>[
-                SizedBox(
-                  height: 56,
-                  child: Row(
-                    children: <Widget>[
-                      Semantics(
-                        button: true,
-                        label: '返回',
-                        child: InkResponse(
-                          onTap: _close,
-                          radius: 22,
-                          child: const SizedBox(
-                            width: 44,
-                            height: 44,
-                            child: Icon(Icons.arrow_back_ios_new, size: 18),
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            Text(
-                              '旅程报告',
-                              style: AppTextStyles.sans(
-                                size: 11,
-                                color: tokens.inkMuted,
-                              ),
-                            ),
-                            Text(
-                              route.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTextStyles.editorial(
-                                size: 17,
-                                weight: FontWeight.w600,
-                                color: tokens.inkPrimary,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                    ],
+    return FullscreenPage(
+      title: route.name,
+      subtitle: '旅程报告',
+      onClose: _close,
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
+        children: <Widget>[
+          ClipRRect(
+            borderRadius: BorderRadius.circular(20),
+            child: Container(
+              decoration: BoxDecoration(
+                border: Border.all(color: tokens.hairline),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Column(
+                children: <Widget>[
+                  SizedBox(
+                    height: 230,
+                    child: TrailMap(
+                      mode: TrailMapMode.replay,
+                      mapStyle: settings.mapStyle,
+                      theme: settings.theme,
+                      route: route,
+                      landmarks: catalog.landmarks,
+                      walkedMeters: _replayMeters,
+                      onChangeMapStyle: _onMapStyle,
+                      controlsInsets: const EdgeInsets.only(top: 10, right: 10),
+                    ),
                   ),
-                ),
-                Expanded(
-                  child: ListView(
-                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
-                    children: <Widget>[
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(20),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            border: Border.all(color: tokens.hairline),
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Column(
-                            children: <Widget>[
-                              SizedBox(
-                                height: 230,
-                                child: TrailMap(
-                                  mode: TrailMapMode.replay,
-                                  mapStyle: settings.mapStyle,
-                                  theme: settings.theme,
-                                  route: route,
-                                  landmarks: catalog.landmarks,
-                                  walkedMeters: _replayMeters,
-                                  onChangeMapStyle: _onMapStyle,
-                                  controlsInsets: const EdgeInsets.only(
-                                    top: 10,
-                                    right: 10,
-                                  ),
-                                ),
-                              ),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 14,
-                                  vertical: 10,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: tokens.bgSurface,
-                                  border: Border(
-                                    top: BorderSide(color: tokens.hairline),
-                                  ),
-                                ),
-                                child: Row(
-                                  children: <Widget>[
-                                    Expanded(
-                                      child: Text(
-                                        '回放进度：'
-                                        '${(_replayMeters / 1000).toStringAsFixed(2)} / '
-                                        '${route.distanceKm.toStringAsFixed(1)} km',
-                                        style: AppTextStyles.mono(
-                                          size: 11,
-                                          color: tokens.inkSecondary,
-                                        ),
-                                      ),
-                                    ),
-                                    GestureDetector(
-                                      onTap: () => _toggleReplay(route),
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 12,
-                                          vertical: 7,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: tokens.ctaBg,
-                                          borderRadius: BorderRadius.circular(
-                                            20,
-                                          ),
-                                        ),
-                                        child: Row(
-                                          children: <Widget>[
-                                            Icon(
-                                              _isReplaying
-                                                  ? Icons.replay
-                                                  : Icons.play_arrow,
-                                              size: 13,
-                                              color: tokens.ctaInk,
-                                            ),
-                                            const SizedBox(width: 5),
-                                            Text(
-                                              _isReplaying ? '重播中' : '回放轨迹',
-                                              style: AppTextStyles.sans(
-                                                size: 11,
-                                                weight: FontWeight.w500,
-                                                color: tokens.ctaInk,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      Slider(
-                        value: math
-                            .min(
-                              1,
-                              route.totalMeters <= 0
-                                  ? 0
-                                  : _replayMeters / route.totalMeters,
-                            )
-                            .toDouble(),
-                        onChanged: (double value) {
-                          _timer?.cancel();
-                          setState(() {
-                            _isReplaying = false;
-                            _replayMeters = value * route.totalMeters;
-                          });
-                        },
-                        activeColor: tokens.inkPrimary,
-                        inactiveColor: tokens.bgElevated,
-                      ),
-                      const SizedBox(height: 8),
-                      Row(
-                        children: <Widget>[
-                          _Metric(
-                            tokens: tokens,
-                            label: '总投入',
-                            value: formatDurationCompact(
-                              trek.focusSecondsTotal,
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: tokens.bgSurface,
+                      border: Border(top: BorderSide(color: tokens.hairline)),
+                    ),
+                    child: Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: Text(
+                            '回放进度：'
+                            '${(_replayMeters / 1000).toStringAsFixed(2)} / '
+                            '${route.distanceKm.toStringAsFixed(1)} km',
+                            style: AppTextStyles.mono(
+                              size: 11,
+                              color: tokens.inkSecondary,
                             ),
                           ),
-                          const SizedBox(width: 10),
-                          _Metric(
-                            tokens: tokens,
-                            label: '分心次数',
-                            value: '${trek.distractionCount} 次',
-                          ),
-                          const SizedBox(width: 10),
-                          _Metric(
-                            tokens: tokens,
-                            label: '放弃断点',
-                            value: '${trek.abandonCount} 次',
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 20),
-                      Text(
-                        '专注分段记录',
-                        style: AppTextStyles.sans(
-                          size: 12,
-                          weight: FontWeight.w500,
-                          color: tokens.inkMuted,
                         ),
-                      ),
-                      const SizedBox(height: 10),
-                      if (reportSessions.isEmpty)
-                        Text(
-                          '暂无分段明细',
-                          style: AppTextStyles.sans(
-                            size: 12,
-                            color: tokens.inkMuted,
+                        AppButton(
+                          label: _isReplaying ? '重播中' : '回放轨迹',
+                          height: 32,
+                          icon: Icon(
+                            _isReplaying
+                                ? LucideIcons.rotateCcw
+                                : LucideIcons.play,
+                            size: 13,
                           ),
-                        )
-                      else
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          decoration: BoxDecoration(
-                            color: tokens.bgSurface,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: tokens.hairline),
-                          ),
-                          child: Column(
-                            children: <Widget>[
-                              for (
-                                int index = 0;
-                                index < reportSessions.length;
-                                index += 1
-                              ) ...<Widget>[
-                                if (index > 0)
-                                  Divider(height: 1, color: tokens.hairline),
-                                _SessionRow(
-                                  session: reportSessions[index],
-                                  tagName: _tagName(
-                                    tags,
-                                    reportSessions[index].tagId,
-                                  ),
-                                  tokens: tokens,
-                                ),
-                              ],
-                            ],
-                          ),
+                          onPressed: () => _toggleReplay(route),
                         ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
+          AppSlider(
+            value: math
+                .min(
+                  1,
+                  route.totalMeters <= 0
+                      ? 0
+                      : _replayMeters / route.totalMeters,
+                )
+                .toDouble(),
+            semanticsLabel: '回放进度',
+            onChanged: (double value) {
+              _timer?.cancel();
+              setState(() {
+                _isReplaying = false;
+                _replayMeters = value * route.totalMeters;
+              });
+            },
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: <Widget>[
+              _Metric(
+                tokens: tokens,
+                label: '总投入',
+                value: formatDurationCompact(trek.focusSecondsTotal),
+              ),
+              const SizedBox(width: 10),
+              _Metric(
+                tokens: tokens,
+                label: '分心次数',
+                value: '${trek.distractionCount} 次',
+              ),
+              const SizedBox(width: 10),
+              _Metric(
+                tokens: tokens,
+                label: '放弃断点',
+                value: '${trek.abandonCount} 次',
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          const AppSectionHeader(title: '专注分段记录', showDivider: false),
+          const SizedBox(height: 10),
+          if (reportSessions.isEmpty)
+            Text(
+              '暂无分段明细',
+              style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
+            )
+          else
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              decoration: BoxDecoration(
+                color: tokens.bgSurface,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: tokens.hairline),
+              ),
+              child: Column(
+                children: <Widget>[
+                  for (
+                    int index = 0;
+                    index < reportSessions.length;
+                    index += 1
+                  ) ...<Widget>[
+                    if (index > 0) const AppSeparator(),
+                    _SessionRow(
+                      session: reportSessions[index],
+                      tagName: _tagName(tags, reportSessions[index].tagId),
+                      tokens: tokens,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -406,7 +309,11 @@ class _MissingReport extends StatelessWidget {
                 style: AppTextStyles.sans(size: 14, color: tokens.inkSecondary),
               ),
               const SizedBox(height: 12),
-              TextButton(onPressed: onClose, child: const Text('返回')),
+              AppButton(
+                label: '返回',
+                variant: AppButtonVariant.ghost,
+                onPressed: onClose,
+              ),
             ],
           ),
         ),

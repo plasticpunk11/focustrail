@@ -1,16 +1,24 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart' hide Route;
+import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/app_tab_scope.dart';
+import '../../../app/feedback/toast.dart';
 import '../../../app/navigation_tab.dart';
 import '../../../app/overlay_controller.dart';
 import '../../../app/providers.dart';
 import '../../../app/theme/app_theme.dart';
 import '../../../app/theme/design_tokens.dart';
 import '../../../core/utils/format.dart';
+import '../../../core/widgets/app_action_surface.dart';
+import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_page.dart';
+import '../../../core/widgets/app_section_header.dart';
+import '../../../core/widgets/app_segmented_control.dart';
+import '../../../core/widgets/app_spinner.dart';
 import '../../../core/widgets/inverted_image.dart';
 import '../../../domain/models/app_state_data.dart';
 import '../../../domain/models/catalog.dart';
@@ -49,7 +57,7 @@ class ArchiveView extends ConsumerWidget {
     if (catalog == null) {
       return ColoredBox(
         color: tokens.bgCanvas,
-        child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+        child: const Center(child: AppSpinner(size: 24)),
       );
     }
 
@@ -57,40 +65,43 @@ class ArchiveView extends ConsumerWidget {
       color: tokens.bgCanvas,
       child: SafeArea(
         bottom: false,
-        child: ListView(
+        child: AppPage(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 120),
-          children: <Widget>[
-            Text(
-              '足迹与统计',
-              style: AppTextStyles.editorial(
-                size: 24,
-                weight: FontWeight.w600,
-                color: tokens.inkPrimary,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Text(
+                '足迹与统计',
+                style: AppTextStyles.editorial(
+                  size: 24,
+                  weight: FontWeight.w600,
+                  color: tokens.inkPrimary,
+                ),
               ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              '每一步专注重走山河 · 专注洞察与档案永久留存',
-              style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
-            ),
-            const SizedBox(height: 16),
-            _SubViewSwitcher(tokens: tokens, current: subView),
-            const SizedBox(height: 24),
-            if (subView == ArchiveSubView.stats)
-              const FocusAnalyticsPanel()
-            else
-              ..._buildTreks(
-                context: context,
-                ref: ref,
-                tokens: tokens,
-                catalog: catalog,
-                settings: settings,
-                treks: treks,
-                appState: appState,
-                overlayEmpty: overlayEmpty,
-                tabActive: tabActive,
+              const SizedBox(height: 4),
+              Text(
+                '每一步专注重走山河 · 专注洞察与档案永久留存',
+                style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
               ),
-          ],
+              const SizedBox(height: 16),
+              _SubViewSwitcher(current: subView),
+              const SizedBox(height: 24),
+              if (subView == ArchiveSubView.stats)
+                const FocusAnalyticsPanel()
+              else
+                ..._buildTreks(
+                  context: context,
+                  ref: ref,
+                  tokens: tokens,
+                  catalog: catalog,
+                  settings: settings,
+                  treks: treks,
+                  appState: appState,
+                  overlayEmpty: overlayEmpty,
+                  tabActive: tabActive,
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -178,7 +189,10 @@ class ArchiveView extends ConsumerWidget {
       ),
       if (ongoing.isNotEmpty) ...<Widget>[
         const SizedBox(height: 24),
-        _SectionTitle(tokens: tokens, text: '进行中与搁置旅程 (${ongoing.length})'),
+        AppSectionHeader(
+          title: '进行中与搁置旅程 (${ongoing.length})',
+          showDivider: false,
+        ),
         const SizedBox(height: 10),
         for (final Trek trek in ongoing) ...<Widget>[
           _OngoingTrekCard(
@@ -203,7 +217,10 @@ class ArchiveView extends ConsumerWidget {
         ],
       ],
       const SizedBox(height: 24),
-      _SectionTitle(tokens: tokens, text: '已完成旅程 (${completed.length})'),
+      AppSectionHeader(
+        title: '已完成旅程 (${completed.length})',
+        showDivider: false,
+      ),
       const SizedBox(height: 10),
       if (completed.isEmpty)
         Container(
@@ -221,26 +238,10 @@ class ArchiveView extends ConsumerWidget {
                 style: AppTextStyles.sans(size: 14, color: tokens.inkSecondary),
               ),
               const SizedBox(height: 12),
-              GestureDetector(
-                onTap: () => context.go(AppTab.explore.path),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 9,
-                  ),
-                  decoration: BoxDecoration(
-                    color: tokens.ctaBg,
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Text(
-                    '前往探索地图',
-                    style: AppTextStyles.sans(
-                      size: 12,
-                      weight: FontWeight.w500,
-                      color: tokens.ctaInk,
-                    ),
-                  ),
-                ),
+              AppButton(
+                label: '前往探索地图',
+                height: 40,
+                onPressed: () => context.go(AppTab.explore.path),
               ),
             ],
           ),
@@ -280,78 +281,31 @@ class ArchiveView extends ConsumerWidget {
         .read(focusStoreProvider)
         .selectOrResumeRoute(routeId, isPro: isPro);
     if (!context.mounted || result.ok) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(result.reason ?? '无法恢复该路线'),
-        behavior: SnackBarBehavior.floating,
-      ),
+    showAppToast(
+      context,
+      message: result.reason ?? '无法恢复该路线',
+      destructive: true,
     );
   }
 }
 
 class _SubViewSwitcher extends ConsumerWidget {
-  const _SubViewSwitcher({required this.tokens, required this.current});
+  const _SubViewSwitcher({required this.current});
 
-  final DesignTokens tokens;
   final ArchiveSubView current;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Container(
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(
-        color: tokens.bgSurface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: tokens.hairline),
-      ),
-      child: Row(
-        children: <Widget>[
-          for (final ArchiveSubView view in ArchiveSubView.values)
-            Expanded(
-              child: GestureDetector(
-                onTap: () =>
-                    ref.read(archiveSubViewProvider.notifier).select(view),
-                behavior: HitTestBehavior.opaque,
-                child: Container(
-                  constraints: const BoxConstraints(minHeight: 40),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: current == view ? tokens.ctaBg : Colors.transparent,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Text(
-                    view.label,
-                    style: AppTextStyles.sans(
-                      size: 12,
-                      weight: FontWeight.w500,
-                      color: current == view ? tokens.ctaInk : tokens.inkMuted,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SectionTitle extends StatelessWidget {
-  const _SectionTitle({required this.tokens, required this.text});
-
-  final DesignTokens tokens;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      text,
-      style: AppTextStyles.sans(
-        size: 12,
-        weight: FontWeight.w500,
-        letterSpacing: 0.4,
-        color: tokens.inkMuted,
-      ),
+    return AppSegmentedControl<ArchiveSubView>(
+      label: '足迹视图',
+      expand: true,
+      options: const <ArchiveSubView, String>{
+        ArchiveSubView.stats: '统计洞察',
+        ArchiveSubView.treks: '旅程档案',
+      },
+      value: current,
+      onChanged: (ArchiveSubView view) =>
+          ref.read(archiveSubViewProvider.notifier).select(view),
     );
   }
 }
@@ -379,16 +333,12 @@ class _OngoingTrekCard extends StatelessWidget {
       0.0,
       100.0,
     );
-    return InkWell(
+    return AppActionSurface(
+      radius: 16,
+      semanticsLabel: '${route!.name}，${active ? '当前进行中' : '已搁置'}',
       onTap: onOpen,
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
+      child: Padding(
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: tokens.bgSurface,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: tokens.hairline),
-        ),
         child: Row(
           children: <Widget>[
             Expanded(
@@ -437,29 +387,14 @@ class _OngoingTrekCard extends StatelessWidget {
             ),
             const SizedBox(width: 10),
             if (!active)
-              GestureDetector(
-                onTap: onResume,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 8,
-                  ),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: tokens.hairline),
-                  ),
-                  child: Text(
-                    '切回此路',
-                    style: AppTextStyles.sans(
-                      size: 12,
-                      weight: FontWeight.w500,
-                      color: tokens.inkPrimary,
-                    ),
-                  ),
-                ),
+              AppButton(
+                label: '切回此路',
+                variant: AppButtonVariant.outline,
+                height: 40,
+                onPressed: onResume,
               )
             else
-              Icon(Icons.chevron_right, size: 18, color: tokens.inkMuted),
+              Icon(LucideIcons.chevronRight, size: 18, color: tokens.inkMuted),
           ],
         ),
       ),
@@ -489,86 +424,79 @@ class _CompletedTrekCard extends StatelessWidget {
     final String dateLabel = finishedAt == null
         ? trek.updatedAt
         : '${finishedAt.year}年${finishedAt.month}月${finishedAt.day}日';
-    return InkWell(
+    return AppActionSurface(
+      radius: 16,
+      semanticsLabel: '${route!.name}，已完成旅程',
       onTap: onOpen,
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        decoration: BoxDecoration(
-          color: tokens.bgSurface,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: tokens.hairline),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: Row(
-          children: <Widget>[
-            SizedBox(
-              width: 96,
-              height: 98,
-              child: InvertedImage(
-                assetPath: route!.coverImage,
-                cacheWidth: 192,
-                invertInDark: false,
-                fallback: ColoredBox(color: tokens.bgElevated),
-              ),
+      child: Row(
+        children: <Widget>[
+          SizedBox(
+            width: 96,
+            height: 98,
+            child: InvertedImage(
+              assetPath: route!.coverImage,
+              cacheWidth: 192,
+              invertInDark: false,
+              fallback: ColoredBox(color: tokens.bgElevated),
             ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: <Widget>[
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Text(
-                          '$dateLabel 抵达',
-                          style: AppTextStyles.mono(
-                            size: 10,
-                            color: tokens.inkMuted,
-                          ),
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        '$dateLabel 抵达',
+                        style: AppTextStyles.mono(
+                          size: 10,
+                          color: tokens.inkMuted,
                         ),
-                        const SizedBox(height: 2),
-                        Text(
-                          route!.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.editorial(
-                            size: 16,
-                            weight: FontWeight.w600,
-                            color: tokens.inkPrimary,
-                          ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        route!.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.editorial(
+                          size: 16,
+                          weight: FontWeight.w600,
+                          color: tokens.inkPrimary,
                         ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: <Widget>[
-                        Expanded(
-                          child: Text(
-                            '${route!.distanceKm.toStringAsFixed(1)} km · '
-                            '${formatDurationCompact(trek.focusSecondsTotal)}',
-                            style: AppTextStyles.mono(
-                              size: 11,
-                              color: tokens.inkSecondary,
-                            ),
-                          ),
-                        ),
-                        Text(
-                          '分心 ${trek.distractionCount} 次',
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: Text(
+                          '${route!.distanceKm.toStringAsFixed(1)} km · '
+                          '${formatDurationCompact(trek.focusSecondsTotal)}',
                           style: AppTextStyles.mono(
                             size: 11,
                             color: tokens.inkSecondary,
                           ),
                         ),
-                      ],
-                    ),
-                  ],
-                ),
+                      ),
+                      Text(
+                        '分心 ${trek.distractionCount} 次',
+                        style: AppTextStyles.mono(
+                          size: 11,
+                          color: tokens.inkSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

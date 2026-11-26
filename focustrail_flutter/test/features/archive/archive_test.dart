@@ -110,7 +110,8 @@ void main() {
     await tester.tap(find.text('重播中'));
     await tester.pump(const Duration(milliseconds: 100));
 
-    await tester.tap(find.byIcon(Icons.arrow_back_ios_new).last);
+    // P8：旅程报告骨架迁移到 FullscreenPage，返回按钮为稳定 key。
+    await tester.tap(find.byKey(const Key('fullscreen-back')));
     await tester.pumpAndSettle();
     expect(find.text('已完成旅程 (2)'), findsOneWidget);
   });
