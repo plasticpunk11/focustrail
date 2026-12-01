@@ -1,12 +1,3 @@
 # 迁移期 Material 临时基线（check_layers.dart §10.1）
 # 每迁移一个 feature / 控件，删除对应行；P11 后本文件必须为空。
-# 格式：<path> -> <import1> ; <import2> | APIs: <api1> ; <api2>（- 表示无 import）
-lib/core/widgets/bottom_nav.dart -> package:flutter/material.dart
-lib/core/widgets/feature_placeholder.dart -> package:flutter/material.dart
-lib/core/widgets/inverted_image.dart -> package:flutter/material.dart
-lib/shared/map/focus_extras.dart -> package:flutter/material.dart
-lib/shared/map/style_registry.dart -> package:flutter/material.dart
-lib/shared/map/trail_map.dart -> package:flutter/material.dart
-lib/shared/painting/elevation_profile_painter.dart -> package:flutter/material.dart
-lib/shared/painting/postcard_painter.dart -> package:flutter/material.dart
-lib/shared/painting/share_poster_painter.dart -> package:flutter/material.dart
+# 格式：<path> -> <import1> ; <import2> | APIs: <api1> ; <api2>；"-" 表示无 import。

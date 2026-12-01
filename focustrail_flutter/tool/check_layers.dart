@@ -8,8 +8,15 @@ import 'dart:io';
 ///    material_ui/cupertino_ui；迁移期通过 tool/legacy_material_allowlist.txt
 ///    记录既有 import，新增或新增用法直接失败（ratchet）；
 /// 5. feature 禁止直接使用 Scaffold / ScaffoldMessenger / SnackBar 与
-///    路由级 Dialog/Sheet API。
-void main() {
+///    路由级 Dialog/Sheet API；
+/// 6. core/shared/data/domain 禁止 import lib/app/**；
+/// 7. features 禁止 import lib/app/**（迁移期基线 tool/layer_allowlist.txt）；
+/// 8. 非 dev 文件禁止 import lib/dev/**；
+/// 9. features 只允许通过 lib/data/providers.dart 访问数据层。
+///
+/// 基线收缩：搬迁完成后运行 `dart run tool/check_layers.dart --update-baseline`。
+void main(List<String> args) {
+  final bool updateBaseline = args.contains('--update-baseline');
   final List<String> violations = <String>[];
 
   final RegExp importPattern = RegExp(
@@ -188,6 +195,151 @@ void main() {
     if (!File(path).existsSync()) {
       violations.add('$path allowlist 基线文件不存在，请删除对应行');
     }
+  }
+
+  // ---- 规则 6~9：层方向 ----
+  final File layerAllowlistFile = File('tool/layer_allowlist.txt');
+  final Map<String, Set<String>> layerBaseline = <String, Set<String>>{};
+  if (layerAllowlistFile.existsSync()) {
+    for (final String line in layerAllowlistFile.readAsLinesSync()) {
+      final String trimmed = line.trim();
+      if (trimmed.isEmpty || trimmed.startsWith('#')) continue;
+      final int arrow = trimmed.indexOf('->');
+      if (arrow < 0) continue;
+      final String source = trimmed.substring(0, arrow).trim();
+      final Set<String> targets = trimmed
+          .substring(arrow + 2)
+          .split(';')
+          .map((String value) => value.trim())
+          .where((String value) => value.isNotEmpty)
+          .toSet();
+      layerBaseline[source] = targets;
+    }
+  }
+
+  String resolveTarget(String source, String raw) {
+    if (raw.startsWith('package:focustrail_flutter/')) {
+      return raw.substring('package:focustrail_flutter/'.length);
+    }
+    if (raw.startsWith('package:') || raw.startsWith('dart:')) {
+      return '';
+    }
+    final int slash = source.lastIndexOf('/');
+    final String base = slash < 0 ? '' : source.substring(0, slash);
+    final List<String> parts = <String>[];
+    for (final String segment in '$base/$raw'.split('/')) {
+      if (segment.isEmpty || segment == '.') continue;
+      if (segment == '..') {
+        if (parts.isNotEmpty) parts.removeLast();
+      } else {
+        parts.add(segment);
+      }
+    }
+    return parts.join('/');
+  }
+
+  const Set<String> controlledRoots = <String>{
+    'core',
+    'shared',
+    'data',
+    'domain',
+  };
+  final Set<String> actualDirection = <String>{};
+  final List<String> directionDetails = <String>[];
+
+  for (final File file
+      in Directory('lib')
+          .listSync(recursive: true)
+          .whereType<File>()
+          .where((File item) => item.path.endsWith('.dart'))) {
+    final String source = file.path
+        .replaceAll(r'\', '/')
+        .replaceFirst(RegExp('^lib/'), '');
+    final bool sourceIsDev = source.startsWith('dev/');
+    final bool sourceIsFeature = source.startsWith('features/');
+    final bool sourceIsControlled = controlledRoots.contains(
+      source.split('/').first,
+    );
+
+    final List<String> lines = file.readAsLinesSync();
+    for (int i = 0; i < lines.length; i += 1) {
+      final RegExpMatch? match = importPattern.firstMatch(lines[i]);
+      if (match == null) continue;
+      final String target = resolveTarget(source, match.group(1)!);
+      if (target.isEmpty) continue;
+
+      if ((sourceIsFeature || sourceIsControlled) &&
+          target.startsWith('app/')) {
+        actualDirection.add('$source -> $target');
+        directionDetails.add('$source:${i + 1} 禁止反向 import app → $target');
+      }
+
+      if (!sourceIsDev && target.startsWith('dev/')) {
+        violations.add('$source:${i + 1} 生产代码禁止 import dev → $target');
+      }
+
+      if (sourceIsFeature &&
+          target.startsWith('data/') &&
+          target != 'data/providers.dart') {
+        violations.add(
+          '$source:${i + 1} feature 只允许 import data/providers.dart → $target',
+        );
+      }
+    }
+  }
+
+  if (updateBaseline) {
+    final Map<String, Set<String>> grouped = <String, Set<String>>{};
+    for (final String entry in actualDirection) {
+      final int arrow = entry.indexOf(' -> ');
+      final String source = entry.substring(0, arrow);
+      final String target = entry.substring(arrow + 4);
+      grouped.putIfAbsent(source, () => <String>{}).add(target);
+    }
+    final List<String> sources = grouped.keys.toList()..sort();
+    final StringBuffer buffer = StringBuffer()
+      ..writeln('# 层方向迁移基线（check_layers.dart 规则 6/7）')
+      ..writeln(
+        '# 每搬迁一处运行 `dart run tool/check_layers.dart --update-baseline` 收缩；',
+      )
+      ..writeln('# 各层清零后删除对应行，最终本文件应为空。')
+      ..writeln('# 格式：<lib 内相对路径> -> <目标 app 文件>; <目标 app 文件>');
+    for (final String source in sources) {
+      final List<String> targets = grouped[source]!.toList()..sort();
+      buffer.writeln('$source -> ${targets.join('; ')}');
+    }
+    layerAllowlistFile.writeAsStringSync(buffer.toString());
+    stdout.writeln(
+      '[check_layers] 已写入层方向基线：${actualDirection.length} 条 / ${sources.length} 个源文件',
+    );
+    if (violations.isNotEmpty) {
+      stderr.writeln('[check_layers] 同时存在 ${violations.length} 处其它违规：');
+      for (final String violation in violations) {
+        stderr.writeln(' - $violation');
+      }
+      exitCode = 1;
+    }
+    return;
+  }
+
+  final Set<String> allowedDirection = <String>{};
+  for (final MapEntry<String, Set<String>> entry in layerBaseline.entries) {
+    for (final String target in entry.value) {
+      allowedDirection.add('${entry.key} -> $target');
+    }
+  }
+  final Set<String> newDirection = actualDirection.difference(allowedDirection);
+  for (final String detail in directionDetails) {
+    final RegExpMatch? match = RegExp(
+      r'^(.*?):\d+ 禁止反向 import app → (.*)$',
+    ).firstMatch(detail);
+    if (match == null) continue;
+    if (newDirection.contains('${match.group(1)} -> ${match.group(2)}')) {
+      violations.add(detail);
+    }
+  }
+  for (final String entry in allowedDirection.difference(actualDirection)) {
+    violations.add('$entry 基线已清理，请删除 tool/layer_allowlist.txt 对应行');
   }
 
   if (violations.isEmpty) {

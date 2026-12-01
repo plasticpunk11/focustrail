@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 // P0-P11 gate runner (shadcn migration plan §10.1).
 //
-// Usage (from focustrail_flutter/):  node tool/run_gates.mjs [--skip-builds]
+// Usage (from focustrail_flutter/):  node tool/run_gates.mjs [--skip-builds] [--skip-golden] [--smoke]
+//
+// - --smoke: daily UI/navigation check; runs the focused smoke tests and skips golden/builds.
+// - --skip-golden: full non-golden suite, useful when only logic changed.
+// - --skip-builds: full tests + golden, but no Web/Android build.
 //
 // - Runs all gates SEQUENTIALLY. Never run two `flutter test`/`build`
 //   processes at once: concurrent runs contend on the .dart_tool build
@@ -25,6 +29,14 @@ mkdirSync(logDir, { recursive: true });
 const FLUTTER = process.env.FLUTTER_BIN || 'D:/flutter-3.47.9/bin/flutter.bat';
 const DART = process.env.DART_BIN || 'D:/flutter-3.47.9/bin/dart.bat';
 const skipBuilds = process.argv.includes('--skip-builds');
+const skipGolden =
+  process.argv.includes('--skip-golden') || process.argv.includes('--smoke');
+const smoke = process.argv.includes('--smoke');
+const smokeTests = [
+  'test/core/widgets/bottom_nav_test.dart',
+  'test/features/navigation_test.dart',
+  'test/widget_test.dart',
+];
 
 const steps = [
   { name: 'pub-get', cmd: FLUTTER, args: ['pub', 'get'], timeoutMs: 180_000 },
@@ -49,19 +61,25 @@ const steps = [
   {
     name: 'tests',
     cmd: FLUTTER,
-    args: ['test', '--no-pub', '--exclude-tags', 'golden'],
+    args: smoke
+      ? ['test', '--no-pub', ...smokeTests]
+      : ['test', '--no-pub', '--exclude-tags', 'golden'],
     timeoutMs: 900_000,
   },
-  {
-    name: 'golden',
-    cmd: FLUTTER,
-    args: ['test', '--no-pub', '--tags', 'golden'],
-    timeoutMs: 900_000,
-    retryOnTimeout: true,
-  },
+  ...(skipGolden
+    ? []
+    : [
+        {
+          name: 'golden',
+          cmd: FLUTTER,
+          args: ['test', '--no-pub', '--tags', 'golden'],
+          timeoutMs: 900_000,
+          retryOnTimeout: true,
+        },
+      ]),
 ];
 
-if (!skipBuilds) {
+if (!skipBuilds && !smoke) {
   steps.push(
     {
       name: 'build-web',
@@ -79,6 +97,7 @@ if (!skipBuilds) {
 }
 
 function runStep(step) {
+  const stepStartedAt = Date.now();
   return new Promise((resolve) => {
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
     const logFile = path.join(logDir, `${stamp}-${step.name}.log`);
@@ -108,13 +127,20 @@ function runStep(step) {
       output += `\n[run_gates] exit=${code}\n`;
       writeFileSync(logFile, output);
       const tail = output.split('\n').filter(Boolean).slice(-6).join('\n');
-      resolve({ code, timedOut, tail, logFile });
+      resolve({
+        code,
+        timedOut,
+        tail,
+        logFile,
+        elapsedMs: Date.now() - stepStartedAt,
+      });
     });
   });
 }
 
 const results = [];
 let aborted = false;
+const startedAt = Date.now();
 
 for (const step of steps) {
   let result = await runStep(step);
@@ -125,7 +151,7 @@ for (const step of steps) {
   const ok = result.code === 0 && !result.timedOut;
   results.push({ name: step.name, ok });
   console.log(
-    `\n=== ${step.name}: ${ok ? 'OK' : 'FAIL'} (exit=${result.code}${result.timedOut ? ', timed out' : ''}) ===`,
+    `\n=== ${step.name}: ${ok ? 'OK' : 'FAIL'} (exit=${result.code}${result.timedOut ? ', timed out' : ''}, ${(result.elapsedMs / 1000).toFixed(1)}s) ===`,
   );
   console.log(result.tail);
   console.log(`log: ${result.logFile}`);
@@ -142,6 +168,6 @@ console.log(
     failed.length === 0
       ? 'ALL GATES PASSED'
       : `FAILED: ${failed.map((r) => r.name).join(', ')}`
-  }`,
+  } (${((Date.now() - startedAt) / 1000).toFixed(1)}s)`,
 );
 process.exitCode = failed.length === 0 ? 0 : 1;
