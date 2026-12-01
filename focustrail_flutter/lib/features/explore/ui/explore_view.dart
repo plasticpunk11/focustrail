@@ -6,12 +6,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../app/app_tab_scope.dart';
-import '../../../app/navigation_tab.dart';
-import '../../../app/overlay_controller.dart';
-import '../../../app/providers.dart';
-import '../../../app/theme/app_theme.dart';
-import '../../../app/theme/design_tokens.dart';
+import '../../../core/navigation/app_tab.dart';
+import '../../../core/overlay/overlay_controller.dart';
+import '../../../core/theme/design_tokens.dart';
+import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_spinner.dart';
+import '../../../data/providers.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/route.dart';
@@ -88,7 +88,7 @@ class _ExploreViewState extends ConsumerState<ExploreView> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                const AppSpinner(size: 22),
+                AppSpinner(size: 22, color: tokens.inkMuted),
                 const SizedBox(height: 12),
                 Text(
                   '正在加载路线…',

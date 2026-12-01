@@ -2,12 +2,12 @@ import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../app/overlay_controller.dart';
-import '../../../app/providers.dart';
-import '../../../app/theme/app_theme.dart';
-import '../../../app/theme/design_tokens.dart';
+import '../../../core/overlay/overlay_controller.dart';
+import '../../../core/theme/design_tokens.dart';
+import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_spinner.dart';
 import '../../../core/widgets/fullscreen_page.dart';
+import '../../../data/providers.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/route.dart';
 import '../controller/collection_controller.dart';

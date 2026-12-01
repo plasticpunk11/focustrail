@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart' show Scrollable;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focustrail_flutter/app/overlay_controller.dart';
+import 'package:focustrail_flutter/core/overlay/overlay_controller.dart';
 
 import '../../helpers/app_harness.dart';
 import '../../helpers/sqlite_native.dart';

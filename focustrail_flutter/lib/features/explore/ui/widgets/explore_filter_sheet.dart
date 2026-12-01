@@ -2,12 +2,12 @@ import 'package:flutter/services.dart' show KeyDownEvent, LogicalKeyboardKey;
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../app/providers.dart';
-import '../../../../app/theme/app_theme.dart';
-import '../../../../app/theme/design_tokens.dart';
+import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_separator.dart';
 import '../../../../core/widgets/app_sheet.dart';
+import '../../../../data/providers.dart';
 import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/route.dart';
 import '../../controller/explore_controller.dart';

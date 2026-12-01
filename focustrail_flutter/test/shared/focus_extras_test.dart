@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focustrail_flutter/app/theme/design_tokens.dart';
-import 'package:focustrail_flutter/app/theme/design_tokens_scope.dart';
+import 'package:focustrail_flutter/core/theme/design_tokens.dart';
 import 'package:focustrail_flutter/core/utils/geo.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';

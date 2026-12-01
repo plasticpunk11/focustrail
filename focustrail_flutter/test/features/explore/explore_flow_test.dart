@@ -1,13 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:focustrail_flutter/app/app.dart';
-import 'package:focustrail_flutter/app/overlay_controller.dart';
-import 'package:focustrail_flutter/app/providers_io.dart';
 import 'package:focustrail_flutter/core/clock.dart';
-import 'package:focustrail_flutter/core/widgets/bottom_nav.dart';
+import 'package:focustrail_flutter/core/overlay/overlay_controller.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
+import 'package:focustrail_flutter/data/providers_io.dart';
 import 'package:focustrail_flutter/data/seed/demo_seeder.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
@@ -65,9 +63,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(
-      find.descendant(of: find.byType(BottomNav), matching: find.text('探索')),
-    );
+    await tester.tap(find.byKey(const ValueKey<String>('nav-tab-探索')));
     await _pumpUntil(
       tester,
       () =>
@@ -135,7 +131,8 @@ void main() {
       () => find.byKey(const Key('route-detail-start')).evaluate().isNotEmpty,
     );
     await tester.pumpAndSettle();
-    expect(find.text('预计专注耗时'), findsOneWidget);
+    expect(find.text('全程累计专注'), findsOneWidget);
+    expect(find.textContaining('每专注 1 分钟前进 100 米'), findsOneWidget);
     expect(find.text('真实长度'), findsOneWidget);
     expect(find.textContaining('难度'), findsOneWidget);
     expect(find.textContaining('海拔剖面'), findsNothing);
@@ -158,9 +155,12 @@ void main() {
     );
 
     await tester.tap(find.byKey(const Key('route-detail-start')));
-    await _pumpUntil(tester, () => find.text('出发配置').evaluate().isNotEmpty);
+    await _pumpUntil(
+      tester,
+      () => find.byKey(const Key('departure-launch')).evaluate().isNotEmpty,
+    );
     await tester.pumpAndSettle();
-    expect(find.text('出发配置'), findsOneWidget);
+    expect(find.byKey(const Key('departure-launch')), findsOneWidget);
 
     // 关闭出发配置 → 详情 → 探索。
     await tester.tap(find.byKey(const Key('fullscreen-back')));

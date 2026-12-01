@@ -4,8 +4,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../app/theme/app_theme.dart';
 import '../../../core/services/notification_permission.dart';
+import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_spinner.dart';
 import '../controller/onboarding_controller.dart';
 

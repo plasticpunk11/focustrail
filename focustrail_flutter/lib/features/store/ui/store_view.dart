@@ -2,19 +2,20 @@ import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../app/feedback/toast.dart';
-import '../../../app/overlay_controller.dart';
-import '../../../app/providers.dart';
-import '../../../app/theme/app_theme.dart';
-import '../../../app/theme/design_tokens.dart';
+import '../../../core/feedback/toast.dart';
+import '../../../core/overlay/overlay_controller.dart';
+import '../../../core/theme/design_tokens.dart';
+import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_separator.dart';
 import '../../../core/widgets/app_spinner.dart';
 import '../../../core/widgets/fullscreen_page.dart';
+import '../../../data/providers.dart';
 import '../../../domain/models/app_state_data.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/route.dart';
 import '../../../shared/route_access.dart';
+import '../controller/store_controller.dart';
 
 /// 山野商店（对齐 `StoreModal.tsx`：Pro Demo + 单路线买断 + 恢复购买）。
 class StoreView extends ConsumerStatefulWidget {
@@ -25,6 +26,8 @@ class StoreView extends ConsumerStatefulWidget {
 }
 
 class _StoreViewState extends ConsumerState<StoreView> {
+  StoreActions get _actions => ref.read(storeActionsProvider);
+
   bool _annual = true;
 
   @override
@@ -175,21 +178,17 @@ class _StoreViewState extends ConsumerState<StoreView> {
   }
 
   Future<void> _unlockRoute(Route route) async {
-    await ref.read(focusStoreProvider).unlockRoute(route.id);
+    await _actions.unlockRoute(route.id);
     if (mounted) _showToast('已解锁「${route.name}」');
   }
 
   Future<void> _activatePro(TrailCatalog catalog) async {
-    await ref
-        .read(focusStoreProvider)
-        .activateProDemo(
-          catalog.routes.map((Route route) => route.id).toList(growable: false),
-        );
+    await _actions.activateProDemo(catalog);
     if (mounted) _showToast('已开启 FocusTrail Pro（Demo 演示权限已激活）');
   }
 
   Future<void> _restore() async {
-    final int count = await ref.read(focusStoreProvider).restorePurchases();
+    final int count = await _actions.restorePurchases();
     if (mounted) _showToast('已恢复本地与商店权益（共 $count 条已解锁路线）');
   }
 

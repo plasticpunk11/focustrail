@@ -6,18 +6,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../app/feedback/toast.dart';
-import '../../../app/navigation_tab.dart';
-import '../../../app/overlay_controller.dart';
-import '../../../app/providers.dart';
-import '../../../app/theme/app_theme.dart';
-import '../../../app/theme/design_tokens.dart';
+import '../../../core/feedback/toast.dart';
+import '../../../core/navigation/app_tab.dart';
+import '../../../core/overlay/overlay_controller.dart';
+import '../../../core/theme/design_tokens.dart';
+import '../../../core/theme/text_styles.dart';
 import '../../../core/utils/format.dart';
 import '../../../core/widgets/app_action_row.dart';
 import '../../../core/widgets/app_action_surface.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_progress.dart';
 import '../../../core/widgets/app_spinner.dart';
+import '../../../data/providers.dart';
 import '../../../domain/models/encounter.dart';
 import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/settlement_result.dart';
@@ -443,6 +443,18 @@ class _StatsCard extends StatelessWidget {
               ),
             ],
           ),
+          if (!result.justFinished) ...<Widget>[
+            const SizedBox(height: 12),
+            Text(
+              '断点已保存，下次从当前位置继续。',
+              textAlign: TextAlign.center,
+              style: AppTextStyles.sans(
+                size: 11,
+                height: 1.5,
+                color: tokens.inkSecondary,
+              ),
+            ),
+          ],
           if (result.overflowMeters > 0) ...<Widget>[
             const SizedBox(height: 8),
             Text(

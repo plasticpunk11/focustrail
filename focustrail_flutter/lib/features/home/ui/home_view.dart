@@ -6,22 +6,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../app/navigation_tab.dart';
-import '../../../app/overlay/app_confirm.dart';
-import '../../../app/overlay_controller.dart';
-import '../../../app/providers.dart';
-import '../../../app/theme/app_theme.dart';
-import '../../../app/theme/design_tokens.dart';
-import '../../../core/utils/format.dart';
-import '../../../core/widgets/app_action_row.dart';
-import '../../../core/widgets/app_action_surface.dart';
+import '../../../core/navigation/app_tab.dart';
+import '../../../core/overlay/app_confirm.dart';
+import '../../../core/overlay/overlay_controller.dart';
+import '../../../core/theme/design_tokens.dart';
+import '../../../core/theme/text_styles.dart';
+
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/app_page.dart';
-import '../../../core/widgets/app_progress.dart';
-import '../../../core/widgets/app_separator.dart';
-import '../../../core/widgets/app_surface.dart';
 import '../../../core/widgets/inverted_image.dart';
+import '../../../data/providers.dart';
 import '../../../domain/models/active_focus_snapshot.dart';
 import '../../../domain/models/app_state_data.dart';
 import '../../../domain/models/catalog.dart';
@@ -31,15 +26,47 @@ import '../../../domain/models/route.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
 
-/// 旅程 Tab（Phase 3：快照恢复 + 当前旅程 + 今日目标环 + 出发入口）。
+/// 旅程 Tab（A 版：编辑精选画册）。
 ///
-/// 标准控件全部来自 core 公共层（P5 / H1–H13）；目标环与地图等
-/// 特色绘制原样保留（§6.1）。
-class HomeView extends ConsumerWidget {
+/// 自上而下：品牌栏 → 轻量进度条 →（未结算恢复卡）→ 当前旅程条 →
+/// 时令策展横滑 → 编辑精选错落拼贴 → 按心境挑选横滑 → 世界路线大卡横滑 →
+/// 编辑手记（多句轮换）→ 成就三格。
+///
+/// 仅本文件改动，配色/字体全部走 [DesignTokens] 与 [AppTextStyles]，
+/// 与全站主题一致；路线点击统一打开 [RouteDetailOverlay]。
+class HomeView extends ConsumerStatefulWidget {
   const HomeView({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomeView> createState() => _HomeViewState();
+}
+
+class _HomeViewState extends ConsumerState<HomeView> {
+  late final List<String> _quotes;
+  int _quoteIndex = 0;
+  Timer? _quoteTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    // 每次冷启动重新洗牌：路线卡编辑文案与底部手记都取自同一批句子。
+    _quotes = <String>[..._editorialQuotes]..shuffle(math.Random());
+    _quoteTimer = Timer.periodic(const Duration(milliseconds: 3600), (Timer _) {
+      if (!mounted) return;
+      setState(() => _quoteIndex = (_quoteIndex + 1) % _quotes.length);
+    });
+  }
+
+  @override
+  void dispose() {
+    _quoteTimer?.cancel();
+    super.dispose();
+  }
+
+  String _quoteFor(int seed) => _quotes[seed % _quotes.length];
+
+  @override
+  Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
     final AsyncValue<TrailCatalog> catalogState = ref.watch(catalogProvider);
     final TrailCatalog? catalog = catalogState.valueOrNull;
@@ -57,9 +84,6 @@ class HomeView extends ConsumerWidget {
     final int dailyGoal = settings.dailyGoalMinutes <= 0
         ? 60
         : settings.dailyGoalMinutes;
-    final double ringProgress = math
-        .min(1, todayMinutes / dailyGoal)
-        .toDouble();
     final Milestone? nextMilestone = activeRoute == null || activeTrek == null
         ? null
         : _nextMilestone(activeRoute, activeTrek.walkedMeters);
@@ -74,146 +98,212 @@ class HomeView extends ConsumerWidget {
         ? null
         : catalog?.routeById(snapshot.routeId);
 
-    final List<Route> starterRoutes = catalog == null
-        ? const <Route>[]
-        : catalog.routes
-              .where((Route r) => r.priceType == RoutePriceType.free)
-              .take(3)
-              .toList(growable: false);
+    final int streakDays = appState?.streakDays ?? 0;
+    final double totalWalkedKm =
+        treks.fold<double>(0, (double s, Trek t) => s + t.walkedMeters) / 1000;
+    final int finishedCount = treks
+        .where((Trek t) => t.status == TrekStatus.finished)
+        .length;
+    final int routeCount = catalog?.routes.length ?? 0;
+
+    Route? routeOf(String id) => catalog?.routeById(id);
+
+    final List<_Pick> editorial = <_Pick>[
+      for (int i = 0; i < _editorialPickIds.length; i++)
+        if (routeOf(_editorialPickIds[i]) != null)
+          _Pick(routeOf(_editorialPickIds[i])!, _quoteFor(i)),
+    ];
+    final List<_Pick> shelf = <_Pick>[
+      for (int i = 0; i < _worldShelfIds.length; i++)
+        if (routeOf(_worldShelfIds[i]) != null)
+          _Pick(routeOf(_worldShelfIds[i])!, _quoteFor(i + 3)),
+    ];
+
+    void openDetail(String routeId) => ref
+        .read(overlayControllerProvider.notifier)
+        .open(RouteDetailOverlay(routeId: routeId));
+
+    void continueWalk() {
+      if (activeRoute != null) {
+        ref
+            .read(overlayControllerProvider.notifier)
+            .open(DepartureConfigOverlay(routeId: activeRoute.id));
+      } else {
+        context.go(AppTab.explore.path);
+      }
+    }
 
     return ColoredBox(
       color: tokens.bgCanvas,
       child: SafeArea(
         bottom: false,
         child: AppPage(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 120),
+          padding: const EdgeInsets.fromLTRB(0, 16, 0, 120),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              Row(
-                children: <Widget>[
-                  Text(
-                    'FocusTrail.',
-                    style: AppTextStyles.editorial(
-                      size: 20,
-                      weight: FontWeight.w600,
-                      letterSpacing: -0.3,
-                      color: tokens.inkPrimary,
+              _gutter(
+                Row(
+                  children: <Widget>[
+                    Text(
+                      'FocusTrail.',
+                      style: AppTextStyles.editorial(
+                        size: 20,
+                        weight: FontWeight.w600,
+                        letterSpacing: -0.3,
+                        color: tokens.inkPrimary,
+                      ),
                     ),
-                  ),
-                  const Spacer(),
-                  AppIconButton(
-                    key: const Key('home-settings-entry'),
-                    icon: LucideIcons.settings,
-                    label: '打开设置',
-                    size: 18,
-                    variant: AppIconButtonVariant.outline,
-                    onPressed: () => ref
-                        .read(overlayControllerProvider.notifier)
-                        .open(const SettingsOverlay()),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 22),
-              Text(
-                '少一点喧嚣，\n多一步山野。',
-                style: AppTextStyles.editorial(
-                  size: 28,
-                  weight: FontWeight.w600,
-                  height: 1.22,
-                  letterSpacing: -0.4,
-                  color: tokens.inkPrimary,
+                    const Spacer(),
+                    AppIconButton(
+                      key: const Key('home-settings-entry'),
+                      icon: LucideIcons.settings,
+                      label: '打开设置',
+                      size: 18,
+                      variant: AppIconButtonVariant.outline,
+                      onPressed: () => ref
+                          .read(overlayControllerProvider.notifier)
+                          .open(const SettingsOverlay()),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: 6),
-              Text(
-                '${_todayLabel(DateTime.now())} · 把专注时长换算成里程',
-                style: AppTextStyles.sans(
-                  size: 12,
-                  letterSpacing: 0.3,
-                  color: tokens.inkMuted,
+              const SizedBox(height: 14),
+              _gutter(
+                _LiteBar(
+                  todayMinutes: todayMinutes,
+                  dailyGoal: dailyGoal,
+                  streakDays: streakDays,
+                  onContinue: continueWalk,
                 ),
               ),
               if (snapshot != null && snapshotRoute != null) ...<Widget>[
-                const SizedBox(height: 18),
-                _SnapshotCard(
-                  snapshot: snapshot,
-                  route: snapshotRoute,
-                  onDiscard: () {
-                    unawaited(ref.read(focusStoreProvider).clearSnapshot());
-                  },
-                  onResume: () {
-                    ref
-                        .read(overlayControllerProvider.notifier)
-                        .open(
-                          FocusSessionOverlay(
-                            routeId: snapshot.routeId,
-                            config: snapshot.config,
-                            restoredSnapshot: snapshot,
-                          ),
-                        );
-                  },
+                const SizedBox(height: 12),
+                _gutter(
+                  _SnapshotCard(
+                    snapshot: snapshot,
+                    route: snapshotRoute,
+                    onDiscard: () {
+                      unawaited(ref.read(focusStoreProvider).clearSnapshot());
+                    },
+                    onResume: () {
+                      ref
+                          .read(overlayControllerProvider.notifier)
+                          .open(
+                            FocusSessionOverlay(
+                              routeId: snapshot.routeId,
+                              config: snapshot.config,
+                              restoredSnapshot: snapshot,
+                            ),
+                          );
+                    },
+                  ),
                 ),
               ],
-              const SizedBox(height: 18),
-              if (activeTrek != null && activeRoute != null)
-                _ActiveJourneyCard(
-                  trek: activeTrek,
-                  route: activeRoute,
-                  nextMilestone: nextMilestone,
-                  progressPct: progressPct,
-                  onTap: () => ref
-                      .read(overlayControllerProvider.notifier)
-                      .open(RouteDetailOverlay(routeId: activeRoute.id)),
-                )
-              else
-                _StarterCard(
-                  routes: starterRoutes,
-                  onSelect: (Route route) => ref
-                      .read(overlayControllerProvider.notifier)
-                      .open(DepartureConfigOverlay(routeId: route.id)),
-                ),
-              const SizedBox(height: 18),
-              Row(
+              const SizedBox(height: 12),
+              _gutter(
+                activeTrek != null && activeRoute != null
+                    ? _CurrentStrip(
+                        trek: activeTrek,
+                        route: activeRoute,
+                        nextMilestone: nextMilestone,
+                        progressPct: progressPct,
+                        onTap: () => openDetail(activeRoute.id),
+                      )
+                    : _StartStrip(
+                        onTap: () => context.go(AppTab.explore.path),
+                      ),
+              ),
+
+              const _SectionHead(
+                eyebrow: 'SEASONAL',
+                title: '时令策展',
+                more: '左右滑动 ›',
+              ),
+              _Rail(
                 children: <Widget>[
-                  Expanded(
-                    flex: 3,
-                    child: AppButton(
-                      label: activeRoute != null ? '继续徒步' : '挑选路线',
-                      expand: true,
-                      icon: const Icon(LucideIcons.arrowUpRight, size: 16),
-                      onPressed: () {
-                        if (activeRoute != null) {
-                          ref
-                              .read(overlayControllerProvider.notifier)
-                              .open(
-                                DepartureConfigOverlay(routeId: activeRoute.id),
-                              );
-                        } else {
-                          context.go(AppTab.explore.path);
-                        }
-                      },
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    flex: 2,
-                    child: AppButton(
-                      label: '换一条路线',
-                      expand: true,
-                      variant: AppButtonVariant.outline,
-                      onPressed: () => context.go(AppTab.explore.path),
-                    ),
-                  ),
+                  for (final _SeasonPick pick in _seasonalPicks)
+                    if (routeOf(pick.routeId) != null)
+                      _SeasonCard(
+                        pick: pick,
+                        route: routeOf(pick.routeId)!,
+                        onTap: () => openDetail(pick.routeId),
+                      ),
                 ],
               ),
-              const SizedBox(height: 18),
-              _TodayFocusCard(
-                todayMinutes: todayMinutes,
-                dailyGoal: dailyGoal,
-                streakDays: appState?.streakDays ?? 0,
-                convertRate: settings.convertRate.metersPerMinute,
-                ringProgress: ringProgress,
+
+              const _SectionHead(
+                eyebrow: 'EDITOR’S PICKS',
+                title: '编辑精选 · 世界路线',
+                more: '全部 ›',
+              ),
+              if (editorial.isNotEmpty)
+                _gutter(_EditorialCollage(picks: editorial)),
+              if (editorial.isEmpty) const SizedBox(height: 8),
+
+              const _SectionHead(
+                eyebrow: 'COLLECTIONS',
+                title: '按心境挑选',
+                more: '左右滑动 ›',
+              ),
+              _Rail(
+                children: <Widget>[
+                  for (final _Mood mood in _moods)
+                    if (routeOf(mood.routeId) != null)
+                      _MoodCard(
+                        title: mood.title,
+                        route: routeOf(mood.routeId)!,
+                        onTap: () => openDetail(mood.routeId),
+                      ),
+                ],
+              ),
+
+              const _SectionHead(
+                eyebrow: 'WORLD ROUTES',
+                title: '世界路线 · 慢慢逛',
+                more: '左右滑动 ›',
+              ),
+              _Rail(
+                children: <Widget>[
+                  for (final _Pick pick in shelf)
+                    _WorldCard(
+                      pick: pick,
+                      onTap: () => openDetail(pick.route.id),
+                    ),
+                ],
+              ),
+
+              const SizedBox(height: 8),
+              _gutter(
+                _QuoteBlock(
+                  quote: _quotes[_quoteIndex],
+                  index: _quoteIndex,
+                ),
+              ),
+
+              const SizedBox(height: 22),
+              _gutter(
+                Row(
+                  children: <Widget>[
+                    _AchieveCell(
+                      value: totalWalkedKm.toStringAsFixed(1),
+                      unit: 'km',
+                      label: '累计里程',
+                    ),
+                    const SizedBox(width: 10),
+                    _AchieveCell(
+                      value: '$finishedCount',
+                      unit: '条',
+                      label: '完成旅程',
+                    ),
+                    const SizedBox(width: 10),
+                    _AchieveCell(
+                      value: '$routeCount',
+                      unit: '条',
+                      label: '可探索路线',
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
@@ -221,6 +311,9 @@ class HomeView extends ConsumerWidget {
       ),
     );
   }
+
+  Widget _gutter(Widget child) =>
+      Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: child);
 
   Trek? _activeTrek(List<Trek> treks) {
     for (final Trek trek in treks) {
@@ -238,18 +331,1135 @@ class HomeView extends ConsumerWidget {
   }
 }
 
-String _todayLabel(DateTime date) {
-  const List<String> weekdays = <String>[
-    '周一',
-    '周二',
-    '周三',
-    '周四',
-    '周五',
-    '周六',
-    '周日',
-  ];
-  return '${date.month}月${date.day}日 ${weekdays[date.weekday - 1]}';
+// ---------------------------------------------------------------------------
+// 编辑策划数据（仅旅程页使用）
+// ---------------------------------------------------------------------------
+
+class _SeasonPick {
+  const _SeasonPick({
+    required this.kicker,
+    required this.title,
+    required this.desc,
+    required this.routeId,
+  });
+  final String kicker;
+  final String title;
+  final String desc;
+  final String routeId;
 }
+
+class _Mood {
+  const _Mood(this.title, this.routeId);
+  final String title;
+  final String routeId;
+}
+
+class _Pick {
+  const _Pick(this.route, this.quote);
+  final Route route;
+  final String quote;
+}
+
+const List<_SeasonPick> _seasonalPicks = <_SeasonPick>[
+  _SeasonPick(
+    kicker: '时令策展 · 立冬',
+    title: '去看今冬第一场雪线',
+    desc: '冷空气南下，雪线正悄悄降低。',
+    routeId: 'kula-kangri',
+  ),
+  _SeasonPick(
+    kicker: '时令策展 · 深秋',
+    title: '去山里捡一片红叶',
+    desc: '层林尽染，一年里最浓的秋天。',
+    routeId: 'xiangshan-loop',
+  ),
+  _SeasonPick(
+    kicker: '时令策展 · 春日',
+    title: '去看漫山草甸返青',
+    desc: '雪线退去，草甸与云海次第醒来。',
+    routeId: 'wugongshan-classic',
+  ),
+  _SeasonPick(
+    kicker: '时令策展 · 夏日',
+    title: '去火山口等一场日出',
+    desc: '七月开山，黎明前登上剑峰。',
+    routeId: 'fuji-yoshida',
+  ),
+];
+
+const List<_Mood> _moods = <_Mood>[
+  _Mood('云海之上', 'wugongshan-classic'),
+  _Mood('朝圣长线', 'camino-sarria'),
+  _Mood('雪线挑战', 'everest-ebc'),
+  _Mood('一日山野', 'xiangshan-loop'),
+];
+
+const List<String> _editorialPickIds = <String>[
+  'tour-du-mont-blanc',
+  'fuji-yoshida',
+  'kailash-kora',
+];
+
+const List<String> _worldShelfIds = <String>[
+  'yubeng-trek',
+  'tour-du-mont-blanc',
+  'everest-ebc',
+  'camino-sarria',
+  'fuji-yoshida',
+  'kailash-kora',
+];
+
+/// 路线卡编辑文案与底部手记共用的句子池（书籍 / 名言 / 诗句）。
+/// 每次冷启动随机洗牌，为各卡分配不同句子。
+const List<String> _editorialQuotes = <String>[
+  '行到水穷处，坐看云起时。',
+  '会当凌绝顶，一览众山小。',
+  '路漫漫其修远兮，吾将上下而求索。',
+  '山就在那里。',
+  '心远地自偏。',
+  '一蓑烟雨任平生。',
+  '采菊东篱下，悠然见南山。',
+  '我见青山多妩媚。',
+  '千里之行，始于足下。',
+  '不积跬步，无以至千里。',
+  '慢下来，才看得见风景。',
+  '山不向我走来，我便向山走去。',
+];
+
+// ---------------------------------------------------------------------------
+// 组件
+// ---------------------------------------------------------------------------
+
+BoxDecoration _cardDecoration(DesignTokens tokens, {double radius = 22}) {
+  return BoxDecoration(
+    color: tokens.bgSurface,
+    borderRadius: BorderRadius.circular(radius),
+    border: Border.all(color: tokens.hairline),
+    boxShadow: <BoxShadow>[
+      BoxShadow(
+        color: Color.fromRGBO(0, 0, 0, tokens.isDark ? 0.32 : 0.06),
+        blurRadius: 24,
+        offset: const Offset(0, 10),
+      ),
+    ],
+  );
+}
+
+Widget _diffBadge(DesignTokens tokens, int difficulty) {
+  return Container(
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+    decoration: BoxDecoration(
+      color: const Color(0x66000000),
+      borderRadius: BorderRadius.circular(999),
+    ),
+    child: Text(
+      '难度 $difficulty',
+      style: AppTextStyles.sans(
+        size: 10,
+        weight: FontWeight.w600,
+        color: const Color(0xFFFFFFFF),
+      ),
+    ),
+  );
+}
+
+Widget _tagChip(DesignTokens tokens, String text, {bool onImage = false}) {
+  return Container(
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+    decoration: BoxDecoration(
+      color: onImage
+          ? const Color(0x33FFFFFF)
+          : tokens.bgElevated,
+      borderRadius: BorderRadius.circular(999),
+    ),
+    child: Text(
+      text,
+      style: AppTextStyles.sans(
+        size: 10.5,
+        weight: FontWeight.w600,
+        color: onImage ? const Color(0xFFFFFFFF) : tokens.inkSecondary,
+      ),
+    ),
+  );
+}
+
+Widget _miniBar(DesignTokens tokens, double value) {
+  return ClipRRect(
+    borderRadius: BorderRadius.circular(999),
+    child: SizedBox(
+      height: 4,
+      child: Stack(
+        children: <Widget>[
+          Positioned.fill(child: ColoredBox(color: tokens.bgElevated)),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: FractionallySizedBox(
+              widthFactor: value.clamp(0.0, 1.0).toDouble(),
+              heightFactor: 1,
+              child: ColoredBox(color: tokens.inkPrimary),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class _LiteBar extends StatelessWidget {
+  const _LiteBar({
+    required this.todayMinutes,
+    required this.dailyGoal,
+    required this.streakDays,
+    required this.onContinue,
+  });
+
+  final int todayMinutes;
+  final int dailyGoal;
+  final int streakDays;
+  final VoidCallback onContinue;
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    return Container(
+      decoration: _cardDecoration(tokens, radius: 18),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+      child: Row(
+        children: <Widget>[
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  '今日专注',
+                  style: AppTextStyles.sans(size: 10, color: tokens.inkMuted),
+                ),
+                const SizedBox(height: 3),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: <Widget>[
+                    Text(
+                      '$todayMinutes',
+                      style: AppTextStyles.mono(
+                        size: 16,
+                        weight: FontWeight.w600,
+                        color: tokens.inkPrimary,
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 3, bottom: 1),
+                      child: Text(
+                        '/ $dailyGoal 分',
+                        style: AppTextStyles.sans(
+                          size: 10,
+                          color: tokens.inkMuted,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          Container(width: 1, height: 26, color: tokens.hairline),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  '连续专注',
+                  style: AppTextStyles.sans(size: 10, color: tokens.inkMuted),
+                ),
+                const SizedBox(height: 3),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: <Widget>[
+                    Text(
+                      '$streakDays',
+                      style: AppTextStyles.mono(
+                        size: 16,
+                        weight: FontWeight.w600,
+                        color: tokens.inkPrimary,
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 3, bottom: 1),
+                      child: Text(
+                        '天',
+                        style: AppTextStyles.sans(
+                          size: 10,
+                          color: tokens.inkMuted,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          GestureDetector(
+            onTap: onContinue,
+            behavior: HitTestBehavior.opaque,
+            child: Container(
+              height: 36,
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              decoration: BoxDecoration(
+                color: tokens.ctaBg,
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Text(
+                    '继续徒步',
+                    style: AppTextStyles.sans(
+                      size: 12,
+                      weight: FontWeight.w600,
+                      color: tokens.ctaInk,
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  Icon(
+                    LucideIcons.arrowUpRight,
+                    size: 14,
+                    color: tokens.ctaInk,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CurrentStrip extends StatelessWidget {
+  const _CurrentStrip({
+    required this.trek,
+    required this.route,
+    required this.nextMilestone,
+    required this.progressPct,
+    required this.onTap,
+  });
+
+  final Trek trek;
+  final Route route;
+  final Milestone? nextMilestone;
+  final double progressPct;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        decoration: _cardDecoration(tokens, radius: 16),
+        padding: const EdgeInsets.all(10),
+        child: Row(
+          children: <Widget>[
+            ClipRRect(
+              borderRadius: BorderRadius.circular(11),
+              child: SizedBox(
+                width: 46,
+                height: 46,
+                child: InvertedImage(
+                  assetPath: route.coverImage,
+                  cacheWidth: 160,
+                  invertInDark: false,
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Text(
+                    '正在进行 · ${route.region}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.sans(
+                      size: 10,
+                      color: tokens.inkMuted,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    route.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.editorial(
+                      size: 13.5,
+                      weight: FontWeight.w600,
+                      color: tokens.inkPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  _miniBar(tokens, progressPct / 100),
+                ],
+              ),
+            ),
+            const SizedBox(width: 10),
+            Text(
+              '${progressPct.toStringAsFixed(1)}%',
+              style: AppTextStyles.mono(
+                size: 13,
+                weight: FontWeight.w600,
+                color: tokens.inkPrimary,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _StartStrip extends StatelessWidget {
+  const _StartStrip({required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        decoration: _cardDecoration(tokens, radius: 16),
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          children: <Widget>[
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: tokens.hairline),
+              ),
+              child: Icon(
+                LucideIcons.compass,
+                size: 20,
+                color: tokens.inkPrimary,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    '开始一段旅程',
+                    style: AppTextStyles.editorial(
+                      size: 15,
+                      weight: FontWeight.w600,
+                      color: tokens.inkPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '挑选一条世界路线，马上出发',
+                    style: AppTextStyles.sans(
+                      size: 11,
+                      color: tokens.inkMuted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(
+              LucideIcons.arrowUpRight,
+              size: 18,
+              color: tokens.inkMuted,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SectionHead extends StatelessWidget {
+  const _SectionHead({
+    required this.eyebrow,
+    required this.title,
+    this.more,
+  });
+
+  final String eyebrow;
+  final String title;
+  final String? more;
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 24, 20, 2),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: <Widget>[
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  eyebrow,
+                  style: AppTextStyles.sans(
+                    size: 10,
+                    weight: FontWeight.w600,
+                    letterSpacing: 1.6,
+                    color: tokens.inkMuted,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  title,
+                  style: AppTextStyles.editorial(
+                    size: 19,
+                    weight: FontWeight.w600,
+                    letterSpacing: -0.3,
+                    color: tokens.inkPrimary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (more != null)
+            Text(
+              more!,
+              style: AppTextStyles.mono(size: 10, color: tokens.inkMuted),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Rail extends StatelessWidget {
+  const _Rail({required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    if (children.isEmpty) return const SizedBox(height: 8);
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          for (int i = 0; i < children.length; i++) ...<Widget>[
+            if (i > 0) const SizedBox(width: 12),
+            children[i],
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _SeasonCard extends StatelessWidget {
+  const _SeasonCard({
+    required this.pick,
+    required this.route,
+    required this.onTap,
+  });
+
+  final _SeasonPick pick;
+  final Route route;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(22),
+        child: SizedBox(
+          width: 300,
+          height: 200,
+          child: Stack(
+            fit: StackFit.expand,
+            children: <Widget>[
+              InvertedImage(
+                assetPath: route.coverImage,
+                cacheWidth: 720,
+                invertInDark: false,
+              ),
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: <Color>[
+                      Color(0x00000000),
+                      Color(0x22000000),
+                      Color(0xCC000000),
+                    ],
+                    stops: <double>[0.35, 0.62, 1],
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 16,
+                right: 16,
+                bottom: 15,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Text(
+                      pick.kicker,
+                      style: AppTextStyles.mono(
+                        size: 10,
+                        letterSpacing: 1.2,
+                        color: const Color(0xFFFFFFFF).withValues(alpha: 0.85),
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                    Text(
+                      pick.title,
+                      style: AppTextStyles.editorial(
+                        size: 19,
+                        weight: FontWeight.w600,
+                        color: const Color(0xFFFFFFFF),
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                    Text(
+                      pick.desc,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.sans(
+                        size: 11,
+                        color: const Color(0xFFFFFFFF).withValues(alpha: 0.9),
+                      ),
+                    ),
+                    const SizedBox(height: 9),
+                    Row(
+                      children: <Widget>[
+                        for (final String theme in route.themes.take(2))
+                          Padding(
+                            padding: const EdgeInsets.only(right: 6),
+                            child: _tagChip(tokens, theme, onImage: true),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _EditorialCollage extends StatelessWidget {
+  const _EditorialCollage({required this.picks});
+  final List<_Pick> picks;
+
+  @override
+  Widget build(BuildContext context) {
+    if (picks.length < 3) {
+      return const SizedBox.shrink();
+    }
+    return SizedBox(
+      height: 236,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Expanded(child: _BigPick(pick: picks[0])),
+          const SizedBox(width: 11),
+          Expanded(
+            child: Column(
+              children: <Widget>[
+                Expanded(child: _SmallPick(pick: picks[1])),
+                const SizedBox(height: 11),
+                Expanded(child: _SmallPick(pick: picks[2])),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BigPick extends StatelessWidget {
+  const _BigPick({required this.pick});
+  final _Pick pick;
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    final Route route = pick.route;
+    return GestureDetector(
+      onTap: () => _open(context),
+      behavior: HitTestBehavior.opaque,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: Stack(
+          fit: StackFit.expand,
+          children: <Widget>[
+            InvertedImage(
+              assetPath: route.coverImage,
+              cacheWidth: 560,
+              invertInDark: false,
+            ),
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: <Color>[
+                    Color(0x00000000),
+                    Color(0x1A000000),
+                    Color(0xCC000000),
+                  ],
+                  stops: <double>[0.4, 0.62, 1],
+                ),
+              ),
+            ),
+            Positioned(
+              top: 10,
+              left: 10,
+              child: _diffBadge(tokens, route.difficulty),
+            ),
+            Positioned(
+              left: 13,
+              right: 13,
+              bottom: 12,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Text(
+                    route.region,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.mono(
+                      size: 9.5,
+                      color: const Color(0xFFFFFFFF).withValues(alpha: 0.85),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    route.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.editorial(
+                      size: 16,
+                      weight: FontWeight.w600,
+                      height: 1.2,
+                      color: const Color(0xFFFFFFFF),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    pick.quote,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.editorial(
+                      size: 11,
+                      italic: true,
+                      height: 1.35,
+                      color: const Color(0xFFFFFFFF).withValues(alpha: 0.9),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _open(BuildContext context) {
+    // 由外层通过 OverlayController 打开；这里用 ProviderScope 读取。
+    _openDetail(context, pick.route.id);
+  }
+}
+
+class _SmallPick extends StatelessWidget {
+  const _SmallPick({required this.pick});
+  final _Pick pick;
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    final Route route = pick.route;
+    return GestureDetector(
+      onTap: () => _openDetail(context, route.id),
+      behavior: HitTestBehavior.opaque,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(18),
+        child: Stack(
+          fit: StackFit.expand,
+          children: <Widget>[
+            InvertedImage(
+              assetPath: route.coverImage,
+              cacheWidth: 480,
+              invertInDark: false,
+            ),
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: <Color>[Color(0x00000000), Color(0xCC000000)],
+                  stops: <double>[0.35, 1],
+                ),
+              ),
+            ),
+            Positioned(
+              top: 8,
+              left: 8,
+              child: _diffBadge(tokens, route.difficulty),
+            ),
+            Positioned(
+              left: 11,
+              right: 11,
+              bottom: 9,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Text(
+                    route.region,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.mono(
+                      size: 9,
+                      color: const Color(0xFFFFFFFF).withValues(alpha: 0.85),
+                    ),
+                  ),
+                  const SizedBox(height: 1),
+                  Text(
+                    route.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.editorial(
+                      size: 13.5,
+                      weight: FontWeight.w600,
+                      height: 1.2,
+                      color: const Color(0xFFFFFFFF),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MoodCard extends StatelessWidget {
+  const _MoodCard({
+    required this.title,
+    required this.route,
+    required this.onTap,
+  });
+
+  final String title;
+  final Route route;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        width: 152,
+        decoration: _cardDecoration(tokens, radius: 16),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            SizedBox(
+              width: double.infinity,
+              height: 92,
+              child: InvertedImage(
+                assetPath: route.coverImage,
+                cacheWidth: 380,
+                invertInDark: false,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 9, 12, 11),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.editorial(
+                      size: 14,
+                      weight: FontWeight.w600,
+                      color: tokens.inkPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '${route.distanceKm.toStringAsFixed(1)} km · 难度 ${route.difficulty}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.mono(
+                      size: 10,
+                      color: tokens.inkMuted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _WorldCard extends StatelessWidget {
+  const _WorldCard({required this.pick, required this.onTap});
+  final _Pick pick;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    final Route route = pick.route;
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        width: 214,
+        decoration: _cardDecoration(tokens, radius: 20),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            SizedBox(
+              height: 132,
+              child: Stack(
+                fit: StackFit.expand,
+                children: <Widget>[
+                  InvertedImage(
+                    assetPath: route.coverImage,
+                    cacheWidth: 520,
+                    invertInDark: false,
+                  ),
+                  Positioned(
+                    top: 10,
+                    left: 10,
+                    child: _diffBadge(tokens, route.difficulty),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(13, 11, 13, 13),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    route.region,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.mono(
+                      size: 9.5,
+                      color: tokens.inkMuted,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    route.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.editorial(
+                      size: 15,
+                      weight: FontWeight.w600,
+                      color: tokens.inkPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 5),
+                  Text(
+                    pick.quote,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.editorial(
+                      size: 11,
+                      italic: true,
+                      height: 1.4,
+                      color: tokens.inkSecondary,
+                    ),
+                  ),
+                  const SizedBox(height: 9),
+                  Wrap(
+                    spacing: 5,
+                    runSpacing: 5,
+                    children: <Widget>[
+                      for (final String theme in route.themes.take(2))
+                        _tagChip(tokens, theme),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    '${route.bestSeason} · ${route.distanceKm.toStringAsFixed(1)} km',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.mono(
+                      size: 9.5,
+                      color: tokens.inkMuted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _QuoteBlock extends StatelessWidget {
+  const _QuoteBlock({required this.quote, required this.index});
+  final String quote;
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    return Container(
+      padding: const EdgeInsets.only(left: 16),
+      decoration: BoxDecoration(
+        border: Border(left: BorderSide(color: tokens.inkPrimary, width: 3)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 320),
+            transitionBuilder: (Widget child, Animation<double> anim) =>
+                FadeTransition(
+                  opacity: anim,
+                  child: SlideTransition(
+                    position: Tween<Offset>(
+                      begin: const Offset(0, 0.08),
+                      end: Offset.zero,
+                    ).animate(anim),
+                    child: child,
+                  ),
+                ),
+            child: Text(
+              '「$quote」',
+              key: ValueKey<int>(index),
+              style: AppTextStyles.editorial(
+                size: 22,
+                weight: FontWeight.w600,
+                height: 1.3,
+                color: tokens.inkPrimary,
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            '—— 编辑手记',
+            style: AppTextStyles.mono(
+              size: 10,
+              letterSpacing: 1.6,
+              color: tokens.inkMuted,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AchieveCell extends StatelessWidget {
+  const _AchieveCell({
+    required this.value,
+    required this.unit,
+    required this.label,
+  });
+
+  final String value;
+  final String unit;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    return Expanded(
+      child: Container(
+        decoration: _cardDecoration(tokens, radius: 15),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 13),
+        child: Column(
+          children: <Widget>[
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: <Widget>[
+                  Text(
+                    value,
+                    style: AppTextStyles.mono(
+                      size: 18,
+                      weight: FontWeight.w600,
+                      color: tokens.inkPrimary,
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 2, bottom: 1),
+                    child: Text(
+                      unit,
+                      style: AppTextStyles.sans(
+                        size: 10,
+                        color: tokens.inkMuted,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 3),
+            Text(
+              label,
+              style: AppTextStyles.sans(size: 9.5, color: tokens.inkMuted),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 统一的路线详情打开入口（供各静态卡片调用）。
+void _openDetail(BuildContext context, String routeId) {
+  final ProviderContainer container = ProviderScope.containerOf(context);
+  container
+      .read(overlayControllerProvider.notifier)
+      .open(RouteDetailOverlay(routeId: routeId));
+}
+
+// ---------------------------------------------------------------------------
+// 未结算专注恢复卡（保留原逻辑）
+// ---------------------------------------------------------------------------
 
 class _SnapshotCard extends StatelessWidget {
   const _SnapshotCard({
@@ -270,7 +1480,9 @@ class _SnapshotCard extends StatelessWidget {
     final int minutes = math
         .max(1, (snapshot.effectiveSeconds / 60).round())
         .toInt();
-    return AppSurface(
+    return Container(
+      decoration: _cardDecoration(tokens, radius: 16),
+      padding: const EdgeInsets.all(16),
       child: Row(
         children: <Widget>[
           Expanded(
@@ -309,7 +1521,6 @@ class _SnapshotCard extends StatelessWidget {
     );
   }
 
-  /// 丢弃会丢失未结算分钟：危险操作经统一确认框（H5）。
   Future<void> _confirmDiscard(BuildContext context, int minutes) async {
     final bool confirmed = await showAppConfirm(
       context: context,
@@ -320,409 +1531,4 @@ class _SnapshotCard extends StatelessWidget {
     );
     if (confirmed) onDiscard();
   }
-}
-
-class _ActiveJourneyCard extends StatelessWidget {
-  const _ActiveJourneyCard({
-    required this.trek,
-    required this.route,
-    required this.nextMilestone,
-    required this.progressPct,
-    required this.onTap,
-  });
-
-  final Trek trek;
-  final Route route;
-  final Milestone? nextMilestone;
-  final double progressPct;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final DesignTokens tokens = context.tokens;
-    return AppActionSurface(
-      onTap: onTap,
-      radius: 16,
-      semanticsLabel:
-          '当前旅程：${route.name}，进度 ${progressPct.toStringAsFixed(1)}%',
-      child: Column(
-        children: <Widget>[
-          SizedBox(
-            height: 176,
-            width: double.infinity,
-            child: Stack(
-              fit: StackFit.expand,
-              children: <Widget>[
-                InvertedImage(
-                  assetPath: route.coverImage,
-                  cacheWidth: 860,
-                  invertInDark: false,
-                ),
-                const DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: <Color>[
-                        Color(0x00000000),
-                        Color(0x66000000),
-                        Color(0xCC000000),
-                      ],
-                      stops: <double>[0, 0.55, 1],
-                    ),
-                  ),
-                ),
-                Positioned(
-                  top: 14,
-                  left: 16,
-                  right: 16,
-                  child: Row(
-                    children: <Widget>[
-                      Text(
-                        '正在行进',
-                        style: AppTextStyles.sans(
-                          size: 11,
-                          weight: FontWeight.w600,
-                          letterSpacing: 0.4,
-                          color: const Color(
-                            0xFFFFFFFF,
-                          ).withValues(alpha: 0.85),
-                        ),
-                      ),
-                      const Spacer(),
-                      Text(
-                        route.region,
-                        style: AppTextStyles.mono(
-                          size: 11,
-                          color: const Color(
-                            0xFFFFFFFF,
-                          ).withValues(alpha: 0.85),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
-            child: Column(
-              children: <Widget>[
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: <Widget>[
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            route.name,
-                            style: AppTextStyles.editorial(
-                              size: 20,
-                              weight: FontWeight.w600,
-                              color: tokens.inkPrimary,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            nextMilestone == null
-                                ? '即将抵达终点'
-                                : '距「${nextMilestone!.name}」还差 '
-                                      '${formatDistance(_positive(nextMilestone!.km * 1000 - trek.walkedMeters))}',
-                            style: AppTextStyles.sans(
-                              size: 12,
-                              color: tokens.inkMuted,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Text(
-                      '${progressPct.toStringAsFixed(1)}%',
-                      style: AppTextStyles.mono(
-                        size: 18,
-                        weight: FontWeight.w600,
-                        color: tokens.inkPrimary,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                AppProgress(
-                  value: progressPct / 100,
-                  semanticsLabel: '旅程进度 ${progressPct.toStringAsFixed(1)}%',
-                ),
-                const SizedBox(height: 6),
-                Row(
-                  children: <Widget>[
-                    Text(
-                      '已走 ${(trek.walkedMeters / 1000).toStringAsFixed(2)} km',
-                      style: AppTextStyles.mono(
-                        size: 11,
-                        color: tokens.inkMuted,
-                      ),
-                    ),
-                    const Spacer(),
-                    Text(
-                      '全程 ${route.distanceKm.toStringAsFixed(1)} km',
-                      style: AppTextStyles.mono(
-                        size: 11,
-                        color: tokens.inkMuted,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  double _positive(double value) => value < 0 ? 0 : value;
-}
-
-class _StarterCard extends StatelessWidget {
-  const _StarterCard({required this.routes, required this.onSelect});
-
-  final List<Route> routes;
-  final ValueChanged<Route> onSelect;
-
-  @override
-  Widget build(BuildContext context) {
-    final DesignTokens tokens = context.tokens;
-    return AppSurface(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        children: <Widget>[
-          Row(
-            children: <Widget>[
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: tokens.hairline),
-                ),
-                child: Icon(
-                  LucideIcons.compass,
-                  size: 20,
-                  color: tokens.inkPrimary,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    '开始一段旅程',
-                    style: AppTextStyles.editorial(
-                      size: 18,
-                      weight: FontWeight.w600,
-                      color: tokens.inkPrimary,
-                    ),
-                  ),
-                  Text(
-                    '挑选一条入门路线，马上出发',
-                    style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
-                  ),
-                ],
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          for (int i = 0; i < routes.length; i++) ...<Widget>[
-            if (i > 0) const AppSeparator(),
-            AppActionRow(
-              label: routes[i].name,
-              subtitle:
-                  '${routes[i].region} · ${routes[i].distanceKm.toStringAsFixed(1)} km',
-              trailing: Icon(
-                LucideIcons.arrowUpRight,
-                size: 16,
-                color: tokens.inkMuted,
-              ),
-              onTap: () => onSelect(routes[i]),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _TodayFocusCard extends StatelessWidget {
-  const _TodayFocusCard({
-    required this.todayMinutes,
-    required this.dailyGoal,
-    required this.streakDays,
-    required this.convertRate,
-    required this.ringProgress,
-  });
-
-  final int todayMinutes;
-  final int dailyGoal;
-  final int streakDays;
-  final int convertRate;
-  final double ringProgress;
-
-  @override
-  Widget build(BuildContext context) {
-    final DesignTokens tokens = context.tokens;
-    return AppSurface(
-      padding: const EdgeInsets.all(20),
-      child: Row(
-        children: <Widget>[
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  'TODAY’S FOCUS',
-                  style: AppTextStyles.sans(
-                    size: 11,
-                    letterSpacing: 1.4,
-                    color: tokens.inkMuted,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: <Widget>[
-                    Text(
-                      '$todayMinutes',
-                      style: AppTextStyles.mono(
-                        size: 24,
-                        weight: FontWeight.w600,
-                        color: tokens.inkPrimary,
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 4, bottom: 2),
-                      child: Text(
-                        '/ $dailyGoal 分钟',
-                        style: AppTextStyles.sans(
-                          size: 12,
-                          color: tokens.inkMuted,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                Row(
-                  children: <Widget>[
-                    Icon(
-                      LucideIcons.sparkles,
-                      size: 14,
-                      color: tokens.inkMuted,
-                    ),
-                    const SizedBox(width: 4),
-                    Flexible(
-                      child: Text(
-                        '1 分钟 = $convertRate 米行进',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.sans(
-                          size: 12,
-                          color: tokens.inkSecondary,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          Semantics(
-            label: '今日专注目标环',
-            value: '${(ringProgress * 100).round()}%',
-            child: SizedBox(
-              width: 88,
-              height: 88,
-              child: CustomPaint(
-                painter: _FocusRingPainter(
-                  progress: ringProgress,
-                  trackColor: tokens.bgElevated,
-                  progressColor: tokens.inkPrimary,
-                ),
-                child: Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      Text(
-                        '$streakDays',
-                        style: AppTextStyles.mono(
-                          size: 16,
-                          weight: FontWeight.w600,
-                          height: 1,
-                          color: tokens.inkPrimary,
-                        ),
-                      ),
-                      const SizedBox(height: 3),
-                      Text(
-                        '连续天',
-                        style: AppTextStyles.sans(
-                          size: 10,
-                          color: tokens.inkMuted,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _FocusRingPainter extends CustomPainter {
-  _FocusRingPainter({
-    required this.progress,
-    required this.trackColor,
-    required this.progressColor,
-  });
-
-  final double progress;
-  final Color trackColor;
-  final Color progressColor;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const double stroke = 5;
-    final Rect rect = Rect.fromLTWH(
-      stroke / 2,
-      stroke / 2,
-      size.width - stroke,
-      size.height - stroke,
-    );
-    final Paint track = Paint()
-      ..color = trackColor
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = stroke;
-    final Paint active = Paint()
-      ..color = progressColor
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = stroke
-      ..strokeCap = StrokeCap.round;
-    canvas.drawArc(rect, 0, math.pi * 2, false, track);
-    canvas.drawArc(
-      rect,
-      -math.pi / 2,
-      math.pi * 2 * progress.clamp(0.0, 1.0).toDouble(),
-      false,
-      active,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_FocusRingPainter oldDelegate) =>
-      oldDelegate.progress != progress ||
-      oldDelegate.trackColor != trackColor ||
-      oldDelegate.progressColor != progressColor;
 }

@@ -1,8 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:focustrail_flutter/app/feedback/toast.dart';
-import 'package:focustrail_flutter/app/overlay_controller.dart';
+import 'package:focustrail_flutter/core/feedback/toast.dart';
+import 'package:focustrail_flutter/core/overlay/overlay_controller.dart';
 import 'package:focustrail_flutter/core/widgets/app_progress.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';

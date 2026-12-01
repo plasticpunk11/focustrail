@@ -1,15 +1,13 @@
-import 'package:flutter/services.dart';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:focustrail_flutter/app/app.dart';
-import 'package:focustrail_flutter/app/overlay_controller.dart';
-import 'package:focustrail_flutter/app/providers_io.dart';
 import 'package:focustrail_flutter/core/clock.dart';
+import 'package:focustrail_flutter/core/overlay/overlay_controller.dart';
 import 'package:focustrail_flutter/core/widgets/app_input.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
-import 'package:focustrail_flutter/data/repositories/settings_repository.dart';
+import 'package:focustrail_flutter/data/providers_io.dart';
 import 'package:focustrail_flutter/data/seed/demo_seeder.dart';
 import 'package:focustrail_flutter/domain/models/active_focus_snapshot.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
@@ -40,7 +38,6 @@ DepartureConfig _countdownConfig() => const DepartureConfig(
   durationMinutes: 25,
   timerMode: TimerMode.countdown,
   tagId: 'tag-work',
-  convertRate: ConvertRate.rate100,
   ambientSound: AmbientSoundType.none,
   ambientMix: AmbientMixLevels(),
   focusModeSync: true,
@@ -51,7 +48,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(configureTestSqlite);
 
-  testWidgets('出发配置：标签 CRUD / 换算档位持久化 / 新建与删除', (WidgetTester tester) async {
+  testWidgets('出发配置：标签 CRUD / 固定行进规则 / 新建与删除', (WidgetTester tester) async {
     tester.view.physicalSize = const Size(390, 1600);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -87,15 +84,13 @@ void main() {
         .open(const DepartureConfigOverlay(routeId: 'wugongshan-classic'));
     await tester.pumpAndSettle();
 
-    expect(find.text('出发配置'), findsOneWidget);
+    expect(find.byKey(const Key('departure-launch')), findsOneWidget);
     expect(find.text('深度工作'), findsOneWidget);
 
-    await tester.tap(find.text('慢速'));
-    await tester.pump();
-    expect(
-      (await SettingsRepository(db).get()).convertRate,
-      ConvertRate.rate50,
-    );
+
+    expect(find.text('慢速'), findsNothing);
+    expect(find.text('标准'), findsNothing);
+    expect(find.text('挑战'), findsNothing);
 
     await tester.tap(find.text('新建标签'));
     await tester.pump();
@@ -110,7 +105,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(await db.select(db.focusTags).get(), hasLength(5));
 
-    await tester.tap(find.byKey(const Key('fullscreen-back')));
+    await tester.tap(find.byKey(const Key('departure-close')));
     await tester.pumpAndSettle();
     expect(container.read(overlayControllerProvider).isEmpty, isTrue);
     await tester.pumpWidget(const SizedBox.shrink());
@@ -153,72 +148,16 @@ void main() {
         .open(const DepartureConfigOverlay(routeId: 'wugongshan-classic'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('倒计时（目标冲刺）'));
+    expect(find.text('45 分钟'), findsOneWidget);
+    await tester.tap(find.text('60m'));
     await tester.pump();
-    expect(find.text('25 分钟'), findsOneWidget);
+    expect(find.text('60 分钟'), findsOneWidget);
 
-    final Finder slider = find.byKey(const Key('departure-duration-slider'));
-    expect(slider, findsOneWidget);
+    await tester.tap(find.text('番茄'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('行军 25 分'), findsWidgets);
 
-    // 键盘：步长 = (240 - 5) / 47 = 5 分钟。
-    // ShadSlider 的 Focus 节点在其内部（AppSlider 之上没有 Focus 祖先），
-    // 因此取其下方子元素的 context 再 Focus.of.requestFocus。
-    final BuildContext sliderContext = tester.element(
-      find
-          .descendant(
-            of: slider,
-            matching: find.byWidgetPredicate(
-              (Widget w) => w is ValueListenableBuilder<double>,
-            ),
-          )
-          .first,
-    );
-    Focus.of(sliderContext).requestFocus();
-    await tester.pump();
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
-    await tester.pump();
-    expect(find.text('30 分钟'), findsOneWidget);
-
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
-    await tester.pump();
-    expect(find.text('20 分钟'), findsOneWidget);
-
-    // 边界值：轨道 tap 最右 / 最左，钳制在 [5, 240]。
-    // ShadSlider 的 pan 手势只绑定在 thumb 上，轨道仅响应 tap 定位，
-    // 因此拖动用例从 thumb 位置起手（对齐真实交互路径）。
-    final RenderBox sliderBox = tester.renderObject<RenderBox>(slider);
-    final Size sliderSize = sliderBox.size;
-    final Offset leftMid = sliderBox.localToGlobal(
-      Offset(0, sliderSize.height / 2),
-    );
-    final Offset rightMid = sliderBox.localToGlobal(
-      Offset(sliderSize.width - 1, sliderSize.height / 2),
-    );
-
-    await tester.tapAt(rightMid);
-    await tester.pump();
-    expect(find.text('240 分钟'), findsOneWidget);
-
-    await tester.tapAt(leftMid);
-    await tester.pump();
-    expect(find.text('5 分钟'), findsOneWidget);
-
-    // 从 thumb 起手拖到最右：pan 连续更新并钳制上界。
-    // 注：PanGestureRecognizer 在首个越过 slop 的 move 上仅完成 arena
-    // 裁决并回调 onPanStart；onPanUpdate 需要后续 move 事件，因此这里
-    // 分两步移动，对齐真实拖动的连续事件流。
-    final Offset thumbStart = sliderBox.localToGlobal(
-      Offset(1, sliderSize.height / 2),
-    );
-    final TestGesture gesture = await tester.startGesture(thumbStart);
-    await gesture.moveBy(const Offset(50, 0));
-    await gesture.moveBy(const Offset(550, 0));
-    await gesture.up();
-    await tester.pump();
-    expect(find.text('240 分钟'), findsOneWidget);
-
-    await tester.tap(find.byKey(const Key('fullscreen-back')));
+    await tester.tap(find.byKey(const Key('departure-close')));
     await tester.pumpAndSettle();
     expect(container.read(overlayControllerProvider).isEmpty, isTrue);
     await tester.pumpWidget(const SizedBox.shrink());
@@ -265,7 +204,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('60×'));
-    await tester.tap(find.text('正计时（自由心流）'));
+    await tester.tap(find.text('正计时'));
     await tester.pump();
     expect(find.textContaining('从 00:00 开始自由向上计时'), findsOneWidget);
 
@@ -371,7 +310,6 @@ void main() {
               durationMinutes: 1,
               timerMode: TimerMode.countdown,
               tagId: 'tag-work',
-              convertRate: ConvertRate.rate100,
               ambientSound: AmbientSoundType.none,
               ambientMix: AmbientMixLevels(),
               focusModeSync: true,
@@ -510,7 +448,6 @@ void main() {
               durationMinutes: 240,
               timerMode: TimerMode.countup,
               tagId: 'tag-work',
-              convertRate: ConvertRate.rate100,
               ambientSound: AmbientSoundType.none,
               ambientMix: AmbientMixLevels(),
               focusModeSync: true,

@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../../app/theme/app_theme.dart';
-import '../../../../app/theme/design_tokens.dart';
+import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/text_styles.dart';
 import '../../../../core/utils/format.dart';
 import '../../../../core/widgets/app_separator.dart';
 import '../../../../domain/models/encounter.dart';

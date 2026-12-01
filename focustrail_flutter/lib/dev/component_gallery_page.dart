@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../app/theme/app_shad_theme.dart';
-import '../app/theme/design_tokens.dart';
+import '../core/theme/design_tokens.dart';
 import '../core/widgets/app_action_row.dart';
 import '../core/widgets/app_button.dart';
 import '../core/widgets/app_icon_button.dart';

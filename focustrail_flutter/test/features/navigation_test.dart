@@ -1,17 +1,25 @@
-import 'dart:ui' show Tristate;
-
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:focustrail_flutter/app/app.dart';
 import 'package:focustrail_flutter/app/app_shell.dart';
-import 'package:focustrail_flutter/app/overlay_controller.dart';
-import 'package:focustrail_flutter/app/providers.dart';
 import 'package:focustrail_flutter/app/router.dart';
+import 'package:focustrail_flutter/core/overlay/overlay_controller.dart';
 import 'package:focustrail_flutter/core/widgets/bottom_nav.dart';
+import 'package:focustrail_flutter/core/widgets/fullscreen_page.dart';
+import 'package:focustrail_flutter/data/database/app_database.dart';
+import 'package:focustrail_flutter/data/providers.dart';
+import 'package:focustrail_flutter/data/providers_io.dart'
+    show databaseProvider;
+import 'package:focustrail_flutter/data/store/web_memory_cozy_room_store.dart';
 import 'package:focustrail_flutter/domain/models/app_state_data.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
+import 'package:focustrail_flutter/domain/models/enums.dart';
+import 'package:focustrail_flutter/domain/models/focus_session.dart';
+import 'package:focustrail_flutter/domain/models/settlement_result.dart';
+import 'package:focustrail_flutter/domain/models/user_settings.dart';
+import 'package:focustrail_flutter/features/cozyroom/scene/iso_room_canvas.dart';
 import 'package:go_router/go_router.dart';
 
 import '../helpers/catalog_fixture.dart';
@@ -21,35 +29,58 @@ AppStateData _seenAppState() =>
 
 Widget _buildApp() {
   final TrailCatalog catalog = loadCatalogFromDisk();
+  final AppDatabase db = AppDatabase.memory();
+  addTearDown(db.close);
   return ProviderScope(
     overrides: <Override>[
+      databaseProvider.overrideWithValue(db),
+      cozyRoomStoreProvider.overrideWithValue(
+        WebMemoryCozyRoomStore(clock: () => DateTime(2026, 11, 28, 10)),
+      ),
       catalogProvider.overrideWith((ref) async => catalog),
       appStateProvider.overrideWith(
         (ref) => Stream<AppStateData>.value(_seenAppState()),
+      ),
+      settingsProvider.overrideWith(
+        (ref) => Stream<UserSettings>.value(
+          UserSettings.defaults().copyWith(
+            animationQuality: AnimationQuality.low,
+          ),
+        ),
       ),
     ],
     child: const FocusTrailApp(),
   );
 }
 
-Future<void> _tapTab(
-  WidgetTester tester,
-  String label, {
-  bool settle = true,
-}) async {
-  await tester.tap(
-    find.descendant(
-      of: find.byType(BottomNav),
-      matching: find.byKey(ValueKey<String>('nav-tab-$label')),
-    ),
-  );
-  if (settle) {
-    await tester.pumpAndSettle();
-  } else {
-    // 基地页有持续的 idle 动效（Ticker），不能使用 pumpAndSettle。
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 300));
-  }
+Future<void> _pumpMenuFrames(WidgetTester tester) async {
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
+}
+
+Future<void> _openBaseMenu(WidgetTester tester) async {
+  await tester.tap(find.byKey(const ValueKey<String>('cozyroom-hud-menu')));
+  await _pumpMenuFrames(tester);
+}
+
+Future<void> _chooseBaseMenu(WidgetTester tester, String key) async {
+  await _openBaseMenu(tester);
+  final Finder action = find.byKey(ValueKey<String>(key));
+  await tester.ensureVisible(action);
+  await _pumpMenuFrames(tester);
+  await tester.tap(action);
+  await _pumpMenuFrames(tester);
+}
+
+Future<void> _unmountApp(WidgetTester tester) async {
+  await tester.pumpWidget(const SizedBox.shrink());
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 1));
+}
+
+Future<void> _tapTab(WidgetTester tester, String label) async {
+  await tester.tap(find.byKey(ValueKey<String>('nav-tab-$label')));
+  await tester.pumpAndSettle();
 }
 
 void main() {
@@ -67,12 +98,14 @@ void main() {
     expect(find.byKey(const Key('explore-search-capsule')), findsOneWidget);
 
     await _tapTab(tester, '足迹');
-    expect(find.textContaining('足迹与统计'), findsOneWidget);
+    expect(find.textContaining('专注分析'), findsOneWidget);
 
-    await _tapTab(tester, '基地', settle: false);
-    expect(find.text('山行者的基地'), findsOneWidget);
-    expect(find.text('标签'), findsOneWidget);
-    expect(find.text('书桌·日记'), findsOneWidget);
+    await _tapTab(tester, '基地');
+    expect(
+      find.byKey(const ValueKey<String>('cozyroom-hud-menu')),
+      findsOneWidget,
+    );
+    expect(find.byType(CozyRoomSceneView), findsOneWidget);
 
     // 统一悬浮毛玻璃导航：所有页面均含 BackdropFilter。
     expect(
@@ -90,6 +123,7 @@ void main() {
       ),
       findsOneWidget,
     );
+    await _unmountApp(tester);
   });
 
   testWidgets('覆盖层由 OverlayController 驱动，打开/关闭不改路由栈', (
@@ -152,60 +186,139 @@ void main() {
       router.routerDelegate.currentConfiguration.uri.toString(),
       initialUri,
     );
+    await _unmountApp(tester);
   });
 
-  testWidgets('底部导航选中态几何与语义随路由更新', (WidgetTester tester) async {
-    final SemanticsHandle handle = tester.ensureSemantics();
-    try {
-      tester.view.physicalSize = const Size(390, 844);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
+  testWidgets('正式基地菜单渲染全部新旧能力，足迹入口关闭 Sheet 后跳转', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_buildApp());
+    await tester.pumpAndSettle();
+    await _tapTab(tester, '基地');
 
-      await tester.pumpWidget(_buildApp());
-      await tester.pumpAndSettle();
-
-      final Offset homeIndicator = tester.getCenter(
-        find.byKey(const ValueKey<String>('nav-indicator-旅程')),
-      );
-      final Offset homeIcon = tester.getCenter(
-        find.byKey(const ValueKey<String>('nav-icon-旅程')),
-      );
-      expect(homeIndicator.dx, closeTo(homeIcon.dx, 0.5));
-      expect(homeIndicator.dy, closeTo(homeIcon.dy, 0.5));
+    final ProviderContainer container = ProviderScope.containerOf(
+      tester.element(find.byType(AppShell)),
+    );
+    final OverlayController overlay = container.read(
+      overlayControllerProvider.notifier,
+    );
+    final Map<String, Matcher> entries = <String, Matcher>{
+      'cozyroom-menu-wardrobe': isA<CozyWardrobeOverlay>(),
+      'cozyroom-menu-collectibles': isA<CozyCollectiblesOverlay>(),
+      'cozyroom-menu-diary': isA<CozyDiaryOverlay>(),
+      'cozyroom-menu-journal': isA<BaseModalOverlay>(),
+      'cozyroom-menu-photo': isA<BaseModalOverlay>(),
+      'cozyroom-menu-souvenir': isA<BookOverlay>(),
+      'cozyroom-menu-encounter': isA<BookOverlay>(),
+      'cozyroom-menu-achievement': isA<BookOverlay>(),
+      'cozyroom-menu-handbook': isA<BaseModalOverlay>(),
+      'cozyroom-menu-store': isA<StoreOverlay>(),
+      'cozyroom-menu-settings': isA<SettingsOverlay>(),
+    };
+    for (final MapEntry<String, Matcher> entry in entries.entries) {
+      await _chooseBaseMenu(tester, entry.key);
+      expect(container.read(overlayControllerProvider).top, entry.value);
+      expect(find.byType(FullscreenPage), findsOneWidget);
+      overlay.closeAll();
+      await _pumpMenuFrames(tester);
       expect(
-        tester.getRect(find.byKey(const ValueKey<String>('nav-label-旅程'))).left,
-        greaterThanOrEqualTo(
-          tester
-              .getRect(find.byKey(const ValueKey<String>('nav-indicator-旅程')))
-              .right,
-        ),
+        find.byKey(const ValueKey<String>('cozyroom-hud-menu')),
+        findsOneWidget,
       );
-      expect(
-        tester
-            .getSemantics(find.byKey(const ValueKey<String>('nav-tab-旅程')))
-            .flagsCollection
-            .isSelected,
-        Tristate.isTrue,
-      );
-
-      await _tapTab(tester, '探索');
-      expect(
-        tester
-            .getSemantics(find.byKey(const ValueKey<String>('nav-tab-探索')))
-            .flagsCollection
-            .isSelected,
-        Tristate.isTrue,
-      );
-      expect(
-        tester
-            .getSemantics(find.byKey(const ValueKey<String>('nav-tab-旅程')))
-            .flagsCollection
-            .isSelected,
-        Tristate.isFalse,
-      );
-    } finally {
-      handle.dispose();
     }
+
+    await _chooseBaseMenu(tester, 'cozyroom-menu-archive');
+    expect(container.read(overlayControllerProvider).isEmpty, isTrue);
+    expect(find.textContaining('专注分析'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('cozyroom-hud-menu')),
+      findsNothing,
+    );
+    await _unmountApp(tester);
+  });
+
+  testWidgets('非活跃基地分支由 TickerMode 暂停场景动画', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_buildApp());
+    await tester.pumpAndSettle();
+    await _tapTab(tester, '基地');
+
+    final Finder scene = find.byType(CozyRoomSceneView, skipOffstage: false);
+    expect(scene, findsOneWidget);
+    expect(TickerMode.valuesOf(tester.element(scene)).enabled, isTrue);
+
+    await _tapTab(tester, '探索');
+    expect(scene, findsOneWidget);
+    expect(TickerMode.valuesOf(tester.element(scene)).enabled, isFalse);
+
+    await _tapTab(tester, '基地');
+    expect(TickerMode.valuesOf(tester.element(scene)).enabled, isTrue);
+    await _unmountApp(tester);
+  });
+
+  testWidgets('结算返回基地进入正式 CozyRoom 路由', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_buildApp());
+    await tester.pumpAndSettle();
+    final ProviderContainer container = ProviderScope.containerOf(
+      tester.element(find.byType(AppShell)),
+    );
+    final TrailCatalog catalog = await container.read(catalogProvider.future);
+    final FocusSession session = FocusSession(
+      id: 'navigation-settlement',
+      trekId: 'navigation-trek',
+      routeId: catalog.routes.first.id,
+      startedAt: '2026-11-28T09:00:00',
+      endedAt: '2026-11-28T09:30:00',
+      effectiveSeconds: 1500,
+      metersEarned: 300,
+      pauseSeconds: 0,
+      distractSeconds: 0,
+      distractCount: 0,
+      convertRate: ConvertRate.rate200,
+    );
+    container
+        .read(overlayControllerProvider.notifier)
+        .open(
+          SettlementOverlay(
+            result: SettlementResult(
+              session: session,
+              route: catalog.routes.first,
+              prevWalkedMeters: 0,
+              newWalkedMeters: 300,
+              newlyHitMilestones: const [],
+              newlyUnlockedEncounters: const [],
+              newlyGeneratedJournals: const [],
+              newlyCapturedPhotos: const [],
+              justFinished: true,
+              overflowMeters: 0,
+            ),
+          ),
+        );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('去「基地」陈列纪念品'));
+    await tester.pumpAndSettle();
+
+    expect(container.read(overlayControllerProvider).isEmpty, isTrue);
+    expect(
+      container
+          .read(routerProvider)
+          .routerDelegate
+          .currentConfiguration
+          .uri
+          .path,
+      '/cabin',
+    );
+    expect(
+      find.byKey(const ValueKey<String>('cozyroom-hud-menu')),
+      findsOneWidget,
+    );
+    await _unmountApp(tester);
   });
 
   testWidgets('平板宽度下应用画框不超过 430dp', (WidgetTester tester) async {
@@ -218,5 +331,6 @@ void main() {
 
     expect(tester.getSize(find.byType(AppShell)).width, 430);
     expect(tester.getSize(find.byType(BottomNav)).width, 430);
+    await _unmountApp(tester);
   });
 }

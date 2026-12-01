@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:focustrail_flutter/app/overlay_controller.dart';
+import 'package:focustrail_flutter/core/overlay/overlay_controller.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
 import 'package:focustrail_flutter/data/repositories/settings_repository.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
@@ -28,29 +27,32 @@ void main() {
   testWidgets('设置：四组分区与主要入口', (WidgetTester tester) async {
     await openSettings(tester);
 
-    expect(find.text('显示与地图'), findsOneWidget);
-    expect(find.text('专注规则'), findsOneWidget);
-    expect(find.text('账号与云同步'), findsOneWidget);
-    expect(find.text('数据与关于'), findsOneWidget);
+    expect(find.text('专注'), findsOneWidget);
+    expect(find.text('外观与体验'), findsOneWidget);
+    expect(find.text('数据与支持'), findsOneWidget);
 
-    expect(find.text('极简黑白主题'), findsOneWidget);
+
+    expect(find.text('主题'), findsOneWidget);
     expect(find.text('地图底图'), findsOneWidget);
-    expect(find.text('标准路网 · Liberty'), findsOneWidget);
+    expect(find.text('OpenFreeMap Liberty 标准路网'), findsOneWidget);
     // 卫星 / 地形等栅格底图不提供。
     expect(find.text('卫星实景'), findsNothing);
     expect(find.text('等高线地形'), findsNothing);
     expect(find.text('基地微动画'), findsOneWidget);
-    expect(find.text('换算档位'), findsOneWidget);
+    expect(find.text('换算档位'), findsNothing);
+    expect(find.text('50m'), findsNothing);
+    expect(find.text('100m'), findsNothing);
+    expect(find.text('200m'), findsNothing);
     expect(find.text('每日专注目标'), findsOneWidget);
     expect(find.text('切出宽限期'), findsOneWidget);
     expect(find.text('专注时屏幕常亮'), findsOneWidget);
-    expect(find.text('演示登录'), findsOneWidget);
+    expect(find.text('连接同步'), findsOneWidget);
   });
 
   testWidgets('设置：主题切换持久化', (WidgetTester tester) async {
     final AppHarness harness = await openSettings(tester);
 
-    await tester.tap(find.text('深色黑曜'));
+    await tester.tap(find.text('深色山夜'));
     await tester.pumpAndSettle();
     UserSettings saved = await SettingsRepository(harness.db).get();
     expect(saved.theme, AppThemeMode.dark);
@@ -66,7 +68,7 @@ void main() {
     );
   });
 
-  testWidgets('设置：每日目标夹取 15~240、宽限秒与换算率持久化', (WidgetTester tester) async {
+  testWidgets('设置：每日目标夹取 15~240 与宽限秒持久化', (WidgetTester tester) async {
     final AppHarness harness = await openSettings(tester);
 
     await tester.tap(find.byKey(const Key('settings-goal-increment')));
@@ -79,21 +81,16 @@ void main() {
     saved = await SettingsRepository(harness.db).get();
     expect(saved.dailyGoalMinutes, 60);
 
-    await tester.tap(find.text('60s'));
+    await tester.tap(find.text('60 秒'));
     await tester.pumpAndSettle();
     saved = await SettingsRepository(harness.db).get();
     expect(saved.graceSeconds, 60);
-
-    await tester.tap(find.text('200m'));
-    await tester.pumpAndSettle();
-    saved = await SettingsRepository(harness.db).get();
-    expect(saved.convertRate, ConvertRate.rate200);
   });
 
   testWidgets('设置：清空全部数据 → 空态；重置 demo → 恢复 seed', (WidgetTester tester) async {
     final AppHarness harness = await openSettings(tester);
 
-    final Finder clearEntry = find.text('清空全部数据（空态走查）');
+    final Finder clearEntry = find.text('清空全部数据');
     final Finder settingsScroll = find.descendant(
       of: find.byType(SettingsView),
       matching: find.byType(Scrollable),
@@ -123,7 +120,7 @@ void main() {
     expect(state.hasSeenOnboarding, isTrue, reason: '清空后仍保持已看过引导');
 
     // 重置 demo：恢复 4 条 trek / 3 篇日记 / 4 张照片。
-    final Finder resetEntry = find.text('重置 Demo 初始数据');
+    final Finder resetEntry = find.text('重置 Demo 数据');
     await tester.scrollUntilVisible(
       resetEntry,
       200,

@@ -3,10 +3,9 @@ import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../app/overlay_controller.dart';
-import '../../../app/providers.dart';
-import '../../../app/theme/app_theme.dart';
-import '../../../app/theme/design_tokens.dart';
+import '../../../core/overlay/overlay_controller.dart';
+import '../../../core/theme/design_tokens.dart';
+import '../../../core/theme/text_styles.dart';
 import '../../../core/utils/format.dart';
 import '../../../core/utils/geo.dart';
 import '../../../core/widgets/app_button.dart';
@@ -14,6 +13,7 @@ import '../../../core/widgets/app_progress.dart';
 import '../../../core/widgets/app_separator.dart';
 import '../../../core/widgets/app_spinner.dart';
 import '../../../core/widgets/inverted_image.dart';
+import '../../../data/providers.dart';
 import '../../../domain/models/app_state_data.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/enums.dart';
@@ -198,11 +198,7 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
-                              _MetricsRow(
-                                route: route,
-                                settings: settings,
-                                tokens: tokens,
-                              ),
+                              _MetricsRow(route: route, tokens: tokens),
                               Padding(
                                 padding: const EdgeInsets.only(top: 8, left: 2),
                                 child: Row(
@@ -215,8 +211,8 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                                     const SizedBox(width: 4),
                                     Expanded(
                                       child: Text(
-                                        '按当前 ${settings.convertRate.metersPerMinute} '
-                                        '米/分钟换算 · 可在设置中调整',
+                                        '每专注 1 分钟前进 '
+                                        '$kMetersPerFocusMinute 米 · 可分多次完成，进度自动保存',
                                         style: AppTextStyles.sans(
                                           size: 10,
                                           height: 1.4,
@@ -609,20 +605,14 @@ class _CoverHeader extends StatelessWidget {
 }
 
 class _MetricsRow extends StatelessWidget {
-  const _MetricsRow({
-    required this.route,
-    required this.settings,
-    required this.tokens,
-  });
+  const _MetricsRow({required this.route, required this.tokens});
 
   final Route route;
-  final UserSettings settings;
   final DesignTokens tokens;
 
   @override
   Widget build(BuildContext context) {
-    final double focusSeconds =
-        route.totalMeters / settings.convertRate.metersPerMinute * 60;
+    final double focusSeconds = route.totalMeters / kMetersPerFocusMinute * 60;
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 4),
       decoration: BoxDecoration(
@@ -635,7 +625,7 @@ class _MetricsRow extends StatelessWidget {
           Expanded(
             child: _MetricCell(
               value: formatDurationCompact(focusSeconds),
-              label: '预计专注耗时',
+              label: '全程累计专注',
               tokens: tokens,
             ),
           ),

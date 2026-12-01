@@ -5,49 +5,46 @@ import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../app/overlay_controller.dart';
-import '../../../app/providers.dart';
-import '../../../app/theme/app_theme.dart';
-import '../../../app/theme/design_tokens.dart';
-import '../../../core/utils/format.dart';
+import '../../../core/overlay/overlay_controller.dart';
+import '../../../core/theme/design_tokens.dart';
+import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_action_surface.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/app_input.dart';
 import '../../../core/widgets/app_segmented_control.dart';
 import '../../../core/widgets/app_separator.dart';
-import '../../../core/widgets/app_slider.dart';
 import '../../../core/widgets/app_spinner.dart';
 import '../../../core/widgets/app_switch.dart';
-import '../../../core/widgets/fullscreen_page.dart';
+import '../../../data/providers.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/departure_config.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/focus_tag.dart';
-import '../../../domain/models/milestone.dart';
 import '../../../domain/models/route.dart';
-import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
-import '../audio/ambient_audio_service.dart';
 
 const List<int> _presetDurations = <int>[25, 45, 60, 90, 120];
+const List<int> _pomoPresets = <int>[15, 25, 50];
 
-const List<({AmbientSoundChannel channel, String label, IconData icon})>
-_soundChannels = <({AmbientSoundChannel channel, String label, IconData icon})>[
-  (channel: AmbientSoundChannel.wind, label: '山风', icon: LucideIcons.wind),
-  (channel: AmbientSoundChannel.stream, label: '溪流', icon: LucideIcons.waves),
-  (channel: AmbientSoundChannel.campfire, label: '营火', icon: LucideIcons.flame),
-  (
-    channel: AmbientSoundChannel.rain,
-    label: '细雨',
-    icon: LucideIcons.cloudDrizzle,
-  ),
-];
+/// 番茄周期 → 短歇分钟（对齐 design demo：15→3 / 25→5 / 50→10）。
+int _pomoBreakMinutes(int focusMinutes) => switch (focusMinutes) {
+  15 => 3,
+  50 => 10,
+  _ => 5,
+};
 
-/// 出发配置（全屏页，对齐 `DepartureConfigSheet.tsx`）。
+const Map<TimerMode, String> _timerModeHints = <TimerMode, String>{
+  TimerMode.countdown: '设定目标时长，走完自动结算',
+  TimerMode.countup: '不设目标，自由心流，随时停下结束',
+  TimerMode.pomodoro: '按固定节奏行军与歇脚，循环推进',
+};
+
+/// 出发配置（底部抽屉，视觉对齐 design-demo `#depart`）。
 ///
-/// P7 迁移说明：页面骨架统一为 [FullscreenPage]，输入/按钮/滑块/
-/// 分段/开关走 core 薄封装，图标统一 Lucide；路线摘要、白噪音面板
-/// 与倒计时遮罩保持自定义视觉。
+/// 抽屉盖在路线详情之上；表单精简为：路线摘要 → 专注事务标签 →
+/// 计时模式（倒计时 / 正计时 / 番茄）→ 时长预设 → 开发者选项 → 出发。
+/// 番茄会按「行军 - 短歇」循环并在每轮结束时进入长歇。
 class DepartureConfigSheet extends ConsumerStatefulWidget {
   const DepartureConfigSheet({super.key, required this.routeId});
 
@@ -65,28 +62,17 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
   int? _countdown;
   TimerMode? _timerMode;
   String? _tagId;
-  int _durationMinutes = 25;
-  ConvertRate? _convertRate;
-  AmbientMixLevels _ambientMix = const AmbientMixLevels();
+  int _durationMinutes = 45;
+  int _pomoPeriod = 25;
   bool? _focusModeSync;
   int _speedMultiplier = 1;
   bool _addingTag = false;
   bool _launching = false;
-  late final AmbientAudioService _audio;
-
-  @override
-  void initState() {
-    super.initState();
-    _audio = ref.read(ambientAudioProvider);
-  }
 
   @override
   void dispose() {
     _countdownTimer?.cancel();
     _newTagController.dispose();
-    // 启动会话时把音频交给 FocusSessionController，避免这里 stop 抢在
-    // 会话 build 的 setMix 之后执行。
-    if (!_launching) _audio.stop();
     super.dispose();
   }
 
@@ -97,8 +83,6 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
       _timerMode ??
       ref.read(appStateProvider).valueOrNull?.lastTimerMode ??
       TimerMode.countdown;
-
-  ConvertRate get _rate => _convertRate ?? _settings.convertRate;
 
   bool get _sync => _focusModeSync ?? _settings.focusModeSync;
 
@@ -115,31 +99,6 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
   }
 
   void _selectTimerMode(TimerMode mode) => setState(() => _timerMode = mode);
-
-  void _selectRate(ConvertRate rate) {
-    setState(() => _convertRate = rate);
-    unawaited(
-      ref
-          .read(focusStoreProvider)
-          .updateSettings((UserSettings s) => s.copyWith(convertRate: rate)),
-    );
-  }
-
-  void _toggleSoundChannel(AmbientSoundChannel channel) {
-    final double current = _ambientMix.levelFor(channel);
-    final AmbientMixLevels next = _ambientMix.withChannel(
-      channel,
-      current > 0.05 ? 0 : 0.75,
-    );
-    setState(() => _ambientMix = next);
-    _audio.setMix(next);
-  }
-
-  void _setChannelLevel(AmbientSoundChannel channel, double level) {
-    final AmbientMixLevels next = _ambientMix.withChannel(channel, level);
-    setState(() => _ambientMix = next);
-    _audio.setMix(next);
-  }
 
   Future<void> _createTag() async {
     final String clean = _newTagController.text.trim();
@@ -201,11 +160,14 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
       durationMinutes: _mode == TimerMode.countup ? 240 : _durationMinutes,
       timerMode: _mode,
       tagId: _selectedTagId,
-      convertRate: _rate,
-      ambientSound: _primaryChannel(),
-      ambientMix: _ambientMix,
+      ambientSound: AmbientSoundType.none,
+      ambientMix: const AmbientMixLevels(),
       focusModeSync: _sync,
       demoSpeedMultiplier: _speedMultiplier,
+      pomodoroFocusMinutes: _pomoPeriod,
+      pomodoroBreakMinutes: _pomoBreakMinutes(_pomoPeriod),
+      pomodoroCycles: 4,
+      pomodoroLongBreakMinutes: 15,
     );
 
     await ref
@@ -222,376 +184,286 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
       ..open(FocusSessionOverlay(routeId: route.id, config: config));
   }
 
-  AmbientSoundType _primaryChannel() {
-    for (final ({AmbientSoundChannel channel, String label, IconData icon}) c
-        in _soundChannels) {
-      if (_ambientMix.levelFor(c.channel) > 0.05) {
-        return switch (c.channel) {
-          AmbientSoundChannel.wind => AmbientSoundType.wind,
-          AmbientSoundChannel.stream => AmbientSoundType.stream,
-          AmbientSoundChannel.campfire => AmbientSoundType.campfire,
-          AmbientSoundChannel.rain => AmbientSoundType.rain,
-        };
-      }
-    }
-    return AmbientSoundType.none;
-  }
-
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
     final AsyncValue<TrailCatalog> catalogState = ref.watch(catalogProvider);
     final Route? route = catalogState.valueOrNull?.routeById(widget.routeId);
-    final List<Trek> treks =
-        ref.watch(treksProvider).valueOrNull ?? const <Trek>[];
 
     if (catalogState.isLoading) {
-      return ColoredBox(
-        color: tokens.bgCanvas,
-        child: const Center(child: AppSpinner(size: 22)),
+      return const ColoredBox(
+        color: Color(0x00000000),
+        child: Center(child: AppSpinner(size: 22)),
       );
     }
     if (route == null) {
       return _MissingRoute(onBack: _close);
     }
 
-    final Trek? currentTrek = _currentTrek(treks, route.id);
-    final double walkedMeters = currentTrek?.walkedMeters ?? 0;
-    final double projectedMeters = _mode == TimerMode.countdown
-        ? _durationMinutes * _rate.metersPerMinute.toDouble()
-        : 60 * _rate.metersPerMinute.toDouble();
-    final double projectedTotal =
-        walkedMeters + projectedMeters > route.totalMeters
-        ? route.totalMeters
-        : walkedMeters + projectedMeters;
-    final double remainingMeters = _remaining(route, walkedMeters);
-
     final List<FocusTag> tags = _tags;
     final String selectedTagId = _selectedTagId;
-    final List<({AmbientSoundChannel channel, String label, IconData icon})>
-    activeChannels =
-        <({AmbientSoundChannel channel, String label, IconData icon})>[
-          for (final ({
-                AmbientSoundChannel channel,
-                String label,
-                IconData icon,
-              })
-              c
-              in _soundChannels)
-            if (_ambientMix.levelFor(c.channel) > 0.05) c,
-        ];
+    final double screenHeight = MediaQuery.sizeOf(context).height;
+    final double panelHeight = (screenHeight * 0.7).clamp(390.0, 720.0);
 
     return ColoredBox(
-      color: tokens.bgCanvas,
+      color: const Color(0x00000000),
       child: Stack(
         children: <Widget>[
-          FullscreenPage(
-            title: '出发配置',
-            onClose: _close,
-            bottomBar: _BottomLaunchBar(onLaunch: _startCountdown),
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
-              children: <Widget>[
-                _RouteRecap(route: route),
-                const SizedBox(height: 24),
-                _sectionLabel(tokens, LucideIcons.tag, '专注事务标签'),
-                Row(
-                  children: <Widget>[
-                    const Spacer(),
-                    AppButton(
-                      key: const Key('departure-toggle-add-tag'),
-                      label: _addingTag ? '取消' : '新建标签',
-                      variant: AppButtonVariant.ghost,
-                      height: 32,
-                      icon: _addingTag
-                          ? const Icon(LucideIcons.x, size: 13)
-                          : const Icon(LucideIcons.plus, size: 13),
-                      onPressed: () => setState(() => _addingTag = !_addingTag),
+          Positioned.fill(
+            child: GestureDetector(
+              onTap: _close,
+              behavior: HitTestBehavior.opaque,
+              child: const ColoredBox(color: Color(0x00000000)),
+            ),
+          ),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 430),
+              child: Container(
+                height: panelHeight,
+                decoration: BoxDecoration(
+                  color: tokens.bgSurface,
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(26),
+                  ),
+                  boxShadow: const <BoxShadow>[
+                    BoxShadow(
+                      color: Color(0x2E000000),
+                      blurRadius: 40,
+                      offset: Offset(0, -12),
                     ),
                   ],
                 ),
-                if (_addingTag) ...<Widget>[
-                  Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: AppInput(
-                          key: const Key('departure-new-tag-input'),
-                          controller: _newTagController,
-                          maxLength: 10,
-                          textInputAction: TextInputAction.done,
-                          onSubmitted: (String _) => _createTag(),
-                          placeholder: '输入标签名（如：论文修改）',
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      AppButton(
-                        key: const Key('departure-add-tag'),
-                        label: '添加',
-                        height: 40,
-                        onPressed: _createTag,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                ],
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
+                child: Column(
                   children: <Widget>[
-                    for (final FocusTag tag in tags)
-                      _TagChip(
-                        tag: tag,
-                        selected: tag.id == selectedTagId,
-                        onTap: () => setState(() => _tagId = tag.id),
-                        onDelete: tag.isCustom ? () => _deleteTag(tag) : null,
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 24),
-                Row(
-                  children: <Widget>[
-                    _sectionLabel(tokens, LucideIcons.timer, '计时模式'),
-                    const Spacer(),
-                    if (_mode == TimerMode.countdown)
-                      Text(
-                        '$_durationMinutes 分钟',
-                        key: const Key('departure-duration-label'),
-                        style: AppTextStyles.mono(
-                          size: 14,
-                          weight: FontWeight.w600,
-                          color: tokens.inkPrimary,
+                    Padding(
+                      padding: const EdgeInsets.only(top: 9, bottom: 5),
+                      child: Container(
+                        width: 40,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: tokens.inkMuted.withValues(alpha: 0.45),
+                          borderRadius: BorderRadius.circular(999),
                         ),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                AppSegmentedControl<TimerMode>(
-                  value: _mode,
-                  onChanged: _selectTimerMode,
-                  options: const <TimerMode, String>{
-                    TimerMode.countdown: '倒计时（目标冲刺）',
-                    TimerMode.countup: '正计时（自由心流）',
-                  },
-                  label: '计时模式',
-                ),
-                const SizedBox(height: 12),
-                if (_mode == TimerMode.countdown) ...<Widget>[
-                  Row(
-                    children: <Widget>[
-                      for (final int minutes in _presetDurations)
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.only(right: 6),
-                            child: _DurationButton(
-                              minutes: minutes,
-                              selected: _durationMinutes == minutes,
-                              onTap: () =>
-                                  setState(() => _durationMinutes = minutes),
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                  AppSlider(
-                    key: const Key('departure-duration-slider'),
-                    value: _durationMinutes.toDouble(),
-                    min: 5,
-                    max: 240,
-                    divisions: 47,
-                    semanticsLabel: '专注时长，分钟',
-                    onChanged: (double value) {
-                      final int next = (value / 5).round() * 5;
-                      setState(
-                        () => _durationMinutes = next.clamp(5, 240).toInt(),
-                      );
-                    },
-                  ),
-                ] else
-                  _Panel(
-                    child: Text(
-                      '从 00:00 开始自由向上计时（单次上限 240 分钟），'
-                      '不被倒计时闹钟打断心流，随时点击「结束专注」按实际时长结算里程。',
-                      style: AppTextStyles.sans(
-                        size: 12,
-                        height: 1.6,
-                        color: tokens.inkMuted,
                       ),
                     ),
-                  ),
-                const SizedBox(height: 24),
-                _sectionLabel(tokens, LucideIcons.route, '行进换算档位'),
-                const SizedBox(height: 10),
-                Row(
-                  children: <Widget>[
-                    for (final ({ConvertRate rate, String label, String desc})
-                        option
-                        in <({ConvertRate rate, String label, String desc})>[
-                          (
-                            rate: ConvertRate.rate50,
-                            label: '慢速',
-                            desc: '50m / 分',
-                          ),
-                          (
-                            rate: ConvertRate.rate100,
-                            label: '标准',
-                            desc: '100m / 分',
-                          ),
-                          (
-                            rate: ConvertRate.rate200,
-                            label: '挑战',
-                            desc: '200m / 分',
-                          ),
-                        ])
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(right: 6),
-                          child: _RateCard(
-                            label: option.label,
-                            desc: option.desc,
-                            selected: _rate == option.rate,
-                            onTap: () => _selectRate(option.rate),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                _Panel(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Row(
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 2, 12, 8),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
+                          Expanded(child: _RouteRecap(route: route)),
+                          const SizedBox(width: 8),
+                          AppIconButton(
+                            key: const Key('departure-close'),
+                            icon: LucideIcons.arrowLeft,
+                            label: '关闭出发配置',
+                            size: 20,
+                            onPressed: _close,
+                          ),
+                        ],
+                      ),
+                    ),
+                    Container(height: 1, color: tokens.hairline),
+                    Expanded(
+                      child: ListView(
+                        padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+                        children: <Widget>[
+                          Row(
+                            children: <Widget>[
+                              _sectionLabel(
+                                tokens,
+                                LucideIcons.tag,
+                                '专注事务标签',
+                              ),
+                              const Spacer(),
+                              AppButton(
+                                key: const Key('departure-toggle-add-tag'),
+                                label: _addingTag ? '取消' : '新建标签',
+                                variant: AppButtonVariant.ghost,
+                                height: 32,
+                                icon: _addingTag
+                                    ? const Icon(LucideIcons.x, size: 13)
+                                    : const Icon(LucideIcons.plus, size: 13),
+                                onPressed: () =>
+                                    setState(() => _addingTag = !_addingTag),
+                              ),
+                            ],
+                          ),
+                          if (_addingTag) ...<Widget>[
+                            const SizedBox(height: 8),
+                            Row(
+                              children: <Widget>[
+                                Expanded(
+                                  child: AppInput(
+                                    key: const Key('departure-new-tag-input'),
+                                    controller: _newTagController,
+                                    maxLength: 10,
+                                    textInputAction: TextInputAction.done,
+                                    onSubmitted: (String _) => _createTag(),
+                                    placeholder: '输入标签名（如：论文修改）',
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                AppButton(
+                                  key: const Key('departure-add-tag'),
+                                  label: '添加',
+                                  height: 40,
+                                  onPressed: _createTag,
+                                ),
+                              ],
+                            ),
+                          ],
+                          const SizedBox(height: 8),
+                          _TagSelector(
+                            tags: tags,
+                            selectedTagId: selectedTagId,
+                            onSelect: (FocusTag tag) =>
+                                setState(() => _tagId = tag.id),
+                            onDelete: _deleteTag,
+                          ),
+                          const SizedBox(height: 16),
+                          Row(
+                            children: <Widget>[
+                              _sectionLabel(tokens, LucideIcons.timer, '计时模式'),
+                              const Spacer(),
+                              if (_mode == TimerMode.countdown)
+                                Text(
+                                  '$_durationMinutes 分钟',
+                                  key: const Key('departure-duration-label'),
+                                  style: AppTextStyles.mono(
+                                    size: 14,
+                                    weight: FontWeight.w600,
+                                    color: tokens.inkPrimary,
+                                  ),
+                                )
+                              else if (_mode == TimerMode.pomodoro)
+                                Text(
+                                  '$_pomoPeriod 分钟 / 轮',
+                                  key: const Key('departure-pomo-label'),
+                                  style: AppTextStyles.mono(
+                                    size: 13,
+                                    weight: FontWeight.w600,
+                                    color: tokens.inkPrimary,
+                                  ),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
+                          AppSegmentedControl<TimerMode>(
+                            value: _mode,
+                            onChanged: _selectTimerMode,
+                            options: const <TimerMode, String>{
+                              TimerMode.countdown: '倒计时',
+                              TimerMode.countup: '正计时',
+                              TimerMode.pomodoro: '番茄',
+                            },
+                            label: '计时模式',
+                          ),
+                          const SizedBox(height: 6),
                           Text(
-                            _mode == TimerMode.countdown
-                                ? '本次预计行进'
-                                : '每 60 分钟预计行进',
+                            _timerModeHints[_mode] ?? '',
                             style: AppTextStyles.sans(
-                              size: 12,
+                              size: 11,
                               color: tokens.inkMuted,
                             ),
                           ),
-                          const Spacer(),
-                          Text(
-                            formatDistance(projectedMeters),
-                            style: AppTextStyles.mono(
-                              size: 16,
-                              weight: FontWeight.w600,
-                              color: tokens.inkPrimary,
+                          const SizedBox(height: 10),
+                          if (_mode == TimerMode.countdown) ...<Widget>[
+                            Row(
+                              children: <Widget>[
+                                for (final int minutes in _presetDurations)
+                                  Expanded(
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(right: 6),
+                                      child: _DurationButton(
+                                        minutes: minutes,
+                                        selected: _durationMinutes == minutes,
+                                        onTap: () => setState(
+                                          () => _durationMinutes = minutes,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ] else if (_mode == TimerMode.countup)
+                            _Panel(
+                              child: Text(
+                                '从 00:00 开始自由向上计时（单次上限 240 分钟），'
+                                '不被倒计时闹钟打断心流，随时点击「结束专注」按实际时长结算里程。',
+                                style: AppTextStyles.sans(
+                                  size: 12,
+                                  height: 1.6,
+                                  color: tokens.inkMuted,
+                                ),
+                              ),
+                            )
+                          else ...<Widget>[
+                            Row(
+                              children: <Widget>[
+                                for (final int minutes in _pomoPresets)
+                                  Expanded(
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(right: 6),
+                                      child: _DurationButton(
+                                        minutes: minutes,
+                                        selected: _pomoPeriod == minutes,
+                                        onTap: () => setState(
+                                          () => _pomoPeriod = minutes,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                            const SizedBox(height: 12),
+                            _PomoRhythm(
+                              tokens: tokens,
+                              focusMinutes: _pomoPeriod,
+                              breakMinutes: _pomoBreakMinutes(_pomoPeriod),
+                            ),
+                          ],
+                          const SizedBox(height: 16),
+                          _sectionLabel(
+                            tokens,
+                            LucideIcons.blocks,
+                            '开发者选项',
+                          ),
+                          const SizedBox(height: 10),
+                          _Panel(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: Column(
+                              children: <Widget>[
+                                _ConfigSwitchRow(
+                                  title: '专注防分心监测',
+                                  subtitle:
+                                      '切出超过 ${_settings.graceSeconds <= 0 ? '关闭' : _settings.graceSeconds} 秒将温和暂停计时',
+                                  value: _sync,
+                                  onChanged: (bool value) =>
+                                      setState(() => _focusModeSync = value),
+                                ),
+                                const AppSeparator(),
+                                _SpeedRow(
+                                  value: _speedMultiplier,
+                                  onChanged: (int value) =>
+                                      setState(() => _speedMultiplier = value),
+                                  tokens: tokens,
+                                ),
+                              ],
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 6),
-                      Text(
-                        _projectionCopy(
-                          route: route,
-                          walkedMeters: walkedMeters,
-                          projectedTotal: projectedTotal,
-                          mode: _mode,
-                        ),
-                        style: AppTextStyles.sans(
-                          size: 12,
-                          height: 1.5,
-                          color: tokens.inkSecondary,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        '剩余 ${formatDistance(remainingMeters)}',
-                        style: AppTextStyles.sans(
-                          size: 11,
-                          color: tokens.inkMuted,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 24),
-                Row(
-                  children: <Widget>[
-                    _sectionLabel(tokens, LucideIcons.volume2, '多轨白噪音混音'),
-                    const Spacer(),
-                    Text(
-                      activeChannels.isEmpty
-                          ? '可叠加试听'
-                          : '已开启 ${activeChannels.length} 轨',
-                      style: AppTextStyles.sans(
-                        size: 11,
-                        color: tokens.inkMuted,
-                      ),
+                    ),
+                    SafeArea(
+                      top: false,
+                      child: _BottomLaunchBar(onLaunch: _startCountdown),
                     ),
                   ],
                 ),
-                const SizedBox(height: 10),
-                Row(
-                  children: <Widget>[
-                    for (final ({
-                          AmbientSoundChannel channel,
-                          String label,
-                          IconData icon,
-                        })
-                        c
-                        in _soundChannels)
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(right: 6),
-                          child: _SoundButton(
-                            label: c.label,
-                            icon: c.icon,
-                            active: _ambientMix.levelFor(c.channel) > 0.05,
-                            onTap: () => _toggleSoundChannel(c.channel),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-                if (activeChannels.isNotEmpty) ...<Widget>[
-                  const SizedBox(height: 10),
-                  _Panel(
-                    child: Column(
-                      children: <Widget>[
-                        for (final ({
-                              AmbientSoundChannel channel,
-                              String label,
-                              IconData icon,
-                            })
-                            c
-                            in activeChannels)
-                          _ChannelMixRow(
-                            label: c.label,
-                            level: _ambientMix.levelFor(c.channel),
-                            onChanged: (double level) =>
-                                _setChannelLevel(c.channel, level),
-                          ),
-                      ],
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 24),
-                _Panel(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Column(
-                    children: <Widget>[
-                      _ConfigSwitchRow(
-                        title: '专注防分心监测',
-                        subtitle:
-                            '切出超过 ${_settings.graceSeconds <= 0 ? '关闭' : _settings.graceSeconds} 秒将温和暂停计时',
-                        value: _sync,
-                        onChanged: (bool value) =>
-                            setState(() => _focusModeSync = value),
-                      ),
-                      const AppSeparator(),
-                      _SpeedRow(
-                        value: _speedMultiplier,
-                        onChanged: (int value) =>
-                            setState(() => _speedMultiplier = value),
-                        tokens: tokens,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
           if (_countdown != null)
@@ -637,60 +509,6 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
     );
   }
 
-  double _remaining(Route route, double walkedMeters) {
-    final double remaining = route.totalMeters - walkedMeters;
-    return remaining < 0 ? 0 : remaining;
-  }
-
-  String _projectionCopy({
-    required Route route,
-    required double walkedMeters,
-    required double projectedTotal,
-    required TimerMode mode,
-  }) {
-    Milestone? targetMilestone;
-    Milestone? nextMilestone;
-    for (final Milestone m in route.milestones) {
-      final double threshold = m.km * 1000;
-      if (threshold > walkedMeters + 1 && threshold <= projectedTotal + 1) {
-        targetMilestone ??= m;
-      }
-      if (threshold > walkedMeters + 1) {
-        nextMilestone ??= m;
-      }
-    }
-
-    if (mode == TimerMode.countdown) {
-      if (targetMilestone != null) {
-        return '预计本程可抵达里程碑「${targetMilestone.name}」并触发沿途奇遇';
-      }
-      if (nextMilestone != null) {
-        return '距下一地标「${nextMilestone.name}」还差 '
-            '${formatDistance(_positive(nextMilestone.km * 1000 - walkedMeters))}';
-      }
-      return '本程将直接冲刺终点';
-    }
-    if (nextMilestone != null) {
-      return '距下一奇遇地标「${nextMilestone.name}」还差 '
-          '${formatDistance(_positive(nextMilestone.km * 1000 - walkedMeters))}';
-    }
-    return '冲刺最后路段，即将抵达终点';
-  }
-
-  double _positive(double value) => value < 0 ? 0 : value;
-
-  Trek? _currentTrek(List<Trek> treks, String routeId) {
-    Trek? paused;
-    for (final Trek trek in treks) {
-      if (trek.routeId != routeId || trek.status == TrekStatus.finished) {
-        continue;
-      }
-      if (trek.status == TrekStatus.active) return trek;
-      paused ??= trek;
-    }
-    return paused;
-  }
-
   Widget _sectionLabel(DesignTokens tokens, IconData icon, String label) {
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -710,7 +528,6 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
   }
 
   void _close() {
-    _audio.stop();
     ref
         .read(overlayControllerProvider.notifier)
         .closeIfContains<DepartureConfigOverlay>();
@@ -748,6 +565,73 @@ class _RouteRecap extends StatelessWidget {
           style: AppTextStyles.sans(size: 12, color: tokens.inkSecondary),
         ),
       ],
+    );
+  }
+}
+
+class _PomoRhythm extends StatelessWidget {
+  const _PomoRhythm({
+    required this.tokens,
+    required this.focusMinutes,
+    required this.breakMinutes,
+  });
+
+  final DesignTokens tokens;
+  final int focusMinutes;
+  final int breakMinutes;
+
+  @override
+  Widget build(BuildContext context) {
+    return _Panel(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: <Widget>[
+              _rhythmChip(tokens, '行军 $focusMinutes 分'),
+              Icon(LucideIcons.chevronRight, size: 14, color: tokens.inkMuted),
+              _rhythmChip(tokens, '歇脚 $breakMinutes 分'),
+              Text(
+                '× 4 轮',
+                style: AppTextStyles.mono(size: 10.5, color: tokens.inkMuted),
+              ),
+              Icon(LucideIcons.chevronRight, size: 14, color: tokens.inkMuted),
+              _rhythmChip(tokens, '长歇 15 分', accent: true),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            '完成一轮行军自动进入歇脚，歇脚期间计时暂停、不产生行进里程。',
+            style: AppTextStyles.sans(
+              size: 11,
+              height: 1.5,
+              color: tokens.inkMuted,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _rhythmChip(DesignTokens tokens, String text, {bool accent = false}) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: accent ? tokens.ctaBg : tokens.bgElevated,
+        borderRadius: BorderRadius.circular(10),
+        border: accent ? null : Border.all(color: tokens.hairline),
+      ),
+      child: Text(
+        text,
+        style: AppTextStyles.mono(
+          size: 11.5,
+          weight: FontWeight.w600,
+          color: accent ? tokens.ctaInk : tokens.inkPrimary,
+        ),
+      ),
     );
   }
 }
@@ -837,6 +721,168 @@ class _TagChip extends StatelessWidget {
   }
 }
 
+class _TagSelector extends StatefulWidget {
+  const _TagSelector({
+    required this.tags,
+    required this.selectedTagId,
+    required this.onSelect,
+    required this.onDelete,
+  });
+
+  final List<FocusTag> tags;
+  final String selectedTagId;
+  final ValueChanged<FocusTag> onSelect;
+  final ValueChanged<FocusTag> onDelete;
+
+  @override
+  State<_TagSelector> createState() => _TagSelectorState();
+}
+
+class _TagSelectorState extends State<_TagSelector> {
+  bool _expanded = false;
+
+  static const double _runSpacing = 8;
+  static const double _gap = 8;
+
+  double _measure(String text, TextStyle style, {double extra = 0}) {
+    final TextPainter painter = TextPainter(
+      text: TextSpan(text: text, style: style),
+      textDirection: TextDirection.ltr,
+      maxLines: 1,
+    )..layout();
+    return painter.width + extra;
+  }
+
+  double _chipWidth(FocusTag tag) => _measure(
+    tag.name,
+    AppTextStyles.sans(size: 12, weight: FontWeight.w600),
+    extra: 24 + (tag.isCustom ? 17 : 0),
+  );
+
+  double _moreWidth(int rest) => _measure(
+    '更多 +$rest',
+    AppTextStyles.sans(size: 12, weight: FontWeight.w600),
+    extra: 24,
+  );
+
+  int _rowsFor(List<double> widths, double maxWidth) {
+    double line = 0;
+    int rows = 1;
+    for (final double w in widths) {
+      if (line == 0) {
+        line = w;
+        continue;
+      }
+      if (line + _gap + w <= maxWidth) {
+        line += _gap + w;
+      } else {
+        rows += 1;
+        line = w;
+        if (rows > 2) return rows;
+      }
+    }
+    return rows;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final List<FocusTag> tags = widget.tags;
+    if (tags.isEmpty) return const SizedBox.shrink();
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final double maxWidth = constraints.maxWidth;
+        final List<double> widths = <double>[
+          for (final FocusTag tag in tags) _chipWidth(tag),
+        ];
+        final bool fitsTwoRows =
+            maxWidth <= 0 || _rowsFor(widths, maxWidth) <= 2;
+
+        if (_expanded || fitsTwoRows) {
+          return Wrap(
+            spacing: _gap,
+            runSpacing: _runSpacing,
+            children: <Widget>[
+              for (final FocusTag tag in tags) _chip(tag),
+              if (_expanded && !fitsTwoRows)
+                _MoreChip(
+                  label: '收起',
+                  onTap: () => setState(() => _expanded = false),
+                ),
+            ],
+          );
+        }
+
+        int displayCount = 0;
+        for (int i = tags.length; i >= 0; i--) {
+          final int rest = tags.length - i;
+          final List<double> candidate = <double>[
+            ...widths.sublist(0, i),
+            _moreWidth(rest),
+          ];
+          if (_rowsFor(candidate, maxWidth) <= 2) {
+            displayCount = i;
+            break;
+          }
+        }
+        final int rest = tags.length - displayCount;
+        return Wrap(
+          spacing: _gap,
+          runSpacing: _runSpacing,
+          children: <Widget>[
+            for (final FocusTag tag in tags.take(displayCount)) _chip(tag),
+            _MoreChip(
+              label: '更多 +$rest',
+              onTap: () => setState(() => _expanded = true),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _chip(FocusTag tag) => _TagChip(
+    tag: tag,
+    selected: tag.id == widget.selectedTagId,
+    onTap: () => widget.onSelect(tag),
+    onDelete: tag.isCustom ? () => widget.onDelete(tag) : null,
+  );
+}
+
+class _MoreChip extends StatelessWidget {
+  const _MoreChip({required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    return AppActionSurface(
+      onTap: onTap,
+      radius: 12,
+      semanticsLabel: label,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 38),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: tokens.bgElevated,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: tokens.hairline),
+        ),
+        child: Text(
+          label,
+          style: AppTextStyles.sans(
+            size: 12,
+            weight: FontWeight.w600,
+            color: tokens.inkSecondary,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _DurationButton extends StatelessWidget {
   const _DurationButton({
     required this.minutes,
@@ -874,166 +920,6 @@ class _DurationButton extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _RateCard extends StatelessWidget {
-  const _RateCard({
-    required this.label,
-    required this.desc,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final String desc;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final DesignTokens tokens = context.tokens;
-    return AppActionSurface(
-      onTap: onTap,
-      radius: 16,
-      semanticsLabel: '$label，$desc',
-      child: Container(
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: selected ? tokens.ctaBg : tokens.bgSurface,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: selected ? const Color(0x00000000) : tokens.hairline,
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              label,
-              style: AppTextStyles.sans(
-                size: 12,
-                weight: FontWeight.w600,
-                color: selected ? tokens.ctaInk : tokens.inkPrimary,
-              ),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              desc,
-              style: AppTextStyles.mono(
-                size: 11,
-                color: selected
-                    ? tokens.ctaInk.withValues(alpha: 0.8)
-                    : tokens.inkMuted,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _SoundButton extends StatelessWidget {
-  const _SoundButton({
-    required this.label,
-    required this.icon,
-    required this.active,
-    required this.onTap,
-  });
-
-  final String label;
-  final IconData icon;
-  final bool active;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final DesignTokens tokens = context.tokens;
-    return AppActionSurface(
-      onTap: onTap,
-      radius: 12,
-      semanticsLabel: '$label${active ? '，已开启' : '，未开启'}',
-      child: Container(
-        height: 44,
-        decoration: BoxDecoration(
-          color: active ? tokens.ctaBg : tokens.bgSurface,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: active ? const Color(0x00000000) : tokens.hairline,
-          ),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            Icon(
-              icon,
-              size: 14,
-              color: active ? tokens.ctaInk : tokens.inkSecondary,
-            ),
-            const SizedBox(width: 4),
-            Flexible(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.sans(
-                  size: 11,
-                  weight: FontWeight.w600,
-                  color: active ? tokens.ctaInk : tokens.inkSecondary,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _ChannelMixRow extends StatelessWidget {
-  const _ChannelMixRow({
-    required this.label,
-    required this.level,
-    required this.onChanged,
-  });
-
-  final String label;
-  final double level;
-  final ValueChanged<double> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final DesignTokens tokens = context.tokens;
-    return Row(
-      children: <Widget>[
-        SizedBox(
-          width: 36,
-          child: Text(
-            label,
-            style: AppTextStyles.sans(size: 12, color: tokens.inkSecondary),
-          ),
-        ),
-        Expanded(
-          child: AppSlider(
-            value: level.clamp(0.1, 1.0).toDouble(),
-            min: 0.1,
-            max: 1,
-            divisions: 18,
-            semanticsLabel: '$label 音量，百分比',
-            onChanged: onChanged,
-          ),
-        ),
-        SizedBox(
-          width: 38,
-          child: Text(
-            '${(level * 100).round()}%',
-            textAlign: TextAlign.right,
-            style: AppTextStyles.mono(size: 11, color: tokens.inkMuted),
-          ),
-        ),
-      ],
     );
   }
 }
@@ -1158,15 +1044,15 @@ class _BottomLaunchBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: <Color>[
-            tokens.bgCanvas.withValues(alpha: 0),
-            tokens.bgCanvas,
-            tokens.bgCanvas,
+            tokens.bgSurface.withValues(alpha: 0),
+            tokens.bgSurface,
+            tokens.bgSurface,
           ],
         ),
       ),

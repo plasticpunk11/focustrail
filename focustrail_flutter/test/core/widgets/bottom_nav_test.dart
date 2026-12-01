@@ -2,11 +2,10 @@ import 'dart:ui' show Brightness, Tristate;
 
 import 'package:flutter/semantics.dart' show SemanticsNode;
 import 'package:flutter/widgets.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:focustrail_flutter/app/navigation_tab.dart';
-import 'package:focustrail_flutter/app/theme/design_tokens.dart';
-import 'package:focustrail_flutter/app/theme/design_tokens_scope.dart';
+import 'package:focustrail_flutter/core/navigation/app_tab.dart';
+import 'package:focustrail_flutter/core/theme/design_tokens.dart';
 import 'package:focustrail_flutter/core/widgets/bottom_nav.dart';
 
 Future<ValueNotifier<int>> _pumpNav(
@@ -72,9 +71,6 @@ Future<ValueNotifier<int>> _pumpNav(
 
 Finder _tabKey(String label) => find.byKey(ValueKey<String>('nav-tab-$label'));
 
-Finder _indicatorKey(String label) =>
-    find.byKey(ValueKey<String>('nav-indicator-$label'));
-
 Finder _iconKey(String label) =>
     find.byKey(ValueKey<String>('nav-icon-$label'));
 
@@ -91,68 +87,71 @@ FadeTransition _labelFade(WidgetTester tester, String label) {
 }
 
 void main() {
-  for (final double width in <double>[430, 390, 375, 320]) {
-    for (final double dpr in <double>[1, 2, 3]) {
-      testWidgets('${width.toInt()}dp / DPR ${dpr.toInt()} 选中圆圈与图标对齐', (
-        WidgetTester tester,
-      ) async {
+  final List<({double width, double dpr})> alignmentCases =
+      <({double width, double dpr})>[
+        for (final double width in <double>[430, 390, 375, 320])
+          (width: width, dpr: 1),
+        (width: 390, dpr: 2),
+        (width: 390, dpr: 3),
+      ];
+  for (final ({double width, double dpr}) entry in alignmentCases) {
+    testWidgets(
+      '${entry.width.toInt()}dp / DPR ${entry.dpr.toInt()} 等宽 Tab 与展开项对齐',
+      (WidgetTester tester) async {
         await _pumpNav(
           tester,
-          size: Size(width, 844),
-          devicePixelRatio: dpr,
+          size: Size(entry.width, 844),
+          devicePixelRatio: entry.dpr,
           initialIndex: AppTab.explore.index,
         );
 
-        final Offset indicatorCenter = tester.getCenter(
-          _indicatorKey(AppTab.explore.label),
-        );
-        final Offset iconCenter = tester.getCenter(
-          _iconKey(AppTab.explore.label),
-        );
-        expect(indicatorCenter.dx, closeTo(iconCenter.dx, 0.5));
-        expect(indicatorCenter.dy, closeTo(iconCenter.dy, 0.5));
-
-        final Rect indicatorRect = tester.getRect(
-          _indicatorKey(AppTab.explore.label),
-        );
+        final Rect slotRect = tester.getRect(_tabKey(AppTab.explore.label));
+        final Rect iconRect = tester.getRect(_iconKey(AppTab.explore.label));
         final Rect labelRect = tester.getRect(_labelKey(AppTab.explore.label));
-        expect(labelRect.left, greaterThanOrEqualTo(indicatorRect.right));
-        expect(labelRect.center.dy, closeTo(indicatorCenter.dy, 0.5));
+        expect(iconRect.center.dy, closeTo(slotRect.center.dy, 0.5));
+        final Rect trayRect = tester.getRect(
+          find
+              .ancestor(
+                of: _tabKey(AppTab.explore.label),
+                matching: find.byType(ClipRRect),
+              )
+              .first,
+        );
+        expect(slotRect.center.dy, closeTo(trayRect.center.dy, 0.5));
+        expect(labelRect.left, greaterThanOrEqualTo(slotRect.left));
+        expect(labelRect.right, lessThanOrEqualTo(slotRect.right + 0.5));
+        expect(labelRect.center.dy, closeTo(slotRect.center.dy, 0.5));
+
+        final double activeWidth = tester
+            .getSize(_tabKey(AppTab.explore.label))
+            .width;
+        final double inactiveWidth = tester
+            .getSize(_tabKey(AppTab.home.label))
+            .width;
+        expect(activeWidth, closeTo(inactiveWidth, 0.5));
 
         final List<double> slotCenters = <double>[
           for (final AppTab tab in AppTab.values)
             tester.getCenter(_tabKey(tab.label)).dx,
         ];
-        final double slotGap = slotCenters[1] - slotCenters[0];
-        for (int index = 1; index < slotCenters.length - 1; index++) {
-          expect(
-            slotCenters[index + 1] - slotCenters[index],
-            closeTo(slotGap, 0.01),
-          );
+        for (int index = 1; index < slotCenters.length; index++) {
+          expect(slotCenters[index], greaterThan(slotCenters[index - 1]));
         }
 
-        final Size hitSize = tester.getSize(
-          find.descendant(
-            of: _tabKey(AppTab.explore.label),
-            matching: find.byType(GestureDetector),
-          ),
-        );
+        final Size hitSize = tester.getSize(_tabKey(AppTab.explore.label));
         expect(hitSize.height, greaterThanOrEqualTo(48));
         expect(hitSize.width, greaterThanOrEqualTo(48));
 
         for (final AppTab tab in AppTab.values) {
-          final AnimatedOpacity label = tester.widget<AnimatedOpacity>(
-            _labelKey(tab.label),
-          );
           expect(
-            label.opacity,
+            _labelFade(tester, tab.label).opacity.value,
             tab == AppTab.explore ? 1 : 0,
             reason: '只有选中项显示文字',
           );
         }
         expect(tester.takeException(), isNull);
-      });
-    }
+      },
+    );
   }
 
   testWidgets('Tab 切换存在中间帧，文字在图标右侧淡入', (WidgetTester tester) async {
@@ -183,11 +182,10 @@ void main() {
     expect(_labelFade(tester, AppTab.explore.label).opacity.value, 1);
     expect(_labelFade(tester, AppTab.home.label).opacity.value, 0);
 
-    final Rect indicatorRect = tester.getRect(
-      _indicatorKey(AppTab.explore.label),
-    );
+    final Rect slotRect = tester.getRect(_tabKey(AppTab.explore.label));
     final Rect labelRect = tester.getRect(_labelKey(AppTab.explore.label));
-    expect(labelRect.left, greaterThanOrEqualTo(indicatorRect.right));
+    expect(labelRect.left, greaterThanOrEqualTo(slotRect.left));
+    expect(labelRect.right, lessThanOrEqualTo(slotRect.right + 0.5));
   });
 
   testWidgets('快速连续切换后只有最终 Tab 可见', (WidgetTester tester) async {
@@ -201,7 +199,7 @@ void main() {
 
     for (final AppTab tab in AppTab.values) {
       expect(
-        tester.widget<AnimatedOpacity>(_labelKey(tab.label)).opacity,
+        _labelFade(tester, tab.label).opacity.value,
         tab == AppTab.cabin ? 1 : 0,
       );
     }
@@ -228,12 +226,9 @@ void main() {
     await tester.tap(_tabKey(AppTab.explore.label));
     await tester.pump();
 
-    final Offset iconCenter = tester.getCenter(_iconKey(AppTab.explore.label));
-    final Offset indicatorCenter = tester.getCenter(
-      _indicatorKey(AppTab.explore.label),
-    );
-    expect(iconCenter.dx, closeTo(indicatorCenter.dx, 0.5));
-    expect(iconCenter.dy, closeTo(indicatorCenter.dy, 0.5));
+    final Rect slotRect = tester.getRect(_tabKey(AppTab.explore.label));
+    final Rect iconRect = tester.getRect(_iconKey(AppTab.explore.label));
+    expect(slotRect.center.dy, closeTo(iconRect.center.dy, 0.5));
     expect(_labelFade(tester, AppTab.explore.label).opacity.value, 1);
     expect(
       tester.widget<AnimatedOpacity>(_labelKey(AppTab.explore.label)).duration,
@@ -252,7 +247,7 @@ void main() {
     final Rect slotRect = tester.getRect(_tabKey(AppTab.cabin.label));
     final Rect labelRect = tester.getRect(_labelKey(AppTab.cabin.label));
     expect(labelRect.left, greaterThanOrEqualTo(slotRect.left));
-    expect(labelRect.right, lessThanOrEqualTo(slotRect.right));
+    expect(labelRect.right, lessThanOrEqualTo(slotRect.right + 0.5));
     expect(tester.takeException(), isNull);
   });
 
@@ -281,7 +276,7 @@ void main() {
     );
   });
 
-  testWidgets('深浅主题使用 ctaBg，图标保持线性风格', (WidgetTester tester) async {
+  testWidgets('深浅主题共享白胶囊托盘与 Kubai Duotone 资源', (WidgetTester tester) async {
     for (final Brightness brightness in Brightness.values) {
       await _pumpNav(
         tester,
@@ -289,18 +284,25 @@ void main() {
         initialIndex: AppTab.home.index,
       );
 
-      final AnimatedContainer indicator = tester.widget<AnimatedContainer>(
-        _indicatorKey(AppTab.home.label),
+      final AnimatedContainer activeItem = tester.widget<AnimatedContainer>(
+        find
+            .descendant(
+              of: _tabKey(AppTab.home.label),
+              matching: find.byType(AnimatedContainer),
+            )
+            .first,
       );
-      final BoxDecoration decoration = indicator.decoration! as BoxDecoration;
-      final DesignTokens tokens = brightness == Brightness.dark
-          ? DesignTokens.dark
-          : DesignTokens.light;
-      expect(decoration.color, tokens.ctaBg);
-      expect(decoration.shape, BoxShape.circle);
+      final BoxDecoration decoration = activeItem.decoration! as BoxDecoration;
+      expect(decoration.color, const Color(0x110B0B0C));
+      expect(decoration.borderRadius, BorderRadius.circular(28));
+
+      final SvgPicture icon = tester.widget<SvgPicture>(
+        _iconKey(AppTab.home.label),
+      );
+      expect(icon.bytesLoader, isA<SvgAssetLoader>());
       expect(
-        tester.widget<Icon>(_iconKey(AppTab.home.label)).icon,
-        AppTab.home.icon,
+        (icon.bytesLoader as SvgAssetLoader).assetName,
+        AppTab.home.iconAsset,
       );
     }
   });

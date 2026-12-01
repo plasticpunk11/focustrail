@@ -109,3 +109,23 @@ jobs:
         run: flutter pub get
       - name: Build debug APK
         run: flutter build apk --debug
+
+  build-ios:
+    name: Build iOS (no codesign)
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: focustrail_flutter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.9
+          channel: stable
+          cache: true
+      - name: Assert Flutter version
+        run: flutter --version | grep -q 'Flutter 3.47.9' || { echo "Expected Flutter 3.47.9"; exit 1; }
+      - name: Pub get
+        run: flutter pub get
+      - name: Build iOS
+        run: flutter build ios --no-codesign

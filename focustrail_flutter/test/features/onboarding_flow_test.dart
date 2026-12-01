@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:focustrail_flutter/app/app.dart';
-import 'package:focustrail_flutter/app/providers_io.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
+import 'package:focustrail_flutter/data/providers_io.dart';
 import 'package:focustrail_flutter/data/repositories/app_state_repository.dart';
 import 'package:focustrail_flutter/domain/models/app_state_data.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';

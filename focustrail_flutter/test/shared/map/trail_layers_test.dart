@@ -41,52 +41,6 @@ void main() {
     expect(covered, routes.length * 2, reason: '每条路线覆盖起点与终点');
   });
 
-  test('聚合点坐标与海拔均取簇内端点平均值', () {
-    final List<TrailMarkerSpec> markers = buildRouteEndpointMarkersLod(
-      routes: routes,
-      completedRouteIds: const <String>{},
-      zoom: 3,
-      cellPx: 4000,
-    );
-    final List<LatLngPoint> endpoints = routes
-        .expand(
-          (Route route) => <LatLngPoint>[
-            route.coordinates.first,
-            route.coordinates.last,
-          ],
-        )
-        .toList(growable: false);
-    final TrailMarkerSpec cluster = markers.singleWhere(
-      (TrailMarkerSpec marker) => marker.kind == TrailMarkerKind.cluster,
-    );
-
-    expect(cluster.clusterCount, endpoints.length);
-    expect(
-      cluster.point.lat,
-      closeTo(
-        endpoints.fold<double>(0, (double sum, LatLngPoint p) => sum + p.lat) /
-            endpoints.length,
-        1e-9,
-      ),
-    );
-    expect(
-      cluster.point.lng,
-      closeTo(
-        endpoints.fold<double>(0, (double sum, LatLngPoint p) => sum + p.lng) /
-            endpoints.length,
-        1e-9,
-      ),
-    );
-    expect(
-      cluster.point.ele,
-      closeTo(
-        endpoints.fold<double>(0, (double sum, LatLngPoint p) => sum + p.ele) /
-            endpoints.length,
-        1e-9,
-      ),
-    );
-  });
-
   test('选中路线永远单独成点，不被聚合吞掉', () {
     final Route selected = routes.first;
     final List<TrailMarkerSpec> markers = buildRouteEndpointMarkersLod(

@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../app/providers.dart';
+import '../../../data/providers.dart';
 
 /// 完成引导：写入 `hasSeenOnboarding=true` 并落 demo seed
 /// （对齐 Web 的「引导结束后才写入首启数据」）。

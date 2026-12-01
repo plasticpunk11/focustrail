@@ -23,39 +23,27 @@ void main() {
       expect(mapRuntimeSupported, isFalse);
     });
 
-    test('图层菜单提供 5 种底图，旧 satellite 值回退到标准路网', () {
+    test('图层菜单包含五种底图', () {
+      expect(MapStyleRegistry.layerOptions, hasLength(5));
       expect(
         MapStyleRegistry.layerOptions.map(
-          (MapStyleOption option) => option.style,
+          (MapStyleOption option) => option.label,
         ),
-        <MapStyle>[
-          MapStyle.auto,
-          MapStyle.topo,
-          MapStyle.osm,
-          MapStyle.cartoDark,
-          MapStyle.cartoLight,
-        ],
+        <String>['标准路网', '地形图', 'OSM 标准', '暗色底图', '浅色底图'],
       );
-      expect(MapStyleRegistry.layerOptions.first.label, '标准路网');
+      for (final MapStyleOption option in MapStyleRegistry.layerOptions) {
+        expect(MapStyleRegistry.optionFor(option.style), same(option));
+      }
+      // 菜单外遗留值回退到标准路网。
       expect(
-        MapStyleRegistry.optionFor(MapStyle.satellite).style,
-        MapStyle.auto,
+        MapStyleRegistry.optionFor(MapStyle.satellite),
+        same(MapStyleRegistry.layerOptions.first),
       );
     });
   });
 
   group('样式解析', () {
-    test('6 种 mapStyle 解析到对应底图', () {
-      const Map<MapStyle, (String, String, bool)> expected =
-          <MapStyle, (String, String, bool)>{
-            MapStyle.auto: (libertyVariant, libertyStyleUrl, false),
-            MapStyle.satellite: (libertyVariant, libertyStyleUrl, false),
-            MapStyle.topo: (topoVariant, topoStyleAsset, false),
-            MapStyle.osm: (osmVariant, osmStyleAsset, false),
-            MapStyle.cartoDark: (cartoDarkVariant, cartoDarkStyleUrl, true),
-            MapStyle.cartoLight: (cartoLightVariant, cartoLightStyleUrl, false),
-          };
-
+    test('6 种 mapStyle 解析到对应底图且不随主题切换', () {
       for (final AppThemeMode theme in AppThemeMode.values) {
         for (final MapStyle style in MapStyle.values) {
           for (final bool focusMode in <bool>[false, true]) {
@@ -64,37 +52,60 @@ void main() {
               theme: theme,
               focusMode: focusMode,
             );
-            final (String variant, String styleString, bool isDark) =
-                expected[style]!;
-            expect(spec.styleString, styleString, reason: '$style/$theme');
-            expect(spec.variant, variant, reason: '$style/$theme');
-            expect(spec.isDarkSurface, isDark, reason: '$style/$theme');
+            final ({String styleString, String variant, bool dark}) expected =
+                switch (style) {
+                  MapStyle.auto || MapStyle.satellite => (
+                    styleString: libertyStyleUrl,
+                    variant: libertyVariant,
+                    dark: false,
+                  ),
+                  MapStyle.topo => (
+                    styleString: topoStyleAsset,
+                    variant: topoVariant,
+                    dark: false,
+                  ),
+                  MapStyle.osm => (
+                    styleString: osmStyleAsset,
+                    variant: osmVariant,
+                    dark: false,
+                  ),
+                  MapStyle.cartoDark => (
+                    styleString: cartoDarkStyleUrl,
+                    variant: cartoDarkVariant,
+                    dark: true,
+                  ),
+                  MapStyle.cartoLight => (
+                    styleString: cartoLightStyleUrl,
+                    variant: cartoLightVariant,
+                    dark: false,
+                  ),
+                };
+            expect(spec.styleString, expected.styleString);
+            expect(spec.variant, expected.variant);
+            expect(spec.isDarkSurface, expected.dark);
             expect(spec.attribution, isNotEmpty, reason: '$style/$theme');
           }
         }
       }
     });
 
-    test('底图不随明暗主题或专注模式切换', () {
-      for (final MapStyle style in MapStyle.values) {
-        final MapStyleSpec dark = MapStyleRegistry.resolve(
-          mapStyle: style,
-          theme: AppThemeMode.dark,
-        );
-        final MapStyleSpec light = MapStyleRegistry.resolve(
-          mapStyle: style,
-          theme: AppThemeMode.light,
-        );
-        final MapStyleSpec focus = MapStyleRegistry.resolve(
-          mapStyle: style,
-          theme: AppThemeMode.light,
-          focusMode: true,
-        );
-        expect(dark.variant, light.variant, reason: style.name);
-        expect(dark.styleString, light.styleString, reason: style.name);
-        expect(focus.variant, dark.variant, reason: style.name);
-        expect(focus.styleString, dark.styleString, reason: style.name);
-      }
+    test('标准路网不随明暗主题或专注模式切换', () {
+      final MapStyleSpec dark = MapStyleRegistry.resolve(
+        mapStyle: MapStyle.auto,
+        theme: AppThemeMode.dark,
+      );
+      final MapStyleSpec light = MapStyleRegistry.resolve(
+        mapStyle: MapStyle.auto,
+        theme: AppThemeMode.light,
+      );
+      final MapStyleSpec focus = MapStyleRegistry.resolve(
+        mapStyle: MapStyle.auto,
+        theme: AppThemeMode.light,
+        focusMode: true,
+      );
+      expect(dark.variant, light.variant);
+      expect(dark.styleString, light.styleString);
+      expect(focus.variant, dark.variant);
     });
 
     test('矢量样式资产存在且可解析', () async {

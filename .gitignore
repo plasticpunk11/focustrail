@@ -32,3 +32,5 @@ tools/.cache/
 
 # scene-renderer 生成产物
 tools/scene-renderer/out/
+# design-demo 预览截图（仅 HTML 真源入库）
+design-demo/*.png

@@ -2,8 +2,8 @@ import 'package:flutter/widgets.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 
-import '../app/theme/app_theme.dart';
-import '../app/theme/design_tokens.dart';
+import '../core/theme/design_tokens.dart';
+import '../core/theme/text_styles.dart';
 
 /// 地图样式冒烟页：验证 4 份 asset 样式能被 MapLibre 原生/Web 正确加载，
 /// 并用 `getLayerIds` 检查关键图层是否存活。

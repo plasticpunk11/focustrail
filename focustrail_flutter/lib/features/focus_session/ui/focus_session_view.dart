@@ -1,19 +1,20 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../app/providers.dart';
-import '../../../app/theme/app_theme.dart';
-import '../../../app/theme/design_tokens.dart';
+import '../../../core/theme/design_tokens.dart';
+import '../../../core/theme/text_styles.dart';
 import '../../../core/utils/format.dart';
 import '../../../core/utils/geo.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/app_slider.dart';
 import '../../../core/widgets/app_spinner.dart';
+import '../../../data/providers.dart';
 import '../../../domain/models/active_focus_snapshot.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/departure_config.dart';
@@ -36,6 +37,19 @@ _soundChannels = <({AmbientSoundChannel channel, String label, IconData icon})>[
     label: '细雨',
     icon: LucideIcons.cloudDrizzle,
   ),
+  (channel: AmbientSoundChannel.birds, label: '鸟鸣', icon: LucideIcons.bird),
+  (
+    channel: AmbientSoundChannel.footsteps,
+    label: '脚步',
+    icon: LucideIcons.footprints,
+  ),
+  (channel: AmbientSoundChannel.leaves, label: '林叶', icon: LucideIcons.leaf),
+  (
+    channel: AmbientSoundChannel.snowwind,
+    label: '风雪',
+    icon: LucideIcons.snowflake,
+  ),
+  (channel: AmbientSoundChannel.crickets, label: '夜虫', icon: LucideIcons.bug),
 ];
 
 /// 专注会话（全屏页，对齐 `FocusSessionView.tsx`）。
@@ -112,8 +126,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
         ref.watch(settingsProvider).valueOrNull ?? UserSettings.defaults();
     final Trek? baseTrek = _baseTrek(treks, route.id);
     final double baseWalkedMeters = baseTrek?.walkedMeters ?? 0;
-    final double sessionMeters =
-        state.effectiveSeconds / 60 * widget.config.convertRate.metersPerMinute;
+    final double sessionMeters = state.sessionMeters;
     final double totalRouteMeters = route.totalMeters;
     final double currentWalkedMeters = math.min(
       totalRouteMeters,
@@ -152,6 +165,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
             ? state.effectiveSeconds - targetSeconds
             : math.max(0.0, targetSeconds - state.effectiveSeconds),
       TimerMode.countup => state.effectiveSeconds,
+      TimerMode.pomodoro => state.pomodoroRemainingSeconds,
     };
 
     final int momentCount = state.pendingMoments.length;
@@ -159,48 +173,69 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
       if (momentCount > 0) '已记 $momentCount 段随笔 · 拍下 $momentCount 张照片',
     ];
 
+    final String modeCopy = switch (widget.config.timerMode) {
+      TimerMode.countdown =>
+        isOvertime ? '心流加班中' : '目标 ${widget.config.durationMinutes} 分钟',
+      TimerMode.countup => '自由正计时',
+      TimerMode.pomodoro =>
+        '第 ${state.pomodoroRound}/${state.pomodoroCycles} 轮 · '
+            '${state.pomodoroBreak ? state.pomodoroPhaseLabel : '行军'}',
+    };
+    final String timerText = isOvertime
+        ? '+${formatTimerMmSs(displaySeconds)}'
+        : formatTimerMmSs(displaySeconds);
+    final String? whisperLine =
+        state.momentWhisper ??
+        (momentSummary.isNotEmpty
+            ? '${momentSummary.join(' · ')}（结束后可查看）'
+            : null);
+    final double remainingMeters = math.max(
+      0.0,
+      totalRouteMeters - currentWalkedMeters,
+    );
+    final double bottomInset = MediaQuery.viewPaddingOf(context).bottom;
+
     return ColoredBox(
       color: tokens.bgCanvas,
       child: Stack(
         children: <Widget>[
-          Column(
-            children: <Widget>[
-              _TopStatusStrip(
-                title: nextMilestone == null
-                    ? '${route.name} · 冲刺终点'
-                    : '${route.name} · 下一站 ${nextMilestone.name}',
-                speedMultiplier: state.speedMultiplier,
-                hasSound: state.hasAnySound && !state.soundMuted,
-                muted: state.soundMuted,
-                onToggleSpeed: () => controller.setSpeedMultiplier(
-                  state.speedMultiplier == 1 ? 60 : 1,
-                ),
-                onOpenMixer: () => setState(() => _showMixer = !_showMixer),
-                onOpenMore: () => setState(() => _showMoreMenu = true),
-                tokens: tokens,
-              ),
-              SizedBox(
-                height: math.min(
-                  520.0,
-                  math.max(260.0, MediaQuery.sizeOf(context).height * 0.58),
-                ),
-                child: Stack(
-                  children: <Widget>[
-                    Positioned.fill(
-                      child: TrailMap(
-                        mode: TrailMapMode.focus,
-                        mapStyle: settings.mapStyle,
-                        theme: settings.theme,
-                        route: route,
-                        landmarks: catalog.landmarks,
-                        walkedMeters: currentWalkedMeters,
-                        animationQuality: settings.animationQuality,
-                        cameraFollowPaused: state.isPaused || state.settling,
-                      ),
+          Positioned.fill(
+            child: TrailMap(
+              mode: TrailMapMode.focus,
+              mapStyle: settings.mapStyle,
+              theme: settings.theme,
+              route: route,
+              landmarks: catalog.landmarks,
+              walkedMeters: currentWalkedMeters,
+              animationQuality: settings.animationQuality,
+              cameraFollowPaused: state.isPaused || state.settling,
+            ),
+          ),
+          if (state.isPaused) const Positioned.fill(child: _PauseMask()),
+          Positioned.fill(
+            child: SafeArea(
+              bottom: false,
+              child: Column(
+                children: <Widget>[
+                  _TopStatusStrip(
+                    title: nextMilestone == null
+                        ? '冲刺终点'
+                        : '下一站 ${nextMilestone.name}',
+                    sublabel: route.name,
+                    speedMultiplier: state.speedMultiplier,
+                    muted: state.soundMuted || !state.hasAnySound,
+                    onToggleSpeed: () => controller.setSpeedMultiplier(
+                      state.speedMultiplier == 1 ? 60 : 1,
                     ),
-                    Positioned(
-                      left: 12,
-                      bottom: 12,
+                    onOpenMixer: () => setState(() => _showMixer = !_showMixer),
+                    onOpenMore: () => setState(() => _showMoreMenu = true),
+                    tokens: tokens,
+                  ),
+                  const Spacer(),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
                       child: _SensoryStrip(
                         elevationM: position.ele,
                         weather: weather.isEmpty
@@ -209,58 +244,23 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
                         tokens: tokens,
                       ),
                     ),
-                    if (state.isPaused)
-                      const Positioned.fill(child: _PauseMask()),
-                    Positioned(
-                      left: 0,
-                      right: 0,
-                      bottom: 0,
-                      child: SizedBox(
-                        height: 4,
-                        child: ColoredBox(
-                          color: tokens.bgElevated,
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            child: FractionallySizedBox(
-                              widthFactor: progressPct / 100,
-                              child: const ColoredBox(color: Color(0xFF0EA5E9)),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
-                  child: Column(
-                    children: <Widget>[
-                      _TimerBlock(
-                        tagName: state.tagName,
-                        mode: widget.config.timerMode,
-                        durationMinutes: widget.config.durationMinutes,
-                        isOvertime: isOvertime,
-                        displaySeconds: displaySeconds,
-                        sessionMeters: sessionMeters,
-                        progressPct: progressPct,
-                        whisper: state.momentWhisper,
-                        momentSummary: momentSummary,
-                        tokens: tokens,
-                      ),
-                      const Spacer(),
-                      _PrimaryActions(
-                        paused: state.isPaused,
-                        onTogglePause: () => controller.togglePause(),
-                        onEnd: () => setState(() => _showEndConfirm = true),
-                        tokens: tokens,
-                      ),
-                    ],
                   ),
-                ),
+                  _FocusSheet(
+                    taskLine: '${state.tagName} · $modeCopy',
+                    timerText: timerText,
+                    whisper: whisperLine,
+                    progressPct: progressPct,
+                    sessionMeters: sessionMeters,
+                    remainingMeters: remainingMeters,
+                    paused: state.isPaused,
+                    onTogglePause: () => controller.togglePause(),
+                    onEnd: () => setState(() => _showEndConfirm = true),
+                    bottomInset: bottomInset,
+                    tokens: tokens,
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
           if (_showMixer)
             Positioned(
@@ -314,7 +314,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
             Positioned(
               left: 16,
               right: 16,
-              bottom: 96,
+              bottom: 340,
               child: _ErrorBanner(message: state.errorMessage!, tokens: tokens),
             ),
           if (_showEndConfirm)
@@ -377,11 +377,12 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
   }
 }
 
+/// A 版顶部浮标：磨砂"线路卡"（下一站 + 路线名）+ 倍速胶囊 + 更多菜单。
 class _TopStatusStrip extends StatelessWidget {
   const _TopStatusStrip({
     required this.title,
+    required this.sublabel,
     required this.speedMultiplier,
-    required this.hasSound,
     required this.muted,
     required this.onToggleSpeed,
     required this.onOpenMixer,
@@ -390,8 +391,8 @@ class _TopStatusStrip extends StatelessWidget {
   });
 
   final String title;
+  final String sublabel;
   final int speedMultiplier;
-  final bool hasSound;
   final bool muted;
   final VoidCallback onToggleSpeed;
   final VoidCallback onOpenMixer;
@@ -400,53 +401,101 @@ class _TopStatusStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      bottom: false,
-      child: Container(
-        height: 48,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        decoration: BoxDecoration(
-          color: tokens.bgCanvas,
-          border: Border(bottom: BorderSide(color: tokens.hairline)),
-        ),
-        child: Row(
-          children: <Widget>[
-            Expanded(
-              child: Text(
-                title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.sans(
-                  size: 12,
-                  weight: FontWeight.w600,
-                  color: tokens.inkPrimary,
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: Row(
+        children: <Widget>[
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: BackdropFilter(
+                filter: ui.ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 9,
+                  ),
+                  decoration: BoxDecoration(
+                    color: tokens.bgSurface.withValues(alpha: 0.8),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: tokens.bgSurface.withValues(alpha: 0.7),
+                    ),
+                  ),
+                  child: Row(
+                    children: <Widget>[
+                      Container(
+                        width: 30,
+                        height: 30,
+                        decoration: BoxDecoration(
+                          color: tokens.inkPrimary.withValues(alpha: 0.06),
+                          borderRadius: BorderRadius.circular(9),
+                        ),
+                        child: Icon(
+                          LucideIcons.mapPin,
+                          size: 16,
+                          color: tokens.inkPrimary,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            Text(
+                              sublabel,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTextStyles.mono(
+                                size: 9.5,
+                                letterSpacing: 0.6,
+                                color: tokens.inkMuted,
+                              ),
+                            ),
+                            const SizedBox(height: 1),
+                            Text(
+                              title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTextStyles.sans(
+                                size: 12.5,
+                                weight: FontWeight.w600,
+                                color: tokens.inkPrimary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
-            _SpeedPill(
-              multiplier: speedMultiplier,
-              onTap: onToggleSpeed,
-              tokens: tokens,
-            ),
-            const SizedBox(width: 4),
-            AppIconButton(
-              key: const Key('focus-mixer-toggle'),
-              icon: muted || !hasSound
-                  ? LucideIcons.volumeX
-                  : LucideIcons.volume2,
-              size: 18,
-              label: '环境音混音',
-              onPressed: onOpenMixer,
-            ),
-            AppIconButton(
-              key: const Key('focus-more-toggle'),
-              icon: LucideIcons.moreHorizontal,
-              size: 18,
-              label: '更多选项',
-              onPressed: onOpenMore,
-            ),
-          ],
-        ),
+          ),
+          const SizedBox(width: 8),
+          AppIconButton(
+            key: const Key('focus-mixer-toggle'),
+            icon: muted ? LucideIcons.volumeX : LucideIcons.volume2,
+            size: 18,
+            label: '环境音混音',
+            onPressed: onOpenMixer,
+          ),
+          const SizedBox(width: 2),
+          _SpeedPill(
+            multiplier: speedMultiplier,
+            onTap: onToggleSpeed,
+            tokens: tokens,
+          ),
+          const SizedBox(width: 2),
+          AppIconButton(
+            key: const Key('focus-more-toggle'),
+            icon: LucideIcons.moreHorizontal,
+            size: 18,
+            label: '更多选项',
+            onPressed: onOpenMore,
+          ),
+        ],
       ),
     );
   }
@@ -475,13 +524,17 @@ class _SpeedPill extends StatelessWidget {
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
         child: Container(
-          height: 30,
-          padding: const EdgeInsets.symmetric(horizontal: 10),
+          height: 44,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
           decoration: BoxDecoration(
-            color: active ? tokens.ctaBg : const Color(0x00000000),
+            color: active
+                ? tokens.ctaBg
+                : tokens.bgSurface.withValues(alpha: 0.8),
             borderRadius: BorderRadius.circular(999),
             border: Border.all(
-              color: active ? const Color(0x00000000) : tokens.hairline,
+              color: active
+                  ? const Color(0x00000000)
+                  : tokens.bgSurface.withValues(alpha: 0.7),
             ),
           ),
           child: Row(
@@ -489,15 +542,16 @@ class _SpeedPill extends StatelessWidget {
             children: <Widget>[
               Icon(
                 LucideIcons.zap,
-                size: 12,
-                color: active ? tokens.ctaInk : tokens.inkMuted,
+                size: 13,
+                color: active ? tokens.ctaInk : tokens.inkPrimary,
               ),
-              const SizedBox(width: 3),
+              const SizedBox(width: 4),
               Text(
                 '$multiplier×',
                 style: AppTextStyles.mono(
-                  size: 11,
-                  color: active ? tokens.ctaInk : tokens.inkMuted,
+                  size: 12,
+                  weight: FontWeight.w600,
+                  color: active ? tokens.ctaInk : tokens.inkPrimary,
                 ),
               ),
             ],
@@ -523,27 +577,28 @@ class _SensoryStrip extends StatelessWidget {
   Widget build(BuildContext context) {
     return IgnorePointer(
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        height: 38,
+        padding: const EdgeInsets.symmetric(horizontal: 14),
         decoration: BoxDecoration(
-          color: tokens.bgSurface.withValues(alpha: 0.88),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: tokens.hairline),
+          color: tokens.bgSurface.withValues(alpha: 0.82),
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: tokens.bgSurface.withValues(alpha: 0.7)),
           boxShadow: <BoxShadow>[
             BoxShadow(
-              color: const Color(0xFF000000).withValues(alpha: 0.18),
-              blurRadius: 8,
-              offset: const Offset(0, 2),
+              color: const Color(0xFF000000).withValues(alpha: 0.12),
+              blurRadius: 12,
+              offset: const Offset(0, 3),
             ),
           ],
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Icon(LucideIcons.compass, size: 14, color: tokens.inkMuted),
-            const SizedBox(width: 6),
+            Icon(LucideIcons.mountain, size: 15, color: tokens.inkSecondary),
+            const SizedBox(width: 7),
             Text(
               '海拔 ${elevationM.round()}m',
-              style: AppTextStyles.mono(size: 11, color: tokens.inkPrimary),
+              style: AppTextStyles.mono(size: 11.5, color: tokens.inkPrimary),
             ),
             Text(
               ' · ',
@@ -551,7 +606,7 @@ class _SensoryStrip extends StatelessWidget {
             ),
             Text(
               weather,
-              style: AppTextStyles.sans(size: 11, color: tokens.inkSecondary),
+              style: AppTextStyles.sans(size: 11.5, color: tokens.inkSecondary),
             ),
           ],
         ),
@@ -594,88 +649,6 @@ class _PauseMask extends StatelessWidget {
   }
 }
 
-class _TimerBlock extends StatelessWidget {
-  const _TimerBlock({
-    required this.tagName,
-    required this.mode,
-    required this.durationMinutes,
-    required this.isOvertime,
-    required this.displaySeconds,
-    required this.sessionMeters,
-    required this.progressPct,
-    required this.whisper,
-    required this.momentSummary,
-    required this.tokens,
-  });
-
-  final String tagName;
-  final TimerMode mode;
-  final int durationMinutes;
-  final bool isOvertime;
-  final double displaySeconds;
-  final double sessionMeters;
-  final double progressPct;
-  final String? whisper;
-  final List<String> momentSummary;
-  final DesignTokens tokens;
-
-  @override
-  Widget build(BuildContext context) {
-    final String modeCopy = switch (mode) {
-      TimerMode.countdown => isOvertime ? '心流加班中' : '目标 $durationMinutes 分钟',
-      TimerMode.countup => '自由正计时',
-    };
-    final String timerText = formatTimerMmSs(displaySeconds);
-    final String whisperText =
-        whisper ??
-        (momentSummary.isNotEmpty
-            ? '${momentSummary.join(' · ')}（结束后可查看）'
-            : '保持专注前行，沿途经历将在结束后为你整理呈现');
-
-    return Column(
-      children: <Widget>[
-        Text(
-          '$tagName · $modeCopy',
-          style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
-        ),
-        const SizedBox(height: 6),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            isOvertime ? '+$timerText' : timerText,
-            maxLines: 1,
-            style: AppTextStyles.mono(
-              size: 50,
-              weight: FontWeight.w600,
-              height: 1,
-              letterSpacing: -1,
-              color: tokens.inkPrimary,
-            ),
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          '本次已走 +${formatDistance(sessionMeters)} · '
-          '总进度 ${progressPct.toStringAsFixed(1)}%',
-          style: AppTextStyles.mono(size: 12, color: tokens.inkSecondary),
-        ),
-        const SizedBox(height: 8),
-        SizedBox(
-          height: 20,
-          child: Text(
-            whisperText,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTextStyles.sans(
-              size: 11,
-              color: whisper != null ? tokens.inkPrimary : tokens.inkMuted,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
 
 class _PrimaryActions extends StatelessWidget {
   const _PrimaryActions({
@@ -697,16 +670,24 @@ class _PrimaryActions extends StatelessWidget {
       child: Row(
         children: <Widget>[
           Expanded(
-            child: AppButton(
-              key: const Key('focus-toggle-pause'),
-              label: paused ? '继续行进' : '暂停',
-              variant: AppButtonVariant.outline,
-              icon: Icon(
-                paused ? LucideIcons.play : LucideIcons.pause,
-                size: 15,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: ColoredBox(
+                color: tokens.bgElevated,
+                child: AppButton(
+                  key: const Key('focus-toggle-pause'),
+                  label: paused ? '继续行进' : '暂停',
+                  variant: AppButtonVariant.ghost,
+                  labelColor: tokens.inkPrimary,
+                  icon: Icon(
+                    paused ? LucideIcons.play : LucideIcons.pause,
+                    size: 15,
+                    color: tokens.inkPrimary,
+                  ),
+                  expand: true,
+                  onPressed: onTogglePause,
+                ),
               ),
-              expand: true,
-              onPressed: onTogglePause,
             ),
           ),
           const SizedBox(width: 12),
@@ -714,12 +695,168 @@ class _PrimaryActions extends StatelessWidget {
             child: AppButton(
               key: const Key('focus-end'),
               label: '结束专注',
-              icon: const Icon(LucideIcons.square, size: 14),
+              labelColor: tokens.ctaInk,
+              icon: Icon(LucideIcons.square, size: 14, color: tokens.ctaInk),
               expand: true,
               onPressed: onEnd,
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+
+/// A 版底部磨砂浮层卡：任务行 + 大计时 + 行走进度 + 本次已走 + 暂停/结束。
+class _FocusSheet extends StatelessWidget {
+  const _FocusSheet({
+    required this.taskLine,
+    required this.timerText,
+    required this.whisper,
+    required this.progressPct,
+    required this.sessionMeters,
+    required this.remainingMeters,
+    required this.paused,
+    required this.onTogglePause,
+    required this.onEnd,
+    required this.bottomInset,
+    required this.tokens,
+  });
+
+  final String taskLine;
+  final String timerText;
+  final String? whisper;
+  final double progressPct;
+  final double sessionMeters;
+  final double remainingMeters;
+  final bool paused;
+  final VoidCallback onTogglePause;
+  final VoidCallback onEnd;
+  final double bottomInset;
+  final DesignTokens tokens;
+
+  @override
+  Widget build(BuildContext context) {
+    final double factor = (progressPct / 100).clamp(0.0, 1.0);
+    return ClipRRect(
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+      child: BackdropFilter(
+        filter: ui.ImageFilter.blur(sigmaX: 26, sigmaY: 26),
+        child: Container(
+          padding: EdgeInsets.fromLTRB(24, 14, 24, 24 + bottomInset),
+          decoration: BoxDecoration(
+            color: tokens.bgSurface.withValues(alpha: 0.86),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+            border: Border(
+              top: BorderSide(color: tokens.bgSurface.withValues(alpha: 0.8)),
+            ),
+            boxShadow: <BoxShadow>[
+              BoxShadow(
+                color: const Color(0xFF000000).withValues(alpha: 0.1),
+                blurRadius: 36,
+                offset: const Offset(0, -8),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: tokens.inkPrimary.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(99),
+                ),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                taskLine,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.sans(
+                  size: 12.5,
+                  color: tokens.inkSecondary,
+                ),
+              ),
+              const SizedBox(height: 8),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  timerText,
+                  maxLines: 1,
+                  style: AppTextStyles.mono(
+                    size: 60,
+                    weight: FontWeight.w600,
+                    height: 0.95,
+                    letterSpacing: -2.5,
+                    color: tokens.inkPrimary,
+                  ),
+                ),
+              ),
+              if (whisper != null && whisper!.isNotEmpty) ...<Widget>[
+                const SizedBox(height: 8),
+                Text(
+                  whisper!,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+                ),
+              ],
+              const SizedBox(height: 16),
+              SizedBox(
+                height: 8,
+                child: Stack(
+                  children: <Widget>[
+                    Positioned.fill(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: tokens.inkPrimary.withValues(alpha: 0.08),
+                          borderRadius: BorderRadius.circular(99),
+                        ),
+                      ),
+                    ),
+                    Positioned.fill(
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: FractionallySizedBox(
+                          widthFactor: factor,
+                          heightFactor: 1,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: tokens.inkPrimary,
+                              borderRadius: BorderRadius.circular(99),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                '已走 +${formatDistance(sessionMeters)} · '
+                '已行 ${progressPct.toStringAsFixed(0)}% · '
+                '剩余 ${formatDistance(remainingMeters)}',
+                textAlign: TextAlign.center,
+                style: AppTextStyles.mono(
+                  size: 11.5,
+                  color: tokens.inkSecondary,
+                ),
+              ),
+              const SizedBox(height: 16),
+              _PrimaryActions(
+                paused: paused,
+                onTogglePause: onTogglePause,
+                onEnd: onEnd,
+                tokens: tokens,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -1097,7 +1234,7 @@ class _EndConfirmDialog extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      '结束并结算本次专注？',
+                      '本次先扎营休息？',
                       style: AppTextStyles.editorial(
                         size: 18,
                         weight: FontWeight.w600,
@@ -1131,7 +1268,7 @@ class _EndConfirmDialog extends StatelessWidget {
                         Expanded(
                           child: AppButton(
                             key: const Key('focus-settle-confirm'),
-                            label: '确认结算',
+                            label: '确认扎营',
                             height: 44,
                             expand: true,
                             onPressed: onConfirm,
@@ -1204,7 +1341,7 @@ class _MoreMenu extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      '中途放弃本次旅程',
+                      '提前扎营，保存本次进度',
                       style: AppTextStyles.editorial(
                         size: 18,
                         weight: FontWeight.w600,
@@ -1224,7 +1361,7 @@ class _MoreMenu extends StatelessWidget {
                     Row(
                       children: <Widget>[
                         Text(
-                          '向右滑动到底以确认放弃',
+                          '向右滑动确认扎营',
                           style: AppTextStyles.sans(
                             size: 11,
                             color: tokens.inkMuted,
@@ -1245,7 +1382,7 @@ class _MoreMenu extends StatelessWidget {
                       value: slide,
                       min: 0,
                       max: 100,
-                      semanticsLabel: '放弃确认进度，百分比',
+                      semanticsLabel: '扎营确认进度，百分比',
                       onChanged: onSlide,
                     ),
                     const SizedBox(height: 8),

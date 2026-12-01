@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../app/overlay_controller.dart';
-import '../../../app/providers.dart';
 import '../../../core/clock.dart';
+import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/services/notification_providers.dart';
 import '../../../core/services/screen_awake.dart';
 import '../../../core/utils/geo.dart';
+import '../../../data/providers.dart';
 import '../../../domain/models/active_focus_snapshot.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/departure_config.dart';
@@ -17,10 +17,13 @@ import '../../../domain/models/enums.dart';
 import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/pending_moment.dart';
 import '../../../domain/models/route.dart';
+import '../../../domain/models/terrain_profile.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/services/focus_store.dart';
 import '../../../domain/services/focus_timer_engine.dart';
 import '../../../domain/services/narrative_engine.dart';
+import '../../../domain/services/soundscape_director.dart';
+import '../../../domain/services/terrain_profile_builder.dart';
 import '../audio/ambient_audio_service.dart';
 
 /// 一次专注会话的不可变入参（Route + 目录 + 配置 + 可选快照）。
@@ -54,6 +57,7 @@ class FocusSessionArgs {
 class FocusSessionState {
   const FocusSessionState({
     required this.effectiveSeconds,
+    required this.sessionMeters,
     required this.pauseSeconds,
     required this.distractSeconds,
     required this.distractCount,
@@ -65,6 +69,12 @@ class FocusSessionState {
     required this.ambientMix,
     required this.soundMuted,
     required this.tagName,
+    required this.pomodoroActive,
+    required this.pomodoroBreak,
+    required this.pomodoroPhaseLabel,
+    required this.pomodoroRemainingSeconds,
+    required this.pomodoroRound,
+    required this.pomodoroCycles,
     this.awayNotice,
     this.momentWhisper,
     this.encounterToastTitle,
@@ -75,6 +85,7 @@ class FocusSessionState {
   });
 
   final double effectiveSeconds;
+  final double sessionMeters;
   final double pauseSeconds;
   final double distractSeconds;
   final int distractCount;
@@ -86,6 +97,12 @@ class FocusSessionState {
   final AmbientMixLevels ambientMix;
   final bool soundMuted;
   final String tagName;
+  final bool pomodoroActive;
+  final bool pomodoroBreak;
+  final String pomodoroPhaseLabel;
+  final double pomodoroRemainingSeconds;
+  final int pomodoroRound;
+  final int pomodoroCycles;
   final String? awayNotice;
   final String? momentWhisper;
   final String? encounterToastTitle;
@@ -100,7 +117,12 @@ class FocusSessionState {
       ambientMix.wind > 0.05 ||
       ambientMix.stream > 0.05 ||
       ambientMix.campfire > 0.05 ||
-      ambientMix.rain > 0.05;
+      ambientMix.rain > 0.05 ||
+      ambientMix.birds > 0.05 ||
+      ambientMix.footsteps > 0.05 ||
+      ambientMix.leaves > 0.05 ||
+      ambientMix.snowwind > 0.05 ||
+      ambientMix.crickets > 0.05;
 }
 
 final AutoDisposeNotifierProviderFamily<
@@ -140,6 +162,10 @@ class FocusSessionController
   String? _tagNameCache;
   bool _soundMuted = false;
 
+  final SoundscapeDirector _soundscapeDirector = SoundscapeDirector();
+  List<TerrainSegment> _terrainProfile = const <TerrainSegment>[];
+  bool _autoSoundscape = true;
+
   bool _awayActive = false;
   bool _targetNotified = false;
   bool _finished = false;
@@ -169,6 +195,7 @@ class FocusSessionController
     _graceSeconds = ref.read(settingsProvider).valueOrNull?.graceSeconds ?? 0;
     _pendingMoments = restored?.pendingMoments ?? const <PendingMoment>[];
     _ambientMix = args.config.ambientMix;
+    _terrainProfile = const TerrainProfileBuilder().build(args.route);
     // 配置页试听 → 会话沿用同一 App 级音频服务；页面切换后仍持续播放。
     _audio.setMix(_soundMuted ? const AmbientMixLevels() : _ambientMix);
     final List<FocusTag> liveTags =
@@ -269,7 +296,21 @@ class FocusSessionController
     _maybeHandleTarget(route, currentWalked);
 
     if (_finished) return;
+    _maybeUpdateSoundscape(now, currentWalked);
     state = _snapshot();
+  }
+
+  void _maybeUpdateSoundscape(DateTime now, double walkedMeters) {
+    if (!_autoSoundscape || _soundMuted || _terrainProfile.isEmpty) return;
+    final AmbientMixLevels? target = _soundscapeDirector.evaluate(
+      profile: _terrainProfile,
+      meters: walkedMeters,
+      isBreak: _engine.isPomodoroBreak,
+      now: now,
+    );
+    if (target == null) return;
+    _ambientMix = target;
+    _audio.setMix(target);
   }
 
   void _maybePickMoment(
@@ -379,6 +420,7 @@ class FocusSessionController
 
   void setAmbientMix(AmbientMixLevels mix) {
     _ambientMix = mix;
+    _autoSoundscape = false;
     _audio.setMix(_soundMuted ? const AmbientMixLevels() : mix);
     state = _snapshot();
   }
@@ -460,6 +502,7 @@ class FocusSessionController
           route: arg.route,
           config: _engine.config,
           effectiveSeconds: _engine.effectiveSeconds,
+          sessionMeters: _engine.sessionMeters(),
           pauseSeconds: _engine.pauseSeconds,
           distractSeconds: _engine.distractSeconds,
           distractCount: _engine.distractCount,
@@ -493,6 +536,7 @@ class FocusSessionController
   }) {
     return FocusSessionState(
       effectiveSeconds: _engine.effectiveSeconds,
+      sessionMeters: _engine.sessionMeters(),
       pauseSeconds: _engine.pauseSeconds,
       distractSeconds: _engine.distractSeconds,
       distractCount: _engine.distractCount,
@@ -504,6 +548,20 @@ class FocusSessionController
       ambientMix: _ambientMix,
       soundMuted: _soundMuted,
       tagName: _tagName(),
+      pomodoroActive: _engine.isPomodoro,
+      pomodoroBreak: _engine.isPomodoroBreak,
+      pomodoroPhaseLabel: _engine.isPomodoro
+          ? (_engine.pomodoroPhase == PomodoroPhase.longBreak
+                ? '长歇'
+                : _engine.pomodoroPhase == PomodoroPhase.shortBreak
+                ? '歇脚'
+                : '行军')
+          : '',
+      pomodoroRemainingSeconds: _engine.isPomodoro
+          ? _engine.pomodoroPhaseRemainingSeconds
+          : 0,
+      pomodoroRound: _engine.pomodoroRound,
+      pomodoroCycles: _engine.config.pomodoroCycles,
       awayNotice: _awayNotice,
       momentWhisper: _momentWhisper,
       encounterToastTitle: _toastTitle,

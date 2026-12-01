@@ -3,9 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/app/app.dart';
 import 'package:focustrail_flutter/app/theme/app_shad_theme.dart';
-import 'package:focustrail_flutter/app/theme/app_theme.dart';
-import 'package:focustrail_flutter/app/theme/design_tokens.dart';
-import 'package:focustrail_flutter/app/theme/design_tokens_scope.dart';
+import 'package:focustrail_flutter/core/theme/design_tokens.dart';
+import 'package:focustrail_flutter/core/theme/text_styles.dart';
 import 'package:focustrail_flutter/dev/theme_preview_page.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 // ignore: depend_on_referenced_packages

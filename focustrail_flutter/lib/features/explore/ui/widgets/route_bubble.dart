@@ -3,8 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../../app/theme/app_theme.dart';
-import '../../../../app/theme/design_tokens.dart';
+import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/text_styles.dart';
 import '../../../../domain/models/route.dart';
 
 /// 地图内联气泡：选中路线的最小信息（名称 / 地区·里程·难度），点击进详情。
