@@ -22,3 +22,13 @@ focustrail_flutter/android/local.properties
 focustrail_flutter/ios/Pods/
 focustrail_flutter/ios/.symlinks/
 tools/.cache/
+.audio-tools/
+# 临时验证产物
+.phase0-tmp/
+.security/
+.workbuddy/
+.tmp-contents.json
+.tmp-page.html
+
+# scene-renderer 生成产物
+tools/scene-renderer/out/

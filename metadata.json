@@ -1,6 +1,0 @@
-{
-  "name": "FocusTrail",
-  "description": "一款在真实世界地图上徒步的极简黑白风专注工具：开始专注，即踏上真实徒步路线。",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
