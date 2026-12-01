@@ -8,53 +8,38 @@ import 'ambient_audio_backend.dart';
 import 'ambient_audio_backend_soloud.dart';
 import 'ambient_audio_platform_stub.dart'
     if (dart.library.io) 'ambient_audio_platform_io.dart';
-import 'ambient_audio_synth.dart';
-import 'ambient_audio_synth_runner.dart';
 
-/// App 级环境音服务（Web `ambientAudio.ts` 的移动端等价物）。
+/// App 级环境音服务（预录素材版）。
 ///
-/// - 合成与播放解耦：PCM 在后台 isolate 预烘焙，SoLoud 只负责播放；
+/// - 素材来自 `assets/audio/ambient/*.ogg` 与 `assets/audio/chimes/*.ogg`；
 /// - 通道增益 `0..1 × 0.45`、主增益 `0.28`，切换常数约 0.12s；
 /// - 配置页试听 → 会话沿用（同一个 App 级单例）；离开会话即 [stop]。
 class AmbientAudioService {
-  AmbientAudioService({
-    AmbientAudioBackend? backend,
-    AmbientAudioSynth synth = const AmbientAudioSynth(),
-    bool enabled = true,
-  }) : _enabled = enabled,
-       _synth = synth,
-       _backend =
-           backend ??
-           (enabled && !kIsWeb
-               ? SoloudAmbientAudioBackend()
-               : const SilentAmbientAudioBackend());
+  AmbientAudioService({AmbientAudioBackend? backend, bool enabled = true})
+    : _enabled = enabled,
+      _backend =
+          backend ??
+          (enabled && !kIsWeb
+              ? SoloudAmbientAudioBackend()
+              : const SilentAmbientAudioBackend());
 
   final bool _enabled;
-  final AmbientAudioSynth _synth;
   final AmbientAudioBackend _backend;
 
   AmbientMixLevels _mix = const AmbientMixLevels();
   AmbientMixLevels get mix => _mix;
 
-  Future<AmbientPcmBundle>? _pcmFuture;
   Future<void> _queue = Future<void>.value();
   bool _disposed = false;
   Object? _lastReportedError;
 
   bool get isEnabled => _enabled;
 
-  /// 静默后端（Web 预览 / 测试环境）无需合成 PCM。
+  /// 静默后端（Web 预览 / 测试环境）无需加载素材。
   bool get _silentBackend => _backend is SilentAmbientAudioBackend;
 
-  /// 预烘焙 PCM（App 启动空闲时调用）；不初始化音频设备。
-  Future<void> warmUp() async {
-    if (!_enabled || _disposed || _silentBackend) return;
-    try {
-      await _ensurePcm();
-    } on Object catch (error) {
-      _report(error);
-    }
-  }
+  /// 素材在首次 setMix / playChime 时按需加载；保留空实现以兼容启动调用。
+  Future<void> warmUp() => Future<void>.value();
 
   void setMix(AmbientMixLevels mix) {
     _mix = mix;
@@ -85,8 +70,7 @@ class AmbientAudioService {
   void _playChime(AmbientChime chime) {
     _enqueue(() async {
       if (!_enabled || _disposed || _silentBackend) return;
-      final AmbientPcmBundle pcm = await _ensurePcm();
-      await _backend.playChime(pcm, chime);
+      await _backend.playChime(chime);
     });
   }
 
@@ -115,31 +99,18 @@ class AmbientAudioService {
       await _backend.setVolumes(volumesForMix(mix));
       return;
     }
-    final AmbientPcmBundle pcm = await _ensurePcm();
-    await _backend.start(pcm);
+    await _backend.start();
     await _backend.setVolumes(volumesForMix(mix));
-  }
-
-  Future<AmbientPcmBundle> _ensurePcm() async {
-    final Future<AmbientPcmBundle>? existing = _pcmFuture;
-    if (existing != null) return existing;
-    final Future<AmbientPcmBundle> future = synthesizeAmbientPcmAsync(
-      synth: _synth,
-    );
-    _pcmFuture = future;
-    try {
-      return await future;
-    } on Object {
-      _pcmFuture = null;
-      rethrow;
-    }
   }
 
   bool _hasAnyLevel(AmbientMixLevels mix) =>
       mix.wind > 0.01 ||
       mix.stream > 0.01 ||
       mix.campfire > 0.01 ||
-      mix.rain > 0.01;
+      mix.rain > 0.01 ||
+      mix.birds > 0.01 ||
+      mix.footsteps > 0.01 ||
+      mix.leaves > 0.01;
 
   void _enqueue(Future<void> Function() action) {
     _queue = _queue.then((_) => action()).catchError((

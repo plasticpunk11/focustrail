@@ -1,86 +1,10 @@
-import 'dart:math' as math;
-import 'dart:typed_data';
-
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:focustrail_flutter/domain/models/departure_config.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/features/focus_session/audio/ambient_audio_backend.dart';
 import 'package:focustrail_flutter/features/focus_session/audio/ambient_audio_service.dart';
-import 'package:focustrail_flutter/features/focus_session/audio/ambient_audio_synth.dart';
 
 void main() {
-  group('AmbientAudioSynth', () {
-    const AmbientAudioSynth synth = AmbientAudioSynth();
-
-    test('合成 4 通道循环与两种铃音，WAV 头合法', () {
-      final AmbientPcmBundle pcm = synth.build();
-
-      expect(pcm.loops.length, 4);
-      expect(pcm.loops.keys.toSet(), AmbientSoundChannel.values.toSet());
-
-      for (final Uint8List wav in <Uint8List>[
-        ...pcm.loops.values,
-        pcm.completionChime,
-        pcm.milestoneChime,
-      ]) {
-        expect(_ascii(wav, 0, 4), 'RIFF');
-        expect(_ascii(wav, 8, 4), 'WAVE');
-        expect(_ascii(wav, 12, 4), 'fmt ');
-        expect(_u32(wav, 24), 44100, reason: '采样率');
-        expect(_u16(wav, 22), 1, reason: '单声道');
-        expect(_u16(wav, 34), 16, reason: '16-bit');
-        expect(_u32(wav, 40), wav.length - 44, reason: 'data 长度');
-      }
-
-      for (final Uint8List wav in pcm.loops.values) {
-        expect(_u32(wav, 40), 44100 * 4 * 2, reason: '4 秒循环');
-      }
-      // 结算铃 2.35s，里程碑铃 1.05s。
-      expect(_u32(pcm.completionChime, 40), closeTo(2.35 * 44100 * 2, 4));
-      expect(_u32(pcm.milestoneChime, 40), closeTo(1.05 * 44100 * 2, 4));
-    });
-
-    test('合成确定性：相同种子输出逐字节一致', () {
-      final AmbientPcmBundle a = synth.build();
-      final AmbientPcmBundle b = synth.build();
-      for (final AmbientSoundChannel channel in AmbientSoundChannel.values) {
-        expect(a.loops[channel], b.loops[channel]);
-      }
-      expect(a.completionChime, b.completionChime);
-      expect(a.milestoneChime, b.milestoneChime);
-    });
-
-    test('四通道均有能量且循环接缝连续', () {
-      final AmbientPcmBundle pcm = synth.build();
-      for (final MapEntry<AmbientSoundChannel, Uint8List> entry
-          in pcm.loops.entries) {
-        final Int16List samples = _samples(entry.value);
-        final double rms = _rms(samples);
-        expect(rms, greaterThan(0.01), reason: entry.key.wire);
-        // 循环点：末尾样本与首样本应按原始连续噪声衔接。
-        final double seam = (samples.first - samples.last).abs() / 32768;
-        expect(seam, lessThan(0.08), reason: '${entry.key.wire} 接缝');
-      }
-    });
-
-    test('铃音峰值符合 Web 幅度且无削波', () {
-      final AmbientPcmBundle pcm = synth.build();
-      for (final Uint8List wav in <Uint8List>[
-        pcm.completionChime,
-        pcm.milestoneChime,
-      ]) {
-        final Int16List samples = _samples(wav);
-        final int peak = samples.fold<int>(
-          0,
-          (int acc, int value) => value.abs() > acc ? value.abs() : acc,
-        );
-        expect(peak, greaterThan(0));
-        expect(peak, lessThan(32767 * 0.2));
-      }
-    });
-  });
-
   group('通道增益', () {
     test('档位 × 0.45 × 0.28，并夹取 0..1', () {
       expect(ambientChannelVolume(1), closeTo(0.126, 1e-9));
@@ -90,26 +14,59 @@ void main() {
     });
   });
 
+  group('AmbientMixLevels 7 声部', () {
+    test('levelFor / withChannel 覆盖新声部', () {
+      const AmbientMixLevels mix = AmbientMixLevels(birds: 0.4);
+      expect(mix.levelFor(AmbientSoundChannel.birds), 0.4);
+      final AmbientMixLevels updated = mix.withChannel(
+        AmbientSoundChannel.leaves,
+        0.7,
+      );
+      expect(updated.leaves, 0.7);
+      expect(updated.birds, 0.4);
+    });
+
+    test('旧 4 键 JSON 兼容，新键默认 0', () {
+      final AmbientMixLevels mix = AmbientMixLevels.fromJson(
+        <String, dynamic>{'wind': 0.5, 'rain': 1.0},
+      );
+      expect(mix.wind, 0.5);
+      expect(mix.rain, 1.0);
+      expect(mix.birds, 0);
+      expect(mix.footsteps, 0);
+      expect(mix.leaves, 0);
+    });
+
+    test('toJson 输出全部 7 个通道键', () {
+      final Set<String> keys = const AmbientMixLevels().toJson().keys.toSet();
+      expect(
+        keys,
+        AmbientSoundChannel.values.map((AmbientSoundChannel c) => c.wire).toSet(),
+      );
+    });
+
+    test('volumesForMix 返回 7 个通道', () {
+      final Map<AmbientSoundChannel, double> volumes = volumesForMix(
+        const AmbientMixLevels(),
+      );
+      expect(volumes.keys.toSet(), AmbientSoundChannel.values.toSet());
+    });
+  });
+
   group('AmbientAudioService', () {
     late _RecordingBackend backend;
     late AmbientAudioService service;
 
-    AmbientAudioSynth fastSynth() => const AmbientAudioSynth(
-      sampleRate: 8000,
-      loopSeconds: 0.2,
-      loopCrossfadeSeconds: 0.01,
-    );
-
     setUp(() {
       backend = _RecordingBackend();
-      service = AmbientAudioService(backend: backend, synth: fastSynth());
+      service = AmbientAudioService(backend: backend);
     });
 
     tearDown(() async {
       await service.dispose();
     });
 
-    test('有音量时加载 PCM 并应用通道增益', () async {
+    test('有音量时加载素材并应用通道增益', () async {
       service.setMix(const AmbientMixLevels(wind: 0.75, rain: 1));
       await service.pendingWork;
 
@@ -125,7 +82,7 @@ void main() {
       expect(backend.lastVolumes![AmbientSoundChannel.stream], 0);
     });
 
-    test('全零混音不加载 PCM，只把声部降到 0', () async {
+    test('全零混音不加载素材，只把声部降到 0', () async {
       service.setMix(const AmbientMixLevels());
       await service.pendingWork;
 
@@ -186,7 +143,6 @@ void main() {
       final _RecordingBackend silentBackend = _RecordingBackend();
       final AmbientAudioService disabled = AmbientAudioService(
         backend: silentBackend,
-        synth: fastSynth(),
         enabled: false,
       );
       disabled.setMix(const AmbientMixLevels(wind: 1));
@@ -208,18 +164,16 @@ class _RecordingBackend implements AmbientAudioBackend {
   int resumes = 0;
   int disposes = 0;
   bool failNextStart = false;
-  AmbientPcmBundle? lastPcm;
   Map<AmbientSoundChannel, double>? lastVolumes;
   final List<AmbientChime> chimes = <AmbientChime>[];
 
   @override
-  Future<void> start(AmbientPcmBundle pcm) async {
+  Future<void> start() async {
     starts += 1;
     if (failNextStart) {
       failNextStart = false;
       throw StateError('start failed');
     }
-    lastPcm = pcm;
   }
 
   @override
@@ -231,7 +185,7 @@ class _RecordingBackend implements AmbientAudioBackend {
   }
 
   @override
-  Future<void> playChime(AmbientPcmBundle pcm, AmbientChime chime) async {
+  Future<void> playChime(AmbientChime chime) async {
     chimes.add(chime);
   }
 
@@ -249,31 +203,4 @@ class _RecordingBackend implements AmbientAudioBackend {
   Future<void> dispose() async {
     disposes += 1;
   }
-}
-
-String _ascii(Uint8List bytes, int offset, int length) =>
-    String.fromCharCodes(bytes.sublist(offset, offset + length));
-
-int _u16(Uint8List bytes, int offset) =>
-    ByteData.sublistView(bytes).getUint16(offset, Endian.little);
-
-int _u32(Uint8List bytes, int offset) =>
-    ByteData.sublistView(bytes).getUint32(offset, Endian.little);
-
-Int16List _samples(Uint8List wav) {
-  final ByteData data = ByteData.sublistView(wav, 44);
-  final Int16List samples = Int16List((wav.length - 44) ~/ 2);
-  for (int i = 0; i < samples.length; i += 1) {
-    samples[i] = data.getInt16(i * 2, Endian.little);
-  }
-  return samples;
-}
-
-double _rms(Int16List samples) {
-  double sum = 0;
-  for (final int sample in samples) {
-    final double value = sample / 32768;
-    sum += value * value;
-  }
-  return samples.isEmpty ? 0 : math.sqrt(sum / samples.length);
 }

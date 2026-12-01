@@ -1,12 +1,9 @@
-import 'dart:typed_data';
-
 import 'package:flutter_soloud/flutter_soloud.dart';
 
 import '../../../domain/models/enums.dart';
 import 'ambient_audio_backend.dart';
-import 'ambient_audio_synth.dart';
 
-/// flutter_soloud 后端：4 个循环声部 + 2 个一次性铃音声部。
+/// flutter_soloud 后端：按通道从 assets 加载循环声部 + 2 个一次性铃音。
 class SoloudAmbientAudioBackend implements AmbientAudioBackend {
   SoloudAmbientAudioBackend({SoLoud? soloud})
     : _soloud = soloud ?? SoLoud.instance;
@@ -24,14 +21,17 @@ class SoloudAmbientAudioBackend implements AmbientAudioBackend {
   bool _initialized = false;
   bool _disposed = false;
 
+  static String _loopAsset(AmbientSoundChannel channel) =>
+      'assets/audio/ambient/${channel.wire}.ogg';
+
   @override
-  Future<void> start(AmbientPcmBundle pcm) async {
+  Future<void> start() async {
     if (_disposed) return;
-    await _ensureInitialized(pcm);
+    await _ensureInitialized();
     _ensureLoops();
   }
 
-  Future<void> _ensureInitialized(AmbientPcmBundle pcm) async {
+  Future<void> _ensureInitialized() async {
     if (_initialized) return;
     if (!_soloud.isInitialized) {
       await _soloud.init(
@@ -42,23 +42,14 @@ class SoloudAmbientAudioBackend implements AmbientAudioBackend {
       );
     }
     _soloud.setGlobalVolume(1);
-    for (final MapEntry<AmbientSoundChannel, Uint8List> entry
-        in pcm.loops.entries) {
-      _loopSources[entry.key] = await _soloud.loadMem(
-        'ambient_${entry.key.wire}.wav',
-        entry.value,
-        mode: LoadMode.memory,
-      );
+    for (final AmbientSoundChannel channel in AmbientSoundChannel.values) {
+      _loopSources[channel] = await _soloud.loadAsset(_loopAsset(channel));
     }
-    _completionSource = await _soloud.loadMem(
-      'ambient_chime_completion.wav',
-      pcm.completionChime,
-      mode: LoadMode.memory,
+    _completionSource = await _soloud.loadAsset(
+      'assets/audio/chimes/completion.ogg',
     );
-    _milestoneSource = await _soloud.loadMem(
-      'ambient_chime_milestone.wav',
-      pcm.milestoneChime,
-      mode: LoadMode.memory,
+    _milestoneSource = await _soloud.loadAsset(
+      'assets/audio/chimes/milestone.ogg',
     );
     _initialized = true;
   }
@@ -93,9 +84,9 @@ class SoloudAmbientAudioBackend implements AmbientAudioBackend {
   }
 
   @override
-  Future<void> playChime(AmbientPcmBundle pcm, AmbientChime chime) async {
+  Future<void> playChime(AmbientChime chime) async {
     if (_disposed) return;
-    await _ensureInitialized(pcm);
+    await _ensureInitialized();
     final AudioSource? source = switch (chime) {
       AmbientChime.completion => _completionSource,
       AmbientChime.milestone => _milestoneSource,
