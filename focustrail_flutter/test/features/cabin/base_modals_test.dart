@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focustrail_flutter/app/overlay_controller.dart';
+import 'package:focustrail_flutter/core/overlay/overlay_controller.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
 import 'package:focustrail_flutter/data/repositories/settings_repository.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
@@ -107,8 +107,8 @@ void main() {
     await tester.enterText(fields.at(1), '3400');
     await tester.enterText(fields.at(2), '测试照片配文，记录晨雾中的山脊。');
 
-    await tester.ensureVisible(find.text('挂到基地照片墙'));
-    await tester.tap(find.text('挂到基地照片墙'));
+    await tester.ensureVisible(find.text('挂到旅途照片'));
+    await tester.tap(find.text('挂到旅途照片'));
     await tester.pumpAndSettle();
 
     expect(find.text('山野影集 (5)'), findsOneWidget);
@@ -145,6 +145,9 @@ void main() {
     expect(find.text('山行者的基地'), findsWidgets);
     expect(find.text('Lv.2 · 山脊基地'), findsOneWidget);
     expect(find.text('壁炉 Lv.2'), findsOneWidget);
+    expect(find.text('当前昼夜：白昼'), findsOneWidget);
+    expect(find.text('卧室场景保持固定白天'), findsOneWidget);
+    expect(find.text('每完成 2 条或 5 条徒步路线，基地将解锁更高阶的室内陈设'), findsNothing);
 
     await tester.tap(find.byIcon(LucideIcons.penLine));
     await tester.pumpAndSettle();

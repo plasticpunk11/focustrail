@@ -2,16 +2,16 @@ import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
-import '../../../../app/overlay_controller.dart';
-import '../../../../app/providers.dart';
-import '../../../../app/theme/app_theme.dart';
-import '../../../../app/theme/design_tokens.dart';
+import '../../../../core/overlay/overlay_controller.dart';
+import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_input.dart';
 import '../../../../core/widgets/app_select.dart';
 import '../../../../core/widgets/app_spinner.dart';
 import '../../../../core/widgets/app_surface.dart';
 import '../../../../core/widgets/fullscreen_page.dart';
+import '../../../../data/providers.dart';
 import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/route.dart';
 import '../../../../domain/models/trip_photo.dart';
@@ -38,7 +38,7 @@ const List<(String, String)> kPresetImages = <(String, String)>[
   ('冷杉晨雾', 'assets/images/splash_mist_forest_1795256401111.jpg'),
 ];
 
-/// 照片墙 · 山野影集（对齐 `BaseModals.tsx` 的 `PhotoAlbumModal`）。
+/// 旅途照片 · 山野影集（对齐 `BaseModals.tsx` 的 `PhotoAlbumModal`）。
 class PhotoAlbumModal extends ConsumerStatefulWidget {
   const PhotoAlbumModal({super.key});
 
@@ -92,7 +92,7 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
 
     return FullscreenPage(
       title: '山野影集 (${photos.length})',
-      subtitle: '照片墙 · 记忆定格',
+      subtitle: '旅途照片 · 记忆定格',
       onClose: _close,
       trailing: selected == null
           ? AppButton(
@@ -265,7 +265,7 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
         ],
         const SizedBox(height: 20),
         AppButton(
-          label: '挂到基地照片墙',
+          label: '挂到旅途照片',
           expand: true,
           isBusy: _saving,
           onPressed: _save,
@@ -289,7 +289,7 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
             GestureDetector(
               onTap: () => setState(() => _selectedPhotoId = null),
               child: Text(
-                '← 返回照片墙',
+                '← 返回照片列表',
                 style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
               ),
             ),
@@ -426,7 +426,7 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
                 Icon(LucideIcons.camera, size: 26, color: tokens.inkMuted),
                 const SizedBox(height: 8),
                 Text(
-                  '照片墙还是空的',
+                  '还没有旅途照片',
                   style: AppTextStyles.sans(
                     size: 14,
                     weight: FontWeight.w500,

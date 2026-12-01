@@ -6,16 +6,11 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:focustrail_flutter/app/theme/design_tokens.dart';
+import 'package:focustrail_flutter/core/theme/design_tokens.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/encounter.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
-import 'package:focustrail_flutter/features/cabin/controller/cabin_controller.dart';
-import 'package:focustrail_flutter/features/cabin/ui/painters/cabin_scene_painter.dart';
-import 'package:focustrail_flutter/features/cabin/ui/scene/cabin_palette.dart';
-import 'package:focustrail_flutter/features/cabin/ui/scene/cabin_scene_motion.dart';
 import 'package:focustrail_flutter/shared/painting/elevation_profile_painter.dart';
 import 'package:focustrail_flutter/shared/painting/postcard_painter.dart';
 import 'package:focustrail_flutter/shared/painting/share_poster_painter.dart';
@@ -177,41 +172,6 @@ void main() {
     );
     image.dispose();
   });
-
-  for (final bool night in <bool>[false, true]) {
-    testWidgets('基地场景 · ${night ? '夜间' : '白天'}', (WidgetTester tester) async {
-      await _setSurface(tester, const Size(430, 760));
-      const CabinStats stats = CabinStats(
-        journalCount: 3,
-        photoCount: 4,
-        souvenirCount: 4,
-        encounterCount: 8,
-        completedCount: 3,
-        totalFocusSeconds: 45 * 3600,
-        unlockedPropKeys: <CabinPropKey>{
-          CabinPropKey.marmotFigurine,
-          CabinPropKey.craneTotem,
-          CabinPropKey.alpineCairn,
-          CabinPropKey.starLantern,
-        },
-      );
-      await tester.pumpWidget(
-        _frame(
-          const Size(430, 760),
-          _CabinGolden(
-            boundaryKey: ValueKey<String>('cabin-${night ? 'night' : 'day'}'),
-            palette: night ? CabinPalette.night : CabinPalette.day,
-            stats: stats,
-          ),
-        ),
-      );
-      await tester.pump(const Duration(milliseconds: 16));
-      await expectLater(
-        find.byKey(ValueKey<String>('cabin-${night ? 'night' : 'day'}')),
-        matchesGoldenFile('goldens/cabin_${night ? 'night' : 'day'}.png'),
-      );
-    });
-  }
 }
 
 Future<void> _setSurface(WidgetTester tester, Size size) async {
@@ -261,48 +221,4 @@ Future<void> _loadAppFonts() async {
   await load('JetBrainsMono', <String>[
     'assets/fonts/JetBrainsMono-Variable.ttf',
   ]);
-}
-
-class _CabinGolden extends StatefulWidget {
-  const _CabinGolden({
-    required this.boundaryKey,
-    required this.palette,
-    required this.stats,
-  });
-
-  final Key boundaryKey;
-  final CabinPalette palette;
-  final CabinStats stats;
-
-  @override
-  State<_CabinGolden> createState() => _CabinGoldenState();
-}
-
-class _CabinGoldenState extends State<_CabinGolden>
-    with SingleTickerProviderStateMixin {
-  late final CabinSceneMotion _motion = CabinSceneMotion(
-    vsync: this,
-    animate: false,
-  );
-
-  @override
-  void dispose() {
-    _motion.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return RepaintBoundary(
-      key: widget.boundaryKey,
-      child: CustomPaint(
-        size: const Size(430, 760),
-        painter: CabinScenePainter(
-          palette: widget.palette,
-          stats: widget.stats,
-          motion: _motion,
-        ),
-      ),
-    );
-  }
 }

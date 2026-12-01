@@ -19,7 +19,10 @@ enum TabKey implements WireEnum {
   static TabKey fromWire(String value) => _byWire(values, value, 'TabKey');
 }
 
-/// 专注分钟 → 里程（米/分钟）的换算率。
+/// 每有效专注 1 分钟沿路线前进的固定米数。
+const int kMetersPerFocusMinute = 100;
+
+/// 历史会话换算率，仅用于读取旧数据与历史对拍；新产品会话固定为 100 米/分钟。
 enum ConvertRate implements WireEnum {
   rate50(50),
   rate100(100),
@@ -57,12 +60,17 @@ enum MapStyle implements WireEnum {
   static MapStyle fromWire(String value) => _byWire(values, value, 'MapStyle');
 }
 
-/// 环境声通道。
+/// 环境声通道（9 声部）。
 enum AmbientSoundChannel implements WireEnum {
   wind('wind'),
   stream('stream'),
   campfire('campfire'),
-  rain('rain');
+  rain('rain'),
+  birds('birds'),
+  footsteps('footsteps'),
+  leaves('leaves'),
+  snowwind('snowwind'),
+  crickets('crickets');
 
   const AmbientSoundChannel(this.wire);
 
@@ -79,7 +87,12 @@ enum AmbientSoundType implements WireEnum {
   wind('wind', AmbientSoundChannel.wind),
   stream('stream', AmbientSoundChannel.stream),
   campfire('campfire', AmbientSoundChannel.campfire),
-  rain('rain', AmbientSoundChannel.rain);
+  rain('rain', AmbientSoundChannel.rain),
+  birds('birds', AmbientSoundChannel.birds),
+  footsteps('footsteps', AmbientSoundChannel.footsteps),
+  leaves('leaves', AmbientSoundChannel.leaves),
+  snowwind('snowwind', AmbientSoundChannel.snowwind),
+  crickets('crickets', AmbientSoundChannel.crickets);
 
   const AmbientSoundType(this.wire, this.channel);
 
@@ -94,7 +107,8 @@ enum AmbientSoundType implements WireEnum {
 /// 计时模式。
 enum TimerMode implements WireEnum {
   countdown('countdown'),
-  countup('countup');
+  countup('countup'),
+  pomodoro('pomodoro');
 
   const TimerMode(this.wire);
 

@@ -62,6 +62,8 @@ class FocusSession {
   final double pauseSeconds;
   final double distractSeconds;
   final int distractCount;
+
+  /// 历史会话换算率；新会话统一记录 100 米/分钟。
   final ConvertRate convertRate;
   final String? tagId;
   final TimerMode? timerMode;

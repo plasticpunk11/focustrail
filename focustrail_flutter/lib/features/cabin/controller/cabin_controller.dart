@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../app/providers.dart';
 import '../../../core/clock.dart';
+import '../../../data/providers.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/encounter.dart';
 import '../../../domain/models/enums.dart';

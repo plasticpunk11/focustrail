@@ -4,7 +4,7 @@ import 'package:drift/drift.dart';
 @DataClassName('AppSettingsRow')
 class AppSettings extends Table {
   IntColumn get id => integer().withDefault(const Constant(1))();
-  TextColumn get theme => text().withDefault(const Constant('dark'))();
+  TextColumn get theme => text().withDefault(const Constant('light'))();
   TextColumn get mapStyle => text().withDefault(const Constant('auto'))();
   IntColumn get convertRate => integer().withDefault(const Constant(100))();
   IntColumn get dailyGoalMinutes => integer().withDefault(const Constant(60))();

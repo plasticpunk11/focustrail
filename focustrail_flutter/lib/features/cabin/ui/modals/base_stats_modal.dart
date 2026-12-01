@@ -4,10 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../app/derived_providers.dart';
-import '../../../../app/overlay_controller.dart';
-import '../../../../app/providers.dart';
-import '../../../../app/theme/app_theme.dart';
-import '../../../../app/theme/design_tokens.dart';
+import '../../../../core/overlay/overlay_controller.dart';
+import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/text_styles.dart';
 import '../../../../core/utils/format.dart';
 import '../../../../core/widgets/app_input.dart';
 import '../../../../core/widgets/app_section_header.dart';
@@ -15,13 +14,14 @@ import '../../../../core/widgets/app_separator.dart';
 import '../../../../core/widgets/app_spinner.dart';
 import '../../../../core/widgets/app_surface.dart';
 import '../../../../core/widgets/fullscreen_page.dart';
+import '../../../../data/providers.dart';
 import '../../../../domain/models/achievement.dart';
 import '../../../../domain/models/app_state_data.dart';
 import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/user_settings.dart';
 import '../../controller/cabin_controller.dart';
 
-/// 沙发 · 基地手账（对齐 `BaseModals.tsx` 的 `BaseStatsModal`）。
+/// FocusTrail 基地档案；保留累计数据，并说明 CozyRoom 固定白天场景。
 class BaseStatsModal extends ConsumerStatefulWidget {
   const BaseStatsModal({super.key});
 
@@ -47,6 +47,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
         ref.watch(settingsProvider).valueOrNull ?? UserSettings.defaults();
     final AppStateData? appState = ref.watch(appStateProvider).valueOrNull;
     final CabinStats stats = ref.watch(cabinStatsProvider);
+    final bool isNight = ref.watch(cabinIsNightProvider);
     final double totalFocus = ref.watch(totalFocusSecondsProvider);
     final double totalWalked = ref.watch(totalWalkedMetersProvider);
     final List<AchievementProgress> achievements = ref.watch(
@@ -72,7 +73,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
 
     return FullscreenPage(
       title: '${settings.nickname}的基地',
-      subtitle: '沙发休整 · 基地档案',
+      subtitle: 'CozyRoom 卧室 · 基地档案',
       onClose: _close,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
@@ -116,6 +117,35 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
                       style: AppTextStyles.mono(
                         size: 12,
                         color: tokens.inkSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: <Widget>[
+                    Icon(
+                      isNight ? LucideIcons.moon : LucideIcons.sun,
+                      size: 15,
+                      color: tokens.inkMuted,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      '当前昼夜：${isNight ? '星夜' : '白昼'}',
+                      style: AppTextStyles.sans(
+                        size: 12,
+                        color: tokens.inkSecondary,
+                      ),
+                    ),
+                    const Spacer(),
+                    Flexible(
+                      child: Text(
+                        '卧室场景保持固定白天',
+                        textAlign: TextAlign.right,
+                        style: AppTextStyles.sans(
+                          size: 11,
+                          color: tokens.inkMuted,
+                        ),
                       ),
                     ),
                   ],
@@ -224,14 +254,14 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
             ),
           ),
           const SizedBox(height: 20),
-          const AppSectionHeader(title: '室内物件索引', showDivider: false),
+          const AppSectionHeader(title: 'FocusTrail 基地索引', showDivider: false),
           const SizedBox(height: 8),
           Row(
             children: <Widget>[
               Expanded(
                 child: _IndexTile(
                   icon: LucideIcons.bookOpen,
-                  label: '书桌 · 日记',
+                  label: '山行日记',
                   count: '${stats.journalCount}',
                   tokens: tokens,
                   onTap: () => _jump(
@@ -243,7 +273,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
               Expanded(
                 child: _IndexTile(
                   icon: LucideIcons.camera,
-                  label: '照片墙 · 影集',
+                  label: '旅途照片',
                   count: '${stats.photoCount}',
                   tokens: tokens,
                   onTap: () =>
@@ -258,7 +288,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
               Expanded(
                 child: _IndexTile(
                   icon: LucideIcons.sparkles,
-                  label: '陈列柜 · 纪念品',
+                  label: '纪念品收藏册',
                   count: '${stats.souvenirCount}/${catalog.routes.length}',
                   tokens: tokens,
                   onTap: () =>
@@ -269,7 +299,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
               Expanded(
                 child: _IndexTile(
                   icon: LucideIcons.award,
-                  label: '壁炉 · 成就',
+                  label: '成就图鉴',
                   count: '$unlockedAchievements/${achievements.length}',
                   tokens: tokens,
                   onTap: () =>
@@ -281,7 +311,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
           const SizedBox(height: 10),
           _IndexTile(
             icon: LucideIcons.eye,
-            label: '明信片架 · 沿途野生物与风景奇遇',
+            label: '奇遇明信片册 · 沿途野生物与风景',
             count: '${stats.encounterCount}/${catalog.encounters.length}',
             tokens: tokens,
             onTap: () => _jump(const BookOverlay(kind: BookKind.encounter)),
@@ -294,7 +324,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
               const SizedBox(width: 5),
               Flexible(
                 child: Text(
-                  '每完成 2 条或 5 条徒步路线，基地将解锁更高阶的室内陈设',
+                  'FocusTrail 累计数据保留在基地档案；CozyRoom 卧室家具可自由布置',
                   textAlign: TextAlign.center,
                   style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
                 ),

@@ -22,8 +22,9 @@ class UserSettings {
   });
 
   /// Web `createInitialState().settings` 的默认值。
+  /// 默认采用浅色（明亮黑白）主题，与当前重设计方向一致。
   factory UserSettings.defaults() => const UserSettings(
-    theme: AppThemeMode.dark,
+    theme: AppThemeMode.light,
     mapStyle: MapStyle.auto,
     convertRate: ConvertRate.rate100,
     dailyGoalMinutes: 60,
