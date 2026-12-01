@@ -1,0 +1,76 @@
+{
+  "capturedAt": "2026-11-27",
+  "method": "offline_formula_render",
+  "note": "当前 Windows 环境无 Android SDK/AVD，以下图像由 CozyRoom 源公式、默认布局、角色分层与原始 PNG 离线渲染；不是 Android 真机/模拟器截图。",
+  "sourceProject": "C:\\Users\\tianc\\Downloads\\cozyroom",
+  "logicalViewports": [
+    { "width": 320, "height": 640 },
+    { "width": 390, "height": 844 },
+    { "width": 430, "height": 932 }
+  ],
+  "files": [
+    {
+      "file": "cozyroom_320x640_full.png",
+      "width": 320,
+      "height": 640,
+      "bytes": 146786,
+      "sha256": "8193735E51FCEC7E4E9E3D3128F439773478317DE016CFFB0F169FF2D625A6A0"
+    },
+    {
+      "file": "cozyroom_320x640_hud.png",
+      "width": 320,
+      "height": 640,
+      "bytes": 8375,
+      "sha256": "E1D4A470AC4F302D091DEBCD02CBA146115A0B333CBA4EFE3076088A3469CC94"
+    },
+    {
+      "file": "cozyroom_320x640_scene.png",
+      "width": 320,
+      "height": 640,
+      "bytes": 138290,
+      "sha256": "8B2175B0AA309BFAE599E5119DDFC942F7D8830704705E09476F1D9AF2D62129"
+    },
+    {
+      "file": "cozyroom_390x844_full.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 213017,
+      "sha256": "0B0236B87B5B8A13EAE0E981D626ADA68F5A28C5A4B8FA11B961AC79F958A4B7"
+    },
+    {
+      "file": "cozyroom_390x844_hud.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 8934,
+      "sha256": "BCEF9102BD8157B0B4C7FAA7CEEB6060D79BC542CE1AFF098FB5F749EDA64D9F"
+    },
+    {
+      "file": "cozyroom_390x844_scene.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 202521,
+      "sha256": "ADDEB8B57B6C4A36DA0A284EF44F1A576F9DF5B69F4EFAFD1C21FCD6A8065BDA"
+    },
+    {
+      "file": "cozyroom_430x932_full.png",
+      "width": 430,
+      "height": 932,
+      "bytes": 252712,
+      "sha256": "495D247B6378E438B3EF330FD2664725504E61C66B32C18DEB46B1AE4D9AE8DC"
+    },
+    {
+      "file": "cozyroom_430x932_hud.png",
+      "width": 430,
+      "height": 932,
+      "bytes": 9251,
+      "sha256": "59CA72D1C00A77A74D0BEB03E35B91ABC2FCED72727A4ECF6F7754DFFD3B98E7"
+    },
+    {
+      "file": "cozyroom_430x932_scene.png",
+      "width": 430,
+      "height": 932,
+      "bytes": 241933,
+      "sha256": "A50A1F5AFCC77B2DFB3DFAA5DFB2A6A03BBAB080E729DF5F56567AA76EEF6A1F"
+    }
+  ]
+}

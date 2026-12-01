@@ -18,7 +18,7 @@
 
 ### 1.1 一句话定位
 
-FocusTrail 是一款「在真实世界地图上徒步的专注训练工具」：用户每专注 1 分钟，就在一条真实徒步路线（武功山、富士山、TMB 环线等）上按选定换算率前进对应米数，把枯燥的专注计时变成一场有里程碑、有奇遇、有纪念品的山野旅程。
+FocusTrail 是一款「在真实世界地图上徒步的专注训练工具」：用户每专注 1 分钟，就在一条真实徒步路线（武功山、富士山、TMB 环线等）上固定前进 100 米，把枯燥的专注计时变成一场可分多次专注、随时扎营续走的山野旅程。
 
 ### 1.2 核心理念
 
@@ -30,7 +30,7 @@ FocusTrail 是一款「在真实世界地图上徒步的专注训练工具」：
 ### 1.3 核心循环（Core Loop）
 
 ```
-选择路线 → 配置出发（时长/模式/标签/换算率/环境音）
+选择路线 → 配置出发（时长/模式/标签/环境音）
     → 专注计时（旅者在 1:1 真实轨迹上行进）
         → 途中：里程碑播报 / 奇遇解锁 / 随笔与照片生成
     → 结算（行程统计 + 沿途拾光 + 奇遇明信片 + 纪念品）
@@ -116,7 +116,7 @@ FocusTrail 是一款「在真实世界地图上徒步的专注训练工具」：
   - 点击打开路线详情覆盖层。
 - **推荐路线卡（StarterCard）**（无进行中旅程时）：展示 3 条免费路线，点击直接进入出发配置。
 - **按钮行**：「继续徒步」（有旅程→出发配置；无→跳转探索 Tab）/「换一条路线」（跳转探索）。
-- **今日专注卡**：今日专注分钟 / 每日目标（默认 60 分钟，可设 15–240）；换算率提示「1 分钟 = X 米」；右侧 88×88 环形进度环，中心显示连续专注天数（streak）。
+- **今日专注卡**：今日专注分钟 / 每日目标（默认 60 分钟，可设 15–240）；固定提示「1 分钟 = 100 米」；右侧 88×88 环形进度环，中心显示连续专注天数（streak）。
 
 ### F2 探索页（Explore）
 
@@ -153,7 +153,6 @@ FocusTrail 是一款「在真实世界地图上徒步的专注训练工具」：
 | 专注标签 | 默认 5 个：深度工作 / 学业备考 / 阅读研习 / 写作创作 / 静心探索 | 支持选择、新建（自定义标签）、删除；记忆上次选择 |
 | 计时模式 | 倒计时 / 正计时 | 记忆上次选择 |
 | 时长 | 预设 25 / 45 / 60 / 90 / 120 分钟 + 滑杆自由调节（范围 5–240 分钟） | 仅倒计时模式生效目标；正计时模式固定按 240 上限自由计时 |
-| 换算档位 | 50 / 100 / 200 米每分钟 | 修改即时写入全局设置 |
 | 环境音 | 4 通道：山风 / 溪流 / 营火 / 细雨 | 开关（默认音量 0.75）+ 独立音量滑杆；试听走 App 级音频服务 |
 | 防分心 | focusModeSync 开关 | 决定切出是否参与宽限判定 |
 | 倍速 | 1× / 60× | 60× 为演示模拟倍速（快照/断言强制仅这两个值） |
@@ -186,15 +185,15 @@ FocusTrail 是一款「在真实世界地图上徒步的专注训练工具」：
 - **目标与自动结算**：
   - 倒计时：`effectiveSeconds >= durationMinutes × 60` 即达标，弹结算 Prompt；可接受超时继续（isOvertime）。
   - 正计时：硬上限 **240 分钟**，达上限自动结算。
-- **里程折算**：`sessionMeters = effectiveSeconds ÷ 60 × convertRate`（convertRate ∈ {50, 100, 200} 米/分钟）。
-- **快照持久化**：每 **5 秒**一次（按 `floor(effectiveSeconds/5)` 分桶去重；`effectiveSeconds > 0` 才写）；字段含路线 id、完整出发配置、开始时间、三类秒数、分心计数、pendingMoments、保存时刻。进程被杀后可完整恢复；`dispose` 时若有有效时长且未结算则自动落快照。
+- **里程折算**：`sessionMeters = effectiveSeconds ÷ 60 × 100`（固定 100 米/分钟，不提供用户档位）。一次专注只代表路线中的一段；中断、暂停或提前结束均保留累计进度，下次从断点继续。
+- **快照持久化**：每 **5 秒**一次（按 `floor(effectiveSeconds/5)` 分桶去重；`effectiveSeconds > 0` 才写）；字段含路线 id、完整出发配置、开始时间、三类秒数、分心计数、pendingMoments、保存时刻。进程被杀后可完整恢复；`dispose` 时若有有效时长且未结算则自动落快照。旧版带换算档位的快照保留迁移前累计里程，恢复后仅新增时长按 100 米/分钟推进。
 - **恢复会话**：恢复后处于运行态（非暂停）；倒计时已达标直接置 `targetReached`；调用 `suppressAnnouncementsThrough()` 抑制已越过里程碑的重复播报。
 - **里程碑实时播报**：当前已越过且基准未越过的里程碑按索引播报，防止重播。
 
 ### F4 结算页（Settlement）
 
 - **头部**：标题按结果切换「抵达路线终点 / 今日扎营休息」+ 本次标签名 + 路线名。
-- **统计卡**：有效专注时长、本次行进里程、路线累计进度 %。
+- **统计卡**：有效专注时长、本次行进里程、路线累计进度 %；未抵达终点时提示「断点已保存，下次从当前位置继续」。
 - **沿途拾光区**：「本程沿途拾光 · 随笔与拍摄（已自动保存至基地）」：
   - 照片卡 → 点击进入 PhotoLightbox 全屏查看；
   - 随笔日记卡 → 提示「已收录进基地书桌『山行日记』」。
@@ -280,14 +279,13 @@ FocusTrail 是一款「在真实世界地图上徒步的专注训练工具」：
 3. **免费开放路线列表**。
 4. **右上角「恢复购买」**：`restorePurchases`，Toast 显示恢复条数（Demo 实现不改变状态）。
 
-### F9 设置（Settings，全屏页，12 项）
+### F9 设置（Settings，全屏页，11 项）
 
 | 分组 | 设置项 | 取值 |
 | --- | --- | --- |
 | 显示与地图 | 主题 | 深色「黑曜」/ 浅色「素纸」（联动切换地图明暗样式） |
 | 显示与地图 | 地图底图 | 固定 OpenFreeMap Liberty，仅说明文案无切换 |
 | 显示与地图 | 基地微动画 | 高 / 节能 |
-| 专注规则 | 换算档位 | 50m / 100m / 200m 每分钟 |
 | 专注规则 | 每日专注目标 | 15–240 分钟，步长 15 |
 | 专注规则 | 切出宽限期 | 10s / 20s / 60s / 关闭（0） |
 | 专注规则 | 分心宽限判定开关 | focusModeSync（关=切出不参与判定） |
@@ -309,17 +307,17 @@ FocusTrail 是一款「在真实世界地图上徒步的专注训练工具」：
 
 **Trek（旅程）**：id、routeId、status（active/paused/finished）、walkedMeters、focusSecondsTotal、distractionCount、abandonCount、startedAt/updatedAt/finishedAt、hitMilestoneIndices（初始 `[0]`）。id 格式 `trek-<毫秒时间戳>`。
 
-**FocusSession（会话）**：id、trekId、routeId、startedAt/endedAt、effectiveSeconds、metersEarned、pauseSeconds、distractSeconds、distractCount、convertRate、tagId、timerMode、plannedSeconds。
+**FocusSession（会话）**：id、trekId、routeId、startedAt/endedAt、effectiveSeconds、metersEarned、pauseSeconds、distractSeconds、distractCount、convertRate（仅保留历史会话读写，新会话固定 100）、tagId、timerMode、plannedSeconds。
 
-**ActiveFocusSnapshot（会话快照）**：routeId、完整 DepartureConfig、sessionStartedAtIso、effective/pause/distract 秒数、distractCount、savedAtMs、pendingMoments[]。
+**ActiveFocusSnapshot（会话快照）**：routeId、完整 DepartureConfig、sessionStartedAtIso、effective/pause/distract 秒数、distractCount、savedAtMs、pendingMoments[]、baseEffectiveSeconds/baseMetersEarned（旧档位快照迁移基准，新会话为 0）。
 
 **Route（路线目录，资产 JSON）**：id、名称/英文名、region/country/mountainRange、themes[]、difficulty(1–5)、distanceKm、elevationGainM、daysSuggested、coverImage、priceType（free/iap/pro）、priceYuan、intro/bestSeason/disclaimer、coordinates[]（lat/lng/ele）、milestones[]（name/km/icon/note/isFinish）、souvenir。
 
 **TrailEncounter（奇遇，资产 JSON）**：id、routeId、milestoneIndex、milestoneName、kind（wildlife/vista）、title/subtitle、elevationM、story、motif（17 种野生物母题 + vista）、cabinPropKey、palette（5 色）。
 
-**UserSettings 默认值**：theme=dark；mapStyle=auto；convertRate=100；dailyGoalMinutes=60；graceSeconds=20；lockScreenCountsAsDistraction=true；focusModeSync=true；dailyReminderEnabled=false（时间 21:00）；animationQuality=high；nickname=「山行者」；screenAlwaysOn=true（移动端新增）；cloudSyncedEmail/lastSyncedAt 可空。
+**UserSettings 默认值**：theme=light；mapStyle=auto；dailyGoalMinutes=60；graceSeconds=20；lockScreenCountsAsDistraction=true；focusModeSync=true；dailyReminderEnabled=false（时间 21:00）；animationQuality=high；nickname=「山行者」；screenAlwaysOn=true（移动端新增）；cloudSyncedEmail/lastSyncedAt 可空。
 
-**DepartureConfig（出发配置，全 required 无默认）**：durationMinutes、timerMode（countdown/countup）、tagId、convertRate、ambientSound（none/wind/stream/campfire/rain）、ambientMix（4 通道 0..1，默认全 0）、focusModeSync、demoSpeedMultiplier（仅 1|60，assert 强制）；plannedSeconds：倒计时为时长×60，正计时为 null。
+**DepartureConfig（出发配置，全 required 无默认）**：durationMinutes、timerMode（countdown/countup）、tagId、ambientSound（none/wind/stream/campfire/rain）、ambientMix（4 通道 0..1，默认全 0）、focusModeSync、demoSpeedMultiplier（仅 1|60，assert 强制）；plannedSeconds：倒计时为时长×60，正计时为 null。
 
 ### 6.3 内容目录（资产 JSON 清单）
 
@@ -340,7 +338,7 @@ FocusTrail 是一款「在真实世界地图上徒步的专注训练工具」：
 
 | 规则 | 值 |
 | --- | --- |
-| 换算档位 | 50 / 100 / 200 米每分钟（默认 100） |
+| 固定行进换算 | 100 米每分钟（无用户档位） |
 | 正计时自动结算上限 | 240 分钟 |
 | 快照保存间隔 | 5 秒（分桶去重，effectiveSeconds > 0 才存） |
 | 正常结算最短有效时长 | 1 秒（`max(effectiveSeconds, 1.0)`；放弃不设下限） |
@@ -351,7 +349,7 @@ FocusTrail 是一款「在真实世界地图上徒步的专注训练工具」：
 
 ### 7.2 结算（Settlement）规则
 
-- `metersEarned = effectiveSeconds ÷ 60 × convertRate`；`rawNew = prevWalked + metersEarned`。
+- 新会话 `metersEarned = effectiveSeconds ÷ 60 × 100`；旧档位快照恢复时使用迁移基准保留历史里程，仅新增时长按 100 米/分钟计算；`rawNew = prevWalked + metersEarned`。
 - **overflowMeters = max(0, rawNew − 路线总里程)**；`newWalked = min(总里程, rawNew)`；**超出里程不结转**到其他路线。
 - 完成判定：`justFinished = prevWalked < 总里程 且 newWalked >= 总里程`。
 - 里程碑：遍历全部（含索引 0），未命中且 `newWalked >= 阈值km` → 新命中并入 trek.hitMilestoneIndices。

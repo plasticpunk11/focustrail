@@ -7,16 +7,14 @@ FocusTrail 的 Flutter 移动端实现，对应 Web 版 `../src`（React 19 + Vi
 
 | 组件 | 版本 | 说明 |
 |---|---|---|
-| Flutter | 3.41.9 stable | 本机既有 SDK；`flutter upgrade` 需下载约 1.8 GB，Phase 0 不执行 |
-| Dart | 3.11.5 | 随 SDK |
+| Flutter | 3.47.9 stable | 本机路径 `D:/flutter-3.47.9`，门禁脚本默认使用该工具链 |
+| Dart | 3.13.7 | 随 SDK |
 | flutter_riverpod | 2.6.1 | Riverpod 3.x / riverpod_lint 3.x 要求 Dart 3.12+，当前 SDK 不满足 |
-| riverpod_lint | 2.6.5 | 与 Riverpod 2 配套，配合 custom_lint |
 | maplibre_gl | 0.27.1 | 0.28 要求 Flutter 3.44+；0.27.1 已包含 Web、fill-extrusion、hillshade、getLayerIds、setLayerProperties |
 | go_router | 17.5.0 | Phase 2 使用 |
 | intl | 0.20.3 | 日期/数字格式化 |
 
-> 升级门槛：进入 Phase 5（专注页 3D）前评估升级 Flutter ≥ 3.44 并切换到 maplibre_gl 0.28 + Riverpod 3；
-> 若升级，需重跑 Phase 0 样式冒烟与全部测试。
+> 工具链升级需同步 `pubspec.yaml`、CI 与 `tool/run_gates.mjs`，并重跑样式冒烟、分层检查和全部测试。
 
 ## 目录
 
@@ -38,8 +36,10 @@ flutter pub get
 flutter run -d chrome          # Web 预览（需要浏览器支持 WebGL2）
 flutter run -d <android-device>
 flutter analyze
-dart run custom_lint
 flutter test
+node tool/run_gates.mjs          # 全量门禁；--skip-builds 跳过 Web/APK 构建
+node tool/run_gates.mjs --smoke  # 日常快速门禁；聚焦导航/主题冒烟，跳过 Golden 与构建
+node tool/run_gates.mjs --skip-builds --skip-golden # 全量非 Golden 测试，不构建
 ```
 
 Web 预览为验收辅助目标，不列入上架范围。Maplibre 在 Web 上由插件自动加载
@@ -53,14 +53,25 @@ MapLibre GL JS（无需修改 `web/index.html`）；瓦片与字体来自 OpenFr
 - `assets/images/`：9 张 jpg，从 Web 版 `src/assets/images` 原样复制。
 - `assets/mapstyles/`：由 `../tools/stylegen.mjs` 从 OpenFreeMap Liberty 派生：
   `soft_dark` / `soft_light`（探索等，扁平圆润）/ `nav_dark` / `nav_light`（专注页 3D 导航）。
+- `assets/scene/cozyroom/`：CozyRoom 原样复用的 stage、七类家具与宝箱 PNG，共 9 张；
+  `manifest.json` 记录尺寸与校验值。
 
 ```bash
 node ../tools/stylegen.mjs --refresh   # 重新拉取 Liberty 并生成 4 份样式
 ```
 
+## CozyRoom 基地（阶段 8 已切换）
+
+- 第四个 Tab 由 `lib/features/cozyroom/` 承载，正式路由为 `/cabin`；旧 `CabinView`、painters 与木屋 assets 已删除。
+- `lib/domain/` 保存 CozyRoom 模型、静态 catalog 与纯规则；`lib/data/store/` 提供 Drift 与 Web 内存实现。
+- `cabin` 目录只保留旧能力 controller 与山行日记、照片、基地档案页面，通过 `OverlayHost` 组合渲染。
+- 场景使用 `CustomPainter` 与原始 sprite，不引入 AndroidView 或游戏引擎；HUD 保持 CozyRoom 视觉，子页面使用 FocusTrail 设计系统。
+- Web 的 CozyRoom 数据为内存态，刷新重置；Android/iOS 使用 Drift 持久化。
+- 独立开发预览入口为 `lib/dev/cozyroom_preview_main.dart`，真机性能探针为 `integration_test/cozyroom_performance_test.dart`。
+
 ## Phase 0 验收补充
 
-- 9 个 token 色值写在 `lib/app/theme/design_tokens.dart`，并由 `test/theme/design_tokens_test.dart`
+- 9 个 token 色值写在 `lib/core/theme/design_tokens.dart`，并由 `test/theme/design_tokens_test.dart`
   逐项断言；人工比对截图需在 Web/真机运行 `flutter run -d chrome` 后归档。
 - 地图样式冒烟通过 `lib/dev/map_style_smoke_page.dart` 在运行期调用 `getLayerIds` 完成。
 - 字体变量轴通过 `fontVariations` 表达；正文/衬线/等宽三族由 `AppTextStyles` 统一出口。
@@ -69,7 +80,7 @@ node ../tools/stylegen.mjs --refresh   # 重新拉取 Liberty 并生成 4 份样
 
 - 静态目录：`node ../tools/export_web_data.mjs` 导出 5 份 JSON 到 `assets/data/`，启动时由 `CatalogRepository` 做结构与取值域校验（fail-fast）。
 - 对拍基准：`node ../tools/golden_expectations.mjs` 生成 `test/fixtures/golden_expectations.json`（结算 120 / 叙事 100 / 分析 16 / 成就与 streak，共 252 组）。
-- 数据库：drift schema v2（10 张表；v1→v2 迁移补 `screen_always_on` / `focus_tags.sort_order`）。生成代码：`dart run build_runner build --delete-conflicting-outputs`。
+- 数据库：drift schema v3（14 张表；v1→v2 补 `screen_always_on` / `focus_tags.sort_order`，v2→v3 增量新增四张 CozyRoom 表）。生成代码：`dart run build_runner build --delete-conflicting-outputs`。
 - 分层检查：`dart run tool/check_layers.dart`（domain 零 Flutter import、feature 无交叉 import）。
 - 测试基线：`flutter test` 100 项全绿；`flutter test --coverage` 的 domain 行覆盖率 94.5%。
 
@@ -89,3 +100,4 @@ node ../tools/stylegen.mjs --refresh   # 重新拉取 Liberty 并生成 4 份样
 - Golden：`flutter test --tags golden`；更新基准 `flutter test --tags golden --update-goldens`
   （Windows 参考环境；主 CI 用 `--exclude-tags golden`）。
 - 构建：`flutter build web --release` / `flutter build apk --release`；iOS `ipa` 需在 macOS 执行。
+  测试或集成测试后请先执行 `flutter pub get` 再构建 release，避免 `--no-pub` 复用测试阶段的 Android 插件注册信息。
