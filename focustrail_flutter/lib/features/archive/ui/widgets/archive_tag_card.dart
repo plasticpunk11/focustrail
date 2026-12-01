@@ -1,0 +1,142 @@
+import 'dart:math' as math;
+
+import 'package:flutter/widgets.dart';
+
+import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/text_styles.dart';
+import '../../../../domain/services/archive_analytics.dart';
+import '../archive_palette.dart';
+import 'archive_card.dart';
+
+class ArchiveTagCard extends StatelessWidget {
+  const ArchiveTagCard({
+    super.key,
+    required this.items,
+    required this.selectedTag,
+    required this.onSelectTag,
+  });
+
+  final List<ArchiveTagItem> items;
+  final String selectedTag;
+  final ValueChanged<String> onSelectTag;
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    return ArchiveCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          const ArchiveSectionHead(title: '专注标签', subtitle: '时间投入占比'),
+          const SizedBox(height: 14),
+          if (items.isEmpty)
+            Text(
+              '当前范围暂无标签记录',
+              style: AppTextStyles.sans(
+                size: 12,
+                height: 1.5,
+                color: tokens.inkMuted,
+              ),
+            )
+          else ...<Widget>[
+            ClipRRect(
+              borderRadius: BorderRadius.circular(999),
+              child: SizedBox(
+                height: 8,
+                child: Row(
+                  children: <Widget>[
+                    for (final ArchiveTagItem item in items)
+                      Expanded(
+                        flex: math.max(1, item.pct),
+                        child: Container(
+                          color: ArchivePalette.colorFor(item.tagId, tokens),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            for (int index = 0; index < items.length; index += 1) ...<Widget>[
+              if (index > 0)
+                Container(height: 1, color: tokens.hairline),
+              _TagRow(
+                item: items[index],
+                selected: items[index].tagId == selectedTag,
+                tokens: tokens,
+                onTap: () => onSelectTag(items[index].tagId),
+              ),
+            ],
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _TagRow extends StatelessWidget {
+  const _TagRow({
+    required this.item,
+    required this.selected,
+    required this.tokens,
+    required this.onTap,
+  });
+
+  final ArchiveTagItem item;
+  final bool selected;
+  final DesignTokens tokens;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: GestureDetector(
+        key: ValueKey<String>('archive-tag-row-${item.tagId}'),
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+          decoration: BoxDecoration(
+            color: selected ? tokens.bgElevated : const Color(0x00000000),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Row(
+            children: <Widget>[
+              Container(
+                width: 8,
+                height: 8,
+                decoration: BoxDecoration(
+                  color: ArchivePalette.colorFor(item.tagId, tokens),
+                  shape: BoxShape.circle,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  item.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.sans(
+                    size: 13,
+                    weight: FontWeight.w500,
+                    color: tokens.inkPrimary,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                '${item.minutes} 分钟 · ${item.pct}%',
+                style: AppTextStyles.mono(
+                  size: 12,
+                  color: tokens.inkSecondary,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
