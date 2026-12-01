@@ -60,7 +60,6 @@ void main() {
         durationMinutes: 25,
         timerMode: TimerMode.countdown,
         tagId: 'tag-work',
-        convertRate: ConvertRate.rate100,
         ambientSound: AmbientSoundType.none,
         ambientMix: AmbientMixLevels(wind: 0.2, stream: 0.3),
         focusModeSync: true,
@@ -70,7 +69,6 @@ void main() {
         base.copyWith(durationMinutes: 45),
         base.copyWith(timerMode: TimerMode.countup),
         base.copyWith(tagId: 'tag-read'),
-        base.copyWith(convertRate: ConvertRate.rate50),
         base.copyWith(ambientSound: AmbientSoundType.rain),
         base.copyWith(ambientMix: const AmbientMixLevels(rain: 0.9)),
         base.copyWith(focusModeSync: false),
@@ -124,7 +122,6 @@ void main() {
           durationMinutes: 25,
           timerMode: TimerMode.countdown,
           tagId: 'tag-work',
-          convertRate: ConvertRate.rate100,
           ambientSound: AmbientSoundType.none,
           ambientMix: AmbientMixLevels(),
           focusModeSync: true,
@@ -160,6 +157,8 @@ void main() {
         base.copyWith(distractCount: 2),
         base.copyWith(savedAtMs: 2),
         base.copyWith(pendingMoments: const <PendingMoment>[]),
+        base.copyWith(baseEffectiveSeconds: 1),
+        base.copyWith(baseMetersEarned: 1),
       ]);
     });
 
@@ -176,7 +175,6 @@ void main() {
             durationMinutes: 25,
             timerMode: TimerMode.countdown,
             tagId: 'tag-work',
-            convertRate: ConvertRate.rate100,
             ambientSound: AmbientSoundType.none,
             ambientMix: AmbientMixLevels(),
             focusModeSync: true,
@@ -326,9 +324,8 @@ void main() {
         lastSyncedAt: '2026-11-21T00:00:00.000Z',
       );
       expectChanged(base, <UserSettings>[
-        base.copyWith(theme: AppThemeMode.light),
+        base.copyWith(theme: AppThemeMode.dark),
         base.copyWith(mapStyle: MapStyle.satellite),
-        base.copyWith(convertRate: ConvertRate.rate200),
         base.copyWith(dailyGoalMinutes: 90),
         base.copyWith(graceSeconds: 0),
         base.copyWith(lockScreenCountsAsDistraction: false),

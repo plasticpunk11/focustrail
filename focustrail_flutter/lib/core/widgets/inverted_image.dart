@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import '../../app/theme/design_tokens.dart';
+import '../theme/design_tokens.dart';
 
 /// 暗色下可选反相（对齐 Web 的 `dark:invert dark:opacity-85`）。
 ///

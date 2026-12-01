@@ -199,7 +199,6 @@ void main() {
         durationMinutes: 25,
         timerMode: TimerMode.countup,
         tagId: 'tag-work',
-        convertRate: ConvertRate.rate50,
         ambientSound: AmbientSoundType.none,
         ambientMix: AmbientMixLevels(),
         focusModeSync: true,

@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
-import '../../app/theme/app_theme.dart';
-import '../../app/theme/design_tokens.dart';
+import '../theme/design_tokens.dart';
+import '../theme/text_styles.dart';
 import 'app_separator.dart';
 
 /// 分组标题：设置页等分组容器的统一标题排版。

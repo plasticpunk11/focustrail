@@ -3828,7 +3828,7 @@ class $AppSettingsTable extends AppSettings
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
-    defaultValue: const Constant('dark'),
+    defaultValue: const Constant('light'),
   );
   static const VerificationMeta _mapStyleMeta = const VerificationMeta(
     'mapStyle',
@@ -5232,6 +5232,1550 @@ class AppStateCompanion extends UpdateCompanion<AppStateRow> {
   }
 }
 
+class $CozyProfilesTable extends CozyProfiles
+    with TableInfo<$CozyProfilesTable, CozyProfileRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CozyProfilesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _coinsMeta = const VerificationMeta('coins');
+  @override
+  late final GeneratedColumn<int> coins = GeneratedColumn<int>(
+    'coins',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(2400),
+  );
+  static const VerificationMeta _hatIdMeta = const VerificationMeta('hatId');
+  @override
+  late final GeneratedColumn<String> hatId = GeneratedColumn<String>(
+    'hat_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('none'),
+  );
+  static const VerificationMeta _hairIdMeta = const VerificationMeta('hairId');
+  @override
+  late final GeneratedColumn<String> hairId = GeneratedColumn<String>(
+    'hair_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('bob_brown'),
+  );
+  static const VerificationMeta _topColorIdMeta = const VerificationMeta(
+    'topColorId',
+  );
+  @override
+  late final GeneratedColumn<String> topColorId = GeneratedColumn<String>(
+    'top_color_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('coral'),
+  );
+  static const VerificationMeta _bottomColorIdMeta = const VerificationMeta(
+    'bottomColorId',
+  );
+  @override
+  late final GeneratedColumn<String> bottomColorId = GeneratedColumn<String>(
+    'bottom_color_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('denim'),
+  );
+  static const VerificationMeta _unopenedChestsMeta = const VerificationMeta(
+    'unopenedChests',
+  );
+  @override
+  late final GeneratedColumn<int> unopenedChests = GeneratedColumn<int>(
+    'unopened_chests',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(3),
+  );
+  static const VerificationMeta _lastDailyBonusDateMeta =
+      const VerificationMeta('lastDailyBonusDate');
+  @override
+  late final GeneratedColumn<String> lastDailyBonusDate =
+      GeneratedColumn<String>(
+        'last_daily_bonus_date',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _seedVersionMeta = const VerificationMeta(
+    'seedVersion',
+  );
+  @override
+  late final GeneratedColumn<int> seedVersion = GeneratedColumn<int>(
+    'seed_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    coins,
+    hatId,
+    hairId,
+    topColorId,
+    bottomColorId,
+    unopenedChests,
+    lastDailyBonusDate,
+    seedVersion,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'cozy_profiles';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CozyProfileRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('coins')) {
+      context.handle(
+        _coinsMeta,
+        coins.isAcceptableOrUnknown(data['coins']!, _coinsMeta),
+      );
+    }
+    if (data.containsKey('hat_id')) {
+      context.handle(
+        _hatIdMeta,
+        hatId.isAcceptableOrUnknown(data['hat_id']!, _hatIdMeta),
+      );
+    }
+    if (data.containsKey('hair_id')) {
+      context.handle(
+        _hairIdMeta,
+        hairId.isAcceptableOrUnknown(data['hair_id']!, _hairIdMeta),
+      );
+    }
+    if (data.containsKey('top_color_id')) {
+      context.handle(
+        _topColorIdMeta,
+        topColorId.isAcceptableOrUnknown(
+          data['top_color_id']!,
+          _topColorIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('bottom_color_id')) {
+      context.handle(
+        _bottomColorIdMeta,
+        bottomColorId.isAcceptableOrUnknown(
+          data['bottom_color_id']!,
+          _bottomColorIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('unopened_chests')) {
+      context.handle(
+        _unopenedChestsMeta,
+        unopenedChests.isAcceptableOrUnknown(
+          data['unopened_chests']!,
+          _unopenedChestsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_daily_bonus_date')) {
+      context.handle(
+        _lastDailyBonusDateMeta,
+        lastDailyBonusDate.isAcceptableOrUnknown(
+          data['last_daily_bonus_date']!,
+          _lastDailyBonusDateMeta,
+        ),
+      );
+    }
+    if (data.containsKey('seed_version')) {
+      context.handle(
+        _seedVersionMeta,
+        seedVersion.isAcceptableOrUnknown(
+          data['seed_version']!,
+          _seedVersionMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CozyProfileRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CozyProfileRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      coins: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}coins'],
+      )!,
+      hatId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}hat_id'],
+      )!,
+      hairId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}hair_id'],
+      )!,
+      topColorId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}top_color_id'],
+      )!,
+      bottomColorId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}bottom_color_id'],
+      )!,
+      unopenedChests: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}unopened_chests'],
+      )!,
+      lastDailyBonusDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}last_daily_bonus_date'],
+      ),
+      seedVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seed_version'],
+      )!,
+    );
+  }
+
+  @override
+  $CozyProfilesTable createAlias(String alias) {
+    return $CozyProfilesTable(attachedDatabase, alias);
+  }
+}
+
+class CozyProfileRow extends DataClass implements Insertable<CozyProfileRow> {
+  final int id;
+  final int coins;
+  final String hatId;
+  final String hairId;
+  final String topColorId;
+  final String bottomColorId;
+  final int unopenedChests;
+  final String? lastDailyBonusDate;
+  final int seedVersion;
+  const CozyProfileRow({
+    required this.id,
+    required this.coins,
+    required this.hatId,
+    required this.hairId,
+    required this.topColorId,
+    required this.bottomColorId,
+    required this.unopenedChests,
+    this.lastDailyBonusDate,
+    required this.seedVersion,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['coins'] = Variable<int>(coins);
+    map['hat_id'] = Variable<String>(hatId);
+    map['hair_id'] = Variable<String>(hairId);
+    map['top_color_id'] = Variable<String>(topColorId);
+    map['bottom_color_id'] = Variable<String>(bottomColorId);
+    map['unopened_chests'] = Variable<int>(unopenedChests);
+    if (!nullToAbsent || lastDailyBonusDate != null) {
+      map['last_daily_bonus_date'] = Variable<String>(lastDailyBonusDate);
+    }
+    map['seed_version'] = Variable<int>(seedVersion);
+    return map;
+  }
+
+  CozyProfilesCompanion toCompanion(bool nullToAbsent) {
+    return CozyProfilesCompanion(
+      id: Value(id),
+      coins: Value(coins),
+      hatId: Value(hatId),
+      hairId: Value(hairId),
+      topColorId: Value(topColorId),
+      bottomColorId: Value(bottomColorId),
+      unopenedChests: Value(unopenedChests),
+      lastDailyBonusDate: lastDailyBonusDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastDailyBonusDate),
+      seedVersion: Value(seedVersion),
+    );
+  }
+
+  factory CozyProfileRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CozyProfileRow(
+      id: serializer.fromJson<int>(json['id']),
+      coins: serializer.fromJson<int>(json['coins']),
+      hatId: serializer.fromJson<String>(json['hatId']),
+      hairId: serializer.fromJson<String>(json['hairId']),
+      topColorId: serializer.fromJson<String>(json['topColorId']),
+      bottomColorId: serializer.fromJson<String>(json['bottomColorId']),
+      unopenedChests: serializer.fromJson<int>(json['unopenedChests']),
+      lastDailyBonusDate: serializer.fromJson<String?>(
+        json['lastDailyBonusDate'],
+      ),
+      seedVersion: serializer.fromJson<int>(json['seedVersion']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'coins': serializer.toJson<int>(coins),
+      'hatId': serializer.toJson<String>(hatId),
+      'hairId': serializer.toJson<String>(hairId),
+      'topColorId': serializer.toJson<String>(topColorId),
+      'bottomColorId': serializer.toJson<String>(bottomColorId),
+      'unopenedChests': serializer.toJson<int>(unopenedChests),
+      'lastDailyBonusDate': serializer.toJson<String?>(lastDailyBonusDate),
+      'seedVersion': serializer.toJson<int>(seedVersion),
+    };
+  }
+
+  CozyProfileRow copyWith({
+    int? id,
+    int? coins,
+    String? hatId,
+    String? hairId,
+    String? topColorId,
+    String? bottomColorId,
+    int? unopenedChests,
+    Value<String?> lastDailyBonusDate = const Value.absent(),
+    int? seedVersion,
+  }) => CozyProfileRow(
+    id: id ?? this.id,
+    coins: coins ?? this.coins,
+    hatId: hatId ?? this.hatId,
+    hairId: hairId ?? this.hairId,
+    topColorId: topColorId ?? this.topColorId,
+    bottomColorId: bottomColorId ?? this.bottomColorId,
+    unopenedChests: unopenedChests ?? this.unopenedChests,
+    lastDailyBonusDate: lastDailyBonusDate.present
+        ? lastDailyBonusDate.value
+        : this.lastDailyBonusDate,
+    seedVersion: seedVersion ?? this.seedVersion,
+  );
+  CozyProfileRow copyWithCompanion(CozyProfilesCompanion data) {
+    return CozyProfileRow(
+      id: data.id.present ? data.id.value : this.id,
+      coins: data.coins.present ? data.coins.value : this.coins,
+      hatId: data.hatId.present ? data.hatId.value : this.hatId,
+      hairId: data.hairId.present ? data.hairId.value : this.hairId,
+      topColorId: data.topColorId.present
+          ? data.topColorId.value
+          : this.topColorId,
+      bottomColorId: data.bottomColorId.present
+          ? data.bottomColorId.value
+          : this.bottomColorId,
+      unopenedChests: data.unopenedChests.present
+          ? data.unopenedChests.value
+          : this.unopenedChests,
+      lastDailyBonusDate: data.lastDailyBonusDate.present
+          ? data.lastDailyBonusDate.value
+          : this.lastDailyBonusDate,
+      seedVersion: data.seedVersion.present
+          ? data.seedVersion.value
+          : this.seedVersion,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CozyProfileRow(')
+          ..write('id: $id, ')
+          ..write('coins: $coins, ')
+          ..write('hatId: $hatId, ')
+          ..write('hairId: $hairId, ')
+          ..write('topColorId: $topColorId, ')
+          ..write('bottomColorId: $bottomColorId, ')
+          ..write('unopenedChests: $unopenedChests, ')
+          ..write('lastDailyBonusDate: $lastDailyBonusDate, ')
+          ..write('seedVersion: $seedVersion')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    coins,
+    hatId,
+    hairId,
+    topColorId,
+    bottomColorId,
+    unopenedChests,
+    lastDailyBonusDate,
+    seedVersion,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CozyProfileRow &&
+          other.id == this.id &&
+          other.coins == this.coins &&
+          other.hatId == this.hatId &&
+          other.hairId == this.hairId &&
+          other.topColorId == this.topColorId &&
+          other.bottomColorId == this.bottomColorId &&
+          other.unopenedChests == this.unopenedChests &&
+          other.lastDailyBonusDate == this.lastDailyBonusDate &&
+          other.seedVersion == this.seedVersion);
+}
+
+class CozyProfilesCompanion extends UpdateCompanion<CozyProfileRow> {
+  final Value<int> id;
+  final Value<int> coins;
+  final Value<String> hatId;
+  final Value<String> hairId;
+  final Value<String> topColorId;
+  final Value<String> bottomColorId;
+  final Value<int> unopenedChests;
+  final Value<String?> lastDailyBonusDate;
+  final Value<int> seedVersion;
+  const CozyProfilesCompanion({
+    this.id = const Value.absent(),
+    this.coins = const Value.absent(),
+    this.hatId = const Value.absent(),
+    this.hairId = const Value.absent(),
+    this.topColorId = const Value.absent(),
+    this.bottomColorId = const Value.absent(),
+    this.unopenedChests = const Value.absent(),
+    this.lastDailyBonusDate = const Value.absent(),
+    this.seedVersion = const Value.absent(),
+  });
+  CozyProfilesCompanion.insert({
+    this.id = const Value.absent(),
+    this.coins = const Value.absent(),
+    this.hatId = const Value.absent(),
+    this.hairId = const Value.absent(),
+    this.topColorId = const Value.absent(),
+    this.bottomColorId = const Value.absent(),
+    this.unopenedChests = const Value.absent(),
+    this.lastDailyBonusDate = const Value.absent(),
+    this.seedVersion = const Value.absent(),
+  });
+  static Insertable<CozyProfileRow> custom({
+    Expression<int>? id,
+    Expression<int>? coins,
+    Expression<String>? hatId,
+    Expression<String>? hairId,
+    Expression<String>? topColorId,
+    Expression<String>? bottomColorId,
+    Expression<int>? unopenedChests,
+    Expression<String>? lastDailyBonusDate,
+    Expression<int>? seedVersion,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (coins != null) 'coins': coins,
+      if (hatId != null) 'hat_id': hatId,
+      if (hairId != null) 'hair_id': hairId,
+      if (topColorId != null) 'top_color_id': topColorId,
+      if (bottomColorId != null) 'bottom_color_id': bottomColorId,
+      if (unopenedChests != null) 'unopened_chests': unopenedChests,
+      if (lastDailyBonusDate != null)
+        'last_daily_bonus_date': lastDailyBonusDate,
+      if (seedVersion != null) 'seed_version': seedVersion,
+    });
+  }
+
+  CozyProfilesCompanion copyWith({
+    Value<int>? id,
+    Value<int>? coins,
+    Value<String>? hatId,
+    Value<String>? hairId,
+    Value<String>? topColorId,
+    Value<String>? bottomColorId,
+    Value<int>? unopenedChests,
+    Value<String?>? lastDailyBonusDate,
+    Value<int>? seedVersion,
+  }) {
+    return CozyProfilesCompanion(
+      id: id ?? this.id,
+      coins: coins ?? this.coins,
+      hatId: hatId ?? this.hatId,
+      hairId: hairId ?? this.hairId,
+      topColorId: topColorId ?? this.topColorId,
+      bottomColorId: bottomColorId ?? this.bottomColorId,
+      unopenedChests: unopenedChests ?? this.unopenedChests,
+      lastDailyBonusDate: lastDailyBonusDate ?? this.lastDailyBonusDate,
+      seedVersion: seedVersion ?? this.seedVersion,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (coins.present) {
+      map['coins'] = Variable<int>(coins.value);
+    }
+    if (hatId.present) {
+      map['hat_id'] = Variable<String>(hatId.value);
+    }
+    if (hairId.present) {
+      map['hair_id'] = Variable<String>(hairId.value);
+    }
+    if (topColorId.present) {
+      map['top_color_id'] = Variable<String>(topColorId.value);
+    }
+    if (bottomColorId.present) {
+      map['bottom_color_id'] = Variable<String>(bottomColorId.value);
+    }
+    if (unopenedChests.present) {
+      map['unopened_chests'] = Variable<int>(unopenedChests.value);
+    }
+    if (lastDailyBonusDate.present) {
+      map['last_daily_bonus_date'] = Variable<String>(lastDailyBonusDate.value);
+    }
+    if (seedVersion.present) {
+      map['seed_version'] = Variable<int>(seedVersion.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CozyProfilesCompanion(')
+          ..write('id: $id, ')
+          ..write('coins: $coins, ')
+          ..write('hatId: $hatId, ')
+          ..write('hairId: $hairId, ')
+          ..write('topColorId: $topColorId, ')
+          ..write('bottomColorId: $bottomColorId, ')
+          ..write('unopenedChests: $unopenedChests, ')
+          ..write('lastDailyBonusDate: $lastDailyBonusDate, ')
+          ..write('seedVersion: $seedVersion')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CozyFurnitureTable extends CozyFurniture
+    with TableInfo<$CozyFurnitureTable, CozyFurnitureRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CozyFurnitureTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _typeMeta = const VerificationMeta('type');
+  @override
+  late final GeneratedColumn<String> type = GeneratedColumn<String>(
+    'type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _gxMeta = const VerificationMeta('gx');
+  @override
+  late final GeneratedColumn<int> gx = GeneratedColumn<int>(
+    'gx',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _gyMeta = const VerificationMeta('gy');
+  @override
+  late final GeneratedColumn<int> gy = GeneratedColumn<int>(
+    'gy',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _orientationMeta = const VerificationMeta(
+    'orientation',
+  );
+  @override
+  late final GeneratedColumn<int> orientation = GeneratedColumn<int>(
+    'orientation',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _isActiveMeta = const VerificationMeta(
+    'isActive',
+  );
+  @override
+  late final GeneratedColumn<bool> isActive = GeneratedColumn<bool>(
+    'is_active',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_active" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    type,
+    gx,
+    gy,
+    orientation,
+    isActive,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'cozy_furniture';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CozyFurnitureRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('type')) {
+      context.handle(
+        _typeMeta,
+        type.isAcceptableOrUnknown(data['type']!, _typeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_typeMeta);
+    }
+    if (data.containsKey('gx')) {
+      context.handle(_gxMeta, gx.isAcceptableOrUnknown(data['gx']!, _gxMeta));
+    } else if (isInserting) {
+      context.missing(_gxMeta);
+    }
+    if (data.containsKey('gy')) {
+      context.handle(_gyMeta, gy.isAcceptableOrUnknown(data['gy']!, _gyMeta));
+    } else if (isInserting) {
+      context.missing(_gyMeta);
+    }
+    if (data.containsKey('orientation')) {
+      context.handle(
+        _orientationMeta,
+        orientation.isAcceptableOrUnknown(
+          data['orientation']!,
+          _orientationMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_active')) {
+      context.handle(
+        _isActiveMeta,
+        isActive.isAcceptableOrUnknown(data['is_active']!, _isActiveMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CozyFurnitureRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CozyFurnitureRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      type: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}type'],
+      )!,
+      gx: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}gx'],
+      )!,
+      gy: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}gy'],
+      )!,
+      orientation: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}orientation'],
+      )!,
+      isActive: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_active'],
+      )!,
+    );
+  }
+
+  @override
+  $CozyFurnitureTable createAlias(String alias) {
+    return $CozyFurnitureTable(attachedDatabase, alias);
+  }
+}
+
+class CozyFurnitureRow extends DataClass
+    implements Insertable<CozyFurnitureRow> {
+  final String id;
+  final String type;
+  final int gx;
+  final int gy;
+  final int orientation;
+  final bool isActive;
+  const CozyFurnitureRow({
+    required this.id,
+    required this.type,
+    required this.gx,
+    required this.gy,
+    required this.orientation,
+    required this.isActive,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['type'] = Variable<String>(type);
+    map['gx'] = Variable<int>(gx);
+    map['gy'] = Variable<int>(gy);
+    map['orientation'] = Variable<int>(orientation);
+    map['is_active'] = Variable<bool>(isActive);
+    return map;
+  }
+
+  CozyFurnitureCompanion toCompanion(bool nullToAbsent) {
+    return CozyFurnitureCompanion(
+      id: Value(id),
+      type: Value(type),
+      gx: Value(gx),
+      gy: Value(gy),
+      orientation: Value(orientation),
+      isActive: Value(isActive),
+    );
+  }
+
+  factory CozyFurnitureRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CozyFurnitureRow(
+      id: serializer.fromJson<String>(json['id']),
+      type: serializer.fromJson<String>(json['type']),
+      gx: serializer.fromJson<int>(json['gx']),
+      gy: serializer.fromJson<int>(json['gy']),
+      orientation: serializer.fromJson<int>(json['orientation']),
+      isActive: serializer.fromJson<bool>(json['isActive']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'type': serializer.toJson<String>(type),
+      'gx': serializer.toJson<int>(gx),
+      'gy': serializer.toJson<int>(gy),
+      'orientation': serializer.toJson<int>(orientation),
+      'isActive': serializer.toJson<bool>(isActive),
+    };
+  }
+
+  CozyFurnitureRow copyWith({
+    String? id,
+    String? type,
+    int? gx,
+    int? gy,
+    int? orientation,
+    bool? isActive,
+  }) => CozyFurnitureRow(
+    id: id ?? this.id,
+    type: type ?? this.type,
+    gx: gx ?? this.gx,
+    gy: gy ?? this.gy,
+    orientation: orientation ?? this.orientation,
+    isActive: isActive ?? this.isActive,
+  );
+  CozyFurnitureRow copyWithCompanion(CozyFurnitureCompanion data) {
+    return CozyFurnitureRow(
+      id: data.id.present ? data.id.value : this.id,
+      type: data.type.present ? data.type.value : this.type,
+      gx: data.gx.present ? data.gx.value : this.gx,
+      gy: data.gy.present ? data.gy.value : this.gy,
+      orientation: data.orientation.present
+          ? data.orientation.value
+          : this.orientation,
+      isActive: data.isActive.present ? data.isActive.value : this.isActive,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CozyFurnitureRow(')
+          ..write('id: $id, ')
+          ..write('type: $type, ')
+          ..write('gx: $gx, ')
+          ..write('gy: $gy, ')
+          ..write('orientation: $orientation, ')
+          ..write('isActive: $isActive')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, type, gx, gy, orientation, isActive);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CozyFurnitureRow &&
+          other.id == this.id &&
+          other.type == this.type &&
+          other.gx == this.gx &&
+          other.gy == this.gy &&
+          other.orientation == this.orientation &&
+          other.isActive == this.isActive);
+}
+
+class CozyFurnitureCompanion extends UpdateCompanion<CozyFurnitureRow> {
+  final Value<String> id;
+  final Value<String> type;
+  final Value<int> gx;
+  final Value<int> gy;
+  final Value<int> orientation;
+  final Value<bool> isActive;
+  final Value<int> rowid;
+  const CozyFurnitureCompanion({
+    this.id = const Value.absent(),
+    this.type = const Value.absent(),
+    this.gx = const Value.absent(),
+    this.gy = const Value.absent(),
+    this.orientation = const Value.absent(),
+    this.isActive = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CozyFurnitureCompanion.insert({
+    required String id,
+    required String type,
+    required int gx,
+    required int gy,
+    this.orientation = const Value.absent(),
+    this.isActive = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       type = Value(type),
+       gx = Value(gx),
+       gy = Value(gy);
+  static Insertable<CozyFurnitureRow> custom({
+    Expression<String>? id,
+    Expression<String>? type,
+    Expression<int>? gx,
+    Expression<int>? gy,
+    Expression<int>? orientation,
+    Expression<bool>? isActive,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (type != null) 'type': type,
+      if (gx != null) 'gx': gx,
+      if (gy != null) 'gy': gy,
+      if (orientation != null) 'orientation': orientation,
+      if (isActive != null) 'is_active': isActive,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CozyFurnitureCompanion copyWith({
+    Value<String>? id,
+    Value<String>? type,
+    Value<int>? gx,
+    Value<int>? gy,
+    Value<int>? orientation,
+    Value<bool>? isActive,
+    Value<int>? rowid,
+  }) {
+    return CozyFurnitureCompanion(
+      id: id ?? this.id,
+      type: type ?? this.type,
+      gx: gx ?? this.gx,
+      gy: gy ?? this.gy,
+      orientation: orientation ?? this.orientation,
+      isActive: isActive ?? this.isActive,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (type.present) {
+      map['type'] = Variable<String>(type.value);
+    }
+    if (gx.present) {
+      map['gx'] = Variable<int>(gx.value);
+    }
+    if (gy.present) {
+      map['gy'] = Variable<int>(gy.value);
+    }
+    if (orientation.present) {
+      map['orientation'] = Variable<int>(orientation.value);
+    }
+    if (isActive.present) {
+      map['is_active'] = Variable<bool>(isActive.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CozyFurnitureCompanion(')
+          ..write('id: $id, ')
+          ..write('type: $type, ')
+          ..write('gx: $gx, ')
+          ..write('gy: $gy, ')
+          ..write('orientation: $orientation, ')
+          ..write('isActive: $isActive, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CozyUnlockedCollectiblesTable extends CozyUnlockedCollectibles
+    with TableInfo<$CozyUnlockedCollectiblesTable, CozyUnlockedCollectibleRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CozyUnlockedCollectiblesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _collectibleIdMeta = const VerificationMeta(
+    'collectibleId',
+  );
+  @override
+  late final GeneratedColumn<String> collectibleId = GeneratedColumn<String>(
+    'collectible_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [collectibleId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'cozy_unlocked_collectibles';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CozyUnlockedCollectibleRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('collectible_id')) {
+      context.handle(
+        _collectibleIdMeta,
+        collectibleId.isAcceptableOrUnknown(
+          data['collectible_id']!,
+          _collectibleIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_collectibleIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {collectibleId};
+  @override
+  CozyUnlockedCollectibleRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CozyUnlockedCollectibleRow(
+      collectibleId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}collectible_id'],
+      )!,
+    );
+  }
+
+  @override
+  $CozyUnlockedCollectiblesTable createAlias(String alias) {
+    return $CozyUnlockedCollectiblesTable(attachedDatabase, alias);
+  }
+}
+
+class CozyUnlockedCollectibleRow extends DataClass
+    implements Insertable<CozyUnlockedCollectibleRow> {
+  final String collectibleId;
+  const CozyUnlockedCollectibleRow({required this.collectibleId});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['collectible_id'] = Variable<String>(collectibleId);
+    return map;
+  }
+
+  CozyUnlockedCollectiblesCompanion toCompanion(bool nullToAbsent) {
+    return CozyUnlockedCollectiblesCompanion(
+      collectibleId: Value(collectibleId),
+    );
+  }
+
+  factory CozyUnlockedCollectibleRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CozyUnlockedCollectibleRow(
+      collectibleId: serializer.fromJson<String>(json['collectibleId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'collectibleId': serializer.toJson<String>(collectibleId),
+    };
+  }
+
+  CozyUnlockedCollectibleRow copyWith({String? collectibleId}) =>
+      CozyUnlockedCollectibleRow(
+        collectibleId: collectibleId ?? this.collectibleId,
+      );
+  CozyUnlockedCollectibleRow copyWithCompanion(
+    CozyUnlockedCollectiblesCompanion data,
+  ) {
+    return CozyUnlockedCollectibleRow(
+      collectibleId: data.collectibleId.present
+          ? data.collectibleId.value
+          : this.collectibleId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CozyUnlockedCollectibleRow(')
+          ..write('collectibleId: $collectibleId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => collectibleId.hashCode;
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CozyUnlockedCollectibleRow &&
+          other.collectibleId == this.collectibleId);
+}
+
+class CozyUnlockedCollectiblesCompanion
+    extends UpdateCompanion<CozyUnlockedCollectibleRow> {
+  final Value<String> collectibleId;
+  final Value<int> rowid;
+  const CozyUnlockedCollectiblesCompanion({
+    this.collectibleId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CozyUnlockedCollectiblesCompanion.insert({
+    required String collectibleId,
+    this.rowid = const Value.absent(),
+  }) : collectibleId = Value(collectibleId);
+  static Insertable<CozyUnlockedCollectibleRow> custom({
+    Expression<String>? collectibleId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (collectibleId != null) 'collectible_id': collectibleId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CozyUnlockedCollectiblesCompanion copyWith({
+    Value<String>? collectibleId,
+    Value<int>? rowid,
+  }) {
+    return CozyUnlockedCollectiblesCompanion(
+      collectibleId: collectibleId ?? this.collectibleId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (collectibleId.present) {
+      map['collectible_id'] = Variable<String>(collectibleId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CozyUnlockedCollectiblesCompanion(')
+          ..write('collectibleId: $collectibleId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CozyDiaryEntriesTable extends CozyDiaryEntries
+    with TableInfo<$CozyDiaryEntriesTable, CozyDiaryEntryRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CozyDiaryEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _contentMeta = const VerificationMeta(
+    'content',
+  );
+  @override
+  late final GeneratedColumn<String> content = GeneratedColumn<String>(
+    'content',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _moodMeta = const VerificationMeta('mood');
+  @override
+  late final GeneratedColumn<String> mood = GeneratedColumn<String>(
+    'mood',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<String> createdAt = GeneratedColumn<String>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAt = GeneratedColumn<String>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    title,
+    content,
+    mood,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'cozy_diary_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CozyDiaryEntryRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('content')) {
+      context.handle(
+        _contentMeta,
+        content.isAcceptableOrUnknown(data['content']!, _contentMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_contentMeta);
+    }
+    if (data.containsKey('mood')) {
+      context.handle(
+        _moodMeta,
+        mood.isAcceptableOrUnknown(data['mood']!, _moodMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_moodMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CozyDiaryEntryRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CozyDiaryEntryRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      content: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}content'],
+      )!,
+      mood: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}mood'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $CozyDiaryEntriesTable createAlias(String alias) {
+    return $CozyDiaryEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class CozyDiaryEntryRow extends DataClass
+    implements Insertable<CozyDiaryEntryRow> {
+  final int id;
+  final String title;
+  final String content;
+  final String mood;
+  final String createdAt;
+  final String updatedAt;
+  const CozyDiaryEntryRow({
+    required this.id,
+    required this.title,
+    required this.content,
+    required this.mood,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['title'] = Variable<String>(title);
+    map['content'] = Variable<String>(content);
+    map['mood'] = Variable<String>(mood);
+    map['created_at'] = Variable<String>(createdAt);
+    map['updated_at'] = Variable<String>(updatedAt);
+    return map;
+  }
+
+  CozyDiaryEntriesCompanion toCompanion(bool nullToAbsent) {
+    return CozyDiaryEntriesCompanion(
+      id: Value(id),
+      title: Value(title),
+      content: Value(content),
+      mood: Value(mood),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory CozyDiaryEntryRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CozyDiaryEntryRow(
+      id: serializer.fromJson<int>(json['id']),
+      title: serializer.fromJson<String>(json['title']),
+      content: serializer.fromJson<String>(json['content']),
+      mood: serializer.fromJson<String>(json['mood']),
+      createdAt: serializer.fromJson<String>(json['createdAt']),
+      updatedAt: serializer.fromJson<String>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'title': serializer.toJson<String>(title),
+      'content': serializer.toJson<String>(content),
+      'mood': serializer.toJson<String>(mood),
+      'createdAt': serializer.toJson<String>(createdAt),
+      'updatedAt': serializer.toJson<String>(updatedAt),
+    };
+  }
+
+  CozyDiaryEntryRow copyWith({
+    int? id,
+    String? title,
+    String? content,
+    String? mood,
+    String? createdAt,
+    String? updatedAt,
+  }) => CozyDiaryEntryRow(
+    id: id ?? this.id,
+    title: title ?? this.title,
+    content: content ?? this.content,
+    mood: mood ?? this.mood,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  CozyDiaryEntryRow copyWithCompanion(CozyDiaryEntriesCompanion data) {
+    return CozyDiaryEntryRow(
+      id: data.id.present ? data.id.value : this.id,
+      title: data.title.present ? data.title.value : this.title,
+      content: data.content.present ? data.content.value : this.content,
+      mood: data.mood.present ? data.mood.value : this.mood,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CozyDiaryEntryRow(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('content: $content, ')
+          ..write('mood: $mood, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, title, content, mood, createdAt, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CozyDiaryEntryRow &&
+          other.id == this.id &&
+          other.title == this.title &&
+          other.content == this.content &&
+          other.mood == this.mood &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class CozyDiaryEntriesCompanion extends UpdateCompanion<CozyDiaryEntryRow> {
+  final Value<int> id;
+  final Value<String> title;
+  final Value<String> content;
+  final Value<String> mood;
+  final Value<String> createdAt;
+  final Value<String> updatedAt;
+  const CozyDiaryEntriesCompanion({
+    this.id = const Value.absent(),
+    this.title = const Value.absent(),
+    this.content = const Value.absent(),
+    this.mood = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  CozyDiaryEntriesCompanion.insert({
+    this.id = const Value.absent(),
+    required String title,
+    required String content,
+    required String mood,
+    required String createdAt,
+    required String updatedAt,
+  }) : title = Value(title),
+       content = Value(content),
+       mood = Value(mood),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<CozyDiaryEntryRow> custom({
+    Expression<int>? id,
+    Expression<String>? title,
+    Expression<String>? content,
+    Expression<String>? mood,
+    Expression<String>? createdAt,
+    Expression<String>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (title != null) 'title': title,
+      if (content != null) 'content': content,
+      if (mood != null) 'mood': mood,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  CozyDiaryEntriesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? title,
+    Value<String>? content,
+    Value<String>? mood,
+    Value<String>? createdAt,
+    Value<String>? updatedAt,
+  }) {
+    return CozyDiaryEntriesCompanion(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      content: content ?? this.content,
+      mood: mood ?? this.mood,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (content.present) {
+      map['content'] = Variable<String>(content.value);
+    }
+    if (mood.present) {
+      map['mood'] = Variable<String>(mood.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CozyDiaryEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('content: $content, ')
+          ..write('mood: $mood, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5246,6 +6790,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SouvenirsTable souvenirs = $SouvenirsTable(this);
   late final $AppSettingsTable appSettings = $AppSettingsTable(this);
   late final $AppStateTable appState = $AppStateTable(this);
+  late final $CozyProfilesTable cozyProfiles = $CozyProfilesTable(this);
+  late final $CozyFurnitureTable cozyFurniture = $CozyFurnitureTable(this);
+  late final $CozyUnlockedCollectiblesTable cozyUnlockedCollectibles =
+      $CozyUnlockedCollectiblesTable(this);
+  late final $CozyDiaryEntriesTable cozyDiaryEntries = $CozyDiaryEntriesTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -5261,6 +6812,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     souvenirs,
     appSettings,
     appState,
+    cozyProfiles,
+    cozyFurniture,
+    cozyUnlockedCollectibles,
+    cozyDiaryEntries,
   ];
 }
 
@@ -7883,6 +9438,879 @@ typedef $$AppStateTableProcessedTableManager =
       AppStateRow,
       PrefetchHooks Function()
     >;
+typedef $$CozyProfilesTableCreateCompanionBuilder =
+    CozyProfilesCompanion Function({
+      Value<int> id,
+      Value<int> coins,
+      Value<String> hatId,
+      Value<String> hairId,
+      Value<String> topColorId,
+      Value<String> bottomColorId,
+      Value<int> unopenedChests,
+      Value<String?> lastDailyBonusDate,
+      Value<int> seedVersion,
+    });
+typedef $$CozyProfilesTableUpdateCompanionBuilder =
+    CozyProfilesCompanion Function({
+      Value<int> id,
+      Value<int> coins,
+      Value<String> hatId,
+      Value<String> hairId,
+      Value<String> topColorId,
+      Value<String> bottomColorId,
+      Value<int> unopenedChests,
+      Value<String?> lastDailyBonusDate,
+      Value<int> seedVersion,
+    });
+
+class $$CozyProfilesTableFilterComposer
+    extends Composer<_$AppDatabase, $CozyProfilesTable> {
+  $$CozyProfilesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get coins => $composableBuilder(
+    column: $table.coins,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get hatId => $composableBuilder(
+    column: $table.hatId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get hairId => $composableBuilder(
+    column: $table.hairId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get topColorId => $composableBuilder(
+    column: $table.topColorId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get bottomColorId => $composableBuilder(
+    column: $table.bottomColorId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get unopenedChests => $composableBuilder(
+    column: $table.unopenedChests,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lastDailyBonusDate => $composableBuilder(
+    column: $table.lastDailyBonusDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get seedVersion => $composableBuilder(
+    column: $table.seedVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CozyProfilesTableOrderingComposer
+    extends Composer<_$AppDatabase, $CozyProfilesTable> {
+  $$CozyProfilesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get coins => $composableBuilder(
+    column: $table.coins,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get hatId => $composableBuilder(
+    column: $table.hatId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get hairId => $composableBuilder(
+    column: $table.hairId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get topColorId => $composableBuilder(
+    column: $table.topColorId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get bottomColorId => $composableBuilder(
+    column: $table.bottomColorId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get unopenedChests => $composableBuilder(
+    column: $table.unopenedChests,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lastDailyBonusDate => $composableBuilder(
+    column: $table.lastDailyBonusDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get seedVersion => $composableBuilder(
+    column: $table.seedVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CozyProfilesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CozyProfilesTable> {
+  $$CozyProfilesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get coins =>
+      $composableBuilder(column: $table.coins, builder: (column) => column);
+
+  GeneratedColumn<String> get hatId =>
+      $composableBuilder(column: $table.hatId, builder: (column) => column);
+
+  GeneratedColumn<String> get hairId =>
+      $composableBuilder(column: $table.hairId, builder: (column) => column);
+
+  GeneratedColumn<String> get topColorId => $composableBuilder(
+    column: $table.topColorId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get bottomColorId => $composableBuilder(
+    column: $table.bottomColorId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get unopenedChests => $composableBuilder(
+    column: $table.unopenedChests,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get lastDailyBonusDate => $composableBuilder(
+    column: $table.lastDailyBonusDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get seedVersion => $composableBuilder(
+    column: $table.seedVersion,
+    builder: (column) => column,
+  );
+}
+
+class $$CozyProfilesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CozyProfilesTable,
+          CozyProfileRow,
+          $$CozyProfilesTableFilterComposer,
+          $$CozyProfilesTableOrderingComposer,
+          $$CozyProfilesTableAnnotationComposer,
+          $$CozyProfilesTableCreateCompanionBuilder,
+          $$CozyProfilesTableUpdateCompanionBuilder,
+          (
+            CozyProfileRow,
+            BaseReferences<_$AppDatabase, $CozyProfilesTable, CozyProfileRow>,
+          ),
+          CozyProfileRow,
+          PrefetchHooks Function()
+        > {
+  $$CozyProfilesTableTableManager(_$AppDatabase db, $CozyProfilesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CozyProfilesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CozyProfilesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CozyProfilesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> coins = const Value.absent(),
+                Value<String> hatId = const Value.absent(),
+                Value<String> hairId = const Value.absent(),
+                Value<String> topColorId = const Value.absent(),
+                Value<String> bottomColorId = const Value.absent(),
+                Value<int> unopenedChests = const Value.absent(),
+                Value<String?> lastDailyBonusDate = const Value.absent(),
+                Value<int> seedVersion = const Value.absent(),
+              }) => CozyProfilesCompanion(
+                id: id,
+                coins: coins,
+                hatId: hatId,
+                hairId: hairId,
+                topColorId: topColorId,
+                bottomColorId: bottomColorId,
+                unopenedChests: unopenedChests,
+                lastDailyBonusDate: lastDailyBonusDate,
+                seedVersion: seedVersion,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> coins = const Value.absent(),
+                Value<String> hatId = const Value.absent(),
+                Value<String> hairId = const Value.absent(),
+                Value<String> topColorId = const Value.absent(),
+                Value<String> bottomColorId = const Value.absent(),
+                Value<int> unopenedChests = const Value.absent(),
+                Value<String?> lastDailyBonusDate = const Value.absent(),
+                Value<int> seedVersion = const Value.absent(),
+              }) => CozyProfilesCompanion.insert(
+                id: id,
+                coins: coins,
+                hatId: hatId,
+                hairId: hairId,
+                topColorId: topColorId,
+                bottomColorId: bottomColorId,
+                unopenedChests: unopenedChests,
+                lastDailyBonusDate: lastDailyBonusDate,
+                seedVersion: seedVersion,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CozyProfilesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CozyProfilesTable,
+      CozyProfileRow,
+      $$CozyProfilesTableFilterComposer,
+      $$CozyProfilesTableOrderingComposer,
+      $$CozyProfilesTableAnnotationComposer,
+      $$CozyProfilesTableCreateCompanionBuilder,
+      $$CozyProfilesTableUpdateCompanionBuilder,
+      (
+        CozyProfileRow,
+        BaseReferences<_$AppDatabase, $CozyProfilesTable, CozyProfileRow>,
+      ),
+      CozyProfileRow,
+      PrefetchHooks Function()
+    >;
+typedef $$CozyFurnitureTableCreateCompanionBuilder =
+    CozyFurnitureCompanion Function({
+      required String id,
+      required String type,
+      required int gx,
+      required int gy,
+      Value<int> orientation,
+      Value<bool> isActive,
+      Value<int> rowid,
+    });
+typedef $$CozyFurnitureTableUpdateCompanionBuilder =
+    CozyFurnitureCompanion Function({
+      Value<String> id,
+      Value<String> type,
+      Value<int> gx,
+      Value<int> gy,
+      Value<int> orientation,
+      Value<bool> isActive,
+      Value<int> rowid,
+    });
+
+class $$CozyFurnitureTableFilterComposer
+    extends Composer<_$AppDatabase, $CozyFurnitureTable> {
+  $$CozyFurnitureTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get gx => $composableBuilder(
+    column: $table.gx,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get gy => $composableBuilder(
+    column: $table.gy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get orientation => $composableBuilder(
+    column: $table.orientation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CozyFurnitureTableOrderingComposer
+    extends Composer<_$AppDatabase, $CozyFurnitureTable> {
+  $$CozyFurnitureTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get gx => $composableBuilder(
+    column: $table.gx,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get gy => $composableBuilder(
+    column: $table.gy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get orientation => $composableBuilder(
+    column: $table.orientation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CozyFurnitureTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CozyFurnitureTable> {
+  $$CozyFurnitureTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<int> get gx =>
+      $composableBuilder(column: $table.gx, builder: (column) => column);
+
+  GeneratedColumn<int> get gy =>
+      $composableBuilder(column: $table.gy, builder: (column) => column);
+
+  GeneratedColumn<int> get orientation => $composableBuilder(
+    column: $table.orientation,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isActive =>
+      $composableBuilder(column: $table.isActive, builder: (column) => column);
+}
+
+class $$CozyFurnitureTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CozyFurnitureTable,
+          CozyFurnitureRow,
+          $$CozyFurnitureTableFilterComposer,
+          $$CozyFurnitureTableOrderingComposer,
+          $$CozyFurnitureTableAnnotationComposer,
+          $$CozyFurnitureTableCreateCompanionBuilder,
+          $$CozyFurnitureTableUpdateCompanionBuilder,
+          (
+            CozyFurnitureRow,
+            BaseReferences<
+              _$AppDatabase,
+              $CozyFurnitureTable,
+              CozyFurnitureRow
+            >,
+          ),
+          CozyFurnitureRow,
+          PrefetchHooks Function()
+        > {
+  $$CozyFurnitureTableTableManager(_$AppDatabase db, $CozyFurnitureTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CozyFurnitureTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CozyFurnitureTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CozyFurnitureTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> type = const Value.absent(),
+                Value<int> gx = const Value.absent(),
+                Value<int> gy = const Value.absent(),
+                Value<int> orientation = const Value.absent(),
+                Value<bool> isActive = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CozyFurnitureCompanion(
+                id: id,
+                type: type,
+                gx: gx,
+                gy: gy,
+                orientation: orientation,
+                isActive: isActive,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String type,
+                required int gx,
+                required int gy,
+                Value<int> orientation = const Value.absent(),
+                Value<bool> isActive = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CozyFurnitureCompanion.insert(
+                id: id,
+                type: type,
+                gx: gx,
+                gy: gy,
+                orientation: orientation,
+                isActive: isActive,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CozyFurnitureTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CozyFurnitureTable,
+      CozyFurnitureRow,
+      $$CozyFurnitureTableFilterComposer,
+      $$CozyFurnitureTableOrderingComposer,
+      $$CozyFurnitureTableAnnotationComposer,
+      $$CozyFurnitureTableCreateCompanionBuilder,
+      $$CozyFurnitureTableUpdateCompanionBuilder,
+      (
+        CozyFurnitureRow,
+        BaseReferences<_$AppDatabase, $CozyFurnitureTable, CozyFurnitureRow>,
+      ),
+      CozyFurnitureRow,
+      PrefetchHooks Function()
+    >;
+typedef $$CozyUnlockedCollectiblesTableCreateCompanionBuilder =
+    CozyUnlockedCollectiblesCompanion Function({
+      required String collectibleId,
+      Value<int> rowid,
+    });
+typedef $$CozyUnlockedCollectiblesTableUpdateCompanionBuilder =
+    CozyUnlockedCollectiblesCompanion Function({
+      Value<String> collectibleId,
+      Value<int> rowid,
+    });
+
+class $$CozyUnlockedCollectiblesTableFilterComposer
+    extends Composer<_$AppDatabase, $CozyUnlockedCollectiblesTable> {
+  $$CozyUnlockedCollectiblesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get collectibleId => $composableBuilder(
+    column: $table.collectibleId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CozyUnlockedCollectiblesTableOrderingComposer
+    extends Composer<_$AppDatabase, $CozyUnlockedCollectiblesTable> {
+  $$CozyUnlockedCollectiblesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get collectibleId => $composableBuilder(
+    column: $table.collectibleId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CozyUnlockedCollectiblesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CozyUnlockedCollectiblesTable> {
+  $$CozyUnlockedCollectiblesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get collectibleId => $composableBuilder(
+    column: $table.collectibleId,
+    builder: (column) => column,
+  );
+}
+
+class $$CozyUnlockedCollectiblesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CozyUnlockedCollectiblesTable,
+          CozyUnlockedCollectibleRow,
+          $$CozyUnlockedCollectiblesTableFilterComposer,
+          $$CozyUnlockedCollectiblesTableOrderingComposer,
+          $$CozyUnlockedCollectiblesTableAnnotationComposer,
+          $$CozyUnlockedCollectiblesTableCreateCompanionBuilder,
+          $$CozyUnlockedCollectiblesTableUpdateCompanionBuilder,
+          (
+            CozyUnlockedCollectibleRow,
+            BaseReferences<
+              _$AppDatabase,
+              $CozyUnlockedCollectiblesTable,
+              CozyUnlockedCollectibleRow
+            >,
+          ),
+          CozyUnlockedCollectibleRow,
+          PrefetchHooks Function()
+        > {
+  $$CozyUnlockedCollectiblesTableTableManager(
+    _$AppDatabase db,
+    $CozyUnlockedCollectiblesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CozyUnlockedCollectiblesTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$CozyUnlockedCollectiblesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$CozyUnlockedCollectiblesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> collectibleId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CozyUnlockedCollectiblesCompanion(
+                collectibleId: collectibleId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String collectibleId,
+                Value<int> rowid = const Value.absent(),
+              }) => CozyUnlockedCollectiblesCompanion.insert(
+                collectibleId: collectibleId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CozyUnlockedCollectiblesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CozyUnlockedCollectiblesTable,
+      CozyUnlockedCollectibleRow,
+      $$CozyUnlockedCollectiblesTableFilterComposer,
+      $$CozyUnlockedCollectiblesTableOrderingComposer,
+      $$CozyUnlockedCollectiblesTableAnnotationComposer,
+      $$CozyUnlockedCollectiblesTableCreateCompanionBuilder,
+      $$CozyUnlockedCollectiblesTableUpdateCompanionBuilder,
+      (
+        CozyUnlockedCollectibleRow,
+        BaseReferences<
+          _$AppDatabase,
+          $CozyUnlockedCollectiblesTable,
+          CozyUnlockedCollectibleRow
+        >,
+      ),
+      CozyUnlockedCollectibleRow,
+      PrefetchHooks Function()
+    >;
+typedef $$CozyDiaryEntriesTableCreateCompanionBuilder =
+    CozyDiaryEntriesCompanion Function({
+      Value<int> id,
+      required String title,
+      required String content,
+      required String mood,
+      required String createdAt,
+      required String updatedAt,
+    });
+typedef $$CozyDiaryEntriesTableUpdateCompanionBuilder =
+    CozyDiaryEntriesCompanion Function({
+      Value<int> id,
+      Value<String> title,
+      Value<String> content,
+      Value<String> mood,
+      Value<String> createdAt,
+      Value<String> updatedAt,
+    });
+
+class $$CozyDiaryEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $CozyDiaryEntriesTable> {
+  $$CozyDiaryEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get content => $composableBuilder(
+    column: $table.content,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get mood => $composableBuilder(
+    column: $table.mood,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CozyDiaryEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $CozyDiaryEntriesTable> {
+  $$CozyDiaryEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get content => $composableBuilder(
+    column: $table.content,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get mood => $composableBuilder(
+    column: $table.mood,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CozyDiaryEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CozyDiaryEntriesTable> {
+  $$CozyDiaryEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get content =>
+      $composableBuilder(column: $table.content, builder: (column) => column);
+
+  GeneratedColumn<String> get mood =>
+      $composableBuilder(column: $table.mood, builder: (column) => column);
+
+  GeneratedColumn<String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$CozyDiaryEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CozyDiaryEntriesTable,
+          CozyDiaryEntryRow,
+          $$CozyDiaryEntriesTableFilterComposer,
+          $$CozyDiaryEntriesTableOrderingComposer,
+          $$CozyDiaryEntriesTableAnnotationComposer,
+          $$CozyDiaryEntriesTableCreateCompanionBuilder,
+          $$CozyDiaryEntriesTableUpdateCompanionBuilder,
+          (
+            CozyDiaryEntryRow,
+            BaseReferences<
+              _$AppDatabase,
+              $CozyDiaryEntriesTable,
+              CozyDiaryEntryRow
+            >,
+          ),
+          CozyDiaryEntryRow,
+          PrefetchHooks Function()
+        > {
+  $$CozyDiaryEntriesTableTableManager(
+    _$AppDatabase db,
+    $CozyDiaryEntriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CozyDiaryEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CozyDiaryEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CozyDiaryEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> content = const Value.absent(),
+                Value<String> mood = const Value.absent(),
+                Value<String> createdAt = const Value.absent(),
+                Value<String> updatedAt = const Value.absent(),
+              }) => CozyDiaryEntriesCompanion(
+                id: id,
+                title: title,
+                content: content,
+                mood: mood,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String title,
+                required String content,
+                required String mood,
+                required String createdAt,
+                required String updatedAt,
+              }) => CozyDiaryEntriesCompanion.insert(
+                id: id,
+                title: title,
+                content: content,
+                mood: mood,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CozyDiaryEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CozyDiaryEntriesTable,
+      CozyDiaryEntryRow,
+      $$CozyDiaryEntriesTableFilterComposer,
+      $$CozyDiaryEntriesTableOrderingComposer,
+      $$CozyDiaryEntriesTableAnnotationComposer,
+      $$CozyDiaryEntriesTableCreateCompanionBuilder,
+      $$CozyDiaryEntriesTableUpdateCompanionBuilder,
+      (
+        CozyDiaryEntryRow,
+        BaseReferences<
+          _$AppDatabase,
+          $CozyDiaryEntriesTable,
+          CozyDiaryEntryRow
+        >,
+      ),
+      CozyDiaryEntryRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -7907,4 +10335,15 @@ class $AppDatabaseManager {
       $$AppSettingsTableTableManager(_db, _db.appSettings);
   $$AppStateTableTableManager get appState =>
       $$AppStateTableTableManager(_db, _db.appState);
+  $$CozyProfilesTableTableManager get cozyProfiles =>
+      $$CozyProfilesTableTableManager(_db, _db.cozyProfiles);
+  $$CozyFurnitureTableTableManager get cozyFurniture =>
+      $$CozyFurnitureTableTableManager(_db, _db.cozyFurniture);
+  $$CozyUnlockedCollectiblesTableTableManager get cozyUnlockedCollectibles =>
+      $$CozyUnlockedCollectiblesTableTableManager(
+        _db,
+        _db.cozyUnlockedCollectibles,
+      );
+  $$CozyDiaryEntriesTableTableManager get cozyDiaryEntries =>
+      $$CozyDiaryEntriesTableTableManager(_db, _db.cozyDiaryEntries);
 }

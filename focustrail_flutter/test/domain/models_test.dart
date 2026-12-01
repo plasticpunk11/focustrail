@@ -71,7 +71,6 @@ void main() {
           durationMinutes: 25,
           timerMode: TimerMode.countdown,
           tagId: 'tag-work',
-          convertRate: ConvertRate.rate100,
           ambientSound: AmbientSoundType.stream,
           ambientMix: AmbientMixLevels(wind: 0.4, stream: 0.7),
           focusModeSync: true,
@@ -102,10 +101,46 @@ void main() {
       expect(snapshot.config.plannedSeconds, 1500);
     });
 
+    test('旧快照中的换算档位被忽略，后续按固定规则推进', () {
+      const ActiveFocusSnapshot snapshot = ActiveFocusSnapshot(
+        routeId: 'wugongshan-classic',
+        config: DepartureConfig(
+          durationMinutes: 25,
+          timerMode: TimerMode.countdown,
+          tagId: 'tag-work',
+          ambientSound: AmbientSoundType.none,
+          ambientMix: AmbientMixLevels(),
+          focusModeSync: true,
+          demoSpeedMultiplier: 1,
+        ),
+        sessionStartedAtIso: '2026-11-21T09:00:00.000Z',
+        effectiveSeconds: 600,
+        pauseSeconds: 0,
+        distractSeconds: 0,
+        distractCount: 0,
+        savedAtMs: 1763700000000,
+      );
+      final Map<String, dynamic> legacyJson = snapshot.toJson();
+      (legacyJson['config'] as Map<String, dynamic>)['convertRate'] = 50;
+
+      final ActiveFocusSnapshot restored = ActiveFocusSnapshot.fromJson(
+        legacyJson,
+      );
+      expect(restored.config, snapshot.config);
+      expect(restored.baseEffectiveSeconds, 600);
+      expect(restored.baseMetersEarned, 500);
+      expect(restored.config.toJson().containsKey('convertRate'), isFalse);
+      expect(ActiveFocusSnapshot.fromJson(restored.toJson()), restored);
+    });
+
     test('UserSettings 默认值往返（含移动端新增字段）', () {
       final UserSettings defaults = UserSettings.defaults();
       expect(UserSettings.fromJson(defaults.toJson()), defaults);
       expect(defaults.screenAlwaysOn, isTrue);
+      final Map<String, dynamic> legacyJson = defaults.toJson();
+      legacyJson['convertRate'] = 200;
+      expect(UserSettings.fromJson(legacyJson), defaults);
+      expect(defaults.toJson().containsKey('convertRate'), isFalse);
       expect(
         defaults.copyWith(theme: AppThemeMode.light).theme,
         AppThemeMode.light,

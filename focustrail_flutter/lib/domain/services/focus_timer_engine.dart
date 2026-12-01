@@ -6,6 +6,15 @@ import '../models/enums.dart';
 import '../models/pending_moment.dart';
 import '../models/route.dart';
 
+/// 番茄阶段：行军 / 短歇 / 长歇。
+enum PomodoroPhase { focus, shortBreak, longBreak }
+
+PomodoroPhase _pomodoroPhaseFromWire(String value) => switch (value) {
+  'shortBreak' => PomodoroPhase.shortBreak,
+  'longBreak' => PomodoroPhase.longBreak,
+  _ => PomodoroPhase.focus,
+};
+
 /// 离开页面后的处理结果。
 class AwayOutcome {
   const AwayOutcome({
@@ -45,6 +54,11 @@ class FocusTimerEngine {
     this.overtimeAccepted = false,
     this.lastAnnouncedMilestoneIndex = -1,
     int? speedMultiplier,
+    this.baseEffectiveSeconds = 0,
+    this.baseMetersEarned = 0,
+    this.pomodoroPhase = PomodoroPhase.focus,
+    this.pomodoroPhaseSeconds = 0,
+    this.pomodoroCycle = 0,
   }) : startedAt = startedAt.toLocal(),
        speedMultiplier = speedMultiplier ?? config.demoSpeedMultiplier,
        _lastWall = wallNow ?? DateTime.now();
@@ -61,6 +75,11 @@ class FocusTimerEngine {
     pauseSeconds: snapshot.pauseSeconds,
     distractSeconds: snapshot.distractSeconds,
     distractCount: snapshot.distractCount,
+    baseEffectiveSeconds: snapshot.baseEffectiveSeconds,
+    baseMetersEarned: snapshot.baseMetersEarned,
+    pomodoroPhase: _pomodoroPhaseFromWire(snapshot.pomodoroPhase),
+    pomodoroPhaseSeconds: snapshot.pomodoroPhaseSeconds,
+    pomodoroCycle: snapshot.pomodoroCycle,
     isPaused: false,
     targetReached:
         snapshot.config.timerMode == TimerMode.countdown &&
@@ -79,6 +98,16 @@ class FocusTimerEngine {
   int speedMultiplier;
 
   double effectiveSeconds;
+
+  /// 旧档位快照的迁移基准；新会话均为 0。
+  final double baseEffectiveSeconds;
+  final double baseMetersEarned;
+
+  /// 番茄计时状态（仅 pomodoro 模式使用）。
+  PomodoroPhase pomodoroPhase;
+  double pomodoroPhaseSeconds;
+  int pomodoroCycle;
+
   double pauseSeconds;
   double distractSeconds;
   int distractCount;
@@ -110,9 +139,13 @@ class FocusTimerEngine {
       config.timerMode == TimerMode.countup &&
       effectiveSeconds >= countupAutoSettleMinutes * 60;
 
-  /// 本次会话新增里程（未含 base，clamp 由调用方处理）。
-  double sessionMeters() =>
-      effectiveSeconds / 60 * config.convertRate.metersPerMinute;
+  /// 本次会话新增里程（未含路线累计里程，clamp 由调用方处理）。
+  double sessionMeters() {
+    final double newSeconds = effectiveSeconds > baseEffectiveSeconds
+        ? effectiveSeconds - baseEffectiveSeconds
+        : 0;
+    return baseMetersEarned + newSeconds / 60 * kMetersPerFocusMinute;
+  }
 
   /// 按墙钟推进（tick 间隔由 UI 控制：1x 500ms / 60x 250ms）。
   void tick(DateTime wallNow) {
@@ -135,9 +168,76 @@ class FocusTimerEngine {
     final int whole = _fractionalSeconds.floor();
     if (whole >= 1) {
       _fractionalSeconds -= whole;
-      effectiveSeconds += whole;
+      if (isPomodoro) {
+        _advancePomodoro(whole.toDouble());
+      } else {
+        effectiveSeconds += whole;
+      }
     }
-    _checkTargetReached();
+    if (!isPomodoro) _checkTargetReached();
+  }
+
+  bool get isPomodoro => config.timerMode == TimerMode.pomodoro;
+
+  double get pomodoroPhaseTotalSeconds => switch (pomodoroPhase) {
+    PomodoroPhase.focus => config.pomodoroFocusMinutes * 60.0,
+    PomodoroPhase.shortBreak => config.pomodoroBreakMinutes * 60.0,
+    PomodoroPhase.longBreak => config.pomodoroLongBreakMinutes * 60.0,
+  };
+
+  double get pomodoroPhaseRemainingSeconds {
+    final double remain = pomodoroPhaseTotalSeconds - pomodoroPhaseSeconds;
+    return remain < 0 ? 0 : remain;
+  }
+
+  bool get isPomodoroBreak => pomodoroPhase != PomodoroPhase.focus;
+
+  /// 当前进行到第几轮（1..cycles）。
+  int get pomodoroRound {
+    final int per = config.pomodoroCycles <= 0 ? 4 : config.pomodoroCycles;
+    final int base = pomodoroPhase == PomodoroPhase.focus
+        ? pomodoroCycle + 1
+        : (pomodoroCycle <= 0 ? 1 : pomodoroCycle);
+    return ((base - 1) % per) + 1;
+  }
+
+  /// 推进番茄阶段：行军计入有效时长，歇脚不计入；跨阶段用剩余秒续算。
+  void _advancePomodoro(double seconds) {
+    double remaining = seconds;
+    int guard = 0;
+    while (remaining > 0 && guard < 10000) {
+      guard += 1;
+      if (pomodoroPhase == PomodoroPhase.focus) {
+        final double total = config.pomodoroFocusMinutes * 60.0;
+        final double space = total - pomodoroPhaseSeconds;
+        final double used = remaining < space ? remaining : space;
+        pomodoroPhaseSeconds += used;
+        effectiveSeconds += used;
+        remaining -= used;
+        if (pomodoroPhaseSeconds >= total - 1e-6) {
+          final int completed = pomodoroCycle + 1;
+          pomodoroCycle = completed;
+          final int cycles =
+              config.pomodoroCycles <= 0 ? 4 : config.pomodoroCycles;
+          pomodoroPhase = completed % cycles == 0
+              ? PomodoroPhase.longBreak
+              : PomodoroPhase.shortBreak;
+          pomodoroPhaseSeconds = 0;
+        }
+      } else {
+        final double total = pomodoroPhase == PomodoroPhase.longBreak
+            ? config.pomodoroLongBreakMinutes * 60.0
+            : config.pomodoroBreakMinutes * 60.0;
+        final double space = total - pomodoroPhaseSeconds;
+        final double used = remaining < space ? remaining : space;
+        pomodoroPhaseSeconds += used;
+        remaining -= used;
+        if (pomodoroPhaseSeconds >= total - 1e-6) {
+          pomodoroPhase = PomodoroPhase.focus;
+          pomodoroPhaseSeconds = 0;
+        }
+      }
+    }
   }
 
   void pause(DateTime wallNow) {
@@ -261,6 +361,11 @@ class FocusTimerEngine {
     distractCount: distractCount,
     savedAtMs: now.millisecondsSinceEpoch,
     pendingMoments: pendingMoments,
+    baseEffectiveSeconds: baseEffectiveSeconds,
+    baseMetersEarned: baseMetersEarned,
+    pomodoroPhase: pomodoroPhase.name,
+    pomodoroPhaseSeconds: pomodoroPhaseSeconds,
+    pomodoroCycle: pomodoroCycle,
   );
 
   void _checkTargetReached() {

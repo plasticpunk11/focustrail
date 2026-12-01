@@ -2,8 +2,8 @@ import 'package:flutter/services.dart' show KeyDownEvent, LogicalKeyboardKey;
 import 'package:flutter/widgets.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../app/theme/app_theme.dart';
-import '../../app/theme/design_tokens.dart';
+import '../theme/design_tokens.dart';
+import '../theme/text_styles.dart';
 
 /// 设置/列表中的可点击行：整行单一焦点、统一热区与按压反馈。
 ///

@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
-import 'design_tokens.dart';
+import '../../core/theme/design_tokens.dart';
 
 /// 把 FocusTrail 的 9 个颜色 token 映射为 shadcn 语义色。
 ///

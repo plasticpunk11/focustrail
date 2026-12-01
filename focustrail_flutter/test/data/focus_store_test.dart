@@ -20,7 +20,6 @@ DepartureConfig _config({TimerMode mode = TimerMode.countdown}) =>
       durationMinutes: 25,
       timerMode: mode,
       tagId: 'tag-work',
-      convertRate: ConvertRate.rate100,
       ambientSound: AmbientSoundType.none,
       ambientMix: const AmbientMixLevels(),
       focusModeSync: true,

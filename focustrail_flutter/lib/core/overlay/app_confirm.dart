@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
-import '../../app/theme/app_theme.dart';
-import '../../app/theme/design_tokens.dart';
-import '../../core/widgets/app_button.dart';
+import '../theme/design_tokens.dart';
+import '../theme/text_styles.dart';
+import '../widgets/app_button.dart';
 
 /// 统一确认框：shadcn alert dialog 变体的薄封装（迁移计划 §5.6 / S11）。
 ///

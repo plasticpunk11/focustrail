@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart' show KeyDownEvent, LogicalKeyboardKey;
 import 'package:flutter/widgets.dart';
 
-import '../../app/theme/design_tokens.dart';
+import '../theme/design_tokens.dart';
 
 /// 自定义可点击卡片：由公共层统一 Focus、Semantics、键盘与按压反馈
 /// （迁移计划 §5.4 / H7）。

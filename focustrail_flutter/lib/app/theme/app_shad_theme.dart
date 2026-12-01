@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
-import 'app_theme.dart';
-import 'design_tokens.dart';
+import '../../core/theme/design_tokens.dart';
+import '../../core/theme/text_styles.dart';
 import 'shad_color_scheme.dart';
 
 /// FocusTrail 生产主题的单一来源：把 DesignTokens 映射为 shadcn 主题。

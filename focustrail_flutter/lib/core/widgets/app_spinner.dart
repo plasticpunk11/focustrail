@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import '../../app/theme/design_tokens.dart';
+import '../theme/design_tokens.dart';
 
 /// 轻量加载指示器：Framework 自绘旋转弧，不使用 Material 组件，也不使用
 /// ShadProgress（它是线性进度条，语义不符）。对应迁移计划 §6

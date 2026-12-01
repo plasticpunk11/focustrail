@@ -6,8 +6,8 @@ import 'package:flutter/widgets.dart' hide Route;
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 
-import '../../app/theme/app_theme.dart';
-import '../../app/theme/design_tokens.dart';
+import '../../core/theme/design_tokens.dart';
+import '../../core/theme/text_styles.dart';
 import '../../core/utils/geo.dart';
 import '../../domain/models/enums.dart';
 import '../../domain/models/landmark.dart';

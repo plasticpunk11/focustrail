@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
-import '../../app/theme/design_tokens.dart';
+import '../theme/design_tokens.dart';
 
 /// 标准底部 Sheet 入口：shadcn `showShadSheet` 的薄封装
 /// （迁移计划 §6：`showModalBottomSheet / AppBottomSheet` → `AppSheet`）。

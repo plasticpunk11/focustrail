@@ -6,14 +6,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart' as mui;
 import 'package:shadcn_ui/shadcn_ui.dart';
 
+import '../core/theme/design_tokens.dart';
+import '../data/providers.dart';
 import '../domain/models/enums.dart';
 import '../domain/models/user_settings.dart';
 import 'app_frame.dart';
-import 'providers.dart';
 import 'router.dart';
 import 'theme/app_shad_theme.dart';
-import 'theme/design_tokens.dart';
-import 'theme/design_tokens_scope.dart';
 
 /// 开发预览页（`lib/dev/theme_preview_page.dart`）专用的手动主题开关。
 /// 使用领域枚举 `AppThemeMode`，与设置项单一来源一致。
@@ -24,7 +23,7 @@ final NotifierProvider<ThemeModeController, AppThemeMode> themeModeProvider =
 
 class ThemeModeController extends Notifier<AppThemeMode> {
   @override
-  AppThemeMode build() => AppThemeMode.dark;
+  AppThemeMode build() => AppThemeMode.light;
 
   void setMode(AppThemeMode mode) {
     state = mode;
@@ -40,7 +39,7 @@ final Provider<AppThemeMode> appThemeModeProvider = Provider<AppThemeMode>((
   ref,
 ) {
   final UserSettings? settings = ref.watch(settingsProvider).valueOrNull;
-  return settings?.theme ?? AppThemeMode.dark;
+  return settings?.theme ?? AppThemeMode.light;
 });
 
 class FocusTrailApp extends ConsumerWidget {

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/providers.dart';
 import '../domain/models/achievement.dart';
 import '../domain/models/catalog.dart';
 import '../domain/models/focus_session.dart';
@@ -8,7 +9,6 @@ import '../domain/models/trek.dart';
 import '../domain/services/achievement_engine.dart';
 import '../domain/services/trek_progress_engine.dart';
 import '../shared/route_access.dart';
-import 'providers.dart';
 
 /// 跨 feature 共用的业务派生值（迁移计划附录 C.5 / C.6）。
 ///

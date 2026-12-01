@@ -27,7 +27,6 @@ void main() {
     pauseSeconds: 5,
     distractSeconds: 12,
     distractCount: distract,
-    convertRate: ConvertRate.rate100,
     tagId: 'tag-work',
     plannedSeconds: 600,
   );
@@ -77,6 +76,16 @@ void main() {
       );
     });
 
+    test('旧快照结算使用迁移后的实际会话里程', () {
+      final SettlementNumbers numbers = engine.compute(
+        route: route,
+        effectiveSeconds: 660,
+        sessionMeters: 600,
+      );
+      expect(numbers.metersEarned, 600);
+      expect(numbers.newWalkedMeters, 600);
+    });
+
     test('当日分钟数累加', () {
       expect(
         engine.nextDailyMinutes(prevMinutes: 30, effectiveSeconds: 1500),
@@ -111,7 +120,6 @@ void main() {
       final SettlementNumbers numbers = engine.compute(
         route: route,
         effectiveSeconds: 600,
-        convertRate: ConvertRate.rate100,
         prevWalkedMeters: before.walkedMeters,
         prevHitMilestoneIndices: before.hitMilestoneIndices.toSet(),
       );
@@ -138,7 +146,6 @@ void main() {
       final SettlementNumbers numbers = engine.compute(
         route: route,
         effectiveSeconds: 120,
-        convertRate: ConvertRate.rate50,
       );
       final FocusSession s = session(trekId: 'trek-new', effective: 120);
       final Trek after = engine.buildTrekAfterSettlement(
@@ -153,7 +160,7 @@ void main() {
       expect(after.status, TrekStatus.active);
       expect(after.focusSecondsTotal, 120);
       expect(after.abandonCount, 1);
-      expect(after.walkedMeters, 100);
+      expect(after.walkedMeters, 200);
       expect(after.hitMilestoneIndices, <int>[0]);
     });
   });

@@ -1,13 +1,15 @@
-import 'package:flutter/material.dart';
-
-import 'design_tokens_scope.dart';
+import 'package:flutter/widgets.dart';
 
 /// 设计 token：与 Web 端 `src/index.css` 的 9 个 CSS 变量逐项对应。
 ///
 /// 变量名映射：
 /// `--bg-canvas` → [bgCanvas] 等。数值必须与 CSS 完全一致（含 alpha）。
+///
+/// 纯 widgets 实现（不继承 Material 的 `ThemeExtension`）：token 是底层
+/// 设计常量，core 层不得为了主题回退引入 Material。读取统一走
+/// [DesignTokensScope]（根级注入），见 [DesignTokens.of]。
 @immutable
-class DesignTokens extends ThemeExtension<DesignTokens> {
+class DesignTokens {
   const DesignTokens({
     required this.bgCanvas,
     required this.bgSurface,
@@ -58,9 +60,8 @@ class DesignTokens extends ThemeExtension<DesignTokens> {
 
   /// 当前 token 集是否为深色主题。
   ///
-  /// 迁移期替代 feature 内的 `Theme.of(context).brightness`（§10.1 禁止
-  /// feature 直接 import material）：tokens 与主题同源派生，同一 token
-  /// 集唯一对应一个亮度。以 bgCanvas 判定，避免依赖 identity。
+  /// tokens 与主题同源派生，同一 token 集唯一对应一个亮度。
+  /// 以 bgCanvas 判定，避免依赖 identity。
   bool get isDark => bgCanvas == dark.bgCanvas;
 
   /// token 顺序固定，供主题 Demo 与单测使用。
@@ -88,19 +89,19 @@ class DesignTokens extends ThemeExtension<DesignTokens> {
     'cta-ink': ctaInk,
   };
 
+  /// 读取当前 token：优先根级 [DesignTokensScope]。
+  ///
+  /// scope 缺席时（测试 Harness / 极早的构建阶段）按平台亮度回退到内置
+  /// token 集；不再依赖 Material Theme extension。
   static DesignTokens of(BuildContext context) {
-    // P11 起 token 由根级 [DesignTokensScope]（InheritedWidget）注入，
-    // 不再依赖 Material Theme 的 extension；scope 缺席时回退读取
-    // Theme extension（测试 Harness / 旧注入路径）。
     final DesignTokensScope? scope = context
         .dependOnInheritedWidgetOfExactType<DesignTokensScope>();
     if (scope != null) return scope.tokens;
-    final ThemeData theme = Theme.of(context);
-    return theme.extension<DesignTokens>() ??
-        (theme.brightness == Brightness.dark ? dark : light);
+    final Brightness brightness =
+        MediaQuery.maybeOf(context)?.platformBrightness ?? Brightness.dark;
+    return brightness == Brightness.dark ? dark : light;
   }
 
-  @override
   DesignTokens copyWith({
     Color? bgCanvas,
     Color? bgSurface,
@@ -125,7 +126,6 @@ class DesignTokens extends ThemeExtension<DesignTokens> {
     );
   }
 
-  @override
   DesignTokens lerp(DesignTokens? other, double t) {
     if (other == null) {
       return this;
@@ -142,6 +142,27 @@ class DesignTokens extends ThemeExtension<DesignTokens> {
       ctaInk: Color.lerp(ctaInk, other.ctaInk, t)!,
     );
   }
+}
+
+/// 根级 token 注入入口（迁移计划 §5.1 / §3.3）。
+///
+/// 由 `ShadApp.router` builder 挂载；core 层封装与测试 Harness 提供同一份
+/// [DesignTokens]。读取入口是 `context.tokens`（[DesignTokens.of]）。
+class DesignTokensScope extends InheritedWidget {
+  const DesignTokensScope({
+    super.key,
+    required this.tokens,
+    required super.child,
+  });
+
+  final DesignTokens tokens;
+
+  static DesignTokensScope? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<DesignTokensScope>();
+
+  @override
+  bool updateShouldNotify(DesignTokensScope oldWidget) =>
+      tokens != oldWidget.tokens;
 }
 
 extension DesignTokensContext on BuildContext {

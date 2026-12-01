@@ -1,10 +1,9 @@
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../domain/models/active_focus_snapshot.dart';
-import '../domain/models/departure_config.dart';
-import '../domain/models/settlement_result.dart';
+import '../../domain/models/active_focus_snapshot.dart';
+import '../../domain/models/departure_config.dart';
+import '../../domain/models/settlement_result.dart';
+import '../../domain/services/cozy_room_rules.dart';
 
 /// 覆盖层类型。所有覆盖层都由 `overlayControllerProvider` 驱动，
 /// 不使用额外路由（迁移计划 §3 规则 6）。
@@ -78,32 +77,41 @@ final class StoreOverlay extends AppOverlay {
   String get title => '商店';
 }
 
+final class CozyWardrobeOverlay extends AppOverlay {
+  const CozyWardrobeOverlay();
+
+  @override
+  String get title => '我的衣柜';
+}
+
+final class CozyCollectiblesOverlay extends AppOverlay {
+  const CozyCollectiblesOverlay();
+
+  @override
+  String get title => '卧室收集品';
+}
+
+final class CozyDiaryOverlay extends AppOverlay {
+  const CozyDiaryOverlay();
+
+  @override
+  String get title => '生活日记';
+}
+
+final class CozyChestRewardOverlay extends AppOverlay {
+  const CozyChestRewardOverlay({required this.reward});
+
+  final CozyReward reward;
+
+  @override
+  String get title => '惊喜宝箱';
+}
+
 final class SettingsOverlay extends AppOverlay {
   const SettingsOverlay();
 
   @override
   String get title => '设置';
-}
-
-/// 统一确认框（短暂模态栈）：由 OverlayPresenter 呈现 shadcn alert dialog，
-/// 返回后同步 controller，不进入 GoRouter 路由（迁移计划 §5.6）。
-final class ConfirmOverlay extends AppOverlay {
-  const ConfirmOverlay({
-    required this.title,
-    required this.message,
-    this.confirmLabel = '确认',
-    this.cancelLabel = '取消',
-    this.destructive = false,
-    this.completer,
-  });
-
-  @override
-  final String title;
-  final String message;
-  final String confirmLabel;
-  final String cancelLabel;
-  final bool destructive;
-  final Completer<bool>? completer;
 }
 
 /// 3 本图鉴。

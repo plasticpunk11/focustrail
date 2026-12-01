@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import '../theme/design_tokens.dart';
+import '../../core/theme/design_tokens.dart';
 
 /// 自建页面骨架（无 Material Scaffold）。
 ///

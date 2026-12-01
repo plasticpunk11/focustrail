@@ -3,7 +3,7 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// 短选项分段控件：shadcn 单选 `ShadToggleGroup` 的薄封装。
 ///
-/// 用于 2–4 个短文案选项（主题、换算、宽限期等），提供组语义、
+/// 用于 2–4 个短文案选项（主题、宽限期等），提供组语义、
 /// 方向键导航与选中态；当前值变化时通过 `ValueKey<T>` 重建同步。
 /// 图标统一为 Lucide（由调用方传入 [icons]）。
 class AppSegmentedControl<T extends Object> extends StatelessWidget {

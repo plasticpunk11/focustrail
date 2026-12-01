@@ -2,21 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/clock.dart';
 import '../core/utils/date_key.dart';
-import '../data/database/app_database.dart';
-import '../data/repositories/app_state_repository.dart';
-import '../data/repositories/catalog_repository.dart';
-import '../data/repositories/encounter_repository.dart';
-import '../data/repositories/focus_tag_repository.dart';
-import '../data/repositories/journal_repository.dart';
-import '../data/repositories/photo_repository.dart';
-import '../data/repositories/session_repository.dart';
-import '../data/repositories/settings_repository.dart';
-import '../data/repositories/trek_repository.dart';
-import '../data/repositories/unlock_repository.dart';
-import '../data/seed/demo_seeder.dart';
-import '../data/store/io_focus_store.dart';
 import '../domain/models/app_state_data.dart';
 import '../domain/models/catalog.dart';
+import '../domain/models/cozy_diary_entry.dart';
+import '../domain/models/cozy_furniture.dart';
+import '../domain/models/cozy_profile.dart';
 import '../domain/models/encounter.dart';
 import '../domain/models/enums.dart';
 import '../domain/models/focus_session.dart';
@@ -25,8 +15,23 @@ import '../domain/models/journal_entry.dart';
 import '../domain/models/trek.dart';
 import '../domain/models/trip_photo.dart';
 import '../domain/models/user_settings.dart';
+import '../domain/services/cozy_room_store.dart';
 import '../domain/services/focus_store.dart';
 import '../domain/services/trek_progress_engine.dart';
+import 'database/app_database.dart';
+import 'repositories/app_state_repository.dart';
+import 'repositories/catalog_repository.dart';
+import 'repositories/encounter_repository.dart';
+import 'repositories/focus_tag_repository.dart';
+import 'repositories/journal_repository.dart';
+import 'repositories/photo_repository.dart';
+import 'repositories/session_repository.dart';
+import 'repositories/settings_repository.dart';
+import 'repositories/trek_repository.dart';
+import 'repositories/unlock_repository.dart';
+import 'seed/demo_seeder.dart';
+import 'store/drift_cozy_room_store.dart';
+import 'store/io_focus_store.dart';
 
 /// 应用级依赖组装层（迁移计划 §4.3）：IO 平台实现。
 ///
@@ -51,6 +56,29 @@ final FutureProvider<TrailCatalog> catalogProvider =
 final Provider<AppStateRepository> appStateRepositoryProvider =
     Provider<AppStateRepository>(
       (ref) => AppStateRepository(ref.watch(databaseProvider)),
+    );
+
+final Provider<CozyRoomStore> cozyRoomStoreProvider = Provider<CozyRoomStore>(
+  (ref) => DriftCozyRoomStore(
+    ref.watch(databaseProvider),
+    clock: ref.watch(clockProvider),
+  ),
+);
+final StreamProvider<CozyProfile> cozyProfileProvider =
+    StreamProvider<CozyProfile>(
+      (ref) => ref.watch(cozyRoomStoreProvider).watchProfile(),
+    );
+final StreamProvider<List<CozyFurnitureItem>> cozyFurnitureProvider =
+    StreamProvider<List<CozyFurnitureItem>>(
+      (ref) => ref.watch(cozyRoomStoreProvider).watchFurniture(),
+    );
+final StreamProvider<Set<String>> cozyUnlockedCollectibleIdsProvider =
+    StreamProvider<Set<String>>(
+      (ref) => ref.watch(cozyRoomStoreProvider).watchUnlockedCollectibleIds(),
+    );
+final StreamProvider<List<CozyDiaryEntry>> cozyDiaryEntriesProvider =
+    StreamProvider<List<CozyDiaryEntry>>(
+      (ref) => ref.watch(cozyRoomStoreProvider).watchDiaryEntries(),
     );
 
 /// 单行应用状态流（引导、Pro、streak、偏好、专注快照）。

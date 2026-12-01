@@ -23,6 +23,7 @@ class AppButton extends StatelessWidget {
     this.height = 48,
     this.semanticsLabel,
     this.autofocus = false,
+    this.labelColor,
   });
 
   final String label;
@@ -34,6 +35,10 @@ class AppButton extends StatelessWidget {
   final double height;
   final String? semanticsLabel;
   final bool autofocus;
+
+  /// 可选：覆盖按钮文字颜色（如深色主按钮上需要白色文字）。
+  /// 为 null 时沿用主题 `textTheme.p` 的颜色。
+  final Color? labelColor;
 
   bool get _enabled => onPressed != null && !isBusy;
 
@@ -51,7 +56,12 @@ class AppButton extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
                 if (icon != null) ...<Widget>[icon!, const SizedBox(width: 8)],
-                Text(label, style: theme.textTheme.p),
+                Text(
+                  label,
+                  style: labelColor == null
+                      ? theme.textTheme.p
+                      : theme.textTheme.p.copyWith(color: labelColor),
+                ),
               ],
             ),
     );

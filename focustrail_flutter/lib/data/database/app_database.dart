@@ -7,6 +7,10 @@ import 'package:path_provider/path_provider.dart';
 
 import 'tables/app_settings.dart';
 import 'tables/app_state.dart';
+import 'tables/cozy_diary_entries.dart';
+import 'tables/cozy_furniture.dart';
+import 'tables/cozy_profiles.dart';
+import 'tables/cozy_unlocked_collectibles.dart';
 import 'tables/focus_sessions.dart';
 import 'tables/focus_tags.dart';
 import 'tables/journal_entries.dart';
@@ -20,7 +24,7 @@ part 'app_database.g.dart';
 
 /// 应用数据库。
 ///
-/// schema v2：在 v1 基础上为 `app_settings` 增加 `screen_always_on`。
+/// schema v3：增量新增 CozyRoom 用户状态表，不修改既有 FocusTrail 表。
 @DriftDatabase(
   tables: <Type>[
     Treks,
@@ -33,6 +37,10 @@ part 'app_database.g.dart';
     Souvenirs,
     AppSettings,
     AppState,
+    CozyProfiles,
+    CozyFurniture,
+    CozyUnlockedCollectibles,
+    CozyDiaryEntries,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -42,7 +50,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.memory() : super(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -54,6 +62,12 @@ class AppDatabase extends _$AppDatabase {
       if (from < 2) {
         await m.addColumn(appSettings, appSettings.screenAlwaysOn);
         await m.addColumn(focusTags, focusTags.sortOrder);
+      }
+      if (from < 3) {
+        await m.createTable(cozyProfiles);
+        await m.createTable(cozyFurniture);
+        await m.createTable(cozyUnlockedCollectibles);
+        await m.createTable(cozyDiaryEntries);
       }
     },
     beforeOpen: (OpeningDetails details) async {

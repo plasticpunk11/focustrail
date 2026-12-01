@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/overlay/overlay_controller.dart';
 import '../features/archive/ui/trek_report_view.dart';
 import '../features/cabin/ui/modals/base_stats_modal.dart';
 import '../features/cabin/ui/modals/journal_modal.dart';
@@ -8,13 +9,16 @@ import '../features/cabin/ui/modals/photo_album_modal.dart';
 import '../features/collection/ui/achievement_book_view.dart';
 import '../features/collection/ui/encounter_book_view.dart';
 import '../features/collection/ui/souvenir_book_view.dart';
+import '../features/cozyroom/ui/chest_reward_view.dart';
+import '../features/cozyroom/ui/collectibles_view.dart';
+import '../features/cozyroom/ui/diary_view.dart';
+import '../features/cozyroom/ui/wardrobe_view.dart';
 import '../features/explore/ui/route_detail_sheet.dart';
 import '../features/focus_session/ui/departure_config_sheet.dart';
 import '../features/focus_session/ui/focus_session_view.dart';
 import '../features/settings/ui/settings_view.dart';
 import '../features/settlement/ui/settlement_view.dart';
 import '../features/store/ui/store_view.dart';
-import 'overlay_controller.dart';
 
 /// 覆盖层挂载点：读取 `overlayControllerProvider` 的栈并渲染。
 ///
@@ -76,6 +80,14 @@ class OverlayHost extends ConsumerWidget {
         return const StoreView();
       case SettingsOverlay():
         return const SettingsView();
+      case CozyWardrobeOverlay():
+        return const CozyWardrobeView();
+      case CozyCollectiblesOverlay():
+        return const CozyCollectiblesView();
+      case CozyDiaryOverlay():
+        return const CozyDiaryView();
+      case CozyChestRewardOverlay(:final reward):
+        return CozyChestRewardView(reward: reward);
       case BookOverlay(:final BookKind kind):
         return switch (kind) {
           BookKind.souvenir => const SouvenirBookView(),
@@ -88,10 +100,6 @@ class OverlayHost extends ConsumerWidget {
           BaseModalKind.photo => const PhotoAlbumModal(),
           BaseModalKind.handbook => const BaseStatsModal(),
         };
-      // 确认框由 OverlayPresenter 用 route 级 showShadDialog 呈现，
-      // 不在 Stack 中渲染（迁移计划 §3.2 规则 4）。
-      case ConfirmOverlay():
-        return const SizedBox.shrink();
     }
   }
 }

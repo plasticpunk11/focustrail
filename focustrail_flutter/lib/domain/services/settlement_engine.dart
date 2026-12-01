@@ -53,13 +53,16 @@ class SettlementEngine {
   SettlementNumbers compute({
     required Route route,
     required double effectiveSeconds,
-    required ConvertRate convertRate,
+    ConvertRate? convertRate,
+    double? sessionMeters,
     double prevWalkedMeters = 0,
     Set<int> prevHitMilestoneIndices = const <int>{0},
   }) {
     final double totalRouteMeters = route.totalMeters;
+    final int metersPerMinute =
+        convertRate?.metersPerMinute ?? kMetersPerFocusMinute;
     final double metersEarned =
-        effectiveSeconds / 60 * convertRate.metersPerMinute;
+        sessionMeters ?? effectiveSeconds / 60 * metersPerMinute;
     final double rawNewMeters = prevWalkedMeters + metersEarned;
     final double overflowMeters = math.max(
       0.0,
@@ -126,7 +129,7 @@ class SettlementEngine {
     required double pauseSeconds,
     required double distractSeconds,
     required int distractCount,
-    required ConvertRate convertRate,
+    ConvertRate? convertRate,
     String? tagId,
     TimerMode timerMode = TimerMode.countdown,
     double? plannedSeconds,
@@ -141,7 +144,7 @@ class SettlementEngine {
     pauseSeconds: pauseSeconds,
     distractSeconds: distractSeconds,
     distractCount: distractCount,
-    convertRate: convertRate,
+    convertRate: convertRate ?? ConvertRate.rate100,
     tagId: tagId,
     timerMode: timerMode,
     plannedSeconds: plannedSeconds,

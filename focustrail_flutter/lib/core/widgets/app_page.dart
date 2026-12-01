@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
-import '../../app/theme/app_theme.dart';
-import '../../app/theme/design_tokens.dart';
+import '../theme/design_tokens.dart';
+import '../theme/text_styles.dart';
 import 'app_spinner.dart';
 
 /// 普通页面容器：统一滚动、padding 与 loading/error/empty 插槽。
@@ -19,6 +19,7 @@ class AppPage extends StatelessWidget {
     this.padding = const EdgeInsets.all(16),
     this.maxWidth = 430,
     this.scrollable = true,
+    this.scrollKey,
   });
 
   final Widget child;
@@ -29,6 +30,7 @@ class AppPage extends StatelessWidget {
   final EdgeInsetsGeometry padding;
   final double maxWidth;
   final bool scrollable;
+  final Key? scrollKey;
 
   @override
   Widget build(BuildContext context) {
@@ -55,6 +57,7 @@ class AppPage extends StatelessWidget {
     );
     if (scrollable) {
       return SingleChildScrollView(
+        key: scrollKey,
         physics: const AlwaysScrollableScrollPhysics(),
         child: ConstrainedBox(
           constraints: BoxConstraints(

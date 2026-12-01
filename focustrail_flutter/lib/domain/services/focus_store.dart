@@ -19,6 +19,7 @@ class SettlementRequest {
     required this.route,
     required this.config,
     required this.effectiveSeconds,
+    this.sessionMeters,
     required this.pauseSeconds,
     required this.distractSeconds,
     required this.distractCount,
@@ -30,6 +31,9 @@ class SettlementRequest {
   final Route route;
   final DepartureConfig config;
   final double effectiveSeconds;
+
+  /// 会话实际新增里程；旧档位快照恢复时用于保留迁移前累计。
+  final double? sessionMeters;
   final double pauseSeconds;
   final double distractSeconds;
   final int distractCount;
@@ -51,7 +55,7 @@ abstract interface class FocusStore {
 
   Stream<List<FocusTag>> watchFocusTags();
 
-  /// 局部更新设置（选择换算档位等）。
+  /// 局部更新设置。
   Future<void> updateSettings(
     UserSettings Function(UserSettings current) transform,
   );

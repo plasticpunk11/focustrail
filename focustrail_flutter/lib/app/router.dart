@@ -2,12 +2,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/navigation/app_tab.dart';
 import '../features/archive/ui/archive_view.dart';
-import '../features/cabin/ui/cabin_view.dart';
+import '../features/cozyroom/ui/cozy_room_base_view.dart';
 import '../features/explore/ui/explore_view.dart';
 import '../features/home/ui/home_view.dart';
 import 'app_shell.dart';
-import 'navigation_tab.dart';
 
 /// 路由只承载 4 个主 Tab（`StatefulShellRoute` + `NoTransitionPage`）。
 ///
@@ -49,5 +49,5 @@ Widget _viewFor(AppTab tab) => switch (tab) {
   AppTab.home => const HomeView(),
   AppTab.explore => const ExploreView(),
   AppTab.archive => const ArchiveView(),
-  AppTab.cabin => const CabinView(),
+  AppTab.cabin => const CozyRoomBaseView(),
 };

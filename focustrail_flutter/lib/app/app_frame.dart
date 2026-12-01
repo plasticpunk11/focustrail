@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import 'theme/design_tokens.dart';
+import '../core/theme/design_tokens.dart';
 
 /// 移动优先的 430dp 居中画框（对应 Web 的 `max-w-[430px]`）。
 ///

@@ -165,7 +165,7 @@ class IoFocusStore implements FocusStore {
     final SettlementNumbers numbers = _settlement.compute(
       route: request.route,
       effectiveSeconds: effectiveSeconds,
-      convertRate: request.config.convertRate,
+      sessionMeters: request.sessionMeters,
       prevWalkedMeters: prevWalkedMeters,
       prevHitMilestoneIndices: prevHits,
     );
@@ -183,7 +183,6 @@ class IoFocusStore implements FocusStore {
       pauseSeconds: request.pauseSeconds,
       distractSeconds: request.distractSeconds,
       distractCount: request.distractCount,
-      convertRate: request.config.convertRate,
       tagId: request.config.tagId,
       timerMode: request.config.timerMode,
       plannedSeconds: request.config.plannedSeconds,

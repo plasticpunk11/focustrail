@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../app/theme/app_theme.dart';
-import '../../app/theme/design_tokens.dart';
+import '../theme/design_tokens.dart';
+import '../theme/text_styles.dart';
 import 'app_icon_button.dart';
 
 /// 全屏覆盖层骨架：返回头 + 430dp 正文约束 + 安全区。
@@ -40,8 +40,8 @@ class FullscreenPage extends StatelessWidget {
         bottom: false,
         child: Column(
           children: <Widget>[
-            SizedBox(
-              height: 56,
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 56),
               child: Row(
                 children: <Widget>[
                   AppIconButton(

@@ -37,3 +37,15 @@ String formatDateZh(String iso) {
   if (date == null) return iso.length >= 10 ? iso.substring(0, 10) : iso;
   return '${date.year}年${date.month}月${date.day}日';
 }
+/// `2h 30m` / `45m`；0 分钟返回 `0m`。
+String formatDurationMinutes(int minutes) {
+  if (minutes <= 0) return '0m';
+  final int hours = minutes ~/ 60;
+  final int rest = minutes % 60;
+  return hours > 0 ? '${hours}h ${rest}m' : '${rest}m';
+}
+
+/// `08:00–08:45`。
+String formatHmRange(DateTime start, DateTime end) =>
+    '${pad2(start.hour)}:${pad2(start.minute)}–'
+    '${pad2(end.hour)}:${pad2(end.minute)}';

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:focustrail_flutter/domain/models/active_focus_snapshot.dart';
 import 'package:focustrail_flutter/domain/models/departure_config.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/route.dart';
@@ -14,7 +15,6 @@ DepartureConfig config({
   durationMinutes: durationMinutes,
   timerMode: timerMode,
   tagId: 'tag-work',
-  convertRate: ConvertRate.rate100,
   ambientSound: AmbientSoundType.none,
   ambientMix: const AmbientMixLevels(),
   focusModeSync: true,
@@ -45,6 +45,52 @@ void main() {
       );
       engine.tick(t0.add(const Duration(milliseconds: 250)));
       expect(engine.effectiveSeconds, 15);
+    });
+
+    test('新增里程固定为每专注分钟 100 米', () {
+      final FocusTimerEngine engine = FocusTimerEngine(
+        config: config(),
+        startedAt: t0,
+        wallNow: t0,
+      );
+      engine.effectiveSeconds = 1500;
+      expect(engine.sessionMeters(), 2500);
+    });
+
+    test('恢复旧档位快照不重算历史里程，只按新规则增加', () {
+      final ActiveFocusSnapshot snapshot = ActiveFocusSnapshot.fromJson(
+        <String, dynamic>{
+          'routeId': 'wugongshan-classic',
+          'config': <String, dynamic>{
+            'durationMinutes': 25,
+            'timerMode': 'countdown',
+            'tagId': 'tag-work',
+            'convertRate': 50,
+            'ambientSound': 'none',
+            'ambientMix': <String, double>{
+              'wind': 0,
+              'stream': 0,
+              'campfire': 0,
+              'rain': 0,
+            },
+            'focusModeSync': true,
+            'demoSpeedMultiplier': 1,
+          },
+          'sessionStartedAtIso': '2026-11-21T09:50:00.000Z',
+          'effectiveSeconds': 600,
+          'pauseSeconds': 0,
+          'distractSeconds': 0,
+          'distractCount': 0,
+          'savedAtMs': 1763700000000,
+        },
+      );
+      final FocusTimerEngine engine = FocusTimerEngine.restore(
+        snapshot,
+        wallNow: t0,
+      );
+      expect(engine.sessionMeters(), 500);
+      engine.effectiveSeconds = 660;
+      expect(engine.sessionMeters(), 600);
     });
 
     test('暂停只累计 pauseSeconds，恢复后继续累计 effective', () {
