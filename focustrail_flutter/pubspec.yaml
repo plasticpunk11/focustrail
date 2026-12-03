@@ -16,6 +16,7 @@ dependencies:
   go_router: ^17.5.0
   maplibre_gl: 0.27.1
   intl: ^0.20.3
+  timezone: 0.9.4
   collection: ^1.19.1
   drift: 2.29.0
   sqlite3_flutter_libs: 0.5.39
