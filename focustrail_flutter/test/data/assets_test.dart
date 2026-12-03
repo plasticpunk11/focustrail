@@ -5,7 +5,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('打包资产', () {
-    test('5 款字体与 19 张图片均可从 asset bundle 读取', () async {
+    test('5 款字体与 46 张图片均可从 asset bundle 读取', () async {
       const List<String> fonts = <String>[
         'assets/fonts/PlusJakartaSans-Variable.ttf',
         'assets/fonts/NotoSansSC-Variable.ttf',
@@ -39,6 +39,33 @@ void main() {
         'assets/images/route_cover_everest-ebc.jpg',
         'assets/images/route_cover_tour-du-mont-blanc.jpg',
         'assets/images/route_cover_kula-kangri.jpg',
+        'assets/images/route_cover_fitz-roy.jpg',
+        'assets/images/route_cover_milford-track.jpg',
+        'assets/images/route_cover_tongariro-crossing.jpg',
+        'assets/images/route_cover_alta-via-1.jpg',
+        'assets/images/route_cover_bryce-queens-garden.jpg',
+        'assets/images/route_cover_camino-frances.jpg',
+        'assets/images/route_cover_cinque-terre.jpg',
+        'assets/images/route_cover_great-ocean-walk.jpg',
+        'assets/images/route_cover_huangshan.jpg',
+        'assets/images/route_cover_inca-trail.jpg',
+        'assets/images/route_cover_kalalau-trail.jpg',
+        'assets/images/route_cover_kilimanjaro-machame.jpg',
+        'assets/images/route_cover_kumano-nakahechi.jpg',
+        'assets/images/route_cover_larapinta-trail.jpg',
+        'assets/images/route_cover_laugavegur.jpg',
+        'assets/images/route_cover_mist-trail.jpg',
+        'assets/images/route_cover_mount-toubkal.jpg',
+        'assets/images/route_cover_nakasendo.jpg',
+        'assets/images/route_cover_overland-track.jpg',
+        'assets/images/route_cover_santa-cruz-trek.jpg',
+        'assets/images/route_cover_south-kaibab.jpg',
+        'assets/images/route_cover_table-mountain.jpg',
+        'assets/images/route_cover_tiger-leaping-gorge.jpg',
+        'assets/images/route_cover_tre-cime.jpg',
+        'assets/images/route_cover_w-trek.jpg',
+        'assets/images/route_cover_west-highland-way.jpg',
+        'assets/images/route_cover_zion-narrows.jpg',
       ];
       for (final String path in images) {
         final ByteData data = await rootBundle.load(path);

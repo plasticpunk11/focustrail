@@ -157,10 +157,10 @@ void main() {
     await tester.tap(find.byKey(const Key('route-detail-start')));
     await _pumpUntil(
       tester,
-      () => find.byKey(const Key('departure-launch')).evaluate().isNotEmpty,
+      () => find.byKey(const Key('departure-close')).evaluate().isNotEmpty,
     );
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('departure-launch')), findsOneWidget);
+    expect(find.byKey(const Key('departure-close')), findsOneWidget);
 
     // 关闭出发配置 → 详情 → 探索。
     await tester.tap(find.byKey(const Key('fullscreen-back')));

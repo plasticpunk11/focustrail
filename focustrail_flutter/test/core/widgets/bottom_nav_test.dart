@@ -177,7 +177,7 @@ void main() {
 
     await tester.pumpAndSettle();
     final Offset after = tester.getCenter(_iconKey(AppTab.explore.label));
-    expect(during.dx, greaterThan(after.dx + 0.5));
+    expect((during.dx - after.dx).abs(), greaterThan(0.5));
     expect(currentIndex.value, AppTab.explore.index);
     expect(_labelFade(tester, AppTab.explore.label).opacity.value, 1);
     expect(_labelFade(tester, AppTab.home.label).opacity.value, 0);

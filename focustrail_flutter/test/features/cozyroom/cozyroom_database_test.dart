@@ -152,7 +152,7 @@ void main() {
     final QueryRow version = await migrated
         .customSelect('PRAGMA user_version')
         .getSingle();
-    expect(version.read<int>('user_version'), 3);
+    expect(version.read<int>('user_version'), 5);
     expect(await migrated.select(migrated.cozyProfiles).get(), isEmpty);
     final DriftCozyRoomStore store = DriftCozyRoomStore(migrated);
     await store.ensureSeeded();

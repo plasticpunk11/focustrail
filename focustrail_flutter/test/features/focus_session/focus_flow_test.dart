@@ -84,6 +84,11 @@ void main() {
         .open(const DepartureConfigOverlay(routeId: 'wugongshan-classic'));
     await tester.pumpAndSettle();
 
+    // 第 1 步（计时）默认只展示「下一步」。
+    expect(find.text('下一步'), findsOneWidget);
+    await tester.tap(find.text('下一步'));
+    await tester.pumpAndSettle();
+
     expect(find.byKey(const Key('departure-launch')), findsOneWidget);
     expect(find.text('深度工作'), findsOneWidget);
 
@@ -149,13 +154,17 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('45 分钟'), findsOneWidget);
-    await tester.tap(find.text('60m'));
-    await tester.pump();
-    expect(find.text('60 分钟'), findsOneWidget);
+    expect(find.byKey(const Key('duration-scrubber')), findsOneWidget);
+    expect(find.text('0:45'), findsOneWidget);
 
     await tester.tap(find.text('番茄'));
     await tester.pumpAndSettle();
+    expect(find.byKey(const Key('pomo-scrubber')), findsOneWidget);
     expect(find.textContaining('行军 25 分'), findsWidgets);
+
+    await tester.tap(find.text('倒计时'));
+    await tester.pumpAndSettle();
+    expect(find.text('45 分钟'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('departure-close')));
     await tester.pumpAndSettle();

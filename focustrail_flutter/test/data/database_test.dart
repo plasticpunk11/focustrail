@@ -27,7 +27,7 @@ void main() {
       final AppSettingsRow settings = await db
           .select(db.appSettings)
           .getSingle();
-      expect(settings.theme, 'dark');
+      expect(settings.theme, 'light');
       expect(settings.mapStyle, 'auto');
       expect(settings.convertRate, 100);
       expect(settings.dailyGoalMinutes, 60);
@@ -245,6 +245,58 @@ void main() {
           .select(migrated.focusTags)
           .getSingle();
       expect(tag.sortOrder, 0);
+    });
+
+    test('v3 → v4 迁移新增 plan_blocks 与 schedule_enabled', () async {
+      final Directory temp = await Directory.systemTemp.createTemp(
+        'focustrail_migration_v4',
+      );
+      final String path = p.join(temp.path, 'migrate_v4.sqlite');
+
+      final sqlite.Database raw = sqlite.sqlite3.open(path);
+      raw.execute('''
+        CREATE TABLE app_settings (
+          id INTEGER NOT NULL DEFAULT 1,
+          theme TEXT NOT NULL DEFAULT 'light',
+          map_style TEXT NOT NULL DEFAULT 'auto',
+          convert_rate INTEGER NOT NULL DEFAULT 100,
+          daily_goal_minutes INTEGER NOT NULL DEFAULT 60,
+          grace_seconds INTEGER NOT NULL DEFAULT 20,
+          lock_screen_counts_as_distraction INTEGER NOT NULL DEFAULT 1,
+          focus_mode_sync INTEGER NOT NULL DEFAULT 1,
+          daily_reminder_enabled INTEGER NOT NULL DEFAULT 0,
+          daily_reminder_time TEXT NOT NULL DEFAULT '21:00',
+          animation_quality TEXT NOT NULL DEFAULT 'high',
+          nickname TEXT NOT NULL DEFAULT '山行者',
+          cloud_synced_email TEXT NULL,
+          last_synced_at TEXT NULL,
+          screen_always_on INTEGER NOT NULL DEFAULT 1,
+          PRIMARY KEY (id)
+        )
+      ''');
+      raw.execute(
+        "INSERT INTO app_settings (id, theme, nickname) VALUES (1, 'dark', '旧名')",
+      );
+      raw.execute('PRAGMA user_version = 3');
+      raw.dispose();
+
+      final AppDatabase migrated = AppDatabase(NativeDatabase(File(path)));
+      addTearDown(() async {
+        await migrated.close();
+        await temp.delete(recursive: true);
+      });
+
+      final AppSettingsRow row = await migrated
+          .select(migrated.appSettings)
+          .getSingle();
+      expect(row.theme, 'dark');
+      expect(row.nickname, '旧名');
+      expect(row.scheduleEnabled, isFalse);
+
+      final List<PlanBlockRow> blocks = await migrated
+          .select(migrated.planBlocks)
+          .get();
+      expect(blocks, isEmpty);
     });
   });
 }

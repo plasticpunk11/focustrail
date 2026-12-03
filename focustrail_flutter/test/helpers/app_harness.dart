@@ -3,10 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/app/app.dart';
 import 'package:focustrail_flutter/core/clock.dart';
+import 'package:focustrail_flutter/core/services/notification_providers.dart';
+import 'package:focustrail_flutter/core/services/notification_service_base.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
 import 'package:focustrail_flutter/data/providers_io.dart';
 import 'package:focustrail_flutter/data/seed/demo_seeder.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
+import 'package:focustrail_flutter/features/schedule/controller/schedule_controller.dart';
 
 import 'catalog_fixture.dart';
 
@@ -49,6 +52,14 @@ Future<AppHarness> pumpSeededApp(
       databaseProvider.overrideWithValue(db),
       catalogProvider.overrideWith((ref) async => catalog),
       clockProvider.overrideWithValue(() => clockNow),
+      // 测试环境不接真实系统通知插件。
+      notificationServiceProvider.overrideWithValue(
+        const NoopNotificationService(),
+      ),
+      // 课表时刻线自动刷新的常驻定时器在测试中禁用，避免 pumpAndSettle 卡住。
+      scheduleTickProvider.overrideWith(
+        (ref) => const Stream<DateTime>.empty(),
+      ),
     ],
   );
   addTearDown(container.dispose);

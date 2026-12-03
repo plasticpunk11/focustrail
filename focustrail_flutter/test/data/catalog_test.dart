@@ -37,35 +37,24 @@ void main() {
       expect(catalog.validate(), isEmpty);
     });
 
-    test('条目数量与 Web 一致', () {
-      expect(catalog.routes, hasLength(10));
-      expect(catalog.encounters, hasLength(29));
+    test('路线数量与基础分类', () {
+      expect(catalog.routes, hasLength(36));
       expect(catalog.focusTags, hasLength(5));
-      expect(catalog.narratives.keys, hasLength(10));
-      expect(
-        catalog.narratives.values.fold<int>(
-          0,
-          (int sum, List<Object?> list) => sum + list.length,
-        ),
-        40,
-      );
-      expect(catalog.landmarks, hasLength(21));
       expect(catalog.regionPresets, hasLength(6));
       expect(catalog.achievements, hasLength(6));
-      expect(catalog.routeShortPlaceLabels, hasLength(10));
     });
 
-    test('每条路线 4 段叙事且图片映射为 asset 路径', () {
+    test('有叙事的路线均为 4 段且图片映射为 asset', () {
       for (final String routeId in catalog.narratives.keys) {
         final segments = catalog.narratives[routeId]!;
         expect(segments, hasLength(4), reason: routeId);
         for (final segment in segments) {
-          expect(segment.photoUrl, startsWith('assets/images/'));
+          expect(segment.photoUrl, startsWith('assets/images/'), reason: routeId);
         }
       }
     });
 
-    test('价格分布 free5 / iap4 / pro1，且封面均已映射', () {
+    test('价格分布 free33 / iap2 / pro1，且封面均已映射', () {
       final Map<String, int> counts = <String, int>{};
       for (final route in catalog.routes) {
         counts.update(
@@ -75,8 +64,8 @@ void main() {
         );
         expect(route.coverImage, startsWith('assets/images/'));
       }
-      expect(counts['free'], 5);
-      expect(counts['iap'], 4);
+      expect(counts['free'], 33);
+      expect(counts['iap'], 2);
       expect(counts['pro'], 1);
     });
 

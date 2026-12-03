@@ -16,7 +16,10 @@ void main() {
   setUpAll(configureTestSqlite);
 
   Future<AppHarness> openSettings(WidgetTester tester) async {
-    final AppHarness harness = await pumpSeededApp(tester);
+    final AppHarness harness = await pumpSeededApp(
+      tester,
+      size: const Size(390, 2200),
+    );
     harness.container
         .read(overlayControllerProvider.notifier)
         .open(const SettingsOverlay());
@@ -24,10 +27,11 @@ void main() {
     return harness;
   }
 
-  testWidgets('设置：四组分区与主要入口', (WidgetTester tester) async {
+  testWidgets('设置：分区与主要入口', (WidgetTester tester) async {
     await openSettings(tester);
 
     expect(find.text('专注'), findsOneWidget);
+    expect(find.text('课表与提醒'), findsOneWidget);
     expect(find.text('外观与体验'), findsOneWidget);
     expect(find.text('数据与支持'), findsOneWidget);
 
