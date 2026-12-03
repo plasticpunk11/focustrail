@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/overlay/overlay_controller.dart';
+
 import '../features/archive/ui/trek_report_view.dart';
 import '../features/cabin/ui/modals/base_stats_modal.dart';
 import '../features/cabin/ui/modals/journal_modal.dart';
@@ -16,9 +17,13 @@ import '../features/cozyroom/ui/wardrobe_view.dart';
 import '../features/explore/ui/route_detail_sheet.dart';
 import '../features/focus_session/ui/departure_config_sheet.dart';
 import '../features/focus_session/ui/focus_session_view.dart';
+import '../features/party/ui/party_create_sheet.dart';
+import '../features/party/ui/party_settle_view.dart';
+import '../features/party/ui/party_waiting_view.dart';
 import '../features/settings/ui/settings_view.dart';
 import '../features/settlement/ui/settlement_view.dart';
 import '../features/store/ui/store_view.dart';
+
 
 /// 覆盖层挂载点：读取 `overlayControllerProvider` 的栈并渲染。
 ///
@@ -36,12 +41,12 @@ class OverlayHost extends ConsumerWidget {
     return Stack(
       children: <Widget>[
         for (final AppOverlay layer in overlay.layers)
-          Positioned.fill(child: _buildLayer(layer)),
+          Positioned.fill(child: _buildLayer(context, ref, layer)),
       ],
     );
   }
 
-  Widget _buildLayer(AppOverlay layer) {
+  Widget _buildLayer(BuildContext context, WidgetRef ref, AppOverlay layer) {
     switch (layer) {
       case DepartureConfigOverlay(:final String routeId):
         return DepartureConfigSheet(
@@ -52,6 +57,7 @@ class OverlayHost extends ConsumerWidget {
         :final String routeId,
         :final config,
         :final restoredSnapshot,
+        :final bool isParty,
       ):
         return FocusSessionView(
           key: ValueKey<String>(
@@ -60,8 +66,22 @@ class OverlayHost extends ConsumerWidget {
           routeId: routeId,
           config: config,
           restoredSnapshot: restoredSnapshot,
+          isParty: isParty,
+        );
+      case PartyCreateOverlay(:final String routeId):
+        return PartyCreateSheet(
+          key: ValueKey<String>('party-create-$routeId'),
+          routeId: routeId,
+        );
+      case PartyWaitingOverlay():
+        return const PartyWaitingView();
+      case PartySettleOverlay(:final result):
+        return PartySettleView(
+          key: ValueKey<String>('party-settle-${result.session.id}'),
+          result: result,
         );
       case SettlementOverlay(:final result):
+
         return SettlementView(
           key: ValueKey<String>('settlement-${result.session.id}'),
           result: result,

@@ -12,7 +12,9 @@ import '../../core/utils/geo.dart';
 import '../../domain/models/enums.dart';
 import '../../domain/models/landmark.dart';
 import '../../domain/models/milestone.dart';
+import '../../domain/models/party.dart';
 import '../../domain/models/route.dart';
+import '../party/party_avatar.dart';
 import 'focus_extras.dart';
 import 'map_runtime.dart';
 import 'map_session.dart';
@@ -96,6 +98,7 @@ class TrailMap extends StatefulWidget {
     this.active = true,
     this.animationQuality = AnimationQuality.high,
     this.cameraFollowPaused = false,
+    this.teammates = const <TrailTeammate>[],
   });
 
   final TrailMapMode mode;
@@ -142,6 +145,9 @@ class TrailMap extends StatefulWidget {
 
   /// 专注页暂停时冻结相机（不跟随前进方向）。
   final bool cameraFollowPaused;
+
+  /// 结伴徒步模式：地图上的队友（含自己）头像；非空时以头像代替单人 hiker 点。
+  final List<TrailTeammate> teammates;
 
   @override
   State<TrailMap> createState() => _TrailMapState();
@@ -248,7 +254,8 @@ class _TrailMapState extends State<TrailMap>
         oldWidget.routes != widget.routes ||
         oldWidget.walkedMeters != widget.walkedMeters ||
         oldWidget.selectedRouteId != widget.selectedRouteId ||
-        oldWidget.completedRouteIds != widget.completedRouteIds;
+        oldWidget.completedRouteIds != widget.completedRouteIds ||
+        oldWidget.teammates != widget.teammates;
     if (layersDirty) {
       unawaited(_syncLayers());
       _scheduleLabelRefresh();
@@ -366,6 +373,7 @@ class _TrailMapState extends State<TrailMap>
                 walkedMeters: widget.walkedMeters,
                 completedRouteIds: widget.completedRouteIds,
                 selectedRouteId: widget.selectedRouteId,
+                teammates: widget.teammates,
                 palette: palette,
                 background: palette.surface,
                 grid: palette.labelBorder,
@@ -999,9 +1007,15 @@ class _TrailMapState extends State<TrailMap>
                   .toList(growable: false),
             ),
           );
-          specs.add(
-            buildHikerMarker(getPositionAtMeters(track, widget.walkedMeters)),
-          );
+          if (widget.teammates.isNotEmpty) {
+            specs.addAll(
+              buildTeammateMarkers(teammates: widget.teammates, track: track),
+            );
+          } else {
+            specs.add(
+              buildHikerMarker(getPositionAtMeters(track, widget.walkedMeters)),
+            );
+          }
         }
     }
 
@@ -1253,6 +1267,12 @@ class _TrailMapState extends State<TrailMap>
           left: offset.dx - 14,
           top: offset.dy - 14,
           child: _HikerMarker(pulse: _pulse, palette: palette),
+        );
+      case TrailMarkerKind.teammate:
+        return Positioned(
+          left: offset.dx - 20,
+          top: offset.dy - 20,
+          child: _TeammateMarker(spec: spec, tokens: tokens),
         );
     }
   }
@@ -1734,6 +1754,121 @@ class _HikerMarker extends StatelessWidget {
   }
 }
 
+class _TeammateMarker extends StatelessWidget {
+  const _TeammateMarker({required this.spec, required this.tokens});
+
+  final TrailMarkerSpec spec;
+  final DesignTokens tokens;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isSelf = spec.isSelf;
+    final String statusKey = spec.statusKey ?? 'focusing';
+    final bool resting = statusKey == 'resting';
+    final bool offline = statusKey == 'offline';
+    final bool arrived = statusKey == 'arrived';
+    final bool joined = statusKey == 'joined';
+
+    String name = spec.label ?? '';
+    if (resting) name = '$name · 休息';
+    if (offline) name = '$name · 离线';
+    if (joined) name = '$name · 刚加入';
+
+    Widget avatar = PartyAvatar(
+      avatarId: spec.avatarId ?? (isSelf ? 'dark' : 'soft'),
+      size: 34,
+      semanticsLabel: name,
+    );
+    if (resting) {
+      avatar = Opacity(opacity: 0.62, child: avatar);
+    } else if (offline) {
+      avatar = Opacity(
+        opacity: 0.5,
+        child: ColorFiltered(
+          colorFilter: const ColorFilter.matrix(<double>[
+            0.2126, 0.7152, 0.0722, 0, 0, //
+            0.2126, 0.7152, 0.0722, 0, 0, //
+            0.2126, 0.7152, 0.0722, 0, 0, //
+            0, 0, 0, 1, 0, //
+          ]),
+          child: avatar,
+        ),
+      );
+    }
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Stack(
+          clipBehavior: Clip.none,
+          children: <Widget>[
+            Container(
+              padding: const EdgeInsets.all(1.6),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: isSelf ? tokens.ctaBg : tokens.bgSurface,
+                border: Border.all(
+                  color: resting ? tokens.inkMuted : tokens.inkPrimary,
+                  width: 1.6,
+                ),
+                boxShadow: <BoxShadow>[
+                  BoxShadow(
+                    color: const Color(0xFF000000).withValues(alpha: 0.16),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: avatar,
+            ),
+            if (arrived)
+              Positioned(
+                top: -3,
+                right: -3,
+                child: Container(
+                  width: 14,
+                  height: 14,
+                  decoration: BoxDecoration(
+                    color: tokens.ctaBg,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: tokens.bgSurface, width: 1.5),
+                  ),
+                  child: Icon(LucideIcons.check, size: 8, color: tokens.ctaInk),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
+          decoration: BoxDecoration(
+            color: isSelf
+                ? tokens.ctaBg
+                : tokens.bgSurface.withValues(alpha: 0.92),
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: isSelf ? tokens.ctaBg : tokens.hairline),
+            boxShadow: <BoxShadow>[
+              BoxShadow(
+                color: const Color(0xFF000000).withValues(alpha: 0.12),
+                blurRadius: 6,
+                offset: const Offset(0, 2),
+              ),
+            ],
+          ),
+          child: Text(
+            name,
+            style: AppTextStyles.sans(
+              size: 9.5,
+              weight: FontWeight.w600,
+              color: isSelf ? tokens.ctaInk : tokens.inkPrimary,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _Chip extends StatelessWidget {
   const _Chip({required this.label, required this.tokens});
 
@@ -1935,6 +2070,7 @@ class _OfflineTrailMapPainter extends CustomPainter {
     required this.palette,
     required this.background,
     required this.grid,
+    this.teammates = const <TrailTeammate>[],
   });
 
   final TrailMapMode mode;
@@ -1946,6 +2082,7 @@ class _OfflineTrailMapPainter extends CustomPainter {
   final TrailPalette palette;
   final Color background;
   final Color grid;
+  final List<TrailTeammate> teammates;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -2082,10 +2219,58 @@ class _OfflineTrailMapPainter extends CustomPainter {
       );
     }
     final TrackPosition hiker = getPositionAtMeters(track, walkedMeters);
-    _drawHiker(
-      canvas,
-      project(LatLngPoint(lat: hiker.lat, lng: hiker.lng, ele: 0)),
+    if (teammates.isEmpty) {
+      _drawHiker(
+        canvas,
+        project(LatLngPoint(lat: hiker.lat, lng: hiker.lng, ele: 0)),
+      );
+    } else {
+      for (final TrailTeammate mate in teammates) {
+        final TrackPosition pos = getPositionAtMeters(
+          track,
+          mate.runWalkedMeters,
+        );
+        _drawTeammate(
+          canvas,
+          project(LatLngPoint(lat: pos.lat, lng: pos.lng, ele: 0)),
+          mate,
+        );
+      }
+    }
+  }
+
+  void _drawTeammate(Canvas canvas, Offset offset, TrailTeammate mate) {
+    final bool self = mate.isSelf;
+    final bool resting = mate.status == TeammateStatus.resting;
+    final bool offline = mate.status == TeammateStatus.offline;
+    final double radius = self ? 6.5 : 5.5;
+    final double opacity = offline ? 0.4 : (resting ? 0.6 : 1.0);
+    final Color fill = self
+        ? palette.strokePrimary
+        : (offline ? palette.strokeMuted : palette.surface);
+    canvas.drawCircle(
+      offset,
+      radius,
+      Paint()..color = fill.withValues(alpha: opacity),
     );
+    canvas.drawCircle(
+      offset,
+      radius,
+      Paint()
+        ..color = palette.strokePrimary.withValues(alpha: opacity)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.8,
+    );
+    if (resting) {
+      canvas.drawCircle(
+        offset,
+        radius + 2.4,
+        Paint()
+          ..color = palette.strokeMuted.withValues(alpha: 0.7)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.0,
+      );
+    }
   }
 
   Path _pathOf(Iterable<Offset> offsets) {
@@ -2161,5 +2346,6 @@ class _OfflineTrailMapPainter extends CustomPainter {
       oldDelegate.walkedMeters != walkedMeters ||
       oldDelegate.selectedRouteId != selectedRouteId ||
       oldDelegate.completedRouteIds != completedRouteIds ||
+      oldDelegate.teammates != teammates ||
       oldDelegate.background != background;
 }

@@ -7,11 +7,12 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../navigation/app_tab.dart';
 import '../theme/text_styles.dart';
 
-/// 底部导航：白色胶囊玻璃托盘承托四个等宽 Tab。
+/// 底部导航：白色胶囊玻璃托盘承托五个 Tab（选中项 1.4 倍权重加宽）。
 ///
 /// 与 design-demo 的 `.bottomnav` / `.navitem` 对齐：
 /// - 未选中只显示 Kubai 图标（灰），选中项平滑展开文字并叠加浅墨底色；
-/// - 等宽 Tab，无滑动指示器、无选中圆点；
+/// - 非严格等宽：选中项 flex 权重 1.4 平滑加宽，给展开文字让出空间；
+///   无滑动指示器、无选中圆点；
 /// - 探索页拖动地图 / 搜索面板展开时整体让位；
 /// - 底部安全区由自身 [SafeArea] 承担。
 class BottomNav extends StatelessWidget {
@@ -153,7 +154,9 @@ class _GlassTray extends StatelessWidget {
                   child: Row(
                     children: <Widget>[
                       for (int index = 0; index < AppTab.values.length; index++)
-                        Expanded(
+                        _NavSlot(
+                          active: index == currentIndex,
+                          reduceMotion: reduceMotion,
                           child: _NavItem(
                             tab: AppTab.values[index],
                             active: index == currentIndex,
@@ -169,6 +172,39 @@ class _GlassTray extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// 单个 Tab 的槽位：选中项 flex 权重放大（1.0 → 1.4），平滑插值。
+///
+/// 对齐 design-demo `.navitem{flex:1 1 0}` / `.navitem.active{flex-grow:1.4}`：
+/// 打破严格等分给展开文字让出空间，配合 label 不可压缩，文字永不裁剪。
+class _NavSlot extends StatelessWidget {
+  const _NavSlot({
+    required this.active,
+    required this.reduceMotion,
+    required this.child,
+  });
+
+  final bool active;
+  final bool reduceMotion;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(end: active ? 1.4 : 1.0),
+      duration: reduceMotion ? Duration.zero : BottomNav._expandDuration,
+      curve: BottomNav._expandCurve,
+      builder: (BuildContext context, double factor, Widget? child) {
+        return Flexible(
+          flex: (factor * 10).round(),
+          fit: FlexFit.tight,
+          child: child!,
+        );
+      },
+      child: child,
     );
   }
 }
@@ -324,7 +360,9 @@ class _NavItemState extends State<_NavItem> {
                                 widget.tab.label,
                                 maxLines: 1,
                                 softWrap: false,
-                                overflow: TextOverflow.clip,
+                                // 空间不足时溢出绘制而非裁剪（对应 demo
+                                // .navlabel 的 flex-shrink:0，文字挤入内边距区）。
+                                overflow: TextOverflow.visible,
                                 style: AppTextStyles.sans(
                                   size: 14,
                                   weight: FontWeight.w600,

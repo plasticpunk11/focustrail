@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import '../../core/utils/geo.dart';
 import '../../domain/models/landmark.dart';
 import '../../domain/models/milestone.dart';
+import '../../domain/models/party.dart';
 import '../../domain/models/route.dart';
 
 /// 运行期创建的图层 / 数据源 id（附录 C.8：仅允许 `trail-*` / `hiker-*`）。
@@ -166,7 +167,16 @@ Map<String, Object?> buildExploreMilestonesGeoJson({
 }
 
 /// 标签 / 图钉类型。
-enum TrailMarkerKind { routePin, routeLabel, landmark, hiker, cluster }
+enum TrailMarkerKind {
+  routePin,
+  routeLabel,
+  landmark,
+  hiker,
+  cluster,
+
+  /// 结伴徒步时地图上的队友（含自己）头像。
+  teammate,
+}
 
 /// 屏幕标签描述：位置由 `toScreenLocation` 换算，样式由 Flutter Widget 渲染。
 class TrailMarkerSpec {
@@ -184,6 +194,9 @@ class TrailMarkerSpec {
     this.routeId,
     this.landmarkKind,
     this.clusterCount,
+    this.isSelf = false,
+    this.avatarId,
+    this.statusKey,
   });
 
   final String id;
@@ -205,6 +218,15 @@ class TrailMarkerSpec {
 
   /// 聚合簇包含的端点数（仅 `kind == cluster`）。
   final int? clusterCount;
+
+  /// 是否本机自己（仅 `kind == teammate`；决定黑底 / 最上层）。
+  final bool isSelf;
+
+  /// 队友虚拟形象变体 id（`dark` / `mid` / `soft` / `plain`）。
+  final String? avatarId;
+
+  /// 队友状态名（`focusing` / `resting` / `arrived` / `offline` / `joined`）。
+  final String? statusKey;
 }
 
 /// 探索 / 足迹：路线起点大圆圈（实心=已完成 / 空心=未探索）。
@@ -435,3 +457,55 @@ TrailMarkerSpec buildHikerMarker(TrackPosition position) => TrailMarkerSpec(
   kind: TrailMarkerKind.hiker,
   zIndex: 500,
 );
+/// 结伴徒步地图上的一个成员（自己或队友），位置由【本场】`runWalkedMeters`
+/// 换算，绝不叠加历史 `Trek.walkedMeters`。
+class TrailTeammate {
+  const TrailTeammate({
+    required this.memberId,
+    required this.nickname,
+    required this.avatarId,
+    required this.runWalkedMeters,
+    required this.status,
+    this.isSelf = false,
+  });
+
+  final String memberId;
+  final String nickname;
+  final String avatarId;
+  final double runWalkedMeters;
+  final TeammateStatus status;
+  final bool isSelf;
+}
+
+/// 结伴徒步：为每个成员按【本场】里程定位，生成地图头像标记。
+///
+/// 自己 zIndex 最高（永远在最上层），队友按里程错开。
+List<TrailMarkerSpec> buildTeammateMarkers({
+  required List<TrailTeammate> teammates,
+  required CumulativeTrack track,
+}) {
+  final List<TrailMarkerSpec> result = <TrailMarkerSpec>[];
+  for (final TrailTeammate mate in teammates) {
+    final TrackPosition position = getPositionAtMeters(
+      track,
+      mate.runWalkedMeters,
+    );
+    result.add(
+      TrailMarkerSpec(
+        id: 'teammate-${mate.memberId}',
+        point: LatLngPoint(
+          lat: position.lat,
+          lng: position.lng,
+          ele: position.ele,
+        ),
+        kind: TrailMarkerKind.teammate,
+        zIndex: mate.isSelf ? 520 : 480,
+        label: mate.nickname,
+        avatarId: mate.avatarId,
+        statusKey: mate.status.name,
+        isSelf: mate.isSelf,
+      ),
+    );
+  }
+  return result;
+}

@@ -7,6 +7,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/feedback/toast.dart';
 import '../../../core/overlay/app_confirm.dart';
 import '../../../core/overlay/overlay_controller.dart';
+import '../../../core/services/notification_permission.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_icon_button.dart';
@@ -168,6 +169,50 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                                   (UserSettings c) =>
                                       c.copyWith(screenAlwaysOn: v),
                                 ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      _StSection(
+                        label: '课表与提醒',
+                        meta: 'SCHEDULE',
+                        tokens: tokens,
+                        child: _StCard(
+                          tokens: tokens,
+                          children: <Widget>[
+                            _StRow(
+                              tokens: tokens,
+                              icon: LucideIcons.calendar,
+                              title: '课表提醒',
+                              subtitle: '到点轻提醒；专注中 / 当天已出发不打扰',
+                              trailing: _StSwitch(
+                                tokens: tokens,
+                                label: '课表提醒',
+                                value: settings.scheduleEnabled,
+                                onChanged: (bool value) async {
+                                  if (!value) {
+                                    await _update(
+                                      (UserSettings c) =>
+                                          c.copyWith(scheduleEnabled: false),
+                                    );
+                                    return;
+                                  }
+                                  final NotificationPermissionStatus status =
+                                      await ref
+                                          .read(
+                                            notificationPermissionRequesterProvider,
+                                          )
+                                          .request();
+                                  if (!mounted) return;
+                                  await _update(
+                                    (UserSettings c) => c.copyWith(
+                                      scheduleEnabled:
+                                          status !=
+                                          NotificationPermissionStatus.denied,
+                                    ),
+                                  );
+                                },
                               ),
                             ),
                           ],

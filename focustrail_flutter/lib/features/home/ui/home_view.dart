@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../core/clock.dart';
 import '../../../core/navigation/app_tab.dart';
 import '../../../core/overlay/app_confirm.dart';
 import '../../../core/overlay/overlay_controller.dart';
@@ -22,6 +23,7 @@ import '../../../domain/models/app_state_data.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/milestone.dart';
+import '../../../domain/models/plan_block.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
@@ -76,11 +78,20 @@ class _HomeViewState extends ConsumerState<HomeView> {
     final UserSettings settings =
         ref.watch(settingsProvider).valueOrNull ?? UserSettings.defaults();
     final int todayMinutes = ref.watch(todayMinutesProvider);
+    final List<PlanBlock> homePlanBlocks =
+        ref.watch(planBlocksProvider).valueOrNull ?? const <PlanBlock>[];
+    final DateTime homeNow = ref.watch(clockProvider)();
 
     final Trek? activeTrek = _activeTrek(treks);
     final Route? activeRoute = activeTrek == null
         ? null
         : catalog?.routeById(activeTrek.routeId);
+    // 旅程页「结伴徒步」入口：先发起再选路线，默认带入进行中路线；
+    // 没有进行中路线时回退到默认精选（武功山），保证入口始终可发起。
+    final Route? partyRoute =
+        activeRoute ??
+        catalog?.routeById('wugongshan-classic') ??
+        (catalog == null || catalog.routes.isEmpty ? null : catalog.routes.first);
     final int dailyGoal = settings.dailyGoalMinutes <= 0
         ? 60
         : settings.dailyGoalMinutes;
@@ -123,15 +134,6 @@ class _HomeViewState extends ConsumerState<HomeView> {
         .read(overlayControllerProvider.notifier)
         .open(RouteDetailOverlay(routeId: routeId));
 
-    void continueWalk() {
-      if (activeRoute != null) {
-        ref
-            .read(overlayControllerProvider.notifier)
-            .open(DepartureConfigOverlay(routeId: activeRoute.id));
-      } else {
-        context.go(AppTab.explore.path);
-      }
-    }
 
     return ColoredBox(
       color: tokens.bgCanvas,
@@ -170,11 +172,14 @@ class _HomeViewState extends ConsumerState<HomeView> {
               ),
               const SizedBox(height: 14),
               _gutter(
-                _LiteBar(
+                _TodayCard(
+                  tokens: tokens,
                   todayMinutes: todayMinutes,
                   dailyGoal: dailyGoal,
                   streakDays: streakDays,
-                  onContinue: continueWalk,
+                  blocks: homePlanBlocks,
+                  now: homeNow,
+                  onOpenSchedule: () => context.go(AppTab.schedule.path),
                 ),
               ),
               if (snapshot != null && snapshotRoute != null) ...<Widget>[
@@ -214,6 +219,16 @@ class _HomeViewState extends ConsumerState<HomeView> {
                         onTap: () => context.go(AppTab.explore.path),
                       ),
               ),
+              if (partyRoute != null) ...<Widget>[
+                const SizedBox(height: 12),
+                _gutter(
+                  _PartyBanner(
+                    onTap: () => ref
+                        .read(overlayControllerProvider.notifier)
+                        .open(PartyCreateOverlay(routeId: partyRoute.id)),
+                  ),
+                ),
+              ],
 
               const _SectionHead(
                 eyebrow: 'SEASONAL',
@@ -505,131 +520,147 @@ Widget _miniBar(DesignTokens tokens, double value) {
   );
 }
 
-class _LiteBar extends StatelessWidget {
-  const _LiteBar({
+class _TodayCard extends StatelessWidget {
+  const _TodayCard({
+    required this.tokens,
     required this.todayMinutes,
     required this.dailyGoal,
     required this.streakDays,
-    required this.onContinue,
+    required this.blocks,
+    required this.now,
+    required this.onOpenSchedule,
   });
 
+  final DesignTokens tokens;
   final int todayMinutes;
   final int dailyGoal;
   final int streakDays;
-  final VoidCallback onContinue;
+  final List<PlanBlock> blocks;
+  final DateTime now;
+  final VoidCallback onOpenSchedule;
+
+  String _hint() {
+    final int left = dailyGoal - todayMinutes > 0 ? dailyGoal - todayMinutes : 0;
+    if (left <= 0) return '今日目标已达成，剩下的都是额外收获。';
+    final int h = now.hour;
+    if (h >= 23) return '还差 $left 分钟，夜深了，明天继续也好。';
+    if (h < 11) return '还差 $left 分钟，上午正是专注的好时候。';
+    if (h < 18) return '还差 $left 分钟，下午有空就出发。';
+    return '还差 $left 分钟，晚上有空随时出发。';
+  }
 
   @override
   Widget build(BuildContext context) {
-    final DesignTokens tokens = context.tokens;
-    return Container(
-      decoration: _cardDecoration(tokens, radius: 18),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-      child: Row(
-        children: <Widget>[
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+    final List<PlanBlock> todays = blocks
+        .where((PlanBlock b) => b.weekday == now.weekday && b.enabled)
+        .toList(growable: false);
+    final int nowMinute = now.hour * 60 + now.minute;
+    final int doneCount = todays.where((PlanBlock b) {
+      if (!b.isPlan) return b.done;
+      return b.startMinute != null &&
+          nowMinute >= b.startMinute! + b.durationMinutes;
+    }).length;
+    final double ratio = dailyGoal <= 0
+        ? 0
+        : (todayMinutes / dailyGoal).clamp(0.0, 1.0);
+
+    return GestureDetector(
+      onTap: onOpenSchedule,
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        decoration: _cardDecoration(tokens, radius: 18),
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Row(
               children: <Widget>[
                 Text(
                   '今日专注',
-                  style: AppTextStyles.sans(size: 10, color: tokens.inkMuted),
+                  style: AppTextStyles.sans(size: 10.5, color: tokens.inkMuted),
                 ),
-                const SizedBox(height: 3),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: <Widget>[
-                    Text(
-                      '$todayMinutes',
-                      style: AppTextStyles.mono(
-                        size: 16,
-                        weight: FontWeight.w600,
-                        color: tokens.inkPrimary,
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 3, bottom: 1),
-                      child: Text(
-                        '/ $dailyGoal 分',
-                        style: AppTextStyles.sans(
-                          size: 10,
-                          color: tokens.inkMuted,
-                        ),
-                      ),
-                    ),
-                  ],
+                const Spacer(),
+                Text(
+                  '连续 $streakDays 天',
+                  style: AppTextStyles.sans(size: 10.5, color: tokens.inkMuted),
                 ),
               ],
             ),
-          ),
-          Container(width: 1, height: 26, color: tokens.hairline),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            const SizedBox(height: 4),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: <Widget>[
                 Text(
-                  '连续专注',
-                  style: AppTextStyles.sans(size: 10, color: tokens.inkMuted),
+                  '$todayMinutes',
+                  style: AppTextStyles.mono(
+                    size: 26,
+                    weight: FontWeight.w600,
+                    color: tokens.inkPrimary,
+                  ),
                 ),
-                const SizedBox(height: 3),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: <Widget>[
-                    Text(
-                      '$streakDays',
-                      style: AppTextStyles.mono(
-                        size: 16,
-                        weight: FontWeight.w600,
-                        color: tokens.inkPrimary,
-                      ),
+                Padding(
+                  padding: const EdgeInsets.only(left: 4, bottom: 3),
+                  child: Text(
+                    '/ $dailyGoal 分',
+                    style: AppTextStyles.sans(
+                      size: 12,
+                      color: tokens.inkMuted,
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 3, bottom: 1),
-                      child: Text(
-                        '天',
-                        style: AppTextStyles.sans(
-                          size: 10,
-                          color: tokens.inkMuted,
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ],
             ),
-          ),
-          GestureDetector(
-            onTap: onContinue,
-            behavior: HitTestBehavior.opaque,
-            child: Container(
-              height: 36,
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              decoration: BoxDecoration(
-                color: tokens.ctaBg,
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Text(
-                    '继续徒步',
-                    style: AppTextStyles.sans(
-                      size: 12,
-                      weight: FontWeight.w600,
-                      color: tokens.ctaInk,
+            const SizedBox(height: 8),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(999),
+              child: SizedBox(
+                height: 5,
+                child: Stack(
+                  children: <Widget>[
+                    Positioned.fill(
+                      child: ColoredBox(color: tokens.bgElevated),
                     ),
-                  ),
-                  const SizedBox(width: 4),
-                  Icon(
-                    LucideIcons.arrowUpRight,
-                    size: 14,
-                    color: tokens.ctaInk,
-                  ),
-                ],
+                    FractionallySizedBox(
+                      widthFactor: ratio,
+                      heightFactor: 1,
+                      child: ColoredBox(color: tokens.inkPrimary),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+            const SizedBox(height: 8),
+            Text(
+              _hint(),
+              style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+            ),
+            const SizedBox(height: 10),
+            Container(height: 1, color: tokens.hairline),
+            const SizedBox(height: 10),
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: Text(
+                    '今日课表 · ${todays.length} 项安排 · 已完成 $doneCount',
+                    style: AppTextStyles.sans(
+                      size: 11.5,
+                      weight: FontWeight.w600,
+                      color: tokens.inkSecondary,
+                    ),
+                  ),
+                ),
+                Text(
+                  '编辑课表 ›',
+                  style: AppTextStyles.sans(
+                    size: 11.5,
+                    weight: FontWeight.w600,
+                    color: tokens.inkPrimary,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -778,6 +809,113 @@ class _StartStrip extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// 旅程页「结伴徒步」入口卡（视觉对齐 design-demo `.party-banner`）。
+///
+/// 先发起再选路线：默认带入进行中路线（无则回退默认精选武功山），
+/// 点击进入创建房间抽屉，在抽屉里确认路线、目标与人数。
+class _PartyBanner extends StatelessWidget {
+  const _PartyBanner({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    return Semantics(
+      button: true,
+      label: '结伴徒步，发起组队',
+      child: GestureDetector(
+        key: const Key('home-party-banner'),
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: Container(
+          decoration: _cardDecoration(tokens, radius: 20),
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          children: <Widget>[
+            Container(
+              width: 46,
+              height: 46,
+              decoration: BoxDecoration(
+                color: tokens.ctaBg,
+                borderRadius: BorderRadius.circular(15),
+                boxShadow: const <BoxShadow>[
+                  BoxShadow(
+                    color: Color(0x2E000000),
+                    blurRadius: 18,
+                    offset: Offset(0, 8),
+                  ),
+                ],
+              ),
+              child: Icon(
+                LucideIcons.usersRound,
+                size: 23,
+                color: tokens.ctaInk,
+              ),
+            ),
+            const SizedBox(width: 13),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    'PARTY TREK',
+                    style: AppTextStyles.mono(
+                      size: 9.5,
+                      letterSpacing: 1.6,
+                      color: tokens.inkMuted,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '结伴徒步',
+                    style: AppTextStyles.sans(
+                      size: 14.5,
+                      weight: FontWeight.w700,
+                      letterSpacing: -0.1,
+                      color: tokens.inkPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '拉上好友，一起走一段路 · 最多 4 人',
+                    style: AppTextStyles.sans(
+                      size: 11.5,
+                      height: 1.35,
+                      color: tokens.inkMuted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text(
+                  '发起',
+                  style: AppTextStyles.sans(
+                    size: 12,
+                    weight: FontWeight.w600,
+                    color: tokens.inkSecondary,
+                  ),
+                ),
+                const SizedBox(width: 2),
+                Icon(
+                  LucideIcons.chevronRight,
+                  size: 14,
+                  color: tokens.inkSecondary,
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
       ),
     );
   }

@@ -20,11 +20,15 @@ import '../../../domain/models/catalog.dart';
 import '../../../domain/models/departure_config.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/milestone.dart';
+import '../../../domain/models/party.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
 import '../../../domain/services/narrative_engine.dart';
+import '../../../shared/map/trail_layers.dart';
 import '../../../shared/map/trail_map.dart';
+import '../../../shared/party/party_avatar.dart';
+import '../../../shared/party/party_controller.dart';
 import '../controller/focus_session_controller.dart';
 
 const List<({AmbientSoundChannel channel, String label, IconData icon})>
@@ -65,11 +69,15 @@ class FocusSessionView extends ConsumerStatefulWidget {
     required this.routeId,
     required this.config,
     this.restoredSnapshot,
+    this.isParty = false,
   });
 
   final String routeId;
   final DepartureConfig config;
   final ActiveFocusSnapshot? restoredSnapshot;
+
+  /// 结伴徒步模式：地图显示队友头像、底部加队伍条，本场里程从 0 起。
+  final bool isParty;
 
   @override
   ConsumerState<FocusSessionView> createState() => _FocusSessionViewState();
@@ -112,6 +120,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
       catalog: catalog,
       config: widget.config,
       restoredSnapshot: widget.restoredSnapshot,
+      isParty: widget.isParty,
     );
     final FocusSessionState state = ref.watch(
       focusSessionControllerProvider(args),
@@ -120,12 +129,19 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
       focusSessionControllerProvider(args).notifier,
     );
 
+    // 结伴模式：队友与队伍汇总数据来自独立 PartyController，不碰单人计时状态机。
+    final PartyState? party = widget.isParty
+        ? ref.watch(partyControllerProvider)
+        : null;
+
     final List<Trek> treks =
         ref.watch(treksProvider).valueOrNull ?? const <Trek>[];
     final UserSettings settings =
         ref.watch(settingsProvider).valueOrNull ?? UserSettings.defaults();
     final Trek? baseTrek = _baseTrek(treks, route.id);
-    final double baseWalkedMeters = baseTrek?.walkedMeters ?? 0;
+    final double baseWalkedMeters = widget.isParty
+        ? 0
+        : (baseTrek?.walkedMeters ?? 0);
     final double sessionMeters = state.sessionMeters;
     final double totalRouteMeters = route.totalMeters;
     final double currentWalkedMeters = math.min(
@@ -195,6 +211,29 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
     );
     final double bottomInset = MediaQuery.viewPaddingOf(context).bottom;
 
+    // 组队模式：队友头像与队伍条。
+    final List<TrailTeammate> partyTeammates = _buildPartyTeammates(
+      party: party,
+      selfRunMeters: currentWalkedMeters,
+      selfPaused: state.isPaused,
+    );
+    final Widget? partyPanel = widget.isParty && party != null
+        ? _buildPartyPanel(party)
+        : null;
+
+    // 把本机【本场】里程同步进 PartyController（队伍总里程 / 目标进度随之推进）。
+    if (widget.isParty) {
+      ref.listen<double>(
+        focusSessionControllerProvider(args).select(
+          (FocusSessionState s) => s.sessionMeters,
+        ),
+        (double? previous, double next) {
+          if (ref.read(partyControllerProvider) == null) return;
+          ref.read(partyControllerProvider.notifier).updateSelfMeters(next);
+        },
+      );
+    }
+
     return ColoredBox(
       color: tokens.bgCanvas,
       child: Stack(
@@ -209,6 +248,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
               walkedMeters: currentWalkedMeters,
               animationQuality: settings.animationQuality,
               cameraFollowPaused: state.isPaused || state.settling,
+              teammates: partyTeammates,
             ),
           ),
           if (state.isPaused) const Positioned.fill(child: _PauseMask()),
@@ -246,7 +286,9 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
                     ),
                   ),
                   _FocusSheet(
-                    taskLine: '${state.tagName} · $modeCopy',
+                    taskLine: widget.isParty
+                        ? '${state.tagName} · 结伴同行'
+                        : '${state.tagName} · $modeCopy',
                     timerText: timerText,
                     whisper: whisperLine,
                     progressPct: progressPct,
@@ -257,6 +299,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
                     onEnd: () => setState(() => _showEndConfirm = true),
                     bottomInset: bottomInset,
                     tokens: tokens,
+                    partyPanel: partyPanel,
                   ),
                 ],
               ),
@@ -325,6 +368,13 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
               onCancel: () => setState(() => _showEndConfirm = false),
               onConfirm: () {
                 setState(() => _showEndConfirm = false);
+                if (widget.isParty && party != null) {
+                  final PartyController partyController = ref.read(
+                    partyControllerProvider.notifier,
+                  );
+                  partyController.updateSelfMeters(state.sessionMeters);
+                  partyController.finish();
+                }
                 unawaited(controller.finish(abandoned: false));
               },
               tokens: tokens,
@@ -354,6 +404,51 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
             ),
         ],
       ),
+    );
+  }
+
+  List<TrailTeammate> _buildPartyTeammates({
+    required PartyState? party,
+    required double selfRunMeters,
+    required bool selfPaused,
+  }) {
+    if (party == null) return const <TrailTeammate>[];
+    final Map<String, PartyMember> byId = <String, PartyMember>{
+      for (final PartyMember member in party.members) member.memberId: member,
+    };
+    final PartyMember? self = party.selfMember;
+    return <TrailTeammate>[
+      if (self != null)
+        TrailTeammate(
+          memberId: self.memberId,
+          nickname: '我',
+          avatarId: self.avatarId,
+          runWalkedMeters: selfRunMeters,
+          status: selfPaused ? TeammateStatus.resting : TeammateStatus.focusing,
+          isSelf: true,
+        ),
+      for (final TeammateSnapshot teammate in party.teammates)
+        TrailTeammate(
+          memberId: teammate.memberId,
+          nickname: byId[teammate.memberId]?.nickname ?? '队友',
+          avatarId: byId[teammate.memberId]?.avatarId ?? 'soft',
+          runWalkedMeters: teammate.runWalkedMeters,
+          status: teammate.status,
+        ),
+    ];
+  }
+
+  Widget _buildPartyPanel(PartyState party) {
+    final DesignTokens tokens = context.tokens;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        _PartyTeamStrip(party: party, tokens: tokens),
+        if (party.room.goal != null) ...<Widget>[
+          const SizedBox(height: 12),
+          _PartyGoalStrip(party: party, tokens: tokens),
+        ],
+      ],
     );
   }
 
@@ -722,6 +817,7 @@ class _FocusSheet extends StatelessWidget {
     required this.onEnd,
     required this.bottomInset,
     required this.tokens,
+    this.partyPanel,
   });
 
   final String taskLine;
@@ -735,6 +831,9 @@ class _FocusSheet extends StatelessWidget {
   final VoidCallback onEnd;
   final double bottomInset;
   final DesignTokens tokens;
+
+  /// 结伴模式下插入的队伍信息条 + 目标进度（单人模式为 null）。
+  final Widget? partyPanel;
 
   @override
   Widget build(BuildContext context) {
@@ -848,6 +947,10 @@ class _FocusSheet extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
+              if (partyPanel != null) ...<Widget>[
+                partyPanel!,
+                const SizedBox(height: 14),
+              ],
               _PrimaryActions(
                 paused: paused,
                 onTogglePause: onTogglePause,
@@ -1402,4 +1505,171 @@ class _MoreMenu extends StatelessWidget {
       ),
     );
   }
+}
+/// 结伴专注底部「队伍信息条」：重叠小头像 + 在线人数 / 队伍总里程 / 目标还差。
+class _PartyTeamStrip extends StatelessWidget {
+  const _PartyTeamStrip({required this.party, required this.tokens});
+
+  final PartyState party;
+  final DesignTokens tokens;
+
+  @override
+  Widget build(BuildContext context) {
+    final List<PartyMember> members = party.members;
+    final int online = party.onlineTeammates.length;
+    final String km = (party.teamTotalMeters / 1000).toStringAsFixed(1);
+    final String goalTail = _goalRemainingText(party);
+    final Widget avatars = SizedBox(
+      height: 28,
+      width: members.isEmpty ? 0 : 28 + (members.length - 1) * 20.0,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: <Widget>[
+          for (int i = 0; i < members.length; i++)
+            Positioned(
+              left: i * 20.0,
+              child: Container(
+                padding: const EdgeInsets.all(1.5),
+                decoration: BoxDecoration(
+                  color: tokens.bgSurface,
+                  shape: BoxShape.circle,
+                ),
+                child: PartyAvatar(avatarId: members[i].avatarId, size: 25),
+              ),
+            ),
+        ],
+      ),
+    );
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: tokens.bgElevated,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: tokens.hairline),
+      ),
+      child: Row(
+        children: <Widget>[
+          avatars,
+          const SizedBox(width: 11),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text(
+                  '队友 $online 人在线',
+                  style: AppTextStyles.sans(
+                    size: 11,
+                    weight: FontWeight.w600,
+                    color: tokens.inkPrimary,
+                  ),
+                ),
+                const SizedBox(height: 1),
+                Text(
+                  '队伍已同走 $km km$goalTail',
+                  style: AppTextStyles.sans(
+                    size: 11,
+                    color: tokens.inkSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  static String _goalRemainingText(PartyState party) {
+    final PartyGoal? goal = party.room.goal;
+    if (goal == null) return '';
+    final double progress = party.goalProgress ?? 0;
+    if (goal.kind == PartyGoalKind.duration) {
+      final int remaining = (goal.targetMinutes * (1 - progress)).round();
+      return ' · 目标还差 $remaining 分钟';
+    }
+    final String remaining = (goal.targetKm * (1 - progress)).toStringAsFixed(1);
+    return ' · 目标还差 $remaining km';
+  }
+}
+
+/// 结伴专注「队伍目标进度条」：细进度条 + 两端文案。
+class _PartyGoalStrip extends StatelessWidget {
+  const _PartyGoalStrip({required this.party, required this.tokens});
+
+  final PartyState party;
+  final DesignTokens tokens;
+
+  @override
+  Widget build(BuildContext context) {
+    final PartyGoal? goal = party.room.goal;
+    final double factor = (party.goalProgress ?? 0).clamp(0.0, 1.0);
+    String goalLabel = '';
+    String doneLabel = '';
+    if (goal != null) {
+      if (goal.kind == PartyGoalKind.duration) {
+        goalLabel = '队伍目标 · ${goal.targetMinutes} 分钟';
+        doneLabel = '已完成 ${(goal.targetMinutes * factor).round()} 分钟';
+      } else {
+        goalLabel = '队伍目标 · ${_km(goal.targetKm)} km';
+        doneLabel = '已完成 ${_km(goal.targetKm * factor)} km';
+      }
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        SizedBox(
+          height: 8,
+          child: Stack(
+            children: <Widget>[
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: tokens.inkPrimary.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(99),
+                  ),
+                ),
+              ),
+              Positioned.fill(
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: FractionallySizedBox(
+                    widthFactor: factor,
+                    heightFactor: 1,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: tokens.inkPrimary,
+                        borderRadius: BorderRadius.circular(99),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 6),
+        Row(
+          children: <Widget>[
+            Text(
+              goalLabel,
+              style: AppTextStyles.sans(size: 10.5, color: tokens.inkMuted),
+            ),
+            const Spacer(),
+            Text(
+              doneLabel,
+              style: AppTextStyles.mono(
+                size: 10.5,
+                color: tokens.inkSecondary,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  static String _km(double value) => value == value.roundToDouble()
+      ? value.toStringAsFixed(0)
+      : value.toStringAsFixed(1);
 }

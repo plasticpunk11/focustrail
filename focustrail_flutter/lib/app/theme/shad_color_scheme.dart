@@ -5,7 +5,7 @@ import '../../core/theme/design_tokens.dart';
 
 /// 把 FocusTrail 的 9 个颜色 token 映射为 shadcn 语义色。
 ///
-/// 映射表见 `docs/flutter-shadcn-ui-execution-plan.md` §5.2。
+
 /// 扩展语义（focusRing / scrim / destructive / success 等）通过
 /// [ShadColorScheme.custom] 承载，不新增 DesignTokens 字段——
 /// 后者必须保持 9 项以维持 Web CSS 对齐与 golden 测试。

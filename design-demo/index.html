@@ -94,13 +94,13 @@ body{
 .svgico.lg{width:22px;height:22px;}
 
 .bottomnav{position:absolute;left:14px;right:14px;bottom:16px;height:70px;border-radius:35px;background:rgba(255,255,255,.74);backdrop-filter:blur(28px) saturate(1.7);-webkit-backdrop-filter:blur(28px) saturate(1.7);border:1px solid rgba(0,0,0,.06);box-shadow:0 12px 34px rgba(0,0,0,.11),inset 0 1px 0 rgba(255,255,255,.7);display:flex;align-items:center;justify-content:stretch;gap:0;padding:0 7px;z-index:30;}
-.navitem{appearance:none;border:0;background:transparent;cursor:pointer;position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;color:var(--ink-2);font-size:14px;font-weight:600;height:56px;padding:0 4px;border-radius:28px;flex:1 1 0;min-width:0;transition:color .22s ease,background .24s ease,padding .3s cubic-bezier(.22,.9,.28,1);font-family:var(--font-sans);}
+.navitem{appearance:none;border:0;background:transparent;cursor:pointer;position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;color:var(--ink-2);font-size:14px;font-weight:600;height:56px;padding:0 4px;border-radius:28px;flex:1 1 0;min-width:0;transition:color .22s ease,background .24s ease,padding .3s cubic-bezier(.22,.9,.28,1),flex-grow .34s cubic-bezier(.22,.9,.28,1);font-family:var(--font-sans);}
 .navitem .svgico{width:24px;height:24px;flex:0 0 auto;overflow:visible;transition:transform .26s cubic-bezier(.22,.9,.28,1);}
 .navitem .svgico .kt-bg{stroke:none;}
 .navitem .svgico .kt-fg{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;}
-.navitem .navlabel{display:inline-block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;letter-spacing:.01em;margin-left:0;transition:max-width .34s cubic-bezier(.22,.9,.28,1),opacity .18s ease,margin .3s cubic-bezier(.22,.9,.28,1);}
+.navitem .navlabel{display:inline-block;flex-shrink:0;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;letter-spacing:.01em;margin-left:0;transition:max-width .34s cubic-bezier(.22,.9,.28,1),opacity .18s ease,margin .3s cubic-bezier(.22,.9,.28,1);}
 .navitem:hover{color:var(--ink);}
-.navitem.active{color:var(--ink);background:rgba(11,11,12,.065);padding:0 10px;}
+.navitem.active{color:var(--ink);background:rgba(11,11,12,.065);padding:0 10px;flex-grow:1.4;}
 .navitem.active .svgico{transform:scale(1.03);}
 .navitem.active .svgico .kt-fg{stroke-width:2;}
 .navitem.active .navlabel{max-width:80px;opacity:1;margin-left:8px;}
@@ -307,6 +307,25 @@ body{
 .sheet-head .sh-recap{flex:1;min-width:0;}
 .sheet .sectlabel{margin:16px 0 8px;}
 .sheet .chips{max-height:84px;overflow:hidden;}
+.wizard-head{display:flex;align-items:center;gap:8px;padding:8px 12px 6px;flex:0 0 auto;}
+.wizard-spacer{width:34px;flex:0 0 auto;}
+.wizard-dots{flex:1;display:flex;justify-content:center;gap:6px;}
+.wizard-dots i{width:6px;height:6px;border-radius:999px;background:var(--hair-strong);transition:all .2s ease;}
+.wizard-dots i.on{width:18px;background:var(--ink);}
+.wizard-viewport{flex:1;min-height:0;overflow:hidden;}
+.wizard-track{display:flex;height:100%;width:100%;transition:transform .3s cubic-bezier(.22,.82,.2,1);}
+.wizard-page{flex:0 0 100%;width:100%;height:100%;overflow-y:auto;scrollbar-width:none;}
+.wizard-page::-webkit-scrollbar{display:none;}
+.wizard-body{padding:12px 22px 18px;}
+.wizard-body .recap{margin-bottom:18px;}
+.wizard-bottom{display:flex;gap:10px;align-items:center;}
+.wizard-bottom .btn{flex:1;}
+.wizard-bottom #departBack{flex:0 0 34%;}
+.wizard-bottom .btn[hidden]{display:none;}
+.btn.btn-ghost{background:var(--surface);border:1px solid var(--hair-strong);color:var(--ink);}
+.dev-toggle{display:flex;align-items:center;justify-content:space-between;margin-top:20px;font-size:11.5px;font-weight:600;color:var(--ink-2);cursor:pointer;text-transform:uppercase;letter-spacing:.08em;}
+.dev-toggle .dev-chev{color:var(--ink-3);transition:transform .2s ease;}
+.dev-toggle.open .dev-chev{transform:rotate(180deg);}
 .sheet-head .sh-title{font-size:15px;font-weight:700;letter-spacing:-.01em;}
 .sheet-head .sh-title small{display:block;font-family:var(--font-mono);font-size:9.5px;color:var(--ink-3);font-weight:400;letter-spacing:.12em;text-transform:uppercase;margin-top:1px;}
 .sheet-head .iconbtn{width:34px;height:34px;}
@@ -325,6 +344,19 @@ body{
 .presets{display:flex;gap:8px;margin-top:12px;}
 .preset{flex:1;height:46px;border-radius:13px;border:1px solid var(--hair-strong);background:var(--surface);font-family:var(--font-mono);font-size:12.5px;font-weight:600;color:var(--ink-2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .16s ease;}
 .preset.on{background:var(--ink);border-color:var(--ink);color:#fff;}
+.scrubber{margin-top:6px;user-select:none;touch-action:pan-x;}
+.scrub-value{display:flex;align-items:baseline;justify-content:center;gap:6px;height:52px;}
+.scrub-value .v{font-family:var(--font-mono);font-size:44px;font-weight:600;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1;}
+.scrub-value .u{font-size:10.5px;color:var(--ink-3);letter-spacing:.04em;}
+.scrub-ruler-wrap{position:relative;height:74px;}
+.scrub-ruler-wrap:before{content:"";position:absolute;left:50%;top:2px;height:48px;width:2px;background:var(--ink);transform:translateX(-50%);border-radius:2px;z-index:3;pointer-events:none;}
+.scrub-ruler{position:relative;height:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);}
+.scrub-ruler::-webkit-scrollbar{display:none;}
+.scrub-track{display:flex;align-items:flex-end;height:100%;padding:0 calc(50% - 8px);box-sizing:content-box;}
+.scrub-tick{flex:0 0 16px;width:16px;height:100%;position:relative;scroll-snap-align:center;}
+.scrub-tick:before{content:"";position:absolute;left:50%;bottom:22px;width:1px;height:10px;background:var(--hair-strong);transform:translateX(-50%);}
+.scrub-tick.major:before{height:22px;width:1.5px;background:var(--ink-2);}
+.scrub-tick .lab{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font-family:var(--font-mono);font-size:10px;color:var(--ink-3);white-space:nowrap;}
 .panel{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r-lg);padding:16px;}
 .modehint{font-size:11px;color:var(--ink-3);margin-top:10px;line-height:1.5;}
 .pomorhythm{margin-top:12px;padding:15px 16px;border-radius:var(--r-lg);border:1px solid var(--hair);background:var(--surface);}
@@ -529,7 +561,8 @@ body{
 @keyframes an-rise{from{transform:translateY(18px)}to{transform:translateY(0)}}
 @media (prefers-reduced-motion:reduce){.an-page *,.an-sheet *{animation:none!important;transition:none!important;}}
 /* settings */
-#settings{--st-bg:#f4f4f2;--st-surface:#fff;--st-ink:#0b0b0c;--st-muted:#58585c;--st-faint:#68686c;--st-accent:#111113;--st-tint:#ececea;--st-line:#e3e3e1;--st-danger:#8e463c;--st-danger-tint:#f3e9e7;background:var(--st-bg);color:var(--st-ink);}
+#settings,#schedule{--st-bg:#f4f4f2;--st-surface:#fff;--st-ink:#0b0b0c;--st-muted:#58585c;--st-faint:#68686c;--st-accent:#111113;--st-tint:#ececea;--st-line:#e3e3e1;--st-danger:#8e463c;--st-danger-tint:#f3e9e7;}
+#settings{background:var(--st-bg);color:var(--st-ink);}
 .st-page{min-height:100%;padding:14px 18px 42px;background:var(--st-bg);}
 .st-header{display:flex;align-items:center;gap:12px;padding:4px 0 18px;}
 .st-back{width:40px;height:40px;border:1px solid var(--st-line);border-radius:50%;background:var(--st-surface);color:var(--st-ink);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .14s ease,background .14s ease;}
@@ -652,6 +685,262 @@ body{
 .dock-main{background:var(--ink);color:#fff;border-radius:999px;height:52px;padding:0 24px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;border:0;box-shadow:0 12px 26px rgba(0,0,0,.22);cursor:pointer;transition:transform .18s ease;}
 .dock-main:hover{transform:translateY(-2px);}
 .cabin-toast{position:absolute;left:50%;transform:translateX(-50%);bottom:170px;z-index:19;background:rgba(17,17,19,.88);color:#fff;font-size:12px;padding:9px 16px;border-radius:999px;backdrop-filter:blur(8px);white-space:nowrap;}
+
+/* ---------- 课表计划 schedule / plan / goal ---------- */
+.st-row.link{cursor:pointer;transition:background .16s ease;}
+.st-row.link:hover{background:rgba(0,0,0,.025);}
+.st-row .st-chev{color:var(--ink-3);flex:0 0 auto;}
+.sch-days{display:flex;gap:6px;margin:16px 22px 2px;}
+.sch-days button{flex:1;height:44px;border-radius:13px;border:1px solid var(--hair);background:var(--surface);font-family:var(--font-sans);font-size:12.5px;font-weight:600;color:var(--ink-2);cursor:pointer;position:relative;transition:all .16s ease;}
+.sch-days button:hover{border-color:var(--hair-strong);color:var(--ink);}
+.sch-days button.on{background:var(--ink);border-color:var(--ink);color:#fff;}
+.sch-days button.today:after{content:"";position:absolute;top:5px;right:6px;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7;}
+.sch-days button .en{display:block;font-family:var(--font-mono);font-size:8.5px;letter-spacing:.08em;opacity:.55;font-weight:500;}
+.sch-timeline{margin:16px 22px 0;}
+.sch-block{display:flex;gap:10px;align-items:stretch;}
+.sch-time{width:50px;flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding-top:17px;}
+.sch-time b{font-family:var(--font-mono);font-size:14px;font-weight:600;letter-spacing:-.02em;}
+.sch-time span{font-family:var(--font-mono);font-size:9.5px;color:var(--ink-3);}
+.sch-rail{width:9px;flex:0 0 auto;position:relative;}
+.sch-rail:before{content:"";position:absolute;left:4px;top:0;bottom:0;width:1px;background:var(--hair);}
+.sch-block:last-child .sch-rail:before{bottom:auto;height:26px;}
+.sch-rail i{position:absolute;left:2px;top:21px;width:5px;height:5px;border-radius:50%;background:var(--ink);}
+.sch-bcard{flex:1;min-width:0;margin:9px 0;padding:13px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;}
+.sch-bcard .tx{flex:1;min-width:0;}
+.sch-bcard .tx b{font-size:13.5px;font-weight:700;display:block;letter-spacing:-.01em;}
+.sch-bcard .tx span{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-2);display:block;margin-top:3px;}
+.sch-pill{height:22px;padding:0 9px;border-radius:999px;font-size:10px;font-weight:700;display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;}
+.sch-pill.done{background:var(--canvas-2);color:var(--ink-3);}
+.sch-pill.next{background:var(--ink);color:#fff;}
+.sch-block.past{opacity:.42;}
+.sch-block.past .sch-rail i{background:var(--hair-strong);}
+.sch-block.now .sch-bcard{border-color:var(--ink);box-shadow:0 10px 26px rgba(0,0,0,.1);}
+.sch-empty{margin:18px 0 6px;padding:30px 18px;border:1.5px dashed var(--hair-strong);border-radius:var(--r-lg);text-align:center;color:var(--ink-3);font-size:12.5px;line-height:1.7;}
+.sch-empty b{display:block;color:var(--ink-2);font-size:13px;font-weight:600;}
+.sch-add{margin:16px 22px 0;height:48px;border-radius:999px;border:1.5px dashed var(--hair-strong);background:transparent;font-family:var(--font-sans);font-size:13px;font-weight:600;color:var(--ink-2);display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;transition:all .16s ease;}
+.sch-add:hover{border-color:var(--ink);color:var(--ink);}
+.sch-note{margin:14px 22px 0;padding:13px 15px;border-radius:var(--r-md);background:var(--surface-soft);border:1px solid var(--hair);font-size:11.5px;color:var(--ink-2);line-height:1.65;}
+.sch-editor-wrap{position:absolute;inset:0;z-index:50;}
+.sch-editor-wrap[hidden]{display:none;}
+.sch-editor-mask{position:absolute;inset:0;background:rgba(11,11,12,.32);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:st-fade .16s ease;}
+.sch-editor-wrap .sheet{height:84%;}
+.sch-editor-wrap .scroll{padding:2px 22px 20px;}
+.sch-copyrow{display:flex;flex-wrap:wrap;gap:8px;}
+.sch-copyrow .chip{height:36px;padding:0 13px;}
+.plancard{margin:6px 22px 0;padding:6px 16px 16px;}
+.plan-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--hair);}
+.plan-row:first-child{border-top:0;}
+.plan-row .t{font-family:var(--font-mono);font-size:14px;font-weight:600;width:50px;flex:0 0 auto;letter-spacing:-.02em;}
+.plan-row .m{flex:1;min-width:0;}
+.plan-row .m b{font-size:13.5px;font-weight:700;display:block;letter-spacing:-.01em;}
+.plan-row .m span{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3);}
+.plan-row.past{opacity:.42;}
+.plan-row .go-mini{flex:0 0 auto;height:34px;padding:0 13px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:transform .16s ease;}
+.plan-row .go-mini:hover{transform:translateY(-1px);}
+.gcard{margin:6px 22px 0;padding:20px 20px 18px;}
+.gcard .num{font-family:var(--font-mono);font-size:46px;font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;}
+.gcard .num .u{font-size:13px;color:var(--ink-3);font-weight:500;letter-spacing:0;}
+.gbar{height:8px;border-radius:99px;background:var(--canvas-2);margin-top:16px;overflow:hidden;}
+.gbar span{display:block;height:100%;border-radius:99px;background:var(--ink);transition:width .5s cubic-bezier(.2,.7,.3,1);}
+.gcard .hint{font-size:12.5px;color:var(--ink-2);margin-top:13px;line-height:1.65;}
+.gcard .btn{margin-top:16px;}
+
+/* ---------- 课表 v2：周概览 + 真实时间轴 ---------- */
+.sch-days button{height:52px;}
+.sch-days button .en{font-size:9px;letter-spacing:.02em;opacity:.5;margin-top:2px;font-weight:500;}
+.sch-tl{display:flex;margin:20px 22px 0;position:relative;}
+.sch-tl-axis{width:46px;flex:0 0 auto;position:relative;}
+.sch-tl-hourlab{position:absolute;left:0;transform:translateY(-50%);font-family:var(--font-mono);font-size:10px;color:var(--ink-3);}
+.sch-tl-track{flex:1;position:relative;border-left:1px solid var(--hair);margin-left:2px;}
+.sch-tl-hourline{position:absolute;left:0;right:0;height:1px;background:var(--hair);}
+.sch-tl-now{position:absolute;left:-5px;right:0;border-top:1.5px solid var(--ink);z-index:6;}
+.sch-tl-now:before{content:"";position:absolute;left:-4px;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--ink);}
+.sch-tl-block{position:absolute;border-radius:12px;background:var(--surface);border:1px solid var(--hair-strong);box-shadow:var(--sh-sm);padding:7px 9px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;gap:2px;transition:box-shadow .16s ease,border-color .16s ease,transform .16s ease;z-index:3;}
+.sch-tl-block:hover{border-color:var(--ink);box-shadow:var(--sh-md);transform:translateY(-1px);}
+.sch-tl-block b{font-size:12px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2;}
+.sch-tl-block span{font-family:var(--font-mono);font-size:9.5px;color:var(--ink-3);white-space:nowrap;}
+.sch-tl-block.past{opacity:.45;}
+.sch-tl-block.now{border-color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:4;}
+.sch-tl-block .npill{position:absolute;top:6px;right:6px;height:16px;padding:0 7px;border-radius:999px;background:var(--ink);color:#fff;font-size:8.5px;font-weight:700;display:inline-flex;align-items:center;letter-spacing:.02em;font-family:var(--font-sans);}
+.sch-tl-empty{position:absolute;left:8px;right:8px;top:30px;padding:26px 16px;border:1.5px dashed var(--hair-strong);border-radius:16px;text-align:center;color:var(--ink-3);font-size:12px;line-height:1.6;}
+.sch-tl-empty b{display:block;color:var(--ink-2);font-size:13px;font-weight:600;margin-bottom:2px;}
+.sch-daymode-wrap{margin:16px 22px 0;}
+.sch-add-fab{position:absolute;right:20px;bottom:100px;z-index:26;width:54px;height:54px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.22);transition:transform .16s ease,box-shadow .16s ease;}
+.sch-add-fab:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(0,0,0,.26);}
+.sch-add-fab .svgico{width:22px;height:22px;stroke-width:2.2;}
+.sch-daymode-wrap .modehint{margin-top:10px;}
+#schedule .st-page{padding-bottom:120px;}
+/* ---------- 课表 v3：自由专注区（每日目标 + 自由条目） ---------- */
+.sch-free-wrap{margin:26px 22px 0;padding-top:22px;border-top:1px solid var(--hair);}
+.sch-free-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.sch-free-head .eyebrow{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase;}
+.sch-free-edit-min{border:0;background:transparent;font-family:var(--font-sans);font-size:11.5px;font-weight:600;color:var(--ink-2);cursor:pointer;padding:2px 4px;transition:color .16s ease;}
+.sch-free-edit-min:hover{color:var(--ink);}
+.sch-free-goal{border-radius:20px;padding:16px 18px;background:var(--surface);border:1px solid var(--hair);box-shadow:var(--sh-sm);}
+.sch-free-goal .fg-top{display:flex;align-items:baseline;justify-content:space-between;}
+.sch-free-goal .fg-top .lb{font-size:12.5px;color:var(--ink-2);font-weight:600;}
+.sch-free-goal .fg-top b{font-family:var(--font-mono);font-size:26px;font-weight:600;letter-spacing:-.02em;}
+.sch-free-goal .fg-top b u{font-style:normal;font-size:12px;color:var(--ink-3);font-weight:500;margin-left:2px;}
+.sch-free-goal .gbar{margin-top:12px;}
+.sch-free-goal .fg-hint{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3);margin-top:10px;line-height:1.5;}
+.sch-free-list{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+.sch-free-item{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:16px;background:var(--surface);border:1px solid var(--hair);cursor:pointer;transition:border-color .16s ease,box-shadow .16s ease;}
+.sch-free-item:hover{border-color:var(--hair-strong);box-shadow:var(--sh-sm);}
+.sch-free-item .fi-check{position:relative;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--hair-strong);flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1;color:#fff;transition:all .16s ease;cursor:pointer;}
+.sch-free-item .fi-check:before{content:"";position:absolute;inset:-11px;border-radius:50%;}
+.sch-free-item.done .fi-check{background:var(--ink);border-color:var(--ink);}
+.sch-free-item.done .fi-tag{text-decoration:line-through;color:var(--ink-3);}
+.sch-free-item .fi-tag{flex:1;min-width:0;font-size:13.5px;font-weight:700;letter-spacing:-.01em;}
+.sch-free-item .fi-dur{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3);flex:0 0 auto;}
+.sch-free-empty{margin-top:12px;padding:26px 16px;border:1.5px dashed var(--hair-strong);border-radius:16px;text-align:center;color:var(--ink-3);font-size:12px;line-height:1.6;}
+.sch-free-empty b{display:block;color:var(--ink-2);font-size:13px;font-weight:600;margin-bottom:2px;}
+/* 首页合并今日卡：分节小标题 */
+.ht-sub{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase;margin:15px 0 1px;padding-left:2px;}
+.ht-sub:first-child{margin-top:2px;}
+.ht-empty{padding:22px 0 12px;text-align:center;color:var(--ink-3);font-size:12.5px;line-height:1.6;}
+.plan-row .t.free{font-size:11px;color:var(--ink-3);letter-spacing:.04em;font-family:var(--font-sans);font-weight:600;}
+/* ---------- 课表 v4：条目编辑抽屉重构 ---------- */
+.sch-editor-wrap .sheet{height:86%;}
+.sch-editor-wrap .scroll{padding-top:4px;touch-action:pan-y;}
+.sch-editor-wrap .chip{height:44px;padding:0 16px;border-radius:13px;}
+.sch-editor-wrap .sectlabel:first-of-type{margin-top:4px;}
+.sch-mode-seg{display:flex;gap:6px;background:var(--canvas-2);padding:4px;border-radius:15px;}
+.sch-mode-seg button{flex:1;height:44px;border:0;border-radius:11px;background:transparent;font-family:var(--font-sans);font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:background .16s ease,color .16s ease,box-shadow .16s ease;}
+.sch-mode-seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--sh-sm);}
+.sch-mode-seg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+.sch-mode-hint{font-size:11.5px;color:var(--ink-3);line-height:1.55;margin:9px 2px 0;transition:color .16s ease;}
+.sch-scrub-range{font-size:11px;color:var(--ink-3);font-family:var(--font-mono);letter-spacing:.02em;}
+.sch-editor-wrap .chips .chip:focus-visible,.sch-editor-wrap .sch-copyrow .chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+/* 今日卡：课表简洁入口 */
+.sch-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;background:var(--surface);border:1px solid var(--hair);border-radius:var(--r-lg);box-shadow:var(--sh-sm);cursor:pointer;transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;}
+.sch-entry:hover{border-color:var(--hair-strong);box-shadow:var(--sh-md);transform:translateY(-1px);}
+.sch-entry:active{transform:translateY(0) scale(.995);}
+.sch-entry:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+.sch-entry .se-eyebrow{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase;}
+.sch-entry .se-main{font-size:15px;font-weight:700;letter-spacing:-.01em;margin-top:3px;color:var(--ink);}
+.sch-entry .se-go{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;color:var(--ink-2);flex:0 0 auto;transition:color .16s ease;}
+.sch-entry:hover .se-go{color:var(--ink);}
+
+/* ===== 结伴徒步 Party ===== */
+/* 旅程页入口卡片 */
+.party-banner{display:flex;align-items:center;gap:13px;margin:12px 22px 0;padding:14px 15px;background:var(--surface);border:1px solid var(--hair);border-radius:var(--r-lg);box-shadow:var(--sh-sm);cursor:pointer;position:relative;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;}
+.party-banner:hover{transform:translateY(-2px);box-shadow:var(--sh-md);border-color:var(--hair-strong);}
+.party-banner .pb-ic{width:46px;height:46px;border-radius:15px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto;box-shadow:0 8px 18px rgba(0,0,0,.18);}
+.party-banner .pb-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.party-banner .pb-k{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);}
+.party-banner .pb-t{font-size:14.5px;font-weight:700;letter-spacing:-.01em;}
+.party-banner .pb-s{font-size:11.5px;color:var(--ink-3);line-height:1.35;}
+.party-banner .pb-go{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--ink-2);}
+.party-banner:hover .pb-go{color:var(--ink);}
+
+/* 出发抽屉内的轻入口 */
+.party-invite-row{display:flex;align-items:center;gap:11px;margin:12px 0 0;padding:12px 13px;border:1px dashed var(--hair-strong);border-radius:var(--r-md);background:var(--surface-soft);cursor:pointer;transition:background .16s ease,border-color .16s ease;}
+.party-invite-row:hover{background:#fff;border-color:var(--ink-3);}
+.party-invite-row .pir-ic{width:32px;height:32px;border-radius:50%;background:var(--surface);border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+.party-invite-row .pir-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+.party-invite-row .pir-tx b{font-size:12.5px;font-weight:600;}
+.party-invite-row .pir-tx span{font-size:11px;color:var(--ink-3);}
+.party-invite-row .pir-go{flex:0 0 auto;font-size:11.5px;font-weight:600;color:var(--ink-2);display:inline-flex;align-items:center;gap:2px;}
+
+/* 创建房间抽屉 */
+#party-create .sheet{height:80%;}
+.party-goal-seg{display:flex;gap:6px;background:var(--canvas-2);padding:4px;border-radius:15px;}
+.party-goal-seg button{flex:1;height:42px;border:0;border-radius:11px;background:transparent;font-family:var(--font-sans);font-size:12.5px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:background .16s ease,color .16s ease,box-shadow .16s ease;}
+.party-goal-seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--sh-sm);}
+.party-goal-val{margin-top:12px;padding:14px 16px;border-radius:var(--r-md);background:var(--surface-soft);border:1px solid var(--hair);display:flex;align-items:center;justify-content:space-between;}
+.party-goal-val .gv-k{font-size:11.5px;color:var(--ink-3);}
+.party-goal-val .gv-v{font-family:var(--font-mono);font-size:22px;font-weight:600;letter-spacing:-.01em;}
+.party-goal-val[hidden]{display:none;}
+.party-size{display:flex;gap:8px;}
+.party-size button{flex:1;height:48px;border:1px solid var(--hair);border-radius:13px;background:var(--surface);font-family:var(--font-mono);font-size:16px;font-weight:600;color:var(--ink);cursor:pointer;transition:background .16s ease,color .16s ease,border-color .16s ease,transform .16s ease;}
+.party-size button:hover{transform:translateY(-1px);border-color:var(--hair-strong);}
+.party-size button.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+.party-note{margin-top:16px;padding:14px 15px;border-radius:var(--r-md);background:var(--surface-soft);border:1px solid var(--hair);display:flex;flex-direction:column;gap:8px;}
+.party-note .pn-row{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink-2);}
+.party-note .pn-row svg{width:14px;height:14px;flex:0 0 auto;color:var(--ink);}
+.party-hint{font-size:11px;color:var(--ink-3);margin:9px 2px 0;line-height:1.5;}
+
+/* 共用虚拟形象（黑白徒步小人） */
+.pav{width:44px;height:44px;border-radius:50%;background:var(--canvas-2);border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:var(--ink);overflow:hidden;}
+.pav svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.pav.dark{background:var(--ink);color:#fff;border-color:var(--ink);}
+.pav.mid{background:#dcdcda;}
+.pav.soft{background:#ececea;}
+.pav.lg{width:60px;height:60px;}
+.pav.lg svg{width:36px;height:36px;}
+
+/* 邀请与等待厅 */
+.pw-wrap{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 22px 120px;scrollbar-width:none;}
+.pw-wrap::-webkit-scrollbar{display:none;}
+.pw-code-card{padding:20px 18px;border-radius:var(--r-xl);background:var(--surface);border:1px solid var(--hair);box-shadow:var(--sh-md);text-align:center;}
+.pw-code-card .k{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);}
+.pw-code{font-family:var(--font-mono);font-size:40px;font-weight:600;letter-spacing:.2em;margin:8px 0 2px;padding-left:.2em;}
+.pw-code-sub{font-size:11.5px;color:var(--ink-3);}
+.pw-code-actions{display:flex;gap:9px;margin-top:14px;}
+.pw-code-actions .btn{height:44px;font-size:12.5px;flex:1;}
+.pw-invite-tools{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--hair);}
+.pw-qr{width:96px;height:96px;border-radius:12px;background:#fff;border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;flex:0 0 auto;padding:7px;}
+.pw-qr svg{width:100%;height:100%;display:block;}
+.pw-invite-tools .pit{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;}
+.pw-invite-tools .pit b{font-size:13px;font-weight:600;}
+.pw-invite-tools .pit span{font-size:11px;color:var(--ink-3);line-height:1.45;}
+.pw-sec{display:flex;align-items:flex-end;justify-content:space-between;margin:20px 2px 2px;}
+.pw-members{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
+.pw-member{display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--hair);min-width:0;}
+.pw-member .pav{width:38px;height:38px;}
+.pw-member .pav svg{width:23px;height:23px;}
+.pw-member .pm-tx{flex:1;min-width:0;}
+.pw-member .pm-tx b{display:block;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pw-member .pm-tx span{font-size:10.5px;color:var(--ink-3);}
+.pw-member .pm-dot{width:7px;height:7px;border-radius:50%;background:var(--ink);flex:0 0 auto;}
+.pw-member.empty{border-style:dashed;background:var(--surface-soft);box-shadow:none;}
+.pw-member.empty .pav{background:transparent;border-style:dashed;color:var(--ink-3);}
+.pw-member.empty .pm-tx b{color:var(--ink-3);font-weight:500;}
+.pw-plan{margin-top:14px;padding:14px 16px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--hair);display:flex;align-items:center;gap:12px;}
+.pw-plan .pp-ic{width:38px;height:38px;border-radius:12px;background:var(--canvas-2);display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+.pw-plan .pp-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.pw-plan .pp-tx b{font-size:13px;font-weight:600;}
+.pw-plan .pp-tx span{font-size:11px;color:var(--ink-3);}
+
+/* 结伴专注：地图队友头像 + 队伍条 */
+.party-focus .focus-map{height:50%;}
+.mate{position:absolute;z-index:9;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;}
+.mate .ma{width:34px;height:34px;border-radius:50%;background:#fff;border:1.6px solid var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.16);}
+.mate .ma svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.mate .mn{font-size:9.5px;font-weight:600;background:rgba(255,255,255,.92);padding:1px 7px;border-radius:999px;border:1px solid var(--hair);box-shadow:var(--sh-sm);white-space:nowrap;}
+.mate.self .ma{background:var(--ink);border-color:var(--ink);}
+.mate.self .ma svg{stroke:#fff;}
+.mate.self .mn{background:var(--ink);color:#fff;border-color:var(--ink);}
+.mate.rest .ma{opacity:.62;border-style:dashed;}
+.mate.off .ma{opacity:.5;filter:grayscale(1);}
+.mate .badge{position:absolute;top:-3px;right:-3px;width:14px;height:14px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:9px;border:1.5px solid #fff;}
+.team-strip{display:flex;align-items:center;gap:11px;margin-top:12px;padding:10px 12px;background:var(--canvas-2);border-radius:14px;border:1px solid var(--hair);}
+.team-strip .ts-avs{display:flex;flex:0 0 auto;padding-left:7px;}
+.team-strip .ts-avs .pav{width:28px;height:28px;margin-left:-7px;border:2px solid var(--canvas-2);}
+.team-strip .ts-avs .pav svg{width:17px;height:17px;}
+.team-strip .ts-avs .pav:first-child{margin-left:0;}
+.team-strip .ts-tx{flex:1;min-width:0;font-size:11px;color:var(--ink-2);line-height:1.4;}
+.team-strip .ts-tx b{color:var(--ink);font-weight:600;font-family:var(--font-mono);}
+
+/* 结伴合影 */
+.pfs-hero{position:relative;margin:0 0 14px;padding:30px 20px 24px;border-radius:var(--r-xl);background:var(--ink);color:#fff;text-align:center;overflow:hidden;box-shadow:var(--sh-lg);}
+.pfs-hero .pfs-k{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.55);}
+.pfs-avs{display:flex;justify-content:center;padding:16px 0 6px;}
+.pfs-avs .pav{width:58px;height:58px;margin-left:-12px;border:2px solid var(--ink);background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3);}
+.pfs-avs .pav svg{width:34px;height:34px;}
+.pfs-avs .pav:first-child{margin-left:0;}
+.pfs-avs .pav.lead{background:#fff;color:var(--ink);border-color:#fff;}
+.pfs-hero h1{font-size:23px;font-weight:800;letter-spacing:-.02em;margin-top:8px;}
+.pfs-hero .pfs-meta{font-family:var(--font-mono);font-size:11.5px;color:rgba(255,255,255,.7);margin-top:6px;}
+.pfs-list{display:flex;flex-direction:column;gap:1px;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--hair);background:var(--surface);}
+.pfs-row{display:flex;align-items:center;gap:11px;padding:12px 14px;background:var(--surface);}
+.pfs-row+.pfs-row{border-top:1px solid var(--hair);}
+.pfs-row .pav{width:34px;height:34px;}
+.pfs-row .pav svg{width:21px;height:21px;}
+.pfs-row .pr-tx{flex:1;min-width:0;font-size:12.5px;font-weight:600;}
+.pfs-row .pr-tx span{display:block;font-size:10.5px;color:var(--ink-3);font-weight:400;margin-top:1px;}
+.pfs-row .pr-km{font-family:var(--font-mono);font-size:13px;font-weight:600;}
+.pfs-row .pr-km small{font-size:9.5px;color:var(--ink-3);font-weight:500;}
 </style>
 </head>
 <body>
@@ -679,6 +968,16 @@ body{
 
     <section class="screen" id="home-c" data-nav="home">
       <div class="scroll" id="homeC"></div>
+    </section>
+
+    <section class="screen" id="home-plan" data-nav="home">
+      <div class="scroll" id="homePlan"></div>
+      <nav class="bottomnav" data-for="home"></nav>
+    </section>
+
+    <section class="screen" id="home-free" data-nav="home">
+      <div class="scroll" id="homeFree"></div>
+      <nav class="bottomnav" data-for="home"></nav>
     </section>
 
     <section class="screen" id="explore" data-nav="explore">
@@ -759,33 +1058,58 @@ body{
       <div class="map-top"><button class="iconbtn" onclick="go('detail')" aria-label="返回"><svg class="svgico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><div class="mt-label"><span>武功山经典穿越</span><span class="rg">24.6 km</span></div></div>
       <div class="sheet">
         <div class="sheet-handle" aria-hidden="true"></div>
-        <div class="sheet-head">
-          <div class="recap sh-recap"><div class="rg">中国·江西·萍乡</div><h2>武功山经典穿越</h2><div class="meta">24.6 km · 难度 3 · 建议 3 天</div></div>
+        <div class="wizard-head">
+          <span class="wizard-spacer"></span>
+          <div class="wizard-dots" id="departDots"><i class="on"></i><i></i></div>
           <button class="iconbtn" onclick="go('detail')" aria-label="关闭"><svg class="svgico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
         </div>
-        <div class="scroll">
-          <div class="depart-body">
-          <div class="sectlabel"><svg class="svgico sm" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22l-9-9V3h10z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>专注事务标签</div>
-          <div class="chips"><div class="chip on">论文修改</div><div class="chip">深度阅读</div><div class="chip">代码开发</div><div class="chip">+ 新建</div></div>
-          <div class="sectlabel"><svg class="svgico sm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>计时模式</div>
-          <div class="seg" id="timerModeSeg" role="group" aria-label="计时模式"><button class="on" data-tmode="countdown">倒计时</button><button data-tmode="countup">正计时</button><button data-tmode="pomodoro">番茄</button></div>
-          <div class="modehint" id="modeHint">设定目标时长，走完自动结算</div>
-          <div class="presets" id="durationPresets"><div class="preset">25m</div><div class="preset on">45m</div><div class="preset">60m</div><div class="preset">90m</div><div class="preset">120m</div></div>
-          <div id="pomodoroBlock" hidden>
-            <div class="presets" id="pomoPresets" role="group" aria-label="番茄周期"><div class="preset" data-pomo="15">15m</div><div class="preset on" data-pomo="25">25m</div><div class="preset" data-pomo="50">50m</div></div>
-            <div class="pomorhythm">
-              <div class="pr-cycle" id="pomoCycle"><span class="pr-chip">行军 25 分</span><svg class="svgico sm pr-arrow" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg><span class="pr-chip">歇脚 5 分</span><span class="pr-loop">× 4 轮</span><svg class="svgico sm pr-arrow" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg><span class="pr-chip long">长歇 15 分</span></div>
-              <div class="pr-note">完成一轮行军自动进入歇脚，歇脚期间计时暂停、不产生行进里程。</div>
-            </div>
-          </div>
-          <div class="sectlabel" id="departDevLabel" hidden><svg class="svgico sm" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>开发者选项</div>
-          <div class="panel" id="departDevPanel" hidden>
-            <div class="switchrow"><div class="tx"><b>专注防分心监测</b><span>切出超过 20 秒将温和暂停计时</span></div><div class="sw"></div></div>
-            <div class="switchrow"><div class="tx"><b>Demo 行进倍速体验</b><span>开启 60× 后 1 秒等于 1 分钟</span></div><div class="seg" style="width:110px;"><button class="on" style="height:34px;">1×</button><button style="height:34px;">60×</button></div></div>
-          </div>
+        <div class="wizard-viewport">
+          <div class="wizard-track" id="departTrack">
+            <section class="wizard-page" data-step="0">
+              <div class="wizard-body">
+                <div class="recap"><div class="rg">中国·江西·萍乡</div><h2>武功山经典穿越</h2><div class="meta">24.6 km · 难度 3 · 建议 3 天</div></div>
+                <div class="party-invite-row" onclick="go('party-create')">
+                  <div class="pir-ic"><svg class="svgico sm" viewBox="0 0 24 24"><circle cx="9" cy="8" r="2.8"/><path d="M3.8 19c0-2.6 2.1-4.6 5.2-4.6s5.2 2 5.2 4.6"/><path d="M17 8v6M14 11h6"/></svg></div>
+                  <div class="pir-tx"><b>邀请好友一起</b><span>选好路线后，拉朋友结伴同行</span></div>
+                  <span class="pir-go">邀请 <svg class="svgico sm" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span>
+                </div>
+                <div class="sectlabel"><svg class="svgico sm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>计时模式</div>
+                <div class="seg" id="timerModeSeg" role="group" aria-label="计时模式"><button class="on" data-tmode="countdown">倒计时</button><button data-tmode="countup">正计时</button><button data-tmode="pomodoro">番茄</button></div>
+                <div class="modehint" id="modeHint">设定目标时长，走完自动结算</div>
+                <div class="scrubber" id="durScrubber">
+                  <div class="scrub-value"><span class="v" id="durVal">0:45</span><span class="u">小时:分钟</span></div>
+                  <div class="scrub-ruler-wrap"><div class="scrub-ruler" id="durRuler"><div class="scrub-track" id="durTrack"></div></div></div>
+                </div>
+                <div id="pomodoroBlock" hidden>
+                  <div class="presets" id="pomoPresets" role="group" aria-label="番茄周期"><div class="preset" data-pomo="15">15m</div><div class="preset on" data-pomo="25">25m</div><div class="preset" data-pomo="50">50m</div></div>
+                  <div class="pomorhythm">
+                    <div class="pr-cycle" id="pomoCycle"><span class="pr-chip">行军 25 分</span><svg class="svgico sm pr-arrow" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg><span class="pr-chip">歇脚 5 分</span><span class="pr-loop">× 4 轮</span><svg class="svgico sm pr-arrow" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg><span class="pr-chip long">长歇 15 分</span></div>
+                    <div class="pr-note">完成一轮行军自动进入歇脚，歇脚期间计时暂停、不产生行进里程。</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="wizard-page" data-step="1">
+              <div class="wizard-body">
+                <div class="sectlabel"><svg class="svgico sm" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22l-9-9V3h10z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>专注事务标签</div>
+                <div class="chips"><div class="chip on">论文修改</div><div class="chip">深度阅读</div><div class="chip">代码开发</div><div class="chip">+ 新建</div></div>
+                <div class="dev-toggle" id="departDevToggle" onclick="departToggleDev(this)">
+                  <span>开发者选项</span>
+                  <svg class="svgico sm dev-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+                <div class="panel" id="departDevBody" hidden>
+                  <div class="switchrow"><div class="tx"><b>专注防分心监测</b><span>切出超过 20 秒将温和暂停计时</span></div><div class="sw"></div></div>
+                  <div class="switchrow"><div class="tx"><b>Demo 行进倍速体验</b><span>开启 60× 后 1 秒等于 1 分钟</span></div><div class="seg" style="width:110px;"><button class="on" style="height:34px;">1×</button><button style="height:34px;">60×</button></div></div>
+                </div>
+              </div>
+            </section>
           </div>
         </div>
-        <div class="bottombar"><button class="btn btn-primary" onclick="departGo('focus')">出发</button></div>
+        <div class="bottombar wizard-bottom">
+          <button class="btn btn-ghost" id="departBack" onclick="departWizard(-1)" hidden>上一步</button>
+          <button class="btn btn-primary" id="departNext" onclick="departWizard(1)">下一步</button>
+          <button class="btn btn-primary" id="departGo" onclick="departGo('focus')" hidden>出发</button>
+        </div>
       </div>
     </section>
 
@@ -810,6 +1134,191 @@ body{
         <div class="focus-actions">
           <button class="btn btn-ghost" style="flex:1;" onclick="toast('已暂停行进')"><svg class="svgico sm" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>暂停</button>
           <button class="btn btn-primary" style="flex:1;" onclick="go('settle')"><svg class="svgico sm" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>结束专注</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 结伴徒步 · 创建房间 ===== -->
+    <section class="screen sheet-screen" id="party-create" data-nav="explore">
+      <div class="sheet-map" aria-hidden="true">
+        <svg viewBox="0 0 430 920" preserveAspectRatio="xMidYMid slice"><rect width="430" height="920" fill="#e7e7e4"/><g stroke="#d7d7d2" fill="none" stroke-width="1.2"><path d="M-20 150 C90 110 170 200 270 160 S410 90 470 150"/><path d="M-20 300 C90 260 180 350 280 310 S420 240 470 300"/><path d="M-20 470 C90 430 180 520 280 480 S420 410 470 470"/><path d="M-20 640 C90 600 180 690 280 650 S420 580 470 640"/></g><path d="M70 300 C140 240 160 180 240 170 S340 150 372 96" fill="none" stroke="#bfbfb9" stroke-width="3" stroke-linecap="round"/><path d="M70 300 C140 240 160 180 240 170" fill="none" stroke="#111113" stroke-width="3.4" stroke-linecap="round"/><circle cx="70" cy="300" r="7" fill="#111113" stroke="#fff" stroke-width="3"/><circle cx="240" cy="170" r="8" fill="#fff" stroke="#111113" stroke-width="3.5"/><circle cx="240" cy="170" r="3" fill="#111113"/></svg>
+      </div>
+      <div class="map-top"><button class="iconbtn" onclick="go('home')" aria-label="返回"><svg class="svgico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><div class="mt-label"><span>结伴徒步</span><span class="rg">先选路线</span></div></div>
+      <div class="sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <div class="sh-recap"><div class="eyebrow">Party Trek</div><h2 style="font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:2px;">结伴徒步</h2></div>
+          <button class="iconbtn" onclick="go('home')" aria-label="关闭"><svg class="svgico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+        <div class="scroll" style="padding:2px 22px 20px;">
+          <div class="recap"><div class="rg">中国·江西·萍乡</div><h2>武功山经典穿越</h2><div class="meta">24.6 km · 难度 3 · 可重走</div></div>
+
+          <div class="sectlabel"><svg class="svgico sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>共同目标 <span class="muted" style="font-weight:400;text-transform:none;letter-spacing:0;">（可选）</span></div>
+          <div class="party-goal-seg" id="partyGoalSeg">
+            <button class="on" data-goal="none" onclick="setPartyGoal('none')">不设目标</button>
+            <button data-goal="min" onclick="setPartyGoal('min')">专注时长</button>
+            <button data-goal="km" onclick="setPartyGoal('km')">同行里程</button>
+          </div>
+          <div class="party-goal-val" id="partyGoalVal" hidden>
+            <div class="gv-k" id="partyGoalUnit">目标专注时长</div>
+            <div class="gv-v" id="partyGoalValue">45 分钟</div>
+          </div>
+          <p class="party-hint">有目标时全队共用一个目标；没有目标也能一起走。无论哪种，大家走的都是同一条路线。</p>
+
+          <div class="sectlabel" style="margin-top:22px;"><svg class="svgico sm" viewBox="0 0 24 24"><circle cx="9" cy="8" r="2.8"/><path d="M3.8 19c0-2.6 2.1-4.6 5.2-4.6s5.2 2 5.2 4.6"/><path d="M17 8v6M14 11h6"/></svg>同行人数</div>
+          <div class="party-size" id="partySize">
+            <button data-size="2" onclick="setPartySize(2)">2 人</button>
+            <button data-size="3" onclick="setPartySize(3)">3 人</button>
+            <button class="on" data-size="4" onclick="setPartySize(4)">4 人</button>
+          </div>
+          <p class="party-hint" id="partySizeHint">最多 4 人 · 还差 3 位好友</p>
+
+          <div class="party-note">
+            <div class="pn-row"><svg class="svgico sm" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>所有人走同一条路线</div>
+            <div class="pn-row"><svg class="svgico sm" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>可中途加入，不惩罚掉队</div>
+            <div class="pn-row"><svg class="svgico sm" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>只共享进度，不露脸、不连麦</div>
+          </div>
+        </div>
+        <div class="bottombar"><button class="btn btn-primary" onclick="go('party-waiting')">创建房间并邀请</button></div>
+      </div>
+    </section>
+
+    <!-- ===== 结伴徒步 · 邀请与等待厅 ===== -->
+    <section class="screen" id="party-waiting" data-nav="explore">
+      <div class="nav-top" style="padding:10px 22px 0;display:flex;align-items:center;gap:10px;">
+        <button class="iconbtn" onclick="go('party-create')" aria-label="返回"><svg class="svgico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+        <div class="ttl" style="flex:1;text-align:center;">结伴徒步<small>PARTY TREK</small></div>
+        <button class="iconbtn" onclick="toast('邀请链接已复制')" aria-label="分享"><svg class="svgico" viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></button>
+      </div>
+      <div class="pw-wrap">
+        <div class="pw-code-card">
+          <div class="k">邀请码 · INVITE CODE</div>
+          <div class="pw-code">WUGONG</div>
+          <div class="pw-code-sub">好友输入这串码，就能加入这场徒步</div>
+          <div class="pw-code-actions">
+            <button class="btn btn-soft" onclick="toast('邀请码已复制')"><svg class="svgico sm" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>复制邀请码</button>
+            <button class="btn btn-primary" onclick="toast('已生成分享链接')"><svg class="svgico sm" viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>分享链接</button>
+          </div>
+        </div>
+        <div class="pw-invite-tools">
+          <div class="pw-qr"><svg viewBox="0 0 32 32" shape-rendering="crispEdges"><rect width="32" height="32" fill="#fff"/><g fill="#111113"><rect x="1" y="1" width="9" height="9"/><rect x="3.5" y="3.5" width="4" height="4" fill="#fff"/><rect x="22" y="1" width="9" height="9"/><rect x="24.5" y="3.5" width="4" height="4" fill="#fff"/><rect x="1" y="22" width="9" height="9"/><rect x="3.5" y="24.5" width="4" height="4" fill="#fff"/><rect x="13" y="2" width="2" height="2"/><rect x="17" y="5" width="2" height="2"/><rect x="13" y="9" width="2" height="2"/><rect x="12" y="13" width="2" height="2"/><rect x="16" y="13" width="3" height="3"/><rect x="21" y="12" width="2" height="2"/><rect x="25" y="15" width="2" height="2"/><rect x="29" y="13" width="2" height="2"/><rect x="13" y="18" width="2" height="2"/><rect x="18" y="19" width="2" height="2"/><rect x="23" y="18" width="2" height="2"/><rect x="12" y="24" width="2" height="2"/><rect x="18" y="26" width="2" height="2"/><rect x="13" y="29" width="2" height="2"/><rect x="20" y="29" width="2" height="2"/><rect x="27" y="24" width="2" height="2"/></g></svg></div>
+          <div class="pit"><b>扫码加入</b><span>也可以直接把链接发到群里，谁先到谁先入座。</span></div>
+        </div>
+
+        <div class="pw-sec"><div class="eyebrow">同行的人</div><div class="season">3 / 4 已准备</div></div>
+        <div class="pw-members">
+          <div class="pw-member">
+            <span class="pav dark"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4.2"/><path d="M16 13.4v7.2"/><path d="M16 15.5 11.5 21"/><path d="M16 15.5 20.5 21"/><path d="M16 20.6l-3 7"/><path d="M16 20.6l3 7"/><path d="M24.6 9.5v13.5"/></svg></span>
+            <div class="pm-tx"><b>山行者（我）</b><span>队长 · 已准备</span></div>
+            <span class="pm-dot"></span>
+          </div>
+          <div class="pw-member">
+            <span class="pav mid"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4.2"/><path d="M16 13.4v7.2"/><path d="M16 15.5 11.5 21"/><path d="M16 15.5 20.5 21"/><path d="M16 20.6l-3 7"/><path d="M16 20.6l3 7"/><path d="M24.6 9.5v13.5"/></svg></span>
+            <div class="pm-tx"><b>阿岚</b><span>已准备</span></div>
+            <span class="pm-dot"></span>
+          </div>
+          <div class="pw-member">
+            <span class="pav soft"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4.2"/><path d="M16 13.4v7.2"/><path d="M16 15.5 11.5 21"/><path d="M16 15.5 20.5 21"/><path d="M16 20.6l-3 7"/><path d="M16 20.6l3 7"/><path d="M24.6 9.5v13.5"/></svg></span>
+            <div class="pm-tx"><b>小野</b><span>已准备</span></div>
+            <span class="pm-dot"></span>
+          </div>
+          <div class="pw-member empty" onclick="toast('邀请链接已复制')">
+            <span class="pav"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+            <div class="pm-tx"><b>等待好友</b><span>点此邀请</span></div>
+          </div>
+        </div>
+
+        <div class="pw-plan">
+          <div class="pp-ic"><svg class="svgico sm" viewBox="0 0 24 24"><path d="M3 18 9 6l4 8 3-5 5 9"/></svg></div>
+          <div class="pp-tx"><b>武功山经典穿越</b><span>一起专注 45 分钟 · 可重走 · 允许中途加入</span></div>
+        </div>
+      </div>
+      <div class="bottombar">
+        <button class="btn btn-primary" onclick="go('party-focus')">一起出发 <svg class="svgico sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="btn btn-ghost" style="margin-top:8px;" onclick="toast('邀请链接已复制')">继续邀请好友</button>
+      </div>
+    </section>
+
+    <!-- ===== 结伴徒步 · 专注中 ===== -->
+    <section class="screen party-focus" id="party-focus" data-nav="explore">
+      <div class="focus-map">
+        <svg class="map-svg" viewBox="0 0 430 520" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;">
+          <rect width="430" height="520" fill="#e9e9e7"/>
+          <g stroke="#d6d6d1" fill="none" stroke-width="1.2"><path d="M-20 120 C90 80 170 170 270 130 S410 60 470 120"/><path d="M-20 260 C90 220 180 310 280 270 S420 200 470 260"/><path d="M-20 400 C90 360 180 450 280 410 S420 340 470 400"/></g>
+          <path d="M60 440 C120 380 150 300 220 290 S320 220 360 150" fill="none" stroke="#c9c9c4" stroke-width="3" stroke-linecap="round"/>
+          <path d="M60 440 C120 380 150 300 220 290" fill="none" stroke="#111113" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="60" cy="440" r="7" fill="#111113" stroke="#fff" stroke-width="3"/>
+          <circle cx="220" cy="290" r="8" fill="#fff" stroke="#111113" stroke-width="3.5"/><circle cx="220" cy="290" r="3" fill="#111113"/>
+        </svg>
+        <div class="mate self" style="left:52%;top:57%;"><div class="ma"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4.2"/><path d="M16 13.4v7.2"/><path d="M16 15.5 11.5 21"/><path d="M16 15.5 20.5 21"/><path d="M16 20.6l-3 7"/><path d="M16 20.6l3 7"/><path d="M24.6 9.5v13.5"/></svg></div><span class="mn">我</span></div>
+        <div class="mate rest" style="left:39%;top:64%;"><div class="ma"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4.2"/><path d="M16 13.4v7.2"/><path d="M16 15.5 11.5 21"/><path d="M16 15.5 20.5 21"/><path d="M16 20.6l-3 7"/><path d="M16 20.6l3 7"/><path d="M24.6 9.5v13.5"/></svg></div><span class="mn">阿岚 · 休息</span></div>
+        <div class="mate" style="left:63%;top:45%;"><div class="ma"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4.2"/><path d="M16 13.4v7.2"/><path d="M16 15.5 11.5 21"/><path d="M16 15.5 20.5 21"/><path d="M16 20.6l-3 7"/><path d="M16 20.6l3 7"/><path d="M24.6 9.5v13.5"/></svg></div><span class="mn">小野</span></div>
+        <div class="mate off" style="left:75%;top:34%;"><div class="ma"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4.2"/><path d="M16 13.4v7.2"/><path d="M16 15.5 11.5 21"/><path d="M16 15.5 20.5 21"/><path d="M16 20.6l-3 7"/><path d="M16 20.6l3 7"/><path d="M24.6 9.5v13.5"/></svg></div><span class="mn">阿澈 · 离线</span></div>
+        <div class="focus-top"><div class="t">武功山经典穿越 · 4 人同行</div><div class="pill"><svg class="svgico sm" viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg>60×</div><button class="iconbtn" style="width:32px;height:32px;border:0;background:transparent;" onclick="toast('环境音')" aria-label="环境音"><svg class="svgico sm" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button></div>
+        <div class="sensory"><svg class="svgico sm" viewBox="0 0 24 24" style="color:var(--ink-3)"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 6-4-4z"/></svg><span style="font-family:var(--font-mono);">海拔 1240m</span><span class="muted">·</span><span>山雾转晴</span></div>
+      </div>
+      <div class="focus-panel">
+        <div class="timer-tag">论文修改 · 目标 45 分钟 · 结伴同行</div>
+        <div class="timer">18:42</div>
+        <div class="timer-meta">本次已走 +1.87 km · 总进度 62.4%</div>
+        <div class="team-strip">
+          <div class="ts-avs">
+            <span class="pav dark"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4.2"/><path d="M16 13.4v7.2"/><path d="M16 15.5 11.5 21"/><path d="M16 15.5 20.5 21"/><path d="M16 20.6l-3 7"/><path d="M16 20.6l3 7"/><path d="M24.6 9.5v13.5"/></svg></span>
+            <span class="pav mid"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4.2"/><path d="M16 13.4v7.2"/><path d="M16 15.5 11.5 21"/><path d="M16 15.5 20.5 21"/><path d="M16 20.6l-3 7"/><path d="M16 20.6l3 7"/><path d="M24.6 9.5v13.5"/></svg></span>
+            <span class="pav soft"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4.2"/><path d="M16 13.4v7.2"/><path d="M16 15.5 11.5 21"/><path d="M16 15.5 20.5 21"/><path d="M16 20.6l-3 7"/><path d="M16 20.6l3 7"/><path d="M24.6 9.5v13.5"/></svg></span>
+            <span class="pav"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4.2"/><path d="M16 13.4v7.2"/><path d="M16 15.5 11.5 21"/><path d="M16 15.5 20.5 21"/><path d="M16 20.6l-3 7"/><path d="M16 20.6l3 7"/><path d="M24.6 9.5v13.5"/></svg></span>
+          </div>
+          <div class="ts-tx"><b>队友 3 人在线</b><br>队伍已同走 <b>12.4 km</b> · 目标还差 8 分钟</div>
+        </div>
+        <div class="prog-strip" style="margin-top:14px;">
+          <div class="prog-track"><div class="prog-fill" style="width:82%"></div></div>
+          <div class="prog-ends"><span>队伍目标 · 45 分钟</span><b>已完成 37 分钟</b></div>
+        </div>
+        <div class="focus-actions">
+          <button class="btn btn-ghost" style="flex:1;" onclick="toast('已暂停行进')"><svg class="svgico sm" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>暂停</button>
+          <button class="btn btn-primary" style="flex:1;" onclick="go('party-settle')"><svg class="svgico sm" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>结束专注</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 结伴徒步 · 合影结算 ===== -->
+    <section class="screen" id="party-settle" data-nav="explore">
+      <div class="settle">
+        <div class="settle-scroll">
+          <div class="pfs-hero">
+            <div class="pfs-k">结伴合影 · PARTY TREK</div>
+            <div class="pfs-avs">
+              <span class="pav lead"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4.2"/><path d="M16 13.4v7.2"/><path d="M16 15.5 11.5 21"/><path d="M16 15.5 20.5 21"/><path d="M16 20.6l-3 7"/><path d="M16 20.6l3 7"/><path d="M24.6 9.5v13.5"/></svg></span>
+              <span class="pav"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4.2"/><path d="M16 13.4v7.2"/><path d="M16 15.5 11.5 21"/><path d="M16 15.5 20.5 21"/><path d="M16 20.6l-3 7"/><path d="M16 20.6l3 7"/><path d="M24.6 9.5v13.5"/></svg></span>
+              <span class="pav"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4.2"/><path d="M16 13.4v7.2"/><path d="M16 15.5 11.5 21"/><path d="M16 15.5 20.5 21"/><path d="M16 20.6l-3 7"/><path d="M16 20.6l3 7"/><path d="M24.6 9.5v13.5"/></svg></span>
+              <span class="pav"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4.2"/><path d="M16 13.4v7.2"/><path d="M16 15.5 11.5 21"/><path d="M16 15.5 20.5 21"/><path d="M16 20.6l-3 7"/><path d="M16 20.6l3 7"/><path d="M24.6 9.5v13.5"/></svg></span>
+            </div>
+            <h1>武功山 · 一起走过的路</h1>
+            <div class="pfs-meta">2026.12.03 · 4 人同行 · 24.6km 环线</div>
+          </div>
+          <div class="statcard">
+            <div class="statgrid2">
+              <div class="sb-item"><b>12.4<i>km</i></b><span>队伍总里程</span></div>
+              <div class="sb-item"><b>96<i>min</i></b><span>共同专注</span></div>
+              <div class="sb-item"><b>4<i>人</i></b><span>同行伙伴</span></div>
+              <div class="sb-item"><b>62.4<i>%</i></b><span>队伍进度</span></div>
+            </div>
+            <div class="prog-strip">
+              <div class="prog-track"><div class="prog-fill" style="width:62.4%"></div></div>
+              <div class="prog-ends"><span>龙山村 · 起点</span><b>金顶 · 已行 62.4%</b></div>
+            </div>
+          </div>
+          <div class="pfs-list">
+            <div class="pfs-row"><span class="pav dark"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4.2"/><path d="M16 13.4v7.2"/><path d="M16 15.5 11.5 21"/><path d="M16 15.5 20.5 21"/><path d="M16 20.6l-3 7"/><path d="M16 20.6l3 7"/><path d="M24.6 9.5v13.5"/></svg></span><div class="pr-tx">山行者（我）<span>队长 · 全程在线</span></div><div class="pr-km">4.2 <small>km</small></div></div>
+            <div class="pfs-row"><span class="pav mid"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4.2"/><path d="M16 13.4v7.2"/><path d="M16 15.5 11.5 21"/><path d="M16 15.5 20.5 21"/><path d="M16 20.6l-3 7"/><path d="M16 20.6l3 7"/><path d="M24.6 9.5v13.5"/></svg></span><div class="pr-tx">阿岚<span>中途在路边歇了一会儿</span></div><div class="pr-km">3.6 <small>km</small></div></div>
+            <div class="pfs-row"><span class="pav soft"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4.2"/><path d="M16 13.4v7.2"/><path d="M16 15.5 11.5 21"/><path d="M16 15.5 20.5 21"/><path d="M16 20.6l-3 7"/><path d="M16 20.6l3 7"/><path d="M24.6 9.5v13.5"/></svg></span><div class="pr-tx">小野<span>一路专注</span></div><div class="pr-km">3.1 <small>km</small></div></div>
+            <div class="pfs-row"><span class="pav"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4.2"/><path d="M16 13.4v7.2"/><path d="M16 15.5 11.5 21"/><path d="M16 15.5 20.5 21"/><path d="M16 20.6l-3 7"/><path d="M16 20.6l3 7"/><path d="M24.6 9.5v13.5"/></svg></span><div class="pr-tx">阿澈<span>中途加入 · 从起点出发</span></div><div class="pr-km">1.5 <small>km</small></div></div>
+          </div>
+          <div class="settle-foot">今天，你们一起走了 12.4km</div>
+        </div>
+        <div class="settle-actions">
+          <button class="btn btn-primary" onclick="toast('已生成结伴合影')"><svg class="svgico sm" viewBox="0 0 24 24"><path d="M12 15V3m0 0 4 4m-4-4L8 7"/><path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>生成结伴合影</button>
+          <div class="row"><button class="btn btn-ghost" style="flex:1;" onclick="go('party-waiting')">再来一次</button><button class="btn btn-ghost" style="flex:1;" onclick="go('home')">回到旅程</button></div>
         </div>
       </div>
     </section>
@@ -871,6 +1380,65 @@ body{
     <section class="screen" id="settings" aria-label="设置">
       <div class="scroll" id="settingsScroll">
         <div class="st-page" id="settingsContent"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="schedule" aria-label="专注课表">
+      <div class="scroll" id="scheduleScroll">
+        <div class="st-page" id="scheduleContent"></div>
+      </div>
+      <nav class="bottomnav" data-for="schedule"></nav>
+      <button type="button" class="sch-add-fab" data-sch-new aria-label="新建专注条目"><svg class="svgico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="sch-editor-wrap" id="schEditor" role="dialog" aria-modal="true" aria-labelledby="schEdTitle" hidden>
+        <div class="sch-editor-mask" data-sch-close></div>
+        <div class="sheet">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-head">
+            <div class="sh-title" id="schEdTitle">新建专注条目<small>FOCUS ENTRY</small></div>
+            <button class="iconbtn" data-sch-close aria-label="关闭"><svg class="svgico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+          </div>
+          <div class="scroll">
+            <div class="sectlabel"><svg class="svgico sm" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22l-9-9V3h10z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>专注事务标签</div>
+            <div class="chips" id="schTagChips"></div>
+
+            <div class="sectlabel" style="margin-top:20px;"><svg class="svgico sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>时间方式</div>
+            <div class="sch-mode-seg" role="group" aria-label="时间方式">
+              <button type="button" id="schModePlan" data-sch-mode="plan" aria-pressed="true">定时提醒</button>
+              <button type="button" id="schModeFree" data-sch-mode="free" aria-pressed="false">自由目标</button>
+            </div>
+            <p class="sch-mode-hint" id="schModeHint">到点轻提醒，跟着课表走。</p>
+
+            <div id="schTimeSection">
+              <div class="sectlabel"><svg class="svgico sm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>开始时刻</div>
+              <div class="scrubber" id="schStartScrubber">
+                <div class="scrub-value"><span class="v" id="schStartVal">20:00</span><span class="u sch-scrub-range" id="schStartRange">→ 20:45</span></div>
+                <div class="scrub-ruler-wrap"><div class="scrub-ruler" id="schStartRuler"><div class="scrub-track" id="schStartTrack"></div></div></div>
+              </div>
+            </div>
+
+            <div class="sectlabel"><svg class="svgico sm" viewBox="0 0 24 24"><path d="M3 18 9 6l4 8 3-5 5 9"/></svg>专注时长</div>
+            <div class="scrubber" id="schDurScrubber">
+              <div class="scrub-value"><span class="v" id="schDurVal">0:45</span><span class="u">小时:分钟</span></div>
+              <div class="scrub-ruler-wrap"><div class="scrub-ruler" id="schDurRuler"><div class="scrub-track" id="schDurTrack"></div></div></div>
+            </div>
+
+            <div id="schScopeRow" style="display:none;">
+              <div class="sectlabel" style="margin-top:20px;"><svg class="svgico sm" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>改动范围</div>
+              <div class="sch-mode-seg" role="group" aria-label="改动范围">
+                <button type="button" id="schScopeGroup" data-sch-scope="group" aria-pressed="true">整组一起改</button>
+                <button type="button" id="schScopeSingle" data-sch-scope="single" aria-pressed="false">仅改这一天</button>
+              </div>
+            </div>
+            <div id="schDaysRow">
+              <div class="sectlabel"><svg class="svgico sm" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="14" rx="2"/><path d="M12 17v4M5 3h14"/></svg>重复到这些天</div>
+              <div class="sch-copyrow" id="schCopyChips"></div>
+            </div>
+          </div>
+          <div class="bottombar" style="display:flex;gap:10px;background:var(--surface);">
+            <button class="btn btn-ghost" id="schDelete" style="flex:0 0 32%;"><svg class="svgico sm" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>删除</button>
+            <button class="btn btn-primary" id="schSave">保存条目</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -961,6 +1529,16 @@ function renderA(){
       <img src="${IMG+cur.cover}" alt="${cur.name}" />
       <div class="cs"><span class="t">正在进行 · ${cur.region}</span><b>${cur.name}</b><div class="pb"><span style="width:62.4%"></span></div></div>
       <div class="pc2">62.4%</div>
+    </div>
+
+    <div class="party-banner" onclick="go('party-create')">
+      <div class="pb-ic"><svg class="svgico" viewBox="0 0 24 24" style="width:23px;height:23px;"><circle cx="8" cy="8" r="2.6"/><circle cx="16" cy="8" r="2.6"/><path d="M3.6 19c0-2.5 2-4.4 4.4-4.4s4.4 1.9 4.4 4.4"/><path d="M11.6 19c0-2.5 2-4.4 4.4-4.4s4.4 1.9 4.4 4.4"/></svg></div>
+      <div class="pb-main">
+        <span class="pb-k">Party Trek</span>
+        <b class="pb-t">结伴徒步</b>
+        <span class="pb-s">拉上好友，一起走一段路 · 最多 4 人</span>
+      </div>
+      <span class="pb-go">发起 <svg class="svgico sm" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span>
     </div>
 
     <div class="sechead"><div><div class="eyebrow">Seasonal</div><h2>时令策展</h2></div><div class="more">左右滑动 ›</div></div>
@@ -1472,6 +2050,442 @@ document.getElementById('anSheetBackdrop')?.addEventListener('keydown',event=>{
 });
 
 /* ---------- settings ---------- */
+/* ---------- 课表计划 schedule / plan / goal ---------- */
+// 注意：demo 内部 weekday 采用 0 基（0=周一…6=周日）；后端/设计文档为 1=周一…7=周日，迁移时需 -1 换算
+const SCH_DAYS=['一','二','三','四','五','六','日'];
+const SCH_DAYS_EN=['MON','TUE','WED','THU','FRI','SAT','SUN'];
+const SCH_TODAY=2;                 // demo 场景：今天是周三
+const DEMO_NOW=13*60+5;            // demo 场景：当前时刻 13:05
+const planTags=['代码开发','深度阅读','论文修改','正念休息'];
+let planBlocks=[
+  {id:'b1',weekday:0,start:540,dur:90,tag:'代码开发',on:true,kind:'plan'},
+  {id:'b2',weekday:1,start:540,dur:90,tag:'代码开发',on:true,kind:'plan'},{id:'b3',weekday:1,start:1170,dur:45,tag:'深度阅读',on:true,kind:'plan'},
+  {id:'b4',weekday:2,start:540,dur:90,tag:'代码开发',on:true,kind:'plan'},{id:'b5',weekday:2,start:870,dur:45,tag:'深度阅读',on:true,kind:'plan'},{id:'b6',weekday:2,start:1200,dur:45,tag:'论文修改',on:true,kind:'plan'},
+  {id:'b7',weekday:3,start:540,dur:90,tag:'代码开发',on:true,kind:'plan'},{id:'b8',weekday:3,start:1200,dur:45,tag:'论文修改',on:true,kind:'plan'},
+  {id:'b9',weekday:4,start:540,dur:90,tag:'代码开发',on:true,kind:'plan'},{id:'b10',weekday:4,start:1020,dur:15,tag:'正念休息',on:true,kind:'plan'},
+  {id:'b11',weekday:5,start:630,dur:60,tag:'深度阅读',on:true,kind:'plan'},
+  {id:'f1',weekday:2,dur:45,tag:'深度阅读',on:true,kind:'free',done:false},
+  {id:'f2',weekday:2,dur:30,tag:'正念休息',on:true,kind:'free',done:true},
+];
+let demoFocusMin=38;
+function goalHint(done,goal){
+  const left=Math.max(0,goal-done);
+  if(left<=0) return '今日目标已达成，剩下的都是额外收获。';
+  const h=Math.floor(DEMO_NOW/60);
+  if(h>=23) return `还差 ${left} 分钟，夜深了，明天继续也好。`;
+  if(h<11) return `还差 ${left} 分钟，上午正是专注的好时候。`;
+  if(h<18) return `还差 ${left} 分钟，下午有空就出发。`;
+  return `还差 ${left} 分钟，晚上有空随时出发。`;
+}
+const planState={enabled:true,day:2};
+let schForm=null;
+const SCH_START=6*60, SCH_END=24*60, TL_HOUR_H=54;
+function planDurLabel(min){if(min>=60){const h=Math.floor(min/60),m=min%60;return h+'h'+(m?String(m).padStart(2,'0'):'');}return min+'m';}
+
+function fmtTime(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');}
+function planSummary(){
+  const n=planBlocks.filter(b=>b.weekday===SCH_TODAY&&b.on).length;
+  return '周'+SCH_DAYS[SCH_TODAY]+' · '+n+' 项';
+}
+function renderSchedule(){
+  const t=document.getElementById('scheduleContent'); if(!t) return;
+  const isToday=planState.day===SCH_TODAY;
+  const allBlocks=planBlocks.filter(b=>b.weekday===planState.day&&b.on);
+  const blocks=allBlocks.filter(b=>b.kind==='plan').sort((a,b)=>a.start-b.start);
+  const frees=allBlocks.filter(b=>b.kind==='free');
+  const nextId=isToday?(blocks.find(b=>b.start>DEMO_NOW)||{}).id:null;
+  assignSchCols(blocks);
+  const totalH=(SCH_END-SCH_START)/60*TL_HOUR_H;
+  let axis='', lines='';
+  for(let i=0;i<=(SCH_END-SCH_START)/60;i++){
+    const y=i*TL_HOUR_H;
+    axis+=`<div class="sch-tl-hourlab" style="top:${y}px">${String(SCH_START/60+i).padStart(2,'0')}:00</div>`;
+    if(i<(SCH_END-SCH_START)/60) lines+=`<div class="sch-tl-hourline" style="top:${y}px"></div>`;
+  }
+  const blockHtml=blocks.map(b=>{
+    const top=(b.start-SCH_START)/60*TL_HOUR_H;
+    const h=Math.max(18,(b.dur/60)*TL_HOUR_H);
+    const phase=!isToday?'future':(DEMO_NOW>=b.start+b.dur?'past':(DEMO_NOW>=b.start?'now':'future'));
+    const leftPct=(b.col/b.ncols)*100, widthPct=(1/b.ncols)*100;
+    const showMeta=h>=36;
+    return `<div class="sch-tl-block ${phase}" style="top:${top}px;height:${h}px;left:calc(${leftPct}% + 2px);width:calc(${widthPct}% - 4px)" data-sch-edit="${b.id}" role="button" tabindex="0" aria-label="编辑 ${b.tag||'专注'} 条目">
+      <b>${b.tag||'专注'}</b>
+      ${showMeta?`<span>${fmtTime(b.start)}–${fmtTime(b.start+b.dur)}</span>`:''}
+      ${b.id===nextId?'<span class="npill">下一个</span>':''}
+    </div>`;
+  }).join('');
+  const nowLine=(isToday&&DEMO_NOW>=SCH_START&&DEMO_NOW<SCH_END)?`<div class="sch-tl-now" style="top:${(DEMO_NOW-SCH_START)/60*TL_HOUR_H}px"></div>`:'';
+  const emptyOverlay=blocks.length?'':`<div class="sch-tl-empty"><b>${isToday?'今天':'周'+SCH_DAYS[planState.day]}还没有带时间的安排</b>${frees.length?'下方的自由专注可随时出发':'点右下角 ＋ 添加一个条目'}</div>`;
+  const daysHtml=SCH_DAYS.map((d,i)=>{
+    const bs=planBlocks.filter(b=>b.weekday===i&&b.on);
+    const pc=bs.filter(b=>b.kind==='plan').length, fc=bs.filter(b=>b.kind==='free').length;
+    const sum=bs.length?`${pc}计·${fc}自`:'空';
+    return `<button type="button" class="${i===planState.day?'on':''}${i===SCH_TODAY?' today':''}" data-sch-day="${i}" aria-label="周${d}">${d}<span class="en">${sum}</span></button>`;
+  }).join('');
+  const goal=stState.goal, done=demoFocusMin, pct=Math.min(100,Math.round(done/goal*100));
+  const freeHtml=frees.map(b=>`<div class="sch-free-item${b.done?' done':''}" data-sch-edit="${b.id}" tabindex="0" aria-label="编辑 ${b.tag||'专注'}自由条目">
+      <span class="fi-check" data-sch-done="${b.id}" role="button" tabindex="0" aria-label="${b.done?'标记未完成':'标记完成'}">${b.done?'✓':''}</span>
+      <span class="fi-tag">${b.tag||'专注'}</span>
+      <span class="fi-dur">${planDurLabel(b.dur)}</span>
+    </div>`).join('');
+  t.innerHTML=`
+    <header class="st-header">
+      <div class="st-header-copy"><div class="st-kicker">每周课表 · 计划是提醒，不是强制</div><h1 class="st-title">专注课表</h1></div>
+      <button type="button" class="st-switch" role="switch" aria-checked="${planState.enabled}" aria-label="课表提醒开关" data-sch-enabled></button>
+    </header>
+    <div class="sch-note">定好时间的到点轻提醒，没定时间的随手记下——课表帮你省下决定的时间，而不是约束你。</div>
+    <div class="sch-days" role="group" aria-label="选择星期">${daysHtml}</div>
+    <div class="sch-tl" aria-label="周${SCH_DAYS[planState.day]}时间轴">
+      <div class="sch-tl-axis">${axis}</div>
+      <div class="sch-tl-track" style="height:${totalH}px">${lines}${blockHtml}${nowLine}${emptyOverlay}</div>
+    </div>
+    <div class="sch-free-wrap">
+      <div class="sch-free-head"><div class="eyebrow">${isToday?'自由专注 · 今日目标':'自由专注 · 周'+SCH_DAYS[planState.day]}</div><button type="button" class="sch-free-edit-min" data-sch-goal>改目标</button></div>
+      <div class="sch-free-goal">
+        <div class="fg-top"><span class="lb">今日目标</span><b>${goal}<u>分</u></b></div>
+        <div class="gbar"><span style="width:${pct}%"></span></div>
+        <div class="fg-hint">已专注 ${done} 分 · ${goalHint(done,goal)}</div>
+      </div>
+      ${frees.length?`<div class="sch-free-list">${freeHtml}</div>`:`<div class="sch-free-empty"><b>还没有自由条目</b>不设时段，随手记下今天想专注的事</div>`}
+    </div>
+  `;
+}
+function assignSchCols(list){
+  let clusters=[],cur=null;
+  for(const b of list){
+    if(!cur||b.start>=cur.maxEnd){cur={items:[],maxEnd:b.start};clusters.push(cur);}
+    cur.items.push(b);cur.maxEnd=Math.max(cur.maxEnd,b.start+b.dur);
+  }
+  for(const c of clusters){
+    let colEnds=[];
+    for(const b of c.items){
+      let placed=false;
+      for(let i=0;i<colEnds.length;i++){if(colEnds[i]<=b.start){b.col=i;colEnds[i]=b.start+b.dur;placed=true;break;}}
+      if(!placed){b.col=colEnds.length;colEnds.push(b.start+b.dur);}
+    }
+    c.ncols=colEnds.length;
+    for(const b of c.items){b.ncols=c.ncols;}
+  }
+}
+function buildSchScrub(trackId,rulerId,min,max,step,px,majorEvery,fmt,initial){
+  const track=document.getElementById(trackId); if(!track) return;
+  let html='';
+  for(let i=0;i<=Math.round((max-min)/step);i++){
+    const m=min+i*step, major=(m%majorEvery===0);
+    html+=`<div class="scrub-tick${major?' major':''}">${major?`<span class="lab">${fmt(m)}</span>`:''}</div>`;
+  }
+  track.innerHTML=html;
+  const ruler=document.getElementById(rulerId);
+  if(ruler) ruler.scrollLeft=((initial-min)/step)*px;
+}
+function renderSchTagChips(){
+  const el=document.getElementById('schTagChips'); if(!el||!schForm) return;
+  el.innerHTML=planTags.map(t=>`<div class="chip ${t===schForm.tag?'on':''}" data-sch-tag="${t}" role="button" tabindex="0" aria-pressed="${t===schForm.tag}">${t}</div>`).join('');
+}
+function renderSchCopyChips(){
+  const el=document.getElementById('schCopyChips'); if(!el||!schForm) return;
+  el.innerHTML=SCH_DAYS.map((d,i)=>{const on=schForm.days.has(i);return `<div class="chip ${on?'on':''}" data-sch-copy="${i}" role="button" tabindex="0" aria-pressed="${on}">周${d}</div>`;}).join('');
+}
+function syncSchModeUI(){
+  if(!schForm) return;
+  const isPlan=schForm.mode==='plan';
+  const planBtn=document.getElementById('schModePlan');
+  const freeBtn=document.getElementById('schModeFree');
+  if(planBtn){planBtn.classList.toggle('on',isPlan);planBtn.setAttribute('aria-pressed',String(isPlan));}
+  if(freeBtn){freeBtn.classList.toggle('on',!isPlan);freeBtn.setAttribute('aria-pressed',String(!isPlan));}
+  const ts=document.getElementById('schTimeSection');
+  if(ts) ts.style.display=isPlan?'':'none';
+  const hint=document.getElementById('schModeHint');
+  if(hint) hint.textContent=isPlan?'到点轻提醒，跟着课表走。':'不设时间，只记录时长；到点不提醒，想做就做。';
+  const save=document.getElementById('schSave');
+  if(save) save.textContent=isPlan?'保存提醒':'记下目标';
+}
+function syncScopeUI(){
+  if(!schForm) return;
+  const row=document.getElementById('schScopeRow');
+  const daysRow=document.getElementById('schDaysRow');
+  const isGroupEdit=!!schForm.isGroupEdit;
+  if(row) row.style.display=isGroupEdit?'':'none';
+  const single=schForm.scope==='single';
+  const gp=document.getElementById('schScopeGroup'), sp=document.getElementById('schScopeSingle');
+  if(gp){gp.classList.toggle('on',!single);gp.setAttribute('aria-pressed',String(!single));}
+  if(sp){sp.classList.toggle('on',single);sp.setAttribute('aria-pressed',String(single));}
+  if(daysRow) daysRow.style.display=(isGroupEdit&&single)?'none':'';
+}
+function updateSchStartRange(){
+  const el=document.getElementById('schStartRange');
+  if(!el||!schForm) return;
+  const end=schForm.start+schForm.dur;
+  el.textContent='→ '+fmtTime(end)+(end>1440?'（超过 24:00）':'');
+}
+function nextStartMinute(){
+  return Math.min(23,Math.floor(DEMO_NOW/60)+1)*60;
+}
+function daySetOf(block){
+  const s=new Set();
+  if(block.groupId){planBlocks.filter(x=>x.groupId===block.groupId).forEach(x=>s.add(x.weekday));}
+  else {s.add(block.weekday);}
+  return s;
+}
+let schSnap=null, schLastFocus=null;
+function openSchEditor(id){
+  const wrap=document.getElementById('schEditor'); if(!wrap) return;
+  schLastFocus=document.activeElement;
+  const b=id?planBlocks.find(x=>x.id===id):null;
+  const groupBlocks=(b&&b.groupId)?planBlocks.filter(x=>x.groupId===b.groupId):[];
+  schForm={
+    id:id||null,
+    groupId:b?(b.groupId||null):null,
+    mode:b?((b.kind==='plan')?'plan':'free'):'plan',
+    start:(b&&b.start!=null)?b.start:nextStartMinute(),
+    dur:b?b.dur:45,
+    tag:b?(b.tag||null):planTags[0],
+    days:b?daySetOf(b):new Set([planState.day]),
+    isGroupEdit:groupBlocks.length>1,
+    scope:'group',
+    singleDay:b?b.weekday:null
+  };
+  schSnap=JSON.stringify({id:schForm.id,groupId:schForm.groupId,mode:schForm.mode,start:schForm.start,dur:schForm.dur,tag:schForm.tag,days:[...schForm.days].sort()});
+  document.getElementById('schEdTitle').innerHTML=(b?'编辑专注条目':'新建专注条目')+'<small>FOCUS ENTRY</small>';
+  const del=document.getElementById('schDelete');
+  del.style.display=b?'inline-flex':'none';
+  renderSchTagChips(); renderSchCopyChips(); syncSchModeUI(); syncScopeUI();
+  document.getElementById('schStartVal').textContent=fmtTime(schForm.start);
+  document.getElementById('schDurVal').textContent=fmtDur(schForm.dur);
+  updateSchStartRange();
+  buildSchScrub('schStartTrack','schStartRuler',360,1425,15,16,60,fmtTime,schForm.start);
+  buildSchScrub('schDurTrack','schDurRuler',DUR_MIN,DUR_MAX,DUR_STEP,DUR_PX,30,fmtDur,schForm.dur);
+  wrap.hidden=false;
+  setTimeout(()=>{document.getElementById('schSave')?.focus();},60);
+}
+function schFormDirty(){
+  if(!schForm) return false;
+  const cur=JSON.stringify({id:schForm.id,groupId:schForm.groupId,mode:schForm.mode,start:schForm.start,dur:schForm.dur,tag:schForm.tag,days:[...schForm.days].sort()});
+  return cur!==schSnap;
+}
+function closeSchEditor(force){
+  const w=document.getElementById('schEditor');
+  if(!w||w.hidden) return;
+  if(!force && schFormDirty()){
+    openSettingsDialog({title:'放弃这次编辑？',message:'你改动的设置还没保存，关闭后将丢失。',confirmLabel:'放弃',danger:true,icon:'trash',action:hardCloseSchEditor});
+    return;
+  }
+  hardCloseSchEditor();
+}
+function hardCloseSchEditor(){
+  const w=document.getElementById('schEditor');
+  if(w) w.hidden=true;
+  schForm=null; schSnap=null;
+  if(schLastFocus && schLastFocus.isConnected) schLastFocus.focus();
+  schLastFocus=null;
+}
+function collectSchConflicts(days,kind,start,excludeGroup){
+  if(kind!=='plan') return [];
+  const hits=[]; const dur=schForm.dur;
+  days.forEach(d=>{
+    const overlap=planBlocks.find(b=>b.weekday===d&&b.kind==='plan'&&b.start!=null&&(start<b.start+b.dur&&b.start<start+dur)&&(!excludeGroup||b.groupId!==excludeGroup)&&b.id!==schForm.id);
+    if(overlap) hits.push({day:d,block:overlap});
+  });
+  return hits;
+}
+function saveSchBlock(){
+  if(!schForm) return;
+  const isPlan=schForm.mode==='plan';
+  const kind=isPlan?'plan':'free';
+  const start=isPlan?schForm.start:null;
+  const single=!!schForm.id && !!schForm.groupId && schForm.scope==='single';
+  const days=single?[schForm.singleDay]:[...schForm.days].sort((a,b)=>a-b);
+  if(days.length===0){ toast('至少选择一天'); return; }
+  if(isPlan && schForm.start+schForm.dur>1440){ toast('结束时间超过 24:00，请缩短时长或提前开始'); return; }
+  const conflicts=collectSchConflicts(days,kind,start,schForm.groupId);
+  if(conflicts.length){
+    const c=conflicts[0]; const more=conflicts.length>1?` 等 ${conflicts.length} 处`:'';
+    openSettingsDialog({title:'时段重叠提醒',message:`周${SCH_DAYS[c.day]} ${fmtTime(start)} 已经有「${c.block.tag||'专注'}」${more}，仍要保存这条吗？`,confirmLabel:'仍然保存',icon:'clock',action:()=>doSaveSchBlock(kind,start,days)});
+    return;
+  }
+  doSaveSchBlock(kind,start,days);
+}
+function doSaveSchBlock(kind,start,days){
+  const tag=schForm.tag||null;
+  const isEdit=!!schForm.id;
+  const single=isEdit && !!schForm.groupId && schForm.scope==='single';
+  if(single){
+    const day=schForm.singleDay;
+    planBlocks=planBlocks.filter(b=>!(b.groupId===schForm.groupId && b.weekday===day));
+    planBlocks.push({id:'b'+Date.now()+'-'+day,weekday:day,kind,start,dur:schForm.dur,tag,on:true,groupId:null,done:false});
+    hardCloseSchEditor(); renderSchedule(); renderHomePlan(); renderHomeFree(); refreshSettings();
+    toast(kind==='free'?'已更新这一天的自由目标':'已更新这一天，已从重复组脱离');
+    return;
+  }
+  let targetIds=new Set();
+  if(isEdit){
+    if(schForm.groupId){ planBlocks.filter(x=>x.groupId===schForm.groupId).forEach(x=>targetIds.add(x.id)); }
+    else { targetIds.add(schForm.id); }
+  }
+  const newGroupId=days.length>1?('g'+Date.now()):null;
+  planBlocks=planBlocks.filter(x=>!targetIds.has(x.id));
+  days.forEach((d,idx)=>{
+    planBlocks.push({id:'b'+Date.now()+'-'+d+'-'+idx,weekday:d,kind,start,dur:schForm.dur,tag,on:true,groupId:newGroupId,done:false});
+  });
+  const n=days.length;
+  const msg = kind==='free'
+    ? (isEdit?(n>1?`已更新自由目标 · ${n} 天`:'已更新自由目标'):(n>1?`已记下并重复到 ${n} 天`:'已记下自由目标'))
+    : (isEdit?(n>1?`已更新重复条目 · ${n} 天`:'已更新条目'):(n>1?`已保存并重复到 ${n} 天`:'已保存条目'));
+  hardCloseSchEditor(); renderSchedule(); renderHomePlan(); renderHomeFree(); refreshSettings();
+  toast(msg);
+}
+function buildSchEvents(){
+  const startRuler=document.getElementById('schStartRuler');
+  startRuler?.addEventListener('scroll',()=>{
+    if(!schForm) return;
+    const v=Math.max(360,Math.min(1425,360+Math.round(startRuler.scrollLeft/16)*15));
+    schForm.start=v;
+    document.getElementById('schStartVal').textContent=fmtTime(v);
+    updateSchStartRange();
+  },{passive:true});
+  const durRuler=document.getElementById('schDurRuler');
+  durRuler?.addEventListener('scroll',()=>{
+    if(!schForm) return;
+    const v=Math.max(DUR_MIN,Math.min(DUR_MAX,DUR_MIN+Math.round(durRuler.scrollLeft/DUR_PX)*DUR_STEP));
+    schForm.dur=v;
+    document.getElementById('schDurVal').textContent=fmtDur(v);
+    updateSchStartRange();
+  },{passive:true});
+  document.getElementById('schedule')?.addEventListener('click',event=>{
+    const done=event.target.closest('[data-sch-done]');
+    if(done){const b=planBlocks.find(x=>x.id===done.dataset.schDone);if(b){b.done=!b.done;renderSchedule();renderHomePlan();renderHomeFree();}return;}
+    if(event.target.closest('[data-sch-goal]')){
+      const v=prompt('今日专注目标（分钟）',String(stState.goal));
+      if(v!=null){const n=parseInt(v,10);if(n>0){stState.goal=n;renderSchedule();renderHomePlan();renderHomeFree();refreshSettings();}}
+      return;
+    }
+    const day=event.target.closest('[data-sch-day]');
+    if(day){planState.day=Number(day.dataset.schDay);renderSchedule();return;}
+    if(event.target.closest('[data-sch-enabled]')){planState.enabled=!planState.enabled;renderSchedule();toast(planState.enabled?'课表提醒已开启':'课表提醒已关闭');return;}
+    const ed=event.target.closest('[data-sch-edit]');
+    if(ed){openSchEditor(ed.dataset.schEdit);return;}
+    if(event.target.closest('[data-sch-new]')){openSchEditor(null);return;}
+  });
+  document.getElementById('schedule')?.addEventListener('keydown',event=>{
+    if(event.key!=='Enter'&&event.key!==' ') return;
+    const el=event.target.closest('[data-sch-edit],[data-sch-done]');
+    if(el && el.tagName!=='BUTTON'){event.preventDefault();el.click();}
+  });
+  const editor=document.getElementById('schEditor');
+  editor?.addEventListener('click',event=>{
+    if(event.target.closest('[data-sch-close]')){closeSchEditor();return;}
+    const tag=event.target.closest('[data-sch-tag]');
+    if(tag){const t=tag.dataset.schTag;schForm.tag=(schForm.tag===t?null:t);renderSchTagChips();return;}
+    const cp=event.target.closest('[data-sch-copy]');
+    if(cp){const d=Number(cp.dataset.schCopy);schForm.days.has(d)?schForm.days.delete(d):schForm.days.add(d);renderSchCopyChips();return;}
+    const modeBtn=event.target.closest('[data-sch-mode]');
+    if(modeBtn){schForm.mode=modeBtn.dataset.schMode;syncSchModeUI();return;}
+    const scopeBtn=event.target.closest('[data-sch-scope]');
+    if(scopeBtn){schForm.scope=scopeBtn.dataset.schScope;syncScopeUI();return;}
+    if(event.target.closest('#schSave')){saveSchBlock();return;}
+    if(event.target.closest('#schDelete')){requestDeleteSchBlock();return;}
+  });
+  editor?.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){event.preventDefault();closeSchEditor();return;}
+    if(event.key==='Tab'){
+      const f=[...editor.querySelectorAll('button,[tabindex="0"]')].filter(e=>!e.disabled && e.getClientRects().length>0);
+      if(!f.length) return;
+      const i=f.indexOf(document.activeElement);
+      event.preventDefault();
+      f[(i+(event.shiftKey?-1:1)+f.length)%f.length].focus();
+      return;
+    }
+    if(event.key!=='Enter'&&event.key!==' ') return;
+    const chip=event.target.closest('.chip[role="button"]');
+    if(chip){event.preventDefault();chip.click();}
+  });
+}
+function requestDeleteSchBlock(){
+  if(!schForm||!schForm.id) return;
+  const groupBlocks=schForm.groupId?planBlocks.filter(x=>x.groupId===schForm.groupId):[schForm];
+  const isGroup=groupBlocks.length>1;
+  openSettingsDialog({
+    title:isGroup?'删除整组重复条目？':'删除这条条目？',
+    message:isGroup?`这条重复出现在 ${groupBlocks.length} 天，将从这些天全部删除，可在提示中撤销。`:'删除后可在提示中撤销。',
+    confirmLabel:'删除',danger:true,icon:'trash',
+    action:()=>performDeleteSchBlock(isGroup)
+  });
+}
+function performDeleteSchBlock(isGroup){
+  const snapshot=planBlocks.slice();
+  const removed=isGroup?planBlocks.filter(x=>x.groupId===schForm.groupId):planBlocks.filter(x=>x.id===schForm.id);
+  const ids=new Set(removed.map(x=>x.id));
+  planBlocks=planBlocks.filter(x=>!ids.has(x.id));
+  hardCloseSchEditor(); renderSchedule(); renderHomePlan(); renderHomeFree(); refreshSettings();
+  showUndoToast('已删除条目',()=>{planBlocks=snapshot.slice();renderSchedule();renderHomePlan();renderHomeFree();refreshSettings();});
+}
+function homeRowsHtml(){
+  const day=SCH_TODAY;
+  const plans=planBlocks.filter(b=>b.weekday===day&&b.on&&b.kind==='plan').sort((a,b)=>a.start-b.start);
+  const frees=planBlocks.filter(b=>b.weekday===day&&b.on&&b.kind==='free');
+  const next=plans.find(b=>b.start>DEMO_NOW);
+  let html='';
+  if(plans.length){
+    html+='<div class="ht-sub">计划 · 按时段</div>';
+    html+=plans.map(b=>{
+      const past=DEMO_NOW>=b.start+b.dur;
+      return `<div class="plan-row${past?' past':''}">
+        <div class="t">${fmtTime(b.start)}</div>
+        <div class="m"><b>${b.tag||'专注'}</b><span>${planDurLabel(b.dur)}</span></div>
+        ${b.id===(next&&next.id)?'<button class="go-mini" onclick="go(\'explore\')">出发</button>':(past?'<span class="sch-pill done">已完成</span>':'')}
+      </div>`;
+    }).join('');
+  }
+  if(frees.length){
+    html+='<div class="ht-sub">自由 · 不设时段</div>';
+    html+=frees.map(b=>`<div class="plan-row${b.done?' past':''}">
+        <div class="t free">自由</div>
+        <div class="m"><b>${b.tag||'专注'}</b><span>${planDurLabel(b.dur)}</span></div>
+        <button class="go-mini" onclick="go('explore')">出发</button>
+      </div>`).join('');
+  }
+  if(!plans.length&&!frees.length){
+    html+='<div class="ht-empty">今天还没有安排，有空就出发</div>';
+  }
+  return html;
+}
+function renderHomeToday(elId){
+  const el=document.getElementById(elId); if(!el) return;
+  const cur=ROUTES.wugong;
+  const goal=stState.goal, done=demoFocusMin, pct=Math.min(100,Math.round(done/goal*100));
+  const day=SCH_TODAY;
+  const todays=planBlocks.filter(b=>b.weekday===day&&b.on);
+  const itemCount=todays.length;
+  const doneCount=todays.filter(b=>b.kind==='free'?b.done:(b.start!=null&&DEMO_NOW>=b.start+b.dur)).length;
+  el.innerHTML=`
+    <div class="jtop"><div class="jbrand">FocusTrail.</div>
+      <button class="iconbtn" onclick="go('settings')" aria-label="设置"><svg class="svgico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    </div>
+    <div class="sechead" style="margin-top:14px;"><div><div class="eyebrow">Today</div><h2>今日 · 周${SCH_DAYS[SCH_TODAY]}</h2></div><div class="more" onclick="go('schedule')" style="cursor:pointer;color:var(--ink-2);">编辑课表 ›</div></div>
+    <div class="gcard card">
+      <div class="num">${done}<span class="u"> / ${goal} 分</span></div>
+      <div class="gbar"><span style="width:${pct}%"></span></div>
+      <p class="hint">${goalHint(done,goal)}</p>
+    </div>
+    <div class="sch-entry" style="margin-top:12px;" role="button" tabindex="0" aria-label="查看今日课表，${itemCount} 项安排，已完成 ${doneCount}" onclick="go('schedule')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('schedule');}">
+      <div class="se-copy"><div class="se-eyebrow">今日课表</div><div class="se-main">${itemCount} 项安排 · 已完成 ${doneCount}</div></div>
+      <div class="se-go">查看课表 <svg class="svgico sm" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></div>
+    </div>
+    <div class="current-strip" onclick="go('detail')">
+      <img src="${IMG+cur.cover}" alt="${cur.name}" />
+      <div class="cs"><span class="t">正在进行 · ${cur.region}</span><b>${cur.name}</b><div class="pb"><span style="width:62.4%"></span></div></div>
+      <div class="pc2">62.4%</div>
+    </div>
+    <div class="va-quote-rot"><p>「专注，是把心放回脚下这一步。」</p><span class="sub">—— 编辑手记</span></div>
+    <div class="va-ach">
+      <div class="a"><b>7</b><span>连续专注天</span></div>
+      <div class="a"><b>128</b><span>累计里程 km</span></div>
+      <div class="a"><b>5</b><span>走过山脉</span></div>
+    </div>
+  `;
+}
+function renderHomePlan(){ renderHomeToday('homePlan'); }
+function renderHomeFree(){ renderHomeToday('homeFree'); }
 const stState = {
   theme:'light',goal:60,grace:20,monitor:true,screenOn:true,devMode:false,
   reminder:false,reminderTime:'21:00',animation:true,cloud:false,
@@ -1559,10 +2573,9 @@ function renderSettings(){
       <div class="st-card">
         <div class="st-row">
           <div class="st-row-icon">${stIcon('bell')}</div>
-          <div class="st-row-copy"><b>每日专注提醒</b><span>在固定时间提醒开始一段专注</span></div>
-          ${stSwitch('reminder',stState.reminder,'每日专注提醒','toggle-reminder')}
+          <div class="st-row-copy"><b>目标达成通知</b><span>结束时达成每日目标会提醒你</span></div>
+          ${stSwitch('reminder',stState.reminder,'目标达成通知','toggle-reminder')}
         </div>
-        ${stState.reminder?`<div class="st-subblock"><div class="st-time-row"><label for="stReminderTime">提醒时间</label><input id="stReminderTime" data-st-reminder-time data-st-id="reminder-time" type="time" value="${stState.reminderTime}"></div></div>`:''}
       </div>`)}
 
     ${stSection('外观与体验','APPEARANCE',`
@@ -1655,6 +2668,7 @@ function closeSettingsDialog(restoreFocus=true){
 }
 document.getElementById('settingsContent')?.addEventListener('click',event=>{
   if(event.target.closest('[data-st-back]')){go('home');return;}
+
   const goal = event.target.closest('[data-st-goal]');
   if(goal){stState.goal=Math.max(15,Math.min(240,stState.goal+Number(goal.dataset.stGoal)));refreshSettings();return;}
 
@@ -1686,6 +2700,33 @@ const timerModeHints={
 };
 const pomoBreaks={15:3,25:5,50:10};
 let timerMode='countdown',pomoPeriod=25;
+let durationMinutes=45;
+const DUR_MIN=5,DUR_MAX=240,DUR_STEP=5,DUR_PX=16;
+function fmtDur(m){const h=Math.floor(m/60),mm=m%60;return h+':'+String(mm).padStart(2,'0');}
+function buildDurScrubber(){
+  const track=document.getElementById('durTrack');
+  if(!track) return;
+  const n=Math.round((DUR_MAX-DUR_MIN)/DUR_STEP);
+  let html='';
+  for(let i=0;i<=n;i++){
+    const m=DUR_MIN+i*DUR_STEP;
+    const major=(m%30===0);
+    html+=`<div class="scrub-tick${major?' major':''}">${major?`<span class="lab">${fmtDur(m)}</span>`:''}</div>`;
+  }
+  track.innerHTML=html;
+  const ruler=document.getElementById('durRuler');
+  if(ruler){
+    ruler.scrollLeft=((durationMinutes-DUR_MIN)/DUR_STEP)*DUR_PX;
+    ruler.addEventListener('scroll',()=>{
+      const idx=Math.round(ruler.scrollLeft/DUR_PX);
+      let m=DUR_MIN+idx*DUR_STEP;
+      m=Math.max(DUR_MIN,Math.min(DUR_MAX,m));
+      durationMinutes=m;
+      const v=document.getElementById('durVal'); if(v) v.textContent=fmtDur(m);
+    },{passive:true});
+  }
+  const v=document.getElementById('durVal'); if(v) v.textContent=fmtDur(durationMinutes);
+}
 function renderPomoRhythm(){
   const cycle=document.getElementById('pomoCycle');
   if(!cycle) return;
@@ -1695,7 +2736,7 @@ function renderPomoRhythm(){
 function setTimerMode(mode){
   timerMode=mode;
   document.querySelectorAll('#timerModeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.tmode===mode));
-  document.getElementById('durationPresets').hidden = mode==='pomodoro';
+  const durScrub=document.getElementById('durScrubber'); if(durScrub) durScrub.hidden = mode==='pomodoro';
   document.getElementById('pomodoroBlock').hidden = mode!=='pomodoro';
   document.getElementById('modeHint').textContent = timerModeHints[mode];
   if(mode==='pomodoro') renderPomoRhythm();
@@ -1718,6 +2759,25 @@ function applyDevMode(){
   if(label) label.hidden=!on;
   if(panel) panel.hidden=!on;
 }
+let departStep = 0;
+function departWizard(dir){
+  departStep = Math.max(0, Math.min(1, departStep + (dir||0)));
+  const track = document.getElementById('departTrack');
+  if(track) track.style.transform = 'translateX(' + (-departStep*100) + '%)';
+  document.querySelectorAll('#departDots i').forEach((d,i)=>d.classList.toggle('on', i===departStep));
+  const back = document.getElementById('departBack');
+  const next = document.getElementById('departNext');
+  const goBtn = document.getElementById('departGo');
+  if(back) back.hidden = departStep===0;
+  if(next) next.hidden = departStep!==0;
+  if(goBtn) goBtn.hidden = departStep!==1;
+}
+function departToggleDev(el){
+  const body = document.getElementById('departDevBody');
+  if(!body) return;
+  body.hidden = !body.hidden;
+  el.classList.toggle('open', !body.hidden);
+}
 function departGo(target){
   if(target==='focus'){
     const tagEl=document.querySelector('#focus .timer-tag');
@@ -1729,8 +2789,7 @@ function departGo(target){
         timerEl.textContent=String(pomoPeriod).padStart(2,'0')+':00';
         metaEl.textContent='第 1 轮行军 · 歇脚期间不产生里程';
       }else if(timerMode==='countdown'){
-        const preset=document.querySelector('#durationPresets .preset.on');
-        const mins=Number((preset?.textContent||'45m').replace('m',''));
+        const mins=durationMinutes;
         tagEl.textContent=`论文修改 · 目标 ${mins} 分钟`;
         timerEl.textContent=String(mins).padStart(2,'0')+':00';
         metaEl.textContent='本次已走 +0.00 km · 总进度 0%';
@@ -1758,6 +2817,8 @@ document.getElementById('stDialogBackdrop')?.addEventListener('keydown',event=>{
 
 const screens = [
   {group:'旅程页方案', items:[['home','A · 混合拼贴'],['home-b','B · 杂志错落'],['home-c','C · 横滑画廊']]},
+  {group:'课表计划', items:[['schedule','课表 Schedule'],['home-plan','首页 · 今日']]},
+  {group:'结伴徒步', items:[['party-create','创建房间'],['party-waiting','邀请等待厅'],['party-focus','结伴专注'],['party-settle','结伴合影']]},
   {group:'其他页面', items:[['explore','探索 Explore'],['detail','路线详情'],['depart','出发配置'],['focus','专注会话'],['settle','结算'],['archive','足迹 Archive'],['cabin','基地 Cabin'],['settings','设置 Settings']]}
 ];
 const navIcons = {
@@ -1765,8 +2826,9 @@ const navIcons = {
   explore:'<g class="kt-bg"><path fill="#d4d4d4" stroke="none" d="M4 10A6 6 0 1 1 16 10A6 6 0 1 1 4 10Z"/></g><g class="kt-fg"><path fill="none" d="M4 10A6 6 0 1 1 16 10A6 6 0 1 1 4 10Z"/><path fill="none" d="M14.243 14.243L20 20"/></g>',
   archive:'<g class="kt-bg"><path fill="#d4d4d4" stroke="none" d="M4 20L4 15L9 9L13 13L20 4L20 20Z"/></g><g class="kt-fg"><path fill="none" d="M4 20L20 20"/><path fill="none" d="M4 15L9 9L13 13L20 4"/></g>',
   cabin:'<g class="kt-bg"><path fill="#d4d4d4" stroke="none" d="M9.964 5.036C10.804 4.196 11.337 3.663 12 3.663C12.663 3.663 13.196 4.196 14.036 5.036L18.879 9.879C19.556 10.556 20.012 11.012 19.808 11.506C19.603 12 18.959 12 18 12L18 12L18 15.95C18 17.622 18 18.682 17.341 19.341C16.682 20 15.622 20 13.95 20L10.05 20C8.378 20 7.318 20 6.659 19.341C6 18.682 6 17.622 6 15.95L6 12L6 12C5.041 12 4.397 12 4.192 11.506C3.988 11.012 4.444 10.556 5.121 9.879Z"/></g><g class="kt-fg"><path fill="none" d="M9.964 5.036C10.804 4.196 11.337 3.663 12 3.663C12.663 3.663 13.196 4.196 14.036 5.036L18.879 9.879C19.556 10.556 20.012 11.012 19.808 11.506C19.603 12 18.959 12 18 12L18 12L18 15.95C18 17.622 18 18.682 17.341 19.341C16.682 20 15.622 20 13.95 20L10.05 20C8.378 20 7.318 20 6.659 19.341C6 18.682 6 17.622 6 15.95L6 12L6 12C5.041 12 4.397 12 4.192 11.506C3.988 11.012 4.444 10.556 5.121 9.879Z"/><path fill="none" d="M10 20V17.25A2 2 0 0 1 14 17.25V20"/></g>'
+  ,schedule:'<g class="kt-bg"><rect fill="#d4d4d4" stroke="none" x="3" y="5" width="18" height="16" rx="4"/></g><g class="kt-fg"><rect fill="none" x="3" y="5" width="18" height="16" rx="4"/><path fill="none" d="M3 10H21M8 3V6M16 3V6"/><path fill="none" d="M7.5 14H10M13 14H16.5M7.5 17.5H10M13 17.5H16.5"/></g>'
 };
-const navLabels = {home:'旅程',explore:'探索',archive:'足迹',cabin:'基地'};
+const navLabels = {home:'旅程',explore:'探索',schedule:'课表',cabin:'基地',archive:'足迹'};
 
 function buildNav(){
   document.querySelectorAll('.bottomnav').forEach(nav=>{
@@ -1798,8 +2860,14 @@ window.addEventListener('resize', fit);
 
 let historyStack = [];
 function go(id, push=true){
+  const schWrap=document.getElementById('schEditor');
+  if(schWrap && !schWrap.hidden && typeof schFormDirty==='function' && schFormDirty()){
+    if(typeof closeSchEditor==='function') closeSchEditor();
+    return;
+  }
   if(typeof closeAnalyticsSheet==='function') closeAnalyticsSheet(false);
   if(typeof closeSettingsDialog==='function') closeSettingsDialog(false);
+  if(typeof closeSchEditor==='function') closeSchEditor();
   const cur = document.querySelector('.screen.active');
   if(cur && cur.id!==id && push) historyStack.push(cur.id);
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active', s.id===id));
@@ -1816,8 +2884,25 @@ function toast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(()=>{ t.style.opacity='0'; t.style.transform='translateX(-50%) translateY(20px)'; }, 1600);
 }
+function hideToast(){
+  const t = document.getElementById('toast');
+  if(t){ t.style.opacity='0'; t.style.transform='translateX(-50%) translateY(20px)'; }
+}
+function showUndoToast(msg, onUndo, label='撤销'){
+  const t = document.getElementById('toast');
+  if(!t) return;
+  t.innerHTML='';
+  const span=document.createElement('span'); span.textContent=msg+'  ';
+  const btn=document.createElement('button'); btn.type='button'; btn.textContent=label;
+  btn.style.cssText='margin-left:6px;border:0;background:transparent;color:#fff;font-weight:700;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:0;pointer-events:auto;';
+  btn.onclick=()=>{ onUndo?.(); hideToast(); };
+  t.appendChild(span); t.appendChild(btn);
+  t.style.opacity='1'; t.style.transform='translateX(-50%) translateY(0)';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, 5000);
+}
 
-renderA(); renderB(); renderC(); renderArchive(); renderSettings();
+renderA(); renderB(); renderC(); renderArchive(); renderSettings(); renderHomePlan(); renderHomeFree(); renderSchedule(); buildSchEvents(); buildDurScrubber();
 const QUOTES=['你已经走了很远，不必急着抵达。','专注，是把心放回脚下这一步。','山不说话，却教会人耐心。','走慢一点，风景才跟得上你。'];
 let qi=0;
 setInterval(()=>{const el=document.getElementById('quoteText');if(!el)return;qi=(qi+1)%QUOTES.length;el.style.opacity='0';el.style.transform='translateY(6px)';setTimeout(()=>{el.textContent='「'+QUOTES[qi]+'」';el.style.opacity='1';el.style.transform='translateY(0)';},260);},3600);
@@ -1827,8 +2912,27 @@ fit();
 const params = new URLSearchParams(location.search);
 const initScreen = params.get('s') || location.hash.replace('#','') || 'home';
 go(initScreen, false);
+if(initScreen==='depart'){ departWizard(parseInt(params.get('step')||'0',10)||0); }
 const sy = params.get('scroll');
 if(sy){ const el=document.getElementById(initScreen).querySelector('.scroll, .settle-scroll'); if(el) el.scrollTop=+sy; }
+
+/* ---------- 结伴徒步 Party 交互 ---------- */
+function setPartyGoal(mode){
+  document.querySelectorAll('#partyGoalSeg button').forEach(b=>b.classList.toggle('on', b.dataset.goal===mode));
+  const val=document.getElementById('partyGoalVal');
+  if(val) val.hidden = (mode==='none');
+  const unit=document.getElementById('partyGoalUnit');
+  const num=document.getElementById('partyGoalValue');
+  if(mode==='min'){ if(unit) unit.textContent='目标专注时长'; if(num) num.textContent='45 分钟'; }
+  if(mode==='km'){ if(unit) unit.textContent='目标同行里程'; if(num) num.textContent='5.0 km'; }
+}
+function setPartySize(n){
+  document.querySelectorAll('#partySize button').forEach(b=>b.classList.toggle('on', Number(b.dataset.size)===n));
+  const h=document.getElementById('partySizeHint');
+  if(h) h.textContent='最多 '+n+' 人 · 还差 '+(n-1)+' 位好友';
+}
+setPartyGoal('none');
+setPartySize(4);
 </script>
 </body>
 </html>

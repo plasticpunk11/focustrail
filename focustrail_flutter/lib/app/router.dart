@@ -7,6 +7,7 @@ import '../features/archive/ui/archive_view.dart';
 import '../features/cozyroom/ui/cozy_room_base_view.dart';
 import '../features/explore/ui/explore_view.dart';
 import '../features/home/ui/home_view.dart';
+import '../features/schedule/ui/schedule_view.dart';
 import 'app_shell.dart';
 
 /// 路由只承载 4 个主 Tab（`StatefulShellRoute` + `NoTransitionPage`）。
@@ -48,6 +49,7 @@ final Provider<GoRouter> routerProvider = Provider<GoRouter>((ref) {
 Widget _viewFor(AppTab tab) => switch (tab) {
   AppTab.home => const HomeView(),
   AppTab.explore => const ExploreView(),
-  AppTab.archive => const ArchiveView(),
+  AppTab.schedule => const ScheduleView(),
   AppTab.cabin => const CozyRoomBaseView(),
+  AppTab.archive => const ArchiveView(),
 };

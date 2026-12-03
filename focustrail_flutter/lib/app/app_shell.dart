@@ -11,9 +11,10 @@ import '../features/explore/controller/explore_controller.dart';
 import '../features/onboarding/ui/onboarding_flow.dart';
 import 'app_tab_scope.dart';
 import 'overlay_host.dart';
+import 'plan_reminder_coordinator.dart';
 import 'scaffolding/app_scaffold.dart';
 
-/// 4 Tab 的应用外壳。
+/// 5 Tab 的应用外壳。
 ///
 /// 层级（自下而上，与 Web 的 z-index 一致）：
 /// 当前 Tab → BottomNav → 覆盖层 → Onboarding。
@@ -25,6 +26,8 @@ class AppShell extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppOverlayState overlay = ref.watch(overlayControllerProvider);
+    // 常驻 watch 以保持课表提醒协调器存活（数据变化时重排提醒）。
+    ref.watch(planReminderCoordinatorProvider);
     final AsyncValue<AppStateData> appState = ref.watch(appStateProvider);
     final bool exploreChromeHidden = ref.watch(
       exploreControllerProvider.select(

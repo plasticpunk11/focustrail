@@ -6,16 +6,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/overlay/overlay_controller.dart';
+import '../../../core/services/pending_schedule_departure.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_action_surface.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/app_input.dart';
+import '../../../core/widgets/app_scrubber.dart';
 import '../../../core/widgets/app_segmented_control.dart';
 import '../../../core/widgets/app_separator.dart';
 import '../../../core/widgets/app_spinner.dart';
 import '../../../core/widgets/app_switch.dart';
+import '../../../core/widgets/dashed_rounded_box.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/departure_config.dart';
@@ -24,8 +27,6 @@ import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/user_settings.dart';
 
-const List<int> _presetDurations = <int>[25, 45, 60, 90, 120];
-const List<int> _pomoPresets = <int>[15, 25, 50];
 
 /// 番茄周期 → 短歇分钟（对齐 design demo：15→3 / 25→5 / 50→10）。
 int _pomoBreakMinutes(int focusMinutes) => switch (focusMinutes) {
@@ -69,12 +70,36 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
   bool _addingTag = false;
   bool _launching = false;
 
+  int _step = 0;
+  bool _devExpanded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final PendingScheduleDeparture? pending = ref.read(
+      pendingScheduleDepartureProvider,
+    );
+    if (pending != null) {
+      ref.read(pendingScheduleDepartureProvider.notifier).state = null;
+      if (pending.isFresh(DateTime.now())) {
+        _durationMinutes = pending.durationMinutes.clamp(5, 240).toInt();
+        _tagId = pending.tagId;
+        // 带时长出发默认用倒计时，保证预填时长可见、可直接出发。
+        _timerMode = TimerMode.countdown;
+      }
+    }
+  }
+
   @override
   void dispose() {
     _countdownTimer?.cancel();
     _newTagController.dispose();
     super.dispose();
   }
+
+  void _goNext() => setState(() => _step = _step < 1 ? _step + 1 : _step);
+
+  void _goBack() => setState(() => _step = _step > 0 ? _step - 1 : _step);
 
   UserSettings get _settings =>
       ref.read(settingsProvider).valueOrNull ?? UserSettings.defaults();
@@ -249,12 +274,19 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 2, 12, 8),
+                      padding: const EdgeInsets.fromLTRB(12, 2, 12, 2),
                       child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Expanded(child: _RouteRecap(route: route)),
-                          const SizedBox(width: 8),
+                          const SizedBox(width: 34),
+                          Expanded(
+                            child: Center(
+                              child: _WizardDots(
+                                tokens: tokens,
+                                count: 2,
+                                index: _step,
+                              ),
+                            ),
+                          ),
                           AppIconButton(
                             key: const Key('departure-close'),
                             icon: LucideIcons.arrowLeft,
@@ -265,201 +297,42 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
                         ],
                       ),
                     ),
-                    Container(height: 1, color: tokens.hairline),
                     Expanded(
-                      child: ListView(
-                        padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
-                        children: <Widget>[
-                          Row(
-                            children: <Widget>[
-                              _sectionLabel(
-                                tokens,
-                                LucideIcons.tag,
-                                '专注事务标签',
-                              ),
-                              const Spacer(),
-                              AppButton(
-                                key: const Key('departure-toggle-add-tag'),
-                                label: _addingTag ? '取消' : '新建标签',
-                                variant: AppButtonVariant.ghost,
-                                height: 32,
-                                icon: _addingTag
-                                    ? const Icon(LucideIcons.x, size: 13)
-                                    : const Icon(LucideIcons.plus, size: 13),
-                                onPressed: () =>
-                                    setState(() => _addingTag = !_addingTag),
-                              ),
-                            ],
-                          ),
-                          if (_addingTag) ...<Widget>[
-                            const SizedBox(height: 8),
-                            Row(
-                              children: <Widget>[
-                                Expanded(
-                                  child: AppInput(
-                                    key: const Key('departure-new-tag-input'),
-                                    controller: _newTagController,
-                                    maxLength: 10,
-                                    textInputAction: TextInputAction.done,
-                                    onSubmitted: (String _) => _createTag(),
-                                    placeholder: '输入标签名（如：论文修改）',
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                AppButton(
-                                  key: const Key('departure-add-tag'),
-                                  label: '添加',
-                                  height: 40,
-                                  onPressed: _createTag,
-                                ),
-                              ],
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 240),
+                        switchInCurve: Curves.easeOutCubic,
+                        switchOutCurve: Curves.easeInCubic,
+                        transitionBuilder: (
+                          Widget child,
+                          Animation<double> animation,
+                        ) {
+                          return FadeTransition(
+                            opacity: animation,
+                            child: SlideTransition(
+                              position: Tween<Offset>(
+                                begin: const Offset(0.04, 0),
+                                end: Offset.zero,
+                              ).animate(animation),
+                              child: child,
                             ),
-                          ],
-                          const SizedBox(height: 8),
-                          _TagSelector(
-                            tags: tags,
-                            selectedTagId: selectedTagId,
-                            onSelect: (FocusTag tag) =>
-                                setState(() => _tagId = tag.id),
-                            onDelete: _deleteTag,
-                          ),
-                          const SizedBox(height: 16),
-                          Row(
-                            children: <Widget>[
-                              _sectionLabel(tokens, LucideIcons.timer, '计时模式'),
-                              const Spacer(),
-                              if (_mode == TimerMode.countdown)
-                                Text(
-                                  '$_durationMinutes 分钟',
-                                  key: const Key('departure-duration-label'),
-                                  style: AppTextStyles.mono(
-                                    size: 14,
-                                    weight: FontWeight.w600,
-                                    color: tokens.inkPrimary,
-                                  ),
-                                )
-                              else if (_mode == TimerMode.pomodoro)
-                                Text(
-                                  '$_pomoPeriod 分钟 / 轮',
-                                  key: const Key('departure-pomo-label'),
-                                  style: AppTextStyles.mono(
-                                    size: 13,
-                                    weight: FontWeight.w600,
-                                    color: tokens.inkPrimary,
-                                  ),
-                                ),
-                            ],
-                          ),
-                          const SizedBox(height: 10),
-                          AppSegmentedControl<TimerMode>(
-                            value: _mode,
-                            onChanged: _selectTimerMode,
-                            options: const <TimerMode, String>{
-                              TimerMode.countdown: '倒计时',
-                              TimerMode.countup: '正计时',
-                              TimerMode.pomodoro: '番茄',
-                            },
-                            label: '计时模式',
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            _timerModeHints[_mode] ?? '',
-                            style: AppTextStyles.sans(
-                              size: 11,
-                              color: tokens.inkMuted,
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          if (_mode == TimerMode.countdown) ...<Widget>[
-                            Row(
-                              children: <Widget>[
-                                for (final int minutes in _presetDurations)
-                                  Expanded(
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(right: 6),
-                                      child: _DurationButton(
-                                        minutes: minutes,
-                                        selected: _durationMinutes == minutes,
-                                        onTap: () => setState(
-                                          () => _durationMinutes = minutes,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ] else if (_mode == TimerMode.countup)
-                            _Panel(
-                              child: Text(
-                                '从 00:00 开始自由向上计时（单次上限 240 分钟），'
-                                '不被倒计时闹钟打断心流，随时点击「结束专注」按实际时长结算里程。',
-                                style: AppTextStyles.sans(
-                                  size: 12,
-                                  height: 1.6,
-                                  color: tokens.inkMuted,
-                                ),
-                              ),
-                            )
-                          else ...<Widget>[
-                            Row(
-                              children: <Widget>[
-                                for (final int minutes in _pomoPresets)
-                                  Expanded(
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(right: 6),
-                                      child: _DurationButton(
-                                        minutes: minutes,
-                                        selected: _pomoPeriod == minutes,
-                                        onTap: () => setState(
-                                          () => _pomoPeriod = minutes,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                              ],
-                            ),
-                            const SizedBox(height: 12),
-                            _PomoRhythm(
-                              tokens: tokens,
-                              focusMinutes: _pomoPeriod,
-                              breakMinutes: _pomoBreakMinutes(_pomoPeriod),
-                            ),
-                          ],
-                          const SizedBox(height: 16),
-                          _sectionLabel(
-                            tokens,
-                            LucideIcons.blocks,
-                            '开发者选项',
-                          ),
-                          const SizedBox(height: 10),
-                          _Panel(
-                            padding: const EdgeInsets.symmetric(horizontal: 16),
-                            child: Column(
-                              children: <Widget>[
-                                _ConfigSwitchRow(
-                                  title: '专注防分心监测',
-                                  subtitle:
-                                      '切出超过 ${_settings.graceSeconds <= 0 ? '关闭' : _settings.graceSeconds} 秒将温和暂停计时',
-                                  value: _sync,
-                                  onChanged: (bool value) =>
-                                      setState(() => _focusModeSync = value),
-                                ),
-                                const AppSeparator(),
-                                _SpeedRow(
-                                  value: _speedMultiplier,
-                                  onChanged: (int value) =>
-                                      setState(() => _speedMultiplier = value),
-                                  tokens: tokens,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
+                          );
+                        },
+                        child: KeyedSubtree(
+                          key: ValueKey<int>(_step),
+                          child: _step == 0
+                              ? _buildTimerStep(tokens, route)
+                              : _buildTagStep(tokens, tags, selectedTagId),
+                        ),
                       ),
                     ),
                     SafeArea(
                       top: false,
-                      child: _BottomLaunchBar(onLaunch: _startCountdown),
+                      child: _WizardBottomBar(
+                        step: _step,
+                        onNext: _goNext,
+                        onBack: _goBack,
+                        onLaunch: _startCountdown,
+                      ),
                     ),
                   ],
                 ),
@@ -506,6 +379,204 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
             ),
         ],
       ),
+    );
+  }
+
+  Widget _buildTimerStep(DesignTokens tokens, Route route) {
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+      children: <Widget>[
+        _RouteRecap(route: route),
+        const SizedBox(height: 12),
+        _PartyInviteRow(
+          key: const Key('departure-party-invite'),
+          onTap: () => ref
+              .read(overlayControllerProvider.notifier)
+              .open(PartyCreateOverlay(routeId: widget.routeId)),
+        ),
+        const SizedBox(height: 20),
+        Row(
+          children: <Widget>[
+            _sectionLabel(tokens, LucideIcons.timer, '计时模式'),
+            const Spacer(),
+            if (_mode == TimerMode.countdown)
+              Text(
+                '$_durationMinutes 分钟',
+                key: const Key('departure-duration-label'),
+                style: AppTextStyles.mono(
+                  size: 14,
+                  weight: FontWeight.w600,
+                  color: tokens.inkPrimary,
+                ),
+              )
+            else if (_mode == TimerMode.pomodoro)
+              Text(
+                '$_pomoPeriod 分钟 / 轮',
+                key: const Key('departure-pomo-label'),
+                style: AppTextStyles.mono(
+                  size: 13,
+                  weight: FontWeight.w600,
+                  color: tokens.inkPrimary,
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        AppSegmentedControl<TimerMode>(
+          value: _mode,
+          onChanged: _selectTimerMode,
+          options: const <TimerMode, String>{
+            TimerMode.countdown: '倒计时',
+            TimerMode.countup: '正计时',
+            TimerMode.pomodoro: '番茄',
+          },
+          label: '计时模式',
+        ),
+        const SizedBox(height: 8),
+        Text(
+          _timerModeHints[_mode] ?? '',
+          style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+        ),
+        const SizedBox(height: 8),
+        if (_mode == TimerMode.countdown)
+          _DurationScrubber(
+            key: const Key('duration-scrubber'),
+            min: 5,
+            max: 240,
+            step: 5,
+            value: _durationMinutes,
+            onChanged: (int minutes) =>
+                setState(() => _durationMinutes = minutes),
+          )
+        else if (_mode == TimerMode.countup)
+          _Panel(
+            child: Text(
+              '从 00:00 开始自由向上计时（单次上限 240 分钟），'
+              '不被倒计时闹钟打断心流，随时点击「结束专注」按实际时长结算里程。',
+              style: AppTextStyles.sans(
+                size: 12,
+                height: 1.6,
+                color: tokens.inkMuted,
+              ),
+            ),
+          )
+        else ...<Widget>[
+          _DurationScrubber(
+            key: const Key('pomo-scrubber'),
+            min: 10,
+            max: 60,
+            step: 5,
+            value: _pomoPeriod,
+            onChanged: (int minutes) => setState(() => _pomoPeriod = minutes),
+          ),
+          const SizedBox(height: 12),
+          _PomoRhythm(
+            tokens: tokens,
+            focusMinutes: _pomoPeriod,
+            breakMinutes: _pomoBreakMinutes(_pomoPeriod),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildTagStep(
+    DesignTokens tokens,
+    List<FocusTag> tags,
+    String selectedTagId,
+  ) {
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
+      children: <Widget>[
+        Row(
+          children: <Widget>[
+            _sectionLabel(tokens, LucideIcons.tag, '专注事务标签'),
+            const Spacer(),
+            AppButton(
+              key: const Key('departure-toggle-add-tag'),
+              label: _addingTag ? '取消' : '新建标签',
+              variant: AppButtonVariant.ghost,
+              height: 32,
+              icon: _addingTag
+                  ? const Icon(LucideIcons.x, size: 13)
+                  : const Icon(LucideIcons.plus, size: 13),
+              onPressed: () => setState(() => _addingTag = !_addingTag),
+            ),
+          ],
+        ),
+        if (_addingTag) ...<Widget>[
+          const SizedBox(height: 8),
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: AppInput(
+                  key: const Key('departure-new-tag-input'),
+                  controller: _newTagController,
+                  maxLength: 10,
+                  textInputAction: TextInputAction.done,
+                  onSubmitted: (String _) => _createTag(),
+                  placeholder: '输入标签名（如：论文修改）',
+                ),
+              ),
+              const SizedBox(width: 8),
+              AppButton(
+                key: const Key('departure-add-tag'),
+                label: '添加',
+                height: 40,
+                onPressed: _createTag,
+              ),
+            ],
+          ),
+        ],
+        const SizedBox(height: 10),
+        _TagSelector(
+          tags: tags,
+          selectedTagId: selectedTagId,
+          onSelect: (FocusTag tag) => setState(() => _tagId = tag.id),
+          onDelete: _deleteTag,
+        ),
+        const SizedBox(height: 20),
+        GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => setState(() => _devExpanded = !_devExpanded),
+          child: Row(
+            children: <Widget>[
+              _sectionLabel(tokens, LucideIcons.blocks, '开发者选项'),
+              const Spacer(),
+              Icon(
+                _devExpanded ? LucideIcons.chevronUp : LucideIcons.chevronDown,
+                size: 16,
+                color: tokens.inkMuted,
+              ),
+            ],
+          ),
+        ),
+        if (_devExpanded) ...<Widget>[
+          const SizedBox(height: 10),
+          _Panel(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              children: <Widget>[
+                _ConfigSwitchRow(
+                  title: '专注防分心监测',
+                  subtitle:
+                      '切出超过 ${_settings.graceSeconds <= 0 ? '关闭' : _settings.graceSeconds} 秒将温和暂停计时',
+                  value: _sync,
+                  onChanged: (bool value) =>
+                      setState(() => _focusModeSync = value),
+                ),
+                const AppSeparator(),
+                _SpeedRow(
+                  value: _speedMultiplier,
+                  onChanged: (int value) =>
+                      setState(() => _speedMultiplier = value),
+                  tokens: tokens,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ],
     );
   }
 
@@ -565,6 +636,80 @@ class _RouteRecap extends StatelessWidget {
           style: AppTextStyles.sans(size: 12, color: tokens.inkSecondary),
         ),
       ],
+    );
+  }
+}
+
+class _PartyInviteRow extends StatelessWidget {
+  const _PartyInviteRow({super.key, required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: DashedRoundedBox(
+        radius: 14,
+        color: tokens.inkMuted.withValues(alpha: 0.5),
+        fill: tokens.bgElevated.withValues(alpha: 0.35),
+        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
+        child: Row(
+          children: <Widget>[
+            Container(
+              width: 32,
+              height: 32,
+              decoration: BoxDecoration(
+                color: tokens.bgSurface,
+                shape: BoxShape.circle,
+                border: Border.all(color: tokens.hairline),
+              ),
+              child: Icon(
+                LucideIcons.userPlus,
+                size: 16,
+                color: tokens.inkPrimary,
+              ),
+            ),
+            const SizedBox(width: 11),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Text(
+                    '邀请好友一起',
+                    style: AppTextStyles.sans(
+                      size: 12.5,
+                      weight: FontWeight.w600,
+                      color: tokens.inkPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 1),
+                  Text(
+                    '选好路线后，拉朋友结伴同行',
+                    style: AppTextStyles.sans(
+                      size: 11,
+                      color: tokens.inkMuted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Text(
+              '邀请',
+              style: AppTextStyles.sans(
+                size: 11.5,
+                weight: FontWeight.w600,
+                color: tokens.inkSecondary,
+              ),
+            ),
+            const SizedBox(width: 2),
+            Icon(LucideIcons.chevronRight, size: 13, color: tokens.inkSecondary),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -883,43 +1028,34 @@ class _MoreChip extends StatelessWidget {
   }
 }
 
-class _DurationButton extends StatelessWidget {
-  const _DurationButton({
-    required this.minutes,
-    required this.selected,
-    required this.onTap,
+class _DurationScrubber extends StatelessWidget {
+  const _DurationScrubber({
+    super.key,
+    required this.min,
+    required this.max,
+    required this.step,
+    required this.value,
+    required this.onChanged,
   });
 
-  final int minutes;
-  final bool selected;
-  final VoidCallback onTap;
+  final int min;
+  final int max;
+  final int step;
+  final int value;
+  final ValueChanged<int> onChanged;
 
   @override
   Widget build(BuildContext context) {
-    final DesignTokens tokens = context.tokens;
-    return AppActionSurface(
-      onTap: onTap,
-      radius: 12,
-      semanticsLabel: '预设 $minutes 分钟',
-      child: Container(
-        height: 44,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: selected ? tokens.ctaBg : tokens.bgSurface,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: selected ? const Color(0x00000000) : tokens.hairline,
-          ),
-        ),
-        child: Text(
-          '${minutes}m',
-          style: AppTextStyles.mono(
-            size: 12,
-            weight: FontWeight.w600,
-            color: selected ? tokens.ctaInk : tokens.inkSecondary,
-          ),
-        ),
-      ),
+    return AppScrubber(
+      min: min,
+      max: max,
+      step: step,
+      majorEvery: 30,
+      value: value,
+      onChanged: onChanged,
+      unitLabel: '小时:分钟',
+      valueKey: const Key('duration-scrubber-value'),
+      rulerKey: const Key('duration-scrubber-ruler'),
     );
   }
 }
@@ -1035,16 +1171,59 @@ class _SpeedRow extends StatelessWidget {
   }
 }
 
-class _BottomLaunchBar extends StatelessWidget {
-  const _BottomLaunchBar({required this.onLaunch});
+class _WizardDots extends StatelessWidget {
+  const _WizardDots({
+    required this.tokens,
+    required this.count,
+    required this.index,
+  });
 
+  final DesignTokens tokens;
+  final int count;
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        for (int i = 0; i < count; i++)
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOut,
+            margin: const EdgeInsets.symmetric(horizontal: 3),
+            width: i == index ? 18 : 6,
+            height: 6,
+            decoration: BoxDecoration(
+              color: i == index
+                  ? tokens.inkPrimary
+                  : tokens.inkMuted.withValues(alpha: 0.28),
+              borderRadius: BorderRadius.circular(999),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _WizardBottomBar extends StatelessWidget {
+  const _WizardBottomBar({
+    required this.step,
+    required this.onNext,
+    required this.onBack,
+    required this.onLaunch,
+  });
+
+  final int step;
+  final VoidCallback onNext;
+  final VoidCallback onBack;
   final VoidCallback onLaunch;
 
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
@@ -1056,12 +1235,35 @@ class _BottomLaunchBar extends StatelessWidget {
           ],
         ),
       ),
-      child: AppButton(
-        key: const Key('departure-launch'),
-        label: '出发',
-        expand: true,
-        onPressed: onLaunch,
-      ),
+      child: step == 0
+          ? AppButton(
+              key: const Key('departure-next'),
+              label: '下一步',
+              expand: true,
+              onPressed: onNext,
+            )
+          : Row(
+              children: <Widget>[
+                Expanded(
+                  child: AppButton(
+                    key: const Key('departure-back'),
+                    label: '上一步',
+                    variant: AppButtonVariant.outline,
+                    onPressed: onBack,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  flex: 2,
+                  child: AppButton(
+                    key: const Key('departure-launch'),
+                    label: '出发',
+                    expand: true,
+                    onPressed: onLaunch,
+                  ),
+                ),
+              ],
+            ),
     );
   }
 }

@@ -32,11 +32,30 @@ final class DepartureConfigOverlay extends AppOverlay {
   String get title => '出发配置';
 }
 
+/// 结伴徒步 · 创建房间（半屏抽屉）。
+final class PartyCreateOverlay extends AppOverlay {
+  const PartyCreateOverlay({required this.routeId});
+
+  final String routeId;
+
+  @override
+  String get title => '结伴徒步';
+}
+
+/// 结伴徒步 · 邀请等待厅（全屏覆盖层）。
+final class PartyWaitingOverlay extends AppOverlay {
+  const PartyWaitingOverlay();
+
+  @override
+  String get title => '邀请等待厅';
+}
+
 final class FocusSessionOverlay extends AppOverlay {
   const FocusSessionOverlay({
     required this.routeId,
     required this.config,
     this.restoredSnapshot,
+    this.isParty = false,
   });
 
   final String routeId;
@@ -45,10 +64,23 @@ final class FocusSessionOverlay extends AppOverlay {
   /// 恢复会话时携带完整快照；非空时视图按快照重建（对齐 Web 的 `key`）。
   final ActiveFocusSnapshot? restoredSnapshot;
 
+  /// 结伴徒步：地图队友头像 / 队伍条，本场里程从 0 起。
+  final bool isParty;
+
   int? get restoredSnapshotSavedAtMs => restoredSnapshot?.savedAtMs;
 
   @override
   String get title => '专注会话';
+}
+
+/// 结伴徒步 · 合影结算（全屏覆盖层）。
+final class PartySettleOverlay extends AppOverlay {
+  const PartySettleOverlay({required this.result});
+
+  final SettlementResult result;
+
+  @override
+  String get title => '结伴合影';
 }
 
 final class SettlementOverlay extends AppOverlay {

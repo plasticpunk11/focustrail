@@ -11,6 +11,7 @@ import '../data/providers.dart';
 import '../domain/models/enums.dart';
 import '../domain/models/user_settings.dart';
 import 'app_frame.dart';
+import 'notification_bootstrap.dart';
 import 'router.dart';
 import 'theme/app_shad_theme.dart';
 
@@ -86,7 +87,9 @@ class FocusTrailApp extends ConsumerWidget {
         tokens: mode == AppThemeMode.dark
             ? DesignTokens.dark
             : DesignTokens.light,
-        child: AppFrame(child: child ?? const SizedBox.shrink()),
+        child: NotificationBootstrap(
+          child: AppFrame(child: child ?? const SizedBox.shrink()),
+        ),
       ),
     );
   }

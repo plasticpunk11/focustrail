@@ -33,12 +33,16 @@ class FocusSessionArgs {
     required this.catalog,
     required this.config,
     this.restoredSnapshot,
+    this.isParty = false,
   });
 
   final Route route;
   final TrailCatalog catalog;
   final DepartureConfig config;
   final ActiveFocusSnapshot? restoredSnapshot;
+
+  /// 结伴模式：本场里程从 0 起，不叠加历史 `Trek.walkedMeters`（可重走已完成路线）。
+  final bool isParty;
 
   int? get restoredSnapshotSavedAtMs => restoredSnapshot?.savedAtMs;
 
@@ -47,10 +51,12 @@ class FocusSessionArgs {
       other is FocusSessionArgs &&
       other.route.id == route.id &&
       other.config == config &&
-      other.restoredSnapshotSavedAtMs == restoredSnapshotSavedAtMs;
+      other.restoredSnapshotSavedAtMs == restoredSnapshotSavedAtMs &&
+      other.isParty == isParty;
 
   @override
-  int get hashCode => Object.hash(route.id, config, restoredSnapshotSavedAtMs);
+  int get hashCode =>
+      Object.hash(route.id, config, restoredSnapshotSavedAtMs, isParty);
 }
 
 /// 专注视图的状态快照（每 500ms 刷新一次）。
@@ -213,7 +219,9 @@ class FocusSessionController
 
     final List<Trek> treks =
         ref.read(treksProvider).valueOrNull ?? const <Trek>[];
-    _baseWalkedMeters = _findBaseTrek(treks, args.route.id)?.walkedMeters ?? 0;
+    _baseWalkedMeters = args.isParty
+        ? 0
+        : (_findBaseTrek(treks, args.route.id)?.walkedMeters ?? 0);
 
     if (restored != null) {
       // 恢复会话不重播已越过的里程碑。
@@ -519,7 +527,11 @@ class FocusSessionController
         overlayControllerProvider.notifier,
       );
       overlay.closeIfContains<FocusSessionOverlay>();
-      overlay.open(SettlementOverlay(result: result));
+      overlay.open(
+        arg.isParty
+            ? PartySettleOverlay(result: result)
+            : SettlementOverlay(result: result),
+      );
     } on Object catch (error) {
       _settling = false;
       _finished = false;
