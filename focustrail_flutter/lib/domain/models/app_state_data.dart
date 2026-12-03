@@ -12,6 +12,7 @@ class AppStateData {
     required this.lastTagId,
     required this.lastTimerMode,
     this.activeFocusSnapshot,
+    this.planStarted = const <String, String>{},
   });
 
   factory AppStateData.initial() => const AppStateData(
@@ -31,6 +32,9 @@ class AppStateData {
   final TimerMode lastTimerMode;
   final ActiveFocusSnapshot? activeFocusSnapshot;
 
+  /// 课表条目「当天已出发」记录：`blockId -> yyyy-MM-dd`，用于提醒抑制。
+  final Map<String, String> planStarted;
+
   AppStateData copyWith({
     bool? hasSeenOnboarding,
     bool? isPro,
@@ -40,6 +44,7 @@ class AppStateData {
     TimerMode? lastTimerMode,
     ActiveFocusSnapshot? activeFocusSnapshot,
     bool clearActiveFocusSnapshot = false,
+    Map<String, String>? planStarted,
   }) => AppStateData(
     hasSeenOnboarding: hasSeenOnboarding ?? this.hasSeenOnboarding,
     isPro: isPro ?? this.isPro,
@@ -50,6 +55,7 @@ class AppStateData {
     activeFocusSnapshot: clearActiveFocusSnapshot
         ? null
         : (activeFocusSnapshot ?? this.activeFocusSnapshot),
+    planStarted: planStarted ?? this.planStarted,
   );
 
   @override
@@ -61,7 +67,8 @@ class AppStateData {
       other.lastActiveDate == lastActiveDate &&
       other.lastTagId == lastTagId &&
       other.lastTimerMode == lastTimerMode &&
-      other.activeFocusSnapshot == activeFocusSnapshot;
+      other.activeFocusSnapshot == activeFocusSnapshot &&
+      deepMapEquals<String, String>(other.planStarted, planStarted);
 
   @override
   int get hashCode => deepHash(<Object?>[
@@ -72,5 +79,6 @@ class AppStateData {
     lastTagId,
     lastTimerMode,
     activeFocusSnapshot,
+    planStarted,
   ]);
 }

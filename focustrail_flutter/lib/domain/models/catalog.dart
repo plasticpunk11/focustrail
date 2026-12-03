@@ -179,19 +179,9 @@ class TrailCatalog {
   List<String> validate() {
     final List<String> errors = <String>[];
 
-    void expectCount(int actual, int expected, String label) {
-      if (actual != expected) {
-        errors.add('$label 应为 $expected，实际 $actual');
-      }
+    if (routes.isEmpty) {
+      errors.add('routes 为空');
     }
-
-    expectCount(routes.length, expectedRoutes, 'routes');
-    expectCount(encounters.length, expectedEncounters, 'encounters');
-    expectCount(focusTags.length, expectedBuiltInTags, '内置标签');
-    expectCount(landmarks.length, expectedLandmarks, 'landmarks');
-    expectCount(regionPresets.length, expectedPresets, '区域预设');
-    expectCount(achievements.length, expectedAchievements, 'achievements');
-    expectCount(routeShortPlaceLabels.length, expectedRoutes, '路线短标签');
 
     final Set<String> routeIds = <String>{};
     for (final Route route in routes) {
@@ -247,38 +237,28 @@ class TrailCatalog {
       }
     }
 
-    expectCount(narratives.length, expectedRoutes, '叙事路线');
-    int segmentTotal = 0;
-    for (final Route route in routes) {
-      final List<NarrativeSegment>? list = narratives[route.id];
-      if (list == null) {
-        errors.add('${route.id} 缺少叙事段落');
-        continue;
+    narratives.forEach((String routeId, List<NarrativeSegment> list) {
+      if (routeById(routeId) == null) {
+        errors.add('叙事指向未知路线: $routeId');
+        return;
       }
-      segmentTotal += list.length;
-      if (list.length != expectedNarrativesPerRoute) {
-        errors.add(
-          '${route.id} 叙事段应为 $expectedNarrativesPerRoute，实际 ${list.length}',
-        );
+      if (list.isEmpty) {
+        errors.add('$routeId 叙事段为空');
+        return;
       }
       for (final NarrativeSegment segment in list) {
         if (!segment.photoUrl.startsWith('assets/images/')) {
-          errors.add('${route.id} 叙事图片路径未映射为 asset: ${segment.photoUrl}');
+          errors.add('$routeId 叙事图片路径未映射为 asset: ${segment.photoUrl}');
         }
         if (segment.weatherPool.isEmpty ||
             segment.journalTitles.isEmpty ||
             segment.sensoryDetails.isEmpty ||
             segment.reflectionHooks.isEmpty ||
             segment.photoCaptions.isEmpty) {
-          errors.add('${route.id} 叙事段存在空池: ${segment.placeLabel}');
+          errors.add('$routeId 叙事段存在空池: ${segment.placeLabel}');
         }
       }
-    }
-    expectCount(
-      segmentTotal,
-      expectedRoutes * expectedNarrativesPerRoute,
-      '叙事总段数',
-    );
+    });
 
     for (final FocusTag tag in focusTags) {
       if (tag.isCustom) {

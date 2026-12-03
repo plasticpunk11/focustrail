@@ -12,6 +12,7 @@ import '../domain/models/enums.dart';
 import '../domain/models/focus_session.dart';
 import '../domain/models/focus_tag.dart';
 import '../domain/models/journal_entry.dart';
+import '../domain/models/plan_block.dart';
 import '../domain/models/trek.dart';
 import '../domain/models/trip_photo.dart';
 import '../domain/models/user_settings.dart';
@@ -181,6 +182,12 @@ final StreamProvider<List<FocusSession>> sessionsProvider =
 final StreamProvider<List<FocusTag>> focusTagsProvider =
     StreamProvider<List<FocusTag>>(
       (ref) => ref.watch(focusStoreProvider).watchFocusTags(),
+    );
+
+/// 课表条目列表（经 FocusStore：IO 落 drift）。
+final StreamProvider<List<PlanBlock>> planBlocksProvider =
+    StreamProvider<List<PlanBlock>>(
+      (ref) => ref.watch(focusStoreProvider).watchPlanBlocks(),
     );
 
 /// 当前 active trek（无则 null）。

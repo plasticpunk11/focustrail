@@ -12,10 +12,9 @@ class AppSettings extends Table {
   BoolColumn get lockScreenCountsAsDistraction =>
       boolean().withDefault(const Constant(true))();
   BoolColumn get focusModeSync => boolean().withDefault(const Constant(true))();
-  BoolColumn get dailyReminderEnabled =>
+  /// 课表提醒总开关（本期只存不调度）。
+  BoolColumn get scheduleEnabled =>
       boolean().withDefault(const Constant(false))();
-  TextColumn get dailyReminderTime =>
-      text().withDefault(const Constant('21:00'))();
   TextColumn get animationQuality =>
       text().withDefault(const Constant('high'))();
   TextColumn get nickname => text().withDefault(const Constant('山行者'))();

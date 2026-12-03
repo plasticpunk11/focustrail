@@ -1,12 +1,13 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
+import 'package:focustrail_flutter/core/utils/date_key.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
 import 'package:focustrail_flutter/domain/models/active_focus_snapshot.dart';
 import 'package:focustrail_flutter/domain/models/app_state_data.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 
-/// 单行应用状态仓库（引导、Pro、streak、偏好、专注快照）。
+/// 单行应用状态仓库（引导、Pro、streak、偏好、专注快照、课表抑制）。
 class AppStateRepository {
   AppStateRepository(this._db);
 
@@ -54,6 +55,18 @@ class AppStateRepository {
   Future<void> clearSnapshot() =>
       update((AppStateData s) => s.copyWith(clearActiveFocusSnapshot: true));
 
+  /// 标记某课表条目「当天已出发」，并顺带清理非当天的旧记录。
+  Future<void> markPlanStarted(String blockId, {DateTime? now}) =>
+      update((AppStateData s) {
+        final String today = dateKey((now ?? DateTime.now()).toLocal());
+        final Map<String, String> next = <String, String>{
+          for (final MapEntry<String, String> e in s.planStarted.entries)
+            if (e.value == today) e.key: e.value,
+        };
+        next[blockId] = today;
+        return s.copyWith(planStarted: next);
+      });
+
   AppStateData _toModel(AppStateRow row) {
     final String? raw = row.activeFocusSnapshot;
     return AppStateData(
@@ -68,6 +81,7 @@ class AppStateRepository {
           : ActiveFocusSnapshot.fromJson(
               jsonDecode(raw) as Map<String, dynamic>,
             ),
+      planStarted: _decodePlanStarted(row.planStartedJson),
     );
   }
 
@@ -83,5 +97,21 @@ class AppStateRepository {
           ? null
           : jsonEncode(state.activeFocusSnapshot!.toJson()),
     ),
+    planStartedJson: Value<String>(jsonEncode(state.planStarted)),
   );
+
+  Map<String, String> _decodePlanStarted(String raw) {
+    try {
+      final Object? decoded = jsonDecode(raw);
+      if (decoded is Map) {
+        return <String, String>{
+          for (final MapEntry<dynamic, dynamic> e in decoded.entries)
+            '${e.key}': '${e.value}',
+        };
+      }
+    } on Object {
+      // 脏数据回退为空。
+    }
+    return const <String, String>{};
+  }
 }

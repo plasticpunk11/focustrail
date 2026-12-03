@@ -7,6 +7,7 @@ import '../../../domain/models/enums.dart';
 import '../../../domain/models/focus_session.dart';
 import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/journal_entry.dart';
+import '../../../domain/models/plan_block.dart';
 import '../../../domain/models/settlement_result.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/trip_photo.dart';
@@ -22,6 +23,7 @@ import '../repositories/encounter_repository.dart';
 import '../repositories/focus_tag_repository.dart';
 import '../repositories/journal_repository.dart';
 import '../repositories/photo_repository.dart';
+import '../repositories/plan_block_repository.dart';
 import '../repositories/session_repository.dart';
 import '../repositories/settings_repository.dart';
 import '../repositories/settlement_repository.dart';
@@ -89,6 +91,7 @@ class IoFocusStore implements FocusStore {
   Future<void> deleteFocusTag(String id) async {
     final bool removed = await _tags.deleteCustom(id);
     if (!removed) return;
+    await clearPlanBlockTag(id);
     final AppStateData state = await _appState.get();
     if (state.lastTagId != id) return;
     final List<FocusTag> remaining = await _tags.getAll();
@@ -399,4 +402,38 @@ class IoFocusStore implements FocusStore {
     await _db.clearAllData();
     await _appState.setHasSeenOnboarding(true);
   }
+
+  // ---------------------------------------------------------------------------
+  // 课表条目（条目级范式）：计划 / 自由两类统一存储。
+  // ---------------------------------------------------------------------------
+
+  PlanBlockRepository get _planBlocks => PlanBlockRepository(_db);
+
+  @override
+  Stream<List<PlanBlock>> watchPlanBlocks() => _planBlocks.watchAll();
+
+  @override
+  Future<void> markPlanBlockStarted(String blockId, {DateTime? now}) =>
+      _appState.markPlanStarted(blockId, now: now);
+
+  @override
+  Future<void> upsertPlanBlock(PlanBlock block) => _planBlocks.upsert(block);
+
+  @override
+  Future<void> upsertPlanBlocks(List<PlanBlock> blocks) =>
+      _planBlocks.upsertAll(blocks);
+
+  @override
+  Future<void> deletePlanBlock(String id) => _planBlocks.deleteById(id);
+
+  @override
+  Future<void> deletePlanBlockGroup(String groupId) =>
+      _planBlocks.deleteByGroupId(groupId);
+
+  @override
+  Future<void> replacePlanBlockGroup(String groupId, List<PlanBlock> blocks) =>
+      _planBlocks.replaceGroup(groupId, blocks);
+
+  @override
+  Future<void> clearPlanBlockTag(String tagId) => _planBlocks.clearTag(tagId);
 }

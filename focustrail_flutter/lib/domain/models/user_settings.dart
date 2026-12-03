@@ -2,7 +2,7 @@ import 'enums.dart';
 import 'equality.dart';
 import 'json_utils.dart';
 
-/// 用户设置（单行表；字段与 Web 版对齐，另含移动端新增的常亮开关）。
+/// 用户设置（单行表；字段与 Web 版对齐，另含移动端新增的常亮、课表开关）。
 class UserSettings {
   const UserSettings({
     required this.theme,
@@ -12,8 +12,7 @@ class UserSettings {
     required this.graceSeconds,
     required this.lockScreenCountsAsDistraction,
     required this.focusModeSync,
-    required this.dailyReminderEnabled,
-    required this.dailyReminderTime,
+    this.scheduleEnabled = false,
     required this.animationQuality,
     required this.nickname,
     this.cloudSyncedEmail,
@@ -31,8 +30,7 @@ class UserSettings {
     graceSeconds: 20,
     lockScreenCountsAsDistraction: true,
     focusModeSync: true,
-    dailyReminderEnabled: false,
-    dailyReminderTime: '21:00',
+    scheduleEnabled: false,
     animationQuality: AnimationQuality.high,
     nickname: '山行者',
     screenAlwaysOn: true,
@@ -56,14 +54,9 @@ class UserSettings {
       'settings.lockScreenCountsAsDistraction',
     ),
     focusModeSync: jsonBool(json['focusModeSync'], 'settings.focusModeSync'),
-    dailyReminderEnabled: jsonBool(
-      json['dailyReminderEnabled'],
-      'settings.dailyReminderEnabled',
-    ),
-    dailyReminderTime: jsonString(
-      json['dailyReminderTime'],
-      'settings.dailyReminderTime',
-    ),
+    scheduleEnabled: json['scheduleEnabled'] == null
+        ? false
+        : jsonBool(json['scheduleEnabled'], 'settings.scheduleEnabled'),
     animationQuality: AnimationQuality.fromWire(
       jsonString(json['animationQuality'], 'settings.animationQuality'),
     ),
@@ -84,8 +77,9 @@ class UserSettings {
   final int graceSeconds;
   final bool lockScreenCountsAsDistraction;
   final bool focusModeSync;
-  final bool dailyReminderEnabled;
-  final String dailyReminderTime;
+
+  /// 课表提醒总开关（默认 false；本期只存不调度）。
+  final bool scheduleEnabled;
   final AnimationQuality animationQuality;
   final String nickname;
   final String? cloudSyncedEmail;
@@ -102,8 +96,7 @@ class UserSettings {
     'graceSeconds': graceSeconds,
     'lockScreenCountsAsDistraction': lockScreenCountsAsDistraction,
     'focusModeSync': focusModeSync,
-    'dailyReminderEnabled': dailyReminderEnabled,
-    'dailyReminderTime': dailyReminderTime,
+    'scheduleEnabled': scheduleEnabled,
     'animationQuality': animationQuality.wire,
     'nickname': nickname,
     if (cloudSyncedEmail != null) 'cloudSyncedEmail': cloudSyncedEmail,
@@ -119,8 +112,7 @@ class UserSettings {
     int? graceSeconds,
     bool? lockScreenCountsAsDistraction,
     bool? focusModeSync,
-    bool? dailyReminderEnabled,
-    String? dailyReminderTime,
+    bool? scheduleEnabled,
     AnimationQuality? animationQuality,
     String? nickname,
     String? cloudSyncedEmail,
@@ -137,8 +129,7 @@ class UserSettings {
     lockScreenCountsAsDistraction:
         lockScreenCountsAsDistraction ?? this.lockScreenCountsAsDistraction,
     focusModeSync: focusModeSync ?? this.focusModeSync,
-    dailyReminderEnabled: dailyReminderEnabled ?? this.dailyReminderEnabled,
-    dailyReminderTime: dailyReminderTime ?? this.dailyReminderTime,
+    scheduleEnabled: scheduleEnabled ?? this.scheduleEnabled,
     animationQuality: animationQuality ?? this.animationQuality,
     nickname: nickname ?? this.nickname,
     cloudSyncedEmail: clearCloudSyncedEmail
@@ -160,8 +151,7 @@ class UserSettings {
       other.graceSeconds == graceSeconds &&
       other.lockScreenCountsAsDistraction == lockScreenCountsAsDistraction &&
       other.focusModeSync == focusModeSync &&
-      other.dailyReminderEnabled == dailyReminderEnabled &&
-      other.dailyReminderTime == dailyReminderTime &&
+      other.scheduleEnabled == scheduleEnabled &&
       other.animationQuality == animationQuality &&
       other.nickname == nickname &&
       other.cloudSyncedEmail == cloudSyncedEmail &&
@@ -177,8 +167,7 @@ class UserSettings {
     graceSeconds,
     lockScreenCountsAsDistraction,
     focusModeSync,
-    dailyReminderEnabled,
-    dailyReminderTime,
+    scheduleEnabled,
     animationQuality,
     nickname,
     cloudSyncedEmail,

@@ -8,6 +8,7 @@ import '../../../domain/models/enums.dart';
 import '../../../domain/models/focus_session.dart';
 import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/journal_entry.dart';
+import '../../../domain/models/plan_block.dart';
 import '../../../domain/models/settlement_result.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/trip_photo.dart';
@@ -120,6 +121,7 @@ class WebFocusStore implements FocusStore {
     if (next.length == _tags.length) return;
     _tags = next;
     _tagsController.add(List<FocusTag>.unmodifiable(_tags));
+    await clearPlanBlockTag(id);
     if (_appState.lastTagId == id) {
       final String fallback = _tags.isEmpty ? 'tag-work' : _tags.first.id;
       _appState.setLastTagId(fallback);
@@ -470,6 +472,7 @@ class WebFocusStore implements FocusStore {
     _journals.clear();
     _photos.clear();
     _encounters.clear();
+    _planBlocks.clear();
     _treksController.add(const <Trek>[]);
     _sessionsController.add(const <FocusSession>[]);
     _journalsController.add(const <JournalEntry>[]);
@@ -477,5 +480,84 @@ class WebFocusStore implements FocusStore {
     _encountersController.add(const <UnlockedEncounter>[]);
     _routeIdsController.add(const <String>{});
     _souvenirIdsController.add(const <String>{});
+    _planBlocksController.add(const <PlanBlock>[]);
+  }
+
+  // ---------------------------------------------------------------------------
+  // 课表条目（内存态）。
+  // ---------------------------------------------------------------------------
+
+  final List<PlanBlock> _planBlocks = <PlanBlock>[];
+  final StreamController<List<PlanBlock>> _planBlocksController =
+      StreamController<List<PlanBlock>>.broadcast();
+
+  void _emitPlanBlocks() =>
+      _planBlocksController.add(List<PlanBlock>.unmodifiable(_planBlocks));
+
+  @override
+  Stream<List<PlanBlock>> watchPlanBlocks() async* {
+    yield List<PlanBlock>.unmodifiable(_planBlocks);
+    yield* _planBlocksController.stream;
+  }
+
+  @override
+  Future<void> markPlanBlockStarted(String blockId, {DateTime? now}) async {
+    _appState.markPlanStarted(blockId, now: now);
+  }
+
+  @override
+  Future<void> upsertPlanBlock(PlanBlock block) async {
+    final int i = _planBlocks.indexWhere((PlanBlock b) => b.id == block.id);
+    if (i >= 0) {
+      _planBlocks[i] = block;
+    } else {
+      _planBlocks.add(block);
+    }
+    _emitPlanBlocks();
+  }
+
+  @override
+  Future<void> upsertPlanBlocks(List<PlanBlock> blocks) async {
+    for (final PlanBlock block in blocks) {
+      final int i = _planBlocks.indexWhere((PlanBlock b) => b.id == block.id);
+      if (i >= 0) {
+        _planBlocks[i] = block;
+      } else {
+        _planBlocks.add(block);
+      }
+    }
+    _emitPlanBlocks();
+  }
+
+  @override
+  Future<void> deletePlanBlock(String id) async {
+    _planBlocks.removeWhere((PlanBlock b) => b.id == id);
+    _emitPlanBlocks();
+  }
+
+  @override
+  Future<void> deletePlanBlockGroup(String groupId) async {
+    _planBlocks.removeWhere((PlanBlock b) => b.groupId == groupId);
+    _emitPlanBlocks();
+  }
+
+  @override
+  Future<void> replacePlanBlockGroup(
+    String groupId,
+    List<PlanBlock> blocks,
+  ) async {
+    _planBlocks.removeWhere((PlanBlock b) => b.groupId == groupId);
+    _planBlocks.addAll(blocks);
+    _emitPlanBlocks();
+  }
+
+  @override
+  Future<void> clearPlanBlockTag(String tagId) async {
+    for (int i = 0; i < _planBlocks.length; i++) {
+      if (_planBlocks[i].tagId == tagId) {
+        _planBlocks[i] = _planBlocks[i].copyWith(clearTagId: true);
+      }
+    }
+    _emitPlanBlocks();
   }
 }

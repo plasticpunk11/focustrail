@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/utils/date_key.dart';
 import '../../domain/models/active_focus_snapshot.dart';
 import '../../domain/models/app_state_data.dart';
 import '../../domain/models/enums.dart';
@@ -47,6 +48,17 @@ class WebMemoryAppState extends Notifier<AppStateData> {
 
   void setDeparturePrefs(String tagId, TimerMode timerMode) {
     state = state.copyWith(lastTagId: tagId, lastTimerMode: timerMode);
+  }
+
+  /// 记录课表条目「当天已出发」（内存态）。
+  void markPlanStarted(String blockId, {DateTime? now}) {
+    final String today = dateKey((now ?? DateTime.now()).toLocal());
+    final Map<String, String> next = <String, String>{
+      for (final MapEntry<String, String> e in state.planStarted.entries)
+        if (e.value == today) e.key: e.value,
+    };
+    next[blockId] = today;
+    state = state.copyWith(planStarted: next);
   }
 
   void applySettlement({

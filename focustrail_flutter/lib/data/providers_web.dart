@@ -15,6 +15,7 @@ import '../domain/models/focus_tag.dart';
 import '../domain/models/journal_entry.dart';
 import '../domain/models/landmark.dart';
 import '../domain/models/narrative.dart';
+import '../domain/models/plan_block.dart';
 import '../domain/models/route.dart';
 import '../domain/models/trek.dart';
 import '../domain/models/trip_photo.dart';
@@ -125,6 +126,12 @@ final StreamProvider<List<FocusSession>> sessionsProvider =
 final StreamProvider<List<FocusTag>> focusTagsProvider =
     StreamProvider<List<FocusTag>>(
       (ref) => ref.watch(focusStoreProvider).watchFocusTags(),
+    );
+
+/// 课表条目列表（经 FocusStore：Web 内存态）。
+final StreamProvider<List<PlanBlock>> planBlocksProvider =
+    StreamProvider<List<PlanBlock>>(
+      (ref) => ref.watch(focusStoreProvider).watchPlanBlocks(),
     );
 
 /// Web 预览：内存态（不持久化，刷新即重置）。

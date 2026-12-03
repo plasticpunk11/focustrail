@@ -6,6 +6,7 @@ import '../models/focus_session.dart';
 import '../models/focus_tag.dart';
 import '../models/journal_entry.dart';
 import '../models/pending_moment.dart';
+import '../models/plan_block.dart';
 import '../models/route.dart';
 import '../models/settlement_result.dart';
 import '../models/trek.dart';
@@ -139,4 +140,28 @@ abstract interface class FocusStore {
 
   /// 清空全部业务数据（移动端新增，用于空态走查）。
   Future<void> clearAllData();
+
+  // ---------------------------------------------------------------------------
+  // 课表条目（条目级范式）：计划 / 自由两类统一存储。
+  // ---------------------------------------------------------------------------
+
+  Stream<List<PlanBlock>> watchPlanBlocks();
+
+  /// 标记某课表条目「当天已出发」，用于到点提醒抑制。
+  Future<void> markPlanBlockStarted(String blockId, {DateTime? now});
+
+  Future<void> upsertPlanBlock(PlanBlock block);
+
+  Future<void> upsertPlanBlocks(List<PlanBlock> blocks);
+
+  Future<void> deletePlanBlock(String id);
+
+  /// 整组删除（重复组）。
+  Future<void> deletePlanBlockGroup(String groupId);
+
+  /// 整组改：事务内删旧插新。
+  Future<void> replacePlanBlockGroup(String groupId, List<PlanBlock> blocks);
+
+  /// 删标签时把相关条目 `tagId` 置 null（条目保留）。
+  Future<void> clearPlanBlockTag(String tagId);
 }

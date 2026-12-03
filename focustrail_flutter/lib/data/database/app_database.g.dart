@@ -3908,33 +3908,21 @@ class $AppSettingsTable extends AppSettings
     ),
     defaultValue: const Constant(true),
   );
-  static const VerificationMeta _dailyReminderEnabledMeta =
-      const VerificationMeta('dailyReminderEnabled');
+  static const VerificationMeta _scheduleEnabledMeta = const VerificationMeta(
+    'scheduleEnabled',
+  );
   @override
-  late final GeneratedColumn<bool> dailyReminderEnabled = GeneratedColumn<bool>(
-    'daily_reminder_enabled',
+  late final GeneratedColumn<bool> scheduleEnabled = GeneratedColumn<bool>(
+    'schedule_enabled',
     aliasedName,
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
     defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("daily_reminder_enabled" IN (0, 1))',
+      'CHECK ("schedule_enabled" IN (0, 1))',
     ),
     defaultValue: const Constant(false),
   );
-  static const VerificationMeta _dailyReminderTimeMeta = const VerificationMeta(
-    'dailyReminderTime',
-  );
-  @override
-  late final GeneratedColumn<String> dailyReminderTime =
-      GeneratedColumn<String>(
-        'daily_reminder_time',
-        aliasedName,
-        false,
-        type: DriftSqlType.string,
-        requiredDuringInsert: false,
-        defaultValue: const Constant('21:00'),
-      );
   static const VerificationMeta _animationQualityMeta = const VerificationMeta(
     'animationQuality',
   );
@@ -4006,8 +3994,7 @@ class $AppSettingsTable extends AppSettings
     graceSeconds,
     lockScreenCountsAsDistraction,
     focusModeSync,
-    dailyReminderEnabled,
-    dailyReminderTime,
+    scheduleEnabled,
     animationQuality,
     nickname,
     cloudSyncedEmail,
@@ -4086,21 +4073,12 @@ class $AppSettingsTable extends AppSettings
         ),
       );
     }
-    if (data.containsKey('daily_reminder_enabled')) {
+    if (data.containsKey('schedule_enabled')) {
       context.handle(
-        _dailyReminderEnabledMeta,
-        dailyReminderEnabled.isAcceptableOrUnknown(
-          data['daily_reminder_enabled']!,
-          _dailyReminderEnabledMeta,
-        ),
-      );
-    }
-    if (data.containsKey('daily_reminder_time')) {
-      context.handle(
-        _dailyReminderTimeMeta,
-        dailyReminderTime.isAcceptableOrUnknown(
-          data['daily_reminder_time']!,
-          _dailyReminderTimeMeta,
+        _scheduleEnabledMeta,
+        scheduleEnabled.isAcceptableOrUnknown(
+          data['schedule_enabled']!,
+          _scheduleEnabledMeta,
         ),
       );
     }
@@ -4187,13 +4165,9 @@ class $AppSettingsTable extends AppSettings
         DriftSqlType.bool,
         data['${effectivePrefix}focus_mode_sync'],
       )!,
-      dailyReminderEnabled: attachedDatabase.typeMapping.read(
+      scheduleEnabled: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
-        data['${effectivePrefix}daily_reminder_enabled'],
-      )!,
-      dailyReminderTime: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}daily_reminder_time'],
+        data['${effectivePrefix}schedule_enabled'],
       )!,
       animationQuality: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
@@ -4233,8 +4207,9 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
   final int graceSeconds;
   final bool lockScreenCountsAsDistraction;
   final bool focusModeSync;
-  final bool dailyReminderEnabled;
-  final String dailyReminderTime;
+
+  /// 课表提醒总开关（本期只存不调度）。
+  final bool scheduleEnabled;
   final String animationQuality;
   final String nickname;
   final String? cloudSyncedEmail;
@@ -4251,8 +4226,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     required this.graceSeconds,
     required this.lockScreenCountsAsDistraction,
     required this.focusModeSync,
-    required this.dailyReminderEnabled,
-    required this.dailyReminderTime,
+    required this.scheduleEnabled,
     required this.animationQuality,
     required this.nickname,
     this.cloudSyncedEmail,
@@ -4272,8 +4246,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       lockScreenCountsAsDistraction,
     );
     map['focus_mode_sync'] = Variable<bool>(focusModeSync);
-    map['daily_reminder_enabled'] = Variable<bool>(dailyReminderEnabled);
-    map['daily_reminder_time'] = Variable<String>(dailyReminderTime);
+    map['schedule_enabled'] = Variable<bool>(scheduleEnabled);
     map['animation_quality'] = Variable<String>(animationQuality);
     map['nickname'] = Variable<String>(nickname);
     if (!nullToAbsent || cloudSyncedEmail != null) {
@@ -4296,8 +4269,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       graceSeconds: Value(graceSeconds),
       lockScreenCountsAsDistraction: Value(lockScreenCountsAsDistraction),
       focusModeSync: Value(focusModeSync),
-      dailyReminderEnabled: Value(dailyReminderEnabled),
-      dailyReminderTime: Value(dailyReminderTime),
+      scheduleEnabled: Value(scheduleEnabled),
       animationQuality: Value(animationQuality),
       nickname: Value(nickname),
       cloudSyncedEmail: cloudSyncedEmail == null && nullToAbsent
@@ -4326,10 +4298,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
         json['lockScreenCountsAsDistraction'],
       ),
       focusModeSync: serializer.fromJson<bool>(json['focusModeSync']),
-      dailyReminderEnabled: serializer.fromJson<bool>(
-        json['dailyReminderEnabled'],
-      ),
-      dailyReminderTime: serializer.fromJson<String>(json['dailyReminderTime']),
+      scheduleEnabled: serializer.fromJson<bool>(json['scheduleEnabled']),
       animationQuality: serializer.fromJson<String>(json['animationQuality']),
       nickname: serializer.fromJson<String>(json['nickname']),
       cloudSyncedEmail: serializer.fromJson<String?>(json['cloudSyncedEmail']),
@@ -4351,8 +4320,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
         lockScreenCountsAsDistraction,
       ),
       'focusModeSync': serializer.toJson<bool>(focusModeSync),
-      'dailyReminderEnabled': serializer.toJson<bool>(dailyReminderEnabled),
-      'dailyReminderTime': serializer.toJson<String>(dailyReminderTime),
+      'scheduleEnabled': serializer.toJson<bool>(scheduleEnabled),
       'animationQuality': serializer.toJson<String>(animationQuality),
       'nickname': serializer.toJson<String>(nickname),
       'cloudSyncedEmail': serializer.toJson<String?>(cloudSyncedEmail),
@@ -4370,8 +4338,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     int? graceSeconds,
     bool? lockScreenCountsAsDistraction,
     bool? focusModeSync,
-    bool? dailyReminderEnabled,
-    String? dailyReminderTime,
+    bool? scheduleEnabled,
     String? animationQuality,
     String? nickname,
     Value<String?> cloudSyncedEmail = const Value.absent(),
@@ -4387,8 +4354,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     lockScreenCountsAsDistraction:
         lockScreenCountsAsDistraction ?? this.lockScreenCountsAsDistraction,
     focusModeSync: focusModeSync ?? this.focusModeSync,
-    dailyReminderEnabled: dailyReminderEnabled ?? this.dailyReminderEnabled,
-    dailyReminderTime: dailyReminderTime ?? this.dailyReminderTime,
+    scheduleEnabled: scheduleEnabled ?? this.scheduleEnabled,
     animationQuality: animationQuality ?? this.animationQuality,
     nickname: nickname ?? this.nickname,
     cloudSyncedEmail: cloudSyncedEmail.present
@@ -4417,12 +4383,9 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       focusModeSync: data.focusModeSync.present
           ? data.focusModeSync.value
           : this.focusModeSync,
-      dailyReminderEnabled: data.dailyReminderEnabled.present
-          ? data.dailyReminderEnabled.value
-          : this.dailyReminderEnabled,
-      dailyReminderTime: data.dailyReminderTime.present
-          ? data.dailyReminderTime.value
-          : this.dailyReminderTime,
+      scheduleEnabled: data.scheduleEnabled.present
+          ? data.scheduleEnabled.value
+          : this.scheduleEnabled,
       animationQuality: data.animationQuality.present
           ? data.animationQuality.value
           : this.animationQuality,
@@ -4452,8 +4415,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
             'lockScreenCountsAsDistraction: $lockScreenCountsAsDistraction, ',
           )
           ..write('focusModeSync: $focusModeSync, ')
-          ..write('dailyReminderEnabled: $dailyReminderEnabled, ')
-          ..write('dailyReminderTime: $dailyReminderTime, ')
+          ..write('scheduleEnabled: $scheduleEnabled, ')
           ..write('animationQuality: $animationQuality, ')
           ..write('nickname: $nickname, ')
           ..write('cloudSyncedEmail: $cloudSyncedEmail, ')
@@ -4473,8 +4435,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     graceSeconds,
     lockScreenCountsAsDistraction,
     focusModeSync,
-    dailyReminderEnabled,
-    dailyReminderTime,
+    scheduleEnabled,
     animationQuality,
     nickname,
     cloudSyncedEmail,
@@ -4494,8 +4455,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
           other.lockScreenCountsAsDistraction ==
               this.lockScreenCountsAsDistraction &&
           other.focusModeSync == this.focusModeSync &&
-          other.dailyReminderEnabled == this.dailyReminderEnabled &&
-          other.dailyReminderTime == this.dailyReminderTime &&
+          other.scheduleEnabled == this.scheduleEnabled &&
           other.animationQuality == this.animationQuality &&
           other.nickname == this.nickname &&
           other.cloudSyncedEmail == this.cloudSyncedEmail &&
@@ -4512,8 +4472,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
   final Value<int> graceSeconds;
   final Value<bool> lockScreenCountsAsDistraction;
   final Value<bool> focusModeSync;
-  final Value<bool> dailyReminderEnabled;
-  final Value<String> dailyReminderTime;
+  final Value<bool> scheduleEnabled;
   final Value<String> animationQuality;
   final Value<String> nickname;
   final Value<String?> cloudSyncedEmail;
@@ -4528,8 +4487,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     this.graceSeconds = const Value.absent(),
     this.lockScreenCountsAsDistraction = const Value.absent(),
     this.focusModeSync = const Value.absent(),
-    this.dailyReminderEnabled = const Value.absent(),
-    this.dailyReminderTime = const Value.absent(),
+    this.scheduleEnabled = const Value.absent(),
     this.animationQuality = const Value.absent(),
     this.nickname = const Value.absent(),
     this.cloudSyncedEmail = const Value.absent(),
@@ -4545,8 +4503,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     this.graceSeconds = const Value.absent(),
     this.lockScreenCountsAsDistraction = const Value.absent(),
     this.focusModeSync = const Value.absent(),
-    this.dailyReminderEnabled = const Value.absent(),
-    this.dailyReminderTime = const Value.absent(),
+    this.scheduleEnabled = const Value.absent(),
     this.animationQuality = const Value.absent(),
     this.nickname = const Value.absent(),
     this.cloudSyncedEmail = const Value.absent(),
@@ -4562,8 +4519,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     Expression<int>? graceSeconds,
     Expression<bool>? lockScreenCountsAsDistraction,
     Expression<bool>? focusModeSync,
-    Expression<bool>? dailyReminderEnabled,
-    Expression<String>? dailyReminderTime,
+    Expression<bool>? scheduleEnabled,
     Expression<String>? animationQuality,
     Expression<String>? nickname,
     Expression<String>? cloudSyncedEmail,
@@ -4580,9 +4536,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
       if (lockScreenCountsAsDistraction != null)
         'lock_screen_counts_as_distraction': lockScreenCountsAsDistraction,
       if (focusModeSync != null) 'focus_mode_sync': focusModeSync,
-      if (dailyReminderEnabled != null)
-        'daily_reminder_enabled': dailyReminderEnabled,
-      if (dailyReminderTime != null) 'daily_reminder_time': dailyReminderTime,
+      if (scheduleEnabled != null) 'schedule_enabled': scheduleEnabled,
       if (animationQuality != null) 'animation_quality': animationQuality,
       if (nickname != null) 'nickname': nickname,
       if (cloudSyncedEmail != null) 'cloud_synced_email': cloudSyncedEmail,
@@ -4600,8 +4554,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     Value<int>? graceSeconds,
     Value<bool>? lockScreenCountsAsDistraction,
     Value<bool>? focusModeSync,
-    Value<bool>? dailyReminderEnabled,
-    Value<String>? dailyReminderTime,
+    Value<bool>? scheduleEnabled,
     Value<String>? animationQuality,
     Value<String>? nickname,
     Value<String?>? cloudSyncedEmail,
@@ -4618,8 +4571,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
       lockScreenCountsAsDistraction:
           lockScreenCountsAsDistraction ?? this.lockScreenCountsAsDistraction,
       focusModeSync: focusModeSync ?? this.focusModeSync,
-      dailyReminderEnabled: dailyReminderEnabled ?? this.dailyReminderEnabled,
-      dailyReminderTime: dailyReminderTime ?? this.dailyReminderTime,
+      scheduleEnabled: scheduleEnabled ?? this.scheduleEnabled,
       animationQuality: animationQuality ?? this.animationQuality,
       nickname: nickname ?? this.nickname,
       cloudSyncedEmail: cloudSyncedEmail ?? this.cloudSyncedEmail,
@@ -4657,13 +4609,8 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     if (focusModeSync.present) {
       map['focus_mode_sync'] = Variable<bool>(focusModeSync.value);
     }
-    if (dailyReminderEnabled.present) {
-      map['daily_reminder_enabled'] = Variable<bool>(
-        dailyReminderEnabled.value,
-      );
-    }
-    if (dailyReminderTime.present) {
-      map['daily_reminder_time'] = Variable<String>(dailyReminderTime.value);
+    if (scheduleEnabled.present) {
+      map['schedule_enabled'] = Variable<bool>(scheduleEnabled.value);
     }
     if (animationQuality.present) {
       map['animation_quality'] = Variable<String>(animationQuality.value);
@@ -4696,8 +4643,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
             'lockScreenCountsAsDistraction: $lockScreenCountsAsDistraction, ',
           )
           ..write('focusModeSync: $focusModeSync, ')
-          ..write('dailyReminderEnabled: $dailyReminderEnabled, ')
-          ..write('dailyReminderTime: $dailyReminderTime, ')
+          ..write('scheduleEnabled: $scheduleEnabled, ')
           ..write('animationQuality: $animationQuality, ')
           ..write('nickname: $nickname, ')
           ..write('cloudSyncedEmail: $cloudSyncedEmail, ')
@@ -4811,6 +4757,18 @@ class $AppStateTable extends AppState
         type: DriftSqlType.string,
         requiredDuringInsert: false,
       );
+  static const VerificationMeta _planStartedJsonMeta = const VerificationMeta(
+    'planStartedJson',
+  );
+  @override
+  late final GeneratedColumn<String> planStartedJson = GeneratedColumn<String>(
+    'plan_started_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('{}'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -4821,6 +4779,7 @@ class $AppStateTable extends AppState
     lastTagId,
     lastTimerMode,
     activeFocusSnapshot,
+    planStartedJson,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -4891,6 +4850,15 @@ class $AppStateTable extends AppState
         ),
       );
     }
+    if (data.containsKey('plan_started_json')) {
+      context.handle(
+        _planStartedJsonMeta,
+        planStartedJson.isAcceptableOrUnknown(
+          data['plan_started_json']!,
+          _planStartedJsonMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -4932,6 +4900,10 @@ class $AppStateTable extends AppState
         DriftSqlType.string,
         data['${effectivePrefix}active_focus_snapshot'],
       ),
+      planStartedJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}plan_started_json'],
+      )!,
     );
   }
 
@@ -4952,6 +4924,9 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
 
   /// JSON 化的 `ActiveFocusSnapshot`。
   final String? activeFocusSnapshot;
+
+  /// JSON：课表条目「当天已出发」记录（`blockId -> yyyy-MM-dd`），提醒抑制用。
+  final String planStartedJson;
   const AppStateRow({
     required this.id,
     required this.hasSeenOnboarding,
@@ -4961,6 +4936,7 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
     required this.lastTagId,
     required this.lastTimerMode,
     this.activeFocusSnapshot,
+    required this.planStartedJson,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -4975,6 +4951,7 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
     if (!nullToAbsent || activeFocusSnapshot != null) {
       map['active_focus_snapshot'] = Variable<String>(activeFocusSnapshot);
     }
+    map['plan_started_json'] = Variable<String>(planStartedJson);
     return map;
   }
 
@@ -4990,6 +4967,7 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
       activeFocusSnapshot: activeFocusSnapshot == null && nullToAbsent
           ? const Value.absent()
           : Value(activeFocusSnapshot),
+      planStartedJson: Value(planStartedJson),
     );
   }
 
@@ -5009,6 +4987,7 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
       activeFocusSnapshot: serializer.fromJson<String?>(
         json['activeFocusSnapshot'],
       ),
+      planStartedJson: serializer.fromJson<String>(json['planStartedJson']),
     );
   }
   @override
@@ -5023,6 +5002,7 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
       'lastTagId': serializer.toJson<String>(lastTagId),
       'lastTimerMode': serializer.toJson<String>(lastTimerMode),
       'activeFocusSnapshot': serializer.toJson<String?>(activeFocusSnapshot),
+      'planStartedJson': serializer.toJson<String>(planStartedJson),
     };
   }
 
@@ -5035,6 +5015,7 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
     String? lastTagId,
     String? lastTimerMode,
     Value<String?> activeFocusSnapshot = const Value.absent(),
+    String? planStartedJson,
   }) => AppStateRow(
     id: id ?? this.id,
     hasSeenOnboarding: hasSeenOnboarding ?? this.hasSeenOnboarding,
@@ -5046,6 +5027,7 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
     activeFocusSnapshot: activeFocusSnapshot.present
         ? activeFocusSnapshot.value
         : this.activeFocusSnapshot,
+    planStartedJson: planStartedJson ?? this.planStartedJson,
   );
   AppStateRow copyWithCompanion(AppStateCompanion data) {
     return AppStateRow(
@@ -5067,6 +5049,9 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
       activeFocusSnapshot: data.activeFocusSnapshot.present
           ? data.activeFocusSnapshot.value
           : this.activeFocusSnapshot,
+      planStartedJson: data.planStartedJson.present
+          ? data.planStartedJson.value
+          : this.planStartedJson,
     );
   }
 
@@ -5080,7 +5065,8 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
           ..write('lastActiveDate: $lastActiveDate, ')
           ..write('lastTagId: $lastTagId, ')
           ..write('lastTimerMode: $lastTimerMode, ')
-          ..write('activeFocusSnapshot: $activeFocusSnapshot')
+          ..write('activeFocusSnapshot: $activeFocusSnapshot, ')
+          ..write('planStartedJson: $planStartedJson')
           ..write(')'))
         .toString();
   }
@@ -5095,6 +5081,7 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
     lastTagId,
     lastTimerMode,
     activeFocusSnapshot,
+    planStartedJson,
   );
   @override
   bool operator ==(Object other) =>
@@ -5107,7 +5094,8 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
           other.lastActiveDate == this.lastActiveDate &&
           other.lastTagId == this.lastTagId &&
           other.lastTimerMode == this.lastTimerMode &&
-          other.activeFocusSnapshot == this.activeFocusSnapshot);
+          other.activeFocusSnapshot == this.activeFocusSnapshot &&
+          other.planStartedJson == this.planStartedJson);
 }
 
 class AppStateCompanion extends UpdateCompanion<AppStateRow> {
@@ -5119,6 +5107,7 @@ class AppStateCompanion extends UpdateCompanion<AppStateRow> {
   final Value<String> lastTagId;
   final Value<String> lastTimerMode;
   final Value<String?> activeFocusSnapshot;
+  final Value<String> planStartedJson;
   const AppStateCompanion({
     this.id = const Value.absent(),
     this.hasSeenOnboarding = const Value.absent(),
@@ -5128,6 +5117,7 @@ class AppStateCompanion extends UpdateCompanion<AppStateRow> {
     this.lastTagId = const Value.absent(),
     this.lastTimerMode = const Value.absent(),
     this.activeFocusSnapshot = const Value.absent(),
+    this.planStartedJson = const Value.absent(),
   });
   AppStateCompanion.insert({
     this.id = const Value.absent(),
@@ -5138,6 +5128,7 @@ class AppStateCompanion extends UpdateCompanion<AppStateRow> {
     this.lastTagId = const Value.absent(),
     this.lastTimerMode = const Value.absent(),
     this.activeFocusSnapshot = const Value.absent(),
+    this.planStartedJson = const Value.absent(),
   });
   static Insertable<AppStateRow> custom({
     Expression<int>? id,
@@ -5148,6 +5139,7 @@ class AppStateCompanion extends UpdateCompanion<AppStateRow> {
     Expression<String>? lastTagId,
     Expression<String>? lastTimerMode,
     Expression<String>? activeFocusSnapshot,
+    Expression<String>? planStartedJson,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -5159,6 +5151,7 @@ class AppStateCompanion extends UpdateCompanion<AppStateRow> {
       if (lastTimerMode != null) 'last_timer_mode': lastTimerMode,
       if (activeFocusSnapshot != null)
         'active_focus_snapshot': activeFocusSnapshot,
+      if (planStartedJson != null) 'plan_started_json': planStartedJson,
     });
   }
 
@@ -5171,6 +5164,7 @@ class AppStateCompanion extends UpdateCompanion<AppStateRow> {
     Value<String>? lastTagId,
     Value<String>? lastTimerMode,
     Value<String?>? activeFocusSnapshot,
+    Value<String>? planStartedJson,
   }) {
     return AppStateCompanion(
       id: id ?? this.id,
@@ -5181,6 +5175,7 @@ class AppStateCompanion extends UpdateCompanion<AppStateRow> {
       lastTagId: lastTagId ?? this.lastTagId,
       lastTimerMode: lastTimerMode ?? this.lastTimerMode,
       activeFocusSnapshot: activeFocusSnapshot ?? this.activeFocusSnapshot,
+      planStartedJson: planStartedJson ?? this.planStartedJson,
     );
   }
 
@@ -5213,6 +5208,9 @@ class AppStateCompanion extends UpdateCompanion<AppStateRow> {
         activeFocusSnapshot.value,
       );
     }
+    if (planStartedJson.present) {
+      map['plan_started_json'] = Variable<String>(planStartedJson.value);
+    }
     return map;
   }
 
@@ -5226,7 +5224,8 @@ class AppStateCompanion extends UpdateCompanion<AppStateRow> {
           ..write('lastActiveDate: $lastActiveDate, ')
           ..write('lastTagId: $lastTagId, ')
           ..write('lastTimerMode: $lastTimerMode, ')
-          ..write('activeFocusSnapshot: $activeFocusSnapshot')
+          ..write('activeFocusSnapshot: $activeFocusSnapshot, ')
+          ..write('planStartedJson: $planStartedJson')
           ..write(')'))
         .toString();
   }
@@ -6776,6 +6775,637 @@ class CozyDiaryEntriesCompanion extends UpdateCompanion<CozyDiaryEntryRow> {
   }
 }
 
+class $PlanBlocksTable extends PlanBlocks
+    with TableInfo<$PlanBlocksTable, PlanBlockRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlanBlocksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('plan'),
+  );
+  static const VerificationMeta _weekdayMeta = const VerificationMeta(
+    'weekday',
+  );
+  @override
+  late final GeneratedColumn<int> weekday = GeneratedColumn<int>(
+    'weekday',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startMinuteMeta = const VerificationMeta(
+    'startMinute',
+  );
+  @override
+  late final GeneratedColumn<int> startMinute = GeneratedColumn<int>(
+    'start_minute',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _durationMinutesMeta = const VerificationMeta(
+    'durationMinutes',
+  );
+  @override
+  late final GeneratedColumn<int> durationMinutes = GeneratedColumn<int>(
+    'duration_minutes',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _tagIdMeta = const VerificationMeta('tagId');
+  @override
+  late final GeneratedColumn<String> tagId = GeneratedColumn<String>(
+    'tag_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _groupIdMeta = const VerificationMeta(
+    'groupId',
+  );
+  @override
+  late final GeneratedColumn<String> groupId = GeneratedColumn<String>(
+    'group_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _enabledMeta = const VerificationMeta(
+    'enabled',
+  );
+  @override
+  late final GeneratedColumn<bool> enabled = GeneratedColumn<bool>(
+    'enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<String> createdAt = GeneratedColumn<String>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _doneMeta = const VerificationMeta('done');
+  @override
+  late final GeneratedColumn<bool> done = GeneratedColumn<bool>(
+    'done',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("done" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    kind,
+    weekday,
+    startMinute,
+    durationMinutes,
+    tagId,
+    groupId,
+    enabled,
+    createdAt,
+    done,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'plan_blocks';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PlanBlockRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    }
+    if (data.containsKey('weekday')) {
+      context.handle(
+        _weekdayMeta,
+        weekday.isAcceptableOrUnknown(data['weekday']!, _weekdayMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_weekdayMeta);
+    }
+    if (data.containsKey('start_minute')) {
+      context.handle(
+        _startMinuteMeta,
+        startMinute.isAcceptableOrUnknown(
+          data['start_minute']!,
+          _startMinuteMeta,
+        ),
+      );
+    }
+    if (data.containsKey('duration_minutes')) {
+      context.handle(
+        _durationMinutesMeta,
+        durationMinutes.isAcceptableOrUnknown(
+          data['duration_minutes']!,
+          _durationMinutesMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_durationMinutesMeta);
+    }
+    if (data.containsKey('tag_id')) {
+      context.handle(
+        _tagIdMeta,
+        tagId.isAcceptableOrUnknown(data['tag_id']!, _tagIdMeta),
+      );
+    }
+    if (data.containsKey('group_id')) {
+      context.handle(
+        _groupIdMeta,
+        groupId.isAcceptableOrUnknown(data['group_id']!, _groupIdMeta),
+      );
+    }
+    if (data.containsKey('enabled')) {
+      context.handle(
+        _enabledMeta,
+        enabled.isAcceptableOrUnknown(data['enabled']!, _enabledMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('done')) {
+      context.handle(
+        _doneMeta,
+        done.isAcceptableOrUnknown(data['done']!, _doneMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PlanBlockRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PlanBlockRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      weekday: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}weekday'],
+      )!,
+      startMinute: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}start_minute'],
+      ),
+      durationMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}duration_minutes'],
+      )!,
+      tagId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}tag_id'],
+      ),
+      groupId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}group_id'],
+      ),
+      enabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}enabled'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      )!,
+      done: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}done'],
+      )!,
+    );
+  }
+
+  @override
+  $PlanBlocksTable createAlias(String alias) {
+    return $PlanBlocksTable(attachedDatabase, alias);
+  }
+}
+
+class PlanBlockRow extends DataClass implements Insertable<PlanBlockRow> {
+  final String id;
+
+  /// `plan`（计划：到点提醒） / `free`（自由：只记时长）。
+  final String kind;
+
+  /// 1=周一 … 7=周日。
+  final int weekday;
+
+  /// 计划条目必填（如 20:00=1200）；自由条目为 null。
+  final int? startMinute;
+  final int durationMinutes;
+
+  /// 关联 focus_tags.id；删标签置 null。
+  final String? tagId;
+
+  /// 重复组 id；null=独立条目。
+  final String? groupId;
+
+  /// 预留字段，恒 true；编辑抽屉不再暴露单条启用开关。
+  final bool enabled;
+
+  /// ISO 时间；自由条目排序用。
+  final String createdAt;
+
+  /// 自由条目「做了」勾选状态。
+  final bool done;
+  const PlanBlockRow({
+    required this.id,
+    required this.kind,
+    required this.weekday,
+    this.startMinute,
+    required this.durationMinutes,
+    this.tagId,
+    this.groupId,
+    required this.enabled,
+    required this.createdAt,
+    required this.done,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['kind'] = Variable<String>(kind);
+    map['weekday'] = Variable<int>(weekday);
+    if (!nullToAbsent || startMinute != null) {
+      map['start_minute'] = Variable<int>(startMinute);
+    }
+    map['duration_minutes'] = Variable<int>(durationMinutes);
+    if (!nullToAbsent || tagId != null) {
+      map['tag_id'] = Variable<String>(tagId);
+    }
+    if (!nullToAbsent || groupId != null) {
+      map['group_id'] = Variable<String>(groupId);
+    }
+    map['enabled'] = Variable<bool>(enabled);
+    map['created_at'] = Variable<String>(createdAt);
+    map['done'] = Variable<bool>(done);
+    return map;
+  }
+
+  PlanBlocksCompanion toCompanion(bool nullToAbsent) {
+    return PlanBlocksCompanion(
+      id: Value(id),
+      kind: Value(kind),
+      weekday: Value(weekday),
+      startMinute: startMinute == null && nullToAbsent
+          ? const Value.absent()
+          : Value(startMinute),
+      durationMinutes: Value(durationMinutes),
+      tagId: tagId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(tagId),
+      groupId: groupId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(groupId),
+      enabled: Value(enabled),
+      createdAt: Value(createdAt),
+      done: Value(done),
+    );
+  }
+
+  factory PlanBlockRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PlanBlockRow(
+      id: serializer.fromJson<String>(json['id']),
+      kind: serializer.fromJson<String>(json['kind']),
+      weekday: serializer.fromJson<int>(json['weekday']),
+      startMinute: serializer.fromJson<int?>(json['startMinute']),
+      durationMinutes: serializer.fromJson<int>(json['durationMinutes']),
+      tagId: serializer.fromJson<String?>(json['tagId']),
+      groupId: serializer.fromJson<String?>(json['groupId']),
+      enabled: serializer.fromJson<bool>(json['enabled']),
+      createdAt: serializer.fromJson<String>(json['createdAt']),
+      done: serializer.fromJson<bool>(json['done']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'kind': serializer.toJson<String>(kind),
+      'weekday': serializer.toJson<int>(weekday),
+      'startMinute': serializer.toJson<int?>(startMinute),
+      'durationMinutes': serializer.toJson<int>(durationMinutes),
+      'tagId': serializer.toJson<String?>(tagId),
+      'groupId': serializer.toJson<String?>(groupId),
+      'enabled': serializer.toJson<bool>(enabled),
+      'createdAt': serializer.toJson<String>(createdAt),
+      'done': serializer.toJson<bool>(done),
+    };
+  }
+
+  PlanBlockRow copyWith({
+    String? id,
+    String? kind,
+    int? weekday,
+    Value<int?> startMinute = const Value.absent(),
+    int? durationMinutes,
+    Value<String?> tagId = const Value.absent(),
+    Value<String?> groupId = const Value.absent(),
+    bool? enabled,
+    String? createdAt,
+    bool? done,
+  }) => PlanBlockRow(
+    id: id ?? this.id,
+    kind: kind ?? this.kind,
+    weekday: weekday ?? this.weekday,
+    startMinute: startMinute.present ? startMinute.value : this.startMinute,
+    durationMinutes: durationMinutes ?? this.durationMinutes,
+    tagId: tagId.present ? tagId.value : this.tagId,
+    groupId: groupId.present ? groupId.value : this.groupId,
+    enabled: enabled ?? this.enabled,
+    createdAt: createdAt ?? this.createdAt,
+    done: done ?? this.done,
+  );
+  PlanBlockRow copyWithCompanion(PlanBlocksCompanion data) {
+    return PlanBlockRow(
+      id: data.id.present ? data.id.value : this.id,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      weekday: data.weekday.present ? data.weekday.value : this.weekday,
+      startMinute: data.startMinute.present
+          ? data.startMinute.value
+          : this.startMinute,
+      durationMinutes: data.durationMinutes.present
+          ? data.durationMinutes.value
+          : this.durationMinutes,
+      tagId: data.tagId.present ? data.tagId.value : this.tagId,
+      groupId: data.groupId.present ? data.groupId.value : this.groupId,
+      enabled: data.enabled.present ? data.enabled.value : this.enabled,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      done: data.done.present ? data.done.value : this.done,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanBlockRow(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('weekday: $weekday, ')
+          ..write('startMinute: $startMinute, ')
+          ..write('durationMinutes: $durationMinutes, ')
+          ..write('tagId: $tagId, ')
+          ..write('groupId: $groupId, ')
+          ..write('enabled: $enabled, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('done: $done')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    kind,
+    weekday,
+    startMinute,
+    durationMinutes,
+    tagId,
+    groupId,
+    enabled,
+    createdAt,
+    done,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PlanBlockRow &&
+          other.id == this.id &&
+          other.kind == this.kind &&
+          other.weekday == this.weekday &&
+          other.startMinute == this.startMinute &&
+          other.durationMinutes == this.durationMinutes &&
+          other.tagId == this.tagId &&
+          other.groupId == this.groupId &&
+          other.enabled == this.enabled &&
+          other.createdAt == this.createdAt &&
+          other.done == this.done);
+}
+
+class PlanBlocksCompanion extends UpdateCompanion<PlanBlockRow> {
+  final Value<String> id;
+  final Value<String> kind;
+  final Value<int> weekday;
+  final Value<int?> startMinute;
+  final Value<int> durationMinutes;
+  final Value<String?> tagId;
+  final Value<String?> groupId;
+  final Value<bool> enabled;
+  final Value<String> createdAt;
+  final Value<bool> done;
+  final Value<int> rowid;
+  const PlanBlocksCompanion({
+    this.id = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.weekday = const Value.absent(),
+    this.startMinute = const Value.absent(),
+    this.durationMinutes = const Value.absent(),
+    this.tagId = const Value.absent(),
+    this.groupId = const Value.absent(),
+    this.enabled = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.done = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PlanBlocksCompanion.insert({
+    required String id,
+    this.kind = const Value.absent(),
+    required int weekday,
+    this.startMinute = const Value.absent(),
+    required int durationMinutes,
+    this.tagId = const Value.absent(),
+    this.groupId = const Value.absent(),
+    this.enabled = const Value.absent(),
+    required String createdAt,
+    this.done = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       weekday = Value(weekday),
+       durationMinutes = Value(durationMinutes),
+       createdAt = Value(createdAt);
+  static Insertable<PlanBlockRow> custom({
+    Expression<String>? id,
+    Expression<String>? kind,
+    Expression<int>? weekday,
+    Expression<int>? startMinute,
+    Expression<int>? durationMinutes,
+    Expression<String>? tagId,
+    Expression<String>? groupId,
+    Expression<bool>? enabled,
+    Expression<String>? createdAt,
+    Expression<bool>? done,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (weekday != null) 'weekday': weekday,
+      if (startMinute != null) 'start_minute': startMinute,
+      if (durationMinutes != null) 'duration_minutes': durationMinutes,
+      if (tagId != null) 'tag_id': tagId,
+      if (groupId != null) 'group_id': groupId,
+      if (enabled != null) 'enabled': enabled,
+      if (createdAt != null) 'created_at': createdAt,
+      if (done != null) 'done': done,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PlanBlocksCompanion copyWith({
+    Value<String>? id,
+    Value<String>? kind,
+    Value<int>? weekday,
+    Value<int?>? startMinute,
+    Value<int>? durationMinutes,
+    Value<String?>? tagId,
+    Value<String?>? groupId,
+    Value<bool>? enabled,
+    Value<String>? createdAt,
+    Value<bool>? done,
+    Value<int>? rowid,
+  }) {
+    return PlanBlocksCompanion(
+      id: id ?? this.id,
+      kind: kind ?? this.kind,
+      weekday: weekday ?? this.weekday,
+      startMinute: startMinute ?? this.startMinute,
+      durationMinutes: durationMinutes ?? this.durationMinutes,
+      tagId: tagId ?? this.tagId,
+      groupId: groupId ?? this.groupId,
+      enabled: enabled ?? this.enabled,
+      createdAt: createdAt ?? this.createdAt,
+      done: done ?? this.done,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (weekday.present) {
+      map['weekday'] = Variable<int>(weekday.value);
+    }
+    if (startMinute.present) {
+      map['start_minute'] = Variable<int>(startMinute.value);
+    }
+    if (durationMinutes.present) {
+      map['duration_minutes'] = Variable<int>(durationMinutes.value);
+    }
+    if (tagId.present) {
+      map['tag_id'] = Variable<String>(tagId.value);
+    }
+    if (groupId.present) {
+      map['group_id'] = Variable<String>(groupId.value);
+    }
+    if (enabled.present) {
+      map['enabled'] = Variable<bool>(enabled.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (done.present) {
+      map['done'] = Variable<bool>(done.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanBlocksCompanion(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('weekday: $weekday, ')
+          ..write('startMinute: $startMinute, ')
+          ..write('durationMinutes: $durationMinutes, ')
+          ..write('tagId: $tagId, ')
+          ..write('groupId: $groupId, ')
+          ..write('enabled: $enabled, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('done: $done, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -6797,6 +7427,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $CozyDiaryEntriesTable cozyDiaryEntries = $CozyDiaryEntriesTable(
     this,
   );
+  late final $PlanBlocksTable planBlocks = $PlanBlocksTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -6816,6 +7447,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     cozyFurniture,
     cozyUnlockedCollectibles,
     cozyDiaryEntries,
+    planBlocks,
   ];
 }
 
@@ -8782,8 +9414,7 @@ typedef $$AppSettingsTableCreateCompanionBuilder =
       Value<int> graceSeconds,
       Value<bool> lockScreenCountsAsDistraction,
       Value<bool> focusModeSync,
-      Value<bool> dailyReminderEnabled,
-      Value<String> dailyReminderTime,
+      Value<bool> scheduleEnabled,
       Value<String> animationQuality,
       Value<String> nickname,
       Value<String?> cloudSyncedEmail,
@@ -8800,8 +9431,7 @@ typedef $$AppSettingsTableUpdateCompanionBuilder =
       Value<int> graceSeconds,
       Value<bool> lockScreenCountsAsDistraction,
       Value<bool> focusModeSync,
-      Value<bool> dailyReminderEnabled,
-      Value<String> dailyReminderTime,
+      Value<bool> scheduleEnabled,
       Value<String> animationQuality,
       Value<String> nickname,
       Value<String?> cloudSyncedEmail,
@@ -8858,13 +9488,8 @@ class $$AppSettingsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<bool> get dailyReminderEnabled => $composableBuilder(
-    column: $table.dailyReminderEnabled,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<String> get dailyReminderTime => $composableBuilder(
-    column: $table.dailyReminderTime,
+  ColumnFilters<bool> get scheduleEnabled => $composableBuilder(
+    column: $table.scheduleEnabled,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -8943,13 +9568,8 @@ class $$AppSettingsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<bool> get dailyReminderEnabled => $composableBuilder(
-    column: $table.dailyReminderEnabled,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<String> get dailyReminderTime => $composableBuilder(
-    column: $table.dailyReminderTime,
+  ColumnOrderings<bool> get scheduleEnabled => $composableBuilder(
+    column: $table.scheduleEnabled,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -9022,13 +9642,8 @@ class $$AppSettingsTableAnnotationComposer
     builder: (column) => column,
   );
 
-  GeneratedColumn<bool> get dailyReminderEnabled => $composableBuilder(
-    column: $table.dailyReminderEnabled,
-    builder: (column) => column,
-  );
-
-  GeneratedColumn<String> get dailyReminderTime => $composableBuilder(
-    column: $table.dailyReminderTime,
+  GeneratedColumn<bool> get scheduleEnabled => $composableBuilder(
+    column: $table.scheduleEnabled,
     builder: (column) => column,
   );
 
@@ -9096,8 +9711,7 @@ class $$AppSettingsTableTableManager
                 Value<bool> lockScreenCountsAsDistraction =
                     const Value.absent(),
                 Value<bool> focusModeSync = const Value.absent(),
-                Value<bool> dailyReminderEnabled = const Value.absent(),
-                Value<String> dailyReminderTime = const Value.absent(),
+                Value<bool> scheduleEnabled = const Value.absent(),
                 Value<String> animationQuality = const Value.absent(),
                 Value<String> nickname = const Value.absent(),
                 Value<String?> cloudSyncedEmail = const Value.absent(),
@@ -9112,8 +9726,7 @@ class $$AppSettingsTableTableManager
                 graceSeconds: graceSeconds,
                 lockScreenCountsAsDistraction: lockScreenCountsAsDistraction,
                 focusModeSync: focusModeSync,
-                dailyReminderEnabled: dailyReminderEnabled,
-                dailyReminderTime: dailyReminderTime,
+                scheduleEnabled: scheduleEnabled,
                 animationQuality: animationQuality,
                 nickname: nickname,
                 cloudSyncedEmail: cloudSyncedEmail,
@@ -9131,8 +9744,7 @@ class $$AppSettingsTableTableManager
                 Value<bool> lockScreenCountsAsDistraction =
                     const Value.absent(),
                 Value<bool> focusModeSync = const Value.absent(),
-                Value<bool> dailyReminderEnabled = const Value.absent(),
-                Value<String> dailyReminderTime = const Value.absent(),
+                Value<bool> scheduleEnabled = const Value.absent(),
                 Value<String> animationQuality = const Value.absent(),
                 Value<String> nickname = const Value.absent(),
                 Value<String?> cloudSyncedEmail = const Value.absent(),
@@ -9147,8 +9759,7 @@ class $$AppSettingsTableTableManager
                 graceSeconds: graceSeconds,
                 lockScreenCountsAsDistraction: lockScreenCountsAsDistraction,
                 focusModeSync: focusModeSync,
-                dailyReminderEnabled: dailyReminderEnabled,
-                dailyReminderTime: dailyReminderTime,
+                scheduleEnabled: scheduleEnabled,
                 animationQuality: animationQuality,
                 nickname: nickname,
                 cloudSyncedEmail: cloudSyncedEmail,
@@ -9190,6 +9801,7 @@ typedef $$AppStateTableCreateCompanionBuilder =
       Value<String> lastTagId,
       Value<String> lastTimerMode,
       Value<String?> activeFocusSnapshot,
+      Value<String> planStartedJson,
     });
 typedef $$AppStateTableUpdateCompanionBuilder =
     AppStateCompanion Function({
@@ -9201,6 +9813,7 @@ typedef $$AppStateTableUpdateCompanionBuilder =
       Value<String> lastTagId,
       Value<String> lastTimerMode,
       Value<String?> activeFocusSnapshot,
+      Value<String> planStartedJson,
     });
 
 class $$AppStateTableFilterComposer
@@ -9249,6 +9862,11 @@ class $$AppStateTableFilterComposer
 
   ColumnFilters<String> get activeFocusSnapshot => $composableBuilder(
     column: $table.activeFocusSnapshot,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get planStartedJson => $composableBuilder(
+    column: $table.planStartedJson,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -9301,6 +9919,11 @@ class $$AppStateTableOrderingComposer
     column: $table.activeFocusSnapshot,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get planStartedJson => $composableBuilder(
+    column: $table.planStartedJson,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$AppStateTableAnnotationComposer
@@ -9345,6 +9968,11 @@ class $$AppStateTableAnnotationComposer
     column: $table.activeFocusSnapshot,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get planStartedJson => $composableBuilder(
+    column: $table.planStartedJson,
+    builder: (column) => column,
+  );
 }
 
 class $$AppStateTableTableManager
@@ -9386,6 +10014,7 @@ class $$AppStateTableTableManager
                 Value<String> lastTagId = const Value.absent(),
                 Value<String> lastTimerMode = const Value.absent(),
                 Value<String?> activeFocusSnapshot = const Value.absent(),
+                Value<String> planStartedJson = const Value.absent(),
               }) => AppStateCompanion(
                 id: id,
                 hasSeenOnboarding: hasSeenOnboarding,
@@ -9395,6 +10024,7 @@ class $$AppStateTableTableManager
                 lastTagId: lastTagId,
                 lastTimerMode: lastTimerMode,
                 activeFocusSnapshot: activeFocusSnapshot,
+                planStartedJson: planStartedJson,
               ),
           createCompanionCallback:
               ({
@@ -9406,6 +10036,7 @@ class $$AppStateTableTableManager
                 Value<String> lastTagId = const Value.absent(),
                 Value<String> lastTimerMode = const Value.absent(),
                 Value<String?> activeFocusSnapshot = const Value.absent(),
+                Value<String> planStartedJson = const Value.absent(),
               }) => AppStateCompanion.insert(
                 id: id,
                 hasSeenOnboarding: hasSeenOnboarding,
@@ -9415,6 +10046,7 @@ class $$AppStateTableTableManager
                 lastTagId: lastTagId,
                 lastTimerMode: lastTimerMode,
                 activeFocusSnapshot: activeFocusSnapshot,
+                planStartedJson: planStartedJson,
               ),
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
@@ -10311,6 +10943,305 @@ typedef $$CozyDiaryEntriesTableProcessedTableManager =
       CozyDiaryEntryRow,
       PrefetchHooks Function()
     >;
+typedef $$PlanBlocksTableCreateCompanionBuilder =
+    PlanBlocksCompanion Function({
+      required String id,
+      Value<String> kind,
+      required int weekday,
+      Value<int?> startMinute,
+      required int durationMinutes,
+      Value<String?> tagId,
+      Value<String?> groupId,
+      Value<bool> enabled,
+      required String createdAt,
+      Value<bool> done,
+      Value<int> rowid,
+    });
+typedef $$PlanBlocksTableUpdateCompanionBuilder =
+    PlanBlocksCompanion Function({
+      Value<String> id,
+      Value<String> kind,
+      Value<int> weekday,
+      Value<int?> startMinute,
+      Value<int> durationMinutes,
+      Value<String?> tagId,
+      Value<String?> groupId,
+      Value<bool> enabled,
+      Value<String> createdAt,
+      Value<bool> done,
+      Value<int> rowid,
+    });
+
+class $$PlanBlocksTableFilterComposer
+    extends Composer<_$AppDatabase, $PlanBlocksTable> {
+  $$PlanBlocksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get weekday => $composableBuilder(
+    column: $table.weekday,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get startMinute => $composableBuilder(
+    column: $table.startMinute,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get durationMinutes => $composableBuilder(
+    column: $table.durationMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tagId => $composableBuilder(
+    column: $table.tagId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get groupId => $composableBuilder(
+    column: $table.groupId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get enabled => $composableBuilder(
+    column: $table.enabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get done => $composableBuilder(
+    column: $table.done,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PlanBlocksTableOrderingComposer
+    extends Composer<_$AppDatabase, $PlanBlocksTable> {
+  $$PlanBlocksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get weekday => $composableBuilder(
+    column: $table.weekday,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get startMinute => $composableBuilder(
+    column: $table.startMinute,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get durationMinutes => $composableBuilder(
+    column: $table.durationMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tagId => $composableBuilder(
+    column: $table.tagId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get groupId => $composableBuilder(
+    column: $table.groupId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get enabled => $composableBuilder(
+    column: $table.enabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get done => $composableBuilder(
+    column: $table.done,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PlanBlocksTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PlanBlocksTable> {
+  $$PlanBlocksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<int> get weekday =>
+      $composableBuilder(column: $table.weekday, builder: (column) => column);
+
+  GeneratedColumn<int> get startMinute => $composableBuilder(
+    column: $table.startMinute,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get durationMinutes => $composableBuilder(
+    column: $table.durationMinutes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get tagId =>
+      $composableBuilder(column: $table.tagId, builder: (column) => column);
+
+  GeneratedColumn<String> get groupId =>
+      $composableBuilder(column: $table.groupId, builder: (column) => column);
+
+  GeneratedColumn<bool> get enabled =>
+      $composableBuilder(column: $table.enabled, builder: (column) => column);
+
+  GeneratedColumn<String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get done =>
+      $composableBuilder(column: $table.done, builder: (column) => column);
+}
+
+class $$PlanBlocksTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PlanBlocksTable,
+          PlanBlockRow,
+          $$PlanBlocksTableFilterComposer,
+          $$PlanBlocksTableOrderingComposer,
+          $$PlanBlocksTableAnnotationComposer,
+          $$PlanBlocksTableCreateCompanionBuilder,
+          $$PlanBlocksTableUpdateCompanionBuilder,
+          (
+            PlanBlockRow,
+            BaseReferences<_$AppDatabase, $PlanBlocksTable, PlanBlockRow>,
+          ),
+          PlanBlockRow,
+          PrefetchHooks Function()
+        > {
+  $$PlanBlocksTableTableManager(_$AppDatabase db, $PlanBlocksTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PlanBlocksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PlanBlocksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PlanBlocksTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<int> weekday = const Value.absent(),
+                Value<int?> startMinute = const Value.absent(),
+                Value<int> durationMinutes = const Value.absent(),
+                Value<String?> tagId = const Value.absent(),
+                Value<String?> groupId = const Value.absent(),
+                Value<bool> enabled = const Value.absent(),
+                Value<String> createdAt = const Value.absent(),
+                Value<bool> done = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PlanBlocksCompanion(
+                id: id,
+                kind: kind,
+                weekday: weekday,
+                startMinute: startMinute,
+                durationMinutes: durationMinutes,
+                tagId: tagId,
+                groupId: groupId,
+                enabled: enabled,
+                createdAt: createdAt,
+                done: done,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                Value<String> kind = const Value.absent(),
+                required int weekday,
+                Value<int?> startMinute = const Value.absent(),
+                required int durationMinutes,
+                Value<String?> tagId = const Value.absent(),
+                Value<String?> groupId = const Value.absent(),
+                Value<bool> enabled = const Value.absent(),
+                required String createdAt,
+                Value<bool> done = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PlanBlocksCompanion.insert(
+                id: id,
+                kind: kind,
+                weekday: weekday,
+                startMinute: startMinute,
+                durationMinutes: durationMinutes,
+                tagId: tagId,
+                groupId: groupId,
+                enabled: enabled,
+                createdAt: createdAt,
+                done: done,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PlanBlocksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PlanBlocksTable,
+      PlanBlockRow,
+      $$PlanBlocksTableFilterComposer,
+      $$PlanBlocksTableOrderingComposer,
+      $$PlanBlocksTableAnnotationComposer,
+      $$PlanBlocksTableCreateCompanionBuilder,
+      $$PlanBlocksTableUpdateCompanionBuilder,
+      (
+        PlanBlockRow,
+        BaseReferences<_$AppDatabase, $PlanBlocksTable, PlanBlockRow>,
+      ),
+      PlanBlockRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -10346,4 +11277,6 @@ class $AppDatabaseManager {
       );
   $$CozyDiaryEntriesTableTableManager get cozyDiaryEntries =>
       $$CozyDiaryEntriesTableTableManager(_db, _db.cozyDiaryEntries);
+  $$PlanBlocksTableTableManager get planBlocks =>
+      $$PlanBlocksTableTableManager(_db, _db.planBlocks);
 }

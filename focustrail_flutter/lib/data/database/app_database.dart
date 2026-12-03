@@ -14,6 +14,7 @@ import 'tables/cozy_unlocked_collectibles.dart';
 import 'tables/focus_sessions.dart';
 import 'tables/focus_tags.dart';
 import 'tables/journal_entries.dart';
+import 'tables/plan_blocks.dart';
 import 'tables/souvenirs.dart';
 import 'tables/treks.dart';
 import 'tables/trip_photos.dart';
@@ -24,7 +25,8 @@ part 'app_database.g.dart';
 
 /// 应用数据库。
 ///
-/// schema v3：增量新增 CozyRoom 用户状态表，不修改既有 FocusTrail 表。
+/// schema v4：新增课表 `plan_blocks` 表 + `app_settings.schedule_enabled`
+/// （v3 为 CozyRoom 用户状态表）。
 @DriftDatabase(
   tables: <Type>[
     Treks,
@@ -41,6 +43,7 @@ part 'app_database.g.dart';
     CozyFurniture,
     CozyUnlockedCollectibles,
     CozyDiaryEntries,
+    PlanBlocks,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -50,7 +53,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.memory() : super(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -69,11 +72,30 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(cozyUnlockedCollectibles);
         await m.createTable(cozyDiaryEntries);
       }
+      if (from < 4) {
+        await m.createTable(planBlocks);
+        if (await _tableExists('app_settings')) {
+          await m.addColumn(appSettings, appSettings.scheduleEnabled);
+        }
+      }
+      if (from < 5) {
+        if (await _tableExists('app_state')) {
+          await m.addColumn(appState, appState.planStartedJson);
+        }
+      }
     },
     beforeOpen: (OpeningDetails details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },
   );
+
+  /// 旧库是否为极简测试库（缺少某些表）时，列迁移需要存在性守卫。
+  Future<bool> _tableExists(String name) async {
+    final QueryRow? row = await customSelect(
+      "SELECT name FROM sqlite_master WHERE type = 'table' AND name = '$name'",
+    ).getSingleOrNull();
+    return row != null;
+  }
 
   /// 保证单行表存在（幂等）。
   Future<void> ensureSingletonRows() async {
