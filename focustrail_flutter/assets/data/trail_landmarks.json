@@ -72,7 +72,7 @@
     },
     {
       "id": "lm-camino-river",
-      "routeId": "camino-sarria",
+      "routeId": "camino-frances",
       "name": "米尼奥河谷 Miño",
       "subtitle": "贝莱萨尔古石桥流域",
       "kind": "water",
@@ -82,7 +82,7 @@
     },
     {
       "id": "lm-camino-cathedral",
-      "routeId": "camino-sarria",
+      "routeId": "camino-frances",
       "name": "圣地亚哥老城广场",
       "subtitle": "世界遗产朝圣终点",
       "kind": "town",

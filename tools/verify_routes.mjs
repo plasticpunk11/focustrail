@@ -4,7 +4,7 @@
  * 评估 routes.json 里的示意折线是否贴合真实路线。
  *
  * 输出：
- *   docs/route-verification.md            人读报告
+ *   tools/route-verification.md           人读报告
  *   tools/.cache/verify-summary.json      机器可读摘要（供 rebuild 脚本复用）
  *   tools/.cache/brouter/<id>.json        BRouter 原始响缓存
  *
@@ -17,7 +17,7 @@ const ROOT = process.cwd();
 const ROUTES_JSON = path.join(ROOT, 'focustrail_flutter/assets/data/routes.json');
 const CACHE_DIR = path.join(ROOT, 'tools/.cache/brouter');
 const SUMMARY = path.join(ROOT, 'tools/.cache/verify-summary.json');
-const REPORT = path.join(ROOT, 'docs/route-verification.md');
+const REPORT = path.join(ROOT, 'tools/route-verification.md');
 const REFRESH = process.argv.includes('--refresh');
 const BROUTER = 'https://brouter.de/brouter';
 const PROFILE = 'trekking';

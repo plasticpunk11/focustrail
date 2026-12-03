@@ -188,28 +188,8 @@
       }
     },
     {
-      "id": "enc-fuji-3",
-      "routeId": "fuji-yoshida",
-      "milestoneIndex": 3,
-      "milestoneName": "剑峰山顶",
-      "kind": "vista",
-      "title": "剑峰御来光破晓",
-      "subtitle": "Goraiko Sunrise · 3776m",
-      "elevationM": 3776,
-      "story": "太平洋远方天际由靛蓝转为绯红，第一道日光跃出云层，在火山口壁洒下炽热金光。",
-      "motif": "vista",
-      "cabinPropKey": "alpine_cairn",
-      "palette": {
-        "skyTop": "#2e3e5e",
-        "skyBottom": "#f29f74",
-        "ridgeBack": "#5e4652",
-        "ridgeFront": "#281e24",
-        "accent": "#ffe07d"
-      }
-    },
-    {
       "id": "enc-camino-1",
-      "routeId": "camino-sarria",
+      "routeId": "camino-frances",
       "milestoneIndex": 1,
       "milestoneName": "波尔托马林",
       "kind": "wildlife",
@@ -229,7 +209,7 @@
     },
     {
       "id": "enc-camino-2",
-      "routeId": "camino-sarria",
+      "routeId": "camino-frances",
       "milestoneIndex": 2,
       "milestoneName": "梅利德 Melide",
       "kind": "wildlife",
@@ -249,7 +229,7 @@
     },
     {
       "id": "enc-camino-3",
-      "routeId": "camino-sarria",
+      "routeId": "camino-frances",
       "milestoneIndex": 3,
       "milestoneName": "圣地亚哥大教堂",
       "kind": "vista",

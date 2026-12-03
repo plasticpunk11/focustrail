@@ -24,7 +24,7 @@
  *   node tools/route-check.mjs --only=fuji-yoshida,everest-ebc
  *
  * 输出：控制台分区表 + tools/.cache/route-check-summary.json
- * 更详细人读报告：node tools/verify_routes.mjs → docs/route-verification.md
+ * 更详细人读报告：node tools/verify_routes.mjs → tools/route-verification.md
  *
  * 容错原则：任一真值源/网络/解析失败 → 该源标“不可用”并降级，不影响其他路线与其他真值，绝不把“没抓到”当成“轨迹错”。
  */
@@ -559,7 +559,7 @@ async function main() {
     )
   );
   console.log(`\n机器可读摘要：${path.relative(ROOT, SUMMARY)}`);
-  console.log('详细人读报告：node tools/verify_routes.mjs  →  docs/route-verification.md');
+  console.log('详细人读报告：node tools/verify_routes.mjs  →  tools/route-verification.md');
 
   const l1Fail = l1.filter((r) => r.level === 'FAIL');
   const l1Warn = l1.filter((r) => r.level === 'WARN');
