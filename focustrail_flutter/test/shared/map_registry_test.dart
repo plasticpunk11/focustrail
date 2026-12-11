@@ -1,4 +1,4 @@
-import 'package:flutter/services.dart';
+﻿import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/core/utils/geo.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
@@ -22,90 +22,49 @@ void main() {
     test('测试环境不挂载平台地图视图', () {
       expect(mapRuntimeSupported, isFalse);
     });
-
-    test('图层菜单包含五种底图', () {
-      expect(MapStyleRegistry.layerOptions, hasLength(5));
-      expect(
-        MapStyleRegistry.layerOptions.map(
-          (MapStyleOption option) => option.label,
-        ),
-        <String>['标准路网', '地形图', 'OSM 标准', '暗色底图', '浅色底图'],
-      );
-      for (final MapStyleOption option in MapStyleRegistry.layerOptions) {
-        expect(MapStyleRegistry.optionFor(option.style), same(option));
-      }
-      // 菜单外遗留值回退到标准路网。
-      expect(
-        MapStyleRegistry.optionFor(MapStyle.satellite),
-        same(MapStyleRegistry.layerOptions.first),
-      );
-    });
   });
 
   group('样式解析', () {
-    test('6 种 mapStyle 解析到对应底图且不随主题切换', () {
+    test('底图收敛为 GoMap 家族：随主题深浅切换', () {
+      final MapStyleSpec light = MapStyleRegistry.resolve(
+        theme: AppThemeMode.light,
+      );
+      final MapStyleSpec dark = MapStyleRegistry.resolve(
+        theme: AppThemeMode.dark,
+      );
+      expect(light.variant, MapStyleRegistry.gomapLightVariant);
+      expect(light.styleString, MapStyleRegistry.gomapLightAsset);
+      expect(light.isDarkSurface, isFalse);
+      expect(light.attribution, isNotEmpty);
+      expect(dark.variant, MapStyleRegistry.gomapDarkVariant);
+      expect(dark.styleString, MapStyleRegistry.gomapDarkAsset);
+      expect(dark.isDarkSurface, isTrue);
+      expect(dark.attribution, isNotEmpty);
+    });
+
+    test('专注模式保留同一底图，仅叠加专注配色与 3D 图层', () {
       for (final AppThemeMode theme in AppThemeMode.values) {
-        for (final MapStyle style in MapStyle.values) {
-          for (final bool focusMode in <bool>[false, true]) {
-            final MapStyleSpec spec = MapStyleRegistry.resolve(
-              mapStyle: style,
-              theme: theme,
-              focusMode: focusMode,
-            );
-            final ({String styleString, String variant, bool dark}) expected =
-                switch (style) {
-                  MapStyle.auto || MapStyle.satellite => (
-                    styleString: libertyStyleUrl,
-                    variant: libertyVariant,
-                    dark: false,
-                  ),
-                  MapStyle.topo => (
-                    styleString: topoStyleAsset,
-                    variant: topoVariant,
-                    dark: false,
-                  ),
-                  MapStyle.osm => (
-                    styleString: osmStyleAsset,
-                    variant: osmVariant,
-                    dark: false,
-                  ),
-                  MapStyle.cartoDark => (
-                    styleString: cartoDarkStyleUrl,
-                    variant: cartoDarkVariant,
-                    dark: true,
-                  ),
-                  MapStyle.cartoLight => (
-                    styleString: cartoLightStyleUrl,
-                    variant: cartoLightVariant,
-                    dark: false,
-                  ),
-                };
-            expect(spec.styleString, expected.styleString);
-            expect(spec.variant, expected.variant);
-            expect(spec.isDarkSurface, expected.dark);
-            expect(spec.attribution, isNotEmpty, reason: '$style/$theme');
-          }
-        }
+        final MapStyleSpec base = MapStyleRegistry.resolve(theme: theme);
+        final MapStyleSpec focus = MapStyleRegistry.resolve(
+          theme: theme,
+          focusMode: true,
+        );
+        expect(focus.variant, base.variant, reason: theme.name);
+        expect(focus.styleString, base.styleString, reason: theme.name);
+        expect(focus.isDarkSurface, base.isDarkSurface, reason: theme.name);
       }
     });
 
-    test('标准路网不随明暗主题或专注模式切换', () {
-      final MapStyleSpec dark = MapStyleRegistry.resolve(
-        mapStyle: MapStyle.auto,
-        theme: AppThemeMode.dark,
-      );
-      final MapStyleSpec light = MapStyleRegistry.resolve(
-        mapStyle: MapStyle.auto,
-        theme: AppThemeMode.light,
-      );
-      final MapStyleSpec focus = MapStyleRegistry.resolve(
-        mapStyle: MapStyle.auto,
-        theme: AppThemeMode.light,
-        focusMode: true,
-      );
-      expect(dark.variant, light.variant);
-      expect(dark.styleString, light.styleString);
-      expect(focus.variant, dark.variant);
+    test('GoMap 样式资产存在且可解析', () async {
+      for (final String variant in <String>[
+        MapStyleRegistry.gomapLightVariant,
+        MapStyleRegistry.gomapDarkVariant,
+      ]) {
+        final String raw = await rootBundle.loadString(
+          'assets/mapstyles/$variant.json',
+        );
+        expect(raw, contains('"version": 8'));
+      }
     });
 
     test('矢量样式资产存在且可解析', () async {
@@ -149,13 +108,13 @@ void main() {
       expect(camera.zoom, lessThanOrEqualTo(12));
     });
 
-    test('全球视野包含 10 条路线，局部视野只含对应路线', () {
+    test('全球视野包含 18 条路线，局部视野只含对应路线', () {
       final MapViewBounds global = MapViewBounds.fromGeoBounds(
         globalTrailBounds,
       );
       expect(
         visibleRouteIds(routes: catalog.routes, bounds: global),
-        hasLength(10),
+        hasLength(18),
       );
 
       final Route wugong = catalog.requireRoute('wugongshan-classic');
@@ -176,7 +135,7 @@ void main() {
         selectedRouteId: 'wugongshan-classic',
       );
       final List<Object?> features = json['features']! as List<Object?>;
-      expect(features, hasLength(10));
+      expect(features, hasLength(catalog.routes.length));
       final Map<String, Object?> first =
           features.first! as Map<String, Object?>;
       final Map<String, Object?> props =
@@ -246,7 +205,7 @@ void main() {
         completedRouteIds: <String>{'xiangshan-loop'},
         selectedRouteId: 'wugongshan-classic',
       );
-      expect(pins, hasLength(10));
+      expect(pins, hasLength(catalog.routes.length));
       final TrailMarkerSpec completed = pins.firstWhere(
         (TrailMarkerSpec m) => m.routeId == 'xiangshan-loop',
       );
@@ -262,11 +221,21 @@ void main() {
         completedRouteIds: <String>{'xiangshan-loop'},
         selectedRouteId: 'wugongshan-classic',
       );
-      expect(endpoints, hasLength(catalog.routes.length * 2));
+      int expectedEndpoints = 0;
+      int expectedEnds = 0;
+      for (final route in catalog.routes) {
+        if (routeIsLoop(route)) {
+          expectedEndpoints += 1;
+        } else {
+          expectedEndpoints += 2;
+          expectedEnds += 1;
+        }
+      }
+      expect(endpoints, hasLength(expectedEndpoints));
       final List<TrailMarkerSpec> ends = endpoints
           .where((TrailMarkerSpec m) => m.isEnd)
           .toList(growable: false);
-      expect(ends, hasLength(catalog.routes.length));
+      expect(ends, hasLength(expectedEnds));
       for (final TrailMarkerSpec end in ends) {
         expect(end.completed, end.routeId == 'xiangshan-loop');
       }

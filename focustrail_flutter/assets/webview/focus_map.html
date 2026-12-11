@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>专注页 · WebView 真 3D</title>
+<link rel="stylesheet" href="maplibre-gl.css">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0b0d0f;
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;-webkit-user-select:none;user-select:none}
+  #map{position:absolute;inset:0}
+  .mk{will-change:transform}
+  /* 徒步者：蓝色脉冲环 */
+  .hiker{width:16px;height:16px;border-radius:50%;background:#0EA5E9;border:3px solid #fff;
+    box-shadow:0 0 0 6px rgba(14,165,233,.28),0 2px 8px rgba(0,0,0,.55)}
+  /* 队友头像：圆形，边框区分自己 */
+  .mate{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:#334155;color:#fff;font-size:12px;font-weight:600;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+  .mate.self{background:#0A0A0B;border-color:#38bdf8}
+  .mate.resting{opacity:.55}
+  .mate .nm{position:absolute;top:30px;left:50%;transform:translateX(-50%);white-space:nowrap;
+    font-size:10px;color:#fff;background:rgba(15,20,28,.72);padding:1px 6px;border-radius:8px}
+  /* 地标徽标 */
+  .lm{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.92);border-radius:9px;
+    padding:2px 7px;font-size:10px;color:#0f172a;box-shadow:0 2px 6px rgba(0,0,0,.25);white-space:nowrap}
+  .lm .gl{font-size:11px;font-weight:700}
+  /* 起终点圆环 */
+  .ep{width:18px;height:18px;border-radius:50%;border:2px solid #0EA5E9;background:rgba(255,255,255,.9);
+    box-shadow:0 0 0 4px rgba(14,165,233,.25)}
+  .ep.end{background:#0EA5E9}
+  #badge{position:absolute;z-index:20;left:12px;bottom:12px;font-size:10px;color:#0b0d0f;
+    background:rgba(255,255,255,.82);padding:3px 9px;border-radius:20px;display:none}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="badge">WebView 真 3D</div>
+<script src="maplibre-gl.js"></script>
+<script>
+'use strict';
+/* ========= 专注页 WebView 真 3D（MapLibre GL JS + GoMap/AWS DEM + setTerrain） =========
+ * 与 Flutter 的协议：
+ *  Flutter -> JS : window.__focus.apply(msg | jsonString)
+ *      init      {styleJson?|styleUrl?, pitch, zoom, quality}  一次（可重复=切主题）
+ *      route     {coords:[[lng,lat]…], totalMeters, milestones:[{km,name}], landmarks:[{lat,lng,name,ele,kind}]}
+ *      progress  {walkedMeters, paused}                         1Hz
+ *      teammates {members:[{id,name,avatarId,runWalkedMeters,status,isSelf}]}
+ *      quality   {low:bool}
+ *  JS -> Flutter : FocusMap.postMessage(JSON)
+ *      ready / error{message} / tap / stats{fps}
+ * =============================================================================== */
+var AWS_DEM = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
+var toR = Math.PI / 180;
+
+var map = null;
+var ready = false;
+var queue = [];
+var hikerMarker = null;
+var mateMarkers = {};   // id -> Marker
+var landmarkMarkers = [];
+var endpointMarkers = [];
+var rafId = null;
+var lastTs = 0;
+var fpsAccum = 0, fpsCount = 0, fpsLastReport = 0;
+
+var S = {
+  coords: [], cum: [0], total: 0,
+  walked: 0, curWalked: 0, paused: false,
+  demo: false, speed: 0, styleReady: false, qualityLow: false
+};
+
+function post(type, extra) {
+  var payload = Object.assign({ type: type }, extra || {});
+  var str = JSON.stringify(payload);
+  if (window.FocusMap && window.FocusMap.postMessage) {
+    window.FocusMap.postMessage(str);
+  } else {
+    // 独立浏览器打开（无 Flutter 通道）
+    if (type === 'error' || type === 'ready') console.log('[focus_map]', str);
+  }
+}
+
+function hav(a, b) {
+  var R = 6371000;
+  var dLat = (b[1] - a[1]) * toR, dLon = (b[0] - a[0]) * toR;
+  var la1 = a[1] * toR, la2 = b[1] * toR;
+  var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(la1) * Math.cos(la2) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function rebuildCum() {
+  S.cum = [0];
+  for (var i = 1; i < S.coords.length; i++) S.cum[i] = S.cum[i - 1] + hav(S.coords[i - 1], S.coords[i]);
+  S.total = S.cum[S.coords.length - 1] || 1;
+}
+function bearingBetween(a, b) {
+  var dLon = (b[0] - a[0]) * toR, la = (a[1] + b[1]) / 2 * toR;
+  var east = dLon * Math.cos(la), north = (b[1] - a[1]) * toR;
+  var deg = Math.atan2(east, north) * 180 / Math.PI;
+  return (deg + 360) % 360;
+}
+function pointAt(dist) {
+  var n = S.coords.length;
+  if (n === 0) return { pos: [0, 0], idx: 0, bearing: 0 };
+  if (n === 1) return { pos: S.coords[0], idx: 0, bearing: 0 };
+  var i = 1; while (i < n && S.cum[i] < dist) i++;
+  if (i >= n) i = n - 1;
+  var seg = (S.cum[i] - S.cum[i - 1]) || 1;
+  var t = Math.min(1, Math.max(0, (dist - S.cum[i - 1]) / seg));
+  var a = S.coords[i - 1], b = S.coords[i];
+  return { pos: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], idx: i, bearing: bearingBetween(a, b) };
+}
+function fc(coords) { return { type: 'Feature', geometry: { type: 'LineString', coordinates: coords }, properties: {} }; }
+
+/* ---------- 地图构建 ---------- */
+function buildMap(opts) {
+  if (map) { try { map.remove(); } catch (e) {} }
+  ready = false;
+  map = new maplibregl.Map({
+    container: 'map',
+    style: opts.style,
+    center: opts.center || [0, 20],
+    zoom: opts.zoom || 13.4,
+    pitch: opts.pitch || 55,
+    bearing: 0,
+    maxPitch: 82,
+    attributionControl: true,
+    dragRotate: false
+  });
+  disableInteractions();
+  window.__map = map;
+  map.on('load', function () {
+    ensureTerrain();
+    addTrailLayers();
+    drawEndpoints();
+    drawLandmarks();
+    ready = true;
+    S.styleReady = true;
+    window.__ready = true;
+    post('ready');
+    flush();
+    resumeLoop();
+  });
+  map.on('error', function (e) {
+    var msg = (e && e.error && e.error.message) ? e.error.message : 'map error';
+    // 瓦片级错误不致命，仅记录
+    if (e && e.sourceId) return;
+    post('error', { message: msg });
+  });
+}
+
+function disableInteractions() {
+  map.dragPan.disable(); map.scrollZoom.disable(); map.boxZoom.disable();
+  map.dragRotate.disable(); map.keyboard.disable(); map.doubleClickZoom.disable();
+  map.touchZoomRotate.disable(); map.touchPitch.disable();
+  map.on('click', function () { post('tap'); });
+}
+
+function ensureTerrain() {
+  if (!map.getSource('dem')) {
+    map.addSource('dem', { type: 'raster-dem', tiles: [AWS_DEM], encoding: 'terrarium', tileSize: 256, maxzoom: 15 });
+  }
+  // GoMap 样式自带 hillshade-gomap：专注页隐藏之，改用统一 focus-hillshade，避免双层发脏。
+  if (map.getLayer('hillshade-gomap')) map.setLayoutProperty('hillshade-gomap', 'visibility', 'none');
+  if (!map.getLayer('focus-hillshade')) {
+    map.addLayer({
+      id: 'focus-hillshade', type: 'hillshade', source: 'dem',
+      paint: {
+        'hillshade-exaggeration': 0.55,
+        'hillshade-shadow-color': '#8da399',
+        'hillshade-highlight-color': '#ffffff',
+        'hillshade-accent-color': '#b7cbbd',
+        'hillshade-illumination-anchor': 'viewport'
+      }
+    });
+  }
+  if (!S.qualityLow) {
+    try { map.setTerrain({ source: 'dem', exaggeration: 1.2 }); } catch (e) { post('error', { message: 'terrain: ' + e }); }
+  }
+}
+
+function addTrailLayers() {
+  if (!map.getSource('remaining')) map.addSource('remaining', { type: 'geojson', data: fc([]) });
+  if (!map.getSource('walked')) map.addSource('walked', { type: 'geojson', data: fc([]) });
+  if (!map.getLayer('remaining')) map.addLayer({ id: 'remaining', type: 'line', source: 'remaining',
+    layout: { 'line-join': 'round', 'line-cap': 'round' },
+    paint: { 'line-color': '#94a3b8', 'line-width': 3, 'line-dasharray': [2, 2.2], 'line-opacity': 0.8 } });
+  if (!map.getLayer('walked')) map.addLayer({ id: 'walked', type: 'line', source: 'walked',
+    layout: { 'line-join': 'round', 'line-cap': 'round' },
+    paint: { 'line-color': '#0EA5E9', 'line-width': 5, 'line-opacity': 0.95, 'line-blur': 0.4 } });
+}
+
+function el(cls, html) { var d = document.createElement('div'); d.className = cls; if (html) d.innerHTML = html; return d; }
+
+function drawEndpoints() {
+  endpointMarkers.forEach(function (m) { m.remove(); }); endpointMarkers = [];
+  if (S.coords.length < 2) return;
+  var s = new maplibregl.Marker({ element: el('mk ep') }).setLngLat(S.coords[0]).addTo(map);
+  var e = new maplibregl.Marker({ element: el('mk ep end') }).setLngLat(S.coords[S.coords.length - 1]).addTo(map);
+  endpointMarkers = [s, e];
+}
+
+var GLYPH = { peak: '▲', water: '≈', pass: '◆', town: '●' };
+var GLYPH_COLOR = { peak: '#F59E0B', water: '#38BDF8', pass: '#FB923C', town: '#34D399' };
+function drawLandmarks() {
+  landmarkMarkers.forEach(function (m) { m.remove(); }); landmarkMarkers = [];
+  (S.landmarks || []).forEach(function (lm) {
+    var g = GLYPH[lm.kind] || '●';
+    var c = GLYPH_COLOR[lm.kind] || '#0EA5E9';
+    var html = '<span class="gl" style="color:' + c + '">' + g + '</span>' + (lm.name || '') +
+               (lm.ele != null ? ' <span style="color:#64748b">' + Math.round(lm.ele) + 'm</span>' : '');
+    var mk = new maplibregl.Marker({ element: el('mk lm', html) }).setLngLat([lm.lng, lm.lat]).addTo(map);
+    landmarkMarkers.push(mk);
+  });
+}
+
+function updateWalked(dist) {
+  if (!map || !map.getSource('walked')) return;
+  var p = pointAt(dist);
+  var walked = S.coords.slice(0, p.idx); walked.push(p.pos);
+  var rem = [p.pos].concat(S.coords.slice(p.idx));
+  map.getSource('walked').setData(walked.length >= 2 ? fc(walked) : fc([]));
+  map.getSource('remaining').setData(rem.length >= 2 ? fc(rem) : fc([]));
+  if (!hikerMarker) hikerMarker = new maplibregl.Marker({ element: el('mk hiker') }).setLngLat(p.pos).addTo(map);
+  else hikerMarker.setLngLat(p.pos);
+  if (!S.paused) map.jumpTo({ center: p.pos, bearing: p.bearing, pitch: map.getPitch() });
+}
+
+function updateTeammates() {
+  if (!map) return;
+  var seen = {};
+  (S.teammates || []).forEach(function (t) {
+    seen[t.id] = true;
+    var p = pointAt(t.runWalkedMeters || 0);
+    var mk = mateMarkers[t.id];
+    if (!mk) {
+      var cls = 'mk mate' + (t.isSelf ? ' self' : '') + (t.status === 'resting' ? ' resting' : '');
+      var initial = (t.name || '友').slice(0, 1);
+      var elm = el(cls, initial + '<span class="nm">' + (t.isSelf ? '我' : (t.name || '队友')) + '</span>');
+      mk = new maplibregl.Marker({ element: elm }).setLngLat(p.pos).addTo(map);
+      mateMarkers[t.id] = mk;
+    } else {
+      mk.setLngLat(p.pos);
+    }
+  });
+  Object.keys(mateMarkers).forEach(function (id) { if (!seen[id]) { mateMarkers[id].remove(); delete mateMarkers[id]; } });
+}
+
+/* ---------- 帧循环（含停帧省电） ---------- */
+function resumeLoop() {
+  if (rafId == null) { lastTs = 0; rafId = requestAnimationFrame(tick); }
+}
+function stopLoop() {
+  if (rafId != null) { cancelAnimationFrame(rafId); rafId = null; }
+}
+function tick(ts) {
+  var dt = lastTs ? Math.min(0.1, (ts - lastTs) / 1000) : 0;
+  lastTs = ts;
+  if (S.demo && !S.paused) {
+    S.walked += S.speed * dt;
+    if (S.walked >= S.total) S.walked -= S.total;
+  }
+  // 平滑逼近目标里程（1Hz 目标在 JS 内插值）
+  var diff = S.walked - S.curWalked;
+  S.curWalked += diff * Math.min(1, dt * 6);
+  if (Math.abs(diff) < 0.3) S.curWalked = S.walked;
+  updateWalked(S.curWalked);
+
+  // fps 统计
+  fpsAccum += dt; fpsCount++;
+  if (ts - fpsLastReport > 2000) {
+    post('stats', { fps: Math.round(fpsCount / Math.max(0.001, fpsAccum)) });
+    fpsAccum = 0; fpsCount = 0; fpsLastReport = ts;
+  }
+
+  // 停帧：暂停 / 已静止 且非 demo → 停止渲染省电（新消息到来会 resumeLoop）
+  var settled = Math.abs(S.walked - S.curWalked) < 0.3;
+  if (S.paused && settled && !S.demo) { stopLoop(); return; }
+  rafId = requestAnimationFrame(tick);
+}
+
+/* ---------- 协议处理 ---------- */
+function flush() { var q = queue; queue = []; q.forEach(handle); }
+
+function handle(m) {
+  if (!m || !m.type) return;
+  if (m.type === 'init') { onInit(m); return; }
+  if (!ready) { queue.push(m); return; }
+  switch (m.type) {
+    case 'route':
+      S.coords = m.coords || []; S.landmarks = m.landmarks || []; S.milestones = m.milestones || [];
+      rebuildCum(); drawEndpoints(); drawLandmarks();
+      if (map.getSource('walked')) updateWalked(S.curWalked);
+      break;
+    case 'progress':
+      if (typeof m.walkedMeters === 'number') S.walked = m.walkedMeters;
+      S.paused = !!m.paused;
+      resumeLoop();
+      break;
+    case 'teammates':
+      S.teammates = m.members || []; updateTeammates();
+      break;
+    case 'quality':
+      S.qualityLow = !!m.low;
+      if (map) { try { if (S.qualityLow) map.setTerrain(null); else map.setTerrain({ source: 'dem', exaggeration: 1.2 }); } catch (e) {} }
+      break;
+  }
+}
+
+function onInit(m) {
+  clearTimeout(driverTimer);
+  var style = m.style;
+  if (m.styleJson) { try { style = JSON.parse(m.styleJson); } catch (e) { post('error', { message: 'styleJson parse: ' + e }); } }
+  else if (m.styleUrl) { style = m.styleUrl; }
+  S.pitch = m.pitch || 55; S.zoom = m.zoom || 13.4; S.qualityLow = !!m.qualityLow;
+  if (map) {
+    // 切主题：只换样式，保留已发数据
+    try { map.setStyle(style); map.once('styledata', function () { ensureTerrain(); addTrailLayers(); }); }
+    catch (e) { post('error', { message: 'setStyle: ' + e }); }
+  } else {
+    buildMap({ style: style, pitch: S.pitch, zoom: S.zoom, center: S.coords[0] });
+  }
+}
+
+window.__focus = {
+  apply: function (msg) {
+    try { var m = (typeof msg === 'string') ? JSON.parse(msg) : msg; handle(m); }
+    catch (e) { post('error', { message: 'apply: ' + e }); }
+  }
+};
+
+/* ---------- 独立浏览器打开：自动 demo（Flutter 驱动则取消） ---------- */
+var driverTimer = setTimeout(function () { startDemo(); }, 1200);
+function startDemo() {
+  if (map) return;
+  document.getElementById('badge').style.display = 'block';
+  S.coords = [
+    [12.296049,46.612335],[12.296412,46.612223],[12.296761,46.613342],[12.297638,46.613599],[12.299151,46.613654],
+    [12.30163,46.614258],[12.304011,46.614184],[12.304961,46.61359],[12.307297,46.613509],[12.308434,46.613971],
+    [12.308697,46.614881],[12.309496,46.615577],[12.309974,46.616576],[12.31106,46.61784],[12.31081,46.618339],
+    [12.310284,46.619328],[12.310579,46.620751],[12.311838,46.623274],[12.313617,46.624252],[12.313567,46.628718],
+    [12.312529,46.630025],[12.311761,46.630622],[12.312575,46.634417],[12.311837,46.635135],[12.311518,46.636455],
+    [12.311061,46.636755],[12.311518,46.636455],[12.311837,46.635135],[12.312575,46.634417],[12.311761,46.630622],
+    [12.312529,46.630025],[12.313567,46.628718],[12.313617,46.624252],[12.311838,46.623274],[12.310579,46.620751],
+    [12.310284,46.619328],[12.31081,46.618339],[12.31106,46.61784],[12.309974,46.616576],[12.309496,46.615577],
+    [12.308697,46.614881],[12.308434,46.613971],[12.307297,46.613509],[12.304961,46.61359],[12.304011,46.614184],
+    [12.30163,46.614258],[12.299151,46.613654],[12.297638,46.613599],[12.296761,46.613342],[12.296412,46.612223],
+    [12.296049,46.612335]
+  ];
+  S.landmarks = [
+    { lng: 12.3005, lat: 46.6188, name: '三峰观景台', ele: 2320, kind: 'peak' },
+    { lng: 12.3118, lat: 46.6368, name: '山屋', ele: 2300, kind: 'town' }
+  ];
+  rebuildCum();
+  S.demo = true; S.speed = S.total / 60;
+  buildMap({ style: 'https://tiles.openfreemap.org/styles/liberty', pitch: 55, zoom: 13.6, center: S.coords[0] });
+}
+</script>
+</body>
+</html>

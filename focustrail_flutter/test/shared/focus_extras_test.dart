@@ -5,6 +5,7 @@ import 'package:focustrail_flutter/core/utils/geo.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/route.dart';
+import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
 import 'package:focustrail_flutter/shared/map/focus_extras.dart';
 import 'package:focustrail_flutter/shared/map/style_registry.dart';
 import 'package:focustrail_flutter/shared/map/trail_map.dart';
@@ -40,7 +41,7 @@ void main() {
       expect(computeForwardBearing(single, 0), 342);
     });
 
-    test('相机位姿使用 tilt 62 / 当前位置 / 前进方向', () {
+    test('相机位姿使用 tilt 50 / 当前位置 / 前进方向', () {
       const double zoom = 13.6;
       const double walked = 5000;
       final CameraPosition camera = FocusCamera.positionFor(
@@ -49,7 +50,7 @@ void main() {
         zoom: zoom,
       );
       final TrackPosition position = getPositionAtMeters(track, walked);
-      expect(camera.tilt, 62);
+      expect(camera.tilt, 50);
       expect(
         camera.bearing,
         closeTo(computeForwardBearing(track, walked), 1e-9),
@@ -98,41 +99,40 @@ void main() {
     });
 
     test('专注模式保留所选底图，仅叠加专注配色与 3D 图层', () {
-      for (final MapStyle style in MapStyle.values) {
-        final MapStyleSpec base = MapStyleRegistry.resolve(
-          mapStyle: style,
-          theme: AppThemeMode.dark,
-        );
+      for (final AppThemeMode theme in AppThemeMode.values) {
+        final MapStyleSpec base = MapStyleRegistry.resolve(theme: theme);
         final MapStyleSpec focus = MapStyleRegistry.resolve(
-          mapStyle: style,
-          theme: AppThemeMode.dark,
+          theme: theme,
           focusMode: true,
         );
-        expect(focus.variant, base.variant, reason: style.name);
-        expect(focus.styleString, base.styleString, reason: style.name);
-        expect(focus.isDarkSurface, base.isDarkSurface, reason: style.name);
+        expect(focus.variant, base.variant, reason: theme.name);
+        expect(focus.styleString, base.styleString, reason: theme.name);
+        expect(focus.isDarkSurface, base.isDarkSurface, reason: theme.name);
       }
     });
   });
 
   testWidgets('专注页挂载 TrailMap 且离线环境仍有轨迹示意', (WidgetTester tester) async {
     await tester.pumpWidget(
-      Directionality(
-        textDirection: TextDirection.ltr,
-        child: DesignTokensScope(
-          tokens: DesignTokens.dark,
-          child: ColoredBox(
-            color: DesignTokens.dark.bgCanvas,
-            child: SizedBox(
-              width: 390,
-              height: 420,
-              child: TrailMap(
-                mode: TrailMapMode.focus,
-                mapStyle: MapStyle.auto,
-                theme: AppThemeMode.dark,
-                route: route,
-                landmarks: catalog.landmarks,
-                walkedMeters: 4200,
+      Localizations(
+        locale: const Locale('zh'),
+        delegates: AppLocalizations.localizationsDelegates,
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: DesignTokensScope(
+            tokens: DesignTokens.dark,
+            child: ColoredBox(
+              color: DesignTokens.dark.bgCanvas,
+              child: SizedBox(
+                width: 390,
+                height: 420,
+                child: TrailMap(
+                  mode: TrailMapMode.focus,
+                  theme: AppThemeMode.dark,
+                  route: route,
+                  landmarks: catalog.landmarks,
+                  walkedMeters: 4200,
+                ),
               ),
             ),
           ),

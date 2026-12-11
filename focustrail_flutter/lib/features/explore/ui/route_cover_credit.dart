@@ -123,7 +123,7 @@ routeCoverCredits = <String, RouteCoverCredit>{
         'https://commons.wikimedia.org/wiki/File:PXL_20241002_064304134.MP_Twelve_Apostles_at_Sunset_Victoria,_Australia_Great_Ocean_Road_Trip_07.jpg',
   ),
   'huangshan': RouteCoverCredit(
-    author: '颐园居',
+    author: '颐园居', // i18n-ignore: 摄影作者署名（专名）
     license: 'CC BY-SA 4.0',
     source: 'Wikimedia Commons',
     sourceUrl:
@@ -155,7 +155,7 @@ routeCoverCredits = <String, RouteCoverCredit>{
     license: 'CC BY-SA 4.0',
     source: 'Wikimedia Commons',
     sourceUrl:
-        'https://commons.wikimedia.org/wiki/File:Kumano_Kodo_pilgrimage_route_Nakahechi_From_Gyuba-Dojiguchi_To_Chikatsuyu_World_heritage_熊野古道_中辺路_牛馬童子口～近露28.JPG',
+        'https://commons.wikimedia.org/wiki/File:Kumano_Kodo_pilgrimage_route_Nakahechi_From_Gyuba-Dojiguchi_To_Chikatsuyu_World_heritage_熊野古道_中辺路_牛馬童子口～近露28.JPG', // i18n-ignore: 原始文件 URL
   ),
   'larapinta-trail': RouteCoverCredit(
     author: 'Kattastroffee1976',

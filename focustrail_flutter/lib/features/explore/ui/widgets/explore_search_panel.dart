@@ -12,6 +12,7 @@ import '../../../../data/providers.dart';
 import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/landmark.dart';
 import '../../../../domain/models/route.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import '../../controller/explore_controller.dart';
 import 'explore_filter_sheet.dart';
 
@@ -45,15 +46,18 @@ class _ExploreSearchPanelState extends ConsumerState<ExploreSearchPanel> {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final TrailCatalog? catalog = ref.watch(catalogProvider).valueOrNull;
     final ExploreState state = ref.watch(exploreControllerProvider);
     final ExploreController controller = ref.read(
       exploreControllerProvider.notifier,
     );
 
+    final RouteSearchIndex? searchIndex =
+        ref.watch(routeSearchIndexProvider).valueOrNull;
     final List<Route> filtered = catalog == null
         ? const <Route>[]
-        : filterRoutes(catalog.routes, state);
+        : filterRoutes(catalog.routes, state, searchIndex: searchIndex);
     final bool searching = state.searchQuery.trim().isNotEmpty;
     final List<Route> results = searching
         ? filtered
@@ -80,7 +84,7 @@ class _ExploreSearchPanelState extends ConsumerState<ExploreSearchPanel> {
                       controller: _input,
                       autofocus: true,
                       onChanged: controller.setSearchQuery,
-                      placeholder: '搜索路线、山脉或地区...',
+                      placeholder: l10n.exploreSearchHint,
                     ),
                   ),
                   if (state.searchQuery.isNotEmpty)
@@ -93,7 +97,7 @@ class _ExploreSearchPanelState extends ConsumerState<ExploreSearchPanel> {
                       },
                       child: Semantics(
                         button: true,
-                        label: '清空搜索',
+                        label: l10n.exploreClearSearch,
                         child: Padding(
                           padding: const EdgeInsets.all(8),
                           child: Icon(
@@ -106,7 +110,7 @@ class _ExploreSearchPanelState extends ConsumerState<ExploreSearchPanel> {
                     ),
                   AppButton(
                     key: const Key('explore-search-cancel'),
-                    label: '取消',
+                    label: l10n.commonCancel,
                     variant: AppButtonVariant.ghost,
                     height: 36,
                     onPressed: controller.closeSearch,
@@ -166,8 +170,8 @@ class _ExploreSearchPanelState extends ConsumerState<ExploreSearchPanel> {
                 children: <Widget>[
                   Text(
                     searching
-                        ? '找到 ${results.length} 条路线'
-                        : '此区域 ${results.length} 条路线',
+                        ? l10n.exploreSearchResultsCount(results.length)
+                        : l10n.exploreSearchAreaCount(results.length),
                     key: const Key('explore-result-count'),
                     style: AppTextStyles.sans(
                       size: 11,
@@ -187,8 +191,10 @@ class _ExploreSearchPanelState extends ConsumerState<ExploreSearchPanel> {
                       ),
                       child: Text(
                         state.activeFilterCount > 0
-                            ? '筛选 (${state.activeFilterCount})'
-                            : '筛选',
+                            ? l10n.exploreFilterWithCount(
+                                state.activeFilterCount,
+                              )
+                            : l10n.exploreFilter,
                         style: AppTextStyles.sans(
                           size: 11,
                           weight: FontWeight.w600,
@@ -206,7 +212,7 @@ class _ExploreSearchPanelState extends ConsumerState<ExploreSearchPanel> {
                   ? Padding(
                       padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                       child: Text(
-                        '没有符合条件的路线，试试调整筛选或搜索词。',
+                        l10n.exploreNoResults,
                         style: AppTextStyles.sans(
                           size: 11,
                           color: tokens.inkMuted,

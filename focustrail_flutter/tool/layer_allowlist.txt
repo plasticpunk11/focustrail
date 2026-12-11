@@ -2,8 +2,7 @@
 # 每搬迁一处运行 `dart run tool/check_layers.dart --update-baseline` 收缩；
 # 各层清零后删除对应行，最终本文件应为空。
 # 格式：<lib 内相对路径> -> <目标 app 文件>; <目标 app 文件>
-features/archive/controller/archive_controller.dart -> app/derived_providers.dart
-features/archive/ui/archive_view.dart -> app/app_tab_scope.dart
+features/cabin/controller/base_overview_controller.dart -> app/derived_providers.dart
 features/cabin/ui/modals/base_stats_modal.dart -> app/derived_providers.dart
 features/collection/ui/achievement_book_view.dart -> app/derived_providers.dart
 features/explore/ui/explore_view.dart -> app/app_tab_scope.dart

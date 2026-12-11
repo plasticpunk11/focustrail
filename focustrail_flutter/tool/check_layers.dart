@@ -12,7 +12,9 @@ import 'dart:io';
 /// 6. core/shared/data/domain 禁止 import lib/app/**；
 /// 7. features 禁止 import lib/app/**（迁移期基线 tool/layer_allowlist.txt）；
 /// 8. 非 dev 文件禁止 import lib/dev/**；
-/// 9. features 只允许通过 lib/data/providers.dart 访问数据层。
+/// 9. features 只允许通过 lib/data/providers.dart 访问数据层；
+/// 10. domain / data 禁止 import `l10n/**`（多语言边界见
+///     docs/i18n-localization-execution-plan.md D1：领域层只产出类型化值）。
 ///
 /// 基线收缩：搬迁完成后运行 `dart run tool/check_layers.dart --update-baseline`。
 void main(List<String> args) {
@@ -283,6 +285,15 @@ void main(List<String> args) {
           target != 'data/providers.dart') {
         violations.add(
           '$source:${i + 1} feature 只允许 import data/providers.dart → $target',
+        );
+      }
+
+      // 规则 10：ARB 生成类依赖 Flutter，domain/data 不得引 l10n。
+      if ((source.startsWith('domain/') || source.startsWith('data/')) &&
+          target.startsWith('l10n/')) {
+        violations.add(
+          '$source:${i + 1} 多语言边界：domain/data 禁止 import l10n → $target'
+          '（改为返回枚举/参数，由 UI 解析，见计划 D1）',
         );
       }
     }

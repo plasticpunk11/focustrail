@@ -23,6 +23,7 @@ import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
 import '../../../domain/services/focus_store.dart';
 import '../../../domain/services/trek_progress_engine.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/map/trail_map.dart';
 import '../../../shared/route_access.dart';
 import 'route_cover_credit.dart';
@@ -89,6 +90,7 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final TrailCatalog? catalog = ref.watch(catalogProvider).valueOrNull;
     final UserSettings settings =
         ref.watch(settingsProvider).valueOrNull ?? UserSettings.defaults();
@@ -133,7 +135,7 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                     child: catalog == null
                         ? const AppSpinner(size: 22)
                         : Text(
-                            '未找到路线 ${widget.routeId}',
+                            l10n.exploreRouteNotFound(widget.routeId),
                             style: AppTextStyles.sans(
                               size: 12,
                               color: tokens.inkMuted,
@@ -189,6 +191,9 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                             route: route,
                             tokens: tokens,
                             topInset: topInset,
+                            hasNarrative: catalog
+                                .narrativesFor(route.id)
+                                .isNotEmpty,
                           ),
                         ),
                       ),
@@ -211,8 +216,9 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                                     const SizedBox(width: 4),
                                     Expanded(
                                       child: Text(
-                                        '每专注 1 分钟前进 '
-                                        '$kMetersPerFocusMinute 米 · 可分多次完成，进度自动保存',
+                                        l10n.exploreFocusPaceHint(
+                                          kMetersPerFocusMinute,
+                                        ),
                                         style: AppTextStyles.sans(
                                           size: 10,
                                           height: 1.4,
@@ -234,7 +240,7 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                               ),
                               const SizedBox(height: 10),
                               Text(
-                                '最佳季节：${route.bestSeason}',
+                                l10n.exploreBestSeason(route.bestSeason),
                                 style: AppTextStyles.sans(
                                   size: 12,
                                   height: 1.5,
@@ -243,8 +249,8 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                               ),
                               const SizedBox(height: 26),
                               _SectionHeader(
-                                title: '真实轨迹预览',
-                                trailing: '点节点定位',
+                                title: l10n.exploreTrailPreview,
+                                trailing: l10n.exploreTapToLocate,
                                 tokens: tokens,
                               ),
                               const SizedBox(height: 10),
@@ -256,14 +262,6 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                                 unlocked: unlocked,
                                 isTop: isTop,
                                 focusTarget: _focusTarget,
-                                onChangeMapStyle: (MapStyle style) {
-                                  ref
-                                      .read(focusStoreProvider)
-                                      .updateSettings(
-                                        (UserSettings current) =>
-                                            current.copyWith(mapStyle: style),
-                                      );
-                                },
                                 onUnlock: () => ref
                                     .read(overlayControllerProvider.notifier)
                                     .open(const StoreOverlay()),
@@ -280,8 +278,10 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                               ],
                               const SizedBox(height: 26),
                               _SectionHeader(
-                                title: '沿途里程碑 (${route.milestones.length})',
-                                trailing: '点节点定位',
+                                title: l10n.exploreMilestonesCount(
+                                  route.milestones.length,
+                                ),
+                                trailing: l10n.exploreTapToLocate,
                                 tokens: tokens,
                               ),
                               const SizedBox(height: 10),
@@ -316,7 +316,7 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                                 const AppSeparator(),
                                 const SizedBox(height: 10),
                                 Text(
-                                  '封面照片：${credit.summary}',
+                                  l10n.exploreCoverCredit(credit.summary),
                                   style: AppTextStyles.sans(
                                     size: 9,
                                     height: 1.4,
@@ -425,7 +425,9 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
     if (!mounted) return;
     setState(() {
       _starting = false;
-      _limitNotice = result.reason;
+      _limitNotice = result.pausedLimitReached
+          ? AppLocalizations.of(context).explorePauseLimitNotice
+          : null;
     });
     if (!result.ok) return;
     ref
@@ -451,7 +453,7 @@ class _RoundBackButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: '返回',
+      label: AppLocalizations.of(context).commonBack,
       child: Focus(
         onKeyEvent: (FocusNode node, KeyEvent event) {
           if (event is KeyDownEvent &&
@@ -493,11 +495,15 @@ class _CoverHeader extends StatelessWidget {
     required this.route,
     required this.tokens,
     required this.topInset,
+    required this.hasNarrative,
   });
 
   final Route route;
   final DesignTokens tokens;
   final double topInset;
+
+  /// 无专属叙事（D8）：显示「叙事筹备中」徽标。
+  final bool hasNarrative;
 
   @override
   Widget build(BuildContext context) {
@@ -505,6 +511,7 @@ class _CoverHeader extends StatelessWidget {
     final List<Shadow>? photoShadows = isDark
         ? const <Shadow>[Shadow(color: Color(0x66000000), blurRadius: 8)]
         : null;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Stack(
       fit: StackFit.expand,
       children: <Widget>[
@@ -596,6 +603,32 @@ class _CoverHeader extends StatelessWidget {
                   color: tokens.inkMuted,
                 ).copyWith(shadows: photoShadows),
               ),
+              // D8 / P3-9：无叙事路线显示「叙事筹备中」，不再回落他线文案。
+              if (!hasNarrative)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: tokens.bgElevated.withValues(alpha: 0.7),
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(
+                        color: tokens.hairline,
+                        width: 0.8,
+                      ),
+                    ),
+                    child: Text(
+                      l10n.storyComingSoon,
+                      style: AppTextStyles.sans(
+                        size: 10.5,
+                        color: tokens.inkSecondary,
+                      ),
+                    ),
+                  ),
+                ),
             ],
           ),
         ),
@@ -612,6 +645,7 @@ class _MetricsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final double focusSeconds = route.totalMeters / kMetersPerFocusMinute * 60;
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 4),
@@ -625,7 +659,7 @@ class _MetricsRow extends StatelessWidget {
           Expanded(
             child: _MetricCell(
               value: formatDurationCompact(focusSeconds),
-              label: '全程累计专注',
+              label: l10n.exploreTotalFocus,
               tokens: tokens,
             ),
           ),
@@ -633,7 +667,7 @@ class _MetricsRow extends StatelessWidget {
           Expanded(
             child: _MetricCell(
               value: '${_formatKm(route.distanceKm)} km',
-              label: '真实长度',
+              label: l10n.exploreRealDistance,
               tokens: tokens,
             ),
           ),
@@ -694,11 +728,12 @@ class _DifficultyMetric extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         Semantics(
-          label: '难度 $difficulty / 5',
+          label: l10n.exploreDifficultySemantics(difficulty),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
@@ -718,7 +753,7 @@ class _DifficultyMetric extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          '难度 · ${_difficultyLabel(difficulty)}',
+          l10n.exploreDifficultyValue(_difficultyLabel(l10n, difficulty)),
           maxLines: 1,
           style: AppTextStyles.sans(size: 11, color: tokens.inkSecondary),
         ),
@@ -797,7 +832,6 @@ class _MapCard extends StatelessWidget {
     required this.unlocked,
     required this.isTop,
     required this.focusTarget,
-    required this.onChangeMapStyle,
     required this.onUnlock,
   });
 
@@ -808,7 +842,6 @@ class _MapCard extends StatelessWidget {
   final bool unlocked;
   final bool isTop;
   final MapFocusTarget? focusTarget;
-  final ValueChanged<MapStyle> onChangeMapStyle;
   final VoidCallback onUnlock;
 
   @override
@@ -827,14 +860,12 @@ class _MapCard extends StatelessWidget {
           children: <Widget>[
             TrailMap(
               mode: TrailMapMode.preview,
-              mapStyle: settings.mapStyle,
               theme: settings.theme,
               route: route,
               landmarks: catalog.landmarks,
               shortPlaceLabels: catalog.routeShortPlaceLabels,
               walkedMeters: walkedMeters,
               focusTarget: focusTarget,
-              onChangeMapStyle: onChangeMapStyle,
               controlsInsets: const EdgeInsets.only(top: 10, right: 10),
               active: isTop,
             ),
@@ -862,7 +893,7 @@ class _MapCard extends StatelessWidget {
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
-                          '未解锁路线仅展示起点预览',
+                          AppLocalizations.of(context).exploreLockedMapHint,
                           style: AppTextStyles.sans(
                             size: 11,
                             color: const Color(0xFFFFFFFF),
@@ -872,7 +903,7 @@ class _MapCard extends StatelessWidget {
                       GestureDetector(
                         onTap: onUnlock,
                         child: Text(
-                          '去解锁',
+                          AppLocalizations.of(context).exploreGoUnlock,
                           style: AppTextStyles.sans(
                             size: 11,
                             weight: FontWeight.w600,
@@ -908,6 +939,7 @@ class _ProgressCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
@@ -922,7 +954,7 @@ class _ProgressCard extends StatelessWidget {
           Row(
             children: <Widget>[
               Text(
-                '我的进度',
+                l10n.exploreMyProgress,
                 style: AppTextStyles.sans(
                   size: 12,
                   weight: FontWeight.w500,
@@ -945,13 +977,17 @@ class _ProgressCard extends StatelessWidget {
           AppProgress(
             value: progressPct / 100,
             height: 4,
-            semanticsLabel: '徒步进度 ${progressPct.toStringAsFixed(1)}%',
+            semanticsLabel: l10n.exploreHikeProgressSemantics(
+              progressPct.toStringAsFixed(1),
+            ),
           ),
           const SizedBox(height: 8),
           Row(
             children: <Widget>[
               Text(
-                '剩余 ${formatDistance(route.totalMeters - walkedMeters)}',
+                l10n.exploreRemainingDistance(
+                  formatDistance(route.totalMeters - walkedMeters),
+                ),
                 style: AppTextStyles.mono(
                   size: 10.5,
                   color: tokens.inkSecondary,
@@ -959,15 +995,18 @@ class _ProgressCard extends StatelessWidget {
               ),
               const Spacer(),
               Text(
-                '总长 ${route.distanceKm.toStringAsFixed(2)} km',
+                l10n.exploreTotalDistance(route.distanceKm.toStringAsFixed(2)),
                 style: AppTextStyles.mono(size: 10.5, color: tokens.inkMuted),
               ),
             ],
           ),
           const SizedBox(height: 6),
           Text(
-            '累计专注 ${formatDurationCompact(trek.focusSecondsTotal)} · '
-            '分心 ${trek.distractionCount} 次 · 放弃 ${trek.abandonCount} 次',
+            l10n.exploreSessionStats(
+              formatDurationCompact(trek.focusSecondsTotal),
+              trek.distractionCount,
+              trek.abandonCount,
+            ),
             style: AppTextStyles.mono(size: 10.5, color: tokens.inkSecondary),
           ),
         ],
@@ -1048,15 +1087,18 @@ class _MilestoneRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final String distanceLabel = milestone.km <= 0
-        ? '起点'
+        ? l10n.exploreMilestoneStart
         : '${milestone.km.toStringAsFixed(1)} km';
     final String? badge = isNext
-        ? (milestone.isFinish ? '终点' : '下一站')
-        : (milestone.isFinish ? '终点' : null);
+        ? (milestone.isFinish
+              ? l10n.exploreMilestoneFinish
+              : l10n.exploreMilestoneNext)
+        : (milestone.isFinish ? l10n.exploreMilestoneFinish : null);
     return Semantics(
       button: true,
-      label: '${milestone.name}，$distanceLabel',
+      label: l10n.exploreMilestoneSemantics(milestone.name, distanceLabel),
       child: Focus(
         onKeyEvent: (FocusNode node, KeyEvent event) {
           if (event is KeyDownEvent &&
@@ -1195,6 +1237,7 @@ class _Disclaimer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
@@ -1209,7 +1252,7 @@ class _Disclaimer extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              '行前提示：${route.disclaimer}',
+              l10n.explorePreTripNotice(route.disclaimer),
               style: AppTextStyles.sans(
                 size: 10.5,
                 height: 1.6,
@@ -1248,15 +1291,16 @@ class _BottomCta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final String label = !unlocked
         ? (route.priceType == RoutePriceType.pro
-              ? 'Pro 会员免费解锁'
-              : '解锁此路线 ¥${route.priceYuan}')
+              ? l10n.exploreUnlockPro
+              : l10n.exploreUnlockPrice('${route.priceYuan}'))
         : isCompleted
-        ? '再次徒步（重走此路）'
+        ? l10n.exploreHikeAgain
         : walkedMeters > 0
-        ? '从断点继续出发'
-        : '从这里出发';
+        ? l10n.exploreResumeFromCheckpoint
+        : l10n.exploreStartFromHere;
     final double safeBottom = MediaQuery.paddingOf(context).bottom;
 
     return Container(
@@ -1304,7 +1348,7 @@ class _BottomCta extends StatelessWidget {
                   GestureDetector(
                     onTap: onUpgrade,
                     child: Text(
-                      '升级 Pro',
+                      l10n.exploreUpgradePro,
                       style: AppTextStyles.sans(
                         size: 11,
                         weight: FontWeight.w500,
@@ -1336,8 +1380,14 @@ String _formatKm(double km) {
   return fixed.endsWith('.0') ? fixed.substring(0, fixed.length - 2) : fixed;
 }
 
-String _difficultyLabel(int difficulty) {
-  const List<String> labels = <String>['轻松', '入门', '适中', '挑战', '极限'];
+String _difficultyLabel(AppLocalizations l10n, int difficulty) {
+  final List<String> labels = <String>[
+    l10n.difficultyEasy1,
+    l10n.difficultyEasy2,
+    l10n.difficultyModerate,
+    l10n.difficultyHard,
+    l10n.difficultyExtreme,
+  ];
   final int index = (difficulty - 1).clamp(0, labels.length - 1).toInt();
   return labels[index];
 }

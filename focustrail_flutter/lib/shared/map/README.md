@@ -6,7 +6,7 @@ Phase 4 起所有地图能力集中于此，feature 只允许组合 `TrailMap`�
 |---|---|
 | `trail_map.dart` | 五模式地图组件；平台视图 / 离线示意图双路径；图层、标签、工具条；专注相机跟随 |
 | `focus_extras.dart` | 专注页 3D：tilt/缩放/位姿、terrarium DEM、hillshade、color relief、打光、地平线渐变、专注轨迹常量 |
-| `style_registry.dart` | 6 种 `mapStyle` → 4 份矢量样式或内联栅格样式；轨迹/专注调色板 |
+| `style_registry.dart` | GoMap 家族底图（深浅两版随主题）；轨迹/专注调色板 |
 | `tile_source_config.dart` | 栅格瓦片源抽象（默认 A 档关闭，`FOCUSTRAIL_RASTER_TILES` 开启） |
 | `map_session.dart` | 预热、相机记忆、实例登记（单实例软约束） |
 | `trail_layers.dart` | GeoJSON 构造、里程碑/图钉/标签数据（纯函数，可单测） |
@@ -15,7 +15,9 @@ Phase 4 起所有地图能力集中于此，feature 只允许组合 `TrailMap`�
 
 ## 约束
 
-- 运行期只新增 `trail-*` / `focus-*` / `hiker-*` 图层；样式层调色在构建期完成。
+- 运行期只新增 `trail-*` / `focus-*` / `hiker-*` 图层；样式层调色在构建期完成
+  （底图为 GoMap 家族 `gomap_light` / `gomap_dark`，由 `tools/bake_gomap_styles.js`
+  基于 `soft_light.json` 烘焙）。
 - 同一时刻最多一个 `active` 的 `TrailMap`；`active=false` 时不挂载平台视图。
 - 单测环境（`FLUTTER_TEST=true`）一律走离线示意图层。
 - 专注页相机：`tilt 62`、`bearing = 前进方向`、`easeCamera(linear)`；暂停时冻结。

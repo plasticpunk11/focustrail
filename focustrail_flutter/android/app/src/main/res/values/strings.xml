@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 品牌名四语言一致；此前误用包名 focustrail_flutter。 -->
+    <string name="app_name">FocusTrail</string>
+</resources>

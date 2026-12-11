@@ -30,6 +30,7 @@ class MapSession {
     try {
       await MapLibreMap.preWarm();
     } catch (error) {
+      // i18n-ignore: 开发者日志
       debugPrint('[map-session] preWarm 失败（可忽略）: $error');
     }
   }
@@ -38,6 +39,7 @@ class MapSession {
     if (_mountedOwners.isNotEmpty && !_mountedOwners.contains(ownerId)) {
       // 样式切换时新旧平台视图可能在同帧短暂共存；业务层已用 active 条件
       // 保证不出现两个可见地图（见附录 A）。
+      // i18n-ignore: 开发者日志
       debugPrint('[map-session] 多实例告警: $ownerId 挂载时已有 $_mountedOwners');
     }
     _mountedOwners.add(ownerId);

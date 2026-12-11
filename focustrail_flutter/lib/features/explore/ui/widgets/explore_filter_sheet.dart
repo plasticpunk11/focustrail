@@ -10,6 +10,7 @@ import '../../../../core/widgets/app_sheet.dart';
 import '../../../../data/providers.dart';
 import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/route.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import '../../controller/explore_controller.dart';
 
 /// 探索页筛选与图例抽屉（对齐 Web `Filter & Legend Bottom Sheet`）。
@@ -24,14 +25,17 @@ class ExploreFilterSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final TrailCatalog? catalog = ref.watch(catalogProvider).valueOrNull;
     final ExploreState state = ref.watch(exploreControllerProvider);
     final ExploreController controller = ref.read(
       exploreControllerProvider.notifier,
     );
+    final RouteSearchIndex? searchIndex =
+        ref.watch(routeSearchIndexProvider).valueOrNull;
     final List<Route> filtered = catalog == null
         ? const <Route>[]
-        : filterRoutes(catalog.routes, state);
+        : filterRoutes(catalog.routes, state, searchIndex: searchIndex);
 
     return AppSheet(
       child: Column(
@@ -40,7 +44,7 @@ class ExploreFilterSheet extends ConsumerWidget {
           Row(
             children: <Widget>[
               Text(
-                '筛选与图例',
+                l10n.exploreFilterTitle,
                 style: AppTextStyles.editorial(
                   size: 18,
                   weight: FontWeight.w600,
@@ -49,7 +53,7 @@ class ExploreFilterSheet extends ConsumerWidget {
               ),
               const Spacer(),
               AppButton(
-                label: '重置',
+                label: l10n.commonReset,
                 variant: AppButtonVariant.ghost,
                 height: 36,
                 onPressed: controller.resetFilters,
@@ -58,23 +62,23 @@ class ExploreFilterSheet extends ConsumerWidget {
           ),
           const SizedBox(height: 10),
           _FilterGroup(
-            title: '地区',
+            title: l10n.exploreRegion,
             tokens: tokens,
             children: <Widget>[
               _OptionChip(
-                label: '全部地区',
+                label: l10n.exploreRegionAll,
                 selected: state.regionFilter == RegionFilter.all,
                 tokens: tokens,
                 onTap: () => controller.setRegionFilter(RegionFilter.all),
               ),
               _OptionChip(
-                label: '中国境内',
+                label: l10n.exploreRegionChina,
                 selected: state.regionFilter == RegionFilter.china,
                 tokens: tokens,
                 onTap: () => controller.setRegionFilter(RegionFilter.china),
               ),
               _OptionChip(
-                label: '海外经典',
+                label: l10n.exploreRegionIntl,
                 selected: state.regionFilter == RegionFilter.intl,
                 tokens: tokens,
                 onTap: () => controller.setRegionFilter(RegionFilter.intl),
@@ -83,33 +87,33 @@ class ExploreFilterSheet extends ConsumerWidget {
           ),
           const SizedBox(height: 14),
           _FilterGroup(
-            title: '难度等级',
+            title: l10n.exploreDifficulty,
             tokens: tokens,
             wrap: true,
             children: <Widget>[
               _OptionChip(
-                label: '全部',
+                label: l10n.commonAll,
                 selected: state.difficultyFilter == DifficultyFilter.all,
                 tokens: tokens,
                 onTap: () =>
                     controller.setDifficultyFilter(DifficultyFilter.all),
               ),
               _OptionChip(
-                label: '入门 1-2★',
+                label: l10n.exploreDifficultyEasy,
                 selected: state.difficultyFilter == DifficultyFilter.easy,
                 tokens: tokens,
                 onTap: () =>
                     controller.setDifficultyFilter(DifficultyFilter.easy),
               ),
               _OptionChip(
-                label: '进阶 3★',
+                label: l10n.exploreDifficultyMid,
                 selected: state.difficultyFilter == DifficultyFilter.mid,
                 tokens: tokens,
                 onTap: () =>
                     controller.setDifficultyFilter(DifficultyFilter.mid),
               ),
               _OptionChip(
-                label: '挑战 4-5★',
+                label: l10n.exploreDifficultyHard,
                 selected: state.difficultyFilter == DifficultyFilter.hard,
                 tokens: tokens,
                 onTap: () =>
@@ -119,23 +123,23 @@ class ExploreFilterSheet extends ConsumerWidget {
           ),
           const SizedBox(height: 14),
           _FilterGroup(
-            title: '解锁方式',
+            title: l10n.exploreAccess,
             tokens: tokens,
             children: <Widget>[
               _OptionChip(
-                label: '全部',
+                label: l10n.commonAll,
                 selected: state.priceFilter == PriceFilter.all,
                 tokens: tokens,
                 onTap: () => controller.setPriceFilter(PriceFilter.all),
               ),
               _OptionChip(
-                label: '免费路线',
+                label: l10n.explorePriceFree,
                 selected: state.priceFilter == PriceFilter.free,
                 tokens: tokens,
                 onTap: () => controller.setPriceFilter(PriceFilter.free),
               ),
               _OptionChip(
-                label: '精品 / Pro',
+                label: l10n.explorePricePaid,
                 selected: state.priceFilter == PriceFilter.paid,
                 tokens: tokens,
                 onTap: () => controller.setPriceFilter(PriceFilter.paid),
@@ -149,7 +153,7 @@ class ExploreFilterSheet extends ConsumerWidget {
             children: <Widget>[
               _LegendItem(
                 tokens: tokens,
-                label: '已完成路线',
+                label: l10n.exploreLegendCompleted,
                 child: Container(
                   width: 16,
                   height: 2,
@@ -159,19 +163,19 @@ class ExploreFilterSheet extends ConsumerWidget {
               const SizedBox(width: 14),
               _LegendItem(
                 tokens: tokens,
-                label: '待探索轨迹',
+                label: l10n.exploreLegendPending,
                 child: _DashedLegendLine(color: tokens.inkMuted),
               ),
               const Spacer(),
               Text(
-                '▲ 起点 · ✓ 抵达',
+                l10n.exploreLegendStartFinish,
                 style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
               ),
             ],
           ),
           const SizedBox(height: 16),
           AppButton(
-            label: '查看 ${filtered.length} 条路线',
+            label: l10n.exploreViewRoutesCount(filtered.length),
             variant: AppButtonVariant.primary,
             expand: true,
             onPressed: () => Navigator.of(context).pop(),

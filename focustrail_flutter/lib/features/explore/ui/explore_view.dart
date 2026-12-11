@@ -13,10 +13,10 @@ import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_spinner.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/catalog.dart';
-import '../../../domain/models/enums.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/map/map_session.dart';
 import '../../../shared/map/trail_map.dart';
 import '../../../shared/route_access.dart';
@@ -91,7 +91,7 @@ class _ExploreViewState extends ConsumerState<ExploreView> {
                 AppSpinner(size: 22, color: tokens.inkMuted),
                 const SizedBox(height: 12),
                 Text(
-                  '正在加载路线…',
+                  AppLocalizations.of(context).exploreLoadingRoutes,
                   style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
                 ),
               ],
@@ -101,7 +101,10 @@ class _ExploreViewState extends ConsumerState<ExploreView> {
       );
     }
 
-    final List<Route> filtered = filterRoutes(catalog.routes, state);
+    final RouteSearchIndex? searchIndex =
+        ref.watch(routeSearchIndexProvider).valueOrNull;
+    final List<Route> filtered =
+        filterRoutes(catalog.routes, state, searchIndex: searchIndex);
     final Set<String> completedIds = RouteAccess.completedRouteIds(treks);
     final Route? selectedRoute = state.selectedRouteId == null
         ? null
@@ -125,7 +128,6 @@ class _ExploreViewState extends ConsumerState<ExploreView> {
                     onPointerCancel: _onPointerEnd,
                     child: TrailMap(
                       mode: TrailMapMode.explore,
-                      mapStyle: settings.mapStyle,
                       theme: settings.theme,
                       routes: filtered,
                       landmarks: catalog.landmarks,
@@ -152,16 +154,6 @@ class _ExploreViewState extends ConsumerState<ExploreView> {
                         if (route != null) controller.selectRoute(route);
                       },
                       onVisibleRoutesChange: controller.setVisibleRouteIds,
-                      onChangeMapStyle: (MapStyle style) {
-                        unawaited(
-                          ref
-                              .read(focusStoreProvider)
-                              .updateSettings(
-                                (UserSettings current) =>
-                                    current.copyWith(mapStyle: style),
-                              ),
-                        );
-                      },
                       onSelectedRouteAnchor: _handleAnchor,
                       onMapBackgroundTap: controller.clearSelection,
                       compactControls: true,
@@ -343,7 +335,9 @@ class _SearchCapsule extends StatelessWidget {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          query.isEmpty ? '搜索路线、山脉或地区...' : query,
+                          query.isEmpty
+                              ? AppLocalizations.of(context).exploreSearchHint
+                              : query,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppTextStyles.sans(

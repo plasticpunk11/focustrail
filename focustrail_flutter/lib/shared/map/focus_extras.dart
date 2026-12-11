@@ -23,8 +23,12 @@ const String terrariumAttribution =
 
 /// 专注相机与 3D 参数（对齐 Web `FocusTrailMap25D`）。
 abstract final class FocusCamera {
-  /// 导航俯仰角。
-  static const double tilt = 62;
+  /// 导航俯仰角。伪 3D 无地形网格，过大会压缩远景，取 50°（48–52 区间）。
+  static const double tilt = 50;
+
+  /// WebView 真 3D（专注页）的俯仰角。真 3D 有地形网格，可用更大的 55°
+  /// 增强纵深；外部 `focus-terrain-prototype.html` 与 `focus_map.html` 同步此值。
+  static const double webviewPitch = 55;
 
   /// 相机缩放范围（随路线长度取 12.4–14.0）。
   static const double minZoom = 12;
@@ -48,12 +52,13 @@ abstract final class FocusCamera {
     required double walkedMeters,
     required double zoom,
     bool tilted = true,
+    double? tiltOverride,
   }) {
     final TrackPosition position = getPositionAtMeters(track, walkedMeters);
     return CameraPosition(
       target: LatLng(position.lat, position.lng),
       zoom: zoom,
-      tilt: tilted ? tilt : 0,
+      tilt: tilted ? (tiltOverride ?? tilt) : 0,
       bearing: tilted ? computeForwardBearing(track, walkedMeters) : 0,
     );
   }
@@ -89,6 +94,15 @@ Future<FocusExtrasResult> installFocusExtras(
   bool hillshade = false;
   bool relief = false;
 
+  // 专注页用独立的 focus-hillshade（强度更高）；隐藏 gomap 内嵌的
+  // hillshade-gomap，避免近景 zoom 提高后双层阴影叠加发脏。
+  try {
+    await controller.setLayerVisibility('hillshade-gomap', false);
+  } catch (error) {
+    // i18n-ignore（日志/调试文案）
+    debugPrint('[focus-extras] 隐藏 gomap hillshade 失败: $error');
+  }
+
   try {
     await controller.addSource(
       FocusLayerIds.demSource,
@@ -102,6 +116,7 @@ Future<FocusExtrasResult> installFocusExtras(
     );
     source = true;
   } catch (error) {
+    // i18n-ignore（日志/调试文案）
     debugPrint('[focus-extras] DEM 源加载失败，已关闭地形阴影: $error');
   }
 
@@ -116,13 +131,14 @@ Future<FocusExtrasResult> installFocusExtras(
           FocusLayerIds.demSource,
           FocusLayerIds.colorRelief,
           ColorReliefLayerProperties(
-            colorReliefOpacity: dark ? 0.40 : 0.32,
+            colorReliefOpacity: dark ? 0.50 : 0.45,
             colorReliefColor: _reliefColorExpression(dark),
           ),
           belowLayerId: anchor,
         );
         relief = true;
       } catch (error) {
+        // i18n-ignore（日志/调试文案）
         debugPrint('[focus-extras] color relief 不可用，已跳过: $error');
       }
     }
@@ -132,16 +148,18 @@ Future<FocusExtrasResult> installFocusExtras(
         FocusLayerIds.demSource,
         FocusLayerIds.hillshade,
         HillshadeLayerProperties(
-          hillshadeExaggeration: dark ? 0.45 : 0.36,
+          hillshadeExaggeration: dark ? 0.60 : 0.55,
           hillshadeShadowColor: dark ? '#0b121c' : '#8da399',
           hillshadeHighlightColor: dark ? '#2e4159' : '#ffffff',
           hillshadeAccentColor: dark ? '#1a2738' : '#b7cbbd',
           hillshadeIlluminationAnchor: 'viewport',
+          hillshadeMethod: 'multidirectional',
         ),
         belowLayerId: anchor,
       );
       hillshade = true;
     } catch (error) {
+      // i18n-ignore（日志/调试文案）
       debugPrint('[focus-extras] hillshade 不可用，已跳过: $error');
     }
   }
@@ -156,6 +174,7 @@ Future<FocusExtrasResult> installFocusExtras(
         ),
       );
     } catch (error) {
+      // i18n-ignore（日志/调试文案）
       debugPrint('[focus-extras] setLight 失败（保持默认打光）: $error');
     }
   }
@@ -185,6 +204,7 @@ Future<String?> _resolveInsertionLayer(MapLibreMapController controller) async {
       if (layers.contains(candidate)) return candidate;
     }
   } catch (error) {
+    // i18n-ignore（日志/调试文案）
     debugPrint('[focus-extras] 读取图层列表失败: $error');
   }
   return null;
@@ -203,6 +223,7 @@ Future<void> _applyBuildingExtrusion(
     if (!layers.contains('building-3d')) return;
     await controller.setLayerVisibility('building-3d', visible);
   } catch (error) {
+    // i18n-ignore（日志/调试文案）
     debugPrint('[focus-extras] building-3d 可见性切换失败: $error');
   }
 }

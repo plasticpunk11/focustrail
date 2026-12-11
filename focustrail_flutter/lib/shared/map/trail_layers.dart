@@ -5,6 +5,7 @@ import '../../domain/models/landmark.dart';
 import '../../domain/models/milestone.dart';
 import '../../domain/models/party.dart';
 import '../../domain/models/route.dart';
+import '../../l10n/generated/app_localizations.dart';
 
 /// 运行期创建的图层 / 数据源 id（附录 C.8：仅允许 `trail-*` / `hiker-*`）。
 abstract final class TrailLayerIds {
@@ -174,6 +175,9 @@ enum TrailMarkerKind {
   hiker,
   cluster,
 
+  /// 全球视角：地区入口胶囊（地区名 + 条数）。
+  regionCapsule,
+
   /// 结伴徒步时地图上的队友（含自己）头像。
   teammate,
 }
@@ -191,12 +195,17 @@ class TrailMarkerSpec {
     this.highlighted = false,
     this.completed = false,
     this.isEnd = false,
+    this.loop = false,
     this.routeId,
     this.landmarkKind,
     this.clusterCount,
     this.isSelf = false,
     this.avatarId,
     this.statusKey,
+    this.boundsMinLat,
+    this.boundsMinLng,
+    this.boundsMaxLat,
+    this.boundsMaxLng,
   });
 
   final String id;
@@ -213,6 +222,9 @@ class TrailMarkerSpec {
 
   /// 是否为路线终点（`kind == routePin` 时有意义）。
   final bool isEnd;
+
+  /// 是否环线/近似环线（首尾几乎重合）：只画一个「起止合一」环标，不出终点旗。
+  final bool loop;
   final String? routeId;
   final LandmarkKind? landmarkKind;
 
@@ -227,6 +239,12 @@ class TrailMarkerSpec {
 
   /// 队友状态名（`focusing` / `resting` / `arrived` / `offline` / `joined`）。
   final String? statusKey;
+
+  /// 地区胶囊下钻包围盒（仅 `kind == regionCapsule`）。
+  final double? boundsMinLat;
+  final double? boundsMinLng;
+  final double? boundsMaxLat;
+  final double? boundsMaxLng;
 }
 
 /// 探索 / 足迹：路线起点大圆圈（实心=已完成 / 空心=未探索）。
@@ -243,17 +261,23 @@ List<TrailMarkerSpec> buildRouteStartMarkers({
   return result;
 }
 
-/// 探索：路线起点 + 终点大圆圈，两端均带光晕。
+/// 探索：路线起点 + 终点；环线只出「起止合一」单点；`includeEnd=false`（Z1 区域层）只出起点。
 List<TrailMarkerSpec> buildRouteEndpointMarkers({
   required List<Route> routes,
   required Set<String> completedRouteIds,
   String? selectedRouteId,
+  bool includeEnd = true,
 }) {
   final List<TrailMarkerSpec> result = <TrailMarkerSpec>[];
   for (final Route route in routes) {
     if (route.coordinates.length < 2) continue;
-    result.add(_endpointFor(route, completedRouteIds, selectedRouteId, false));
-    result.add(_endpointFor(route, completedRouteIds, selectedRouteId, true));
+    final bool isLoop = routeIsLoop(route);
+    result.add(
+      _endpointFor(route, completedRouteIds, selectedRouteId, false, loop: isLoop),
+    );
+    if (!isLoop && includeEnd) {
+      result.add(_endpointFor(route, completedRouteIds, selectedRouteId, true));
+    }
   }
   return result;
 }
@@ -262,8 +286,9 @@ TrailMarkerSpec _endpointFor(
   Route route,
   Set<String> completedRouteIds,
   String? selectedRouteId,
-  bool isEnd,
-) {
+  bool isEnd, {
+  bool loop = false,
+}) {
   final bool completed = completedRouteIds.contains(route.id);
   final bool selected = route.id == selectedRouteId;
   return TrailMarkerSpec(
@@ -274,8 +299,25 @@ TrailMarkerSpec _endpointFor(
     highlighted: selected,
     completed: completed,
     isEnd: isEnd,
+    loop: loop,
     routeId: route.id,
   );
+}
+
+/// 环线/近似环线判定：首尾距离 < max(250m, 全长×3%)。
+bool routeIsLoop(Route route) {
+  if (route.coordinates.length < 2) return false;
+  final LatLngPoint a = route.coordinates.first;
+  final LatLngPoint b = route.coordinates.last;
+  final double d = _distanceMeters(a, b);
+  return d < math.max(250.0, route.distanceKm * 1000 * 0.03);
+}
+
+double _distanceMeters(LatLngPoint a, LatLngPoint b) {
+  final double kx = math.cos((a.lat + b.lat) / 2 * math.pi / 180) * 111320;
+  final double dx = (a.lng - b.lng) * kx;
+  final double dy = (a.lat - b.lat) * 110540;
+  return math.sqrt(dx * dx + dy * dy);
 }
 
 /// Web Mercator 世界像素尺寸（maplibre 512px 基准瓦片）。
@@ -328,9 +370,10 @@ List<TrailMarkerSpec> buildRouteEndpointMarkersLod({
   for (final Route route in routes) {
     if (route.coordinates.length < 2) continue;
     final bool selected = route.id == selectedRouteId;
+    final bool isLoop = routeIsLoop(route);
     final List<_EndpointRef> endpoints = <_EndpointRef>[
       _EndpointRef(route, false),
-      _EndpointRef(route, true),
+      if (!isLoop) _EndpointRef(route, true),
     ];
     for (final _EndpointRef endpoint in endpoints) {
       if (selected) {
@@ -354,6 +397,7 @@ List<TrailMarkerSpec> buildRouteEndpointMarkersLod({
           completedRouteIds,
           selectedRouteId,
           endpoint.isEnd,
+        loop: routeIsLoop(endpoint.route),
         ),
       );
       continue;
@@ -391,10 +435,103 @@ List<TrailMarkerSpec> buildRouteEndpointMarkersLod({
         completedRouteIds,
         selectedRouteId,
         endpoint.isEnd,
+        loop: routeIsLoop(endpoint.route),
       ),
     );
   }
   return result;
+}
+
+/// 国家 → 大区稳定键（全球视角地区入口）。
+/// 键为目录数据（catalog JSON）中的国家名，属内容标识而非 UI 串。
+const Map<String, String> _regionKeyOf = <String, String>{
+  '中国': 'china', // i18n-ignore
+  '日本': 'japan', // i18n-ignore
+  '美国': 'northAmerica', // i18n-ignore
+  '意大利': 'europe', // i18n-ignore
+  '法国': 'europe', // i18n-ignore
+  '英国': 'europe', // i18n-ignore
+  '西班牙': 'europe', // i18n-ignore
+  '冰岛': 'europe', // i18n-ignore
+  '澳大利亚': 'oceania', // i18n-ignore
+  '新西兰': 'oceania', // i18n-ignore
+  '秘鲁': 'southAmerica', // i18n-ignore
+  '智利': 'southAmerica', // i18n-ignore
+  '阿根廷': 'southAmerica', // i18n-ignore
+  '坦桑尼亚': 'africa', // i18n-ignore
+  '南非': 'africa', // i18n-ignore
+  '摩洛哥': 'africa', // i18n-ignore
+  '尼泊尔': 'himalaya', // i18n-ignore
+};
+
+/// 大区稳定键 → 本地化显示名（无 l10n 时回退稳定键，供纯逻辑测试用）。
+String _regionLabel(AppLocalizations? l10n, String key) {
+  if (l10n == null) return key;
+  return switch (key) {
+    'china' => l10n.mapRegionChina,
+    'japan' => l10n.mapRegionJapan,
+    'northAmerica' => l10n.mapRegionNorthAmerica,
+    'europe' => l10n.mapRegionEurope,
+    'oceania' => l10n.mapRegionOceania,
+    'southAmerica' => l10n.mapRegionSouthAmerica,
+    'africa' => l10n.mapRegionAfrica,
+    'himalaya' => l10n.mapRegionHimalaya,
+    _ => key,
+  };
+}
+
+class _RegionAgg {
+  _RegionAgg(this.name);
+  final String name;
+  int count = 0;
+  int n = 0;
+  double sumLat = 0;
+  double sumLng = 0;
+  double minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
+}
+
+/// 全球视角（Z0）：按大区聚合的「地区入口胶囊」。
+List<TrailMarkerSpec> buildRegionCapsuleMarkers({
+  required List<Route> routes,
+  AppLocalizations? l10n,
+}) {
+  final Map<String, _RegionAgg> groups = <String, _RegionAgg>{};
+  for (final Route route in routes) {
+    if (route.coordinates.isEmpty) continue;
+    final String regionKey = _regionKeyOf[route.country] ?? route.country;
+    final _RegionAgg agg = groups.putIfAbsent(
+      regionKey,
+      () => _RegionAgg(regionKey),
+    );
+    agg.count += 1;
+    for (final LatLngPoint p in route.coordinates) {
+      agg.sumLat += p.lat;
+      agg.sumLng += p.lng;
+      agg.n += 1;
+      if (p.lat < agg.minLat) agg.minLat = p.lat;
+      if (p.lat > agg.maxLat) agg.maxLat = p.lat;
+      if (p.lng < agg.minLng) agg.minLng = p.lng;
+      if (p.lng > agg.maxLng) agg.maxLng = p.lng;
+    }
+  }
+  return groups.values.map((_RegionAgg g) {
+    return TrailMarkerSpec(
+      id: 'region-${g.name}',
+      point: LatLngPoint(
+        lat: g.n > 0 ? g.sumLat / g.n : (g.minLat + g.maxLat) / 2,
+        lng: g.n > 0 ? g.sumLng / g.n : (g.minLng + g.maxLng) / 2,
+        ele: 0,
+      ),
+      kind: TrailMarkerKind.regionCapsule,
+      zIndex: 500,
+      label: _regionLabel(l10n, g.name),
+      clusterCount: g.count,
+      boundsMinLat: g.minLat,
+      boundsMinLng: g.minLng,
+      boundsMaxLat: g.maxLat,
+      boundsMaxLng: g.maxLng,
+    );
+  }).toList(growable: false);
 }
 
 /// 概览地名标签（探索 zoom < 8 / 足迹仅已完成）。

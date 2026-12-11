@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 联网加载地图瓦片 / DEM / 底图字体（WebView 真 3D 与 maplibre 均需）。 -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Android 13+ 专注结束通知（Onboarding 内请求，Phase 3 起实际发送） -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <!-- 课表到点提醒：设备重启后重排已计划的本地通知 -->

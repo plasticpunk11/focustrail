@@ -63,7 +63,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const ValueKey<String>('nav-tab-探索')));
+    await tester.tap(find.byKey(const ValueKey<String>('nav-tab-explore')));
     await _pumpUntil(
       tester,
       () =>
@@ -102,14 +102,18 @@ void main() {
       findsOneWidget,
     );
 
-    // 筛选抽屉：中国境内 6 条。
+    // 筛选抽屉：中国境内路线数随目录扩容变化（现为 8 条），从目录推导。
     await tester.tap(find.byKey(const Key('explore-filter-button')));
     await tester.pumpAndSettle();
     expect(find.text('筛选与图例'), findsOneWidget);
     await tester.tap(find.text('中国境内'));
     await tester.pumpAndSettle();
-    expect(find.text('查看 6 条路线'), findsOneWidget);
-    await tester.tap(find.text('查看 6 条路线'));
+    final int chinaCount = catalog.routes
+        .where((route) => route.resolvedCountryCode == 'CN')
+        .length;
+    final String viewRoutesLabel = '查看 $chinaCount 条路线';
+    expect(find.text(viewRoutesLabel), findsOneWidget);
+    await tester.tap(find.text(viewRoutesLabel));
     await tester.pumpAndSettle();
     expect(find.text('筛选 (1)'), findsOneWidget);
 
@@ -162,8 +166,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('departure-close')), findsOneWidget);
 
-    // 关闭出发配置 → 详情 → 探索。
-    await tester.tap(find.byKey(const Key('fullscreen-back')));
+    // 关闭出发配置（departure-close 只关出发层）→ 详情 → 探索。
+    await tester.tap(find.byKey(const Key('departure-close')));
     await tester.pumpAndSettle();
     expect(container.read(overlayControllerProvider).isEmpty, isFalse);
     await tester.tap(find.byKey(const Key('route-detail-back')));
@@ -255,7 +259,7 @@ void main() {
 
     container
         .read(overlayControllerProvider.notifier)
-        .open(const RouteDetailOverlay(routeId: 'camino-sarria'));
+        .open(const RouteDetailOverlay(routeId: 'camino-frances'));
     await _pumpUntil(tester, () => find.text('从这里出发').evaluate().isNotEmpty);
     await tester.pumpAndSettle();
 

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../data/providers.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/landmark.dart';
 import '../../../domain/models/route.dart';
@@ -225,21 +226,33 @@ exploreControllerProvider = NotifierProvider<ExploreController, ExploreState>(
 );
 
 /// 纯函数：搜索 + 地区/难度/价格筛选（对齐 Web `filteredRoutes`）。
-List<Route> filterRoutes(List<Route> routes, ExploreState state) {
+///
+/// [searchIndex] 为 P3-10 的跨语言别名索引：并入后，任一语言下按中文名、
+/// 官方英文名、日文名或繁中名都能命中同一条路线。为 null 时退化为仅
+/// 当前 locale 的字段匹配（供无需索引的单测使用）。
+List<Route> filterRoutes(
+  List<Route> routes,
+  ExploreState state, {
+  RouteSearchIndex? searchIndex,
+}) {
   final String query = state.searchQuery.trim().toLowerCase();
   return routes
       .where((Route route) {
         if (query.isNotEmpty) {
+          final String aliasHay = searchIndex == null
+              ? ''
+              : ' ${searchIndex.aliasesFor(route.id).join(' ')}';
           final String hay =
-              '${route.name} ${route.englishName} ${route.region} '
-                      '${route.themes.join(' ')}'
+              ('${route.name} ${route.englishName} ${route.region} '
+                      '${route.themes.join(' ')}$aliasHay')
                   .toLowerCase();
           if (!hay.contains(query)) return false;
         }
-        if (state.regionFilter == RegionFilter.china && route.country != '中国') {
+        final bool isChina = route.resolvedCountryCode == 'CN';
+        if (state.regionFilter == RegionFilter.china && !isChina) {
           return false;
         }
-        if (state.regionFilter == RegionFilter.intl && route.country == '中国') {
+        if (state.regionFilter == RegionFilter.intl && isChina) {
           return false;
         }
         switch (state.difficultyFilter) {

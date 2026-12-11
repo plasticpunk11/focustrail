@@ -38,7 +38,15 @@ void main() {
               ? (marker.clusterCount ?? 0)
               : 1),
     );
-    expect(covered, routes.length * 2, reason: '每条路线覆盖起点与终点');
+    final int expectedEndpoints = routes.fold<int>(
+      0,
+      (int sum, Route route) => sum + (routeIsLoop(route) ? 1 : 2),
+    );
+    expect(
+      covered,
+      expectedEndpoints,
+      reason: '每条路线覆盖起点与终点（环线仅 1 个起止合一）',
+    );
   });
 
   test('选中路线永远单独成点，不被聚合吞掉', () {
@@ -85,10 +93,14 @@ void main() {
       ),
       isEmpty,
     );
-    expect(markers.length, routes.length * 2);
+    final int expectedEndpoints = routes.fold<int>(
+      0,
+      (int sum, Route route) => sum + (routeIsLoop(route) ? 1 : 2),
+    );
+    expect(markers.length, expectedEndpoints);
     expect(
       markers.where((TrailMarkerSpec marker) => marker.isEnd).length,
-      routes.length,
+      routes.where((Route route) => !routeIsLoop(route)).length,
     );
   });
 
@@ -109,5 +121,41 @@ void main() {
       expect(props['routeId'], isA<String>());
       expect(props['name'], isA<String>());
     }
+  });
+
+  test('全球地区胶囊：按大区聚合，条数合计等于路线数', () {
+    final List<TrailMarkerSpec> caps = buildRegionCapsuleMarkers(
+      routes: routes,
+    );
+    expect(caps, isNotEmpty);
+    final int total = caps.fold<int>(
+      0,
+      (int sum, TrailMarkerSpec c) => sum + (c.clusterCount ?? 0),
+    );
+    expect(total, routes.length);
+    for (final TrailMarkerSpec c in caps) {
+      expect(c.kind, TrailMarkerKind.regionCapsule);
+      expect(c.label, isNotNull);
+      expect(c.boundsMinLat, isNotNull);
+      expect(c.boundsMinLat! <= c.boundsMaxLat!, isTrue);
+      expect(c.boundsMinLng! <= c.boundsMaxLng!, isTrue);
+    }
+  });
+
+  test('区域层 includeEnd=false：只出起点、不出终点', () {
+    final List<TrailMarkerSpec> markers = buildRouteEndpointMarkers(
+      routes: routes,
+      completedRouteIds: const <String>{},
+      includeEnd: false,
+    );
+    expect(
+      markers.where((TrailMarkerSpec m) => m.isEnd),
+      isEmpty,
+      reason: 'Z1 区域层只显示起点，不出终点旗',
+    );
+    expect(
+      markers.length,
+      routes.where((Route r) => r.coordinates.length >= 2).length,
+    );
   });
 }

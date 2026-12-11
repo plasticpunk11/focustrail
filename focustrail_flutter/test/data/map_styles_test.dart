@@ -12,6 +12,8 @@ void main() {
       'soft_light',
       'nav_dark',
       'nav_light',
+      'gomap_light',
+      'gomap_dark',
     ];
 
     test('4 份样式均可解析且引用完整', () async {
