@@ -1,4 +1,4 @@
-﻿import 'equality.dart';
+import 'equality.dart';
 import 'json_utils.dart';
 
 /// 旅行日记（用户手写或结算自动生成）。
@@ -125,4 +125,3 @@ class JournalEntry {
     renderRef,
   ]);
 }
-

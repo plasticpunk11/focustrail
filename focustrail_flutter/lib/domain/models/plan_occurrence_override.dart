@@ -1,3 +1,4 @@
+import '../services/occurrence_key.dart';
 import 'equality.dart';
 
 /// 某一次日程安排的例外。
@@ -45,7 +46,7 @@ class PlanOccurrenceOverride {
   final String? deletedAt;
   final String updatedAt;
 
-  String get id => '$itemId@$originalDate';
+  String get id => occurrenceKey(itemId: itemId, date: originalDate);
 
   bool get isSkipped => skippedAt != null;
   bool get isDeleted => deletedAt != null;

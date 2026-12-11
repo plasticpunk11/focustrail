@@ -21,6 +21,32 @@ class CozyProfile {
   final String? lastDailyBonusDate;
   final int seedVersion;
 
+  @override
+  bool operator ==(Object other) =>
+      other is CozyProfile &&
+      other.id == id &&
+      other.coins == coins &&
+      other.hatId == hatId &&
+      other.hairId == hairId &&
+      other.topColorId == topColorId &&
+      other.bottomColorId == bottomColorId &&
+      other.unopenedChests == unopenedChests &&
+      other.lastDailyBonusDate == lastDailyBonusDate &&
+      other.seedVersion == seedVersion;
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    coins,
+    hatId,
+    hairId,
+    topColorId,
+    bottomColorId,
+    unopenedChests,
+    lastDailyBonusDate,
+    seedVersion,
+  );
+
   CozyProfile copyWith({
     int? coins,
     String? hatId,

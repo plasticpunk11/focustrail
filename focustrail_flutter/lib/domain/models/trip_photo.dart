@@ -1,4 +1,4 @@
-﻿import 'equality.dart';
+import 'equality.dart';
 import 'json_utils.dart';
 
 /// 旅途照片（预设图选择或结算自动生成）。
@@ -109,4 +109,3 @@ class TripPhoto {
     renderRef,
   ]);
 }
-

@@ -50,7 +50,8 @@ class FreeSlot {
   int get durationMinutes => endMinute - startMinute;
 }
 
-int _start(PlanOccurrence occurrence) => occurrence.startMinute ?? _minutesPerDay;
+int _start(PlanOccurrence occurrence) =>
+    occurrence.startMinute ?? _minutesPerDay;
 
 int _end(PlanOccurrence occurrence) =>
     (_start(occurrence) + occurrence.durationMinutes).clamp(0, _minutesPerDay);
@@ -61,10 +62,9 @@ bool _hasTime(PlanOccurrence occurrence) => occurrence.startMinute != null;
 List<PackedOccurrence> packTimedOccurrences(
   List<PlanOccurrence> dayOccurrences,
 ) {
-  final List<PlanOccurrence> timed = dayOccurrences
-      .where(_hasTime)
-      .toList(growable: false)
-    ..sort(_compareIntervals);
+  final List<PlanOccurrence> timed =
+      dayOccurrences.where(_hasTime).toList(growable: false)
+        ..sort(_compareIntervals);
 
   final List<PackedOccurrence> result = <PackedOccurrence>[];
   int index = 0;
@@ -87,10 +87,9 @@ List<PackedOccurrence> packTimedOccurrences(
 List<OverlapCluster> clusterTimedOccurrences(
   List<PlanOccurrence> dayOccurrences,
 ) {
-  final List<PlanOccurrence> timed = dayOccurrences
-      .where(_hasTime)
-      .toList(growable: false)
-    ..sort(_compareIntervals);
+  final List<PlanOccurrence> timed =
+      dayOccurrences.where(_hasTime).toList(growable: false)
+        ..sort(_compareIntervals);
 
   final List<OverlapCluster> clusters = <OverlapCluster>[];
   int index = 0;

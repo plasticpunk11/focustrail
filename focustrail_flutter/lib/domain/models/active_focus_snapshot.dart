@@ -20,6 +20,8 @@ class ActiveFocusSnapshot {
     this.pomodoroPhase = 'focus',
     this.pomodoroPhaseSeconds = 0,
     this.pomodoroCycle = 0,
+    this.isPaused = false,
+    this.overtimeAccepted = false,
   });
 
   factory ActiveFocusSnapshot.fromJson(Map<String, dynamic> json) {
@@ -87,6 +89,9 @@ class ActiveFocusSnapshot {
       pomodoroCycle: json['pomodoroCycle'] == null
           ? 0
           : jsonInt(json['pomodoroCycle'], 'snapshot.pomodoroCycle'),
+      // 向后兼容：旧快照没有该字段，默认 false（与旧行为一致）。
+      isPaused: json['isPaused'] == true,
+      overtimeAccepted: json['overtimeAccepted'] == true,
     );
   }
 
@@ -108,6 +113,12 @@ class ActiveFocusSnapshot {
   final String pomodoroPhase;
   final double pomodoroPhaseSeconds;
   final int pomodoroCycle;
+
+  /// 保存时是否处于暂停态（恢复后保持暂停，不偷跑计时）。
+  final bool isPaused;
+
+  /// 是否已确认「继续超时」：恢复后不再重新弹出达标询问（A3-focus-04）。
+  final bool overtimeAccepted;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
     'routeId': routeId,
@@ -132,6 +143,8 @@ class ActiveFocusSnapshot {
       'pomodoroPhaseSeconds': pomodoroPhaseSeconds,
       'pomodoroCycle': pomodoroCycle,
     },
+    if (isPaused) 'isPaused': true,
+    if (overtimeAccepted) 'overtimeAccepted': true,
   };
 
   ActiveFocusSnapshot copyWith({
@@ -149,6 +162,8 @@ class ActiveFocusSnapshot {
     String? pomodoroPhase,
     double? pomodoroPhaseSeconds,
     int? pomodoroCycle,
+    bool? isPaused,
+    bool? overtimeAccepted,
   }) => ActiveFocusSnapshot(
     routeId: routeId ?? this.routeId,
     config: config ?? this.config,
@@ -164,6 +179,8 @@ class ActiveFocusSnapshot {
     pomodoroPhase: pomodoroPhase ?? this.pomodoroPhase,
     pomodoroPhaseSeconds: pomodoroPhaseSeconds ?? this.pomodoroPhaseSeconds,
     pomodoroCycle: pomodoroCycle ?? this.pomodoroCycle,
+    isPaused: isPaused ?? this.isPaused,
+    overtimeAccepted: overtimeAccepted ?? this.overtimeAccepted,
   );
 
   @override
@@ -182,7 +199,9 @@ class ActiveFocusSnapshot {
       other.baseMetersEarned == baseMetersEarned &&
       other.pomodoroPhase == pomodoroPhase &&
       other.pomodoroPhaseSeconds == pomodoroPhaseSeconds &&
-      other.pomodoroCycle == pomodoroCycle;
+      other.pomodoroCycle == pomodoroCycle &&
+      other.isPaused == isPaused &&
+      other.overtimeAccepted == overtimeAccepted;
 
   @override
   int get hashCode => deepHash(<Object?>[
@@ -200,5 +219,7 @@ class ActiveFocusSnapshot {
     pomodoroPhase,
     pomodoroPhaseSeconds,
     pomodoroCycle,
+    isPaused,
+    overtimeAccepted,
   ]);
 }

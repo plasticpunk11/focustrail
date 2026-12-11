@@ -34,8 +34,11 @@ void main() {
             );
         expect(geometry.maxEle, closeTo(maxEle, 1e-6), reason: route.id);
         expect(geometry.minEle, closeTo(minEle, 1e-6), reason: route.id);
-        expect(geometry.points, hasLength(route.coordinates.length),
-            reason: route.id);
+        expect(
+          geometry.points,
+          hasLength(route.coordinates.length),
+          reason: route.id,
+        );
         if (lastWalkedX != null) {
           expect(
             geometry.walkedX,

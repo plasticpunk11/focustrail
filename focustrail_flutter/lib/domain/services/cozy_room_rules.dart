@@ -44,7 +44,8 @@ abstract final class CozyRoomRules {
     return CozyClaimResult.claimed;
   }
 
-  static CozyProfile openChest(CozyProfile profile, Set<String> unlocked) {
+  /// 开箱只改金币与箱数；选奖在 store（需要 unlocked 集合）。
+  static CozyProfile openChest(CozyProfile profile) {
     if (profile.unopenedChests <= 0) return profile;
     return profile.copyWith(
       coins: profile.coins + cozyChestCoins,
@@ -52,14 +53,17 @@ abstract final class CozyRoomRules {
     );
   }
 
+  /// 价格校验属于业务规则（IO / Web 只负责读写与扣款落库）。
   static CozyUnlockResult canUnlock(
     CozyProfile profile,
     String id,
     Set<String> unlocked,
-    Iterable<String> knownIds,
-  ) {
+    Iterable<String> knownIds, {
+    required int price,
+  }) {
     if (!knownIds.contains(id)) return CozyUnlockResult.notFound;
     if (unlocked.contains(id)) return CozyUnlockResult.alreadyUnlocked;
+    if (profile.coins < price) return CozyUnlockResult.insufficientCoins;
     return CozyUnlockResult.unlocked;
   }
 
@@ -96,6 +100,8 @@ abstract final class CozyRoomRules {
       title: cleanTitle,
       content: content.trim(),
       // 心境是存储值（与 Web 数据一致），展示由 cozyMoodLabel 映射，不是 UI 串。
+      // 目前没有任何 UI 消费该字段（新建随记时由调用方另行传值），
+      // 保留固定值只为兼容 Web 数据结构（A3-cozy-04）。
       mood: '开心', // i18n-ignore: 存储值，展示层映射
     );
   }

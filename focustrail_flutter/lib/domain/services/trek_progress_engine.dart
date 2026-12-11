@@ -99,6 +99,16 @@ class TrekProgressEngine {
   double totalFocusSeconds(List<Trek> treks) =>
       treks.fold<double>(0, (double sum, Trek t) => sum + t.focusSecondsTotal);
 
+  /// 单次会话折算的整分钟数（全局唯一口径）。
+  ///
+  /// 有效时长 <= 0 记 0；不足 1 分钟的会话记 1 分钟（与档案统计一致，
+  /// 避免「档案 1 分钟、首页 0 分钟」的同事实两数字）。
+  int sessionMinutes(FocusSession session) {
+    if (session.effectiveSeconds <= 0) return 0;
+    final int rounded = (session.effectiveSeconds / 60).round();
+    return rounded < 1 ? 1 : rounded;
+  }
+
   /// 按本地 `endedAt` 日期分组求和（跨午夜归结束日）。
   Map<String, int> deriveDailyMinutes(List<FocusSession> sessions) {
     final Map<String, int> result = <String, int>{};
@@ -107,7 +117,7 @@ class TrekProgressEngine {
         endedAt: session.endedAt,
         startedAt: session.startedAt,
       );
-      final int minutes = (session.effectiveSeconds / 60).round();
+      final int minutes = sessionMinutes(session);
       result.update(key, (int v) => v + minutes, ifAbsent: () => minutes);
     }
     return result;

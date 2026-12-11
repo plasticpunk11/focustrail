@@ -8,10 +8,11 @@ import 'plan_occurrence_expander.dart';
 
 /// 通知文案回调：由 app 层注入（D7——领域层只产出结构化请求，
 /// 展示文案在 app 层用 ARB 拼，保证语言随 UI）。
-typedef PlanReminderCopyBuilder = ({String title, String body}) Function(
-  String tagLabel,
-  int durationMinutes,
-);
+typedef PlanReminderCopyBuilder =
+    ({String title, String body}) Function(
+      String tagLabel,
+      int durationMinutes,
+    );
 
 /// 日程到点提醒的纯规划逻辑（无 Flutter / 无 IO）。
 ///
@@ -31,8 +32,14 @@ class PlanReminderPlanner {
     required PlanReminderCopyBuilder copyOf,
     List<PlanOccurrenceOverride> overrides = const <PlanOccurrenceOverride>[],
     List<FocusSession> sessions = const <FocusSession>[],
+    DateTime? focusEndAt,
+    Duration grace = const Duration(minutes: 10),
   }) {
-    if (!enabled || inFocus) return const <PlanReminderRequest>[];
+    if (!enabled) return const <PlanReminderRequest>[];
+    // 专注中不打断：倒计时模式能算出结束时刻，就把提醒顺延到专注结束后
+    // （只「取消」不「补发」会让专注期间到点的提醒静默消失，A3-schedule-02）。
+    // 正计时专注没有可预知的结束时刻，此时照常提醒而不是丢弃。
+    final DateTime? postponeUntil = inFocus ? focusEndAt : null;
 
     final DateTime base = DateTime(now.year, now.month, now.day);
     final List<PlanOccurrence> occurrences = const PlanOccurrenceExpander()
@@ -60,14 +67,26 @@ class PlanReminderPlanner {
         continue;
       }
 
-      final DateTime trigger = DateTime(
+      DateTime trigger = DateTime(
         occurrence.date.year,
         occurrence.date.month,
         occurrence.date.day,
         start ~/ 60,
         start % 60,
       ).subtract(Duration(minutes: reminderBefore));
-      if (!trigger.isAfter(now)) continue;
+      if (postponeUntil != null && trigger.isBefore(postponeUntil)) {
+        trigger = postponeUntil;
+      }
+      // 触发点刚过但仍在宽限内：inexact 闹钟（A2-16）可能尚未投递，
+      // 此时应立刻补发而不是「取消 + 跳过」造成静默丢失（A3-schedule-11）。
+      final bool deliverNow;
+      if (trigger.isAfter(now)) {
+        deliverNow = false;
+      } else if (now.difference(trigger) <= grace) {
+        deliverNow = true;
+      } else {
+        continue;
+      }
 
       // 兜底展示名在这里取好；标题/正文由注入的文案回调（app 层 l10n）拼装。
       final String tag = occurrence.titleFor(
@@ -88,6 +107,7 @@ class PlanReminderPlanner {
           tagId: occurrence.tagId,
           title: copy.title,
           body: copy.body,
+          deliverNow: deliverNow,
         ),
       );
     }
@@ -98,8 +118,10 @@ class PlanReminderPlanner {
     return result;
   }
 
+  /// 提醒 id 限定在 `1..0x3FFFFFFF`；达成通知从 `0x40000000` 起，
+  /// 两类通知不共用同一段 id 空间（否则可能互相覆盖）。
   static int _idFor(String occurrenceId) {
-    final int raw = occurrenceId.hashCode & 0x7fffffff;
+    final int raw = occurrenceId.hashCode & 0x3fffffff;
     return raw == 0 ? 1 : raw;
   }
 }

@@ -1,3 +1,4 @@
+import '../services/plan_text.dart';
 import 'equality.dart';
 import 'recurrence_rule.dart';
 
@@ -61,12 +62,22 @@ class PlanItem {
   /// 显示标题；调用方传入已解析的标签名与兜底文案。
   ///
   /// 领域层不持有展示串：无标题且无标签时返回 [fallback]（由 UI 用 ARB 提供）。
-  String displayTitle(String? tagName, {required String fallback}) {
-    final String explicit = title?.trim() ?? '';
-    if (explicit.isNotEmpty) return explicit;
-    final String tag = tagName?.trim() ?? '';
-    return tag.isEmpty ? fallback : tag;
-  }
+  String displayTitle(String? tagName, {required String fallback}) =>
+      resolvePlanTitle(title: title, tagName: tagName, fallback: fallback);
+
+  Map<String, Object?> toJson() => <String, Object?>{
+    'id': id,
+    'title': title,
+    'notes': notes,
+    'tagId': tagId,
+    'startDate': startDate,
+    'startMinute': startMinute,
+    'durationMinutes': durationMinutes,
+    'recurrence': recurrence.toJson(),
+    'reminderMinutesBefore': reminderMinutesBefore,
+    'enabled': enabled,
+    'createdAt': createdAt,
+  };
 
   PlanItem copyWith({
     String? id,

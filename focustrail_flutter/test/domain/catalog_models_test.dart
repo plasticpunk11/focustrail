@@ -228,9 +228,6 @@ void main() {
 
   group('枚举 wire 全覆盖', () {
     test('每个枚举值可双向往返', () {
-      for (final TabKey v in TabKey.values) {
-        expect(TabKey.fromWire(v.wire), v);
-      }
       for (final ConvertRate v in ConvertRate.values) {
         expect(ConvertRate.fromWire(v.metersPerMinute), v);
       }

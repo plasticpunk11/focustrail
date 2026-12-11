@@ -95,10 +95,7 @@ void main() {
   test('每天 / 工作日 / 每周多选', () {
     final List<PlanOccurrence> daily = expand(
       <PlanItem>[
-        item(
-          startDate: '2026-12-07',
-          recurrence: const RecurrenceRule.daily(),
-        ),
+        item(startDate: '2026-12-07', recurrence: const RecurrenceRule.daily()),
       ],
       const <PlanOccurrenceOverride>[],
       DateTime(2026, 12, 7),
@@ -198,9 +195,7 @@ void main() {
   test('改期到窗口外不出现，改入窗口的出现', () {
     final List<PlanOccurrence> moved = expand(
       <PlanItem>[
-        item(
-          recurrence: const RecurrenceRule.daily(endDate: '2026-12-13'),
-        ),
+        item(recurrence: const RecurrenceRule.daily(endDate: '2026-12-13')),
       ],
       <PlanOccurrenceOverride>[
         override(originalDate: '2026-12-08', scheduledDate: '2026-12-20'),

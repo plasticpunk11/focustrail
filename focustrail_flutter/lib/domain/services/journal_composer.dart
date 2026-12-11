@@ -64,12 +64,11 @@ class JournalComposer {
   String composeContent(NarrativeSegment segment, int variantIndex) {
     final String sensory = segment.sensoryDetails.isEmpty
         ? ''
-        : segment.sensoryDetails[
-            variantIndex % segment.sensoryDetails.length
-          ];
+        : segment.sensoryDetails[variantIndex % segment.sensoryDetails.length];
     final String closing = segment.reflectionHooks.isEmpty
         ? ''
-        : segment.reflectionHooks[variantIndex % segment.reflectionHooks.length];
+        : segment.reflectionHooks[variantIndex %
+              segment.reflectionHooks.length];
     return '$sensory\n\n$closing';
   }
 
@@ -98,7 +97,9 @@ class JournalComposer {
       : segment.photoCaptions[variantIndex % segment.photoCaptions.length];
 
   /// 位置标签：手记用路线名，照片用国家名（沿用既有视觉）。
-  String composeLocationLabel(Route route, NarrativeSegment segment, {
+  String composeLocationLabel(
+    Route route,
+    NarrativeSegment segment, {
     bool forPhoto = false,
   }) {
     final String prefix = forPhoto ? route.country : route.name;

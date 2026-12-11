@@ -1,7 +1,7 @@
-import '../domain/models/enums.dart';
-import '../domain/models/route.dart';
-import '../domain/models/trek.dart';
-import '../domain/services/trek_progress_engine.dart';
+import '../models/enums.dart';
+import '../models/route.dart';
+import '../models/trek.dart';
+import 'trek_progress_engine.dart';
 
 /// 路线可访问性与 trek 查询（多处 UI 共用，避免各自复制 Web 语义）。
 abstract final class RouteAccess {

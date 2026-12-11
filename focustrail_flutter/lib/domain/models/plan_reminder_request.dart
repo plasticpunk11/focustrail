@@ -9,6 +9,7 @@ class PlanReminderRequest {
     required this.tagId,
     required this.title,
     required this.body,
+    this.deliverNow = false,
   });
 
   /// 稳定可复现的通知 id（itemId + 日期派生）。
@@ -24,4 +25,10 @@ class PlanReminderRequest {
   final String? tagId;
   final String title;
   final String body;
+
+  /// 触发点已过但在宽限窗口内：应立刻补发（`show()`）而不是排程。
+  ///
+  /// 典型场景是 inexact 闹钟尚未投递时发生重排——若直接丢弃，这条提醒
+  /// 就彻底消失（A3-schedule-11）。
+  final bool deliverNow;
 }

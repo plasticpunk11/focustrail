@@ -49,7 +49,8 @@ class JournalRenderRef {
     if (raw == null || raw.isEmpty) return null;
     try {
       final Object? value = jsonDecode(raw);
-      if (value is Map<String, dynamic>) return JournalRenderRef.fromJson(value);
+      if (value is Map<String, dynamic>)
+        return JournalRenderRef.fromJson(value);
       return null;
     } on FormatException {
       return null;

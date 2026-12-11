@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import '../../domain/models/route.dart';
+import '../models/route.dart';
 
 const double earthRadiusMeters = 6371000;
 

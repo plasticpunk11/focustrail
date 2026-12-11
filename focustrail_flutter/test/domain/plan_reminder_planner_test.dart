@@ -1,4 +1,4 @@
-﻿import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
 import 'package:focustrail_flutter/domain/models/plan_item.dart';
@@ -95,10 +95,12 @@ void main() {
         startedByItem: const <String, String>{},
         inFocus: false,
         tagNameOf: (String? id) => '专注',
-          copyOf: _copy,
+        copyOf: _copy,
       ),
       isEmpty,
     );
+    // 专注中不再整体取消：无法预知结束时刻（countup）时照常提醒，
+    // 而不是静默丢弃（A3-schedule-02）。
     expect(
       const PlanReminderPlanner().build(
         items: items,
@@ -107,9 +109,9 @@ void main() {
         startedByItem: const <String, String>{},
         inFocus: true,
         tagNameOf: (String? id) => '专注',
-          copyOf: _copy,
+        copyOf: _copy,
       ),
-      isEmpty,
+      hasLength(1),
     );
   });
 
@@ -171,4 +173,3 @@ void main() {
     expect(requests, isEmpty);
   });
 }
-

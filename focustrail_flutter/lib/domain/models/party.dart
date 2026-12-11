@@ -2,7 +2,11 @@ import 'enums.dart';
 import 'equality.dart';
 
 /// 一场结伴徒步所处的阶段。
-enum PartyStatus { waiting, countdown, running, finished }
+/// 房间阶段：等待 → 进行中 → 已结束。
+///
+/// 倒计时是等待厅的 UI 局部状态，不是房间阶段；原先的 `countdown` 值
+/// 从未被数据源使用（A3-party-02）。
+enum PartyStatus { waiting, running, finished }
 
 /// 队伍目标类型：共同专注时长 / 共同里程。
 enum PartyGoalKind { duration, distance }

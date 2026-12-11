@@ -2,6 +2,7 @@ import '../models/plan_item.dart';
 import '../models/plan_occurrence_override.dart';
 import '../models/recurrence_rule.dart';
 import '../models/schedule_date.dart';
+import 'occurrence_key.dart';
 
 /// 「本次及以后」的拆分结果（纯数据，由调用方一次性写入事务）。
 class PlanItemSplit {
@@ -95,9 +96,7 @@ PlanItemSplit? splitPlanItemAt({
         scheduledDate: moved
             ? dateKey(dateOnly(scheduledDate))
             : override.scheduledDate,
-        startMinute: isSplitInstance
-            ? (nextStart ?? -1)
-            : override.startMinute,
+        startMinute: isSplitInstance ? (nextStart ?? -1) : override.startMinute,
         durationMinutes: isSplitInstance
             ? nextDuration
             : override.durationMinutes,
@@ -131,12 +130,18 @@ class OverrideCleanup {
 
 /// 清掉「日期 / 时间 / 时长 / 标题」类单次覆盖，
 /// 只保留完成、跳过、删除、标签与提醒等跨系列状态。
+///
+/// [shiftDays] 为「整个系列」改期时锚点的平移量（天）。覆盖键
+/// `itemId@originalDate` 携带日期语义，系列平移后必须跟着迁移，否则旧键
+/// 对应的日期不再展开，完成/跳过/标签/提醒覆盖会静默失效（A3-schedule-03）。
 OverrideCleanup cleanSeriesOverrides({
   required List<PlanOccurrenceOverride> overrides,
   required String itemId,
   required String stamp,
+  int shiftDays = 0,
 }) {
-  final List<PlanOccurrenceOverride> upserts = <PlanOccurrenceOverride>[];
+  final Map<String, PlanOccurrenceOverride> upserts =
+      <String, PlanOccurrenceOverride>{};
   final List<String> deletes = <String>[];
   for (final PlanOccurrenceOverride override in overrides) {
     if (override.itemId != itemId) continue;
@@ -148,13 +153,33 @@ OverrideCleanup cleanSeriesOverrides({
       clearTitle: true,
       updatedAt: stamp,
     );
-    if (_retainsState(cleared)) {
-      upserts.add(cleared);
-    } else {
+    if (!_retainsState(cleared)) {
       deletes.add(override.id);
+      continue;
     }
+    if (shiftDays == 0) {
+      upserts[cleared.id] = cleared;
+      continue;
+    }
+    final DateTime? original = tryParseDateKey(override.originalDate);
+    if (original == null) {
+      upserts[cleared.id] = cleared;
+      continue;
+    }
+    final String shiftedDate = dateKey(addDays(original, shiftDays));
+    if (shiftedDate == override.originalDate) {
+      upserts[cleared.id] = cleared;
+      continue;
+    }
+    // 旧键不再展开：删除原行、写入平移后的新键。
+    deletes.add(override.id);
+    upserts[occurrenceKey(itemId: itemId, date: shiftedDate)] = cleared
+        .copyWith(originalDate: shiftedDate);
   }
-  return OverrideCleanup(upserts: upserts, deletes: deletes);
+  return OverrideCleanup(
+    upserts: upserts.values.toList(growable: false),
+    deletes: deletes,
+  );
 }
 
 /// 该覆盖是否改动了「什么时候 / 多久 / 叫什么」。

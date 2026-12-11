@@ -194,7 +194,10 @@ void main() {
         startedAt: t0,
         wallNow: t0,
       );
-      engine.tick(t0.add(const Duration(minutes: 239)));
+      // tick 单次结算上限 2 分钟（A3-focus-09），按分钟逐次推进。
+      for (int i = 1; i <= 239; i += 1) {
+        engine.tick(t0.add(Duration(minutes: i)));
+      }
       expect(engine.countupLimitReached, isFalse);
       engine.tick(t0.add(const Duration(minutes: 240)));
       expect(engine.countupLimitReached, isTrue);
@@ -257,7 +260,9 @@ void main() {
         startedAt: t0,
         wallNow: t0,
       );
-      engine.tick(t0.add(const Duration(minutes: 10)));
+      for (int i = 1; i <= 10; i += 1) {
+        engine.tick(t0.add(Duration(minutes: i)));
+      }
       final snapshot = engine.buildSnapshot(
         routeId: 'wugongshan-classic',
         now: t0.add(const Duration(minutes: 10)),

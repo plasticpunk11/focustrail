@@ -79,6 +79,13 @@ class FocusTag {
       other.isCustom == isCustom;
 
   @override
-  int get hashCode =>
-      deepHash(<Object?>[id, name, iconKey, colorKey, sortOrder, archivedAt, isCustom]);
+  int get hashCode => deepHash(<Object?>[
+    id,
+    name,
+    iconKey,
+    colorKey,
+    sortOrder,
+    archivedAt,
+    isCustom,
+  ]);
 }

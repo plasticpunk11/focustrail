@@ -5,6 +5,7 @@ import '../../core/utils/format.dart';
 import '../models/enums.dart';
 import '../models/focus_session.dart';
 import '../models/focus_tag.dart';
+import 'trek_progress_engine.dart';
 
 /// 统计范围窗口。
 ///
@@ -216,11 +217,8 @@ class ArchiveAnalytics {
     session.endedAt.isNotEmpty ? session.endedAt : session.startedAt,
   );
 
-  int sessionMinutes(FocusSession session) {
-    if (session.effectiveSeconds <= 0) return 0;
-    final int rounded = (session.effectiveSeconds / 60).round();
-    return rounded < 1 ? 1 : rounded;
-  }
+  int sessionMinutes(FocusSession session) =>
+      const TrekProgressEngine().sessionMinutes(session);
 
   String sessionTagId(FocusSession session) => session.tagId ?? fallbackTagId;
 
@@ -652,4 +650,3 @@ class ArchiveAnalytics {
 
   DateTime _nextDay(DateTime day) => _addDays(day, 1);
 }
-

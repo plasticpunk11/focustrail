@@ -66,14 +66,10 @@ class DaypartsCatalog {
             .map((Object? e) => DaypartLabel.fromJson(jsonMap(e, 'dayparts[]')))
             .toList(growable: false),
         routeWeatherTiers: jsonList(json['routeWeatherTiers'], 'tiers[]')
-            .map(
-              (Object? e) => WeatherTier.fromJson(jsonMap(e, 'tiers[]')),
-            )
+            .map((Object? e) => WeatherTier.fromJson(jsonMap(e, 'tiers[]')))
             .toList(growable: false),
         focusWeatherTiers: jsonList(json['focusWeatherTiers'], 'tiers[]')
-            .map(
-              (Object? e) => WeatherTier.fromJson(jsonMap(e, 'tiers[]')),
-            )
+            .map((Object? e) => WeatherTier.fromJson(jsonMap(e, 'tiers[]')))
             .toList(growable: false),
         fallbackJournalTitleTemplate: jsonString(
           json['fallbackJournalTitleTemplate'],
@@ -104,16 +100,12 @@ class DaypartsCatalog {
   }
 
   /// 按海拔取 routeElevation 版天气词（降档命中，低于全部阈值取最后一档）。
-  String? routeWeatherFor(double elevationM) => _weatherFor(
-    routeWeatherTiers,
-    elevationM,
-  );
+  String? routeWeatherFor(double elevationM) =>
+      _weatherFor(routeWeatherTiers, elevationM);
 
   /// 按海拔取 FocusSessionView 第二套天气词（档位与文案均不同，均需保留）。
-  String? focusWeatherFor(double elevationM) => _weatherFor(
-    focusWeatherTiers,
-    elevationM,
-  );
+  String? focusWeatherFor(double elevationM) =>
+      _weatherFor(focusWeatherTiers, elevationM);
 
   String? _weatherFor(List<WeatherTier> tiers, double elevationM) {
     for (final WeatherTier tier in tiers) {

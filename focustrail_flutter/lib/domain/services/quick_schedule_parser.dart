@@ -51,16 +51,13 @@ class ZhQuickScheduleParser implements QuickScheduleParser {
     final RegExp relativeDate = RegExp('(今天|明天|后天)');
     final RegExpMatch? relativeMatch = relativeDate.firstMatch(rest);
     if (relativeMatch != null) {
-      date = addDays(
-        date,
-        switch (relativeMatch.group(1)) {
-          // i18n-ignore: 输入解析词表
-          '明天' => 1,
-          // i18n-ignore: 输入解析词表
-          '后天' => 2,
-          _ => 0,
-        },
-      );
+      date = addDays(date, switch (relativeMatch.group(1)) {
+        // i18n-ignore: 输入解析词表
+        '明天' => 1,
+        // i18n-ignore: 输入解析词表
+        '后天' => 2,
+        _ => 0,
+      });
       hasDate = true;
       rest = rest.replaceFirst(relativeDate, ' ');
     }
@@ -79,7 +76,8 @@ class ZhQuickScheduleParser implements QuickScheduleParser {
     }
 
     // 时间范围：14:00-15:00 / 14:00 到 15:00 / 9点-10点半。
-    final RegExp range = RegExp( // i18n-ignore: 输入解析词表
+    final RegExp range = RegExp(
+      // i18n-ignore: 输入解析词表
       r'(\d{1,2})\s*(?:[:：]\s*(\d{2})|点\s*(半|\d{1,2})?)\s*(?:-|~|—|到|至)\s*(\d{1,2})\s*(?:[:：]\s*(\d{2})|点\s*(半|\d{1,2})?)?',
     );
     final RegExpMatch? rangeMatch = range.firstMatch(rest);
@@ -103,7 +101,8 @@ class ZhQuickScheduleParser implements QuickScheduleParser {
 
     // 单个时间：14:30 / 9点半 / 9点30。
     if (startMinute == null) {
-      final RegExp singleTime = RegExp( // i18n-ignore: 输入解析词表
+      final RegExp singleTime = RegExp(
+        // i18n-ignore: 输入解析词表
         r'(\d{1,2})\s*(?:[:：]\s*(\d{2})|点\s*(半|\d{1,2})?)',
       );
       final RegExpMatch? match = singleTime.firstMatch(rest);
@@ -114,7 +113,8 @@ class ZhQuickScheduleParser implements QuickScheduleParser {
     }
 
     // 时长：45 分钟 / 1.5 小时 / 90min。
-    final RegExp hours = RegExp( // i18n-ignore: 输入解析词表
+    final RegExp hours = RegExp(
+      // i18n-ignore: 输入解析词表
       r'(\d+(?:\.\d+)?)\s*(?:小时|个小时|h|hour)',
       caseSensitive: false,
     );
@@ -126,7 +126,8 @@ class ZhQuickScheduleParser implements QuickScheduleParser {
       }
     }
     if (durationMinutes == null) {
-      final RegExp minutes = RegExp( // i18n-ignore: 输入解析词表
+      final RegExp minutes = RegExp(
+        // i18n-ignore: 输入解析词表
         r'(\d+)\s*(?:分钟|分|min)',
         caseSensitive: false,
       );
@@ -141,9 +142,7 @@ class ZhQuickScheduleParser implements QuickScheduleParser {
     if (!hasDate && !hasTime && durationMinutes == null) return null;
 
     // i18n-ignore: 中文标点清洗（输入侧）
-    final String title = rest
-        .replaceAll(RegExp(r'[，,。；;、\s]+'), ' ')
-        .trim();
+    final String title = rest.replaceAll(RegExp(r'[，,。；;、\s]+'), ' ').trim();
     return QuickScheduleHint(
       title: title,
       date: date,
@@ -153,7 +152,8 @@ class ZhQuickScheduleParser implements QuickScheduleParser {
   }
 
   // 输入解析词表（zh 速记），非展示串。
-  static const Map<String, int> _weekdayByName = <String, int>{ // i18n-ignore: 输入解析词表
+  static const Map<String, int> _weekdayByName = <String, int>{
+    // i18n-ignore: 输入解析词表
     '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '日': 7, '天': 7,
   };
 

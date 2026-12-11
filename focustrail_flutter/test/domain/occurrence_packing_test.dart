@@ -31,37 +31,38 @@ PlanOccurrence occurrence(
 
 void main() {
   test('两两重叠拆成两列', () {
-    final List<PackedOccurrence> packed = packTimedOccurrences(
-      <PlanOccurrence>[occurrence(600, 60), occurrence(630, 60)],
-    );
+    final List<PackedOccurrence> packed = packTimedOccurrences(<PlanOccurrence>[
+      occurrence(600, 60),
+      occurrence(630, 60),
+    ]);
     expect(packed.map((PackedOccurrence p) => p.column), <int>[0, 1]);
     expect(packed.every((PackedOccurrence p) => p.columnCount == 2), isTrue);
   });
 
   test('链式重叠同簇共享列数', () {
-    final List<PackedOccurrence> packed = packTimedOccurrences(
-      <PlanOccurrence>[
-        occurrence(600, 120),
-        occurrence(660, 120),
-        occurrence(720, 120),
-      ],
-    );
+    final List<PackedOccurrence> packed = packTimedOccurrences(<PlanOccurrence>[
+      occurrence(600, 120),
+      occurrence(660, 120),
+      occurrence(720, 120),
+    ]);
     // 10:00–12:00 / 11:00–13:00 / 12:00–14:00：第三个块可复用已结束的第一列。
     expect(packed.map((PackedOccurrence p) => p.columnCount), <int>[2, 2, 2]);
     expect(packed.map((PackedOccurrence p) => p.column), <int>[0, 1, 0]);
   });
 
   test('不重叠的相邻块各自独占整宽', () {
-    final List<PackedOccurrence> packed = packTimedOccurrences(
-      <PlanOccurrence>[occurrence(600, 60), occurrence(660, 60)],
-    );
+    final List<PackedOccurrence> packed = packTimedOccurrences(<PlanOccurrence>[
+      occurrence(600, 60),
+      occurrence(660, 60),
+    ]);
     expect(packed.map((PackedOccurrence p) => p.columnCount), <int>[1, 1]);
   });
 
   test('同起点不同时长各占一列', () {
-    final List<PackedOccurrence> packed = packTimedOccurrences(
-      <PlanOccurrence>[occurrence(600, 120), occurrence(600, 30)],
-    );
+    final List<PackedOccurrence> packed = packTimedOccurrences(<PlanOccurrence>[
+      occurrence(600, 120),
+      occurrence(600, 30),
+    ]);
     expect(packed.map((PackedOccurrence p) => p.column), <int>[0, 1]);
   });
 

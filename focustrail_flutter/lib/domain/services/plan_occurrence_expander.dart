@@ -3,6 +3,7 @@ import '../models/plan_item.dart';
 import '../models/plan_occurrence.dart';
 import '../models/plan_occurrence_override.dart';
 import '../models/schedule_date.dart';
+import 'occurrence_key.dart';
 
 /// 将重复规则展开为具体日期实例，并合并单次例外。
 ///
@@ -54,7 +55,10 @@ class PlanOccurrenceExpander {
         original = addDays(original, 1)
       ) {
         if (!item.recurrence.occursOn(original, anchor)) continue;
-        final String key = '${item.id}@${dateKey(original)}';
+        final String key = occurrenceKey(
+          itemId: item.id,
+          date: dateKey(original),
+        );
         final PlanOccurrenceOverride? override = overrideByKey[key];
         if (override?.isDeleted == true) continue;
         final DateTime scheduled =

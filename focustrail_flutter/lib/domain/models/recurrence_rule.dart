@@ -65,11 +65,14 @@ class RecurrenceRule {
 
   /// 规范化后的星期集合（weekly 为空时回退到 [startDate] 的星期）。
   List<int> weekdaysFor(DateTime startDate) {
-    final List<int> cleaned = weekdays
-        .where((int day) => day >= DateTime.monday && day <= DateTime.sunday)
-        .toSet()
-        .toList(growable: false)
-      ..sort();
+    final List<int> cleaned =
+        weekdays
+            .where(
+              (int day) => day >= DateTime.monday && day <= DateTime.sunday,
+            )
+            .toSet()
+            .toList(growable: false)
+          ..sort();
     if (cleaned.isNotEmpty) return cleaned;
     return <int>[startDate.weekday];
   }
@@ -88,14 +91,19 @@ class RecurrenceRule {
       case RecurrenceFrequency.daily:
         return true;
       case RecurrenceFrequency.weekdays:
-        return day.weekday >= DateTime.monday &&
-            day.weekday <= DateTime.friday;
+        return day.weekday >= DateTime.monday && day.weekday <= DateTime.friday;
       case RecurrenceFrequency.weekly:
         return weekdaysFor(anchor).contains(day.weekday);
       case RecurrenceFrequency.monthly:
         return day.day == anchor.day;
     }
   }
+
+  Map<String, Object?> toJson() => <String, Object?>{
+    'frequency': frequency.wire,
+    'weekdays': weekdays,
+    'endDate': endDate,
+  };
 
   RecurrenceRule copyWith({
     RecurrenceFrequency? frequency,

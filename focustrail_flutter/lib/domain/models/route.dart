@@ -44,7 +44,7 @@ class LatLngPoint {
   int get hashCode => deepHash(<Object?>[lat, lng, ele]);
 }
 
-/// 一条徒步路线（10 条静态目录数据）。
+/// 一条徒步路线（静态目录数据，条数以 `assets/data/routes.json` 为准）。
 class Route {
   const Route({
     required this.id,
@@ -71,7 +71,10 @@ class Route {
     required this.milestones,
     required this.souvenir,
     this.priceYuan,
-  }) : assert(difficulty >= 1 && difficulty <= 5, '难度必须为 1..5'); // i18n-ignore: 内部异常消息
+  }) : assert(
+         difficulty >= 1 && difficulty <= 5,
+         '难度必须为 1..5',
+       ); // i18n-ignore: 内部异常消息
 
   factory Route.fromJson(Map<String, dynamic> json) => Route(
     id: jsonString(json['id'], 'route.id'),
@@ -84,25 +87,28 @@ class Route {
     themes: jsonList(json['themes'], 'route.themes')
         .map((Object? e) => jsonString(e, 'route.themes[]'))
         .toList(growable: false),
-    themeCodes: jsonListOrNull(json['themeCodes'], 'route.themeCodes')
-        ?.map((Object? e) => jsonString(e, 'route.themeCodes[]'))
-        .toList(growable: false) ??
-    const <String>[],
-    regionParts: jsonListOrNull(json['regionParts'], 'route.regionParts')
-        ?.map((Object? e) => jsonString(e, 'route.regionParts[]'))
-        .toList(growable: false) ??
-    const <String>[],
-    terrain: jsonListOrNull(json['terrain'], 'route.terrain')
-        ?.map((Object? e) {
-          final String wire = jsonString(e, 'route.terrain[]');
-          for (final TerrainTag tag in TerrainTag.values) {
-            if (tag.name == wire) return tag;
-          }
-          return null;
-        })
-        .whereType<TerrainTag>()
-        .toList(growable: false) ??
-    const <TerrainTag>[],
+    themeCodes:
+        jsonListOrNull(json['themeCodes'], 'route.themeCodes')
+            ?.map((Object? e) => jsonString(e, 'route.themeCodes[]'))
+            .toList(growable: false) ??
+        const <String>[],
+    regionParts:
+        jsonListOrNull(json['regionParts'], 'route.regionParts')
+            ?.map((Object? e) => jsonString(e, 'route.regionParts[]'))
+            .toList(growable: false) ??
+        const <String>[],
+    terrain:
+        jsonListOrNull(json['terrain'], 'route.terrain')
+            ?.map((Object? e) {
+              final String wire = jsonString(e, 'route.terrain[]');
+              for (final TerrainTag tag in TerrainTag.values) {
+                if (tag.name == wire) return tag;
+              }
+              return null;
+            })
+            .whereType<TerrainTag>()
+            .toList(growable: false) ??
+        const <TerrainTag>[],
     difficulty: jsonInt(json['difficulty'], 'route.difficulty'),
     distanceKm: jsonDouble(json['distanceKm'], 'route.distanceKm'),
     elevationGainM: jsonInt(json['elevationGainM'], 'route.elevationGainM'),

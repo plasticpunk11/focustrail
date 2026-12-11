@@ -112,9 +112,8 @@ class TrailCatalog {
         ? const <NarrativeSegment>[]
         : jsonList(genericJson['segments'], 'generic.segments')
               .map(
-                (Object? e) => NarrativeSegment.fromJson(
-                  jsonMap(e, 'generic.segments[]'),
-                ),
+                (Object? e) =>
+                    NarrativeSegment.fromJson(jsonMap(e, 'generic.segments[]')),
               )
               .toList(growable: false);
 
@@ -132,14 +131,6 @@ class TrailCatalog {
       contentVersion: contentVersion,
     );
   }
-
-  static const int expectedRoutes = 10;
-  static const int expectedEncounters = 29;
-  static const int expectedBuiltInTags = 5;
-  static const int expectedNarrativesPerRoute = 4;
-  static const int expectedLandmarks = 21;
-  static const int expectedPresets = 6;
-  static const int expectedAchievements = 6;
 
   final List<Route> routes;
   final List<TrailEncounter> encounters;
@@ -171,7 +162,8 @@ class TrailCatalog {
 
   Route requireRoute(String routeId) {
     final Route? route = routeById(routeId);
-    if (route == null) throw StateError('未知路线: $routeId'); // i18n-ignore: 内部异常消息
+    if (route == null)
+      throw StateError('未知路线: $routeId'); // i18n-ignore: 内部异常消息
     return route;
   }
 
@@ -223,10 +215,14 @@ class TrailCatalog {
       }
       for (final LatLngPoint point in route.coordinates) {
         if (point.lat < -90 || point.lat > 90) {
-          errors.add('${route.id} 坐标 lat 越界: ${point.lat}'); // i18n-ignore: 内部异常消息
+          errors.add(
+            '${route.id} 坐标 lat 越界: ${point.lat}',
+          ); // i18n-ignore: 内部异常消息
         }
         if (point.lng < -180 || point.lng > 180) {
-          errors.add('${route.id} 坐标 lng 越界: ${point.lng}'); // i18n-ignore: 内部异常消息
+          errors.add(
+            '${route.id} 坐标 lng 越界: ${point.lng}',
+          ); // i18n-ignore: 内部异常消息
         }
       }
       if (route.milestones.isEmpty) {
@@ -238,14 +234,18 @@ class TrailCatalog {
       }
       for (int i = 1; i < route.milestones.length; i += 1) {
         if (route.milestones[i].km <= route.milestones[i - 1].km) {
-          errors.add('${route.id} 里程碑 km 未严格递增（index $i）'); // i18n-ignore: 内部异常消息
+          errors.add(
+            '${route.id} 里程碑 km 未严格递增（index $i）',
+          ); // i18n-ignore: 内部异常消息
         }
       }
       if (!route.milestones.last.isFinish) {
         errors.add('${route.id} 末位里程碑缺少 isFinish'); // i18n-ignore: 内部异常消息
       }
       if (!route.coverImage.startsWith('assets/images/')) {
-        errors.add('${route.id} 封面路径未映射为 asset: ${route.coverImage}'); // i18n-ignore: 内部异常消息
+        errors.add(
+          '${route.id} 封面路径未映射为 asset: ${route.coverImage}',
+        ); // i18n-ignore: 内部异常消息
       }
       if (route.priceType.wire == 'iap' && route.priceYuan == null) {
         errors.add('${route.id} IAP 路线缺少 priceYuan'); // i18n-ignore: 内部异常消息
@@ -255,7 +255,9 @@ class TrailCatalog {
     for (final TrailEncounter encounter in encounters) {
       final Route? route = routeById(encounter.routeId);
       if (route == null) {
-        errors.add('奇遇 ${encounter.id} 指向未知路线 ${encounter.routeId}'); // i18n-ignore: 内部异常消息
+        errors.add(
+          '奇遇 ${encounter.id} 指向未知路线 ${encounter.routeId}',
+        ); // i18n-ignore: 内部异常消息
         continue;
       }
       if (encounter.milestoneIndex <= 0 ||
@@ -287,7 +289,9 @@ class TrailCatalog {
             segment.sensoryDetails.isEmpty ||
             segment.reflectionHooks.isEmpty ||
             segment.photoCaptions.isEmpty) {
-          errors.add('$routeId 叙事段存在空池: ${segment.placeLabel}'); // i18n-ignore: 内部异常消息
+          errors.add(
+            '$routeId 叙事段存在空池: ${segment.placeLabel}',
+          ); // i18n-ignore: 内部异常消息
         }
       }
     });

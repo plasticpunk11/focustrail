@@ -118,6 +118,9 @@ TimelineLayout buildTimelineLayout({
   required bool collapseEmpty,
   required Set<int> expandedHours,
 }) {
+  // 占用按「整条时间轴」求，而不是按列：三日/周视图各列共享同一根纵轴
+  // 与滚动位置，若按列折叠，同一小时在 A 列折叠、B 列展开会错位。
+  // 这里的「全局占用」是刻意设计（A3-schedule-06 的结论：不加列参数）。
   final List<bool> occupied = List<bool>.filled(kMinutesPerDay, false);
   for (final PlanOccurrence occurrence in occurrences) {
     final int? start = occurrence.startMinute;
@@ -184,9 +187,7 @@ TimelineLayout buildTimelineLayout({
       continue;
     }
     int end = hour;
-    while (end < 24 &&
-        emptyHour[end] &&
-        !expandedHours.contains(end)) {
+    while (end < 24 && emptyHour[end] && !expandedHours.contains(end)) {
       end += 1;
     }
     if ((end - hour) * 60 >= kCollapseThresholdMinutes) {

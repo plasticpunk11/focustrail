@@ -80,7 +80,8 @@ class FocusTimerEngine {
     pomodoroPhase: _pomodoroPhaseFromWire(snapshot.pomodoroPhase),
     pomodoroPhaseSeconds: snapshot.pomodoroPhaseSeconds,
     pomodoroCycle: snapshot.pomodoroCycle,
-    isPaused: false,
+    isPaused: snapshot.isPaused,
+    overtimeAccepted: snapshot.overtimeAccepted,
     targetReached:
         snapshot.config.timerMode == TimerMode.countdown &&
         snapshot.effectiveSeconds >= snapshot.config.durationMinutes * 60,
@@ -145,10 +146,21 @@ class FocusTimerEngine {
     return baseMetersEarned + newSeconds / 60 * kMetersPerFocusMinute;
   }
 
+  /// 单次 tick 允许结算的最大墙钟差。
+  ///
+  /// tick 是「单调累加」模型：系统挂起 / Doze / 进程冻结后，下一次 tick
+  /// 的 delta 会吞掉整段后台时间。这里设上限做保守结算（超出部分不计入，
+  /// 宁可少算也不虚增），离场时长的正确归属由生命周期回调负责
+  /// （A3-focus-01 / A3-focus-09）。
+  static const Duration maxTickGap = Duration(minutes: 2);
+
   /// 按墙钟推进（tick 间隔由 UI 控制：1x 500ms / 60x 250ms）。
   void tick(DateTime wallNow) {
-    final int deltaMs = wallNow.difference(_lastWall).inMilliseconds;
-    final double realDelta = math.max(0, deltaMs / 1000);
+    final int deltaMs = wallNow
+        .difference(_lastWall)
+        .inMilliseconds
+        .clamp(0, maxTickGap.inMilliseconds);
+    final double realDelta = deltaMs / 1000;
     _lastWall = wallNow;
 
     if (isPaused) {
@@ -361,6 +373,8 @@ class FocusTimerEngine {
     pomodoroPhase: pomodoroPhase.name,
     pomodoroPhaseSeconds: pomodoroPhaseSeconds,
     pomodoroCycle: pomodoroCycle,
+    isPaused: isPaused,
+    overtimeAccepted: overtimeAccepted,
   );
 
   void _checkTargetReached() {

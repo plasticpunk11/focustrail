@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/core/utils/date_key.dart';
 import 'package:focustrail_flutter/core/utils/format.dart';
-import 'package:focustrail_flutter/core/utils/geo.dart';
 import 'package:focustrail_flutter/domain/models/route.dart';
+import 'package:focustrail_flutter/domain/services/track_geometry.dart';
 
 import '../helpers/catalog_fixture.dart';
 

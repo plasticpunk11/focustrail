@@ -4,21 +4,6 @@
 /// `wire` 值即为持久化/接口使用的原始字符串。
 library;
 
-/// 4 个主 Tab。
-enum TabKey implements WireEnum {
-  home('home'),
-  explore('explore'),
-  archive('archive'),
-  cabin('cabin');
-
-  const TabKey(this.wire);
-
-  @override
-  final String wire;
-
-  static TabKey fromWire(String value) => _byWire(values, value, 'TabKey');
-}
-
 /// 每有效专注 1 分钟沿路线前进的固定米数。
 const int kMetersPerFocusMinute = 100;
 
@@ -41,6 +26,14 @@ enum ConvertRate implements WireEnum {
     }
     throw FormatException('未知换算率: $value'); // i18n-ignore: 内部异常消息
   }
+
+  /// 读取路径用：未知值返回 null，由调用方决定回落策略。
+  static ConvertRate? fromWireOrNull(int value) {
+    for (final ConvertRate rate in values) {
+      if (rate.metersPerMinute == value) return rate;
+    }
+    return null;
+  }
 }
 
 /// 语言偏好（持久化到 `app_settings.locale`）。
@@ -61,6 +54,9 @@ enum AppLocalePref implements WireEnum {
 
   static AppLocalePref fromWire(String value) =>
       _byWire(values, value, 'AppLocalePref');
+
+  static AppLocalePref? fromWireOrNull(String value) =>
+      _byWireOrNull(values, value);
 }
 
 /// 地图样式（遗留持久化字段）。
@@ -82,6 +78,8 @@ enum MapStyle implements WireEnum {
   final String wire;
 
   static MapStyle fromWire(String value) => _byWire(values, value, 'MapStyle');
+
+  static MapStyle? fromWireOrNull(String value) => _byWireOrNull(values, value);
 }
 
 /// 环境声通道（9 声部）。
@@ -141,6 +139,9 @@ enum TimerMode implements WireEnum {
 
   static TimerMode fromWire(String value) =>
       _byWire(values, value, 'TimerMode');
+
+  static TimerMode? fromWireOrNull(String value) =>
+      _byWireOrNull(values, value);
 }
 
 /// 路线价格类型。
@@ -171,6 +172,9 @@ enum TrekStatus implements WireEnum {
 
   static TrekStatus fromWire(String value) =>
       _byWire(values, value, 'TrekStatus');
+
+  static TrekStatus? fromWireOrNull(String value) =>
+      _byWireOrNull(values, value);
 }
 
 /// 里程碑图标。
@@ -228,6 +232,9 @@ enum FocusTagIcon implements WireEnum {
 
   static FocusTagIcon fromWire(String value) =>
       _byWire(values, value, 'FocusTagIcon');
+
+  static FocusTagIcon? fromWireOrNull(String value) =>
+      _byWireOrNull(values, value);
 }
 
 /// 日程分类 / 专注标签颜色（低饱和六色）。
@@ -341,6 +348,9 @@ enum AppThemeMode implements WireEnum {
 
   static AppThemeMode fromWire(String value) =>
       _byWire(values, value, 'AppThemeMode');
+
+  static AppThemeMode? fromWireOrNull(String value) =>
+      _byWireOrNull(values, value);
 }
 
 /// 动画质量。
@@ -355,6 +365,9 @@ enum AnimationQuality implements WireEnum {
 
   static AnimationQuality fromWire(String value) =>
       _byWire(values, value, 'AnimationQuality');
+
+  static AnimationQuality? fromWireOrNull(String value) =>
+      _byWireOrNull(values, value);
 }
 
 /// 待定 moment 类型。
@@ -385,6 +398,17 @@ enum StatsRange implements WireEnum {
 
   static StatsRange fromWire(String value) =>
       _byWire(values, value, 'StatsRange');
+}
+
+T? _byWireOrNull<T extends Enum>(List<T> values, String wire) {
+  for (final T value in values) {
+    final String candidate = switch (value) {
+      final WireEnum e => e.wire,
+      _ => value.name,
+    };
+    if (candidate == wire) return value;
+  }
+  return null;
 }
 
 T _byWire<T extends Enum>(List<T> values, String wire, String label) {

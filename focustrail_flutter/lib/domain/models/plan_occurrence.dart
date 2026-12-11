@@ -1,3 +1,5 @@
+import '../services/occurrence_key.dart';
+import '../services/plan_text.dart';
 import 'plan_item.dart';
 import 'plan_occurrence_override.dart';
 import 'schedule_date.dart' as dates;
@@ -24,7 +26,8 @@ class PlanOccurrence {
   /// 多次关联会话的有效秒数之和。
   final double actualSeconds;
 
-  String get occurrenceId => '${item.id}@${dates.dateKey(originalDate)}';
+  String get occurrenceId =>
+      occurrenceKey(itemId: item.id, date: dates.dateKey(originalDate));
 
   String get itemId => item.id;
   String get originalDateKey => dates.dateKey(originalDate);
@@ -99,12 +102,12 @@ class PlanOccurrence {
   /// 显示标题；调用方传入已解析的标签名与兜底文案。
   ///
   /// 领域层不持有展示串：无标题且无标签时返回 [fallback]（由 UI 用 ARB 提供）。
-  String titleFor(String? tagName, {required String fallback}) {
-    final String explicit = explicitTitle?.trim() ?? '';
-    if (explicit.isNotEmpty) return explicit;
-    final String tag = tagName?.trim() ?? '';
-    return tag.isEmpty ? fallback : tag;
-  }
+  String titleFor(String? tagName, {required String fallback}) =>
+      resolvePlanTitle(
+        title: explicitTitle,
+        tagName: tagName,
+        fallback: fallback,
+      );
 
   /// 当前时刻相对该实例的时间相位；弹性待办始终为 [OccurrenceTimePhase.anytime]。
   OccurrenceTimePhase timePhase(DateTime now) {
