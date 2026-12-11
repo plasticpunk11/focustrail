@@ -49,15 +49,15 @@ class CozyRoomSeeder {
         final DateTime first = now.subtract(const Duration(days: 1));
         final DateTime second = now.subtract(const Duration(hours: 1));
         await _insertDiary(
-          '搬进新卧室的第一天',
-          '把阳光窗边的书桌摆好了，衣柜和三层抽屉柜也整整齐齐放进斜 45° 的小天地。以后每天的灵感和心情都可以记在这里！',
-          '开心',
+          '搬进新卧室的第一天', // i18n-ignore: demo 种子内容
+          '把阳光窗边的书桌摆好了，衣柜和三层抽屉柜也整整齐齐放进斜 45° 的小天地。以后每天的灵感和心情都可以记在这里！', // i18n-ignore: demo 种子内容
+          '开心', // i18n-ignore: demo 种子内容
           first,
         );
         await _insertDiary(
-          '夜晚的暖黄台灯',
-          '试着点亮床头台灯，低多边形的小角落瞬间变得安静又温暖。',
-          '平静',
+          '夜晚的暖黄台灯', // i18n-ignore: demo 种子内容
+          '试着点亮床头台灯，低多边形的小角落瞬间变得安静又温暖。', // i18n-ignore: demo 种子内容
+          '平静', // i18n-ignore: demo 种子内容
           second,
         );
         return;

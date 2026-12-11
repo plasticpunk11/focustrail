@@ -55,17 +55,17 @@ class WebMemoryCozyRoomStore implements CozyRoomStore {
       _diaries = <CozyDiaryEntry>[
         CozyDiaryEntry(
           id: _nextDiaryId++,
-          title: '搬进新卧室的第一天',
-          content: '把阳光窗边的书桌摆好了，衣柜和三层抽屉柜也整整齐齐放进斜 45° 的小天地。以后每天的灵感和心情都可以记在这里！',
-          mood: '开心',
+          title: '搬进新卧室的第一天', // i18n-ignore: demo 种子内容
+          content: '把阳光窗边的书桌摆好了，衣柜和三层抽屉柜也整整齐齐放进斜 45° 的小天地。以后每天的灵感和心情都可以记在这里！', // i18n-ignore: demo 种子内容
+          mood: '开心', // i18n-ignore: demo 种子内容
           createdAt: now.subtract(const Duration(days: 1)),
           updatedAt: now.subtract(const Duration(days: 1)),
         ),
         CozyDiaryEntry(
           id: _nextDiaryId++,
-          title: '夜晚的暖黄台灯',
-          content: '试着点亮床头台灯，低多边形的小角落瞬间变得安静又温暖。',
-          mood: '平静',
+          title: '夜晚的暖黄台灯', // i18n-ignore: demo 种子内容
+          content: '试着点亮床头台灯，低多边形的小角落瞬间变得安静又温暖。', // i18n-ignore: demo 种子内容
+          mood: '平静', // i18n-ignore: demo 种子内容
           createdAt: now.subtract(const Duration(hours: 1)),
           updatedAt: now.subtract(const Duration(hours: 1)),
         ),

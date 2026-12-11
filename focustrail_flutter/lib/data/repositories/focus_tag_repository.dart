@@ -3,12 +3,13 @@ import 'package:focustrail_flutter/data/database/app_database.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_tag.dart';
 
-/// 专注标签仓库。删除仅允许自定义标签。
+/// 专注标签仓库（标签即日程分类）。
 class FocusTagRepository {
   FocusTagRepository(this._db);
 
   final AppDatabase _db;
 
+  /// 全部标签（含归档），供历史会话解析名称与颜色。
   Stream<List<FocusTag>> watchAll() =>
       (_db.select(_db.focusTags)
             ..orderBy(<OrderClauseGenerator<$FocusTagsTable>>[
@@ -29,6 +30,14 @@ class FocusTagRepository {
     return rows.map(_toModel).toList(growable: false);
   }
 
+  Future<FocusTag?> getById(String id) async {
+    final FocusTagRow? row = await (_db.select(_db.focusTags)
+          ..where((t) => t.id.equals(id))
+          ..limit(1))
+        .getSingleOrNull();
+    return row == null ? null : _toModel(row);
+  }
+
   Future<void> insert(FocusTag tag) async {
     final int sortOrder = await _nextSortOrder();
     await _db
@@ -40,10 +49,14 @@ class FocusTagRepository {
     if (tags.isEmpty) return;
     final int start = await _nextSortOrder();
     await _db.batch((Batch batch) {
-      batch.insertAll(_db.focusTags, <FocusTagsCompanion>[
-        for (int i = 0; i < tags.length; i += 1)
-          _toCompanion(tags[i], sortOrder: start + i),
-      ]);
+      batch.insertAll(
+        _db.focusTags,
+        <FocusTagsCompanion>[
+          for (int i = 0; i < tags.length; i += 1)
+            _toCompanion(tags[i], sortOrder: start + i),
+        ],
+        mode: InsertMode.insertOrIgnore,
+      );
     });
   }
 
@@ -57,17 +70,27 @@ class FocusTagRepository {
     return (maxOrder ?? -1) + 1;
   }
 
-  /// 仅删除自定义标签；内置标签返回 false。
-  Future<bool> deleteCustom(String id) async {
-    final FocusTagRow? row =
-        await (_db.select(_db.focusTags)
-              ..where((t) => t.id.equals(id))
-              ..limit(1))
-            .getSingleOrNull();
-    if (row == null || !row.isCustom) return false;
-    await (_db.delete(_db.focusTags)..where((t) => t.id.equals(id))).go();
-    return true;
-  }
+  Future<void> update(FocusTag tag) => (_db.update(
+    _db.focusTags,
+  )..where((t) => t.id.equals(tag.id))).write(
+    FocusTagsCompanion(
+      name: Value<String>(tag.name),
+      iconKey: Value<String>(tag.iconKey.wire),
+      colorKey: Value<String>(tag.colorKey.wire),
+      sortOrder: Value<int>(tag.sortOrder),
+      archivedAt: Value<String?>(tag.archivedAt),
+    ),
+  );
+
+  /// 归档（软删除）：从选择器与筛选器消失，历史仍可解析。
+  Future<void> archive(String id, String archivedAt) =>
+      (_db.update(_db.focusTags)..where((t) => t.id.equals(id))).write(
+        FocusTagsCompanion(archivedAt: Value<String?>(archivedAt)),
+      );
+
+  /// 硬删除（完全未被引用时）。
+  Future<void> delete(String id) =>
+      (_db.delete(_db.focusTags)..where((t) => t.id.equals(id))).go();
 
   Future<void> replaceAll(List<FocusTag> tags) async {
     await _db.transaction(() async {
@@ -85,6 +108,9 @@ class FocusTagRepository {
     id: row.id,
     name: row.name,
     iconKey: FocusTagIcon.fromWire(row.iconKey),
+    colorKey: TagColorKey.fromWire(row.colorKey),
+    sortOrder: row.sortOrder,
+    archivedAt: row.archivedAt,
     isCustom: row.isCustom,
   );
 
@@ -96,5 +122,7 @@ class FocusTagRepository {
         iconKey: tag.iconKey.wire,
         isCustom: Value<bool>(tag.isCustom),
         sortOrder: Value<int>(sortOrder),
+        colorKey: Value<String>(tag.colorKey.wire),
+        archivedAt: Value<String?>(tag.archivedAt),
       );
 }

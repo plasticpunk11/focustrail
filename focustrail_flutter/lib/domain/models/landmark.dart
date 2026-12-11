@@ -18,7 +18,7 @@ enum LandmarkKind implements WireEnum {
     for (final LandmarkKind k in values) {
       if (k.wire == value) return k;
     }
-    throw FormatException('未知地标类型: $value');
+    throw FormatException('未知地标类型: $value'); // i18n-ignore: 内部异常消息
   }
 }
 
@@ -98,12 +98,12 @@ class GeoBounds {
   factory GeoBounds.fromJson(Object? value, String path) {
     final List<Object?> rows = jsonList(value, path);
     if (rows.length != 2) {
-      throw FormatException('$path 应为两组 [lat, lng]');
+      throw FormatException('$path 应为两组 [lat, lng]'); // i18n-ignore: 内部异常消息
     }
     final List<Object?> sw = jsonList(rows[0], '$path[0]');
     final List<Object?> ne = jsonList(rows[1], '$path[1]');
     if (sw.length != 2 || ne.length != 2) {
-      throw FormatException('$path 每组应为 [lat, lng]');
+      throw FormatException('$path 每组应为 [lat, lng]'); // i18n-ignore: 内部异常消息
     }
     return GeoBounds(
       south: jsonDouble(sw[0], '$path[0][0]'),

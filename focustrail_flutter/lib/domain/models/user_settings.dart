@@ -18,6 +18,7 @@ class UserSettings {
     this.cloudSyncedEmail,
     this.lastSyncedAt,
     this.screenAlwaysOn = true,
+    this.locale = AppLocalePref.system,
   });
 
   /// Web `createInitialState().settings` 的默认值。
@@ -32,7 +33,8 @@ class UserSettings {
     focusModeSync: true,
     scheduleEnabled: false,
     animationQuality: AnimationQuality.high,
-    nickname: '山行者',
+    // 空串表示「未设置」：展示层回落当前语言默认名（见 displayNickname）。
+    nickname: '',
     screenAlwaysOn: true,
   );
 
@@ -41,9 +43,8 @@ class UserSettings {
     mapStyle: MapStyle.fromWire(
       jsonString(json['mapStyle'], 'settings.mapStyle'),
     ),
-    convertRate: ConvertRate.fromWire(
-      jsonInt(json['convertRate'], 'settings.convertRate'),
-    ),
+    // 遗留 JSON 中的 convertRate 一律忽略：换算档位已废弃，按固定规则推进。
+    convertRate: ConvertRate.rate100,
     dailyGoalMinutes: jsonInt(
       json['dailyGoalMinutes'],
       'settings.dailyGoalMinutes',
@@ -66,6 +67,9 @@ class UserSettings {
     screenAlwaysOn: json['screenAlwaysOn'] == null
         ? true
         : jsonBool(json['screenAlwaysOn'], 'settings.screenAlwaysOn'),
+    locale: json['locale'] == null
+        ? AppLocalePref.system
+        : AppLocalePref.fromWire(jsonString(json['locale'], 'settings.locale')),
   );
 
   final AppThemeMode theme;
@@ -88,10 +92,14 @@ class UserSettings {
   /// 移动端新增：专注时屏幕常亮（默认开启）。
   final bool screenAlwaysOn;
 
+  /// 语言偏好（`system` = 跟随系统）。
+  final AppLocalePref locale;
+
   Map<String, dynamic> toJson() => <String, dynamic>{
     'theme': theme.wire,
     'mapStyle': mapStyle.wire,
-    'convertRate': convertRate.metersPerMinute,
+    // convertRate 为遗留字段：里程换算已固定为 100 m/min（固定规则推进），
+    // 不再序列化，读取时同样忽略（见 fromJson），与 ActiveFocusSnapshot 一致。
     'dailyGoalMinutes': dailyGoalMinutes,
     'graceSeconds': graceSeconds,
     'lockScreenCountsAsDistraction': lockScreenCountsAsDistraction,
@@ -102,6 +110,7 @@ class UserSettings {
     if (cloudSyncedEmail != null) 'cloudSyncedEmail': cloudSyncedEmail,
     if (lastSyncedAt != null) 'lastSyncedAt': lastSyncedAt,
     'screenAlwaysOn': screenAlwaysOn,
+    'locale': locale.wire,
   };
 
   UserSettings copyWith({
@@ -118,6 +127,7 @@ class UserSettings {
     String? cloudSyncedEmail,
     String? lastSyncedAt,
     bool? screenAlwaysOn,
+    AppLocalePref? locale,
     bool clearCloudSyncedEmail = false,
     bool clearLastSyncedAt = false,
   }) => UserSettings(
@@ -139,6 +149,7 @@ class UserSettings {
         ? null
         : (lastSyncedAt ?? this.lastSyncedAt),
     screenAlwaysOn: screenAlwaysOn ?? this.screenAlwaysOn,
+    locale: locale ?? this.locale,
   );
 
   @override
@@ -156,7 +167,8 @@ class UserSettings {
       other.nickname == nickname &&
       other.cloudSyncedEmail == cloudSyncedEmail &&
       other.lastSyncedAt == lastSyncedAt &&
-      other.screenAlwaysOn == screenAlwaysOn;
+      other.screenAlwaysOn == screenAlwaysOn &&
+      other.locale == locale;
 
   @override
   int get hashCode => deepHash(<Object?>[
@@ -173,5 +185,6 @@ class UserSettings {
     cloudSyncedEmail,
     lastSyncedAt,
     screenAlwaysOn,
+    locale,
   ]);
 }

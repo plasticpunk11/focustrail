@@ -92,10 +92,9 @@ class SoundscapeDirector {
   }
 
   Map<AmbientSoundChannel, double> _restWeights() {
-    final Map<AmbientSoundChannel, double> w =
-        <AmbientSoundChannel, double>{
-          for (final AmbientSoundChannel c in AmbientSoundChannel.values) c: 0,
-        };
+    final Map<AmbientSoundChannel, double> w = <AmbientSoundChannel, double>{
+      for (final AmbientSoundChannel c in AmbientSoundChannel.values) c: 0,
+    };
     w[AmbientSoundChannel.campfire] = 0.8;
     w[AmbientSoundChannel.wind] = 0.2;
     return w;

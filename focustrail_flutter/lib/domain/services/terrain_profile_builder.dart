@@ -18,16 +18,16 @@ class TerrainProfileBuilder {
     coordinates: route.coordinates,
     milestones: route.milestones,
     distanceKm: route.distanceKm,
-    textBlob:
-        '${route.name} ${route.englishName} ${route.intro} '
-        '${route.themes.join(' ')}',
+    // 地形标签来自基线数据（route.terrain，D7/L2），与文案彻底解耦：
+    // themes 翻译后地形段不再失配。
+    keywords: Set<TerrainTag>.from(route.terrain),
   );
 
   List<TerrainSegment> buildFrom({
     required List<LatLngPoint> coordinates,
     required List<Milestone> milestones,
     required double distanceKm,
-    String textBlob = '',
+    Set<TerrainTag> keywords = const <TerrainTag>{},
   }) {
     if (distanceKm <= 0) return const <TerrainSegment>[];
 
@@ -49,7 +49,7 @@ class TerrainProfileBuilder {
     }
     ticks.add(sorted.last);
 
-    final Set<TerrainTag> keywords = _keywordTags(textBlob);
+    final Set<TerrainTag> keywordsIn = keywords;
     final List<TerrainSegment> segments = <TerrainSegment>[];
     for (int i = 0; i < ticks.length - 1; i += 1) {
       final double start = ticks[i];
@@ -69,7 +69,7 @@ class TerrainProfileBuilder {
             meanEle: meanEle,
             slope: slope,
             anchor: anchor,
-            keywords: keywords,
+            keywords: keywordsIn,
           ),
           anchor: anchor,
         ),
@@ -78,6 +78,7 @@ class TerrainProfileBuilder {
     return segments;
   }
 
+  /// 按海拔/坡度派生的地形段标签。
   Set<TerrainTag> _tagsFor({
     required double meanEle,
     required double slope,
@@ -102,27 +103,6 @@ class TerrainProfileBuilder {
     if (anchor == MilestoneIcon.peak) tags.add(TerrainTag.peak);
 
     tags.addAll(keywords);
-    return tags;
-  }
-
-  Set<TerrainTag> _keywordTags(String textBlob) {
-    final String text = textBlob.toLowerCase();
-    final Set<TerrainTag> tags = <TerrainTag>{};
-    bool has(List<String> words) =>
-        words.any((String word) => text.contains(word));
-    if (has(<String>['溪', 'creek', 'stream', 'valley', 'river', '峡谷'])) {
-      tags.add(TerrainTag.creek);
-    }
-    if (has(<String>['林', 'forest', 'wood', 'jungle'])) {
-      tags.add(TerrainTag.forest);
-    }
-    if (has(<String>['草甸', 'meadow'])) tags.add(TerrainTag.meadow);
-    if (has(<String>['冰川', 'glacier', '雪', 'snow'])) tags.add(TerrainTag.snow);
-    if (has(<String>['碎石', 'scree', 'rubble', 'rocky'])) {
-      tags.add(TerrainTag.scree);
-    }
-    if (has(<String>['营地', 'camp'])) tags.add(TerrainTag.camp);
-    if (has(<String>['村', 'village'])) tags.add(TerrainTag.village);
     return tags;
   }
 

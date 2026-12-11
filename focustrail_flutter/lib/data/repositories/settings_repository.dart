@@ -39,6 +39,9 @@ class SettingsRepository {
     cloudSyncedEmail: row.cloudSyncedEmail,
     lastSyncedAt: row.lastSyncedAt,
     screenAlwaysOn: row.screenAlwaysOn,
+    locale: row.locale == null
+        ? AppLocalePref.system
+        : AppLocalePref.fromWire(row.locale!),
   );
 
   AppSettingsCompanion _toCompanion(UserSettings s) => AppSettingsCompanion(
@@ -55,5 +58,8 @@ class SettingsRepository {
     cloudSyncedEmail: Value<String?>(s.cloudSyncedEmail),
     lastSyncedAt: Value<String?>(s.lastSyncedAt),
     screenAlwaysOn: Value<bool>(s.screenAlwaysOn),
+    locale: Value<String?>(
+      s.locale == AppLocalePref.system ? null : s.locale.wire,
+    ),
   );
 }

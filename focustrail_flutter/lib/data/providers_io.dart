@@ -1,6 +1,10 @@
+import 'dart:ui' as ui;
+
+import 'package:flutter/widgets.dart' as fw;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/clock.dart';
+import '../core/l10n/app_locale.dart';
 import '../core/utils/date_key.dart';
 import '../domain/models/app_state_data.dart';
 import '../domain/models/catalog.dart';
@@ -12,12 +16,15 @@ import '../domain/models/enums.dart';
 import '../domain/models/focus_session.dart';
 import '../domain/models/focus_tag.dart';
 import '../domain/models/journal_entry.dart';
-import '../domain/models/plan_block.dart';
+import '../domain/models/plan_item.dart';
+import '../domain/models/plan_occurrence_override.dart';
 import '../domain/models/trek.dart';
 import '../domain/models/trip_photo.dart';
 import '../domain/models/user_settings.dart';
 import '../domain/services/cozy_room_store.dart';
 import '../domain/services/focus_store.dart';
+import '../domain/services/journal_composer.dart';
+import '../domain/services/plan_occurrence_store.dart';
 import '../domain/services/trek_progress_engine.dart';
 import 'database/app_database.dart';
 import 'repositories/app_state_repository.dart';
@@ -26,6 +33,7 @@ import 'repositories/encounter_repository.dart';
 import 'repositories/focus_tag_repository.dart';
 import 'repositories/journal_repository.dart';
 import 'repositories/photo_repository.dart';
+import 'repositories/plan_occurrence_override_repository.dart';
 import 'repositories/session_repository.dart';
 import 'repositories/settings_repository.dart';
 import 'repositories/trek_repository.dart';
@@ -33,6 +41,9 @@ import 'repositories/unlock_repository.dart';
 import 'seed/demo_seeder.dart';
 import 'store/drift_cozy_room_store.dart';
 import 'store/io_focus_store.dart';
+
+export 'content/route_search_index.dart'
+    show RouteSearchIndex, routeSearchIndexProvider, searchIndexBundleProvider;
 
 /// 应用级依赖组装层（迁移计划 §4.3）：IO 平台实现。
 ///
@@ -48,11 +59,35 @@ final Provider<AppDatabase> databaseProvider = Provider<AppDatabase>((ref) {
 final Provider<CatalogRepository> catalogRepositoryProvider =
     Provider<CatalogRepository>((ref) => CatalogRepository());
 
+/// 内容目录语言：手选优先；「跟随系统」按系统首选语言解析（与 UI 同一套规则）。
+final Provider<ui.Locale?> catalogLocaleProvider = Provider<ui.Locale?>((ref) {
+  final AppLocalePref pref = ref.watch(
+    settingsProvider.select(
+      (AsyncValue<UserSettings> value) =>
+          value.valueOrNull?.locale ?? AppLocalePref.system,
+    ),
+  );
+  final ui.Locale? override = appLocaleOverride(pref);
+  if (override != null) return override;
+  // 用 binding 的 platformDispatcher：它才是 WidgetsApp 解析 locale 时读的那份，
+  // 保证「界面语言」与「内容/通知语言」始终一致（测试里会被固定为 zh_CN）。
+  final List<ui.Locale> system =
+      fw.WidgetsBinding.instance.platformDispatcher.locales;
+  return resolveAppLocale(
+    system.isEmpty ? null : system.first,
+    kSupportedAppLocales,
+  );
+});
+
 /// 启动加载一次的只读目录（routes / encounters / narratives / landmarks / achievements）。
+///
+/// 语言变化时重建（D10）：内容在切换语言后跟随刷新。
 final FutureProvider<TrailCatalog> catalogProvider =
-    FutureProvider<TrailCatalog>(
-      (ref) => ref.watch(catalogRepositoryProvider).load(),
-    );
+    FutureProvider<TrailCatalog>((ref) {
+      final ui.Locale locale =
+          ref.watch(catalogLocaleProvider) ?? const ui.Locale('zh');
+      return ref.watch(catalogRepositoryProvider).load(locale: locale);
+    });
 
 final Provider<AppStateRepository> appStateRepositoryProvider =
     Provider<AppStateRepository>(
@@ -117,10 +152,19 @@ final Provider<JournalRepository> journalRepositoryProvider =
     );
 
 /// 日记列表（基地日记本、徽标与档案统计共用）。
+/// 读取层三级渲染（D5/P4-3）：renderRef 存在且 contentVersion 一致时，
+/// 按当前目录语言重建标题/正文/位置标签；其余保持存储快照。
 final StreamProvider<List<JournalEntry>> journalEntriesProvider =
-    StreamProvider<List<JournalEntry>>(
-      (ref) => ref.watch(focusStoreProvider).watchJournals(),
-    );
+    StreamProvider<List<JournalEntry>>((ref) async* {
+      final TrailCatalog catalog = await ref.watch(catalogProvider.future);
+      final JournalComposer composer = JournalComposer(catalog: catalog);
+      await for (final List<JournalEntry> entries
+          in ref.watch(focusStoreProvider).watchJournals()) {
+        yield entries
+            .map(composer.localizeEntry)
+            .toList(growable: false);
+      }
+    });
 
 final Provider<PhotoRepository> photoRepositoryProvider =
     Provider<PhotoRepository>(
@@ -128,10 +172,16 @@ final Provider<PhotoRepository> photoRepositoryProvider =
     );
 
 /// 足迹照片列表。
+/// 照片说明同样按 renderRef 重建（P4-3）。
 final StreamProvider<List<TripPhoto>> tripPhotosProvider =
-    StreamProvider<List<TripPhoto>>(
-      (ref) => ref.watch(focusStoreProvider).watchPhotos(),
-    );
+    StreamProvider<List<TripPhoto>>((ref) async* {
+      final TrailCatalog catalog = await ref.watch(catalogProvider.future);
+      final JournalComposer composer = JournalComposer(catalog: catalog);
+      await for (final List<TripPhoto> photos
+          in ref.watch(focusStoreProvider).watchPhotos()) {
+        yield photos.map(composer.localizePhoto).toList(growable: false);
+      }
+    });
 
 final Provider<EncounterRepository> encounterRepositoryProvider =
     Provider<EncounterRepository>(
@@ -164,6 +214,16 @@ final Provider<FocusTagRepository> focusTagRepositoryProvider =
       (ref) => FocusTagRepository(ref.watch(databaseProvider)),
     );
 
+final Provider<PlanOccurrenceStore> planOccurrenceStoreProvider =
+    Provider<PlanOccurrenceStore>(
+      (ref) => PlanOccurrenceOverrideRepository(ref.watch(databaseProvider)),
+    );
+
+final StreamProvider<List<PlanOccurrenceOverride>>
+planOccurrenceOverridesProvider = StreamProvider<List<PlanOccurrenceOverride>>(
+  (ref) => ref.watch(planOccurrenceStoreProvider).watchAll(),
+);
+
 /// Phase 3 专注闭环门面（IoFocusStore）。
 final Provider<FocusStore> focusStoreProvider = Provider<FocusStore>((ref) {
   final Future<TrailCatalog> catalog = ref.watch(catalogProvider.future);
@@ -179,15 +239,26 @@ final StreamProvider<List<FocusSession>> sessionsProvider =
       (ref) => ref.watch(focusStoreProvider).watchSessions(),
     );
 
+/// 全部专注标签（含归档），供历史会话解析名称与颜色。
 final StreamProvider<List<FocusTag>> focusTagsProvider =
     StreamProvider<List<FocusTag>>(
       (ref) => ref.watch(focusStoreProvider).watchFocusTags(),
     );
 
-/// 课表条目列表（经 FocusStore：IO 落 drift）。
-final StreamProvider<List<PlanBlock>> planBlocksProvider =
-    StreamProvider<List<PlanBlock>>(
-      (ref) => ref.watch(focusStoreProvider).watchPlanBlocks(),
+/// 未归档标签：编辑器、筛选器、出发配置使用。
+final Provider<List<FocusTag>> selectableFocusTagsProvider =
+    Provider<List<FocusTag>>((ref) {
+      final List<FocusTag> all =
+          ref.watch(focusTagsProvider).valueOrNull ?? const <FocusTag>[];
+      return all
+          .where((FocusTag tag) => !tag.isArchived)
+          .toList(growable: false);
+    });
+
+/// 日程条目列表（经 FocusStore：IO 落 drift）。
+final StreamProvider<List<PlanItem>> planItemsProvider =
+    StreamProvider<List<PlanItem>>(
+      (ref) => ref.watch(focusStoreProvider).watchPlanItems(),
     );
 
 /// 当前 active trek（无则 null）。

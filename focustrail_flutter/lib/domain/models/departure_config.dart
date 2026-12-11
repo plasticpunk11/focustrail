@@ -111,6 +111,7 @@ class DepartureConfig {
     required this.durationMinutes,
     required this.timerMode,
     required this.tagId,
+    this.planOccurrenceId,
     required this.ambientSound,
     required this.ambientMix,
     required this.focusModeSync,
@@ -121,50 +122,50 @@ class DepartureConfig {
     this.pomodoroLongBreakMinutes = 15,
   }) : assert(
          demoSpeedMultiplier == 1 || demoSpeedMultiplier == 60,
-         'demoSpeedMultiplier 仅支持 1x / 60x',
+         'demoSpeedMultiplier 仅支持 1x / 60x', // i18n-ignore: 内部异常消息
        );
 
-  factory DepartureConfig.fromJson(Map<String, dynamic> json) =>
-      DepartureConfig(
-        durationMinutes: jsonInt(
-          json['durationMinutes'],
-          'config.durationMinutes',
-        ),
-        timerMode: TimerMode.fromWire(
-          jsonString(json['timerMode'], 'config.timerMode'),
-        ),
-        tagId: jsonString(json['tagId'], 'config.tagId'),
-        ambientSound: AmbientSoundType.fromWire(
-          jsonString(json['ambientSound'], 'config.ambientSound'),
-        ),
-        ambientMix: AmbientMixLevels.fromJson(
-          jsonMap(json['ambientMix'], 'config.ambientMix'),
-        ),
-        focusModeSync: jsonBool(json['focusModeSync'], 'config.focusModeSync'),
-        demoSpeedMultiplier: jsonInt(
-          json['demoSpeedMultiplier'],
-          'config.demoSpeedMultiplier',
-        ),
-        pomodoroFocusMinutes: json['pomodoroFocusMinutes'] == null
-            ? 25
-            : jsonInt(json['pomodoroFocusMinutes'], 'config.pomodoroFocusMinutes'),
-        pomodoroBreakMinutes: json['pomodoroBreakMinutes'] == null
-            ? 5
-            : jsonInt(json['pomodoroBreakMinutes'], 'config.pomodoroBreakMinutes'),
-        pomodoroCycles: json['pomodoroCycles'] == null
-            ? 4
-            : jsonInt(json['pomodoroCycles'], 'config.pomodoroCycles'),
-        pomodoroLongBreakMinutes: json['pomodoroLongBreakMinutes'] == null
-            ? 15
-            : jsonInt(
-                json['pomodoroLongBreakMinutes'],
-                'config.pomodoroLongBreakMinutes',
-              ),
-      );
+  factory DepartureConfig.fromJson(
+    Map<String, dynamic> json,
+  ) => DepartureConfig(
+    durationMinutes: jsonInt(json['durationMinutes'], 'config.durationMinutes'),
+    timerMode: TimerMode.fromWire(
+      jsonString(json['timerMode'], 'config.timerMode'),
+    ),
+    tagId: jsonString(json['tagId'], 'config.tagId'),
+    planOccurrenceId: jsonNullableString(json, 'planOccurrenceId'),
+    ambientSound: AmbientSoundType.fromWire(
+      jsonString(json['ambientSound'], 'config.ambientSound'),
+    ),
+    ambientMix: AmbientMixLevels.fromJson(
+      jsonMap(json['ambientMix'], 'config.ambientMix'),
+    ),
+    focusModeSync: jsonBool(json['focusModeSync'], 'config.focusModeSync'),
+    demoSpeedMultiplier: jsonInt(
+      json['demoSpeedMultiplier'],
+      'config.demoSpeedMultiplier',
+    ),
+    pomodoroFocusMinutes: json['pomodoroFocusMinutes'] == null
+        ? 25
+        : jsonInt(json['pomodoroFocusMinutes'], 'config.pomodoroFocusMinutes'),
+    pomodoroBreakMinutes: json['pomodoroBreakMinutes'] == null
+        ? 5
+        : jsonInt(json['pomodoroBreakMinutes'], 'config.pomodoroBreakMinutes'),
+    pomodoroCycles: json['pomodoroCycles'] == null
+        ? 4
+        : jsonInt(json['pomodoroCycles'], 'config.pomodoroCycles'),
+    pomodoroLongBreakMinutes: json['pomodoroLongBreakMinutes'] == null
+        ? 15
+        : jsonInt(
+            json['pomodoroLongBreakMinutes'],
+            'config.pomodoroLongBreakMinutes',
+          ),
+  );
 
   final int durationMinutes;
   final TimerMode timerMode;
   final String tagId;
+  final String? planOccurrenceId;
   final AmbientSoundType ambientSound;
   final AmbientMixLevels ambientMix;
   final bool focusModeSync;
@@ -190,6 +191,7 @@ class DepartureConfig {
     'durationMinutes': durationMinutes,
     'timerMode': timerMode.wire,
     'tagId': tagId,
+    if (planOccurrenceId != null) 'planOccurrenceId': planOccurrenceId,
     'ambientSound': ambientSound.wire,
     'ambientMix': ambientMix.toJson(),
     'focusModeSync': focusModeSync,
@@ -206,6 +208,7 @@ class DepartureConfig {
     int? durationMinutes,
     TimerMode? timerMode,
     String? tagId,
+    String? planOccurrenceId,
     AmbientSoundType? ambientSound,
     AmbientMixLevels? ambientMix,
     bool? focusModeSync,
@@ -218,6 +221,7 @@ class DepartureConfig {
     durationMinutes: durationMinutes ?? this.durationMinutes,
     timerMode: timerMode ?? this.timerMode,
     tagId: tagId ?? this.tagId,
+    planOccurrenceId: planOccurrenceId ?? this.planOccurrenceId,
     ambientSound: ambientSound ?? this.ambientSound,
     ambientMix: ambientMix ?? this.ambientMix,
     focusModeSync: focusModeSync ?? this.focusModeSync,
@@ -235,6 +239,7 @@ class DepartureConfig {
       other.durationMinutes == durationMinutes &&
       other.timerMode == timerMode &&
       other.tagId == tagId &&
+      other.planOccurrenceId == planOccurrenceId &&
       other.ambientSound == ambientSound &&
       other.ambientMix == ambientMix &&
       other.focusModeSync == focusModeSync &&
@@ -249,6 +254,7 @@ class DepartureConfig {
     durationMinutes,
     timerMode,
     tagId,
+    planOccurrenceId,
     ambientSound,
     ambientMix,
     focusModeSync,

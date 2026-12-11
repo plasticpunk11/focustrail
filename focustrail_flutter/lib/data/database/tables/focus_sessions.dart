@@ -15,6 +15,7 @@ class FocusSessions extends Table {
   IntColumn get distractCount => integer()();
   IntColumn get convertRate => integer()();
   TextColumn get tagId => text().nullable()();
+  TextColumn get planOccurrenceId => text().nullable()();
   TextColumn get timerMode => text().nullable()();
   RealColumn get plannedSeconds => real().nullable()();
 

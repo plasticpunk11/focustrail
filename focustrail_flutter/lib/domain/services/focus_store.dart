@@ -6,7 +6,8 @@ import '../models/focus_session.dart';
 import '../models/focus_tag.dart';
 import '../models/journal_entry.dart';
 import '../models/pending_moment.dart';
-import '../models/plan_block.dart';
+import '../models/plan_item.dart';
+import '../models/plan_occurrence_override.dart';
 import '../models/route.dart';
 import '../models/settlement_result.dart';
 import '../models/trek.dart';
@@ -61,8 +62,11 @@ abstract interface class FocusStore {
     UserSettings Function(UserSettings current) transform,
   );
 
-  Future<FocusTag> addFocusTag(String name);
+  Future<FocusTag> addFocusTag(String name, {TagColorKey? colorKey});
 
+  Future<void> updateFocusTag(FocusTag tag);
+
+  /// 被历史数据引用时写 archivedAt 软删除；完全未引用时硬删除。
   Future<void> deleteFocusTag(String id);
 
   /// 记住上次出发偏好（标签与计时模式）。
@@ -142,26 +146,36 @@ abstract interface class FocusStore {
   Future<void> clearAllData();
 
   // ---------------------------------------------------------------------------
-  // 课表条目（条目级范式）：计划 / 自由两类统一存储。
+  // 日程条目（可重复）：一条规则表达多天。
   // ---------------------------------------------------------------------------
 
-  Stream<List<PlanBlock>> watchPlanBlocks();
+  Stream<List<PlanItem>> watchPlanItems();
 
-  /// 标记某课表条目「当天已出发」，用于到点提醒抑制。
-  Future<void> markPlanBlockStarted(String blockId, {DateTime? now});
+  /// 标记某日程条目「当天已出发」，用于到点提醒抑制。
+  Future<void> markPlanItemStarted(String itemId, {DateTime? now});
 
-  Future<void> upsertPlanBlock(PlanBlock block);
+  Future<void> upsertPlanItem(PlanItem item);
 
-  Future<void> upsertPlanBlocks(List<PlanBlock> blocks);
+  /// 原子保存系列 + 需要写入/删除的单次覆盖。
+  Future<void> savePlanItem(
+    PlanItem item, {
+    List<PlanOccurrenceOverride> upsertOverrides =
+        const <PlanOccurrenceOverride>[],
+    List<String> deleteOverrideIds = const <String>[],
+  });
 
-  Future<void> deletePlanBlock(String id);
+  /// 「本次及以后」：同一事务内保存旧系列、新系列并迁移覆盖。
+  Future<void> splitPlanItem({
+    required PlanItem updatedOld,
+    required PlanItem newItem,
+    List<PlanOccurrenceOverride> upsertOverrides =
+        const <PlanOccurrenceOverride>[],
+    List<String> deleteOverrideIds = const <String>[],
+  });
 
-  /// 整组删除（重复组）。
-  Future<void> deletePlanBlockGroup(String groupId);
+  /// 删除条目及其全部单次覆盖。
+  Future<void> deletePlanItem(String id);
 
-  /// 整组改：事务内删旧插新。
-  Future<void> replacePlanBlockGroup(String groupId, List<PlanBlock> blocks);
-
-  /// 删标签时把相关条目 `tagId` 置 null（条目保留）。
-  Future<void> clearPlanBlockTag(String tagId);
+  /// 标签被删除 / 归档时，把条目与例外回退到剩余第一个标签。
+  Future<void> clearPlanItemTag(String tagId);
 }

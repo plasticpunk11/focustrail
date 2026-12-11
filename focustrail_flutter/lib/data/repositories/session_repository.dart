@@ -72,6 +72,7 @@ class SessionRepository {
     distractCount: row.distractCount,
     convertRate: ConvertRate.fromWire(row.convertRate),
     tagId: row.tagId,
+    planOccurrenceId: row.planOccurrenceId,
     timerMode: row.timerMode == null
         ? null
         : TimerMode.fromWire(row.timerMode!),
@@ -92,6 +93,7 @@ class SessionRepository {
         distractCount: s.distractCount,
         convertRate: s.convertRate.metersPerMinute,
         tagId: Value<String?>(s.tagId),
+        planOccurrenceId: Value<String?>(s.planOccurrenceId),
         timerMode: Value<String?>(s.timerMode?.wire),
         plannedSeconds: Value<double?>(s.plannedSeconds),
       );

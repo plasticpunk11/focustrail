@@ -8,17 +8,20 @@ import '../../../domain/models/enums.dart';
 import '../../../domain/models/focus_session.dart';
 import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/journal_entry.dart';
-import '../../../domain/models/plan_block.dart';
+import '../../../domain/models/plan_item.dart';
+import '../../../domain/models/plan_occurrence_override.dart';
 import '../../../domain/models/settlement_result.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/trip_photo.dart';
 import '../../../domain/models/user_settings.dart';
 import '../../../domain/services/focus_store.dart';
 import '../../../domain/services/narrative_engine.dart';
+import '../../../domain/services/plan_occurrence_store.dart';
 import '../../../domain/services/settlement_engine.dart';
 import '../../../domain/services/streak_engine.dart';
 import '../../../domain/services/trek_progress_engine.dart';
 import 'web_memory_state.dart';
+import 'web_plan_occurrence_store.dart';
 
 /// Web 预览用的内存 FocusStore（不持久化，迁移计划附录 A）。
 ///
@@ -29,14 +32,20 @@ class WebFocusStore implements FocusStore {
     required TrailCatalog catalog,
     required WebMemoryAppState appState,
     required WebMemorySettings settings,
+    Future<void> Function()? onClearAllData,
+    PlanOccurrenceStore? overrides,
   }) : _catalog = catalog,
+       _onClearAllData = onClearAllData,
        _appState = appState,
        _settings = settings,
+       _overrides = overrides,
        _tags = List<FocusTag>.of(catalog.focusTags);
 
   final TrailCatalog _catalog;
   final WebMemoryAppState _appState;
   final WebMemorySettings _settings;
+  final Future<void> Function()? _onClearAllData;
+  final PlanOccurrenceStore? _overrides;
 
   static const SettlementEngine _settlement = SettlementEngine();
   static const TrekProgressEngine _progress = TrekProgressEngine();
@@ -95,16 +104,19 @@ class WebFocusStore implements FocusStore {
   }
 
   @override
-  Future<FocusTag> addFocusTag(String name) async {
+  Future<FocusTag> addFocusTag(String name, {TagColorKey? colorKey}) async {
     final String clean = name.trim();
     final String trimmed = clean.length > 10 ? clean.substring(0, 10) : clean;
     for (final FocusTag tag in _tags) {
       if (tag.name == trimmed) return tag;
     }
+    final int index = _tags.where((FocusTag tag) => !tag.isArchived).length;
     final FocusTag created = FocusTag(
       id: 'tag-custom-${DateTime.now().microsecondsSinceEpoch}',
       name: trimmed,
       iconKey: FocusTagIcon.spark,
+      colorKey:
+          colorKey ?? TagColorKey.values[index % TagColorKey.values.length],
       isCustom: true,
     );
     _tags = <FocusTag>[..._tags, created];
@@ -114,18 +126,43 @@ class WebFocusStore implements FocusStore {
   }
 
   @override
-  Future<void> deleteFocusTag(String id) async {
-    final List<FocusTag> next = _tags
-        .where((FocusTag tag) => !(tag.id == id && tag.isCustom))
-        .toList(growable: false);
-    if (next.length == _tags.length) return;
-    _tags = next;
-    _tagsController.add(List<FocusTag>.unmodifiable(_tags));
-    await clearPlanBlockTag(id);
-    if (_appState.lastTagId == id) {
-      final String fallback = _tags.isEmpty ? 'tag-work' : _tags.first.id;
-      _appState.setLastTagId(fallback);
+  Future<void> updateFocusTag(FocusTag tag) async {
+    for (int i = 0; i < _tags.length; i += 1) {
+      if (_tags[i].id == tag.id) {
+        _tags[i] = tag;
+        _tagsController.add(List<FocusTag>.unmodifiable(_tags));
+        return;
+      }
     }
+  }
+
+  @override
+  Future<void> deleteFocusTag(String id) async {
+    final List<FocusTag> remaining = _tags
+        .where((FocusTag tag) => tag.id != id && !tag.isArchived)
+        .toList(growable: false);
+    final String fallback = remaining.isEmpty ? 'tag-work' : remaining.first.id;
+    final bool referenced =
+        _sessions.any((FocusSession session) => session.tagId == id) ||
+        _planItems.any((PlanItem item) => item.tagId == id);
+
+    if (referenced) {
+      _tags = <FocusTag>[
+        for (final FocusTag tag in _tags)
+          tag.id == id
+              ? tag.copyWith(
+                  archivedAt: DateTime.now().toUtc().toIso8601String(),
+                )
+              : tag,
+      ];
+      await clearPlanItemTag(id);
+    } else {
+      _tags = _tags
+          .where((FocusTag tag) => tag.id != id)
+          .toList(growable: false);
+    }
+    _tagsController.add(List<FocusTag>.unmodifiable(_tags));
+    if (_appState.lastTagId == id) _appState.setLastTagId(fallback);
   }
 
   @override
@@ -221,6 +258,7 @@ class WebFocusStore implements FocusStore {
       distractSeconds: request.distractSeconds,
       distractCount: request.distractCount,
       tagId: request.config.tagId,
+      planOccurrenceId: request.config.planOccurrenceId,
       timerMode: request.config.timerMode,
       plannedSeconds: request.config.plannedSeconds,
     );
@@ -460,6 +498,7 @@ class WebFocusStore implements FocusStore {
   @override
   Future<void> clearAllData() async {
     _clearMemory();
+    await _onClearAllData?.call();
     _appState.resetForDemo();
   }
 
@@ -472,7 +511,7 @@ class WebFocusStore implements FocusStore {
     _journals.clear();
     _photos.clear();
     _encounters.clear();
-    _planBlocks.clear();
+    _planItems.clear();
     _treksController.add(const <Trek>[]);
     _sessionsController.add(const <FocusSession>[]);
     _journalsController.add(const <JournalEntry>[]);
@@ -480,84 +519,107 @@ class WebFocusStore implements FocusStore {
     _encountersController.add(const <UnlockedEncounter>[]);
     _routeIdsController.add(const <String>{});
     _souvenirIdsController.add(const <String>{});
-    _planBlocksController.add(const <PlanBlock>[]);
+    _planItemsController.add(const <PlanItem>[]);
   }
 
   // ---------------------------------------------------------------------------
-  // 课表条目（内存态）。
+  // 日程条目（内存态）。
   // ---------------------------------------------------------------------------
 
-  final List<PlanBlock> _planBlocks = <PlanBlock>[];
-  final StreamController<List<PlanBlock>> _planBlocksController =
-      StreamController<List<PlanBlock>>.broadcast();
+  final List<PlanItem> _planItems = <PlanItem>[];
+  final StreamController<List<PlanItem>> _planItemsController =
+      StreamController<List<PlanItem>>.broadcast();
 
-  void _emitPlanBlocks() =>
-      _planBlocksController.add(List<PlanBlock>.unmodifiable(_planBlocks));
+  void _emitPlanItems() =>
+      _planItemsController.add(List<PlanItem>.unmodifiable(_planItems));
 
   @override
-  Stream<List<PlanBlock>> watchPlanBlocks() async* {
-    yield List<PlanBlock>.unmodifiable(_planBlocks);
-    yield* _planBlocksController.stream;
+  Stream<List<PlanItem>> watchPlanItems() async* {
+    yield List<PlanItem>.unmodifiable(_planItems);
+    yield* _planItemsController.stream;
   }
 
   @override
-  Future<void> markPlanBlockStarted(String blockId, {DateTime? now}) async {
-    _appState.markPlanStarted(blockId, now: now);
+  Future<void> markPlanItemStarted(String itemId, {DateTime? now}) async {
+    _appState.markPlanStarted(itemId, now: now);
   }
 
   @override
-  Future<void> upsertPlanBlock(PlanBlock block) async {
-    final int i = _planBlocks.indexWhere((PlanBlock b) => b.id == block.id);
+  Future<void> upsertPlanItem(PlanItem item) async {
+    final int i = _planItems.indexWhere((PlanItem existing) => existing.id == item.id);
     if (i >= 0) {
-      _planBlocks[i] = block;
+      _planItems[i] = item;
     } else {
-      _planBlocks.add(block);
+      _planItems.add(item);
     }
-    _emitPlanBlocks();
+    _emitPlanItems();
   }
 
   @override
-  Future<void> upsertPlanBlocks(List<PlanBlock> blocks) async {
-    for (final PlanBlock block in blocks) {
-      final int i = _planBlocks.indexWhere((PlanBlock b) => b.id == block.id);
-      if (i >= 0) {
-        _planBlocks[i] = block;
-      } else {
-        _planBlocks.add(block);
+  Future<void> savePlanItem(
+    PlanItem item, {
+    List<PlanOccurrenceOverride> upsertOverrides =
+        const <PlanOccurrenceOverride>[],
+    List<String> deleteOverrideIds = const <String>[],
+  }) async {
+    await upsertPlanItem(item);
+    await _applyOverrideMutations(upsertOverrides, deleteOverrideIds);
+  }
+
+  @override
+  Future<void> splitPlanItem({
+    required PlanItem updatedOld,
+    required PlanItem newItem,
+    List<PlanOccurrenceOverride> upsertOverrides =
+        const <PlanOccurrenceOverride>[],
+    List<String> deleteOverrideIds = const <String>[],
+  }) async {
+    await upsertPlanItem(updatedOld);
+    await upsertPlanItem(newItem);
+    await _applyOverrideMutations(upsertOverrides, deleteOverrideIds);
+  }
+
+  @override
+  Future<void> deletePlanItem(String id) async {
+    _planItems.removeWhere((PlanItem item) => item.id == id);
+    _emitPlanItems();
+    await _overrides?.deleteForItem(id);
+  }
+
+  @override
+  Future<void> clearPlanItemTag(String tagId) async {
+    final List<FocusTag> remaining = _tags
+        .where((FocusTag tag) => tag.id != tagId && !tag.isArchived)
+        .toList(growable: false);
+    final String fallback = remaining.isEmpty ? 'tag-work' : remaining.first.id;
+    for (int i = 0; i < _planItems.length; i += 1) {
+      if (_planItems[i].tagId == tagId) {
+        _planItems[i] = _planItems[i].copyWith(tagId: fallback);
       }
     }
-    _emitPlanBlocks();
+    _emitPlanItems();
+    final PlanOccurrenceStore? overrides = _overrides;
+    if (overrides is WebPlanOccurrenceStore) {
+      await overrides.reassignTag(tagId, fallback);
+    }
   }
 
-  @override
-  Future<void> deletePlanBlock(String id) async {
-    _planBlocks.removeWhere((PlanBlock b) => b.id == id);
-    _emitPlanBlocks();
-  }
-
-  @override
-  Future<void> deletePlanBlockGroup(String groupId) async {
-    _planBlocks.removeWhere((PlanBlock b) => b.groupId == groupId);
-    _emitPlanBlocks();
-  }
-
-  @override
-  Future<void> replacePlanBlockGroup(
-    String groupId,
-    List<PlanBlock> blocks,
+  Future<void> _applyOverrideMutations(
+    List<PlanOccurrenceOverride> upsertOverrides,
+    List<String> deleteOverrideIds,
   ) async {
-    _planBlocks.removeWhere((PlanBlock b) => b.groupId == groupId);
-    _planBlocks.addAll(blocks);
-    _emitPlanBlocks();
-  }
-
-  @override
-  Future<void> clearPlanBlockTag(String tagId) async {
-    for (int i = 0; i < _planBlocks.length; i++) {
-      if (_planBlocks[i].tagId == tagId) {
-        _planBlocks[i] = _planBlocks[i].copyWith(clearTagId: true);
-      }
+    final PlanOccurrenceStore? overrides = _overrides;
+    if (overrides == null) return;
+    for (final PlanOccurrenceOverride override in upsertOverrides) {
+      await overrides.upsert(override);
     }
-    _emitPlanBlocks();
+    for (final String id in deleteOverrideIds) {
+      final int separator = id.lastIndexOf('@');
+      if (separator <= 0) continue;
+      await overrides.delete(
+        id.substring(0, separator),
+        id.substring(separator + 1),
+      );
+    }
   }
 }

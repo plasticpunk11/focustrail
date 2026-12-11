@@ -820,6 +820,17 @@ class $FocusSessionsTable extends FocusSessions
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _planOccurrenceIdMeta = const VerificationMeta(
+    'planOccurrenceId',
+  );
+  @override
+  late final GeneratedColumn<String> planOccurrenceId = GeneratedColumn<String>(
+    'plan_occurrence_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _timerModeMeta = const VerificationMeta(
     'timerMode',
   );
@@ -856,6 +867,7 @@ class $FocusSessionsTable extends FocusSessions
     distractCount,
     convertRate,
     tagId,
+    planOccurrenceId,
     timerMode,
     plannedSeconds,
   ];
@@ -980,6 +992,15 @@ class $FocusSessionsTable extends FocusSessions
         tagId.isAcceptableOrUnknown(data['tag_id']!, _tagIdMeta),
       );
     }
+    if (data.containsKey('plan_occurrence_id')) {
+      context.handle(
+        _planOccurrenceIdMeta,
+        planOccurrenceId.isAcceptableOrUnknown(
+          data['plan_occurrence_id']!,
+          _planOccurrenceIdMeta,
+        ),
+      );
+    }
     if (data.containsKey('timer_mode')) {
       context.handle(
         _timerModeMeta,
@@ -1052,6 +1073,10 @@ class $FocusSessionsTable extends FocusSessions
         DriftSqlType.string,
         data['${effectivePrefix}tag_id'],
       ),
+      planOccurrenceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}plan_occurrence_id'],
+      ),
       timerMode: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}timer_mode'],
@@ -1082,6 +1107,7 @@ class FocusSessionRow extends DataClass implements Insertable<FocusSessionRow> {
   final int distractCount;
   final int convertRate;
   final String? tagId;
+  final String? planOccurrenceId;
   final String? timerMode;
   final double? plannedSeconds;
   const FocusSessionRow({
@@ -1097,6 +1123,7 @@ class FocusSessionRow extends DataClass implements Insertable<FocusSessionRow> {
     required this.distractCount,
     required this.convertRate,
     this.tagId,
+    this.planOccurrenceId,
     this.timerMode,
     this.plannedSeconds,
   });
@@ -1116,6 +1143,9 @@ class FocusSessionRow extends DataClass implements Insertable<FocusSessionRow> {
     map['convert_rate'] = Variable<int>(convertRate);
     if (!nullToAbsent || tagId != null) {
       map['tag_id'] = Variable<String>(tagId);
+    }
+    if (!nullToAbsent || planOccurrenceId != null) {
+      map['plan_occurrence_id'] = Variable<String>(planOccurrenceId);
     }
     if (!nullToAbsent || timerMode != null) {
       map['timer_mode'] = Variable<String>(timerMode);
@@ -1142,6 +1172,9 @@ class FocusSessionRow extends DataClass implements Insertable<FocusSessionRow> {
       tagId: tagId == null && nullToAbsent
           ? const Value.absent()
           : Value(tagId),
+      planOccurrenceId: planOccurrenceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(planOccurrenceId),
       timerMode: timerMode == null && nullToAbsent
           ? const Value.absent()
           : Value(timerMode),
@@ -1169,6 +1202,7 @@ class FocusSessionRow extends DataClass implements Insertable<FocusSessionRow> {
       distractCount: serializer.fromJson<int>(json['distractCount']),
       convertRate: serializer.fromJson<int>(json['convertRate']),
       tagId: serializer.fromJson<String?>(json['tagId']),
+      planOccurrenceId: serializer.fromJson<String?>(json['planOccurrenceId']),
       timerMode: serializer.fromJson<String?>(json['timerMode']),
       plannedSeconds: serializer.fromJson<double?>(json['plannedSeconds']),
     );
@@ -1189,6 +1223,7 @@ class FocusSessionRow extends DataClass implements Insertable<FocusSessionRow> {
       'distractCount': serializer.toJson<int>(distractCount),
       'convertRate': serializer.toJson<int>(convertRate),
       'tagId': serializer.toJson<String?>(tagId),
+      'planOccurrenceId': serializer.toJson<String?>(planOccurrenceId),
       'timerMode': serializer.toJson<String?>(timerMode),
       'plannedSeconds': serializer.toJson<double?>(plannedSeconds),
     };
@@ -1207,6 +1242,7 @@ class FocusSessionRow extends DataClass implements Insertable<FocusSessionRow> {
     int? distractCount,
     int? convertRate,
     Value<String?> tagId = const Value.absent(),
+    Value<String?> planOccurrenceId = const Value.absent(),
     Value<String?> timerMode = const Value.absent(),
     Value<double?> plannedSeconds = const Value.absent(),
   }) => FocusSessionRow(
@@ -1222,6 +1258,9 @@ class FocusSessionRow extends DataClass implements Insertable<FocusSessionRow> {
     distractCount: distractCount ?? this.distractCount,
     convertRate: convertRate ?? this.convertRate,
     tagId: tagId.present ? tagId.value : this.tagId,
+    planOccurrenceId: planOccurrenceId.present
+        ? planOccurrenceId.value
+        : this.planOccurrenceId,
     timerMode: timerMode.present ? timerMode.value : this.timerMode,
     plannedSeconds: plannedSeconds.present
         ? plannedSeconds.value
@@ -1253,6 +1292,9 @@ class FocusSessionRow extends DataClass implements Insertable<FocusSessionRow> {
           ? data.convertRate.value
           : this.convertRate,
       tagId: data.tagId.present ? data.tagId.value : this.tagId,
+      planOccurrenceId: data.planOccurrenceId.present
+          ? data.planOccurrenceId.value
+          : this.planOccurrenceId,
       timerMode: data.timerMode.present ? data.timerMode.value : this.timerMode,
       plannedSeconds: data.plannedSeconds.present
           ? data.plannedSeconds.value
@@ -1275,6 +1317,7 @@ class FocusSessionRow extends DataClass implements Insertable<FocusSessionRow> {
           ..write('distractCount: $distractCount, ')
           ..write('convertRate: $convertRate, ')
           ..write('tagId: $tagId, ')
+          ..write('planOccurrenceId: $planOccurrenceId, ')
           ..write('timerMode: $timerMode, ')
           ..write('plannedSeconds: $plannedSeconds')
           ..write(')'))
@@ -1295,6 +1338,7 @@ class FocusSessionRow extends DataClass implements Insertable<FocusSessionRow> {
     distractCount,
     convertRate,
     tagId,
+    planOccurrenceId,
     timerMode,
     plannedSeconds,
   );
@@ -1314,6 +1358,7 @@ class FocusSessionRow extends DataClass implements Insertable<FocusSessionRow> {
           other.distractCount == this.distractCount &&
           other.convertRate == this.convertRate &&
           other.tagId == this.tagId &&
+          other.planOccurrenceId == this.planOccurrenceId &&
           other.timerMode == this.timerMode &&
           other.plannedSeconds == this.plannedSeconds);
 }
@@ -1331,6 +1376,7 @@ class FocusSessionsCompanion extends UpdateCompanion<FocusSessionRow> {
   final Value<int> distractCount;
   final Value<int> convertRate;
   final Value<String?> tagId;
+  final Value<String?> planOccurrenceId;
   final Value<String?> timerMode;
   final Value<double?> plannedSeconds;
   final Value<int> rowid;
@@ -1347,6 +1393,7 @@ class FocusSessionsCompanion extends UpdateCompanion<FocusSessionRow> {
     this.distractCount = const Value.absent(),
     this.convertRate = const Value.absent(),
     this.tagId = const Value.absent(),
+    this.planOccurrenceId = const Value.absent(),
     this.timerMode = const Value.absent(),
     this.plannedSeconds = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -1364,6 +1411,7 @@ class FocusSessionsCompanion extends UpdateCompanion<FocusSessionRow> {
     required int distractCount,
     required int convertRate,
     this.tagId = const Value.absent(),
+    this.planOccurrenceId = const Value.absent(),
     this.timerMode = const Value.absent(),
     this.plannedSeconds = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -1391,6 +1439,7 @@ class FocusSessionsCompanion extends UpdateCompanion<FocusSessionRow> {
     Expression<int>? distractCount,
     Expression<int>? convertRate,
     Expression<String>? tagId,
+    Expression<String>? planOccurrenceId,
     Expression<String>? timerMode,
     Expression<double>? plannedSeconds,
     Expression<int>? rowid,
@@ -1408,6 +1457,7 @@ class FocusSessionsCompanion extends UpdateCompanion<FocusSessionRow> {
       if (distractCount != null) 'distract_count': distractCount,
       if (convertRate != null) 'convert_rate': convertRate,
       if (tagId != null) 'tag_id': tagId,
+      if (planOccurrenceId != null) 'plan_occurrence_id': planOccurrenceId,
       if (timerMode != null) 'timer_mode': timerMode,
       if (plannedSeconds != null) 'planned_seconds': plannedSeconds,
       if (rowid != null) 'rowid': rowid,
@@ -1427,6 +1477,7 @@ class FocusSessionsCompanion extends UpdateCompanion<FocusSessionRow> {
     Value<int>? distractCount,
     Value<int>? convertRate,
     Value<String?>? tagId,
+    Value<String?>? planOccurrenceId,
     Value<String?>? timerMode,
     Value<double?>? plannedSeconds,
     Value<int>? rowid,
@@ -1444,6 +1495,7 @@ class FocusSessionsCompanion extends UpdateCompanion<FocusSessionRow> {
       distractCount: distractCount ?? this.distractCount,
       convertRate: convertRate ?? this.convertRate,
       tagId: tagId ?? this.tagId,
+      planOccurrenceId: planOccurrenceId ?? this.planOccurrenceId,
       timerMode: timerMode ?? this.timerMode,
       plannedSeconds: plannedSeconds ?? this.plannedSeconds,
       rowid: rowid ?? this.rowid,
@@ -1489,6 +1541,9 @@ class FocusSessionsCompanion extends UpdateCompanion<FocusSessionRow> {
     if (tagId.present) {
       map['tag_id'] = Variable<String>(tagId.value);
     }
+    if (planOccurrenceId.present) {
+      map['plan_occurrence_id'] = Variable<String>(planOccurrenceId.value);
+    }
     if (timerMode.present) {
       map['timer_mode'] = Variable<String>(timerMode.value);
     }
@@ -1516,6 +1571,7 @@ class FocusSessionsCompanion extends UpdateCompanion<FocusSessionRow> {
           ..write('distractCount: $distractCount, ')
           ..write('convertRate: $convertRate, ')
           ..write('tagId: $tagId, ')
+          ..write('planOccurrenceId: $planOccurrenceId, ')
           ..write('timerMode: $timerMode, ')
           ..write('plannedSeconds: $plannedSeconds, ')
           ..write('rowid: $rowid')
@@ -1649,6 +1705,17 @@ class $JournalEntriesTable extends JournalEntries
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _renderRefMeta = const VerificationMeta(
+    'renderRef',
+  );
+  @override
+  late final GeneratedColumn<String> renderRef = GeneratedColumn<String>(
+    'render_ref',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1662,6 +1729,7 @@ class $JournalEntriesTable extends JournalEntries
     elevationM,
     sessionId,
     isAutoGenerated,
+    renderRef,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1758,6 +1826,12 @@ class $JournalEntriesTable extends JournalEntries
         ),
       );
     }
+    if (data.containsKey('render_ref')) {
+      context.handle(
+        _renderRefMeta,
+        renderRef.isAcceptableOrUnknown(data['render_ref']!, _renderRefMeta),
+      );
+    }
     return context;
   }
 
@@ -1811,6 +1885,10 @@ class $JournalEntriesTable extends JournalEntries
         DriftSqlType.bool,
         data['${effectivePrefix}is_auto_generated'],
       )!,
+      renderRef: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}render_ref'],
+      ),
     );
   }
 
@@ -1832,6 +1910,9 @@ class JournalEntryRow extends DataClass implements Insertable<JournalEntryRow> {
   final double? elevationM;
   final String? sessionId;
   final bool isAutoGenerated;
+
+  /// 拾光重建引用 JSON（D5 / schema v9）：NULL = 历史快照（永用原文）。
+  final String? renderRef;
   const JournalEntryRow({
     required this.id,
     required this.routeId,
@@ -1844,6 +1925,7 @@ class JournalEntryRow extends DataClass implements Insertable<JournalEntryRow> {
     this.elevationM,
     this.sessionId,
     required this.isAutoGenerated,
+    this.renderRef,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1865,6 +1947,9 @@ class JournalEntryRow extends DataClass implements Insertable<JournalEntryRow> {
       map['session_id'] = Variable<String>(sessionId);
     }
     map['is_auto_generated'] = Variable<bool>(isAutoGenerated);
+    if (!nullToAbsent || renderRef != null) {
+      map['render_ref'] = Variable<String>(renderRef);
+    }
     return map;
   }
 
@@ -1887,6 +1972,9 @@ class JournalEntryRow extends DataClass implements Insertable<JournalEntryRow> {
           ? const Value.absent()
           : Value(sessionId),
       isAutoGenerated: Value(isAutoGenerated),
+      renderRef: renderRef == null && nullToAbsent
+          ? const Value.absent()
+          : Value(renderRef),
     );
   }
 
@@ -1907,6 +1995,7 @@ class JournalEntryRow extends DataClass implements Insertable<JournalEntryRow> {
       elevationM: serializer.fromJson<double?>(json['elevationM']),
       sessionId: serializer.fromJson<String?>(json['sessionId']),
       isAutoGenerated: serializer.fromJson<bool>(json['isAutoGenerated']),
+      renderRef: serializer.fromJson<String?>(json['renderRef']),
     );
   }
   @override
@@ -1924,6 +2013,7 @@ class JournalEntryRow extends DataClass implements Insertable<JournalEntryRow> {
       'elevationM': serializer.toJson<double?>(elevationM),
       'sessionId': serializer.toJson<String?>(sessionId),
       'isAutoGenerated': serializer.toJson<bool>(isAutoGenerated),
+      'renderRef': serializer.toJson<String?>(renderRef),
     };
   }
 
@@ -1939,6 +2029,7 @@ class JournalEntryRow extends DataClass implements Insertable<JournalEntryRow> {
     Value<double?> elevationM = const Value.absent(),
     Value<String?> sessionId = const Value.absent(),
     bool? isAutoGenerated,
+    Value<String?> renderRef = const Value.absent(),
   }) => JournalEntryRow(
     id: id ?? this.id,
     routeId: routeId ?? this.routeId,
@@ -1953,6 +2044,7 @@ class JournalEntryRow extends DataClass implements Insertable<JournalEntryRow> {
     elevationM: elevationM.present ? elevationM.value : this.elevationM,
     sessionId: sessionId.present ? sessionId.value : this.sessionId,
     isAutoGenerated: isAutoGenerated ?? this.isAutoGenerated,
+    renderRef: renderRef.present ? renderRef.value : this.renderRef,
   );
   JournalEntryRow copyWithCompanion(JournalEntriesCompanion data) {
     return JournalEntryRow(
@@ -1973,6 +2065,7 @@ class JournalEntryRow extends DataClass implements Insertable<JournalEntryRow> {
       isAutoGenerated: data.isAutoGenerated.present
           ? data.isAutoGenerated.value
           : this.isAutoGenerated,
+      renderRef: data.renderRef.present ? data.renderRef.value : this.renderRef,
     );
   }
 
@@ -1989,7 +2082,8 @@ class JournalEntryRow extends DataClass implements Insertable<JournalEntryRow> {
           ..write('locationLabel: $locationLabel, ')
           ..write('elevationM: $elevationM, ')
           ..write('sessionId: $sessionId, ')
-          ..write('isAutoGenerated: $isAutoGenerated')
+          ..write('isAutoGenerated: $isAutoGenerated, ')
+          ..write('renderRef: $renderRef')
           ..write(')'))
         .toString();
   }
@@ -2007,6 +2101,7 @@ class JournalEntryRow extends DataClass implements Insertable<JournalEntryRow> {
     elevationM,
     sessionId,
     isAutoGenerated,
+    renderRef,
   );
   @override
   bool operator ==(Object other) =>
@@ -2022,7 +2117,8 @@ class JournalEntryRow extends DataClass implements Insertable<JournalEntryRow> {
           other.locationLabel == this.locationLabel &&
           other.elevationM == this.elevationM &&
           other.sessionId == this.sessionId &&
-          other.isAutoGenerated == this.isAutoGenerated);
+          other.isAutoGenerated == this.isAutoGenerated &&
+          other.renderRef == this.renderRef);
 }
 
 class JournalEntriesCompanion extends UpdateCompanion<JournalEntryRow> {
@@ -2037,6 +2133,7 @@ class JournalEntriesCompanion extends UpdateCompanion<JournalEntryRow> {
   final Value<double?> elevationM;
   final Value<String?> sessionId;
   final Value<bool> isAutoGenerated;
+  final Value<String?> renderRef;
   final Value<int> rowid;
   const JournalEntriesCompanion({
     this.id = const Value.absent(),
@@ -2050,6 +2147,7 @@ class JournalEntriesCompanion extends UpdateCompanion<JournalEntryRow> {
     this.elevationM = const Value.absent(),
     this.sessionId = const Value.absent(),
     this.isAutoGenerated = const Value.absent(),
+    this.renderRef = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   JournalEntriesCompanion.insert({
@@ -2064,6 +2162,7 @@ class JournalEntriesCompanion extends UpdateCompanion<JournalEntryRow> {
     this.elevationM = const Value.absent(),
     this.sessionId = const Value.absent(),
     this.isAutoGenerated = const Value.absent(),
+    this.renderRef = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        routeId = Value(routeId),
@@ -2084,6 +2183,7 @@ class JournalEntriesCompanion extends UpdateCompanion<JournalEntryRow> {
     Expression<double>? elevationM,
     Expression<String>? sessionId,
     Expression<bool>? isAutoGenerated,
+    Expression<String>? renderRef,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2098,6 +2198,7 @@ class JournalEntriesCompanion extends UpdateCompanion<JournalEntryRow> {
       if (elevationM != null) 'elevation_m': elevationM,
       if (sessionId != null) 'session_id': sessionId,
       if (isAutoGenerated != null) 'is_auto_generated': isAutoGenerated,
+      if (renderRef != null) 'render_ref': renderRef,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2114,6 +2215,7 @@ class JournalEntriesCompanion extends UpdateCompanion<JournalEntryRow> {
     Value<double?>? elevationM,
     Value<String?>? sessionId,
     Value<bool>? isAutoGenerated,
+    Value<String?>? renderRef,
     Value<int>? rowid,
   }) {
     return JournalEntriesCompanion(
@@ -2128,6 +2230,7 @@ class JournalEntriesCompanion extends UpdateCompanion<JournalEntryRow> {
       elevationM: elevationM ?? this.elevationM,
       sessionId: sessionId ?? this.sessionId,
       isAutoGenerated: isAutoGenerated ?? this.isAutoGenerated,
+      renderRef: renderRef ?? this.renderRef,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2168,6 +2271,9 @@ class JournalEntriesCompanion extends UpdateCompanion<JournalEntryRow> {
     if (isAutoGenerated.present) {
       map['is_auto_generated'] = Variable<bool>(isAutoGenerated.value);
     }
+    if (renderRef.present) {
+      map['render_ref'] = Variable<String>(renderRef.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2188,6 +2294,7 @@ class JournalEntriesCompanion extends UpdateCompanion<JournalEntryRow> {
           ..write('elevationM: $elevationM, ')
           ..write('sessionId: $sessionId, ')
           ..write('isAutoGenerated: $isAutoGenerated, ')
+          ..write('renderRef: $renderRef, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2301,6 +2408,17 @@ class $TripPhotosTable extends TripPhotos
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _renderRefMeta = const VerificationMeta(
+    'renderRef',
+  );
+  @override
+  late final GeneratedColumn<String> renderRef = GeneratedColumn<String>(
+    'render_ref',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -2312,6 +2430,7 @@ class $TripPhotosTable extends TripPhotos
     elevationM,
     sessionId,
     isAutoGenerated,
+    renderRef,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2394,6 +2513,12 @@ class $TripPhotosTable extends TripPhotos
         ),
       );
     }
+    if (data.containsKey('render_ref')) {
+      context.handle(
+        _renderRefMeta,
+        renderRef.isAcceptableOrUnknown(data['render_ref']!, _renderRefMeta),
+      );
+    }
     return context;
   }
 
@@ -2439,6 +2564,10 @@ class $TripPhotosTable extends TripPhotos
         DriftSqlType.bool,
         data['${effectivePrefix}is_auto_generated'],
       )!,
+      renderRef: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}render_ref'],
+      ),
     );
   }
 
@@ -2458,6 +2587,9 @@ class TripPhotoRow extends DataClass implements Insertable<TripPhotoRow> {
   final double? elevationM;
   final String? sessionId;
   final bool isAutoGenerated;
+
+  /// 拾光重建引用 JSON（D5 / schema v9）：NULL = 历史快照（永用原文）。
+  final String? renderRef;
   const TripPhotoRow({
     required this.id,
     required this.routeId,
@@ -2468,6 +2600,7 @@ class TripPhotoRow extends DataClass implements Insertable<TripPhotoRow> {
     this.elevationM,
     this.sessionId,
     required this.isAutoGenerated,
+    this.renderRef,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2485,6 +2618,9 @@ class TripPhotoRow extends DataClass implements Insertable<TripPhotoRow> {
       map['session_id'] = Variable<String>(sessionId);
     }
     map['is_auto_generated'] = Variable<bool>(isAutoGenerated);
+    if (!nullToAbsent || renderRef != null) {
+      map['render_ref'] = Variable<String>(renderRef);
+    }
     return map;
   }
 
@@ -2503,6 +2639,9 @@ class TripPhotoRow extends DataClass implements Insertable<TripPhotoRow> {
           ? const Value.absent()
           : Value(sessionId),
       isAutoGenerated: Value(isAutoGenerated),
+      renderRef: renderRef == null && nullToAbsent
+          ? const Value.absent()
+          : Value(renderRef),
     );
   }
 
@@ -2521,6 +2660,7 @@ class TripPhotoRow extends DataClass implements Insertable<TripPhotoRow> {
       elevationM: serializer.fromJson<double?>(json['elevationM']),
       sessionId: serializer.fromJson<String?>(json['sessionId']),
       isAutoGenerated: serializer.fromJson<bool>(json['isAutoGenerated']),
+      renderRef: serializer.fromJson<String?>(json['renderRef']),
     );
   }
   @override
@@ -2536,6 +2676,7 @@ class TripPhotoRow extends DataClass implements Insertable<TripPhotoRow> {
       'elevationM': serializer.toJson<double?>(elevationM),
       'sessionId': serializer.toJson<String?>(sessionId),
       'isAutoGenerated': serializer.toJson<bool>(isAutoGenerated),
+      'renderRef': serializer.toJson<String?>(renderRef),
     };
   }
 
@@ -2549,6 +2690,7 @@ class TripPhotoRow extends DataClass implements Insertable<TripPhotoRow> {
     Value<double?> elevationM = const Value.absent(),
     Value<String?> sessionId = const Value.absent(),
     bool? isAutoGenerated,
+    Value<String?> renderRef = const Value.absent(),
   }) => TripPhotoRow(
     id: id ?? this.id,
     routeId: routeId ?? this.routeId,
@@ -2559,6 +2701,7 @@ class TripPhotoRow extends DataClass implements Insertable<TripPhotoRow> {
     elevationM: elevationM.present ? elevationM.value : this.elevationM,
     sessionId: sessionId.present ? sessionId.value : this.sessionId,
     isAutoGenerated: isAutoGenerated ?? this.isAutoGenerated,
+    renderRef: renderRef.present ? renderRef.value : this.renderRef,
   );
   TripPhotoRow copyWithCompanion(TripPhotosCompanion data) {
     return TripPhotoRow(
@@ -2577,6 +2720,7 @@ class TripPhotoRow extends DataClass implements Insertable<TripPhotoRow> {
       isAutoGenerated: data.isAutoGenerated.present
           ? data.isAutoGenerated.value
           : this.isAutoGenerated,
+      renderRef: data.renderRef.present ? data.renderRef.value : this.renderRef,
     );
   }
 
@@ -2591,7 +2735,8 @@ class TripPhotoRow extends DataClass implements Insertable<TripPhotoRow> {
           ..write('takenAt: $takenAt, ')
           ..write('elevationM: $elevationM, ')
           ..write('sessionId: $sessionId, ')
-          ..write('isAutoGenerated: $isAutoGenerated')
+          ..write('isAutoGenerated: $isAutoGenerated, ')
+          ..write('renderRef: $renderRef')
           ..write(')'))
         .toString();
   }
@@ -2607,6 +2752,7 @@ class TripPhotoRow extends DataClass implements Insertable<TripPhotoRow> {
     elevationM,
     sessionId,
     isAutoGenerated,
+    renderRef,
   );
   @override
   bool operator ==(Object other) =>
@@ -2620,7 +2766,8 @@ class TripPhotoRow extends DataClass implements Insertable<TripPhotoRow> {
           other.takenAt == this.takenAt &&
           other.elevationM == this.elevationM &&
           other.sessionId == this.sessionId &&
-          other.isAutoGenerated == this.isAutoGenerated);
+          other.isAutoGenerated == this.isAutoGenerated &&
+          other.renderRef == this.renderRef);
 }
 
 class TripPhotosCompanion extends UpdateCompanion<TripPhotoRow> {
@@ -2633,6 +2780,7 @@ class TripPhotosCompanion extends UpdateCompanion<TripPhotoRow> {
   final Value<double?> elevationM;
   final Value<String?> sessionId;
   final Value<bool> isAutoGenerated;
+  final Value<String?> renderRef;
   final Value<int> rowid;
   const TripPhotosCompanion({
     this.id = const Value.absent(),
@@ -2644,6 +2792,7 @@ class TripPhotosCompanion extends UpdateCompanion<TripPhotoRow> {
     this.elevationM = const Value.absent(),
     this.sessionId = const Value.absent(),
     this.isAutoGenerated = const Value.absent(),
+    this.renderRef = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   TripPhotosCompanion.insert({
@@ -2656,6 +2805,7 @@ class TripPhotosCompanion extends UpdateCompanion<TripPhotoRow> {
     this.elevationM = const Value.absent(),
     this.sessionId = const Value.absent(),
     this.isAutoGenerated = const Value.absent(),
+    this.renderRef = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        routeId = Value(routeId),
@@ -2673,6 +2823,7 @@ class TripPhotosCompanion extends UpdateCompanion<TripPhotoRow> {
     Expression<double>? elevationM,
     Expression<String>? sessionId,
     Expression<bool>? isAutoGenerated,
+    Expression<String>? renderRef,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2685,6 +2836,7 @@ class TripPhotosCompanion extends UpdateCompanion<TripPhotoRow> {
       if (elevationM != null) 'elevation_m': elevationM,
       if (sessionId != null) 'session_id': sessionId,
       if (isAutoGenerated != null) 'is_auto_generated': isAutoGenerated,
+      if (renderRef != null) 'render_ref': renderRef,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2699,6 +2851,7 @@ class TripPhotosCompanion extends UpdateCompanion<TripPhotoRow> {
     Value<double?>? elevationM,
     Value<String?>? sessionId,
     Value<bool>? isAutoGenerated,
+    Value<String?>? renderRef,
     Value<int>? rowid,
   }) {
     return TripPhotosCompanion(
@@ -2711,6 +2864,7 @@ class TripPhotosCompanion extends UpdateCompanion<TripPhotoRow> {
       elevationM: elevationM ?? this.elevationM,
       sessionId: sessionId ?? this.sessionId,
       isAutoGenerated: isAutoGenerated ?? this.isAutoGenerated,
+      renderRef: renderRef ?? this.renderRef,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2745,6 +2899,9 @@ class TripPhotosCompanion extends UpdateCompanion<TripPhotoRow> {
     if (isAutoGenerated.present) {
       map['is_auto_generated'] = Variable<bool>(isAutoGenerated.value);
     }
+    if (renderRef.present) {
+      map['render_ref'] = Variable<String>(renderRef.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2763,6 +2920,7 @@ class TripPhotosCompanion extends UpdateCompanion<TripPhotoRow> {
           ..write('elevationM: $elevationM, ')
           ..write('sessionId: $sessionId, ')
           ..write('isAutoGenerated: $isAutoGenerated, ')
+          ..write('renderRef: $renderRef, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -3144,6 +3302,18 @@ class $FocusTagsTable extends FocusTags
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _colorKeyMeta = const VerificationMeta(
+    'colorKey',
+  );
+  @override
+  late final GeneratedColumn<String> colorKey = GeneratedColumn<String>(
+    'color_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('obsidian'),
+  );
   static const VerificationMeta _isCustomMeta = const VerificationMeta(
     'isCustom',
   );
@@ -3171,13 +3341,26 @@ class $FocusTagsTable extends FocusTags
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
+  static const VerificationMeta _archivedAtMeta = const VerificationMeta(
+    'archivedAt',
+  );
+  @override
+  late final GeneratedColumn<String> archivedAt = GeneratedColumn<String>(
+    'archived_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
     name,
     iconKey,
+    colorKey,
     isCustom,
     sortOrder,
+    archivedAt,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -3212,6 +3395,12 @@ class $FocusTagsTable extends FocusTags
     } else if (isInserting) {
       context.missing(_iconKeyMeta);
     }
+    if (data.containsKey('color_key')) {
+      context.handle(
+        _colorKeyMeta,
+        colorKey.isAcceptableOrUnknown(data['color_key']!, _colorKeyMeta),
+      );
+    }
     if (data.containsKey('is_custom')) {
       context.handle(
         _isCustomMeta,
@@ -3222,6 +3411,12 @@ class $FocusTagsTable extends FocusTags
       context.handle(
         _sortOrderMeta,
         sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    }
+    if (data.containsKey('archived_at')) {
+      context.handle(
+        _archivedAtMeta,
+        archivedAt.isAcceptableOrUnknown(data['archived_at']!, _archivedAtMeta),
       );
     }
     return context;
@@ -3245,6 +3440,10 @@ class $FocusTagsTable extends FocusTags
         DriftSqlType.string,
         data['${effectivePrefix}icon_key'],
       )!,
+      colorKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}color_key'],
+      )!,
       isCustom: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}is_custom'],
@@ -3253,6 +3452,10 @@ class $FocusTagsTable extends FocusTags
         DriftSqlType.int,
         data['${effectivePrefix}sort_order'],
       )!,
+      archivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}archived_at'],
+      ),
     );
   }
 
@@ -3266,14 +3469,22 @@ class FocusTagRow extends DataClass implements Insertable<FocusTagRow> {
   final String id;
   final String name;
   final String iconKey;
+
+  /// 分类色键：obsidian / cobalt / moss / amber / rose / violet。
+  final String colorKey;
   final bool isCustom;
   final int sortOrder;
+
+  /// 非空 = 已归档（软删除），历史会话仍可解析。
+  final String? archivedAt;
   const FocusTagRow({
     required this.id,
     required this.name,
     required this.iconKey,
+    required this.colorKey,
     required this.isCustom,
     required this.sortOrder,
+    this.archivedAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -3281,8 +3492,12 @@ class FocusTagRow extends DataClass implements Insertable<FocusTagRow> {
     map['id'] = Variable<String>(id);
     map['name'] = Variable<String>(name);
     map['icon_key'] = Variable<String>(iconKey);
+    map['color_key'] = Variable<String>(colorKey);
     map['is_custom'] = Variable<bool>(isCustom);
     map['sort_order'] = Variable<int>(sortOrder);
+    if (!nullToAbsent || archivedAt != null) {
+      map['archived_at'] = Variable<String>(archivedAt);
+    }
     return map;
   }
 
@@ -3291,8 +3506,12 @@ class FocusTagRow extends DataClass implements Insertable<FocusTagRow> {
       id: Value(id),
       name: Value(name),
       iconKey: Value(iconKey),
+      colorKey: Value(colorKey),
       isCustom: Value(isCustom),
       sortOrder: Value(sortOrder),
+      archivedAt: archivedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archivedAt),
     );
   }
 
@@ -3305,8 +3524,10 @@ class FocusTagRow extends DataClass implements Insertable<FocusTagRow> {
       id: serializer.fromJson<String>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       iconKey: serializer.fromJson<String>(json['iconKey']),
+      colorKey: serializer.fromJson<String>(json['colorKey']),
       isCustom: serializer.fromJson<bool>(json['isCustom']),
       sortOrder: serializer.fromJson<int>(json['sortOrder']),
+      archivedAt: serializer.fromJson<String?>(json['archivedAt']),
     );
   }
   @override
@@ -3316,8 +3537,10 @@ class FocusTagRow extends DataClass implements Insertable<FocusTagRow> {
       'id': serializer.toJson<String>(id),
       'name': serializer.toJson<String>(name),
       'iconKey': serializer.toJson<String>(iconKey),
+      'colorKey': serializer.toJson<String>(colorKey),
       'isCustom': serializer.toJson<bool>(isCustom),
       'sortOrder': serializer.toJson<int>(sortOrder),
+      'archivedAt': serializer.toJson<String?>(archivedAt),
     };
   }
 
@@ -3325,22 +3548,30 @@ class FocusTagRow extends DataClass implements Insertable<FocusTagRow> {
     String? id,
     String? name,
     String? iconKey,
+    String? colorKey,
     bool? isCustom,
     int? sortOrder,
+    Value<String?> archivedAt = const Value.absent(),
   }) => FocusTagRow(
     id: id ?? this.id,
     name: name ?? this.name,
     iconKey: iconKey ?? this.iconKey,
+    colorKey: colorKey ?? this.colorKey,
     isCustom: isCustom ?? this.isCustom,
     sortOrder: sortOrder ?? this.sortOrder,
+    archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
   );
   FocusTagRow copyWithCompanion(FocusTagsCompanion data) {
     return FocusTagRow(
       id: data.id.present ? data.id.value : this.id,
       name: data.name.present ? data.name.value : this.name,
       iconKey: data.iconKey.present ? data.iconKey.value : this.iconKey,
+      colorKey: data.colorKey.present ? data.colorKey.value : this.colorKey,
       isCustom: data.isCustom.present ? data.isCustom.value : this.isCustom,
       sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+      archivedAt: data.archivedAt.present
+          ? data.archivedAt.value
+          : this.archivedAt,
     );
   }
 
@@ -3350,14 +3581,17 @@ class FocusTagRow extends DataClass implements Insertable<FocusTagRow> {
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('iconKey: $iconKey, ')
+          ..write('colorKey: $colorKey, ')
           ..write('isCustom: $isCustom, ')
-          ..write('sortOrder: $sortOrder')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('archivedAt: $archivedAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, name, iconKey, isCustom, sortOrder);
+  int get hashCode =>
+      Object.hash(id, name, iconKey, colorKey, isCustom, sortOrder, archivedAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -3365,31 +3599,39 @@ class FocusTagRow extends DataClass implements Insertable<FocusTagRow> {
           other.id == this.id &&
           other.name == this.name &&
           other.iconKey == this.iconKey &&
+          other.colorKey == this.colorKey &&
           other.isCustom == this.isCustom &&
-          other.sortOrder == this.sortOrder);
+          other.sortOrder == this.sortOrder &&
+          other.archivedAt == this.archivedAt);
 }
 
 class FocusTagsCompanion extends UpdateCompanion<FocusTagRow> {
   final Value<String> id;
   final Value<String> name;
   final Value<String> iconKey;
+  final Value<String> colorKey;
   final Value<bool> isCustom;
   final Value<int> sortOrder;
+  final Value<String?> archivedAt;
   final Value<int> rowid;
   const FocusTagsCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.iconKey = const Value.absent(),
+    this.colorKey = const Value.absent(),
     this.isCustom = const Value.absent(),
     this.sortOrder = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   FocusTagsCompanion.insert({
     required String id,
     required String name,
     required String iconKey,
+    this.colorKey = const Value.absent(),
     this.isCustom = const Value.absent(),
     this.sortOrder = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        name = Value(name),
@@ -3398,16 +3640,20 @@ class FocusTagsCompanion extends UpdateCompanion<FocusTagRow> {
     Expression<String>? id,
     Expression<String>? name,
     Expression<String>? iconKey,
+    Expression<String>? colorKey,
     Expression<bool>? isCustom,
     Expression<int>? sortOrder,
+    Expression<String>? archivedAt,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (name != null) 'name': name,
       if (iconKey != null) 'icon_key': iconKey,
+      if (colorKey != null) 'color_key': colorKey,
       if (isCustom != null) 'is_custom': isCustom,
       if (sortOrder != null) 'sort_order': sortOrder,
+      if (archivedAt != null) 'archived_at': archivedAt,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -3416,16 +3662,20 @@ class FocusTagsCompanion extends UpdateCompanion<FocusTagRow> {
     Value<String>? id,
     Value<String>? name,
     Value<String>? iconKey,
+    Value<String>? colorKey,
     Value<bool>? isCustom,
     Value<int>? sortOrder,
+    Value<String?>? archivedAt,
     Value<int>? rowid,
   }) {
     return FocusTagsCompanion(
       id: id ?? this.id,
       name: name ?? this.name,
       iconKey: iconKey ?? this.iconKey,
+      colorKey: colorKey ?? this.colorKey,
       isCustom: isCustom ?? this.isCustom,
       sortOrder: sortOrder ?? this.sortOrder,
+      archivedAt: archivedAt ?? this.archivedAt,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -3442,11 +3692,17 @@ class FocusTagsCompanion extends UpdateCompanion<FocusTagRow> {
     if (iconKey.present) {
       map['icon_key'] = Variable<String>(iconKey.value);
     }
+    if (colorKey.present) {
+      map['color_key'] = Variable<String>(colorKey.value);
+    }
     if (isCustom.present) {
       map['is_custom'] = Variable<bool>(isCustom.value);
     }
     if (sortOrder.present) {
       map['sort_order'] = Variable<int>(sortOrder.value);
+    }
+    if (archivedAt.present) {
+      map['archived_at'] = Variable<String>(archivedAt.value);
     }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
@@ -3460,8 +3716,10 @@ class FocusTagsCompanion extends UpdateCompanion<FocusTagRow> {
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('iconKey: $iconKey, ')
+          ..write('colorKey: $colorKey, ')
           ..write('isCustom: $isCustom, ')
           ..write('sortOrder: $sortOrder, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -3945,7 +4203,7 @@ class $AppSettingsTable extends AppSettings
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
-    defaultValue: const Constant('山行者'),
+    defaultValue: const Constant(''),
   );
   static const VerificationMeta _cloudSyncedEmailMeta = const VerificationMeta(
     'cloudSyncedEmail',
@@ -3984,6 +4242,15 @@ class $AppSettingsTable extends AppSettings
     ),
     defaultValue: const Constant(true),
   );
+  static const VerificationMeta _localeMeta = const VerificationMeta('locale');
+  @override
+  late final GeneratedColumn<String> locale = GeneratedColumn<String>(
+    'locale',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -4000,6 +4267,7 @@ class $AppSettingsTable extends AppSettings
     cloudSyncedEmail,
     lastSyncedAt,
     screenAlwaysOn,
+    locale,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -4124,6 +4392,12 @@ class $AppSettingsTable extends AppSettings
         ),
       );
     }
+    if (data.containsKey('locale')) {
+      context.handle(
+        _localeMeta,
+        locale.isAcceptableOrUnknown(data['locale']!, _localeMeta),
+      );
+    }
     return context;
   }
 
@@ -4189,6 +4463,10 @@ class $AppSettingsTable extends AppSettings
         DriftSqlType.bool,
         data['${effectivePrefix}screen_always_on'],
       )!,
+      locale: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}locale'],
+      ),
     );
   }
 
@@ -4217,6 +4495,9 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
 
   /// 移动端新增：专注时屏幕常亮（schema v2 引入）。
   final bool screenAlwaysOn;
+
+  /// 用户手动选择的语言（schema v8 引入）；NULL = 跟随系统。
+  final String? locale;
   const AppSettingsRow({
     required this.id,
     required this.theme,
@@ -4232,6 +4513,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     this.cloudSyncedEmail,
     this.lastSyncedAt,
     required this.screenAlwaysOn,
+    this.locale,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -4256,6 +4538,9 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       map['last_synced_at'] = Variable<String>(lastSyncedAt);
     }
     map['screen_always_on'] = Variable<bool>(screenAlwaysOn);
+    if (!nullToAbsent || locale != null) {
+      map['locale'] = Variable<String>(locale);
+    }
     return map;
   }
 
@@ -4279,6 +4564,9 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
           ? const Value.absent()
           : Value(lastSyncedAt),
       screenAlwaysOn: Value(screenAlwaysOn),
+      locale: locale == null && nullToAbsent
+          ? const Value.absent()
+          : Value(locale),
     );
   }
 
@@ -4304,6 +4592,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       cloudSyncedEmail: serializer.fromJson<String?>(json['cloudSyncedEmail']),
       lastSyncedAt: serializer.fromJson<String?>(json['lastSyncedAt']),
       screenAlwaysOn: serializer.fromJson<bool>(json['screenAlwaysOn']),
+      locale: serializer.fromJson<String?>(json['locale']),
     );
   }
   @override
@@ -4326,6 +4615,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       'cloudSyncedEmail': serializer.toJson<String?>(cloudSyncedEmail),
       'lastSyncedAt': serializer.toJson<String?>(lastSyncedAt),
       'screenAlwaysOn': serializer.toJson<bool>(screenAlwaysOn),
+      'locale': serializer.toJson<String?>(locale),
     };
   }
 
@@ -4344,6 +4634,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     Value<String?> cloudSyncedEmail = const Value.absent(),
     Value<String?> lastSyncedAt = const Value.absent(),
     bool? screenAlwaysOn,
+    Value<String?> locale = const Value.absent(),
   }) => AppSettingsRow(
     id: id ?? this.id,
     theme: theme ?? this.theme,
@@ -4362,6 +4653,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
         : this.cloudSyncedEmail,
     lastSyncedAt: lastSyncedAt.present ? lastSyncedAt.value : this.lastSyncedAt,
     screenAlwaysOn: screenAlwaysOn ?? this.screenAlwaysOn,
+    locale: locale.present ? locale.value : this.locale,
   );
   AppSettingsRow copyWithCompanion(AppSettingsCompanion data) {
     return AppSettingsRow(
@@ -4399,6 +4691,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
       screenAlwaysOn: data.screenAlwaysOn.present
           ? data.screenAlwaysOn.value
           : this.screenAlwaysOn,
+      locale: data.locale.present ? data.locale.value : this.locale,
     );
   }
 
@@ -4420,7 +4713,8 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
           ..write('nickname: $nickname, ')
           ..write('cloudSyncedEmail: $cloudSyncedEmail, ')
           ..write('lastSyncedAt: $lastSyncedAt, ')
-          ..write('screenAlwaysOn: $screenAlwaysOn')
+          ..write('screenAlwaysOn: $screenAlwaysOn, ')
+          ..write('locale: $locale')
           ..write(')'))
         .toString();
   }
@@ -4441,6 +4735,7 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
     cloudSyncedEmail,
     lastSyncedAt,
     screenAlwaysOn,
+    locale,
   );
   @override
   bool operator ==(Object other) =>
@@ -4460,7 +4755,8 @@ class AppSettingsRow extends DataClass implements Insertable<AppSettingsRow> {
           other.nickname == this.nickname &&
           other.cloudSyncedEmail == this.cloudSyncedEmail &&
           other.lastSyncedAt == this.lastSyncedAt &&
-          other.screenAlwaysOn == this.screenAlwaysOn);
+          other.screenAlwaysOn == this.screenAlwaysOn &&
+          other.locale == this.locale);
 }
 
 class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
@@ -4478,6 +4774,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
   final Value<String?> cloudSyncedEmail;
   final Value<String?> lastSyncedAt;
   final Value<bool> screenAlwaysOn;
+  final Value<String?> locale;
   const AppSettingsCompanion({
     this.id = const Value.absent(),
     this.theme = const Value.absent(),
@@ -4493,6 +4790,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     this.cloudSyncedEmail = const Value.absent(),
     this.lastSyncedAt = const Value.absent(),
     this.screenAlwaysOn = const Value.absent(),
+    this.locale = const Value.absent(),
   });
   AppSettingsCompanion.insert({
     this.id = const Value.absent(),
@@ -4509,6 +4807,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     this.cloudSyncedEmail = const Value.absent(),
     this.lastSyncedAt = const Value.absent(),
     this.screenAlwaysOn = const Value.absent(),
+    this.locale = const Value.absent(),
   });
   static Insertable<AppSettingsRow> custom({
     Expression<int>? id,
@@ -4525,6 +4824,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     Expression<String>? cloudSyncedEmail,
     Expression<String>? lastSyncedAt,
     Expression<bool>? screenAlwaysOn,
+    Expression<String>? locale,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -4542,6 +4842,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
       if (cloudSyncedEmail != null) 'cloud_synced_email': cloudSyncedEmail,
       if (lastSyncedAt != null) 'last_synced_at': lastSyncedAt,
       if (screenAlwaysOn != null) 'screen_always_on': screenAlwaysOn,
+      if (locale != null) 'locale': locale,
     });
   }
 
@@ -4560,6 +4861,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     Value<String?>? cloudSyncedEmail,
     Value<String?>? lastSyncedAt,
     Value<bool>? screenAlwaysOn,
+    Value<String?>? locale,
   }) {
     return AppSettingsCompanion(
       id: id ?? this.id,
@@ -4577,6 +4879,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
       cloudSyncedEmail: cloudSyncedEmail ?? this.cloudSyncedEmail,
       lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
       screenAlwaysOn: screenAlwaysOn ?? this.screenAlwaysOn,
+      locale: locale ?? this.locale,
     );
   }
 
@@ -4627,6 +4930,9 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
     if (screenAlwaysOn.present) {
       map['screen_always_on'] = Variable<bool>(screenAlwaysOn.value);
     }
+    if (locale.present) {
+      map['locale'] = Variable<String>(locale.value);
+    }
     return map;
   }
 
@@ -4648,7 +4954,8 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingsRow> {
           ..write('nickname: $nickname, ')
           ..write('cloudSyncedEmail: $cloudSyncedEmail, ')
           ..write('lastSyncedAt: $lastSyncedAt, ')
-          ..write('screenAlwaysOn: $screenAlwaysOn')
+          ..write('screenAlwaysOn: $screenAlwaysOn, ')
+          ..write('locale: $locale')
           ..write(')'))
         .toString();
   }
@@ -4925,7 +5232,7 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
   /// JSON 化的 `ActiveFocusSnapshot`。
   final String? activeFocusSnapshot;
 
-  /// JSON：课表条目「当天已出发」记录（`blockId -> yyyy-MM-dd`），提醒抑制用。
+  /// JSON：日程条目「当天已出发」记录（`itemId -> yyyy-MM-dd`），提醒抑制用。
   final String planStartedJson;
   const AppStateRow({
     required this.id,
@@ -6775,12 +7082,12 @@ class CozyDiaryEntriesCompanion extends UpdateCompanion<CozyDiaryEntryRow> {
   }
 }
 
-class $PlanBlocksTable extends PlanBlocks
-    with TableInfo<$PlanBlocksTable, PlanBlockRow> {
+class $PlanItemsTable extends PlanItems
+    with TableInfo<$PlanItemsTable, PlanItemRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
-  $PlanBlocksTable(this.attachedDatabase, [this._alias]);
+  $PlanItemsTable(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -6790,25 +7097,42 @@ class $PlanBlocksTable extends PlanBlocks
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
   @override
-  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
-    'kind',
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _tagIdMeta = const VerificationMeta('tagId');
+  @override
+  late final GeneratedColumn<String> tagId = GeneratedColumn<String>(
+    'tag_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _startDateMeta = const VerificationMeta(
+    'startDate',
+  );
+  @override
+  late final GeneratedColumn<String> startDate = GeneratedColumn<String>(
+    'start_date',
     aliasedName,
     false,
     type: DriftSqlType.string,
-    requiredDuringInsert: false,
-    defaultValue: const Constant('plan'),
-  );
-  static const VerificationMeta _weekdayMeta = const VerificationMeta(
-    'weekday',
-  );
-  @override
-  late final GeneratedColumn<int> weekday = GeneratedColumn<int>(
-    'weekday',
-    aliasedName,
-    false,
-    type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
   static const VerificationMeta _startMinuteMeta = const VerificationMeta(
@@ -6833,24 +7157,49 @@ class $PlanBlocksTable extends PlanBlocks
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _tagIdMeta = const VerificationMeta('tagId');
+  static const VerificationMeta _repeatFrequencyMeta = const VerificationMeta(
+    'repeatFrequency',
+  );
   @override
-  late final GeneratedColumn<String> tagId = GeneratedColumn<String>(
-    'tag_id',
+  late final GeneratedColumn<String> repeatFrequency = GeneratedColumn<String>(
+    'repeat_frequency',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('none'),
+  );
+  static const VerificationMeta _repeatWeekdaysMeta = const VerificationMeta(
+    'repeatWeekdays',
+  );
+  @override
+  late final GeneratedColumn<String> repeatWeekdays = GeneratedColumn<String>(
+    'repeat_weekdays',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _endDateMeta = const VerificationMeta(
+    'endDate',
+  );
+  @override
+  late final GeneratedColumn<String> endDate = GeneratedColumn<String>(
+    'end_date',
     aliasedName,
     true,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _groupIdMeta = const VerificationMeta(
-    'groupId',
-  );
+  static const VerificationMeta _reminderMinutesBeforeMeta =
+      const VerificationMeta('reminderMinutesBefore');
   @override
-  late final GeneratedColumn<String> groupId = GeneratedColumn<String>(
-    'group_id',
+  late final GeneratedColumn<int> reminderMinutesBefore = GeneratedColumn<int>(
+    'reminder_minutes_before',
     aliasedName,
     true,
-    type: DriftSqlType.string,
+    type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
   static const VerificationMeta _enabledMeta = const VerificationMeta(
@@ -6879,40 +7228,30 @@ class $PlanBlocksTable extends PlanBlocks
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _doneMeta = const VerificationMeta('done');
-  @override
-  late final GeneratedColumn<bool> done = GeneratedColumn<bool>(
-    'done',
-    aliasedName,
-    false,
-    type: DriftSqlType.bool,
-    requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("done" IN (0, 1))',
-    ),
-    defaultValue: const Constant(false),
-  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
-    kind,
-    weekday,
+    title,
+    notes,
+    tagId,
+    startDate,
     startMinute,
     durationMinutes,
-    tagId,
-    groupId,
+    repeatFrequency,
+    repeatWeekdays,
+    endDate,
+    reminderMinutesBefore,
     enabled,
     createdAt,
-    done,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
-  static const String $name = 'plan_blocks';
+  static const String $name = 'plan_items';
   @override
   VerificationContext validateIntegrity(
-    Insertable<PlanBlockRow> instance, {
+    Insertable<PlanItemRow> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -6922,19 +7261,31 @@ class $PlanBlocksTable extends PlanBlocks
     } else if (isInserting) {
       context.missing(_idMeta);
     }
-    if (data.containsKey('kind')) {
+    if (data.containsKey('title')) {
       context.handle(
-        _kindMeta,
-        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
       );
     }
-    if (data.containsKey('weekday')) {
+    if (data.containsKey('notes')) {
       context.handle(
-        _weekdayMeta,
-        weekday.isAcceptableOrUnknown(data['weekday']!, _weekdayMeta),
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('tag_id')) {
+      context.handle(
+        _tagIdMeta,
+        tagId.isAcceptableOrUnknown(data['tag_id']!, _tagIdMeta),
+      );
+    }
+    if (data.containsKey('start_date')) {
+      context.handle(
+        _startDateMeta,
+        startDate.isAcceptableOrUnknown(data['start_date']!, _startDateMeta),
       );
     } else if (isInserting) {
-      context.missing(_weekdayMeta);
+      context.missing(_startDateMeta);
     }
     if (data.containsKey('start_minute')) {
       context.handle(
@@ -6956,16 +7307,37 @@ class $PlanBlocksTable extends PlanBlocks
     } else if (isInserting) {
       context.missing(_durationMinutesMeta);
     }
-    if (data.containsKey('tag_id')) {
+    if (data.containsKey('repeat_frequency')) {
       context.handle(
-        _tagIdMeta,
-        tagId.isAcceptableOrUnknown(data['tag_id']!, _tagIdMeta),
+        _repeatFrequencyMeta,
+        repeatFrequency.isAcceptableOrUnknown(
+          data['repeat_frequency']!,
+          _repeatFrequencyMeta,
+        ),
       );
     }
-    if (data.containsKey('group_id')) {
+    if (data.containsKey('repeat_weekdays')) {
       context.handle(
-        _groupIdMeta,
-        groupId.isAcceptableOrUnknown(data['group_id']!, _groupIdMeta),
+        _repeatWeekdaysMeta,
+        repeatWeekdays.isAcceptableOrUnknown(
+          data['repeat_weekdays']!,
+          _repeatWeekdaysMeta,
+        ),
+      );
+    }
+    if (data.containsKey('end_date')) {
+      context.handle(
+        _endDateMeta,
+        endDate.isAcceptableOrUnknown(data['end_date']!, _endDateMeta),
+      );
+    }
+    if (data.containsKey('reminder_minutes_before')) {
+      context.handle(
+        _reminderMinutesBeforeMeta,
+        reminderMinutesBefore.isAcceptableOrUnknown(
+          data['reminder_minutes_before']!,
+          _reminderMinutesBeforeMeta,
+        ),
       );
     }
     if (data.containsKey('enabled')) {
@@ -6982,32 +7354,34 @@ class $PlanBlocksTable extends PlanBlocks
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
-    if (data.containsKey('done')) {
-      context.handle(
-        _doneMeta,
-        done.isAcceptableOrUnknown(data['done']!, _doneMeta),
-      );
-    }
     return context;
   }
 
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  PlanBlockRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+  PlanItemRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return PlanBlockRow(
+    return PlanItemRow(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
       )!,
-      kind: attachedDatabase.typeMapping.read(
+      title: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
-        data['${effectivePrefix}kind'],
-      )!,
-      weekday: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}weekday'],
+        data['${effectivePrefix}title'],
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      tagId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}tag_id'],
+      ),
+      startDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}start_date'],
       )!,
       startMinute: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
@@ -7017,13 +7391,21 @@ class $PlanBlocksTable extends PlanBlocks
         DriftSqlType.int,
         data['${effectivePrefix}duration_minutes'],
       )!,
-      tagId: attachedDatabase.typeMapping.read(
+      repeatFrequency: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
-        data['${effectivePrefix}tag_id'],
+        data['${effectivePrefix}repeat_frequency'],
+      )!,
+      repeatWeekdays: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}repeat_weekdays'],
+      )!,
+      endDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}end_date'],
       ),
-      groupId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}group_id'],
+      reminderMinutesBefore: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}reminder_minutes_before'],
       ),
       enabled: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
@@ -7033,117 +7415,144 @@ class $PlanBlocksTable extends PlanBlocks
         DriftSqlType.string,
         data['${effectivePrefix}created_at'],
       )!,
-      done: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}done'],
-      )!,
     );
   }
 
   @override
-  $PlanBlocksTable createAlias(String alias) {
-    return $PlanBlocksTable(attachedDatabase, alias);
+  $PlanItemsTable createAlias(String alias) {
+    return $PlanItemsTable(attachedDatabase, alias);
   }
 }
 
-class PlanBlockRow extends DataClass implements Insertable<PlanBlockRow> {
+class PlanItemRow extends DataClass implements Insertable<PlanItemRow> {
   final String id;
 
-  /// `plan`（计划：到点提醒） / `free`（自由：只记时长）。
-  final String kind;
+  /// 用户输入的事项名称；为空时回退到标签名。
+  final String? title;
+  final String? notes;
 
-  /// 1=周一 … 7=周日。
-  final int weekday;
+  /// 关联 focus_tags.id。
+  final String? tagId;
 
-  /// 计划条目必填（如 20:00=1200）；自由条目为 null。
+  /// 重复规则锚点日期 yyyy-MM-dd。
+  final String startDate;
+
+  /// 0..1439；null = 弹性待办。
   final int? startMinute;
   final int durationMinutes;
 
-  /// 关联 focus_tags.id；删标签置 null。
-  final String? tagId;
+  /// none / daily / weekdays / weekly / monthly。
+  final String repeatFrequency;
 
-  /// 重复组 id；null=独立条目。
-  final String? groupId;
+  /// 逗号分隔的 ISO 星期，如 `1,3,5`；仅 weekly 使用。
+  final String repeatWeekdays;
 
-  /// 预留字段，恒 true；编辑抽屉不再暴露单条启用开关。
+  /// 重复结束日期 yyyy-MM-dd（含当天）。
+  final String? endDate;
+
+  /// 提前提醒分钟数；-1 表示关闭，null 按类型回退。
+  final int? reminderMinutesBefore;
+
+  /// 预留字段，恒 true；暂不在 UI 暴露。
   final bool enabled;
-
-  /// ISO 时间；自由条目排序用。
   final String createdAt;
-
-  /// 自由条目「做了」勾选状态。
-  final bool done;
-  const PlanBlockRow({
+  const PlanItemRow({
     required this.id,
-    required this.kind,
-    required this.weekday,
+    this.title,
+    this.notes,
+    this.tagId,
+    required this.startDate,
     this.startMinute,
     required this.durationMinutes,
-    this.tagId,
-    this.groupId,
+    required this.repeatFrequency,
+    required this.repeatWeekdays,
+    this.endDate,
+    this.reminderMinutesBefore,
     required this.enabled,
     required this.createdAt,
-    required this.done,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['id'] = Variable<String>(id);
-    map['kind'] = Variable<String>(kind);
-    map['weekday'] = Variable<int>(weekday);
+    if (!nullToAbsent || title != null) {
+      map['title'] = Variable<String>(title);
+    }
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    if (!nullToAbsent || tagId != null) {
+      map['tag_id'] = Variable<String>(tagId);
+    }
+    map['start_date'] = Variable<String>(startDate);
     if (!nullToAbsent || startMinute != null) {
       map['start_minute'] = Variable<int>(startMinute);
     }
     map['duration_minutes'] = Variable<int>(durationMinutes);
-    if (!nullToAbsent || tagId != null) {
-      map['tag_id'] = Variable<String>(tagId);
+    map['repeat_frequency'] = Variable<String>(repeatFrequency);
+    map['repeat_weekdays'] = Variable<String>(repeatWeekdays);
+    if (!nullToAbsent || endDate != null) {
+      map['end_date'] = Variable<String>(endDate);
     }
-    if (!nullToAbsent || groupId != null) {
-      map['group_id'] = Variable<String>(groupId);
+    if (!nullToAbsent || reminderMinutesBefore != null) {
+      map['reminder_minutes_before'] = Variable<int>(reminderMinutesBefore);
     }
     map['enabled'] = Variable<bool>(enabled);
     map['created_at'] = Variable<String>(createdAt);
-    map['done'] = Variable<bool>(done);
     return map;
   }
 
-  PlanBlocksCompanion toCompanion(bool nullToAbsent) {
-    return PlanBlocksCompanion(
+  PlanItemsCompanion toCompanion(bool nullToAbsent) {
+    return PlanItemsCompanion(
       id: Value(id),
-      kind: Value(kind),
-      weekday: Value(weekday),
+      title: title == null && nullToAbsent
+          ? const Value.absent()
+          : Value(title),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      tagId: tagId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(tagId),
+      startDate: Value(startDate),
       startMinute: startMinute == null && nullToAbsent
           ? const Value.absent()
           : Value(startMinute),
       durationMinutes: Value(durationMinutes),
-      tagId: tagId == null && nullToAbsent
+      repeatFrequency: Value(repeatFrequency),
+      repeatWeekdays: Value(repeatWeekdays),
+      endDate: endDate == null && nullToAbsent
           ? const Value.absent()
-          : Value(tagId),
-      groupId: groupId == null && nullToAbsent
+          : Value(endDate),
+      reminderMinutesBefore: reminderMinutesBefore == null && nullToAbsent
           ? const Value.absent()
-          : Value(groupId),
+          : Value(reminderMinutesBefore),
       enabled: Value(enabled),
       createdAt: Value(createdAt),
-      done: Value(done),
     );
   }
 
-  factory PlanBlockRow.fromJson(
+  factory PlanItemRow.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return PlanBlockRow(
+    return PlanItemRow(
       id: serializer.fromJson<String>(json['id']),
-      kind: serializer.fromJson<String>(json['kind']),
-      weekday: serializer.fromJson<int>(json['weekday']),
+      title: serializer.fromJson<String?>(json['title']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      tagId: serializer.fromJson<String?>(json['tagId']),
+      startDate: serializer.fromJson<String>(json['startDate']),
       startMinute: serializer.fromJson<int?>(json['startMinute']),
       durationMinutes: serializer.fromJson<int>(json['durationMinutes']),
-      tagId: serializer.fromJson<String?>(json['tagId']),
-      groupId: serializer.fromJson<String?>(json['groupId']),
+      repeatFrequency: serializer.fromJson<String>(json['repeatFrequency']),
+      repeatWeekdays: serializer.fromJson<String>(json['repeatWeekdays']),
+      endDate: serializer.fromJson<String?>(json['endDate']),
+      reminderMinutesBefore: serializer.fromJson<int?>(
+        json['reminderMinutesBefore'],
+      ),
       enabled: serializer.fromJson<bool>(json['enabled']),
       createdAt: serializer.fromJson<String>(json['createdAt']),
-      done: serializer.fromJson<bool>(json['done']),
     );
   }
   @override
@@ -7151,73 +7560,96 @@ class PlanBlockRow extends DataClass implements Insertable<PlanBlockRow> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<String>(id),
-      'kind': serializer.toJson<String>(kind),
-      'weekday': serializer.toJson<int>(weekday),
+      'title': serializer.toJson<String?>(title),
+      'notes': serializer.toJson<String?>(notes),
+      'tagId': serializer.toJson<String?>(tagId),
+      'startDate': serializer.toJson<String>(startDate),
       'startMinute': serializer.toJson<int?>(startMinute),
       'durationMinutes': serializer.toJson<int>(durationMinutes),
-      'tagId': serializer.toJson<String?>(tagId),
-      'groupId': serializer.toJson<String?>(groupId),
+      'repeatFrequency': serializer.toJson<String>(repeatFrequency),
+      'repeatWeekdays': serializer.toJson<String>(repeatWeekdays),
+      'endDate': serializer.toJson<String?>(endDate),
+      'reminderMinutesBefore': serializer.toJson<int?>(reminderMinutesBefore),
       'enabled': serializer.toJson<bool>(enabled),
       'createdAt': serializer.toJson<String>(createdAt),
-      'done': serializer.toJson<bool>(done),
     };
   }
 
-  PlanBlockRow copyWith({
+  PlanItemRow copyWith({
     String? id,
-    String? kind,
-    int? weekday,
+    Value<String?> title = const Value.absent(),
+    Value<String?> notes = const Value.absent(),
+    Value<String?> tagId = const Value.absent(),
+    String? startDate,
     Value<int?> startMinute = const Value.absent(),
     int? durationMinutes,
-    Value<String?> tagId = const Value.absent(),
-    Value<String?> groupId = const Value.absent(),
+    String? repeatFrequency,
+    String? repeatWeekdays,
+    Value<String?> endDate = const Value.absent(),
+    Value<int?> reminderMinutesBefore = const Value.absent(),
     bool? enabled,
     String? createdAt,
-    bool? done,
-  }) => PlanBlockRow(
+  }) => PlanItemRow(
     id: id ?? this.id,
-    kind: kind ?? this.kind,
-    weekday: weekday ?? this.weekday,
+    title: title.present ? title.value : this.title,
+    notes: notes.present ? notes.value : this.notes,
+    tagId: tagId.present ? tagId.value : this.tagId,
+    startDate: startDate ?? this.startDate,
     startMinute: startMinute.present ? startMinute.value : this.startMinute,
     durationMinutes: durationMinutes ?? this.durationMinutes,
-    tagId: tagId.present ? tagId.value : this.tagId,
-    groupId: groupId.present ? groupId.value : this.groupId,
+    repeatFrequency: repeatFrequency ?? this.repeatFrequency,
+    repeatWeekdays: repeatWeekdays ?? this.repeatWeekdays,
+    endDate: endDate.present ? endDate.value : this.endDate,
+    reminderMinutesBefore: reminderMinutesBefore.present
+        ? reminderMinutesBefore.value
+        : this.reminderMinutesBefore,
     enabled: enabled ?? this.enabled,
     createdAt: createdAt ?? this.createdAt,
-    done: done ?? this.done,
   );
-  PlanBlockRow copyWithCompanion(PlanBlocksCompanion data) {
-    return PlanBlockRow(
+  PlanItemRow copyWithCompanion(PlanItemsCompanion data) {
+    return PlanItemRow(
       id: data.id.present ? data.id.value : this.id,
-      kind: data.kind.present ? data.kind.value : this.kind,
-      weekday: data.weekday.present ? data.weekday.value : this.weekday,
+      title: data.title.present ? data.title.value : this.title,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      tagId: data.tagId.present ? data.tagId.value : this.tagId,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
       startMinute: data.startMinute.present
           ? data.startMinute.value
           : this.startMinute,
       durationMinutes: data.durationMinutes.present
           ? data.durationMinutes.value
           : this.durationMinutes,
-      tagId: data.tagId.present ? data.tagId.value : this.tagId,
-      groupId: data.groupId.present ? data.groupId.value : this.groupId,
+      repeatFrequency: data.repeatFrequency.present
+          ? data.repeatFrequency.value
+          : this.repeatFrequency,
+      repeatWeekdays: data.repeatWeekdays.present
+          ? data.repeatWeekdays.value
+          : this.repeatWeekdays,
+      endDate: data.endDate.present ? data.endDate.value : this.endDate,
+      reminderMinutesBefore: data.reminderMinutesBefore.present
+          ? data.reminderMinutesBefore.value
+          : this.reminderMinutesBefore,
       enabled: data.enabled.present ? data.enabled.value : this.enabled,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
-      done: data.done.present ? data.done.value : this.done,
     );
   }
 
   @override
   String toString() {
-    return (StringBuffer('PlanBlockRow(')
+    return (StringBuffer('PlanItemRow(')
           ..write('id: $id, ')
-          ..write('kind: $kind, ')
-          ..write('weekday: $weekday, ')
+          ..write('title: $title, ')
+          ..write('notes: $notes, ')
+          ..write('tagId: $tagId, ')
+          ..write('startDate: $startDate, ')
           ..write('startMinute: $startMinute, ')
           ..write('durationMinutes: $durationMinutes, ')
-          ..write('tagId: $tagId, ')
-          ..write('groupId: $groupId, ')
+          ..write('repeatFrequency: $repeatFrequency, ')
+          ..write('repeatWeekdays: $repeatWeekdays, ')
+          ..write('endDate: $endDate, ')
+          ..write('reminderMinutesBefore: $reminderMinutesBefore, ')
           ..write('enabled: $enabled, ')
-          ..write('createdAt: $createdAt, ')
-          ..write('done: $done')
+          ..write('createdAt: $createdAt')
           ..write(')'))
         .toString();
   }
@@ -7225,125 +7657,154 @@ class PlanBlockRow extends DataClass implements Insertable<PlanBlockRow> {
   @override
   int get hashCode => Object.hash(
     id,
-    kind,
-    weekday,
+    title,
+    notes,
+    tagId,
+    startDate,
     startMinute,
     durationMinutes,
-    tagId,
-    groupId,
+    repeatFrequency,
+    repeatWeekdays,
+    endDate,
+    reminderMinutesBefore,
     enabled,
     createdAt,
-    done,
   );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is PlanBlockRow &&
+      (other is PlanItemRow &&
           other.id == this.id &&
-          other.kind == this.kind &&
-          other.weekday == this.weekday &&
+          other.title == this.title &&
+          other.notes == this.notes &&
+          other.tagId == this.tagId &&
+          other.startDate == this.startDate &&
           other.startMinute == this.startMinute &&
           other.durationMinutes == this.durationMinutes &&
-          other.tagId == this.tagId &&
-          other.groupId == this.groupId &&
+          other.repeatFrequency == this.repeatFrequency &&
+          other.repeatWeekdays == this.repeatWeekdays &&
+          other.endDate == this.endDate &&
+          other.reminderMinutesBefore == this.reminderMinutesBefore &&
           other.enabled == this.enabled &&
-          other.createdAt == this.createdAt &&
-          other.done == this.done);
+          other.createdAt == this.createdAt);
 }
 
-class PlanBlocksCompanion extends UpdateCompanion<PlanBlockRow> {
+class PlanItemsCompanion extends UpdateCompanion<PlanItemRow> {
   final Value<String> id;
-  final Value<String> kind;
-  final Value<int> weekday;
+  final Value<String?> title;
+  final Value<String?> notes;
+  final Value<String?> tagId;
+  final Value<String> startDate;
   final Value<int?> startMinute;
   final Value<int> durationMinutes;
-  final Value<String?> tagId;
-  final Value<String?> groupId;
+  final Value<String> repeatFrequency;
+  final Value<String> repeatWeekdays;
+  final Value<String?> endDate;
+  final Value<int?> reminderMinutesBefore;
   final Value<bool> enabled;
   final Value<String> createdAt;
-  final Value<bool> done;
   final Value<int> rowid;
-  const PlanBlocksCompanion({
+  const PlanItemsCompanion({
     this.id = const Value.absent(),
-    this.kind = const Value.absent(),
-    this.weekday = const Value.absent(),
+    this.title = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.tagId = const Value.absent(),
+    this.startDate = const Value.absent(),
     this.startMinute = const Value.absent(),
     this.durationMinutes = const Value.absent(),
-    this.tagId = const Value.absent(),
-    this.groupId = const Value.absent(),
+    this.repeatFrequency = const Value.absent(),
+    this.repeatWeekdays = const Value.absent(),
+    this.endDate = const Value.absent(),
+    this.reminderMinutesBefore = const Value.absent(),
     this.enabled = const Value.absent(),
     this.createdAt = const Value.absent(),
-    this.done = const Value.absent(),
     this.rowid = const Value.absent(),
   });
-  PlanBlocksCompanion.insert({
+  PlanItemsCompanion.insert({
     required String id,
-    this.kind = const Value.absent(),
-    required int weekday,
+    this.title = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.tagId = const Value.absent(),
+    required String startDate,
     this.startMinute = const Value.absent(),
     required int durationMinutes,
-    this.tagId = const Value.absent(),
-    this.groupId = const Value.absent(),
+    this.repeatFrequency = const Value.absent(),
+    this.repeatWeekdays = const Value.absent(),
+    this.endDate = const Value.absent(),
+    this.reminderMinutesBefore = const Value.absent(),
     this.enabled = const Value.absent(),
     required String createdAt,
-    this.done = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
-       weekday = Value(weekday),
+       startDate = Value(startDate),
        durationMinutes = Value(durationMinutes),
        createdAt = Value(createdAt);
-  static Insertable<PlanBlockRow> custom({
+  static Insertable<PlanItemRow> custom({
     Expression<String>? id,
-    Expression<String>? kind,
-    Expression<int>? weekday,
+    Expression<String>? title,
+    Expression<String>? notes,
+    Expression<String>? tagId,
+    Expression<String>? startDate,
     Expression<int>? startMinute,
     Expression<int>? durationMinutes,
-    Expression<String>? tagId,
-    Expression<String>? groupId,
+    Expression<String>? repeatFrequency,
+    Expression<String>? repeatWeekdays,
+    Expression<String>? endDate,
+    Expression<int>? reminderMinutesBefore,
     Expression<bool>? enabled,
     Expression<String>? createdAt,
-    Expression<bool>? done,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
-      if (kind != null) 'kind': kind,
-      if (weekday != null) 'weekday': weekday,
+      if (title != null) 'title': title,
+      if (notes != null) 'notes': notes,
+      if (tagId != null) 'tag_id': tagId,
+      if (startDate != null) 'start_date': startDate,
       if (startMinute != null) 'start_minute': startMinute,
       if (durationMinutes != null) 'duration_minutes': durationMinutes,
-      if (tagId != null) 'tag_id': tagId,
-      if (groupId != null) 'group_id': groupId,
+      if (repeatFrequency != null) 'repeat_frequency': repeatFrequency,
+      if (repeatWeekdays != null) 'repeat_weekdays': repeatWeekdays,
+      if (endDate != null) 'end_date': endDate,
+      if (reminderMinutesBefore != null)
+        'reminder_minutes_before': reminderMinutesBefore,
       if (enabled != null) 'enabled': enabled,
       if (createdAt != null) 'created_at': createdAt,
-      if (done != null) 'done': done,
       if (rowid != null) 'rowid': rowid,
     });
   }
 
-  PlanBlocksCompanion copyWith({
+  PlanItemsCompanion copyWith({
     Value<String>? id,
-    Value<String>? kind,
-    Value<int>? weekday,
+    Value<String?>? title,
+    Value<String?>? notes,
+    Value<String?>? tagId,
+    Value<String>? startDate,
     Value<int?>? startMinute,
     Value<int>? durationMinutes,
-    Value<String?>? tagId,
-    Value<String?>? groupId,
+    Value<String>? repeatFrequency,
+    Value<String>? repeatWeekdays,
+    Value<String?>? endDate,
+    Value<int?>? reminderMinutesBefore,
     Value<bool>? enabled,
     Value<String>? createdAt,
-    Value<bool>? done,
     Value<int>? rowid,
   }) {
-    return PlanBlocksCompanion(
+    return PlanItemsCompanion(
       id: id ?? this.id,
-      kind: kind ?? this.kind,
-      weekday: weekday ?? this.weekday,
+      title: title ?? this.title,
+      notes: notes ?? this.notes,
+      tagId: tagId ?? this.tagId,
+      startDate: startDate ?? this.startDate,
       startMinute: startMinute ?? this.startMinute,
       durationMinutes: durationMinutes ?? this.durationMinutes,
-      tagId: tagId ?? this.tagId,
-      groupId: groupId ?? this.groupId,
+      repeatFrequency: repeatFrequency ?? this.repeatFrequency,
+      repeatWeekdays: repeatWeekdays ?? this.repeatWeekdays,
+      endDate: endDate ?? this.endDate,
+      reminderMinutesBefore:
+          reminderMinutesBefore ?? this.reminderMinutesBefore,
       enabled: enabled ?? this.enabled,
       createdAt: createdAt ?? this.createdAt,
-      done: done ?? this.done,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -7354,11 +7815,17 @@ class PlanBlocksCompanion extends UpdateCompanion<PlanBlockRow> {
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
-    if (kind.present) {
-      map['kind'] = Variable<String>(kind.value);
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
     }
-    if (weekday.present) {
-      map['weekday'] = Variable<int>(weekday.value);
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (tagId.present) {
+      map['tag_id'] = Variable<String>(tagId.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<String>(startDate.value);
     }
     if (startMinute.present) {
       map['start_minute'] = Variable<int>(startMinute.value);
@@ -7366,20 +7833,25 @@ class PlanBlocksCompanion extends UpdateCompanion<PlanBlockRow> {
     if (durationMinutes.present) {
       map['duration_minutes'] = Variable<int>(durationMinutes.value);
     }
-    if (tagId.present) {
-      map['tag_id'] = Variable<String>(tagId.value);
+    if (repeatFrequency.present) {
+      map['repeat_frequency'] = Variable<String>(repeatFrequency.value);
     }
-    if (groupId.present) {
-      map['group_id'] = Variable<String>(groupId.value);
+    if (repeatWeekdays.present) {
+      map['repeat_weekdays'] = Variable<String>(repeatWeekdays.value);
+    }
+    if (endDate.present) {
+      map['end_date'] = Variable<String>(endDate.value);
+    }
+    if (reminderMinutesBefore.present) {
+      map['reminder_minutes_before'] = Variable<int>(
+        reminderMinutesBefore.value,
+      );
     }
     if (enabled.present) {
       map['enabled'] = Variable<bool>(enabled.value);
     }
     if (createdAt.present) {
       map['created_at'] = Variable<String>(createdAt.value);
-    }
-    if (done.present) {
-      map['done'] = Variable<bool>(done.value);
     }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
@@ -7389,17 +7861,853 @@ class PlanBlocksCompanion extends UpdateCompanion<PlanBlockRow> {
 
   @override
   String toString() {
-    return (StringBuffer('PlanBlocksCompanion(')
+    return (StringBuffer('PlanItemsCompanion(')
           ..write('id: $id, ')
-          ..write('kind: $kind, ')
-          ..write('weekday: $weekday, ')
+          ..write('title: $title, ')
+          ..write('notes: $notes, ')
+          ..write('tagId: $tagId, ')
+          ..write('startDate: $startDate, ')
           ..write('startMinute: $startMinute, ')
           ..write('durationMinutes: $durationMinutes, ')
-          ..write('tagId: $tagId, ')
-          ..write('groupId: $groupId, ')
+          ..write('repeatFrequency: $repeatFrequency, ')
+          ..write('repeatWeekdays: $repeatWeekdays, ')
+          ..write('endDate: $endDate, ')
+          ..write('reminderMinutesBefore: $reminderMinutesBefore, ')
           ..write('enabled: $enabled, ')
           ..write('createdAt: $createdAt, ')
-          ..write('done: $done, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PlanOccurrenceOverridesTable extends PlanOccurrenceOverrides
+    with TableInfo<$PlanOccurrenceOverridesTable, PlanOccurrenceOverrideRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlanOccurrenceOverridesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _itemIdMeta = const VerificationMeta('itemId');
+  @override
+  late final GeneratedColumn<String> itemId = GeneratedColumn<String>(
+    'item_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _originalDateMeta = const VerificationMeta(
+    'originalDate',
+  );
+  @override
+  late final GeneratedColumn<String> originalDate = GeneratedColumn<String>(
+    'original_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _scheduledDateMeta = const VerificationMeta(
+    'scheduledDate',
+  );
+  @override
+  late final GeneratedColumn<String> scheduledDate = GeneratedColumn<String>(
+    'scheduled_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _startMinuteMeta = const VerificationMeta(
+    'startMinute',
+  );
+  @override
+  late final GeneratedColumn<int> startMinute = GeneratedColumn<int>(
+    'start_minute',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _durationMinutesMeta = const VerificationMeta(
+    'durationMinutes',
+  );
+  @override
+  late final GeneratedColumn<int> durationMinutes = GeneratedColumn<int>(
+    'duration_minutes',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _tagIdMeta = const VerificationMeta('tagId');
+  @override
+  late final GeneratedColumn<String> tagId = GeneratedColumn<String>(
+    'tag_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _reminderMinutesBeforeMeta =
+      const VerificationMeta('reminderMinutesBefore');
+  @override
+  late final GeneratedColumn<int> reminderMinutesBefore = GeneratedColumn<int>(
+    'reminder_minutes_before',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _skippedAtMeta = const VerificationMeta(
+    'skippedAt',
+  );
+  @override
+  late final GeneratedColumn<String> skippedAt = GeneratedColumn<String>(
+    'skipped_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _completionOverrideMeta =
+      const VerificationMeta('completionOverride');
+  @override
+  late final GeneratedColumn<bool> completionOverride = GeneratedColumn<bool>(
+    'completion_override',
+    aliasedName,
+    true,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("completion_override" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _completionChangedAtMeta =
+      const VerificationMeta('completionChangedAt');
+  @override
+  late final GeneratedColumn<String> completionChangedAt =
+      GeneratedColumn<String>(
+        'completion_changed_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<String> deletedAt = GeneratedColumn<String>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAt = GeneratedColumn<String>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    itemId,
+    originalDate,
+    scheduledDate,
+    startMinute,
+    durationMinutes,
+    title,
+    tagId,
+    reminderMinutesBefore,
+    skippedAt,
+    completionOverride,
+    completionChangedAt,
+    deletedAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'plan_occurrence_overrides';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PlanOccurrenceOverrideRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('item_id')) {
+      context.handle(
+        _itemIdMeta,
+        itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_itemIdMeta);
+    }
+    if (data.containsKey('original_date')) {
+      context.handle(
+        _originalDateMeta,
+        originalDate.isAcceptableOrUnknown(
+          data['original_date']!,
+          _originalDateMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_originalDateMeta);
+    }
+    if (data.containsKey('scheduled_date')) {
+      context.handle(
+        _scheduledDateMeta,
+        scheduledDate.isAcceptableOrUnknown(
+          data['scheduled_date']!,
+          _scheduledDateMeta,
+        ),
+      );
+    }
+    if (data.containsKey('start_minute')) {
+      context.handle(
+        _startMinuteMeta,
+        startMinute.isAcceptableOrUnknown(
+          data['start_minute']!,
+          _startMinuteMeta,
+        ),
+      );
+    }
+    if (data.containsKey('duration_minutes')) {
+      context.handle(
+        _durationMinutesMeta,
+        durationMinutes.isAcceptableOrUnknown(
+          data['duration_minutes']!,
+          _durationMinutesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    }
+    if (data.containsKey('tag_id')) {
+      context.handle(
+        _tagIdMeta,
+        tagId.isAcceptableOrUnknown(data['tag_id']!, _tagIdMeta),
+      );
+    }
+    if (data.containsKey('reminder_minutes_before')) {
+      context.handle(
+        _reminderMinutesBeforeMeta,
+        reminderMinutesBefore.isAcceptableOrUnknown(
+          data['reminder_minutes_before']!,
+          _reminderMinutesBeforeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('skipped_at')) {
+      context.handle(
+        _skippedAtMeta,
+        skippedAt.isAcceptableOrUnknown(data['skipped_at']!, _skippedAtMeta),
+      );
+    }
+    if (data.containsKey('completion_override')) {
+      context.handle(
+        _completionOverrideMeta,
+        completionOverride.isAcceptableOrUnknown(
+          data['completion_override']!,
+          _completionOverrideMeta,
+        ),
+      );
+    }
+    if (data.containsKey('completion_changed_at')) {
+      context.handle(
+        _completionChangedAtMeta,
+        completionChangedAt.isAcceptableOrUnknown(
+          data['completion_changed_at']!,
+          _completionChangedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {itemId, originalDate};
+  @override
+  PlanOccurrenceOverrideRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PlanOccurrenceOverrideRow(
+      itemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}item_id'],
+      )!,
+      originalDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}original_date'],
+      )!,
+      scheduledDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}scheduled_date'],
+      ),
+      startMinute: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}start_minute'],
+      ),
+      durationMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}duration_minutes'],
+      ),
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      ),
+      tagId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}tag_id'],
+      ),
+      reminderMinutesBefore: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}reminder_minutes_before'],
+      ),
+      skippedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}skipped_at'],
+      ),
+      completionOverride: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}completion_override'],
+      ),
+      completionChangedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}completion_changed_at'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $PlanOccurrenceOverridesTable createAlias(String alias) {
+    return $PlanOccurrenceOverridesTable(attachedDatabase, alias);
+  }
+}
+
+class PlanOccurrenceOverrideRow extends DataClass
+    implements Insertable<PlanOccurrenceOverrideRow> {
+  final String itemId;
+  final String originalDate;
+
+  /// 改期后的实际日期；null 表示未改期。
+  final String? scheduledDate;
+
+  /// 可空覆盖；startMinute=-1 表示本次改为弹性待办。
+  final int? startMinute;
+  final int? durationMinutes;
+  final String? title;
+  final String? tagId;
+  final int? reminderMinutesBefore;
+  final String? skippedAt;
+
+  /// 手动完成覆盖：null=自动判定，1=完成，0=未完成。
+  final bool? completionOverride;
+  final String? completionChangedAt;
+  final String? deletedAt;
+  final String updatedAt;
+  const PlanOccurrenceOverrideRow({
+    required this.itemId,
+    required this.originalDate,
+    this.scheduledDate,
+    this.startMinute,
+    this.durationMinutes,
+    this.title,
+    this.tagId,
+    this.reminderMinutesBefore,
+    this.skippedAt,
+    this.completionOverride,
+    this.completionChangedAt,
+    this.deletedAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['item_id'] = Variable<String>(itemId);
+    map['original_date'] = Variable<String>(originalDate);
+    if (!nullToAbsent || scheduledDate != null) {
+      map['scheduled_date'] = Variable<String>(scheduledDate);
+    }
+    if (!nullToAbsent || startMinute != null) {
+      map['start_minute'] = Variable<int>(startMinute);
+    }
+    if (!nullToAbsent || durationMinutes != null) {
+      map['duration_minutes'] = Variable<int>(durationMinutes);
+    }
+    if (!nullToAbsent || title != null) {
+      map['title'] = Variable<String>(title);
+    }
+    if (!nullToAbsent || tagId != null) {
+      map['tag_id'] = Variable<String>(tagId);
+    }
+    if (!nullToAbsent || reminderMinutesBefore != null) {
+      map['reminder_minutes_before'] = Variable<int>(reminderMinutesBefore);
+    }
+    if (!nullToAbsent || skippedAt != null) {
+      map['skipped_at'] = Variable<String>(skippedAt);
+    }
+    if (!nullToAbsent || completionOverride != null) {
+      map['completion_override'] = Variable<bool>(completionOverride);
+    }
+    if (!nullToAbsent || completionChangedAt != null) {
+      map['completion_changed_at'] = Variable<String>(completionChangedAt);
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<String>(deletedAt);
+    }
+    map['updated_at'] = Variable<String>(updatedAt);
+    return map;
+  }
+
+  PlanOccurrenceOverridesCompanion toCompanion(bool nullToAbsent) {
+    return PlanOccurrenceOverridesCompanion(
+      itemId: Value(itemId),
+      originalDate: Value(originalDate),
+      scheduledDate: scheduledDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(scheduledDate),
+      startMinute: startMinute == null && nullToAbsent
+          ? const Value.absent()
+          : Value(startMinute),
+      durationMinutes: durationMinutes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(durationMinutes),
+      title: title == null && nullToAbsent
+          ? const Value.absent()
+          : Value(title),
+      tagId: tagId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(tagId),
+      reminderMinutesBefore: reminderMinutesBefore == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reminderMinutesBefore),
+      skippedAt: skippedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(skippedAt),
+      completionOverride: completionOverride == null && nullToAbsent
+          ? const Value.absent()
+          : Value(completionOverride),
+      completionChangedAt: completionChangedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(completionChangedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory PlanOccurrenceOverrideRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PlanOccurrenceOverrideRow(
+      itemId: serializer.fromJson<String>(json['itemId']),
+      originalDate: serializer.fromJson<String>(json['originalDate']),
+      scheduledDate: serializer.fromJson<String?>(json['scheduledDate']),
+      startMinute: serializer.fromJson<int?>(json['startMinute']),
+      durationMinutes: serializer.fromJson<int?>(json['durationMinutes']),
+      title: serializer.fromJson<String?>(json['title']),
+      tagId: serializer.fromJson<String?>(json['tagId']),
+      reminderMinutesBefore: serializer.fromJson<int?>(
+        json['reminderMinutesBefore'],
+      ),
+      skippedAt: serializer.fromJson<String?>(json['skippedAt']),
+      completionOverride: serializer.fromJson<bool?>(
+        json['completionOverride'],
+      ),
+      completionChangedAt: serializer.fromJson<String?>(
+        json['completionChangedAt'],
+      ),
+      deletedAt: serializer.fromJson<String?>(json['deletedAt']),
+      updatedAt: serializer.fromJson<String>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'itemId': serializer.toJson<String>(itemId),
+      'originalDate': serializer.toJson<String>(originalDate),
+      'scheduledDate': serializer.toJson<String?>(scheduledDate),
+      'startMinute': serializer.toJson<int?>(startMinute),
+      'durationMinutes': serializer.toJson<int?>(durationMinutes),
+      'title': serializer.toJson<String?>(title),
+      'tagId': serializer.toJson<String?>(tagId),
+      'reminderMinutesBefore': serializer.toJson<int?>(reminderMinutesBefore),
+      'skippedAt': serializer.toJson<String?>(skippedAt),
+      'completionOverride': serializer.toJson<bool?>(completionOverride),
+      'completionChangedAt': serializer.toJson<String?>(completionChangedAt),
+      'deletedAt': serializer.toJson<String?>(deletedAt),
+      'updatedAt': serializer.toJson<String>(updatedAt),
+    };
+  }
+
+  PlanOccurrenceOverrideRow copyWith({
+    String? itemId,
+    String? originalDate,
+    Value<String?> scheduledDate = const Value.absent(),
+    Value<int?> startMinute = const Value.absent(),
+    Value<int?> durationMinutes = const Value.absent(),
+    Value<String?> title = const Value.absent(),
+    Value<String?> tagId = const Value.absent(),
+    Value<int?> reminderMinutesBefore = const Value.absent(),
+    Value<String?> skippedAt = const Value.absent(),
+    Value<bool?> completionOverride = const Value.absent(),
+    Value<String?> completionChangedAt = const Value.absent(),
+    Value<String?> deletedAt = const Value.absent(),
+    String? updatedAt,
+  }) => PlanOccurrenceOverrideRow(
+    itemId: itemId ?? this.itemId,
+    originalDate: originalDate ?? this.originalDate,
+    scheduledDate: scheduledDate.present
+        ? scheduledDate.value
+        : this.scheduledDate,
+    startMinute: startMinute.present ? startMinute.value : this.startMinute,
+    durationMinutes: durationMinutes.present
+        ? durationMinutes.value
+        : this.durationMinutes,
+    title: title.present ? title.value : this.title,
+    tagId: tagId.present ? tagId.value : this.tagId,
+    reminderMinutesBefore: reminderMinutesBefore.present
+        ? reminderMinutesBefore.value
+        : this.reminderMinutesBefore,
+    skippedAt: skippedAt.present ? skippedAt.value : this.skippedAt,
+    completionOverride: completionOverride.present
+        ? completionOverride.value
+        : this.completionOverride,
+    completionChangedAt: completionChangedAt.present
+        ? completionChangedAt.value
+        : this.completionChangedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  PlanOccurrenceOverrideRow copyWithCompanion(
+    PlanOccurrenceOverridesCompanion data,
+  ) {
+    return PlanOccurrenceOverrideRow(
+      itemId: data.itemId.present ? data.itemId.value : this.itemId,
+      originalDate: data.originalDate.present
+          ? data.originalDate.value
+          : this.originalDate,
+      scheduledDate: data.scheduledDate.present
+          ? data.scheduledDate.value
+          : this.scheduledDate,
+      startMinute: data.startMinute.present
+          ? data.startMinute.value
+          : this.startMinute,
+      durationMinutes: data.durationMinutes.present
+          ? data.durationMinutes.value
+          : this.durationMinutes,
+      title: data.title.present ? data.title.value : this.title,
+      tagId: data.tagId.present ? data.tagId.value : this.tagId,
+      reminderMinutesBefore: data.reminderMinutesBefore.present
+          ? data.reminderMinutesBefore.value
+          : this.reminderMinutesBefore,
+      skippedAt: data.skippedAt.present ? data.skippedAt.value : this.skippedAt,
+      completionOverride: data.completionOverride.present
+          ? data.completionOverride.value
+          : this.completionOverride,
+      completionChangedAt: data.completionChangedAt.present
+          ? data.completionChangedAt.value
+          : this.completionChangedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanOccurrenceOverrideRow(')
+          ..write('itemId: $itemId, ')
+          ..write('originalDate: $originalDate, ')
+          ..write('scheduledDate: $scheduledDate, ')
+          ..write('startMinute: $startMinute, ')
+          ..write('durationMinutes: $durationMinutes, ')
+          ..write('title: $title, ')
+          ..write('tagId: $tagId, ')
+          ..write('reminderMinutesBefore: $reminderMinutesBefore, ')
+          ..write('skippedAt: $skippedAt, ')
+          ..write('completionOverride: $completionOverride, ')
+          ..write('completionChangedAt: $completionChangedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    itemId,
+    originalDate,
+    scheduledDate,
+    startMinute,
+    durationMinutes,
+    title,
+    tagId,
+    reminderMinutesBefore,
+    skippedAt,
+    completionOverride,
+    completionChangedAt,
+    deletedAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PlanOccurrenceOverrideRow &&
+          other.itemId == this.itemId &&
+          other.originalDate == this.originalDate &&
+          other.scheduledDate == this.scheduledDate &&
+          other.startMinute == this.startMinute &&
+          other.durationMinutes == this.durationMinutes &&
+          other.title == this.title &&
+          other.tagId == this.tagId &&
+          other.reminderMinutesBefore == this.reminderMinutesBefore &&
+          other.skippedAt == this.skippedAt &&
+          other.completionOverride == this.completionOverride &&
+          other.completionChangedAt == this.completionChangedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class PlanOccurrenceOverridesCompanion
+    extends UpdateCompanion<PlanOccurrenceOverrideRow> {
+  final Value<String> itemId;
+  final Value<String> originalDate;
+  final Value<String?> scheduledDate;
+  final Value<int?> startMinute;
+  final Value<int?> durationMinutes;
+  final Value<String?> title;
+  final Value<String?> tagId;
+  final Value<int?> reminderMinutesBefore;
+  final Value<String?> skippedAt;
+  final Value<bool?> completionOverride;
+  final Value<String?> completionChangedAt;
+  final Value<String?> deletedAt;
+  final Value<String> updatedAt;
+  final Value<int> rowid;
+  const PlanOccurrenceOverridesCompanion({
+    this.itemId = const Value.absent(),
+    this.originalDate = const Value.absent(),
+    this.scheduledDate = const Value.absent(),
+    this.startMinute = const Value.absent(),
+    this.durationMinutes = const Value.absent(),
+    this.title = const Value.absent(),
+    this.tagId = const Value.absent(),
+    this.reminderMinutesBefore = const Value.absent(),
+    this.skippedAt = const Value.absent(),
+    this.completionOverride = const Value.absent(),
+    this.completionChangedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PlanOccurrenceOverridesCompanion.insert({
+    required String itemId,
+    required String originalDate,
+    this.scheduledDate = const Value.absent(),
+    this.startMinute = const Value.absent(),
+    this.durationMinutes = const Value.absent(),
+    this.title = const Value.absent(),
+    this.tagId = const Value.absent(),
+    this.reminderMinutesBefore = const Value.absent(),
+    this.skippedAt = const Value.absent(),
+    this.completionOverride = const Value.absent(),
+    this.completionChangedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    required String updatedAt,
+    this.rowid = const Value.absent(),
+  }) : itemId = Value(itemId),
+       originalDate = Value(originalDate),
+       updatedAt = Value(updatedAt);
+  static Insertable<PlanOccurrenceOverrideRow> custom({
+    Expression<String>? itemId,
+    Expression<String>? originalDate,
+    Expression<String>? scheduledDate,
+    Expression<int>? startMinute,
+    Expression<int>? durationMinutes,
+    Expression<String>? title,
+    Expression<String>? tagId,
+    Expression<int>? reminderMinutesBefore,
+    Expression<String>? skippedAt,
+    Expression<bool>? completionOverride,
+    Expression<String>? completionChangedAt,
+    Expression<String>? deletedAt,
+    Expression<String>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (itemId != null) 'item_id': itemId,
+      if (originalDate != null) 'original_date': originalDate,
+      if (scheduledDate != null) 'scheduled_date': scheduledDate,
+      if (startMinute != null) 'start_minute': startMinute,
+      if (durationMinutes != null) 'duration_minutes': durationMinutes,
+      if (title != null) 'title': title,
+      if (tagId != null) 'tag_id': tagId,
+      if (reminderMinutesBefore != null)
+        'reminder_minutes_before': reminderMinutesBefore,
+      if (skippedAt != null) 'skipped_at': skippedAt,
+      if (completionOverride != null) 'completion_override': completionOverride,
+      if (completionChangedAt != null)
+        'completion_changed_at': completionChangedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PlanOccurrenceOverridesCompanion copyWith({
+    Value<String>? itemId,
+    Value<String>? originalDate,
+    Value<String?>? scheduledDate,
+    Value<int?>? startMinute,
+    Value<int?>? durationMinutes,
+    Value<String?>? title,
+    Value<String?>? tagId,
+    Value<int?>? reminderMinutesBefore,
+    Value<String?>? skippedAt,
+    Value<bool?>? completionOverride,
+    Value<String?>? completionChangedAt,
+    Value<String?>? deletedAt,
+    Value<String>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return PlanOccurrenceOverridesCompanion(
+      itemId: itemId ?? this.itemId,
+      originalDate: originalDate ?? this.originalDate,
+      scheduledDate: scheduledDate ?? this.scheduledDate,
+      startMinute: startMinute ?? this.startMinute,
+      durationMinutes: durationMinutes ?? this.durationMinutes,
+      title: title ?? this.title,
+      tagId: tagId ?? this.tagId,
+      reminderMinutesBefore:
+          reminderMinutesBefore ?? this.reminderMinutesBefore,
+      skippedAt: skippedAt ?? this.skippedAt,
+      completionOverride: completionOverride ?? this.completionOverride,
+      completionChangedAt: completionChangedAt ?? this.completionChangedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (itemId.present) {
+      map['item_id'] = Variable<String>(itemId.value);
+    }
+    if (originalDate.present) {
+      map['original_date'] = Variable<String>(originalDate.value);
+    }
+    if (scheduledDate.present) {
+      map['scheduled_date'] = Variable<String>(scheduledDate.value);
+    }
+    if (startMinute.present) {
+      map['start_minute'] = Variable<int>(startMinute.value);
+    }
+    if (durationMinutes.present) {
+      map['duration_minutes'] = Variable<int>(durationMinutes.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (tagId.present) {
+      map['tag_id'] = Variable<String>(tagId.value);
+    }
+    if (reminderMinutesBefore.present) {
+      map['reminder_minutes_before'] = Variable<int>(
+        reminderMinutesBefore.value,
+      );
+    }
+    if (skippedAt.present) {
+      map['skipped_at'] = Variable<String>(skippedAt.value);
+    }
+    if (completionOverride.present) {
+      map['completion_override'] = Variable<bool>(completionOverride.value);
+    }
+    if (completionChangedAt.present) {
+      map['completion_changed_at'] = Variable<String>(
+        completionChangedAt.value,
+      );
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(deletedAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanOccurrenceOverridesCompanion(')
+          ..write('itemId: $itemId, ')
+          ..write('originalDate: $originalDate, ')
+          ..write('scheduledDate: $scheduledDate, ')
+          ..write('startMinute: $startMinute, ')
+          ..write('durationMinutes: $durationMinutes, ')
+          ..write('title: $title, ')
+          ..write('tagId: $tagId, ')
+          ..write('reminderMinutesBefore: $reminderMinutesBefore, ')
+          ..write('skippedAt: $skippedAt, ')
+          ..write('completionOverride: $completionOverride, ')
+          ..write('completionChangedAt: $completionChangedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -7427,7 +8735,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $CozyDiaryEntriesTable cozyDiaryEntries = $CozyDiaryEntriesTable(
     this,
   );
-  late final $PlanBlocksTable planBlocks = $PlanBlocksTable(this);
+  late final $PlanItemsTable planItems = $PlanItemsTable(this);
+  late final $PlanOccurrenceOverridesTable planOccurrenceOverrides =
+      $PlanOccurrenceOverridesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -7447,7 +8757,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     cozyFurniture,
     cozyUnlockedCollectibles,
     cozyDiaryEntries,
-    planBlocks,
+    planItems,
+    planOccurrenceOverrides,
   ];
 }
 
@@ -7784,6 +9095,7 @@ typedef $$FocusSessionsTableCreateCompanionBuilder =
       required int distractCount,
       required int convertRate,
       Value<String?> tagId,
+      Value<String?> planOccurrenceId,
       Value<String?> timerMode,
       Value<double?> plannedSeconds,
       Value<int> rowid,
@@ -7802,6 +9114,7 @@ typedef $$FocusSessionsTableUpdateCompanionBuilder =
       Value<int> distractCount,
       Value<int> convertRate,
       Value<String?> tagId,
+      Value<String?> planOccurrenceId,
       Value<String?> timerMode,
       Value<double?> plannedSeconds,
       Value<int> rowid,
@@ -7873,6 +9186,11 @@ class $$FocusSessionsTableFilterComposer
 
   ColumnFilters<String> get tagId => $composableBuilder(
     column: $table.tagId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get planOccurrenceId => $composableBuilder(
+    column: $table.planOccurrenceId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -7956,6 +9274,11 @@ class $$FocusSessionsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get planOccurrenceId => $composableBuilder(
+    column: $table.planOccurrenceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get timerMode => $composableBuilder(
     column: $table.timerMode,
     builder: (column) => ColumnOrderings(column),
@@ -8024,6 +9347,11 @@ class $$FocusSessionsTableAnnotationComposer
   GeneratedColumn<String> get tagId =>
       $composableBuilder(column: $table.tagId, builder: (column) => column);
 
+  GeneratedColumn<String> get planOccurrenceId => $composableBuilder(
+    column: $table.planOccurrenceId,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get timerMode =>
       $composableBuilder(column: $table.timerMode, builder: (column) => column);
 
@@ -8076,6 +9404,7 @@ class $$FocusSessionsTableTableManager
                 Value<int> distractCount = const Value.absent(),
                 Value<int> convertRate = const Value.absent(),
                 Value<String?> tagId = const Value.absent(),
+                Value<String?> planOccurrenceId = const Value.absent(),
                 Value<String?> timerMode = const Value.absent(),
                 Value<double?> plannedSeconds = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -8092,6 +9421,7 @@ class $$FocusSessionsTableTableManager
                 distractCount: distractCount,
                 convertRate: convertRate,
                 tagId: tagId,
+                planOccurrenceId: planOccurrenceId,
                 timerMode: timerMode,
                 plannedSeconds: plannedSeconds,
                 rowid: rowid,
@@ -8110,6 +9440,7 @@ class $$FocusSessionsTableTableManager
                 required int distractCount,
                 required int convertRate,
                 Value<String?> tagId = const Value.absent(),
+                Value<String?> planOccurrenceId = const Value.absent(),
                 Value<String?> timerMode = const Value.absent(),
                 Value<double?> plannedSeconds = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -8126,6 +9457,7 @@ class $$FocusSessionsTableTableManager
                 distractCount: distractCount,
                 convertRate: convertRate,
                 tagId: tagId,
+                planOccurrenceId: planOccurrenceId,
                 timerMode: timerMode,
                 plannedSeconds: plannedSeconds,
                 rowid: rowid,
@@ -8168,6 +9500,7 @@ typedef $$JournalEntriesTableCreateCompanionBuilder =
       Value<double?> elevationM,
       Value<String?> sessionId,
       Value<bool> isAutoGenerated,
+      Value<String?> renderRef,
       Value<int> rowid,
     });
 typedef $$JournalEntriesTableUpdateCompanionBuilder =
@@ -8183,6 +9516,7 @@ typedef $$JournalEntriesTableUpdateCompanionBuilder =
       Value<double?> elevationM,
       Value<String?> sessionId,
       Value<bool> isAutoGenerated,
+      Value<String?> renderRef,
       Value<int> rowid,
     });
 
@@ -8247,6 +9581,11 @@ class $$JournalEntriesTableFilterComposer
 
   ColumnFilters<bool> get isAutoGenerated => $composableBuilder(
     column: $table.isAutoGenerated,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get renderRef => $composableBuilder(
+    column: $table.renderRef,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -8314,6 +9653,11 @@ class $$JournalEntriesTableOrderingComposer
     column: $table.isAutoGenerated,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get renderRef => $composableBuilder(
+    column: $table.renderRef,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$JournalEntriesTableAnnotationComposer
@@ -8363,6 +9707,9 @@ class $$JournalEntriesTableAnnotationComposer
     column: $table.isAutoGenerated,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get renderRef =>
+      $composableBuilder(column: $table.renderRef, builder: (column) => column);
 }
 
 class $$JournalEntriesTableTableManager
@@ -8413,6 +9760,7 @@ class $$JournalEntriesTableTableManager
                 Value<double?> elevationM = const Value.absent(),
                 Value<String?> sessionId = const Value.absent(),
                 Value<bool> isAutoGenerated = const Value.absent(),
+                Value<String?> renderRef = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => JournalEntriesCompanion(
                 id: id,
@@ -8426,6 +9774,7 @@ class $$JournalEntriesTableTableManager
                 elevationM: elevationM,
                 sessionId: sessionId,
                 isAutoGenerated: isAutoGenerated,
+                renderRef: renderRef,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -8441,6 +9790,7 @@ class $$JournalEntriesTableTableManager
                 Value<double?> elevationM = const Value.absent(),
                 Value<String?> sessionId = const Value.absent(),
                 Value<bool> isAutoGenerated = const Value.absent(),
+                Value<String?> renderRef = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => JournalEntriesCompanion.insert(
                 id: id,
@@ -8454,6 +9804,7 @@ class $$JournalEntriesTableTableManager
                 elevationM: elevationM,
                 sessionId: sessionId,
                 isAutoGenerated: isAutoGenerated,
+                renderRef: renderRef,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -8492,6 +9843,7 @@ typedef $$TripPhotosTableCreateCompanionBuilder =
       Value<double?> elevationM,
       Value<String?> sessionId,
       Value<bool> isAutoGenerated,
+      Value<String?> renderRef,
       Value<int> rowid,
     });
 typedef $$TripPhotosTableUpdateCompanionBuilder =
@@ -8505,6 +9857,7 @@ typedef $$TripPhotosTableUpdateCompanionBuilder =
       Value<double?> elevationM,
       Value<String?> sessionId,
       Value<bool> isAutoGenerated,
+      Value<String?> renderRef,
       Value<int> rowid,
     });
 
@@ -8559,6 +9912,11 @@ class $$TripPhotosTableFilterComposer
 
   ColumnFilters<bool> get isAutoGenerated => $composableBuilder(
     column: $table.isAutoGenerated,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get renderRef => $composableBuilder(
+    column: $table.renderRef,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -8616,6 +9974,11 @@ class $$TripPhotosTableOrderingComposer
     column: $table.isAutoGenerated,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get renderRef => $composableBuilder(
+    column: $table.renderRef,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$TripPhotosTableAnnotationComposer
@@ -8659,6 +10022,9 @@ class $$TripPhotosTableAnnotationComposer
     column: $table.isAutoGenerated,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get renderRef =>
+      $composableBuilder(column: $table.renderRef, builder: (column) => column);
 }
 
 class $$TripPhotosTableTableManager
@@ -8701,6 +10067,7 @@ class $$TripPhotosTableTableManager
                 Value<double?> elevationM = const Value.absent(),
                 Value<String?> sessionId = const Value.absent(),
                 Value<bool> isAutoGenerated = const Value.absent(),
+                Value<String?> renderRef = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TripPhotosCompanion(
                 id: id,
@@ -8712,6 +10079,7 @@ class $$TripPhotosTableTableManager
                 elevationM: elevationM,
                 sessionId: sessionId,
                 isAutoGenerated: isAutoGenerated,
+                renderRef: renderRef,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -8725,6 +10093,7 @@ class $$TripPhotosTableTableManager
                 Value<double?> elevationM = const Value.absent(),
                 Value<String?> sessionId = const Value.absent(),
                 Value<bool> isAutoGenerated = const Value.absent(),
+                Value<String?> renderRef = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TripPhotosCompanion.insert(
                 id: id,
@@ -8736,6 +10105,7 @@ class $$TripPhotosTableTableManager
                 elevationM: elevationM,
                 sessionId: sessionId,
                 isAutoGenerated: isAutoGenerated,
+                renderRef: renderRef,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -8968,8 +10338,10 @@ typedef $$FocusTagsTableCreateCompanionBuilder =
       required String id,
       required String name,
       required String iconKey,
+      Value<String> colorKey,
       Value<bool> isCustom,
       Value<int> sortOrder,
+      Value<String?> archivedAt,
       Value<int> rowid,
     });
 typedef $$FocusTagsTableUpdateCompanionBuilder =
@@ -8977,8 +10349,10 @@ typedef $$FocusTagsTableUpdateCompanionBuilder =
       Value<String> id,
       Value<String> name,
       Value<String> iconKey,
+      Value<String> colorKey,
       Value<bool> isCustom,
       Value<int> sortOrder,
+      Value<String?> archivedAt,
       Value<int> rowid,
     });
 
@@ -9006,6 +10380,11 @@ class $$FocusTagsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get colorKey => $composableBuilder(
+    column: $table.colorKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<bool> get isCustom => $composableBuilder(
     column: $table.isCustom,
     builder: (column) => ColumnFilters(column),
@@ -9013,6 +10392,11 @@ class $$FocusTagsTableFilterComposer
 
   ColumnFilters<int> get sortOrder => $composableBuilder(
     column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -9041,6 +10425,11 @@ class $$FocusTagsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get colorKey => $composableBuilder(
+    column: $table.colorKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get isCustom => $composableBuilder(
     column: $table.isCustom,
     builder: (column) => ColumnOrderings(column),
@@ -9048,6 +10437,11 @@ class $$FocusTagsTableOrderingComposer
 
   ColumnOrderings<int> get sortOrder => $composableBuilder(
     column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
     builder: (column) => ColumnOrderings(column),
   );
 }
@@ -9070,11 +10464,19 @@ class $$FocusTagsTableAnnotationComposer
   GeneratedColumn<String> get iconKey =>
       $composableBuilder(column: $table.iconKey, builder: (column) => column);
 
+  GeneratedColumn<String> get colorKey =>
+      $composableBuilder(column: $table.colorKey, builder: (column) => column);
+
   GeneratedColumn<bool> get isCustom =>
       $composableBuilder(column: $table.isCustom, builder: (column) => column);
 
   GeneratedColumn<int> get sortOrder =>
       $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+
+  GeneratedColumn<String> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => column,
+  );
 }
 
 class $$FocusTagsTableTableManager
@@ -9111,15 +10513,19 @@ class $$FocusTagsTableTableManager
                 Value<String> id = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<String> iconKey = const Value.absent(),
+                Value<String> colorKey = const Value.absent(),
                 Value<bool> isCustom = const Value.absent(),
                 Value<int> sortOrder = const Value.absent(),
+                Value<String?> archivedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => FocusTagsCompanion(
                 id: id,
                 name: name,
                 iconKey: iconKey,
+                colorKey: colorKey,
                 isCustom: isCustom,
                 sortOrder: sortOrder,
+                archivedAt: archivedAt,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -9127,15 +10533,19 @@ class $$FocusTagsTableTableManager
                 required String id,
                 required String name,
                 required String iconKey,
+                Value<String> colorKey = const Value.absent(),
                 Value<bool> isCustom = const Value.absent(),
                 Value<int> sortOrder = const Value.absent(),
+                Value<String?> archivedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => FocusTagsCompanion.insert(
                 id: id,
                 name: name,
                 iconKey: iconKey,
+                colorKey: colorKey,
                 isCustom: isCustom,
                 sortOrder: sortOrder,
+                archivedAt: archivedAt,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -9420,6 +10830,7 @@ typedef $$AppSettingsTableCreateCompanionBuilder =
       Value<String?> cloudSyncedEmail,
       Value<String?> lastSyncedAt,
       Value<bool> screenAlwaysOn,
+      Value<String?> locale,
     });
 typedef $$AppSettingsTableUpdateCompanionBuilder =
     AppSettingsCompanion Function({
@@ -9437,6 +10848,7 @@ typedef $$AppSettingsTableUpdateCompanionBuilder =
       Value<String?> cloudSyncedEmail,
       Value<String?> lastSyncedAt,
       Value<bool> screenAlwaysOn,
+      Value<String?> locale,
     });
 
 class $$AppSettingsTableFilterComposer
@@ -9515,6 +10927,11 @@ class $$AppSettingsTableFilterComposer
 
   ColumnFilters<bool> get screenAlwaysOn => $composableBuilder(
     column: $table.screenAlwaysOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get locale => $composableBuilder(
+    column: $table.locale,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -9597,6 +11014,11 @@ class $$AppSettingsTableOrderingComposer
     column: $table.screenAlwaysOn,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get locale => $composableBuilder(
+    column: $table.locale,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$AppSettingsTableAnnotationComposer
@@ -9669,6 +11091,9 @@ class $$AppSettingsTableAnnotationComposer
     column: $table.screenAlwaysOn,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get locale =>
+      $composableBuilder(column: $table.locale, builder: (column) => column);
 }
 
 class $$AppSettingsTableTableManager
@@ -9717,6 +11142,7 @@ class $$AppSettingsTableTableManager
                 Value<String?> cloudSyncedEmail = const Value.absent(),
                 Value<String?> lastSyncedAt = const Value.absent(),
                 Value<bool> screenAlwaysOn = const Value.absent(),
+                Value<String?> locale = const Value.absent(),
               }) => AppSettingsCompanion(
                 id: id,
                 theme: theme,
@@ -9732,6 +11158,7 @@ class $$AppSettingsTableTableManager
                 cloudSyncedEmail: cloudSyncedEmail,
                 lastSyncedAt: lastSyncedAt,
                 screenAlwaysOn: screenAlwaysOn,
+                locale: locale,
               ),
           createCompanionCallback:
               ({
@@ -9750,6 +11177,7 @@ class $$AppSettingsTableTableManager
                 Value<String?> cloudSyncedEmail = const Value.absent(),
                 Value<String?> lastSyncedAt = const Value.absent(),
                 Value<bool> screenAlwaysOn = const Value.absent(),
+                Value<String?> locale = const Value.absent(),
               }) => AppSettingsCompanion.insert(
                 id: id,
                 theme: theme,
@@ -9765,6 +11193,7 @@ class $$AppSettingsTableTableManager
                 cloudSyncedEmail: cloudSyncedEmail,
                 lastSyncedAt: lastSyncedAt,
                 screenAlwaysOn: screenAlwaysOn,
+                locale: locale,
               ),
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
@@ -10943,38 +12372,44 @@ typedef $$CozyDiaryEntriesTableProcessedTableManager =
       CozyDiaryEntryRow,
       PrefetchHooks Function()
     >;
-typedef $$PlanBlocksTableCreateCompanionBuilder =
-    PlanBlocksCompanion Function({
+typedef $$PlanItemsTableCreateCompanionBuilder =
+    PlanItemsCompanion Function({
       required String id,
-      Value<String> kind,
-      required int weekday,
+      Value<String?> title,
+      Value<String?> notes,
+      Value<String?> tagId,
+      required String startDate,
       Value<int?> startMinute,
       required int durationMinutes,
-      Value<String?> tagId,
-      Value<String?> groupId,
+      Value<String> repeatFrequency,
+      Value<String> repeatWeekdays,
+      Value<String?> endDate,
+      Value<int?> reminderMinutesBefore,
       Value<bool> enabled,
       required String createdAt,
-      Value<bool> done,
       Value<int> rowid,
     });
-typedef $$PlanBlocksTableUpdateCompanionBuilder =
-    PlanBlocksCompanion Function({
+typedef $$PlanItemsTableUpdateCompanionBuilder =
+    PlanItemsCompanion Function({
       Value<String> id,
-      Value<String> kind,
-      Value<int> weekday,
+      Value<String?> title,
+      Value<String?> notes,
+      Value<String?> tagId,
+      Value<String> startDate,
       Value<int?> startMinute,
       Value<int> durationMinutes,
-      Value<String?> tagId,
-      Value<String?> groupId,
+      Value<String> repeatFrequency,
+      Value<String> repeatWeekdays,
+      Value<String?> endDate,
+      Value<int?> reminderMinutesBefore,
       Value<bool> enabled,
       Value<String> createdAt,
-      Value<bool> done,
       Value<int> rowid,
     });
 
-class $$PlanBlocksTableFilterComposer
-    extends Composer<_$AppDatabase, $PlanBlocksTable> {
-  $$PlanBlocksTableFilterComposer({
+class $$PlanItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $PlanItemsTable> {
+  $$PlanItemsTableFilterComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -10986,13 +12421,23 @@ class $$PlanBlocksTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get kind => $composableBuilder(
-    column: $table.kind,
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<int> get weekday => $composableBuilder(
-    column: $table.weekday,
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tagId => $composableBuilder(
+    column: $table.tagId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get startDate => $composableBuilder(
+    column: $table.startDate,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -11006,13 +12451,23 @@ class $$PlanBlocksTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get tagId => $composableBuilder(
-    column: $table.tagId,
+  ColumnFilters<String> get repeatFrequency => $composableBuilder(
+    column: $table.repeatFrequency,
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get groupId => $composableBuilder(
-    column: $table.groupId,
+  ColumnFilters<String> get repeatWeekdays => $composableBuilder(
+    column: $table.repeatWeekdays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get endDate => $composableBuilder(
+    column: $table.endDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get reminderMinutesBefore => $composableBuilder(
+    column: $table.reminderMinutesBefore,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -11025,16 +12480,11 @@ class $$PlanBlocksTableFilterComposer
     column: $table.createdAt,
     builder: (column) => ColumnFilters(column),
   );
-
-  ColumnFilters<bool> get done => $composableBuilder(
-    column: $table.done,
-    builder: (column) => ColumnFilters(column),
-  );
 }
 
-class $$PlanBlocksTableOrderingComposer
-    extends Composer<_$AppDatabase, $PlanBlocksTable> {
-  $$PlanBlocksTableOrderingComposer({
+class $$PlanItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PlanItemsTable> {
+  $$PlanItemsTableOrderingComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -11046,13 +12496,23 @@ class $$PlanBlocksTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get kind => $composableBuilder(
-    column: $table.kind,
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<int> get weekday => $composableBuilder(
-    column: $table.weekday,
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tagId => $composableBuilder(
+    column: $table.tagId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get startDate => $composableBuilder(
+    column: $table.startDate,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -11066,13 +12526,23 @@ class $$PlanBlocksTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get tagId => $composableBuilder(
-    column: $table.tagId,
+  ColumnOrderings<String> get repeatFrequency => $composableBuilder(
+    column: $table.repeatFrequency,
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get groupId => $composableBuilder(
-    column: $table.groupId,
+  ColumnOrderings<String> get repeatWeekdays => $composableBuilder(
+    column: $table.repeatWeekdays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get endDate => $composableBuilder(
+    column: $table.endDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get reminderMinutesBefore => $composableBuilder(
+    column: $table.reminderMinutesBefore,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -11085,16 +12555,11 @@ class $$PlanBlocksTableOrderingComposer
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
-
-  ColumnOrderings<bool> get done => $composableBuilder(
-    column: $table.done,
-    builder: (column) => ColumnOrderings(column),
-  );
 }
 
-class $$PlanBlocksTableAnnotationComposer
-    extends Composer<_$AppDatabase, $PlanBlocksTable> {
-  $$PlanBlocksTableAnnotationComposer({
+class $$PlanItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PlanItemsTable> {
+  $$PlanItemsTableAnnotationComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -11104,11 +12569,17 @@ class $$PlanBlocksTableAnnotationComposer
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get kind =>
-      $composableBuilder(column: $table.kind, builder: (column) => column);
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
 
-  GeneratedColumn<int> get weekday =>
-      $composableBuilder(column: $table.weekday, builder: (column) => column);
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<String> get tagId =>
+      $composableBuilder(column: $table.tagId, builder: (column) => column);
+
+  GeneratedColumn<String> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => column);
 
   GeneratedColumn<int> get startMinute => $composableBuilder(
     column: $table.startMinute,
@@ -11120,101 +12591,122 @@ class $$PlanBlocksTableAnnotationComposer
     builder: (column) => column,
   );
 
-  GeneratedColumn<String> get tagId =>
-      $composableBuilder(column: $table.tagId, builder: (column) => column);
+  GeneratedColumn<String> get repeatFrequency => $composableBuilder(
+    column: $table.repeatFrequency,
+    builder: (column) => column,
+  );
 
-  GeneratedColumn<String> get groupId =>
-      $composableBuilder(column: $table.groupId, builder: (column) => column);
+  GeneratedColumn<String> get repeatWeekdays => $composableBuilder(
+    column: $table.repeatWeekdays,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get endDate =>
+      $composableBuilder(column: $table.endDate, builder: (column) => column);
+
+  GeneratedColumn<int> get reminderMinutesBefore => $composableBuilder(
+    column: $table.reminderMinutesBefore,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<bool> get enabled =>
       $composableBuilder(column: $table.enabled, builder: (column) => column);
 
   GeneratedColumn<String> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
-
-  GeneratedColumn<bool> get done =>
-      $composableBuilder(column: $table.done, builder: (column) => column);
 }
 
-class $$PlanBlocksTableTableManager
+class $$PlanItemsTableTableManager
     extends
         RootTableManager<
           _$AppDatabase,
-          $PlanBlocksTable,
-          PlanBlockRow,
-          $$PlanBlocksTableFilterComposer,
-          $$PlanBlocksTableOrderingComposer,
-          $$PlanBlocksTableAnnotationComposer,
-          $$PlanBlocksTableCreateCompanionBuilder,
-          $$PlanBlocksTableUpdateCompanionBuilder,
+          $PlanItemsTable,
+          PlanItemRow,
+          $$PlanItemsTableFilterComposer,
+          $$PlanItemsTableOrderingComposer,
+          $$PlanItemsTableAnnotationComposer,
+          $$PlanItemsTableCreateCompanionBuilder,
+          $$PlanItemsTableUpdateCompanionBuilder,
           (
-            PlanBlockRow,
-            BaseReferences<_$AppDatabase, $PlanBlocksTable, PlanBlockRow>,
+            PlanItemRow,
+            BaseReferences<_$AppDatabase, $PlanItemsTable, PlanItemRow>,
           ),
-          PlanBlockRow,
+          PlanItemRow,
           PrefetchHooks Function()
         > {
-  $$PlanBlocksTableTableManager(_$AppDatabase db, $PlanBlocksTable table)
+  $$PlanItemsTableTableManager(_$AppDatabase db, $PlanItemsTable table)
     : super(
         TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
-              $$PlanBlocksTableFilterComposer($db: db, $table: table),
+              $$PlanItemsTableFilterComposer($db: db, $table: table),
           createOrderingComposer: () =>
-              $$PlanBlocksTableOrderingComposer($db: db, $table: table),
+              $$PlanItemsTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
-              $$PlanBlocksTableAnnotationComposer($db: db, $table: table),
+              $$PlanItemsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
-                Value<String> kind = const Value.absent(),
-                Value<int> weekday = const Value.absent(),
+                Value<String?> title = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<String?> tagId = const Value.absent(),
+                Value<String> startDate = const Value.absent(),
                 Value<int?> startMinute = const Value.absent(),
                 Value<int> durationMinutes = const Value.absent(),
-                Value<String?> tagId = const Value.absent(),
-                Value<String?> groupId = const Value.absent(),
+                Value<String> repeatFrequency = const Value.absent(),
+                Value<String> repeatWeekdays = const Value.absent(),
+                Value<String?> endDate = const Value.absent(),
+                Value<int?> reminderMinutesBefore = const Value.absent(),
                 Value<bool> enabled = const Value.absent(),
                 Value<String> createdAt = const Value.absent(),
-                Value<bool> done = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
-              }) => PlanBlocksCompanion(
+              }) => PlanItemsCompanion(
                 id: id,
-                kind: kind,
-                weekday: weekday,
+                title: title,
+                notes: notes,
+                tagId: tagId,
+                startDate: startDate,
                 startMinute: startMinute,
                 durationMinutes: durationMinutes,
-                tagId: tagId,
-                groupId: groupId,
+                repeatFrequency: repeatFrequency,
+                repeatWeekdays: repeatWeekdays,
+                endDate: endDate,
+                reminderMinutesBefore: reminderMinutesBefore,
                 enabled: enabled,
                 createdAt: createdAt,
-                done: done,
                 rowid: rowid,
               ),
           createCompanionCallback:
               ({
                 required String id,
-                Value<String> kind = const Value.absent(),
-                required int weekday,
+                Value<String?> title = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<String?> tagId = const Value.absent(),
+                required String startDate,
                 Value<int?> startMinute = const Value.absent(),
                 required int durationMinutes,
-                Value<String?> tagId = const Value.absent(),
-                Value<String?> groupId = const Value.absent(),
+                Value<String> repeatFrequency = const Value.absent(),
+                Value<String> repeatWeekdays = const Value.absent(),
+                Value<String?> endDate = const Value.absent(),
+                Value<int?> reminderMinutesBefore = const Value.absent(),
                 Value<bool> enabled = const Value.absent(),
                 required String createdAt,
-                Value<bool> done = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
-              }) => PlanBlocksCompanion.insert(
+              }) => PlanItemsCompanion.insert(
                 id: id,
-                kind: kind,
-                weekday: weekday,
+                title: title,
+                notes: notes,
+                tagId: tagId,
+                startDate: startDate,
                 startMinute: startMinute,
                 durationMinutes: durationMinutes,
-                tagId: tagId,
-                groupId: groupId,
+                repeatFrequency: repeatFrequency,
+                repeatWeekdays: repeatWeekdays,
+                endDate: endDate,
+                reminderMinutesBefore: reminderMinutesBefore,
                 enabled: enabled,
                 createdAt: createdAt,
-                done: done,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -11225,21 +12717,406 @@ class $$PlanBlocksTableTableManager
       );
 }
 
-typedef $$PlanBlocksTableProcessedTableManager =
+typedef $$PlanItemsTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
-      $PlanBlocksTable,
-      PlanBlockRow,
-      $$PlanBlocksTableFilterComposer,
-      $$PlanBlocksTableOrderingComposer,
-      $$PlanBlocksTableAnnotationComposer,
-      $$PlanBlocksTableCreateCompanionBuilder,
-      $$PlanBlocksTableUpdateCompanionBuilder,
+      $PlanItemsTable,
+      PlanItemRow,
+      $$PlanItemsTableFilterComposer,
+      $$PlanItemsTableOrderingComposer,
+      $$PlanItemsTableAnnotationComposer,
+      $$PlanItemsTableCreateCompanionBuilder,
+      $$PlanItemsTableUpdateCompanionBuilder,
       (
-        PlanBlockRow,
-        BaseReferences<_$AppDatabase, $PlanBlocksTable, PlanBlockRow>,
+        PlanItemRow,
+        BaseReferences<_$AppDatabase, $PlanItemsTable, PlanItemRow>,
       ),
-      PlanBlockRow,
+      PlanItemRow,
+      PrefetchHooks Function()
+    >;
+typedef $$PlanOccurrenceOverridesTableCreateCompanionBuilder =
+    PlanOccurrenceOverridesCompanion Function({
+      required String itemId,
+      required String originalDate,
+      Value<String?> scheduledDate,
+      Value<int?> startMinute,
+      Value<int?> durationMinutes,
+      Value<String?> title,
+      Value<String?> tagId,
+      Value<int?> reminderMinutesBefore,
+      Value<String?> skippedAt,
+      Value<bool?> completionOverride,
+      Value<String?> completionChangedAt,
+      Value<String?> deletedAt,
+      required String updatedAt,
+      Value<int> rowid,
+    });
+typedef $$PlanOccurrenceOverridesTableUpdateCompanionBuilder =
+    PlanOccurrenceOverridesCompanion Function({
+      Value<String> itemId,
+      Value<String> originalDate,
+      Value<String?> scheduledDate,
+      Value<int?> startMinute,
+      Value<int?> durationMinutes,
+      Value<String?> title,
+      Value<String?> tagId,
+      Value<int?> reminderMinutesBefore,
+      Value<String?> skippedAt,
+      Value<bool?> completionOverride,
+      Value<String?> completionChangedAt,
+      Value<String?> deletedAt,
+      Value<String> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$PlanOccurrenceOverridesTableFilterComposer
+    extends Composer<_$AppDatabase, $PlanOccurrenceOverridesTable> {
+  $$PlanOccurrenceOverridesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get originalDate => $composableBuilder(
+    column: $table.originalDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get scheduledDate => $composableBuilder(
+    column: $table.scheduledDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get startMinute => $composableBuilder(
+    column: $table.startMinute,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get durationMinutes => $composableBuilder(
+    column: $table.durationMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tagId => $composableBuilder(
+    column: $table.tagId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get reminderMinutesBefore => $composableBuilder(
+    column: $table.reminderMinutesBefore,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get skippedAt => $composableBuilder(
+    column: $table.skippedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get completionOverride => $composableBuilder(
+    column: $table.completionOverride,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get completionChangedAt => $composableBuilder(
+    column: $table.completionChangedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PlanOccurrenceOverridesTableOrderingComposer
+    extends Composer<_$AppDatabase, $PlanOccurrenceOverridesTable> {
+  $$PlanOccurrenceOverridesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get originalDate => $composableBuilder(
+    column: $table.originalDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scheduledDate => $composableBuilder(
+    column: $table.scheduledDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get startMinute => $composableBuilder(
+    column: $table.startMinute,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get durationMinutes => $composableBuilder(
+    column: $table.durationMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tagId => $composableBuilder(
+    column: $table.tagId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get reminderMinutesBefore => $composableBuilder(
+    column: $table.reminderMinutesBefore,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get skippedAt => $composableBuilder(
+    column: $table.skippedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get completionOverride => $composableBuilder(
+    column: $table.completionOverride,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get completionChangedAt => $composableBuilder(
+    column: $table.completionChangedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PlanOccurrenceOverridesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PlanOccurrenceOverridesTable> {
+  $$PlanOccurrenceOverridesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get itemId =>
+      $composableBuilder(column: $table.itemId, builder: (column) => column);
+
+  GeneratedColumn<String> get originalDate => $composableBuilder(
+    column: $table.originalDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get scheduledDate => $composableBuilder(
+    column: $table.scheduledDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get startMinute => $composableBuilder(
+    column: $table.startMinute,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get durationMinutes => $composableBuilder(
+    column: $table.durationMinutes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get tagId =>
+      $composableBuilder(column: $table.tagId, builder: (column) => column);
+
+  GeneratedColumn<int> get reminderMinutesBefore => $composableBuilder(
+    column: $table.reminderMinutesBefore,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get skippedAt =>
+      $composableBuilder(column: $table.skippedAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get completionOverride => $composableBuilder(
+    column: $table.completionOverride,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get completionChangedAt => $composableBuilder(
+    column: $table.completionChangedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$PlanOccurrenceOverridesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PlanOccurrenceOverridesTable,
+          PlanOccurrenceOverrideRow,
+          $$PlanOccurrenceOverridesTableFilterComposer,
+          $$PlanOccurrenceOverridesTableOrderingComposer,
+          $$PlanOccurrenceOverridesTableAnnotationComposer,
+          $$PlanOccurrenceOverridesTableCreateCompanionBuilder,
+          $$PlanOccurrenceOverridesTableUpdateCompanionBuilder,
+          (
+            PlanOccurrenceOverrideRow,
+            BaseReferences<
+              _$AppDatabase,
+              $PlanOccurrenceOverridesTable,
+              PlanOccurrenceOverrideRow
+            >,
+          ),
+          PlanOccurrenceOverrideRow,
+          PrefetchHooks Function()
+        > {
+  $$PlanOccurrenceOverridesTableTableManager(
+    _$AppDatabase db,
+    $PlanOccurrenceOverridesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PlanOccurrenceOverridesTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$PlanOccurrenceOverridesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$PlanOccurrenceOverridesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> itemId = const Value.absent(),
+                Value<String> originalDate = const Value.absent(),
+                Value<String?> scheduledDate = const Value.absent(),
+                Value<int?> startMinute = const Value.absent(),
+                Value<int?> durationMinutes = const Value.absent(),
+                Value<String?> title = const Value.absent(),
+                Value<String?> tagId = const Value.absent(),
+                Value<int?> reminderMinutesBefore = const Value.absent(),
+                Value<String?> skippedAt = const Value.absent(),
+                Value<bool?> completionOverride = const Value.absent(),
+                Value<String?> completionChangedAt = const Value.absent(),
+                Value<String?> deletedAt = const Value.absent(),
+                Value<String> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PlanOccurrenceOverridesCompanion(
+                itemId: itemId,
+                originalDate: originalDate,
+                scheduledDate: scheduledDate,
+                startMinute: startMinute,
+                durationMinutes: durationMinutes,
+                title: title,
+                tagId: tagId,
+                reminderMinutesBefore: reminderMinutesBefore,
+                skippedAt: skippedAt,
+                completionOverride: completionOverride,
+                completionChangedAt: completionChangedAt,
+                deletedAt: deletedAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String itemId,
+                required String originalDate,
+                Value<String?> scheduledDate = const Value.absent(),
+                Value<int?> startMinute = const Value.absent(),
+                Value<int?> durationMinutes = const Value.absent(),
+                Value<String?> title = const Value.absent(),
+                Value<String?> tagId = const Value.absent(),
+                Value<int?> reminderMinutesBefore = const Value.absent(),
+                Value<String?> skippedAt = const Value.absent(),
+                Value<bool?> completionOverride = const Value.absent(),
+                Value<String?> completionChangedAt = const Value.absent(),
+                Value<String?> deletedAt = const Value.absent(),
+                required String updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => PlanOccurrenceOverridesCompanion.insert(
+                itemId: itemId,
+                originalDate: originalDate,
+                scheduledDate: scheduledDate,
+                startMinute: startMinute,
+                durationMinutes: durationMinutes,
+                title: title,
+                tagId: tagId,
+                reminderMinutesBefore: reminderMinutesBefore,
+                skippedAt: skippedAt,
+                completionOverride: completionOverride,
+                completionChangedAt: completionChangedAt,
+                deletedAt: deletedAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PlanOccurrenceOverridesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PlanOccurrenceOverridesTable,
+      PlanOccurrenceOverrideRow,
+      $$PlanOccurrenceOverridesTableFilterComposer,
+      $$PlanOccurrenceOverridesTableOrderingComposer,
+      $$PlanOccurrenceOverridesTableAnnotationComposer,
+      $$PlanOccurrenceOverridesTableCreateCompanionBuilder,
+      $$PlanOccurrenceOverridesTableUpdateCompanionBuilder,
+      (
+        PlanOccurrenceOverrideRow,
+        BaseReferences<
+          _$AppDatabase,
+          $PlanOccurrenceOverridesTable,
+          PlanOccurrenceOverrideRow
+        >,
+      ),
+      PlanOccurrenceOverrideRow,
       PrefetchHooks Function()
     >;
 
@@ -11277,6 +13154,11 @@ class $AppDatabaseManager {
       );
   $$CozyDiaryEntriesTableTableManager get cozyDiaryEntries =>
       $$CozyDiaryEntriesTableTableManager(_db, _db.cozyDiaryEntries);
-  $$PlanBlocksTableTableManager get planBlocks =>
-      $$PlanBlocksTableTableManager(_db, _db.planBlocks);
+  $$PlanItemsTableTableManager get planItems =>
+      $$PlanItemsTableTableManager(_db, _db.planItems);
+  $$PlanOccurrenceOverridesTableTableManager get planOccurrenceOverrides =>
+      $$PlanOccurrenceOverridesTableTableManager(
+        _db,
+        _db.planOccurrenceOverrides,
+      );
 }

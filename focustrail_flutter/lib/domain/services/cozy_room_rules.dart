@@ -92,9 +92,11 @@ abstract final class CozyRoomRules {
   static CozyDiaryDraft normalizeDiary(String title, String content) {
     final String cleanTitle = title.trim();
     return CozyDiaryDraft(
-      title: cleanTitle.isEmpty ? '无题随记' : cleanTitle,
+      // 空串表示「未设置」：展示层用 displayCozyDiaryTitle 回落当前语言默认名。
+      title: cleanTitle,
       content: content.trim(),
-      mood: '开心',
+      // 心境是存储值（与 Web 数据一致），展示由 cozyMoodLabel 映射，不是 UI 串。
+      mood: '开心', // i18n-ignore: 存储值，展示层映射
     );
   }
 }

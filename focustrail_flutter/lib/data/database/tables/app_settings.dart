@@ -12,18 +12,23 @@ class AppSettings extends Table {
   BoolColumn get lockScreenCountsAsDistraction =>
       boolean().withDefault(const Constant(true))();
   BoolColumn get focusModeSync => boolean().withDefault(const Constant(true))();
+
   /// 课表提醒总开关（本期只存不调度）。
   BoolColumn get scheduleEnabled =>
       boolean().withDefault(const Constant(false))();
   TextColumn get animationQuality =>
       text().withDefault(const Constant('high'))();
-  TextColumn get nickname => text().withDefault(const Constant('山行者'))();
+  // 空串 = 未设置，展示层按当前语言回落默认名（不再把中文写进库默认值）。
+  TextColumn get nickname => text().withDefault(const Constant(''))();
   TextColumn get cloudSyncedEmail => text().nullable()();
   TextColumn get lastSyncedAt => text().nullable()();
 
   /// 移动端新增：专注时屏幕常亮（schema v2 引入）。
   BoolColumn get screenAlwaysOn =>
       boolean().withDefault(const Constant(true))();
+
+  /// 用户手动选择的语言（schema v8 引入）；NULL = 跟随系统。
+  TextColumn get locale => text().nullable()();
 
   @override
   Set<Column<Object>> get primaryKey => <Column<Object>>{id};

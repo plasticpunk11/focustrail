@@ -7,24 +7,25 @@ import '../models/route.dart';
 import '../models/trek.dart';
 
 /// 路线选择结果（免费版搁置上限）。
+///
+/// 拒绝原因只给结构化标志；具体提示文案由 UI 用 ARB 还原。
 class TrekSelectionResult {
   const TrekSelectionResult({
     required this.ok,
     required this.treks,
-    this.reason,
+    this.pausedLimitReached = false,
   });
 
   final bool ok;
   final List<Trek> treks;
-  final String? reason;
+
+  /// 触发免费版搁置上限（UI 据此还原提示文案）。
+  final bool pausedLimitReached;
 }
 
 /// 里程换算、里程碑命中、奇遇判定、搁置上限、trek 聚合。
 class TrekProgressEngine {
   const TrekProgressEngine();
-
-  static const String pauseLimitReason =
-      '免费版最多同时搁置 3 条路线，请先完成或恢复一条搁置路线，或升级 Pro 解锁无限搁置。';
 
   List<int> newlyHitMilestoneIndices({
     required Route route,
@@ -138,7 +139,7 @@ class TrekProgressEngine {
       return TrekSelectionResult(
         ok: false,
         treks: treks,
-        reason: pauseLimitReason,
+        pausedLimitReached: true,
       );
     }
 

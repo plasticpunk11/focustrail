@@ -1,17 +1,19 @@
 /// CozyRoom 家具类型；wire 值与数据库一致。
+///
+/// 展示名不进领域层（多语言计划 D1）：由 `features/cozyroom/ui` 的
+/// `cozyFurnitureTypeName` 按类型查 ARB。
 enum CozyFurnitureType {
-  wardrobe('wardrobe', '木质衣柜'),
-  drawer('drawer', '三层抽屉柜'),
-  deskDiary('desk_diary', '书桌与日记本'),
-  bed('bed', '舒适单人床'),
-  lamp('lamp', '暖光台灯'),
-  plant('plant', '龟背竹盆栽'),
-  rug('rug', '几何编织地毯');
+  wardrobe('wardrobe'),
+  drawer('drawer'),
+  deskDiary('desk_diary'),
+  bed('bed'),
+  lamp('lamp'),
+  plant('plant'),
+  rug('rug');
 
-  const CozyFurnitureType(this.wire, this.displayName);
+  const CozyFurnitureType(this.wire);
 
   final String wire;
-  final String displayName;
 
   bool get isGroundLayer => this == rug;
 
@@ -22,7 +24,7 @@ enum CozyFurnitureType {
     for (final CozyFurnitureType type in values) {
       if (type.wire == value) return type;
     }
-    throw FormatException('未知 CozyRoom 家具类型：$value');
+    throw FormatException('未知 CozyRoom 家具类型：$value'); // i18n-ignore: 内部异常消息
   }
 }
 

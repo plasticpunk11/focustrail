@@ -131,6 +131,7 @@ class SettlementEngine {
     required int distractCount,
     ConvertRate? convertRate,
     String? tagId,
+    String? planOccurrenceId,
     TimerMode timerMode = TimerMode.countdown,
     double? plannedSeconds,
   }) => FocusSession(
@@ -146,6 +147,7 @@ class SettlementEngine {
     distractCount: distractCount,
     convertRate: convertRate ?? ConvertRate.rate100,
     tagId: tagId,
+    planOccurrenceId: planOccurrenceId,
     timerMode: timerMode,
     plannedSeconds: plannedSeconds,
   );

@@ -7,7 +7,8 @@ import '../../../domain/models/enums.dart';
 import '../../../domain/models/focus_session.dart';
 import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/journal_entry.dart';
-import '../../../domain/models/plan_block.dart';
+import '../../../domain/models/plan_item.dart';
+import '../../../domain/models/plan_occurrence_override.dart';
 import '../../../domain/models/settlement_result.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/trip_photo.dart';
@@ -23,7 +24,8 @@ import '../repositories/encounter_repository.dart';
 import '../repositories/focus_tag_repository.dart';
 import '../repositories/journal_repository.dart';
 import '../repositories/photo_repository.dart';
-import '../repositories/plan_block_repository.dart';
+import '../repositories/plan_item_repository.dart';
+import '../repositories/plan_occurrence_override_repository.dart';
 import '../repositories/session_repository.dart';
 import '../repositories/settings_repository.dart';
 import '../repositories/settlement_repository.dart';
@@ -70,7 +72,7 @@ class IoFocusStore implements FocusStore {
   }
 
   @override
-  Future<FocusTag> addFocusTag(String name) async {
+  Future<FocusTag> addFocusTag(String name, {TagColorKey? colorKey}) async {
     final String clean = name.trim();
     final String trimmed = clean.length > 10 ? clean.substring(0, 10) : clean;
     final List<FocusTag> existing = await _tags.getAll();
@@ -81,6 +83,7 @@ class IoFocusStore implements FocusStore {
       id: 'tag-custom-${DateTime.now().microsecondsSinceEpoch}',
       name: trimmed,
       iconKey: FocusTagIcon.spark,
+      colorKey: colorKey ?? _nextColor(existing),
       isCustom: true,
     );
     await _tags.insert(created);
@@ -88,15 +91,53 @@ class IoFocusStore implements FocusStore {
   }
 
   @override
+  Future<void> updateFocusTag(FocusTag tag) => _tags.update(tag);
+
+  /// 新标签按六色轮转，保证相邻标签颜色不同。
+  static TagColorKey _nextColor(List<FocusTag> existing) {
+    final int index = existing.where((FocusTag tag) => !tag.isArchived).length;
+    return TagColorKey.values[index % TagColorKey.values.length];
+  }
+
+  @override
   Future<void> deleteFocusTag(String id) async {
-    final bool removed = await _tags.deleteCustom(id);
-    if (!removed) return;
-    await clearPlanBlockTag(id);
-    final AppStateData state = await _appState.get();
-    if (state.lastTagId != id) return;
-    final List<FocusTag> remaining = await _tags.getAll();
+    final List<FocusTag> all = await _tags.getAll();
+    FocusTag? target;
+    for (final FocusTag tag in all) {
+      if (tag.id == id) {
+        target = tag;
+        break;
+      }
+    }
+    if (target == null) return;
+
+    final List<FocusTag> remaining = all
+        .where((FocusTag tag) => tag.id != id && !tag.isArchived)
+        .toList(growable: false);
     final String fallback = remaining.isEmpty ? 'tag-work' : remaining.first.id;
-    await _appState.setLastDeparturePrefs(fallback, state.lastTimerMode);
+
+    final bool referencedBySession = (await SessionRepository(
+      _db,
+    ).getAll()).any((FocusSession session) => session.tagId == id);
+    final bool referencedByItem = await PlanItemRepository(
+      _db,
+    ).hasItemsWithTag(id);
+    final bool referencedByOverride = await PlanOccurrenceOverrideRepository(
+      _db,
+    ).hasOverridesWithTag(id);
+
+    if (referencedBySession || referencedByItem || referencedByOverride) {
+      await _tags.archive(id, DateTime.now().toUtc().toIso8601String());
+      await PlanItemRepository(_db).reassignTag(id, fallback);
+      await PlanOccurrenceOverrideRepository(_db).reassignTag(id, fallback);
+    } else {
+      await _tags.delete(id);
+    }
+
+    final AppStateData state = await _appState.get();
+    if (state.lastTagId == id) {
+      await _appState.setLastDeparturePrefs(fallback, state.lastTimerMode);
+    }
   }
 
   @override
@@ -187,6 +228,7 @@ class IoFocusStore implements FocusStore {
       distractSeconds: request.distractSeconds,
       distractCount: request.distractCount,
       tagId: request.config.tagId,
+      planOccurrenceId: request.config.planOccurrenceId,
       timerMode: request.config.timerMode,
       plannedSeconds: request.config.plannedSeconds,
     );
@@ -404,36 +446,84 @@ class IoFocusStore implements FocusStore {
   }
 
   // ---------------------------------------------------------------------------
-  // 课表条目（条目级范式）：计划 / 自由两类统一存储。
+  // 日程条目（可重复）：一条规则表达多天。
   // ---------------------------------------------------------------------------
 
-  PlanBlockRepository get _planBlocks => PlanBlockRepository(_db);
+  PlanItemRepository get _planItems => PlanItemRepository(_db);
+
+  PlanOccurrenceOverrideRepository get _planOverrides =>
+      PlanOccurrenceOverrideRepository(_db);
 
   @override
-  Stream<List<PlanBlock>> watchPlanBlocks() => _planBlocks.watchAll();
+  Stream<List<PlanItem>> watchPlanItems() => _planItems.watchAll();
 
   @override
-  Future<void> markPlanBlockStarted(String blockId, {DateTime? now}) =>
-      _appState.markPlanStarted(blockId, now: now);
+  Future<void> markPlanItemStarted(String itemId, {DateTime? now}) =>
+      _appState.markPlanStarted(itemId, now: now);
 
   @override
-  Future<void> upsertPlanBlock(PlanBlock block) => _planBlocks.upsert(block);
+  Future<void> upsertPlanItem(PlanItem item) => _planItems.upsert(item);
 
   @override
-  Future<void> upsertPlanBlocks(List<PlanBlock> blocks) =>
-      _planBlocks.upsertAll(blocks);
+  Future<void> savePlanItem(
+    PlanItem item, {
+    List<PlanOccurrenceOverride> upsertOverrides =
+        const <PlanOccurrenceOverride>[],
+    List<String> deleteOverrideIds = const <String>[],
+  }) async {
+    await _db.transaction(() async {
+      await _planItems.upsert(item);
+      await _applyOverrideMutations(upsertOverrides, deleteOverrideIds);
+    });
+  }
 
   @override
-  Future<void> deletePlanBlock(String id) => _planBlocks.deleteById(id);
+  Future<void> splitPlanItem({
+    required PlanItem updatedOld,
+    required PlanItem newItem,
+    List<PlanOccurrenceOverride> upsertOverrides =
+        const <PlanOccurrenceOverride>[],
+    List<String> deleteOverrideIds = const <String>[],
+  }) async {
+    await _db.transaction(() async {
+      await _planItems.upsert(updatedOld);
+      await _planItems.upsert(newItem);
+      await _applyOverrideMutations(upsertOverrides, deleteOverrideIds);
+    });
+  }
 
   @override
-  Future<void> deletePlanBlockGroup(String groupId) =>
-      _planBlocks.deleteByGroupId(groupId);
+  Future<void> deletePlanItem(String id) async {
+    await _db.transaction(() async {
+      await _planItems.deleteById(id);
+      await _planOverrides.deleteForItem(id);
+    });
+  }
 
   @override
-  Future<void> replacePlanBlockGroup(String groupId, List<PlanBlock> blocks) =>
-      _planBlocks.replaceGroup(groupId, blocks);
+  Future<void> clearPlanItemTag(String tagId) async {
+    final List<FocusTag> remaining = (await _tags.getAll())
+        .where((FocusTag tag) => tag.id != tagId && !tag.isArchived)
+        .toList(growable: false);
+    final String fallback = remaining.isEmpty ? 'tag-work' : remaining.first.id;
+    await PlanItemRepository(_db).reassignTag(tagId, fallback);
+    await PlanOccurrenceOverrideRepository(_db).reassignTag(tagId, fallback);
+  }
 
-  @override
-  Future<void> clearPlanBlockTag(String tagId) => _planBlocks.clearTag(tagId);
+  Future<void> _applyOverrideMutations(
+    List<PlanOccurrenceOverride> upsertOverrides,
+    List<String> deleteOverrideIds,
+  ) async {
+    if (upsertOverrides.isNotEmpty) {
+      await _planOverrides.upsertAll(upsertOverrides);
+    }
+    for (final String id in deleteOverrideIds) {
+      final int separator = id.lastIndexOf('@');
+      if (separator <= 0) continue;
+      await _planOverrides.delete(
+        id.substring(0, separator),
+        id.substring(separator + 1),
+      );
+    }
+  }
 }

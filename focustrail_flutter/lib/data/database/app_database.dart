@@ -14,7 +14,8 @@ import 'tables/cozy_unlocked_collectibles.dart';
 import 'tables/focus_sessions.dart';
 import 'tables/focus_tags.dart';
 import 'tables/journal_entries.dart';
-import 'tables/plan_blocks.dart';
+import 'tables/plan_items.dart';
+import 'tables/plan_occurrence_overrides.dart';
 import 'tables/souvenirs.dart';
 import 'tables/treks.dart';
 import 'tables/trip_photos.dart';
@@ -25,8 +26,11 @@ part 'app_database.g.dart';
 
 /// 应用数据库。
 ///
-/// schema v4：新增课表 `plan_blocks` 表 + `app_settings.schedule_enabled`
-/// （v3 为 CozyRoom 用户状态表）。
+/// schema v7：日程条目重建为 `plan_items`（删除 kind/group/weekday/done），
+/// 单次例外新增 `completion_override`，标签新增颜色与软删除。
+/// schema v8：设置新增 `locale`（多语言切换，NULL = 跟随系统）。
+/// schema v9：`journal_entries` / `trip_photos` 新增 `render_ref`
+/// （拾光重建引用，NULL = 历史快照）。
 @DriftDatabase(
   tables: <Type>[
     Treks,
@@ -43,7 +47,8 @@ part 'app_database.g.dart';
     CozyFurniture,
     CozyUnlockedCollectibles,
     CozyDiaryEntries,
-    PlanBlocks,
+    PlanItems,
+    PlanOccurrenceOverrides,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -53,7 +58,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.memory() : super(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -73,9 +78,12 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(cozyDiaryEntries);
       }
       if (from < 4) {
-        await m.createTable(planBlocks);
         if (await _tableExists('app_settings')) {
-          await m.addColumn(appSettings, appSettings.scheduleEnabled);
+          await _addColumnIfMissing(
+            m,
+            appSettings,
+            appSettings.scheduleEnabled,
+          );
         }
       }
       if (from < 5) {
@@ -83,11 +91,63 @@ class AppDatabase extends _$AppDatabase {
           await m.addColumn(appState, appState.planStartedJson);
         }
       }
+      if (from < 6) {
+        if (await _tableExists('focus_sessions')) {
+          await _addColumnIfMissing(
+            m,
+            focusSessions,
+            focusSessions.planOccurrenceId,
+          );
+        }
+      }
+      if (from < 7) {
+        // 无兼容重建：旧课表结构与字段直接丢弃。
+        await customStatement('DROP TABLE IF EXISTS plan_blocks');
+        await customStatement(
+          'DROP TABLE IF EXISTS plan_occurrence_overrides',
+        );
+        await m.createTable(planItems);
+        await m.createTable(planOccurrenceOverrides);
+        if (await _tableExists('focus_tags')) {
+          await _addColumnIfMissing(m, focusTags, focusTags.colorKey);
+          await _addColumnIfMissing(m, focusTags, focusTags.archivedAt);
+          await _addColumnIfMissing(m, focusTags, focusTags.sortOrder);
+        }
+      }
+      if (from < 8) {
+        if (await _tableExists('app_settings')) {
+          await _addColumnIfMissing(m, appSettings, appSettings.locale);
+        }
+      }
+      if (from < 9) {
+        if (await _tableExists('journal_entries')) {
+          await _addColumnIfMissing(m, journalEntries, journalEntries.renderRef);
+        }
+        if (await _tableExists('trip_photos')) {
+          await _addColumnIfMissing(m, tripPhotos, tripPhotos.renderRef);
+        }
+      }
     },
     beforeOpen: (OpeningDetails details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },
   );
+
+  Future<void> _addColumnIfMissing(
+    Migrator m,
+    TableInfo<Table, dynamic> table,
+    GeneratedColumn<Object> column,
+  ) async {
+    if (await _columnExists(table.actualTableName, column.$name)) return;
+    await m.addColumn(table, column);
+  }
+
+  Future<bool> _columnExists(String table, String column) async {
+    final List<QueryRow> columns = await customSelect(
+      'PRAGMA table_info("$table")',
+    ).get();
+    return columns.any((QueryRow row) => row.read<String>('name') == column);
+  }
 
   /// 旧库是否为极简测试库（缺少某些表）时，列迁移需要存在性守卫。
   Future<bool> _tableExists(String name) async {

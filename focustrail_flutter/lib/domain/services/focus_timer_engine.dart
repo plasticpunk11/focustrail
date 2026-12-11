@@ -87,7 +87,6 @@ class FocusTimerEngine {
   );
 
   static const int countupAutoSettleMinutes = 240;
-  static const String reachedTargetBanner = '目标已完成，可以继续心流或扎营结算';
 
   final DepartureConfig config;
 
@@ -114,7 +113,6 @@ class FocusTimerEngine {
   bool isPaused;
   bool targetReached;
   bool overtimeAccepted;
-  String? awayNotice;
   int lastAnnouncedMilestoneIndex;
 
   DateTime _lastWall;
@@ -217,8 +215,9 @@ class FocusTimerEngine {
         if (pomodoroPhaseSeconds >= total - 1e-6) {
           final int completed = pomodoroCycle + 1;
           pomodoroCycle = completed;
-          final int cycles =
-              config.pomodoroCycles <= 0 ? 4 : config.pomodoroCycles;
+          final int cycles = config.pomodoroCycles <= 0
+              ? 4
+              : config.pomodoroCycles;
           pomodoroPhase = completed % cycles == 0
               ? PomodoroPhase.longBreak
               : PomodoroPhase.shortBreak;
@@ -243,7 +242,6 @@ class FocusTimerEngine {
   void pause(DateTime wallNow) {
     tick(wallNow);
     isPaused = true;
-    awayNotice = null;
   }
 
   void resume(DateTime wallNow) {
@@ -278,7 +276,6 @@ class FocusTimerEngine {
     _lastWall = wallNow;
 
     if (graceSeconds <= 0 || !focusModeSync) {
-      awayNotice = null;
       return AwayOutcome(
         awaySeconds: awaySeconds,
         counted: false,
@@ -290,7 +287,6 @@ class FocusTimerEngine {
       isPaused = true;
       distractCount += 1;
       distractSeconds += awaySeconds;
-      awayNotice = '刚刚离开页面 $awaySeconds 秒，已温和暂停，点击继续前行';
       return AwayOutcome(
         awaySeconds: awaySeconds,
         counted: false,
@@ -300,7 +296,6 @@ class FocusTimerEngine {
 
     effectiveSeconds += awaySeconds * speedMultiplier;
     _checkTargetReached();
-    awayNotice = null;
     return AwayOutcome(
       awaySeconds: awaySeconds,
       counted: true,

@@ -1,13 +1,16 @@
 import '../models/catalog.dart';
+import '../models/dayparts.dart';
 import '../models/enums.dart';
 import '../models/focus_tag.dart';
 import '../models/journal_entry.dart';
+import '../models/journal_render_ref.dart';
 import '../models/milestone.dart';
 import '../models/narrative.dart';
 import '../models/pending_moment.dart';
 import '../models/route.dart';
 import '../models/trail_moment.dart';
 import '../models/trip_photo.dart';
+import 'journal_composer.dart';
 
 /// 叙事时刻的产出（结算后写入日记/照片）。
 class MomentOutputs {
@@ -70,44 +73,27 @@ class NarrativeEngine {
     return 3;
   }
 
-  /// 优先叙事段 weatherPool[0]；无叙事时按海拔分档。
+  /// 优先叙事段 weatherPool[0]；无叙事时按海拔分档（词池来自内容层）。
   String weatherForRouteElevation(String routeId, double eleM, int segIdx) {
     final List<NarrativeSegment>? list = catalog.narratives[routeId];
     if (list != null && segIdx < list.length) {
       final List<String> pool = list[segIdx].weatherPool;
       if (pool.isNotEmpty) return pool[0];
     }
-    if (eleM >= 4500) return '高寒清冽云线';
-    if (eleM >= 2500) return '山脊薄雾微风';
-    if (eleM >= 900) return '林间爽朗微风';
-    return '晴朗谷地微风';
+    return catalog.dayparts.routeWeatherFor(eleM) ?? '';
   }
 
-  /// FocusSessionView 内的第二套海拔天气（与上者文案不同，均需保留）。
-  String weatherForAltitude(double ele) {
-    if (ele >= 4500) return '极地稀薄罡风';
-    if (ele >= 3200) return '高寒清冽云线';
-    if (ele >= 1800) return '山脊薄雾微风';
-    if (ele >= 800) return '苍翠林间微凉';
-    return '晴朗谷地微风';
-  }
+  /// FocusSessionView 内的第二套海拔天气（与上者档位/文案均不同，均需保留）。
+  String weatherForAltitude(double ele) =>
+      catalog.dayparts.focusWeatherFor(ele) ?? '';
 
-  /// 时段与情绪词。
+  /// 时段与情绪词（词池来自内容层，随 catalog 语言而变）。
   TimeOfDayLabel timeOfDayLabel(DateTime now) {
-    final int hour = now.hour;
-    if (hour >= 5 && hour < 10) {
-      return const TimeOfDayLabel(label: '清晨', moodAdj: '清朗从容');
-    }
-    if (hour >= 10 && hour < 14) {
-      return const TimeOfDayLabel(label: '午间', moodAdj: '饱满笃定');
-    }
-    if (hour >= 14 && hour < 18) {
-      return const TimeOfDayLabel(label: '午后', moodAdj: '沉静松弛');
-    }
-    if (hour >= 18 && hour < 22) {
-      return const TimeOfDayLabel(label: '暮色时分', moodAdj: '温和沉浸');
-    }
-    return const TimeOfDayLabel(label: '深夜灯下', moodAdj: '专注清寂');
+    final DaypartLabel? daypart = catalog.dayparts.labelForHour(now.hour);
+    return TimeOfDayLabel(
+      label: daypart?.label ?? '',
+      moodAdj: daypart?.moodAdj ?? '',
+    );
   }
 
   /// 到达检查点时是否触发一段拾光。
@@ -145,16 +131,19 @@ class NarrativeEngine {
         effectiveSeconds >= firstMomentSeconds + count * momentGapSeconds;
     if (!progressReached && !timeFallback) return null;
 
+    final List<NarrativeSegment> narratives = _segmentsFor(route.id);
+    if (narratives.isEmpty) return null;
     final int segIdx = segmentIndexForProgress(
       currentWalkedMeters,
       route.totalMeters,
     );
-    final List<NarrativeSegment> narratives = catalog.narrativesFor(route.id);
     final NarrativeSegment seg = segIdx < narratives.length
         ? narratives[segIdx]
         : narratives.first;
 
-    final String weather = seg.weatherPool[count % seg.weatherPool.length];
+    final String weather = seg.weatherPool.isEmpty
+        ? weatherForRouteElevation(route.id, currentElevationM, segIdx)
+        : seg.weatherPool[count % seg.weatherPool.length];
 
     Milestone nearest = route.milestones.first;
     double bestDistance = (nearest.km * 1000 - currentWalkedMeters).abs();
@@ -177,12 +166,20 @@ class NarrativeEngine {
       milestoneName: placeHint,
       elevationM: currentElevationM.roundToDouble(),
       weather: weather,
-      briefHint: '在$placeHint停了一会儿 · 拍下一张，记了几行（结束后可看）',
+      // 引擎不产出展示文案（D7）：whisper 由 UI 用 ARB 拼（focusMomentWhisper）。
+      briefHint: '',
       segmentIndex: segIdx,
       triggeredAtIso: now.toUtc().toIso8601String(),
       momentIndex: count,
       triggerEffectiveSeconds: effectiveSeconds,
     );
+  }
+
+  /// 该路线可用的叙事段：有专属叙事用专属，否则走通用拾光模板（D8）。
+  List<NarrativeSegment> _segmentsFor(String routeId) {
+    final List<NarrativeSegment> own = catalog.narrativesFor(routeId);
+    if (own.isNotEmpty) return own;
+    return catalog.genericSegments;
   }
 
   /// 结算时拼装「拾光」：每段同时产出照片与手记。
@@ -210,7 +207,13 @@ class NarrativeEngine {
       );
     }
 
-    final List<NarrativeSegment> narratives = catalog.narrativesFor(route.id);
+    final List<NarrativeSegment> narratives = _segmentsFor(route.id);
+    if (narratives.isEmpty) {
+      return const MomentOutputs(
+        journals: <JournalEntry>[],
+        photos: <TripPhoto>[],
+      );
+    }
     final NarrativeSegment firstSeg = narratives.first;
     final String nowIso = now.toUtc().toIso8601String();
 
@@ -255,30 +258,45 @@ class NarrativeEngine {
       final TimeOfDayLabel tod = timeOfDayLabel(momentTime);
       final int variant = moment.momentIndex >= 0 ? moment.momentIndex : idx;
 
-      String title = seg.journalTitles[variant % seg.journalTitles.length];
-      if (usedTitles.contains(title)) {
-        title = '${seg.placeLabel} · ${tod.label}手记';
+      final JournalComposer composer = JournalComposer(catalog: catalog);
+      MomentText text = composer.composeMoment(
+        route: route,
+        segment: seg,
+        variantIndex: variant,
+        daypartLabel: tod.label,
+      );
+      if (usedTitles.contains(text.title)) {
+        // 兜底标题模板来自内容层（可随覆盖层翻译）。
+        text = composer.composeMoment(
+          route: route,
+          segment: seg,
+          variantIndex: variant,
+          daypartLabel: tod.label,
+          forceFallbackTitle: true,
+        );
       }
-      usedTitles.add(title);
-
-      final String sensory =
-          seg.sensoryDetails[variant % seg.sensoryDetails.length];
-      final String closing =
-          seg.reflectionHooks[variant % seg.reflectionHooks.length];
-      final String content = '$sensory\n\n$closing';
+      usedTitles.add(text.title);
+      final bool isGeneric = catalog.narrativesFor(route.id).isEmpty;
+      final JournalRenderRef renderRef = composer.refFor(
+        routeId: route.id,
+        isGeneric: isGeneric,
+        segmentIndex: moment.segmentIndex,
+        momentIndex: variant,
+      );
 
       final JournalEntry journal = JournalEntry(
         id: 'journal-auto-${now.millisecondsSinceEpoch}-$idx',
         routeId: route.id,
-        title: title,
-        content: content,
+        title: text.title,
+        content: text.content,
         mood: tod.moodAdj,
         weather: moment.weather,
         createdAt: moment.triggeredAtIso,
-        locationLabel: '${route.name} · ${seg.placeLabel}',
+        locationLabel: text.locationLabel,
         elevationM: moment.elevationM,
         sessionId: sessionId,
         isAutoGenerated: true,
+        renderRef: renderRef.encode(),
       );
 
       final String photoUrl = _pickPhotoUrl(
@@ -288,18 +306,25 @@ class NarrativeEngine {
       );
       usedPhotoUrls.add(photoUrl);
 
-      final String caption =
-          seg.photoCaptions[variant % seg.photoCaptions.length];
+      final MomentText photoText = composer.composeMoment(
+        route: route,
+        segment: seg,
+        variantIndex: variant,
+        daypartLabel: tod.label,
+        forPhoto: true,
+        forceFallbackTitle: true,
+      );
       final TripPhoto photo = TripPhoto(
         id: 'photo-auto-${now.millisecondsSinceEpoch}-$idx',
         routeId: route.id,
         imageUrl: photoUrl,
-        caption: caption,
-        locationLabel: '${route.country} · ${seg.placeLabel}',
+        caption: photoText.caption,
+        locationLabel: photoText.locationLabel,
         elevationM: moment.elevationM,
         takenAt: moment.triggeredAtIso,
         sessionId: sessionId,
         isAutoGenerated: true,
+        renderRef: renderRef.encode(),
       );
 
       journals.add(journal);

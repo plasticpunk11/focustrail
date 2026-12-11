@@ -39,11 +39,35 @@ enum ConvertRate implements WireEnum {
     for (final ConvertRate rate in values) {
       if (rate.metersPerMinute == value) return rate;
     }
-    throw FormatException('未知换算率: $value');
+    throw FormatException('未知换算率: $value'); // i18n-ignore: 内部异常消息
   }
 }
 
-/// 地图样式（6 个选项保持不变）。
+/// 语言偏好（持久化到 `app_settings.locale`）。
+///
+/// `system` 表示跟随系统（DB 存 NULL）。真正的 locale 解析在展示层完成，
+/// 领域层只持有这个不依赖 Flutter 的枚举。
+enum AppLocalePref implements WireEnum {
+  system('system'),
+  zh('zh'),
+  en('en'),
+  ja('ja'),
+  zhHant('zh_Hant');
+
+  const AppLocalePref(this.wire);
+
+  @override
+  final String wire;
+
+  static AppLocalePref fromWire(String value) =>
+      _byWire(values, value, 'AppLocalePref');
+}
+
+/// 地图样式（遗留持久化字段）。
+///
+/// 底图已收敛为 GoMap 家族单一样式（随主题深浅切换，
+/// 见 `MapStyleRegistry.resolve`）；此枚举仅为兼容已存数据
+/// 的 `mapStyle` 列保留，不再被任何 UI 或底图解析读取。
 enum MapStyle implements WireEnum {
   auto('auto'),
   satellite('satellite'),
@@ -206,6 +230,29 @@ enum FocusTagIcon implements WireEnum {
       _byWire(values, value, 'FocusTagIcon');
 }
 
+/// 日程分类 / 专注标签颜色（低饱和六色）。
+enum TagColorKey implements WireEnum {
+  obsidian('obsidian'),
+  cobalt('cobalt'),
+  moss('moss'),
+  amber('amber'),
+  rose('rose'),
+  violet('violet');
+
+  const TagColorKey(this.wire);
+
+  @override
+  final String wire;
+
+  /// 未知或空值回退到 [obsidian]，避免历史数据导致解析失败。
+  static TagColorKey fromWire(String? value) {
+    for (final TagColorKey key in values) {
+      if (key.wire == value) return key;
+    }
+    return obsidian;
+  }
+}
+
 /// 奇遇类型。
 enum EncounterKind implements WireEnum {
   wildlife('wildlife'),
@@ -348,7 +395,7 @@ T _byWire<T extends Enum>(List<T> values, String wire, String label) {
     };
     if (candidate == wire) return value;
   }
-  throw FormatException('$label 未定义取值: $wire');
+  throw FormatException('$label 未定义取值: $wire'); // i18n-ignore: 内部异常消息
 }
 
 /// 让 [_byWire] 在泛型上能读取 wire 值。

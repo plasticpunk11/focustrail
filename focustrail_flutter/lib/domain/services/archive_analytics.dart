@@ -6,6 +6,10 @@ import '../models/enums.dart';
 import '../models/focus_session.dart';
 import '../models/focus_tag.dart';
 
+/// 统计范围窗口。
+///
+/// 只产出结构化时间边界与 `range` 枚举；「今日/本周」「11月25日」这类
+/// 展示串由 UI 用 `archive_l10n` 还原。
 class ArchiveRangeWindow {
   const ArchiveRangeWindow({
     required this.range,
@@ -15,8 +19,6 @@ class ArchiveRangeWindow {
     required this.end,
     required this.previousStart,
     required this.previousEnd,
-    required this.rangeLabel,
-    required this.periodName,
   });
 
   final StatsRange range;
@@ -26,8 +28,6 @@ class ArchiveRangeWindow {
   final DateTime end;
   final DateTime previousStart;
   final DateTime previousEnd;
-  final String rangeLabel;
-  final String periodName;
 }
 
 class ArchiveSummary {
@@ -50,26 +50,25 @@ class ArchiveSummary {
   final int? deltaPct;
 }
 
+/// 趋势柱；`key` 复用为展示依据（`hour-9` / 日期键 / `week-0` / `month-3`）。
 class ArchiveTrendItem {
   const ArchiveTrendItem({
     required this.key,
-    required this.label,
     required this.minutes,
     required this.sessionsCount,
     required this.isCurrent,
   });
 
   final String key;
-  final String label;
   final int minutes;
   final int sessionsCount;
   final bool isCurrent;
 }
 
+/// 热力单元格；只有结构化值，日期文案由 UI 从 `dateKey` 还原。
 class ArchiveHeatmapCell {
   const ArchiveHeatmapCell({
     required this.dateKey,
-    required this.label,
     required this.minutes,
     required this.sessionsCount,
     required this.level,
@@ -78,7 +77,6 @@ class ArchiveHeatmapCell {
   });
 
   final String dateKey;
-  final String label;
   final int minutes;
   final int sessionsCount;
   final int level;
@@ -87,10 +85,12 @@ class ArchiveHeatmapCell {
 }
 
 class ArchiveHeatmap {
-  const ArchiveHeatmap({required this.columns, required this.months});
+  const ArchiveHeatmap({required this.columns, required this.monthKeys});
 
   final List<List<ArchiveHeatmapCell>> columns;
-  final List<String> months;
+
+  /// 每列首格的月份键（`YYYY-M`），非月份切换处为空串。
+  final List<String> monthKeys;
 }
 
 class ArchiveTagItem {
@@ -128,6 +128,8 @@ class ArchiveHourlyDistribution {
   });
 
   final List<ArchiveHourlyBucket> buckets;
+
+  /// 纯数字窗口（`09:00–11:00`）或空串；提示文案由 UI 用 ARB 兜底。
   final String peakWindowLabel;
   final bool hasEnoughData;
   final int? peakStartHour;
@@ -166,7 +168,6 @@ class ArchiveAnalytics {
 
   static const String allTags = 'all';
   static const String fallbackTagId = 'tag-explore';
-  static const String fallbackTagName = '静心探索';
   static const int heatmapWeeks = 16;
 
   ArchiveRangeWindow window(StatsRange range, DateTime now) {
@@ -208,13 +209,6 @@ class ArchiveAnalytics {
       end: end,
       previousStart: previousStart,
       previousEnd: previousEnd,
-      rangeLabel: _rangeLabel(range, start, today),
-      periodName: switch (range) {
-        StatsRange.day => '今日',
-        StatsRange.week => '本周',
-        StatsRange.month => '本月',
-        StatsRange.year => '今年',
-      },
     );
   }
 
@@ -228,8 +222,7 @@ class ArchiveAnalytics {
     return rounded < 1 ? 1 : rounded;
   }
 
-  String sessionTagId(FocusSession session) =>
-      session.tagId ?? fallbackTagId;
+  String sessionTagId(FocusSession session) => session.tagId ?? fallbackTagId;
 
   List<FocusSession> filterSessions({
     required List<FocusSession> sessions,
@@ -256,10 +249,7 @@ class ArchiveAnalytics {
     final int count = scoped.length;
     final int activeDays = <String>{
       for (final FocusSession session in scoped)
-        sessionDateKey(
-          endedAt: session.endedAt,
-          startedAt: session.startedAt,
-        ),
+        sessionDateKey(endedAt: session.endedAt, startedAt: session.startedAt),
     }.length;
     final int zeroDistraction = scoped
         .where((FocusSession session) => session.distractCount == 0)
@@ -273,13 +263,9 @@ class ArchiveAnalytics {
       totalMinutes: totalMinutes,
       count: count,
       activeDays: activeDays,
-      avgDailyMin: activeDays == 0
-          ? 0
-          : (totalMinutes / activeDays).round(),
+      avgDailyMin: activeDays == 0 ? 0 : (totalMinutes / activeDays).round(),
       meters: meters,
-      purityPct: count == 0
-          ? null
-          : (zeroDistraction / count * 100).round(),
+      purityPct: count == 0 ? null : (zeroDistraction / count * 100).round(),
       deltaPct: previousMinutes == 0
           ? null
           : ((totalMinutes - previousMinutes) / previousMinutes * 100).round(),
@@ -300,7 +286,6 @@ class ArchiveAnalytics {
               .toList(growable: false);
           return ArchiveTrendItem(
             key: 'hour-$hour',
-            label: hour % 3 == 0 ? pad2(hour) : '',
             minutes: _sumMinutes(bucket),
             sessionsCount: bucket.length,
             isCurrent: hour == window.now.hour,
@@ -312,13 +297,11 @@ class ArchiveAnalytics {
           final String key = dateKey(day);
           final List<FocusSession> bucket = scoped
               .where(
-                (FocusSession session) =>
-                    dateKey(sessionTime(session)) == key,
+                (FocusSession session) => dateKey(sessionTime(session)) == key,
               )
               .toList(growable: false);
           return ArchiveTrendItem(
             key: key,
-            label: const <String>['一', '二', '三', '四', '五', '六', '日'][index],
             minutes: _sumMinutes(bucket),
             sessionsCount: bucket.length,
             isCurrent: key == dateKey(window.today),
@@ -337,11 +320,9 @@ class ArchiveAnalytics {
               .toList(growable: false);
           return ArchiveTrendItem(
             key: 'week-$index',
-            label: '${index + 1}周',
             minutes: _sumMinutes(bucket),
             sessionsCount: bucket.length,
-            isCurrent:
-                window.today.day >= fromDay && window.today.day <= toDay,
+            isCurrent: window.today.day >= fromDay && window.today.day <= toDay,
           );
         });
       case StatsRange.year:
@@ -350,13 +331,11 @@ class ArchiveAnalytics {
           final List<FocusSession> bucket = scoped
               .where((FocusSession session) {
                 final DateTime time = sessionTime(session);
-                return time.year == window.today.year &&
-                    time.month == month;
+                return time.year == window.today.year && time.month == month;
               })
               .toList(growable: false);
           return ArchiveTrendItem(
             key: 'month-$month',
-            label: '$month月',
             minutes: _sumMinutes(bucket),
             sessionsCount: bucket.length,
             isCurrent: month == window.today.month,
@@ -413,19 +392,14 @@ class ArchiveAnalytics {
     final Map<String, String> tagNameMap = <String, String>{
       for (final FocusTag tag in tags) tag.id: tag.name,
     };
-    final List<List<ArchiveHeatmapCell>> columns =
-        <List<ArchiveHeatmapCell>>[];
-    final List<String> months = <String>[];
+    final List<List<ArchiveHeatmapCell>> columns = <List<ArchiveHeatmapCell>>[];
+    final List<String> monthKeys = <String>[];
     String previousMonthKey = '';
 
     for (int week = 0; week < heatmapWeeks; week += 1) {
       final DateTime columnStart = _addDays(start, week * 7);
       final String monthKey = '${columnStart.year}-${columnStart.month}';
-      months.add(
-        week == 0 || monthKey != previousMonthKey
-            ? '${columnStart.month}月'
-            : '',
-      );
+      monthKeys.add(week == 0 || monthKey != previousMonthKey ? monthKey : '');
       previousMonthKey = monthKey;
 
       final List<ArchiveHeatmapCell> column = <ArchiveHeatmapCell>[];
@@ -457,13 +431,12 @@ class ArchiveAnalytics {
               bestId = entry.key;
             }
           }
-          topTagName = tagNameMap[bestId] ?? fallbackTagName;
+          topTagName = tagNameMap[bestId] ?? '';
         }
 
         column.add(
           ArchiveHeatmapCell(
             dateKey: key,
-            label: formatMonthDay(date),
             minutes: minutes,
             sessionsCount: count,
             level: level,
@@ -475,7 +448,7 @@ class ArchiveAnalytics {
       columns.add(column);
     }
 
-    return ArchiveHeatmap(columns: columns, months: months);
+    return ArchiveHeatmap(columns: columns, monthKeys: monthKeys);
   }
 
   List<ArchiveTagItem> buildTagBreakdown({
@@ -518,7 +491,7 @@ class ArchiveAnalytics {
       for (final MapEntry<String, int> entry in entries)
         ArchiveTagItem(
           tagId: entry.key,
-          name: tagNameMap[entry.key] ?? fallbackTagName,
+          name: tagNameMap[entry.key] ?? '',
           minutes: entry.value,
           pct: totalMinutes == 0
               ? 0
@@ -527,9 +500,7 @@ class ArchiveAnalytics {
     ];
   }
 
-  ArchiveHourlyDistribution buildHourly({
-    required List<FocusSession> scoped,
-  }) {
+  ArchiveHourlyDistribution buildHourly({required List<FocusSession> scoped}) {
     final List<int> minutes = List<int>.filled(24, 0);
     final List<int> counts = List<int>.filled(24, 0);
     for (final FocusSession session in scoped) {
@@ -560,7 +531,7 @@ class ArchiveAnalytics {
       ),
       peakWindowLabel: hasEnoughData
           ? '${pad2(peakHour)}:00–${pad2(peakHour + 2)}:00'
-          : '暂无足够记录',
+          : '',
       hasEnoughData: hasEnoughData,
       peakStartHour: hasEnoughData ? peakHour : null,
     );
@@ -643,16 +614,10 @@ class ArchiveAnalytics {
 
     return ArchiveAnalyticsData(
       window: window,
-      summary: buildSummary(
-        scoped: periodSessions,
-        previous: previousSessions,
-      ),
+      summary: buildSummary(scoped: periodSessions, previous: previousSessions),
       trendItems: trendItems,
       heatmap: heatmap,
-      tagItems: buildTagBreakdown(
-        scopedAllTags: allPeriodSessions,
-        tags: tags,
-      ),
+      tagItems: buildTagBreakdown(scopedAllTags: allPeriodSessions, tags: tags),
       hourly: hourly,
       periodSessions: _sortedByEndedDesc(periodSessions),
       hasAnySessions: sessions.isNotEmpty,
@@ -679,18 +644,6 @@ class ArchiveAnalytics {
     return sorted;
   }
 
-  String _rangeLabel(StatsRange range, DateTime start, DateTime today) {
-    switch (range) {
-      case StatsRange.day:
-        return formatMonthDay(today);
-      case StatsRange.week:
-      case StatsRange.month:
-        return '${formatMonthDay(start)}—${formatMonthDay(today)}';
-      case StatsRange.year:
-        return '${today.year}年';
-    }
-  }
-
   DateTime _startOfWeek(DateTime day) =>
       _addDays(day, -(day.weekday - DateTime.monday));
 
@@ -699,3 +652,4 @@ class ArchiveAnalytics {
 
   DateTime _nextDay(DateTime day) => _addDays(day, 1);
 }
+

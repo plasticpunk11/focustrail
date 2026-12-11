@@ -17,6 +17,7 @@ class FocusSession {
     required this.distractCount,
     required this.convertRate,
     this.tagId,
+    this.planOccurrenceId,
     this.timerMode,
     this.plannedSeconds,
   });
@@ -42,6 +43,7 @@ class FocusSession {
       jsonInt(json['convertRate'], 'session.convertRate'),
     ),
     tagId: jsonNullableString(json, 'tagId'),
+    planOccurrenceId: jsonNullableString(json, 'planOccurrenceId'),
     timerMode: json['timerMode'] == null
         ? null
         : TimerMode.fromWire(
@@ -66,6 +68,7 @@ class FocusSession {
   /// 历史会话换算率；新会话统一记录 100 米/分钟。
   final ConvertRate convertRate;
   final String? tagId;
+  final String? planOccurrenceId;
   final TimerMode? timerMode;
   final double? plannedSeconds;
 
@@ -82,6 +85,7 @@ class FocusSession {
     'distractCount': distractCount,
     'convertRate': convertRate.metersPerMinute,
     if (tagId != null) 'tagId': tagId,
+    if (planOccurrenceId != null) 'planOccurrenceId': planOccurrenceId,
     if (timerMode != null) 'timerMode': timerMode!.wire,
     if (plannedSeconds != null) 'plannedSeconds': plannedSeconds,
   };
@@ -99,6 +103,7 @@ class FocusSession {
     int? distractCount,
     ConvertRate? convertRate,
     String? tagId,
+    String? planOccurrenceId,
     TimerMode? timerMode,
     double? plannedSeconds,
   }) => FocusSession(
@@ -114,6 +119,7 @@ class FocusSession {
     distractCount: distractCount ?? this.distractCount,
     convertRate: convertRate ?? this.convertRate,
     tagId: tagId ?? this.tagId,
+    planOccurrenceId: planOccurrenceId ?? this.planOccurrenceId,
     timerMode: timerMode ?? this.timerMode,
     plannedSeconds: plannedSeconds ?? this.plannedSeconds,
   );
@@ -133,6 +139,7 @@ class FocusSession {
       other.distractCount == distractCount &&
       other.convertRate == convertRate &&
       other.tagId == tagId &&
+      other.planOccurrenceId == planOccurrenceId &&
       other.timerMode == timerMode &&
       other.plannedSeconds == plannedSeconds;
 
@@ -150,6 +157,7 @@ class FocusSession {
     distractCount,
     convertRate,
     tagId,
+    planOccurrenceId,
     timerMode,
     plannedSeconds,
   ]);

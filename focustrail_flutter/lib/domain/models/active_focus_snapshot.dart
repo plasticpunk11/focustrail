@@ -125,12 +125,13 @@ class ActiveFocusSnapshot {
       'baseEffectiveSeconds': baseEffectiveSeconds,
       'baseMetersEarned': baseMetersEarned,
     },
-    if (pomodoroCycle > 0 || pomodoroPhaseSeconds > 0 || pomodoroPhase != 'focus')
-      ...<String, Object?>{
-        'pomodoroPhase': pomodoroPhase,
-        'pomodoroPhaseSeconds': pomodoroPhaseSeconds,
-        'pomodoroCycle': pomodoroCycle,
-      },
+    if (pomodoroCycle > 0 ||
+        pomodoroPhaseSeconds > 0 ||
+        pomodoroPhase != 'focus') ...<String, Object?>{
+      'pomodoroPhase': pomodoroPhase,
+      'pomodoroPhaseSeconds': pomodoroPhaseSeconds,
+      'pomodoroCycle': pomodoroCycle,
+    },
   };
 
   ActiveFocusSnapshot copyWith({

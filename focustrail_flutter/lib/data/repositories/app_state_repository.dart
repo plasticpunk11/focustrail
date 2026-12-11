@@ -56,14 +56,14 @@ class AppStateRepository {
       update((AppStateData s) => s.copyWith(clearActiveFocusSnapshot: true));
 
   /// 标记某课表条目「当天已出发」，并顺带清理非当天的旧记录。
-  Future<void> markPlanStarted(String blockId, {DateTime? now}) =>
+  Future<void> markPlanStarted(String itemId, {DateTime? now}) =>
       update((AppStateData s) {
         final String today = dateKey((now ?? DateTime.now()).toLocal());
         final Map<String, String> next = <String, String>{
           for (final MapEntry<String, String> e in s.planStarted.entries)
             if (e.value == today) e.key: e.value,
         };
-        next[blockId] = today;
+        next[itemId] = today;
         return s.copyWith(planStarted: next);
       });
 

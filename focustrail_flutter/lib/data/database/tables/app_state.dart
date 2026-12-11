@@ -16,7 +16,7 @@ class AppState extends Table {
   /// JSON 化的 `ActiveFocusSnapshot`。
   TextColumn get activeFocusSnapshot => text().nullable()();
 
-  /// JSON：课表条目「当天已出发」记录（`blockId -> yyyy-MM-dd`），提醒抑制用。
+  /// JSON：日程条目「当天已出发」记录（`itemId -> yyyy-MM-dd`），提醒抑制用。
   TextColumn get planStartedJson => text().withDefault(const Constant('{}'))();
 
   @override

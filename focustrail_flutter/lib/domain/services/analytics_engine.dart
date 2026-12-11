@@ -7,10 +7,11 @@ import '../models/focus_session.dart';
 import '../models/focus_tag.dart';
 
 /// 热力图单元格。
+///
+/// 只产出结构化值（日期键/分钟/等级），展示文案由 UI 按 locale 还原。
 class HeatmapCell {
   const HeatmapCell({
     required this.dateKey,
-    required this.label,
     required this.minutes,
     required this.sessionsCount,
     required this.level,
@@ -18,7 +19,6 @@ class HeatmapCell {
   });
 
   final String dateKey;
-  final String label;
   final int minutes;
   final int sessionsCount;
   final int level;
@@ -26,7 +26,6 @@ class HeatmapCell {
 
   Map<String, Object?> toJson() => <String, Object?>{
     'dateKey': dateKey,
-    'label': label,
     'minutes': minutes,
     'sessionsCount': sessionsCount,
     'level': level,
@@ -35,24 +34,23 @@ class HeatmapCell {
 }
 
 /// 趋势柱。
+///
+/// 只产出 `key`（日期键 / `YYYY-MM` / 周起点），轴标签由 UI 格式化。
 class TrendBarItem {
   const TrendBarItem({
     required this.key,
-    required this.label,
     required this.minutes,
     required this.meters,
     required this.sessionsCount,
   });
 
   final String key;
-  final String label;
   final int minutes;
   final double meters;
   final int sessionsCount;
 
   Map<String, Object?> toJson() => <String, Object?>{
     'key': key,
-    'label': label,
     'minutes': minutes,
     'meters': meters,
     'sessionsCount': sessionsCount,
@@ -107,6 +105,9 @@ class HourlyBucket {
 }
 
 /// 时段分布结果。
+///
+/// `peakWindowLabel` 只承载纯数字窗口（如 `09:00–11:00`）或空串，
+/// 「暂无足够记录」等提示由 UI 按 ARB 兜底。
 class HourlyDistribution {
   const HourlyDistribution({
     required this.buckets,
@@ -145,7 +146,6 @@ class AnalyticsEngine {
 
   static const String allTags = 'all';
   static const String fallbackTagId = 'tag-explore';
-  static const String fallbackTagName = '静心探索';
 
   DateTime _now(DateTime? now) => now == null ? DateTime.now() : now.toLocal();
 
@@ -316,13 +316,12 @@ class AnalyticsEngine {
               bestId = entry.key;
             }
           }
-          topTagName = tagNameMap[bestId] ?? fallbackTagName;
+          topTagName = tagNameMap[bestId] ?? '';
         }
 
         column.add(
           HeatmapCell(
             dateKey: key,
-            label: '${cur.month}月${cur.day}日',
             minutes: minutes,
             sessionsCount: sessionsCount,
             level: level,
@@ -369,7 +368,6 @@ class AnalyticsEngine {
         items.add(
           TrendBarItem(
             key: key,
-            label: '${d.month}/${d.day}',
             minutes: sessMins > fallbackMins ? sessMins : fallbackMins,
             meters: daySessions.fold<double>(
               0,
@@ -412,7 +410,6 @@ class AnalyticsEngine {
         items.add(
           TrendBarItem(
             key: dateKey(start),
-            label: w == 0 ? '本周' : '${start.month}/${start.day}',
             minutes: mins,
             meters: weekSessions.fold<double>(
               0,
@@ -436,7 +433,6 @@ class AnalyticsEngine {
         items.add(
           TrendBarItem(
             key: ym,
-            label: '${d.month}月',
             minutes: monthSessions.fold<int>(
               0,
               (int acc, FocusSession s) =>
@@ -463,7 +459,6 @@ class AnalyticsEngine {
       items.add(
         TrendBarItem(
           key: ym,
-          label: '${m + 1}月',
           minutes: monthSessions.fold<int>(
             0,
             (int acc, FocusSession s) =>
@@ -524,7 +519,7 @@ class AnalyticsEngine {
       items.add(
         TagBreakdownItem(
           tagId: entry.key,
-          name: tagNameMap[entry.key] ?? fallbackTagName,
+          name: tagNameMap[entry.key] ?? '',
           minutes: entry.value.minutes,
           meters: entry.value.meters,
           sessionsCount: entry.value.count,
@@ -589,7 +584,7 @@ class AnalyticsEngine {
       ),
       peakWindowLabel: bestSum > 0
           ? '${pad2(bestHour)}:00–${pad2(bestHour + 2)}:00'
-          : '暂无足够记录',
+          : '',
     );
   }
 }

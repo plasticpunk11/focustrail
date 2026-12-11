@@ -51,13 +51,13 @@ class WebMemoryAppState extends Notifier<AppStateData> {
   }
 
   /// 记录课表条目「当天已出发」（内存态）。
-  void markPlanStarted(String blockId, {DateTime? now}) {
+  void markPlanStarted(String itemId, {DateTime? now}) {
     final String today = dateKey((now ?? DateTime.now()).toLocal());
     final Map<String, String> next = <String, String>{
       for (final MapEntry<String, String> e in state.planStarted.entries)
         if (e.value == today) e.key: e.value,
     };
-    next[blockId] = today;
+    next[itemId] = today;
     state = state.copyWith(planStarted: next);
   }
 
