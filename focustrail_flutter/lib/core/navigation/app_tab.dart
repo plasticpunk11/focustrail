@@ -1,6 +1,6 @@
 import '../../l10n/generated/app_localizations.dart';
 
-/// 5 个主 Tab。路由路径与 Web 端 `TabKey` 一一对应。
+/// 5 个主 Tab：与 Web 端 `TabKey` 对应，另含 Flutter 新增的 schedule。
 ///
 /// 覆盖层不在此枚举：所有覆盖层由 `OverlayController` 单一来源管理
 /// （迁移计划 §3 规则 6）。

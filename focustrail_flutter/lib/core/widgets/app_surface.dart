@@ -1,13 +1,14 @@
-import 'package:flutter/services.dart' show KeyDownEvent, LogicalKeyboardKey;
 import 'package:flutter/widgets.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+
+import 'app_pressable.dart';
 
 /// 标准卡片容器：shadcn ShadCard 的薄封装。
 ///
 /// 卡片统一 16dp 圆角（控件 10dp 由主题负责），内容 padding 可覆盖。
-/// [onTap] 非空时增加 Focus + Semantics + 键盘激活（迁移计划 §5.5），
-/// 按压反馈用 AnimatedScale，不改变布局边界。
-class AppSurface extends StatefulWidget {
+/// [onTap] 非空时通过 [AppPressable] 统一 Focus / Semantics / 键盘激活，
+/// 按压反馈用 0.99 缩放，不改变布局边界。
+class AppSurface extends StatelessWidget {
   const AppSurface({
     super.key,
     required this.child,
@@ -22,47 +23,18 @@ class AppSurface extends StatefulWidget {
   final String? semanticsLabel;
 
   @override
-  State<AppSurface> createState() => _AppSurfaceState();
-}
-
-class _AppSurfaceState extends State<AppSurface> {
-  bool _pressed = false;
-
-  @override
   Widget build(BuildContext context) {
     final ShadCard card = ShadCard(
-      padding: widget.padding,
+      padding: padding,
       radius: const BorderRadius.all(Radius.circular(16)),
-      child: widget.child,
+      child: child,
     );
-    if (widget.onTap == null) return card;
-
-    return Semantics(
-      button: true,
-      enabled: true,
-      label: widget.semanticsLabel,
-      child: Focus(
-        onKeyEvent: (FocusNode node, KeyEvent event) {
-          if (event is KeyDownEvent &&
-              (event.logicalKey == LogicalKeyboardKey.enter ||
-                  event.logicalKey == LogicalKeyboardKey.space)) {
-            widget.onTap!();
-            return KeyEventResult.handled;
-          }
-          return KeyEventResult.ignored;
-        },
-        child: GestureDetector(
-          onTap: widget.onTap,
-          onTapDown: (_) => setState(() => _pressed = true),
-          onTapUp: (_) => setState(() => _pressed = false),
-          onTapCancel: () => setState(() => _pressed = false),
-          child: AnimatedScale(
-            scale: _pressed ? 0.99 : 1,
-            duration: const Duration(milliseconds: 120),
-            child: card,
-          ),
-        ),
-      ),
+    if (onTap == null) return card;
+    return AppPressable(
+      onTap: onTap,
+      semanticsLabel: semanticsLabel,
+      pressedScale: 0.99,
+      child: card,
     );
   }
 }

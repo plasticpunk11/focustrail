@@ -5,12 +5,7 @@ abstract interface class NotificationService {
   /// 初始化通道；[onTap] 为通知点击回调（payload 原样透传）。
   Future<void> initialize({void Function(String payload)? onTap});
 
-  Future<void> showTargetReached({
-    required String routeName,
-    required int minutes,
-    required String title,
-    required String body,
-  });
+  Future<void> showTargetReached({required String title, required String body});
 
   /// 重排课表提醒：先取消旧的课表提醒，再按请求逐条调度。
   Future<void> schedulePlanReminders(List<PlanReminderRequest> requests);
@@ -30,8 +25,6 @@ class NoopNotificationService implements NotificationService {
 
   @override
   Future<void> showTargetReached({
-    required String routeName,
-    required int minutes,
     required String title,
     required String body,
   }) async {}

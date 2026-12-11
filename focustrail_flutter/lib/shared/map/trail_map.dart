@@ -9,12 +9,12 @@ import 'package:maplibre_gl/maplibre_gl.dart';
 
 import '../../core/theme/design_tokens.dart';
 import '../../core/theme/text_styles.dart';
-import '../../core/utils/geo.dart';
 import '../../domain/models/enums.dart';
 import '../../domain/models/landmark.dart';
 import '../../domain/models/milestone.dart';
 import '../../domain/models/party.dart';
 import '../../domain/models/route.dart';
+import '../../domain/services/track_geometry.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../party/party_avatar.dart';
 import 'debug_camera_panel.dart';
@@ -119,7 +119,6 @@ class TrailMap extends StatefulWidget {
   final ValueChanged<String>? onSelectRoute;
   final ValueChanged<List<String>>? onVisibleRoutesChange;
 
-
   /// 选中路线的屏幕锚点（用于探索页内联气泡跟随标记）。
   final ValueChanged<Offset?>? onSelectedRouteAnchor;
 
@@ -175,7 +174,6 @@ class _TrailMapState extends State<TrailMap>
   Timer? _visibleTimer;
   Timer? _hintTimer;
   Timer? _followTimer;
-
 
   final ValueNotifier<List<_ProjectedMarker>> _projectedNotifier =
       ValueNotifier<List<_ProjectedMarker>>(const <_ProjectedMarker>[]);
@@ -361,7 +359,6 @@ class _TrailMapState extends State<TrailMap>
     final bool focusSoft =
         _isFocus && focusUsesFlatBasemap(widget.animationQuality);
     final MapStyleSpec spec = MapStyleRegistry.resolve(
-
       theme: widget.theme,
       focusMode: _isFocus && !focusSoft,
     );
@@ -395,7 +392,10 @@ class _TrailMapState extends State<TrailMap>
           Positioned(
             left: 10,
             bottom: 10,
-            child: _Chip(label: AppLocalizations.of(context).mapOfflineIllustration, tokens: tokens),
+            child: _Chip(
+              label: AppLocalizations.of(context).mapOfflineIllustration,
+              tokens: tokens,
+            ),
           ),
           _buildToolbar(tokens),
         ],
@@ -444,27 +444,31 @@ class _TrailMapState extends State<TrailMap>
             Positioned.fill(
               child: ValueListenableBuilder<List<_ProjectedMarker>>(
                 valueListenable: _projectedNotifier,
-                builder: (
-                  BuildContext context,
-                  List<_ProjectedMarker> projected,
-                  Widget? child,
-                ) {
-                  if (projected.isEmpty) return const SizedBox.shrink();
-                  return Stack(
-                    clipBehavior: Clip.none,
-                    children: <Widget>[
-                      for (final _ProjectedMarker marker in projected)
-                        _buildMarker(marker, palette, tokens),
-                    ],
-                  );
-                },
+                builder:
+                    (
+                      BuildContext context,
+                      List<_ProjectedMarker> projected,
+                      Widget? child,
+                    ) {
+                      if (projected.isEmpty) return const SizedBox.shrink();
+                      return Stack(
+                        clipBehavior: Clip.none,
+                        children: <Widget>[
+                          for (final _ProjectedMarker marker in projected)
+                            _buildMarker(marker, palette, tokens),
+                        ],
+                      );
+                    },
               ),
             ),
             if (_styleFailed)
               Positioned(
                 left: 10,
                 bottom: 10,
-                child: _Chip(label: AppLocalizations.of(context).mapOfflineMode, tokens: tokens),
+                child: _Chip(
+                  label: AppLocalizations.of(context).mapOfflineMode,
+                  tokens: tokens,
+                ),
               ),
             if (_hint != null)
               Positioned(
@@ -571,7 +575,12 @@ class _TrailMapState extends State<TrailMap>
     ];
     if (points.isEmpty) return globalTrailBounds;
     final MapViewBounds b = MapViewBounds.fromPoints(points);
-    return GeoBounds(south: b.south, west: b.west, north: b.north, east: b.east);
+    return GeoBounds(
+      south: b.south,
+      west: b.west,
+      north: b.north,
+      east: b.east,
+    );
   }
 
   GeoBounds _routeBounds(Route? route) {
@@ -612,7 +621,6 @@ class _TrailMapState extends State<TrailMap>
         _isFocus && focusUsesFlatBasemap(widget.animationQuality);
     final bool detailedFocus = _isFocus && !focusSoft;
     final MapStyleSpec spec = MapStyleRegistry.resolve(
-
       theme: widget.theme,
       focusMode: detailedFocus,
     );
@@ -1085,7 +1093,6 @@ class _TrailMapState extends State<TrailMap>
   }
 
   void _applyProjected(List<_ProjectedMarker> markers) {
-
     _projectedNotifier.value = markers;
   }
 
@@ -1120,23 +1127,23 @@ class _TrailMapState extends State<TrailMap>
             ),
           );
         }
-          if (_zoom < 5) {
-            specs.addAll(
-              buildRegionCapsuleMarkers(
-                routes: widget.routes,
-                l10n: AppLocalizations.of(context),
-              ),
-            );
-          } else {
-            specs.addAll(
-              buildRouteEndpointMarkers(
-                routes: widget.routes,
-                completedRouteIds: widget.completedRouteIds,
-                selectedRouteId: widget.selectedRouteId,
-                includeEnd: _zoom >= 8,
-              ),
-            );
-          }
+        if (_zoom < 5) {
+          specs.addAll(
+            buildRegionCapsuleMarkers(
+              routes: widget.routes,
+              l10n: AppLocalizations.of(context),
+            ),
+          );
+        } else {
+          specs.addAll(
+            buildRouteEndpointMarkers(
+              routes: widget.routes,
+              completedRouteIds: widget.completedRouteIds,
+              selectedRouteId: widget.selectedRouteId,
+              includeEnd: _zoom >= 8,
+            ),
+          );
+        }
       case TrailMapMode.footprint:
         specs.addAll(
           buildRouteStartMarkers(
@@ -1808,8 +1815,16 @@ class _FinishFlagPainter extends CustomPainter {
       ..strokeWidth = 1.8
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke;
-    canvas.drawLine(Offset(px, s.height * 0.10), Offset(px, s.height * 0.92), haloStroke);
-    canvas.drawLine(Offset(px, s.height * 0.10), Offset(px, s.height * 0.92), pole);
+    canvas.drawLine(
+      Offset(px, s.height * 0.10),
+      Offset(px, s.height * 0.92),
+      haloStroke,
+    );
+    canvas.drawLine(
+      Offset(px, s.height * 0.10),
+      Offset(px, s.height * 0.92),
+      pole,
+    );
     final Path flag = Path()
       ..moveTo(px, s.height * 0.08)
       ..lineTo(s.width * 0.92, s.height * 0.22)
@@ -2247,7 +2262,6 @@ class _Chip extends StatelessWidget {
   }
 }
 
-
 class _ZoomControls extends StatelessWidget {
   const _ZoomControls({
     required this.tokens,
@@ -2288,12 +2302,24 @@ class _ZoomControls extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          button(LucideIcons.plus, AppLocalizations.of(context).mapZoomIn, onZoomIn),
+          button(
+            LucideIcons.plus,
+            AppLocalizations.of(context).mapZoomIn,
+            onZoomIn,
+          ),
           Container(height: 1, color: tokens.hairline),
-          button(LucideIcons.minus, AppLocalizations.of(context).mapZoomOut, onZoomOut),
+          button(
+            LucideIcons.minus,
+            AppLocalizations.of(context).mapZoomOut,
+            onZoomOut,
+          ),
           if (showGlobe) ...<Widget>[
             Container(height: 1, color: tokens.hairline),
-            button(LucideIcons.globe, AppLocalizations.of(context).mapGlobalOverview, onGlobe),
+            button(
+              LucideIcons.globe,
+              AppLocalizations.of(context).mapGlobalOverview,
+              onGlobe,
+            ),
           ],
         ],
       ),

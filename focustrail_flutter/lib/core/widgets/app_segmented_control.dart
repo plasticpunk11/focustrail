@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import 'app_pressable.dart';
 
 /// 短选项分段控件：纯 Flutter 实现。
 ///
@@ -51,8 +52,7 @@ class AppSegmentedControl<T extends Object> extends StatefulWidget {
   final bool expand;
 
   @override
-  State<AppSegmentedControl<T>> createState() =>
-      _AppSegmentedControlState<T>();
+  State<AppSegmentedControl<T>> createState() => _AppSegmentedControlState<T>();
 }
 
 class _AppSegmentedControlState<T extends Object>
@@ -118,10 +118,7 @@ class _AppSegmentedControlState<T extends Object>
       if (target != index) _focusNodes[target].requestFocus();
       return KeyEventResult.handled;
     }
-    if (key == LogicalKeyboardKey.space ||
-        key == LogicalKeyboardKey.enter ||
-        key == LogicalKeyboardKey.numpadEnter ||
-        key == LogicalKeyboardKey.select) {
+    if (isActivationKey(key)) {
       _select(_keys[index]);
       return KeyEventResult.handled;
     }
@@ -298,9 +295,7 @@ class _SegmentChipState extends State<_SegmentChip> {
         : widget.foreground;
 
     return MouseRegion(
-      cursor: widget.enabled
-          ? SystemMouseCursors.click
-          : MouseCursor.defer,
+      cursor: widget.enabled ? SystemMouseCursors.click : MouseCursor.defer,
       onEnter: (_) {
         if (widget.enabled) setState(() => _hovered = true);
       },

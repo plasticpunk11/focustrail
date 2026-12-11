@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
-import '../../core/utils/geo.dart';
 import '../../domain/models/landmark.dart';
 import '../../domain/models/milestone.dart';
 import '../../domain/models/party.dart';
 import '../../domain/models/route.dart';
+import '../../domain/services/track_geometry.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 /// 运行期创建的图层 / 数据源 id（附录 C.8：仅允许 `trail-*` / `hiker-*`）。
@@ -273,7 +273,13 @@ List<TrailMarkerSpec> buildRouteEndpointMarkers({
     if (route.coordinates.length < 2) continue;
     final bool isLoop = routeIsLoop(route);
     result.add(
-      _endpointFor(route, completedRouteIds, selectedRouteId, false, loop: isLoop),
+      _endpointFor(
+        route,
+        completedRouteIds,
+        selectedRouteId,
+        false,
+        loop: isLoop,
+      ),
     );
     if (!isLoop && includeEnd) {
       result.add(_endpointFor(route, completedRouteIds, selectedRouteId, true));
@@ -397,7 +403,7 @@ List<TrailMarkerSpec> buildRouteEndpointMarkersLod({
           completedRouteIds,
           selectedRouteId,
           endpoint.isEnd,
-        loop: routeIsLoop(endpoint.route),
+          loop: routeIsLoop(endpoint.route),
         ),
       );
       continue;
@@ -514,24 +520,26 @@ List<TrailMarkerSpec> buildRegionCapsuleMarkers({
       if (p.lng > agg.maxLng) agg.maxLng = p.lng;
     }
   }
-  return groups.values.map((_RegionAgg g) {
-    return TrailMarkerSpec(
-      id: 'region-${g.name}',
-      point: LatLngPoint(
-        lat: g.n > 0 ? g.sumLat / g.n : (g.minLat + g.maxLat) / 2,
-        lng: g.n > 0 ? g.sumLng / g.n : (g.minLng + g.maxLng) / 2,
-        ele: 0,
-      ),
-      kind: TrailMarkerKind.regionCapsule,
-      zIndex: 500,
-      label: _regionLabel(l10n, g.name),
-      clusterCount: g.count,
-      boundsMinLat: g.minLat,
-      boundsMinLng: g.minLng,
-      boundsMaxLat: g.maxLat,
-      boundsMaxLng: g.maxLng,
-    );
-  }).toList(growable: false);
+  return groups.values
+      .map((_RegionAgg g) {
+        return TrailMarkerSpec(
+          id: 'region-${g.name}',
+          point: LatLngPoint(
+            lat: g.n > 0 ? g.sumLat / g.n : (g.minLat + g.maxLat) / 2,
+            lng: g.n > 0 ? g.sumLng / g.n : (g.minLng + g.maxLng) / 2,
+            ele: 0,
+          ),
+          kind: TrailMarkerKind.regionCapsule,
+          zIndex: 500,
+          label: _regionLabel(l10n, g.name),
+          clusterCount: g.count,
+          boundsMinLat: g.minLat,
+          boundsMinLng: g.minLng,
+          boundsMaxLat: g.maxLat,
+          boundsMaxLng: g.maxLng,
+        );
+      })
+      .toList(growable: false);
 }
 
 /// 概览地名标签（探索 zoom < 8 / 足迹仅已完成）。
@@ -594,6 +602,7 @@ TrailMarkerSpec buildHikerMarker(TrackPosition position) => TrailMarkerSpec(
   kind: TrailMarkerKind.hiker,
   zIndex: 500,
 );
+
 /// 结伴徒步地图上的一个成员（自己或队友），位置由【本场】`runWalkedMeters`
 /// 换算，绝不叠加历史 `Trek.walkedMeters`。
 class TrailTeammate {

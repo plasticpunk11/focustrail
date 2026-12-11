@@ -1,9 +1,11 @@
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../domain/models/plan_reminder_request.dart';
+import '../../domain/services/reminder_payload.dart';
 import 'notification_service_base.dart';
 
 /// 移动端系统通知（目标达成 + 课表到点提醒）。
@@ -18,8 +20,13 @@ class IoNotificationService implements NotificationService {
 
   bool _initialized = false;
   bool _tzReady = false;
+  String? _localTzId;
 
-  static const String schedulePrefix = 'schedule:';
+  /// 系统 pending 通知上限（iOS 64 条，含目标达成通知），留出余量。
+  static const int _maxScheduledReminders = 60;
+
+  /// 达成通知的进程内自增 id（与日程提醒 id 分区间）。
+  int _targetNotificationSeq = 0;
 
   static const AndroidInitializationSettings _android =
       AndroidInitializationSettings('@mipmap/ic_launcher');
@@ -45,6 +52,7 @@ class IoNotificationService implements NotificationService {
     try {
       final TimezoneInfo info = await FlutterTimezone.getLocalTimezone();
       tz.setLocalLocation(tz.getLocation(info.identifier));
+      _localTzId = info.identifier;
     } on Object {
       // 插件不可用：用固定偏移量构造一个等效 Location。
       _useFixedOffsetFallback();
@@ -101,15 +109,16 @@ class IoNotificationService implements NotificationService {
 
   @override
   Future<void> showTargetReached({
-    required String routeName,
-    required int minutes,
     required String title,
     required String body,
   }) async {
     await initialize();
     try {
+      // 达成通知与日程提醒共用 32 位 id 空间：提醒占 1..0x3FFFFFFF，
+      // 达成通知从 0x40000000 起自增，避免互相覆盖。
+      _targetNotificationSeq = (_targetNotificationSeq + 1) & 0x3FFFFFFF;
       await _plugin.show(
-        DateTime.now().millisecondsSinceEpoch & 0x7FFFFFFF,
+        0x40000000 + _targetNotificationSeq,
         title,
         body,
         const NotificationDetails(
@@ -132,13 +141,54 @@ class IoNotificationService implements NotificationService {
     }
   }
 
+  /// 设备时区变化（用户改时区 / 旅行）后重新对齐本地时区。
+  ///
+  /// 只在时区标识真正变化时才 `setLocalLocation`，避免每次重排都重建 location。
+  Future<void> _syncTimezone() async {
+    try {
+      final TimezoneInfo info = await FlutterTimezone.getLocalTimezone();
+      if (info.identifier == _localTzId) return;
+      tzdata.initializeTimeZones();
+      tz.setLocalLocation(tz.getLocation(info.identifier));
+      _localTzId = info.identifier;
+    } on Object {
+      // 插件不可用：保留 `_ensureTimezone` 的兜底。
+    }
+  }
+
+  static const NotificationDetails _scheduleDetails = NotificationDetails(
+    android: AndroidNotificationDetails(
+      'focus_plan',
+      'Schedule reminders',
+      channelDescription: 'Reminders for scheduled plan items',
+      importance: Importance.high,
+      priority: Priority.high,
+    ),
+    iOS: DarwinNotificationDetails(),
+  );
+
   @override
   Future<void> schedulePlanReminders(List<PlanReminderRequest> requests) async {
     await initialize();
     try {
+      await _syncTimezone();
       await _cancelScheduled();
       final tz.TZDateTime now = tz.TZDateTime.now(tz.local);
+      int scheduled = 0;
       for (final PlanReminderRequest request in requests) {
+        // 触发点已过但在 planner 的宽限窗口内：立刻补发，不排程。
+        // 先取消再补发，保证「重排」不会把正要响的提醒吞掉（A3-schedule-11）。
+        if (request.deliverNow) {
+          await _plugin.show(
+            request.id,
+            request.title,
+            request.body,
+            _scheduleDetails,
+            payload: buildReminderPayload(request.occurrenceId),
+          );
+          continue;
+        }
+        if (scheduled >= _maxScheduledReminders) break;
         final tz.TZDateTime when = tz.TZDateTime.from(
           request.triggerAt,
           tz.local,
@@ -149,24 +199,20 @@ class IoNotificationService implements NotificationService {
           request.title,
           request.body,
           when,
-          const NotificationDetails(
-            android: AndroidNotificationDetails(
-              'focus_plan',
-              'Schedule reminders',
-              channelDescription: 'Reminders for scheduled plan items',
-              importance: Importance.high,
-              priority: Priority.high,
-            ),
-            iOS: DarwinNotificationDetails(),
-          ),
+          _scheduleDetails,
+          // 现状：inexact（系统可批处理/延后）。产品尚未拍板「准点 / 大致」，
+          // 也没有 SCHEDULE_EXACT_ALARM 权限与 requestExactAlarmsPermission 流程；
+          // 若改为准点需同时补 manifest 权限、拒绝降级与设置页提示（A2-16）。
           androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
           uiLocalNotificationDateInterpretation:
               UILocalNotificationDateInterpretation.absoluteTime,
-          payload: '$schedulePrefix${request.occurrenceId}',
+          payload: buildReminderPayload(request.occurrenceId),
         );
+        scheduled += 1;
       }
-    } on Object {
-      // 未授权 / 无实现：静默降级。
+    } on Object catch (error, stack) {
+      // 未授权 / 无实现：降级但不静默——「提醒时好时坏」必须留痕（A3-schedule-01）。
+      debugPrint('IoNotificationService: 排程日程提醒失败 $error $stack');
     }
   }
 
@@ -175,8 +221,8 @@ class IoNotificationService implements NotificationService {
     await initialize();
     try {
       await _cancelScheduled();
-    } on Object {
-      // 静默降级。
+    } on Object catch (error, stack) {
+      debugPrint('IoNotificationService: 取消日程提醒失败 $error $stack');
     }
   }
 
@@ -184,7 +230,7 @@ class IoNotificationService implements NotificationService {
     final List<PendingNotificationRequest> pending = await _plugin
         .pendingNotificationRequests();
     for (final PendingNotificationRequest item in pending) {
-      if ((item.payload ?? '').startsWith(schedulePrefix)) {
+      if ((item.payload ?? '').startsWith(reminderPayloadPrefix)) {
         await _plugin.cancel(item.id);
       }
     }

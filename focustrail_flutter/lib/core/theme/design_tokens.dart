@@ -115,55 +115,37 @@ class DesignTokens {
     return brightness == Brightness.dark ? dark : light;
   }
 
-  DesignTokens copyWith({
-    Color? bgCanvas,
-    Color? bgSurface,
-    Color? bgElevated,
-    Color? inkPrimary,
-    Color? inkSecondary,
-    Color? inkMuted,
-    Color? hairline,
-    Color? ctaBg,
-    Color? ctaInk,
-    Color? success,
-    Color? warning,
-    Color? danger,
-  }) {
-    return DesignTokens(
-      bgCanvas: bgCanvas ?? this.bgCanvas,
-      bgSurface: bgSurface ?? this.bgSurface,
-      bgElevated: bgElevated ?? this.bgElevated,
-      inkPrimary: inkPrimary ?? this.inkPrimary,
-      inkSecondary: inkSecondary ?? this.inkSecondary,
-      inkMuted: inkMuted ?? this.inkMuted,
-      hairline: hairline ?? this.hairline,
-      ctaBg: ctaBg ?? this.ctaBg,
-      ctaInk: ctaInk ?? this.ctaInk,
-      success: success ?? this.success,
-      warning: warning ?? this.warning,
-      danger: danger ?? this.danger,
-    );
-  }
+  @override
+  bool operator ==(Object other) =>
+      other is DesignTokens &&
+      other.bgCanvas == bgCanvas &&
+      other.bgSurface == bgSurface &&
+      other.bgElevated == bgElevated &&
+      other.inkPrimary == inkPrimary &&
+      other.inkSecondary == inkSecondary &&
+      other.inkMuted == inkMuted &&
+      other.hairline == hairline &&
+      other.ctaBg == ctaBg &&
+      other.ctaInk == ctaInk &&
+      other.success == success &&
+      other.warning == warning &&
+      other.danger == danger;
 
-  DesignTokens lerp(DesignTokens? other, double t) {
-    if (other == null) {
-      return this;
-    }
-    return DesignTokens(
-      bgCanvas: Color.lerp(bgCanvas, other.bgCanvas, t)!,
-      bgSurface: Color.lerp(bgSurface, other.bgSurface, t)!,
-      bgElevated: Color.lerp(bgElevated, other.bgElevated, t)!,
-      inkPrimary: Color.lerp(inkPrimary, other.inkPrimary, t)!,
-      inkSecondary: Color.lerp(inkSecondary, other.inkSecondary, t)!,
-      inkMuted: Color.lerp(inkMuted, other.inkMuted, t)!,
-      hairline: Color.lerp(hairline, other.hairline, t)!,
-      ctaBg: Color.lerp(ctaBg, other.ctaBg, t)!,
-      ctaInk: Color.lerp(ctaInk, other.ctaInk, t)!,
-      success: Color.lerp(success, other.success, t)!,
-      warning: Color.lerp(warning, other.warning, t)!,
-      danger: Color.lerp(danger, other.danger, t)!,
-    );
-  }
+  @override
+  int get hashCode => Object.hash(
+    bgCanvas,
+    bgSurface,
+    bgElevated,
+    inkPrimary,
+    inkSecondary,
+    inkMuted,
+    hairline,
+    ctaBg,
+    ctaInk,
+    success,
+    warning,
+    danger,
+  );
 }
 
 /// 根级 token 注入入口（迁移计划 §5.1 / §3.3）。

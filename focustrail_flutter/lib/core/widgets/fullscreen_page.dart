@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../theme/design_tokens.dart';
+import '../theme/layout.dart';
 import '../theme/text_styles.dart';
 import 'app_icon_button.dart';
 
@@ -90,7 +91,7 @@ class FullscreenPage extends StatelessWidget {
             Expanded(
               child: Center(
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 430),
+                  constraints: const BoxConstraints(maxWidth: kAppMaxWidth),
                   child: child,
                 ),
               ),

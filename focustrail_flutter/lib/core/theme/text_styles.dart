@@ -51,6 +51,17 @@ abstract final class AppFonts {
       _serifCjk = const <String>[serifSc];
     }
   }
+
+  /// 测试隔离：恢复默认（简体、CJK）状态。
+  ///
+  /// `_isCjk` 等是进程级静态字段，上一个用例切到 en 后若不复位，下一个用例
+  /// 会以非 CJK 行高运行。`test/flutter_test_config.dart` 在每个用例前调用。
+  @visibleForTesting
+  static void resetForTest() {
+    _sansCjk = const <String>[sansSc];
+    _serifCjk = const <String>[serifSc];
+    _isCjk = true;
+  }
 }
 
 /// 文本样式工厂。

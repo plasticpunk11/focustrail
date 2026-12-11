@@ -173,13 +173,7 @@ Future<Uint8List> renderPartyPosterPng({
     rowY += rowStep;
   }
 
-  text(
-    walkedText,
-    72,
-    902,
-    size: 20,
-    color: const Color(0xFF8C8C92),
-  );
+  text(walkedText, 72, 902, size: 20, color: const Color(0xFF8C8C92));
 
   final ui.Image image = await recorder.endRecording().toImage(width, height);
   final ByteData? data = await image.toByteData(format: ui.ImageByteFormat.png);

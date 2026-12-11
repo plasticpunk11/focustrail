@@ -42,11 +42,7 @@ void main() {
       0,
       (int sum, Route route) => sum + (routeIsLoop(route) ? 1 : 2),
     );
-    expect(
-      covered,
-      expectedEndpoints,
-      reason: '每条路线覆盖起点与终点（环线仅 1 个起止合一）',
-    );
+    expect(covered, expectedEndpoints, reason: '每条路线覆盖起点与终点（环线仅 1 个起止合一）');
   });
 
   test('选中路线永远单独成点，不被聚合吞掉', () {

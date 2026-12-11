@@ -110,6 +110,8 @@ class LocalPartySource implements PartySource {
   PartyRoom? _room;
   List<PartyMember> _members = const <PartyMember>[];
   List<_RobotRuntime> _runtimes = const <_RobotRuntime>[];
+  final Map<String, TeammateSnapshot> _lastSnapshots =
+      <String, TeammateSnapshot>{};
   DateTime? _startedAt;
   DateTime? _finishedAt;
   double _routeDistanceMeters;
@@ -217,14 +219,24 @@ class LocalPartySource implements PartySource {
           _isMoving(runtime.status)) {
         visible = TeammateStatus.arrived;
       }
-      teammates.add(
-        TeammateSnapshot(
+      // 里程/状态没变时复用上一份快照：`updatedAt` 每次取 now 会让
+      // `PartyState ==` 恒假，watch 方每次轮询都全量重建（A3-party-06）。
+      final TeammateSnapshot? previous = _lastSnapshots[runtime.spec.memberId];
+      final TeammateSnapshot snapshot;
+      if (previous != null &&
+          previous.runWalkedMeters == run &&
+          previous.status == visible) {
+        snapshot = previous;
+      } else {
+        snapshot = TeammateSnapshot(
           memberId: runtime.spec.memberId,
           runWalkedMeters: run,
           status: visible,
           updatedAt: now,
-        ),
-      );
+        );
+        _lastSnapshots[runtime.spec.memberId] = snapshot;
+      }
+      teammates.add(snapshot);
     }
 
     final List<TeammateSnapshot> unmodifiableTeammates =

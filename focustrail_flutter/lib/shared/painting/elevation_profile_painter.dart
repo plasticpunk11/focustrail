@@ -5,9 +5,9 @@ import 'package:flutter/widgets.dart' hide Route;
 
 import '../../core/theme/design_tokens.dart';
 import '../../core/theme/text_styles.dart';
-import '../../core/utils/geo.dart';
 import '../../domain/models/milestone.dart';
 import '../../domain/models/route.dart';
+import '../../domain/services/track_geometry.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 /// 海拔剖面几何（直译 Web `ElevationProfile.tsx` 的 SVG 算法）。

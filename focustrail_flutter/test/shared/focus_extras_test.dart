@@ -1,10 +1,10 @@
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/core/theme/design_tokens.dart';
-import 'package:focustrail_flutter/core/utils/geo.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/route.dart';
+import 'package:focustrail_flutter/domain/services/track_geometry.dart';
 import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
 import 'package:focustrail_flutter/shared/map/focus_extras.dart';
 import 'package:focustrail_flutter/shared/map/style_registry.dart';

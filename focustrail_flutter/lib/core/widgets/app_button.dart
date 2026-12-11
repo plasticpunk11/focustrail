@@ -68,7 +68,11 @@ class AppButton extends StatelessWidget {
     // FittedBox 等比缩小文字。父级未掐宽度时不干预，紧凑布局不变。
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
-        final double? textBudget = _resolveTextBudget(context, theme, constraints);
+        final double? textBudget = _resolveTextBudget(
+          context,
+          theme,
+          constraints,
+        );
         final Widget labelWidget = textBudget == null
             ? Text(label, style: labelStyle)
             : SizedBox(
@@ -89,7 +93,10 @@ class AppButton extends StatelessWidget {
                   mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
-                    if (icon != null) ...<Widget>[icon!, const SizedBox(width: 8)],
+                    if (icon != null) ...<Widget>[
+                      icon!,
+                      const SizedBox(width: 8),
+                    ],
                     labelWidget,
                   ],
                 ),
@@ -109,14 +116,15 @@ class AppButton extends StatelessWidget {
     if (isBusy || !constraints.maxWidth.isFinite) return null;
 
     final EdgeInsets resolved =
-        (theme.buttonSizesTheme.regular?.padding ?? _fallbackPadding)
-            .resolve(TextDirection.ltr);
+        (theme.buttonSizesTheme.regular?.padding ?? _fallbackPadding).resolve(
+          TextDirection.ltr,
+        );
     double budget = constraints.maxWidth - resolved.horizontal;
     if (icon != null) budget -= _iconAllowance;
     if (budget <= 0) return null;
 
-    final TextScaler scaler = MediaQuery.maybeTextScalerOf(context) ??
-        TextScaler.noScaling;
+    final TextScaler scaler =
+        MediaQuery.maybeTextScalerOf(context) ?? TextScaler.noScaling;
     final TextPainter painter = TextPainter(
       text: TextSpan(
         text: label,
@@ -132,7 +140,11 @@ class AppButton extends StatelessWidget {
     return budget;
   }
 
-  Widget _buildButton(BuildContext context, ShadThemeData theme, Widget content) {
+  Widget _buildButton(
+    BuildContext context,
+    ShadThemeData theme,
+    Widget content,
+  ) {
     final VoidCallback? action = _enabled ? onPressed : null;
 
     // P5-4：实心/描边/危险按钮给语言相关的最小宽度（英文标签更长），

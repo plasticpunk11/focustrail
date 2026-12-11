@@ -38,7 +38,8 @@ class PartyAvatar extends StatelessWidget {
 
     return Semantics(
       image: true,
-      label: semanticsLabel ?? AppLocalizations.of(context).partyAvatarSemantics,
+      label:
+          semanticsLabel ?? AppLocalizations.of(context).partyAvatarSemantics,
       child: Container(
         width: size,
         height: size,

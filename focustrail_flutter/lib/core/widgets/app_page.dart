@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../theme/design_tokens.dart';
+import '../theme/layout.dart';
 import '../theme/text_styles.dart';
 import 'app_spinner.dart';
 
@@ -18,7 +19,7 @@ class AppPage extends StatelessWidget {
     this.emptyMessage,
     this.onRetry,
     this.padding = const EdgeInsets.all(16),
-    this.maxWidth = 430,
+    this.maxWidth = kAppMaxWidth,
     this.scrollable = true,
     this.scrollKey,
   });

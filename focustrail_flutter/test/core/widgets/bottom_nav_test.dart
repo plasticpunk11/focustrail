@@ -283,7 +283,7 @@ void main() {
     );
   });
 
-  testWidgets('深浅主题共享白胶囊托盘与 Kubai Duotone 资源', (WidgetTester tester) async {
+  testWidgets('深浅主题下选中底与图标都随 token 切换', (WidgetTester tester) async {
     for (final Brightness brightness in Brightness.values) {
       await _pumpNav(
         tester,
@@ -300,7 +300,10 @@ void main() {
             .first,
       );
       final BoxDecoration decoration = activeItem.decoration! as BoxDecoration;
-      expect(decoration.color, const Color(0x110B0B0C));
+      final DesignTokens tokens = brightness == Brightness.dark
+          ? DesignTokens.dark
+          : DesignTokens.light;
+      expect(decoration.color, tokens.inkPrimary.withValues(alpha: 0.07));
       expect(decoration.borderRadius, BorderRadius.circular(28));
 
       final SvgPicture icon = tester.widget<SvgPicture>(

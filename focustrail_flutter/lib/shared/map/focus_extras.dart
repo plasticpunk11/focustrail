@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:maplibre_gl/maplibre_gl.dart';
 
-import '../../core/utils/geo.dart';
 import '../../domain/models/enums.dart';
 import '../../domain/models/route.dart';
+import '../../domain/services/track_geometry.dart';
 import 'style_registry.dart';
 
 /// 专注页 3D 导航图层的运行期 id（附录 C.8：仅允许 `focus-*`）。

@@ -6,6 +6,9 @@ import '../../l10n/generated/app_localizations.dart';
 /// 标准下拉选择：shadcn ShadSelect 的薄封装。
 ///
 /// 5 个以上或长文案选项用它；2–4 个短选项用 [AppSegmentedControl]。
+///
+/// **非受控**：只在首次构建读取 [initialValue]，父级后续改值不会反映。
+/// 需要换数据源时请同时换 `key`（或改用受控封装）。
 /// 选项以 `值 → 文案` 映射传入，selectedOptionBuilder 自动取文案，
 /// feature 不直接接触 raw ShadOption。
 class AppSelect<T extends Object> extends StatelessWidget {

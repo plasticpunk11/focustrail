@@ -69,6 +69,13 @@ Locale resolveAppLocale(Locale? locale, Iterable<Locale> supported) {
     }
     return const Locale('zh');
   }
+  // 兜底：语言码直接出现在 supported 里就返回它（新增语言只改
+  // `kSupportedAppLocales`，不需要再改这个函数）。
+  for (final Locale candidate in supported) {
+    if (candidate.languageCode.toLowerCase() == language) {
+      return candidate;
+    }
+  }
   return const Locale('en');
 }
 

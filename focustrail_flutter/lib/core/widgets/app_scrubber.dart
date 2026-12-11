@@ -5,7 +5,7 @@ import '../../core/theme/text_styles.dart';
 
 /// 通用横向标尺（time-scrubber 视觉，参考 bencho.dev；只取视觉、不引库）。
 ///
-/// 供「出发配置」时长标尺与「课表编辑」的开始时刻 / 时长标尺共用。
+/// 供「出发配置」时长标尺使用（课表编辑已改为自绘时刻轴）。
 /// 通过 [format] 定制刻度文本、[suffixBuilder] 追加区间尾标（如 `→ 20:45`）。
 class AppScrubber extends StatefulWidget {
   const AppScrubber({
@@ -75,20 +75,25 @@ class _AppScrubberState extends State<AppScrubber> {
   @override
   void didUpdateWidget(covariant AppScrubber oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.min != widget.min ||
+    final bool geometryChanged =
+        oldWidget.min != widget.min ||
         oldWidget.max != widget.max ||
-        oldWidget.step != widget.step) {
-      _index = _indexForValue(widget.value);
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (_controller.hasClients) {
-          _controller.jumpTo(
-            (_index * widget.tickWidth)
-                .clamp(0.0, _controller.position.maxScrollExtent)
-                .toDouble(),
-          );
-        }
-      });
-    }
+        oldWidget.step != widget.step;
+    if (!geometryChanged && oldWidget.value == widget.value) return;
+
+    // 外部写入的值（预设 / 撤销 / 快照恢复）要同步到标尺。
+    // 拖动产生的重建里 `_index` 已经等于目标值，这里会跳过，不打断手势。
+    final int target = _indexForValue(widget.value);
+    if (target == _index) return;
+    _index = target;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_controller.hasClients) return;
+      _controller.jumpTo(
+        (target * widget.tickWidth)
+            .clamp(0.0, _controller.position.maxScrollExtent)
+            .toDouble(),
+      );
+    });
   }
 
   void _handleScroll() {
