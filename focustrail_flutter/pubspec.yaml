@@ -14,7 +14,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   flutter_riverpod: 2.6.1
   go_router: ^17.5.0
-  maplibre_gl: 0.27.1
+  maplibre_gl: 0.28.1
   intl: ^0.20.3
   timezone: 0.9.4
   collection: ^1.19.1
@@ -31,12 +31,16 @@ dependencies:
   shadcn_ui: 0.61.2
   lucide_icons_flutter: 4.0.3
   flutter_svg: ^2.5.1
+  webview_flutter: ^4.14.1
+  flutter_timezone: ^5.1.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   integration_test:
     sdk: flutter
+  # tool/i18n.dart 用 AST 扫描字符串字面量（中文注释不误判）
+  analyzer: ^8.0.0
   flutter_lints: ^6.0.0
   mocktail: ^1.0.4
   drift_dev: 2.29.0
@@ -46,11 +50,19 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # gen-l10n 仍要求此开关（Flutter 3.50 实测）；生成物在 lib/l10n/generated 并入库。
+  generate: true
 
   assets:
     - assets/data/
+    # 覆盖层子目录不随 assets/data/ 递归打包，需逐个声明（D4）。
+    - assets/data/l10n/en/
+    - assets/data/l10n/ja/
+    - assets/data/l10n/zh_Hant/
+    - assets/data/l10n/zh_XA/
     - assets/images/
     - assets/mapstyles/
+    - assets/webview/
     - assets/scene/cozyroom/
     - assets/icons/kubai/
     - assets/icons/tabbar/
@@ -61,9 +73,17 @@ flutter:
     - family: PlusJakartaSans
       fonts:
         - asset: assets/fonts/PlusJakartaSans-Variable.ttf
+    # P5/D9：按语言子集化（tool/fonts/subset_fonts.py），三语各带字形变体。
+    # 同一族名按 locale 决定 fallback 顺序，见 AppFonts.applyLocale。
     - family: NotoSansSC
       fonts:
-        - asset: assets/fonts/NotoSansSC-Variable.ttf
+        - asset: assets/fonts/NotoSansSC-Subset.ttf
+    - family: NotoSansTC
+      fonts:
+        - asset: assets/fonts/NotoSansTC-Subset.ttf
+    - family: NotoSansJP
+      fonts:
+        - asset: assets/fonts/NotoSansJP-Subset.ttf
     - family: PlayfairDisplay
       fonts:
         - asset: assets/fonts/PlayfairDisplay-Variable.ttf
@@ -71,7 +91,13 @@ flutter:
           style: italic
     - family: NotoSerifSC
       fonts:
-        - asset: assets/fonts/NotoSerifSC-Variable.ttf
+        - asset: assets/fonts/NotoSerifSC-Subset.ttf
+    - family: NotoSerifTC
+      fonts:
+        - asset: assets/fonts/NotoSerifTC-Subset.ttf
+    - family: NotoSerifJP
+      fonts:
+        - asset: assets/fonts/NotoSerifJP-Subset.ttf
     - family: JetBrainsMono
       fonts:
         - asset: assets/fonts/JetBrainsMono-Variable.ttf
