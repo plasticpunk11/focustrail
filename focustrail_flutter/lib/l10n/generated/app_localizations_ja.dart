@@ -444,6 +444,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeEditorsNote => '—— 編集部のひとこと';
 
   @override
+  String get homeOrphanSnapshotTitle => '復元できない未精算セッション';
+
+  @override
+  String homeOrphanSnapshotBody(String routeId) {
+    return 'このルートはカタログから削除されています（$routeId）。復元できないため、記録を削除して続行できます。';
+  }
+
+  @override
+  String get homeOrphanSnapshotDiscard => '記録を削除';
+
+  @override
   String homePendingFocusDetected(String route) {
     return '未確定の集中セッション：$route';
   }
@@ -1254,6 +1265,15 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get archiveMinuteUnit => ' 分';
+
+  @override
+  String get archiveHourUnit => ' 時間';
+
+  @override
+  String get archiveKmUnit => ' km';
+
+  @override
   String get archiveSessionCountUnit => ' 回';
 
   @override
@@ -1317,6 +1337,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get archiveMore => '多';
+
+  @override
+  String archiveHeatCellTagSemantics(String date, int minutes, String tag) {
+    return '$date：集中 $minutes 分、主なタグ「$tag」';
+  }
 
   @override
   String archiveHeatCellSemantics(String date, int minutes) {
@@ -1673,6 +1698,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get storeUnlocked => '解放済み';
 
   @override
+  String get storePriceTbd => '価格未定';
+
+  @override
   String get storeProOnly => 'Pro 限定';
 
   @override
@@ -1749,6 +1777,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsReminderTitle => 'スケジュール通知';
+
+  @override
+  String get settingsReminderPermissionDenied =>
+      '通知の許可がないため、リマインダーを配信できません。システム設定で通知を許可してください。';
 
   @override
   String get settingsReminderSubtitle => '開始時刻にやさしく通知。集中中や当日出発済みなら通知しません';
@@ -1985,6 +2017,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingNotifyAction => '集中終了の通知をオンにする（任意）';
 
   @override
+  String get onboardingNotifyDenied => '通知の許可が得られませんでした。あとでシステム設定から有効にできます。';
+
+  @override
+  String get onboardingInitFailedRetry => '初期化に失敗しました。もう一度お試しください。';
+
+  @override
+  String get settingsReplayConfirmTitle => '導入をもう一度見ますか？';
+
+  @override
+  String get settingsReplayConfirmMessage => '導入フローに戻ります。既存のデータには影響しません。';
+
+  @override
   String get onboardingNotifyGrant => '許可';
 
   @override
@@ -1994,6 +2038,24 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get onboardingPreparing => '準備中…';
+
+  @override
+  String get commonSaveFailed => '保存に失敗しました。もう一度お試しください。';
+
+  @override
+  String get commonDeleteFailed => '削除に失敗しました。もう一度お試しください。';
+
+  @override
+  String get cabinDeleteJournalTitle => 'この随記を削除しますか？';
+
+  @override
+  String get cabinDeleteJournalMessage => '削除すると元に戻せません。';
+
+  @override
+  String get cabinDeletePhotoTitle => 'この写真を削除しますか？';
+
+  @override
+  String get cabinDeletePhotoMessage => '削除すると元に戻せません。';
 
   @override
   String get commonSave => '保存';
@@ -2201,6 +2263,11 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String scheduleBlockRemaining(int minutes) {
     return '残り${minutes}m';
+  }
+
+  @override
+  String scheduleOvernightTime(String time) {
+    return '翌日 $time';
   }
 
   @override
@@ -2682,10 +2749,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get partyCreateMissingRoute => 'このルートは公開が終了しました';
 
   @override
+  String get partyWaitingExpired => 'ルームはタイムアウトで閉じられました。新しく作成できます。';
+
+  @override
   String get partyWaitingCodeCopied => '招待コードをコピーしました';
 
   @override
-  String get partyWaitingShareGenerated => '共有リンクを作成しました';
+  String get partyWaitingShareGenerated => '共有は近日公開予定です。今は招待コードをコピーしてください。';
 
   @override
   String get partyWaitingInvalid => 'このルームは終了しました';
@@ -3304,6 +3374,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cozySceneCharacter => '寝室のキャラクター';
+
+  @override
+  String get cozyChestEmpty => '開けられる宝箱がありません。集中セッションを完了すると獲得できます。';
+
+  @override
+  String get cozyChestFailed => '宝箱を開けられませんでした。もう一度お試しください。';
+
+  @override
+  String get cozyChestOpen => '宝箱を開ける';
 
   @override
   String get cozyChestTitle => 'サプライズ宝箱を開ける';

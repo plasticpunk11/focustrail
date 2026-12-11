@@ -444,6 +444,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeEditorsNote => '—— 编辑手记';
 
   @override
+  String get homeOrphanSnapshotTitle => '发现无法恢复的未结算记录';
+
+  @override
+  String homeOrphanSnapshotBody(String routeId) {
+    return '该路线已从目录中移除（$routeId），记录不再可恢复，可清理后继续。';
+  }
+
+  @override
+  String get homeOrphanSnapshotDiscard => '清理记录';
+
+  @override
   String homePendingFocusDetected(String route) {
     return '检测到未结算专注：$route';
   }
@@ -1248,6 +1259,15 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get archiveMinuteUnit => ' 分钟';
+
+  @override
+  String get archiveHourUnit => ' 小时';
+
+  @override
+  String get archiveKmUnit => ' 公里';
+
+  @override
   String get archiveSessionCountUnit => ' 次';
 
   @override
@@ -1311,6 +1331,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get archiveMore => '多';
+
+  @override
+  String archiveHeatCellTagSemantics(String date, int minutes, String tag) {
+    return '$date 专注 $minutes 分钟，主要标签「$tag」';
+  }
 
   @override
   String archiveHeatCellSemantics(String date, int minutes) {
@@ -1665,6 +1690,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get storeUnlocked => '已解锁';
 
   @override
+  String get storePriceTbd => '价格待定';
+
+  @override
   String get storeProOnly => 'Pro 专属';
 
   @override
@@ -1741,6 +1769,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsReminderTitle => '课表提醒';
+
+  @override
+  String get settingsReminderPermissionDenied => '未获得通知权限，提醒无法送达。请到系统设置中允许通知。';
 
   @override
   String get settingsReminderSubtitle => '到点轻提醒；专注中 / 当天已出发不打扰';
@@ -1975,6 +2006,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingNotifyAction => '开启专注结束通知（可选）';
 
   @override
+  String get onboardingNotifyDenied => '未获得通知权限，可稍后在系统设置中开启';
+
+  @override
+  String get onboardingInitFailedRetry => '初始化失败，请重试';
+
+  @override
+  String get settingsReplayConfirmTitle => '重看首次引导？';
+
+  @override
+  String get settingsReplayConfirmMessage => '将回到引导页重新走一遍流程，已有数据不受影响。';
+
+  @override
   String get onboardingNotifyGrant => '授权';
 
   @override
@@ -1984,6 +2027,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboardingPreparing => '正在准备…';
+
+  @override
+  String get commonSaveFailed => '保存失败，请重试';
+
+  @override
+  String get commonDeleteFailed => '删除失败，请重试';
+
+  @override
+  String get cabinDeleteJournalTitle => '删除这篇随记？';
+
+  @override
+  String get cabinDeleteJournalMessage => '删除后无法恢复。';
+
+  @override
+  String get cabinDeletePhotoTitle => '删除这张照片？';
+
+  @override
+  String get cabinDeletePhotoMessage => '删除后无法恢复。';
 
   @override
   String get commonSave => '保存';
@@ -2191,6 +2252,11 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String scheduleBlockRemaining(int minutes) {
     return '剩 ${minutes}m';
+  }
+
+  @override
+  String scheduleOvernightTime(String time) {
+    return '次日 $time';
   }
 
   @override
@@ -2670,10 +2736,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get partyCreateMissingRoute => '路线不存在或已下架';
 
   @override
+  String get partyWaitingExpired => '房间已超时关闭，可重新发起';
+
+  @override
   String get partyWaitingCodeCopied => '邀请码已复制';
 
   @override
-  String get partyWaitingShareGenerated => '已生成分享链接';
+  String get partyWaitingShareGenerated => '分享功能即将上线，可先复制邀请码';
 
   @override
   String get partyWaitingInvalid => '房间已失效';
@@ -3291,6 +3360,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cozySceneCharacter => '卧室角色';
+
+  @override
+  String get cozyChestEmpty => '暂时没有可开启的宝箱，完成专注会获得新的宝箱。';
+
+  @override
+  String get cozyChestFailed => '开启宝箱失败，请重试';
+
+  @override
+  String get cozyChestOpen => '开启宝箱';
 
   @override
   String get cozyChestTitle => '开启惊喜宝箱';
@@ -4495,6 +4573,17 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get homeEditorsNote => '—— 編輯手記';
 
   @override
+  String get homeOrphanSnapshotTitle => '發現無法復原的未結算紀錄';
+
+  @override
+  String homeOrphanSnapshotBody(String routeId) {
+    return '此路線已從目錄移除（$routeId），紀錄無法復原，可清理後繼續。';
+  }
+
+  @override
+  String get homeOrphanSnapshotDiscard => '清理紀錄';
+
+  @override
   String homePendingFocusDetected(String route) {
     return '偵測到未結算專注：$route';
   }
@@ -5299,6 +5388,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get archiveMinuteUnit => ' 分鐘';
+
+  @override
+  String get archiveHourUnit => ' 小時';
+
+  @override
+  String get archiveKmUnit => ' 公里';
+
+  @override
   String get archiveSessionCountUnit => ' 次';
 
   @override
@@ -5362,6 +5460,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get archiveMore => '多';
+
+  @override
+  String archiveHeatCellTagSemantics(String date, int minutes, String tag) {
+    return '$date 專注 $minutes 分鐘，主要標籤「$tag」';
+  }
 
   @override
   String archiveHeatCellSemantics(String date, int minutes) {
@@ -5717,6 +5820,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get storeUnlocked => '已解鎖';
 
   @override
+  String get storePriceTbd => '價格待定';
+
+  @override
   String get storeProOnly => 'Pro 專屬';
 
   @override
@@ -5793,6 +5899,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsReminderTitle => '課表提醒';
+
+  @override
+  String get settingsReminderPermissionDenied => '未取得通知權限，提醒無法送達。請到系統設定中允許通知。';
 
   @override
   String get settingsReminderSubtitle => '到點輕提醒；專注中／當天已出發不打擾';
@@ -6027,6 +6136,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get onboardingNotifyAction => '開啟專注結束通知（選填）';
 
   @override
+  String get onboardingNotifyDenied => '未取得通知權限，可稍後在系統設定中開啟';
+
+  @override
+  String get onboardingInitFailedRetry => '初始化失敗，請重試';
+
+  @override
+  String get settingsReplayConfirmTitle => '重看首次引導？';
+
+  @override
+  String get settingsReplayConfirmMessage => '將回到引導頁重新走一遍流程，既有資料不受影響。';
+
+  @override
   String get onboardingNotifyGrant => '授權';
 
   @override
@@ -6036,6 +6157,24 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get onboardingPreparing => '正在準備…';
+
+  @override
+  String get commonSaveFailed => '儲存失敗，請重試';
+
+  @override
+  String get commonDeleteFailed => '刪除失敗，請重試';
+
+  @override
+  String get cabinDeleteJournalTitle => '刪除這篇隨記？';
+
+  @override
+  String get cabinDeleteJournalMessage => '刪除後無法復原。';
+
+  @override
+  String get cabinDeletePhotoTitle => '刪除這張照片？';
+
+  @override
+  String get cabinDeletePhotoMessage => '刪除後無法復原。';
 
   @override
   String get commonSave => '儲存';
@@ -6243,6 +6382,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String scheduleBlockRemaining(int minutes) {
     return '剩 ${minutes}m';
+  }
+
+  @override
+  String scheduleOvernightTime(String time) {
+    return '次日 $time';
   }
 
   @override
@@ -6722,10 +6866,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get partyCreateMissingRoute => '路線不存在或已下架';
 
   @override
+  String get partyWaitingExpired => '房間已逾時關閉，可重新發起';
+
+  @override
   String get partyWaitingCodeCopied => '邀請碼已複製';
 
   @override
-  String get partyWaitingShareGenerated => '已產生分享連結';
+  String get partyWaitingShareGenerated => '分享功能即將上線，可先複製邀請碼';
 
   @override
   String get partyWaitingInvalid => '房間已失效';
@@ -7343,6 +7490,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get cozySceneCharacter => '臥室角色';
+
+  @override
+  String get cozyChestEmpty => '目前沒有可開啟的寶箱，完成專注可獲得新寶箱。';
+
+  @override
+  String get cozyChestFailed => '開啟寶箱失敗，請重試';
+
+  @override
+  String get cozyChestOpen => '開啟寶箱';
 
   @override
   String get cozyChestTitle => '開啟驚喜寶箱';
@@ -8547,6 +8703,17 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get homeEditorsNote => '⟦—— 编辑手记··⟧';
 
   @override
+  String get homeOrphanSnapshotTitle => '⟦发现无法恢复的未结算记录·········⟧';
+
+  @override
+  String homeOrphanSnapshotBody(String routeId) {
+    return '⟦该路线已从目录中移除（$routeId），记录不再可恢复，可清理后继续。··················⟧';
+  }
+
+  @override
+  String get homeOrphanSnapshotDiscard => '⟦清理记录····⟧';
+
+  @override
   String homePendingFocusDetected(String route) {
     return '⟦检测到未结算专注：$route······⟧';
   }
@@ -9355,6 +9522,15 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   }
 
   @override
+  String get archiveMinuteUnit => '⟦ 分钟·⟧';
+
+  @override
+  String get archiveHourUnit => '⟦ 小时·⟧';
+
+  @override
+  String get archiveKmUnit => '⟦ 公里·⟧';
+
+  @override
   String get archiveSessionCountUnit => '⟦ 次·⟧';
 
   @override
@@ -9418,6 +9594,11 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get archiveMore => '⟦多⟧';
+
+  @override
+  String archiveHeatCellTagSemantics(String date, int minutes, String tag) {
+    return '⟦$date 专注 $minutes 分钟，主要标签「$tag」·········⟧';
+  }
 
   @override
   String archiveHeatCellSemantics(String date, int minutes) {
@@ -9774,6 +9955,9 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get storeUnlocked => '⟦已解锁·⟧';
 
   @override
+  String get storePriceTbd => '⟦价格待定···⟧';
+
+  @override
   String get storeProOnly => '⟦Pró 专属··⟧';
 
   @override
@@ -9850,6 +10034,10 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get settingsReminderTitle => '⟦课表提醒·⟧';
+
+  @override
+  String get settingsReminderPermissionDenied =>
+      '⟦未获得通知权限，提醒无法送达。请到系统设置中允许通知。··········⟧';
 
   @override
   String get settingsReminderSubtitle => '⟦到点轻提醒；专注中 / 当天已出发不打扰·······⟧';
@@ -10085,6 +10273,19 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get onboardingNotifyAction => '⟦开启专注结束通知（可选）····⟧';
 
   @override
+  String get onboardingNotifyDenied => '⟦未获得通知权限，可稍后在系统设置中开启··········⟧';
+
+  @override
+  String get onboardingInitFailedRetry => '⟦初始化失败，请重试······⟧';
+
+  @override
+  String get settingsReplayConfirmTitle => '⟦重看首次引导？·····⟧';
+
+  @override
+  String get settingsReplayConfirmMessage =>
+      '⟦将回到引导页重新走一遍流程，已有数据不受影响。················⟧';
+
+  @override
   String get onboardingNotifyGrant => '⟦授权·⟧';
 
   @override
@@ -10094,6 +10295,24 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get onboardingPreparing => '⟦正在准备…··⟧';
+
+  @override
+  String get commonSaveFailed => '⟦保存失败，请重试·····⟧';
+
+  @override
+  String get commonDeleteFailed => '⟦删除失败，请重试·····⟧';
+
+  @override
+  String get cabinDeleteJournalTitle => '⟦删除这篇随记？······⟧';
+
+  @override
+  String get cabinDeleteJournalMessage => '⟦删除后无法恢复。······⟧';
+
+  @override
+  String get cabinDeletePhotoTitle => '⟦删除这张照片？······⟧';
+
+  @override
+  String get cabinDeletePhotoMessage => '⟦删除后无法恢复。······⟧';
 
   @override
   String get commonSave => '⟦保存·⟧';
@@ -10301,6 +10520,11 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   @override
   String scheduleBlockRemaining(int minutes) {
     return '⟦剩 ${minutes}m····⟧';
+  }
+
+  @override
+  String scheduleOvernightTime(String time) {
+    return '⟦次日 $time·⟧';
   }
 
   @override
@@ -10782,10 +11006,13 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get partyCreateMissingRoute => '⟦路线不存在或已下架···⟧';
 
   @override
+  String get partyWaitingExpired => '⟦房间已超时关闭，可重新发起·······⟧';
+
+  @override
   String get partyWaitingCodeCopied => '⟦邀请码已复制··⟧';
 
   @override
-  String get partyWaitingShareGenerated => '⟦已生成分享链接··⟧';
+  String get partyWaitingShareGenerated => '⟦分享功能即将上线，可先复制邀请码·········⟧';
 
   @override
   String get partyWaitingInvalid => '⟦房间已失效··⟧';
@@ -11404,6 +11631,15 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get cozySceneCharacter => '⟦卧室角色·⟧';
+
+  @override
+  String get cozyChestEmpty => '⟦暂时没有可开启的宝箱，完成专注会获得新的宝箱。················⟧';
+
+  @override
+  String get cozyChestFailed => '⟦开启宝箱失败，请重试········⟧';
+
+  @override
+  String get cozyChestOpen => '⟦开启宝箱····⟧';
 
   @override
   String get cozyChestTitle => '⟦开启惊喜宝箱··⟧';

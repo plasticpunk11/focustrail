@@ -801,6 +801,24 @@ abstract class AppLocalizations {
   /// **'—— 编辑手记'**
   String get homeEditorsNote;
 
+  /// No description provided for @homeOrphanSnapshotTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'发现无法恢复的未结算记录'**
+  String get homeOrphanSnapshotTitle;
+
+  /// No description provided for @homeOrphanSnapshotBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'该路线已从目录中移除（{routeId}），记录不再可恢复，可清理后继续。'**
+  String homeOrphanSnapshotBody(String routeId);
+
+  /// No description provided for @homeOrphanSnapshotDiscard.
+  ///
+  /// In zh, this message translates to:
+  /// **'清理记录'**
+  String get homeOrphanSnapshotDiscard;
+
   /// No description provided for @homePendingFocusDetected.
   ///
   /// In zh, this message translates to:
@@ -2136,6 +2154,24 @@ abstract class AppLocalizations {
   /// **'{days} 个活跃日 · {count} 次专注'**
   String archiveActiveDaysSessions(int days, int count);
 
+  /// No description provided for @archiveMinuteUnit.
+  ///
+  /// In zh, this message translates to:
+  /// **' 分钟'**
+  String get archiveMinuteUnit;
+
+  /// No description provided for @archiveHourUnit.
+  ///
+  /// In zh, this message translates to:
+  /// **' 小时'**
+  String get archiveHourUnit;
+
+  /// No description provided for @archiveKmUnit.
+  ///
+  /// In zh, this message translates to:
+  /// **' 公里'**
+  String get archiveKmUnit;
+
   /// No description provided for @archiveSessionCountUnit.
   ///
   /// In zh, this message translates to:
@@ -2261,6 +2297,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'多'**
   String get archiveMore;
+
+  /// No description provided for @archiveHeatCellTagSemantics.
+  ///
+  /// In zh, this message translates to:
+  /// **'{date} 专注 {minutes} 分钟，主要标签「{tag}」'**
+  String archiveHeatCellTagSemantics(String date, int minutes, String tag);
 
   /// No description provided for @archiveHeatCellSemantics.
   ///
@@ -2830,6 +2872,12 @@ abstract class AppLocalizations {
   /// **'已解锁'**
   String get storeUnlocked;
 
+  /// No description provided for @storePriceTbd.
+  ///
+  /// In zh, this message translates to:
+  /// **'价格待定'**
+  String get storePriceTbd;
+
   /// No description provided for @storeProOnly.
   ///
   /// In zh, this message translates to:
@@ -2973,6 +3021,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'课表提醒'**
   String get settingsReminderTitle;
+
+  /// No description provided for @settingsReminderPermissionDenied.
+  ///
+  /// In zh, this message translates to:
+  /// **'未获得通知权限，提醒无法送达。请到系统设置中允许通知。'**
+  String get settingsReminderPermissionDenied;
 
   /// No description provided for @settingsReminderSubtitle.
   ///
@@ -3406,6 +3460,30 @@ abstract class AppLocalizations {
   /// **'开启专注结束通知（可选）'**
   String get onboardingNotifyAction;
 
+  /// No description provided for @onboardingNotifyDenied.
+  ///
+  /// In zh, this message translates to:
+  /// **'未获得通知权限，可稍后在系统设置中开启'**
+  String get onboardingNotifyDenied;
+
+  /// No description provided for @onboardingInitFailedRetry.
+  ///
+  /// In zh, this message translates to:
+  /// **'初始化失败，请重试'**
+  String get onboardingInitFailedRetry;
+
+  /// No description provided for @settingsReplayConfirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'重看首次引导？'**
+  String get settingsReplayConfirmTitle;
+
+  /// No description provided for @settingsReplayConfirmMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'将回到引导页重新走一遍流程，已有数据不受影响。'**
+  String get settingsReplayConfirmMessage;
+
   /// No description provided for @onboardingNotifyGrant.
   ///
   /// In zh, this message translates to:
@@ -3423,6 +3501,42 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'正在准备…'**
   String get onboardingPreparing;
+
+  /// No description provided for @commonSaveFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存失败，请重试'**
+  String get commonSaveFailed;
+
+  /// No description provided for @commonDeleteFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除失败，请重试'**
+  String get commonDeleteFailed;
+
+  /// No description provided for @cabinDeleteJournalTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除这篇随记？'**
+  String get cabinDeleteJournalTitle;
+
+  /// No description provided for @cabinDeleteJournalMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除后无法恢复。'**
+  String get cabinDeleteJournalMessage;
+
+  /// No description provided for @cabinDeletePhotoTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除这张照片？'**
+  String get cabinDeletePhotoTitle;
+
+  /// No description provided for @cabinDeletePhotoMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除后无法恢复。'**
+  String get cabinDeletePhotoMessage;
 
   /// No description provided for @commonSave.
   ///
@@ -3747,6 +3861,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'剩 {minutes}m'**
   String scheduleBlockRemaining(int minutes);
+
+  /// No description provided for @scheduleOvernightTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'次日 {time}'**
+  String scheduleOvernightTime(String time);
 
   /// No description provided for @scheduleFlexibleLabel.
   ///
@@ -4552,6 +4672,12 @@ abstract class AppLocalizations {
   /// **'路线不存在或已下架'**
   String get partyCreateMissingRoute;
 
+  /// No description provided for @partyWaitingExpired.
+  ///
+  /// In zh, this message translates to:
+  /// **'房间已超时关闭，可重新发起'**
+  String get partyWaitingExpired;
+
   /// No description provided for @partyWaitingCodeCopied.
   ///
   /// In zh, this message translates to:
@@ -4561,7 +4687,7 @@ abstract class AppLocalizations {
   /// No description provided for @partyWaitingShareGenerated.
   ///
   /// In zh, this message translates to:
-  /// **'已生成分享链接'**
+  /// **'分享功能即将上线，可先复制邀请码'**
   String get partyWaitingShareGenerated;
 
   /// No description provided for @partyWaitingInvalid.
@@ -5637,6 +5763,24 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'卧室角色'**
   String get cozySceneCharacter;
+
+  /// No description provided for @cozyChestEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂时没有可开启的宝箱，完成专注会获得新的宝箱。'**
+  String get cozyChestEmpty;
+
+  /// No description provided for @cozyChestFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'开启宝箱失败，请重试'**
+  String get cozyChestFailed;
+
+  /// No description provided for @cozyChestOpen.
+  ///
+  /// In zh, this message translates to:
+  /// **'开启宝箱'**
+  String get cozyChestOpen;
 
   /// No description provided for @cozyChestTitle.
   ///

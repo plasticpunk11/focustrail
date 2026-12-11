@@ -454,6 +454,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeEditorsNote => '—— Editor’s note';
 
   @override
+  String get homeOrphanSnapshotTitle => 'Unrecoverable unfinished session';
+
+  @override
+  String homeOrphanSnapshotBody(String routeId) {
+    return 'This route is no longer in the catalog ($routeId); the session cannot be restored. You can clear it and continue.';
+  }
+
+  @override
+  String get homeOrphanSnapshotDiscard => 'Clear record';
+
+  @override
   String homePendingFocusDetected(String route) {
     return 'Unfinished focus session: $route';
   }
@@ -1291,6 +1302,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get archiveMinuteUnit => ' min';
+
+  @override
+  String get archiveHourUnit => ' h';
+
+  @override
+  String get archiveKmUnit => ' km';
+
+  @override
   String get archiveSessionCountUnit => '';
 
   @override
@@ -1354,6 +1374,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get archiveMore => 'More';
+
+  @override
+  String archiveHeatCellTagSemantics(String date, int minutes, String tag) {
+    return '$date: $minutes minutes focused, top tag “$tag”';
+  }
 
   @override
   String archiveHeatCellSemantics(String date, int minutes) {
@@ -1715,6 +1740,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get storeUnlocked => 'Unlocked';
 
   @override
+  String get storePriceTbd => 'Price TBD';
+
+  @override
   String get storeProOnly => 'Pro only';
 
   @override
@@ -1795,6 +1823,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsReminderTitle => 'Schedule reminders';
+
+  @override
+  String get settingsReminderPermissionDenied =>
+      'Notification permission was not granted, so reminders cannot be delivered. Allow notifications in system settings.';
 
   @override
   String get settingsReminderSubtitle =>
@@ -2047,6 +2079,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'Enable focus end notifications (optional)';
 
   @override
+  String get onboardingNotifyDenied =>
+      'Notification permission was not granted. You can enable it later in system settings.';
+
+  @override
+  String get onboardingInitFailedRetry => 'Setup failed. Please try again.';
+
+  @override
+  String get settingsReplayConfirmTitle => 'Replay the intro?';
+
+  @override
+  String get settingsReplayConfirmMessage =>
+      'You will return to the intro flow. Your existing data is not affected.';
+
+  @override
   String get onboardingNotifyGrant => 'Allow';
 
   @override
@@ -2056,6 +2102,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingPreparing => 'Getting ready…';
+
+  @override
+  String get commonSaveFailed => 'Could not save. Please try again.';
+
+  @override
+  String get commonDeleteFailed => 'Could not delete. Please try again.';
+
+  @override
+  String get cabinDeleteJournalTitle => 'Delete this entry?';
+
+  @override
+  String get cabinDeleteJournalMessage => 'This cannot be undone.';
+
+  @override
+  String get cabinDeletePhotoTitle => 'Delete this photo?';
+
+  @override
+  String get cabinDeletePhotoMessage => 'This cannot be undone.';
 
   @override
   String get commonSave => 'Save';
@@ -2263,6 +2327,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String scheduleBlockRemaining(int minutes) {
     return '${minutes}m left';
+  }
+
+  @override
+  String scheduleOvernightTime(String time) {
+    return 'next day $time';
   }
 
   @override
@@ -2752,10 +2821,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get partyCreateMissingRoute => 'This route is no longer available';
 
   @override
+  String get partyWaitingExpired =>
+      'The room timed out and was closed. You can start a new one.';
+
+  @override
   String get partyWaitingCodeCopied => 'Invite code copied';
 
   @override
-  String get partyWaitingShareGenerated => 'Share link ready';
+  String get partyWaitingShareGenerated =>
+      'Sharing is coming soon. Copy the invite code for now.';
 
   @override
   String get partyWaitingInvalid => 'This room has expired';
@@ -3390,6 +3464,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cozySceneCharacter => 'Bedroom character';
+
+  @override
+  String get cozyChestEmpty =>
+      'No chests to open right now. Complete a focus session to earn one.';
+
+  @override
+  String get cozyChestFailed => 'Could not open the chest. Please try again.';
+
+  @override
+  String get cozyChestOpen => 'Open chest';
 
   @override
   String get cozyChestTitle => 'Open the surprise chest';
