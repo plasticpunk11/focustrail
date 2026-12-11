@@ -1,96 +1,181 @@
-import 'package:drift/drift.dart' show Value;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focustrail_flutter/data/database/app_database.dart';
-import 'package:focustrail_flutter/domain/models/plan_block.dart';
+import 'package:focustrail_flutter/core/services/pending_schedule_departure.dart';
+import 'package:focustrail_flutter/data/repositories/plan_item_repository.dart';
+import 'package:focustrail_flutter/data/repositories/plan_occurrence_override_repository.dart';
+import 'package:focustrail_flutter/domain/models/plan_item.dart';
+import 'package:focustrail_flutter/domain/models/plan_occurrence_override.dart';
+import 'package:focustrail_flutter/domain/models/recurrence_rule.dart';
+import 'package:focustrail_flutter/features/schedule/ui/widgets/schedule_block_tile.dart';
 
 import '../../helpers/app_harness.dart';
 
-Future<void> _insertPlan(AppDatabase db, PlanBlock b) async {
-  await db
-      .into(db.planBlocks)
-      .insert(
-        PlanBlocksCompanion.insert(
-          id: b.id,
-          weekday: b.weekday,
-          durationMinutes: b.durationMinutes,
-          createdAt: b.createdAt,
-          kind: Value<String>(b.kind.wire),
-          startMinute: Value<int?>(b.startMinute),
-          tagId: Value<String?>(b.tagId),
-          groupId: Value<String?>(b.groupId),
-          enabled: Value<bool>(b.enabled),
-          done: Value<bool>(b.done),
-        ),
-      );
+PlanItem _item(
+  String id, {
+  String? title,
+  int startMinute = 10 * 60,
+  int duration = 60,
+  RecurrenceRule recurrence = RecurrenceRule.once,
+}) => PlanItem(
+  id: id,
+  title: title,
+  tagId: 'tag-work',
+  startDate: '2026-12-08',
+  startMinute: startMinute,
+  durationMinutes: duration,
+  recurrence: recurrence,
+  createdAt: '2026-12-01T00:00:00.000Z',
+);
+
+Finder _block(String title) => find.ancestor(
+  of: find.text(title),
+  matching: find.byType(ScheduleBlockTile),
+);
+
+Future<void> _openSchedule(WidgetTester tester) async {
+  await tester.tap(find.byKey(const ValueKey<String>('nav-tab-schedule')));
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
 }
 
 void main() {
-  testWidgets('编辑抽屉：通过 FAB 新建自由条目落库', (WidgetTester tester) async {
+  testWidgets('FAB 新建安排写入条目', (WidgetTester tester) async {
     final AppHarness harness = await pumpSeededApp(
       tester,
-      size: const Size(390, 2600),
-    );
-    await tester.tap(find.byKey(const ValueKey<String>('nav-tab-课表')));
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.byKey(const ValueKey<String>('schedule-add-fab')));
-    await tester.pumpAndSettle();
-
-    // 切到「自由目标」再保存。
-    await tester.tap(find.text('自由目标'));
-    await tester.pumpAndSettle();
-    await tester.tap(
-      find.byKey(const ValueKey<String>('schedule-editor-save')),
+      size: const Size(390, 1000),
+      now: DateTime(2026, 12, 8, 10, 30),
     );
     await tester.pumpAndSettle();
+    await _openSchedule(tester);
 
-    final List<PlanBlockRow> rows = await harness.db
-        .select(harness.db.planBlocks)
-        .get();
-    expect(rows, hasLength(1));
-    expect(rows.first.kind, 'free');
-    expect(rows.first.startMinute, isNull);
-    expect(rows.first.weekday, harness.now.weekday);
+    await tester.tap(find.byKey(const ValueKey<String>('schedule-create-fab')));
+    await tester.pumpAndSettle();
+    expect(find.text('新建日程'), findsOneWidget);
+
+    await tester.enterText(find.byType(EditableText).first, '写周报');
+    await tester.pump();
+    await tester.tap(find.text('保存'));
+    await tester.pumpAndSettle();
+
+    final List<PlanItem> items = await PlanItemRepository(harness.db).getAll();
+    expect(items.length, 1);
+    expect(items.single.title, '写周报');
+    expect(items.single.startDate, '2026-12-08');
+    expect(items.single.startMinute, 10 * 60 + 30);
+    expect(items.single.durationMinutes, 60);
   });
 
-  testWidgets('编辑抽屉：打开已有计划条目并删除', (WidgetTester tester) async {
+  testWidgets('编辑开始时间写回条目', (WidgetTester tester) async {
     final AppHarness harness = await pumpSeededApp(
       tester,
-      size: const Size(390, 2600),
+      size: const Size(390, 1000),
+      now: DateTime(2026, 12, 8, 10, 30),
     );
-    final int today = harness.now.weekday;
-    await _insertPlan(
+    await PlanItemRepository(
       harness.db,
-      PlanBlock(
-        id: 'p1',
-        kind: PlanBlockKind.plan,
-        weekday: today,
-        startMinute: 540,
-        durationMinutes: 90,
-        tagId: 'tag-work',
-        createdAt: '2026-11-22T08:00:00.000Z',
-      ),
+    ).upsertAll(<PlanItem>[_item('a', title: '写周报')]);
+    await tester.pumpAndSettle();
+    await _openSchedule(tester);
+
+    await tester.tap(_block('写周报'));
+    await tester.pumpAndSettle();
+    expect(find.text('编辑日程'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey<String>('editor-time-later')));
+    await tester.pump();
+    await tester.tap(find.text('保存'));
+    await tester.pumpAndSettle();
+
+    final List<PlanItem> items = await PlanItemRepository(harness.db).getAll();
+    expect(items.single.startMinute, 10 * 60 + 15);
+    final List<PlanOccurrenceOverride> overrides =
+        await PlanOccurrenceOverrideRepository(harness.db).getAll();
+    expect(overrides, isEmpty, reason: '单次条目直接写系列字段');
+  });
+
+  testWidgets('速记识别条一键应用日期与时长', (WidgetTester tester) async {
+    final AppHarness harness = await pumpSeededApp(
+      tester,
+      size: const Size(390, 1000),
+      now: DateTime(2026, 12, 8, 10, 30),
     );
-
-    await tester.tap(find.byKey(const ValueKey<String>('nav-tab-课表')));
     await tester.pumpAndSettle();
+    await _openSchedule(tester);
 
-    await tester.tap(find.byKey(const ValueKey<String>('schedule-block-p1')));
+    await tester.tap(find.byKey(const ValueKey<String>('schedule-create-fab')));
     await tester.pumpAndSettle();
-    expect(find.text('编辑专注条目'), findsOneWidget);
-
-    await tester.tap(
-      find.byKey(const ValueKey<String>('schedule-editor-delete')),
+    await tester.enterText(
+      find.byType(EditableText).first,
+      '明天 14:30 周会 45 分钟',
     );
     await tester.pumpAndSettle();
-    // 消费撤销条的自动消失定时器（4 秒）。
-    await tester.pump(const Duration(seconds: 5));
+    expect(find.text('识别：明天 · 14:30 · 45 分钟'), findsOneWidget);
+
+    await tester.tap(find.text('应用'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('保存'));
     await tester.pumpAndSettle();
 
-    final List<PlanBlockRow> rows = await harness.db
-        .select(harness.db.planBlocks)
-        .get();
-    expect(rows, isEmpty);
+    final List<PlanItem> items = await PlanItemRepository(harness.db).getAll();
+    expect(items.single.title, '周会');
+    expect(items.single.startDate, '2026-12-09');
+    expect(items.single.startMinute, 14 * 60 + 30);
+    expect(items.single.durationMinutes, 45);
+  });
+
+  testWidgets('编辑态专注写入出发预填', (WidgetTester tester) async {
+    final AppHarness harness = await pumpSeededApp(
+      tester,
+      size: const Size(390, 1000),
+      now: DateTime(2026, 12, 8, 10, 30),
+    );
+    await PlanItemRepository(
+      harness.db,
+    ).upsertAll(<PlanItem>[_item('a', title: '写周报')]);
+    await tester.pumpAndSettle();
+    await _openSchedule(tester);
+
+    await tester.tap(_block('写周报'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('专注').last);
+    await tester.pumpAndSettle();
+
+    final PendingScheduleDeparture? pending = harness.container.read(
+      pendingScheduleDepartureProvider,
+    );
+    expect(pending, isNotNull);
+    expect(pending!.planOccurrenceId, 'a@2026-12-08');
+    expect(pending.durationMinutes, 60);
+    expect(pending.tagId, 'tag-work');
+  });
+
+  testWidgets('重复条目删除本次写入 deletedAt', (WidgetTester tester) async {
+    final AppHarness harness = await pumpSeededApp(
+      tester,
+      size: const Size(390, 1000),
+      now: DateTime(2026, 12, 8, 10, 30),
+    );
+    await PlanItemRepository(harness.db).upsertAll(<PlanItem>[
+      _item('a', title: '晨间阅读', recurrence: const RecurrenceRule.daily()),
+    ]);
+    await tester.pumpAndSettle();
+    await _openSchedule(tester);
+
+    await tester.tap(_block('晨间阅读'));
+    await tester.pumpAndSettle();
+    expect(find.text('编辑日程'), findsOneWidget);
+
+    await tester.tap(find.text('删除'));
+    await tester.pumpAndSettle();
+    expect(find.text('这是一条重复安排'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey<String>('scope-single')));
+    await tester.pumpAndSettle();
+
+    final List<PlanOccurrenceOverride> overrides =
+        await PlanOccurrenceOverrideRepository(harness.db).getAll();
+    expect(overrides.length, 1);
+    expect(overrides.single.deletedAt, isNotNull);
+    final List<PlanItem> items = await PlanItemRepository(harness.db).getAll();
+    expect(items.length, 1, reason: '系列本身保留');
   });
 }

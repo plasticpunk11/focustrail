@@ -24,6 +24,7 @@ import '../../../domain/services/focus_timer_engine.dart';
 import '../../../domain/services/narrative_engine.dart';
 import '../../../domain/services/soundscape_director.dart';
 import '../../../domain/services/terrain_profile_builder.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../audio/ambient_audio_service.dart';
 
 /// 一次专注会话的不可变入参（Route + 目录 + 配置 + 可选快照）。
@@ -186,6 +187,12 @@ class FocusSessionController
 
   bool get _screenAlwaysOn =>
       ref.read(settingsProvider).valueOrNull?.screenAlwaysOn ?? true;
+
+  /// 控制器不持 BuildContext：按目录语言查 ARB（与 plan_reminder_coordinator 同法）。
+  AppLocalizations get _l10n {
+    final Locale locale = ref.read(catalogLocaleProvider) ?? const Locale('zh');
+    return lookupAppLocalizations(locale);
+  }
 
   @override
   FocusSessionState build(FocusSessionArgs args) {
@@ -360,13 +367,14 @@ class FocusSessionController
       route.id,
       index,
     );
+    final AppLocalizations l10n = _l10n;
     final String name = route.milestones[index].name;
     _toastTitle = encounter == null
-        ? '已抵达里程碑「$name」'
-        : '奇遇解锁：${encounter.title}';
+        ? l10n.focusSessionMilestoneReached(name)
+        : l10n.focusSessionEncounterUnlocked(encounter.title);
     _toastSubtitle = encounter == null
         ? route.milestones[index].note
-        : '$name · 结束后可查看明信片';
+        : l10n.focusSessionEncounterSubtitle(name);
 
     _audio.playMilestoneChime();
     _toastTimer?.cancel();
@@ -388,12 +396,17 @@ class FocusSessionController
       if (_targetNotified) return;
       _targetNotified = true;
       _audio.playCompletionChime();
+      final AppLocalizations l10n = _l10n;
       unawaited(
         ref
             .read(notificationServiceProvider)
             .showTargetReached(
               routeName: route.name,
               minutes: _engine.config.durationMinutes,
+              title: l10n.notificationFocusTargetTitle,
+              body: l10n.notificationFocusTargetBody(
+                _engine.config.durationMinutes,
+              ),
             ),
       );
       return;
@@ -479,7 +492,8 @@ class FocusSessionController
       focusModeSync: _engine.config.focusModeSync,
     );
     if (outcome.triggeredPause) {
-      _awayNotice = _engine.awayNotice;
+      // 引擎只给秒数，文案由控制器按当前语言生成。
+      _awayNotice = _l10n.focusSessionAwayNotice(outcome.awaySeconds);
     }
     state = _snapshot();
   }
@@ -535,7 +549,7 @@ class FocusSessionController
     } on Object catch (error) {
       _settling = false;
       _finished = false;
-      _errorMessage = '结算失败：$error';
+      _errorMessage = _l10n.focusSessionSettleFailed('$error');
       _startTicker();
       state = _snapshot();
     }
@@ -564,10 +578,10 @@ class FocusSessionController
       pomodoroBreak: _engine.isPomodoroBreak,
       pomodoroPhaseLabel: _engine.isPomodoro
           ? (_engine.pomodoroPhase == PomodoroPhase.longBreak
-                ? '长歇'
+                ? _l10n.focusSessionPhaseLongBreak
                 : _engine.pomodoroPhase == PomodoroPhase.shortBreak
-                ? '歇脚'
-                : '行军')
+                ? _l10n.focusSessionPhaseShortBreak
+                : _l10n.focusSessionPhaseFocus)
           : '',
       pomodoroRemainingSeconds: _engine.isPomodoro
           ? _engine.pomodoroPhaseRemainingSeconds
@@ -591,6 +605,6 @@ class FocusSessionController
     for (final FocusTag tag in arg.catalog.focusTags) {
       if (tag.id == tagId) return tag.name;
     }
-    return '深度工作';
+    return _l10n.focusSessionDefaultTag;
   }
 }
