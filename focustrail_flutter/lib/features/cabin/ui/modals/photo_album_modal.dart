@@ -2,6 +2,8 @@ import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
+import '../../../../core/feedback/toast.dart';
+import '../../../../core/overlay/app_confirm.dart';
 import '../../../../core/overlay/overlay_controller.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -16,6 +18,7 @@ import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/route.dart';
 import '../../../../domain/models/trip_photo.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../controller/cabin_mutations.dart';
 
 /// 表单校验错误文案颜色：来自主题 destructive，保持单一主题来源。
 Color _formErrorColor(BuildContext context) =>
@@ -105,7 +108,7 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
     final List<TripPhoto> photos =
         photosAsync.valueOrNull ?? const <TripPhoto>[];
 
-    if (catalog == null) {
+    if (catalog == null || catalog.routes.isEmpty) {
       return ColoredBox(
         color: tokens.bgCanvas,
         child: const Center(child: AppSpinner(size: 20)),
@@ -529,29 +532,58 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
       _saving = true;
       _error = null;
     });
-    await ref
-        .read(focusStoreProvider)
-        .addTripPhoto(
-          routeId: _routeId!,
-          imageUrl: _imageUrl,
-          caption: caption,
-          locationLabel: location,
-          elevationM: elevation != null && elevation > 0 ? elevation : null,
-        );
-    if (!mounted) return;
-    _location.clear();
-    _elevation.clear();
-    _caption.clear();
-    setState(() {
-      _saving = false;
-      _adding = false;
-    });
+    try {
+      await ref
+          .read(cabinMutationsProvider)
+          .addPhoto(
+            routeId: _routeId!,
+            imageUrl: _imageUrl,
+            caption: caption,
+            locationLabel: location,
+            elevationM: elevation != null && elevation > 0 ? elevation : null,
+          );
+      if (!mounted) return;
+      _location.clear();
+      _elevation.clear();
+      _caption.clear();
+    } on Object {
+      if (!mounted) return;
+      setState(() {
+        _error = AppLocalizations.of(context).commonSaveFailed;
+      });
+    } finally {
+      // 无论成败都要复位 busy（A3-cabin-01）。
+      if (mounted) {
+        setState(() {
+          _saving = false;
+          _adding = false;
+        });
+      }
+    }
   }
 
   Future<void> _delete(String id) async {
-    await ref.read(focusStoreProvider).deleteTripPhoto(id);
-    if (!mounted) return;
-    setState(() => _selectedPhotoId = null);
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    // 删除不可撤销：先确认（A3-cabin-04）。
+    final bool confirmed = await showAppConfirm(
+      context: context,
+      title: l10n.cabinDeletePhotoTitle,
+      message: l10n.cabinDeletePhotoMessage,
+      confirmLabel: l10n.commonDelete,
+    );
+    if (!confirmed || !mounted) return;
+    try {
+      await ref.read(cabinMutationsProvider).deletePhoto(id);
+      if (!mounted) return;
+      setState(() => _selectedPhotoId = null);
+    } on Object {
+      if (!mounted) return;
+      showAppToast(
+        context,
+        message: l10n.commonDeleteFailed,
+        destructive: true,
+      );
+    }
   }
 
   void _close() {

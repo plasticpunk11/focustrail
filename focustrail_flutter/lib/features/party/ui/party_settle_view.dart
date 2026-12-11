@@ -62,9 +62,11 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
     final OverlayController overlay = ref.read(
       overlayControllerProvider.notifier,
     );
-    _resetParty();
+    // 先关层再 reset：反过来的话结算页会在重建时读到 party==null，
+    // 闪一帧「已结束」占位（A3-party-07）。
     overlay.closeIfContains<PartySettleOverlay>();
     overlay.closeIfContains<SettlementOverlay>();
+    _resetParty();
     overlay.open(PartyCreateOverlay(routeId: routeId));
   }
 
@@ -72,9 +74,9 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
     final OverlayController overlay = ref.read(
       overlayControllerProvider.notifier,
     );
-    _resetParty();
     overlay.closeIfContains<PartySettleOverlay>();
     overlay.closeIfContains<SettlementOverlay>();
+    _resetParty();
     context.go(AppTab.home.path);
   }
 
@@ -84,8 +86,7 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
     try {
       final AppLocalizations l10n = AppLocalizations.of(context);
       final DateTime now = DateTime.now();
-      final String dateStr =
-          '${now.year}.${pad2(now.month)}.${pad2(now.day)}';
+      final String dateStr = '${now.year}.${pad2(now.month)}.${pad2(now.day)}';
       final Uint8List bytes = await renderPartyPosterPng(
         route: _result.route,
         members: summary.posterMembers,
@@ -203,7 +204,8 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
       ),
       for (final TeammateSnapshot t in party.teammates)
         PartyPosterMember(
-          nickname: byId[t.memberId]?.nickname ?? l10n.focusSessionTeammateFallback,
+          nickname:
+              byId[t.memberId]?.nickname ?? l10n.focusSessionTeammateFallback,
           runMeters: t.runWalkedMeters,
           isSelf: false,
           avatarId: byId[t.memberId]?.avatarId ?? 'soft',
@@ -221,7 +223,8 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
       ),
       for (final TeammateSnapshot t in party.teammates)
         _PartyRowData(
-          nickname: byId[t.memberId]?.nickname ?? l10n.focusSessionTeammateFallback,
+          nickname:
+              byId[t.memberId]?.nickname ?? l10n.focusSessionTeammateFallback,
           subtitle: _statusSubtitle(l10n, t.status),
           avatarId: byId[t.memberId]?.avatarId ?? 'soft',
           isSelf: false,
@@ -230,6 +233,10 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
     ];
 
     // 共同专注：在线成员（不含离线）本场平均有效分钟。
+    //
+    // 口径说明：本机分钟取 `session.effectiveSeconds`（唯一权威值）；
+    // 队友只上报里程，分钟按 `kMetersPerFocusMinute` 反推——两条链无法
+    // 合并成同一字段，这里显式写清而不是再各算一套（A3-party-03）。
     final double selfMinutes = _result.session.effectiveSeconds / 60;
     double minutesSum = selfMinutes;
     int onlineCount = 1;
@@ -275,10 +282,7 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
             children: <Widget>[
               Text(
                 l10n.partySettleEnded,
-                style: AppTextStyles.sans(
-                  size: 14,
-                  color: tokens.inkSecondary,
-                ),
+                style: AppTextStyles.sans(size: 14, color: tokens.inkSecondary),
               ),
               const SizedBox(height: 12),
               AppButton(
@@ -691,10 +695,7 @@ class _ProgressStrip extends StatelessWidget {
             const Spacer(),
             Text(
               rightLabel,
-              style: AppTextStyles.mono(
-                size: 10.5,
-                color: tokens.inkSecondary,
-              ),
+              style: AppTextStyles.mono(size: 10.5, color: tokens.inkSecondary),
             ),
           ],
         ),
@@ -721,13 +722,9 @@ class _PartyMemberList extends StatelessWidget {
       child: Column(
         children: <Widget>[
           for (int i = 0; i < rows.length; i++) ...<Widget>[
-            if (i > 0)
-              Container(height: 1, color: tokens.hairline),
+            if (i > 0) Container(height: 1, color: tokens.hairline),
             Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 14,
-                vertical: 12,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               child: Row(
                 children: <Widget>[
                   PartyAvatar(avatarId: rows[i].avatarId, size: 34),

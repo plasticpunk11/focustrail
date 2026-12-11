@@ -81,7 +81,6 @@ class _CozyRoomSceneViewState extends State<CozyRoomSceneView>
   Duration _idleElapsed = Duration.zero;
   DateTime _bounceStarted = DateTime.fromMillisecondsSinceEpoch(0);
   String? _lastTarget;
-  Timer? _feedbackTimer;
 
   bool get _reduceMotion =>
       widget.reduceMotion || MediaQuery.disableAnimationsOf(context);
@@ -142,7 +141,6 @@ class _CozyRoomSceneViewState extends State<CozyRoomSceneView>
 
   @override
   void dispose() {
-    _feedbackTimer?.cancel();
     _ticker.dispose();
     widget.controller?.removeListener(_onController);
     WidgetsBinding.instance.removeObserver(this);
@@ -218,6 +216,13 @@ class _CozyRoomSceneViewState extends State<CozyRoomSceneView>
                     ),
                   ),
                 );
+              }
+              // 精灵包在 Future 完成后必须回填：否则 `_onTick` 的守卫
+              // 永假，角色 idle 浮动完全冻结（A3-cozy-02）。
+              // 精灵包在 Future 完成后必须回填：否则 `_onTick` 的守卫
+              // 永假，角色 idle 浮动完全冻结（A3-cozy-02）。
+              if (_sprites == null && snapshot.hasData) {
+                _sprites = snapshot.data;
               }
               final CozyRoomSpritePack sprites = _sprites ?? snapshot.data!;
               if (controller == null) {
@@ -304,8 +309,7 @@ class _CozyRoomSceneViewState extends State<CozyRoomSceneView>
                   sprites,
                   controller,
                 ),
-                onScaleStart: (ScaleStartDetails details) =>
-                    _scheduleClearFeedback(controller),
+                onScaleStart: (ScaleStartDetails details) {},
                 onScaleUpdate: (ScaleUpdateDetails details) {
                   if (details.pointerCount > 1 || details.scale != 1) {
                     setState(() {
@@ -432,11 +436,6 @@ class _CozyRoomSceneViewState extends State<CozyRoomSceneView>
     );
   }
 
-  void _scheduleClearFeedback(CozyRoomController controller) {
-    _feedbackTimer?.cancel();
-    _feedbackTimer = Timer(CozyRoomMotion.feedback, controller.clearFeedback);
-  }
-
   void _activateFurniture(
     CozyRoomController controller,
     CozyFurnitureItem item,
@@ -466,7 +465,6 @@ class _CozyRoomSceneViewState extends State<CozyRoomSceneView>
     CozyRoomSpritePack sprites,
     CozyRoomController controller,
   ) {
-    _scheduleClearFeedback(controller);
     final List<CozyFurnitureItem> elevated =
         controller.furniture.where((item) => !item.type.isGroundLayer).toList()
           ..sort((a, b) => b.depth.compareTo(a.depth));

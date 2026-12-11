@@ -21,12 +21,15 @@ import '../../../domain/models/enums.dart';
 import '../../../domain/models/focus_session.dart';
 import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/journal_entry.dart';
+import '../../../domain/models/plan_item.dart';
+import '../../../domain/models/plan_occurrence_override.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/trip_photo.dart';
 import '../../../domain/models/user_settings.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/painting/export.dart';
 import '../controller/settings_controller.dart';
+import '../../../core/theme/layout.dart';
 
 /// 设置（视觉对齐 design-demo `renderSettings` 的 st-* 体系）。
 ///
@@ -72,7 +75,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
         bottom: false,
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 430),
+            constraints: const BoxConstraints(maxWidth: kAppMaxWidth),
             child: Column(
               children: <Widget>[
                 _StHeader(tokens: tokens, onBack: _close),
@@ -215,13 +218,24 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                                       )
                                       .request();
                                   if (!mounted) return;
+                                  // 权限三分支：只有 granted 才是真的开启；
+                                  // denied / unsupported 都回落 false 并提示，
+                                  // 不能静默把开关拨回去（A3-settings-02）。
+                                  final bool granted =
+                                      status ==
+                                      NotificationPermissionStatus.granted;
                                   await _update(
-                                    (UserSettings c) => c.copyWith(
-                                      scheduleEnabled:
-                                          status !=
-                                          NotificationPermissionStatus.denied,
-                                    ),
+                                    (UserSettings c) =>
+                                        c.copyWith(scheduleEnabled: granted),
                                   );
+                                  if (!granted && mounted) {
+                                    _toast(
+                                      AppLocalizations.of(
+                                        context,
+                                      ).settingsReminderPermissionDenied,
+                                      destructive: true,
+                                    );
+                                  }
                                 },
                               ),
                             ),
@@ -404,11 +418,20 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
     );
   }
 
+  /// 同步时间：当天只给 HH:mm，跨天补日期，避免「昨天 14:30」显示成今天。
   String _timeLabel(String iso) {
     final DateTime? value = DateTime.tryParse(iso)?.toLocal();
     if (value == null) return iso;
-    return '${value.hour.toString().padLeft(2, '0')}:'
-        '${value.minute.toString().padLeft(2, '0')}';
+    String two(int v) => v.toString().padLeft(2, '0');
+    final String time = '${two(value.hour)}:${two(value.minute)}';
+    final DateTime now = DateTime.now();
+    final bool sameDay =
+        value.year == now.year &&
+        value.month == now.month &&
+        value.day == now.day;
+    if (sameDay) return time;
+    // 与语言无关的日期口径（A3-settings-03）。
+    return '${two(value.month)}-${two(value.day)} $time';
   }
 
   Future<void> _update(UserSettings Function(UserSettings current) transform) =>
@@ -485,28 +508,45 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
 
   Future<void> _exportJson() async {
     setState(() => _exporting = true);
-    final List<Trek> treks =
-        ref.read(treksProvider).valueOrNull ?? const <Trek>[];
-    final List<FocusSession> sessions =
-        ref.read(sessionsProvider).valueOrNull ?? const <FocusSession>[];
-    final List<JournalEntry> journals =
-        ref.read(journalEntriesProvider).valueOrNull ?? const <JournalEntry>[];
-    final List<TripPhoto> photos =
-        ref.read(tripPhotosProvider).valueOrNull ?? const <TripPhoto>[];
-    final List<UnlockedEncounter> encounters =
-        ref.read(unlockedEncountersProvider).valueOrNull ??
-        const <UnlockedEncounter>[];
-    final List<FocusTag> tags =
-        ref.read(focusTagsProvider).valueOrNull ?? const <FocusTag>[];
-    final UserSettings settings =
-        ref.read(settingsProvider).valueOrNull ?? UserSettings.defaults();
-    final AppStateData? appState = ref.read(appStateProvider).valueOrNull;
-    final DateTime now = DateTime.now();
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    try {
+      // 全部集合读取「流的最新值」而不是内存缓存：冷启动直达设置页时缓存
+      // 可能未就绪，导出空数组会产出看似成功的坏备份（A3-settings-01）。
+      final List<Trek> treks = await ref.read(treksProvider.future);
+      final List<FocusSession> sessions = await ref.read(
+        sessionsProvider.future,
+      );
+      final List<JournalEntry> journals = await ref.read(
+        journalEntriesProvider.future,
+      );
+      final List<TripPhoto> photos = await ref.read(tripPhotosProvider.future);
+      final List<UnlockedEncounter> encounters = await ref.read(
+        unlockedEncountersProvider.future,
+      );
+      final List<FocusTag> tags = await ref.read(focusTagsProvider.future);
+      final List<PlanItem> planItems = await ref.read(planItemsProvider.future);
+      final List<PlanOccurrenceOverride> planOverrides = await ref.read(
+        planOccurrenceOverridesProvider.future,
+      );
+      final UserSettings settings = await ref.read(settingsProvider.future);
+      final AppStateData appState = await ref.read(appStateProvider.future);
+      final Set<String> souvenirIds = await ref.read(
+        souvenirIdsProvider.future,
+      );
+      final Set<String> unlockedRouteIds = await ref.read(
+        unlockedRouteIdsProvider.future,
+      );
+      final DateTime now = DateTime.now();
 
-    final Map<String, Object?> payload = <String, Object?>{
-      'exportedAt': now.toUtc().toIso8601String(),
-      'settings': settings.toJson(),
-      if (appState != null)
+      final Map<String, Object?> payload = <String, Object?>{
+        // 没有版本号的导出无法判断兼容性（A3-settings-05）。
+        'schemaVersion': 1,
+        'appVersion': const String.fromEnvironment(
+          'FLUTTER_BUILD_NAME',
+          defaultValue: 'dev',
+        ),
+        'exportedAt': now.toUtc().toIso8601String(),
+        'settings': settings.toJson(),
         'appState': <String, Object?>{
           'hasSeenOnboarding': appState.hasSeenOnboarding,
           'isPro': appState.isPro,
@@ -515,24 +555,22 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
           'lastTagId': appState.lastTagId,
           'lastTimerMode': appState.lastTimerMode.wire,
         },
-      'focusTags': tags.map((FocusTag tag) => tag.toJson()).toList(),
-      'treks': treks.map((Trek trek) => trek.toJson()).toList(),
-      'sessions': sessions.map((FocusSession s) => s.toJson()).toList(),
-      'journalEntries': journals.map((JournalEntry e) => e.toJson()).toList(),
-      'tripPhotos': photos.map((TripPhoto p) => p.toJson()).toList(),
-      'unlockedEncounters': encounters
-          .map((UnlockedEncounter e) => e.toJson())
-          .toList(),
-      'souvenirIds':
-          (ref.read(souvenirIdsProvider).valueOrNull ?? const <String>{})
-              .toList(),
-      'unlockedRouteIds':
-          (ref.read(unlockedRouteIdsProvider).valueOrNull ?? const <String>{})
-              .toList(),
-    };
+        'focusTags': tags.map((FocusTag tag) => tag.toJson()).toList(),
+        'treks': treks.map((Trek trek) => trek.toJson()).toList(),
+        'sessions': sessions.map((FocusSession s) => s.toJson()).toList(),
+        'journalEntries': journals.map((JournalEntry e) => e.toJson()).toList(),
+        'tripPhotos': photos.map((TripPhoto p) => p.toJson()).toList(),
+        'unlockedEncounters': encounters
+            .map((UnlockedEncounter e) => e.toJson())
+            .toList(),
+        'planItems': planItems.map((PlanItem item) => item.toJson()).toList(),
+        'planOccurrenceOverrides': planOverrides
+            .map((PlanOccurrenceOverride o) => o.toJson())
+            .toList(),
+        'souvenirIds': souvenirIds.toList(),
+        'unlockedRouteIds': unlockedRouteIds.toList(),
+      };
 
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    try {
       await shareText(
         const JsonEncoder.withIndent('  ').convert(payload),
         subject:
@@ -549,6 +587,16 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
   }
 
   Future<void> _replayOnboarding() async {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    // 重播会打断当前使用（并可能触发引导完成动作），与同列表的危险操作
+    // 一样先确认（A3-onboard-03）。
+    final bool confirmed = await showAppConfirm(
+      context: context,
+      title: l10n.settingsReplayConfirmTitle,
+      message: l10n.settingsReplayConfirmMessage,
+      confirmLabel: l10n.commonConfirm,
+    );
+    if (!confirmed || !mounted) return;
     _close();
     await _actions.replayOnboarding();
   }

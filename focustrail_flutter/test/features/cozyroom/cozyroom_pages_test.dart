@@ -1,8 +1,6 @@
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
-import 'package:focustrail_flutter/app/derived_providers.dart';
 import 'package:focustrail_flutter/app/overlay_host.dart';
 import 'package:focustrail_flutter/app/theme/app_shad_theme.dart';
 import 'package:focustrail_flutter/core/clock.dart';
@@ -21,6 +19,7 @@ import 'package:focustrail_flutter/domain/models/trip_photo.dart';
 import 'package:focustrail_flutter/domain/models/user_settings.dart';
 import 'package:focustrail_flutter/features/cozyroom/scene/iso_room_canvas.dart';
 import 'package:focustrail_flutter/features/cozyroom/ui/cozy_room_base_view.dart';
+import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../../helpers/catalog_fixture.dart';
@@ -94,8 +93,12 @@ Future<_CozyHarness> _pumpCozyApp(
     UncontrolledProviderScope(
       container: container,
       child: ShadApp(
-               localizationsDelegates: AppLocalizations.localizationsDelegates,
-               supportedLocales: const <Locale>[Locale('zh'), Locale('en'), Locale('ja')],
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: const <Locale>[
+          Locale('zh'),
+          Locale('en'),
+          Locale('ja'),
+        ],
         theme: dark ? AppShadTheme.dark : AppShadTheme.light,
         home: DesignTokensScope(
           tokens: dark ? DesignTokens.dark : DesignTokens.light,
@@ -120,13 +123,12 @@ Future<_CozyHarness> _pumpCozyApp(
     ),
   );
   await tester.pump();
-  await tester.runAsync(() async {
-    await Future<void>.delayed(const Duration(milliseconds: 120));
-    await container.read(cozyProfileProvider.future);
-    await container.read(cozyFurnitureProvider.future);
-    await container.read(cozyUnlockedCollectibleIdsProvider.future);
-    await container.read(cozyDiaryEntriesProvider.future);
-  });
+  // 注意：provider future 的完成依赖 fake-zone 微任务，不能放进
+  // `tester.runAsync`（真实 zone）里 await，否则永久挂起。
+  await container.read(cozyProfileProvider.future);
+  await container.read(cozyFurnitureProvider.future);
+  await container.read(cozyUnlockedCollectibleIdsProvider.future);
+  await container.read(cozyDiaryEntriesProvider.future);
   await tester.pumpAndSettle();
   return _CozyHarness(container, store);
 }

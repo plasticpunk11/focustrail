@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../app/derived_providers.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/achievement.dart';
 import '../../../domain/models/catalog.dart';

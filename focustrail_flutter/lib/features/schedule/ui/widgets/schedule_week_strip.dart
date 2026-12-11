@@ -34,6 +34,11 @@ class _ScheduleWeekStripState extends ConsumerState<ScheduleWeekStrip> {
       view.anchorDate,
       -(view.anchorDate.weekday - 1),
     );
+    // 一次窗口展开、按日期取用，避免 7 个 family provider 各展开一遍
+    // （A3-schedule-07）。
+    final Map<String, List<PlanOccurrence>> weekOccurrences = ref.watch(
+      scheduleWeekOccurrencesProvider,
+    );
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -64,9 +69,9 @@ class _ScheduleWeekStripState extends ConsumerState<ScheduleWeekStrip> {
                     view.anchorDate,
                   ),
                   isToday: isSameDate(addDays(weekStart, index), today),
-                  occurrences: ref.watch(
-                    scheduleDayOccurrencesProvider(addDays(weekStart, index)),
-                  ),
+                  occurrences:
+                      weekOccurrences[dateKey(addDays(weekStart, index))] ??
+                      const <PlanOccurrence>[],
                   tokens: tokens,
                   onTap: () => controller.selectDate(addDays(weekStart, index)),
                 ),
@@ -115,7 +120,9 @@ class _DayCell extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: AppLocalizations.of(context).scheduleWeekStripSemantics(date, load),
+      label: AppLocalizations.of(
+        context,
+      ).scheduleWeekStripSemantics(date, load),
       child: GestureDetector(
         onTap: onTap,
         behavior: HitTestBehavior.opaque,

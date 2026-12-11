@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../domain/models/departure_config.dart';
+import '../../../domain/models/enums.dart';
 import 'ambient_audio_backend.dart';
 import 'ambient_audio_backend_soloud.dart';
 import 'ambient_audio_platform_stub.dart'
@@ -103,14 +104,14 @@ class AmbientAudioService {
     await _backend.setVolumes(volumesForMix(mix));
   }
 
-  bool _hasAnyLevel(AmbientMixLevels mix) =>
-      mix.wind > 0.01 ||
-      mix.stream > 0.01 ||
-      mix.campfire > 0.01 ||
-      mix.rain > 0.01 ||
-      mix.birds > 0.01 ||
-      mix.footsteps > 0.01 ||
-      mix.leaves > 0.01;
+  /// 是否有任一声部需要出声。
+  ///
+  /// 按 `AmbientSoundChannel` 全量遍历，不再手写声部列表——此前漏了
+  /// snowwind / crickets，纯雪风或虫鸣混音不会 `start()` 后端，彻底静音
+  /// （A3-focus-02）。
+  bool _hasAnyLevel(AmbientMixLevels mix) => AmbientSoundChannel.values.any(
+    (AmbientSoundChannel channel) => mix.levelFor(channel) > 0.01,
+  );
 
   void _enqueue(Future<void> Function() action) {
     _queue = _queue.then((_) => action()).catchError((

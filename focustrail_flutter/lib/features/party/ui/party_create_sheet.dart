@@ -19,6 +19,7 @@ import '../../../domain/models/route.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/party/party_controller.dart';
 import 'party_widgets.dart';
+import '../../../core/theme/layout.dart';
 
 enum _GoalChoice { none, duration, distance }
 
@@ -104,7 +105,7 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
           Align(
             alignment: Alignment.bottomCenter,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 430),
+              constraints: const BoxConstraints(maxWidth: kAppMaxWidth),
               child: Container(
                 height: panelHeight,
                 decoration: BoxDecoration(

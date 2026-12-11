@@ -69,11 +69,13 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
     }
 
     final int todayMinutes = ref.watch(todayMinutesProvider);
+    // 流未就绪时显示 0，不能拿演示默认值冒充真实 streak（A3-settle-02）。
     final int streakDays =
-        ref.watch(appStateProvider).valueOrNull?.streakDays ?? 5;
-    final bool hasMoments =
-        result.newlyGeneratedJournals.isNotEmpty ||
-        result.newlyCapturedPhotos.isNotEmpty;
+        ref.watch(appStateProvider).valueOrNull?.streakDays ?? 0;
+    // 「有拾光」只以 moments 为准：Web 内存 store 的 journals/photos 与
+    // moments 可能分裂，用两套判定会出现「按钮说去拾光袋、页面没有卡」
+    // 的错位（A3-settle-01）。
+    final bool hasMoments = result.moments.isNotEmpty;
 
     return ColoredBox(
       color: tokens.bgCanvas,
@@ -313,8 +315,7 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
     final bool goCabin =
         _result.justFinished ||
         _result.newlyUnlockedEncounters.isNotEmpty ||
-        _result.newlyGeneratedJournals.isNotEmpty ||
-        _result.newlyCapturedPhotos.isNotEmpty;
+        _result.moments.isNotEmpty;
     final bool openPostcards =
         !_result.justFinished && _result.newlyUnlockedEncounters.isNotEmpty;
 
@@ -1450,5 +1451,7 @@ class _CollapsibleStatsState extends State<_CollapsibleStats> {
 Color _hexColor(String value) {
   final String cleaned = value.replaceFirst('#', '');
   final String padded = cleaned.length == 6 ? 'FF$cleaned' : cleaned;
-  return Color(int.parse(padded, radix: 16));
+  // 坏值（外置/云端 palette）不能让整页崩掉（A3-settle-03）。
+  final int? parsed = int.tryParse(padded, radix: 16);
+  return parsed == null ? const Color(0xFF1F2937) : Color(parsed);
 }

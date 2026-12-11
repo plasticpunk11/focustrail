@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../core/feedback/toast.dart';
 import '../../../core/services/notification_permission.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_spinner.dart';
@@ -64,11 +65,24 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
     if (_notifyRequested) {
       return;
     }
-    await ref.read(notificationPermissionRequesterProvider).request();
+    final NotificationPermissionStatus status = await ref
+        .read(notificationPermissionRequesterProvider)
+        .request();
     if (!mounted) {
       return;
     }
-    setState(() => _notifyRequested = true);
+    // 三分支：只有真正授予才显示「已开启」；被拒/平台不支持都保持未开启，
+    // 并如实提示（否则用户拒绝系统弹窗后仍看到「已开启 ✓」，A3-onboard-02）。
+    if (status == NotificationPermissionStatus.granted) {
+      setState(() => _notifyRequested = true);
+      return;
+    }
+    setState(() => _notifyRequested = false);
+    showAppToast(
+      context,
+      message: AppLocalizations.of(context).onboardingNotifyDenied,
+      destructive: true,
+    );
   }
 
   Future<void> _finish() async {
@@ -205,7 +219,7 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
                       if (completion.hasError) ...<Widget>[
                         const SizedBox(height: 10),
                         Text(
-                          l10n.onboardingInitFailed('${completion.error}'),
+                          l10n.onboardingInitFailedRetry,
                           style: AppTextStyles.sans(
                             size: 11,
                             color: const Color(0xFFFF8A80),
@@ -664,9 +678,7 @@ class _CtaButton extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Text(
-              busy
-                  ? AppLocalizations.of(context).onboardingPreparing
-                  : label,
+              busy ? AppLocalizations.of(context).onboardingPreparing : label,
               style: AppTextStyles.sans(
                 size: 14,
                 weight: FontWeight.w500,

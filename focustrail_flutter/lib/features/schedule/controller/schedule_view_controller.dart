@@ -224,6 +224,35 @@ final Provider<List<PlanOccurrence>> scheduleVisibleOccurrencesProvider =
           .toList(growable: false);
     });
 
+/// 周条覆盖的 7 天实例，按日期分组。
+///
+/// 周条若逐日 watch `scheduleDayOccurrencesProvider`，同一帧内会对
+/// planItems+overrides+sessions 全量展开 7 次（叠加主视图共 8 次，
+/// A3-schedule-07）。这里一次窗口展开后按日期分组。
+final Provider<Map<String, List<PlanOccurrence>>>
+scheduleWeekOccurrencesProvider = Provider<Map<String, List<PlanOccurrence>>>((
+  ref,
+) {
+  final DateTime anchor = ref.watch(
+    scheduleViewProvider.select((ScheduleViewState state) => state.anchorDate),
+  );
+  final DateTime weekStart = addDays(
+    dateOnly(anchor),
+    -(dateOnly(anchor).weekday - 1),
+  );
+  final List<PlanOccurrence> all = _expand(
+    ref,
+    weekStart,
+    addDays(weekStart, 7),
+  );
+  final Map<String, List<PlanOccurrence>> byDay =
+      <String, List<PlanOccurrence>>{};
+  for (final PlanOccurrence occurrence in all) {
+    (byDay[dateKey(occurrence.date)] ??= <PlanOccurrence>[]).add(occurrence);
+  }
+  return byDay;
+});
+
 /// 某一具体日期的实例。
 final ProviderFamily<List<PlanOccurrence>, DateTime>
 scheduleDayOccurrencesProvider =
@@ -266,9 +295,19 @@ PlanOccurrence? pickNextOccurrence(
 String occurrenceTimeLabel(AppLocalizations l10n, PlanOccurrence occurrence) {
   final int? start = occurrence.startMinute;
   if (start == null) return l10n.scheduleFlexibleLabel;
-  final int end = start + occurrence.durationMinutes;
-  String format(int minute) =>
-      '${(minute ~/ 60).toString().padLeft(2, '0')}:'
-      '${(minute % 60).toString().padLeft(2, '0')}';
-  return '${format(start)}–${format(end)}';
+  return minuteRangeLabel(l10n, start, occurrence.durationMinutes);
+}
+
+/// 分钟区间的唯一格式化口径（块卡片 / 网格 / 编辑器共用）。
+///
+/// 跨午夜时结束时刻标注「次日」，不再出现 `25:30`（原样输出）与
+/// `01:30`（取模 24）两种互相矛盾的口径（A3-schedule-10）。
+String minuteRangeLabel(AppLocalizations l10n, int startMinute, int duration) {
+  final int end = startMinute + duration;
+  String two(int value) => value.toString().padLeft(2, '0');
+  String hm(int minute) => '${two(minute ~/ 60)}:${two(minute % 60)}';
+  final String endLabel = end >= kMinutesPerDay
+      ? l10n.scheduleOvernightTime(hm(end - kMinutesPerDay))
+      : hm(end);
+  return '${hm(startMinute)}–$endLabel';
 }

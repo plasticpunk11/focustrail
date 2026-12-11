@@ -130,28 +130,23 @@ class ScheduleView extends ConsumerWidget {
   }
 
   void _openFullscreen(BuildContext context, WidgetRef ref) {
-    final ScheduleViewController controller = ref.read(
-      scheduleViewProvider.notifier,
+    // 不切换共享 mode：全屏页与底层页面共用同一个控制器，先改 mode 会让
+    // 底层页面首帧闪切为周视图；全屏页自身固定展示周条即可（A3-schedule-09）。
+    Navigator.of(context).push(
+      PageRouteBuilder<void>(
+        transitionDuration: const Duration(milliseconds: 220),
+        reverseTransitionDuration: const Duration(milliseconds: 180),
+        pageBuilder: (BuildContext context, _, _) =>
+            const _FullscreenSchedule(),
+        transitionsBuilder:
+            (
+              BuildContext context,
+              Animation<double> animation,
+              Animation<double> secondaryAnimation,
+              Widget child,
+            ) => FadeTransition(opacity: animation, child: child),
+      ),
     );
-    final ScheduleViewMode previous = ref.read(scheduleViewProvider).mode;
-    controller.setMode(ScheduleViewMode.week);
-    Navigator.of(context)
-        .push(
-          PageRouteBuilder<void>(
-            transitionDuration: const Duration(milliseconds: 220),
-            reverseTransitionDuration: const Duration(milliseconds: 180),
-            pageBuilder: (BuildContext context, _, _) =>
-                const _FullscreenSchedule(),
-            transitionsBuilder:
-                (
-                  BuildContext context,
-                  Animation<double> animation,
-                  Animation<double> secondaryAnimation,
-                  Widget child,
-                ) => FadeTransition(opacity: animation, child: child),
-          ),
-        )
-        .whenComplete(() => controller.setMode(previous));
   }
 }
 
@@ -177,7 +172,8 @@ class _FullscreenSchedule extends ConsumerWidget {
       title: AppLocalizations.of(context).tabSchedule,
       child: Column(
         children: <Widget>[
-          if (view.mode == ScheduleViewMode.day) const ScheduleWeekStrip(),
+          // 全屏视图固定展示周条：原来的 `mode == day` 分支永远不成立（A3-schedule-09）。
+          const ScheduleWeekStrip(),
           ScheduleNowBar(
             dates: ref.watch(scheduleVisibleDatesProvider),
             anchorDate: view.anchorDate,

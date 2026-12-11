@@ -5,8 +5,8 @@ import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../app/app_tab_scope.dart';
 import '../../../core/navigation/app_tab.dart';
+import '../../../core/navigation/app_tab_scope.dart';
 import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/text_styles.dart';
@@ -16,10 +16,10 @@ import '../../../domain/models/catalog.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
+import '../../../domain/services/route_access.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/map/map_session.dart';
 import '../../../shared/map/trail_map.dart';
-import '../../../shared/route_access.dart';
 import '../controller/explore_controller.dart';
 import 'widgets/explore_filter_sheet.dart';
 import 'widgets/explore_search_panel.dart';
@@ -68,6 +68,14 @@ class _ExploreViewState extends ConsumerState<ExploreView> {
     final ExploreController controller = ref.read(
       exploreControllerProvider.notifier,
     );
+    // 切换选中路线后，旧气泡锚点立刻失效，否则新气泡会先出现在旧标记位置
+    // 直到地图下一次投影回报（A3-explore-03）。
+    ref.listen(
+      exploreControllerProvider.select(
+        (ExploreState state) => state.selectedRouteId,
+      ),
+      (_, _) => _bubbleAnchor = null,
+    );
     final bool overlayEmpty = ref.watch(
       overlayControllerProvider.select(
         (AppOverlayState value) => value.isEmpty,
@@ -101,10 +109,14 @@ class _ExploreViewState extends ConsumerState<ExploreView> {
       );
     }
 
-    final RouteSearchIndex? searchIndex =
-        ref.watch(routeSearchIndexProvider).valueOrNull;
-    final List<Route> filtered =
-        filterRoutes(catalog.routes, state, searchIndex: searchIndex);
+    final RouteSearchIndex? searchIndex = ref
+        .watch(routeSearchIndexProvider)
+        .valueOrNull;
+    final List<Route> filtered = filterRoutes(
+      catalog.routes,
+      state,
+      searchIndex: searchIndex,
+    );
     final Set<String> completedIds = RouteAccess.completedRouteIds(treks);
     final Route? selectedRoute = state.selectedRouteId == null
         ? null
@@ -321,66 +333,74 @@ class _SearchCapsule extends StatelessWidget {
           child: Row(
             children: <Widget>[
               Expanded(
-                child: GestureDetector(
-                  key: const Key('explore-search-capsule'),
-                  behavior: HitTestBehavior.opaque,
-                  onTap: onOpen,
-                  child: Row(
-                    children: <Widget>[
-                      Icon(
-                        LucideIcons.search,
-                        size: 16,
-                        color: tokens.inkMuted,
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          query.isEmpty
-                              ? AppLocalizations.of(context).exploreSearchHint
-                              : query,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.sans(
-                            size: 12,
-                            color: query.isEmpty
-                                ? tokens.inkMuted
-                                : tokens.inkPrimary,
-                          ),
+                child: Semantics(
+                  button: true,
+                  label: AppLocalizations.of(context).exploreSearchHint,
+                  child: GestureDetector(
+                    key: const Key('explore-search-capsule'),
+                    behavior: HitTestBehavior.opaque,
+                    onTap: onOpen,
+                    child: Row(
+                      children: <Widget>[
+                        Icon(
+                          LucideIcons.search,
+                          size: 16,
+                          color: tokens.inkMuted,
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              GestureDetector(
-                key: const Key('explore-filter-capsule'),
-                behavior: HitTestBehavior.opaque,
-                onTap: onFilter,
-                child: SizedBox(
-                  width: 34,
-                  height: 34,
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: <Widget>[
-                      Icon(
-                        LucideIcons.slidersHorizontal,
-                        size: 15,
-                        color: tokens.inkPrimary,
-                      ),
-                      if (filterCount > 0)
-                        Positioned(
-                          top: 8,
-                          right: 8,
-                          child: Container(
-                            width: 6,
-                            height: 6,
-                            decoration: BoxDecoration(
-                              color: tokens.inkPrimary,
-                              shape: BoxShape.circle,
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            query.isEmpty
+                                ? AppLocalizations.of(context).exploreSearchHint
+                                : query,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.sans(
+                              size: 12,
+                              color: query.isEmpty
+                                  ? tokens.inkMuted
+                                  : tokens.inkPrimary,
                             ),
                           ),
                         ),
-                    ],
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Semantics(
+                button: true,
+                label: AppLocalizations.of(context).exploreFilter,
+                child: GestureDetector(
+                  key: const Key('explore-filter-capsule'),
+                  behavior: HitTestBehavior.opaque,
+                  onTap: onFilter,
+                  child: SizedBox(
+                    width: 34,
+                    height: 34,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: <Widget>[
+                        Icon(
+                          LucideIcons.slidersHorizontal,
+                          size: 15,
+                          color: tokens.inkPrimary,
+                        ),
+                        if (filterCount > 0)
+                          Positioned(
+                            top: 8,
+                            right: 8,
+                            child: Container(
+                              width: 6,
+                              height: 6,
+                              decoration: BoxDecoration(
+                                color: tokens.inkPrimary,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
               ),

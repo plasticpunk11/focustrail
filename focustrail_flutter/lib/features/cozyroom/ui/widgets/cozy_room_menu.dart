@@ -221,8 +221,8 @@ Future<CozyFurnitureItem?> showCozyFurnitureList(
         for (final CozyFurnitureItem item in furniture)
           _sheetAction(
             // pop 必须用 sheet 自身的 context：showAppSheet 走根导航器，
-          // 外层页面 context 会解析到 Shell 导航器，误弹 go_router 页面。
-          context: sheetContext,
+            // 外层页面 context 会解析到 Shell 导航器，误弹 go_router 页面。
+            context: sheetContext,
             key: 'cozyroom-furniture-list-${item.id}',
             title: cozyFurnitureTypeName(l10n, item.type),
             subtitle: l10n.cozyMenuFurniturePosition(item.gx + 1, item.gy + 1),

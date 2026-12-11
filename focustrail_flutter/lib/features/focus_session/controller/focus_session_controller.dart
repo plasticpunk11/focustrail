@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kDebugMode, kProfileMode;
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -7,7 +8,6 @@ import '../../../core/clock.dart';
 import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/services/notification_providers.dart';
 import '../../../core/services/screen_awake.dart';
-import '../../../core/utils/geo.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/active_focus_snapshot.dart';
 import '../../../domain/models/catalog.dart';
@@ -18,12 +18,14 @@ import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/pending_moment.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/terrain_profile.dart';
+import '../../../domain/models/user_settings.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/services/focus_store.dart';
 import '../../../domain/services/focus_timer_engine.dart';
 import '../../../domain/services/narrative_engine.dart';
 import '../../../domain/services/soundscape_director.dart';
 import '../../../domain/services/terrain_profile_builder.dart';
+import '../../../domain/services/track_geometry.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../audio/ambient_audio_service.dart';
 
@@ -170,6 +172,7 @@ class FocusSessionController
   bool _soundMuted = false;
 
   final SoundscapeDirector _soundscapeDirector = SoundscapeDirector();
+  late final NarrativeEngine _narrative;
   List<TerrainSegment> _terrainProfile = const <TerrainSegment>[];
   bool _autoSoundscape = true;
 
@@ -206,6 +209,12 @@ class FocusSessionController
     _store = ref.read(focusStoreProvider);
     _audio = ref.read(ambientAudioProvider);
     _graceSeconds = ref.read(settingsProvider).valueOrNull?.graceSeconds ?? 0;
+    // 冷启动可从首页恢复卡直达会话：settings 流可能尚未 emit，此时
+    // graceSeconds 会静默落 0、整场分心监测失效（A3-focus-06）。
+    ref.listen(settingsProvider, (_, AsyncValue<UserSettings> next) {
+      _graceSeconds = next.valueOrNull?.graceSeconds ?? _graceSeconds;
+    });
+    _narrative = NarrativeEngine(catalog: args.catalog);
     _pendingMoments = restored?.pendingMoments ?? const <PendingMoment>[];
     _ambientMix = args.config.ambientMix;
     _terrainProfile = const TerrainProfileBuilder().build(args.route);
@@ -258,7 +267,9 @@ class FocusSessionController
       _lifecycle?.dispose();
       unawaited(ScreenAwake.disable());
       _audio.stop();
-      if (!_finished && _engine.effectiveSeconds > 0) {
+      // 结算进行中不再写快照：settle 已清掉快照后若再写回，首页会出现
+      // 已结算会话的「未结算恢复卡」，可二次结算（A3-focus-07）。
+      if (!_finished && !_settling && _engine.effectiveSeconds > 0) {
         _persistSnapshot();
       }
     });
@@ -294,7 +305,7 @@ class FocusSessionController
 
   void _tick() {
     // 后台期间由 `onReturn` 统一结算：≤宽限补计、>宽限暂停+记分心。
-    if (_finished || _settling || (_awayActive && _monitorEnabled)) return;
+    if (_finished || _settling || _awayActive) return;
     final DateTime now = _now;
     _engine.tick(now);
 
@@ -335,15 +346,14 @@ class FocusSessionController
     DateTime now,
   ) {
     if (_engine.isPaused) return;
-    final PendingMoment? moment = NarrativeEngine(catalog: arg.catalog)
-        .pickPendingMomentIfDue(
-          route: route,
-          effectiveSeconds: _engine.effectiveSeconds,
-          currentWalkedMeters: currentWalked,
-          currentElevationM: position.ele,
-          existingMoments: _pendingMoments,
-          now: now,
-        );
+    final PendingMoment? moment = _narrative.pickPendingMomentIfDue(
+      route: route,
+      effectiveSeconds: _engine.effectiveSeconds,
+      currentWalkedMeters: currentWalked,
+      currentElevationM: position.ele,
+      existingMoments: _pendingMoments,
+      now: now,
+    );
     if (moment == null) return;
 
     _pendingMoments = <PendingMoment>[..._pendingMoments, moment];
@@ -401,8 +411,6 @@ class FocusSessionController
         ref
             .read(notificationServiceProvider)
             .showTargetReached(
-              routeName: route.name,
-              minutes: _engine.config.durationMinutes,
               title: l10n.notificationFocusTargetTitle,
               body: l10n.notificationFocusTargetBody(
                 _engine.config.durationMinutes,
@@ -429,9 +437,14 @@ class FocusSessionController
     state = _snapshot();
   }
 
+  /// 60× 仅用于演示/走查：生产包若允许，演示会话会全额计入统计、成就与
+  /// 连续天数（无 isDemo 标记，A3-focus-10）。release 下直接忽略。
+  static const bool _demoSpeedEnabled = kDebugMode || kProfileMode;
+
   void setSpeedMultiplier(int speed) {
     if (_finished || _settling) return;
     if (speed != 1 && speed != 60) return;
+    if (speed == 60 && !_demoSpeedEnabled) return;
     if (_engine.speedMultiplier == speed) return;
     _engine.tick(_now);
     _engine.speedMultiplier = speed;
@@ -474,11 +487,14 @@ class FocusSessionController
       _engine.tick(_now);
       return;
     }
-    if (_awayActive || !_monitorEnabled) return;
+    if (_awayActive) return;
     _engine.tick(_now);
     _awayActive = true;
+    // 离场时长一律交给引擎判定（≤宽限计入、>宽限不补计）；`focusModeSync`
+    // 只决定是否落快照/记分心，不能 gating 计时——否则关闭分心监测时后台
+    // 离场时长会被全额计入专注（A3-focus-01）。
     _engine.onLeave(_now);
-    _persistSnapshot();
+    if (_monitorEnabled) _persistSnapshot();
   }
 
   void _onReturn() {
@@ -550,6 +566,20 @@ class FocusSessionController
       _settling = false;
       _finished = false;
       _errorMessage = _l10n.focusSessionSettleFailed('$error');
+      // finish 开头已停音频/关常亮：失败恢复后必须还原，否则屏幕常亮与
+      // 手动混音永久失效（A3-focus-05）。
+      _audio.resume();
+      if (_screenAlwaysOn) {
+        unawaited(ScreenAwake.enable());
+      }
+      // 错误 banner 自动清除：失败可重试，不能永久占位。
+      _toastTimer?.cancel();
+      _toastTimer = Timer(const Duration(seconds: 6), () {
+        if (!_finished && _errorMessage != null) {
+          _errorMessage = null;
+          state = _snapshot();
+        }
+      });
       _startTicker();
       state = _snapshot();
     }

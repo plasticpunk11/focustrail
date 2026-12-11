@@ -14,8 +14,8 @@ import '../../../domain/models/app_state_data.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/route.dart';
+import '../../../domain/services/route_access.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../../../shared/route_access.dart';
 import '../controller/store_controller.dart';
 
 /// 山野商店（对齐 `StoreModal.tsx`：Pro Demo + 单路线买断 + 恢复购买）。
@@ -30,6 +30,9 @@ class _StoreViewState extends ConsumerState<StoreView> {
   StoreActions get _actions => ref.read(storeActionsProvider);
 
   bool _annual = true;
+
+  /// 购买/恢复动作的防重入：连点会重复弹 toast、重复写库（A3-store-01）。
+  bool _busy = false;
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +84,7 @@ class _StoreViewState extends ConsumerState<StoreView> {
             isPro: isPro,
             annual: _annual,
             onBilling: (bool annual) => setState(() => _annual = annual),
-            onActivate: () => _activatePro(catalog),
+            onActivate: _busy ? null : () => _activatePro(catalog),
           ),
           const SizedBox(height: 24),
           Text(
@@ -109,7 +112,9 @@ class _StoreViewState extends ConsumerState<StoreView> {
                     .read(overlayControllerProvider.notifier)
                     .open(RouteDetailOverlay(routeId: route.id));
               },
-              onUnlock: route.priceType == RoutePriceType.pro
+              onUnlock: _busy
+                  ? null
+                  : route.priceType == RoutePriceType.pro
                   ? () => _activatePro(catalog)
                   : () => _unlockRoute(route),
             ),
@@ -182,30 +187,71 @@ class _StoreViewState extends ConsumerState<StoreView> {
   }
 
   Future<void> _unlockRoute(Route route) async {
-    await _actions.unlockRoute(route.id);
-    if (mounted) {
-      _showToast(
-        AppLocalizations.of(context).storeRouteUnlockedToast(route.name),
-      );
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      await _actions.unlockRoute(route.id);
+      if (mounted) {
+        _showToast(
+          AppLocalizations.of(context).storeRouteUnlockedToast(route.name),
+        );
+      }
+    } on Object {
+      if (mounted) {
+        _showToast(
+          AppLocalizations.of(context).commonSaveFailed,
+          destructive: true,
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
   }
 
   Future<void> _activatePro(TrailCatalog catalog) async {
-    await _actions.activateProDemo(catalog);
-    if (mounted) {
-      _showToast(AppLocalizations.of(context).storeProActivatedToast);
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      await _actions.activateProDemo(catalog);
+      if (mounted) {
+        _showToast(AppLocalizations.of(context).storeProActivatedToast);
+      }
+    } on Object {
+      if (mounted) {
+        _showToast(
+          AppLocalizations.of(context).commonSaveFailed,
+          destructive: true,
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
   }
 
   Future<void> _restore() async {
-    final int count = await _actions.restorePurchases();
-    if (mounted) {
-      _showToast(AppLocalizations.of(context).storeRestoreToast(count));
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      // 返回的是「当前已解锁路线总数」（含 Pro 写入的免费路线），
+      // 不是本次恢复的购买数（A3-store-02）——文案已按此语义书写。
+      final int count = await _actions.restorePurchases();
+      if (mounted) {
+        _showToast(AppLocalizations.of(context).storeRestoreToast(count));
+      }
+    } on Object {
+      if (mounted) {
+        _showToast(
+          AppLocalizations.of(context).commonSaveFailed,
+          destructive: true,
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
   }
 
-  void _showToast(String message) {
-    showAppToast(context, message: message);
+  void _showToast(String message, {bool destructive = false}) {
+    showAppToast(context, message: message, destructive: destructive);
   }
 
   void _close() {
@@ -228,7 +274,7 @@ class _ProCard extends StatelessWidget {
   final bool isPro;
   final bool annual;
   final ValueChanged<bool> onBilling;
-  final VoidCallback onActivate;
+  final VoidCallback? onActivate;
 
   @override
   Widget build(BuildContext context) {
@@ -318,7 +364,7 @@ class _ProCard extends StatelessWidget {
           ],
           const SizedBox(height: 12),
           GestureDetector(
-            onTap: isPro ? null : onActivate,
+            onTap: isPro || onActivate == null ? null : onActivate,
             behavior: HitTestBehavior.opaque,
             child: Opacity(
               opacity: isPro ? 0.6 : 1,
@@ -417,7 +463,7 @@ class _PaidRouteRow extends StatelessWidget {
   final DesignTokens tokens;
   final bool unlocked;
   final VoidCallback onOpen;
-  final VoidCallback onUnlock;
+  final VoidCallback? onUnlock;
 
   @override
   Widget build(BuildContext context) {
@@ -493,7 +539,7 @@ class _PaidRouteRow extends StatelessWidget {
             )
           else
             GestureDetector(
-              onTap: onUnlock,
+              onTap: route.priceYuan == null ? null : onUnlock,
               child: Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
@@ -508,7 +554,10 @@ class _PaidRouteRow extends StatelessWidget {
                     Icon(LucideIcons.lock, size: 12, color: tokens.ctaInk),
                     const SizedBox(width: 4),
                     Text(
-                      '¥${route.priceYuan ?? 0}',
+                      // 付费路线缺价格时不能显示「¥0」并允许购买（A3-store-03）。
+                      route.priceYuan == null
+                          ? l10n.storePriceTbd
+                          : '¥${route.priceYuan}',
                       style: AppTextStyles.sans(
                         size: 11,
                         weight: FontWeight.w500,

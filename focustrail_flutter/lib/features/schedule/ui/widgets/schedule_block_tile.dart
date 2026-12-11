@@ -6,6 +6,7 @@ import '../../../../core/theme/text_styles.dart';
 import '../../../../domain/models/enums.dart';
 import '../../../../domain/models/plan_occurrence.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../controller/schedule_view_controller.dart';
 import '../theme/schedule_palette.dart';
 
 /// 时间轴上的单个日程块：白卡 + 左侧 3px 分类色条。
@@ -62,7 +63,8 @@ class ScheduleBlockTile extends StatelessWidget {
       opacity: skipped ? 0.45 : 1,
       child: Semantics(
         button: true,
-        label: '$tagName $timeLabel'
+        label:
+            '$tagName $timeLabel'
             '${completed ? l10n.scheduleBlockCompletedSuffix : ''}',
         child: GestureDetector(
           onTap: onTap,
@@ -132,10 +134,7 @@ class ScheduleBlockTile extends StatelessWidget {
   ) {
     final int? start = occurrence.startMinute;
     if (start == null) return l10n.scheduleFlexibleLabel;
-    final int end = start + duration;
-    String two(int value) => value.toString().padLeft(2, '0');
-    return '${two(start ~/ 60)}:${two(start % 60)}–'
-        '${two(end ~/ 60)}:${two(end % 60)}';
+    return minuteRangeLabel(l10n, start, duration);
   }
 }
 
@@ -242,16 +241,17 @@ class _FullBody extends StatelessWidget {
                   ),
               ],
             ),
-            if (!dense && showNotes && (occurrence.notes ?? '').isNotEmpty)
-              ...<Widget>[
-                const SizedBox(height: 3),
-                Text(
-                  occurrence.notes!,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.sans(size: 10.5, color: tokens.inkMuted),
-                ),
-              ],
+            if (!dense &&
+                showNotes &&
+                (occurrence.notes ?? '').isNotEmpty) ...<Widget>[
+              const SizedBox(height: 3),
+              Text(
+                occurrence.notes!,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.sans(size: 10.5, color: tokens.inkMuted),
+              ),
+            ],
           ],
         );
       },
@@ -278,7 +278,9 @@ class _FullBody extends StatelessWidget {
     child: SizedBox(
       width: 26,
       height: height,
-      child: Center(child: _RoundCheck(completed: completed, tokens: tokens)),
+      child: Center(
+        child: _RoundCheck(completed: completed, tokens: tokens),
+      ),
     ),
   );
 

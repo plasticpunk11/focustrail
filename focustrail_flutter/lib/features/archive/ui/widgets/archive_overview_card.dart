@@ -90,7 +90,7 @@ class ArchiveOverviewCard extends StatelessWidget {
                     value: summary.avgDailyMin == 0
                         ? '—'
                         : '${summary.avgDailyMin}',
-                    unit: ' min',
+                    unit: l10n.archiveMinuteUnit,
                     label: l10n.archiveDailyAverage,
                     tokens: tokens,
                   ),
@@ -101,7 +101,7 @@ class ArchiveOverviewCard extends StatelessWidget {
                     value: summary.meters == 0
                         ? '—'
                         : (summary.meters / 1000).toStringAsFixed(1),
-                    unit: ' km',
+                    unit: l10n.archiveKmUnit,
                     label: l10n.archiveDistance,
                     tokens: tokens,
                   ),
@@ -214,16 +214,18 @@ class _Total extends StatelessWidget {
       weight: FontWeight.w500,
       color: tokens.inkSecondary,
     );
+    // 单位走 ARB：同卡片其余字段已本地化，这里不能混入英文 h/m（A3-archive-03）。
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final List<InlineSpan> spans = <InlineSpan>[];
     if (hours > 0) {
       spans
         ..add(TextSpan(text: '$hours', style: number))
-        ..add(TextSpan(text: 'h', style: unit))
+        ..add(TextSpan(text: l10n.archiveHourUnit, style: unit))
         ..add(TextSpan(text: ' ', style: number));
     }
     spans
       ..add(TextSpan(text: '$minutes', style: number))
-      ..add(TextSpan(text: 'm', style: unit));
+      ..add(TextSpan(text: l10n.archiveMinuteUnit, style: unit));
 
     return Text.rich(TextSpan(children: spans));
   }

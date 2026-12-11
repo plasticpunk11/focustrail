@@ -23,6 +23,7 @@ import '../../../domain/models/route.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/party/party_controller.dart';
 import 'party_widgets.dart';
+import '../../../core/theme/layout.dart';
 
 /// 邀请与等待厅（全屏覆盖层，视觉对齐 design-demo `#party-waiting`）。
 class PartyWaitingView extends ConsumerStatefulWidget {
@@ -34,17 +35,42 @@ class PartyWaitingView extends ConsumerStatefulWidget {
 
 class _PartyWaitingViewState extends ConsumerState<PartyWaitingView> {
   Timer? _countdownTimer;
+  Timer? _expiryTimer;
   int? _countdown;
+
+  /// 等待厅没有超时路径：房间会永远停在 waiting（A3-party-02）。
+  static const Duration _waitingTimeout = Duration(minutes: 30);
+
+  @override
+  void initState() {
+    super.initState();
+    _expiryTimer = Timer(_waitingTimeout, _expireRoom);
+  }
+
+  void _expireRoom() {
+    if (!mounted) return;
+    final PartyState? party = ref.read(partyControllerProvider);
+    if (party == null || party.room.status != PartyStatus.waiting) return;
+    ref.read(partyControllerProvider.notifier).reset();
+    ref
+        .read(overlayControllerProvider.notifier)
+        .closeIfContains<PartyWaitingOverlay>();
+    showAppToast(
+      context,
+      message: AppLocalizations.of(context).partyWaitingExpired,
+      destructive: true,
+    );
+  }
 
   @override
   void dispose() {
     _countdownTimer?.cancel();
+    _expiryTimer?.cancel();
     super.dispose();
   }
 
   void _back(String routeId) {
-    ref
-        .read(overlayControllerProvider.notifier)
+    ref.read(overlayControllerProvider.notifier)
       ..closeIfContains<PartyWaitingOverlay>()
       ..open(PartyCreateOverlay(routeId: routeId));
   }
@@ -95,12 +121,20 @@ class _PartyWaitingViewState extends ConsumerState<PartyWaitingView> {
         .read(partyControllerProvider.notifier)
         .start();
     final PartyGoal? goal = started.room.goal;
-    final int targetMinutes = goal != null && goal.kind == PartyGoalKind.duration
+    final int targetMinutes =
+        goal != null && goal.kind == PartyGoalKind.duration
         ? goal.targetMinutes
         : 60;
     final List<FocusTag> tags =
         ref.read(focusTagsProvider).valueOrNull ?? const <FocusTag>[];
-    final String tagId = tags.isNotEmpty ? tags.first.id : 'tag-work';
+    // 用「上次使用的标签」而不是「任意第一个标签」：后者在标签被删空后
+    // 会留下 `tag-work` 悬空引用（A3-party-04）。
+    final String? lastTagId = ref.read(appStateProvider).valueOrNull?.lastTagId;
+    final String tagId = tags.any((FocusTag tag) => tag.id == lastTagId)
+        ? lastTagId!
+        : tags.isNotEmpty
+        ? tags.first.id
+        : 'tag-work';
     final DepartureConfig config = DepartureConfig(
       durationMinutes: targetMinutes,
       timerMode: TimerMode.countup,
@@ -110,8 +144,7 @@ class _PartyWaitingViewState extends ConsumerState<PartyWaitingView> {
       focusModeSync: false,
       demoSpeedMultiplier: 1,
     );
-    ref
-        .read(overlayControllerProvider.notifier)
+    ref.read(overlayControllerProvider.notifier)
       ..closeIfContains<PartyWaitingOverlay>()
       ..closeIfContains<DepartureConfigOverlay>()
       ..open(
@@ -139,10 +172,7 @@ class _PartyWaitingViewState extends ConsumerState<PartyWaitingView> {
             children: <Widget>[
               Text(
                 l10n.partyWaitingInvalid,
-                style: AppTextStyles.sans(
-                  size: 14,
-                  color: tokens.inkSecondary,
-                ),
+                style: AppTextStyles.sans(size: 14, color: tokens.inkSecondary),
               ),
               const SizedBox(height: 12),
               AppButton(
@@ -172,7 +202,7 @@ class _PartyWaitingViewState extends ConsumerState<PartyWaitingView> {
           SafeArea(
             child: Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 430),
+                constraints: const BoxConstraints(maxWidth: kAppMaxWidth),
                 child: Column(
                   children: <Widget>[
                     _TopBar(
@@ -191,7 +221,9 @@ class _PartyWaitingViewState extends ConsumerState<PartyWaitingView> {
                               onShare: () => _share(context),
                             ),
                             const SizedBox(height: 14),
-                            _InviteTools(onCopy: () => _copyCode(context, code)),
+                            _InviteTools(
+                              onCopy: () => _copyCode(context, code),
+                            ),
                             const SizedBox(height: 20),
                             PartySectionLabel(
                               icon: LucideIcons.usersRound,
@@ -575,47 +607,47 @@ class _EmptyMemberCard extends StatelessWidget {
       button: true,
       label: l10n.partyWaitingInviteSemantics,
       child: GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: DashedRoundedBox(
-        radius: 16,
-        fill: tokens.bgElevated.withValues(alpha: 0.4),
-        padding: const EdgeInsets.all(12),
-        child: Row(
-          children: <Widget>[
-            DashedRoundedBox(
-              radius: 999,
-              padding: const EdgeInsets.all(8),
-              child: Icon(LucideIcons.plus, size: 18, color: tokens.inkMuted),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Text(
-                    l10n.partyWaitingWaitingFriend,
-                    style: AppTextStyles.sans(
-                      size: 12.5,
-                      weight: FontWeight.w500,
-                      color: tokens.inkMuted,
-                    ),
-                  ),
-                  const SizedBox(height: 1),
-                  Text(
-                    l10n.partyWaitingTapToInvite,
-                    style: AppTextStyles.sans(
-                      size: 10.5,
-                      color: tokens.inkMuted,
-                    ),
-                  ),
-                ],
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: DashedRoundedBox(
+          radius: 16,
+          fill: tokens.bgElevated.withValues(alpha: 0.4),
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            children: <Widget>[
+              DashedRoundedBox(
+                radius: 999,
+                padding: const EdgeInsets.all(8),
+                child: Icon(LucideIcons.plus, size: 18, color: tokens.inkMuted),
               ),
-            ),
-          ],
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Text(
+                      l10n.partyWaitingWaitingFriend,
+                      style: AppTextStyles.sans(
+                        size: 12.5,
+                        weight: FontWeight.w500,
+                        color: tokens.inkMuted,
+                      ),
+                    ),
+                    const SizedBox(height: 1),
+                    Text(
+                      l10n.partyWaitingTapToInvite,
+                      style: AppTextStyles.sans(
+                        size: 10.5,
+                        color: tokens.inkMuted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
-      ),
       ),
     );
   }
@@ -798,7 +830,6 @@ class _CountdownOverlay extends StatelessWidget {
 class _FakeQrPainter extends CustomPainter {
   const _FakeQrPainter();
 
-
   @override
   void paint(Canvas canvas, Size size) {
     final double cell = size.width / 25;
@@ -825,12 +856,30 @@ class _FakeQrPainter extends CustomPainter {
     finder(1, 17);
 
     const List<List<int>> modules = <List<int>>[
-      <int>[10, 2], <int>[13, 3], <int>[15, 1], <int>[10, 6],
-      <int>[12, 9], <int>[16, 10], <int>[19, 6], <int>[21, 9],
-      <int>[11, 12], <int>[14, 13], <int>[18, 12], <int>[22, 14],
-      <int>[9, 16], <int>[13, 17], <int>[16, 18], <int>[20, 17],
-      <int>[11, 20], <int>[15, 21], <int>[18, 22], <int>[22, 20],
-      <int>[9, 9], <int>[6, 11], <int>[3, 12], <int>[11, 3],
+      <int>[10, 2],
+      <int>[13, 3],
+      <int>[15, 1],
+      <int>[10, 6],
+      <int>[12, 9],
+      <int>[16, 10],
+      <int>[19, 6],
+      <int>[21, 9],
+      <int>[11, 12],
+      <int>[14, 13],
+      <int>[18, 12],
+      <int>[22, 14],
+      <int>[9, 16],
+      <int>[13, 17],
+      <int>[16, 18],
+      <int>[20, 17],
+      <int>[11, 20],
+      <int>[15, 21],
+      <int>[18, 22],
+      <int>[22, 20],
+      <int>[9, 9],
+      <int>[6, 11],
+      <int>[3, 12],
+      <int>[11, 3],
     ];
     for (final List<int> module in modules) {
       canvas.drawRect(

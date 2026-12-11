@@ -3,11 +3,12 @@ import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../core/feedback/toast.dart';
 import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/theme/design_tokens.dart';
+import '../../../core/theme/layout.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../core/utils/format.dart';
-import '../../../core/utils/geo.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_progress.dart';
 import '../../../core/widgets/app_separator.dart';
@@ -22,10 +23,11 @@ import '../../../domain/models/route.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
 import '../../../domain/services/focus_store.dart';
+import '../../../domain/services/route_access.dart';
+import '../../../domain/services/track_geometry.dart';
 import '../../../domain/services/trek_progress_engine.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/map/trail_map.dart';
-import '../../../shared/route_access.dart';
 import 'route_cover_credit.dart';
 
 /// 路线详情（全屏覆盖层）。
@@ -127,7 +129,7 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
         color: tokens.bgCanvas,
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 430),
+            constraints: const BoxConstraints(maxWidth: kAppMaxWidth),
             child: SizedBox.expand(
               child: Stack(
                 children: <Widget>[
@@ -159,10 +161,10 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
     final Trek? existingTrek = RouteAccess.existingTrek(treks, route.id);
     final bool isCompleted = existingTrek?.status == TrekStatus.finished;
     final double walkedMeters = existingTrek?.walkedMeters ?? 0;
-    final double progressPct = (walkedMeters / route.totalMeters * 100).clamp(
-      0.0,
-      100.0,
-    );
+    // totalMeters 为 0 时 NaN.clamp 仍是 NaN，会渲染成 "NaN%"（A3-explore-02）。
+    final double progressPct = route.totalMeters <= 0
+        ? 0
+        : (walkedMeters / route.totalMeters * 100).clamp(0.0, 100.0);
     final RouteCoverCredit? credit = routeCoverCredits[route.id];
     final double expandedHeight = heroHeight + topInset;
 
@@ -176,7 +178,7 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
             : SystemUiOverlayStyle.light,
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 430),
+            constraints: const BoxConstraints(maxWidth: kAppMaxWidth),
             child: Stack(
               children: <Widget>[
                 Positioned.fill(
@@ -409,30 +411,40 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
       _limitNotice = null;
     });
     final FocusStore store = ref.read(focusStoreProvider);
-    if (isCompleted) {
-      await store.restartCompletedRoute(route.id);
+    try {
+      if (isCompleted) {
+        await store.restartCompletedRoute(route.id);
+        if (!mounted) return;
+        ref
+            .read(overlayControllerProvider.notifier)
+            .open(DepartureConfigOverlay(routeId: route.id));
+        return;
+      }
+      final TrekSelectionResult result = await store.selectOrResumeRoute(
+        route.id,
+        isPro: isPro,
+      );
       if (!mounted) return;
-      setState(() => _starting = false);
+      setState(() {
+        _limitNotice = result.pausedLimitReached
+            ? AppLocalizations.of(context).explorePauseLimitNotice
+            : null;
+      });
+      if (!result.ok) return;
       ref
           .read(overlayControllerProvider.notifier)
           .open(DepartureConfigOverlay(routeId: route.id));
-      return;
+    } on Object {
+      // 写库失败不能把按钮永久卡在 Busy（A3-explore-01）。
+      if (!mounted) return;
+      showAppToast(
+        context,
+        message: AppLocalizations.of(context).commonSaveFailed,
+        destructive: true,
+      );
+    } finally {
+      if (mounted) setState(() => _starting = false);
     }
-    final TrekSelectionResult result = await store.selectOrResumeRoute(
-      route.id,
-      isPro: isPro,
-    );
-    if (!mounted) return;
-    setState(() {
-      _starting = false;
-      _limitNotice = result.pausedLimitReached
-          ? AppLocalizations.of(context).explorePauseLimitNotice
-          : null;
-    });
-    if (!result.ok) return;
-    ref
-        .read(overlayControllerProvider.notifier)
-        .open(DepartureConfigOverlay(routeId: route.id));
   }
 }
 
@@ -615,10 +627,7 @@ class _CoverHeader extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: tokens.bgElevated.withValues(alpha: 0.7),
                       borderRadius: BorderRadius.circular(999),
-                      border: Border.all(
-                        color: tokens.hairline,
-                        width: 0.8,
-                      ),
+                      border: Border.all(color: tokens.hairline, width: 0.8),
                     ),
                     child: Text(
                       l10n.storyComingSoon,

@@ -29,7 +29,7 @@ void main() {
         tester.platformDispatcher.textScaleFactorTestValue = scale;
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
-        await pumpSeededApp(
+        final AppHarness harness = await pumpSeededApp(
           tester,
           size: const Size(390, 844),
           locale: locale.value,
@@ -48,6 +48,9 @@ void main() {
         }
 
         await tester.pumpWidget(const SizedBox.shrink());
+        // drift 在关闭查询流时会排一个零延时 Timer；在用例内释放容器并推进
+        // 一帧，避免 teardown 之后被判定「仍有 Timer 未清理」。
+        harness.container.dispose();
         await tester.pump(const Duration(milliseconds: 10));
       }, timeout: const Timeout(Duration(seconds: 120)));
     }

@@ -116,7 +116,9 @@ class _ScheduleEditorSheetState extends ConsumerState<ScheduleEditorSheet> {
         : <int>{if (anchor != null) anchor.weekday};
     _endDate = tryParseDateKey(occurrence?.item.recurrence.endDate);
     _longTerm = _endDate == null;
-    _reminder = occurrence?.item.reminderMinutesBefore;
+    // 取「生效值」而非系列值：单次实例可能带 reminderMinutesBefore 覆盖，
+    // 用系列值会把用户没动过的字段按系列值覆盖回写（A3-schedule-08）。
+    _reminder = occurrence?.reminderMinutesBefore;
   }
 
   @override
@@ -422,11 +424,7 @@ class _ScheduleEditorSheetState extends ConsumerState<ScheduleEditorSheet> {
                           Expanded(
                             child: Text(
                               l10n.scheduleEditorOverlapNotice(
-                                _overlapLabel(
-                                  l10n,
-                                  overlaps,
-                                  tags,
-                                ),
+                                _overlapLabel(l10n, overlaps, tags),
                               ),
                               style: AppTextStyles.sans(
                                 size: 10.5,
@@ -803,8 +801,9 @@ class _TitleField extends StatelessWidget {
         Expanded(
           child: AppInput(
             controller: controller,
-            placeholder: AppLocalizations.of(context)
-                .scheduleEditorTitlePlaceholder,
+            placeholder: AppLocalizations.of(
+              context,
+            ).scheduleEditorTitlePlaceholder,
             label: AppLocalizations.of(context).scheduleEditorTitleLabel,
             textInputAction: TextInputAction.done,
             onChanged: onChanged,

@@ -152,11 +152,7 @@ class _TitleButton extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 3),
-              Icon(
-                LucideIcons.chevronDown,
-                size: 13,
-                color: tokens.inkMuted,
-              ),
+              Icon(LucideIcons.chevronDown, size: 13, color: tokens.inkMuted),
             ],
           ),
         ),
@@ -462,16 +458,9 @@ class _MenuRow extends StatelessWidget {
               if (trailing != null)
                 Text(
                   trailing!,
-                  style: AppTextStyles.sans(
-                    size: 11,
-                    color: tokens.inkMuted,
-                  ),
+                  style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
                 ),
-              Icon(
-                LucideIcons.chevronRight,
-                size: 14,
-                color: tokens.inkMuted,
-              ),
+              Icon(LucideIcons.chevronRight, size: 14, color: tokens.inkMuted),
             ],
           ),
         ),

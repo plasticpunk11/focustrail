@@ -58,8 +58,11 @@ void main() {
       isTrue,
     );
 
-    // 删除刚建的那篇。
+    // 删除刚建的那篇（删除不可撤销，需在确认框中确认，见 A3-cabin-04）。
     await tester.tap(find.byIcon(LucideIcons.trash2).first);
+    await tester.pumpAndSettle();
+    expect(find.text('删除这篇随记？'), findsOneWidget);
+    await tester.tap(find.text('删除'));
     await tester.pumpAndSettle();
     expect(find.text('山行日记 (3)'), findsOneWidget);
     final List<JournalEntryRow> after = await harness.db
@@ -129,6 +132,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('取下照片'), findsOneWidget);
     await tester.tap(find.text('取下照片'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('删除'));
     await tester.pumpAndSettle();
 
     expect(find.text('山野影集 (4)'), findsOneWidget);

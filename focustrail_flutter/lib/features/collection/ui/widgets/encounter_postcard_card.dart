@@ -201,7 +201,8 @@ class EncounterPostcardCard extends StatelessWidget {
 String _obtainedDate(AppLocalizations l10n, String value) {
   final DateTime? date = DateTime.tryParse(value);
   if (date == null) {
-    return value.length >= 10 ? value.substring(0, 10) : value;
+    // 按字符簇截断，避免切断 UTF-16 代理对（A1-11 / A3-coll-03）。
+    return value.characters.take(10).toString();
   }
   final DateTime local = date.toLocal();
   return l10n.collectionObtainedDate(local);

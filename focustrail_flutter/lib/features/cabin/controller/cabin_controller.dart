@@ -7,7 +7,6 @@ import '../../../data/providers.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/encounter.dart';
 import '../../../domain/models/enums.dart';
-import '../../../domain/models/focus_session.dart';
 import '../../../domain/models/journal_entry.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/trip_photo.dart';
@@ -107,8 +106,6 @@ enum CabinBadge { journal, souvenir, photo, footprint, encounter, none }
 final Provider<CabinStats> cabinStatsProvider = Provider<CabinStats>((ref) {
   final List<Trek> treks =
       ref.watch(treksProvider).valueOrNull ?? const <Trek>[];
-  final List<FocusSession> sessions =
-      ref.watch(sessionsProvider).valueOrNull ?? const <FocusSession>[];
   final List<JournalEntry> journals =
       ref.watch(journalEntriesProvider).valueOrNull ?? const <JournalEntry>[];
   final List<TripPhoto> photos =
@@ -140,10 +137,9 @@ final Provider<CabinStats> cabinStatsProvider = Provider<CabinStats>((ref) {
     completedCount: treks
         .where((Trek trek) => trek.status == TrekStatus.finished)
         .length,
-    totalFocusSeconds: sessions.fold<double>(
-      0,
-      (double sum, FocusSession session) => sum + session.effectiveSeconds,
-    ),
+    // 统一取 trek 聚合（与首页/档案页同源），不再用 sessions 直加，
+    // 避免同屏两个「总专注时长」互相矛盾（A3-cabin-03）。
+    totalFocusSeconds: ref.watch(totalFocusSecondsProvider),
     unlockedPropKeys: Set<CabinPropKey>.unmodifiable(propKeys),
   );
 });

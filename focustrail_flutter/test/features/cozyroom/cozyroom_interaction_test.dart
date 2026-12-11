@@ -2,8 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
 import 'package:focustrail_flutter/core/widgets/bottom_nav.dart';
+import 'package:focustrail_flutter/data/providers.dart';
 import 'package:focustrail_flutter/data/store/web_memory_cozy_room_store.dart';
 import 'package:focustrail_flutter/domain/models/cozy_furniture.dart';
 import 'package:focustrail_flutter/domain/models/cozy_profile.dart';
@@ -12,6 +12,7 @@ import 'package:focustrail_flutter/features/cabin/controller/base_overview_contr
 import 'package:focustrail_flutter/features/cozyroom/controller/cozy_room_controller.dart';
 import 'package:focustrail_flutter/features/cozyroom/scene/iso_room_canvas.dart';
 import 'package:focustrail_flutter/features/cozyroom/ui/cozy_room_base_view.dart';
+import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 void main() {
@@ -262,10 +263,19 @@ Widget _baseApp(CozyRoomController controller) {
   return ProviderScope(
     overrides: <Override>[
       baseOverviewProvider.overrideWithValue(const BaseOverview.empty()),
+      // 场景内的日记/家具流走 store；测试用内存实现，避免真实 AppDatabase
+      // 打开时触发 path_provider 插件缺失。
+      cozyRoomStoreProvider.overrideWithValue(
+        WebMemoryCozyRoomStore(clock: () => DateTime(2026, 11, 28, 10)),
+      ),
     ],
     child: ShadApp(
-             localizationsDelegates: AppLocalizations.localizationsDelegates,
-             supportedLocales: const <Locale>[Locale('zh'), Locale('en'), Locale('ja')],
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: const <Locale>[
+        Locale('zh'),
+        Locale('en'),
+        Locale('ja'),
+      ],
       home: CozyRoomBaseView(controller: controller, reduceMotion: true),
     ),
   );

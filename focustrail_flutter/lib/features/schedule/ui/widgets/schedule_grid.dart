@@ -14,6 +14,7 @@ import '../../../../domain/models/schedule_date.dart';
 import '../../../../domain/services/occurrence_packing.dart';
 import '../../../../domain/services/timeline_layout.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../controller/schedule_view_controller.dart';
 import '../schedule_l10n.dart';
 import '../theme/schedule_palette.dart';
 import 'schedule_block_tile.dart';
@@ -151,9 +152,7 @@ class _ScheduleGridState extends State<ScheduleGrid> {
     if (widget.layout.segmentAt(nowMinute)?.isCollapsed ?? true) return;
     final ScrollPosition position = _vertical.position;
     final double target =
-        widget.layout.minuteToPx(nowMinute) +
-        (widget.isDayMode ? 0 : 48) +
-        4;
+        widget.layout.minuteToPx(nowMinute) + (widget.isDayMode ? 0 : 48) + 4;
     final double offset = (target - position.viewportDimension * 0.42).clamp(
       0,
       position.maxScrollExtent,
@@ -246,124 +245,129 @@ class _ScheduleGridState extends State<ScheduleGrid> {
                 ),
                 Expanded(
                   child: LayoutBuilder(
-                    builder: (BuildContext context, BoxConstraints constraints) {
-                      final double contentWidth = math.max(
-                        constraints.maxWidth,
-                        dates.length * minColumnWidth,
-                      );
-                      final double columnWidth = contentWidth / dates.length;
-                      return SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        physics: _dragging
-                            ? const NeverScrollableScrollPhysics()
-                            : const ClampingScrollPhysics(),
-                        child: SizedBox(
-                          width: contentWidth,
-                          child: Column(
-                            children: <Widget>[
-                              if (showHeader)
-                                SizedBox(
-                                  height: headerHeight,
-                                  child: Row(
-                                    children: <Widget>[
-                                      for (final DateTime date in dates)
-                                        SizedBox(
-                                          width: columnWidth,
-                                          child: _DateHeaderCell(
-                                            date: date,
-                                            isToday: isSameDate(date, now),
-                                            occurrences:
-                                                byDate[dateKey(date)] ??
-                                                const <PlanOccurrence>[],
-                                            dense: dates.length >= 3,
-                                            tokens: tokens,
-                                          ),
-                                        ),
-                                    ],
-                                  ),
-                                ),
-                              SizedBox(
-                                key: _canvasKey,
-                                height: layout.totalHeight,
-                                child: Stack(
-                                  children: <Widget>[
-                                    Positioned.fill(
-                                      child: GestureDetector(
-                                        behavior: HitTestBehavior.opaque,
-                                        onTapUp: (TapUpDetails details) =>
-                                            _onCanvasTap(details.localPosition),
-                                        child: CustomPaint(
-                                          painter: _GridPainter(
-                                            layout: layout,
-                                            tokens: tokens,
-                                            columnCount: dates.length,
-                                          ),
-                                        ),
+                    builder:
+                        (BuildContext context, BoxConstraints constraints) {
+                          final double contentWidth = math.max(
+                            constraints.maxWidth,
+                            dates.length * minColumnWidth,
+                          );
+                          final double columnWidth =
+                              contentWidth / dates.length;
+                          return SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            physics: _dragging
+                                ? const NeverScrollableScrollPhysics()
+                                : const ClampingScrollPhysics(),
+                            child: SizedBox(
+                              width: contentWidth,
+                              child: Column(
+                                children: <Widget>[
+                                  if (showHeader)
+                                    SizedBox(
+                                      height: headerHeight,
+                                      child: Row(
+                                        children: <Widget>[
+                                          for (final DateTime date in dates)
+                                            SizedBox(
+                                              width: columnWidth,
+                                              child: _DateHeaderCell(
+                                                date: date,
+                                                isToday: isSameDate(date, now),
+                                                occurrences:
+                                                    byDate[dateKey(date)] ??
+                                                    const <PlanOccurrence>[],
+                                                dense: dates.length >= 3,
+                                                tokens: tokens,
+                                              ),
+                                            ),
+                                        ],
                                       ),
                                     ),
-                                    for (final TimelineSegment segment
-                                        in layout.segments)
-                                      if (segment.isCollapsed)
-                                        Positioned(
-                                          left: 2,
-                                          right: 2,
-                                          top: segment.top,
-                                          height: segment.height,
-                                          child: _CollapsedBar(
-                                            segment: segment,
-                                            tokens: tokens,
-                                            alignStart: dates.length > 1,
-                                            nowMinute:
-                                                _isTodayVisible &&
-                                                    nowMinute >=
-                                                        segment.startMinute &&
-                                                    nowMinute <
-                                                        segment.endMinute
-                                                ? nowMinute
-                                                : null,
-                                            onTap: () =>
-                                                widget.onExpandSegment(segment),
+                                  SizedBox(
+                                    key: _canvasKey,
+                                    height: layout.totalHeight,
+                                    child: Stack(
+                                      children: <Widget>[
+                                        Positioned.fill(
+                                          child: GestureDetector(
+                                            behavior: HitTestBehavior.opaque,
+                                            onTapUp: (TapUpDetails details) =>
+                                                _onCanvasTap(
+                                                  details.localPosition,
+                                                ),
+                                            child: CustomPaint(
+                                              painter: _GridPainter(
+                                                layout: layout,
+                                                tokens: tokens,
+                                                columnCount: dates.length,
+                                              ),
+                                            ),
                                           ),
                                         ),
-                                    if (isDayMode && dates.isNotEmpty)
-                                      ..._gapCards(
-                                        byDate[dateKey(dates.first)] ??
-                                            const <PlanOccurrence>[],
-                                        date: dates.first,
-                                        left: 0,
-                                        width: columnWidth,
-                                      ),
-                                    for (
-                                      int index = 0;
-                                      index < dates.length;
-                                      index += 1
-                                    )
-                                      ..._dayBlocks(
-                                        byDate[dateKey(dates[index])] ??
-                                            const <PlanOccurrence>[],
-                                        left: index * columnWidth,
-                                        width: columnWidth,
-                                        clusterCounts: clusterCounts,
-                                        nowMinute: nowMinute,
-                                      ),
-                                    if (_isTodayVisible &&
-                                        layout
-                                                .segmentAt(nowMinute)
-                                                ?.isCollapsed ==
-                                            false)
-                                      _NowLine(
-                                        top: layout.minuteToPx(nowMinute),
-                                      ),
-                                    ?_buildGhost(tokens),
-                                    ?_buildGhostSlot(tokens),
-                                  ],
-                                ),
+                                        for (final TimelineSegment segment
+                                            in layout.segments)
+                                          if (segment.isCollapsed)
+                                            Positioned(
+                                              left: 2,
+                                              right: 2,
+                                              top: segment.top,
+                                              height: segment.height,
+                                              child: _CollapsedBar(
+                                                segment: segment,
+                                                tokens: tokens,
+                                                alignStart: dates.length > 1,
+                                                nowMinute:
+                                                    _isTodayVisible &&
+                                                        nowMinute >=
+                                                            segment
+                                                                .startMinute &&
+                                                        nowMinute <
+                                                            segment.endMinute
+                                                    ? nowMinute
+                                                    : null,
+                                                onTap: () => widget
+                                                    .onExpandSegment(segment),
+                                              ),
+                                            ),
+                                        if (isDayMode && dates.isNotEmpty)
+                                          ..._gapCards(
+                                            byDate[dateKey(dates.first)] ??
+                                                const <PlanOccurrence>[],
+                                            date: dates.first,
+                                            left: 0,
+                                            width: columnWidth,
+                                          ),
+                                        for (
+                                          int index = 0;
+                                          index < dates.length;
+                                          index += 1
+                                        )
+                                          ..._dayBlocks(
+                                            byDate[dateKey(dates[index])] ??
+                                                const <PlanOccurrence>[],
+                                            left: index * columnWidth,
+                                            width: columnWidth,
+                                            clusterCounts: clusterCounts,
+                                            nowMinute: nowMinute,
+                                          ),
+                                        if (_isTodayVisible &&
+                                            layout
+                                                    .segmentAt(nowMinute)
+                                                    ?.isCollapsed ==
+                                                false)
+                                          _NowLine(
+                                            top: layout.minuteToPx(nowMinute),
+                                          ),
+                                        ?_buildGhost(tokens),
+                                        ?_buildGhostSlot(tokens),
+                                      ],
+                                    ),
+                                  ),
+                                ],
                               ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
+                            ),
+                          );
+                        },
                   ),
                 ),
               ],
@@ -526,10 +530,11 @@ class _ScheduleGridState extends State<ScheduleGrid> {
         start,
         end - start,
       );
-      String two(int value) => value.toString().padLeft(2, '0');
-      final String time =
-          '${two(start ~/ 60)}:${two(start % 60)}–'
-          '${two((end ~/ 60) % 24)}:${two(end % 60)}';
+      final String time = minuteRangeLabel(
+        AppLocalizations.of(context),
+        start,
+        end - start,
+      );
       widgets.add(
         Positioned(
           left: left + 4,
@@ -1381,9 +1386,7 @@ class _CollapsedBar extends StatelessWidget {
     final int hours = segment.endHour - segment.startHour;
     final String time =
         '${two(segment.startHour)}:00–${two(segment.endHour)}:00';
-    final String label = nowMinute == null
-        ? time
-        : l10n.scheduleGridNow(time);
+    final String label = nowMinute == null ? time : l10n.scheduleGridNow(time);
 
     return GestureDetector(
       onTap: onTap,

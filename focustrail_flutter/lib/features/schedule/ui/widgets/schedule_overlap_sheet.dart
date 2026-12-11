@@ -12,6 +12,7 @@ import '../../../../domain/models/focus_tag.dart';
 import '../../../../domain/models/plan_occurrence.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../controller/schedule_actions.dart';
+import '../../controller/schedule_view_controller.dart';
 import '../theme/schedule_palette.dart';
 import 'schedule_editor_sheet.dart';
 
@@ -57,12 +58,26 @@ class ScheduleOverlapSheet extends ConsumerWidget {
           in ref.watch(focusTagsProvider).valueOrNull ?? const <FocusTag>[])
         tag.id: tag,
     };
+    // 打开时传入的只是快照：勾选完成会写库，必须按 occurrenceId 从最新
+    // 当天实例里取行，否则 UI 不刷新、第二次点击仍基于 stale 的
+    // `isCompleted` 反复写同一值（A3-schedule-04）。
+    final Map<String, PlanOccurrence> latest = <String, PlanOccurrence>{
+      for (final PlanOccurrence occurrence in ref.watch(
+        scheduleDayOccurrencesProvider(date),
+      ))
+        occurrence.occurrenceId: occurrence,
+    };
+    final List<PlanOccurrence> rows = <PlanOccurrence>[
+      for (final PlanOccurrence snapshot in occurrences)
+        if (latest[snapshot.occurrenceId] != null)
+          latest[snapshot.occurrenceId]!,
+    ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text(
-          l10n.scheduleOverlapTitle(occurrences.length),
+          l10n.scheduleOverlapTitle(rows.length),
           style: AppTextStyles.editorial(
             size: 19,
             weight: FontWeight.w600,
@@ -75,7 +90,7 @@ class ScheduleOverlapSheet extends ConsumerWidget {
           style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
         ),
         const SizedBox(height: 12),
-        for (final PlanOccurrence occurrence in occurrences)
+        for (final PlanOccurrence occurrence in rows)
           _OverlapRow(
             occurrence: occurrence,
             tag: tags[occurrence.tagId],

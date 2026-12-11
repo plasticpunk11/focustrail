@@ -403,7 +403,8 @@ class _SessionRow extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   l10n.archiveSessionDetail(
-                    (session.effectiveSeconds / 60).round(),
+                    // 与 A1-09 统一：不足 1 分钟记 1 分钟，不显示 0。
+                    math.max(1, (session.effectiveSeconds / 60).round()),
                     session.distractCount,
                   ),
                   style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),

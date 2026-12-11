@@ -10,7 +10,6 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../core/utils/format.dart';
-import '../../../core/utils/geo.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/app_slider.dart';
@@ -26,6 +25,7 @@ import '../../../domain/models/route.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
 import '../../../domain/services/narrative_engine.dart';
+import '../../../domain/services/track_geometry.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/map/focus_terrain_webview.dart';
 import '../../../shared/map/map_runtime.dart';
@@ -37,16 +37,16 @@ import '../controller/focus_session_controller.dart';
 
 const List<({AmbientSoundChannel channel, IconData icon})> _soundChannels =
     <({AmbientSoundChannel channel, IconData icon})>[
-  (channel: AmbientSoundChannel.wind, icon: LucideIcons.wind),
-  (channel: AmbientSoundChannel.stream, icon: LucideIcons.waves),
-  (channel: AmbientSoundChannel.campfire, icon: LucideIcons.flame),
-  (channel: AmbientSoundChannel.rain, icon: LucideIcons.cloudDrizzle),
-  (channel: AmbientSoundChannel.birds, icon: LucideIcons.bird),
-  (channel: AmbientSoundChannel.footsteps, icon: LucideIcons.footprints),
-  (channel: AmbientSoundChannel.leaves, icon: LucideIcons.leaf),
-  (channel: AmbientSoundChannel.snowwind, icon: LucideIcons.snowflake),
-  (channel: AmbientSoundChannel.crickets, icon: LucideIcons.bug),
-];
+      (channel: AmbientSoundChannel.wind, icon: LucideIcons.wind),
+      (channel: AmbientSoundChannel.stream, icon: LucideIcons.waves),
+      (channel: AmbientSoundChannel.campfire, icon: LucideIcons.flame),
+      (channel: AmbientSoundChannel.rain, icon: LucideIcons.cloudDrizzle),
+      (channel: AmbientSoundChannel.birds, icon: LucideIcons.bird),
+      (channel: AmbientSoundChannel.footsteps, icon: LucideIcons.footprints),
+      (channel: AmbientSoundChannel.leaves, icon: LucideIcons.leaf),
+      (channel: AmbientSoundChannel.snowwind, icon: LucideIcons.snowflake),
+      (channel: AmbientSoundChannel.crickets, icon: LucideIcons.bug),
+    ];
 
 /// 环境音通道的本地化名称（通道本身与语言无关）。
 String _soundLabel(AppLocalizations l10n, AmbientSoundChannel channel) =>
@@ -97,6 +97,11 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
 
   /// WebView 真 3D 初始化失败后回退到原生伪 3D（保证「一定有山体」）。
   bool _webviewUnavailable = false;
+
+  /// 路线几何累积表与叙事引擎只在会话内构建一次：此前每次 500ms tick 的
+  /// 整页 rebuild 都会对全部路线坐标做 O(n) haversine 重算（A3-focus-03）。
+  CumulativeTrack? _cachedTrack;
+  NarrativeEngine? _cachedNarrative;
 
   bool get _useWebView =>
       !kIsWeb && mapRuntimeSupported && !_webviewUnavailable;
@@ -164,7 +169,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
     final double progressPct = totalRouteMeters <= 0
         ? 0
         : math.min(100.0, currentWalkedMeters / totalRouteMeters * 100);
-    final CumulativeTrack track = buildCumulativeTrack(
+    final CumulativeTrack track = _cachedTrack ??= buildCumulativeTrack(
       route.coordinates,
       route.distanceKm,
     );
@@ -172,7 +177,9 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
       track,
       currentWalkedMeters,
     );
-    final NarrativeEngine narrative = NarrativeEngine(catalog: catalog);
+    final NarrativeEngine narrative = _cachedNarrative ??= NarrativeEngine(
+      catalog: catalog,
+    );
     final int segmentIndex = narrative.segmentIndexForProgress(
       currentWalkedMeters,
       totalRouteMeters,
@@ -211,7 +218,9 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
       TimerMode.pomodoro => l10n.focusSessionPomodoroRound(
         state.pomodoroRound,
         state.pomodoroCycles,
-        state.pomodoroBreak ? state.pomodoroPhaseLabel : l10n.focusSessionPhaseFocus,
+        state.pomodoroBreak
+            ? state.pomodoroPhaseLabel
+            : l10n.focusSessionPhaseFocus,
       ),
     };
     final String timerText = isOvertime
@@ -241,9 +250,9 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
     // 把本机【本场】里程同步进 PartyController（队伍总里程 / 目标进度随之推进）。
     if (widget.isParty) {
       ref.listen<double>(
-        focusSessionControllerProvider(args).select(
-          (FocusSessionState s) => s.sessionMeters,
-        ),
+        focusSessionControllerProvider(
+          args,
+        ).select((FocusSessionState s) => s.sessionMeters),
         (double? previous, double next) {
           if (ref.read(partyControllerProvider) == null) return;
           ref.read(partyControllerProvider.notifier).updateSelfMeters(next);
@@ -650,7 +659,9 @@ class _SpeedPill extends StatelessWidget {
     final bool active = multiplier == 60;
     return Semantics(
       button: true,
-      label: AppLocalizations.of(context).focusSessionSpeedSemantics(multiplier),
+      label: AppLocalizations.of(
+        context,
+      ).focusSessionSpeedSemantics(multiplier),
       child: GestureDetector(
         key: const Key('focus-speed-pill'),
         onTap: onTap,
@@ -729,9 +740,9 @@ class _SensoryStrip extends StatelessWidget {
             Icon(LucideIcons.mountain, size: 15, color: tokens.inkSecondary),
             const SizedBox(width: 7),
             Text(
-              AppLocalizations.of(context).commonElevationMeters(
-                elevationM.round(),
-              ),
+              AppLocalizations.of(
+                context,
+              ).commonElevationMeters(elevationM.round()),
               style: AppTextStyles.mono(size: 11.5, color: tokens.inkPrimary),
             ),
             Text(
@@ -784,7 +795,6 @@ class _PauseMask extends StatelessWidget {
   }
 }
 
-
 class _PrimaryActions extends StatelessWidget {
   const _PrimaryActions({
     required this.paused,
@@ -812,7 +822,9 @@ class _PrimaryActions extends StatelessWidget {
                 color: tokens.bgElevated,
                 child: AppButton(
                   key: const Key('focus-toggle-pause'),
-                  label: paused ? l10n.focusSessionResume : l10n.focusSessionPause,
+                  label: paused
+                      ? l10n.focusSessionResume
+                      : l10n.focusSessionPause,
                   variant: AppButtonVariant.ghost,
                   labelColor: tokens.inkPrimary,
                   icon: Icon(
@@ -842,7 +854,6 @@ class _PrimaryActions extends StatelessWidget {
     );
   }
 }
-
 
 /// A 版底部磨砂浮层卡：任务行 + 大计时 + 行走进度 + 本次已走 + 暂停/结束。
 class _FocusSheet extends StatelessWidget {
@@ -1058,7 +1069,9 @@ class _MixerPopover extends StatelessWidget {
               const Spacer(),
               AppButton(
                 key: const Key('mixer-toggle-mute'),
-                label: muted ? l10n.focusSessionUnmute : l10n.focusSessionMuteAll,
+                label: muted
+                    ? l10n.focusSessionUnmute
+                    : l10n.focusSessionMuteAll,
                 variant: AppButtonVariant.ghost,
                 height: 32,
                 onPressed: onToggleMute,
@@ -1553,6 +1566,7 @@ class _MoreMenu extends StatelessWidget {
     );
   }
 }
+
 /// 结伴专注底部「队伍信息条」：重叠小头像 + 在线人数 / 队伍总里程 / 目标还差。
 class _PartyTeamStrip extends StatelessWidget {
   const _PartyTeamStrip({required this.party, required this.tokens});
@@ -1636,7 +1650,9 @@ class _PartyTeamStrip extends StatelessWidget {
       final int remaining = (goal.targetMinutes * (1 - progress)).round();
       return l10n.focusSessionPartyGoalRemainingMinutes(remaining);
     }
-    final String remaining = (goal.targetKm * (1 - progress)).toStringAsFixed(1);
+    final String remaining = (goal.targetKm * (1 - progress)).toStringAsFixed(
+      1,
+    );
     return l10n.focusSessionPartyGoalRemainingKm(remaining);
   }
 }
@@ -1663,7 +1679,9 @@ class _PartyGoalStrip extends StatelessWidget {
         );
       } else {
         goalLabel = l10n.focusSessionPartyGoalKm(_km(goal.targetKm));
-        doneLabel = l10n.focusSessionPartyGoalDoneKm(_km(goal.targetKm * factor));
+        doneLabel = l10n.focusSessionPartyGoalDoneKm(
+          _km(goal.targetKm * factor),
+        );
       }
     }
     return Column(
@@ -1709,10 +1727,7 @@ class _PartyGoalStrip extends StatelessWidget {
             const Spacer(),
             Text(
               doneLabel,
-              style: AppTextStyles.mono(
-                size: 10.5,
-                color: tokens.inkSecondary,
-              ),
+              style: AppTextStyles.mono(size: 10.5, color: tokens.inkSecondary),
             ),
           ],
         ),

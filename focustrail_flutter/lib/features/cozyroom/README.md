@@ -8,7 +8,6 @@ FocusTrail 第四个 Tab 的 CozyRoom 卧室基地，正式路由为 `/cabin`。
 - `controller/cozy_room_controller.dart`：装修选择、相机重置、反馈和家具操作的瞬态状态。
 - `ui/cozy_room_base_view.dart`：场景、HUD、奖励动作与快捷菜单组合。
 - `ui/widgets/cozy_room_menu.dart`：菜单只返回 `CozyRoomMenuAction`，由页面层执行导航或持久化。
-- `ui/widgets/cozy_room_hud.dart`：CozyRoom 自定义 HUD 按钮与金币徽标，保留 Semantics 和 48dp 触摸区。
 - `ui/wardrobe_view.dart`、`collectibles_view.dart`、`diary_view.dart`：使用 FocusTrail 设计系统的全屏子页面。
 
 ## 边界

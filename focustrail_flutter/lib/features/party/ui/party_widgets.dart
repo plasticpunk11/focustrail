@@ -172,10 +172,7 @@ class PartySectionLabel extends StatelessWidget {
             color: tokens.inkSecondary,
           ),
         ),
-        if (trailing != null) ...<Widget>[
-          const Spacer(),
-          trailing!,
-        ],
+        if (trailing != null) ...<Widget>[const Spacer(), trailing!],
       ],
     );
   }

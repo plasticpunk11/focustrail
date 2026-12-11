@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focustrail_flutter/app/derived_providers.dart';
 import 'package:focustrail_flutter/data/providers.dart';
 import 'package:focustrail_flutter/domain/models/achievement.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';

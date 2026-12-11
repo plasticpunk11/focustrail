@@ -8,6 +8,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/services/pending_schedule_departure.dart';
 import '../../../core/theme/design_tokens.dart';
+import '../../../core/theme/layout.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_action_surface.dart';
 import '../../../core/widgets/app_button.dart';
@@ -178,7 +179,10 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
     final TrailCatalog? catalog = ref.read(catalogProvider).valueOrNull;
     final Route? route = catalog?.routeById(widget.routeId);
     if (route == null) {
+      // 路线已下线：复位倒计时，否则全屏遮罩停在 1 且盖住关闭按钮，
+      // 页面永久卡死（A3-focus-08）。
       _launching = false;
+      if (mounted) setState(() => _countdown = null);
       return;
     }
 
@@ -247,7 +251,7 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
           Align(
             alignment: Alignment.bottomCenter,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 430),
+              constraints: const BoxConstraints(maxWidth: kAppMaxWidth),
               child: Container(
                 height: panelHeight,
                 decoration: BoxDecoration(

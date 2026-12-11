@@ -217,13 +217,16 @@ class _HeatCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final String dateLabel = archiveDateLabel(context, cell.dateKey);
+    final String? topTag = cell.topTagName;
     return Semantics(
       button: !cell.isFuture,
       enabled: !cell.isFuture,
-      label: AppLocalizations.of(context).archiveHeatCellSemantics(
-        archiveDateLabel(context, cell.dateKey),
-        cell.minutes,
-      ),
+      // 接入「当日最热标签」：此前 topTagName 全链路无消费方（A3-archive-01）。
+      label: topTag == null || topTag.isEmpty
+          ? l10n.archiveHeatCellSemantics(dateLabel, cell.minutes)
+          : l10n.archiveHeatCellTagSemantics(dateLabel, cell.minutes, topTag),
       child: GestureDetector(
         key: ValueKey<String>('archive-heat-${cell.dateKey}'),
         behavior: HitTestBehavior.opaque,

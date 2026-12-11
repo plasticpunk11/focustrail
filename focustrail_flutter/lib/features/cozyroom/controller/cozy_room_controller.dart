@@ -42,6 +42,11 @@ class CozyRoomController extends ChangeNotifier {
   int _characterTapCount = 0;
   int _cameraResetSignal = 0;
   bool _disposed = false;
+  Timer? _feedbackTimer;
+
+  /// 反馈气泡停留时长（与 `CozyRoomMotion.feedback` 一致；controller 不依赖
+  /// scene 层，故在此单独声明）。
+  static const Duration _feedbackDuration = Duration(milliseconds: 1200);
 
   CozyProfile get profile => _profile;
   List<CozyFurnitureItem> get furniture =>
@@ -88,6 +93,7 @@ class CozyRoomController extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _feedbackTimer?.cancel();
     _profileSubscription?.cancel();
     _furnitureSubscription?.cancel();
     super.dispose();
@@ -252,13 +258,21 @@ class CozyRoomController extends ChangeNotifier {
     _notify();
   }
 
+  /// 反馈气泡的自动清除统一在这里调度。
+  ///
+  /// 之前只有触摸手势路径挂 Timer，Semantics / 键盘激活路径永不调度清除，
+  /// 读屏用户会看到永久停留的气泡（A3-cozy-03）。
   void feedback(String targetId, String label) {
     _animatingTargetId = targetId;
     _feedbackLabel = label;
+    _feedbackTimer?.cancel();
+    _feedbackTimer = Timer(_feedbackDuration, clearFeedback);
     _notify();
   }
 
   void clearFeedback() {
+    _feedbackTimer?.cancel();
+    _feedbackTimer = null;
     if (_animatingTargetId == null && _feedbackLabel == null) return;
     _animatingTargetId = null;
     _feedbackLabel = null;

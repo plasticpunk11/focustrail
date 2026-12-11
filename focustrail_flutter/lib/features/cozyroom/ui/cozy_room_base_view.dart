@@ -12,12 +12,14 @@ import '../../../core/overlay/overlay_api.dart';
 import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/text_styles.dart';
+import '../../../core/utils/date_key.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/bottom_nav.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/cozy_furniture.dart';
 import '../../../domain/models/enums.dart';
+import '../../../domain/services/cozy_room_rules.dart';
 import '../../../domain/services/cozy_room_store.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../cabin/controller/base_overview_controller.dart';
@@ -148,6 +150,8 @@ class _CozyRoomBaseViewState extends State<_BoundCozyRoomBaseView> {
   bool _showFurnitureLabels = false;
   bool _panelExpanded = false;
   bool _immersive = false;
+  bool _openingChest = false;
+  bool _openingFurniture = false;
 
   CozyRoomController get _controller => widget.controller;
 
@@ -272,6 +276,20 @@ class _CozyRoomBaseViewState extends State<_BoundCozyRoomBaseView> {
             ],
           ),
         ),
+        Consumer(
+          builder: (BuildContext context, WidgetRef ref, _) {
+            // 宝箱入口：金币唯一的「收入」来源（A3-cozy-01）。
+            ref.watch(cozyProfileProvider);
+            return AppIconButton(
+              key: const ValueKey<String>('base-open-chest'),
+              icon: LucideIcons.gift,
+              label: _baseL10n(context).cozyChestOpen,
+              variant: AppIconButtonVariant.ghost,
+              onPressed: () => _openChest(ref),
+            );
+          },
+        ),
+        const SizedBox(width: 6),
         AppIconButton(
           key: const ValueKey<String>('base-open-immersive'),
           icon: LucideIcons.expand,
@@ -516,6 +534,8 @@ class _CozyRoomBaseViewState extends State<_BoundCozyRoomBaseView> {
   }
 
   Future<void> _handleFurnitureActivated(CozyFurnitureItem item) async {
+    // 240ms 延迟开面板：快速连点会双开（A3-cozy-09），用 busy 去重。
+    if (_openingFurniture) return;
     final AppOverlay? overlay = switch (item.type) {
       CozyFurnitureType.wardrobe => const CozyWardrobeOverlay(),
       CozyFurnitureType.drawer => const CozyCollectiblesOverlay(),
@@ -523,9 +543,42 @@ class _CozyRoomBaseViewState extends State<_BoundCozyRoomBaseView> {
       _ => null,
     };
     if (overlay == null) return;
-    await Future<void>.delayed(const Duration(milliseconds: 240));
-    if (!mounted || _controller.isBuildMode) return;
-    _openOverlay(overlay);
+    _openingFurniture = true;
+    try {
+      await Future<void>.delayed(const Duration(milliseconds: 240));
+      if (!mounted || _controller.isBuildMode) return;
+      _openOverlay(overlay);
+    } finally {
+      _openingFurniture = false;
+    }
+  }
+
+  /// 开宝箱：唯一的金币「收入」入口（A3-cozy-01）。
+  Future<void> _openChest(WidgetRef ref) async {
+    if (_openingChest) return;
+    _openingChest = true;
+    final AppLocalizations l10n = _baseL10n(context);
+    try {
+      // 开箱前先结算当日奖励（store 按日期幂等）：金币的「收入」入口
+      // 与「支出」入口都在这里，避免死路径（A3-cozy-01）。
+      await ref
+          .read(cozyRoomStoreProvider)
+          .claimDailyBonus(today: dateKey(DateTime.now()));
+      final CozyReward? reward = await ref
+          .read(cozyRoomStoreProvider)
+          .openChest();
+      if (!mounted) return;
+      if (reward == null) {
+        showAppToast(context, message: l10n.cozyChestEmpty);
+        return;
+      }
+      _openOverlay(CozyChestRewardOverlay(reward: reward));
+    } on Object {
+      if (!mounted) return;
+      showAppToast(context, message: l10n.cozyChestFailed, destructive: true);
+    } finally {
+      _openingChest = false;
+    }
   }
 
   void _openRecent(BaseRecentItem item) {

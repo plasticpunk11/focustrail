@@ -5,7 +5,6 @@ import 'package:focustrail_flutter/domain/models/departure_config.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
 import 'package:focustrail_flutter/domain/models/settlement_result.dart';
-import 'package:focustrail_flutter/features/focus_session/ui/departure_config_sheet.dart';
 import 'package:focustrail_flutter/features/settlement/ui/settlement_view.dart';
 
 import '../helpers/app_harness.dart';
@@ -33,9 +32,7 @@ void main() {
   }
 
   for (final MapEntry<String, AppLocalePref> locale in locales.entries) {
-    testWidgets('${locale.key} 主链路六环节无溢出/异常', (
-      WidgetTester tester,
-    ) async {
+    testWidgets('${locale.key} 主链路六环节无溢出/异常', (WidgetTester tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -70,7 +67,10 @@ void main() {
       // 2. 路线详情（直达路线详情覆盖层）。
       overlay.open(DepartureConfigOverlay(routeId: routeId));
       await assertClean('路线/出发配置');
-      expect(find.byKey(const ValueKey<String>('departure-next')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey<String>('departure-next')),
+        findsOneWidget,
+      );
 
       // 3. 专注（直接打开专注态覆盖层）。
       overlay.closeAll();

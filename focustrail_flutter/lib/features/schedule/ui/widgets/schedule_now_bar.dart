@@ -60,7 +60,8 @@ class ScheduleNowBar extends StatelessWidget {
       for (final PlanOccurrence occurrence in timed) {
         if (occurrence.isCompleted) continue;
         final int start = occurrence.startMinute!;
-        if (start <= nowMinute && nowMinute < start + occurrence.durationMinutes) {
+        if (start <= nowMinute &&
+            nowMinute < start + occurrence.durationMinutes) {
           ongoing = occurrence;
           break;
         }
@@ -184,13 +185,10 @@ class ScheduleNowBar extends StatelessWidget {
       final String total = _hm(_visibleScheduledMinutes());
       if (ongoing != null) {
         final int remain =
-            ongoing.startMinute! + ongoing.durationMinutes -
+            ongoing.startMinute! +
+            ongoing.durationMinutes -
             (now.hour * 60 + now.minute);
-        return l10n.scheduleNowSummaryMultiRemain(
-          dates.length,
-          total,
-          remain,
-        );
+        return l10n.scheduleNowSummaryMultiRemain(dates.length, total, remain);
       }
       return l10n.scheduleNowSummaryMulti(dates.length, total);
     }
@@ -208,9 +206,7 @@ class ScheduleNowBar extends StatelessWidget {
       );
     }
     if (isPast) return l10n.scheduleNowDayDone;
-    return isToday
-        ? l10n.scheduleNowNoRemainingToday
-        : l10n.scheduleNowNoTimed;
+    return isToday ? l10n.scheduleNowNoRemainingToday : l10n.scheduleNowNoTimed;
   }
 
   int _scheduledMinutes(List<PlanOccurrence> timed) => timed.fold<int>(
@@ -222,9 +218,7 @@ class ScheduleNowBar extends StatelessWidget {
     int total = 0;
     for (final PlanOccurrence occurrence in occurrences) {
       if (occurrence.isSkipped || !occurrence.hasTime) continue;
-      if (!dates.any(
-        (DateTime date) => isSameDate(date, occurrence.date),
-      )) {
+      if (!dates.any((DateTime date) => isSameDate(date, occurrence.date))) {
         continue;
       }
       total += occurrence.durationMinutes;
@@ -432,11 +426,7 @@ class _Legend extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
-        Text.rich(
-          TextSpan(children: rightSpans),
-          maxLines: 1,
-          style: style,
-        ),
+        Text.rich(TextSpan(children: rightSpans), maxLines: 1, style: style),
       ],
     );
   }

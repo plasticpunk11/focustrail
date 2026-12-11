@@ -3,7 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../../app/derived_providers.dart';
+import '../../../../core/feedback/toast.dart';
 import '../../../../core/l10n/app_locale.dart';
 import '../../../../core/overlay/overlay_controller.dart';
 import '../../../../core/theme/design_tokens.dart';
@@ -22,6 +22,7 @@ import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/user_settings.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../controller/cabin_controller.dart';
+import '../../controller/cabin_mutations.dart';
 
 /// FocusTrail 基地档案；保留累计数据，并说明 CozyRoom 固定白天场景。
 class BaseStatsModal extends ConsumerStatefulWidget {
@@ -50,7 +51,8 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
     final AppStateData? appState = ref.watch(appStateProvider).valueOrNull;
     final CabinStats stats = ref.watch(cabinStatsProvider);
     final bool isNight = ref.watch(cabinIsNightProvider);
-    final double totalFocus = ref.watch(totalFocusSecondsProvider);
+    // 与壁炉等级同源：统一取 trek 聚合，避免同屏两套「累计专注」（A3-cabin-03）。
+    final double totalFocus = stats.totalFocusSeconds;
     final double totalWalked = ref.watch(totalWalkedMetersProvider);
     final List<AchievementProgress> achievements = ref.watch(
       achievementProgressProvider,
@@ -344,13 +346,19 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
   Future<void> _saveName() async {
     // 清空即「未设置」，保存空串，展示层回落当前语言默认名。
     final String trimmed = _name.text.trim();
-    await ref
-        .read(focusStoreProvider)
-        .updateSettings(
-          (UserSettings current) => current.copyWith(nickname: trimmed),
-        );
-    if (!mounted) return;
-    setState(() => _editingName = false);
+    try {
+      await ref.read(cabinMutationsProvider).updateNickname(trimmed);
+      if (!mounted) return;
+      setState(() => _editingName = false);
+    } on Object {
+      // 写库失败：保持编辑态可重试，并给出反馈（A3-cabin-01）。
+      if (!mounted) return;
+      showAppToast(
+        context,
+        message: AppLocalizations.of(context).commonSaveFailed,
+        destructive: true,
+      );
+    }
   }
 
   void _jump(AppOverlay overlay) {

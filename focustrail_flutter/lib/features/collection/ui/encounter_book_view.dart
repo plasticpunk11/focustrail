@@ -73,10 +73,15 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
       );
     }
 
-    final Map<String, String> obtainedAt = <String, String>{
-      for (final UnlockedEncounter item in unlocked)
-        item.encounterId: item.obtainedAt,
-    };
+    // 同一奇遇可重复解锁（重走路线）：展示「最近一次获得」而不是流里
+    // 最后一条，否则日期可能偏旧（A3-coll-02）。
+    final Map<String, String> obtainedAt = <String, String>{};
+    for (final UnlockedEncounter item in unlocked) {
+      final String? previous = obtainedAt[item.encounterId];
+      if (previous == null || _isLater(item.obtainedAt, previous)) {
+        obtainedAt[item.encounterId] = item.obtainedAt;
+      }
+    }
     _resolveInitialSelection(catalog);
     TrailEncounter? selected;
     if (_selectedEncounterId != null) {
@@ -479,4 +484,12 @@ class _LockedEncounterTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// `b` 是否晚于 `a`（ISO 串可直接比较；解析失败时按字符串比较兜底）。
+bool _isLater(String a, String b) {
+  final DateTime? left = DateTime.tryParse(a);
+  final DateTime? right = DateTime.tryParse(b);
+  if (left != null && right != null) return left.isAfter(right);
+  return a.compareTo(b) > 0;
 }

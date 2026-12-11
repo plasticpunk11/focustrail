@@ -15,8 +15,9 @@ import '../../../l10n/generated/app_localizations.dart';
 import 'schedule_undo.dart';
 
 /// 撤销条文案与 locale 一致（控制器没有 BuildContext）。
-AppLocalizations _l10n(WidgetRef ref) =>
-    lookupAppLocalizations(ref.read(catalogLocaleProvider) ?? const Locale('zh'));
+AppLocalizations _l10n(WidgetRef ref) => lookupAppLocalizations(
+  ref.read(catalogLocaleProvider) ?? const Locale('zh'),
+);
 
 /// 改动重复系列时的作用范围。
 enum ScheduleApplyScope { single, thisAndFuture, all }
@@ -77,7 +78,9 @@ Future<void> setOccurrenceSkipped(
   await _save(ref, occurrence.item, upsert: <PlanOccurrenceOverride>[next]);
   _pushUndo(
     ref,
-    message: skipped ? _l10n(ref).scheduleUndoSkip : _l10n(ref).scheduleUndoRestore,
+    message: skipped
+        ? _l10n(ref).scheduleUndoSkip
+        : _l10n(ref).scheduleUndoRestore,
     item: occurrence.item,
     before: occurrence.override,
     afterId: next.id,
@@ -269,22 +272,26 @@ Future<void> _applyAll(
   if (durationMinutes != null) {
     next = next.copyWith(durationMinutes: durationMinutes);
   }
+  int shiftDays = 0;
   if (date != null) {
     final DateTime? anchor = tryParseDateKey(item.startDate);
     if (anchor != null) {
-      final int delta = daysBetween(occurrence.originalDate, dateOnly(date));
-      next = next.copyWith(startDate: dateKey(addDays(anchor, delta)));
+      shiftDays = daysBetween(occurrence.originalDate, dateOnly(date));
+      next = next.copyWith(startDate: dateKey(addDays(anchor, shiftDays)));
     }
   }
 
+  // 系列平移后，保留的完成/跳过/标签/提醒覆盖要跟着迁移日期键，
+  // 否则旧键对应的日期不再展开，历史状态会静默丢失（A3-schedule-03）。
   final OverrideCleanup cleanup = cleanSeriesOverrides(
     overrides: overrides,
     itemId: item.id,
     stamp: stamp,
+    shiftDays: shiftDays,
   );
-  final List<PlanOccurrenceOverride> touched = <PlanOccurrenceOverride>[
+  final List<PlanOccurrenceOverride> before = <PlanOccurrenceOverride>[
     for (final PlanOccurrenceOverride override in overrides)
-      if (override.itemId == item.id && hasTimingOverride(override)) override,
+      if (override.itemId == item.id) override,
   ];
 
   await _save(ref, next, upsert: cleanup.upserts, deleteIds: cleanup.deletes);
@@ -295,7 +302,19 @@ Future<void> _applyAll(
         ScheduleUndoCommand(
           message: message,
           undo: () async {
-            await store.savePlanItem(item, upsertOverrides: touched);
+            // 撤销：写回系列前的全部覆盖，并删除本次平移新建的键。
+            final Set<String> beforeIds = <String>{
+              for (final PlanOccurrenceOverride override in before) override.id,
+            };
+            final List<String> created = <String>[
+              for (final PlanOccurrenceOverride override in cleanup.upserts)
+                if (!beforeIds.contains(override.id)) override.id,
+            ];
+            await store.savePlanItem(
+              item,
+              upsertOverrides: before,
+              deleteOverrideIds: created,
+            );
           },
         ),
       );

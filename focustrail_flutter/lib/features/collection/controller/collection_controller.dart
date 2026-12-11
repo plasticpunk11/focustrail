@@ -17,20 +17,6 @@ encounterBookFilterProvider =
       EncounterBookController.new,
     );
 
-/// 当前打开的奇遇明信片 id（null 表示列表态）。
-class EncounterSelectionController extends Notifier<String?> {
-  @override
-  String? build() => null;
-
-  void select(String? encounterId) => state = encounterId;
-}
-
-final NotifierProvider<EncounterSelectionController, String?>
-encounterSelectionProvider =
-    NotifierProvider<EncounterSelectionController, String?>(
-      EncounterSelectionController.new,
-    );
-
 /// 纪念品册当前打开的路线 id（null 表示列表态）。
 class SouvenirSelectionController extends Notifier<String?> {
   @override

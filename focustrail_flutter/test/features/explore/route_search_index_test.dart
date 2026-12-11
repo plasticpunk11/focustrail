@@ -69,10 +69,7 @@ void main() {
         searchIndex: index,
       );
       // 富士山在日本，中国境内筛选应排除。
-      expect(
-        hits.map((Route r) => r.id),
-        isNot(contains('fuji-yoshida')),
-      );
+      expect(hits.map((Route r) => r.id), isNot(contains('fuji-yoshida')));
     });
   });
 }

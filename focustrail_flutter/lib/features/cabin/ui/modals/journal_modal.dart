@@ -2,6 +2,8 @@ import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
+import '../../../../core/feedback/toast.dart';
+import '../../../../core/overlay/app_confirm.dart';
 import '../../../../core/overlay/overlay_controller.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -17,6 +19,7 @@ import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/journal_entry.dart';
 import '../../../../domain/models/route.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../controller/cabin_mutations.dart';
 import '../journal_presets.dart';
 
 /// 表单校验错误文案颜色：来自主题 destructive，保持单一主题来源。
@@ -67,7 +70,7 @@ class _JournalModalState extends ConsumerState<JournalModal> {
     final List<JournalEntry> entries =
         ref.watch(journalEntriesProvider).valueOrNull ?? const <JournalEntry>[];
 
-    if (catalog == null) {
+    if (catalog == null || catalog.routes.isEmpty) {
       return ColoredBox(
         color: tokens.bgCanvas,
         child: const Center(child: AppSpinner(size: 20)),
@@ -298,26 +301,56 @@ class _JournalModalState extends ConsumerState<JournalModal> {
       _saving = true;
       _error = null;
     });
-    await ref
-        .read(focusStoreProvider)
-        .addJournalEntry(
-          routeId: _routeId!,
-          title: title,
-          content: content,
-          mood: _mood,
-          weather: _weather,
-        );
-    if (!mounted) return;
-    _title.clear();
-    _content.clear();
-    setState(() {
-      _saving = false;
-      _composing = false;
-    });
+    try {
+      await ref
+          .read(cabinMutationsProvider)
+          .addJournal(
+            routeId: _routeId!,
+            title: title,
+            content: content,
+            mood: _mood,
+            weather: _weather,
+          );
+      if (!mounted) return;
+      _title.clear();
+      _content.clear();
+    } on Object {
+      if (!mounted) return;
+      setState(() {
+        _error = AppLocalizations.of(context).commonSaveFailed;
+      });
+    } finally {
+      // 无论成败都要复位 busy，否则保存按钮永久转圈（A3-cabin-01）。
+      if (mounted) {
+        setState(() {
+          _saving = false;
+          _composing = false;
+        });
+      }
+    }
   }
 
-  Future<void> _delete(String id) =>
-      ref.read(focusStoreProvider).deleteJournalEntry(id);
+  Future<void> _delete(String id) async {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    // 删除不可撤销：先确认（A3-cabin-04）。
+    final bool confirmed = await showAppConfirm(
+      context: context,
+      title: l10n.cabinDeleteJournalTitle,
+      message: l10n.cabinDeleteJournalMessage,
+      confirmLabel: l10n.commonDelete,
+    );
+    if (!confirmed || !mounted) return;
+    try {
+      await ref.read(cabinMutationsProvider).deleteJournal(id);
+    } on Object {
+      if (!mounted) return;
+      showAppToast(
+        context,
+        message: l10n.commonDeleteFailed,
+        destructive: true,
+      );
+    }
+  }
 
   void _close() {
     ref

@@ -31,8 +31,9 @@ class ExploreFilterSheet extends ConsumerWidget {
     final ExploreController controller = ref.read(
       exploreControllerProvider.notifier,
     );
-    final RouteSearchIndex? searchIndex =
-        ref.watch(routeSearchIndexProvider).valueOrNull;
+    final RouteSearchIndex? searchIndex = ref
+        .watch(routeSearchIndexProvider)
+        .valueOrNull;
     final List<Route> filtered = catalog == null
         ? const <Route>[]
         : filterRoutes(catalog.routes, state, searchIndex: searchIndex);
