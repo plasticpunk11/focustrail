@@ -86,10 +86,25 @@ class TrekRepository {
   Future<void> upsert(Trek trek) =>
       _db.into(_db.treks).insertOnConflictUpdate(_toCompanion(trek));
 
+  /// 用给定集合对齐整表：upsert 变更行 + 删除集合外行。
+  ///
+  /// 旧实现「先全删再插入」会短暂制造空表窗口，且与并发结算交错时可能覆盖
+  /// 另一条 trek 的新里程；这里不再有删除窗口。
   Future<void> replaceAll(List<Trek> treks) async {
     await _db.transaction(() async {
-      await _db.delete(_db.treks).go();
-      await insertAll(treks);
+      if (treks.isNotEmpty) {
+        await _db.batch((Batch batch) {
+          batch.insertAll(
+            _db.treks,
+            treks.map(_toCompanion).toList(),
+            mode: InsertMode.insertOrReplace,
+          );
+        });
+      }
+      final List<String> ids = treks
+          .map((Trek t) => t.id)
+          .toList(growable: false);
+      await (_db.delete(_db.treks)..where((t) => t.id.isNotIn(ids))).go();
     });
   }
 
@@ -101,7 +116,8 @@ class TrekRepository {
   Trek _toModel(TrekRow row) => Trek(
     id: row.id,
     routeId: row.routeId,
-    status: TrekStatus.fromWire(row.status),
+    // 未知状态按 paused 处理（可恢复），不让一行脏数据废掉整张列表。
+    status: TrekStatus.fromWireOrNull(row.status) ?? TrekStatus.paused,
     walkedMeters: row.walkedMeters,
     focusSecondsTotal: row.focusSecondsTotal,
     distractionCount: row.distractionCount,

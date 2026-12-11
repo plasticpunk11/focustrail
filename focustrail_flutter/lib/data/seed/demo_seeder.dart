@@ -7,9 +7,11 @@ import '../../domain/models/encounter.dart';
 import '../../domain/models/enums.dart';
 import '../../domain/models/focus_session.dart';
 import '../../domain/models/journal_entry.dart';
+import '../../domain/models/route.dart';
 import '../../domain/models/trek.dart';
 import '../../domain/models/trip_photo.dart';
-import '../../domain/models/user_settings.dart';
+import '../../domain/services/trek_aggregate_rebuilder.dart';
+import '../../domain/services/trek_progress_engine.dart';
 import '../database/app_database.dart';
 import '../repositories/app_state_repository.dart';
 import '../repositories/encounter_repository.dart';
@@ -17,7 +19,6 @@ import '../repositories/focus_tag_repository.dart';
 import '../repositories/journal_repository.dart';
 import '../repositories/photo_repository.dart';
 import '../repositories/session_repository.dart';
-import '../repositories/settings_repository.dart';
 import '../repositories/trek_repository.dart';
 import '../repositories/unlock_repository.dart';
 
@@ -256,12 +257,16 @@ class DemoSeeder {
       ),
     ];
 
-    final List<FocusSession> sessions = <FocusSession>[];
+    final Map<String, double> totalMetersByRoute = <String, double>{
+      for (final Route route in _catalog.routes) route.id: route.totalMeters,
+    };
+
+    final List<FocusSession> rawSessions = <FocusSession>[];
     for (final _SessionSpec spec in specs) {
       final DateTime start = past(spec.daysAgo, spec.hour, 0);
       final DateTime end = past(spec.daysAgo, spec.hour, spec.minutes);
       final double effSec = spec.minutes * 60.0;
-      sessions.add(
+      rawSessions.add(
         FocusSession(
           id: spec.id,
           trekId: spec.trekId,
@@ -281,17 +286,21 @@ class DemoSeeder {
       );
     }
 
+    // 同一路线里程累计受路线总里程约束（与真实结算一致）；超出部分记 0 米。
+    final List<FocusSession> sessions =
+        TrekAggregateRebuilder.clampSessionMeters(
+          sessions: rawSessions,
+          routeTotalMetersById: totalMetersByRoute,
+        );
+
     final Map<String, int> dailyMinutes = <String, int>{};
     for (final FocusSession session in sessions) {
       final String key = sessionDateKey(
         endedAt: session.endedAt,
         startedAt: session.startedAt,
       );
-      dailyMinutes.update(
-        key,
-        (int v) => v + (session.effectiveSeconds / 60).round(),
-        ifAbsent: () => (session.effectiveSeconds / 60).round(),
-      );
+      final int minutes = const TrekProgressEngine().sessionMinutes(session);
+      dailyMinutes.update(key, (int v) => v + minutes, ifAbsent: () => minutes);
     }
 
     final List<Trek> treks = <Trek>[
@@ -452,36 +461,39 @@ class DemoSeeder {
       ),
     ];
 
-    final Set<String> freeRouteIds = _catalog.routes
-        .where((route) => route.priceType == RoutePriceType.free)
-        .map((route) => route.id)
-        .toSet();
+    // trek 聚合列是 sessions 的派生缓存：按唯一规则重建，避免两套累计互相打脸。
+    final List<Trek> derivedTreks = TrekAggregateRebuilder.rebuild(
+      treks: treks,
+      sessions: sessions,
+      routeTotalMetersById: totalMetersByRoute,
+    );
 
     late final SeedSummary summary;
     await _db.transaction(() async {
+      // 只清「内容表」：app_state / app_settings / unlocked_routes（权益）保留。
       for (final TableInfo<Table, dynamic> table in _db.allTables) {
+        if (!AppDatabase.contentTableNames.contains(table.actualTableName)) {
+          continue;
+        }
         await _db.delete(table).go();
       }
       await _db.ensureSingletonRows();
 
-      await SettingsRepository(_db).save(UserSettings.defaults());
-      await AppStateRepository(_db).save(
-        AppStateData(
-          hasSeenOnboarding: hasSeenOnboarding,
-          isPro: false,
-          streakDays: 5,
-          lastActiveDate: todayKey(now: localNow),
-          lastTagId: 'tag-work',
-          lastTimerMode: TimerMode.countdown,
-        ),
+      await AppStateRepository(_db).resetUserState(
+        hasSeenOnboarding: hasSeenOnboarding,
+        streakDays: 5,
+        lastActiveDate: todayKey(now: localNow),
       );
-      await TrekRepository(_db).insertAll(treks);
+      await AppStateRepository(
+        _db,
+      ).setSeededAt(localNow.toUtc().toIso8601String());
+      await TrekRepository(_db).insertAll(derivedTreks);
       await SessionRepository(_db).insertAll(sessions);
       await EncounterRepository(_db).insertAll(encounters);
       await JournalRepository(_db).insertAll(journals);
       await PhotoRepository(_db).insertAll(photos);
       await FocusTagRepository(_db).insertAll(_catalog.focusTags);
-      await UnlockRepository(_db).replaceRouteIds(freeRouteIds);
+      // 权益表不动：解锁路线只存付费解锁（免费路线由 RouteAccess 按 priceType 覆盖）。
       await UnlockRepository(_db).replaceSouvenirIds(const <String>[
         'souvenir-xiangshan',
         'souvenir-gedisi',
@@ -490,20 +502,20 @@ class DemoSeeder {
       summary = SeedSummary(
         sessions: sessions.length,
         treks: treks.length,
-        activeTreks: treks
+        activeTreks: derivedTreks
             .where((Trek t) => t.status == TrekStatus.active)
             .length,
-        pausedTreks: treks
+        pausedTreks: derivedTreks
             .where((Trek t) => t.status == TrekStatus.paused)
             .length,
-        finishedTreks: treks
+        finishedTreks: derivedTreks
             .where((Trek t) => t.status == TrekStatus.finished)
             .length,
         encounters: encounters.length,
         journals: journals.length,
         photos: photos.length,
         focusTags: _catalog.focusTags.length,
-        unlockedRoutes: freeRouteIds.length,
+        unlockedRoutes: 0,
         souvenirs: 2,
         streakDays: 5,
         dailyMinutesByDate: dailyMinutes,
@@ -512,7 +524,27 @@ class DemoSeeder {
     return summary;
   }
 
-  /// 设置页「重置 demo 数据」：重建 seed 且保持已看过引导。
+  /// 首启铺底：仅在「从未初始化」时执行，绝不清空已有数据。
+  ///
+  /// 判据是安装级标记 `app_state.seeded_at`，而不是「业务表是否为空」——
+  /// 用户可能只用了日程/日记、清空过数据，这些都会让「空」与「首启」脱钩。
+  Future<SeedSummary?> seedIfEmpty({
+    required DateTime now,
+    bool hasSeenOnboarding = false,
+  }) async {
+    final AppStateRepository repo = AppStateRepository(_db);
+    final AppStateData state = await repo.get();
+    if (state.seededAt != null) {
+      // 已初始化：只补引导标记，不碰任何内容。
+      if (hasSeenOnboarding && !state.hasSeenOnboarding) {
+        await repo.setHasSeenOnboarding(true);
+      }
+      return null;
+    }
+    return seed(now: now, hasSeenOnboarding: hasSeenOnboarding);
+  }
+
+  /// 设置页「重置 demo 数据」：重建演示内容，保留权益与用户设置。
   Future<SeedSummary> resetDemoData({required DateTime now}) =>
       seed(now: now, hasSeenOnboarding: true);
 }

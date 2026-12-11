@@ -17,8 +17,7 @@ class RouteSearchIndex {
   final Map<String, List<String>> _byId;
 
   factory RouteSearchIndex.decode(String raw) {
-    final Map<String, dynamic> doc =
-        jsonDecode(raw) as Map<String, dynamic>;
+    final Map<String, dynamic> doc = jsonDecode(raw) as Map<String, dynamic>;
     final Map<String, dynamic> byId =
         doc['byId'] as Map<String, dynamic>? ?? <String, dynamic>{};
     return RouteSearchIndex(
@@ -36,13 +35,14 @@ class RouteSearchIndex {
 }
 
 /// 加载索引的 bundle 可注入，便于纯 Dart 单测喂字符串。
-final Provider<AssetBundle> searchIndexBundleProvider =
-    Provider<AssetBundle>((Ref ref) => rootBundle);
+final Provider<AssetBundle> searchIndexBundleProvider = Provider<AssetBundle>(
+  (Ref ref) => rootBundle,
+);
 
 final FutureProvider<RouteSearchIndex> routeSearchIndexProvider =
     FutureProvider<RouteSearchIndex>((Ref ref) async {
-  final String raw = await ref.watch(searchIndexBundleProvider).loadString(
-        'assets/data/route_search_index.json',
-      );
-  return RouteSearchIndex.decode(raw);
-});
+      final String raw = await ref
+          .watch(searchIndexBundleProvider)
+          .loadString('assets/data/route_search_index.json');
+      return RouteSearchIndex.decode(raw);
+    });

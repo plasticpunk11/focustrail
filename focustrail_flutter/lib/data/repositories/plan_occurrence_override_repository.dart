@@ -27,8 +27,9 @@ class PlanOccurrenceOverrideRepository implements PlanOccurrenceStore {
   }
 
   Future<List<PlanOccurrenceOverride>> getAll() async {
-    final List<PlanOccurrenceOverrideRow> rows =
-        await _db.select(_db.planOccurrenceOverrides).get();
+    final List<PlanOccurrenceOverrideRow> rows = await _db
+        .select(_db.planOccurrenceOverrides)
+        .get();
     return rows.map(_toDomain).toList(growable: false);
   }
 
@@ -52,8 +53,7 @@ class PlanOccurrenceOverrideRepository implements PlanOccurrenceStore {
   @override
   Future<void> delete(String itemId, String originalDate) {
     return (_db.delete(_db.planOccurrenceOverrides)..where(
-          (t) =>
-              t.itemId.equals(itemId) & t.originalDate.equals(originalDate),
+          (t) => t.itemId.equals(itemId) & t.originalDate.equals(originalDate),
         ))
         .go();
   }
@@ -70,13 +70,11 @@ class PlanOccurrenceOverrideRepository implements PlanOccurrenceStore {
 
   /// 标签被删除 / 归档时，把例外回退到 [fallbackTagId]。
   Future<void> reassignTag(String fromTagId, String fallbackTagId) =>
-      (_db.update(_db.planOccurrenceOverrides)
-            ..where((t) => t.tagId.equals(fromTagId)))
-          .write(
-            PlanOccurrenceOverridesCompanion(
-              tagId: Value<String>(fallbackTagId),
-            ),
-          );
+      (_db.update(
+        _db.planOccurrenceOverrides,
+      )..where((t) => t.tagId.equals(fromTagId))).write(
+        PlanOccurrenceOverridesCompanion(tagId: Value<String>(fallbackTagId)),
+      );
 
   Future<bool> hasOverridesWithTag(String tagId) async {
     final PlanOccurrenceOverrideRow? row =

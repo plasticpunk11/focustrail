@@ -383,11 +383,54 @@ void main() {
           .getSingleOrNull();
       expect(legacy, isNull);
 
+      // 丢弃前整表留档：旧课表仍可在备份表里回捞。
+      final QueryRow backup = await migrated
+          .customSelect('SELECT COUNT(*) AS c FROM plan_blocks_pre_v7_backup')
+          .getSingle();
+      expect(backup.read<int>('c'), 1);
+
       final FocusSessionRow session = await migrated
           .select(migrated.focusSessions)
           .getSingle();
       expect(session.planOccurrenceId, isNull);
       expect(session.effectiveSeconds, 1500);
+    });
+
+    test('v9 → v10 补 seeded_at 并为老安装回填', () async {
+      final Directory temp = await Directory.systemTemp.createTemp(
+        'focustrail_migration_v10',
+      );
+      final String path = p.join(temp.path, 'migrate.sqlite');
+
+      final sqlite.Database raw = sqlite.sqlite3.open(path);
+      raw.execute('''
+        CREATE TABLE app_state (
+          id INTEGER NOT NULL DEFAULT 1,
+          has_seen_onboarding INTEGER NOT NULL DEFAULT 0,
+          is_pro INTEGER NOT NULL DEFAULT 0,
+          streak_days INTEGER NOT NULL DEFAULT 0,
+          last_active_date TEXT NOT NULL DEFAULT '',
+          last_tag_id TEXT NOT NULL DEFAULT 'tag-work',
+          last_timer_mode TEXT NOT NULL DEFAULT 'countdown',
+          active_focus_snapshot TEXT NULL,
+          plan_started_json TEXT NOT NULL DEFAULT '{}',
+          PRIMARY KEY (id)
+        )
+      ''');
+      raw.execute('INSERT INTO app_state (id) VALUES (1)');
+      raw.execute('PRAGMA user_version = 9');
+      raw.dispose();
+
+      final AppDatabase migrated = AppDatabase(NativeDatabase(File(path)));
+      addTearDown(() async {
+        await migrated.close();
+        await temp.delete(recursive: true);
+      });
+
+      final AppStateRow state = await migrated
+          .select(migrated.appState)
+          .getSingle();
+      expect(state.seededAt, isNotNull);
     });
   });
 }

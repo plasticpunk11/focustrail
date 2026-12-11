@@ -7,4 +7,5 @@
 /// 业务代码只依赖本文件导出的 Provider 名称，不感知底层平台差异。
 library;
 
+export 'derived_providers.dart';
 export 'providers_web.dart' if (dart.library.io) 'providers_io.dart';

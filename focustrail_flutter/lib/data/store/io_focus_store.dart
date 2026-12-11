@@ -9,14 +9,18 @@ import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/journal_entry.dart';
 import '../../../domain/models/plan_item.dart';
 import '../../../domain/models/plan_occurrence_override.dart';
+import '../../../domain/models/route.dart';
 import '../../../domain/models/settlement_result.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/trip_photo.dart';
 import '../../../domain/models/user_settings.dart';
 import '../../../domain/services/focus_store.dart';
+import '../../../domain/services/focus_tag_naming.dart';
 import '../../../domain/services/narrative_engine.dart';
+import '../../../domain/services/occurrence_key.dart';
 import '../../../domain/services/settlement_engine.dart';
 import '../../../domain/services/streak_engine.dart';
+import '../../../domain/services/trek_aggregate_rebuilder.dart';
 import '../../../domain/services/trek_progress_engine.dart';
 import '../database/app_database.dart';
 import '../repositories/app_state_repository.dart';
@@ -73,8 +77,7 @@ class IoFocusStore implements FocusStore {
 
   @override
   Future<FocusTag> addFocusTag(String name, {TagColorKey? colorKey}) async {
-    final String clean = name.trim();
-    final String trimmed = clean.length > 10 ? clean.substring(0, 10) : clean;
+    final String trimmed = normalizeFocusTagName(name);
     final List<FocusTag> existing = await _tags.getAll();
     for (final FocusTag tag in existing) {
       if (tag.name == trimmed) return tag;
@@ -83,7 +86,7 @@ class IoFocusStore implements FocusStore {
       id: 'tag-custom-${DateTime.now().microsecondsSinceEpoch}',
       name: trimmed,
       iconKey: FocusTagIcon.spark,
-      colorKey: colorKey ?? _nextColor(existing),
+      colorKey: colorKey ?? nextFocusTagColor(existing),
       isCustom: true,
     );
     await _tags.insert(created);
@@ -92,12 +95,6 @@ class IoFocusStore implements FocusStore {
 
   @override
   Future<void> updateFocusTag(FocusTag tag) => _tags.update(tag);
-
-  /// 新标签按六色轮转，保证相邻标签颜色不同。
-  static TagColorKey _nextColor(List<FocusTag> existing) {
-    final int index = existing.where((FocusTag tag) => !tag.isArchived).length;
-    return TagColorKey.values[index % TagColorKey.values.length];
-  }
 
   @override
   Future<void> deleteFocusTag(String id) async {
@@ -328,6 +325,23 @@ class IoFocusStore implements FocusStore {
     );
   }
 
+  /// 维护入口：按 `sessions` 重建全部 trek 聚合列（seed/迁移/测试/人工修复）。
+  Future<void> rebuildTrekAggregates() async {
+    final TrailCatalog catalog = await _catalog();
+    final Map<String, double> totals = <String, double>{
+      for (final Route route in catalog.routes) route.id: route.totalMeters,
+    };
+    final List<Trek> treks = await _treks.getAll();
+    final List<FocusSession> sessions = await SessionRepository(_db).getAll();
+    await _treks.replaceAll(
+      TrekAggregateRebuilder.rebuild(
+        treks: treks,
+        sessions: sessions,
+        routeTotalMetersById: totals,
+      ),
+    );
+  }
+
   Trek? _findTargetTrek(List<Trek> treks, String routeId) {
     Trek? paused;
     for (final Trek trek in treks) {
@@ -419,7 +433,13 @@ class IoFocusStore implements FocusStore {
   @override
   Future<void> activateProDemo(List<String> allRouteIds) async {
     await _appState.setPro(true);
-    await UnlockRepository(_db).replaceRouteIds(allRouteIds);
+    // 权益表只存「付费解锁」：免费路线由 RouteAccess 按 priceType 覆盖，不落库。
+    final TrailCatalog catalog = await _catalog();
+    final Set<String> paid = <String>{
+      for (final Route route in catalog.routes)
+        if (route.priceType != RoutePriceType.free) route.id,
+    };
+    await UnlockRepository(_db).addRouteIds(allRouteIds.where(paid.contains));
   }
 
   @override
@@ -441,8 +461,12 @@ class IoFocusStore implements FocusStore {
 
   @override
   Future<void> clearAllData() async {
+    // 只清内容表；isPro / 已购路线 / 用户设置保留（权益不是「数据」）。
     await _db.clearAllData();
-    await _appState.setHasSeenOnboarding(true);
+    final AppStateRepository repo = _appState;
+    await repo.resetUserState(hasSeenOnboarding: true);
+    // 显式清空 ≠ 首启：写标记，防止下次启动被 seedIfEmpty 当成新安装。
+    await repo.setSeededAt(DateTime.now().toUtc().toIso8601String());
   }
 
   // ---------------------------------------------------------------------------
@@ -518,12 +542,9 @@ class IoFocusStore implements FocusStore {
       await _planOverrides.upsertAll(upsertOverrides);
     }
     for (final String id in deleteOverrideIds) {
-      final int separator = id.lastIndexOf('@');
-      if (separator <= 0) continue;
-      await _planOverrides.delete(
-        id.substring(0, separator),
-        id.substring(separator + 1),
-      );
+      final ({String itemId, String date})? key = parseOccurrenceKey(id);
+      if (key == null) continue;
+      await _planOverrides.delete(key.itemId, key.date);
     }
   }
 }

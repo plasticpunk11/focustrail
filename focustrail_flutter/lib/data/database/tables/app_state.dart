@@ -19,6 +19,12 @@ class AppState extends Table {
   /// JSON：日程条目「当天已出发」记录（`itemId -> yyyy-MM-dd`），提醒抑制用。
   TextColumn get planStartedJson => text().withDefault(const Constant('{}'))();
 
+  /// 安装级标记：首次铺底（seed）完成时刻（ISO 8601）；NULL = 从未初始化。
+  ///
+  /// 「空库」不等于「首启」：用户可能清空过数据，或只用了日程等非结算功能。
+  /// 首启判断只认这个标记，由写入侧决定（seed / clearAllData 都会写）。
+  TextColumn get seededAt => text().nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => <Column<Object>>{id};
 }

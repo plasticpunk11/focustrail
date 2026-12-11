@@ -87,7 +87,7 @@ class DriftCozyRoomStore implements CozyRoomStore {
           break;
         }
       }
-      await _writeProfile(CozyRoomRules.openChest(profile, unlocked));
+      await _writeProfile(CozyRoomRules.openChest(profile));
       if (prize != null) {
         await db
             .into(db.cozyUnlockedCollectibles)
@@ -114,10 +114,9 @@ class DriftCozyRoomStore implements CozyRoomStore {
         id,
         unlocked,
         cozyCollectibles.map((item) => item.id),
+        price: price,
       );
-      if (result == CozyUnlockResult.insufficientCoins) return result;
       if (result != CozyUnlockResult.unlocked) return result;
-      if (profile.coins < price) return CozyUnlockResult.insufficientCoins;
       await _writeProfile(profile.copyWith(coins: profile.coins - price));
       await db
           .into(db.cozyUnlockedCollectibles)

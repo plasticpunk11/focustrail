@@ -37,8 +37,9 @@ class SessionRepository {
     return rows.map(_toModel).toList(growable: false);
   }
 
+  /// 幂等写入：同一 id 重试（双击/竞态）不抛主键冲突、不回滚整个结算事务。
   Future<void> insert(FocusSession session) =>
-      _db.into(_db.focusSessions).insert(_toCompanion(session));
+      _db.into(_db.focusSessions).insertOnConflictUpdate(_toCompanion(session));
 
   Future<void> insertAll(List<FocusSession> sessions) async {
     if (sessions.isEmpty) return;
@@ -70,12 +71,13 @@ class SessionRepository {
     pauseSeconds: row.pauseSeconds,
     distractSeconds: row.distractSeconds,
     distractCount: row.distractCount,
-    convertRate: ConvertRate.fromWire(row.convertRate),
+    convertRate:
+        ConvertRate.fromWireOrNull(row.convertRate) ?? ConvertRate.rate100,
     tagId: row.tagId,
     planOccurrenceId: row.planOccurrenceId,
     timerMode: row.timerMode == null
         ? null
-        : TimerMode.fromWire(row.timerMode!),
+        : TimerMode.fromWireOrNull(row.timerMode!),
     plannedSeconds: row.plannedSeconds,
   );
 

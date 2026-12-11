@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show listEquals, setEquals;
+
 import '../../../domain/catalog/cozy_collectible_catalog.dart';
 import '../../../domain/catalog/cozy_furniture_catalog.dart';
 import '../../../domain/models/cozy_diary_entry.dart';
@@ -31,6 +33,10 @@ class WebMemoryCozyRoomStore implements CozyRoomStore {
   List<CozyDiaryEntry> _diaries = <CozyDiaryEntry>[];
   int _nextDiaryId = 1;
   bool _initialized = false;
+  CozyProfile? _lastProfile;
+  List<CozyFurnitureItem>? _lastFurniture;
+  Set<String>? _lastUnlocked;
+  List<CozyDiaryEntry>? _lastDiaries;
   Future<void> _queue = Future<void>.value();
 
   Future<T> _serial<T>(Future<T> Function() action) {
@@ -39,11 +45,27 @@ class WebMemoryCozyRoomStore implements CozyRoomStore {
     return next;
   }
 
+  /// 只在对应数据真正变化时才向该条流广播。
+  ///
+  /// 此前任何写操作都会向 4 条流全量广播，改家具时 profile 也跟着刷，
+  /// 与 IO 侧 drift 的表级 watch 粒度漂移（A3-cozy-07）。
   void _emit() {
-    _profiles.add(_profile);
-    _furnitureController.add(List<CozyFurnitureItem>.unmodifiable(_furniture));
-    _unlockedController.add(Set<String>.unmodifiable(_unlocked));
-    _diaryController.add(List<CozyDiaryEntry>.unmodifiable(_diaries));
+    if (_lastProfile != _profile) {
+      _lastProfile = _profile;
+      _profiles.add(_profile);
+    }
+    if (!listEquals(_lastFurniture, _furniture)) {
+      _lastFurniture = List<CozyFurnitureItem>.unmodifiable(_furniture);
+      _furnitureController.add(_lastFurniture!);
+    }
+    if (!setEquals(_lastUnlocked, _unlocked)) {
+      _lastUnlocked = Set<String>.unmodifiable(_unlocked);
+      _unlockedController.add(_lastUnlocked!);
+    }
+    if (!listEquals(_lastDiaries, _diaries)) {
+      _lastDiaries = List<CozyDiaryEntry>.unmodifiable(_diaries);
+      _diaryController.add(_lastDiaries!);
+    }
   }
 
   @override
@@ -56,7 +78,8 @@ class WebMemoryCozyRoomStore implements CozyRoomStore {
         CozyDiaryEntry(
           id: _nextDiaryId++,
           title: '搬进新卧室的第一天', // i18n-ignore: demo 种子内容
-          content: '把阳光窗边的书桌摆好了，衣柜和三层抽屉柜也整整齐齐放进斜 45° 的小天地。以后每天的灵感和心情都可以记在这里！', // i18n-ignore: demo 种子内容
+          content:
+              '把阳光窗边的书桌摆好了，衣柜和三层抽屉柜也整整齐齐放进斜 45° 的小天地。以后每天的灵感和心情都可以记在这里！', // i18n-ignore: demo 种子内容
           mood: '开心', // i18n-ignore: demo 种子内容
           createdAt: now.subtract(const Duration(days: 1)),
           updatedAt: now.subtract(const Duration(days: 1)),
@@ -124,7 +147,7 @@ class WebMemoryCozyRoomStore implements CozyRoomStore {
         break;
       }
     }
-    _profile = CozyRoomRules.openChest(_profile, _unlocked);
+    _profile = CozyRoomRules.openChest(_profile);
     if (prize != null) _unlocked.add(prize);
     _emit();
     return CozyReward(coins: cozyChestCoins, collectibleId: prize);
@@ -138,9 +161,9 @@ class WebMemoryCozyRoomStore implements CozyRoomStore {
           id,
           _unlocked,
           cozyCollectibles.map((item) => item.id),
+          price: price,
         );
         if (result == CozyUnlockResult.unlocked) {
-          if (_profile.coins < price) return CozyUnlockResult.insufficientCoins;
           _profile = _profile.copyWith(coins: _profile.coins - price);
           _unlocked.add(id);
           _emit();

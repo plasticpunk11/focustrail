@@ -26,22 +26,25 @@ class SettingsRepository {
   Future<void> resetToDefaults() => save(UserSettings.defaults());
 
   UserSettings _toModel(AppSettingsRow row) => UserSettings(
-    theme: AppThemeMode.fromWire(row.theme),
-    mapStyle: MapStyle.fromWire(row.mapStyle),
-    convertRate: ConvertRate.fromWire(row.convertRate),
+    theme: AppThemeMode.fromWireOrNull(row.theme) ?? AppThemeMode.light,
+    mapStyle: MapStyle.fromWireOrNull(row.mapStyle) ?? MapStyle.auto,
+    convertRate:
+        ConvertRate.fromWireOrNull(row.convertRate) ?? ConvertRate.rate100,
     dailyGoalMinutes: row.dailyGoalMinutes,
     graceSeconds: row.graceSeconds,
     lockScreenCountsAsDistraction: row.lockScreenCountsAsDistraction,
     focusModeSync: row.focusModeSync,
     scheduleEnabled: row.scheduleEnabled,
-    animationQuality: AnimationQuality.fromWire(row.animationQuality),
+    animationQuality:
+        AnimationQuality.fromWireOrNull(row.animationQuality) ??
+        AnimationQuality.high,
     nickname: row.nickname,
     cloudSyncedEmail: row.cloudSyncedEmail,
     lastSyncedAt: row.lastSyncedAt,
     screenAlwaysOn: row.screenAlwaysOn,
     locale: row.locale == null
         ? AppLocalePref.system
-        : AppLocalePref.fromWire(row.locale!),
+        : AppLocalePref.fromWireOrNull(row.locale!) ?? AppLocalePref.system,
   );
 
   AppSettingsCompanion _toCompanion(UserSettings s) => AppSettingsCompanion(

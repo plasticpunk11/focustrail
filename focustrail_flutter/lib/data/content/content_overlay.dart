@@ -174,12 +174,15 @@ String _stripListMarker(String segment) =>
 ///
 /// [fillValues] 为 true 时保留基线现值（翻译清单 / 差量抽取用），
 /// false 时输出空串骨架。
-Object? extractOverlay(TranslatableDoc doc, Object? base, {bool fillValues = false}) {
+Object? extractOverlay(
+  TranslatableDoc doc,
+  Object? base, {
+  bool fillValues = false,
+}) {
   String str(Object? v) => fillValues ? (v is String ? v : '') : '';
   List<String> strList(Object? v) => v is List<dynamic>
       ? <String>[
-          for (final Object? e in v)
-            fillValues ? (e is String ? e : '') : '',
+          for (final Object? e in v) fillValues ? (e is String ? e : '') : '',
         ]
       : <String>[];
 
@@ -187,7 +190,8 @@ Object? extractOverlay(TranslatableDoc doc, Object? base, {bool fillValues = fal
     if (item is! Map<String, dynamic>) return fillValues ? item : item;
     final Map<String, dynamic> out = <String, dynamic>{};
     if (doc.sections.any(
-      (TranslatableSection s) => s.joinKey != null && item.containsKey(s.joinKey),
+      (TranslatableSection s) =>
+          s.joinKey != null && item.containsKey(s.joinKey),
     )) {
       final String? joinKey = doc.sections
           .firstWhere(
@@ -234,8 +238,9 @@ Object? extractOverlay(TranslatableDoc doc, Object? base, {bool fillValues = fal
     final Object? baseSection = baseRoot[section.key];
     if (section.isMap) {
       out[section.key] = <String, dynamic>{
-        for (final MapEntry<String, dynamic> entry
-            in asMap(baseSection).entries)
+        for (final MapEntry<String, dynamic> entry in asMap(
+          baseSection,
+        ).entries)
           entry.key: str(entry.value),
       };
       continue;

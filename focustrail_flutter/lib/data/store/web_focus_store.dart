@@ -10,12 +10,15 @@ import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/journal_entry.dart';
 import '../../../domain/models/plan_item.dart';
 import '../../../domain/models/plan_occurrence_override.dart';
+import '../../../domain/models/route.dart';
 import '../../../domain/models/settlement_result.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/trip_photo.dart';
 import '../../../domain/models/user_settings.dart';
 import '../../../domain/services/focus_store.dart';
+import '../../../domain/services/focus_tag_naming.dart';
 import '../../../domain/services/narrative_engine.dart';
+import '../../../domain/services/occurrence_key.dart';
 import '../../../domain/services/plan_occurrence_store.dart';
 import '../../../domain/services/settlement_engine.dart';
 import '../../../domain/services/streak_engine.dart';
@@ -105,18 +108,15 @@ class WebFocusStore implements FocusStore {
 
   @override
   Future<FocusTag> addFocusTag(String name, {TagColorKey? colorKey}) async {
-    final String clean = name.trim();
-    final String trimmed = clean.length > 10 ? clean.substring(0, 10) : clean;
+    final String trimmed = normalizeFocusTagName(name);
     for (final FocusTag tag in _tags) {
       if (tag.name == trimmed) return tag;
     }
-    final int index = _tags.where((FocusTag tag) => !tag.isArchived).length;
     final FocusTag created = FocusTag(
       id: 'tag-custom-${DateTime.now().microsecondsSinceEpoch}',
       name: trimmed,
       iconKey: FocusTagIcon.spark,
-      colorKey:
-          colorKey ?? TagColorKey.values[index % TagColorKey.values.length],
+      colorKey: colorKey ?? nextFocusTagColor(_tags),
       isCustom: true,
     );
     _tags = <FocusTag>[..._tags, created];
@@ -341,6 +341,16 @@ class WebFocusStore implements FocusStore {
     );
     if (souvenirId != null) _souvenirIds.add(souvenirId);
 
+    // 与 IO 实现对齐：结算产出的拾光（日记/照片）同样落入内存集。
+    if (moments.journals.isNotEmpty) {
+      _journals.insertAll(0, moments.journals);
+      _journalsController.add(List<JournalEntry>.unmodifiable(_journals));
+    }
+    if (moments.photos.isNotEmpty) {
+      _photos.insertAll(0, moments.photos);
+      _photosController.add(List<TripPhoto>.unmodifiable(_photos));
+    }
+
     _appState.applySettlement(streakDays: nextStreak, lastActiveDate: today);
     _treksController.add(List<Trek>.unmodifiable(_treks));
     _sessionsController.add(List<FocusSession>.unmodifiable(_sessions));
@@ -477,7 +487,12 @@ class WebFocusStore implements FocusStore {
   @override
   Future<void> activateProDemo(List<String> allRouteIds) async {
     _appState.setPro(true);
-    _unlockedRouteIds.addAll(allRouteIds);
+    // 与 IO 一致：权益集合只记录付费路线。
+    final Set<String> paid = <String>{
+      for (final Route route in _catalog.routes)
+        if (route.priceType != RoutePriceType.free) route.id,
+    };
+    _unlockedRouteIds.addAll(allRouteIds.where(paid.contains));
     _routeIdsController.add(Set<String>.unmodifiable(_unlockedRouteIds));
   }
 
@@ -507,7 +522,7 @@ class WebFocusStore implements FocusStore {
     _sessions.clear();
     _encounterIds.clear();
     _souvenirIds.clear();
-    _unlockedRouteIds.clear();
+    // 已购路线（权益）不随「清空数据 / 重置演示」消失。
     _journals.clear();
     _photos.clear();
     _encounters.clear();
@@ -517,7 +532,6 @@ class WebFocusStore implements FocusStore {
     _journalsController.add(const <JournalEntry>[]);
     _photosController.add(const <TripPhoto>[]);
     _encountersController.add(const <UnlockedEncounter>[]);
-    _routeIdsController.add(const <String>{});
     _souvenirIdsController.add(const <String>{});
     _planItemsController.add(const <PlanItem>[]);
   }
@@ -546,7 +560,9 @@ class WebFocusStore implements FocusStore {
 
   @override
   Future<void> upsertPlanItem(PlanItem item) async {
-    final int i = _planItems.indexWhere((PlanItem existing) => existing.id == item.id);
+    final int i = _planItems.indexWhere(
+      (PlanItem existing) => existing.id == item.id,
+    );
     if (i >= 0) {
       _planItems[i] = item;
     } else {
@@ -614,12 +630,9 @@ class WebFocusStore implements FocusStore {
       await overrides.upsert(override);
     }
     for (final String id in deleteOverrideIds) {
-      final int separator = id.lastIndexOf('@');
-      if (separator <= 0) continue;
-      await overrides.delete(
-        id.substring(0, separator),
-        id.substring(separator + 1),
-      );
+      final ({String itemId, String date})? key = parseOccurrenceKey(id);
+      if (key == null) continue;
+      await overrides.delete(key.itemId, key.date);
     }
   }
 }

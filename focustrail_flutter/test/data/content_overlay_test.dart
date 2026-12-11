@@ -30,12 +30,20 @@ void main() {
       final Object overlay = _read('assets/data/l10n/en/routes.json');
       final List<dynamic> merged =
           mergeDoc(ContentSchema.routes, base, overlay)! as List<dynamic>;
-      expect((merged.first as Map<String, dynamic>)['name'],
-          'Wugong Mountain Classic Traverse');
+      expect(
+        (merged.first as Map<String, dynamic>)['name'],
+        'Wugong Mountain Classic Traverse',
+      );
       // 结构字段不进覆盖层，合并后保持基线值。
-      expect((merged.first as Map<String, dynamic>)['id'], 'wugongshan-classic');
+      expect(
+        (merged.first as Map<String, dynamic>)['id'],
+        'wugongshan-classic',
+      );
       expect((merged.first as Map<String, dynamic>)['countryCode'], 'CN');
-      expect((merged.first as Map<String, dynamic>)['terrain'], isA<List<dynamic>>());
+      expect(
+        (merged.first as Map<String, dynamic>)['terrain'],
+        isA<List<dynamic>>(),
+      );
     });
 
     test('繁体覆盖层为繁体字形', () {
@@ -48,8 +56,9 @@ void main() {
 
     test('日文覆盖层保留专名与假名混排', () {
       final Object base = _read('assets/data/narrative_segments.json');
-      final Object overlay =
-          _read('assets/data/l10n/ja/narrative_segments.json');
+      final Object overlay = _read(
+        'assets/data/l10n/ja/narrative_segments.json',
+      );
       final Map<String, dynamic> merged =
           mergeDoc(ContentSchema.narrativeSegments, base, overlay)!
               as Map<String, dynamic>;
@@ -57,8 +66,7 @@ void main() {
       final List<dynamic> segs =
           merged['narratives']['fuji-yoshida'] as List<dynamic>;
       expect(segs, hasLength(4));
-      expect((segs.first as Map<String, dynamic>)['placeLabel'],
-          '五合目の林線の縁');
+      expect((segs.first as Map<String, dynamic>)['placeLabel'], '五合目の林線の縁');
       expect(jsonEncode(merged), contains('御来光'));
     });
   });

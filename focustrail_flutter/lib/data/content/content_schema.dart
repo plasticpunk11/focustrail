@@ -118,11 +118,7 @@ class ContentSchema {
   static const TranslatableDoc encounters = TranslatableDoc(
     'encounters.json',
     <TranslatableSection>[
-      TranslatableSection(
-        'focusTags',
-        joinKey: 'id',
-        fields: <String>['name'],
-      ),
+      TranslatableSection('focusTags', joinKey: 'id', fields: <String>['name']),
       TranslatableSection(
         'encounters',
         joinKey: 'id',

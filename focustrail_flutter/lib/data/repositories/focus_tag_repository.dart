@@ -31,10 +31,11 @@ class FocusTagRepository {
   }
 
   Future<FocusTag?> getById(String id) async {
-    final FocusTagRow? row = await (_db.select(_db.focusTags)
-          ..where((t) => t.id.equals(id))
-          ..limit(1))
-        .getSingleOrNull();
+    final FocusTagRow? row =
+        await (_db.select(_db.focusTags)
+              ..where((t) => t.id.equals(id))
+              ..limit(1))
+            .getSingleOrNull();
     return row == null ? null : _toModel(row);
   }
 
@@ -49,14 +50,10 @@ class FocusTagRepository {
     if (tags.isEmpty) return;
     final int start = await _nextSortOrder();
     await _db.batch((Batch batch) {
-      batch.insertAll(
-        _db.focusTags,
-        <FocusTagsCompanion>[
-          for (int i = 0; i < tags.length; i += 1)
-            _toCompanion(tags[i], sortOrder: start + i),
-        ],
-        mode: InsertMode.insertOrIgnore,
-      );
+      batch.insertAll(_db.focusTags, <FocusTagsCompanion>[
+        for (int i = 0; i < tags.length; i += 1)
+          _toCompanion(tags[i], sortOrder: start + i),
+      ], mode: InsertMode.insertOrIgnore);
     });
   }
 
@@ -70,17 +67,16 @@ class FocusTagRepository {
     return (maxOrder ?? -1) + 1;
   }
 
-  Future<void> update(FocusTag tag) => (_db.update(
-    _db.focusTags,
-  )..where((t) => t.id.equals(tag.id))).write(
-    FocusTagsCompanion(
-      name: Value<String>(tag.name),
-      iconKey: Value<String>(tag.iconKey.wire),
-      colorKey: Value<String>(tag.colorKey.wire),
-      sortOrder: Value<int>(tag.sortOrder),
-      archivedAt: Value<String?>(tag.archivedAt),
-    ),
-  );
+  Future<void> update(FocusTag tag) =>
+      (_db.update(_db.focusTags)..where((t) => t.id.equals(tag.id))).write(
+        FocusTagsCompanion(
+          name: Value<String>(tag.name),
+          iconKey: Value<String>(tag.iconKey.wire),
+          colorKey: Value<String>(tag.colorKey.wire),
+          sortOrder: Value<int>(tag.sortOrder),
+          archivedAt: Value<String?>(tag.archivedAt),
+        ),
+      );
 
   /// 归档（软删除）：从选择器与筛选器消失，历史仍可解析。
   Future<void> archive(String id, String archivedAt) =>
@@ -107,7 +103,7 @@ class FocusTagRepository {
   FocusTag _toModel(FocusTagRow row) => FocusTag(
     id: row.id,
     name: row.name,
-    iconKey: FocusTagIcon.fromWire(row.iconKey),
+    iconKey: FocusTagIcon.fromWireOrNull(row.iconKey) ?? FocusTagIcon.spark,
     colorKey: TagColorKey.fromWire(row.colorKey),
     sortOrder: row.sortOrder,
     archivedAt: row.archivedAt,

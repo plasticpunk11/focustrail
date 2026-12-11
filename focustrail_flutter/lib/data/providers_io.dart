@@ -160,9 +160,7 @@ final StreamProvider<List<JournalEntry>> journalEntriesProvider =
       final JournalComposer composer = JournalComposer(catalog: catalog);
       await for (final List<JournalEntry> entries
           in ref.watch(focusStoreProvider).watchJournals()) {
-        yield entries
-            .map(composer.localizeEntry)
-            .toList(growable: false);
+        yield entries.map(composer.localizeEntry).toList(growable: false);
       }
     });
 
@@ -289,9 +287,11 @@ final FutureProvider<DemoSeeder> demoSeederProvider =
     });
 
 /// 首次引导完成后的落库动作（仅 IO 平台）。
+///
+/// 只铺底不重置：重播引导后杀进程再进来，真实数据必须还在。
 final FutureProvider<void> onboardingSeedProvider = FutureProvider<void>((
   ref,
 ) async {
   final DemoSeeder seeder = await ref.watch(demoSeederProvider.future);
-  await seeder.seed(now: DateTime.now(), hasSeenOnboarding: true);
+  await seeder.seedIfEmpty(now: DateTime.now(), hasSeenOnboarding: true);
 });

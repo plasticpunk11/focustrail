@@ -5076,6 +5076,17 @@ class $AppStateTable extends AppState
     requiredDuringInsert: false,
     defaultValue: const Constant('{}'),
   );
+  static const VerificationMeta _seededAtMeta = const VerificationMeta(
+    'seededAt',
+  );
+  @override
+  late final GeneratedColumn<String> seededAt = GeneratedColumn<String>(
+    'seeded_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -5087,6 +5098,7 @@ class $AppStateTable extends AppState
     lastTimerMode,
     activeFocusSnapshot,
     planStartedJson,
+    seededAt,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -5166,6 +5178,12 @@ class $AppStateTable extends AppState
         ),
       );
     }
+    if (data.containsKey('seeded_at')) {
+      context.handle(
+        _seededAtMeta,
+        seededAt.isAcceptableOrUnknown(data['seeded_at']!, _seededAtMeta),
+      );
+    }
     return context;
   }
 
@@ -5211,6 +5229,10 @@ class $AppStateTable extends AppState
         DriftSqlType.string,
         data['${effectivePrefix}plan_started_json'],
       )!,
+      seededAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}seeded_at'],
+      ),
     );
   }
 
@@ -5234,6 +5256,12 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
 
   /// JSON：日程条目「当天已出发」记录（`itemId -> yyyy-MM-dd`），提醒抑制用。
   final String planStartedJson;
+
+  /// 安装级标记：首次铺底（seed）完成时刻（ISO 8601）；NULL = 从未初始化。
+  ///
+  /// 「空库」不等于「首启」：用户可能清空过数据，或只用了日程等非结算功能。
+  /// 首启判断只认这个标记，由写入侧决定（seed / clearAllData 都会写）。
+  final String? seededAt;
   const AppStateRow({
     required this.id,
     required this.hasSeenOnboarding,
@@ -5244,6 +5272,7 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
     required this.lastTimerMode,
     this.activeFocusSnapshot,
     required this.planStartedJson,
+    this.seededAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -5259,6 +5288,9 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
       map['active_focus_snapshot'] = Variable<String>(activeFocusSnapshot);
     }
     map['plan_started_json'] = Variable<String>(planStartedJson);
+    if (!nullToAbsent || seededAt != null) {
+      map['seeded_at'] = Variable<String>(seededAt);
+    }
     return map;
   }
 
@@ -5275,6 +5307,9 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
           ? const Value.absent()
           : Value(activeFocusSnapshot),
       planStartedJson: Value(planStartedJson),
+      seededAt: seededAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(seededAt),
     );
   }
 
@@ -5295,6 +5330,7 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
         json['activeFocusSnapshot'],
       ),
       planStartedJson: serializer.fromJson<String>(json['planStartedJson']),
+      seededAt: serializer.fromJson<String?>(json['seededAt']),
     );
   }
   @override
@@ -5310,6 +5346,7 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
       'lastTimerMode': serializer.toJson<String>(lastTimerMode),
       'activeFocusSnapshot': serializer.toJson<String?>(activeFocusSnapshot),
       'planStartedJson': serializer.toJson<String>(planStartedJson),
+      'seededAt': serializer.toJson<String?>(seededAt),
     };
   }
 
@@ -5323,6 +5360,7 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
     String? lastTimerMode,
     Value<String?> activeFocusSnapshot = const Value.absent(),
     String? planStartedJson,
+    Value<String?> seededAt = const Value.absent(),
   }) => AppStateRow(
     id: id ?? this.id,
     hasSeenOnboarding: hasSeenOnboarding ?? this.hasSeenOnboarding,
@@ -5335,6 +5373,7 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
         ? activeFocusSnapshot.value
         : this.activeFocusSnapshot,
     planStartedJson: planStartedJson ?? this.planStartedJson,
+    seededAt: seededAt.present ? seededAt.value : this.seededAt,
   );
   AppStateRow copyWithCompanion(AppStateCompanion data) {
     return AppStateRow(
@@ -5359,6 +5398,7 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
       planStartedJson: data.planStartedJson.present
           ? data.planStartedJson.value
           : this.planStartedJson,
+      seededAt: data.seededAt.present ? data.seededAt.value : this.seededAt,
     );
   }
 
@@ -5373,7 +5413,8 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
           ..write('lastTagId: $lastTagId, ')
           ..write('lastTimerMode: $lastTimerMode, ')
           ..write('activeFocusSnapshot: $activeFocusSnapshot, ')
-          ..write('planStartedJson: $planStartedJson')
+          ..write('planStartedJson: $planStartedJson, ')
+          ..write('seededAt: $seededAt')
           ..write(')'))
         .toString();
   }
@@ -5389,6 +5430,7 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
     lastTimerMode,
     activeFocusSnapshot,
     planStartedJson,
+    seededAt,
   );
   @override
   bool operator ==(Object other) =>
@@ -5402,7 +5444,8 @@ class AppStateRow extends DataClass implements Insertable<AppStateRow> {
           other.lastTagId == this.lastTagId &&
           other.lastTimerMode == this.lastTimerMode &&
           other.activeFocusSnapshot == this.activeFocusSnapshot &&
-          other.planStartedJson == this.planStartedJson);
+          other.planStartedJson == this.planStartedJson &&
+          other.seededAt == this.seededAt);
 }
 
 class AppStateCompanion extends UpdateCompanion<AppStateRow> {
@@ -5415,6 +5458,7 @@ class AppStateCompanion extends UpdateCompanion<AppStateRow> {
   final Value<String> lastTimerMode;
   final Value<String?> activeFocusSnapshot;
   final Value<String> planStartedJson;
+  final Value<String?> seededAt;
   const AppStateCompanion({
     this.id = const Value.absent(),
     this.hasSeenOnboarding = const Value.absent(),
@@ -5425,6 +5469,7 @@ class AppStateCompanion extends UpdateCompanion<AppStateRow> {
     this.lastTimerMode = const Value.absent(),
     this.activeFocusSnapshot = const Value.absent(),
     this.planStartedJson = const Value.absent(),
+    this.seededAt = const Value.absent(),
   });
   AppStateCompanion.insert({
     this.id = const Value.absent(),
@@ -5436,6 +5481,7 @@ class AppStateCompanion extends UpdateCompanion<AppStateRow> {
     this.lastTimerMode = const Value.absent(),
     this.activeFocusSnapshot = const Value.absent(),
     this.planStartedJson = const Value.absent(),
+    this.seededAt = const Value.absent(),
   });
   static Insertable<AppStateRow> custom({
     Expression<int>? id,
@@ -5447,6 +5493,7 @@ class AppStateCompanion extends UpdateCompanion<AppStateRow> {
     Expression<String>? lastTimerMode,
     Expression<String>? activeFocusSnapshot,
     Expression<String>? planStartedJson,
+    Expression<String>? seededAt,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -5459,6 +5506,7 @@ class AppStateCompanion extends UpdateCompanion<AppStateRow> {
       if (activeFocusSnapshot != null)
         'active_focus_snapshot': activeFocusSnapshot,
       if (planStartedJson != null) 'plan_started_json': planStartedJson,
+      if (seededAt != null) 'seeded_at': seededAt,
     });
   }
 
@@ -5472,6 +5520,7 @@ class AppStateCompanion extends UpdateCompanion<AppStateRow> {
     Value<String>? lastTimerMode,
     Value<String?>? activeFocusSnapshot,
     Value<String>? planStartedJson,
+    Value<String?>? seededAt,
   }) {
     return AppStateCompanion(
       id: id ?? this.id,
@@ -5483,6 +5532,7 @@ class AppStateCompanion extends UpdateCompanion<AppStateRow> {
       lastTimerMode: lastTimerMode ?? this.lastTimerMode,
       activeFocusSnapshot: activeFocusSnapshot ?? this.activeFocusSnapshot,
       planStartedJson: planStartedJson ?? this.planStartedJson,
+      seededAt: seededAt ?? this.seededAt,
     );
   }
 
@@ -5518,6 +5568,9 @@ class AppStateCompanion extends UpdateCompanion<AppStateRow> {
     if (planStartedJson.present) {
       map['plan_started_json'] = Variable<String>(planStartedJson.value);
     }
+    if (seededAt.present) {
+      map['seeded_at'] = Variable<String>(seededAt.value);
+    }
     return map;
   }
 
@@ -5532,7 +5585,8 @@ class AppStateCompanion extends UpdateCompanion<AppStateRow> {
           ..write('lastTagId: $lastTagId, ')
           ..write('lastTimerMode: $lastTimerMode, ')
           ..write('activeFocusSnapshot: $activeFocusSnapshot, ')
-          ..write('planStartedJson: $planStartedJson')
+          ..write('planStartedJson: $planStartedJson, ')
+          ..write('seededAt: $seededAt')
           ..write(')'))
         .toString();
   }
@@ -11231,6 +11285,7 @@ typedef $$AppStateTableCreateCompanionBuilder =
       Value<String> lastTimerMode,
       Value<String?> activeFocusSnapshot,
       Value<String> planStartedJson,
+      Value<String?> seededAt,
     });
 typedef $$AppStateTableUpdateCompanionBuilder =
     AppStateCompanion Function({
@@ -11243,6 +11298,7 @@ typedef $$AppStateTableUpdateCompanionBuilder =
       Value<String> lastTimerMode,
       Value<String?> activeFocusSnapshot,
       Value<String> planStartedJson,
+      Value<String?> seededAt,
     });
 
 class $$AppStateTableFilterComposer
@@ -11296,6 +11352,11 @@ class $$AppStateTableFilterComposer
 
   ColumnFilters<String> get planStartedJson => $composableBuilder(
     column: $table.planStartedJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get seededAt => $composableBuilder(
+    column: $table.seededAt,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -11353,6 +11414,11 @@ class $$AppStateTableOrderingComposer
     column: $table.planStartedJson,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get seededAt => $composableBuilder(
+    column: $table.seededAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$AppStateTableAnnotationComposer
@@ -11402,6 +11468,9 @@ class $$AppStateTableAnnotationComposer
     column: $table.planStartedJson,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get seededAt =>
+      $composableBuilder(column: $table.seededAt, builder: (column) => column);
 }
 
 class $$AppStateTableTableManager
@@ -11444,6 +11513,7 @@ class $$AppStateTableTableManager
                 Value<String> lastTimerMode = const Value.absent(),
                 Value<String?> activeFocusSnapshot = const Value.absent(),
                 Value<String> planStartedJson = const Value.absent(),
+                Value<String?> seededAt = const Value.absent(),
               }) => AppStateCompanion(
                 id: id,
                 hasSeenOnboarding: hasSeenOnboarding,
@@ -11454,6 +11524,7 @@ class $$AppStateTableTableManager
                 lastTimerMode: lastTimerMode,
                 activeFocusSnapshot: activeFocusSnapshot,
                 planStartedJson: planStartedJson,
+                seededAt: seededAt,
               ),
           createCompanionCallback:
               ({
@@ -11466,6 +11537,7 @@ class $$AppStateTableTableManager
                 Value<String> lastTimerMode = const Value.absent(),
                 Value<String?> activeFocusSnapshot = const Value.absent(),
                 Value<String> planStartedJson = const Value.absent(),
+                Value<String?> seededAt = const Value.absent(),
               }) => AppStateCompanion.insert(
                 id: id,
                 hasSeenOnboarding: hasSeenOnboarding,
@@ -11476,6 +11548,7 @@ class $$AppStateTableTableManager
                 lastTimerMode: lastTimerMode,
                 activeFocusSnapshot: activeFocusSnapshot,
                 planStartedJson: planStartedJson,
+                seededAt: seededAt,
               ),
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable(table), BaseReferences(db, table, e)))

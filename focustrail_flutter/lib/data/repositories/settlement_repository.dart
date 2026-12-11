@@ -49,12 +49,11 @@ class SettlementRepository {
         await UnlockRepository(_db).addSouvenirIds(<String>[souvenirId]);
       }
 
-      await AppStateRepository(_db).update(
-        (current) => current.copyWith(
-          streakDays: streakDays,
-          lastActiveDate: lastActiveDate,
-          clearActiveFocusSnapshot: true,
-        ),
+      // 字段级 UPDATE：不整行覆盖，避免与其他并发写（快照/偏好）互相踩踏。
+      await AppStateRepository(_db).setStreak(
+        streakDays: streakDays,
+        lastActiveDate: lastActiveDate,
+        clearSnapshot: true,
       );
     });
   }

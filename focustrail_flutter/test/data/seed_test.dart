@@ -1,11 +1,19 @@
+import 'dart:math' as math;
+
+import 'package:drift/drift.dart' show Value;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
+import 'package:focustrail_flutter/data/repositories/app_state_repository.dart';
 import 'package:focustrail_flutter/data/repositories/focus_tag_repository.dart';
+import 'package:focustrail_flutter/data/repositories/plan_item_repository.dart';
 import 'package:focustrail_flutter/data/repositories/session_repository.dart';
 import 'package:focustrail_flutter/data/repositories/trek_repository.dart';
+import 'package:focustrail_flutter/data/repositories/unlock_repository.dart';
 import 'package:focustrail_flutter/data/seed/demo_seeder.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
-import 'package:focustrail_flutter/domain/models/enums.dart';
+import 'package:focustrail_flutter/domain/models/focus_session.dart';
+import 'package:focustrail_flutter/domain/models/plan_item.dart';
+import 'package:focustrail_flutter/domain/models/trek.dart';
 import 'package:focustrail_flutter/domain/services/achievement_engine.dart';
 import 'package:focustrail_flutter/domain/services/trek_progress_engine.dart';
 
@@ -14,11 +22,6 @@ import '../helpers/sqlite_native.dart';
 
 void main() {
   setUpAll(configureTestSqlite);
-
-  /// 免费路线数随目录扩容动态变化（现为 33 条），断言从目录推导而非硬编码。
-  int freeRouteCount(TrailCatalog catalog) => catalog.routes
-      .where((route) => route.priceType == RoutePriceType.free)
-      .length;
 
   late AppDatabase db;
   late TrailCatalog catalog;
@@ -47,8 +50,8 @@ void main() {
       expect(summary.journals, 3);
       expect(summary.photos, 4);
       expect(summary.focusTags, 5);
-      // 免费路线数随目录扩容动态变化（现为 33 条），从目录推导而非硬编码。
-      expect(summary.unlockedRoutes, freeRouteCount(catalog));
+      // 权益表只存付费解锁；免费路线由 RouteAccess 按 priceType 覆盖，不落库。
+      expect(summary.unlockedRoutes, 0);
       expect(summary.souvenirs, 2);
       expect(summary.streakDays, 5);
 
@@ -58,10 +61,7 @@ void main() {
       expect(await db.select(db.journalEntries).get(), hasLength(3));
       expect(await db.select(db.tripPhotos).get(), hasLength(4));
       expect(await db.select(db.focusTags).get(), hasLength(5));
-      expect(
-        await db.select(db.unlockedRoutes).get(),
-        hasLength(freeRouteCount(catalog)),
-      );
+      expect(await db.select(db.unlockedRoutes).get(), isEmpty);
       expect(await db.select(db.souvenirs).get(), hasLength(2));
     });
 
@@ -99,17 +99,12 @@ void main() {
       expect(summary.dailyMinutesByDate['2026-09-10'], 50);
     });
 
-    test('免费路线全部解锁、纪念品与成就初值', () async {
+    test('权益表只存付费解锁（seed 不写免费路线）、纪念品初值', () async {
       await DemoSeeder(db: db, catalog: catalog).seed(now: anchor);
-      final Set<String> freeRoutes = catalog.routes
-          .where((r) => r.priceType == RoutePriceType.free)
-          .map((r) => r.id)
-          .toSet();
       final Set<String> unlocked = <String>{
         for (final row in await db.select(db.unlockedRoutes).get()) row.routeId,
       };
-      expect(unlocked, freeRoutes);
-      expect(unlocked, hasLength(freeRouteCount(catalog)));
+      expect(unlocked, isEmpty);
 
       final Set<String> souvenirs = <String>{
         for (final row in await db.select(db.souvenirs).get()) row.souvenirId,
@@ -154,7 +149,7 @@ void main() {
         'ach-first-step': 1,
         'ach-first-finish': 1,
         'ach-three-peaks': 2,
-        'ach-ten-hours': 6,
+        'ach-ten-hours': 10,
         'ach-hundred-km': 36,
         'ach-zero-distract': 5,
       });
@@ -162,7 +157,7 @@ void main() {
         'ach-first-step': true,
         'ach-first-finish': true,
         'ach-three-peaks': false,
-        'ach-ten-hours': false,
+        'ach-ten-hours': true,
         'ach-hundred-km': false,
         'ach-zero-distract': true,
       });
@@ -191,6 +186,111 @@ void main() {
       expect(settings.focusModeSync, isTrue);
       expect(settings.nickname, '');
       expect(settings.screenAlwaysOn, isTrue);
+    });
+
+    test('seedIfEmpty：只建日程的库重播引导不会被清空', () async {
+      final DemoSeeder seeder = DemoSeeder(db: db, catalog: catalog);
+      await seeder.seed(now: anchor, hasSeenOnboarding: true);
+      await PlanItemRepository(db).upsert(
+        const PlanItem(
+          id: 'plan-user-1',
+          title: '用户自己的日程',
+          startDate: '2026-11-21',
+          startMinute: 540,
+          durationMinutes: 30,
+          createdAt: '2026-11-21T00:00:00.000Z',
+        ),
+      );
+
+      final SeedSummary? summary = await seeder.seedIfEmpty(
+        now: anchor,
+        hasSeenOnboarding: true,
+      );
+
+      expect(summary, isNull);
+      expect(await db.select(db.planItems).get(), hasLength(1));
+      final AppStateRow state = await db.select(db.appState).getSingle();
+      expect(state.hasSeenOnboarding, isTrue);
+      expect(state.seededAt, isNotNull);
+    });
+
+    test('seedIfEmpty：清空后（seededAt 仍在）不会再次铺底', () async {
+      final DemoSeeder seeder = DemoSeeder(db: db, catalog: catalog);
+      await seeder.seed(now: anchor, hasSeenOnboarding: true);
+      await db.clearAllData();
+      await AppStateRepository(db).setSeededAt('2026-11-21T00:00:00.000Z');
+
+      final SeedSummary? summary = await seeder.seedIfEmpty(now: anchor);
+      expect(summary, isNull);
+      expect(await db.select(db.focusSessions).get(), isEmpty);
+    });
+
+    test('seed / resetDemoData / clearAllData 不清权益与设置', () async {
+      final AppStateRepository appState = AppStateRepository(db);
+      final UnlockRepository unlocks = UnlockRepository(db);
+      await DemoSeeder(db: db, catalog: catalog).seed(now: anchor);
+      await appState.setPro(true);
+      await unlocks.addRouteIds(<String>['route-paid-x']);
+      await db
+          .update(db.appSettings)
+          .write(
+            const AppSettingsCompanion(
+              nickname: Value<String>('示例用户'),
+              theme: Value<String>('dark'),
+            ),
+          );
+
+      await DemoSeeder(db: db, catalog: catalog).resetDemoData(now: anchor);
+      expect((await appState.get()).isPro, isTrue);
+      expect(await unlocks.getRouteIds(), contains('route-paid-x'));
+      expect((await db.select(db.appSettings).getSingle()).nickname, '示例用户');
+      expect((await db.select(db.appSettings).getSingle()).theme, 'dark');
+
+      await db.clearAllData();
+      expect((await appState.get()).isPro, isTrue);
+      expect(await unlocks.getRouteIds(), contains('route-paid-x'));
+      expect((await db.select(db.appSettings).getSingle()).theme, 'dark');
+    });
+
+    test('trek 聚合列 == sessions 派生值（含路线封顶）', () async {
+      await DemoSeeder(db: db, catalog: catalog).seed(now: anchor);
+      final List<Trek> treks = await TrekRepository(db).getAll();
+      final List<FocusSession> sessions = await SessionRepository(db).getAll();
+      final Map<String, double> routeTotals = <String, double>{
+        for (final route in catalog.routes) route.id: route.totalMeters,
+      };
+      for (final Trek trek in treks) {
+        final List<FocusSession> own = sessions
+            .where((FocusSession s) => s.trekId == trek.id)
+            .toList();
+        final double meters = own.fold<double>(
+          0,
+          (double sum, FocusSession s) => sum + s.metersEarned,
+        );
+        expect(
+          trek.walkedMeters,
+          closeTo(math.min(routeTotals[trek.routeId]!, meters), 1e-6),
+          reason: trek.id,
+        );
+        expect(
+          trek.focusSecondsTotal,
+          closeTo(
+            own.fold<double>(
+              0,
+              (double sum, FocusSession s) => sum + s.effectiveSeconds,
+            ),
+            1e-6,
+          ),
+          reason: trek.id,
+        );
+        for (final FocusSession s in own) {
+          expect(
+            s.metersEarned,
+            lessThanOrEqualTo(routeTotals[trek.routeId]! + 1e-6),
+            reason: s.id,
+          );
+        }
+      }
     });
 
     test('重复 seed 为幂等操作（先清空再写入）', () async {

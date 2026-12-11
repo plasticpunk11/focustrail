@@ -200,9 +200,7 @@ final StreamProvider<List<JournalEntry>> journalEntriesProvider =
       final JournalComposer composer = JournalComposer(catalog: catalog);
       await for (final List<JournalEntry> entries
           in ref.watch(focusStoreProvider).watchJournals()) {
-        yield entries
-            .map(composer.localizeEntry)
-            .toList(growable: false);
+        yield entries.map(composer.localizeEntry).toList(growable: false);
       }
     });
 
