@@ -1,4 +1,7 @@
 /// 距离/时长/MMSS 展示格式（与 Web `utils/geo.ts` 一致）。
+///
+/// 日期类格式化已按 D7 统一走 `intl`（调用方传 `l10n.localeName`），
+/// 不再提供固定中文的 `M月D日` / `YYYY年M月D日` 组合。
 library;
 
 String pad2(int value) => value.toString().padLeft(2, '0');
@@ -27,16 +30,6 @@ String formatTimerMmSs(double totalSeconds) {
   return '${pad2(minutes)}:${pad2(secs)}';
 }
 
-/// `M月D日`。
-String formatMonthDay(DateTime date) => '${date.month}月${date.day}日';
-
-/// Web `toLocaleDateString('zh-CN', {year, month: 'short', day})` 的等价物。
-/// 非 ISO 输入原样截断返回前 10 位。
-String formatDateZh(String iso) {
-  final DateTime? date = DateTime.tryParse(iso)?.toLocal();
-  if (date == null) return iso.length >= 10 ? iso.substring(0, 10) : iso;
-  return '${date.year}年${date.month}月${date.day}日';
-}
 /// `2h 30m` / `45m`；0 分钟返回 `0m`。
 String formatDurationMinutes(int minutes) {
   if (minutes <= 0) return '0m';

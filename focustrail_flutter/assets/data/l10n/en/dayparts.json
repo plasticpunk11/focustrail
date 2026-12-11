@@ -1,0 +1,61 @@
+{
+  "dayparts": [
+    {
+      "id": "earlyMorning",
+      "label": "Early morning",
+      "moodAdj": "Clear and unhurried"
+    },
+    {
+      "id": "lateMorning",
+      "label": "Midday",
+      "moodAdj": "Full and steady"
+    },
+    {
+      "id": "afternoon",
+      "label": "Afternoon",
+      "moodAdj": "Quiet and loose"
+    },
+    {
+      "id": "evening",
+      "label": "Dusk",
+      "moodAdj": "Warm and absorbed"
+    },
+    {
+      "id": "night",
+      "label": "Late night, lamp lit",
+      "moodAdj": "Focused and still"
+    }
+  ],
+  "routeWeatherTiers": [
+    {
+      "label": "Cold, crisp cloud line"
+    },
+    {
+      "label": "Ridge mist, light breeze"
+    },
+    {
+      "label": "Crisp forest breeze"
+    },
+    {
+      "label": "Sunny valley breeze"
+    }
+  ],
+  "focusWeatherTiers": [
+    {
+      "label": "Thin, biting polar wind"
+    },
+    {
+      "label": "Cold, crisp cloud line"
+    },
+    {
+      "label": "Ridge mist, light breeze"
+    },
+    {
+      "label": "Cool green woodland"
+    },
+    {
+      "label": "Sunny valley breeze"
+    }
+  ],
+  "fallbackJournalTitleTemplate": "{place} · {daypart} notes"
+}

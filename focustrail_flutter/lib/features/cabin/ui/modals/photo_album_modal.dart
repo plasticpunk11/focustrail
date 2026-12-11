@@ -15,6 +15,7 @@ import '../../../../data/providers.dart';
 import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/route.dart';
 import '../../../../domain/models/trip_photo.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 
 /// 表单校验错误文案颜色：来自主题 destructive，保持单一主题来源。
 Color _formErrorColor(BuildContext context) =>
@@ -31,16 +32,29 @@ Widget _fieldLabel(String text, DesignTokens tokens) => Text(
 );
 
 /// 影集可选预设图（移动端不做本地上传，见附录 A）。
-const List<(String, String)> kPresetImages = <(String, String)>[
-  ('武功山草甸', 'assets/images/route_wugongshan_1795256401142.jpg'),
-  ('山谷秋林', 'assets/images/route_pilgrim_valley_1795256400874.jpg'),
-  ('雪线砾石', 'assets/images/route_alpine_snow_1795256401267.jpg'),
-  ('冷杉晨雾', 'assets/images/splash_mist_forest_1795256401111.jpg'),
+///
+/// 路径是**持久化值**（写入 `trip_photos.image_url`），展示标签走 ARB。
+const List<String> kPresetImagePaths = <String>[
+  'assets/images/route_wugongshan_1795256401142.jpg',
+  'assets/images/route_pilgrim_valley_1795256400874.jpg',
+  'assets/images/route_alpine_snow_1795256401267.jpg',
+  'assets/images/splash_mist_forest_1795256401111.jpg',
 ];
+
+/// 预设图展示标签，顺序与 [kPresetImagePaths] 一致。
+String _presetImageLabel(AppLocalizations l10n, int index) => switch (index) {
+  0 => l10n.cabinPhotoPresetMeadow,
+  1 => l10n.cabinPhotoPresetValley,
+  2 => l10n.cabinPhotoPresetSnowline,
+  _ => l10n.cabinPhotoPresetFir,
+};
 
 /// 旅途照片 · 山野影集（对齐 `BaseModals.tsx` 的 `PhotoAlbumModal`）。
 class PhotoAlbumModal extends ConsumerStatefulWidget {
-  const PhotoAlbumModal({super.key});
+  const PhotoAlbumModal({super.key, this.initialPhotoId});
+
+  /// 可选：从基地最近照片直接打开对应详情。
+  final String? initialPhotoId;
 
   @override
   ConsumerState<PhotoAlbumModal> createState() => _PhotoAlbumModalState();
@@ -53,9 +67,23 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
   bool _adding = false;
   bool _saving = false;
   String? _routeId;
-  String _imageUrl = kPresetImages.first.$2;
+  String _imageUrl = kPresetImagePaths.first;
   String? _selectedPhotoId;
   String? _error;
+  bool _initialPhotoResolved = false;
+
+  void _resolveInitialPhoto(AsyncValue<List<TripPhoto>> photosAsync) {
+    if (_initialPhotoResolved || widget.initialPhotoId == null) return;
+    final List<TripPhoto>? photos = photosAsync.valueOrNull;
+    if (photos == null && !photosAsync.hasError) return;
+    _initialPhotoResolved = true;
+    final String id = widget.initialPhotoId!;
+    if ((photos ?? const <TripPhoto>[]).any(
+      (TripPhoto photo) => photo.id == id,
+    )) {
+      _selectedPhotoId = id;
+    }
+  }
 
   @override
   void dispose() {
@@ -68,9 +96,14 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final TrailCatalog? catalog = ref.watch(catalogProvider).valueOrNull;
+    final AsyncValue<List<TripPhoto>> photosAsync = ref.watch(
+      tripPhotosProvider,
+    );
+    _resolveInitialPhoto(photosAsync);
     final List<TripPhoto> photos =
-        ref.watch(tripPhotosProvider).valueOrNull ?? const <TripPhoto>[];
+        photosAsync.valueOrNull ?? const <TripPhoto>[];
 
     if (catalog == null) {
       return ColoredBox(
@@ -91,12 +124,14 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
     }
 
     return FullscreenPage(
-      title: '山野影集 (${photos.length})',
-      subtitle: '旅途照片 · 记忆定格',
+      title: l10n.cabinPhotoTitleCount(photos.length),
+      subtitle: l10n.cabinPhotoSubtitle,
       onClose: _close,
       trailing: selected == null
           ? AppButton(
-              label: _adding ? '返回影集' : '挂上新照片',
+              label: _adding
+                  ? l10n.cabinPhotoBackToAlbum
+                  : l10n.cabinPhotoAddNew,
               variant: AppButtonVariant.outline,
               height: 40,
               icon: Icon(
@@ -119,10 +154,11 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
 
   Widget _buildAddForm(TrailCatalog catalog) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
       children: <Widget>[
-        _fieldLabel('选择照片画面', tokens),
+        _fieldLabel(l10n.cabinFieldPhotoScene, tokens),
         const SizedBox(height: 8),
         ClipRRect(
           borderRadius: BorderRadius.circular(16),
@@ -142,20 +178,20 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
         const SizedBox(height: 10),
         Row(
           children: <Widget>[
-            for (int i = 0; i < kPresetImages.length; i += 1) ...<Widget>[
+            for (int i = 0; i < kPresetImagePaths.length; i += 1) ...<Widget>[
               if (i > 0) const SizedBox(width: 8),
               Expanded(
                 child: GestureDetector(
-                  onTap: () => setState(() => _imageUrl = kPresetImages[i].$2),
+                  onTap: () => setState(() => _imageUrl = kPresetImagePaths[i]),
                   child: Container(
                     clipBehavior: Clip.antiAlias,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: _imageUrl == kPresetImages[i].$2
+                        color: _imageUrl == kPresetImagePaths[i]
                             ? tokens.inkPrimary
                             : tokens.hairline,
-                        width: _imageUrl == kPresetImages[i].$2 ? 1.5 : 1,
+                        width: _imageUrl == kPresetImagePaths[i] ? 1.5 : 1,
                       ),
                     ),
                     child: Column(
@@ -164,7 +200,7 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
                           height: 44,
                           width: double.infinity,
                           child: Image.asset(
-                            kPresetImages[i].$2,
+                            kPresetImagePaths[i],
                             fit: BoxFit.cover,
                             cacheWidth: 200,
                             errorBuilder:
@@ -181,7 +217,7 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
                             vertical: 4,
                           ),
                           child: Text(
-                            kPresetImages[i].$1,
+                            _presetImageLabel(l10n, i),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTextStyles.sans(
@@ -199,7 +235,7 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
           ],
         ),
         const SizedBox(height: 16),
-        _fieldLabel('关联路线', tokens),
+        _fieldLabel(l10n.cabinFieldRoute, tokens),
         const SizedBox(height: 6),
         AppSelect<String>(
           initialValue: _routeId,
@@ -217,11 +253,11 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  _fieldLabel('地点标注', tokens),
+                  _fieldLabel(l10n.cabinFieldLocation, tokens),
                   const SizedBox(height: 6),
                   AppInput(
                     controller: _location,
-                    placeholder: '例如：四姑娘山 · 长坪沟',
+                    placeholder: l10n.cabinPhotoLocationPlaceholder,
                     maxLength: 28,
                   ),
                 ],
@@ -232,7 +268,7 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  _fieldLabel('海拔 (m)', tokens),
+                  _fieldLabel(l10n.cabinFieldElevation, tokens),
                   const SizedBox(height: 6),
                   AppInput(
                     controller: _elevation,
@@ -245,11 +281,11 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
           ],
         ),
         const SizedBox(height: 16),
-        _fieldLabel('照片配文', tokens),
+        _fieldLabel(l10n.cabinFieldCaption, tokens),
         const SizedBox(height: 6),
         AppInput(
           controller: _caption,
-          placeholder: '写下这张照片背后的风景与时刻…',
+          placeholder: l10n.cabinPhotoCaptionPlaceholder,
           maxLength: 180,
           maxLines: 3,
         ),
@@ -265,7 +301,7 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
         ],
         const SizedBox(height: 20),
         AppButton(
-          label: '挂到旅途照片',
+          label: l10n.cabinPhotoSave,
           expand: true,
           isBusy: _saving,
           onPressed: _save,
@@ -280,7 +316,7 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
     DesignTokens tokens,
   ) {
     final Route? route = catalog.routeById(photo.routeId);
-    final DateTime? takenAt = DateTime.tryParse(photo.takenAt)?.toLocal();
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
       children: <Widget>[
@@ -289,7 +325,7 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
             GestureDetector(
               onTap: () => setState(() => _selectedPhotoId = null),
               child: Text(
-                '← 返回照片列表',
+                l10n.cabinPhotoBackToList,
                 style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
               ),
             ),
@@ -310,7 +346,7 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
                     Icon(LucideIcons.trash2, size: 14, color: tokens.inkMuted),
                     const SizedBox(width: 5),
                     Text(
-                      '取下照片',
+                      l10n.cabinPhotoRemove,
                       style: AppTextStyles.sans(
                         size: 12,
                         color: tokens.inkMuted,
@@ -368,8 +404,7 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
                           ),
                         ),
                         Text(
-                          '${photo.elevationM == null ? '' : '${photo.elevationM!.round()}m · '}'
-                          '${takenAt == null ? '' : '${takenAt.month}月${takenAt.day}日'}',
+                          _elevationDateLabel(l10n, photo),
                           style: AppTextStyles.mono(
                             size: 11,
                             color: tokens.inkMuted,
@@ -396,7 +431,7 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
                               .open(RouteDetailOverlay(routeId: route.id));
                         },
                         child: Text(
-                          '所属路线：${route.name} →',
+                          l10n.cabinPhotoRouteLink(route.name),
                           style: AppTextStyles.sans(
                             size: 12,
                             color: tokens.inkMuted,
@@ -415,6 +450,7 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
   }
 
   Widget _buildGrid(List<TripPhoto> photos, DesignTokens tokens) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     if (photos.isEmpty) {
       return ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
@@ -426,7 +462,7 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
                 Icon(LucideIcons.camera, size: 26, color: tokens.inkMuted),
                 const SizedBox(height: 8),
                 Text(
-                  '还没有旅途照片',
+                  l10n.cabinPhotoEmptyTitle,
                   style: AppTextStyles.sans(
                     size: 14,
                     weight: FontWeight.w500,
@@ -435,7 +471,7 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '点击右上角「挂上新照片」，收藏沿途定格的山野光影。',
+                  l10n.cabinPhotoEmptyBody,
                   textAlign: TextAlign.center,
                   style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
                 ),
@@ -483,7 +519,9 @@ class _PhotoAlbumModalState extends ConsumerState<PhotoAlbumModal> {
     final String caption = _caption.text.trim();
     final String location = _location.text.trim();
     if (caption.isEmpty || location.isEmpty) {
-      setState(() => _error = '请填写拍摄地点与照片配文');
+      setState(
+        () => _error = AppLocalizations.of(context).cabinPhotoValidation,
+      );
       return;
     }
     final double? elevation = double.tryParse(_elevation.text.trim());
@@ -592,4 +630,15 @@ class _PhotoTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// 拍摄信息：`3400m · 11月2日`；缺项时只保留有值的一段。
+String _elevationDateLabel(AppLocalizations l10n, TripPhoto photo) {
+  final String elevation = photo.elevationM == null
+      ? ''
+      : l10n.cabinPhotoElevation(photo.elevationM!.round());
+  final DateTime? takenAt = DateTime.tryParse(photo.takenAt)?.toLocal();
+  final String date = takenAt == null ? '' : l10n.cabinPhotoMonthDay(takenAt);
+  if (elevation.isEmpty) return date;
+  return l10n.cabinPhotoElevationDate(elevation, date);
 }

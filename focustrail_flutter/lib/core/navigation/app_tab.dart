@@ -1,18 +1,31 @@
+import '../../l10n/generated/app_localizations.dart';
+
 /// 5 个主 Tab。路由路径与 Web 端 `TabKey` 一一对应。
 ///
 /// 覆盖层不在此枚举：所有覆盖层由 `OverlayController` 单一来源管理
 /// （迁移计划 §3 规则 6）。
 enum AppTab {
-  home('/home', '旅程'),
-  explore('/explore', '探索'),
-  schedule('/schedule', '课表'),
-  cabin('/cabin', '基地'),
-  archive('/archive', '足迹');
+  home('/home', 'home'),
+  explore('/explore', 'explore'),
+  schedule('/schedule', 'schedule'),
+  cabin('/cabin', 'cabin'),
+  archive('/archive', 'archive');
 
-  const AppTab(this.path, this.label);
+  const AppTab(this.path, this.id);
 
   final String path;
-  final String label;
+
+  /// 与语言无关的稳定标识，用于 Widget key / 测试定位。
+  final String id;
+
+  /// 当前语言下的底部导航文案。
+  String label(AppLocalizations l10n) => switch (this) {
+    AppTab.home => l10n.tabHome,
+    AppTab.explore => l10n.tabExplore,
+    AppTab.schedule => l10n.tabSchedule,
+    AppTab.cabin => l10n.tabCabin,
+    AppTab.archive => l10n.tabArchive,
+  };
 
   /// 与 design-demo 底部导航一致的灰底黑线图标资源。
   String get iconAsset => switch (this) {
@@ -22,7 +35,4 @@ enum AppTab {
     AppTab.cabin => 'assets/icons/tabbar/home.svg',
     AppTab.archive => 'assets/icons/tabbar/route.svg',
   };
-
-  /// 桌面/无障碍工具中使用的完整名称。
-  String get semanticsLabel => '$label Tab';
 }

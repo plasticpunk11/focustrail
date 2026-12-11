@@ -3,27 +3,32 @@
     {
       "id": "tag-work",
       "name": "深度工作",
-      "iconKey": "work"
+      "iconKey": "work",
+      "colorKey": "obsidian"
     },
     {
       "id": "tag-study",
       "name": "学业备考",
-      "iconKey": "study"
+      "iconKey": "study",
+      "colorKey": "cobalt"
     },
     {
       "id": "tag-read",
       "name": "阅读研习",
-      "iconKey": "book"
+      "iconKey": "book",
+      "colorKey": "moss"
     },
     {
       "id": "tag-write",
       "name": "写作创作",
-      "iconKey": "pen"
+      "iconKey": "pen",
+      "colorKey": "amber"
     },
     {
       "id": "tag-explore",
       "name": "静心探索",
-      "iconKey": "compass"
+      "iconKey": "compass",
+      "colorKey": "violet"
     }
   ],
   "encounters": [

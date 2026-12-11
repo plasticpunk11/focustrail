@@ -14,6 +14,7 @@ import '../../../domain/models/app_state_data.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/route.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/route_access.dart';
 import '../controller/store_controller.dart';
 
@@ -33,6 +34,7 @@ class _StoreViewState extends ConsumerState<StoreView> {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final TrailCatalog? catalog = ref.watch(catalogProvider).valueOrNull;
     final AppStateData? appState = ref.watch(appStateProvider).valueOrNull;
     final Set<String> unlockedIds =
@@ -54,8 +56,8 @@ class _StoreViewState extends ConsumerState<StoreView> {
         .toList(growable: false);
 
     return FullscreenPage(
-      title: '山野商店',
-      subtitle: '路线与会员权益',
+      title: l10n.storeTitle,
+      subtitle: l10n.storeSubtitle,
       onClose: _close,
       trailing: GestureDetector(
         onTap: _restore,
@@ -65,7 +67,7 @@ class _StoreViewState extends ConsumerState<StoreView> {
             Icon(LucideIcons.rotateCcw, size: 12, color: tokens.inkMuted),
             const SizedBox(width: 3),
             Text(
-              '恢复购买',
+              l10n.storeRestorePurchases,
               style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
             ),
           ],
@@ -83,7 +85,7 @@ class _StoreViewState extends ConsumerState<StoreView> {
           ),
           const SizedBox(height: 24),
           Text(
-            '精品路线买断',
+            l10n.storePremiumRoutes,
             style: AppTextStyles.sans(
               size: 12,
               weight: FontWeight.w500,
@@ -115,7 +117,7 @@ class _StoreViewState extends ConsumerState<StoreView> {
           ],
           const SizedBox(height: 14),
           Text(
-            '免费开放路线 (${freeRoutes.length} 条)',
+            l10n.storeFreeRoutes(freeRoutes.length),
             style: AppTextStyles.sans(
               size: 12,
               weight: FontWeight.w500,
@@ -158,7 +160,9 @@ class _StoreViewState extends ConsumerState<StoreView> {
                             ),
                           ),
                           Text(
-                            '${freeRoutes[i].distanceKm.toStringAsFixed(1)} km · 免费',
+                            l10n.storeRouteDistanceFree(
+                              freeRoutes[i].distanceKm.toStringAsFixed(1),
+                            ),
                             style: AppTextStyles.mono(
                               size: 11,
                               color: tokens.inkMuted,
@@ -179,17 +183,25 @@ class _StoreViewState extends ConsumerState<StoreView> {
 
   Future<void> _unlockRoute(Route route) async {
     await _actions.unlockRoute(route.id);
-    if (mounted) _showToast('已解锁「${route.name}」');
+    if (mounted) {
+      _showToast(
+        AppLocalizations.of(context).storeRouteUnlockedToast(route.name),
+      );
+    }
   }
 
   Future<void> _activatePro(TrailCatalog catalog) async {
     await _actions.activateProDemo(catalog);
-    if (mounted) _showToast('已开启 FocusTrail Pro（Demo 演示权限已激活）');
+    if (mounted) {
+      _showToast(AppLocalizations.of(context).storeProActivatedToast);
+    }
   }
 
   Future<void> _restore() async {
     final int count = await _actions.restorePurchases();
-    if (mounted) _showToast('已恢复本地与商店权益（共 $count 条已解锁路线）');
+    if (mounted) {
+      _showToast(AppLocalizations.of(context).storeRestoreToast(count));
+    }
   }
 
   void _showToast(String message) {
@@ -220,6 +232,7 @@ class _ProCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -247,7 +260,7 @@ class _ProCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '全境山野通行证',
+                      l10n.storeProPassTitle,
                       style: AppTextStyles.editorial(
                         size: 20,
                         weight: FontWeight.w600,
@@ -262,9 +275,9 @@ class _ProCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           for (final String line in <String>[
-            '· 解锁全部精品与 Pro 专属路线',
-            '· 无限搁置同时行进的旅程数（免费版上限 3 条）',
-            '· 完整旅程分段报告与高清分享海报',
+            l10n.storeProBenefitRoutes,
+            l10n.storeProBenefitJourneys,
+            l10n.storeProBenefitReports,
           ])
             Padding(
               padding: const EdgeInsets.only(bottom: 4),
@@ -283,8 +296,8 @@ class _ProCard extends StatelessWidget {
               children: <Widget>[
                 Expanded(
                   child: _BillingOption(
-                    title: '年付 · 首年 ¥45',
-                    hint: '次年起 ¥68/年',
+                    title: l10n.storeAnnualPrice,
+                    hint: l10n.storeAnnualRenewal,
                     selected: annual,
                     tokens: tokens,
                     onTap: () => onBilling(true),
@@ -293,8 +306,8 @@ class _ProCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: _BillingOption(
-                    title: '月付 · ¥18/月',
-                    hint: '随时可取消',
+                    title: l10n.storeMonthlyPrice,
+                    hint: l10n.storeCancelAnytime,
                     selected: !annual,
                     tokens: tokens,
                     onTap: () => onBilling(false),
@@ -317,7 +330,7 @@ class _ProCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Text(
-                  isPro ? '已激活 Pro 全境通行证 ✓' : '免费试用 7 天并开通（Demo 演示）',
+                  isPro ? l10n.storeProActive : l10n.storeStartTrial,
                   style: AppTextStyles.sans(
                     size: 12,
                     weight: FontWeight.w500,
@@ -329,7 +342,7 @@ class _ProCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            '7 天免费试用，到期前 24 小时可随时取消，不产生自动扣费（Demo 本地模拟）',
+            l10n.storeTrialDisclaimer,
             textAlign: TextAlign.center,
             style: AppTextStyles.sans(size: 10, color: tokens.inkMuted),
           ),
@@ -408,6 +421,7 @@ class _PaidRouteRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -450,7 +464,7 @@ class _PaidRouteRow extends StatelessWidget {
                 Icon(LucideIcons.check, size: 14, color: tokens.inkMuted),
                 const SizedBox(width: 3),
                 Text(
-                  '已解锁',
+                  l10n.storeUnlocked,
                   style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
                 ),
               ],
@@ -468,7 +482,7 @@ class _PaidRouteRow extends StatelessWidget {
                   border: Border.all(color: tokens.hairline),
                 ),
                 child: Text(
-                  'Pro 专属',
+                  l10n.storeProOnly,
                   style: AppTextStyles.sans(
                     size: 11,
                     weight: FontWeight.w500,

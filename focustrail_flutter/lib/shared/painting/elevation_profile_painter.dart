@@ -8,6 +8,7 @@ import '../../core/theme/text_styles.dart';
 import '../../core/utils/geo.dart';
 import '../../domain/models/milestone.dart';
 import '../../domain/models/route.dart';
+import '../../l10n/generated/app_localizations.dart';
 
 /// 海拔剖面几何（直译 Web `ElevationProfile.tsx` 的 SVG 算法）。
 ///
@@ -144,6 +145,9 @@ class ElevationProfile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n =
+        Localizations.of<AppLocalizations>(context, AppLocalizations) ??
+        lookupAppLocalizations(const Locale('zh'));
     final ElevationProfileGeometry geometry = ElevationProfileGeometry.compute(
       route: route,
       walkedMeters: walkedMeters,
@@ -156,13 +160,15 @@ class ElevationProfile extends StatelessWidget {
         Row(
           children: <Widget>[
             Text(
-              '海拔剖面 · ${geometry.minEle.round()}m – '
-              '${geometry.maxEle.round()}m',
+              l10n.posterElevationTitle(
+                geometry.minEle.round(),
+                geometry.maxEle.round(),
+              ),
               style: AppTextStyles.mono(size: 11, color: tokens.inkMuted),
             ),
             const Spacer(),
             Text(
-              '+${route.elevationGainM}m 爬升',
+              l10n.posterElevationGain(route.elevationGainM),
               style: AppTextStyles.mono(size: 11, color: tokens.inkMuted),
             ),
           ],

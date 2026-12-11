@@ -5,7 +5,6 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 import '../../../../core/overlay/overlay_controller.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
-import '../../../../core/utils/format.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_input.dart';
 import '../../../../core/widgets/app_select.dart';
@@ -17,6 +16,8 @@ import '../../../../data/providers.dart';
 import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/journal_entry.dart';
 import '../../../../domain/models/route.dart';
+import '../../../../l10n/generated/app_localizations.dart';
+import '../journal_presets.dart';
 
 /// 表单校验错误文案颜色：来自主题 destructive，保持单一主题来源。
 Color _formErrorColor(BuildContext context) =>
@@ -32,22 +33,6 @@ Widget _fieldLabel(String text, DesignTokens tokens) => Text(
   ),
 );
 
-const List<String> kMoodPresets = <String>[
-  '沉静心流',
-  '充实舒展',
-  '从容蓄力',
-  '豁然开朗',
-  '微倦扎营',
-];
-
-const List<String> kWeatherPresets = <String>[
-  '晴朗微风',
-  '山脊薄雾',
-  '云海初开',
-  '星夜清寒',
-  '林间细雨',
-];
-
 /// 书桌 · 旅途日记本（对齐 `BaseModals.tsx` 的 `JournalModal`）。
 class JournalModal extends ConsumerStatefulWidget {
   const JournalModal({super.key});
@@ -62,8 +47,8 @@ class _JournalModalState extends ConsumerState<JournalModal> {
   bool _composing = false;
   String _routeFilter = 'all';
   String? _routeId;
-  String _mood = kMoodPresets.first;
-  String _weather = kWeatherPresets.first;
+  String _mood = kMoodOptions.first;
+  String _weather = kWeatherOptions.first;
   String? _error;
   bool _saving = false;
 
@@ -77,6 +62,7 @@ class _JournalModalState extends ConsumerState<JournalModal> {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final TrailCatalog? catalog = ref.watch(catalogProvider).valueOrNull;
     final List<JournalEntry> entries =
         ref.watch(journalEntriesProvider).valueOrNull ?? const <JournalEntry>[];
@@ -91,11 +77,13 @@ class _JournalModalState extends ConsumerState<JournalModal> {
     _routeId ??= catalog.routes.first.id;
 
     return FullscreenPage(
-      title: '山行日记 (${entries.length})',
-      subtitle: '书桌 · 旅途日记本',
+      title: l10n.cabinJournalTitleCount(entries.length),
+      subtitle: l10n.cabinJournalSubtitle,
       onClose: _close,
       trailing: AppButton(
-        label: _composing ? '返回阅读' : '写一篇日记',
+        label: _composing
+            ? l10n.cabinJournalBackToRead
+            : l10n.cabinJournalWriteNew,
         variant: AppButtonVariant.outline,
         height: 40,
         icon: Icon(
@@ -115,10 +103,11 @@ class _JournalModalState extends ConsumerState<JournalModal> {
 
   Widget _buildCompose(TrailCatalog catalog) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
       children: <Widget>[
-        _fieldLabel('关联路线', tokens),
+        _fieldLabel(l10n.cabinFieldRoute, tokens),
         const SizedBox(height: 6),
         AppSelect<String>(
           initialValue: _routeId,
@@ -129,11 +118,11 @@ class _JournalModalState extends ConsumerState<JournalModal> {
           onChanged: (String value) => setState(() => _routeId = value),
         ),
         const SizedBox(height: 16),
-        _fieldLabel('日记标题', tokens),
+        _fieldLabel(l10n.cabinFieldTitle, tokens),
         const SizedBox(height: 6),
         AppInput(
           controller: _title,
-          placeholder: '例如：翻过山脊后的静谧黄昏',
+          placeholder: l10n.cabinJournalTitlePlaceholder,
           maxLength: 40,
         ),
         const SizedBox(height: 16),
@@ -144,11 +133,12 @@ class _JournalModalState extends ConsumerState<JournalModal> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  _fieldLabel('心境', tokens),
+                  _fieldLabel(l10n.cabinFieldMood, tokens),
                   const SizedBox(height: 6),
                   AppSelect<String>(
                     options: <String, String>{
-                      for (final String mood in kMoodPresets) mood: mood,
+                      for (final String mood in kMoodOptions)
+                        mood: journalMoodLabel(l10n, mood),
                     },
                     initialValue: _mood,
                     onChanged: (String value) => setState(() => _mood = value),
@@ -161,12 +151,12 @@ class _JournalModalState extends ConsumerState<JournalModal> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  _fieldLabel('天气', tokens),
+                  _fieldLabel(l10n.cabinFieldWeather, tokens),
                   const SizedBox(height: 6),
                   AppSelect<String>(
                     options: <String, String>{
-                      for (final String weather in kWeatherPresets)
-                        weather: weather,
+                      for (final String weather in kWeatherOptions)
+                        weather: journalWeatherLabel(l10n, weather),
                     },
                     initialValue: _weather,
                     onChanged: (String value) =>
@@ -178,11 +168,11 @@ class _JournalModalState extends ConsumerState<JournalModal> {
           ],
         ),
         const SizedBox(height: 16),
-        _fieldLabel('日记正文', tokens),
+        _fieldLabel(l10n.cabinFieldBody, tokens),
         const SizedBox(height: 6),
         AppInput(
           controller: _content,
-          placeholder: '写下这段专注旅程的心绪、断点时刻或灵感片段…',
+          placeholder: l10n.cabinJournalBodyPlaceholder,
           maxLength: 500,
           maxLines: 5,
         ),
@@ -198,7 +188,7 @@ class _JournalModalState extends ConsumerState<JournalModal> {
         ],
         const SizedBox(height: 20),
         AppButton(
-          label: '合上日记本并保存',
+          label: l10n.cabinJournalSave,
           expand: true,
           isBusy: _saving,
           onPressed: _save,
@@ -212,6 +202,7 @@ class _JournalModalState extends ConsumerState<JournalModal> {
     TrailCatalog catalog,
     List<JournalEntry> entries,
   ) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final Set<String> routeIdsWithEntries = <String>{
       for (final JournalEntry entry in entries) entry.routeId,
     };
@@ -232,7 +223,7 @@ class _JournalModalState extends ConsumerState<JournalModal> {
           child: Row(
             children: <Widget>[
               _FilterChip(
-                label: '全部日记',
+                label: l10n.cabinJournalAll,
                 selected: _routeFilter == 'all',
                 tokens: tokens,
                 onTap: () => setState(() => _routeFilter = 'all'),
@@ -256,7 +247,7 @@ class _JournalModalState extends ConsumerState<JournalModal> {
                 Icon(LucideIcons.bookOpen, size: 26, color: tokens.inkMuted),
                 const SizedBox(height: 8),
                 Text(
-                  '书桌上还没有这一线的笔记',
+                  l10n.cabinJournalEmptyTitle,
                   style: AppTextStyles.sans(
                     size: 14,
                     weight: FontWeight.w500,
@@ -265,7 +256,7 @@ class _JournalModalState extends ConsumerState<JournalModal> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '点击右上角「写一篇日记」，记录每次专注走过的山路。',
+                  l10n.cabinJournalEmptyBody,
                   textAlign: TextAlign.center,
                   style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
                 ),
@@ -298,7 +289,9 @@ class _JournalModalState extends ConsumerState<JournalModal> {
     final String title = _title.text.trim();
     final String content = _content.text.trim();
     if (title.isEmpty || content.isEmpty) {
-      setState(() => _error = '请填写日记标题和正文内容');
+      setState(
+        () => _error = AppLocalizations.of(context).cabinJournalValidation,
+      );
       return;
     }
     setState(() {
@@ -350,6 +343,7 @@ class _JournalCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return AppSurface(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -362,8 +356,11 @@ class _JournalCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      '${formatDateZh(entry.createdAt)} · ${entry.mood} · '
-                      '${entry.weather}',
+                      l10n.cabinJournalCardMeta(
+                        _createdAtLabel(l10n, entry.createdAt),
+                        journalMoodLabel(l10n, entry.mood),
+                        journalWeatherLabel(l10n, entry.weather),
+                      ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.sans(
@@ -421,7 +418,7 @@ class _JournalCard extends StatelessWidget {
                   child: GestureDetector(
                     onTap: onOpenRoute,
                     child: Text(
-                      '路线：${route!.name} →',
+                      l10n.cabinJournalRouteLink(route!.name),
                       style: AppTextStyles.sans(
                         size: 11,
                         color: tokens.inkMuted,
@@ -485,4 +482,11 @@ class _FilterChip extends StatelessWidget {
       ),
     );
   }
+}
+
+/// 日记创建日期；无法解析的历史时间沿用旧行为只截取 ISO 前 10 位。
+String _createdAtLabel(AppLocalizations l10n, String iso) {
+  final DateTime? createdAt = DateTime.tryParse(iso)?.toLocal();
+  if (createdAt == null) return iso.length >= 10 ? iso.substring(0, 10) : iso;
+  return l10n.cabinJournalDate(createdAt);
 }

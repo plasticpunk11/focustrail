@@ -1,0 +1,147 @@
+{
+  "landmarks": [
+    {
+      "id": "lm-wugong-peak",
+      "name": "白鶴峰の金頂",
+      "subtitle": "羅霄山脈北部の主峰"
+    },
+    {
+      "id": "lm-wugong-fayun",
+      "name": "発雲界の草原稜線",
+      "subtitle": "10万畝の高山草原"
+    },
+    {
+      "id": "lm-wugong-town",
+      "name": "萍郷芦渓の河谷",
+      "subtitle": "武功山北麓の補給地帯"
+    },
+    {
+      "id": "lm-xs-guixiao",
+      "name": "香炉峰 · 鬼笑石",
+      "subtitle": "西山の全景、東に北京の街を望む"
+    },
+    {
+      "id": "lm-xs-park",
+      "name": "西山国家森林公園",
+      "subtitle": "油松と黄櫨の林帯"
+    },
+    {
+      "id": "lm-fuji-crater",
+      "name": "富士山の火口 · 大内院",
+      "subtitle": "日本最高峰の主火口"
+    },
+    {
+      "id": "lm-fuji-kawaguchi",
+      "name": "河口湖盆地の眺望",
+      "subtitle": "富士五湖の自然帯"
+    },
+    {
+      "id": "lm-camino-river",
+      "name": "ミーニョ川の河谷",
+      "subtitle": "ベレサル古石橋の流域"
+    },
+    {
+      "id": "lm-camino-cathedral",
+      "name": "サンティアゴ旧市街広場",
+      "subtitle": "世界遺産の巡礼終点"
+    },
+    {
+      "id": "lm-gedisi-zheduo",
+      "name": "折多山の雪峰群",
+      "subtitle": "カムの第一関門西侧の水系"
+    },
+    {
+      "id": "lm-gedisi-stream",
+      "name": "折多川の氷河融水渓流",
+      "subtitle": "モミとコケの峡谷"
+    },
+    {
+      "id": "lm-yubeng-kawagarbo",
+      "name": "カワカルボ雪峰",
+      "subtitle": "メリ雪山の主峰（6740m）"
+    },
+    {
+      "id": "lm-yubeng-lancang",
+      "name": "瀾滄江の大峡谷",
+      "subtitle": "デチェン飛来寺東側の谷"
+    },
+    {
+      "id": "lm-kailash-summit",
+      "name": "カイラス山の主峰",
+      "subtitle": "ガンディーセ山脈の聖山（6656m）"
+    },
+    {
+      "id": "lm-kailash-manasarovar",
+      "name": "マナサロワール湖方面",
+      "subtitle": "高原三大聖湖の一つ"
+    },
+    {
+      "id": "lm-ebc-everest",
+      "name": "エベレスト山頂",
+      "subtitle": "世界最高峰 サガルマータ"
+    },
+    {
+      "id": "lm-ebc-amadablam",
+      "name": "アマダブラム峰",
+      "subtitle": "クンブ峡谷のピラミッド状雪峰"
+    },
+    {
+      "id": "lm-tmb-montblanc",
+      "name": "モンブラン主峰",
+      "subtitle": "西アルプス最高峰"
+    },
+    {
+      "id": "lm-tmb-chamonix",
+      "name": "シャモニーの氷河谷",
+      "subtitle": "フランス・アルプスの登山中心地"
+    },
+    {
+      "id": "lm-kula-summit",
+      "name": "クラカンリの雪峰群",
+      "subtitle": "ロザクの極地氷河主峰"
+    },
+    {
+      "id": "lm-kula-lake",
+      "name": "パマリンツォの聖湖",
+      "subtitle": "パドマサンバヴァの魂の湖"
+    }
+  ],
+  "regionPresets": [
+    {
+      "id": "global",
+      "label": "全世界の全体像"
+    },
+    {
+      "id": "china",
+      "label": "中国の山々"
+    },
+    {
+      "id": "himalaya",
+      "label": "ヒマラヤ"
+    },
+    {
+      "id": "japan",
+      "label": "富士山"
+    },
+    {
+      "id": "alps",
+      "label": "アルプス"
+    },
+    {
+      "id": "spain",
+      "label": "巡礼の道"
+    }
+  ],
+  "routeShortPlaceLabels": {
+    "wugongshan-classic": "武功山 · 江西省萍郷",
+    "xiangshan-loop": "香八拉 · 北京西山",
+    "fuji-yoshida": "富士山 · 山梨県",
+    "camino-sarria": "サンティアゴ · スペイン",
+    "gedisi-canyon": "ゲディス峡谷 · 四川西部",
+    "yubeng-trek": "ユーベンの神瀑 · メリ雪山",
+    "kailash-kora": "カイラス山 · チベット・アリ",
+    "everest-ebc": "エベレストEBC · ネパール",
+    "tour-du-mont-blanc": "モンブラン周回 · 仏・伊・瑞",
+    "kula-kangri": "クラカンリ · チベット・シャンナン"
+  }
+}

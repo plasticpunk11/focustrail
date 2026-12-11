@@ -5,11 +5,38 @@ import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:flutter/widgets.dart';
 
 import '../../../domain/models/cozy_profile.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../controller/cozy_room_controller.dart';
+import '../ui/cozy_furniture_l10n.dart';
 import 'cozy_room_motion.dart';
 import 'iso_furniture_renderer.dart';
 import 'iso_math.dart';
 import 'sprite_catalog.dart';
+
+/// 场景可能在没有 Localizations 的宿主里单独渲染（golden / 语义测试），
+/// 缺失时回落到简体中文，避免只为读文案就抛异常。
+AppLocalizations _sceneL10n(BuildContext context) =>
+    Localizations.of<AppLocalizations>(context, AppLocalizations) ??
+    lookupAppLocalizations(const Locale('zh'));
+
+/// 场景整体语义标签：短家具名按语言分隔，最后一项用「和」类连词连接。
+String _sceneSemanticsLabel(AppLocalizations l10n) {
+  final List<String> names = <String>[
+    l10n.cozySceneFurnitureWardrobe,
+    l10n.cozySceneFurnitureDeskDiary,
+    l10n.cozySceneFurnitureDrawer,
+    l10n.cozySceneFurnitureBed,
+    l10n.cozySceneFurnitureLamp,
+    l10n.cozySceneFurniturePlant,
+    l10n.cozySceneFurnitureRug,
+  ];
+  final String leading = names
+      .take(names.length - 1)
+      .join(l10n.cozySceneSemanticsSeparator);
+  return l10n.cozySceneSemanticsLabel(
+    l10n.cozySceneSemanticsJoin(leading, names.last),
+  );
+}
 
 /// CozyRoom 场景：静态绘制与阶段 2 交互共用同一套投影和热区。
 class CozyRoomSceneView extends StatefulWidget {
@@ -20,6 +47,8 @@ class CozyRoomSceneView extends StatefulWidget {
     this.active = true,
     this.showFurnitureLabels = false,
     this.onFurnitureActivated,
+    this.compact = false,
+    this.backgroundColor = const Color(0xFFFFFFFF),
   });
 
   final CozyRoomController? controller;
@@ -27,6 +56,13 @@ class CozyRoomSceneView extends StatefulWidget {
   final bool active;
   final bool showFurnitureLabels;
   final void Function(CozyFurnitureItem item)? onFurnitureActivated;
+
+  /// 基地 B 版的上半屏取景：缩小舞台并上移，给陈列面板留空间。
+  /// 不改变等距投影、家具坐标或绘制顺序。
+  final bool compact;
+
+  /// 场景外部背景；默认保留原白色，沉浸页可跟随应用画布。
+  final Color backgroundColor;
 
   @override
   State<CozyRoomSceneView> createState() => _CozyRoomSceneViewState();
@@ -121,19 +157,23 @@ class _CozyRoomSceneViewState extends State<CozyRoomSceneView>
     } else if (!_ticker.isActive) {
       _ticker.start();
     }
+    final AppLocalizations l10n = _sceneL10n(context);
     final CozyRoomController? controller = widget.controller;
     return ColoredBox(
-      color: const Color(0xFFFFFFFF),
+      color: widget.backgroundColor,
       child: FutureBuilder<CozyRoomSpritePack>(
         future: _loadFuture,
         builder:
             (BuildContext context, AsyncSnapshot<CozyRoomSpritePack> snapshot) {
               if (snapshot.connectionState != ConnectionState.done &&
                   _sprites == null) {
-                return const Center(
+                return Center(
                   child: Text(
-                    '场景加载中…',
-                    style: TextStyle(color: Color(0xFF1E293B), fontSize: 14),
+                    l10n.cozySceneLoading,
+                    style: const TextStyle(
+                      color: Color(0xFF1E293B),
+                      fontSize: 14,
+                    ),
                   ),
                 );
               }
@@ -144,9 +184,9 @@ class _CozyRoomSceneViewState extends State<CozyRoomSceneView>
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
-                        const Text(
-                          '场景资源加载失败',
-                          style: TextStyle(
+                        Text(
+                          l10n.cozySceneLoadFailed,
+                          style: const TextStyle(
                             color: Color(0xFF1E293B),
                             fontSize: 16,
                           ),
@@ -165,9 +205,9 @@ class _CozyRoomSceneViewState extends State<CozyRoomSceneView>
                           key: const ValueKey<String>('cozyroom-retry-load'),
                           onTap: () =>
                               setState(() => _loadFuture = _loader.load()),
-                          child: const Text(
-                            '重试',
-                            style: TextStyle(
+                          child: Text(
+                            l10n.commonRetry,
+                            style: const TextStyle(
                               color: Color(0xFFEA580C),
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
@@ -183,7 +223,7 @@ class _CozyRoomSceneViewState extends State<CozyRoomSceneView>
               if (controller == null) {
                 return Semantics(
                   image: true,
-                  label: 'CozyRoom 卧室场景：木质衣柜、书桌日记、抽屉柜、床、暖光台灯、盆栽和地毯',
+                  label: _sceneSemanticsLabel(l10n),
                   child: LayoutBuilder(
                     builder:
                         (BuildContext context, BoxConstraints constraints) =>
@@ -221,6 +261,9 @@ class _CozyRoomSceneViewState extends State<CozyRoomSceneView>
           ),
           zoom: _zoom,
           pan: _pan,
+          viewportHeightFactor: widget.compact ? 0.72 : 0.66,
+          centerFactor: widget.compact ? 0.40 : 0.46,
+          widthFactor: widget.compact ? 1.08 : 0.94,
         );
         final double bounce = _reduceMotion
             ? 0
@@ -238,6 +281,7 @@ class _CozyRoomSceneViewState extends State<CozyRoomSceneView>
           bounceProgress: bounce,
           idleBob: _reduceMotion ? 0 : CozyRoomMotion.idlePhase(_idleElapsed),
           showFurnitureLabels: widget.showFurnitureLabels,
+          furnitureLabels: _furnitureLabels(context),
         );
         final List<Widget> semantics = _semanticsNodes(
           layout,
@@ -246,7 +290,7 @@ class _CozyRoomSceneViewState extends State<CozyRoomSceneView>
         );
         return Semantics(
           container: true,
-          label: 'CozyRoom 交互卧室场景',
+          label: _sceneL10n(context).cozySceneInteractiveSemantics,
           child: Stack(
             fit: StackFit.expand,
             children: <Widget>[
@@ -291,12 +335,22 @@ class _CozyRoomSceneViewState extends State<CozyRoomSceneView>
     );
   }
 
+  /// 绘制器没有 context，家具名在这里解析好再传进去。
+  Map<CozyFurnitureType, String> _furnitureLabels(BuildContext context) {
+    final AppLocalizations l10n = _sceneL10n(context);
+    return <CozyFurnitureType, String>{
+      for (final CozyFurnitureType type in CozyFurnitureType.values)
+        type: cozyFurnitureTypeName(l10n, type),
+    };
+  }
+
   List<Widget> _semanticsNodes(
     IsoStageLayout layout,
     CozyRoomSpritePack sprites,
     CozyRoomController controller,
   ) {
     final List<Widget> nodes = <Widget>[];
+    final AppLocalizations l10n = _sceneL10n(context);
     final List<CozyFurnitureItem> sorted = controller.furniture.toList()
       ..sort((a, b) {
         if (a.type.isGroundLayer != b.type.isGroundLayer) {
@@ -310,11 +364,15 @@ class _CozyRoomSceneViewState extends State<CozyRoomSceneView>
         item,
         sprites.imageFor(item.type),
       ).rect;
+      final String name = cozyFurnitureTypeName(l10n, item.type);
       nodes.add(
         _sceneSemantics(
           key: 'cozyroom-furniture-${item.id}',
-          label:
-              '${item.type.displayName}${item.type == CozyFurnitureType.lamp ? (item.isActive ? '，已开启' : '，已关闭') : ''}',
+          label: item.type == CozyFurnitureType.lamp
+              ? (item.isActive
+                    ? l10n.cozySceneFurnitureLampOn(name)
+                    : l10n.cozySceneFurnitureLampOff(name))
+              : name,
           rect: rect,
           onActivate: () => _activateFurniture(controller, item),
         ),
@@ -333,7 +391,7 @@ class _CozyRoomSceneViewState extends State<CozyRoomSceneView>
     nodes.add(
       _sceneSemantics(
         key: 'cozyroom-character',
-        label: '卧室角色',
+        label: l10n.cozySceneCharacter,
         rect: character,
         onActivate: controller.tapCharacter,
       ),
@@ -482,6 +540,7 @@ class CozyRoomScenePainter extends CustomPainter {
     this.bounceProgress = 0,
     this.idleBob = 0,
     this.showFurnitureLabels = false,
+    this.furnitureLabels = const <CozyFurnitureType, String>{},
   });
 
   final CozyRoomSpritePack sprites;
@@ -496,6 +555,7 @@ class CozyRoomScenePainter extends CustomPainter {
   final double bounceProgress;
   final double idleBob;
   final bool showFurnitureLabels;
+  final Map<CozyFurnitureType, String> furnitureLabels;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -525,6 +585,7 @@ class CozyRoomScenePainter extends CustomPainter {
       bounceProgress: bounceProgress,
       idleBob: idleBob,
       showFurnitureLabels: showFurnitureLabels,
+      furnitureLabels: furnitureLabels,
     );
   }
 
@@ -541,5 +602,6 @@ class CozyRoomScenePainter extends CustomPainter {
       oldDelegate.feedbackLabel != feedbackLabel ||
       oldDelegate.bounceProgress != bounceProgress ||
       oldDelegate.idleBob != idleBob ||
-      oldDelegate.showFurnitureLabels != showFurnitureLabels;
+      oldDelegate.showFurnitureLabels != showFurnitureLabels ||
+      oldDelegate.furnitureLabels != furnitureLabels;
 }

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/feedback/toast.dart';
+import '../../../core/l10n/app_locale.dart';
 import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/text_styles.dart';
@@ -18,6 +19,7 @@ import '../../../domain/models/encounter.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/user_settings.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/painting/export.dart';
 import '../../../shared/painting/postcard_painter.dart';
 import '../controller/collection_controller.dart';
@@ -25,7 +27,10 @@ import 'widgets/encounter_postcard_card.dart';
 
 /// 基地 · 奇遇明信片册（对齐 `CollectionModals.tsx` 的 `EncounterBookModal`）。
 class EncounterBookView extends ConsumerStatefulWidget {
-  const EncounterBookView({super.key});
+  const EncounterBookView({super.key, this.initialEncounterId});
+
+  /// 可选：从基地最近明信片直接打开对应详情。
+  final String? initialEncounterId;
 
   @override
   ConsumerState<EncounterBookView> createState() => _EncounterBookViewState();
@@ -33,10 +38,26 @@ class EncounterBookView extends ConsumerStatefulWidget {
 
 class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
   bool _saving = false;
+  bool _initialSelectionResolved = false;
+  String? _selectedEncounterId;
+
+  void _resolveInitialSelection(TrailCatalog? catalog) {
+    if (_initialSelectionResolved ||
+        widget.initialEncounterId == null ||
+        catalog == null) {
+      return;
+    }
+    _initialSelectionResolved = true;
+    final String id = widget.initialEncounterId!;
+    if (catalog.encounters.any((TrailEncounter item) => item.id == id)) {
+      _selectedEncounterId = id;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final TrailCatalog? catalog = ref.watch(catalogProvider).valueOrNull;
     final List<UnlockedEncounter> unlocked =
         ref.watch(unlockedEncountersProvider).valueOrNull ??
@@ -44,7 +65,6 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
     final UserSettings settings =
         ref.watch(settingsProvider).valueOrNull ?? UserSettings.defaults();
     final EncounterBookFilter filter = ref.watch(encounterBookFilterProvider);
-    final String? selectedId = ref.watch(encounterSelectionProvider);
 
     if (catalog == null) {
       return ColoredBox(
@@ -57,10 +77,11 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
       for (final UnlockedEncounter item in unlocked)
         item.encounterId: item.obtainedAt,
     };
+    _resolveInitialSelection(catalog);
     TrailEncounter? selected;
-    if (selectedId != null) {
+    if (_selectedEncounterId != null) {
       for (final TrailEncounter encounter in catalog.encounters) {
-        if (encounter.id == selectedId) {
+        if (encounter.id == _selectedEncounterId) {
           selected = encounter;
           break;
         }
@@ -68,13 +89,16 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
     }
 
     return FullscreenPage(
-      title: '奇遇明信片册 (${unlocked.length}/${catalog.encounters.length})',
-      subtitle: '基地 · 明信片架',
+      title: l10n.collectionEncounterBookTitle(
+        unlocked.length,
+        catalog.encounters.length,
+      ),
+      subtitle: l10n.collectionEncounterBookSubtitle,
       onClose: _close,
       trailing: selected == null
           ? null
           : AppButton(
-              label: '保存明信片 PNG',
+              label: l10n.collectionSavePostcardPng,
               variant: AppButtonVariant.outline,
               height: 40,
               icon: const Icon(LucideIcons.download, size: 14),
@@ -94,6 +118,7 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
     EncounterBookFilter filter,
     DesignTokens tokens,
   ) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final List<TrailEncounter> filtered = catalog.encounters
         .where((TrailEncounter encounter) {
           switch (filter) {
@@ -127,12 +152,17 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
             border: Border.all(color: tokens.hairline),
           ),
           child: AppSegmentedControl<EncounterBookFilter>(
-            label: '明信片筛选',
+            label: l10n.collectionPostcardFilter,
             expand: true,
             value: filter,
             options: <EncounterBookFilter, String>{
               for (final EncounterBookFilter item in EncounterBookFilter.values)
-                item: item.label,
+                item: switch (item) {
+                  EncounterBookFilter.all => l10n.collectionFilterAll,
+                  EncounterBookFilter.wildlife => l10n.collectionFilterWildlife,
+                  EncounterBookFilter.vista => l10n.collectionFilterVista,
+                  EncounterBookFilter.unlocked => l10n.collectionFilterUnlocked,
+                },
             },
             onChanged: (EncounterBookFilter item) =>
                 ref.read(encounterBookFilterProvider.notifier).select(item),
@@ -152,7 +182,7 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
                 Icon(LucideIcons.eye, size: 26, color: tokens.inkMuted),
                 const SizedBox(height: 8),
                 Text(
-                  '暂无已解锁的明信片',
+                  l10n.collectionNoUnlockedPostcards,
                   style: AppTextStyles.sans(
                     size: 14,
                     weight: FontWeight.w500,
@@ -161,7 +191,7 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '每次专注抵达路线沿途里程碑时，将自动收录野生物与山野风景明信片。',
+                  l10n.collectionEncounterEmptyHint,
                   textAlign: TextAlign.center,
                   style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
                 ),
@@ -178,9 +208,9 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
                   Expanded(
                     child: obtainedAt.containsKey(row[i].id)
                         ? GestureDetector(
-                            onTap: () => ref
-                                .read(encounterSelectionProvider.notifier)
-                                .select(row[i].id),
+                            onTap: () => setState(
+                              () => _selectedEncounterId = row[i].id,
+                            ),
                             behavior: HitTestBehavior.opaque,
                             child: EncounterPostcardCard(
                               encounter: row[i],
@@ -226,17 +256,17 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
     DesignTokens tokens,
   ) {
     final Route? route = catalog.routeById(encounter.routeId);
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
       children: <Widget>[
         Row(
           children: <Widget>[
             GestureDetector(
-              onTap: () =>
-                  ref.read(encounterSelectionProvider.notifier).select(null),
+              onTap: () => setState(() => _selectedEncounterId = null),
               behavior: HitTestBehavior.opaque,
               child: Text(
-                '← 返回明信片架',
+                l10n.collectionBackToPostcards,
                 style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
               ),
             ),
@@ -244,8 +274,11 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
             GestureDetector(
               onTap: () => _sharePostcard(
                 encounter,
-                route?.name ?? '山野路线',
-                ref.read(settingsProvider).valueOrNull?.nickname ?? '山行者',
+                route?.name ?? l10n.collectionFallbackRoute,
+                displayNickname(
+                  AppLocalizations.of(context),
+                  ref.read(settingsProvider).valueOrNull?.nickname,
+                ),
               ),
               child: Container(
                 padding: const EdgeInsets.symmetric(
@@ -261,7 +294,7 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
                     Icon(LucideIcons.share, size: 14, color: tokens.inkPrimary),
                     const SizedBox(width: 5),
                     Text(
-                      '分享',
+                      l10n.commonShare,
                       style: AppTextStyles.sans(
                         size: 12,
                         weight: FontWeight.w500,
@@ -298,7 +331,7 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
                 border: Border.all(color: tokens.hairline),
               ),
               child: Text(
-                '查看对应路线：${route.name} →',
+                l10n.collectionViewRoute(route.name),
                 style: AppTextStyles.sans(
                   size: 12,
                   weight: FontWeight.w500,
@@ -318,19 +351,23 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
     String nickname,
   ) async {
     setState(() => _saving = true);
+    final AppLocalizations l10n = AppLocalizations.of(context);
     try {
       final Uint8List bytes = await renderEncounterPostcardPng(
         encounter: encounter,
-        routeName: catalog.routeById(encounter.routeId)?.name ?? '山野路线',
+        routeName:
+            catalog.routeById(encounter.routeId)?.name ??
+            l10n.collectionFallbackRoute,
         nickname: nickname,
+        l10n: l10n,
       );
       await savePngToGallery(bytes, name: 'focustrail-${encounter.id}');
       if (!mounted) return;
-      _toast('已保存明信片到相册');
+      _toast(l10n.collectionPostcardSaved);
     } on GalleryPermissionDenied {
-      if (mounted) _toast('未获得相册保存权限');
+      if (mounted) _toast(l10n.collectionGalleryPermissionDenied);
     } catch (error) {
-      if (mounted) _toast('保存失败：$error');
+      if (mounted) _toast(l10n.collectionSaveFailed(error.toString()));
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -341,11 +378,13 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
     String routeName,
     String nickname,
   ) async {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     try {
       final Uint8List bytes = await renderEncounterPostcardPng(
         encounter: encounter,
         routeName: routeName,
         nickname: nickname,
+        l10n: l10n,
       );
       await sharePng(
         bytes,
@@ -353,7 +392,7 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
         text: '${encounter.title} · ${encounter.subtitle}',
       );
     } catch (error) {
-      if (mounted) _toast('分享失败：$error');
+      if (mounted) _toast(l10n.collectionShareFailed(error.toString()));
     }
   }
 
@@ -363,7 +402,6 @@ class _EncounterBookViewState extends ConsumerState<EncounterBookView> {
 
   void _close() {
     ref.read(overlayControllerProvider.notifier).closeIfContains<BookOverlay>();
-    ref.read(encounterSelectionProvider.notifier).select(null);
   }
 }
 
@@ -383,6 +421,7 @@ class _LockedEncounterTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool wildlife = encounter.kind == EncounterKind.wildlife;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
@@ -411,7 +450,9 @@ class _LockedEncounterTile extends StatelessWidget {
               ),
               const SizedBox(height: 26),
               Text(
-                wildlife ? '未邂逅生灵' : '未邂逅胜景',
+                wildlife
+                    ? l10n.collectionEncounterNotMetWildlife
+                    : l10n.collectionEncounterNotMetVista,
                 style: AppTextStyles.editorial(
                   size: 12,
                   weight: FontWeight.w600,
@@ -420,7 +461,10 @@ class _LockedEncounterTile extends StatelessWidget {
               ),
               const SizedBox(height: 3),
               Text(
-                '抵达「${route?.name ?? '山路'} · ${encounter.milestoneName}」解锁',
+                l10n.collectionEncounterUnlockHint(
+                  route?.name ?? l10n.collectionFallbackTrail,
+                  encounter.milestoneName,
+                ),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.sans(

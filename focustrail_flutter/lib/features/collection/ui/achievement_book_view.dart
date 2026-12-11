@@ -12,6 +12,7 @@ import '../../../core/widgets/fullscreen_page.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/achievement.dart';
 import '../../../domain/models/catalog.dart';
+import '../../../l10n/generated/app_localizations.dart';
 
 /// 壁炉微光 · 成就图鉴（对齐 `CollectionModals.tsx` 的 `AchievementBookModal`）。
 class AchievementBookView extends ConsumerWidget {
@@ -20,6 +21,7 @@ class AchievementBookView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final TrailCatalog? catalog = ref.watch(catalogProvider).valueOrNull;
     final List<AchievementProgress> progress = ref.watch(
       achievementProgressProvider,
@@ -33,8 +35,8 @@ class AchievementBookView extends ConsumerWidget {
     }
 
     return FullscreenPage(
-      title: '成就图鉴',
-      subtitle: '壁炉微光 · 历程印记',
+      title: l10n.collectionAchievementTitle,
+      subtitle: l10n.collectionAchievementSubtitle,
       onClose: () => ref
           .read(overlayControllerProvider.notifier)
           .closeIfContains<BookOverlay>(),
@@ -80,6 +82,7 @@ class _AchievementCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final int current = progress?.current ?? 0;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final bool unlocked = progress?.unlocked ?? false;
     final double pct = achievement.target <= 0
         ? 0
@@ -149,8 +152,11 @@ class _AchievementCard extends StatelessWidget {
           AppProgress(
             value: pct / 100,
             height: 4,
-            semanticsLabel:
-                '${achievement.title}进度 $current/${achievement.target}',
+            semanticsLabel: l10n.collectionAchievementProgressSemantics(
+              achievement.title,
+              current,
+              achievement.target,
+            ),
           ),
         ],
       ),

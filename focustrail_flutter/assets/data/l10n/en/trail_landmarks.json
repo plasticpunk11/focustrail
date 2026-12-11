@@ -1,0 +1,147 @@
+{
+  "landmarks": [
+    {
+      "id": "lm-wugong-peak",
+      "name": "Bahe Peak Summit",
+      "subtitle": "Highest peak of the Luoxiao Range's northern section"
+    },
+    {
+      "id": "lm-wugong-fayun",
+      "name": "Fayunjie Meadow Ridge",
+      "subtitle": "Vast alpine meadow plateau"
+    },
+    {
+      "id": "lm-wugong-town",
+      "name": "Pingxiang Luxi River Valley",
+      "subtitle": "Supply stop on Wugong Mountain's north slope"
+    },
+    {
+      "id": "lm-xs-guixiao",
+      "name": "Xianglu Peak · Guixiao Rock",
+      "subtitle": "West Hills panorama, Beijing to the east"
+    },
+    {
+      "id": "lm-xs-park",
+      "name": "Xishan National Forest Park",
+      "subtitle": "Chinese pine and smoke-tree forest"
+    },
+    {
+      "id": "lm-fuji-crater",
+      "name": "Mount Fuji Crater · Ohachi Circuit",
+      "subtitle": "Main crater of Japan's highest peak"
+    },
+    {
+      "id": "lm-fuji-kawaguchi",
+      "name": "Lake Kawaguchi Basin View",
+      "subtitle": "Fuji Five Lakes natural belt"
+    },
+    {
+      "id": "lm-camino-river",
+      "name": "Miño River Valley",
+      "subtitle": "Watershed of the old Belesar stone bridge"
+    },
+    {
+      "id": "lm-camino-cathedral",
+      "name": "Santiago Old Town Square",
+      "subtitle": "UNESCO World Heritage pilgrimage endpoint"
+    },
+    {
+      "id": "lm-gedisi-zheduo",
+      "name": "Zheduo Pass Snow Peaks",
+      "subtitle": "Headwaters west of Kham's first pass"
+    },
+    {
+      "id": "lm-gedisi-stream",
+      "name": "Zheduo Glacial Meltwater Stream",
+      "subtitle": "Fir and moss gorge"
+    },
+    {
+      "id": "lm-yubeng-kawagarbo",
+      "name": "Kawagarbo Peak",
+      "subtitle": "Main peak of Meili Snow Mountain (6,740 m)"
+    },
+    {
+      "id": "lm-yubeng-lancang",
+      "name": "Lancang River Grand Canyon",
+      "subtitle": "Valley east of Feilai Temple, Deqin"
+    },
+    {
+      "id": "lm-kailash-summit",
+      "name": "Mount Kailash",
+      "subtitle": "Sacred peak of the Gangdise Range (6,656 m)"
+    },
+    {
+      "id": "lm-kailash-manasarovar",
+      "name": "Toward Lake Manasarovar",
+      "subtitle": "One of Tibet's three great sacred lakes"
+    },
+    {
+      "id": "lm-ebc-everest",
+      "name": "Everest Summit",
+      "subtitle": "Highest point on Earth · Sagarmatha"
+    },
+    {
+      "id": "lm-ebc-amadablam",
+      "name": "Ama Dablam",
+      "subtitle": "Pyramidal peak of the Khumbu Valley"
+    },
+    {
+      "id": "lm-tmb-montblanc",
+      "name": "Mont Blanc Summit",
+      "subtitle": "Highest peak of the Western Alps"
+    },
+    {
+      "id": "lm-tmb-chamonix",
+      "name": "Chamonix Glacier Valley",
+      "subtitle": "Mountaineering capital of the French Alps"
+    },
+    {
+      "id": "lm-kula-summit",
+      "name": "Kula Kangri Snow Peaks",
+      "subtitle": "Main peak of Lhozhag's polar glaciers"
+    },
+    {
+      "id": "lm-kula-lake",
+      "name": "Pemaling Tso Sacred Lake",
+      "subtitle": "Soul lake of Guru Rinpoche"
+    }
+  ],
+  "regionPresets": [
+    {
+      "id": "global",
+      "label": "World overview"
+    },
+    {
+      "id": "china",
+      "label": "China's mountains"
+    },
+    {
+      "id": "himalaya",
+      "label": "Himalaya"
+    },
+    {
+      "id": "japan",
+      "label": "Mount Fuji"
+    },
+    {
+      "id": "alps",
+      "label": "Alps"
+    },
+    {
+      "id": "spain",
+      "label": "Camino de Santiago"
+    }
+  ],
+  "routeShortPlaceLabels": {
+    "wugongshan-classic": "Wugong Mountain · Pingxiang, Jiangxi",
+    "xiangshan-loop": "Xiangbala · West Hills, Beijing",
+    "fuji-yoshida": "Mount Fuji · Yamanashi, Japan",
+    "camino-sarria": "Santiago · Spain",
+    "gedisi-canyon": "Gedisi Canyon · Western Sichuan",
+    "yubeng-trek": "Yubeng Sacred Falls · Meili Snow Mountain",
+    "kailash-kora": "Mount Kailash · Ngari, Tibet",
+    "everest-ebc": "Everest Base Camp · Nepal",
+    "tour-du-mont-blanc": "Tour du Mont Blanc · France / Italy / Switzerland",
+    "kula-kangri": "Kula Kangri · Shannan, Tibet"
+  }
+}

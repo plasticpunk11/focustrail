@@ -53,6 +53,8 @@ MapLibre GL JS（无需修改 `web/index.html`）；瓦片与字体来自 OpenFr
 - `assets/images/`：9 张 jpg，从 Web 版 `src/assets/images` 原样复制。
 - `assets/mapstyles/`：由 `../tools/stylegen.mjs` 从 OpenFreeMap Liberty 派生：
   `soft_dark` / `soft_light`（探索等，扁平圆润）/ `nav_dark` / `nav_light`（专注页 3D 导航）。
+  运行底图为 GoMap 家族 `gomap_light` / `gomap_dark`（唯一样式，随主题深浅切换），
+  由 `node ../tools/bake_gomap_styles.js` 基于 `soft_light.json` 调色烘焙。
 - `assets/scene/cozyroom/`：CozyRoom 原样复用的 stage、七类家具与宝箱 PNG，共 9 张；
   `manifest.json` 记录尺寸与校验值。
 

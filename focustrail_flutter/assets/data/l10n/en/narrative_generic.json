@@ -1,0 +1,96 @@
+{
+  "segments": [
+    {
+      "placeLabel": "Along the way",
+      "weatherPool": [
+        "Sunny valley breeze",
+        "Ridge mist, light breeze"
+      ],
+      "journalTitles": [
+        "A short stretch of road",
+        "Leave your steps in the hills"
+      ],
+      "sensoryDetails": [
+        "The wind comes over from the far side of the mountain, and every footstep rings clear on the gravel. This path has no name, yet the focus settles deep.",
+        "Tree shadows shift from deep to light along the trail, and your breathing slowly falls into step with your feet."
+      ],
+      "reflectionHooks": [
+        "Where did you put your attention during this last stretch?",
+        "If you gave this stretch of road a name, what would it be?"
+      ],
+      "photoCaptions": [
+        "A quick shot: a nameless road, an earnest mind.",
+        "The view in the lens holds nothing back — and neither does the person who is focused."
+      ]
+    },
+    {
+      "placeLabel": "Midway",
+      "weatherPool": [
+        "Ridge mist, light breeze",
+        "Crisp forest breeze"
+      ],
+      "journalTitles": [
+        "The second leg",
+        "Let the road set the pace"
+      ],
+      "sensoryDetails": [
+        "The altitude climbs little by little and the air turns cooler. Time becomes honest when it is measured in steps.",
+        "A bird call sweeps past now and then, and your rhythm never breaks — that is no small thing."
+      ],
+      "reflectionHooks": [
+        "Was there a moment when you lost all track of time?",
+        "Who would you most want to see this stretch of focus?"
+      ],
+      "photoCaptions": [
+        "A shot mid-stride: the mountain says nothing, the walker keeps walking.",
+        "Wind, light, footsteps — all kept in this one frame."
+      ]
+    },
+    {
+      "placeLabel": "Ahead",
+      "weatherPool": [
+        "Crisp forest breeze",
+        "Sunny valley breeze"
+      ],
+      "journalTitles": [
+        "The third leg",
+        "Lighter with every step"
+      ],
+      "sensoryDetails": [
+        "The ground levels out and the view opens up. Here you quietly banked another stretch of focus.",
+        "Sunlight slips through the treetops and the shadows stretch long — like this stretch of time itself."
+      ],
+      "reflectionHooks": [
+        "Which part of the road has been the hardest so far?",
+        "After a rest, how do you want to finish the road ahead?"
+      ],
+      "photoCaptions": [
+        "Keep going: focus is a kind of scenery too.",
+        "This frame is for the you who keeps going."
+      ]
+    },
+    {
+      "placeLabel": "Near the finish",
+      "weatherPool": [
+        "Sunny valley breeze",
+        "Mountain wind at dusk"
+      ],
+      "journalTitles": [
+        "One last stretch",
+        "See this road through"
+      ],
+      "sensoryDetails": [
+        "The end of the road is near, but there is no need to hurry — focus itself has already arrived.",
+        "Look back the way you came, and you will be surprised how far you have walked."
+      ],
+      "reflectionHooks": [
+        "Sum up this focus session in a single sentence?",
+        "Once you head down, what would you like to do as steadily as you walked?"
+      ],
+      "photoCaptions": [
+        "A photo before the finish: the end of a road is the next departure.",
+        "Hold this moment: you finished this journey."
+      ]
+    }
+  ]
+}

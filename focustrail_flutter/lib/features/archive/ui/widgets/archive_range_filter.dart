@@ -6,6 +6,8 @@ import '../../../../core/theme/text_styles.dart';
 import '../../../../domain/models/enums.dart';
 import '../../../../domain/models/focus_tag.dart';
 import '../../../../domain/services/archive_analytics.dart';
+import '../../../../l10n/generated/app_localizations.dart';
+import '../archive_l10n.dart';
 
 class ArchiveRangeFilter extends StatelessWidget {
   const ArchiveRangeFilter({
@@ -23,23 +25,17 @@ class ArchiveRangeFilter extends StatelessWidget {
   final ValueChanged<StatsRange> onRangeChanged;
   final ValueChanged<String> onTagSelected;
 
-  static const Map<StatsRange, String> _rangeLabels = <StatsRange, String>{
-    StatsRange.day: '日',
-    StatsRange.week: '周',
-    StatsRange.month: '月',
-    StatsRange.year: '年',
-  };
-
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final Duration motion = _motion(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Semantics(
-          label: '统计范围',
+          label: l10n.archiveRangeSemantics,
           container: true,
           child: Container(
             padding: const EdgeInsets.all(4),
@@ -78,7 +74,7 @@ class ArchiveRangeFilter extends StatelessWidget {
                                 : null,
                           ),
                           child: Text(
-                            _rangeLabels[option]!,
+                            archiveRangeShortLabel(l10n, option),
                             style: AppTextStyles.sans(
                               size: 14,
                               weight: FontWeight.w500,
@@ -104,7 +100,7 @@ class ArchiveRangeFilter extends StatelessWidget {
               children: <Widget>[
                 _TagChip(
                   key: const ValueKey<String>('archive-tag-all'),
-                  label: '全部标签',
+                  label: l10n.archiveAllTags,
                   selected: tagFilter == ArchiveAnalytics.allTags,
                   tokens: tokens,
                   motion: motion,
@@ -113,7 +109,7 @@ class ArchiveRangeFilter extends StatelessWidget {
                 for (final FocusTag tag in tags)
                   _TagChip(
                     key: ValueKey<String>('archive-tag-${tag.id}'),
-                    label: tag.name,
+                    label: archiveFocusTagName(l10n, tag),
                     selected: tagFilter == tag.id,
                     tokens: tokens,
                     motion: motion,
@@ -129,7 +125,9 @@ class ArchiveRangeFilter extends StatelessWidget {
 
   Duration _motion(BuildContext context) {
     final MediaQueryData? media = MediaQuery.maybeOf(context);
-    return media != null && media.disableAnimations ? Duration.zero : FtMotion.instant;
+    return media != null && media.disableAnimations
+        ? Duration.zero
+        : FtMotion.instant;
   }
 }
 

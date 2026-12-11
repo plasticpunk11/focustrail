@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../l10n/generated/app_localizations.dart';
 import '../theme/design_tokens.dart';
 import '../theme/text_styles.dart';
 import 'app_icon_button.dart';
@@ -47,7 +48,7 @@ class FullscreenPage extends StatelessWidget {
                   AppIconButton(
                     key: const Key('fullscreen-back'),
                     icon: LucideIcons.arrowLeft,
-                    label: '返回',
+                    label: AppLocalizations.of(context).commonBack,
                     size: 20,
                     onPressed:
                         onClose ?? () => Navigator.of(context).maybePop(),

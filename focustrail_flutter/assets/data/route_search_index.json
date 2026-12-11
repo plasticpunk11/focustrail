@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "byId": {
+    "wugongshan-classic": [
+      "武功山经典穿越",
+      "Wugongshan Ridge Traverse",
+      "Wugong Mountain Classic Traverse",
+      "武功山クラシック縦走",
+      "武功山經典穿越"
+    ],
+    "xiangshan-loop": [
+      "京郊香八拉轻穿越",
+      "Xiangshan to Badachu",
+      "Xiangbala Light Loop, Beijing",
+      "北京郊外・香八拉ライトループ",
+      "京郊香八拉輕穿越"
+    ],
+    "gedisi-canyon": [
+      "格底斯峡谷轻徒步",
+      "Gedisi River Gorge",
+      "Gedisi Canyon Light Hike",
+      "格底斯峡谷ライトハイク",
+      "格底斯峽谷輕徒步"
+    ],
+    "yubeng-trek": [
+      "雨崩神瀑线",
+      "Yubeng Sacred Waterfall",
+      "Yubeng Sacred Falls Route",
+      "雨崩神瀑ルート",
+      "雨崩神瀑線"
+    ],
+    "kailash-kora": [
+      "冈仁波齐外圈转山",
+      "Mount Kailash Kora",
+      "Mount Kailash Outer Kora",
+      "カイラス山外圈コラ",
+      "岡仁波齊外圈轉山"
+    ],
+    "kula-kangri": [
+      "库拉冈日雪山环线",
+      "Kula Kangri Sanctuary",
+      "Kula Kangri Snow Peak Circuit",
+      "クラカンリ雪山環状ルート",
+      "庫拉岡日雪山環線"
+    ],
+    "kumano-nakahechi": [
+      "熊野古道中边路",
+      "Kumano Kodo Nakahechi",
+      "熊野古道中辺路",
+      "熊野古道中邊路"
+    ],
+    "nakasendo": [
+      "中山道马笼宿—妻笼宿",
+      "Nakasendo Magome–Tsumago",
+      "Nakasendo: Magome to Tsumago",
+      "中山道 馬籠宿〜妻籠宿",
+      "中山道馬籠宿—妻籠宿"
+    ],
+    "fuji-yoshida": [
+      "富士山吉田线",
+      "Mt. Fuji · Yoshida Trail",
+      "Mount Fuji Yoshida Trail",
+      "富士山吉田ルート",
+      "富士山吉田線"
+    ],
+    "tiger-leaping-gorge": [
+      "虎跳峡高路",
+      "Tiger Leaping Gorge High Trail",
+      "虎跳峡ハイトレイル",
+      "虎跳峽高路"
+    ],
+    "everest-ebc": [
+      "珠峰大本营徒步",
+      "Everest Base Camp Trek",
+      "エベレスト・ベースキャンプ・トレック",
+      "珠峰大本營徒步"
+    ],
+    "huangshan": [
+      "黄山核心景区步行线",
+      "Huangshan Scenic Area",
+      "Huangshan Core Scenic Walk",
+      "黄山中心景区トレイル",
+      "黃山核心景區步行線"
+    ],
+    "laugavegur": [
+      "冰岛劳加维格徒步",
+      "Laugavegur Trail",
+      "Laugavegur Trek, Iceland",
+      "アイスランド・ロイガベグール",
+      "冰島勞加維格徒步"
+    ],
+    "tour-du-mont-blanc": [
+      "环勃朗峰大环线 TMB",
+      "Tour du Mont Blanc",
+      "Tour du Mont Blanc (TMB)",
+      "モンブラン一周（TMB）",
+      "環勃朗峰大環線 TMB"
+    ],
+    "alta-via-1": [
+      "多洛米蒂高路一号",
+      "Alta Via 1",
+      "Alta Via 1, Dolomites",
+      "ドロミテ・アルタ・ヴィア1",
+      "多洛米蒂高路一號"
+    ],
+    "west-highland-way": [
+      "苏格兰西高地之路",
+      "West Highland Way",
+      "ウェスト・ハイランド・ウェイ",
+      "蘇格蘭西高地之路"
+    ],
+    "camino-frances": [
+      "法国之路 Camino Francés",
+      "Camino Francés",
+      "カミーノ・フランセス（フランス人の道）",
+      "法國之路 Camino Francés"
+    ],
+    "tre-cime": [
+      "三峰山环线",
+      "Tre Cime di Lavaredo Loop",
+      "Tre Cime Circuit",
+      "トレ・チーメ環状ルート",
+      "三峰山環線"
+    ],
+    "cinque-terre": [
+      "五渔村蓝色小径",
+      "Sentiero Azzurro",
+      "Cinque Terre Blue Trail",
+      "チンクエ・テッレ青の小道",
+      "五漁村藍色小徑"
+    ],
+    "mist-trail": [
+      "优胜美地迷雾瀑布步道",
+      "Yosemite Mist Trail",
+      "ヨセミテ・ミスト・トレイル",
+      "優勝美地迷霧瀑布步道"
+    ],
+    "south-kaibab": [
+      "大峡谷南凯巴布步道",
+      "South Kaibab Trail",
+      "Grand Canyon South Kaibab Trail",
+      "グランドキャニオン南カイバブ・トレイル",
+      "大峽谷南凱巴布步道"
+    ],
+    "zion-narrows": [
+      "锡安河床峡谷",
+      "The Narrows",
+      "Zion Narrows",
+      "ザイオン・ナローズ",
+      "錫安河床峽谷"
+    ],
+    "kalalau-trail": [
+      "纳帕利海岸步道",
+      "Kalalau Trail",
+      "Kalalau Trail, Na Pali Coast",
+      "ナ・パリ海岸カララウ・トレイル",
+      "納帕利海岸步道"
+    ],
+    "bryce-queens-garden": [
+      "布莱斯峡谷女王花园环线",
+      "Bryce Queen's Garden + Navajo Loop",
+      "Bryce Queens Garden Loop",
+      "ブライス・クイーンズガーデン環状路",
+      "布萊斯峽谷女王花園環線"
+    ],
+    "inca-trail": [
+      "印加古道经典线",
+      "Classic Inca Trail",
+      "インカ道クラシック",
+      "印加古道經典線"
+    ],
+    "w-trek": [
+      "百内国家公园 W 线",
+      "Torres del Paine W Trek",
+      "トーレス・デル・パイネ Wトレック",
+      "百內國家公園 W 線"
+    ],
+    "fitz-roy": [
+      "菲茨罗伊峰三湖线",
+      "Laguna de los Tres",
+      "Fitz Roy Three Lakes Trail",
+      "フィッツロイ三湖トレイル",
+      "菲茨羅伊峰三湖線"
+    ],
+    "santa-cruz-trek": [
+      "圣克鲁斯徒步",
+      "Santa Cruz Trek",
+      "サンタクルス・トレック",
+      "聖克魯斯徒步"
+    ],
+    "kilimanjaro-machame": [
+      "乞力马扎罗马查梅线",
+      "Kilimanjaro Machame Route",
+      "キリマンジャロ マチャメ・ルート",
+      "乞力馬紮羅馬查梅線"
+    ],
+    "table-mountain": [
+      "桌山普拉特克利普峡谷",
+      "Table Mountain Platteklip Gorge",
+      "テーブルマウンテン プラットクリップ峡谷",
+      "桌山普拉特克利普峽谷"
+    ],
+    "mount-toubkal": [
+      "图卜卡勒山经典登顶",
+      "Mount Toubkal",
+      "Mount Toubkal Classic Ascent",
+      "トゥブカル山クラシック登頂",
+      "圖卜卡勒山經典登頂"
+    ],
+    "milford-track": [
+      "米尔福德步道",
+      "Milford Track",
+      "ミルフォード・トラック",
+      "米爾福德步道"
+    ],
+    "overland-track": [
+      "塔斯马尼亚跨陆步道",
+      "Overland Track",
+      "Tasmanian Overland Track",
+      "タスマニア・オーバーランド・トラック",
+      "塔斯馬尼亞跨陸步道"
+    ],
+    "tongariro-crossing": [
+      "汤加里罗高山穿越",
+      "Tongariro Alpine Crossing",
+      "トンガリロ・アルパイン・クロッシング",
+      "湯加里羅高山穿越"
+    ],
+    "larapinta-trail": [
+      "拉拉平塔步道",
+      "Larapinta Trail",
+      "ララピンタ・トレイル"
+    ],
+    "great-ocean-walk": [
+      "大洋路步道",
+      "Great Ocean Walk",
+      "グレート・オーシャン・ウォーク"
+    ]
+  }
+}

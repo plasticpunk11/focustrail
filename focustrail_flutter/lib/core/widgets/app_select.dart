@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
+import '../../l10n/generated/app_localizations.dart';
+
 /// 标准下拉选择：shadcn ShadSelect 的薄封装。
 ///
 /// 5 个以上或长文案选项用它；2–4 个短选项用 [AppSegmentedControl]。
@@ -12,7 +14,7 @@ class AppSelect<T extends Object> extends StatelessWidget {
     required this.options,
     required this.onChanged,
     this.initialValue,
-    this.placeholder = '请选择',
+    this.placeholder,
     this.label,
     this.enabled = true,
     this.minWidth = 160,
@@ -22,7 +24,9 @@ class AppSelect<T extends Object> extends StatelessWidget {
   final Map<T, String> options;
   final ValueChanged<T> onChanged;
   final T? initialValue;
-  final String placeholder;
+
+  /// 为空时使用当前语言的「请选择」。
+  final String? placeholder;
   final String? label;
   final bool enabled;
   final double minWidth;
@@ -30,6 +34,8 @@ class AppSelect<T extends Object> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ShadThemeData theme = ShadTheme.of(context);
+    final String placeholder =
+        this.placeholder ?? AppLocalizations.of(context).commonPleaseSelect;
     return Semantics(
       label: label ?? placeholder,
       enabled: enabled,
@@ -38,6 +44,7 @@ class AppSelect<T extends Object> extends StatelessWidget {
         enabled: enabled,
         initialValue: initialValue,
         placeholder: Text(placeholder),
+
         onChanged: (T? value) {
           if (value != null) onChanged(value);
         },

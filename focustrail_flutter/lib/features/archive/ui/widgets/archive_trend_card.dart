@@ -7,6 +7,8 @@ import '../../../../core/theme/design_tokens.dart';
 
 import '../../../../core/theme/text_styles.dart';
 import '../../../../domain/services/archive_analytics.dart';
+import '../../../../l10n/generated/app_localizations.dart';
+import '../archive_l10n.dart';
 import 'archive_card.dart';
 
 class ArchiveTrendCard extends StatelessWidget {
@@ -28,20 +30,24 @@ class ArchiveTrendCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final Duration motion = _motion(context);
     final ArchiveTrendItem? selected = _selected(items, selectedBarKey);
     final String detail = selected == null
-        ? '轻触柱条查看时段明细'
-        : '${_labelOf(selected)} · ${selected.minutes} 分钟 · '
-              '${selected.sessionsCount} 次';
+        ? l10n.archiveTrendSelectHint
+        : l10n.archiveTrendDetail(
+            archiveTrendLabel(l10n, selected),
+            selected.minutes,
+            selected.sessionsCount,
+          );
 
     return ArchiveCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ArchiveSectionHead(
-            title: '专注趋势',
-            subtitle: '$rangeLabel · 单位：分钟',
+            title: l10n.archiveTrendTitle,
+            subtitle: l10n.archiveTrendSubtitle(rangeLabel),
             trailing: Icon(
               LucideIcons.barChart3,
               size: 17,
@@ -105,14 +111,6 @@ class ArchiveTrendCard extends StatelessWidget {
     return null;
   }
 
-  static String _labelOf(ArchiveTrendItem item) {
-    if (item.label.isNotEmpty) return item.label;
-    if (item.key.startsWith('hour-')) {
-      return '${item.key.substring(5)}时';
-    }
-    return item.key;
-  }
-
   static Duration _motion(BuildContext context) {
     final MediaQueryData? media = MediaQuery.maybeOf(context);
     return media != null && media.disableAnimations
@@ -146,8 +144,10 @@ class _TrendBar extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: '${item.label.isEmpty ? item.key : item.label} '
-          '${item.minutes} 分钟',
+      label: AppLocalizations.of(context).archiveTrendBarSemantics(
+        archiveTrendLabel(AppLocalizations.of(context), item),
+        item.minutes,
+      ),
       child: GestureDetector(
         key: ValueKey<String>('archive-trend-${item.key}'),
         behavior: HitTestBehavior.opaque,
@@ -197,7 +197,7 @@ class _TrendBar extends StatelessWidget {
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.center,
                 child: Text(
-                  item.label,
+                  archiveTrendAxisLabel(AppLocalizations.of(context), item),
                   maxLines: 1,
                   style: AppTextStyles.sans(
                     size: 11,

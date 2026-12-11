@@ -19,9 +19,11 @@ import '../../../data/providers.dart';
 import '../../../domain/catalog/cozy_outfit_catalog.dart';
 import '../../../domain/models/cozy_outfit.dart';
 import '../../../domain/models/cozy_profile.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../scene/cozy_room_palette.dart';
 import '../scene/iso_character_renderer.dart';
 import '../scene/iso_math.dart';
+import 'cozy_catalog_l10n.dart';
 
 /// 衣柜覆盖层：分类换装与实时 2.5D 角色预览。
 class CozyWardrobeView extends ConsumerStatefulWidget {
@@ -38,12 +40,13 @@ class _CozyWardrobeViewState extends ConsumerState<CozyWardrobeView> {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final AsyncValue<CozyProfile> profileAsync = ref.watch(cozyProfileProvider);
     final CozyProfile? profile = profileAsync.valueOrNull;
 
     return FullscreenPage(
-      title: '我的衣柜',
-      subtitle: '实时预览 · 换装后自动同步回卧室',
+      title: l10n.cozyWardrobeTitle,
+      subtitle: l10n.cozyWardrobeSubtitle,
       onClose: _close,
       child: profileAsync.isLoading
           ? const Center(child: AppSpinner(size: 24))
@@ -72,13 +75,13 @@ class _CozyWardrobeViewState extends ConsumerState<CozyWardrobeView> {
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: AppSegmentedControl<int>(
-                    label: '服饰分类',
+                    label: l10n.cozyWardrobeCategoryLabel,
                     value: _category,
-                    options: const <int, String>{
-                      0: '帽子',
-                      1: '发型',
-                      2: '上衣',
-                      3: '下装',
+                    options: <int, String>{
+                      0: l10n.cozyWardrobeCategoryHat,
+                      1: l10n.cozyWardrobeCategoryHair,
+                      2: l10n.cozyWardrobeCategoryTop,
+                      3: l10n.cozyWardrobeCategoryBottom,
                     },
                     onChanged: (int value) => setState(() => _category = value),
                   ),
@@ -92,13 +95,15 @@ class _CozyWardrobeViewState extends ConsumerState<CozyWardrobeView> {
                     separatorBuilder: (_, _) => const SizedBox(height: 10),
                     itemBuilder: (BuildContext context, int index) {
                       final CozyOutfitOption option = _options[index];
+                      final String optionName = cozyOutfitName(l10n, option.id);
                       final bool selected = _activeId(profile) == option.id;
                       final bool busy = _busyOptionId == option.id;
                       return AppActionSurface(
                         key: ValueKey<String>('outfit-option-${option.id}'),
                         enabled: !busy,
-                        semanticsLabel:
-                            '${option.label}${selected ? '，已穿戴' : ''}',
+                        semanticsLabel: selected
+                            ? l10n.cozyWardrobeWearing(optionName)
+                            : optionName,
                         onTap: () => _select(profile, option),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
@@ -122,7 +127,7 @@ class _CozyWardrobeViewState extends ConsumerState<CozyWardrobeView> {
                               const SizedBox(width: 14),
                               Expanded(
                                 child: Text(
-                                  option.label,
+                                  optionName,
                                   style: AppTextStyles.sans(
                                     size: 15,
                                     weight: FontWeight.w600,
@@ -196,10 +201,19 @@ class _CozyWardrobeViewState extends ConsumerState<CozyWardrobeView> {
     try {
       await ref.read(cozyRoomStoreProvider).updateOutfit(outfit);
       if (!mounted) return;
-      showAppToast(context, message: '已换上${option.label}');
+      showAppToast(
+        context,
+        message: AppLocalizations.of(context).cozyWardrobeEquipped(
+          cozyOutfitName(AppLocalizations.of(context), option.id),
+        ),
+      );
     } catch (_) {
       if (mounted) {
-        showAppToast(context, message: '换装失败，请重试', destructive: true);
+        showAppToast(
+          context,
+          message: AppLocalizations.of(context).cozyWardrobeUpdateFailed,
+          destructive: true,
+        );
       }
     } finally {
       if (mounted) setState(() => _busyOptionId = null);
@@ -217,20 +231,23 @@ class _WardrobeError extends StatelessWidget {
   final VoidCallback onRetry;
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        const Text('服饰加载失败'),
-        const SizedBox(height: 12),
-        AppButton(
-          label: '重试',
-          variant: AppButtonVariant.outline,
-          onPressed: onRetry,
-        ),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Text(l10n.cozyWardrobeLoadFailed),
+          const SizedBox(height: 12),
+          AppButton(
+            label: l10n.commonRetry,
+            variant: AppButtonVariant.outline,
+            onPressed: onRetry,
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _WardrobePreviewPainter extends CustomPainter {

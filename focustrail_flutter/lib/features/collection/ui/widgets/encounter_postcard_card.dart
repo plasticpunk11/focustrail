@@ -3,10 +3,10 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
-import '../../../../core/utils/format.dart';
 import '../../../../core/widgets/app_separator.dart';
 import '../../../../domain/models/encounter.dart';
 import '../../../../domain/models/enums.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../shared/painting/postcard_painter.dart';
 
 /// 奇遇明信片卡片（对齐 Web `EncounterPostcard.tsx`）。
@@ -27,6 +27,7 @@ class EncounterPostcardCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final Color skyTop = encounterColor(encounter.palette.skyTop);
     final Color skyBottom = encounterColor(encounter.palette.skyBottom);
     final bool wildlife = encounter.kind == EncounterKind.wildlife;
@@ -89,7 +90,9 @@ class EncounterPostcardCard extends StatelessWidget {
                       const SizedBox(width: 5),
                       Expanded(
                         child: Text(
-                          wildlife ? '沿途野生物' : '山野风光',
+                          wildlife
+                              ? l10n.collectionPostcardWildlife
+                              : l10n.collectionPostcardVista,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppTextStyles.sans(
@@ -166,7 +169,7 @@ class EncounterPostcardCard extends StatelessWidget {
                     children: <Widget>[
                       Expanded(
                         child: Text(
-                          routeName ?? '山野路线',
+                          routeName ?? l10n.collectionFallbackRoute,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppTextStyles.sans(
@@ -177,8 +180,8 @@ class EncounterPostcardCard extends StatelessWidget {
                       ),
                       Text(
                         obtainedAt == null
-                            ? '本次新收录'
-                            : formatDateZh(obtainedAt!),
+                            ? l10n.collectionNewlyCollected
+                            : _obtainedDate(l10n, obtainedAt!),
                         style: AppTextStyles.mono(
                           size: 11,
                           color: tokens.inkMuted,
@@ -193,4 +196,13 @@ class EncounterPostcardCard extends StatelessWidget {
       ),
     );
   }
+}
+
+String _obtainedDate(AppLocalizations l10n, String value) {
+  final DateTime? date = DateTime.tryParse(value);
+  if (date == null) {
+    return value.length >= 10 ? value.substring(0, 10) : value;
+  }
+  final DateTime local = date.toLocal();
+  return l10n.collectionObtainedDate(local);
 }

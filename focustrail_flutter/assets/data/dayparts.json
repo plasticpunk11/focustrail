@@ -1,0 +1,80 @@
+{
+  "dayparts": [
+    {
+      "id": "earlyMorning",
+      "startHour": 5,
+      "endHour": 10,
+      "label": "清晨",
+      "moodAdj": "清朗从容"
+    },
+    {
+      "id": "lateMorning",
+      "startHour": 10,
+      "endHour": 14,
+      "label": "午间",
+      "moodAdj": "饱满笃定"
+    },
+    {
+      "id": "afternoon",
+      "startHour": 14,
+      "endHour": 18,
+      "label": "午后",
+      "moodAdj": "沉静松弛"
+    },
+    {
+      "id": "evening",
+      "startHour": 18,
+      "endHour": 22,
+      "label": "暮色时分",
+      "moodAdj": "温和沉浸"
+    },
+    {
+      "id": "night",
+      "startHour": 22,
+      "endHour": 5,
+      "label": "深夜灯下",
+      "moodAdj": "专注清寂"
+    }
+  ],
+  "routeWeatherTiers": [
+    {
+      "minElevationM": 4500,
+      "label": "高寒清冽云线"
+    },
+    {
+      "minElevationM": 2500,
+      "label": "山脊薄雾微风"
+    },
+    {
+      "minElevationM": 900,
+      "label": "林间爽朗微风"
+    },
+    {
+      "minElevationM": 0,
+      "label": "晴朗谷地微风"
+    }
+  ],
+  "focusWeatherTiers": [
+    {
+      "minElevationM": 4500,
+      "label": "极地稀薄罡风"
+    },
+    {
+      "minElevationM": 3200,
+      "label": "高寒清冽云线"
+    },
+    {
+      "minElevationM": 1800,
+      "label": "山脊薄雾微风"
+    },
+    {
+      "minElevationM": 800,
+      "label": "苍翠林间微凉"
+    },
+    {
+      "minElevationM": 0,
+      "label": "晴朗谷地微风"
+    }
+  ],
+  "fallbackJournalTitleTemplate": "{place} · {daypart}手记"
+}

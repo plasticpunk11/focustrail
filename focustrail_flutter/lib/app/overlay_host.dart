@@ -104,20 +104,21 @@ class OverlayHost extends ConsumerWidget {
         return const CozyWardrobeView();
       case CozyCollectiblesOverlay():
         return const CozyCollectiblesView();
-      case CozyDiaryOverlay():
-        return const CozyDiaryView();
+      case CozyDiaryOverlay(:final initialTrailEntryId):
+        return CozyDiaryView(initialTrailEntryId: initialTrailEntryId);
       case CozyChestRewardOverlay(:final reward):
         return CozyChestRewardView(reward: reward);
-      case BookOverlay(:final BookKind kind):
+      case BookOverlay(:final BookKind kind, :final initialEncounterId):
         return switch (kind) {
           BookKind.souvenir => const SouvenirBookView(),
           BookKind.achievement => const AchievementBookView(),
-          BookKind.encounter => const EncounterBookView(),
+          BookKind.encounter =>
+            EncounterBookView(initialEncounterId: initialEncounterId),
         };
-      case BaseModalOverlay(:final BaseModalKind kind):
+      case BaseModalOverlay(:final BaseModalKind kind, :final initialPhotoId):
         return switch (kind) {
           BaseModalKind.journal => const JournalModal(),
-          BaseModalKind.photo => const PhotoAlbumModal(),
+          BaseModalKind.photo => PhotoAlbumModal(initialPhotoId: initialPhotoId),
           BaseModalKind.handbook => const BaseStatsModal(),
         };
     }

@@ -16,7 +16,9 @@ import '../../../domain/models/focus_session.dart';
 import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/services/archive_analytics.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../controller/archive_controller.dart';
+import 'archive_l10n.dart';
 import 'archive_palette.dart';
 import 'widgets/archive_empty_state.dart';
 import 'widgets/archive_header.dart';
@@ -36,12 +38,11 @@ class ArchiveView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final AsyncValue<List<FocusSession>> sessionsState = ref.watch(
       sessionsProvider,
     );
-    final AsyncValue<List<FocusTag>> tagsState = ref.watch(
-      focusTagsProvider,
-    );
+    final AsyncValue<List<FocusTag>> tagsState = ref.watch(focusTagsProvider);
     final AnalyticsFilter filter = ref.watch(analyticsFilterProvider);
     final ArchiveAnalyticsData data = ref.watch(analyticsDataProvider);
     final List<FocusTag> tags = tagsState.valueOrNull ?? const <FocusTag>[];
@@ -62,7 +63,7 @@ class ArchiveView extends ConsumerWidget {
         child: SafeArea(
           bottom: false,
           child: AppPage(
-            errorMessage: '专注记录加载失败',
+            errorMessage: l10n.archiveLoadFailed,
             onRetry: () => ref.invalidate(sessionsProvider),
             child: const SizedBox.shrink(),
           ),
@@ -90,11 +91,14 @@ class ArchiveView extends ConsumerWidget {
       unawaited(
         ArchiveRecordsSheet.show(
           context,
-          title: '${data.window.periodName}专注记录',
-          subtitle:
-              '${data.window.rangeLabel} · '
-              '${formatDurationMinutes(data.summary.totalMinutes)} · '
-              '${data.summary.count} 次',
+          title: l10n.archivePeriodRecordsTitle(
+            archivePeriodName(l10n, data.window.range),
+          ),
+          subtitle: l10n.archivePeriodRecordsSubtitle(
+            archiveRangeLabel(context, data.window),
+            formatDurationMinutes(data.summary.totalMinutes),
+            data.summary.count,
+          ),
           sessions: data.periodSessions,
           tags: tags,
         ),
@@ -114,10 +118,13 @@ class ArchiveView extends ConsumerWidget {
       unawaited(
         ArchiveRecordsSheet.show(
           context,
-          title: '${cell.label}专注记录',
-          subtitle:
-              '${formatDurationMinutes(summary.totalMinutes)} · '
-              '${summary.count} 次专注',
+          title: l10n.archiveDayRecordsTitle(
+            archiveDateLabel(context, cell.dateKey),
+          ),
+          subtitle: l10n.archiveDayRecordsSubtitle(
+            formatDurationMinutes(summary.totalMinutes),
+            summary.count,
+          ),
           sessions: daySessions,
           tags: tags,
         ),
@@ -127,23 +134,23 @@ class ArchiveView extends ConsumerWidget {
     final Widget emptyState;
     if (!data.hasAnySessions) {
       emptyState = ArchiveEmptyState(
-        title: '从一段专注开始',
-        description: '完成专注后，这里会显示时长趋势、坚持日历和专注时段。',
-        actionLabel: '开始专注',
+        title: l10n.archiveEmptyStartTitle,
+        description: l10n.archiveEmptyStartDescription,
+        actionLabel: l10n.archiveStartFocus,
         onAction: openDeparture,
       );
     } else if (!data.hasSessionsInRange) {
       emptyState = ArchiveEmptyState(
-        title: '这个时间段还没有专注记录',
-        description: '换一个时间范围，或从一段专注开始。',
-        actionLabel: '开始专注',
+        title: l10n.archiveEmptyRangeTitle,
+        description: l10n.archiveEmptyRangeDescription,
+        actionLabel: l10n.archiveStartFocus,
         onAction: openDeparture,
       );
     } else {
       emptyState = ArchiveEmptyState(
-        title: '当前筛选暂无记录',
-        description: '清除标签筛选，查看当前范围的全部记录。',
-        actionLabel: '清除筛选',
+        title: l10n.archiveEmptyFilteredTitle,
+        description: l10n.archiveEmptyFilteredDescription,
+        actionLabel: l10n.archiveClearTagFilter,
         onAction: controller.clearTagFilter,
       );
     }
@@ -185,7 +192,7 @@ class ArchiveView extends ConsumerWidget {
                 ArchiveTrendCard(
                   items: data.trendItems,
                   maxMinutes: data.maxTrendMinutes,
-                  rangeLabel: data.window.rangeLabel,
+                  rangeLabel: archiveRangeLabel(context, data.window),
                   selectedBarKey: filter.selectedBarKey,
                   onSelectBar: controller.toggleBar,
                 ),

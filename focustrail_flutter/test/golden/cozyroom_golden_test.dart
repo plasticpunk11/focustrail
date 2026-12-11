@@ -17,6 +17,7 @@ import 'package:focustrail_flutter/domain/models/route.dart';
 import 'package:focustrail_flutter/domain/models/user_settings.dart';
 import 'package:focustrail_flutter/features/cozyroom/scene/iso_room_canvas.dart';
 import 'package:focustrail_flutter/features/cozyroom/scene/sprite_catalog.dart';
+import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
 import 'package:focustrail_flutter/features/cozyroom/ui/collectibles_view.dart';
 import 'package:focustrail_flutter/features/cozyroom/ui/diary_view.dart';
 import 'package:focustrail_flutter/features/cozyroom/ui/wardrobe_view.dart';
@@ -184,6 +185,12 @@ Future<void> _pumpPage(
     UncontrolledProviderScope(
       container: container,
       child: ShadApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: const <Locale>[
+          Locale('zh'),
+          Locale('en'),
+          Locale('ja'),
+        ],
         theme: AppShadTheme.light,
         home: DesignTokensScope(
           tokens: DesignTokens.light,
@@ -230,12 +237,12 @@ Future<void> _loadAppFonts() async {
   await load('PlusJakartaSans', <String>[
     'assets/fonts/PlusJakartaSans-Variable.ttf',
   ]);
-  await load('NotoSansSC', <String>['assets/fonts/NotoSansSC-Variable.ttf']);
+  await load('NotoSansSC', <String>['assets/fonts/NotoSansSC-Subset.ttf']);
   await load('PlayfairDisplay', <String>[
     'assets/fonts/PlayfairDisplay-Variable.ttf',
     'assets/fonts/PlayfairDisplay-Italic-Variable.ttf',
   ]);
-  await load('NotoSerifSC', <String>['assets/fonts/NotoSerifSC-Variable.ttf']);
+  await load('NotoSerifSC', <String>['assets/fonts/NotoSerifSC-Subset.ttf']);
   await load('JetBrainsMono', <String>[
     'assets/fonts/JetBrainsMono-Variable.ttf',
   ]);

@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
+import '../theme/text_styles.dart';
 import 'app_spinner.dart';
 
 /// 标准按钮 variant：对应 shadcn Button 的语义变体。
@@ -42,31 +43,104 @@ class AppButton extends StatelessWidget {
 
   bool get _enabled => onPressed != null && !isBusy;
 
+  /// shadcn regular size 的按钮内容预算兜底值（horizontal 16 × 2）。
+  static const EdgeInsetsGeometry _fallbackPadding = EdgeInsets.symmetric(
+    horizontal: 16,
+  );
+
+  /// 图标占位的保守估计：Lucide 常用尺寸 + 8px 间距。
+  static const double _iconAllowance = 26;
+
   @override
   Widget build(BuildContext context) {
     final ShadThemeData theme = ShadTheme.of(context);
-    final Widget content = Semantics(
-      button: true,
-      enabled: _enabled,
-      label: semanticsLabel ?? label,
-      child: isBusy
-          ? const AppSpinner(size: 18)
-          : Row(
-              mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                if (icon != null) ...<Widget>[icon!, const SizedBox(width: 8)],
-                Text(
-                  label,
-                  style: labelColor == null
-                      ? theme.textTheme.p
-                      : theme.textTheme.p.copyWith(color: labelColor),
-                ),
-              ],
-            ),
-    );
+    final TextStyle labelStyle = labelColor == null
+        ? theme.textTheme.p
+        : theme.textTheme.p.copyWith(color: labelColor);
 
+    // 约束修正：shadcn 0.61.2 的按钮内部用 `Row(mainAxisSize: min)`
+    // 排布内容，Flutter 的 Flex 协议给非 flex 子项**无界主轴约束**，
+    // 文字拿不到「可用宽度」就不会收缩——一旦父级把按钮宽度掐死
+    // （如 Row 内 Expanded / 固定宽容器），较长文案（en）必然溢出。
+    // 对策：在约束进入 shadcn 之前用 LayoutBuilder 捕获可用宽度，
+    // 仅当文字自然宽度确实超出预算时，用 SizedBox 把有界预算
+    // 强行注入内部 Row（SizedBox 不受无界约束影响），再由
+    // FittedBox 等比缩小文字。父级未掐宽度时不干预，紧凑布局不变。
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final double? textBudget = _resolveTextBudget(context, theme, constraints);
+        final Widget labelWidget = textBudget == null
+            ? Text(label, style: labelStyle)
+            : SizedBox(
+                width: textBudget,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(label, style: labelStyle, maxLines: 1),
+                ),
+              );
+
+        final Widget content = Semantics(
+          button: true,
+          enabled: _enabled,
+          label: semanticsLabel ?? label,
+          child: isBusy
+              ? const AppSpinner(size: 18)
+              : Row(
+                  mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    if (icon != null) ...<Widget>[icon!, const SizedBox(width: 8)],
+                    labelWidget,
+                  ],
+                ),
+        );
+
+        return _buildButton(context, theme, content);
+      },
+    );
+  }
+
+  /// 计算文字可用预算；返回 null 表示无需干预（父级未掐宽度或文字放得下）。
+  double? _resolveTextBudget(
+    BuildContext context,
+    ShadThemeData theme,
+    BoxConstraints constraints,
+  ) {
+    if (isBusy || !constraints.maxWidth.isFinite) return null;
+
+    final EdgeInsets resolved =
+        (theme.buttonSizesTheme.regular?.padding ?? _fallbackPadding)
+            .resolve(TextDirection.ltr);
+    double budget = constraints.maxWidth - resolved.horizontal;
+    if (icon != null) budget -= _iconAllowance;
+    if (budget <= 0) return null;
+
+    final TextScaler scaler = MediaQuery.maybeTextScalerOf(context) ??
+        TextScaler.noScaling;
+    final TextPainter painter = TextPainter(
+      text: TextSpan(
+        text: label,
+        style: labelColor == null
+            ? theme.textTheme.p
+            : theme.textTheme.p.copyWith(color: labelColor),
+      ),
+      textDirection: TextDirection.ltr,
+      maxLines: 1,
+      textScaler: scaler,
+    )..layout();
+    if (painter.width <= budget) return null;
+    return budget;
+  }
+
+  Widget _buildButton(BuildContext context, ShadThemeData theme, Widget content) {
     final VoidCallback? action = _enabled ? onPressed : null;
+
+    // P5-4：实心/描边/危险按钮给语言相关的最小宽度（英文标签更长），
+    // 避免 en 下短标签过窄。link/ghost 是行内文字按钮，撑宽会挤坏
+    // 其所在的行内布局（如日程行的「编辑 / 删除」），故不施加。
+    final bool isInline =
+        variant == AppButtonVariant.link || variant == AppButtonVariant.ghost;
+
     final double? width = expand ? double.infinity : null;
     final Widget button = switch (variant) {
       AppButtonVariant.primary => ShadButton(
@@ -107,7 +181,10 @@ class AppButton extends StatelessWidget {
     };
 
     return ConstrainedBox(
-      constraints: BoxConstraints(minHeight: height),
+      constraints: BoxConstraints(
+        minHeight: height,
+        minWidth: expand || isInline ? 0 : AppTextStyles.minButtonWidth,
+      ),
       child: button,
     );
   }

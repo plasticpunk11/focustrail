@@ -26,7 +26,7 @@ import '../../../domain/models/enums.dart';
 import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/user_settings.dart';
-
+import '../../../l10n/generated/app_localizations.dart';
 
 /// 番茄周期 → 短歇分钟（对齐 design demo：15→3 / 25→5 / 50→10）。
 int _pomoBreakMinutes(int focusMinutes) => switch (focusMinutes) {
@@ -35,10 +35,10 @@ int _pomoBreakMinutes(int focusMinutes) => switch (focusMinutes) {
   _ => 5,
 };
 
-const Map<TimerMode, String> _timerModeHints = <TimerMode, String>{
-  TimerMode.countdown: '设定目标时长，走完自动结算',
-  TimerMode.countup: '不设目标，自由心流，随时停下结束',
-  TimerMode.pomodoro: '按固定节奏行军与歇脚，循环推进',
+String _timerModeHint(AppLocalizations l10n, TimerMode mode) => switch (mode) {
+  TimerMode.countdown => l10n.focusSessionTimerHintCountdown,
+  TimerMode.countup => l10n.focusSessionTimerHintCountup,
+  TimerMode.pomodoro => l10n.focusSessionTimerHintPomodoro,
 };
 
 /// 出发配置（底部抽屉，视觉对齐 design-demo `#depart`）。
@@ -63,6 +63,7 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
   int? _countdown;
   TimerMode? _timerMode;
   String? _tagId;
+  String? _planOccurrenceId;
   int _durationMinutes = 45;
   int _pomoPeriod = 25;
   bool? _focusModeSync;
@@ -84,6 +85,7 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
       if (pending.isFresh(DateTime.now())) {
         _durationMinutes = pending.durationMinutes.clamp(5, 240).toInt();
         _tagId = pending.tagId;
+        _planOccurrenceId = pending.planOccurrenceId;
         // 带时长出发默认用倒计时，保证预填时长可见、可直接出发。
         _timerMode = TimerMode.countdown;
       }
@@ -111,8 +113,7 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
 
   bool get _sync => _focusModeSync ?? _settings.focusModeSync;
 
-  List<FocusTag> get _tags =>
-      ref.watch(focusTagsProvider).valueOrNull ?? const <FocusTag>[];
+  List<FocusTag> get _tags => ref.watch(selectableFocusTagsProvider);
 
   String get _selectedTagId {
     final String? last =
@@ -185,6 +186,7 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
       durationMinutes: _mode == TimerMode.countup ? 240 : _durationMinutes,
       timerMode: _mode,
       tagId: _selectedTagId,
+      planOccurrenceId: _planOccurrenceId,
       ambientSound: AmbientSoundType.none,
       ambientMix: const AmbientMixLevels(),
       focusModeSync: _sync,
@@ -212,6 +214,7 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final AsyncValue<TrailCatalog> catalogState = ref.watch(catalogProvider);
     final Route? route = catalogState.valueOrNull?.routeById(widget.routeId);
 
@@ -290,7 +293,7 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
                           AppIconButton(
                             key: const Key('departure-close'),
                             icon: LucideIcons.arrowLeft,
-                            label: '关闭出发配置',
+                            label: l10n.focusSessionCloseDeparture,
                             size: 20,
                             onPressed: _close,
                           ),
@@ -302,21 +305,19 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
                         duration: const Duration(milliseconds: 240),
                         switchInCurve: Curves.easeOutCubic,
                         switchOutCurve: Curves.easeInCubic,
-                        transitionBuilder: (
-                          Widget child,
-                          Animation<double> animation,
-                        ) {
-                          return FadeTransition(
-                            opacity: animation,
-                            child: SlideTransition(
-                              position: Tween<Offset>(
-                                begin: const Offset(0.04, 0),
-                                end: Offset.zero,
-                              ).animate(animation),
-                              child: child,
-                            ),
-                          );
-                        },
+                        transitionBuilder:
+                            (Widget child, Animation<double> animation) {
+                              return FadeTransition(
+                                opacity: animation,
+                                child: SlideTransition(
+                                  position: Tween<Offset>(
+                                    begin: const Offset(0.04, 0),
+                                    end: Offset.zero,
+                                  ).animate(animation),
+                                  child: child,
+                                ),
+                              );
+                            },
                         child: KeyedSubtree(
                           key: ValueKey<int>(_step),
                           child: _step == 0
@@ -348,7 +349,7 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
                     mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
                       Text(
-                        '准备踏上山路',
+                        l10n.focusSessionReady,
                         style: AppTextStyles.sans(
                           size: 12,
                           letterSpacing: 2.4,
@@ -383,6 +384,7 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
   }
 
   Widget _buildTimerStep(DesignTokens tokens, Route route) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
       children: <Widget>[
@@ -397,11 +399,15 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
         const SizedBox(height: 20),
         Row(
           children: <Widget>[
-            _sectionLabel(tokens, LucideIcons.timer, '计时模式'),
+            _sectionLabel(
+              tokens,
+              LucideIcons.timer,
+              l10n.focusSessionTimerMode,
+            ),
             const Spacer(),
             if (_mode == TimerMode.countdown)
               Text(
-                '$_durationMinutes 分钟',
+                l10n.focusSessionDurationMinutes(_durationMinutes),
                 key: const Key('departure-duration-label'),
                 style: AppTextStyles.mono(
                   size: 14,
@@ -411,7 +417,7 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
               )
             else if (_mode == TimerMode.pomodoro)
               Text(
-                '$_pomoPeriod 分钟 / 轮',
+                l10n.focusSessionPomoPerRound(_pomoPeriod),
                 key: const Key('departure-pomo-label'),
                 style: AppTextStyles.mono(
                   size: 13,
@@ -425,16 +431,17 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
         AppSegmentedControl<TimerMode>(
           value: _mode,
           onChanged: _selectTimerMode,
-          options: const <TimerMode, String>{
-            TimerMode.countdown: '倒计时',
-            TimerMode.countup: '正计时',
-            TimerMode.pomodoro: '番茄',
+          expand: true,
+          options: <TimerMode, String>{
+            TimerMode.countdown: l10n.focusSessionTimerCountdown,
+            TimerMode.countup: l10n.focusSessionTimerCountup,
+            TimerMode.pomodoro: l10n.focusSessionTimerPomodoro,
           },
-          label: '计时模式',
+          label: l10n.focusSessionTimerMode,
         ),
         const SizedBox(height: 8),
         Text(
-          _timerModeHints[_mode] ?? '',
+          _timerModeHint(l10n, _mode),
           style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
         ),
         const SizedBox(height: 8),
@@ -451,8 +458,7 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
         else if (_mode == TimerMode.countup)
           _Panel(
             child: Text(
-              '从 00:00 开始自由向上计时（单次上限 240 分钟），'
-              '不被倒计时闹钟打断心流，随时点击「结束专注」按实际时长结算里程。',
+              l10n.focusSessionCountupDescription,
               style: AppTextStyles.sans(
                 size: 12,
                 height: 1.6,
@@ -485,16 +491,21 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
     List<FocusTag> tags,
     String selectedTagId,
   ) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
       children: <Widget>[
         Row(
           children: <Widget>[
-            _sectionLabel(tokens, LucideIcons.tag, '专注事务标签'),
+            _sectionLabel(
+              tokens,
+              LucideIcons.tag,
+              l10n.focusSessionTagsSection,
+            ),
             const Spacer(),
             AppButton(
               key: const Key('departure-toggle-add-tag'),
-              label: _addingTag ? '取消' : '新建标签',
+              label: _addingTag ? l10n.commonCancel : l10n.focusSessionNewTag,
               variant: AppButtonVariant.ghost,
               height: 32,
               icon: _addingTag
@@ -515,13 +526,13 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
                   maxLength: 10,
                   textInputAction: TextInputAction.done,
                   onSubmitted: (String _) => _createTag(),
-                  placeholder: '输入标签名（如：论文修改）',
+                  placeholder: l10n.focusSessionTagPlaceholder,
                 ),
               ),
               const SizedBox(width: 8),
               AppButton(
                 key: const Key('departure-add-tag'),
-                label: '添加',
+                label: l10n.commonAdd,
                 height: 40,
                 onPressed: _createTag,
               ),
@@ -541,7 +552,11 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
           onTap: () => setState(() => _devExpanded = !_devExpanded),
           child: Row(
             children: <Widget>[
-              _sectionLabel(tokens, LucideIcons.blocks, '开发者选项'),
+              _sectionLabel(
+                tokens,
+                LucideIcons.blocks,
+                l10n.focusSessionDeveloperOptions,
+              ),
               const Spacer(),
               Icon(
                 _devExpanded ? LucideIcons.chevronUp : LucideIcons.chevronDown,
@@ -558,9 +573,12 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
             child: Column(
               children: <Widget>[
                 _ConfigSwitchRow(
-                  title: '专注防分心监测',
-                  subtitle:
-                      '切出超过 ${_settings.graceSeconds <= 0 ? '关闭' : _settings.graceSeconds} 秒将温和暂停计时',
+                  title: l10n.focusSessionDistractionMonitor,
+                  subtitle: _settings.graceSeconds <= 0
+                      ? l10n.focusSessionDistractionOffHint
+                      : l10n.focusSessionDistractionHint(
+                          _settings.graceSeconds,
+                        ),
                   value: _sync,
                   onChanged: (bool value) =>
                       setState(() => _focusModeSync = value),
@@ -613,6 +631,7 @@ class _RouteRecap extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -631,8 +650,11 @@ class _RouteRecap extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          '${route.distanceKm.toStringAsFixed(1)} km · 难度 ${route.difficulty} · '
-          '建议 ${route.daysSuggested} 天',
+          l10n.focusSessionRouteMeta(
+            route.distanceKm.toStringAsFixed(1),
+            route.difficulty,
+            route.daysSuggested,
+          ),
           style: AppTextStyles.sans(size: 12, color: tokens.inkSecondary),
         ),
       ],
@@ -648,6 +670,7 @@ class _PartyInviteRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
@@ -679,7 +702,7 @@ class _PartyInviteRow extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   Text(
-                    '邀请好友一起',
+                    l10n.focusSessionInviteTitle,
                     style: AppTextStyles.sans(
                       size: 12.5,
                       weight: FontWeight.w600,
@@ -688,17 +711,14 @@ class _PartyInviteRow extends StatelessWidget {
                   ),
                   const SizedBox(height: 1),
                   Text(
-                    '选好路线后，拉朋友结伴同行',
-                    style: AppTextStyles.sans(
-                      size: 11,
-                      color: tokens.inkMuted,
-                    ),
+                    l10n.focusSessionInviteSubtitle,
+                    style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
                   ),
                 ],
               ),
             ),
             Text(
-              '邀请',
+              l10n.focusSessionInvite,
               style: AppTextStyles.sans(
                 size: 11.5,
                 weight: FontWeight.w600,
@@ -706,7 +726,11 @@ class _PartyInviteRow extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 2),
-            Icon(LucideIcons.chevronRight, size: 13, color: tokens.inkSecondary),
+            Icon(
+              LucideIcons.chevronRight,
+              size: 13,
+              color: tokens.inkSecondary,
+            ),
           ],
         ),
       ),
@@ -727,6 +751,7 @@ class _PomoRhythm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return _Panel(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -736,20 +761,24 @@ class _PomoRhythm extends StatelessWidget {
             runSpacing: 6,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: <Widget>[
-              _rhythmChip(tokens, '行军 $focusMinutes 分'),
+              _rhythmChip(tokens, l10n.focusSessionPomoFocus(focusMinutes)),
               Icon(LucideIcons.chevronRight, size: 14, color: tokens.inkMuted),
-              _rhythmChip(tokens, '歇脚 $breakMinutes 分'),
+              _rhythmChip(tokens, l10n.focusSessionPomoBreak(breakMinutes)),
               Text(
-                '× 4 轮',
+                l10n.focusSessionPomoRounds(4),
                 style: AppTextStyles.mono(size: 10.5, color: tokens.inkMuted),
               ),
               Icon(LucideIcons.chevronRight, size: 14, color: tokens.inkMuted),
-              _rhythmChip(tokens, '长歇 15 分', accent: true),
+              _rhythmChip(
+                tokens,
+                l10n.focusSessionPomoLongBreak(15),
+                accent: true,
+              ),
             ],
           ),
           const SizedBox(height: 10),
           Text(
-            '完成一轮行军自动进入歇脚，歇脚期间计时暂停、不产生行进里程。',
+            l10n.focusSessionPomoExplanation,
             style: AppTextStyles.sans(
               size: 11,
               height: 1.5,
@@ -819,10 +848,13 @@ class _TagChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return AppActionSurface(
       onTap: onTap,
       radius: 12,
-      semanticsLabel: '${tag.name}${selected ? '，已选中' : ''}',
+      semanticsLabel: selected
+          ? l10n.focusSessionTagSelected(tag.name)
+          : tag.name,
       child: Container(
         constraints: const BoxConstraints(minHeight: 38),
         padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -904,8 +936,8 @@ class _TagSelectorState extends State<_TagSelector> {
     extra: 24 + (tag.isCustom ? 17 : 0),
   );
 
-  double _moreWidth(int rest) => _measure(
-    '更多 +$rest',
+  double _moreWidth(AppLocalizations l10n, int rest) => _measure(
+    l10n.focusSessionMoreTags(rest),
     AppTextStyles.sans(size: 12, weight: FontWeight.w600),
     extra: 24,
   );
@@ -931,6 +963,7 @@ class _TagSelectorState extends State<_TagSelector> {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final List<FocusTag> tags = widget.tags;
     if (tags.isEmpty) return const SizedBox.shrink();
     return LayoutBuilder(
@@ -950,7 +983,7 @@ class _TagSelectorState extends State<_TagSelector> {
               for (final FocusTag tag in tags) _chip(tag),
               if (_expanded && !fitsTwoRows)
                 _MoreChip(
-                  label: '收起',
+                  label: l10n.commonCollapse,
                   onTap: () => setState(() => _expanded = false),
                 ),
             ],
@@ -962,7 +995,7 @@ class _TagSelectorState extends State<_TagSelector> {
           final int rest = tags.length - i;
           final List<double> candidate = <double>[
             ...widths.sublist(0, i),
-            _moreWidth(rest),
+            _moreWidth(l10n, rest),
           ];
           if (_rowsFor(candidate, maxWidth) <= 2) {
             displayCount = i;
@@ -976,7 +1009,7 @@ class _TagSelectorState extends State<_TagSelector> {
           children: <Widget>[
             for (final FocusTag tag in tags.take(displayCount)) _chip(tag),
             _MoreChip(
-              label: '更多 +$rest',
+              label: l10n.focusSessionMoreTags(rest),
               onTap: () => setState(() => _expanded = true),
             ),
           ],
@@ -1046,6 +1079,7 @@ class _DurationScrubber extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return AppScrubber(
       min: min,
       max: max,
@@ -1053,7 +1087,7 @@ class _DurationScrubber extends StatelessWidget {
       majorEvery: 30,
       value: value,
       onChanged: onChanged,
-      unitLabel: '小时:分钟',
+      unitLabel: l10n.focusSessionHoursMinutes,
       valueKey: const Key('duration-scrubber-value'),
       rulerKey: const Key('duration-scrubber-ruler'),
     );
@@ -1128,6 +1162,7 @@ class _SpeedRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 14),
       child: Row(
@@ -1141,7 +1176,7 @@ class _SpeedRow extends StatelessWidget {
                     Icon(LucideIcons.zap, size: 14, color: tokens.inkPrimary),
                     const SizedBox(width: 4),
                     Text(
-                      'Demo 行进倍速体验',
+                      l10n.focusSessionDemoSpeedTitle,
                       style: AppTextStyles.sans(
                         size: 12,
                         weight: FontWeight.w600,
@@ -1152,7 +1187,7 @@ class _SpeedRow extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '开启 60× 后 1 秒等于 1 分钟，便于快速体验里程碑奇遇',
+                  l10n.focusSessionDemoSpeedDescription,
                   style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
                 ),
               ],
@@ -1163,7 +1198,7 @@ class _SpeedRow extends StatelessWidget {
             value: value,
             onChanged: onChanged,
             options: const <int, String>{1: '1×', 60: '60×'},
-            label: 'Demo 行进倍速体验',
+            label: l10n.focusSessionDemoSpeedTitle,
           ),
         ],
       ),
@@ -1222,6 +1257,7 @@ class _WizardBottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
       decoration: BoxDecoration(
@@ -1238,7 +1274,7 @@ class _WizardBottomBar extends StatelessWidget {
       child: step == 0
           ? AppButton(
               key: const Key('departure-next'),
-              label: '下一步',
+              label: l10n.commonNext,
               expand: true,
               onPressed: onNext,
             )
@@ -1247,7 +1283,7 @@ class _WizardBottomBar extends StatelessWidget {
                 Expanded(
                   child: AppButton(
                     key: const Key('departure-back'),
-                    label: '上一步',
+                    label: l10n.commonPrevious,
                     variant: AppButtonVariant.outline,
                     onPressed: onBack,
                   ),
@@ -1257,7 +1293,7 @@ class _WizardBottomBar extends StatelessWidget {
                   flex: 2,
                   child: AppButton(
                     key: const Key('departure-launch'),
-                    label: '出发',
+                    label: l10n.focusSessionDepart,
                     expand: true,
                     onPressed: onLaunch,
                   ),
@@ -1276,6 +1312,7 @@ class _MissingRoute extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return ColoredBox(
       color: tokens.bgCanvas,
       child: Center(
@@ -1283,13 +1320,13 @@ class _MissingRoute extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Text(
-              '路线不存在或已下架',
+              l10n.focusSessionRouteMissing,
               style: AppTextStyles.sans(size: 14, color: tokens.inkSecondary),
             ),
             const SizedBox(height: 12),
             AppButton(
               key: const Key('departure-missing-back'),
-              label: '返回',
+              label: l10n.commonBack,
               variant: AppButtonVariant.ghost,
               onPressed: onBack,
             ),

@@ -1,0 +1,70 @@
+{
+  "dayparts": [
+    {
+      "id": "earlyMorning",
+      "label": "",
+      "moodAdj": ""
+    },
+    {
+      "id": "lateMorning",
+      "label": "",
+      "moodAdj": ""
+    },
+    {
+      "id": "afternoon",
+      "label": "",
+      "moodAdj": ""
+    },
+    {
+      "id": "evening",
+      "label": "",
+      "moodAdj": ""
+    },
+    {
+      "id": "night",
+      "label": "",
+      "moodAdj": ""
+    }
+  ],
+  "routeWeatherTiers": [
+    {
+      "label": "",
+      "moodAdj": ""
+    },
+    {
+      "label": "",
+      "moodAdj": ""
+    },
+    {
+      "label": "",
+      "moodAdj": ""
+    },
+    {
+      "label": "",
+      "moodAdj": ""
+    }
+  ],
+  "focusWeatherTiers": [
+    {
+      "label": "",
+      "moodAdj": ""
+    },
+    {
+      "label": "",
+      "moodAdj": ""
+    },
+    {
+      "label": "",
+      "moodAdj": ""
+    },
+    {
+      "label": "",
+      "moodAdj": ""
+    },
+    {
+      "label": "",
+      "moodAdj": ""
+    }
+  ],
+  "fallbackJournalTitleTemplate": ""
+}

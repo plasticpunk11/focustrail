@@ -84,6 +84,7 @@ class CozyRoomSpritePack {
   ui.Image imageFor(CozyFurnitureType type) {
     final ui.Image? image = furniture[type];
     if (image == null) {
+      // i18n-ignore: 内部异常消息
       throw StateError('缺少 ${type.assetName}，不能回退到其它家具贴图');
     }
     return image;
@@ -96,6 +97,7 @@ class CozyRoomSpriteLoadException implements Exception {
   final String assetPath;
 
   @override
+  // i18n-ignore: 内部异常消息
   String toString() => '无法加载 CozyRoom 场景资源：$assetPath';
 }
 

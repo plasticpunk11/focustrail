@@ -1,0 +1,61 @@
+{
+  "dayparts": [
+    {
+      "id": "earlyMorning",
+      "label": "早朝",
+      "moodAdj": "爽やかで余裕のある"
+    },
+    {
+      "id": "lateMorning",
+      "label": "昼",
+      "moodAdj": "充実して確かな"
+    },
+    {
+      "id": "afternoon",
+      "label": "午後",
+      "moodAdj": "静かでゆるやかな"
+    },
+    {
+      "id": "evening",
+      "label": "夕暮れ時",
+      "moodAdj": "穏やかで没入感のある"
+    },
+    {
+      "id": "night",
+      "label": "深夜の灯りの下で",
+      "moodAdj": "集中と静けさ"
+    }
+  ],
+  "routeWeatherTiers": [
+    {
+      "label": "高寒の澄み切った雲の線"
+    },
+    {
+      "label": "稜線の薄霧とそよ風"
+    },
+    {
+      "label": "森の中の爽やかなそよ風"
+    },
+    {
+      "label": "晴れた谷のそよ風"
+    }
+  ],
+  "focusWeatherTiers": [
+    {
+      "label": "極地の希薄な強風"
+    },
+    {
+      "label": "高寒の澄み切った雲の線"
+    },
+    {
+      "label": "稜線の薄霧とそよ風"
+    },
+    {
+      "label": "深緑の森の微かな冷たさ"
+    },
+    {
+      "label": "晴れた谷のそよ風"
+    }
+  ],
+  "fallbackJournalTitleTemplate": "{place} · {daypart}の手記"
+}

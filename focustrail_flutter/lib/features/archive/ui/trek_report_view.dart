@@ -17,13 +17,14 @@ import '../../../core/widgets/app_spinner.dart';
 import '../../../core/widgets/fullscreen_page.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/catalog.dart';
-import '../../../domain/models/enums.dart';
 import '../../../domain/models/focus_session.dart';
 import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/map/trail_map.dart';
+import 'archive_l10n.dart';
 
 /// 旅程报告覆盖层（Phase 7：替代 Phase 4 的页级回放入口）。
 ///
@@ -52,6 +53,7 @@ class _TrekReportViewState extends ConsumerState<TrekReportView> {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final TrailCatalog? catalog = ref.watch(catalogProvider).valueOrNull;
     final List<Trek> treks =
         ref.watch(treksProvider).valueOrNull ?? const <Trek>[];
@@ -93,7 +95,7 @@ class _TrekReportViewState extends ConsumerState<TrekReportView> {
 
     return FullscreenPage(
       title: route.name,
-      subtitle: '旅程报告',
+      subtitle: l10n.archiveReportSubtitle,
       onClose: _close,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
@@ -111,12 +113,10 @@ class _TrekReportViewState extends ConsumerState<TrekReportView> {
                     height: 230,
                     child: TrailMap(
                       mode: TrailMapMode.replay,
-                      mapStyle: settings.mapStyle,
                       theme: settings.theme,
                       route: route,
                       landmarks: catalog.landmarks,
                       walkedMeters: _replayMeters,
-                      onChangeMapStyle: _onMapStyle,
                       controlsInsets: const EdgeInsets.only(top: 10, right: 10),
                     ),
                   ),
@@ -133,9 +133,10 @@ class _TrekReportViewState extends ConsumerState<TrekReportView> {
                       children: <Widget>[
                         Expanded(
                           child: Text(
-                            '回放进度：'
-                            '${(_replayMeters / 1000).toStringAsFixed(2)} / '
-                            '${route.distanceKm.toStringAsFixed(1)} km',
+                            l10n.archiveReplayProgress(
+                              (_replayMeters / 1000).toStringAsFixed(2),
+                              route.distanceKm.toStringAsFixed(1),
+                            ),
                             style: AppTextStyles.mono(
                               size: 11,
                               color: tokens.inkSecondary,
@@ -143,7 +144,9 @@ class _TrekReportViewState extends ConsumerState<TrekReportView> {
                           ),
                         ),
                         AppButton(
-                          label: _isReplaying ? '重播中' : '回放轨迹',
+                          label: _isReplaying
+                              ? l10n.archiveReplaying
+                              : l10n.archiveReplay,
                           height: 32,
                           icon: Icon(
                             _isReplaying
@@ -169,7 +172,7 @@ class _TrekReportViewState extends ConsumerState<TrekReportView> {
                       : _replayMeters / route.totalMeters,
                 )
                 .toDouble(),
-            semanticsLabel: '回放进度',
+            semanticsLabel: l10n.archiveReplaySemantics,
             onChanged: (double value) {
               _timer?.cancel();
               setState(() {
@@ -183,29 +186,32 @@ class _TrekReportViewState extends ConsumerState<TrekReportView> {
             children: <Widget>[
               _Metric(
                 tokens: tokens,
-                label: '总投入',
+                label: l10n.archiveTotalInvestment,
                 value: formatDurationCompact(trek.focusSecondsTotal),
               ),
               const SizedBox(width: 10),
               _Metric(
                 tokens: tokens,
-                label: '分心次数',
-                value: '${trek.distractionCount} 次',
+                label: l10n.archiveDistractionCount,
+                value: l10n.archiveCountTimes(trek.distractionCount),
               ),
               const SizedBox(width: 10),
               _Metric(
                 tokens: tokens,
-                label: '放弃断点',
-                value: '${trek.abandonCount} 次',
+                label: l10n.archiveAbandonCount,
+                value: l10n.archiveCountTimes(trek.abandonCount),
               ),
             ],
           ),
           const SizedBox(height: 20),
-          const AppSectionHeader(title: '专注分段记录', showDivider: false),
+          AppSectionHeader(
+            title: l10n.archiveSessionSegments,
+            showDivider: false,
+          ),
           const SizedBox(height: 10),
           if (reportSessions.isEmpty)
             Text(
-              '暂无分段明细',
+              l10n.archiveNoSegments,
               style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
             )
           else
@@ -226,7 +232,11 @@ class _TrekReportViewState extends ConsumerState<TrekReportView> {
                     if (index > 0) const AppSeparator(),
                     _SessionRow(
                       session: reportSessions[index],
-                      tagName: _tagName(tags, reportSessions[index].tagId),
+                      tagName: _tagName(
+                        l10n,
+                        tags,
+                        reportSessions[index].tagId,
+                      ),
                       tokens: tokens,
                     ),
                   ],
@@ -238,27 +248,17 @@ class _TrekReportViewState extends ConsumerState<TrekReportView> {
     );
   }
 
-  String _tagName(List<FocusTag> tags, String? tagId) {
+  String _tagName(AppLocalizations l10n, List<FocusTag> tags, String? tagId) {
     for (final FocusTag tag in tags) {
-      if (tag.id == tagId) return tag.name;
+      if (tag.id == tagId) return archiveFocusTagName(l10n, tag);
     }
-    return '静心探索';
+    return l10n.settlementDefaultTag;
   }
 
   void _close() {
     ref
         .read(overlayControllerProvider.notifier)
         .close(TrekReportOverlay(trekId: widget.trekId));
-  }
-
-  void _onMapStyle(MapStyle style) {
-    unawaited(
-      ref
-          .read(focusStoreProvider)
-          .updateSettings(
-            (UserSettings current) => current.copyWith(mapStyle: style),
-          ),
-    );
   }
 
   void _toggleReplay(Route route) {
@@ -305,12 +305,12 @@ class _MissingReport extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
               Text(
-                '报告已不存在',
+                AppLocalizations.of(context).archiveReportMissing,
                 style: AppTextStyles.sans(size: 14, color: tokens.inkSecondary),
               ),
               const SizedBox(height: 12),
               AppButton(
-                label: '返回',
+                label: AppLocalizations.of(context).commonBack,
                 variant: AppButtonVariant.ghost,
                 onPressed: onClose,
               ),
@@ -380,7 +380,10 @@ class _SessionRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DateTime? ended = DateTime.tryParse(session.endedAt)?.toLocal();
-    final String date = ended == null ? session.endedAt : formatMonthDay(ended);
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final String date = ended == null
+        ? session.endedAt
+        : archiveMediumDate(l10n, ended);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12),
       child: Row(
@@ -399,8 +402,10 @@ class _SessionRow extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '有效 ${(session.effectiveSeconds / 60).round()} 分钟 · '
-                  '分心 ${session.distractCount} 次',
+                  l10n.archiveSessionDetail(
+                    (session.effectiveSeconds / 60).round(),
+                    session.distractCount,
+                  ),
                   style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
                 ),
               ],

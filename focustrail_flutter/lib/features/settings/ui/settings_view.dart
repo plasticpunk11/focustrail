@@ -5,12 +5,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/feedback/toast.dart';
+import '../../../core/l10n/app_locale.dart';
 import '../../../core/overlay/app_confirm.dart';
 import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/services/notification_permission.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_icon_button.dart';
+import '../../../core/widgets/app_sheet.dart';
 import '../../../core/widgets/app_spinner.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/app_state_data.dart';
@@ -22,6 +24,7 @@ import '../../../domain/models/journal_entry.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/trip_photo.dart';
 import '../../../domain/models/user_settings.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/painting/export.dart';
 import '../controller/settings_controller.dart';
 
@@ -45,6 +48,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final UserSettings? settings = ref.watch(settingsProvider).valueOrNull;
 
     if (settings == null) {
@@ -55,8 +59,12 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
     }
 
     final String accountText = settings.cloudSyncedEmail != null
-        ? '演示账号已连接 · 上次同步 ${settings.lastSyncedAt == null ? '刚刚' : _timeLabel(settings.lastSyncedAt!)}'
-        : '本地模式 · 数据仅保存在此设备';
+        ? l10n.settingsAccountDemoConnected(
+            settings.lastSyncedAt == null
+                ? l10n.settingsAccountJustNow
+                : _timeLabel(settings.lastSyncedAt!),
+          )
+        : l10n.settingsAccountLocalOnly;
 
     return ColoredBox(
       color: tokens.bgCanvas,
@@ -75,13 +83,13 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                     children: <Widget>[
                       _StProfile(
                         tokens: tokens,
-                        nickname: settings.nickname,
+                        nickname: displayNickname(l10n, settings.nickname),
                         accountText: accountText,
                         cloudConnected: settings.cloudSyncedEmail != null,
                         onSync: () => _toggleCloudSync(settings),
                       ),
                       _StSection(
-                        label: '专注',
+                        label: l10n.settingsSectionFocus,
                         meta: 'FOCUS',
                         tokens: tokens,
                         child: _StCard(
@@ -90,11 +98,13 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                             _StRow(
                               tokens: tokens,
                               icon: LucideIcons.target,
-                              title: '每日专注目标',
-                              subtitle: '按自己的节奏积累',
+                              title: l10n.settingsDailyGoalTitle,
+                              subtitle: l10n.settingsDailyGoalSubtitle,
                               trailing: _StStepper(
                                 tokens: tokens,
-                                value: '${settings.dailyGoalMinutes} 分',
+                                value: l10n.settingsDailyGoalValue(
+                                  settings.dailyGoalMinutes,
+                                ),
                                 onDecrement: settings.dailyGoalMinutes <= 15
                                     ? null
                                     : () => _update(
@@ -122,8 +132,8 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                             _StRow(
                               tokens: tokens,
                               icon: LucideIcons.timer,
-                              title: '切出宽限期',
-                              subtitle: '超过等待时间后记为一次分心',
+                              title: l10n.settingsGraceTitle,
+                              subtitle: l10n.settingsGraceSubtitle,
                             ),
                             _StSubBlock(
                               child: _StSeg<int>(
@@ -133,22 +143,22 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                                   (UserSettings c) =>
                                       c.copyWith(graceSeconds: seconds),
                                 ),
-                                options: const <int, String>{
-                                  10: '10 秒',
-                                  20: '20 秒',
-                                  60: '60 秒',
-                                  0: '关闭',
+                                options: <int, String>{
+                                  10: l10n.settingsGraceSeconds(10),
+                                  20: l10n.settingsGraceSeconds(20),
+                                  60: l10n.settingsGraceSeconds(60),
+                                  0: l10n.settingsGraceOff,
                                 },
                               ),
                             ),
                             _StRow(
                               tokens: tokens,
                               icon: LucideIcons.shield,
-                              title: '分心监测',
-                              subtitle: '切出应用时温和提醒并记录',
+                              title: l10n.settingsDistractionTitle,
+                              subtitle: l10n.settingsDistractionSubtitle,
                               trailing: _StSwitch(
                                 tokens: tokens,
-                                label: '分心监测',
+                                label: l10n.settingsDistractionTitle,
                                 value: settings.focusModeSync,
                                 onChanged: (bool v) => _update(
                                   (UserSettings c) =>
@@ -159,11 +169,11 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                             _StRow(
                               tokens: tokens,
                               icon: LucideIcons.smartphone,
-                              title: '专注时屏幕常亮',
-                              subtitle: '避免计时过程中自动息屏',
+                              title: l10n.settingsScreenOnTitle,
+                              subtitle: l10n.settingsScreenOnSubtitle,
                               trailing: _StSwitch(
                                 tokens: tokens,
-                                label: '专注时屏幕常亮',
+                                label: l10n.settingsScreenOnTitle,
                                 value: settings.screenAlwaysOn,
                                 onChanged: (bool v) => _update(
                                   (UserSettings c) =>
@@ -175,7 +185,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                         ),
                       ),
                       _StSection(
-                        label: '课表与提醒',
+                        label: l10n.settingsSectionSchedule,
                         meta: 'SCHEDULE',
                         tokens: tokens,
                         child: _StCard(
@@ -184,11 +194,11 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                             _StRow(
                               tokens: tokens,
                               icon: LucideIcons.calendar,
-                              title: '课表提醒',
-                              subtitle: '到点轻提醒；专注中 / 当天已出发不打扰',
+                              title: l10n.settingsReminderTitle,
+                              subtitle: l10n.settingsReminderSubtitle,
                               trailing: _StSwitch(
                                 tokens: tokens,
-                                label: '课表提醒',
+                                label: l10n.settingsReminderTitle,
                                 value: settings.scheduleEnabled,
                                 onChanged: (bool value) async {
                                   if (!value) {
@@ -198,12 +208,12 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                                     );
                                     return;
                                   }
-                                  final NotificationPermissionStatus status =
-                                      await ref
-                                          .read(
-                                            notificationPermissionRequesterProvider,
-                                          )
-                                          .request();
+                                  final NotificationPermissionStatus
+                                  status = await ref
+                                      .read(
+                                        notificationPermissionRequesterProvider,
+                                      )
+                                      .request();
                                   if (!mounted) return;
                                   await _update(
                                     (UserSettings c) => c.copyWith(
@@ -219,17 +229,28 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                         ),
                       ),
                       _StSection(
-                        label: '外观与体验',
+                        label: l10n.settingsSectionAppearance,
                         meta: 'APPEARANCE',
                         tokens: tokens,
                         child: _StCard(
                           tokens: tokens,
                           children: <Widget>[
+                            _StAction(
+                              tokens: tokens,
+                              icon: LucideIcons.languages,
+                              title: l10n.settingsLanguage,
+                              subtitle: l10n.settingsLanguageSubtitle,
+                              trailingLabel: _languageLabel(
+                                l10n,
+                                settings.locale,
+                              ),
+                              onTap: () => _pickLanguage(),
+                            ),
                             _StRow(
                               tokens: tokens,
                               icon: LucideIcons.sun,
-                              title: '主题',
-                              subtitle: '选择更适合当前环境的显示方式',
+                              title: l10n.settingsThemeTitle,
+                              subtitle: l10n.settingsThemeSubtitle,
                             ),
                             _StSubBlock(
                               child: Row(
@@ -237,18 +258,19 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                                   Expanded(
                                     child: _StThemeCard(
                                       tokens: tokens,
-                                      label: '浅色素纸',
+                                      label: l10n.settingsThemeLight,
                                       dark: false,
                                       selected:
                                           settings.theme == AppThemeMode.light,
-                                      onTap: () => _setTheme(AppThemeMode.light),
+                                      onTap: () =>
+                                          _setTheme(AppThemeMode.light),
                                     ),
                                   ),
                                   const SizedBox(width: 10),
                                   Expanded(
                                     child: _StThemeCard(
                                       tokens: tokens,
-                                      label: '深色山夜',
+                                      label: l10n.settingsThemeDark,
                                       dark: true,
                                       selected:
                                           settings.theme == AppThemeMode.dark,
@@ -261,10 +283,10 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                             _StRow(
                               tokens: tokens,
                               icon: LucideIcons.map,
-                              title: '地图底图',
-                              subtitle: 'OpenFreeMap Liberty 标准路网',
+                              title: l10n.settingsMapTitle,
+                              subtitle: l10n.settingsMapSubtitle,
                               trailing: Text(
-                                '随主题',
+                                l10n.settingsMapFollowTheme,
                                 style: AppTextStyles.sans(
                                   size: 12,
                                   color: tokens.inkMuted,
@@ -274,11 +296,11 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                             _StRow(
                               tokens: tokens,
                               icon: LucideIcons.sparkles,
-                              title: '基地微动画',
-                              subtitle: '关闭后可减少动态效果与耗电',
+                              title: l10n.settingsAnimationTitle,
+                              subtitle: l10n.settingsAnimationSubtitle,
                               trailing: _StSwitch(
                                 tokens: tokens,
-                                label: '基地微动画',
+                                label: l10n.settingsAnimationTitle,
                                 value:
                                     settings.animationQuality ==
                                     AnimationQuality.high,
@@ -295,7 +317,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                         ),
                       ),
                       _StSection(
-                        label: '数据与支持',
+                        label: l10n.settingsSectionData,
                         meta: 'DATA',
                         tokens: tokens,
                         child: _StCard(
@@ -304,42 +326,46 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                             _StAction(
                               tokens: tokens,
                               icon: LucideIcons.download,
-                              title: '导出设置与记录',
-                              subtitle: '生成 JSON 文件，保留专注与旅程数据',
-                              trailingLabel: _exporting ? '导出中' : '导出',
+                              title: l10n.settingsExportTitle,
+                              subtitle: l10n.settingsExportSubtitle,
+                              trailingLabel: _exporting
+                                  ? l10n.settingsExportBusy
+                                  : l10n.settingsExportAction,
                               busy: _exporting,
                               onTap: _exporting ? null : _exportJson,
                             ),
                             _StAction(
                               tokens: tokens,
                               icon: LucideIcons.refreshCw,
-                              title: '恢复购买',
-                              subtitle: '重新验证已解锁的路线权益',
-                              trailingLabel: _restoring ? '验证中' : '同步',
+                              title: l10n.settingsRestoreTitle,
+                              subtitle: l10n.settingsRestoreSubtitle,
+                              trailingLabel: _restoring
+                                  ? l10n.settingsRestoreBusy
+                                  : l10n.settingsRestoreAction,
                               busy: _restoring,
                               onTap: _restoring ? null : _restorePurchases,
                             ),
                             _StAction(
                               tokens: tokens,
                               icon: LucideIcons.undo2,
-                              title: '重看首次引导',
-                              subtitle: '重新了解专注与旅程的基本用法',
-                              trailingLabel: '查看',
+                              title: l10n.settingsReplayTitle,
+                              subtitle: l10n.settingsReplaySubtitle,
+                              trailingLabel: l10n.settingsViewAction,
                               onTap: _replayOnboarding,
                             ),
                             _StAction(
                               tokens: tokens,
                               icon: LucideIcons.info,
-                              title: '关于与隐私',
-                              subtitle: '查看数据存储与隐私说明',
-                              trailingLabel: '了解',
+                              title: l10n.settingsPrivacyTitle,
+                              subtitle: l10n.settingsPrivacySubtitle,
+                              trailingLabel: l10n.settingsPrivacyAction,
                               onTap: _showPrivacy,
                             ),
                           ],
                         ),
                       ),
                       _StSection(
-                        label: '危险操作',
+                        label: l10n.settingsSectionDanger,
                         meta: 'DEMO ONLY',
                         tokens: tokens,
                         child: _StCard(
@@ -349,16 +375,16 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                             _StAction(
                               tokens: tokens,
                               icon: LucideIcons.rotateCcw,
-                              title: '重置 Demo 数据',
-                              subtitle: '恢复初始示例状态，当前改动将被覆盖',
+                              title: l10n.settingsResetDemoTitle,
+                              subtitle: l10n.settingsResetDemoSubtitle,
                               destructive: true,
                               onTap: _resetDemo,
                             ),
                             _StAction(
                               tokens: tokens,
                               icon: LucideIcons.trash2,
-                              title: '清空全部数据',
-                              subtitle: '删除旅程、日记、照片与专注记录',
+                              title: l10n.settingsClearAllTitle,
+                              subtitle: l10n.settingsClearAllSubtitle,
                               destructive: true,
                               onTap: _clearAll,
                             ),
@@ -366,9 +392,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                         ),
                       ),
                       const SizedBox(height: 18),
-                      Center(
-                        child: _StFooter(tokens: tokens),
-                      ),
+                      Center(child: _StFooter(tokens: tokens)),
                     ],
                   ),
                 ),
@@ -391,17 +415,49 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
       _actions.update(transform);
 
   Future<void> _setTheme(AppThemeMode theme) async {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     await _actions.setTheme(theme);
-    _toast(theme == AppThemeMode.dark ? '已选择深色山夜主题' : '已选择浅色素纸主题');
+    _toast(
+      theme == AppThemeMode.dark
+          ? l10n.settingsThemeSelectedDark
+          : l10n.settingsThemeSelectedLight,
+    );
+  }
+
+  String _languageLabel(AppLocalizations l10n, AppLocalePref pref) =>
+      switch (pref) {
+        AppLocalePref.system => l10n.settingsLanguageSystem,
+        AppLocalePref.zh => l10n.settingsLanguageZh,
+        AppLocalePref.en => l10n.settingsLanguageEn,
+        AppLocalePref.ja => l10n.settingsLanguageJa,
+        AppLocalePref.zhHant => l10n.settingsLanguageZhHant,
+      };
+
+  Future<void> _pickLanguage() async {
+    final AppLocalePref current =
+        ref.read(settingsProvider).valueOrNull?.locale ?? AppLocalePref.system;
+    await showAppSheet<void>(
+      context,
+      builder: (BuildContext sheetContext) => _LanguageSheet(
+        current: current,
+        onSelected: (AppLocalePref pref) async {
+          Navigator.of(sheetContext).pop();
+          await _update(
+            (UserSettings settings) => settings.copyWith(locale: pref),
+          );
+        },
+      ),
+    );
   }
 
   Future<void> _toggleCloudSync(UserSettings settings) async {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     if (settings.cloudSyncedEmail != null) {
       final bool confirmed = await showAppConfirm(
         context: context,
-        title: '退出演示账号',
-        message: '退出后将停止云同步演示，本地数据不受影响。',
-        confirmLabel: '退出',
+        title: l10n.settingsSignOutTitle,
+        message: l10n.settingsSignOutMessage,
+        confirmLabel: l10n.settingsSignOutConfirm,
         destructive: true,
       );
       if (!confirmed || !mounted) return;
@@ -411,7 +467,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
           clearLastSyncedAt: true,
         ),
       );
-      _toast('已退出演示账号');
+      _toast(l10n.settingsSignOutDone);
       return;
     }
     await _update(
@@ -420,11 +476,11 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
         lastSyncedAt: DateTime.now().toUtc().toIso8601String(),
       ),
     );
-    _toast('已连接演示云同步');
+    _toast(l10n.settingsSyncConnected);
   }
 
   void _showPrivacy() {
-    _toast('不采集位置信息，数据默认仅存本设备；连接云同步后演示数据才标记为已同步');
+    _toast(AppLocalizations.of(context).settingsPrivacyToast);
   }
 
   Future<void> _exportJson() async {
@@ -475,6 +531,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
               .toList(),
     };
 
+    final AppLocalizations l10n = AppLocalizations.of(context);
     try {
       await shareText(
         const JsonEncoder.withIndent('  ').convert(payload),
@@ -483,9 +540,9 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
             '${now.year}-${now.month.toString().padLeft(2, '0')}-'
             '${now.day.toString().padLeft(2, '0')}.json',
       );
-      _toast('已导出专注与旅程数据 (JSON)');
+      _toast(l10n.settingsExportDone);
     } catch (error) {
-      _toast('导出失败：$error', destructive: true);
+      _toast(l10n.settingsExportFailed('$error'), destructive: true);
     } finally {
       if (mounted) setState(() => _exporting = false);
     }
@@ -498,39 +555,42 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
 
   Future<void> _restorePurchases() async {
     setState(() => _restoring = true);
+    final AppLocalizations l10n = AppLocalizations.of(context);
     try {
       final int count = await _actions.restorePurchases();
-      _toast('已验证 $count 条已解锁路线权益');
+      _toast(l10n.settingsRestoreDone(count));
     } catch (error) {
-      _toast('恢复购买失败：$error', destructive: true);
+      _toast(l10n.settingsRestoreFailed('$error'), destructive: true);
     } finally {
       if (mounted) setState(() => _restoring = false);
     }
   }
 
   Future<void> _resetDemo() async {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final bool confirmed = await showAppConfirm(
       context: context,
-      title: '重置 Demo 数据',
-      message: '确认重置为初始示例状态？当前所有改动将被覆盖。',
-      confirmLabel: '确认',
+      title: l10n.settingsResetDemoTitle,
+      message: l10n.settingsResetDemoMessage,
+      confirmLabel: l10n.commonConfirm,
     );
     if (!confirmed || !mounted) return;
     await _actions.resetDemoData();
-    _toast('已重置为初始 Demo 数据');
+    _toast(l10n.settingsResetDemoDone);
   }
 
   Future<void> _clearAll() async {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final bool confirmed = await showAppConfirm(
       context: context,
-      title: '清空全部数据',
-      message: '确认清空全部旅程、日记与照片？',
-      confirmLabel: '清空',
+      title: l10n.settingsClearAllTitle,
+      message: l10n.settingsClearAllMessage,
+      confirmLabel: l10n.settingsClearAllConfirm,
       destructive: true,
     );
     if (!confirmed || !mounted) return;
     await _actions.clearAllData();
-    _toast('已清空全部数据');
+    _toast(l10n.settingsClearAllDone);
   }
 
   void _toast(String message, {bool destructive = false}) {
@@ -554,6 +614,7 @@ class _StHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
       child: Row(
@@ -561,7 +622,7 @@ class _StHeader extends StatelessWidget {
           AppIconButton(
             key: const Key('settings-back'),
             icon: LucideIcons.chevronLeft,
-            label: '返回',
+            label: l10n.commonBack,
             variant: AppIconButtonVariant.outline,
             onPressed: onBack,
           ),
@@ -571,7 +632,7 @@ class _StHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  '偏好与账户',
+                  l10n.settingsHeaderKicker,
                   style: AppTextStyles.sans(
                     size: 12,
                     weight: FontWeight.w500,
@@ -580,7 +641,7 @@ class _StHeader extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '设置',
+                  l10n.settingsTitle,
                   style: AppTextStyles.sans(
                     size: 30,
                     weight: FontWeight.w700,
@@ -619,7 +680,7 @@ class _LocalFirstBadge extends StatelessWidget {
           Icon(LucideIcons.shieldCheck, size: 13, color: tokens.inkPrimary),
           const SizedBox(width: 5),
           Text(
-            '本地优先',
+            AppLocalizations.of(context).settingsLocalFirst,
             style: AppTextStyles.sans(
               size: 11,
               weight: FontWeight.w600,
@@ -650,7 +711,7 @@ class _StProfile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String initial = nickname.isEmpty ? '山' : nickname.characters.first;
+    final String initial = nickname.characters.first;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -734,9 +795,12 @@ class _StSyncButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final String label = connected
+        ? AppLocalizations.of(context).settingsSyncDisconnect
+        : AppLocalizations.of(context).settingsSyncConnect;
     return Semantics(
       button: true,
-      label: connected ? '断开同步' : '连接同步',
+      label: label,
       child: GestureDetector(
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
@@ -749,7 +813,7 @@ class _StSyncButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(999),
           ),
           child: Text(
-            connected ? '断开同步' : '连接同步',
+            label,
             style: AppTextStyles.sans(
               size: 12,
               weight: FontWeight.w600,
@@ -957,9 +1021,7 @@ class _StActionState extends State<_StAction> {
 
     final Widget content = AnimatedContainer(
       duration: const Duration(milliseconds: 120),
-      color: _pressed && actionable
-          ? tokens.hairline
-          : const Color(0x00000000),
+      color: _pressed && actionable ? tokens.hairline : const Color(0x00000000),
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 60),
         child: Padding(
@@ -1008,10 +1070,7 @@ class _StActionState extends State<_StAction> {
     );
 
     if (!actionable) {
-      return Semantics(
-        enabled: false,
-        child: content,
-      );
+      return Semantics(enabled: false, child: content);
     }
     return Semantics(
       button: true,
@@ -1078,6 +1137,7 @@ class _StStepper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Container(
       decoration: BoxDecoration(
         border: Border.all(color: tokens.hairline),
@@ -1091,9 +1151,10 @@ class _StStepper extends StatelessWidget {
             key: const Key('settings-goal-decrement'),
             tokens: tokens,
             icon: LucideIcons.minus,
-            label: '减少',
+            label: l10n.settingsDecrease,
             onTap: onDecrement,
-          ),          Container(
+          ),
+          Container(
             constraints: const BoxConstraints(minWidth: 58),
             alignment: Alignment.center,
             child: Text(
@@ -1109,7 +1170,7 @@ class _StStepper extends StatelessWidget {
             key: const Key('settings-goal-increment'),
             tokens: tokens,
             icon: LucideIcons.plus,
-            label: '增加',
+            label: l10n.settingsIncrease,
             onTap: onIncrement,
           ),
         ],
@@ -1462,9 +1523,58 @@ class _StFooter extends StatelessWidget {
               color: tokens.inkSecondary,
             ),
           ),
-          const TextSpan(text: '纯净无社交 · 隐私零位置采集'),
+          TextSpan(text: AppLocalizations.of(context).settingsFooterTagline),
         ],
       ),
+    );
+  }
+}
+
+/// 语言选择 Sheet：跟随系统 + 四种语言，选中即生效。
+class _LanguageSheet extends StatelessWidget {
+  const _LanguageSheet({required this.current, required this.onSelected});
+
+  final AppLocalePref current;
+  final ValueChanged<AppLocalePref> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    String label(AppLocalePref pref) => switch (pref) {
+      AppLocalePref.system => l10n.settingsLanguageSystem,
+      AppLocalePref.zh => l10n.settingsLanguageZh,
+      AppLocalePref.en => l10n.settingsLanguageEn,
+      AppLocalePref.ja => l10n.settingsLanguageJa,
+      AppLocalePref.zhHant => l10n.settingsLanguageZhHant,
+    };
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Text(
+            l10n.settingsLanguage,
+            style: AppTextStyles.sans(
+              size: 16,
+              weight: FontWeight.w600,
+              color: tokens.inkPrimary,
+            ),
+          ),
+        ),
+        for (final AppLocalePref pref in AppLocalePref.values)
+          _StAction(
+            tokens: tokens,
+            icon: pref == current ? LucideIcons.check : LucideIcons.languages,
+            title: label(pref),
+            subtitle: pref == AppLocalePref.system
+                ? l10n.settingsLanguageFollowSystemHint
+                : null,
+            onTap: () => onSelected(pref),
+          ),
+      ],
     );
   }
 }

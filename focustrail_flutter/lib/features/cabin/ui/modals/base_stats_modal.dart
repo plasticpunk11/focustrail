@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../app/derived_providers.dart';
+import '../../../../core/l10n/app_locale.dart';
 import '../../../../core/overlay/overlay_controller.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -19,6 +20,7 @@ import '../../../../domain/models/achievement.dart';
 import '../../../../domain/models/app_state_data.dart';
 import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/user_settings.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import '../../controller/cabin_controller.dart';
 
 /// FocusTrail 基地档案；保留累计数据，并说明 CozyRoom 固定白天场景。
@@ -62,18 +64,21 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
     }
 
     final int baseTier = stats.baseTier;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final String baseTitle = switch (baseTier) {
-      1 => '林间基地',
-      2 => '山脊基地',
-      _ => '云端基地',
+      1 => l10n.cabinBaseTierForest,
+      2 => l10n.cabinBaseTierRidge,
+      _ => l10n.cabinBaseTierCloud,
     };
     final int unlockedAchievements = achievements
         .where((AchievementProgress item) => item.unlocked)
         .length;
 
+    final String nickname = displayNickname(l10n, settings.nickname);
+
     return FullscreenPage(
-      title: '${settings.nickname}的基地',
-      subtitle: 'CozyRoom 卧室 · 基地档案',
+      title: l10n.cabinBaseTitle(nickname),
+      subtitle: l10n.cabinBaseSubtitle,
       onClose: _close,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
@@ -88,7 +93,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           Text(
-                            '当前基地规格',
+                            l10n.cabinBaseSpecLabel,
                             style: AppTextStyles.sans(
                               size: 11,
                               color: tokens.inkMuted,
@@ -96,7 +101,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'Lv.$baseTier · $baseTitle',
+                            l10n.cabinBaseLevelTitle(baseTier, baseTitle),
                             style: AppTextStyles.editorial(
                               size: 16,
                               weight: FontWeight.w600,
@@ -113,7 +118,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      '壁炉 Lv.${stats.fireLevel}',
+                      l10n.cabinFireplaceLevel(stats.fireLevel),
                       style: AppTextStyles.mono(
                         size: 12,
                         color: tokens.inkSecondary,
@@ -131,7 +136,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
                     ),
                     const SizedBox(width: 6),
                     Text(
-                      '当前昼夜：${isNight ? '星夜' : '白昼'}',
+                      isNight ? l10n.cabinDayNightNight : l10n.cabinDayNightDay,
                       style: AppTextStyles.sans(
                         size: 12,
                         color: tokens.inkSecondary,
@@ -140,7 +145,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
                     const Spacer(),
                     Flexible(
                       child: Text(
-                        '卧室场景保持固定白天',
+                        l10n.cabinBedroomFixedDaylight,
                         textAlign: TextAlign.right,
                         style: AppTextStyles.sans(
                           size: 11,
@@ -156,7 +161,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
                 Row(
                   children: <Widget>[
                     Text(
-                      '基地主人称呼',
+                      l10n.cabinOwnerLabel,
                       style: AppTextStyles.sans(
                         size: 12,
                         color: tokens.inkMuted,
@@ -204,7 +209,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
                         child: Row(
                           children: <Widget>[
                             Text(
-                              settings.nickname,
+                              nickname,
                               style: AppTextStyles.sans(
                                 size: 12,
                                 weight: FontWeight.w500,
@@ -232,36 +237,36 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
               children: <Widget>[
                 _TotalStat(
                   value: formatDurationCompact(totalFocus),
-                  label: '累计专注',
+                  label: l10n.cabinTotalFocus,
                   tokens: tokens,
                 ),
                 _TotalStat(
                   value: '${(totalWalked / 1000).toStringAsFixed(1)} km',
-                  label: '累计里程',
+                  label: l10n.cabinTotalDistance,
                   tokens: tokens,
                 ),
                 _TotalStat(
                   value: '${stats.completedCount}',
-                  label: '完成路线',
+                  label: l10n.cabinRoutesCompleted,
                   tokens: tokens,
                 ),
                 _TotalStat(
-                  value: '${appState?.streakDays ?? 0} 天',
-                  label: '连续专注',
+                  value: l10n.cabinStreakDays(appState?.streakDays ?? 0),
+                  label: l10n.cabinStreakLabel,
                   tokens: tokens,
                 ),
               ],
             ),
           ),
           const SizedBox(height: 20),
-          const AppSectionHeader(title: 'FocusTrail 基地索引', showDivider: false),
+          AppSectionHeader(title: l10n.cabinIndexTitle, showDivider: false),
           const SizedBox(height: 8),
           Row(
             children: <Widget>[
               Expanded(
                 child: _IndexTile(
                   icon: LucideIcons.bookOpen,
-                  label: '山行日记',
+                  label: l10n.cabinIndexJournal,
                   count: '${stats.journalCount}',
                   tokens: tokens,
                   onTap: () => _jump(
@@ -273,7 +278,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
               Expanded(
                 child: _IndexTile(
                   icon: LucideIcons.camera,
-                  label: '旅途照片',
+                  label: l10n.cabinIndexPhotos,
                   count: '${stats.photoCount}',
                   tokens: tokens,
                   onTap: () =>
@@ -288,7 +293,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
               Expanded(
                 child: _IndexTile(
                   icon: LucideIcons.sparkles,
-                  label: '纪念品收藏册',
+                  label: l10n.cabinIndexSouvenirs,
                   count: '${stats.souvenirCount}/${catalog.routes.length}',
                   tokens: tokens,
                   onTap: () =>
@@ -299,7 +304,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
               Expanded(
                 child: _IndexTile(
                   icon: LucideIcons.award,
-                  label: '成就图鉴',
+                  label: l10n.cabinIndexAchievements,
                   count: '$unlockedAchievements/${achievements.length}',
                   tokens: tokens,
                   onTap: () =>
@@ -311,7 +316,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
           const SizedBox(height: 10),
           _IndexTile(
             icon: LucideIcons.eye,
-            label: '奇遇明信片册 · 沿途野生物与风景',
+            label: l10n.cabinIndexEncounters,
             count: '${stats.encounterCount}/${catalog.encounters.length}',
             tokens: tokens,
             onTap: () => _jump(const BookOverlay(kind: BookKind.encounter)),
@@ -324,7 +329,7 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
               const SizedBox(width: 5),
               Flexible(
                 child: Text(
-                  'FocusTrail 累计数据保留在基地档案；CozyRoom 卧室家具可自由布置',
+                  l10n.cabinIndexFootnote,
                   textAlign: TextAlign.center,
                   style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
                 ),
@@ -337,9 +342,8 @@ class _BaseStatsModalState extends ConsumerState<BaseStatsModal> {
   }
 
   Future<void> _saveName() async {
-    final String trimmed = _name.text.trim().isEmpty
-        ? '山行者'
-        : _name.text.trim();
+    // 清空即「未设置」，保存空串，展示层回落当前语言默认名。
+    final String trimmed = _name.text.trim();
     await ref
         .read(focusStoreProvider)
         .updateSettings(

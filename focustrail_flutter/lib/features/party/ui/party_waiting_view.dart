@@ -20,6 +20,7 @@ import '../../../domain/models/enums.dart';
 import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/party.dart';
 import '../../../domain/models/route.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/party/party_controller.dart';
 import 'party_widgets.dart';
 
@@ -55,12 +56,18 @@ class _PartyWaitingViewState extends ConsumerState<PartyWaitingView> {
       // 测试 / 无平台通道环境下忽略剪贴板写入失败。
     }
     if (context.mounted) {
-      showAppToast(context, message: '邀请码已复制');
+      showAppToast(
+        context,
+        message: AppLocalizations.of(context).partyWaitingCodeCopied,
+      );
     }
   }
 
   void _share(BuildContext context) {
-    showAppToast(context, message: '已生成分享链接');
+    showAppToast(
+      context,
+      message: AppLocalizations.of(context).partyWaitingShareGenerated,
+    );
   }
 
   void _startCountdown() {
@@ -118,6 +125,7 @@ class _PartyWaitingViewState extends ConsumerState<PartyWaitingView> {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final DesignTokens tokens = context.tokens;
     final PartyState? state = ref.watch(partyControllerProvider);
     final TrailCatalog? catalog = ref.watch(catalogProvider).valueOrNull;
@@ -130,7 +138,7 @@ class _PartyWaitingViewState extends ConsumerState<PartyWaitingView> {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               Text(
-                '房间已失效',
+                l10n.partyWaitingInvalid,
                 style: AppTextStyles.sans(
                   size: 14,
                   color: tokens.inkSecondary,
@@ -139,7 +147,7 @@ class _PartyWaitingViewState extends ConsumerState<PartyWaitingView> {
               const SizedBox(height: 12),
               AppButton(
                 key: const Key('party-waiting-invalid-back'),
-                label: '返回',
+                label: l10n.commonBack,
                 variant: AppButtonVariant.ghost,
                 onPressed: () => ref
                     .read(overlayControllerProvider.notifier)
@@ -187,9 +195,12 @@ class _PartyWaitingViewState extends ConsumerState<PartyWaitingView> {
                             const SizedBox(height: 20),
                             PartySectionLabel(
                               icon: LucideIcons.usersRound,
-                              label: '同行的人',
+                              label: l10n.partyWaitingMembersSection,
                               trailing: Text(
-                                '$readyCount / ${state.room.maxMembers} 已准备',
+                                l10n.partyWaitingReadyCount(
+                                  readyCount,
+                                  state.room.maxMembers,
+                                ),
                                 style: AppTextStyles.sans(
                                   size: 11,
                                   color: tokens.inkMuted,
@@ -221,7 +232,7 @@ class _PartyWaitingViewState extends ConsumerState<PartyWaitingView> {
             Positioned.fill(
               child: _CountdownOverlay(
                 count: _countdown ?? 0,
-                routeName: route?.name ?? '结伴徒步',
+                routeName: route?.name ?? l10n.homePartyTitle,
               ),
             ),
         ],
@@ -246,7 +257,7 @@ class _TopBar extends StatelessWidget {
           AppIconButton(
             key: const Key('party-waiting-back'),
             icon: LucideIcons.arrowLeft,
-            label: '返回创建房间',
+            label: AppLocalizations.of(context).partyWaitingBackToCreate,
             size: 20,
             onPressed: onBack,
           ),
@@ -254,7 +265,7 @@ class _TopBar extends StatelessWidget {
             child: Column(
               children: <Widget>[
                 Text(
-                  '结伴徒步',
+                  AppLocalizations.of(context).homePartyTitle,
                   textAlign: TextAlign.center,
                   style: AppTextStyles.sans(
                     size: 15,
@@ -276,7 +287,7 @@ class _TopBar extends StatelessWidget {
           AppIconButton(
             key: const Key('party-waiting-share'),
             icon: LucideIcons.share,
-            label: '分享邀请',
+            label: AppLocalizations.of(context).partyWaitingShareInvite,
             size: 20,
             onPressed: onShare,
           ),
@@ -299,6 +310,7 @@ class _InviteCodeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final DesignTokens tokens = context.tokens;
     return Container(
       width: double.infinity,
@@ -318,7 +330,7 @@ class _InviteCodeCard extends StatelessWidget {
       child: Column(
         children: <Widget>[
           Text(
-            '邀请码 · INVITE CODE',
+            l10n.partyWaitingInviteCodeLabel,
             style: AppTextStyles.mono(
               size: 9.5,
               letterSpacing: 2,
@@ -340,7 +352,7 @@ class _InviteCodeCard extends StatelessWidget {
           ),
           const SizedBox(height: 2),
           Text(
-            '好友输入这串码，就能加入这场徒步',
+            l10n.partyWaitingCodeHint,
             style: AppTextStyles.sans(size: 11.5, color: tokens.inkMuted),
           ),
           const SizedBox(height: 14),
@@ -349,7 +361,7 @@ class _InviteCodeCard extends StatelessWidget {
               Expanded(
                 child: AppButton(
                   key: const Key('party-waiting-copy'),
-                  label: '复制邀请码',
+                  label: l10n.partyWaitingCopyCode,
                   variant: AppButtonVariant.outline,
                   height: 44,
                   icon: const Icon(LucideIcons.copy, size: 15),
@@ -360,7 +372,7 @@ class _InviteCodeCard extends StatelessWidget {
               Expanded(
                 child: AppButton(
                   key: const Key('party-waiting-share-btn'),
-                  label: '分享链接',
+                  label: l10n.partyWaitingShareLink,
                   height: 44,
                   icon: const Icon(LucideIcons.share, size: 15),
                   onPressed: onShare,
@@ -381,6 +393,7 @@ class _InviteTools extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final DesignTokens tokens = context.tokens;
     return Container(
       padding: const EdgeInsets.all(14),
@@ -393,7 +406,7 @@ class _InviteTools extends StatelessWidget {
         children: <Widget>[
           Semantics(
             image: true,
-            label: '邀请二维码',
+            label: l10n.partyWaitingQrSemantics,
             child: Container(
               width: 96,
               height: 96,
@@ -412,7 +425,7 @@ class _InviteTools extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  '扫码加入',
+                  l10n.partyWaitingScanToJoin,
                   style: AppTextStyles.sans(
                     size: 13,
                     weight: FontWeight.w600,
@@ -421,7 +434,7 @@ class _InviteTools extends StatelessWidget {
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  '也可以直接把链接发到群里，谁先到谁先入座。',
+                  l10n.partyWaitingGroupHint,
                   style: AppTextStyles.sans(
                     size: 11,
                     height: 1.45,
@@ -484,9 +497,14 @@ class _MemberCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final DesignTokens tokens = context.tokens;
-    final String ready = member.isReady ? '已准备' : '未准备';
-    final String statusLine = member.isHost ? '队长 · $ready' : ready;
+    final String ready = member.isReady
+        ? l10n.partyWaitingReady
+        : l10n.partyWaitingNotReady;
+    final String statusLine = member.isHost
+        ? l10n.partyWaitingHostStatus(ready)
+        : ready;
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -508,7 +526,11 @@ class _MemberCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 Text(
-                  isSelf ? '${member.nickname}（我）' : member.nickname,
+                  isSelf
+                      ? AppLocalizations.of(
+                          context,
+                        ).partyMemberSelfName(member.nickname)
+                      : member.nickname,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.sans(
@@ -547,10 +569,11 @@ class _EmptyMemberCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final DesignTokens tokens = context.tokens;
     return Semantics(
       button: true,
-      label: '邀请好友加入',
+      label: l10n.partyWaitingInviteSemantics,
       child: GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
@@ -572,7 +595,7 @@ class _EmptyMemberCard extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   Text(
-                    '等待好友',
+                    l10n.partyWaitingWaitingFriend,
                     style: AppTextStyles.sans(
                       size: 12.5,
                       weight: FontWeight.w500,
@@ -581,7 +604,7 @@ class _EmptyMemberCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 1),
                   Text(
-                    '点此邀请',
+                    l10n.partyWaitingTapToInvite,
                     style: AppTextStyles.sans(
                       size: 10.5,
                       color: tokens.inkMuted,
@@ -604,21 +627,22 @@ class _PlanCard extends StatelessWidget {
   final Route? route;
   final PartyRoom room;
 
-  String _goalText() {
+  String _goalText(AppLocalizations l10n) {
     final PartyGoal? goal = room.goal;
-    if (goal == null) return '一起走同一条路线';
+    if (goal == null) return l10n.partyWaitingGoalNone;
     if (goal.kind == PartyGoalKind.duration) {
-      return '一起专注 ${goal.targetMinutes} 分钟';
+      return l10n.partyWaitingGoalMinutes(goal.targetMinutes);
     }
     final double km = goal.targetKm;
     final String text = km == km.roundToDouble()
         ? km.toStringAsFixed(0)
         : km.toStringAsFixed(1);
-    return '一起走 $text km';
+    return l10n.partyWaitingGoalKm(text);
   }
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final DesignTokens tokens = context.tokens;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -648,7 +672,7 @@ class _PlanCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  route?.name ?? '结伴徒步',
+                  route?.name ?? l10n.homePartyTitle,
                   style: AppTextStyles.sans(
                     size: 13,
                     weight: FontWeight.w600,
@@ -657,7 +681,7 @@ class _PlanCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '${_goalText()} · 可重走 · 允许中途加入',
+                  l10n.partyWaitingPlanMeta(_goalText(l10n)),
                   style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
                 ),
               ],
@@ -682,6 +706,7 @@ class _BottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final DesignTokens tokens = context.tokens;
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
@@ -701,7 +726,7 @@ class _BottomBar extends StatelessWidget {
         children: <Widget>[
           AppButton(
             key: const Key('party-waiting-start'),
-            label: '一起出发',
+            label: l10n.partyWaitingStart,
             expand: true,
             icon: const Icon(LucideIcons.arrowRight, size: 16),
             onPressed: enabled ? onStart : null,
@@ -709,7 +734,7 @@ class _BottomBar extends StatelessWidget {
           const SizedBox(height: 8),
           AppButton(
             key: const Key('party-waiting-invite-more'),
-            label: '继续邀请好友',
+            label: l10n.partyWaitingInviteMore,
             variant: AppButtonVariant.ghost,
             expand: true,
             onPressed: onInvite,
@@ -735,7 +760,7 @@ class _CountdownOverlay extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Text(
-              '队伍即将出发',
+              AppLocalizations.of(context).partyWaitingCountdownTitle,
               style: AppTextStyles.sans(
                 size: 12,
                 letterSpacing: 2.4,

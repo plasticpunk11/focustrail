@@ -7,6 +7,8 @@ import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
 
 import '../../../../domain/services/archive_analytics.dart';
+import '../../../../l10n/generated/app_localizations.dart';
+import '../archive_l10n.dart';
 import 'archive_card.dart';
 
 class ArchiveOverviewCard extends StatelessWidget {
@@ -24,6 +26,7 @@ class ArchiveOverviewCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return ArchiveCard(
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -32,7 +35,7 @@ class ArchiveOverviewCard extends StatelessWidget {
           Row(
             children: <Widget>[
               Text(
-                '${window.periodName}专注',
+                l10n.archivePeriodFocus(archivePeriodName(l10n, window.range)),
                 style: AppTextStyles.sans(size: 13, color: tokens.inkSecondary),
               ),
               const Spacer(),
@@ -49,7 +52,10 @@ class ArchiveOverviewCard extends StatelessWidget {
                     _Total(summary: summary, tokens: tokens),
                     const SizedBox(height: 9),
                     Text(
-                      '${summary.activeDays} 个活跃日 · ${summary.count} 次专注',
+                      l10n.archiveActiveDaysSessions(
+                        summary.activeDays,
+                        summary.count,
+                      ),
                       style: AppTextStyles.sans(
                         size: 13,
                         color: tokens.inkSecondary,
@@ -73,8 +79,8 @@ class ArchiveOverviewCard extends StatelessWidget {
                 Expanded(
                   child: _Stat(
                     value: summary.count == 0 ? '—' : '${summary.count}',
-                    unit: ' 次',
-                    label: '专注次数',
+                    unit: l10n.archiveSessionCountUnit,
+                    label: l10n.archiveSessionCount,
                     tokens: tokens,
                   ),
                 ),
@@ -85,7 +91,7 @@ class ArchiveOverviewCard extends StatelessWidget {
                         ? '—'
                         : '${summary.avgDailyMin}',
                     unit: ' min',
-                    label: '活跃日均',
+                    label: l10n.archiveDailyAverage,
                     tokens: tokens,
                   ),
                 ),
@@ -96,7 +102,7 @@ class ArchiveOverviewCard extends StatelessWidget {
                         ? '—'
                         : (summary.meters / 1000).toStringAsFixed(1),
                     unit: ' km',
-                    label: '行进里程',
+                    label: l10n.archiveDistance,
                     tokens: tokens,
                   ),
                 ),
@@ -108,7 +114,7 @@ class ArchiveOverviewCard extends StatelessWidget {
             children: <Widget>[
               Expanded(
                 child: Text(
-                  '专注投入与行进产出',
+                  l10n.archiveOverviewCaption,
                   style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
                 ),
               ),
@@ -118,7 +124,7 @@ class ArchiveOverviewCard extends StatelessWidget {
                   key: const ValueKey<String>('archive-records'),
                   onTap: onOpenRecords,
                   child: Text(
-                    '查看记录',
+                    l10n.archiveViewRecords,
                     style: AppTextStyles.sans(
                       size: 13,
                       weight: FontWeight.w500,
@@ -146,7 +152,7 @@ class _Delta extends StatelessWidget {
     final int? delta = summary.deltaPct;
     if (delta == null) {
       return Text(
-        '暂无上期对比',
+        AppLocalizations.of(context).archiveNoPreviousComparison,
         style: AppTextStyles.mono(size: 12, color: tokens.inkMuted),
       );
     }
@@ -231,8 +237,11 @@ class _PurityRing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Semantics(
-      label: '零分心纯净率 ${pct == null ? '暂无数据' : '$pct%'}',
+      label: l10n.archivePuritySemantics(
+        pct == null ? l10n.archiveNoData : '$pct%',
+      ),
       child: SizedBox(
         width: 76,
         height: 76,
@@ -247,25 +256,32 @@ class _PurityRing extends StatelessWidget {
               ),
             ),
             Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Text(
-                    pct == null ? '—' : '$pct%',
-                    style: AppTextStyles.mono(
-                      size: 18,
-                      weight: FontWeight.w600,
-                      height: 1,
-                      letterSpacing: -0.5,
-                      color: tokens.inkPrimary,
+              // P5-5：环径固定 76dp，文字放大时等比缩小，不溢出环外。
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Text(
+                      pct == null ? '—' : '$pct%',
+                      style: AppTextStyles.mono(
+                        size: 18,
+                        weight: FontWeight.w600,
+                        height: 1,
+                        letterSpacing: -0.5,
+                        color: tokens.inkPrimary,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 5),
-                  Text(
-                    '零分心',
-                    style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
-                  ),
-                ],
+                    const SizedBox(height: 5),
+                    Text(
+                      l10n.archiveZeroDistraction,
+                      style: AppTextStyles.sans(
+                        size: 11,
+                        color: tokens.inkMuted,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],

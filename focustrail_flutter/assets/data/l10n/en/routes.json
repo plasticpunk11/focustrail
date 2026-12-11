@@ -1,0 +1,1290 @@
+[
+  {
+    "id": "wugongshan-classic",
+    "name": "Wugong Mountain Classic Traverse",
+    "intro": "A sacred stretch of alpine meadow for hikers across southern China. Climb the stone steps from Longshan village, cross the rolling grass ridges of Fayunjie, and walk above the sea of clouds to the summit at dawn — every step open and unhurried.",
+    "bestSeason": "May–Oct (green meadows and sea of clouds) / Nov (golden reeds)",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "China",
+    "region": "Jiangxi · Pingxiang",
+    "mountainRange": "Luoxiao Range",
+    "themes": [
+      "Alpine meadow",
+      "Sea of clouds"
+    ],
+    "milestones": [
+      {
+        "name": "Longshan village",
+        "note": "Set out at first light from the farmhouse at the trailhead, stone steps and bamboo alongside"
+      },
+      {
+        "name": "Fayunjie",
+        "note": "Reach the main ridge meadow and sleep in a hut above the clouds"
+      },
+      {
+        "name": "Despair Slope",
+        "note": "A test of endurance on the long steep slopes, ridge lines all the way back"
+      },
+      {
+        "name": "Summit",
+        "note": "At 1,918 m, into the mountain wind at the Bahe Peak summit"
+      }
+    ],
+    "souvenir": {
+      "name": "Summit cloud-badge",
+      "subtitle": "1918 m · Bahe Peak",
+      "story": "The first light of morning breaks through the sea of clouds and lights a hundred thousand acres of alpine meadow. This badge marks the first ridge you walked through with focus."
+    }
+  },
+  {
+    "id": "xiangshan-loop",
+    "name": "Xiangbala Light Loop, Beijing",
+    "intro": "Beijing's best beginner mountain loop. Enter the fire road from the Xiangshan post office, thread pine forest and red-leaf valleys, and look out over the city skyline — ideal for a single day of deep focus.",
+    "bestSeason": "Year-round; April wildflowers and October foliage are best",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "China",
+    "region": "Beijing · West Hills",
+    "mountainRange": "West Hills, Taihang foothills",
+    "themes": [
+      "Forest",
+      "City outskirts"
+    ],
+    "milestones": [
+      {
+        "name": "Xiangshan post office",
+        "note": "Gear up at the trailhead and take the north stone steps into the hills"
+      },
+      {
+        "name": "Haohan Slope",
+        "note": "The steepest climb, with a cool breeze through the trees"
+      },
+      {
+        "name": "Dayingwa",
+        "note": "An open terrace on the West Hills ridge, the city in the distance"
+      },
+      {
+        "name": "Badachu",
+        "note": "Through an old temple gate to finish the day's light hike"
+      }
+    ],
+    "souvenir": {
+      "name": "West Hills pine-cone seal",
+      "subtitle": "520 m · West Hills ridge",
+      "story": "A quiet mountain road kept at the edge of a loud city. Every short, firm session of focus adds up to the strength to cross a ridge."
+    }
+  },
+  {
+    "id": "gedisi-canyon",
+    "name": "Gedisi Canyon Light Hike",
+    "intro": "A quiet river valley hidden behind Zheduo Mountain in western Sichuan. Follow the snowmelt stream deeper in, where a shaft of light occasionally cuts through the fir forest — perfect for an easy, low-pressure afternoon of focus.",
+    "bestSeason": "June–October",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "China",
+    "region": "Sichuan · Garzê",
+    "mountainRange": "Hengduan Mountains",
+    "themes": [
+      "Canyon",
+      "Stream"
+    ],
+    "milestones": [
+      {
+        "name": "Valley-mouth footbridge",
+        "note": "Cross the glacial meltwater stream into the fir forest"
+      },
+      {
+        "name": "Songluo camp",
+        "note": "Babbling water and a hushed, mossy stone flat"
+      },
+      {
+        "name": "Viewpoint cliff",
+        "note": "The canyon opens suddenly, snow peaks faintly appearing"
+      }
+    ],
+    "souvenir": {
+      "name": "Canyon stream-stone rubbing",
+      "subtitle": "3540 m · Hengduan valley",
+      "story": "Ten years of running water polish a rounded grey river stone, just as thirty minutes of focus a day polishes patience."
+    }
+  },
+  {
+    "id": "yubeng-trek",
+    "name": "Yubeng Sacred Falls Route",
+    "intro": "A village beyond the world, tucked beneath Kawagarbo of the Meili Snow Mountains. Cross the Ninong gorge or the Nanzheng pass into Upper and Lower Yubeng, walk old-growth spruce hung with lichen, and press your palms together beneath the sacred waterfall of glacial melt.",
+    "bestSeason": "Apr–May rhododendrons / Oct–Nov clear autumn colour",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "China",
+    "region": "Yunnan · Diqing",
+    "mountainRange": "Meili Snow Mountain",
+    "themes": [
+      "Snow peaks",
+      "Old-growth forest"
+    ],
+    "milestones": [
+      {
+        "name": "Xidang hot spring",
+        "note": "Climb steadily along the old mule trail"
+      },
+      {
+        "name": "Nanzheng pass",
+        "note": "At 3,729 m the snow peaks unfold in full for the first time"
+      },
+      {
+        "name": "Lower Yubeng",
+        "note": "Woodsmoke from the huts, a quiet valley ringed by mountains"
+      },
+      {
+        "name": "Sacred Falls",
+        "note": "Sacred water falls from the snow cliff — the pilgrimage complete"
+      }
+    ],
+    "souvenir": {
+      "name": "Kawagarbo wind-horse flag",
+      "subtitle": "3660 m · Yubeng sacred falls",
+      "story": "Five-colour prayer flags at the pass leave a silent outline on black-and-white paper. May every session of focus go undisturbed."
+    }
+  },
+  {
+    "id": "kailash-kora",
+    "name": "Mount Kailash Outer Kora",
+    "intro": "A sacred mountain acknowledged the world over. From Tarchen, circle the pyramidal peak of Kailash and cross the 5,630 m Dolma La in thin air — a single circuit that settles something inside.",
+    "bestSeason": "May–June and September–October",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "China",
+    "region": "Tibet · Ngari",
+    "mountainRange": "Gangdise Range",
+    "themes": [
+      "High plateau",
+      "Kora pilgrimage"
+    ],
+    "milestones": [
+      {
+        "name": "Tarchen",
+        "note": "Set out from the prayer-flag square, the south face in view"
+      },
+      {
+        "name": "Zhire Temple",
+        "note": "A confronting camp facing Kailash's north wall"
+      },
+      {
+        "name": "Dolma La",
+        "note": "The 5,630 m pass, countless cairns and driving snow"
+      },
+      {
+        "name": "The return",
+        "note": "Back in Tarchen, the outer circuit closed"
+      }
+    ],
+    "souvenir": {
+      "name": "Mani stone-stack mark",
+      "subtitle": "5630 m · Dolma La",
+      "story": "In the thin air at five thousand six hundred metres, slow is fast. Stones stacked one by one stand for strength built day after day."
+    }
+  },
+  {
+    "id": "kula-kangri",
+    "name": "Kula Kangri Snow Peak Circuit",
+    "intro": "The ultimate snow-peak feast of Shannan's hidden country. Circle the 7,000-metre Kula Kangri range, visiting Zhegong Tso, Pemaling Tso and Jiejiu Tso in turn, and finish a high-altitude epic among reflections on ice-blue water.",
+    "bestSeason": "May–June and October",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "China",
+    "region": "Tibet · Shannan",
+    "mountainRange": "Eastern Himalaya",
+    "themes": [
+      "Polar snow peaks",
+      "Sacred alpine lake"
+    ],
+    "milestones": [
+      {
+        "name": "Cuoyu village",
+        "note": "A village on the southern border, thin frost glinting at dawn"
+      },
+      {
+        "name": "Pemaling Tso",
+        "note": "A blue-green glacial lake in the arms of the snow peaks"
+      },
+      {
+        "name": "Golakari pass",
+        "note": "At 5,060 m, snow cornices on sheer walls and a glacier panorama"
+      },
+      {
+        "name": "Zhegong Lakes terminus",
+        "note": "A chain of alpine lakes at a glance — the epic complete"
+      }
+    ],
+    "souvenir": {
+      "name": "Pemaling Tso starlight badge",
+      "subtitle": "7,538 m peaks · Shannan",
+      "story": "Only a long enough steadiness reaches a snow-land lake this remote. A starlit keepsake for those who focus to the extreme."
+    }
+  },
+  {
+    "id": "kumano-nakahechi",
+    "name": "Kumano Kodo Nakahechi",
+    "intro": "Follow a thousand years of pilgrims' footsteps from Takijiri-oji, up through cedar forest and misted mountain paths, to Kumano Hongu Taisha. Stone-paved trail, small shrines and old-growth forest interweave — every step leads into sacred ground.",
+    "bestSeason": "Spring and autumn are most comfortable; check trail conditions in rainy and typhoon season",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Japan",
+    "region": "Wakayama, Japan",
+    "mountainRange": "Kii Mountains",
+    "themes": [
+      "Ancient road",
+      "Pilgrimage",
+      "Forest"
+    ],
+    "milestones": [
+      {
+        "name": "Takijiri-oji",
+        "note": "The start of Nakahechi, stone steps and cedar forest"
+      },
+      {
+        "name": "Takahara",
+        "note": "A mountain hamlet and a small shrine, peaks in the distance"
+      },
+      {
+        "name": "Tsugizakura-oji",
+        "note": "An oji shrine ringed by ancient cedars, the midpoint"
+      },
+      {
+        "name": "Hosshinmon-oji",
+        "note": "The gateway to Kumano Hongu Taisha"
+      },
+      {
+        "name": "Kumano Hongu Taisha",
+        "note": "One of the three Kumano shrines — the pilgrimage's end"
+      }
+    ],
+    "souvenir": {
+      "name": "Kumano Sanzan charm",
+      "subtitle": "Nakahechi · Hongu Taisha",
+      "story": "A charm from a thousand-year pilgrims' road, witness to your steps toward the sacred ground of Kumano."
+    }
+  },
+  {
+    "id": "nakasendo",
+    "name": "Nakasendo: Magome to Tsumago",
+    "intro": "The Edo-era Nakasendo links the beautifully preserved post towns of Magome and Tsumago: stone-paved slopes, wooden inns and forest paths the whole way. A light but complete taste of old Japan.",
+    "bestSeason": "Best in spring and autumn; stone paths get slippery in rain and snow",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Japan",
+    "region": "Gifu / Nagano, Japan",
+    "mountainRange": "Kiso Mountains",
+    "themes": [
+      "Historic post road",
+      "Countryside",
+      "Forest"
+    ],
+    "milestones": [
+      {
+        "name": "Magome-juku",
+        "note": "A post town on the stone slope, where the journey begins"
+      },
+      {
+        "name": "Tsumago-juku",
+        "note": "A preserved Edo-era inn town, the end of the old road"
+      }
+    ],
+    "souvenir": {
+      "name": "Post-town wooden tag",
+      "subtitle": "Kiso road · Magome–Tsumago",
+      "story": "The memory of an old road between two post towns, kept in this wooden tag."
+    }
+  },
+  {
+    "id": "fuji-yoshida",
+    "name": "Mount Fuji Yoshida Trail",
+    "intro": "From the Subaru Line 5th Station, climb the volcanic gravel slopes stage by stage past the mountain huts to Kengamine summit, and greet the sunrise above the sea of clouds — one of the most recognisable summit routes on earth.",
+    "bestSeason": "Official season is usually early July to early September; follow that year's mountain rules",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Japan",
+    "region": "Yamanashi, Japan",
+    "mountainRange": "Mount Fuji",
+    "themes": [
+      "Volcano",
+      "Summit climb",
+      "Sunrise"
+    ],
+    "milestones": [
+      {
+        "name": "5th Station",
+        "note": "The Yoshida trailhead, the sea of clouds spreading below"
+      },
+      {
+        "name": "8th Station",
+        "note": "A rest stop among the mid-mountain huts"
+      },
+      {
+        "name": "Kengamine summit",
+        "note": "3,776 m — the highest point in Japan"
+      }
+    ],
+    "souvenir": {
+      "name": "Kengamine sunrise tablet",
+      "subtitle": "3776 m · Mount Fuji",
+      "story": "The first sunrise at the summit; this tablet remembers your climb."
+    }
+  },
+  {
+    "id": "tiger-leaping-gorge",
+    "name": "Tiger Leaping Gorge High Trail",
+    "intro": "The Jinsha River has cut a world-class gorge between Jade Dragon and Haba Snow Mountains. The high trail traverses the cliffs and climbs the Twenty-Eight Bends, with a violent vertical contrast at every turn.",
+    "bestSeason": "Comfortable in spring and autumn; watch rainfall and rockfall around the rainy season",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "China",
+    "region": "Yunnan · Diqing",
+    "mountainRange": "Hengduan · Jade Dragon / Haba",
+    "themes": [
+      "Canyon",
+      "High mountains",
+      "Great river"
+    ],
+    "milestones": [
+      {
+        "name": "Qiaotou",
+        "note": "The start of the high trail, the Jinsha surging below"
+      },
+      {
+        "name": "Twenty-Eight Bends",
+        "note": "Endless zigzag switchbacks — a test of endurance"
+      },
+      {
+        "name": "Zhongxia guesthouse",
+        "note": "The end of the high trail; drop down to the middle gorge"
+      }
+    ],
+    "souvenir": {
+      "name": "Jinsha gorge badge",
+      "subtitle": "Tiger Leaping Gorge · high trail",
+      "story": "A gorge memory between Jade Dragon and Haba, a new view at every one of the twenty-eight bends."
+    }
+  },
+  {
+    "id": "everest-ebc",
+    "name": "Everest Base Camp Trek",
+    "intro": "From Lukla, follow the Dudh Koshi valley deep into the Khumbu, past the mountain town of Namche, Tengboche monastery and the moraine wilderness, to Everest Base Camp — the Himalaya's most iconic long route.",
+    "bestSeason": "Spring and autumn are the usual windows; re-check against that year's weather and flights",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Nepal",
+    "region": "Khumbu, Nepal",
+    "mountainRange": "Himalaya",
+    "themes": [
+      "Himalaya",
+      "Mountain village",
+      "Glacier"
+    ],
+    "milestones": [
+      {
+        "name": "Lukla",
+        "note": "Gateway to the Khumbu, where the valley walk begins"
+      },
+      {
+        "name": "Namche Bazaar",
+        "note": "A horseshoe-shaped Sherpa town, the start of acclimatisation"
+      },
+      {
+        "name": "Tengboche",
+        "note": "A ridge-top monastery, Ama Dablam within reach"
+      },
+      {
+        "name": "Everest Base Camp",
+        "note": "At 5,364 m, the Khumbu Icefall standing before you"
+      }
+    ],
+    "souvenir": {
+      "name": "Khumbu Icefall compass",
+      "subtitle": "5364 m · EBC",
+      "story": "Stay calm and ordered facing the roof of the world. Every session of focus raises your altitude of will by a metre."
+    }
+  },
+  {
+    "id": "huangshan",
+    "name": "Huangshan Core Scenic Walk",
+    "intro": "Climb from Yungu Temple past Beihai, Bright Summit and Aoyu Peak to Yuping Tower, while gnarled pines, strange rock and seas of cloud unfold on both sides of the stone steps — a signature Chinese mountain landscape.",
+    "bestSeason": "Spring, autumn and winter snow each have character; cloud seas and cable cars depend on weather",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "China",
+    "region": "Anhui · Huangshan",
+    "mountainRange": "Huangshan",
+    "themes": [
+      "Gnarled pines",
+      "Odd rock formations",
+      "Sea of clouds",
+      "Mountain culture"
+    ],
+    "milestones": [
+      {
+        "name": "Yungu Temple",
+        "note": "The start of the climb, stone steps threading the forest"
+      },
+      {
+        "name": "Bright Summit",
+        "note": "Huangshan's second-highest peak, a viewpoint for the cloud sea"
+      },
+      {
+        "name": "Yuping Tower",
+        "note": "Where the Guest-Greeting Pine stands — the classic finish"
+      }
+    ],
+    "souvenir": {
+      "name": "Guest-Greeting Pine cloud badge",
+      "subtitle": "Huangshan · Bright Summit",
+      "story": "A mountain memory among pines, stone and sea of clouds."
+    }
+  },
+  {
+    "id": "laugavegur",
+    "name": "Laugavegur Trek, Iceland",
+    "intro": "From the coloured rhyolite ridges of Landmannalaugar, cross geothermal steam, obsidian and glacial rivers into the birch woods of Þórsmörk. Colour shifts from warm to cold to green — the richest stretch of the Icelandic highlands.",
+    "bestSeason": "Late June to mid-September (depending on snow and highland road openings)",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Iceland",
+    "region": "Highlands, Iceland",
+    "mountainRange": "Central Highlands",
+    "themes": [
+      "Volcano",
+      "Coloured rhyolite",
+      "Black sand desert"
+    ],
+    "milestones": [
+      {
+        "name": "Landmannalaugar",
+        "note": "The start on the coloured rhyolite ridge"
+      },
+      {
+        "name": "Obsidian camp",
+        "note": "First highland night, obsidian and glacial wilderness"
+      },
+      {
+        "name": "Swan Lake",
+        "note": "A lakeside camp, the palette turning cool"
+      },
+      {
+        "name": "Emstrur",
+        "note": "An oasis camp at the edge of the black sand desert"
+      },
+      {
+        "name": "Þórsmörk",
+        "note": "The finish in birch woods and a glacial valley"
+      }
+    ],
+    "souvenir": {
+      "name": "Highland volcanic badge",
+      "subtitle": "Rhyolite · Iceland",
+      "story": "From coloured ridges to black sand desert, this badge seals the strongest colours of the Icelandic highlands."
+    }
+  },
+  {
+    "id": "tour-du-mont-blanc",
+    "name": "Tour du Mont Blanc (TMB)",
+    "intro": "One route across France, Italy and Switzerland, with glaciers, pastures and high passes in turn — the classic long-distance international trek.",
+    "bestSeason": "Late June to September in summer, subject to hut openings and snow conditions",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "France",
+    "region": "France / Italy / Switzerland",
+    "mountainRange": "Alps · Mont Blanc",
+    "themes": [
+      "Alps",
+      "Glacier",
+      "Mountain hamlet",
+      "Three-country traverse"
+    ],
+    "milestones": [
+      {
+        "name": "Les Houches",
+        "note": "Start in the Chamonix valley"
+      },
+      {
+        "name": "Courmayeur",
+        "note": "A village on the Italian side"
+      },
+      {
+        "name": "Champex",
+        "note": "A lakeside rest stop on the Swiss side"
+      },
+      {
+        "name": "Back to Chamonix",
+        "note": "Three countries circled, back beneath Mont Blanc"
+      }
+    ],
+    "souvenir": {
+      "name": "Three-country border silver badge",
+      "subtitle": "TMB · three-country traverse",
+      "story": "One road, three countries, one long journey."
+    }
+  },
+  {
+    "id": "alta-via-1",
+    "name": "Alta Via 1, Dolomites",
+    "intro": "From Lago di Braies into a lunar high plateau, with limestone walls and a network of huts all the way, descending into the Belluno valley — one of the Alps' most famous high routes.",
+    "bestSeason": "Usually late June to September",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Italy",
+    "region": "Dolomites, Italy",
+    "mountainRange": "Dolomites",
+    "themes": [
+      "Alpine traverse",
+      "Limestone peaks",
+      "Mountain huts"
+    ],
+    "milestones": [
+      {
+        "name": "Lago di Braies",
+        "note": "The start of the high route, an emerald lake"
+      },
+      {
+        "name": "Fanes plateau",
+        "note": "A lunar plateau and its mountain huts"
+      },
+      {
+        "name": "Civetta wall",
+        "note": "Vast limestone walls, the direction of the finish"
+      }
+    ],
+    "souvenir": {
+      "name": "Dolomites limestone badge",
+      "subtitle": "Alta Via 1",
+      "story": "A traverse between rock walls and mountain huts."
+    }
+  },
+  {
+    "id": "west-highland-way",
+    "name": "West Highland Way",
+    "intro": "From Milngavie, north along Loch Lomond, Rannoch Moor and Glen Coe — mist, loch shores and small villages interweaving on Scotland's classic long-distance path.",
+    "bestSeason": "Late spring to early autumn; weather is changeable all year",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "United Kingdom",
+    "region": "Scotland, UK",
+    "mountainRange": "Scottish Highlands",
+    "themes": [
+      "Lakes",
+      "Highland moor",
+      "Countryside"
+    ],
+    "milestones": [
+      {
+        "name": "Milngavie",
+        "note": "The southern start of the way"
+      },
+      {
+        "name": "Loch Lomond",
+        "note": "The east shore of Scotland's largest loch"
+      },
+      {
+        "name": "Rannoch Moor",
+        "note": "Empty, expansive highland moor"
+      },
+      {
+        "name": "Fort William",
+        "note": "The northern finish, at the foot of Ben Nevis"
+      }
+    ],
+    "souvenir": {
+      "name": "Highland moor badge",
+      "subtitle": "96 miles · Scotland",
+      "story": "Lochs, moor and Scotland in the mist."
+    }
+  },
+  {
+    "id": "camino-frances",
+    "name": "Camino Francés",
+    "intro": "From Saint-Jean-Pied-de-Port over the Pyrenees, through Pamplona, Burgos and León to the cathedral of Santiago — a long social and cultural journey through villages, old bridges and churches.",
+    "bestSeason": "Common in spring and autumn; inland heat in summer",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Spain",
+    "region": "France / Spain",
+    "mountainRange": "Pyrenees to Galicia",
+    "themes": [
+      "Pilgrimage",
+      "Countryside",
+      "Historic town"
+    ],
+    "milestones": [
+      {
+        "name": "Saint-Jean-Pied-de-Port",
+        "note": "The start of the Camino Francés, over the Pyrenees"
+      },
+      {
+        "name": "Pamplona",
+        "note": "The first major city after the Pyrenees"
+      },
+      {
+        "name": "Burgos",
+        "note": "An old city on the Castilian plateau"
+      },
+      {
+        "name": "Santiago",
+        "note": "The pilgrimage's end, the square before the cathedral"
+      }
+    ],
+    "souvenir": {
+      "name": "Galician scallop bronze badge",
+      "subtitle": "Camino Francés",
+      "story": "Westward all the way, toward Santiago."
+    }
+  },
+  {
+    "id": "tre-cime",
+    "name": "Tre Cime Circuit",
+    "intro": "Three enormous rock towers make an unmistakable silhouette; the loop unfolds between meadow and cliff wall — a classic peak circuit you can finish in a short time.",
+    "bestSeason": "Summer to early autumn; huts mostly open June–September",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Italy",
+    "region": "Dolomites, Italy",
+    "mountainRange": "Dolomites",
+    "themes": [
+      "Iconic peak",
+      "Alpine meadow",
+      "Mountain huts"
+    ],
+    "milestones": [
+      {
+        "name": "Auronzo hut",
+        "note": "The start of the loop, the three peaks head-on"
+      },
+      {
+        "name": "Locatelli hut",
+        "note": "The classic hut behind the Tre Cime"
+      },
+      {
+        "name": "Back at Auronzo",
+        "note": "The loop closes, the panorama unlocked"
+      }
+    ],
+    "souvenir": {
+      "name": "Tre Cime panorama badge",
+      "subtitle": "Tre Cime · Dolomiti",
+      "story": "A complete memory encircled by three rock towers."
+    }
+  },
+  {
+    "id": "cinque-terre",
+    "name": "Cinque Terre Blue Trail",
+    "intro": "The Mediterranean coast and five colourful villages linked by the Blue Trail: vineyard terraces, seaside houses and harbours in turn — a sharp contrast with every mountain route.",
+    "bestSeason": "Comfortable in spring and autumn; strong sun and crowds in summer",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Italy",
+    "region": "Liguria, Italy",
+    "mountainRange": "Ligurian Coast",
+    "themes": [
+      "Coast",
+      "Colourful villages",
+      "Terraced vineyards"
+    ],
+    "milestones": [
+      {
+        "name": "Monterosso",
+        "note": "The northern end of the Blue Trail, a beach village"
+      },
+      {
+        "name": "Vernazza",
+        "note": "A little harbour ringed by colourful houses"
+      },
+      {
+        "name": "Riomaggiore",
+        "note": "The southern village, toward the Via dell'Amore"
+      }
+    ],
+    "souvenir": {
+      "name": "Cinque Terre coast badge",
+      "subtitle": "Sentiero Azzurro",
+      "story": "A coastline strung together by colourful villages."
+    }
+  },
+  {
+    "id": "mist-trail",
+    "name": "Yosemite Mist Trail",
+    "intro": "Forest, river and full-on spray in a very short distance, up to the top of Vernal Fall — the best route for stepping into nature when time is short.",
+    "bestSeason": "Heavy waterfall flow in spring; crowded in summer",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "United States",
+    "region": "California, USA",
+    "mountainRange": "Sierra Nevada",
+    "themes": [
+      "Waterfall",
+      "Granite canyon",
+      "Forest"
+    ],
+    "milestones": [
+      {
+        "name": "Happy Isles",
+        "note": "The trailhead on the Merced River"
+      },
+      {
+        "name": "Vernal Fall bridge",
+        "note": "The first waterfall viewpoint"
+      },
+      {
+        "name": "Top of Vernal Fall",
+        "note": "Up granite steps to the top, spray in your face"
+      }
+    ],
+    "souvenir": {
+      "name": "Mist Trail spray badge",
+      "subtitle": "Vernal Fall",
+      "story": "A short stretch of nature soaked in spray."
+    }
+  },
+  {
+    "id": "south-kaibab",
+    "name": "Grand Canyon South Kaibab Trail",
+    "intro": "From the South Rim, switchbacks drop steeply past Ooh Aah Point to Cedar Ridge, laying the vast red rock strata open layer by layer. The descent is easy; the climb back is the real test.",
+    "bestSeason": "Best in spring and autumn; extreme heat in summer, ice and snow in winter",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "United States",
+    "region": "Arizona, USA",
+    "mountainRange": "Grand Canyon",
+    "themes": [
+      "Canyon",
+      "Red rock strata",
+      "Viewpoint ridge"
+    ],
+    "milestones": [
+      {
+        "name": "South Kaibab trailhead",
+        "note": "Drop in from the South Rim trailhead"
+      },
+      {
+        "name": "Ooh Aah Point",
+        "note": "The first overlook, the canyon opening wide"
+      },
+      {
+        "name": "Cedar Ridge",
+        "note": "The turnaround point, red strata all around"
+      }
+    ],
+    "souvenir": {
+      "name": "Grand Canyon red-rock badge",
+      "subtitle": "Cedar Ridge · Canyon",
+      "story": "Layer upon layer of red rock opens underfoot; this badge remembers the focus that took you down into the canyon and back up to the rim."
+    }
+  },
+  {
+    "id": "zion-narrows",
+    "name": "Zion Narrows",
+    "intro": "Head upstream along the Virgin River as the canyon narrows into soaring red walls — the most immersive route in the library, and the least like an ordinary mountain path.",
+    "bestSeason": "Entry depends on river flow and flash-flood forecasts",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "United States",
+    "region": "Utah, USA",
+    "mountainRange": "Zion National Park",
+    "themes": [
+      "River hike",
+      "Slot canyon",
+      "Red rock walls"
+    ],
+    "milestones": [
+      {
+        "name": "Temple of Sinawava",
+        "note": "The start of the riverbed walk"
+      },
+      {
+        "name": "Orderville junction",
+        "note": "The key point where the canyon narrows"
+      },
+      {
+        "name": "Big Spring",
+        "note": "The furthest point reachable on a day return"
+      }
+    ],
+    "souvenir": {
+      "name": "Slot canyon wall badge",
+      "subtitle": "The Narrows",
+      "story": "A single line of daylight between red walls."
+    }
+  },
+  {
+    "id": "kalalau-trail",
+    "name": "Kalalau Trail, Na Pali Coast",
+    "intro": "Sea cliffs, green valleys and beaches in alternation — the signature tropical coastal adventure.",
+    "bestSeason": "Weather and rain matter a lot; check park closures and sea conditions before setting out",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "United States",
+    "region": "Kauai, Hawaii, USA",
+    "mountainRange": "Na Pali Coast",
+    "themes": [
+      "Sea cliffs",
+      "Tropical valley",
+      "Beach"
+    ],
+    "milestones": [
+      {
+        "name": "Haena Beach",
+        "note": "The trailhead on Kauai's north shore"
+      },
+      {
+        "name": "Hanakapiai Beach",
+        "note": "The usual day-return point on the first section"
+      },
+      {
+        "name": "Kalalau Beach",
+        "note": "The end of the full trail; an overnight permit is required"
+      }
+    ],
+    "souvenir": {
+      "name": "Na Pali sea-cliff badge",
+      "subtitle": "Kalalau · Kauai",
+      "story": "The end of the sea cliffs and the tropical valley."
+    }
+  },
+  {
+    "id": "bryce-queens-garden",
+    "name": "Bryce Queens Garden Loop",
+    "intro": "A hoodoo landscape of unmistakable character; in a short distance the Queen's Garden and Navajo loops give you a complete forest of stone.",
+    "bestSeason": "Comfortable in spring and autumn; some Wall Street sections close in winter",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "United States",
+    "region": "Utah, USA",
+    "mountainRange": "Bryce Canyon",
+    "themes": [
+      "Hoodoo forest",
+      "Eroded landforms",
+      "Canyon"
+    ],
+    "milestones": [
+      {
+        "name": "Sunrise Point",
+        "note": "The start of the loop, stone spires in the morning light"
+      },
+      {
+        "name": "Queen's Garden",
+        "note": "The descent among the hoodoos"
+      },
+      {
+        "name": "Sunset Point",
+        "note": "The end of the loop, beside Thor's Hammer"
+      }
+    ],
+    "souvenir": {
+      "name": "Bryce hoodoo badge",
+      "subtitle": "Queen's Garden",
+      "story": "A short loop memory among the stone pillars."
+    }
+  },
+  {
+    "id": "inca-trail",
+    "name": "Classic Inca Trail",
+    "intro": "Follow ancient stone roads through cloud forest and Inca ruins, over Dead Woman's Pass, and finally look down on Machu Picchu from the Sun Gate — a long route with the clearest of narrative endings.",
+    "bestSeason": "Drier May–September; maintenance closures often in February",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Peru",
+    "region": "Cusco / Machu Picchu, Peru",
+    "mountainRange": "Andes",
+    "themes": [
+      "Ancient civilisation",
+      "Montane cloud forest",
+      "Ruins"
+    ],
+    "milestones": [
+      {
+        "name": "Km 82 trailhead",
+        "note": "The start of the Inca Trail"
+      },
+      {
+        "name": "Dead Woman's Pass",
+        "note": "The highest point of the route, around 4,215 m"
+      },
+      {
+        "name": "Sun Gate",
+        "note": "The old gate overlooking Machu Picchu"
+      },
+      {
+        "name": "Machu Picchu",
+        "note": "The city in the clouds — the finish"
+      }
+    ],
+    "souvenir": {
+      "name": "Sun Gate old-city badge",
+      "subtitle": "Intipunku · Machu Picchu",
+      "story": "Through the Sun Gate to a first sight of Machu Picchu."
+    }
+  },
+  {
+    "id": "w-trek",
+    "name": "Torres del Paine W Trek",
+    "intro": "Three granite towers, the French Valley and Grey Glacier make three powerful visual assets — Patagonia's flagship long route.",
+    "bestSeason": "Southern-hemisphere spring to early autumn; a professional guide in winter",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Chile",
+    "region": "Patagonia, Chile",
+    "mountainRange": "Patagonia",
+    "themes": [
+      "Granite spires",
+      "Glacial lake",
+      "Grassland"
+    ],
+    "milestones": [
+      {
+        "name": "Torres camp",
+        "note": "Patagonian wilderness at the eastern end of the W"
+      },
+      {
+        "name": "Base of the towers",
+        "note": "Looking up at the three granite towers"
+      },
+      {
+        "name": "French Valley",
+        "note": "The valley in the middle of the W"
+      },
+      {
+        "name": "Grey Glacier",
+        "note": "Huge floating glacier ice — the finish"
+      }
+    ],
+    "souvenir": {
+      "name": "Torres del Paine badge",
+      "subtitle": "Base Torres",
+      "story": "Wind and glacier below the three towers."
+    }
+  },
+  {
+    "id": "fitz-roy",
+    "name": "Fitz Roy Three Lakes Trail",
+    "intro": "The Fitz Roy massif and blue-green glacial lakes make the classic Patagonian picture, available as a short or a full version.",
+    "bestSeason": "Southern-hemisphere spring to early autumn; check snow, ice and trails in winter",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Argentina",
+    "region": "El Chaltén, Patagonia, Argentina",
+    "mountainRange": "Patagonia",
+    "themes": [
+      "Glacial lake",
+      "Granite peaks",
+      "Alpine meadow"
+    ],
+    "milestones": [
+      {
+        "name": "El Chaltén",
+        "note": "A Patagonian trekking town, the start"
+      },
+      {
+        "name": "Capri Lake",
+        "note": "The short-route finish, Fitz Roy reflected"
+      },
+      {
+        "name": "Laguna de los Tres",
+        "note": "A glacial lake after the final steep climb — the finish"
+      }
+    ],
+    "souvenir": {
+      "name": "Fitz Roy spire badge",
+      "subtitle": "Laguna de los Tres",
+      "story": "A granite spire above a blue-green glacier lake."
+    }
+  },
+  {
+    "id": "santa-cruz-trek",
+    "name": "Santa Cruz Trek",
+    "intro": "Glaciers, blue-green lakes and high passes unfold in sequence, wilder and more natural than the Inca Trail.",
+    "bestSeason": "Drier May–September",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Peru",
+    "region": "Cordillera Blanca, Peru",
+    "mountainRange": "Andes · Cordillera Blanca",
+    "themes": [
+      "Glacial valley",
+      "Alpine lake",
+      "Mountain pass"
+    ],
+    "milestones": [
+      {
+        "name": "Vaquería",
+        "note": "The start of the valley"
+      },
+      {
+        "name": "Union pass",
+        "note": "A high pass at about 4,750 m"
+      },
+      {
+        "name": "Cashapampa",
+        "note": "The end of the valley"
+      }
+    ],
+    "souvenir": {
+      "name": "Blanca glacier-lake badge",
+      "subtitle": "Santa Cruz · Huascarán",
+      "story": "A wilderness memory of glaciers and alpine lakes."
+    }
+  },
+  {
+    "id": "kilimanjaro-machame",
+    "name": "Kilimanjaro Machame Route",
+    "intro": "From tropical rainforest to alpine desert to the roof of Africa — a gradual, many-chaptered ascent with dramatic shifts in ecosystem.",
+    "bestSeason": "Dry season is steadier; follow the park and that year's weather",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Tanzania",
+    "region": "Kilimanjaro National Park, Tanzania",
+    "mountainRange": "Kilimanjaro",
+    "themes": [
+      "Volcano ascent",
+      "Shifting ecosystems",
+      "Snow peaks"
+    ],
+    "milestones": [
+      {
+        "name": "Machame Gate",
+        "note": "The trailhead in the rainforest"
+      },
+      {
+        "name": "Barranco camp",
+        "note": "Camp below the Barranco Wall"
+      },
+      {
+        "name": "Barafu camp",
+        "note": "The high camp before the summit push"
+      },
+      {
+        "name": "Uhuru Peak",
+        "note": "5,895 m — the highest point in Africa"
+      }
+    ],
+    "souvenir": {
+      "name": "Uhuru Peak badge",
+      "subtitle": "5895 m · Uhuru Peak",
+      "story": "From rainforest to the roof of Africa."
+    }
+  },
+  {
+    "id": "table-mountain",
+    "name": "Table Mountain Platteklip Gorge",
+    "intro": "Climb straight from the edge of the city onto the Table Mountain plateau — city, bay and ocean views with exceptional geographic identity.",
+    "bestSeason": "When weather is settled and visibility good; Table Mountain changes fast",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "South Africa",
+    "region": "Cape Town, South Africa",
+    "mountainRange": "Table Mountain",
+    "themes": [
+      "Mountains",
+      "City panorama",
+      "Coastline"
+    ],
+    "milestones": [
+      {
+        "name": "Tafelberg Road",
+        "note": "The start of the Table Mountain path"
+      },
+      {
+        "name": "Table Mountain plateau",
+        "note": "The flat summit, Cape Town and the bay below"
+      }
+    ],
+    "souvenir": {
+      "name": "Table Mountain flat-top badge",
+      "subtitle": "Table Mountain · Cape Town",
+      "story": "A flat summit above the city."
+    }
+  },
+  {
+    "id": "mount-toubkal",
+    "name": "Mount Toubkal Classic Ascent",
+    "intro": "North Africa's highest peak and the Atlas mountain villages make a distinctive cultural high-mountain experience: from Imlil, up past the shrine to the summit step by step.",
+    "bestSeason": "Milder late spring to autumn; snow and ice gear needed in winter",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Morocco",
+    "region": "Atlas Mountains, Morocco",
+    "mountainRange": "Atlas",
+    "themes": [
+      "High mountains",
+      "Berber villages",
+      "Rocky wilderness"
+    ],
+    "milestones": [
+      {
+        "name": "Imlil",
+        "note": "The start in an Atlas mountain village"
+      },
+      {
+        "name": "Toubkal refuge",
+        "note": "A summit base at about 3,207 m"
+      },
+      {
+        "name": "Toubkal summit",
+        "note": "4,167 m — the highest point in North Africa"
+      }
+    ],
+    "souvenir": {
+      "name": "Toubkal summit badge",
+      "subtitle": "4167 m · Atlas",
+      "story": "Rock and villages at the roof of North Africa."
+    }
+  },
+  {
+    "id": "milford-track",
+    "name": "Milford Track",
+    "intro": "Glacier-carved valleys, ancient rainforest and enormous waterfalls in sequence — New Zealand's most famous multi-day trail.",
+    "bestSeason": "Great Walks peak season is usually November to April",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "New Zealand",
+    "region": "Fiordland National Park, New Zealand",
+    "mountainRange": "Fiordland",
+    "themes": [
+      "Ancient rainforest",
+      "Glacial valley",
+      "Waterfall"
+    ],
+    "milestones": [
+      {
+        "name": "Glade Wharf",
+        "note": "The trailhead in the Clinton Valley"
+      },
+      {
+        "name": "Mintaro hut",
+        "note": "A hut before the pass"
+      },
+      {
+        "name": "Mackinnon Pass",
+        "note": "The highest point of the route, a landscape of waterfalls"
+      },
+      {
+        "name": "Sandfly Point",
+        "note": "The finish by the fiord"
+      }
+    ],
+    "souvenir": {
+      "name": "Milford Sound badge",
+      "subtitle": "Milford Track",
+      "story": "Four days between rainforest and fiord."
+    }
+  },
+  {
+    "id": "overland-track",
+    "name": "Tasmanian Overland Track",
+    "intro": "Glacial valleys, eucalyptus forest, meadows and high plateaus make up Australia's signature alpine wilderness traverse.",
+    "bestSeason": "Summer trekking season; winter demands wilderness and snow experience",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Australia",
+    "region": "Tasmania, Australia",
+    "mountainRange": "Tasmanian Wilderness",
+    "themes": [
+      "Alpine wilderness",
+      "Glacial lake",
+      "Rainforest"
+    ],
+    "milestones": [
+      {
+        "name": "Ronny Creek",
+        "note": "The start beside Cradle Mountain"
+      },
+      {
+        "name": "Waterfall Valley",
+        "note": "The first night's alpine meadow camp"
+      },
+      {
+        "name": "Kia Ora",
+        "note": "A mid-route high plateau camp"
+      },
+      {
+        "name": "Lake St Clair",
+        "note": "Australia's deepest lake — the finish"
+      }
+    ],
+    "souvenir": {
+      "name": "Overland wilderness badge",
+      "subtitle": "Overland Track",
+      "story": "Wilderness from Cradle Mountain to Lake St Clair."
+    }
+  },
+  {
+    "id": "tongariro-crossing",
+    "name": "Tongariro Alpine Crossing",
+    "intro": "Volcanic landforms change dramatically; the Red Crater and Emerald Lakes make an unforgettable experience in colour.",
+    "bestSeason": "November to April suits ordinary walkers; alpine skills needed in winter",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "New Zealand",
+    "region": "Tongariro National Park, New Zealand",
+    "mountainRange": "Tongariro",
+    "themes": [
+      "Volcanic crater",
+      "Emerald lakes",
+      "Geothermal"
+    ],
+    "milestones": [
+      {
+        "name": "Mangatepopo",
+        "note": "The start of the crossing, volcanic scree slopes"
+      },
+      {
+        "name": "Red Crater",
+        "note": "The highest point of the route, the red crater"
+      },
+      {
+        "name": "Emerald Lakes",
+        "note": "Lakes dyed emerald by minerals"
+      },
+      {
+        "name": "Ketetahi",
+        "note": "The end of the crossing — arrange a shuttle"
+      }
+    ],
+    "souvenir": {
+      "name": "Emerald Lakes volcano badge",
+      "subtitle": "Tongariro Crossing",
+      "story": "A crossing of red crater and emerald lakes."
+    }
+  },
+  {
+    "id": "larapinta-trail",
+    "name": "Larapinta Trail",
+    "intro": "Red rock ridges, desert valleys and an enormous sky — Australian outback visuals entirely different from green rainforest.",
+    "bestSeason": "Cooler seasons; take care with water in the heat",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Australia",
+    "region": "Northern Territory, Australia",
+    "mountainRange": "West MacDonnell Ranges",
+    "themes": [
+      "Red desert",
+      "Ridge",
+      "Outback"
+    ],
+    "milestones": [
+      {
+        "name": "Telegraph Station",
+        "note": "The eastern start of the trail"
+      },
+      {
+        "name": "Ormiston Gorge",
+        "note": "A waterhole in a red gorge"
+      },
+      {
+        "name": "Mount Sonder",
+        "note": "The western high point, a sunrise spot"
+      }
+    ],
+    "souvenir": {
+      "name": "Red desert badge",
+      "subtitle": "Larapinta · NT",
+      "story": "The wide memory of the red outback."
+    }
+  },
+  {
+    "id": "great-ocean-walk",
+    "name": "Great Ocean Walk",
+    "intro": "From forest to coastal grassland, beaches and limestone sea stacks — the signature coastal route.",
+    "bestSeason": "Comfortable in spring and autumn; watch sea wind and rain year-round",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Australia",
+    "region": "Victoria, Australia",
+    "mountainRange": "Great Ocean Road coast",
+    "themes": [
+      "Sea cliffs",
+      "Beach",
+      "Forest"
+    ],
+    "milestones": [
+      {
+        "name": "Apollo Bay",
+        "note": "The eastern start of the trail"
+      },
+      {
+        "name": "Cape Otway",
+        "note": "A lighthouse and coastal forest"
+      },
+      {
+        "name": "Twelve Apostles",
+        "note": "Limestone sea stacks — the finish"
+      }
+    ],
+    "souvenir": {
+      "name": "Twelve Apostles badge",
+      "subtitle": "Great Ocean Walk",
+      "story": "A coastal traverse beside the Southern Ocean."
+    }
+  }
+]

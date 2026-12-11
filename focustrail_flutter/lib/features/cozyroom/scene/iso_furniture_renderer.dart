@@ -52,6 +52,8 @@ void drawCozyRoomScene(
   double idleBob = 0,
   String? feedbackLabel,
   bool showFurnitureLabels = false,
+  Map<CozyFurnitureType, String> furnitureLabels =
+      const <CozyFurnitureType, String>{},
 }) {
   _drawStage(
     canvas,
@@ -117,21 +119,31 @@ void drawCozyRoomScene(
     );
   }
   if (showFurnitureLabels) {
-    _drawFurnitureLabels(canvas, layout.metrics, sprites, furniture);
+    _drawFurnitureLabels(
+      canvas,
+      layout.metrics,
+      sprites,
+      furniture,
+      furnitureLabels,
+    );
   }
   if (feedbackLabel != null && animatingTargetId != null) {
     _drawFeedback(canvas, layout, furniture, animatingTargetId, feedbackLabel);
   }
 }
 
+/// 家具名标签由 UI 层解析后传入（渲染器没有 context，不能读 ARB）。
 void _drawFurnitureLabels(
   Canvas canvas,
   IsoMetrics metrics,
   CozyRoomSpritePack sprites,
   List<CozyFurnitureItem> furniture,
+  Map<CozyFurnitureType, String> labels,
 ) {
   for (final CozyFurnitureItem item in furniture) {
     if (item.type.isGroundLayer) continue;
+    final String? name = labels[item.type];
+    if (name == null || name.isEmpty) continue;
     final SpriteDrawRect drawRect = computeCozySpriteDstRect(
       metrics,
       item,
@@ -139,7 +151,7 @@ void _drawFurnitureLabels(
     );
     final TextPainter text = TextPainter(
       text: TextSpan(
-        text: item.type.displayName,
+        text: name,
         style: const TextStyle(
           color: CozyRoomPalette.inkPrimary,
           fontSize: 10,

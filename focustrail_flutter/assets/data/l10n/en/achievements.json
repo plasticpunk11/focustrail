@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ach-first-step",
+    "title": "First steps on the trail",
+    "description": "Finish your first focus session and log the distance you covered",
+    "unit": "sessions"
+  },
+  {
+    "id": "ach-first-finish",
+    "title": "First arrival",
+    "description": "Complete your first real hiking route",
+    "unit": "routes"
+  },
+  {
+    "id": "ach-three-peaks",
+    "title": "Ridge wanderer",
+    "description": "Complete 3 different hiking routes",
+    "unit": "routes"
+  },
+  {
+    "id": "ach-ten-hours",
+    "title": "Ten hours on the road",
+    "description": "Reach 10 hours of effective focus time",
+    "unit": "hours"
+  },
+  {
+    "id": "ach-hundred-km",
+    "title": "A hundred kilometres measured",
+    "description": "Cover more than 100 km of the world through focus",
+    "unit": "km"
+  },
+  {
+    "id": "ach-zero-distract",
+    "title": "Still-water mind",
+    "description": "Complete 5 focus journeys with zero distractions",
+    "unit": "distraction-free sessions"
+  }
+]

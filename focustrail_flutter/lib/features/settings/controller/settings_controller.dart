@@ -19,16 +19,9 @@ class SettingsActions {
   Future<void> update(UserSettings Function(UserSettings current) transform) =>
       _ref.read(focusStoreProvider).updateSettings(transform);
 
-  /// 主题切换并联动地图样式（暗色 → cartoDark，浅色 → cartoLight）。
-  Future<void> setTheme(AppThemeMode theme) => update((UserSettings current) {
-    MapStyle style = current.mapStyle;
-    if (theme == AppThemeMode.dark && style == MapStyle.cartoLight) {
-      style = MapStyle.cartoDark;
-    } else if (theme == AppThemeMode.light && style == MapStyle.cartoDark) {
-      style = MapStyle.cartoLight;
-    }
-    return current.copyWith(theme: theme, mapStyle: style);
-  });
+  /// 主题切换（底图随主题自动切换，无需联动样式字段）。
+  Future<void> setTheme(AppThemeMode theme) =>
+      update((UserSettings current) => current.copyWith(theme: theme));
 
   Future<void> replayOnboarding() =>
       _ref.read(focusStoreProvider).setHasSeenOnboarding(false);

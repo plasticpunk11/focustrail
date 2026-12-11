@@ -1,0 +1,147 @@
+{
+  "landmarks": [
+    {
+      "id": "lm-wugong-peak",
+      "name": "白鶴峰金頂",
+      "subtitle": "羅霄山脈北段主峰"
+    },
+    {
+      "id": "lm-wugong-fayun",
+      "name": "發雲界草甸脊線",
+      "subtitle": "十萬畝高山草甸"
+    },
+    {
+      "id": "lm-wugong-town",
+      "name": "萍鄉蘆溪河谷",
+      "subtitle": "武功山北麓補給帶"
+    },
+    {
+      "id": "lm-xs-guixiao",
+      "name": "香爐峰 · 鬼笑石",
+      "subtitle": "西山全景東望北京城"
+    },
+    {
+      "id": "lm-xs-park",
+      "name": "西山國家森林公園",
+      "subtitle": "油松黃櫨林帶"
+    },
+    {
+      "id": "lm-fuji-crater",
+      "name": "富士山火山口 · 大內院",
+      "subtitle": "日本最高峰主火山口"
+    },
+    {
+      "id": "lm-fuji-kawaguchi",
+      "name": "河口湖盆地遠景",
+      "subtitle": "富士五湖自然帶"
+    },
+    {
+      "id": "lm-camino-river",
+      "name": "米尼奧河谷 Miño",
+      "subtitle": "貝萊薩爾古石橋流域"
+    },
+    {
+      "id": "lm-camino-cathedral",
+      "name": "聖地亞哥老城廣場",
+      "subtitle": "世界遺產朝聖終點"
+    },
+    {
+      "id": "lm-gedisi-zheduo",
+      "name": "折多山雪峰群",
+      "subtitle": "康巴第一關西側水系"
+    },
+    {
+      "id": "lm-gedisi-stream",
+      "name": "折多河冰川融水溪",
+      "subtitle": "冷杉苔蘚峽谷"
+    },
+    {
+      "id": "lm-yubeng-kawagarbo",
+      "name": "卡瓦格博雪峰",
+      "subtitle": "梅里雪山主峰（6740m）"
+    },
+    {
+      "id": "lm-yubeng-lancang",
+      "name": "瀾滄江大峽谷",
+      "subtitle": "德欽飛來寺東側谷地"
+    },
+    {
+      "id": "lm-kailash-summit",
+      "name": "岡仁波齊主峰",
+      "subtitle": "岡底斯山脈聖山（6656m）"
+    },
+    {
+      "id": "lm-kailash-manasarovar",
+      "name": "瑪旁雍措方向",
+      "subtitle": "高原三大聖湖之一"
+    },
+    {
+      "id": "lm-ebc-everest",
+      "name": "珠穆朗瑪峰頂",
+      "subtitle": "世界最高峰 Sagarmatha"
+    },
+    {
+      "id": "lm-ebc-amadablam",
+      "name": "阿瑪達布朗峰",
+      "subtitle": "昆布峽谷金字塔雪峰"
+    },
+    {
+      "id": "lm-tmb-montblanc",
+      "name": "勃朗峰主峰 Mont Blanc",
+      "subtitle": "西歐阿爾卑斯最高峰"
+    },
+    {
+      "id": "lm-tmb-chamonix",
+      "name": "霞慕尼冰川穀地",
+      "subtitle": "法國阿爾卑斯登山中心"
+    },
+    {
+      "id": "lm-kula-summit",
+      "name": "庫拉岡日雪峰群",
+      "subtitle": "洛扎極地冰川主峰"
+    },
+    {
+      "id": "lm-kula-lake",
+      "name": "白瑪林措聖湖",
+      "subtitle": "蓮花生大師魂湖"
+    }
+  ],
+  "regionPresets": [
+    {
+      "id": "global",
+      "label": "全球全覽"
+    },
+    {
+      "id": "china",
+      "label": "中國山野"
+    },
+    {
+      "id": "himalaya",
+      "label": "喜馬拉雅"
+    },
+    {
+      "id": "japan",
+      "label": "富士山"
+    },
+    {
+      "id": "alps",
+      "label": "阿爾卑斯"
+    },
+    {
+      "id": "spain",
+      "label": "朝聖之路"
+    }
+  ],
+  "routeShortPlaceLabels": {
+    "wugongshan-classic": "武功山 · 江西萍鄉",
+    "xiangshan-loop": "香八拉 · 北京西山",
+    "fuji-yoshida": "富士山 · 日本山梨",
+    "camino-sarria": "聖地亞哥 · 西班牙",
+    "gedisi-canyon": "格底斯峽谷 · 川西",
+    "yubeng-trek": "雨崩神瀑 · 梅里雪山",
+    "kailash-kora": "岡仁波齊 · 西藏阿里",
+    "everest-ebc": "珠峰 EBC · 尼泊爾",
+    "tour-du-mont-blanc": "環勃朗峰 · 法意瑞",
+    "kula-kangri": "庫拉岡日 · 西藏山南"
+  }
+}

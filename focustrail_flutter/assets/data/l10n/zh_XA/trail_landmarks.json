@@ -1,0 +1,180 @@
+{
+  "landmarks": [
+    {
+      "id": "lm-wugong-peak",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "lm-wugong-fayun",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "lm-wugong-town",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "lm-xs-guixiao",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "lm-xs-park",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "lm-fuji-crater",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "lm-fuji-kawaguchi",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "lm-camino-river",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "lm-camino-cathedral",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "lm-gedisi-zheduo",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "lm-gedisi-stream",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "lm-yubeng-kawagarbo",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "lm-yubeng-lancang",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "lm-kailash-summit",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "lm-kailash-manasarovar",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "lm-ebc-everest",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "lm-ebc-amadablam",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "lm-tmb-montblanc",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "lm-tmb-chamonix",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "lm-kula-summit",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "lm-kula-lake",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    }
+  ],
+  "regionPresets": [
+    {
+      "id": "global",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "china",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "himalaya",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "japan",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "alps",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    },
+    {
+      "id": "spain",
+      "name": "",
+      "subtitle": "",
+      "label": ""
+    }
+  ],
+  "routeShortPlaceLabels": {
+    "wugongshan-classic": "",
+    "xiangshan-loop": "",
+    "fuji-yoshida": "",
+    "camino-sarria": "",
+    "gedisi-canyon": "",
+    "yubeng-trek": "",
+    "kailash-kora": "",
+    "everest-ebc": "",
+    "tour-du-mont-blanc": "",
+    "kula-kangri": ""
+  }
+}

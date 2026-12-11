@@ -7,6 +7,7 @@ import '../../../../core/theme/design_tokens.dart';
 
 import '../../../../core/theme/text_styles.dart';
 import '../../../../domain/services/archive_analytics.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import 'archive_card.dart';
 
 class ArchiveHourlyCard extends StatelessWidget {
@@ -22,6 +23,7 @@ class ArchiveHourlyCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final Duration motion = _motion(context);
     final int? peakStart = hourly.peakStartHour;
 
@@ -30,8 +32,8 @@ class ArchiveHourlyCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ArchiveSectionHead(
-            title: '专注时段',
-            subtitle: '一天中的专注分布',
+            title: l10n.archiveHoursTitle,
+            subtitle: l10n.archiveHoursSubtitle,
             trailing: Icon(
               LucideIcons.clock,
               size: 17,
@@ -98,15 +100,9 @@ class ArchiveHourlyCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
-              for (final String label in const <String>[
-                '0时',
-                '6时',
-                '12时',
-                '18时',
-                '23时',
-              ])
+              for (final int hour in const <int>[0, 6, 12, 18, 23])
                 Text(
-                  label,
+                  l10n.archiveHourLabel(hour),
                   style: AppTextStyles.mono(size: 10, color: tokens.inkMuted),
                 ),
             ],
@@ -121,11 +117,7 @@ class ArchiveHourlyCard extends StatelessWidget {
             ),
             child: Row(
               children: <Widget>[
-                Icon(
-                  LucideIcons.clock,
-                  size: 15,
-                  color: tokens.inkPrimary,
-                ),
+                Icon(LucideIcons.clock, size: 15, color: tokens.inkPrimary),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text.rich(
@@ -136,9 +128,11 @@ class ArchiveHourlyCard extends StatelessWidget {
                               color: tokens.inkPrimary,
                             ),
                             children: <InlineSpan>[
-                              const TextSpan(text: '高效窗口 '),
+                              TextSpan(text: l10n.archivePeakWindow),
                               TextSpan(
-                                text: hourly.peakWindowLabel,
+                                text: hourly.peakWindowLabel.isEmpty
+                                    ? l10n.archiveHourlyPeakEmpty
+                                    : hourly.peakWindowLabel,
                                 style: AppTextStyles.mono(
                                   size: 13,
                                   weight: FontWeight.w600,
@@ -148,7 +142,7 @@ class ArchiveHourlyCard extends StatelessWidget {
                             ],
                           )
                         : TextSpan(
-                            text: '完成首次专注后生成时段建议',
+                            text: l10n.archivePeakHint,
                             style: AppTextStyles.sans(
                               size: 13,
                               color: tokens.inkPrimary,

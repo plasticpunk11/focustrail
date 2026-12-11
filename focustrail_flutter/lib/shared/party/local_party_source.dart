@@ -33,18 +33,21 @@ class RobotTeammateSpec {
 const List<RobotTeammateSpec> kDefaultRobotTeammates = <RobotTeammateSpec>[
   RobotTeammateSpec(
     memberId: 'bot-alan',
+    // i18n-ignore: demo 内容，P3 内容层
     nickname: '阿岚',
     avatarId: 'mid',
     status: TeammateStatus.resting,
   ),
   RobotTeammateSpec(
     memberId: 'bot-xiaoye',
+    // i18n-ignore: demo 内容，P3 内容层
     nickname: '小野',
     avatarId: 'soft',
     status: TeammateStatus.focusing,
   ),
   RobotTeammateSpec(
     memberId: 'bot-ache',
+    // i18n-ignore: demo 内容，P3 内容层
     nickname: '阿澈',
     avatarId: 'plain',
     status: TeammateStatus.offline,
@@ -77,6 +80,7 @@ class LocalPartySource implements PartySource {
   factory LocalPartySource.demo({
     String routeId = 'wugongshan-classic',
     double routeDistanceMeters = 24600,
+    // i18n-ignore: demo 内容，P3 内容层
     String hostNickname = '山行者',
     String hostAvatarId = 'dark',
     PartyGoal? goal = const PartyGoal.duration(45),
@@ -115,6 +119,7 @@ class LocalPartySource implements PartySource {
   PartyRoom get _requireRoom {
     final PartyRoom? room = _room;
     if (room == null) {
+      // i18n-ignore: 内部异常消息
       throw StateError('房间尚未创建，请先调用 createRoom');
     }
     return room;

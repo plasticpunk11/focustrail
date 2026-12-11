@@ -1,16 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// 奇遇图鉴筛选（对齐 Web `EncounterFilter`）。
-enum EncounterBookFilter {
-  all('全部'),
-  wildlife('野生物'),
-  vista('风景'),
-  unlocked('已解锁');
-
-  const EncounterBookFilter(this.label);
-
-  final String label;
-}
+enum EncounterBookFilter { all, wildlife, vista, unlocked }
 
 /// 图鉴内的瞬态选择状态（关掉覆盖层即丢弃，不落库）。
 class EncounterBookController extends Notifier<EncounterBookFilter> {

@@ -3,6 +3,8 @@ import 'package:flutter/widgets.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../domain/services/archive_analytics.dart';
+import '../../../../l10n/generated/app_localizations.dart';
+import '../archive_l10n.dart';
 import 'archive_card.dart';
 
 class ArchiveHeatmapCard extends StatelessWidget {
@@ -15,24 +17,27 @@ class ArchiveHeatmapCard extends StatelessWidget {
   final ArchiveHeatmap heatmap;
   final ValueChanged<ArchiveHeatmapCell> onTapCell;
 
-  static const List<String> _weekdays = <String>[
-    '一',
-    '二',
-    '三',
-    '四',
-    '五',
-    '六',
-    '日',
-  ];
-
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final List<String> weekdays = <String>[
+      l10n.archiveWeekdayMondayShort,
+      l10n.archiveWeekdayTuesdayShort,
+      l10n.archiveWeekdayWednesdayShort,
+      l10n.archiveWeekdayThursdayShort,
+      l10n.archiveWeekdayFridayShort,
+      l10n.archiveWeekdaySaturdayShort,
+      l10n.archiveWeekdaySundayShort,
+    ];
     return ArchiveCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const ArchiveSectionHead(title: '坚持日历', subtitle: '近 16 周 · 每格代表一天'),
+          ArchiveSectionHead(
+            title: l10n.archiveHeatmapTitle,
+            subtitle: l10n.archiveHeatmapSubtitle,
+          ),
           const SizedBox(height: 16),
           LayoutBuilder(
             builder: (BuildContext context, BoxConstraints constraints) {
@@ -58,7 +63,7 @@ class ArchiveHeatmapCard extends StatelessWidget {
                             height: cell,
                             child: Center(
                               child: Text(
-                                _weekdays[index],
+                                weekdays[index],
                                 style: AppTextStyles.sans(
                                   size: 10,
                                   color: tokens.inkMuted,
@@ -78,13 +83,22 @@ class ArchiveHeatmapCard extends StatelessWidget {
                       children: <Widget>[
                         Row(
                           children: <Widget>[
-                            for (int week = 0; week < weeks; week += 1) ...<Widget>[
+                            for (
+                              int week = 0;
+                              week < weeks;
+                              week += 1
+                            ) ...<Widget>[
                               Expanded(
                                 child: FittedBox(
                                   fit: BoxFit.scaleDown,
                                   alignment: Alignment.centerLeft,
                                   child: Text(
-                                    heatmap.months[week],
+                                    heatmap.monthKeys[week].isEmpty
+                                        ? ''
+                                        : archiveMonthLabel(
+                                            l10n,
+                                            heatmap.columns[week].first.dateKey,
+                                          ),
                                     maxLines: 1,
                                     style: AppTextStyles.sans(
                                       size: 10,
@@ -93,8 +107,7 @@ class ArchiveHeatmapCard extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              if (week < weeks - 1)
-                                const SizedBox(width: gap),
+                              if (week < weeks - 1) const SizedBox(width: gap),
                             ],
                           ],
                         ),
@@ -103,11 +116,19 @@ class ArchiveHeatmapCard extends StatelessWidget {
                           height: gridHeight,
                           child: Row(
                             children: <Widget>[
-                              for (int week = 0; week < weeks; week += 1) ...<Widget>[
+                              for (
+                                int week = 0;
+                                week < weeks;
+                                week += 1
+                              ) ...<Widget>[
                                 Expanded(
                                   child: Column(
                                     children: <Widget>[
-                                      for (int day = 0; day < 7; day += 1) ...<Widget>[
+                                      for (
+                                        int day = 0;
+                                        day < 7;
+                                        day += 1
+                                      ) ...<Widget>[
                                         SizedBox(
                                           height: cell,
                                           child: _HeatCell(
@@ -140,7 +161,7 @@ class ArchiveHeatmapCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.end,
             children: <Widget>[
               Text(
-                '少',
+                l10n.archiveLess,
                 style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
               ),
               const SizedBox(width: 4),
@@ -157,7 +178,7 @@ class ArchiveHeatmapCard extends StatelessWidget {
               ],
               const SizedBox(width: 4),
               Text(
-                '多',
+                l10n.archiveMore,
                 style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
               ),
             ],
@@ -199,7 +220,10 @@ class _HeatCell extends StatelessWidget {
     return Semantics(
       button: !cell.isFuture,
       enabled: !cell.isFuture,
-      label: '${cell.label} 专注 ${cell.minutes} 分钟',
+      label: AppLocalizations.of(context).archiveHeatCellSemantics(
+        archiveDateLabel(context, cell.dateKey),
+        cell.minutes,
+      ),
       child: GestureDetector(
         key: ValueKey<String>('archive-heat-${cell.dateKey}'),
         behavior: HitTestBehavior.opaque,

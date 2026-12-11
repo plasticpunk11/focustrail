@@ -1,0 +1,61 @@
+{
+  "dayparts": [
+    {
+      "id": "earlyMorning",
+      "label": "清晨",
+      "moodAdj": "清朗從容"
+    },
+    {
+      "id": "lateMorning",
+      "label": "午間",
+      "moodAdj": "飽滿篤定"
+    },
+    {
+      "id": "afternoon",
+      "label": "午後",
+      "moodAdj": "沉靜鬆弛"
+    },
+    {
+      "id": "evening",
+      "label": "暮色時分",
+      "moodAdj": "溫和沉浸"
+    },
+    {
+      "id": "night",
+      "label": "深夜燈下",
+      "moodAdj": "專注清寂"
+    }
+  ],
+  "routeWeatherTiers": [
+    {
+      "label": "高寒清冽雲線"
+    },
+    {
+      "label": "山脊薄霧微風"
+    },
+    {
+      "label": "林間爽朗微風"
+    },
+    {
+      "label": "晴朗谷地微風"
+    }
+  ],
+  "focusWeatherTiers": [
+    {
+      "label": "極地稀薄罡風"
+    },
+    {
+      "label": "高寒清冽雲線"
+    },
+    {
+      "label": "山脊薄霧微風"
+    },
+    {
+      "label": "蒼翠林間微涼"
+    },
+    {
+      "label": "晴朗谷地微風"
+    }
+  ],
+  "fallbackJournalTitleTemplate": "{place} · {daypart}手記"
+}

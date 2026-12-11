@@ -5,10 +5,24 @@
     "englishName": "Wugongshan Ridge Traverse",
     "region": "中国·江西·萍乡",
     "country": "中国",
+    "countryCode": "CN",
     "mountainRange": "罗霄山脉",
     "themes": [
       "高山草甸",
       "云海"
+    ],
+    "themeCodes": [
+      "alpine-meadow",
+      "sea-of-clouds"
+    ],
+    "regionParts": [
+      "中国",
+      "江西",
+      "萍乡"
+    ],
+    "terrain": [
+      "meadow",
+      "village"
     ],
     "difficulty": 3,
     "distanceKm": 24.6,
@@ -122,10 +136,23 @@
     "englishName": "Xiangshan to Badachu",
     "region": "中国·北京·西山",
     "country": "中国",
+    "countryCode": "CN",
     "mountainRange": "太行余脉西山",
     "themes": [
       "森林",
       "城市近郊"
+    ],
+    "themeCodes": [
+      "forest",
+      "urban-outskirts"
+    ],
+    "regionParts": [
+      "中国",
+      "北京",
+      "西山"
+    ],
+    "terrain": [
+      "forest"
     ],
     "difficulty": 1,
     "distanceKm": 14.2,
@@ -1179,10 +1206,25 @@
     "englishName": "Gedisi River Gorge",
     "region": "中国·四川·甘孜",
     "country": "中国",
+    "countryCode": "CN",
     "mountainRange": "横断山脉",
     "themes": [
       "峡谷",
       "溪流"
+    ],
+    "themeCodes": [
+      "canyon",
+      "creek"
+    ],
+    "regionParts": [
+      "中国",
+      "四川",
+      "甘孜"
+    ],
+    "terrain": [
+      "creek",
+      "forest",
+      "snow"
     ],
     "difficulty": 2,
     "distanceKm": 10,
@@ -1255,10 +1297,26 @@
     "englishName": "Yubeng Sacred Waterfall",
     "region": "中国·云南·迪庆",
     "country": "中国",
+    "countryCode": "CN",
     "mountainRange": "梅里雪山",
     "themes": [
       "雪山",
       "原始森林"
+    ],
+    "themeCodes": [
+      "snow-mountain",
+      "primeval-forest"
+    ],
+    "regionParts": [
+      "中国",
+      "云南",
+      "迪庆"
+    ],
+    "terrain": [
+      "creek",
+      "forest",
+      "snow",
+      "village"
     ],
     "difficulty": 3,
     "distanceKm": 26,
@@ -1348,11 +1406,22 @@
     "englishName": "Mount Kailash Kora",
     "region": "中国·西藏·阿里",
     "country": "中国",
+    "countryCode": "CN",
     "mountainRange": "冈底斯山脉",
     "themes": [
       "高原",
       "转山"
     ],
+    "themeCodes": [
+      "plateau",
+      "kora"
+    ],
+    "regionParts": [
+      "中国",
+      "西藏",
+      "阿里"
+    ],
+    "terrain": [],
     "difficulty": 4,
     "distanceKm": 51.3,
     "elevationGainM": 1342,
@@ -3506,10 +3575,24 @@
     "englishName": "Kula Kangri Sanctuary",
     "region": "中国·西藏·山南",
     "country": "中国",
+    "countryCode": "CN",
     "mountainRange": "喜马拉雅东段",
     "themes": [
       "极地雪峰",
       "高山圣湖"
+    ],
+    "themeCodes": [
+      "polar-snow-peak",
+      "sacred-alpine-lake"
+    ],
+    "regionParts": [
+      "中国",
+      "西藏",
+      "山南"
+    ],
+    "terrain": [
+      "forest",
+      "snow"
     ],
     "difficulty": 5,
     "distanceKm": 110,
@@ -3598,11 +3681,24 @@
     "englishName": "Kumano Kodo Nakahechi",
     "region": "日本·和歌山县",
     "country": "日本",
+    "countryCode": "JP",
     "mountainRange": "纪伊山地",
     "themes": [
       "古道",
       "朝圣",
       "森林"
+    ],
+    "themeCodes": [
+      "ancient-trail",
+      "pilgrimage",
+      "forest"
+    ],
+    "regionParts": [
+      "日本",
+      "和歌山县"
+    ],
+    "terrain": [
+      "forest"
     ],
     "difficulty": 3,
     "daysSuggested": 3,
@@ -4654,11 +4750,25 @@
     "englishName": "Nakasendo Magome–Tsumago",
     "region": "日本·岐阜县/长野县",
     "country": "日本",
+    "countryCode": "JP",
     "mountainRange": "木曾山脉",
     "themes": [
       "历史驿道",
       "乡村",
       "森林"
+    ],
+    "themeCodes": [
+      "historical-post-road",
+      "village",
+      "forest"
+    ],
+    "regionParts": [
+      "日本",
+      "岐阜县/长野县"
+    ],
+    "terrain": [
+      "forest",
+      "village"
     ],
     "difficulty": 2,
     "daysSuggested": 1,
@@ -5092,12 +5202,23 @@
     "englishName": "Mt. Fuji · Yoshida Trail",
     "region": "日本·山梨县",
     "country": "日本",
+    "countryCode": "JP",
     "mountainRange": "富士山",
     "themes": [
       "火山",
       "高山登顶",
       "日出"
     ],
+    "themeCodes": [
+      "volcano",
+      "summit",
+      "sunrise"
+    ],
+    "regionParts": [
+      "日本",
+      "山梨县"
+    ],
+    "terrain": [],
     "difficulty": 5,
     "daysSuggested": 2,
     "intro": "从富士斯巴鲁线五合目出发，沿火山砾石坡逐段攀升，经山小屋群抵达剑峰山顶，在云海之上迎接日出——全球辨识度最高的登顶路线之一。",
@@ -5576,11 +5697,25 @@
     "englishName": "Tiger Leaping Gorge High Trail",
     "region": "中国·云南省迪庆州",
     "country": "中国",
+    "countryCode": "CN",
     "mountainRange": "横断山脉·玉龙/哈巴雪山",
     "themes": [
       "峡谷",
       "高山",
       "江河"
+    ],
+    "themeCodes": [
+      "canyon",
+      "alpine",
+      "river"
+    ],
+    "regionParts": [
+      "中国",
+      "云南省迪庆州"
+    ],
+    "terrain": [
+      "creek",
+      "snow"
     ],
     "difficulty": 4,
     "daysSuggested": 2,
@@ -6305,11 +6440,26 @@
     "englishName": "Everest Base Camp Trek",
     "region": "尼泊尔·昆布地区",
     "country": "尼泊尔",
+    "countryCode": "NP",
     "mountainRange": "喜马拉雅",
     "themes": [
       "喜马拉雅",
       "高山村落",
       "冰川"
+    ],
+    "themeCodes": [
+      "himalaya",
+      "alpine-village",
+      "glacier"
+    ],
+    "regionParts": [
+      "尼泊尔",
+      "昆布地区"
+    ],
+    "terrain": [
+      "camp",
+      "snow",
+      "village"
     ],
     "difficulty": 5,
     "daysSuggested": 14,
@@ -7400,6 +7550,7 @@
     "englishName": "Huangshan Scenic Area",
     "region": "中国·安徽省黄山市",
     "country": "中国",
+    "countryCode": "CN",
     "mountainRange": "黄山",
     "themes": [
       "奇松",
@@ -7407,6 +7558,17 @@
       "云海",
       "山岳文化"
     ],
+    "themeCodes": [
+      "peculiar-pines",
+      "bizarre-rocks",
+      "sea-of-clouds",
+      "mountain-culture"
+    ],
+    "regionParts": [
+      "中国",
+      "安徽省黄山市"
+    ],
+    "terrain": [],
     "difficulty": 4,
     "daysSuggested": 2,
     "intro": "从云谷寺拾级而上，经北海、光明顶、鳌鱼峰到玉屏楼，奇松、怪石与云海在石阶两侧不断展开，是中国山岳景观的代表。",
@@ -8310,11 +8472,25 @@
     "englishName": "Laugavegur Trail",
     "region": "冰岛·高地",
     "country": "冰岛",
+    "countryCode": "IS",
     "mountainRange": "冰岛中央高地",
     "themes": [
       "火山",
       "彩色流纹岩",
       "黑沙荒原"
+    ],
+    "themeCodes": [
+      "volcano",
+      "painted-rhyolite",
+      "black-sand-moor"
+    ],
+    "regionParts": [
+      "冰岛",
+      "高地"
+    ],
+    "terrain": [
+      "forest",
+      "snow"
     ],
     "difficulty": 4,
     "daysSuggested": 4,
@@ -9506,12 +9682,26 @@
     "englishName": "Tour du Mont Blanc",
     "region": "法国/意大利/瑞士",
     "country": "法国",
+    "countryCode": "FR",
     "mountainRange": "阿尔卑斯·勃朗峰",
     "themes": [
       "阿尔卑斯",
       "冰川",
       "山村",
       "三国穿越"
+    ],
+    "themeCodes": [
+      "the-alps",
+      "glacier",
+      "mountain-village",
+      "three-kingdoms-trail"
+    ],
+    "regionParts": [
+      "法国/意大利/瑞士"
+    ],
+    "terrain": [
+      "snow",
+      "village"
     ],
     "difficulty": 4,
     "daysSuggested": 11,
@@ -13287,12 +13477,23 @@
     "englishName": "Alta Via 1",
     "region": "意大利·多洛米蒂",
     "country": "意大利",
+    "countryCode": "IT",
     "mountainRange": "多洛米蒂",
     "themes": [
       "高山穿越",
       "石灰岩峰群",
       "山屋"
     ],
+    "themeCodes": [
+      "alpine-traverse",
+      "karst-peaks",
+      "mountain-hut"
+    ],
+    "regionParts": [
+      "意大利",
+      "多洛米蒂"
+    ],
+    "terrain": [],
     "difficulty": 4,
     "daysSuggested": 11,
     "intro": "从布赖埃斯湖进入月球般的高原，石灰岩峰墙与山屋网络一路相伴，最终下到贝卢诺山谷，是阿尔卑斯最著名的高路之一。",
@@ -15596,11 +15797,24 @@
     "englishName": "West Highland Way",
     "region": "英国·苏格兰",
     "country": "英国",
+    "countryCode": "GB",
     "mountainRange": "苏格兰高地",
     "themes": [
       "湖泊",
       "高地荒原",
       "乡村"
+    ],
+    "themeCodes": [
+      "lake",
+      "highland-moor",
+      "village"
+    ],
+    "regionParts": [
+      "英国",
+      "苏格兰"
+    ],
+    "terrain": [
+      "village"
     ],
     "difficulty": 3,
     "daysSuggested": 7,
@@ -18096,11 +18310,23 @@
     "englishName": "Camino Francés",
     "region": "法国/西班牙",
     "country": "西班牙",
+    "countryCode": "ES",
     "mountainRange": "比利牛斯—加利西亚",
     "themes": [
       "朝圣",
       "乡村",
       "历史城镇"
+    ],
+    "themeCodes": [
+      "pilgrimage",
+      "village",
+      "historic-town"
+    ],
+    "regionParts": [
+      "法国/西班牙"
+    ],
+    "terrain": [
+      "village"
     ],
     "difficulty": 3,
     "daysSuggested": 35,
@@ -19361,11 +19587,24 @@
     "englishName": "Tre Cime di Lavaredo Loop",
     "region": "意大利·多洛米蒂",
     "country": "意大利",
+    "countryCode": "IT",
     "mountainRange": "多洛米蒂",
     "themes": [
       "标志性山峰",
       "高山草甸",
       "山屋"
+    ],
+    "themeCodes": [
+      "iconic-summit",
+      "alpine-meadow",
+      "mountain-hut"
+    ],
+    "regionParts": [
+      "意大利",
+      "多洛米蒂"
+    ],
+    "terrain": [
+      "meadow"
     ],
     "difficulty": 2,
     "daysSuggested": 1,
@@ -19730,11 +19969,24 @@
     "englishName": "Sentiero Azzurro",
     "region": "意大利·利古里亚",
     "country": "意大利",
+    "countryCode": "IT",
     "mountainRange": "利古里亚海岸",
     "themes": [
       "海岸",
       "彩色村庄",
       "梯田"
+    ],
+    "themeCodes": [
+      "coast",
+      "painted-village",
+      "terrace"
+    ],
+    "regionParts": [
+      "意大利",
+      "利古里亚"
+    ],
+    "terrain": [
+      "village"
     ],
     "difficulty": 2,
     "daysSuggested": 1,
@@ -20334,11 +20586,25 @@
     "englishName": "Yosemite Mist Trail",
     "region": "美国·加利福尼亚州",
     "country": "美国",
+    "countryCode": "US",
     "mountainRange": "内华达山脉",
     "themes": [
       "瀑布",
       "花岗岩峡谷",
       "森林"
+    ],
+    "themeCodes": [
+      "waterfall",
+      "granite-canyon",
+      "forest"
+    ],
+    "regionParts": [
+      "美国",
+      "加利福尼亚州"
+    ],
+    "terrain": [
+      "creek",
+      "forest"
     ],
     "difficulty": 4,
     "daysSuggested": 1,
@@ -20563,11 +20829,24 @@
     "englishName": "South Kaibab Trail",
     "region": "美国·亚利桑那州",
     "country": "美国",
+    "countryCode": "US",
     "mountainRange": "大峡谷",
     "themes": [
       "峡谷",
       "红岩层",
       "观景脊线"
+    ],
+    "themeCodes": [
+      "canyon",
+      "red-rock-strata",
+      "panoramic-ridge"
+    ],
+    "regionParts": [
+      "美国",
+      "亚利桑那州"
+    ],
+    "terrain": [
+      "creek"
     ],
     "difficulty": 4,
     "daysSuggested": 1,
@@ -20832,11 +21111,24 @@
     "englishName": "The Narrows",
     "region": "美国·犹他州",
     "country": "美国",
+    "countryCode": "US",
     "mountainRange": "锡安国家公园",
     "themes": [
       "河流徒步",
       "狭缝峡谷",
       "红色岩壁"
+    ],
+    "themeCodes": [
+      "river-walk",
+      "slot-canyon",
+      "red-rock-wall"
+    ],
+    "regionParts": [
+      "美国",
+      "犹他州"
+    ],
+    "terrain": [
+      "creek"
     ],
     "difficulty": 4,
     "daysSuggested": 1,
@@ -21321,12 +21613,23 @@
     "englishName": "Kalalau Trail",
     "region": "美国·夏威夷州考艾岛",
     "country": "美国",
+    "countryCode": "US",
     "mountainRange": "考艾岛海岸",
     "themes": [
       "海岸悬崖",
       "热带山谷",
       "海滩"
     ],
+    "themeCodes": [
+      "coastal-cliff",
+      "tropical-valley",
+      "beach"
+    ],
+    "regionParts": [
+      "美国",
+      "夏威夷州考艾岛"
+    ],
+    "terrain": [],
     "difficulty": 5,
     "daysSuggested": 2,
     "intro": "海岸断崖、绿色山谷与海滩交替，是热带海岸探险的代表路线。",
@@ -22165,11 +22468,25 @@
     "englishName": "Bryce Queen's Garden + Navajo Loop",
     "region": "美国·犹他州",
     "country": "美国",
+    "countryCode": "US",
     "mountainRange": "布莱斯峡谷",
     "themes": [
       "石林",
       "侵蚀地貌",
       "峡谷"
+    ],
+    "themeCodes": [
+      "stone-forest",
+      "eroded-landform",
+      "canyon"
+    ],
+    "regionParts": [
+      "美国",
+      "犹他州"
+    ],
+    "terrain": [
+      "creek",
+      "forest"
     ],
     "difficulty": 3,
     "daysSuggested": 1,
@@ -22544,11 +22861,24 @@
     "englishName": "Classic Inca Trail",
     "region": "秘鲁·库斯科/马丘比丘",
     "country": "秘鲁",
+    "countryCode": "PE",
     "mountainRange": "安第斯",
     "themes": [
       "古文明",
       "山地云雾林",
       "遗址"
+    ],
+    "themeCodes": [
+      "ancient-civilization",
+      "cloud-forest",
+      "ruins"
+    ],
+    "regionParts": [
+      "秘鲁",
+      "库斯科/马丘比丘"
+    ],
+    "terrain": [
+      "forest"
     ],
     "difficulty": 4,
     "daysSuggested": 4,
@@ -23584,11 +23914,24 @@
     "englishName": "Torres del Paine W Trek",
     "region": "智利·巴塔哥尼亚",
     "country": "智利",
+    "countryCode": "CL",
     "mountainRange": "巴塔哥尼亚",
     "themes": [
       "花岗岩尖峰",
       "冰川湖",
       "草原"
+    ],
+    "themeCodes": [
+      "granite-spire",
+      "glacier-lake",
+      "steppe"
+    ],
+    "regionParts": [
+      "智利",
+      "巴塔哥尼亚"
+    ],
+    "terrain": [
+      "snow"
     ],
     "difficulty": 4,
     "daysSuggested": 5,
@@ -24864,11 +25207,25 @@
     "englishName": "Laguna de los Tres",
     "region": "阿根廷·巴塔哥尼亚 El Chaltén",
     "country": "阿根廷",
+    "countryCode": "AR",
     "mountainRange": "巴塔哥尼亚",
     "themes": [
       "冰川湖",
       "花岗岩山峰",
       "高山草甸"
+    ],
+    "themeCodes": [
+      "glacier-lake",
+      "granite-peak",
+      "alpine-meadow"
+    ],
+    "regionParts": [
+      "阿根廷",
+      "巴塔哥尼亚 El Chaltén"
+    ],
+    "terrain": [
+      "meadow",
+      "snow"
     ],
     "difficulty": 4,
     "daysSuggested": 1,
@@ -25368,11 +25725,24 @@
     "englishName": "Santa Cruz Trek",
     "region": "秘鲁·Cordillera Blanca",
     "country": "秘鲁",
+    "countryCode": "PE",
     "mountainRange": "安第斯·布兰卡",
     "themes": [
       "冰川山谷",
       "高山湖",
       "山口"
+    ],
+    "themeCodes": [
+      "glacier-valley",
+      "alpine-lake",
+      "mountain-pass"
+    ],
+    "regionParts": [
+      "秘鲁",
+      "Cordillera Blanca"
+    ],
+    "terrain": [
+      "snow"
     ],
     "difficulty": 4,
     "daysSuggested": 4,
@@ -26457,11 +26827,25 @@
     "englishName": "Kilimanjaro Machame Route",
     "region": "坦桑尼亚·乞力马扎罗国家公园",
     "country": "坦桑尼亚",
+    "countryCode": "TZ",
     "mountainRange": "乞力马扎罗",
     "themes": [
       "火山登山",
       "生态带变化",
       "雪峰"
+    ],
+    "themeCodes": [
+      "volcano-climb",
+      "ecological-zonation",
+      "snow-peak"
+    ],
+    "regionParts": [
+      "坦桑尼亚",
+      "乞力马扎罗国家公园"
+    ],
+    "terrain": [
+      "forest",
+      "snow"
     ],
     "difficulty": 5,
     "daysSuggested": 7,
@@ -27087,11 +27471,24 @@
     "englishName": "Table Mountain Platteklip Gorge",
     "region": "南非·开普敦",
     "country": "南非",
+    "countryCode": "ZA",
     "mountainRange": "桌山",
     "themes": [
       "山地",
       "城市全景",
       "海岸线"
+    ],
+    "themeCodes": [
+      "mountainous",
+      "city-panorama",
+      "coastline"
+    ],
+    "regionParts": [
+      "南非",
+      "开普敦"
+    ],
+    "terrain": [
+      "creek"
     ],
     "difficulty": 3,
     "daysSuggested": 1,
@@ -27375,11 +27772,24 @@
     "englishName": "Mount Toubkal",
     "region": "摩洛哥·阿特拉斯山脉",
     "country": "摩洛哥",
+    "countryCode": "MA",
     "mountainRange": "阿特拉斯",
     "themes": [
       "高山",
       "柏柏尔村落",
       "岩石荒原"
+    ],
+    "themeCodes": [
+      "alpine",
+      "berber-village",
+      "rocky-moor"
+    ],
+    "regionParts": [
+      "摩洛哥",
+      "阿特拉斯山脉"
+    ],
+    "terrain": [
+      "village"
     ],
     "difficulty": 4,
     "daysSuggested": 3,
@@ -27814,11 +28224,25 @@
     "englishName": "Milford Track",
     "region": "新西兰·峡湾国家公园",
     "country": "新西兰",
+    "countryCode": "NZ",
     "mountainRange": "峡湾地区",
     "themes": [
       "原始雨林",
       "冰川山谷",
       "瀑布"
+    ],
+    "themeCodes": [
+      "primeval-rainforest",
+      "glacier-valley",
+      "waterfall"
+    ],
+    "regionParts": [
+      "新西兰",
+      "峡湾国家公园"
+    ],
+    "terrain": [
+      "forest",
+      "snow"
     ],
     "difficulty": 4,
     "daysSuggested": 4,
@@ -29194,11 +29618,26 @@
     "englishName": "Overland Track",
     "region": "澳大利亚·塔斯马尼亚",
     "country": "澳大利亚",
+    "countryCode": "AU",
     "mountainRange": "塔斯马尼亚荒野",
     "themes": [
       "高山荒野",
       "冰川湖",
       "雨林"
+    ],
+    "themeCodes": [
+      "alpine-wilderness",
+      "glacier-lake",
+      "rainforest"
+    ],
+    "regionParts": [
+      "澳大利亚",
+      "塔斯马尼亚"
+    ],
+    "terrain": [
+      "forest",
+      "meadow",
+      "snow"
     ],
     "difficulty": 5,
     "daysSuggested": 6,
@@ -30524,12 +30963,23 @@
     "englishName": "Tongariro Alpine Crossing",
     "region": "新西兰·汤加里罗国家公园",
     "country": "新西兰",
+    "countryCode": "NZ",
     "mountainRange": "汤加里罗",
     "themes": [
       "火山口",
       "翡翠湖",
       "地热"
     ],
+    "themeCodes": [
+      "volcanic-crater",
+      "emerald-lake",
+      "geothermal"
+    ],
+    "regionParts": [
+      "新西兰",
+      "汤加里罗国家公园"
+    ],
+    "terrain": [],
     "difficulty": 4,
     "daysSuggested": 1,
     "intro": "火山地貌变化强烈，红火山口与翡翠湖形成极具记忆点的色彩体验。",
@@ -31164,11 +31614,24 @@
     "englishName": "Larapinta Trail",
     "region": "澳大利亚·北领地",
     "country": "澳大利亚",
+    "countryCode": "AU",
     "mountainRange": "西麦克唐奈尔山脉",
     "themes": [
       "红色沙漠",
       "山脊",
       "内陆荒野"
+    ],
+    "themeCodes": [
+      "red-desert",
+      "mountain-ridge",
+      "inland-wilderness"
+    ],
+    "regionParts": [
+      "澳大利亚",
+      "北领地"
+    ],
+    "terrain": [
+      "forest"
     ],
     "difficulty": 5,
     "daysSuggested": 14,
@@ -33318,11 +33781,24 @@
     "englishName": "Great Ocean Walk",
     "region": "澳大利亚·维多利亚州",
     "country": "澳大利亚",
+    "countryCode": "AU",
     "mountainRange": "大洋路海岸",
     "themes": [
       "海岸悬崖",
       "海滩",
       "森林"
+    ],
+    "themeCodes": [
+      "coastal-cliff",
+      "beach",
+      "forest"
+    ],
+    "regionParts": [
+      "澳大利亚",
+      "维多利亚州"
+    ],
+    "terrain": [
+      "forest"
     ],
     "difficulty": 3,
     "daysSuggested": 8,

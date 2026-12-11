@@ -8,6 +8,8 @@ abstract interface class NotificationService {
   Future<void> showTargetReached({
     required String routeName,
     required int minutes,
+    required String title,
+    required String body,
   });
 
   /// 重排课表提醒：先取消旧的课表提醒，再按请求逐条调度。
@@ -30,10 +32,14 @@ class NoopNotificationService implements NotificationService {
   Future<void> showTargetReached({
     required String routeName,
     required int minutes,
+    required String title,
+    required String body,
   }) async {}
 
   @override
-  Future<void> schedulePlanReminders(List<PlanReminderRequest> requests) async {}
+  Future<void> schedulePlanReminders(
+    List<PlanReminderRequest> requests,
+  ) async {}
 
   @override
   Future<void> cancelPlanReminders() async {}

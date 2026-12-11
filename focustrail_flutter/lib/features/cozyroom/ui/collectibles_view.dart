@@ -20,6 +20,8 @@ import '../../../domain/models/cozy_collectible.dart';
 import '../../../domain/models/cozy_profile.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/services/cozy_room_rules.dart';
+import '../../../l10n/generated/app_localizations.dart';
+import 'cozy_catalog_l10n.dart';
 import 'widgets/cozy_collectible_art.dart';
 
 enum _CollectibleSourceFilter { all, cozy, trail }
@@ -39,6 +41,7 @@ class _CozyCollectiblesViewState extends ConsumerState<CozyCollectiblesView> {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final AsyncValue<CozyProfile> profileAsync = ref.watch(cozyProfileProvider);
     final AsyncValue<Set<String>> unlockedAsync = ref.watch(
       cozyUnlockedCollectibleIdsProvider,
@@ -68,8 +71,8 @@ class _CozyCollectiblesViewState extends ConsumerState<CozyCollectiblesView> {
         (needsTrail && (catalogAsync.hasError || souvenirAsync.hasError));
 
     return FullscreenPage(
-      title: '卧室收集品',
-      subtitle: '抽屉珍藏与山行纪念 · 只读合并展示',
+      title: l10n.cozyCollectiblesTitle,
+      subtitle: l10n.cozyCollectiblesSubtitle,
       onClose: () => ref
           .read(overlayAPIProvider)
           .closeIfContains<CozyCollectiblesOverlay>(),
@@ -93,10 +96,10 @@ class _CozyCollectiblesViewState extends ConsumerState<CozyCollectiblesView> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  const Text('收集品加载失败'),
+                  Text(l10n.cozyCollectiblesLoadFailed),
                   const SizedBox(height: 12),
                   AppButton(
-                    label: '重试',
+                    label: l10n.commonRetry,
                     variant: AppButtonVariant.outline,
                     onPressed: () {
                       ref.invalidate(cozyProfileProvider);
@@ -129,17 +132,17 @@ class _CozyCollectiblesViewState extends ConsumerState<CozyCollectiblesView> {
                         child: Row(
                           children: <Widget>[
                             _sourceButton(
-                              '全部',
+                              l10n.commonAll,
                               'all',
                               _CollectibleSourceFilter.all,
                             ),
                             _sourceButton(
-                              '卧室收集品',
+                              l10n.cozyCollectiblesTitle,
                               'cozy',
                               _CollectibleSourceFilter.cozy,
                             ),
                             _sourceButton(
-                              '山行纪念',
+                              l10n.cozyCollectiblesTrail,
                               'trail',
                               _CollectibleSourceFilter.trail,
                             ),
@@ -155,7 +158,7 @@ class _CozyCollectiblesViewState extends ConsumerState<CozyCollectiblesView> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: <Widget>[
                                   Text(
-                                    '收藏进度',
+                                    l10n.cozyCollectiblesProgressTitle,
                                     style: AppTextStyles.sans(
                                       size: 15,
                                       weight: FontWeight.w600,
@@ -164,7 +167,12 @@ class _CozyCollectiblesViewState extends ConsumerState<CozyCollectiblesView> {
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
-                                    '卧室 ${unlocked.length}/${cozyCollectibles.length} · 山行 $souvenirOwned/${catalog?.routes.length ?? 0}',
+                                    l10n.cozyCollectiblesProgress(
+                                      unlocked.length,
+                                      cozyCollectibles.length,
+                                      souvenirOwned,
+                                      catalog?.routes.length ?? 0,
+                                    ),
                                     style: AppTextStyles.sans(
                                       size: 12,
                                       color: tokens.inkSecondary,
@@ -187,7 +195,11 @@ class _CozyCollectiblesViewState extends ConsumerState<CozyCollectiblesView> {
                       ),
                       if (showCozy) ...<Widget>[
                         const SizedBox(height: 20),
-                        _sectionTitle(tokens, '卧室收集品', '可用金币解锁'),
+                        _sectionTitle(
+                          tokens,
+                          l10n.cozyCollectiblesTitle,
+                          l10n.cozyCollectiblesCozyUnlockHint,
+                        ),
                         const SizedBox(height: 12),
                         Wrap(
                           spacing: gap,
@@ -207,7 +219,11 @@ class _CozyCollectiblesViewState extends ConsumerState<CozyCollectiblesView> {
                       ],
                       if (showTrail) ...<Widget>[
                         const SizedBox(height: 24),
-                        _sectionTitle(tokens, '山行纪念', '路线完成后的只读收藏'),
+                        _sectionTitle(
+                          tokens,
+                          l10n.cozyCollectiblesTrail,
+                          l10n.cozyCollectiblesTrailSectionHint,
+                        ),
                         const SizedBox(height: 12),
                         Wrap(
                           spacing: gap,
@@ -307,9 +323,13 @@ class _SouvenirCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return AppActionSurface(
       key: ValueKey<String>('souvenir-card-${route.souvenir.id}'),
-      semanticsLabel: '${route.souvenir.name}，${owned ? '已获得' : '未获得'}，山行纪念，只读',
+      semanticsLabel: l10n.cozySouvenirSemantics(
+        route.souvenir.name,
+        owned ? l10n.cozyCollectibleOwned : l10n.cozyCollectibleLocked,
+      ),
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.all(12),
@@ -331,7 +351,7 @@ class _SouvenirCard extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Text(
-              owned ? route.souvenir.name : '未获得纪念品',
+              owned ? route.souvenir.name : l10n.cozySouvenirLockedTitle,
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -343,7 +363,9 @@ class _SouvenirCard extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              owned ? route.souvenir.subtitle : '走完「${route.name}」解锁',
+              owned
+                  ? route.souvenir.subtitle
+                  : l10n.cozySouvenirUnlockHint(route.name),
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -365,6 +387,7 @@ class _SouvenirDetailSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -387,7 +410,7 @@ class _SouvenirDetailSheet extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Text(
-          owned ? route.souvenir.name : '未获得纪念品',
+          owned ? route.souvenir.name : l10n.cozySouvenirLockedTitle,
           textAlign: TextAlign.center,
           style: AppTextStyles.editorial(
             size: 22,
@@ -403,7 +426,9 @@ class _SouvenirDetailSheet extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         Text(
-          owned ? route.souvenir.story : '走完「${route.name}」后，这件纪念品会出现在山行纪念收藏中。',
+          owned
+              ? route.souvenir.story
+              : l10n.cozySouvenirLockedBody(route.name),
           style: AppTextStyles.sans(
             size: 14,
             height: 1.6,
@@ -412,7 +437,7 @@ class _SouvenirDetailSheet extends StatelessWidget {
         ),
         const SizedBox(height: 18),
         AppButton(
-          label: '只读查看',
+          label: l10n.cozyCollectibleReadOnly,
           expand: true,
           variant: AppButtonVariant.outline,
           onPressed: () => Navigator.of(context).pop(),
@@ -436,9 +461,13 @@ class _CollectibleCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final String name = cozyCollectibleName(l10n, item.id);
     return AppActionSurface(
       key: ValueKey<String>('collectible-card-${item.id}'),
-      semanticsLabel: '${item.name}，${unlocked ? '已解锁' : '${item.price} 金币解锁'}',
+      semanticsLabel: unlocked
+          ? l10n.cozyCollectibleSemanticsUnlocked(name)
+          : l10n.cozyCollectibleSemanticsPrice(name, item.price),
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.all(12),
@@ -447,7 +476,7 @@ class _CollectibleCard extends StatelessWidget {
             CozyCollectibleArt(item: item, dimmed: !unlocked),
             const SizedBox(height: 10),
             Text(
-              item.name,
+              name,
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -459,7 +488,9 @@ class _CollectibleCard extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              unlocked ? item.category : '${item.price} 金币解锁',
+              unlocked
+                  ? cozyCollectibleCategory(l10n, item.id)
+                  : l10n.cozyCollectiblePrice(item.price),
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -492,6 +523,7 @@ class _CollectibleDetailSheetState
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final CozyProfile? profile = ref.watch(cozyProfileProvider).valueOrNull;
     final Set<String> unlocked =
         ref.watch(cozyUnlockedCollectibleIdsProvider).valueOrNull ??
@@ -506,7 +538,7 @@ class _CollectibleDetailSheetState
         Center(child: CozyCollectibleArt(item: widget.item, size: 108)),
         const SizedBox(height: 16),
         Text(
-          widget.item.name,
+          cozyCollectibleName(l10n, widget.item.id),
           textAlign: TextAlign.center,
           style: AppTextStyles.sans(
             size: 20,
@@ -516,13 +548,13 @@ class _CollectibleDetailSheetState
         ),
         const SizedBox(height: 6),
         Text(
-          widget.item.category,
+          cozyCollectibleCategory(l10n, widget.item.id),
           textAlign: TextAlign.center,
           style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
         ),
         const SizedBox(height: 12),
         Text(
-          widget.item.description,
+          cozyCollectibleDescription(l10n, widget.item.id),
           style: AppTextStyles.sans(size: 14, color: tokens.inkSecondary),
         ),
         const SizedBox(height: 16),
@@ -532,7 +564,7 @@ class _CollectibleDetailSheetState
             const Icon(LucideIcons.circleDollarSign, size: 17),
             const SizedBox(width: 6),
             Text(
-              '当前余额 ${profile?.coins ?? 0}',
+              l10n.cozyCollectibleBalance(profile?.coins ?? 0),
               style: AppTextStyles.mono(size: 13, color: tokens.inkPrimary),
             ),
           ],
@@ -540,7 +572,7 @@ class _CollectibleDetailSheetState
         const SizedBox(height: 16),
         if (isUnlocked)
           AppButton(
-            label: '收好',
+            label: l10n.cozyCollectibleKeep,
             expand: true,
             onPressed: () => Navigator.of(context).pop(),
           )
@@ -548,8 +580,8 @@ class _CollectibleDetailSheetState
           AppButton(
             key: const ValueKey<String>('collectible-unlock'),
             label: canAfford
-                ? '花 ${widget.item.price} 金币解锁'
-                : '金币不足（${widget.item.price}）',
+                ? l10n.cozyCollectibleUnlockFor(widget.item.price)
+                : l10n.cozyCollectibleCoinsShort(widget.item.price),
             expand: true,
             isBusy: _busy,
             onPressed: canAfford ? _unlock : null,
@@ -561,6 +593,7 @@ class _CollectibleDetailSheetState
   Future<void> _unlock() async {
     if (_busy) return;
     setState(() => _busy = true);
+    final AppLocalizations l10n = AppLocalizations.of(context);
     try {
       final CozyUnlockResult result = await ref
           .read(cozyRoomStoreProvider)
@@ -568,19 +601,36 @@ class _CollectibleDetailSheetState
       if (!mounted) return;
       switch (result) {
         case CozyUnlockResult.unlocked:
-          showAppToast(context, message: '已解锁${widget.item.name}');
+          showAppToast(
+            context,
+            message: l10n.cozyCollectibleUnlockedToast(
+              cozyCollectibleName(l10n, widget.item.id),
+            ),
+          );
           Navigator.of(context).pop();
         case CozyUnlockResult.alreadyUnlocked:
-          showAppToast(context, message: '这件收集品已经解锁');
+          showAppToast(context, message: l10n.cozyCollectibleAlreadyUnlocked);
           Navigator.of(context).pop();
         case CozyUnlockResult.insufficientCoins:
-          showAppToast(context, message: '金币不足，再攒一攒吧', destructive: true);
+          showAppToast(
+            context,
+            message: l10n.cozyCollectibleInsufficientCoins,
+            destructive: true,
+          );
         case CozyUnlockResult.notFound:
-          showAppToast(context, message: '未找到这件收集品', destructive: true);
+          showAppToast(
+            context,
+            message: l10n.cozyCollectibleNotFound,
+            destructive: true,
+          );
       }
     } catch (_) {
       if (mounted) {
-        showAppToast(context, message: '解锁失败，请重试', destructive: true);
+        showAppToast(
+          context,
+          message: l10n.cozyCollectibleUnlockFailed,
+          destructive: true,
+        );
       }
     } finally {
       if (mounted) setState(() => _busy = false);

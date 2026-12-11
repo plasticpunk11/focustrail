@@ -20,6 +20,9 @@ class DesignTokens {
     required this.hairline,
     required this.ctaBg,
     required this.ctaInk,
+    this.success = const Color(0xFF3F6B52),
+    this.warning = const Color(0xFF8A6532),
+    this.danger = const Color(0xFF9B463D),
   });
 
   /// 浅色主题（CSS `:root`）。
@@ -29,10 +32,14 @@ class DesignTokens {
     bgElevated: Color(0xFFECECE8),
     inkPrimary: Color(0xFF111112),
     inkSecondary: Color(0xFF5C5C62),
-    inkMuted: Color(0xFF8C8C94),
+    // 原 #8C8C94 在 12px 小字上对比度仅约 3:1，加深到 4.6:1。
+    inkMuted: Color(0xFF6E6E76),
     hairline: Color.fromRGBO(17, 17, 18, 0.1),
     ctaBg: Color(0xFF141416),
     ctaInk: Color(0xFFF8F8F6),
+    success: Color(0xFF3F6B52),
+    warning: Color(0xFF806037),
+    danger: Color(0xFF9B463D),
   );
 
   /// 深色主题（CSS `.dark`）。
@@ -46,6 +53,9 @@ class DesignTokens {
     hairline: Color.fromRGBO(255, 255, 255, 0.1),
     ctaBg: Color(0xFFF5F5F3),
     ctaInk: Color(0xFF0A0A0B),
+    success: Color(0xFF9BC7A9),
+    warning: Color(0xFFD6B783),
+    danger: Color(0xFFE0A198),
   );
 
   final Color bgCanvas;
@@ -57,6 +67,9 @@ class DesignTokens {
   final Color hairline;
   final Color ctaBg;
   final Color ctaInk;
+  final Color success;
+  final Color warning;
+  final Color danger;
 
   /// 当前 token 集是否为深色主题。
   ///
@@ -112,6 +125,9 @@ class DesignTokens {
     Color? hairline,
     Color? ctaBg,
     Color? ctaInk,
+    Color? success,
+    Color? warning,
+    Color? danger,
   }) {
     return DesignTokens(
       bgCanvas: bgCanvas ?? this.bgCanvas,
@@ -123,6 +139,9 @@ class DesignTokens {
       hairline: hairline ?? this.hairline,
       ctaBg: ctaBg ?? this.ctaBg,
       ctaInk: ctaInk ?? this.ctaInk,
+      success: success ?? this.success,
+      warning: warning ?? this.warning,
+      danger: danger ?? this.danger,
     );
   }
 
@@ -140,6 +159,9 @@ class DesignTokens {
       hairline: Color.lerp(hairline, other.hairline, t)!,
       ctaBg: Color.lerp(ctaBg, other.ctaBg, t)!,
       ctaInk: Color.lerp(ctaInk, other.ctaInk, t)!,
+      success: Color.lerp(success, other.success, t)!,
+      warning: Color.lerp(warning, other.warning, t)!,
+      danger: Color.lerp(danger, other.danger, t)!,
     );
   }
 }

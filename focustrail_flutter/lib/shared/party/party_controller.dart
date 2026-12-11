@@ -26,6 +26,7 @@ class PartyController extends Notifier<PartyState?> {
 
   void _requireActive() {
     if (state == null) {
+      // i18n-ignore: 内部异常消息
       throw StateError('尚未创建房间，请先调用 createRoom');
     }
   }

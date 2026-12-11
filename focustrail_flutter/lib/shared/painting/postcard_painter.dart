@@ -3,8 +3,10 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 
+import '../../core/theme/text_styles.dart';
 import '../../domain/models/encounter.dart';
 import '../../domain/models/enums.dart';
+import '../../l10n/generated/app_localizations.dart';
 
 /// 解析 `#rrggbb` 调色板颜色。
 Color encounterColor(String hex) {
@@ -233,12 +235,16 @@ class EncounterPostcardArtPainter extends CustomPainter {
 }
 
 /// 720×900 明信片 PNG（对齐 Web `renderPostcardDataUrl` 的 canvas 布局）。
+///
+/// [l10n] 缺省回落到简体中文，便于测试与预览直接调用。
 Future<Uint8List> renderEncounterPostcardPng({
   required TrailEncounter encounter,
   required String routeName,
   required String nickname,
   DateTime? date,
+  AppLocalizations? l10n,
 }) async {
+  final AppLocalizations t = l10n ?? lookupAppLocalizations(const Locale('zh'));
   const int width = 720;
   const int height = 900;
   final ui.PictureRecorder recorder = ui.PictureRecorder();
@@ -387,7 +393,7 @@ Future<Uint8List> renderEncounterPostcardPng({
   final DateTime local = (date ?? DateTime.now()).toLocal();
   _drawText(
     canvas,
-    '采集者：$nickname',
+    t.posterPostcardCollector(nickname),
     56,
     832,
     size: 18,
@@ -397,7 +403,7 @@ Future<Uint8List> renderEncounterPostcardPng({
   );
   _drawText(
     canvas,
-    '${local.year}年${local.month}月${local.day}日',
+    t.posterDateYmd(local.year, local.month, local.day),
     664,
     832,
     size: 18,
@@ -412,7 +418,7 @@ Future<Uint8List> renderEncounterPostcardPng({
   final ByteData? data = await image.toByteData(format: ui.ImageByteFormat.png);
   image.dispose();
   if (data == null) {
-    throw StateError('明信片生成失败');
+    throw StateError(t.posterPostcardFailed);
   }
   return data.buffer.asUint8List();
 }
@@ -434,7 +440,10 @@ TextPainter _painter(
         fontSize: size,
         fontWeight: weight,
         fontFamily: family,
-        fontFamilyFallback: const <String>['NotoSansSC', 'NotoSerifSC'],
+        fontFamilyFallback: <String>[
+          ...AppFonts.sansCjkFallback,
+          ...AppFonts.serifCjkFallback,
+        ],
       ),
     ),
     textDirection: TextDirection.ltr,

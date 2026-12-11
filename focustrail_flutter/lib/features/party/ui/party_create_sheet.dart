@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../core/l10n/app_locale.dart';
 import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/text_styles.dart';
@@ -15,6 +16,7 @@ import '../../../data/providers.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/party.dart';
 import '../../../domain/models/route.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/party/party_controller.dart';
 import 'party_widgets.dart';
 
@@ -49,8 +51,10 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
   };
 
   void _create(Route route) {
-    final String nickname =
-        ref.read(settingsProvider).valueOrNull?.nickname ?? '山行者';
+    final String nickname = displayNickname(
+      AppLocalizations.of(context),
+      ref.read(settingsProvider).valueOrNull?.nickname,
+    );
     ref
         .read(partyControllerProvider.notifier)
         .createRoom(
@@ -63,8 +67,7 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
           initialRobotCount: math.max(0, _size - 2),
           inviteCode: 'WUGONG',
         );
-    ref
-        .read(overlayControllerProvider.notifier)
+    ref.read(overlayControllerProvider.notifier)
       ..closeIfContains<PartyCreateOverlay>()
       ..closeIfContains<DepartureConfigOverlay>()
       ..open(const PartyWaitingOverlay());
@@ -73,6 +76,7 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final AsyncValue<TrailCatalog> catalogState = ref.watch(catalogProvider);
     final Route? route = catalogState.valueOrNull?.routeById(widget.routeId);
 
@@ -147,7 +151,7 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
-                                  '结伴徒步',
+                                  l10n.partyTitle,
                                   style: AppTextStyles.sans(
                                     size: 19,
                                     weight: FontWeight.w800,
@@ -161,7 +165,7 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
                           AppIconButton(
                             key: const Key('party-create-close'),
                             icon: LucideIcons.x,
-                            label: '关闭创建房间',
+                            label: l10n.partyCreateClose,
                             size: 20,
                             onPressed: _close,
                           ),
@@ -178,9 +182,9 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
                                 const SizedBox(height: 22),
                                 PartySectionLabel(
                                   icon: LucideIcons.circleDashed,
-                                  label: '共同目标',
+                                  label: l10n.partyCreateGoalSection,
                                   trailing: Text(
-                                    '（可选）',
+                                    l10n.partyCreateGoalOptional,
                                     style: AppTextStyles.sans(
                                       size: 11,
                                       color: tokens.inkMuted,
@@ -190,7 +194,11 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
                                 const SizedBox(height: 10),
                                 PartyGoalSegment(
                                   key: const Key('party-goal-seg'),
-                                  labels: const <String>['不设目标', '专注时长', '同行里程'],
+                                  labels: <String>[
+                                    l10n.partyCreateGoalNone,
+                                    l10n.partyCreateGoalDuration,
+                                    l10n.partyCreateGoalDistance,
+                                  ],
                                   selectedIndex: _goal.index,
                                   onChanged: (int index) => setState(
                                     () => _goal = _GoalChoice.values[index],
@@ -201,17 +209,16 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
                                   _GoalValue(
                                     key: const Key('party-goal-value'),
                                     label: _goal == _GoalChoice.duration
-                                        ? '目标专注时长'
-                                        : '目标同行里程',
+                                        ? l10n.partyCreateGoalDurationLabel
+                                        : l10n.partyCreateGoalDistanceLabel,
                                     value: _goal == _GoalChoice.duration
-                                        ? '45 分钟'
-                                        : '5 km',
+                                        ? l10n.partyCreateMinutesValue(45)
+                                        : l10n.partyCreateKmValue('5'),
                                   ),
                                 ],
                                 const SizedBox(height: 9),
                                 Text(
-                                  '有目标时全队共用一个目标；没有目标也能一起走。'
-                                  '无论哪种，大家走的都是同一条路线。',
+                                  l10n.partyCreateGoalHint,
                                   style: AppTextStyles.sans(
                                     size: 11,
                                     height: 1.5,
@@ -219,9 +226,9 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
                                   ),
                                 ),
                                 const SizedBox(height: 22),
-                                const PartySectionLabel(
+                                PartySectionLabel(
                                   icon: LucideIcons.usersRound,
-                                  label: '同行人数',
+                                  label: l10n.partyCreateSizeSection,
                                 ),
                                 const SizedBox(height: 10),
                                 PartySizeSegment(
@@ -233,7 +240,10 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
                                 ),
                                 const SizedBox(height: 9),
                                 Text(
-                                  '最多 $_size 人 · 还差 ${_size - 1} 位好友',
+                                  l10n.partyCreateCapacityHint(
+                                    _size,
+                                    _size - 1,
+                                  ),
                                   style: AppTextStyles.sans(
                                     size: 11,
                                     color: tokens.inkMuted,
@@ -261,9 +271,11 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
                         ),
                         child: AppButton(
                           key: const Key('party-create-submit'),
-                          label: '创建房间并邀请',
+                          label: l10n.partyCreateSubmit,
                           expand: true,
-                          onPressed: route == null ? null : () => _create(route),
+                          onPressed: route == null
+                              ? null
+                              : () => _create(route),
                         ),
                       ),
                     ),
@@ -286,6 +298,7 @@ class _RouteRecap extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -304,7 +317,10 @@ class _RouteRecap extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          '${route.distanceKm.toStringAsFixed(1)} km · 难度 ${route.difficulty} · 可重走',
+          l10n.partyCreateRouteMeta(
+            route.distanceKm.toStringAsFixed(1),
+            route.difficulty,
+          ),
           style: AppTextStyles.sans(size: 12, color: tokens.inkSecondary),
         ),
       ],
@@ -356,10 +372,11 @@ class _PartyNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
-    const List<String> rows = <String>[
-      '所有人走同一条路线',
-      '可中途加入，不惩罚掉队',
-      '只共享进度，不露脸、不连麦',
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final List<String> rows = <String>[
+      l10n.partyCreateNoteSameRoute,
+      l10n.partyCreateNoteJoinLate,
+      l10n.partyCreateNoteProgressOnly,
     ];
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 14),
@@ -403,18 +420,19 @@ class _MissingRoute extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           Text(
-            '路线不存在或已下架',
+            l10n.partyCreateMissingRoute,
             style: AppTextStyles.sans(size: 14, color: tokens.inkSecondary),
           ),
           const SizedBox(height: 12),
           AppButton(
             key: const Key('party-create-missing-back'),
-            label: '返回',
+            label: l10n.commonBack,
             variant: AppButtonVariant.ghost,
             onPressed: onBack,
           ),

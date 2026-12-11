@@ -1,4 +1,5 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -22,28 +23,61 @@ class IoNotificationService implements NotificationService {
 
   static const AndroidInitializationSettings _android =
       AndroidInitializationSettings('@mipmap/ic_launcher');
-  static const DarwinInitializationSettings _darwin = DarwinInitializationSettings(
-    requestAlertPermission: false,
-    requestBadgePermission: false,
-    requestSoundPermission: false,
-  );
+  static const DarwinInitializationSettings _darwin =
+      DarwinInitializationSettings(
+        requestAlertPermission: false,
+        requestBadgePermission: false,
+        requestSoundPermission: false,
+      );
   static const InitializationSettings _settings = InitializationSettings(
     android: _android,
     iOS: _darwin,
   );
 
-  void _ensureTimezone() {
+  /// 初始化时区数据库并把 `tz.local` 指向**设备时区**（L4/D7）。
+  ///
+  /// 硬编码 `Asia/Shanghai` 会让日本用户整体偏移 1 小时。取不到设备时区
+  /// （桌面 / 测试宿主）时按 UTC 偏移量兜底，仍优于固定中国时区。
+  Future<void> _ensureTimezone() async {
     if (_tzReady) return;
     _tzReady = true;
     tzdata.initializeTimeZones();
-    // 本 App 主要面向中文用户，默认使用中国时区；后续可接设备时区插件。
-    tz.setLocalLocation(tz.getLocation('Asia/Shanghai'));
+    try {
+      final TimezoneInfo info = await FlutterTimezone.getLocalTimezone();
+      tz.setLocalLocation(tz.getLocation(info.identifier));
+    } on Object {
+      // 插件不可用：用固定偏移量构造一个等效 Location。
+      _useFixedOffsetFallback();
+    }
+  }
+
+  void _useFixedOffsetFallback() {
+    try {
+      final Duration offset = DateTime.now().timeZoneOffset;
+      final String name = DateTime.now().timeZoneName;
+      final tz.TimeZone zone = tz.TimeZone(
+        offset.inMilliseconds,
+        isDst: false,
+        abbreviation: name.isEmpty ? 'local' : name,
+      );
+      // 单区恒定偏移 Location：transitionAt 取极小值，覆盖全部时刻。
+      tz.setLocalLocation(
+        tz.Location(
+          name.isEmpty ? 'local' : name,
+          <int>[-9223372036854775808],
+          <int>[0],
+          <tz.TimeZone>[zone],
+        ),
+      );
+    } on Object {
+      // 最后的兜底：留用 timezone 包的默认 UTC。
+    }
   }
 
   @override
   Future<void> initialize({void Function(String payload)? onTap}) async {
     try {
-      _ensureTimezone();
+      await _ensureTimezone();
       if (onTap != null) {
         // 带点击回调时总是重新注册，确保回调生效（允许先排程后注册回调）。
         await _plugin.initialize(
@@ -69,18 +103,20 @@ class IoNotificationService implements NotificationService {
   Future<void> showTargetReached({
     required String routeName,
     required int minutes,
+    required String title,
+    required String body,
   }) async {
     await initialize();
     try {
       await _plugin.show(
         DateTime.now().millisecondsSinceEpoch & 0x7FFFFFFF,
-        'FocusTrail · 本程目标已达成',
-        '已完成 $minutes 分钟专注，点击结算或继续前行。',
+        title,
+        body,
         const NotificationDetails(
           android: AndroidNotificationDetails(
             'focus_target',
-            '专注目标',
-            channelDescription: '倒计时达成目标时的提醒',
+            'Focus target',
+            channelDescription: 'Focus target reached reminders',
             importance: Importance.high,
             priority: Priority.high,
           ),
@@ -116,8 +152,8 @@ class IoNotificationService implements NotificationService {
           const NotificationDetails(
             android: AndroidNotificationDetails(
               'focus_plan',
-              '课表提醒',
-              channelDescription: '课表计划条目的到点提醒',
+              'Schedule reminders',
+              channelDescription: 'Reminders for scheduled plan items',
               importance: Importance.high,
               priority: Priority.high,
             ),
@@ -126,7 +162,7 @@ class IoNotificationService implements NotificationService {
           androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
           uiLocalNotificationDateInterpretation:
               UILocalNotificationDateInterpretation.absoluteTime,
-          payload: '$schedulePrefix${request.blockId}',
+          payload: '$schedulePrefix${request.occurrenceId}',
         );
       }
     } on Object {
@@ -145,20 +181,21 @@ class IoNotificationService implements NotificationService {
   }
 
   Future<void> _cancelScheduled() async {
-    final List<PendingNotificationRequest> pending =
-        await _plugin.pendingNotificationRequests();
+    final List<PendingNotificationRequest> pending = await _plugin
+        .pendingNotificationRequests();
     for (final PendingNotificationRequest item in pending) {
       if ((item.payload ?? '').startsWith(schedulePrefix)) {
         await _plugin.cancel(item.id);
       }
     }
   }
-@override
+
+  @override
   Future<String?> takeLaunchPayload() async {
     await initialize();
     try {
-      final NotificationAppLaunchDetails? details =
-          await _plugin.getNotificationAppLaunchDetails();
+      final NotificationAppLaunchDetails? details = await _plugin
+          .getNotificationAppLaunchDetails();
       if (details?.didNotificationLaunchApp != true) return null;
       return details?.notificationResponse?.payload;
     } on Object {

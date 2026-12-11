@@ -5,6 +5,8 @@ import 'package:flutter/widgets.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../domain/services/archive_analytics.dart';
+import '../../../../l10n/generated/app_localizations.dart';
+import '../archive_l10n.dart';
 import '../archive_palette.dart';
 import 'archive_card.dart';
 
@@ -23,15 +25,19 @@ class ArchiveTagCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return ArchiveCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const ArchiveSectionHead(title: '专注标签', subtitle: '时间投入占比'),
+          ArchiveSectionHead(
+            title: l10n.archiveTagTitle,
+            subtitle: l10n.archiveTagSubtitle,
+          ),
           const SizedBox(height: 14),
           if (items.isEmpty)
             Text(
-              '当前范围暂无标签记录',
+              l10n.archiveTagEmpty,
               style: AppTextStyles.sans(
                 size: 12,
                 height: 1.5,
@@ -58,8 +64,7 @@ class ArchiveTagCard extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             for (int index = 0; index < items.length; index += 1) ...<Widget>[
-              if (index > 0)
-                Container(height: 1, color: tokens.hairline),
+              if (index > 0) Container(height: 1, color: tokens.hairline),
               _TagRow(
                 item: items[index],
                 selected: items[index].tagId == selectedTag,
@@ -89,6 +94,7 @@ class _TagRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Semantics(
       button: true,
       selected: selected,
@@ -115,7 +121,7 @@ class _TagRow extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  item.name,
+                  archiveTagName(l10n, item.tagId, item.name),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.sans(
@@ -126,11 +132,19 @@ class _TagRow extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              Text(
-                '${item.minutes} 分钟 · ${item.pct}%',
-                style: AppTextStyles.mono(
-                  size: 12,
-                  color: tokens.inkSecondary,
+              // P5-5：标签行宽度有限，放大字号时右侧统计等比缩小而不是溢出。
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerRight,
+                  child: Text(
+                    l10n.archiveTagMinutesPercent(item.minutes, item.pct),
+                    maxLines: 1,
+                    style: AppTextStyles.mono(
+                      size: 12,
+                      color: tokens.inkSecondary,
+                    ),
+                  ),
                 ),
               ),
             ],

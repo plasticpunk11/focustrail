@@ -32,7 +32,9 @@ class GalleryPermissionDenied implements Exception {
   const GalleryPermissionDenied();
 
   @override
-  String toString() => '未获得相册保存权限';
+  String toString() =>
+      // i18n-ignore: 内部异常消息（展示层用 collectionGalleryPermissionDenied）
+      '未获得相册保存权限';
 }
 
 /// 分享文本（设置页「导出旅程记录 (JSON)」；移动端无浏览器下载）。

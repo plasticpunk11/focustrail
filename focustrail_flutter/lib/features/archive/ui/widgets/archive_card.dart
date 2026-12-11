@@ -88,10 +88,7 @@ class ArchiveSectionHead extends StatelessWidget {
             ],
           ),
         ),
-        if (trailing != null) ...<Widget>[
-          const SizedBox(width: 12),
-          trailing!,
-        ],
+        if (trailing != null) ...<Widget>[const SizedBox(width: 12), trailing!],
       ],
     );
   }

@@ -7,6 +7,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/services/notification_permission.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_spinner.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../controller/onboarding_controller.dart';
 
 /// 引导流程（对应 `components/OnboardingFlow.tsx`）。
@@ -26,33 +27,38 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
   static const String _splashArtwork =
       'assets/images/splash_mist_forest_1795256401111.jpg';
 
-  static const List<_OnboardingSlide> _slides = <_OnboardingSlide>[
-    _OnboardingSlide(
-      kicker: 'FOCUSTRAIL · 专注徒步',
-      title: '让每一次专注\n都走在真实的路上',
-      body: '选择一条真实世界徒步路线。开始专注，屏幕上的旅者便沿 1:1 地图轨迹一步步向前行进。',
-      visual: _SlideVisual.splash,
-    ),
-    _OnboardingSlide(
-      kicker: '1 分钟 = 100 米',
-      title: '温和的断点保留\n不设焦虑惩罚',
-      body: '短暂切出 20 秒内无惩罚；中途放弃也会保留已走断点。随时停下扎营，下次从原地继续出发。',
-      visual: _SlideVisual.rule,
-    ),
-    _OnboardingSlide(
-      kicker: '零门槛 · 本地优先',
-      title: '无需注册与定位\n把山野收进你的基地',
-      body: '走完路线解锁专属纪念品，陈列在 2.5D 室内基地。专注结束提醒仅作本地提示，不采集任何位置隐私。',
-      visual: _SlideVisual.ready,
-    ),
-  ];
+  static const int _slideCount = 3;
 
   int _step = 0;
   bool _notifyRequested = false;
 
-  _OnboardingSlide get _current => _slides[_step];
+  _OnboardingSlide _slideAt(AppLocalizations l10n, int index) {
+    switch (index) {
+      case 0:
+        return _OnboardingSlide(
+          kicker: l10n.onboardingSlide1Kicker,
+          title: l10n.onboardingSlide1Title,
+          body: l10n.onboardingSlide1Body,
+          visual: _SlideVisual.splash,
+        );
+      case 1:
+        return _OnboardingSlide(
+          kicker: l10n.onboardingSlide2Kicker,
+          title: l10n.onboardingSlide2Title,
+          body: l10n.onboardingSlide2Body,
+          visual: _SlideVisual.rule,
+        );
+      default:
+        return _OnboardingSlide(
+          kicker: l10n.onboardingSlide3Kicker,
+          title: l10n.onboardingSlide3Title,
+          body: l10n.onboardingSlide3Body,
+          visual: _SlideVisual.ready,
+        );
+    }
+  }
 
-  bool get _isLast => _step == _slides.length - 1;
+  bool get _isLast => _step == _slideCount - 1;
 
   Future<void> _requestNotificationPermission() async {
     if (_notifyRequested) {
@@ -79,8 +85,10 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final AsyncValue<void> completion = ref.watch(onboardingControllerProvider);
     final bool busy = completion.isLoading;
+    final _OnboardingSlide current = _slideAt(l10n, _step);
 
     return ColoredBox(
       color: _bg,
@@ -143,7 +151,7 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
                         child: KeyedSubtree(
                           key: ValueKey<int>(_step),
                           child: _StageVisual(
-                            visual: _current.visual,
+                            visual: current.visual,
                             notifyRequested: _notifyRequested,
                             onRequestNotification:
                                 _requestNotificationPermission,
@@ -164,7 +172,7 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Text(
-                        _current.kicker,
+                        current.kicker,
                         style: AppTextStyles.sans(
                           size: 11,
                           weight: FontWeight.w500,
@@ -174,7 +182,7 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        _current.title,
+                        current.title,
                         style: AppTextStyles.editorial(
                           size: 30,
                           weight: FontWeight.w600,
@@ -186,7 +194,7 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
                       ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 320),
                         child: Text(
-                          _current.body,
+                          current.body,
                           style: AppTextStyles.sans(
                             size: 14,
                             height: 1.6,
@@ -197,7 +205,7 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
                       if (completion.hasError) ...<Widget>[
                         const SizedBox(height: 10),
                         Text(
-                          '初始化失败，请重试（${completion.error}）',
+                          l10n.onboardingInitFailed('${completion.error}'),
                           style: AppTextStyles.sans(
                             size: 11,
                             color: const Color(0xFFFF8A80),
@@ -208,7 +216,7 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
                       Row(
                         children: <Widget>[
                           _Dots(
-                            count: _slides.length,
+                            count: _slideCount,
                             current: _step,
                             onSelect: busy
                                 ? null
@@ -216,7 +224,9 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
                           ),
                           const Spacer(),
                           _CtaButton(
-                            label: _isLast ? '踏上旅程' : '继续',
+                            label: _isLast
+                                ? l10n.onboardingStart
+                                : l10n.onboardingContinue,
                             busy: busy,
                             onTap: _next,
                           ),
@@ -258,6 +268,7 @@ class _TopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 24, 16, 0),
       child: Row(
@@ -280,7 +291,7 @@ class _TopBar extends StatelessWidget {
           const Spacer(),
           Semantics(
             button: true,
-            label: '跳过引导',
+            label: l10n.onboardingSkipSemantics,
             child: GestureDetector(
               onTap: onSkip,
               behavior: HitTestBehavior.opaque,
@@ -290,7 +301,7 @@ class _TopBar extends StatelessWidget {
                   height: 44,
                   child: Center(
                     child: Text(
-                      '跳过',
+                      l10n.onboardingSkip,
                       style: AppTextStyles.sans(
                         size: 12,
                         color: foreground.withValues(alpha: 0.65),
@@ -382,6 +393,7 @@ class _RuleCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     const Color muted = Color(0xB3FFFFFF);
     return _FrostedCard(
       child: Column(
@@ -389,9 +401,15 @@ class _RuleCard extends StatelessWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
-              Text('专注换算', style: AppTextStyles.sans(size: 11, color: muted)),
+              Text(
+                l10n.onboardingRuleTitle,
+                style: AppTextStyles.sans(size: 11, color: muted),
+              ),
               const Spacer(),
-              Text('标准档位', style: AppTextStyles.mono(size: 11, color: muted)),
+              Text(
+                l10n.onboardingRuleTier,
+                style: AppTextStyles.mono(size: 11, color: muted),
+              ),
             ],
           ),
           const SizedBox(height: 16),
@@ -447,7 +465,7 @@ class _RuleCard extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           Text(
-            '宽限期 20 秒内切出不计分心 · 断点坐标自动保存',
+            l10n.onboardingRuleHint,
             style: AppTextStyles.sans(size: 11, height: 1.5, color: muted),
           ),
         ],
@@ -467,6 +485,7 @@ class _ReadyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     const Color muted = Color(0xB3FFFFFF);
     return _FrostedCard(
       child: Column(
@@ -494,7 +513,7 @@ class _ReadyCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      '无需定位权限',
+                      l10n.onboardingNoLocationTitle,
                       style: AppTextStyles.sans(
                         size: 14,
                         weight: FontWeight.w500,
@@ -503,7 +522,7 @@ class _ReadyCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '纯专注时长驱动 · 零位置采集',
+                      l10n.onboardingNoLocationBody,
                       style: AppTextStyles.sans(size: 11, color: muted),
                     ),
                   ],
@@ -514,7 +533,7 @@ class _ReadyCard extends StatelessWidget {
           const SizedBox(height: 16),
           Semantics(
             button: true,
-            label: '开启专注结束通知',
+            label: l10n.onboardingNotifySemantics,
             child: GestureDetector(
               onTap: notifyRequested ? null : onRequestNotification,
               behavior: HitTestBehavior.opaque,
@@ -538,7 +557,9 @@ class _ReadyCard extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        notifyRequested ? '已开启专注结束提醒' : '开启专注结束通知（可选）',
+                        notifyRequested
+                            ? l10n.onboardingNotifyEnabled
+                            : l10n.onboardingNotifyAction,
                         style: AppTextStyles.sans(
                           size: 12,
                           color: const Color(0xFFF5F5F3),
@@ -546,7 +567,7 @@ class _ReadyCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      notifyRequested ? '✓' : '授权',
+                      notifyRequested ? '✓' : l10n.onboardingNotifyGrant,
                       style: AppTextStyles.sans(
                         size: 12,
                         color: const Color(0xFFFFFFFF).withValues(alpha: 0.7),
@@ -576,6 +597,7 @@ class _Dots extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Row(
       children: <Widget>[
         for (int index = 0; index < count; index++)
@@ -583,7 +605,7 @@ class _Dots extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
             child: Semantics(
               button: onSelect != null,
-              label: '第 ${index + 1} 页',
+              label: l10n.onboardingPageSemantics(index + 1),
               selected: index == current,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
@@ -642,7 +664,9 @@ class _CtaButton extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Text(
-              busy ? '正在准备…' : label,
+              busy
+                  ? AppLocalizations.of(context).onboardingPreparing
+                  : label,
               style: AppTextStyles.sans(
                 size: 14,
                 weight: FontWeight.w500,

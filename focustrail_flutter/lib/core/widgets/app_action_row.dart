@@ -2,6 +2,7 @@ import 'package:flutter/services.dart' show KeyDownEvent, LogicalKeyboardKey;
 import 'package:flutter/widgets.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../l10n/generated/app_localizations.dart';
 import '../theme/design_tokens.dart';
 import '../theme/text_styles.dart';
 
@@ -45,6 +46,10 @@ class _AppActionRowState extends State<AppActionRow> {
         ? const Color(0xFFC42B32)
         : tokens.inkPrimary;
     final bool actionable = widget.enabled && widget.onTap != null;
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final String semanticsLabel = widget.destructive
+        ? l10n.commonDangerousAction(widget.label)
+        : widget.label;
 
     Widget row = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 56),
@@ -91,17 +96,13 @@ class _AppActionRowState extends State<AppActionRow> {
     );
 
     if (!actionable) {
-      return Semantics(
-        enabled: false,
-        label: widget.destructive ? '${widget.label}（危险操作）' : widget.label,
-        child: row,
-      );
+      return Semantics(enabled: false, label: semanticsLabel, child: row);
     }
 
     return Semantics(
       button: true,
       enabled: true,
-      label: widget.destructive ? '${widget.label}（危险操作）' : widget.label,
+      label: semanticsLabel,
       child: Focus(
         onKeyEvent: (FocusNode node, KeyEvent event) {
           if (event is KeyDownEvent &&

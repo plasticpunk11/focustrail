@@ -9,6 +9,8 @@ import '../../../../core/widgets/app_sheet.dart';
 import '../../../../domain/models/focus_session.dart';
 import '../../../../domain/models/focus_tag.dart';
 import '../../../../domain/services/archive_analytics.dart';
+import '../../../../l10n/generated/app_localizations.dart';
+import '../archive_l10n.dart';
 
 class ArchiveRecordsSheet extends StatelessWidget {
   const ArchiveRecordsSheet({
@@ -45,11 +47,10 @@ class ArchiveRecordsSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final List<FocusSession> sorted = List<FocusSession>.of(sessions)
       ..sort(
-        (FocusSession a, FocusSession b) => _endedAt(
-          b,
-        ).compareTo(_endedAt(a)),
+        (FocusSession a, FocusSession b) => _endedAt(b).compareTo(_endedAt(a)),
       );
     final Map<String, String> tagNames = <String, String>{
       for (final FocusTag tag in tags) tag.id: tag.name,
@@ -91,7 +92,7 @@ class ArchiveRecordsSheet extends StatelessWidget {
               const SizedBox(width: 12),
               Semantics(
                 button: true,
-                label: '关闭记录',
+                label: l10n.archiveCloseRecords,
                 child: GestureDetector(
                   key: const ValueKey<String>('archive-records-close'),
                   onTap: () => Navigator.of(context).maybePop(),
@@ -119,7 +120,7 @@ class ArchiveRecordsSheet extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(0, 18, 0, 8),
             child: Text(
-              '这个时段还没有专注记录。',
+              l10n.archiveRecordsEmpty,
               style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
             ),
           )
@@ -127,8 +128,11 @@ class ArchiveRecordsSheet extends StatelessWidget {
           for (int index = 0; index < sorted.length; index += 1) ...<Widget>[
             _RecordRow(
               session: sorted[index],
-              tagName: tagNames[_analytics.sessionTagId(sorted[index])] ??
-                  ArchiveAnalytics.fallbackTagName,
+              tagName: archiveTagName(
+                l10n,
+                _analytics.sessionTagId(sorted[index]),
+                tagNames[_analytics.sessionTagId(sorted[index])] ?? '',
+              ),
               tokens: tokens,
             ),
             if (index < sorted.length - 1)
@@ -162,6 +166,7 @@ class _RecordRow extends StatelessWidget {
     final DateTime ended = parseIsoLocal(
       session.endedAt.isNotEmpty ? session.endedAt : session.startedAt,
     );
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final int minutes = ArchiveRecordsSheet._analytics.sessionMinutes(session);
 
     return Padding(
@@ -175,11 +180,7 @@ class _RecordRow extends StatelessWidget {
               color: tokens.bgElevated,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(
-              LucideIcons.clock,
-              size: 17,
-              color: tokens.inkPrimary,
-            ),
+            child: Icon(LucideIcons.clock, size: 17, color: tokens.inkPrimary),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -198,11 +199,11 @@ class _RecordRow extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '${formatMonthDay(ended)} · 分心 ${session.distractCount} 次',
-                  style: AppTextStyles.sans(
-                    size: 12,
-                    color: tokens.inkMuted,
+                  l10n.archiveRecordDateDistractions(
+                    archiveMediumDate(l10n, ended),
+                    session.distractCount,
                   ),
+                  style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
                 ),
               ],
             ),

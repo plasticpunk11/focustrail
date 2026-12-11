@@ -1,12 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show Locale;
 
 import '../../../domain/catalog/cozy_furniture_catalog.dart';
 import '../../../domain/models/cozy_furniture.dart';
 import '../../../domain/models/cozy_profile.dart';
 import '../../../domain/services/cozy_room_rules.dart';
 import '../../../domain/services/cozy_room_store.dart';
+import '../../../l10n/generated/app_localizations.dart';
+import '../ui/cozy_furniture_l10n.dart';
 
 /// 场景交互状态；接入 store 时由数据流驱动，未接入时保留纯内存预览。
 class CozyRoomController extends ChangeNotifier {
@@ -14,13 +17,21 @@ class CozyRoomController extends ChangeNotifier {
     CozyProfile profile = const CozyProfile(),
     List<CozyFurnitureItem> furniture = defaultCozyFurniture,
     this.store,
+    AppLocalizations Function()? l10n,
   }) : _profile = profile,
-       _furniture = List<CozyFurnitureItem>.of(furniture) {
+       _furniture = List<CozyFurnitureItem>.of(furniture),
+       _l10n = l10n ?? _defaultL10n {
     _watchStore();
   }
 
+  /// 反馈文案按交互瞬间的语言求值；无 BuildContext 的调用方（测试、预览）
+  /// 回落到简体中文。
+  static AppLocalizations _defaultL10n() =>
+      lookupAppLocalizations(const Locale('zh'));
+
   CozyRoomStore? store;
   CozyProfile _profile;
+  final AppLocalizations Function() _l10n;
   List<CozyFurnitureItem> _furniture;
   StreamSubscription<CozyProfile>? _profileSubscription;
   StreamSubscription<List<CozyFurnitureItem>>? _furnitureSubscription;
@@ -60,7 +71,7 @@ class CozyRoomController extends ChangeNotifier {
         _notify();
       },
       onError: (Object _, StackTrace _) {
-        feedback('character', '卧室数据加载失败');
+        feedback('character', _l10n().cozyRoomProfileLoadFailed);
       },
     );
     _furnitureSubscription = source.watchFurniture().listen(
@@ -69,7 +80,7 @@ class CozyRoomController extends ChangeNotifier {
         _notify();
       },
       onError: (Object _, StackTrace _) {
-        feedback('character', '家具数据加载失败');
+        feedback('character', _l10n().cozyRoomFurnitureLoadFailed);
       },
     );
   }
@@ -92,7 +103,16 @@ class CozyRoomController extends ChangeNotifier {
   void selectFurniture(String id) {
     if (_isBuildMode) {
       _selectedFurnitureId = id;
-      feedback(id, '已选中 ${_item(id)?.type.displayName ?? '家具'}');
+      final CozyFurnitureItem? item = _item(id);
+      final AppLocalizations l10n = _l10n();
+      feedback(
+        id,
+        l10n.cozyRoomSelected(
+          item == null
+              ? l10n.cozyFurnitureFallback
+              : cozyFurnitureTypeName(l10n, item.type),
+        ),
+      );
     }
   }
 
@@ -101,27 +121,33 @@ class CozyRoomController extends ChangeNotifier {
       selectFurniture(item.id);
       return;
     }
+    final AppLocalizations l10n = _l10n();
     switch (item.type) {
       case CozyFurnitureType.wardrobe:
-        feedback(item.id, '打开衣柜换装 ✨');
+        feedback(item.id, l10n.cozyFeedbackWardrobe);
       case CozyFurnitureType.drawer:
-        feedback(item.id, '翻看抽屉收集品 ✨');
+        feedback(item.id, l10n.cozyFeedbackDrawer);
       case CozyFurnitureType.deskDiary:
-        feedback(item.id, '翻开日记本 ✎');
+        feedback(item.id, l10n.cozyFeedbackDiary);
       case CozyFurnitureType.lamp:
         unawaited(_toggleLamp(item));
       case CozyFurnitureType.bed:
-        feedback(item.id, '软绵绵的枕头~');
+        feedback(item.id, l10n.cozyFeedbackBed);
       case CozyFurnitureType.plant:
-        feedback(item.id, '绿意生机盎然');
+        feedback(item.id, l10n.cozyFeedbackPlant);
       case CozyFurnitureType.rug:
-        feedback(item.id, '暖色几何地毯');
+        feedback(item.id, l10n.cozyFeedbackRug);
     }
   }
 
   void tapCharacter() {
     if (_isBuildMode) return;
-    const List<String> lines = <String>['今天心情真不错！', '去衣柜换身新衣服吧', '记得写篇日记哦'];
+    final AppLocalizations l10n = _l10n();
+    final List<String> lines = <String>[
+      l10n.cozyCharacterLineHappy,
+      l10n.cozyCharacterLineOutfit,
+      l10n.cozyCharacterLineDiary,
+    ];
     _characterTapCount += 1;
     feedback('character', lines[_characterTapCount % lines.length]);
   }
@@ -135,7 +161,7 @@ class CozyRoomController extends ChangeNotifier {
           ? CozyRoomRules.canMove(_furniture, id, gx, gy)
           : await store!.moveFurniture(id, gx, gy);
     } catch (_) {
-      feedback(id, '操作失败，请重试');
+      feedback(id, _l10n().cozyFeedbackActionFailed);
       return;
     }
     if (result == CozyMoveResult.moved && store == null) {
@@ -143,15 +169,16 @@ class CozyRoomController extends ChangeNotifier {
           .map((item) => item.id == id ? item.copyWith(gx: gx, gy: gy) : item)
           .toList();
     }
+    final AppLocalizations l10n = _l10n();
     switch (result) {
       case CozyMoveResult.moved:
-        feedback(id, '已移动位置');
+        feedback(id, l10n.cozyFeedbackMoved);
       case CozyMoveResult.outOfBounds:
-        feedback(id, '只能移动到房间网格内');
+        feedback(id, l10n.cozyFeedbackOutOfBounds);
       case CozyMoveResult.occupied:
-        feedback(id, '这里已有家具，请换一个位置');
+        feedback(id, l10n.cozyFeedbackOccupied);
       case CozyMoveResult.notFound:
-        feedback(id, '未找到这件家具');
+        feedback(id, l10n.cozyFeedbackNotFound);
     }
     _notify();
   }
@@ -171,7 +198,7 @@ class CozyRoomController extends ChangeNotifier {
           )
           .toList();
     }
-    if (persisted) feedback(id, '已切换朝向');
+    if (persisted) feedback(id, _l10n().cozyFeedbackFlipped);
     _notify();
   }
 
@@ -183,7 +210,7 @@ class CozyRoomController extends ChangeNotifier {
       _furniture = List<CozyFurnitureItem>.of(defaultCozyFurniture);
     }
     _selectedFurnitureId = null;
-    if (persisted) feedback('character', '已恢复默认布局');
+    if (persisted) feedback('character', _l10n().cozyFeedbackLayoutReset);
     _notify();
   }
 
@@ -203,7 +230,11 @@ class CozyRoomController extends ChangeNotifier {
           .toList();
       _notify();
     }
-    feedback(item.id, nextActive ? '暖光台灯已开启' : '暖光台灯已关闭');
+    final AppLocalizations l10n = _l10n();
+    feedback(
+      item.id,
+      nextActive ? l10n.cozyFeedbackLampOn : l10n.cozyFeedbackLampOff,
+    );
   }
 
   Future<bool> _persist(Future<void> Function() action) async {
@@ -211,7 +242,7 @@ class CozyRoomController extends ChangeNotifier {
       await action();
       return true;
     } catch (_) {
-      feedback('character', '操作失败，请重试');
+      feedback('character', _l10n().cozyFeedbackActionFailed);
       return false;
     }
   }

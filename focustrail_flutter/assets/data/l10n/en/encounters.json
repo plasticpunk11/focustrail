@@ -1,0 +1,222 @@
+{
+  "focusTags": [
+    {
+      "id": "tag-work",
+      "name": "Deep work"
+    },
+    {
+      "id": "tag-study",
+      "name": "Exam prep"
+    },
+    {
+      "id": "tag-read",
+      "name": "Reading & study"
+    },
+    {
+      "id": "tag-write",
+      "name": "Writing"
+    },
+    {
+      "id": "tag-explore",
+      "name": "Quiet exploration"
+    }
+  ],
+  "encounters": [
+    {
+      "id": "enc-wugong-1",
+      "milestoneName": "Fayunjie",
+      "title": "Alpine Choughs over the Sea of Clouds",
+      "subtitle": "Alpine Chough · 1620m",
+      "story": "Mist still clings to the meadow at dawn as a few alpine choughs skim low along the wind gap, black wings cutting across the golden grass of Fayunjie."
+    },
+    {
+      "id": "enc-wugong-2",
+      "milestoneName": "Despair Slope",
+      "title": "Mountain Bamboo Partridge",
+      "subtitle": "Mountain Bamboo Partridge · 1740m",
+      "story": "A clear call rises from the low bamboo beside the long climb; a small mountain bird flickers past in the morning dew and lends the steep path a little life."
+    },
+    {
+      "id": "enc-wugong-3",
+      "milestoneName": "Summit",
+      "title": "A Hundred Thousand Acres of Cloud at Bahe Peak",
+      "subtitle": "Wugong Summit Sea of Clouds · 1918m",
+      "story": "Over the last ridge the clouds surge open beneath Bahe Peak, and distant summits float like islands in the glow."
+    },
+    {
+      "id": "enc-xiangshan-1",
+      "milestoneName": "Haohan Slope",
+      "title": "Père David's Rock Squirrel",
+      "subtitle": "Pere David’s Rock Squirrel · 390m",
+      "story": "A rock squirrel with a bushy tail perches on a cypress branch and eyes the walkers, a half-peeled pine cone still hugged in its paws."
+    },
+    {
+      "id": "enc-xiangshan-2",
+      "milestoneName": "Dayingwa",
+      "title": "Peregrine Circling the West Hills",
+      "subtitle": "Peregrine Falcon · 520m",
+      "story": "On the open ridge of Dayingwa an updraught lifts a circling raptor; follow its gaze and the whole autumn of the West Hills comes into view."
+    },
+    {
+      "id": "enc-xiangshan-3",
+      "milestoneName": "Badachu",
+      "title": "Maple Leaves and an Old Temple at Dusk",
+      "subtitle": "Western Hills Autumn Vista · 185m",
+      "story": "Stone steps wind down between smoke trees and pines, dusk turns the temple eaves warm gold, and a quiet escape at the edge of the city is complete."
+    },
+    {
+      "id": "enc-fuji-1",
+      "milestoneName": "7th Station, Hana-goya",
+      "title": "Rock Ptarmigan on Volcanic Rock",
+      "subtitle": "Japanese Rock Ptarmigan · 2700m",
+      "story": "In a fissure of rust-brown basalt an alpine ptarmigan in grey-white summer plumage stands still in the wind, almost one with the volcanic gravel."
+    },
+    {
+      "id": "enc-fuji-2",
+      "milestoneName": "8th Station",
+      "title": "Fuji's Shadow in the Starlight",
+      "subtitle": "Night Shadow of Fuji · 3450m",
+      "story": "Above 3,400 m the stars hang low and the faint lights of the mountain huts form a string of beads, lighting the zigzag gravel slope underfoot."
+    },
+    {
+      "id": "enc-camino-1",
+      "milestoneName": "Portomarín",
+      "title": "White Storks on the Bell Tower",
+      "subtitle": "White Stork on Bell Tower · 380m",
+      "story": "On the stone bell tower of a church by the Miño, a pair of white storks is building a nest of dry twigs; their morning clatter carries across the quiet valley."
+    },
+    {
+      "id": "enc-camino-2",
+      "milestoneName": "Melide",
+      "title": "Iberian Hare in the Oak Grove",
+      "subtitle": "Iberian Hare · 460m",
+      "story": "In the damp shade of Galician oaks a long-eared hare crosses the fallen leaves and pauses behind a low stone wall, ears up."
+    },
+    {
+      "id": "enc-camino-3",
+      "milestoneName": "Santiago Cathedral",
+      "title": "Morning Bells of Praza do Obradoiro",
+      "subtitle": "Praza do Obradoiro · 260m",
+      "story": "The granite spires glow honey-coloured in the sun, and a hundred kilometres of stone path finally gather in this one quiet square."
+    },
+    {
+      "id": "enc-gedisi-1",
+      "milestoneName": "Songluo Camp",
+      "title": "Alpine Musk Deer in the Fir Valley",
+      "subtitle": "Alpine Musk Deer · 3320m",
+      "story": "Deep in a fir forest hung with pale lichen, a wary musk deer steps across a mossy stone flat to drink, leaving only a line of shallow hoofprints."
+    },
+    {
+      "id": "enc-gedisi-2",
+      "milestoneName": "Viewpoint Cliff",
+      "title": "Glacial Meltwater in the Fir Gorge",
+      "subtitle": "Glacial Melt Gorge · 3540m",
+      "story": "The gorge opens suddenly at its end; blue snow-water winds down between grey rock walls while the Zheduo peaks show and hide in the mist."
+    },
+    {
+      "id": "enc-yubeng-1",
+      "milestoneName": "Nanzheng Pass",
+      "title": "Yunnan Snub-nosed Monkeys in the Spruce",
+      "subtitle": "Yunnan Snub-nosed Monkey · 3720m",
+      "story": "At the edge of the snow line the dark conifer canopy begins to sway; a troop of white-faced snub-nosed monkeys moves quietly between crowns draped with lichen."
+    },
+    {
+      "id": "enc-yubeng-2",
+      "milestoneName": "Lower Yubeng",
+      "title": "Temminck's Tragopan at Yubeng",
+      "subtitle": "Temminck’s Tragopan · 3050m",
+      "story": "Under the rhododendrons behind the wooden huts, a tragopan in vermilion plumage studded with pearl-white spots walks slowly along a mossy path — quiet and gorgeous."
+    },
+    {
+      "id": "enc-yubeng-3",
+      "milestoneName": "Sacred Falls",
+      "title": "Rainbow at Kawagarbo's Sacred Falls",
+      "subtitle": "Sacred Waterfall Rainbow · 3660m",
+      "story": "Sacred water pours from the snow cliff and turns to drifting mist; afternoon sun slips through the rock gap and bends a faint arc of rainbow across the curtain."
+    },
+    {
+      "id": "enc-kailash-1",
+      "milestoneName": "Zhire Temple",
+      "title": "Tibetan Gazelles in the Laqu Valley",
+      "subtitle": "Tibetan Gazelle · 5050m",
+      "story": "In the golden light of the high meadow a few gazelles with heart-shaped white rumps pause, answering the north wall of Kailash standing before them."
+    },
+    {
+      "id": "enc-kailash-2",
+      "milestoneName": "Dolma La Pass",
+      "title": "Bearded Vulture in the Snow Mountains",
+      "subtitle": "Bearded Vulture · 5630m",
+      "story": "On the cairn-lined wind gap at 5,630 m, a bearded vulture with a near three-metre wingspan rides the gale past the prayer flags, golden breast feathers burning under hard UV."
+    },
+    {
+      "id": "enc-kailash-3",
+      "milestoneName": "The Return",
+      "title": "Alpenglow on the Gangdise Pyramid",
+      "subtitle": "Mount Kailash Alpenglow · 4680m",
+      "story": "Back on the plain at Tarchen, sunset stains Kailash's four-sided rock walls amber and rose, and the outer circuit settles into stillness with the evening bell."
+    },
+    {
+      "id": "enc-ebc-1",
+      "milestoneName": "Tengboche Monastery",
+      "title": "Himalayan Red Panda at the Treeline",
+      "subtitle": "Himalayan Red Panda · 3860m",
+      "story": "Beside a ridge path where rhododendron meets fir, a red-brown red panda with a ringed tail curls up on a branch and dozes."
+    },
+    {
+      "id": "enc-ebc-2",
+      "milestoneName": "Lobuche",
+      "title": "Snow Leopard Tracks in the Moraine",
+      "subtitle": "Snow Leopard Tracks · 4910m",
+      "story": "On the moraine where scree meets old snow a line of plum-shaped prints is left behind — the ghost of the snow mountains passed here silently before dawn."
+    },
+    {
+      "id": "enc-ebc-3",
+      "milestoneName": "Everest Base Camp",
+      "title": "A Thousand Ice Towers of the Khumbu Icefall",
+      "subtitle": "Khumbu Icefall · 5364m",
+      "story": "Standing at the glacier front on the south flank of the world's highest peak, a forest of blue-white ice towers stands silent in the wind, witness to sixty-odd kilometres walked."
+    },
+    {
+      "id": "enc-tmb-1",
+      "milestoneName": "Col de Seigne",
+      "title": "Alpine Ibex on the Border Wall",
+      "subtitle": "Alpine Ibex · 2516m",
+      "story": "On the steep rock wall of the French-Italian border, an ibex with massive crescent horns stands sure-footed on a narrow ledge, looking down the glacier valley."
+    },
+    {
+      "id": "enc-tmb-2",
+      "milestoneName": "Courmayeur",
+      "title": "Alpine Marmot on the South Slope",
+      "subtitle": "Alpine Marmot · 1224m",
+      "story": "On a granite block beside an Italian pasture a plump marmot stands up on sentry, gives one bright whistle and dives back into its burrow."
+    },
+    {
+      "id": "enc-tmb-3",
+      "milestoneName": "Back at Lac Blanc",
+      "title": "Mont Blanc Reflected in Lac Blanc",
+      "subtitle": "Lac Blanc Reflection · 2352m",
+      "story": "At the close of the 170-kilometre three-country circuit, the clear ice-carved lake lies like a mirror, holding the whole snow ridge of Mont Blanc in the water."
+    },
+    {
+      "id": "enc-kula-1",
+      "milestoneName": "Pemaling Tso",
+      "title": "Black-necked Cranes by the Ice Lake",
+      "subtitle": "Black-necked Crane · 4450m",
+      "story": "On the shallows of the blue-green Pemaling Tso a pair of slender black-necked cranes treads the water and dances, seven-thousand-metre peaks reflected behind them."
+    },
+    {
+      "id": "enc-kula-2",
+      "milestoneName": "Golakari Pass",
+      "title": "Bharal on the Snow Cornices",
+      "subtitle": "Himalayan Bharal · 5060m",
+      "story": "On a 5,000-metre scree slope, a herd of blue-grey bharal crosses calmly along the sheer snow cornice, as if walking a vertical rock face."
+    },
+    {
+      "id": "enc-kula-3",
+      "milestoneName": "Zhegong Lakes Terminus",
+      "title": "Milky Way in the Zhegong Lakes",
+      "subtitle": "Zhegong Lakes Milky Way · 4580m",
+      "story": "On a still plateau night the Milky Way hangs across the Kula Kangri peaks, and three linked ice lakes each hold half a ladle of starlight."
+    }
+  ]
+}

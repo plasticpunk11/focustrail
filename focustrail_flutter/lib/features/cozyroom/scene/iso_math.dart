@@ -97,16 +97,19 @@ class IsoStageLayout {
     required Size stageImageSize,
     double zoom = 1,
     Offset pan = Offset.zero,
+    double viewportHeightFactor = 0.66,
+    double centerFactor = 0.46,
+    double widthFactor = 0.94,
   }) {
     final double baseStageW = math.min(
-      viewport.width * 0.94,
-      viewport.height * 0.66,
+      viewport.width * widthFactor,
+      viewport.height * viewportHeightFactor,
     );
     final double stageW = baseStageW * zoom;
     final double stageH = stageW * stageImageSize.height / stageImageSize.width;
     final Rect stage = Rect.fromLTWH(
       viewport.width * 0.5 - stageW * 0.5 + pan.dx,
-      viewport.height * 0.46 - stageH * 0.5 + pan.dy,
+      viewport.height * centerFactor - stageH * 0.5 + pan.dy,
       stageW,
       stageH,
     );

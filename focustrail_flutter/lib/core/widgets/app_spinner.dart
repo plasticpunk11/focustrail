@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../../l10n/generated/app_localizations.dart';
 import '../theme/design_tokens.dart';
 
 /// 轻量加载指示器：Framework 自绘旋转弧，不使用 Material 组件，也不使用
@@ -9,12 +10,14 @@ class AppSpinner extends StatefulWidget {
   const AppSpinner({
     super.key,
     this.size = 18,
-    this.semanticsLabel = '加载中',
+    this.semanticsLabel,
     this.color,
   });
 
   final double size;
-  final String semanticsLabel;
+
+  /// 为空时使用当前语言的「加载中」。
+  final String? semanticsLabel;
   final Color? color;
 
   @override
@@ -56,7 +59,8 @@ class _AppSpinnerState extends State<AppSpinner>
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
     return Semantics(
-      label: widget.semanticsLabel,
+      label:
+          widget.semanticsLabel ?? AppLocalizations.of(context).commonLoading,
       child: SizedBox(
         width: widget.size,
         height: widget.size,

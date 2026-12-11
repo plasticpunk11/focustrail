@@ -4,6 +4,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../domain/services/archive_analytics.dart';
+import '../../../../l10n/generated/app_localizations.dart';
+import '../archive_l10n.dart';
 
 class ArchiveHeader extends StatelessWidget {
   const ArchiveHeader({super.key, required this.window});
@@ -13,6 +15,7 @@ class ArchiveHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -28,19 +31,23 @@ class ArchiveHeader extends StatelessWidget {
                     color: tokens.inkPrimary,
                   ),
                   const SizedBox(width: 6),
-                  Text(
-                    '专注数据',
-                    style: AppTextStyles.sans(
-                      size: 13,
-                      weight: FontWeight.w500,
-                      color: tokens.inkSecondary,
+                  Flexible(
+                    child: Text(
+                      l10n.archiveDataLabel,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.sans(
+                        size: 13,
+                        weight: FontWeight.w500,
+                        color: tokens.inkSecondary,
+                      ),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 5),
               Text(
-                '专注分析',
+                l10n.archiveAnalysisTitle,
                 style: AppTextStyles.sans(
                   size: 34,
                   weight: FontWeight.w600,
@@ -53,31 +60,39 @@ class ArchiveHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 12),
-        Container(
-          constraints: const BoxConstraints(minHeight: 34),
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          decoration: BoxDecoration(
-            color: tokens.bgSurface.withValues(alpha: 0.7),
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: tokens.hairline),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Icon(
-                LucideIcons.calendar,
-                size: 13,
-                color: tokens.inkSecondary,
+        // P5-5：区间标签在 2.0× 下比剩余空间宽，改为等比缩小。
+        Flexible(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.topRight,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 34),
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              decoration: BoxDecoration(
+                color: tokens.bgSurface.withValues(alpha: 0.7),
+                borderRadius: BorderRadius.circular(999),
+                border: Border.all(color: tokens.hairline),
               ),
-              const SizedBox(width: 6),
-              Text(
-                window.rangeLabel,
-                style: AppTextStyles.sans(
-                  size: 12,
-                  color: tokens.inkSecondary,
-                ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Icon(
+                    LucideIcons.calendar,
+                    size: 13,
+                    color: tokens.inkSecondary,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    archiveRangeLabel(context, window),
+                    maxLines: 1,
+                    style: AppTextStyles.sans(
+                      size: 12,
+                      color: tokens.inkSecondary,
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ],

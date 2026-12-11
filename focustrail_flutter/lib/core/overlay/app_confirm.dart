@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
+import '../../l10n/generated/app_localizations.dart';
 import '../theme/design_tokens.dart';
 import '../theme/text_styles.dart';
 import '../widgets/app_button.dart';
@@ -13,10 +14,13 @@ Future<bool> showAppConfirm({
   required BuildContext context,
   required String title,
   required String message,
-  String confirmLabel = '确认',
-  String cancelLabel = '取消',
+  String? confirmLabel,
+  String? cancelLabel,
   bool destructive = false,
 }) async {
+  final AppLocalizations l10n = AppLocalizations.of(context);
+  final String confirmText = confirmLabel ?? l10n.commonConfirm;
+  final String cancelText = cancelLabel ?? l10n.commonCancel;
   final DesignTokens tokens = context.tokens;
   final Object? result = await showShadDialog<bool>(
     context: context,
@@ -37,13 +41,13 @@ Future<bool> showAppConfirm({
       ),
       actions: <Widget>[
         AppButton(
-          label: cancelLabel,
+          label: cancelText,
           variant: AppButtonVariant.outline,
           autofocus: true,
           onPressed: () => Navigator.of(context).pop(false),
         ),
         AppButton(
-          label: confirmLabel,
+          label: confirmText,
           variant: destructive
               ? AppButtonVariant.destructive
               : AppButtonVariant.primary,

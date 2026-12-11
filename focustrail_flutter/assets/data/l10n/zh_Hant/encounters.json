@@ -1,0 +1,222 @@
+{
+  "focusTags": [
+    {
+      "id": "tag-work",
+      "name": "深度工作"
+    },
+    {
+      "id": "tag-study",
+      "name": "學業備考"
+    },
+    {
+      "id": "tag-read",
+      "name": "閱讀研習"
+    },
+    {
+      "id": "tag-write",
+      "name": "寫作創作"
+    },
+    {
+      "id": "tag-explore",
+      "name": "靜心探索"
+    }
+  ],
+  "encounters": [
+    {
+      "id": "enc-wugong-1",
+      "milestoneName": "發雲界",
+      "title": "雲海紅嘴山鴉",
+      "subtitle": "Alpine Chough · 1620m",
+      "story": "清晨草甸薄霧未散，幾隻紅嘴山鴉貼著風口低空滑翔，黑亮羽翼劃過發雲界的金色草坡。"
+    },
+    {
+      "id": "enc-wugong-2",
+      "milestoneName": "絕望坡",
+      "title": "山地灰胸竹雞",
+      "subtitle": "Mountain Bamboo Partridge · 1740m",
+      "story": "連綿陡坡旁的矮箭竹叢裡傳出清脆鳴叫，小巧的山地禽鳥在晨露裡一閃而過，替陡峭山路添了一抹生機。"
+    },
+    {
+      "id": "enc-wugong-3",
+      "milestoneName": "金頂",
+      "title": "白鶴峰十萬畝雲海",
+      "subtitle": "Wugong Summit Sea of Clouds · 1918m",
+      "story": "翻過最後一段脊線，翻湧的雲海在白鶴峰下鋪陳開來，遠處峰巒像孤島般浮於光暈之中。"
+    },
+    {
+      "id": "enc-xiangshan-1",
+      "milestoneName": "好漢坡",
+      "title": "太行巖松鼠",
+      "subtitle": "Pere David’s Rock Squirrel · 390m",
+      "story": "一隻蓬鬆尾巴的巖松鼠蹲在側柏枝幹上好奇打量行人，懷裡還抱緊一枚未剝完的油松果。"
+    },
+    {
+      "id": "enc-xiangshan-2",
+      "milestoneName": "打鷹窪",
+      "title": "西山盤旋遊隼",
+      "subtitle": "Peregrine Falcon · 520m",
+      "story": "打鷹窪開闊脊線上，上升氣流托起一隻正在盤旋的猛禽，順著它的視線可以望見整片西山秋色。"
+    },
+    {
+      "id": "enc-xiangshan-3",
+      "milestoneName": "八大處",
+      "title": "西山紅葉古剎斜陽",
+      "subtitle": "Western Hills Autumn Vista · 185m",
+      "story": "石階沿著黃櫨與油松向下蜿蜒，暮色把古寺飛簷染成暖金，完成了都市邊緣的一次安靜出走。"
+    },
+    {
+      "id": "enc-fuji-1",
+      "milestoneName": "七合目花小屋",
+      "title": "火山岩雷鳥",
+      "subtitle": "Japanese Rock Ptarmigan · 2700m",
+      "story": "赤褐色玄武岩縫隙間，一隻披著灰白夏羽的高山雷鳥靜立風中，與火山礫石几乎融為一體。"
+    },
+    {
+      "id": "enc-fuji-2",
+      "milestoneName": "本八合目",
+      "title": "星夜富士影子輪廓",
+      "subtitle": "Night Shadow of Fuji · 3450m",
+      "story": "海拔三千四百米以上星辰低垂，山小屋微弱燈光連成一串珠鏈，照亮腳下之字形砂礫坡。"
+    },
+    {
+      "id": "enc-camino-1",
+      "milestoneName": "波爾托馬林",
+      "title": "鐘樓白鸛巢",
+      "subtitle": "White Stork on Bell Tower · 380m",
+      "story": "米尼奧河畔的石頭教堂鐘樓頂上，一對白鸛正修築乾枝巢穴，清晨的喙擊聲傳遍安靜河谷。"
+    },
+    {
+      "id": "enc-camino-2",
+      "milestoneName": "梅利德 Melide",
+      "title": "橡樹林棕野兔",
+      "subtitle": "Iberian Hare · 460m",
+      "story": "加利西亞溼潤的橡樹蔭下，長耳野兔穿過滿地落葉，在石砌矮牆後豎起耳朵短暫停留。"
+    },
+    {
+      "id": "enc-camino-3",
+      "milestoneName": "聖地亞哥大教堂",
+      "title": "奧布拉多伊羅晨鐘",
+      "subtitle": "Praza do Obradoiro · 260m",
+      "story": "花崗岩尖塔在陽光中泛著蜂蜜色光澤，百公里石徑的腳步終於匯聚在這一方靜謐廣場。"
+    },
+    {
+      "id": "enc-gedisi-1",
+      "milestoneName": "松蘿營地",
+      "title": "冷杉谷林麝",
+      "subtitle": "Alpine Musk Deer · 3320m",
+      "story": "掛滿淡綠松蘿的冷杉林深處，一隻警惕的林麝踏過苔蘚石灘飲水，只留下一串輕淺蹄印。"
+    },
+    {
+      "id": "enc-gedisi-2",
+      "milestoneName": "觀景崖臺",
+      "title": "冰川融水冷杉峽",
+      "subtitle": "Glacial Melt Gorge · 3540m",
+      "story": "峽谷盡頭豁然開朗，碧藍雪水在灰色巖壁間蜿蜒而下，遠方折多雪峰在薄霧裡若隱若現。"
+    },
+    {
+      "id": "enc-yubeng-1",
+      "milestoneName": "南爭埡口",
+      "title": "雲杉林滇金絲猴",
+      "subtitle": "Yunnan Snub-nosed Monkey · 3720m",
+      "story": "雪線邊緣的暗針葉林梢晃動起來，雪白麵龐的滇金絲猴群靜靜穿行在松蘿垂掛的樹冠之間。"
+    },
+    {
+      "id": "enc-yubeng-2",
+      "milestoneName": "下雨崩村",
+      "title": "雨崩紅腹角雉",
+      "subtitle": "Temminck’s Tragopan · 3050m",
+      "story": "木屋後杜鵑林下，硃紅色羽毛帶珍珠白斑點的角雉正從青苔小徑緩步走過，安靜而華麗。"
+    },
+    {
+      "id": "enc-yubeng-3",
+      "milestoneName": "神瀑",
+      "title": "卡瓦格博神瀑彩虹",
+      "subtitle": "Sacred Waterfall Rainbow · 3660m",
+      "story": "雪峰懸崖傾瀉而下的聖水化作漫天水霧，午後陽光穿過崖隙，在水簾前折出一道微弧彩虹。"
+    },
+    {
+      "id": "enc-kailash-1",
+      "milestoneName": "止熱寺",
+      "title": "拉曲河谷藏原羚",
+      "subtitle": "Tibetan Gazelle · 5050m",
+      "story": "高寒草甸的金色日光裡，幾隻心形白臀的藏原羚停下腳步，與直立眼前的岡仁波齊北壁遙相呼應。"
+    },
+    {
+      "id": "enc-kailash-2",
+      "milestoneName": "卓瑪拉山口",
+      "title": "雪山胡兀鷲",
+      "subtitle": "Bearded Vulture · 5630m",
+      "story": "五千六百米的瑪尼堆風口上，展翼近三米的胡兀鷲借罡風掠過經幡陣，金色胸羽在強紫外線下灼灼發亮。"
+    },
+    {
+      "id": "enc-kailash-3",
+      "milestoneName": "圓滿歸途",
+      "title": "岡底斯金字塔夕照",
+      "subtitle": "Mount Kailash Alpenglow · 4680m",
+      "story": "回到塔爾欽原野，落日將岡仁波齊四稜巖壁染成琥珀與玫瑰紅，外圈閉環在暮鐘聲中歸於平靜。"
+    },
+    {
+      "id": "enc-ebc-1",
+      "milestoneName": "騰波切寺",
+      "title": "昆布林線小熊貓",
+      "subtitle": "Himalayan Red Panda · 3860m",
+      "story": "杜鵑與冷杉交錯的山脊小徑旁，一隻紅褐色帶環紋長尾的小熊貓正蜷在橫枝上打盹。"
+    },
+    {
+      "id": "enc-ebc-2",
+      "milestoneName": "羅布切",
+      "title": "冰磧雪豹足跡",
+      "subtitle": "Snow Leopard Tracks · 4910m",
+      "story": "碎石與殘雪交界的冰磧壟上留下一串梅花狀足印，雪山幽靈曾在黎明前無聲走過這裡。"
+    },
+    {
+      "id": "enc-ebc-3",
+      "milestoneName": "珠峰大本營",
+      "title": "昆布冰瀑千仞冰塔",
+      "subtitle": "Khumbu Icefall · 5364m",
+      "story": "站立在世界最高峰南坡冰川前沿，藍白色冰塔林在風聲中靜默矗立，見證六十餘公里穩步累積。"
+    },
+    {
+      "id": "enc-tmb-1",
+      "milestoneName": "塞涅山口",
+      "title": "阿爾卑斯羱羊",
+      "subtitle": "Alpine Ibex · 2516m",
+      "story": "法意邊境的陡峭巖壁上，長有彎月形粗獷角冠的羱羊穩穩站立在狹窄巖架上俯瞰冰川穀。"
+    },
+    {
+      "id": "enc-tmb-2",
+      "milestoneName": "庫馬耶小鎮",
+      "title": "南坡阿爾卑斯旱獺",
+      "subtitle": "Alpine Marmot · 1224m",
+      "story": "意式牧場邊的花崗岩塊上，胖乎乎的旱獺直起身子放哨，發出一聲清亮短哨便鑽回洞口。"
+    },
+    {
+      "id": "enc-tmb-3",
+      "milestoneName": "勃朗湖迴歸",
+      "title": "白湖勃朗峰倒影",
+      "subtitle": "Lac Blanc Reflection · 2352m",
+      "story": "百七十公里三國大環線的尾聲，澄澈冰蝕湖面像一面明鏡，將勃朗峰雪脊完整映入水中。"
+    },
+    {
+      "id": "enc-kula-1",
+      "milestoneName": "白瑪林措",
+      "title": "冰湖畔黑頸鶴",
+      "subtitle": "Black-necked Crane · 4450m",
+      "story": "藍綠色的白瑪林措淺灘邊，一對體態修長的黑頸鶴輕踏淺水起舞，身後是倒映的七千米雪峰。"
+    },
+    {
+      "id": "enc-kula-2",
+      "milestoneName": "過拉卡日埡口",
+      "title": "雪簷岩羊群",
+      "subtitle": "Himalayan Bharal · 5060m",
+      "story": "五千米碎石崖坡上，青灰色毛色的岩羊群貼著絕壁雪簷從容跨越，像是在垂直巖面行走。"
+    },
+    {
+      "id": "enc-kula-3",
+      "milestoneName": "折公三措終站",
+      "title": "折公三措銀河倒影",
+      "subtitle": "Zhegong Lakes Milky Way · 4580m",
+      "story": "高原極靜之夜，銀河斜掛在庫拉岡日峰群上空，三座連串冰湖各盛著半瓢星光。"
+    }
+  ]
+}

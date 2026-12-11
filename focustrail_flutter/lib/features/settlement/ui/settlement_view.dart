@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/feedback/toast.dart';
+import '../../../core/l10n/app_locale.dart';
 import '../../../core/navigation/app_tab.dart';
 import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/theme/design_tokens.dart';
@@ -23,6 +24,7 @@ import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/settlement_result.dart';
 import '../../../domain/models/trail_moment.dart';
 import '../../../domain/models/trip_photo.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/painting/export.dart';
 import '../../../shared/painting/postcard_painter.dart';
 import '../../../shared/painting/share_poster_painter.dart';
@@ -48,6 +50,7 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final SettlementResult result = _result;
     final double progressPct = result.route.totalMeters <= 0
         ? 0
@@ -57,7 +60,7 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
 
     final List<FocusTag> tags =
         ref.watch(focusTagsProvider).valueOrNull ?? const <FocusTag>[];
-    String sessionTag = '静心探索';
+    String sessionTag = l10n.settlementDefaultTag;
     for (final FocusTag tag in tags) {
       if (tag.id == result.session.tagId) {
         sessionTag = tag.name;
@@ -100,8 +103,8 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
                       if (result.moments.length > 1) ...<Widget>[
                         const SizedBox(height: 18),
                         _SectionHeader(
-                          label: '这一程的其他拾光',
-                          trailing: '已收入行囊',
+                          label: l10n.settlementOtherMoments,
+                          trailing: l10n.settlementStoredInBag,
                           tokens: tokens,
                         ),
                         const SizedBox(height: 10),
@@ -129,9 +132,10 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
                       const SizedBox(height: 20),
                       _SectionHeader(
                         icon: LucideIcons.eye,
-                        label:
-                            '沿途奇遇明信片 (${result.newlyUnlockedEncounters.length})',
-                        trailing: '已收入奇遇图鉴',
+                        label: l10n.settlementEncounterPostcards(
+                          result.newlyUnlockedEncounters.length,
+                        ),
+                        trailing: l10n.settlementEncountersCollected,
                         tokens: tokens,
                       ),
                       const SizedBox(height: 12),
@@ -163,7 +167,7 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
                     ],
                     const SizedBox(height: 20),
                     Text(
-                      '今日累计专注 $todayMinutes 分钟 · 连续专注 $streakDays 天',
+                      l10n.settlementTodayStats(todayMinutes, streakDays),
                       textAlign: TextAlign.center,
                       style: AppTextStyles.mono(
                         size: 12,
@@ -213,13 +217,17 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
 
   Future<void> _generatePoster() async {
     if (_posterBusy) return;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     setState(() => _posterBusy = true);
     try {
       final Uint8List bytes = await renderSharePosterPng(
         route: _result.route,
         session: _result.session,
         tagName: _sessionTagName(),
-        nickname: ref.read(settingsProvider).valueOrNull?.nickname ?? '山行者',
+        nickname: displayNickname(
+          AppLocalizations.of(context),
+          ref.read(settingsProvider).valueOrNull?.nickname,
+        ),
         progressPct: _result.route.totalMeters <= 0
             ? 0
             : _result.newWalkedMeters / _result.route.totalMeters * 100,
@@ -227,11 +235,15 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
             ? null
             : _result.newlyGeneratedJournals.first,
         date: DateTime.now(),
+        l10n: l10n,
       );
       if (!mounted) return;
       setState(() => _posterBytes = bytes);
     } on Object catch (error) {
-      _showMessage('海报生成失败：$error', destructive: true);
+      _showMessage(
+        l10n.settlementPosterFailed(error.toString()),
+        destructive: true,
+      );
     } finally {
       if (mounted) setState(() => _posterBusy = false);
     }
@@ -244,12 +256,13 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
     for (final FocusTag tag in tags) {
       if (tag.id == tagId) return tag.name;
     }
-    return '静心探索';
+    return AppLocalizations.of(context).settlementDefaultTag;
   }
 
   Future<void> _savePoster() async {
     final Uint8List? bytes = _posterBytes;
     if (bytes == null || _posterBusy) return;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     setState(() => _posterBusy = true);
     try {
       await savePngToGallery(
@@ -258,9 +271,12 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
             'focustrail-${_result.route.id}-'
             '${DateTime.now().millisecondsSinceEpoch}',
       );
-      _showMessage('已保存到相册');
+      _showMessage(l10n.settlementSavedToGallery);
     } on Object catch (error) {
-      _showMessage('保存失败：$error', destructive: true);
+      _showMessage(
+        l10n.settlementSaveFailed(error.toString()),
+        destructive: true,
+      );
     } finally {
       if (mounted) setState(() => _posterBusy = false);
     }
@@ -269,17 +285,22 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
   Future<void> _sharePoster() async {
     final Uint8List? bytes = _posterBytes;
     if (bytes == null || _posterBusy) return;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     setState(() => _posterBusy = true);
     try {
       await sharePng(
         bytes,
         name: 'focustrail-${_result.route.id}',
-        text:
-            '${_result.route.name} · '
-            '本次行进 +${formatDistance(_result.session.metersEarned)}',
+        text: l10n.settlementShareText(
+          _result.route.name,
+          formatDistance(_result.session.metersEarned),
+        ),
       );
     } on Object catch (error) {
-      _showMessage('分享失败：$error', destructive: true);
+      _showMessage(
+        l10n.settlementShareFailed(error.toString()),
+        destructive: true,
+      );
     } finally {
       if (mounted) setState(() => _posterBusy = false);
     }
@@ -325,6 +346,7 @@ class _CampHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Column(
       children: <Widget>[
         Container(
@@ -343,7 +365,10 @@ class _CampHeader extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         Text(
-          '${justFinished ? '抵达路线终点' : '今日扎营休息'} · $sessionTag',
+          l10n.settlementCampHeader(
+            justFinished ? l10n.settlementArrived : l10n.settlementCampRested,
+            sessionTag,
+          ),
           style: AppTextStyles.sans(
             size: 11,
             letterSpacing: 1.2,
@@ -378,6 +403,7 @@ class _StatsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -391,14 +417,14 @@ class _StatsCard extends StatelessWidget {
             children: <Widget>[
               Expanded(
                 child: _Stat(
-                  label: '有效专注',
+                  label: l10n.settlementEffectiveFocus,
                   value: formatTimerMmSs(result.session.effectiveSeconds),
                   tokens: tokens,
                 ),
               ),
               Expanded(
                 child: _Stat(
-                  label: '本次行进',
+                  label: l10n.settlementSessionDistance,
                   value: '+${formatDistance(result.session.metersEarned)}',
                   tokens: tokens,
                 ),
@@ -409,7 +435,7 @@ class _StatsCard extends StatelessWidget {
           Row(
             children: <Widget>[
               Text(
-                '累计进度',
+                l10n.settlementCumulativeProgress,
                 style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
               ),
               const Spacer(),
@@ -427,18 +453,24 @@ class _StatsCard extends StatelessWidget {
           AppProgress(
             value: (progressPct / 100).clamp(0.0, 1.0),
             height: 6,
-            semanticsLabel: '累计进度 ${progressPct.toStringAsFixed(1)}%',
+            semanticsLabel: l10n.settlementProgressSemantics(
+              progressPct.toStringAsFixed(1),
+            ),
           ),
           const SizedBox(height: 6),
           Row(
             children: <Widget>[
               Text(
-                '已走 ${(result.newWalkedMeters / 1000).toStringAsFixed(2)} km',
+                l10n.settlementWalkedKm(
+                  (result.newWalkedMeters / 1000).toStringAsFixed(2),
+                ),
                 style: AppTextStyles.mono(size: 11, color: tokens.inkMuted),
               ),
               const Spacer(),
               Text(
-                '全程 ${result.route.distanceKm.toStringAsFixed(1)} km',
+                l10n.settlementTotalKm(
+                  result.route.distanceKm.toStringAsFixed(1),
+                ),
                 style: AppTextStyles.mono(size: 11, color: tokens.inkMuted),
               ),
             ],
@@ -446,7 +478,7 @@ class _StatsCard extends StatelessWidget {
           if (!result.justFinished) ...<Widget>[
             const SizedBox(height: 12),
             Text(
-              '断点已保存，下次从当前位置继续。',
+              l10n.settlementCheckpointSaved,
               textAlign: TextAlign.center,
               style: AppTextStyles.sans(
                 size: 11,
@@ -458,7 +490,7 @@ class _StatsCard extends StatelessWidget {
           if (result.overflowMeters > 0) ...<Widget>[
             const SizedBox(height: 8),
             Text(
-              '超出终点的 ${formatDistance(result.overflowMeters)} 已计入你的累计总里程',
+              l10n.settlementOverflow(formatDistance(result.overflowMeters)),
               textAlign: TextAlign.center,
               style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
             ),
@@ -552,6 +584,7 @@ class _MilestoneCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final String names = result.newlyHitMilestones
         .map((m) => m.name)
         .join(' · ');
@@ -579,7 +612,7 @@ class _MilestoneCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  '解锁新里程碑：$names',
+                  l10n.settlementMilestoneUnlocked(names),
                   style: AppTextStyles.sans(
                     size: 12,
                     weight: FontWeight.w600,
@@ -615,9 +648,12 @@ class _SouvenirCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return AppActionSurface(
       radius: 24,
-      semanticsLabel: flipped ? '路线纪念卡背面' : '路线纪念卡，轻触翻开',
+      semanticsLabel: flipped
+          ? l10n.settlementSouvenirBackSemantics
+          : l10n.settlementSouvenirFrontSemantics,
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.all(20),
@@ -661,7 +697,7 @@ class _SouvenirCard extends StatelessWidget {
                   key: const ValueKey<String>('front'),
                   children: <Widget>[
                     Text(
-                      '路线纪念品已送达',
+                      l10n.settlementSouvenirDelivered,
                       style: AppTextStyles.sans(
                         size: 11,
                         letterSpacing: 2,
@@ -670,7 +706,7 @@ class _SouvenirCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      '轻触翻开纪念卡',
+                      l10n.settlementTapToFlip,
                       style: AppTextStyles.editorial(
                         size: 20,
                         weight: FontWeight.w600,
@@ -679,7 +715,7 @@ class _SouvenirCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      '将自动陈列于「基地」陈列柜中',
+                      l10n.settlementSouvenirBaseHint,
                       style: AppTextStyles.sans(
                         size: 12,
                         color: tokens.inkMuted,
@@ -708,6 +744,7 @@ class EncounterPostcardCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final Color skyTop = _hexColor(encounter.palette.skyTop);
     final Color skyBottom = _hexColor(encounter.palette.skyBottom);
 
@@ -777,7 +814,7 @@ class EncounterPostcardCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        '海拔 ${encounter.elevationM.round()}m · '
+                        '${l10n.commonElevationMeters(encounter.elevationM.round())} · '
                         '${encounter.milestoneName}',
                         style: AppTextStyles.mono(
                           size: 10,
@@ -909,6 +946,7 @@ class _PosterPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Positioned.fill(
       child: GestureDetector(
         onTap: onClose,
@@ -944,21 +982,21 @@ class _PosterPreview extends StatelessWidget {
                       runSpacing: 8,
                       children: <Widget>[
                         AppButton(
-                          label: '保存卡片',
+                          label: l10n.settlementSaveCard,
                           height: 40,
                           icon: const Icon(LucideIcons.download, size: 14),
                           isBusy: busy,
                           onPressed: () => unawaited(onSave()),
                         ),
                         AppButton(
-                          label: '分享',
+                          label: l10n.commonShare,
                           variant: AppButtonVariant.outline,
                           height: 40,
                           icon: const Icon(LucideIcons.share, size: 14),
                           onPressed: busy ? null : () => unawaited(onShare()),
                         ),
                         AppButton(
-                          label: '关闭',
+                          label: l10n.commonClose,
                           variant: AppButtonVariant.ghost,
                           height: 40,
                           onPressed: busy ? null : onClose,
@@ -1003,13 +1041,14 @@ class _BottomActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final String continueLabel = hasMoments
-        ? '收入行囊'
+        ? l10n.settlementContinueBag
         : justFinished
-        ? '去「基地」陈列纪念品'
+        ? l10n.settlementContinueSouvenir
         : hasEncounters
-        ? '去「基地」查看新奇遇明信片'
-        : '回到首页';
+        ? l10n.settlementContinuePostcards
+        : l10n.settlementBackHome;
 
     return SafeArea(
       top: false,
@@ -1025,7 +1064,7 @@ class _BottomActions extends StatelessWidget {
               children: <Widget>[
                 Expanded(
                   child: AppButton(
-                    label: '再来一次',
+                    label: l10n.settlementAgain,
                     variant: AppButtonVariant.outline,
                     icon: const Icon(LucideIcons.refreshCw, size: 14),
                     onPressed: onReplay,
@@ -1034,7 +1073,7 @@ class _BottomActions extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: AppButton(
-                    label: '生成分享卡',
+                    label: l10n.settlementGenerateShareCard,
                     variant: AppButtonVariant.outline,
                     icon: const Icon(LucideIcons.share, size: 14),
                     isBusy: posterBusy,
@@ -1071,6 +1110,7 @@ class _DayPageCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
@@ -1135,7 +1175,7 @@ class _DayPageCard extends StatelessWidget {
                       child: Row(
                         children: <Widget>[
                           Text(
-                            '今日一页',
+                            l10n.settlementTodayPage,
                             style: AppTextStyles.sans(
                               size: 11,
                               weight: FontWeight.w600,
@@ -1145,7 +1185,7 @@ class _DayPageCard extends StatelessWidget {
                           ),
                           const Spacer(),
                           Text(
-                            '路线影像',
+                            l10n.settlementRoutePhotos,
                             style: AppTextStyles.mono(
                               size: 10,
                               color: const Color(0xB3FFFFFF),
@@ -1202,7 +1242,7 @@ class _DayPageCard extends StatelessWidget {
                 Row(
                   children: <Widget>[
                     Text(
-                      '已收入基地「山行日记」',
+                      l10n.settlementSavedDiary,
                       style: AppTextStyles.sans(
                         size: 11,
                         color: tokens.inkMuted,
@@ -1278,9 +1318,13 @@ class _MomentTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return AppActionSurface(
       radius: 20,
-      semanticsLabel: '${moment.journal.title}，${moment.placeLabel}',
+      semanticsLabel: l10n.settlementMomentSemantics(
+        moment.journal.title,
+        moment.placeLabel,
+      ),
       onTap: onTap,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1360,17 +1404,18 @@ class _CollapsibleStatsState extends State<_CollapsibleStats> {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = widget.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Column(
       children: <Widget>[
         AppActionRow(
           key: const Key('settlement-stats-toggle'),
-          label: '本次行程数据',
+          label: l10n.settlementTripData,
           onTap: () => setState(() => _open = !_open),
           trailing: Row(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               Text(
-                _open ? '收起' : '展开',
+                _open ? l10n.commonCollapse : l10n.commonExpand,
                 style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
               ),
               const SizedBox(width: 4),

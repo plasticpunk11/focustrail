@@ -24,12 +24,19 @@ class PartyPosterMember {
 }
 
 /// 720×960「结伴合影」多人海报（黑底、重叠头像、队伍统计、每人里程）。
+///
+/// 文案均为绘制参数（由调用方传 l10n 文案），painter 本身不持 BuildContext。
 Future<Uint8List> renderPartyPosterPng({
   required Route route,
   required List<PartyPosterMember> members,
   required double teamTotalMeters,
   required int partnerCount,
   required double progressPct,
+  required String heroLabel,
+  required String metaText,
+  required String progressText,
+  required String walkedText,
+  required String failureText,
   DateTime? date,
 }) async {
   const int width = 720;
@@ -74,7 +81,7 @@ Future<Uint8List> renderPartyPosterPng({
   }
 
   text(
-    '结伴合影 · PARTY TREK',
+    heroLabel,
     72,
     92,
     size: 20,
@@ -108,16 +115,7 @@ Future<Uint8List> renderPartyPosterPng({
     weight: FontWeight.w600,
     family: 'PlayfairDisplay',
   );
-  final DateTime local = (date ?? DateTime.now()).toLocal();
-  final String dateStr =
-      '${local.year}.${pad2(local.month)}.${pad2(local.day)}';
-  text(
-    '$dateStr  ·  $partnerCount 人同行  ·  ${route.distanceKm.toStringAsFixed(1)}km',
-    72,
-    366,
-    size: 22,
-    color: const Color(0xFFA1A1A8),
-  );
+  text(metaText, 72, 366, size: 22, color: const Color(0xFFA1A1A8));
 
   text(
     formatDistance(teamTotalMeters),
@@ -127,13 +125,7 @@ Future<Uint8List> renderPartyPosterPng({
     weight: FontWeight.w600,
     family: 'JetBrainsMono',
   );
-  text(
-    '队伍总里程 · 队伍进度 ${progressPct.toStringAsFixed(1)}%',
-    72,
-    566,
-    size: 24,
-    color: const Color(0xFF8C8C92),
-  );
+  text(progressText, 72, 566, size: 24, color: const Color(0xFF8C8C92));
 
   canvas.drawRect(
     const Rect.fromLTWH(72, 626, 576, 8),
@@ -182,7 +174,7 @@ Future<Uint8List> renderPartyPosterPng({
   }
 
   text(
-    '今天，你们一起走了 ${formatDistance(teamTotalMeters)}',
+    walkedText,
     72,
     902,
     size: 20,
@@ -193,7 +185,7 @@ Future<Uint8List> renderPartyPosterPng({
   final ByteData? data = await image.toByteData(format: ui.ImageByteFormat.png);
   image.dispose();
   if (data == null) {
-    throw StateError('结伴合影生成失败');
+    throw StateError(failureText);
   }
   return data.buffer.asUint8List();
 }

@@ -10,6 +10,7 @@ import '../../../core/widgets/fullscreen_page.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/route.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../controller/collection_controller.dart';
 
 /// 基地 · 纪念品收藏册（对齐 `CollectionModals.tsx` 的 `SouvenirBookModal`）。
@@ -19,6 +20,7 @@ class SouvenirBookView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final TrailCatalog? catalog = ref.watch(catalogProvider).valueOrNull;
     final Set<String> owned =
         ref.watch(souvenirIdsProvider).valueOrNull ?? const <String>{};
@@ -36,8 +38,11 @@ class SouvenirBookView extends ConsumerWidget {
         : catalog.routeById(selectedRouteId);
 
     return FullscreenPage(
-      title: '纪念品收藏册 (${owned.length}/${catalog.routes.length})',
-      subtitle: '基地 · 陈列柜',
+      title: l10n.collectionSouvenirBookTitle(
+        owned.length,
+        catalog.routes.length,
+      ),
+      subtitle: l10n.collectionSouvenirBookSubtitle,
       onClose: () => _close(ref),
       child: selected != null
           ? _buildDetail(ref, tokens, selected)
@@ -100,6 +105,7 @@ class SouvenirBookView extends ConsumerWidget {
   }
 
   Widget _buildDetail(WidgetRef ref, DesignTokens tokens, Route route) {
+    final AppLocalizations l10n = AppLocalizations.of(ref.context);
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
       children: <Widget>[
@@ -108,7 +114,7 @@ class SouvenirBookView extends ConsumerWidget {
               ref.read(souvenirSelectionProvider.notifier).select(null),
           behavior: HitTestBehavior.opaque,
           child: Text(
-            '← 返回全部纪念品',
+            l10n.collectionBackToSouvenirs,
             style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
           ),
         ),
@@ -180,7 +186,7 @@ class SouvenirBookView extends ConsumerWidget {
                     border: Border.all(color: tokens.hairline),
                   ),
                   child: Text(
-                    '查看对应路线：${route.name}',
+                    l10n.collectionViewRouteNoArrow(route.name),
                     style: AppTextStyles.sans(
                       size: 12,
                       weight: FontWeight.w500,
@@ -217,6 +223,7 @@ class _SouvenirTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
@@ -247,7 +254,7 @@ class _SouvenirTile extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               Text(
-                owned ? route.souvenir.name : '未获得纪念品',
+                owned ? route.souvenir.name : l10n.collectionSouvenirLocked,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.editorial(
@@ -258,7 +265,9 @@ class _SouvenirTile extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               Text(
-                owned ? route.souvenir.subtitle : '走完「${route.name}」解锁',
+                owned
+                    ? route.souvenir.subtitle
+                    : l10n.collectionSouvenirUnlockHint(route.name),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),

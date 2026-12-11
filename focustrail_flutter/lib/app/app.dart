@@ -6,10 +6,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart' as mui;
 import 'package:shadcn_ui/shadcn_ui.dart';
 
+import '../core/l10n/app_locale.dart';
 import '../core/theme/design_tokens.dart';
+import '../core/theme/text_styles.dart';
 import '../data/providers.dart';
 import '../domain/models/enums.dart';
 import '../domain/models/user_settings.dart';
+import '../l10n/generated/app_localizations.dart';
 import 'app_frame.dart';
 import 'notification_bootstrap.dart';
 import 'router.dart';
@@ -50,6 +53,8 @@ class FocusTrailApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final AppThemeMode mode = ref.watch(appThemeModeProvider);
     final GoRouter router = ref.watch(routerProvider);
+    final AppLocalePref localePref =
+        ref.watch(settingsProvider).valueOrNull?.locale ?? AppLocalePref.system;
 
     // P2 根集成：ShadApp.router 共享现有 GoRouter routerConfig。
     //
@@ -78,19 +83,32 @@ class FocusTrailApp extends ConsumerWidget {
       // 覆盖层（TextInput 等）找的是 flutter 版，故显式注入 flutter 版
       // 三个默认 delegate 覆盖。
       localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      supportedLocales: const <Locale>[Locale('zh', 'CN'), Locale('en', 'US')],
-      builder: (BuildContext context, Widget? child) => DesignTokensScope(
-        tokens: mode == AppThemeMode.dark
-            ? DesignTokens.dark
-            : DesignTokens.light,
-        child: NotificationBootstrap(
-          child: AppFrame(child: child ?? const SizedBox.shrink()),
-        ),
-      ),
+      supportedLocales: kSupportedAppLocales,
+      // 手选语言优先；「跟随系统」时用自定义解析处理 zh-TW/zh-HK 这类
+      // 不带 script 的系统 locale（默认匹配会落到简体）。
+      // 伪语言构建（--dart-define=I18N_PSEUDO=true）强制 qps 便于溢出巡检。
+      locale: kPseudoLocaleEnabled
+          ? kPseudoAppLocale
+          : appLocaleOverride(localePref),
+      localeResolutionCallback: resolveAppLocale,
+      builder: (BuildContext context, Widget? child) {
+        // P5/D9：CJK 字形按当前 locale 选择（ja→JP、zh_Hant→TC、其余→SC）。
+        // 在 builder 里更新，子树随后构建时取到新的字体链。
+        AppFonts.applyLocale(Localizations.maybeLocaleOf(context));
+        return DesignTokensScope(
+          tokens: mode == AppThemeMode.dark
+              ? DesignTokens.dark
+              : DesignTokens.light,
+          child: NotificationBootstrap(
+            child: AppFrame(child: child ?? const SizedBox.shrink()),
+          ),
+        );
+      },
     );
   }
 }

@@ -10,7 +10,7 @@ void main() {
       expect(DesignTokens.light.bgElevated, const Color(0xFFECECE8));
       expect(DesignTokens.light.inkPrimary, const Color(0xFF111112));
       expect(DesignTokens.light.inkSecondary, const Color(0xFF5C5C62));
-      expect(DesignTokens.light.inkMuted, const Color(0xFF8C8C94));
+      expect(DesignTokens.light.inkMuted, const Color(0xFF6E6E76));
       expect(
         DesignTokens.light.hairline,
         const Color.fromRGBO(17, 17, 18, 0.1),

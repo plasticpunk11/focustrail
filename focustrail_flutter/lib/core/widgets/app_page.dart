@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../../l10n/generated/app_localizations.dart';
 import '../theme/design_tokens.dart';
 import '../theme/text_styles.dart';
 import 'app_spinner.dart';
@@ -39,7 +40,9 @@ class AppPage extends StatelessWidget {
       (true, _, _) => const Center(child: AppSpinner(size: 24)),
       (_, final String? error, _) when error != null => _StatusView(
         message: error,
-        actionLabel: onRetry == null ? null : '重试',
+        actionLabel: onRetry == null
+            ? null
+            : AppLocalizations.of(context).commonRetry,
         onAction: onRetry,
         tokens: tokens,
       ),
