@@ -146,7 +146,7 @@ void main() {
       expect(engine.distractCount, 0);
     });
 
-    test('离开 > 宽限不补、暂停并记分心，文案一致', () {
+    test('离开 > 宽限不补、暂停并记分心（文案由 UI 层 l10n 拼）', () {
       final FocusTimerEngine engine = FocusTimerEngine(
         config: config(speed: 60),
         startedAt: t0,
@@ -159,11 +159,11 @@ void main() {
         focusModeSync: true,
       );
       expect(outcome.triggeredPause, isTrue);
+      expect(outcome.awaySeconds, 40);
       expect(engine.effectiveSeconds, 0);
       expect(engine.isPaused, isTrue);
       expect(engine.distractCount, 1);
       expect(engine.distractSeconds, 40);
-      expect(engine.awayNotice, '刚刚离开页面 40 秒，已温和暂停，点击继续前行');
     });
 
     test('宽限 0 或关闭同步时不做分心判定', () {

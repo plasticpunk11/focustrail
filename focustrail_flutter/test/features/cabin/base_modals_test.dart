@@ -135,7 +135,10 @@ void main() {
   });
 
   testWidgets('基地手账：昵称修改即时持久化', (WidgetTester tester) async {
-    final AppHarness harness = await pumpSeededApp(tester);
+    final AppHarness harness = await pumpSeededApp(
+      tester,
+      locale: AppLocalePref.zh,
+    );
     await open(
       tester,
       harness,
@@ -157,7 +160,8 @@ void main() {
 
     final UserSettings saved = await SettingsRepository(harness.db).get();
     expect(saved.nickname, '雪线行者');
-    expect(saved.theme, AppThemeMode.dark);
+    // 重设计后默认浅色主题（UserSettings.defaults）。
+    expect(saved.theme, AppThemeMode.light);
     expect(find.text('雪线行者的基地'), findsWidgets);
   });
 }

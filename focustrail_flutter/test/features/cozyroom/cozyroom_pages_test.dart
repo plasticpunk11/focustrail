@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
+import 'package:focustrail_flutter/app/derived_providers.dart';
 import 'package:focustrail_flutter/app/overlay_host.dart';
 import 'package:focustrail_flutter/app/theme/app_shad_theme.dart';
 import 'package:focustrail_flutter/core/clock.dart';
@@ -8,12 +10,14 @@ import 'package:focustrail_flutter/core/overlay/overlay_controller.dart';
 import 'package:focustrail_flutter/core/theme/design_tokens.dart';
 import 'package:focustrail_flutter/data/providers.dart';
 import 'package:focustrail_flutter/data/store/web_memory_cozy_room_store.dart';
+import 'package:focustrail_flutter/domain/models/achievement.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/cozy_furniture.dart';
-import 'package:focustrail_flutter/domain/models/cozy_profile.dart';
+import 'package:focustrail_flutter/domain/models/encounter.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/journal_entry.dart';
 import 'package:focustrail_flutter/domain/models/route.dart';
+import 'package:focustrail_flutter/domain/models/trip_photo.dart';
 import 'package:focustrail_flutter/domain/models/user_settings.dart';
 import 'package:focustrail_flutter/features/cozyroom/scene/iso_room_canvas.dart';
 import 'package:focustrail_flutter/features/cozyroom/ui/cozy_room_base_view.dart';
@@ -62,6 +66,16 @@ Future<_CozyHarness> _pumpCozyApp(
       journalEntriesProvider.overrideWith(
         (ref) => Stream<List<JournalEntry>>.value(trailEntries),
       ),
+      tripPhotosProvider.overrideWith(
+        (ref) => Stream<List<TripPhoto>>.value(const <TripPhoto>[]),
+      ),
+      unlockedEncountersProvider.overrideWith(
+        (ref) =>
+            Stream<List<UnlockedEncounter>>.value(const <UnlockedEncounter>[]),
+      ),
+      achievementProgressProvider.overrideWithValue(
+        const <AchievementProgress>[],
+      ),
       souvenirIdsProvider.overrideWith(
         (ref) => Stream<Set<String>>.value(<String>{route.souvenir.id}),
       ),
@@ -80,6 +94,8 @@ Future<_CozyHarness> _pumpCozyApp(
     UncontrolledProviderScope(
       container: container,
       child: ShadApp(
+               localizationsDelegates: AppLocalizations.localizationsDelegates,
+               supportedLocales: const <Locale>[Locale('zh'), Locale('en'), Locale('ja')],
         theme: dark ? AppShadTheme.dark : AppShadTheme.light,
         home: DesignTokensScope(
           tokens: dark ? DesignTokens.dark : DesignTokens.light,
@@ -245,55 +261,97 @@ void main() {
     );
   });
 
-  testWidgets('宝箱奖励、每日补给幂等与零宝箱提示正确', (WidgetTester tester) async {
+  testWidgets('基地首屏不再用金币、宝箱和每日补给驱动主循环', (WidgetTester tester) async {
     final _CozyHarness harness = await _pumpCozyApp(tester);
 
-    await tester.tap(find.byKey(const ValueKey<String>('cozyroom-hud-chest')));
-    await tester.pumpAndSettle();
-    expect(find.text('+350 金币'), findsOneWidget);
     expect(
-      harness.container.read(overlayControllerProvider).top,
-      isA<CozyChestRewardOverlay>(),
+      find.byKey(const ValueKey<String>('cozyroom-hud-chest')),
+      findsNothing,
     );
+    expect(find.textContaining('今日生活补给'), findsNothing);
+    expect(find.textContaining('金币'), findsNothing);
     expect(
       harness.container.read(cozyProfileProvider).requireValue.coins,
-      2750,
-    );
-    await _closeAll(tester, harness.container);
-
-    await _chooseMenu(tester, 'cozyroom-menu-daily');
-    final CozyProfile afterDaily = harness.container
-        .read(cozyProfileProvider)
-        .requireValue;
-    expect(afterDaily.coins, 2950);
-    expect(afterDaily.unopenedChests, 3);
-    expect(afterDaily.lastDailyBonusDate, '2026-11-28');
-
-    await _chooseMenu(tester, 'cozyroom-menu-daily');
-    expect(
-      harness.container.read(cozyProfileProvider).requireValue.coins,
-      2950,
+      2400,
     );
 
-    while (await harness.store.openChest() != null) {
-      // 连续消费到零宝箱，验证 UI 不会再次发奖。
-    }
-    await tester.pumpAndSettle();
-    final int beforeEmptyTap = harness.container
-        .read(cozyProfileProvider)
-        .requireValue
-        .coins;
-    await tester.tap(find.byKey(const ValueKey<String>('cozyroom-hud-chest')));
-    await tester.pumpAndSettle();
+    await _openMenu(tester);
     expect(
-      harness.container.read(overlayControllerProvider).top,
-      isNot(isA<CozyChestRewardOverlay>()),
+      find.byKey(const ValueKey<String>('cozyroom-menu-daily')),
+      findsNothing,
     );
     expect(
-      harness.container.read(cozyProfileProvider).requireValue.coins,
-      beforeEmptyTap,
+      find.byKey(const ValueKey<String>('cozyroom-menu-store')),
+      findsNothing,
+    );
+    expect(
+      find.byKey(const ValueKey<String>('cozyroom-menu-settings')),
+      findsNothing,
     );
   });
+
+  testWidgets('最近山行日记直接定位到只读详情', (WidgetTester tester) async {
+    final _CozyHarness harness = await _pumpCozyApp(tester);
+    final Finder recent = find.byKey(
+      const ValueKey<String>('base-recent-journal-1'),
+    );
+    await tester.ensureVisible(recent);
+    await tester.pumpAndSettle();
+    await tester.tap(recent);
+    await tester.pumpAndSettle();
+
+    expect(
+      harness.container.read(overlayControllerProvider).top,
+      isA<CozyDiaryOverlay>(),
+    );
+    expect(
+      find.byKey(const ValueKey<String>('trail-diary-detail')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey<String>('trail-diary-detail')),
+        matching: find.text('山脊上的风'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey<String>('diary-save')), findsNothing);
+  });
+
+  for (final ({Size size, double scale}) variant
+      in <({Size size, double scale})>[
+        (size: const Size(320, 640), scale: 2),
+        (size: const Size(390, 844), scale: 1),
+      ]) {
+    testWidgets(
+      '基地首屏与展开面板在 ${variant.size.width.toInt()}dp / ${variant.scale} 文字下无溢出',
+      (WidgetTester tester) async {
+        await _pumpCozyApp(
+          tester,
+          size: variant.size,
+          textScale: variant.scale,
+        );
+
+        expect(tester.takeException(), isNull);
+        expect(
+          tester
+              .getSize(find.byKey(const ValueKey<String>('base-panel-handle')))
+              .height,
+          greaterThanOrEqualTo(44),
+        );
+        await tester.tap(
+          find.byKey(const ValueKey<String>('base-panel-handle')),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        await tester.tap(
+          find.byKey(const ValueKey<String>('base-panel-handle')),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
 
   testWidgets('家具点击延迟 240ms 后打开对应 Overlay', (WidgetTester tester) async {
     final _CozyHarness harness = await _pumpCozyApp(tester);
@@ -366,9 +424,11 @@ void main() {
     await _pumpCozyApp(tester);
     await _chooseMenu(tester, 'cozyroom-menu-diary');
 
-    expect(find.text('山脊上的风'), findsOneWidget);
     expect(
-      find.byKey(const ValueKey<String>('trail-diary-card-1')),
+      find.descendant(
+        of: find.byKey(const ValueKey<String>('trail-diary-card-1')),
+        matching: find.text('山脊上的风'),
+      ),
       findsOneWidget,
     );
     expect(
@@ -389,10 +449,17 @@ void main() {
       findsOneWidget,
     );
 
-    await tester.tap(find.text('山脊上的风'));
+    await tester.tap(find.byKey(const ValueKey<String>('trail-diary-card-1')));
     await tester.pumpAndSettle();
     expect(
       find.byKey(const ValueKey<String>('trail-diary-detail')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey<String>('trail-diary-detail')),
+        matching: find.text('山脊上的风'),
+      ),
       findsOneWidget,
     );
     expect(find.text('山行日记为只读展示，请在山行日记原页面管理。'), findsOneWidget);
@@ -408,7 +475,12 @@ void main() {
     await _chooseMenu(tester, 'cozyroom-menu-collectibles');
 
     expect(find.text('收藏进度'), findsOneWidget);
-    expect(find.textContaining('卧室 3/8 · 山行 1/10'), findsOneWidget);
+    final int routeTotal = harness.container
+        .read(catalogProvider)
+        .requireValue
+        .routes
+        .length;
+    expect(find.textContaining('卧室 3/8 · 山行 1/$routeTotal'), findsOneWidget);
     expect(
       find.byKey(const ValueKey<String>('collectible-card-c_camera')),
       findsOneWidget,
@@ -421,7 +493,7 @@ void main() {
               'souvenir-card-',
             ),
       ),
-      findsNWidgets(10),
+      findsNWidgets(routeTotal),
     );
 
     await tester.tap(
@@ -467,8 +539,6 @@ void main() {
       'cozyroom-menu-encounter': isA<BookOverlay>(),
       'cozyroom-menu-achievement': isA<BookOverlay>(),
       'cozyroom-menu-handbook': isA<BaseModalOverlay>(),
-      'cozyroom-menu-store': isA<StoreOverlay>(),
-      'cozyroom-menu-settings': isA<SettingsOverlay>(),
     };
     for (final MapEntry<String, Matcher> entry in expectations.entries) {
       await _chooseMenu(tester, entry.key);
@@ -500,6 +570,6 @@ void main() {
     final CozyRoomSceneView scene = tester.widget<CozyRoomSceneView>(
       find.byType(CozyRoomSceneView),
     );
-    expect(scene.showFurnitureLabels, isFalse);
+    expect(scene.showFurnitureLabels, isTrue);
   });
 }

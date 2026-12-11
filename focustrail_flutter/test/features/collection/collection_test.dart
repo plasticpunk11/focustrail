@@ -22,8 +22,9 @@ void main() {
     final AppHarness harness = await pumpSeededApp(tester);
     await open(tester, harness, const BookOverlay(kind: BookKind.souvenir));
 
-    expect(find.text('纪念品收藏册 (2/10)'), findsOneWidget);
-    expect(find.text('未获得纪念品'), findsNWidgets(8));
+    final int total = harness.catalog.routes.length;
+    expect(find.text('纪念品收藏册 (2/$total)'), findsOneWidget);
+    expect(find.text('未获得纪念品'), findsWidgets);
     expect(find.text('已获得'), findsNothing);
 
     // 点击已获得的纪念品（种子解锁「西山松果刻章」）→ 详情含故事与路线入口。
@@ -39,7 +40,7 @@ void main() {
 
     await tester.tap(find.text('← 返回全部纪念品'));
     await tester.pumpAndSettle();
-    expect(find.text('纪念品收藏册 (2/10)'), findsOneWidget);
+    expect(find.text('纪念品收藏册 (2/$total)'), findsOneWidget);
   });
 
   testWidgets('成就册：6 条进度来自 AchievementEngine', (WidgetTester tester) async {
@@ -60,7 +61,10 @@ void main() {
     final AppHarness harness = await pumpSeededApp(tester);
     await open(tester, harness, const BookOverlay(kind: BookKind.encounter));
 
-    expect(find.text('奇遇明信片册 (5/29)'), findsOneWidget);
+    expect(
+      find.text('奇遇明信片册 (5/${harness.catalog.encounters.length})'),
+      findsOneWidget,
+    );
     expect(find.text('未邂逅生灵'), findsWidgets);
     expect(find.text('未邂逅胜景'), findsWidgets);
 

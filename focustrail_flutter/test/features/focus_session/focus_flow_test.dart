@@ -1,4 +1,3 @@
-
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -91,7 +90,6 @@ void main() {
 
     expect(find.byKey(const Key('departure-launch')), findsOneWidget);
     expect(find.text('深度工作'), findsOneWidget);
-
 
     expect(find.text('慢速'), findsNothing);
     expect(find.text('标准'), findsNothing);
@@ -202,21 +200,22 @@ void main() {
         child: const FocusTrailApp(),
       ),
     );
-    await _pumpUntil(
-      tester,
-      () => find.textContaining('把专注时长换算成里程').evaluate().isNotEmpty,
-    );
+    await _pumpUntil(tester, () => find.text('今日专注').evaluate().isNotEmpty);
 
     container
         .read(overlayControllerProvider.notifier)
         .open(const DepartureConfigOverlay(routeId: 'wugongshan-classic'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('60×'));
     await tester.tap(find.text('正计时'));
     await tester.pump();
     expect(find.textContaining('从 00:00 开始自由向上计时'), findsOneWidget);
 
+    await tester.tap(find.text('下一步'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('开发者选项'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('60×'));
     await tester.tap(find.text('出发'));
     await tester.pump();
     expect(find.text('准备踏上山路'), findsOneWidget);
@@ -243,9 +242,9 @@ void main() {
 
     await tester.tap(find.text('结束专注'));
     await tester.pump();
-    expect(find.text('确认结算'), findsOneWidget);
+    expect(find.text('确认扎营'), findsOneWidget);
 
-    await tester.tap(find.text('确认结算'));
+    await tester.tap(find.text('确认扎营'));
     await _pumpUntil(tester, () => find.text('本次行进').evaluate().isNotEmpty);
     await tester.pumpAndSettle();
 
@@ -305,10 +304,7 @@ void main() {
         child: const FocusTrailApp(),
       ),
     );
-    await _pumpUntil(
-      tester,
-      () => find.textContaining('把专注时长换算成里程').evaluate().isNotEmpty,
-    );
+    await _pumpUntil(tester, () => find.text('今日专注').evaluate().isNotEmpty);
 
     container
         .read(overlayControllerProvider.notifier)
@@ -434,6 +430,7 @@ void main() {
         databaseProvider.overrideWithValue(db),
         catalogProvider.overrideWith((ref) async => catalog),
         clockProvider.overrideWithValue(() => now),
+        catalogLocaleProvider.overrideWithValue(const Locale('zh')),
       ],
     );
 
@@ -443,10 +440,7 @@ void main() {
         child: const FocusTrailApp(),
       ),
     );
-    await _pumpUntil(
-      tester,
-      () => find.textContaining('把专注时长换算成里程').evaluate().isNotEmpty,
-    );
+    await _pumpUntil(tester, () => find.text('今日专注').evaluate().isNotEmpty);
 
     container
         .read(overlayControllerProvider.notifier)

@@ -147,7 +147,9 @@ void main() {
       content: '更新正文',
       mood: '灵感',
     );
-    expect(edited!.title, '无题随记');
+    // 空标题按「未设置」存储（空串），展示层经 displayCozyDiaryTitle 回落
+    // 当前语言的「无题随记」；存储值不再注入默认文案。
+    expect(edited!.title, '');
     expect(edited.createdAt, original.createdAt);
     expect(edited.updatedAt, now);
     expect(

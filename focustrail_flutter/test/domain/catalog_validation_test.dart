@@ -49,9 +49,8 @@ void main() {
         achievements: const <AchievementDef>[],
       );
       final List<String> errors = empty.validate();
-      expect(errors, contains('routes 应为 10，实际 0'));
-      expect(errors, contains('encounters 应为 29，实际 0'));
-      expect(errors, contains('叙事路线 应为 10，实际 0'));
+      // validate 已改为纯结构校验（目录数量动态化，不再有固定条数契约）。
+      expect(errors, contains('routes 为空'));
       expect(
         () => empty.validateOrThrow(),
         throwsA(isA<CatalogValidationException>()),
@@ -106,10 +105,15 @@ void main() {
       expect(errors, anyElement(contains('milestoneIndex 越界')));
     });
 
-    test('叙事缺失 / 段数不足 / 空池 / 图片路径', () {
+    test('叙事缺失 / 空池 / 图片路径', () {
       final NarrativeSegment segment = _base.narratives[route.id]!.first;
+      // 只保留目标路线的奇遇，避免「指向未知路线」噪声淹没断言。
+      final List<TrailEncounter> ownEncounters = _base.encounters
+          .where((TrailEncounter encounter) => encounter.routeId == route.id)
+          .toList();
       final List<String> errors = catalogWith(
         routes: <Route>[route],
+        encounters: ownEncounters,
         narratives: <String, List<NarrativeSegment>>{
           route.id: <NarrativeSegment>[
             segment.copyWith(
@@ -119,10 +123,9 @@ void main() {
           ],
         },
       ).validate();
-      expect(errors, anyElement(contains('叙事段应为 4，实际 1')));
+      // 段数下限校验已随固定条数契约移除；空池与资产映射仍受保护。
       expect(errors, anyElement(contains('叙事段存在空池')));
       expect(errors, anyElement(contains('叙事图片路径未映射为 asset')));
-      expect(errors, anyElement(contains('叙事总段数')));
     });
 
     test('内置标签不允许标记为自定义', () {

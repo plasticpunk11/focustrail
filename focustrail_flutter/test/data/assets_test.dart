@@ -5,14 +5,19 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('打包资产', () {
-    test('5 款字体与 46 张图片均可从 asset bundle 读取', () async {
+    test('9 款字体与 46 张图片均可从 asset bundle 读取', () async {
       const List<String> fonts = <String>[
         'assets/fonts/PlusJakartaSans-Variable.ttf',
-        'assets/fonts/NotoSansSC-Variable.ttf',
         'assets/fonts/PlayfairDisplay-Variable.ttf',
         'assets/fonts/PlayfairDisplay-Italic-Variable.ttf',
-        'assets/fonts/NotoSerifSC-Variable.ttf',
         'assets/fonts/JetBrainsMono-Variable.ttf',
+        // P5：CJK 按语言子集化（tool/fonts/subset_fonts.py）。
+        'assets/fonts/NotoSansSC-Subset.ttf',
+        'assets/fonts/NotoSansTC-Subset.ttf',
+        'assets/fonts/NotoSansJP-Subset.ttf',
+        'assets/fonts/NotoSerifSC-Subset.ttf',
+        'assets/fonts/NotoSerifTC-Subset.ttf',
+        'assets/fonts/NotoSerifJP-Subset.ttf',
       ];
       for (final String path in fonts) {
         final ByteData data = await rootBundle.load(path);

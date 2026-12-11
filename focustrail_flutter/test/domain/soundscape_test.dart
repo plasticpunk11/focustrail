@@ -16,12 +16,7 @@ void main() {
     const LatLngPoint(lat: 30.03, lng: 100.0, ele: 1300),
   ];
   final List<Milestone> milestones = <Milestone>[
-    const Milestone(
-      name: '起点',
-      km: 0,
-      icon: MilestoneIcon.start,
-      note: '',
-    ),
+    const Milestone(name: '起点', km: 0, icon: MilestoneIcon.start, note: ''),
     const Milestone(name: '营地', km: 2, icon: MilestoneIcon.camp, note: ''),
     const Milestone(
       name: '峰顶',
@@ -35,7 +30,8 @@ void main() {
     coordinates: coordinates,
     milestones: milestones,
     distanceKm: 4,
-    textBlob: '溪流 森林',
+    // P3-5 后地形标签来自基线数据（route.terrain），不再匹配文案。
+    keywords: const <TerrainTag>{TerrainTag.creek, TerrainTag.forest},
   );
 
   group('TerrainProfileBuilder', () {
@@ -144,12 +140,7 @@ void main() {
     test('进入休息切到营地篝火', () {
       final SoundscapeDirector director = SoundscapeDirector();
       final DateTime t0 = DateTime(2026, 1, 1, 8);
-      director.evaluate(
-        profile: profile,
-        meters: 100,
-        isBreak: false,
-        now: t0,
-      );
+      director.evaluate(profile: profile, meters: 100, isBreak: false, now: t0);
       final rest = director.evaluate(
         profile: profile,
         meters: 100,
@@ -166,12 +157,7 @@ void main() {
         hysteresisKm: 0.01,
       );
       final DateTime t0 = DateTime(2026, 1, 1, 8);
-      director.evaluate(
-        profile: profile,
-        meters: 100,
-        isBreak: false,
-        now: t0,
-      );
+      director.evaluate(profile: profile, meters: 100, isBreak: false, now: t0);
       final next = director.evaluate(
         profile: profile,
         meters: 2600,

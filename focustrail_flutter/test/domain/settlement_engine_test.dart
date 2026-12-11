@@ -28,6 +28,7 @@ void main() {
     distractSeconds: 12,
     distractCount: distract,
     tagId: 'tag-work',
+    planOccurrenceId: 'b1@2026-11-21',
     plannedSeconds: 600,
   );
 
@@ -97,6 +98,7 @@ void main() {
       final FocusSession s = session();
       expect(s.timerMode, TimerMode.countdown);
       expect(s.tagId, 'tag-work');
+      expect(s.planOccurrenceId, 'b1@2026-11-21');
       expect(s.plannedSeconds, 600);
       expect(s.pauseSeconds, 5);
       expect(s.endedAt, '2026-11-21T09:10:00.000Z');

@@ -92,15 +92,15 @@ void main() {
     await tester.pumpWidget(_buildApp());
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('把专注时长换算成里程'), findsOneWidget);
+    expect(find.text('FocusTrail.'), findsOneWidget);
 
-    await _tapTab(tester, '探索');
+    await _tapTab(tester, 'explore');
     expect(find.byKey(const Key('explore-search-capsule')), findsOneWidget);
 
-    await _tapTab(tester, '足迹');
+    await _tapTab(tester, 'archive');
     expect(find.textContaining('专注分析'), findsOneWidget);
 
-    await _tapTab(tester, '基地');
+    await _tapTab(tester, 'cabin');
     expect(
       find.byKey(const ValueKey<String>('cozyroom-hud-menu')),
       findsOneWidget,
@@ -115,7 +115,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    await _tapTab(tester, '探索');
+    await _tapTab(tester, 'explore');
     expect(
       find.descendant(
         of: find.byType(BottomNav),
@@ -148,7 +148,12 @@ void main() {
         .open(const BookOverlay(kind: BookKind.encounter));
     await tester.pumpAndSettle();
 
-    expect(find.text('奇遇明信片册 (0/29)'), findsOneWidget);
+    final int encounterTotal = container
+        .read(catalogProvider)
+        .requireValue
+        .encounters
+        .length;
+    expect(find.text('奇遇明信片册 (0/$encounterTotal)'), findsOneWidget);
     expect(
       router.routerDelegate.currentConfiguration.uri.toString(),
       initialUri,
@@ -179,7 +184,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('设置'), findsOneWidget);
 
-    await tester.tap(find.byKey(const Key('fullscreen-back')));
+    await tester.tap(find.byKey(const Key('settings-back')));
     await tester.pumpAndSettle();
     expect(container.read(overlayControllerProvider).isEmpty, isTrue);
     expect(
@@ -189,13 +194,13 @@ void main() {
     await _unmountApp(tester);
   });
 
-  testWidgets('正式基地菜单渲染全部新旧能力，足迹入口关闭 Sheet 后跳转', (WidgetTester tester) async {
+  testWidgets('基地菜单保留陈列与卧室能力，足迹入口关闭 Sheet 后跳转', (WidgetTester tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(_buildApp());
     await tester.pumpAndSettle();
-    await _tapTab(tester, '基地');
+    await _tapTab(tester, 'cabin');
 
     final ProviderContainer container = ProviderScope.containerOf(
       tester.element(find.byType(AppShell)),
@@ -213,8 +218,6 @@ void main() {
       'cozyroom-menu-encounter': isA<BookOverlay>(),
       'cozyroom-menu-achievement': isA<BookOverlay>(),
       'cozyroom-menu-handbook': isA<BaseModalOverlay>(),
-      'cozyroom-menu-store': isA<StoreOverlay>(),
-      'cozyroom-menu-settings': isA<SettingsOverlay>(),
     };
     for (final MapEntry<String, Matcher> entry in entries.entries) {
       await _chooseBaseMenu(tester, entry.key);
@@ -244,17 +247,17 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(_buildApp());
     await tester.pumpAndSettle();
-    await _tapTab(tester, '基地');
+    await _tapTab(tester, 'cabin');
 
     final Finder scene = find.byType(CozyRoomSceneView, skipOffstage: false);
     expect(scene, findsOneWidget);
     expect(TickerMode.valuesOf(tester.element(scene)).enabled, isTrue);
 
-    await _tapTab(tester, '探索');
+    await _tapTab(tester, 'explore');
     expect(scene, findsOneWidget);
     expect(TickerMode.valuesOf(tester.element(scene)).enabled, isFalse);
 
-    await _tapTab(tester, '基地');
+    await _tapTab(tester, 'cabin');
     expect(TickerMode.valuesOf(tester.element(scene)).enabled, isTrue);
     await _unmountApp(tester);
   });

@@ -56,29 +56,21 @@ void main() {
 
   group('window', () {
     test('日：今天与昨天', () {
-      final ArchiveRangeWindow window = _analytics.window(
-        StatsRange.day,
-        now,
-      );
+      final ArchiveRangeWindow window = _analytics.window(StatsRange.day, now);
+      expect(window.range, StatsRange.day);
       expect(window.start, DateTime(2026, 11, 25));
       expect(window.end, DateTime(2026, 11, 26));
       expect(window.previousStart, DateTime(2026, 11, 24));
       expect(window.previousEnd, DateTime(2026, 11, 25));
-      expect(window.rangeLabel, '11月25日');
-      expect(window.periodName, '今日');
     });
 
     test('周：本周一至今，上期为上周整周', () {
-      final ArchiveRangeWindow window = _analytics.window(
-        StatsRange.week,
-        now,
-      );
+      final ArchiveRangeWindow window = _analytics.window(StatsRange.week, now);
+      expect(window.range, StatsRange.week);
       expect(window.start, DateTime(2026, 11, 23));
       expect(window.end, DateTime(2026, 11, 26));
       expect(window.previousStart, DateTime(2026, 11, 16));
       expect(window.previousEnd, DateTime(2026, 11, 23));
-      expect(window.rangeLabel, '11月23日—11月25日');
-      expect(window.periodName, '本周');
     });
 
     test('月：本月 1 日至今，上期为上月整月', () {
@@ -86,41 +78,37 @@ void main() {
         StatsRange.month,
         now,
       );
+      expect(window.range, StatsRange.month);
       expect(window.start, DateTime(2026, 11, 1));
       expect(window.end, DateTime(2026, 11, 26));
       expect(window.previousStart, DateTime(2026, 10, 1));
       expect(window.previousEnd, DateTime(2026, 11, 1));
-      expect(window.rangeLabel, '11月1日—11月25日');
-      expect(window.periodName, '本月');
     });
 
     test('年：今年 1 月 1 日至今，上期为去年整年', () {
-      final ArchiveRangeWindow window = _analytics.window(
-        StatsRange.year,
-        now,
-      );
+      final ArchiveRangeWindow window = _analytics.window(StatsRange.year, now);
+      expect(window.range, StatsRange.year);
       expect(window.start, DateTime(2026, 1, 1));
       expect(window.end, DateTime(2026, 11, 26));
       expect(window.previousStart, DateTime(2025, 1, 1));
       expect(window.previousEnd, DateTime(2026, 1, 1));
-      expect(window.rangeLabel, '2026年');
-      expect(window.periodName, '今年');
     });
   });
 
   group('sessionMinutes', () {
     test('不足 1 分钟按 1 分钟，0 秒为 0', () {
       expect(
-        _analytics.sessionMinutes(
-          _session(id: 's', endedAt: now, minutes: 0),
-        ),
+        _analytics.sessionMinutes(_session(id: 's', endedAt: now, minutes: 0)),
         0,
       );
       final FocusSession halfMinute = FocusSession(
         id: 'half',
         trekId: 'trek-1',
         routeId: 'route-1',
-        startedAt: now.subtract(const Duration(seconds: 30)).toUtc().toIso8601String(),
+        startedAt: now
+            .subtract(const Duration(seconds: 30))
+            .toUtc()
+            .toIso8601String(),
         endedAt: now.toUtc().toIso8601String(),
         effectiveSeconds: 30,
         metersEarned: 50,
@@ -130,8 +118,16 @@ void main() {
         convertRate: ConvertRate.rate100,
       );
       expect(_analytics.sessionMinutes(halfMinute), 1);
-      expect(_analytics.sessionMinutes(_session(id: 's2', endedAt: now, minutes: 2)), 2);
-      expect(_analytics.sessionMinutes(_session(id: 's3', endedAt: now, minutes: 90)), 90);
+      expect(
+        _analytics.sessionMinutes(_session(id: 's2', endedAt: now, minutes: 2)),
+        2,
+      );
+      expect(
+        _analytics.sessionMinutes(
+          _session(id: 's3', endedAt: now, minutes: 90),
+        ),
+        90,
+      );
     });
   });
 
@@ -171,7 +167,12 @@ void main() {
     test('总时长、活跃日、日均、纯净率、里程与上期对比', () {
       final ArchiveSummary summary = _analytics.buildSummary(
         scoped: <FocusSession>[
-          _session(id: 'a', endedAt: DateTime(2026, 11, 25, 9), minutes: 30, meters: 3000),
+          _session(
+            id: 'a',
+            endedAt: DateTime(2026, 11, 25, 9),
+            minutes: 30,
+            meters: 3000,
+          ),
           _session(
             id: 'b',
             endedAt: DateTime(2026, 11, 24, 21),
@@ -207,12 +208,8 @@ void main() {
 
     test('下降时 delta 为负数', () {
       final ArchiveSummary summary = _analytics.buildSummary(
-        scoped: <FocusSession>[
-          _session(id: 'a', endedAt: now, minutes: 10),
-        ],
-        previous: <FocusSession>[
-          _session(id: 'p', endedAt: now, minutes: 20),
-        ],
+        scoped: <FocusSession>[_session(id: 'a', endedAt: now, minutes: 10)],
+        previous: <FocusSession>[_session(id: 'p', endedAt: now, minutes: 20)],
       );
       expect(summary.deltaPct, -50);
     });
@@ -220,10 +217,7 @@ void main() {
 
   group('trend', () {
     test('周 7 根，标签与当前柱正确', () {
-      final ArchiveRangeWindow window = _analytics.window(
-        StatsRange.week,
-        now,
-      );
+      final ArchiveRangeWindow window = _analytics.window(StatsRange.week, now);
       final List<ArchiveTrendItem> items = _analytics.buildTrend(
         scoped: <FocusSession>[
           _session(id: 'mon', endedAt: DateTime(2026, 11, 23, 9), minutes: 30),
@@ -233,29 +227,33 @@ void main() {
         window: window,
       );
       expect(items, hasLength(7));
-      expect(items[0].label, '一');
+      expect(items[0].key, '2026-11-23');
       expect(items[0].minutes, 30);
       expect(items[1].minutes, 10);
       expect(items[2].minutes, 20);
       expect(items[2].isCurrent, isTrue);
-      expect(items.map((ArchiveTrendItem i) => i.isCurrent).where((bool v) => v), hasLength(1));
+      expect(
+        items.map((ArchiveTrendItem i) => i.isCurrent).where((bool v) => v),
+        hasLength(1),
+      );
     });
 
     test('日 24 根，按结束小时归属', () {
-      final ArchiveRangeWindow window = _analytics.window(
-        StatsRange.day,
-        now,
-      );
+      final ArchiveRangeWindow window = _analytics.window(StatsRange.day, now);
       final List<ArchiveTrendItem> items = _analytics.buildTrend(
         scoped: <FocusSession>[
-          _session(id: 'a', endedAt: DateTime(2026, 11, 25, 9, 30), minutes: 25),
+          _session(
+            id: 'a',
+            endedAt: DateTime(2026, 11, 25, 9, 30),
+            minutes: 25,
+          ),
         ],
         window: window,
       );
       expect(items, hasLength(24));
       expect(items[9].minutes, 25);
-      expect(items[9].label, '09');
-      expect(items[10].label, '');
+      expect(items[9].key, 'hour-9');
+      expect(items[10].key, 'hour-10');
     });
 
     test('月按 1–7、8–14 分段', () {
@@ -271,18 +269,15 @@ void main() {
         window: window,
       );
       expect(items, hasLength(4));
-      expect(items[0].label, '1周');
+      expect(items[0].key, 'week-0');
       expect(items[0].minutes, 15);
-      expect(items[3].label, '4周');
+      expect(items[3].key, 'week-3');
       expect(items[3].minutes, 45);
       expect(items[3].isCurrent, isTrue);
     });
 
     test('年 12 个月', () {
-      final ArchiveRangeWindow window = _analytics.window(
-        StatsRange.year,
-        now,
-      );
+      final ArchiveRangeWindow window = _analytics.window(StatsRange.year, now);
       final List<ArchiveTrendItem> items = _analytics.buildTrend(
         scoped: <FocusSession>[
           _session(id: 'nov', endedAt: DateTime(2026, 11, 25, 9), minutes: 30),
@@ -290,7 +285,7 @@ void main() {
         window: window,
       );
       expect(items, hasLength(12));
-      expect(items[10].label, '11月');
+      expect(items[10].key, 'month-11');
       expect(items[10].minutes, 30);
       expect(items[10].isCurrent, isTrue);
     });
@@ -311,7 +306,7 @@ void main() {
         tagFilter: ArchiveAnalytics.allTags,
       );
       expect(heatmap.columns, hasLength(16));
-      expect(heatmap.months, hasLength(16));
+      expect(heatmap.monthKeys, hasLength(16));
       expect(
         heatmap.columns.every((List<ArchiveHeatmapCell> c) => c.length == 7),
         isTrue,
@@ -327,7 +322,8 @@ void main() {
       expect(futureCell.minutes, 0);
       expect(futureCell.level, 0);
 
-      expect(heatmap.months.first, '8月');
+      // 结构化月份键 `YYYY-M`（首列必有），展示文案由 UI 还原。
+      expect(heatmap.monthKeys.first, '2026-8');
     });
 
     test('标签筛选只统计命中标签', () {
@@ -366,14 +362,20 @@ void main() {
       expect(items[1].pct, 25);
     });
 
-    test('缺失标签使用静心探索名称', () {
+    test('缺失标签保留原始 id，名称留空由 UI 兜底', () {
       final List<ArchiveTagItem> items = _analytics.buildTagBreakdown(
         scopedAllTags: <FocusSession>[
-          _session(id: 'legacy', endedAt: now, minutes: 10, tagId: 'tag-custom'),
+          _session(
+            id: 'legacy',
+            endedAt: now,
+            minutes: 10,
+            tagId: 'tag-custom',
+          ),
         ],
         tags: _tags,
       );
-      expect(items.single.name, ArchiveAnalytics.fallbackTagName);
+      expect(items.single.tagId, 'tag-custom');
+      expect(items.single.name, isEmpty);
     });
   });
 
@@ -381,8 +383,16 @@ void main() {
     test('峰值两小时窗口', () {
       final ArchiveHourlyDistribution hourly = _analytics.buildHourly(
         scoped: <FocusSession>[
-          _session(id: 'a', endedAt: DateTime(2026, 11, 25, 9, 10), minutes: 25),
-          _session(id: 'b', endedAt: DateTime(2026, 11, 25, 10, 20), minutes: 30),
+          _session(
+            id: 'a',
+            endedAt: DateTime(2026, 11, 25, 9, 10),
+            minutes: 25,
+          ),
+          _session(
+            id: 'b',
+            endedAt: DateTime(2026, 11, 25, 10, 20),
+            minutes: 30,
+          ),
         ],
       );
       expect(hourly.hasEnoughData, isTrue);
@@ -391,29 +401,49 @@ void main() {
       expect(hourly.buckets[10].minutes, 30);
     });
 
-    test('无数据时提示文案', () {
+    test('无数据时窗口为空串，文案由 UI 兜底', () {
       final ArchiveHourlyDistribution hourly = _analytics.buildHourly(
         scoped: const <FocusSession>[],
       );
       expect(hourly.hasEnoughData, isFalse);
-      expect(hourly.peakWindowLabel, '暂无足够记录');
+      expect(hourly.peakWindowLabel, isEmpty);
+      expect(hourly.peakStartHour, isNull);
     });
   });
 
   group('sessionsOnDate', () {
     test('日期与标签双过滤，按结束时间倒序', () {
       final List<FocusSession> sessions = <FocusSession>[
-        _session(id: 'morning', endedAt: DateTime(2026, 11, 25, 9), tagId: 'tag-work'),
-        _session(id: 'evening', endedAt: DateTime(2026, 11, 25, 21), tagId: 'tag-work'),
-        _session(id: 'study', endedAt: DateTime(2026, 11, 25, 20), tagId: 'tag-study'),
-        _session(id: 'other-day', endedAt: DateTime(2026, 11, 24, 21), tagId: 'tag-work'),
+        _session(
+          id: 'morning',
+          endedAt: DateTime(2026, 11, 25, 9),
+          tagId: 'tag-work',
+        ),
+        _session(
+          id: 'evening',
+          endedAt: DateTime(2026, 11, 25, 21),
+          tagId: 'tag-work',
+        ),
+        _session(
+          id: 'study',
+          endedAt: DateTime(2026, 11, 25, 20),
+          tagId: 'tag-study',
+        ),
+        _session(
+          id: 'other-day',
+          endedAt: DateTime(2026, 11, 24, 21),
+          tagId: 'tag-work',
+        ),
       ];
       final List<FocusSession> work = _analytics.sessionsOnDate(
         sessions: sessions,
         dateKey: '2026-11-25',
         tagFilter: 'tag-work',
       );
-      expect(work.map((FocusSession s) => s.id), <String>['evening', 'morning']);
+      expect(work.map((FocusSession s) => s.id), <String>[
+        'evening',
+        'morning',
+      ]);
     });
   });
 
@@ -451,11 +481,14 @@ void main() {
         30,
       );
       expect(
-        _analytics.sessionsOnDate(
-          sessions: <FocusSession>[crossMidnight],
-          dateKey: '2026-11-25',
-          tagFilter: ArchiveAnalytics.allTags,
-        ).single.id,
+        _analytics
+            .sessionsOnDate(
+              sessions: <FocusSession>[crossMidnight],
+              dateKey: '2026-11-25',
+              tagFilter: ArchiveAnalytics.allTags,
+            )
+            .single
+            .id,
         'cross',
       );
 
@@ -523,7 +556,11 @@ void main() {
     test('max 值来自柱与时段', () {
       final ArchiveAnalyticsData data = _analytics.buildData(
         sessions: <FocusSession>[
-          _session(id: 'long', endedAt: DateTime(2026, 11, 25, 9), minutes: 120),
+          _session(
+            id: 'long',
+            endedAt: DateTime(2026, 11, 25, 9),
+            minutes: 120,
+          ),
         ],
         tags: _tags,
         range: StatsRange.week,

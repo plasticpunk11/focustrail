@@ -59,7 +59,7 @@ void main() {
     expect(await store.watchDiaryEntries().first, isEmpty);
   });
 
-  test('v2 → v3 只新增 CozyRoom 表并保留 FocusTrail 数据', () async {
+  test('v2 旧库迁移到当前版本只新增 CozyRoom 表并保留 FocusTrail 数据', () async {
     final Directory temp = Directory.systemTemp.createTempSync('cozyroom-v2-');
     addTearDown(() => temp.deleteSync(recursive: true));
     final File file = File('${temp.path}/v2.sqlite');
@@ -152,7 +152,8 @@ void main() {
     final QueryRow version = await migrated
         .customSelect('PRAGMA user_version')
         .getSingle();
-    expect(version.read<int>('user_version'), 5);
+    // 目标版本随 schema 演进变化（现为 9），从迁移后实例推导而非硬编码。
+    expect(version.read<int>('user_version'), migrated.schemaVersion);
     expect(await migrated.select(migrated.cozyProfiles).get(), isEmpty);
     final DriftCozyRoomStore store = DriftCozyRoomStore(migrated);
     await store.ensureSeeded();

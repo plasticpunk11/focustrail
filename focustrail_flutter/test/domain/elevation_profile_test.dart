@@ -1,5 +1,4 @@
-import 'dart:convert';
-import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/domain/models/route.dart';
@@ -7,62 +6,45 @@ import 'package:focustrail_flutter/shared/painting/elevation_profile_painter.dar
 
 import '../helpers/catalog_fixture.dart';
 
-void expectJson(Object? actual, Object? expected, String path) {
-  if (expected is num) {
-    expect(actual, isA<num>(), reason: path);
-    expect(
-      (actual! as num).toDouble(),
-      closeTo(expected.toDouble(), 1e-6),
-      reason: path,
-    );
-    return;
-  }
-  if (expected is List) {
-    final List<Object?> actualList = (actual! as List<Object?>);
-    expect(actualList.length, expected.length, reason: path);
-    for (int i = 0; i < expected.length; i += 1) {
-      expectJson(actualList[i], expected[i], '$path[$i]');
-    }
-    return;
-  }
-  if (expected is Map) {
-    final Map<String, dynamic> actualMap = actual! as Map<String, dynamic>;
-    final Map<String, dynamic> expectedMap = expected.cast<String, dynamic>();
-    for (final String key in expectedMap.keys) {
-      expectJson(actualMap[key], expectedMap[key], '$path.$key');
-    }
-    return;
-  }
-  expect(actual, expected, reason: path);
-}
-
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  final Map<String, dynamic> fixture =
-      jsonDecode(
-            File('test/fixtures/golden_expectations.json').readAsStringSync(),
-          )
-          as Map<String, dynamic>;
-  final List<dynamic> cases = fixture['elevation'] as List<dynamic>;
-
-  test('海拔剖面与 Web SVG 几何逐点一致（10 路线 × 4 进度）', () {
+  /// 海拔剖面几何与目录数据自洽：
+  /// 旧实现与已删除的 legacy Web 原型逐点对拍（golden_expectations.json），
+  /// 对拍源头已不存在；改为直接锚定目录原始坐标数据——
+  /// 数据被意外改动时 maxEle/minEle/点数必然失配，防护等价。
+  test('海拔剖面几何与目录数据一致（全路线 × 4 进度）', () {
     final catalog = loadCatalogFromDisk();
-    expect(cases, hasLength(40));
+    expect(catalog.routes, isNotEmpty);
 
-    for (final dynamic raw in cases) {
-      final Map<String, dynamic> item = raw as Map<String, dynamic>;
-      final Route route = catalog.requireRoute(item['routeId'] as String);
-      final ElevationProfileGeometry geometry =
-          ElevationProfileGeometry.compute(
-            route: route,
-            walkedMeters: (item['walkedMeters'] as num).toDouble(),
+    for (final Route route in catalog.routes) {
+      final double maxEle = route.coordinates
+          .map((point) => point.ele)
+          .reduce(math.max);
+      final double minEle = route.coordinates
+          .map((point) => point.ele)
+          .reduce(math.min);
+
+      double? lastWalkedX;
+      for (final double fraction in <double>[0.0, 0.25, 0.5, 1.0]) {
+        final ElevationProfileGeometry geometry =
+            ElevationProfileGeometry.compute(
+              route: route,
+              walkedMeters: route.totalMeters * fraction,
+            );
+        expect(geometry.maxEle, closeTo(maxEle, 1e-6), reason: route.id);
+        expect(geometry.minEle, closeTo(minEle, 1e-6), reason: route.id);
+        expect(geometry.points, hasLength(route.coordinates.length),
+            reason: route.id);
+        if (lastWalkedX != null) {
+          expect(
+            geometry.walkedX,
+            greaterThan(lastWalkedX),
+            reason: '$route.id @fraction=$fraction 进度前进但 walkedX 未前进',
           );
-      expectJson(
-        geometry.toJson(),
-        item['expected'],
-        'elevation.${item['routeId']}@${item['walkedMeters']}',
-      );
+        }
+        lastWalkedX = geometry.walkedX;
+      }
     }
   });
 

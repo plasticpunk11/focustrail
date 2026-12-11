@@ -1,10 +1,14 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
 import 'package:focustrail_flutter/core/widgets/bottom_nav.dart';
 import 'package:focustrail_flutter/data/store/web_memory_cozy_room_store.dart';
 import 'package:focustrail_flutter/domain/models/cozy_furniture.dart';
 import 'package:focustrail_flutter/domain/models/cozy_profile.dart';
 import 'package:focustrail_flutter/domain/services/cozy_room_store.dart';
+import 'package:focustrail_flutter/features/cabin/controller/base_overview_controller.dart';
 import 'package:focustrail_flutter/features/cozyroom/controller/cozy_room_controller.dart';
 import 'package:focustrail_flutter/features/cozyroom/scene/iso_room_canvas.dart';
 import 'package:focustrail_flutter/features/cozyroom/ui/cozy_room_base_view.dart';
@@ -17,11 +21,7 @@ void main() {
     addTearDown(tester.view.reset);
     final CozyRoomController controller = CozyRoomController();
     addTearDown(controller.dispose);
-    await tester.pumpWidget(
-      ShadApp(
-        home: CozyRoomBaseView(controller: controller, reduceMotion: true),
-      ),
-    );
+    await tester.pumpWidget(_baseApp(controller));
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 100)),
     );
@@ -33,11 +33,20 @@ void main() {
     );
     expect(
       find.byKey(const ValueKey<String>('cozyroom-hud-build')),
+      findsNothing,
+    );
+    await tester.tap(find.byKey(const ValueKey<String>('base-open-immersive')));
+    await tester.pump();
+    expect(
+      find.byKey(const ValueKey<String>('cozyroom-hud-build')),
       findsOneWidget,
     );
     await tester.tap(find.byKey(const ValueKey<String>('cozyroom-hud-build')));
     await tester.pump();
     expect(controller.isBuildMode, isTrue);
+    await tester.tap(find.byKey(const ValueKey<String>('base-build-done')));
+    await tester.pump();
+    expect(controller.isBuildMode, isFalse);
     await tester.tap(find.byKey(const ValueKey<String>('cozyroom-hud-menu')));
     await tester.pumpAndSettle();
     await tester.tap(
@@ -56,6 +65,10 @@ void main() {
     );
     await tester.pump();
     expect(controller.furniture.first.orientation, 0);
+    await tester.tap(find.byKey(const ValueKey<String>('base-build-done')));
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey<String>('base-open-immersive')));
+    await tester.pump();
     final int reset = controller.cameraResetSignal;
     await tester.tap(
       find.byKey(const ValueKey<String>('cozyroom-hud-compass')),
@@ -182,29 +195,23 @@ void main() {
   testWidgets('HUD 支持 ActivateIntent 打开快捷菜单', (WidgetTester tester) async {
     final CozyRoomController controller = CozyRoomController();
     addTearDown(controller.dispose);
-    await tester.pumpWidget(
-      ShadApp(
-        home: CozyRoomBaseView(controller: controller, reduceMotion: true),
-      ),
-    );
+    await tester.pumpWidget(_baseApp(controller));
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 50)),
     );
     await tester.pump();
 
-    final Finder detectorFinder = find.descendant(
-      of: find.byKey(const ValueKey<String>('cozyroom-hud-menu-semantics')),
-      matching: find.byType(FocusableActionDetector),
+    final Finder menu = find.byKey(const ValueKey<String>('cozyroom-hud-menu'));
+    final Finder focus = find.descendant(
+      of: menu,
+      matching: find.byWidgetPredicate(
+        (Widget widget) => widget is Focus && widget.focusNode != null,
+      ),
     );
-    final Finder actionsFinder = find.descendant(
-      of: detectorFinder,
-      matching: find.byType(Actions),
-    );
-    final Finder actionContext = find.descendant(
-      of: actionsFinder,
-      matching: find.byType(GestureDetector),
-    );
-    Actions.invoke(tester.element(actionContext.first), const ActivateIntent());
+    expect(focus, findsWidgets);
+    tester.widget<Focus>(focus.first).focusNode!.requestFocus();
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
 
     expect(
@@ -240,18 +247,28 @@ void main() {
   testWidgets('减少动画时场景不启动持续 idle ticker', (WidgetTester tester) async {
     final CozyRoomController controller = CozyRoomController();
     addTearDown(controller.dispose);
-    await tester.pumpWidget(
-      Directionality(
-        textDirection: TextDirection.ltr,
-        child: CozyRoomBaseView(controller: controller, reduceMotion: true),
-      ),
-    );
+    await tester.pumpWidget(_baseApp(controller));
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 50)),
     );
+    await tester.pumpAndSettle();
     await tester.pump(const Duration(seconds: 2));
+    expect(tester.binding.transientCallbackCount, isZero);
     expect(tester.binding.hasScheduledFrame, isFalse);
   });
+}
+
+Widget _baseApp(CozyRoomController controller) {
+  return ProviderScope(
+    overrides: <Override>[
+      baseOverviewProvider.overrideWithValue(const BaseOverview.empty()),
+    ],
+    child: ShadApp(
+             localizationsDelegates: AppLocalizations.localizationsDelegates,
+             supportedLocales: const <Locale>[Locale('zh'), Locale('en'), Locale('ja')],
+      home: CozyRoomBaseView(controller: controller, reduceMotion: true),
+    ),
+  );
 }
 
 class _FailingStore implements CozyRoomStore {

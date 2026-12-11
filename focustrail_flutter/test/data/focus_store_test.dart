@@ -167,7 +167,7 @@ void main() {
     final Set<String> souvenirs = await UnlockRepository(db).getSouvenirIds();
     expect(souvenirs, contains(route.souvenir.id));
   });
-  test('自定义标签：名称截断 10 且删除仅允许自定义', () async {
+  test('自定义标签：名称截断 10，未引用标签可硬删除', () async {
     final FocusTagRepository tags = FocusTagRepository(db);
     await tags.insert(catalog.focusTags.first);
 
@@ -177,11 +177,9 @@ void main() {
     expect(await db.select(db.focusTags).get(), hasLength(2));
 
     await store.deleteFocusTag('tag-work');
-    expect(await db.select(db.focusTags).get(), hasLength(2));
+    expect(await db.select(db.focusTags).get(), hasLength(1));
 
     await store.deleteFocusTag(created.id);
-    final List<FocusTagRow> remaining = await db.select(db.focusTags).get();
-    expect(remaining, hasLength(1));
-    expect(remaining.single.id, 'tag-work');
+    expect(await db.select(db.focusTags).get(), isEmpty);
   });
 }

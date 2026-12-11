@@ -35,7 +35,6 @@ void main() {
     expect(find.text('外观与体验'), findsOneWidget);
     expect(find.text('数据与支持'), findsOneWidget);
 
-
     expect(find.text('主题'), findsOneWidget);
     expect(find.text('地图底图'), findsOneWidget);
     expect(find.text('OpenFreeMap Liberty 标准路网'), findsOneWidget);
@@ -134,7 +133,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(resetEntry);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('确认'));
+    await tester.tap(find.text('确定'));
     await tester.pumpAndSettle();
 
     expect((await harness.db.select(harness.db.treks).get()).length, 4);

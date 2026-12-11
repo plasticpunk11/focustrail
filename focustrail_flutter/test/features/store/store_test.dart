@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/core/overlay/overlay_controller.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
+import 'package:focustrail_flutter/domain/models/enums.dart';
 
 import '../../helpers/app_harness.dart';
 import '../../helpers/sqlite_native.dart';
@@ -36,7 +37,7 @@ void main() {
     await tester.pump(const Duration(seconds: 4));
   });
 
-  testWidgets('商店：Pro Demo 置 isPro 并解锁全部 10 条路线', (WidgetTester tester) async {
+  testWidgets('商店：Pro Demo 置 isPro 并解锁全部路线', (WidgetTester tester) async {
     final AppHarness harness = await pumpSeededApp(tester);
     harness.container
         .read(overlayControllerProvider.notifier)
@@ -54,7 +55,8 @@ void main() {
     final List<UnlockedRouteRow> rows = await harness.db
         .select(harness.db.unlockedRoutes)
         .get();
-    expect(rows.length, 10);
+    // Pro 解锁全部路线：数量随目录扩容动态变化（现为 36 条），从目录推导。
+    expect(rows.length, harness.catalog.routes.length);
     expect(find.text('已激活 Pro 全境通行证 ✓'), findsOneWidget);
 
     await tester.pump(const Duration(seconds: 4));
@@ -69,8 +71,11 @@ void main() {
 
     await tester.tap(find.text('恢复购买'));
     await tester.pumpAndSettle();
-    // seed 默认解锁 5 条免费路线。
-    expect(find.textContaining('共 5 条已解锁路线'), findsOneWidget);
+    // seed 默认解锁全部免费路线（数量随目录扩容变化，现为 33 条）。
+    final int freeCount = harness.catalog.routes
+        .where((route) => route.priceType == RoutePriceType.free)
+        .length;
+    expect(find.textContaining('共 $freeCount 条已解锁路线'), findsOneWidget);
     await tester.pump(const Duration(seconds: 4));
   });
 }

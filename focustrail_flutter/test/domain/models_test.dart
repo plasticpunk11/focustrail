@@ -56,6 +56,7 @@ void main() {
         distractCount: 1,
         convertRate: ConvertRate.rate100,
         tagId: 'tag-work',
+        planOccurrenceId: 'p1@2026-11-21',
         timerMode: TimerMode.countdown,
         plannedSeconds: 1500,
       );
@@ -71,6 +72,7 @@ void main() {
           durationMinutes: 25,
           timerMode: TimerMode.countdown,
           tagId: 'tag-work',
+          planOccurrenceId: 'p1@2026-11-21',
           ambientSound: AmbientSoundType.stream,
           ambientMix: AmbientMixLevels(wind: 0.4, stream: 0.7),
           focusModeSync: true,

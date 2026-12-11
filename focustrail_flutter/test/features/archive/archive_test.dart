@@ -24,7 +24,10 @@ FocusSession _workSession({DateTime? endedAt}) {
     id: 'sess-test',
     trekId: 'trek-test',
     routeId: 'wugongshan-classic',
-    startedAt: ended.subtract(const Duration(minutes: 30)).toUtc().toIso8601String(),
+    startedAt: ended
+        .subtract(const Duration(minutes: 30))
+        .toUtc()
+        .toIso8601String(),
     endedAt: ended.toUtc().toIso8601String(),
     effectiveSeconds: 1800,
     metersEarned: 3000,
@@ -76,7 +79,7 @@ Future<ProviderContainer> _pumpArchive(
     ),
   );
   await tester.pumpAndSettle();
-  await tester.tap(find.byKey(const ValueKey<String>('nav-tab-足迹')));
+  await tester.tap(find.byKey(const ValueKey<String>('nav-tab-archive')));
   await tester.pumpAndSettle();
   return container;
 }
@@ -91,7 +94,10 @@ void main() {
     expect(find.text('专注数据'), findsOneWidget);
     expect(find.text('专注分析'), findsOneWidget);
     expect(find.text('全部标签'), findsOneWidget);
-    expect(find.byKey(const ValueKey<String>('archive-range-day')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('archive-range-day')),
+      findsOneWidget,
+    );
     expect(find.text('专注趋势'), findsOneWidget);
     expect(find.text('坚持日历'), findsOneWidget);
     expect(find.text('专注标签'), findsOneWidget);
@@ -112,7 +118,10 @@ void main() {
       find.byType(ArchiveHeatmapCard),
     );
     expect(heatmap.heatmap.columns, hasLength(16));
-    expect(heatmap.heatmap.columns.every((List<dynamic> c) => c.length == 7), isTrue);
+    expect(
+      heatmap.heatmap.columns.every((List<dynamic> c) => c.length == 7),
+      isTrue,
+    );
   });
 
   testWidgets('日/月/年切换后标题与数据范围变化，热力图保持 16 列', (WidgetTester tester) async {
@@ -172,9 +181,7 @@ void main() {
       find.byKey(const ValueKey<String>('archive-tag-row-tag-study')),
     );
     await tester.pumpAndSettle();
-    filter = tester.widget<ArchiveRangeFilter>(
-      find.byType(ArchiveRangeFilter),
-    );
+    filter = tester.widget<ArchiveRangeFilter>(find.byType(ArchiveRangeFilter));
     expect(filter.tagFilter, 'all');
   });
 
@@ -210,9 +217,7 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('完全无会话显示开始专注，有活跃路线时打开出发配置', (
-    WidgetTester tester,
-  ) async {
+  testWidgets('完全无会话显示开始专注，有活跃路线时打开出发配置', (WidgetTester tester) async {
     final ProviderContainer container = await _pumpArchive(
       tester,
       sessionsOverride: const <FocusSession>[],

@@ -27,9 +27,10 @@ void main() {
     });
 
     test('旧 4 键 JSON 兼容，新键默认 0', () {
-      final AmbientMixLevels mix = AmbientMixLevels.fromJson(
-        <String, dynamic>{'wind': 0.5, 'rain': 1.0},
-      );
+      final AmbientMixLevels mix = AmbientMixLevels.fromJson(<String, dynamic>{
+        'wind': 0.5,
+        'rain': 1.0,
+      });
       expect(mix.wind, 0.5);
       expect(mix.rain, 1.0);
       expect(mix.birds, 0);
@@ -41,7 +42,9 @@ void main() {
       final Set<String> keys = const AmbientMixLevels().toJson().keys.toSet();
       expect(
         keys,
-        AmbientSoundChannel.values.map((AmbientSoundChannel c) => c.wire).toSet(),
+        AmbientSoundChannel.values
+            .map((AmbientSoundChannel c) => c.wire)
+            .toSet(),
       );
     });
 

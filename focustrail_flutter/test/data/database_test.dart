@@ -247,7 +247,7 @@ void main() {
       expect(tag.sortOrder, 0);
     });
 
-    test('v3 → v4 迁移新增 plan_blocks 与 schedule_enabled', () async {
+    test('v3 → v7 迁移新增 plan_items 与 schedule_enabled', () async {
       final Directory temp = await Directory.systemTemp.createTemp(
         'focustrail_migration_v4',
       );
@@ -293,10 +293,101 @@ void main() {
       expect(row.nickname, '旧名');
       expect(row.scheduleEnabled, isFalse);
 
-      final List<PlanBlockRow> blocks = await migrated
-          .select(migrated.planBlocks)
+      final List<PlanItemRow> items = await migrated
+          .select(migrated.planItems)
           .get();
-      expect(blocks, isEmpty);
+      expect(items, isEmpty);
+    });
+
+    test('v6 → v7 丢弃旧课表并重建 plan_items', () async {
+      final Directory temp = await Directory.systemTemp.createTemp(
+        'focustrail_migration_v7',
+      );
+      final String path = p.join(temp.path, 'migrate_v7.sqlite');
+
+      final sqlite.Database raw = sqlite.sqlite3.open(path);
+      raw.execute('''
+        CREATE TABLE plan_blocks (
+          id TEXT NOT NULL PRIMARY KEY,
+          kind TEXT NOT NULL,
+          weekday INTEGER NOT NULL,
+          start_minute INTEGER NULL,
+          duration_minutes INTEGER NOT NULL,
+          tag_id TEXT NULL,
+          group_id TEXT NULL,
+          enabled INTEGER NOT NULL DEFAULT 1,
+          created_at TEXT NOT NULL,
+          done INTEGER NOT NULL DEFAULT 0
+        )
+      ''');
+      raw.execute('''
+        CREATE TABLE plan_occurrence_overrides (
+          block_id TEXT NOT NULL,
+          original_date TEXT NOT NULL,
+          manual_completed_at TEXT NULL,
+          updated_at TEXT NOT NULL,
+          PRIMARY KEY (block_id, original_date)
+        )
+      ''');
+      raw.execute('''
+        CREATE TABLE focus_sessions (
+          id TEXT NOT NULL PRIMARY KEY,
+          trek_id TEXT NOT NULL DEFAULT 'legacy-trek',
+          route_id TEXT NOT NULL DEFAULT 'legacy-route',
+          started_at TEXT NOT NULL,
+          ended_at TEXT NOT NULL,
+          effective_seconds REAL NOT NULL,
+          meters_earned INTEGER NOT NULL DEFAULT 0,
+          pause_seconds INTEGER NOT NULL DEFAULT 0,
+          distract_seconds INTEGER NOT NULL DEFAULT 0,
+          distract_count INTEGER NOT NULL DEFAULT 0,
+          convert_rate INTEGER NOT NULL DEFAULT 100,
+          tag_id TEXT NULL,
+          timer_mode TEXT NULL
+        )
+      ''');
+      raw.execute('''
+        INSERT INTO plan_blocks
+          (id, kind, weekday, start_minute, duration_minutes, enabled, created_at, done)
+        VALUES
+          ('old-plan', 'plan', 2, 1200, 45, 1, '2026-11-01T00:00:00Z', 0)
+      ''');
+      raw.execute('''
+        INSERT INTO focus_sessions
+          (id, started_at, ended_at, effective_seconds)
+        VALUES ('old-session', '2026-11-01T00:00:00Z', '2026-11-01T00:25:00Z', 1500)
+      ''');
+      raw.execute('PRAGMA user_version = 6');
+      raw.dispose();
+
+      final AppDatabase migrated = AppDatabase(NativeDatabase(File(path)));
+      addTearDown(() async {
+        await migrated.close();
+        await temp.delete(recursive: true);
+      });
+
+      final List<PlanItemRow> items = await migrated
+          .select(migrated.planItems)
+          .get();
+      expect(items, isEmpty);
+
+      final List<PlanOccurrenceOverrideRow> overrides = await migrated
+          .select(migrated.planOccurrenceOverrides)
+          .get();
+      expect(overrides, isEmpty);
+
+      final QueryRow? legacy = await migrated
+          .customSelect(
+            "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'plan_blocks'",
+          )
+          .getSingleOrNull();
+      expect(legacy, isNull);
+
+      final FocusSessionRow session = await migrated
+          .select(migrated.focusSessions)
+          .getSingle();
+      expect(session.planOccurrenceId, isNull);
+      expect(session.effectiveSeconds, 1500);
     });
   });
 }

@@ -15,6 +15,11 @@ import '../helpers/sqlite_native.dart';
 void main() {
   setUpAll(configureTestSqlite);
 
+  /// 免费路线数随目录扩容动态变化（现为 33 条），断言从目录推导而非硬编码。
+  int freeRouteCount(TrailCatalog catalog) => catalog.routes
+      .where((route) => route.priceType == RoutePriceType.free)
+      .length;
+
   late AppDatabase db;
   late TrailCatalog catalog;
   final DateTime anchor = DateTime(2026, 11, 21, 10, 0);
@@ -42,7 +47,8 @@ void main() {
       expect(summary.journals, 3);
       expect(summary.photos, 4);
       expect(summary.focusTags, 5);
-      expect(summary.unlockedRoutes, 5);
+      // 免费路线数随目录扩容动态变化（现为 33 条），从目录推导而非硬编码。
+      expect(summary.unlockedRoutes, freeRouteCount(catalog));
       expect(summary.souvenirs, 2);
       expect(summary.streakDays, 5);
 
@@ -52,7 +58,10 @@ void main() {
       expect(await db.select(db.journalEntries).get(), hasLength(3));
       expect(await db.select(db.tripPhotos).get(), hasLength(4));
       expect(await db.select(db.focusTags).get(), hasLength(5));
-      expect(await db.select(db.unlockedRoutes).get(), hasLength(5));
+      expect(
+        await db.select(db.unlockedRoutes).get(),
+        hasLength(freeRouteCount(catalog)),
+      );
       expect(await db.select(db.souvenirs).get(), hasLength(2));
     });
 
@@ -100,7 +109,7 @@ void main() {
         for (final row in await db.select(db.unlockedRoutes).get()) row.routeId,
       };
       expect(unlocked, freeRoutes);
-      expect(unlocked, hasLength(5));
+      expect(unlocked, hasLength(freeRouteCount(catalog)));
 
       final Set<String> souvenirs = <String>{
         for (final row in await db.select(db.souvenirs).get()) row.souvenirId,
@@ -173,13 +182,14 @@ void main() {
       final AppSettingsRow settings = await db
           .select(db.appSettings)
           .getSingle();
-      expect(settings.theme, 'dark');
+      // 重设计后默认浅色（明亮黑白），见 UserSettings.defaults。
+      expect(settings.theme, 'light');
       expect(settings.mapStyle, 'auto');
       expect(settings.convertRate, 100);
       expect(settings.dailyGoalMinutes, 60);
       expect(settings.graceSeconds, 20);
       expect(settings.focusModeSync, isTrue);
-      expect(settings.nickname, '山行者');
+      expect(settings.nickname, '');
       expect(settings.screenAlwaysOn, isTrue);
     });
 

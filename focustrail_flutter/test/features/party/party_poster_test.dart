@@ -53,6 +53,12 @@ void main() {
         teamTotalMeters: 12400,
         partnerCount: 4,
         progressPct: 62.4,
+        // 海报文案为绘制参数（painter 不持 l10n），测试直接传 zh 文案。
+        heroLabel: '结伴合影 · PARTY TREK',
+        metaText: '2026.12.03  ·  4 人同行  ·  12.4km',
+        progressText: '队伍总里程 · 队伍进度 62.4%',
+        walkedText: '今天，你们一起走了 12.4 km',
+        failureText: '结伴合影生成失败',
         date: DateTime(2026, 12, 3),
       ),
     );

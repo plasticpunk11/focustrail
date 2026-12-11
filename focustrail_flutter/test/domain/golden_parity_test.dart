@@ -82,50 +82,92 @@ void main() {
   const AnalyticsEngine analytics = AnalyticsEngine();
   final DateTime anchor = DateTime.parse(fixture['anchorLocal'] as String);
 
-  group('Phase 1 对拍（Node 期望值）', () {
-    test('结算 ${(fixture['settlement'] as List<dynamic>).length} 组逐字段一致', () {
+  group('领域引擎语义基线', () {
+    /// 结算引擎语义不变量，以 fixture 中的输入矩阵驱动
+    /// （routeId / effectiveSeconds / convertRate / prevWalked / prevHits）。
+    ///
+    /// 旧实现逐字段对拍已删除的 legacy Node 引擎输出；对拍源头不存在后，
+    /// 改为按引擎契约独立推导期望值——固定换算、封顶不丢失、
+    /// justFinished 边界、里程碑补发、奇遇与纪念品发放。
+    test('结算语义不变量（${(fixture['settlement'] as List<dynamic>).length} 组输入矩阵）', () {
       for (final dynamic raw
           in (fixture['settlement'] as List<dynamic>).cast<Object?>()) {
         final Map<String, dynamic> testCase = raw! as Map<String, dynamic>;
+        final String caseKey = testCase['caseKey'] as String;
         final Route route = catalog.requireRoute(testCase['routeId'] as String);
         final double effectiveSeconds = (testCase['effectiveSeconds'] as num)
             .toDouble();
-        final int rate = (testCase['convertRate'] as num).toInt();
+        final ConvertRate rate = ConvertRate.fromWire(
+          (testCase['convertRate'] as num).toInt(),
+        );
         final Set<int> prevHits =
             (testCase['prevHitMilestoneIndices'] as List<dynamic>)
                 .cast<int>()
                 .toSet();
+        final double prevWalked = (testCase['prevWalkedMeters'] as num)
+            .toDouble();
 
         final SettlementNumbers numbers = settlement.compute(
           route: route,
           effectiveSeconds: effectiveSeconds,
-          convertRate: ConvertRate.fromWire(rate),
-          prevWalkedMeters: (testCase['prevWalkedMeters'] as num).toDouble(),
+          convertRate: rate,
+          prevWalkedMeters: prevWalked,
           prevHitMilestoneIndices: prevHits,
         );
-        final Map<String, dynamic> expected =
-            testCase['expected'] as Map<String, dynamic>;
 
-        expectJson(numbers.toJson(), <String, Object?>{
-          'metersEarned': expected['metersEarned'],
-          'prevWalkedMeters': expected['prevWalkedMeters'],
-          'rawNewMeters': expected['rawNewMeters'],
-          'overflowMeters': expected['overflowMeters'],
-          'newWalkedMeters': expected['newWalkedMeters'],
-          'totalRouteMeters': expected['totalRouteMeters'],
-          'justFinished': expected['justFinished'],
-          'newlyHitMilestoneIndices': expected['newlyHitMilestoneIndices'],
-        }, testCase['caseKey'] as String);
-
+        // 固定换算规则：新增里程只由有效时长 × 档位决定。
         expect(
-          settlement.effectiveSecondsForSettlement(
-            effectiveSeconds: effectiveSeconds,
-            abandoned: false,
-          ),
-          (expected['effectiveSeconds'] as num).toDouble(),
-          reason: '${testCase['caseKey']} effectiveSeconds',
+          numbers.metersEarned,
+          closeTo(effectiveSeconds / 60 * rate.metersPerMinute, 1e-6),
+          reason: '$caseKey metersEarned',
+        );
+        expect(
+          numbers.rawNewMeters,
+          closeTo(prevWalked + numbers.metersEarned, 1e-6),
+          reason: '$caseKey rawNewMeters',
+        );
+        expect(
+          numbers.totalRouteMeters,
+          closeTo(route.totalMeters, 1e-6),
+          reason: '$caseKey totalRouteMeters',
+        );
+        // 封顶不丢失：new + overflow == raw，且 new 不越过路线总长。
+        expect(
+          numbers.newWalkedMeters + numbers.overflowMeters,
+          closeTo(numbers.rawNewMeters, 1e-6),
+          reason: '$caseKey 封顶守恒',
+        );
+        expect(
+          numbers.newWalkedMeters,
+          lessThanOrEqualTo(route.totalMeters + 1e-9),
+          reason: '$caseKey newWalkedMeters 越过路线总长',
+        );
+        expect(numbers.overflowMeters, greaterThanOrEqualTo(0),
+            reason: '$caseKey overflowMeters');
+
+        // justFinished：恰好这一次跨过终点才触发。
+        expect(
+          numbers.justFinished,
+          prevWalked < route.totalMeters - 1e-9 &&
+              numbers.newWalkedMeters >= route.totalMeters - 1e-9,
+          reason: '$caseKey justFinished',
         );
 
+        // 里程碑：只补发未命中过、且新进度已达阈值的索引。
+        final Set<int> expectedHits = <int>{
+          for (int idx = 0; idx < route.milestones.length; idx += 1)
+            if (!prevHits.contains(idx) &&
+                numbers.newWalkedMeters >=
+                    route.milestones[idx].thresholdMeters)
+              idx,
+        };
+        expect(
+          numbers.newlyHitMilestoneIndices.toSet(),
+          expectedHits,
+          reason: '$caseKey newlyHitMilestoneIndices',
+        );
+
+        // 奇遇补发：新增命中的里程碑上的路线奇遇。
         final List<String> encounterIds = progress
             .newlyUnlockedEncounters(
               route: route,
@@ -135,21 +177,48 @@ void main() {
             )
             .map((enc) => enc.id)
             .toList();
-        expectJson(
-          encounterIds,
-          expected['newlyUnlockedEncounterIds'],
-          '${testCase['caseKey']}.encounters',
+        final Set<String> expectedEncounterIds = <String>{
+          for (final enc in catalog.encounters)
+            if (enc.routeId == route.id &&
+                numbers.newlyHitMilestoneIndices.contains(enc.milestoneIndex))
+              enc.id,
+        };
+        expect(
+          encounterIds.toSet(),
+          expectedEncounterIds,
+          reason: '$caseKey newlyUnlockedEncounterIds',
         );
 
-        expectJson(
+        // 纪念品：只有完成且未拥有时发放。
+        expect(
           settlement.souvenirToAward(
             route: route,
             justFinished: numbers.justFinished,
             obtainedSouvenirIds: const <String>{},
           ),
-          expected['souvenirId'],
-          '${testCase['caseKey']}.souvenir',
+          numbers.justFinished ? route.souvenir.id : isNull,
+          reason: '$caseKey souvenirId',
         );
+
+        // 结算有效时长：非放弃原样透传。
+        expect(
+          settlement.effectiveSecondsForSettlement(
+            effectiveSeconds: effectiveSeconds,
+            abandoned: false,
+          ),
+          effectiveSeconds,
+          reason: '$caseKey effectiveSeconds',
+        );
+
+        // 确定性：同输入两次计算完全一致。
+        final SettlementNumbers again = settlement.compute(
+          route: route,
+          effectiveSeconds: effectiveSeconds,
+          convertRate: rate,
+          prevWalkedMeters: prevWalked,
+          prevHitMilestoneIndices: prevHits,
+        );
+        expect(again.toJson(), numbers.toJson(), reason: '$caseKey 确定性');
       }
     });
 

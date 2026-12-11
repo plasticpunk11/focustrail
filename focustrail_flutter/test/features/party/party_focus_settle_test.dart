@@ -8,12 +8,14 @@ import 'package:focustrail_flutter/core/services/notification_providers.dart';
 import 'package:focustrail_flutter/core/services/notification_service_base.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
 import 'package:focustrail_flutter/data/providers_io.dart';
+import 'package:focustrail_flutter/data/repositories/settings_repository.dart';
 import 'package:focustrail_flutter/data/seed/demo_seeder.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
+import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/party.dart';
 import 'package:focustrail_flutter/features/focus_session/ui/focus_session_view.dart';
 import 'package:focustrail_flutter/features/party/ui/party_settle_view.dart';
-import 'package:focustrail_flutter/features/schedule/controller/schedule_controller.dart';
+import 'package:focustrail_flutter/features/schedule/controller/schedule_view_controller.dart';
 import 'package:focustrail_flutter/shared/map/trail_map.dart';
 import 'package:focustrail_flutter/shared/party/party_controller.dart';
 
@@ -53,6 +55,11 @@ void main() {
       db: db,
       catalog: catalog,
     ).seed(now: now, hasSeenOnboarding: true);
+    // 断言走 zh 文案：覆盖 seed 写入的语言偏好（与 app_harness 同法）。
+    final SettingsRepository settingsRepository = SettingsRepository(db);
+    await settingsRepository.save(
+      (await settingsRepository.get()).copyWith(locale: AppLocalePref.zh),
+    );
 
     final ProviderContainer container = ProviderContainer(
       overrides: <Override>[
@@ -62,7 +69,7 @@ void main() {
         notificationServiceProvider.overrideWithValue(
           const NoopNotificationService(),
         ),
-        scheduleTickProvider.overrideWith(
+        scheduleNowProvider.overrideWith(
           (ref) => const Stream<DateTime>.empty(),
         ),
       ],

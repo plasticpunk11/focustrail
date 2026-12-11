@@ -49,7 +49,11 @@ void main() {
         final segments = catalog.narratives[routeId]!;
         expect(segments, hasLength(4), reason: routeId);
         for (final segment in segments) {
-          expect(segment.photoUrl, startsWith('assets/images/'), reason: routeId);
+          expect(
+            segment.photoUrl,
+            startsWith('assets/images/'),
+            reason: routeId,
+          );
         }
       }
     });

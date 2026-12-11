@@ -46,7 +46,7 @@ void main() {
       trek(id: 'p3', routeId: 'gedisi-canyon', status: TrekStatus.paused),
     ];
 
-    test('免费版 3 条搁置后拒绝新路线并返回文案', () {
+    test('免费版 3 条搁置后拒绝新路线并标记上限', () {
       final TrekSelectionResult result = engine.selectOrResumeRoute(
         treks: threePaused,
         routeId: 'xiangshan-loop',
@@ -54,7 +54,7 @@ void main() {
         now: now,
       );
       expect(result.ok, isFalse);
-      expect(result.reason, TrekProgressEngine.pauseLimitReason);
+      expect(result.pausedLimitReached, isTrue);
       expect(result.treks, same(threePaused));
     });
 
