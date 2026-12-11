@@ -12,7 +12,8 @@ import 'dart:io';
 /// 跑一次即可：dart run tool/migrate_structured_fields.dart
 void main() {
   final File file = File('assets/data/routes.json');
-  final List<dynamic> routes = jsonDecode(file.readAsStringSync()) as List<dynamic>;
+  final List<dynamic> routes =
+      jsonDecode(file.readAsStringSync()) as List<dynamic>;
 
   const Map<String, String> themeCodes = <String, String>{
     '森林': 'forest',
@@ -105,8 +106,8 @@ void main() {
     final String name = route['name'] as String? ?? '';
     final String englishName = route['englishName'] as String? ?? '';
     final String intro = route['intro'] as String? ?? '';
-    final List<String> themes = (route['themes'] as List<dynamic>? ?? <dynamic>[])
-        .cast<String>();
+    final List<String> themes =
+        (route['themes'] as List<dynamic>? ?? <dynamic>[]).cast<String>();
 
     // 复刻原 _keywordTags：全文小写匹配（行为不变）。
     final String text = '$name $englishName $intro ${themes.join(' ')}'
@@ -152,6 +153,8 @@ void main() {
 
   const JsonEncoder encoder = JsonEncoder.withIndent('  ');
   file.writeAsStringSync('${encoder.convert(out)}\n');
-  stdout.writeln('[migrate] 已写入 ${out.length} 条路线的结构化字段'
-      '（缺映射主题 $missingThemeCode 处）');
+  stdout.writeln(
+    '[migrate] 已写入 ${out.length} 条路线的结构化字段'
+    '（缺映射主题 $missingThemeCode 处）',
+  );
 }

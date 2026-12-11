@@ -1,10 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focustrail_flutter/app/app.dart';
 import 'package:focustrail_flutter/app/theme/app_shad_theme.dart';
 import 'package:focustrail_flutter/core/theme/design_tokens.dart';
 import 'package:focustrail_flutter/core/theme/text_styles.dart';
+import 'package:focustrail_flutter/dev/theme_mode_controller.dart';
 import 'package:focustrail_flutter/dev/theme_preview_page.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
@@ -20,8 +20,12 @@ class _ThemeHarness extends ConsumerWidget {
     final AppThemeMode mode = ref.watch(themeModeProvider);
     final bool dark = mode == AppThemeMode.dark;
     return ShadApp(
-             localizationsDelegates: AppLocalizations.localizationsDelegates,
-             supportedLocales: const <Locale>[Locale('zh'), Locale('en'), Locale('ja')],
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: const <Locale>[
+        Locale('zh'),
+        Locale('en'),
+        Locale('ja'),
+      ],
       debugShowCheckedModeBanner: false,
       theme: AppShadTheme.light,
       darkTheme: AppShadTheme.dark,

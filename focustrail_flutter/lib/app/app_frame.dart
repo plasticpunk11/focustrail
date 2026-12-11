@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../core/theme/design_tokens.dart';
+import '../core/theme/layout.dart';
 
 /// 移动优先的 430dp 居中画框（对应 Web 的 `max-w-[430px]`）。
 ///
@@ -18,11 +19,11 @@ class AppFrame extends StatelessWidget {
       color: tokens.bgCanvas,
       child: LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {
-          final bool wide = constraints.maxWidth > 430;
+          final bool wide = constraints.maxWidth > kAppMaxWidth;
           return Center(
             child: ConstrainedBox(
               constraints: BoxConstraints(
-                maxWidth: 430,
+                maxWidth: kAppMaxWidth,
                 maxHeight: constraints.maxHeight,
               ),
               child: DecoratedBox(

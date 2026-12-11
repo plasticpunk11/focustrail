@@ -50,10 +50,7 @@ void main() {
       expect(appLocaleOverride(AppLocalePref.system), isNull);
       expect(appLocaleOverride(AppLocalePref.zh), const Locale('zh'));
       expect(appLocaleOverride(AppLocalePref.ja), const Locale('ja'));
-      expect(
-        appLocaleOverride(AppLocalePref.zhHant),
-        kZhHantLocale,
-      );
+      expect(appLocaleOverride(AppLocalePref.zhHant), kZhHantLocale);
     });
   });
 

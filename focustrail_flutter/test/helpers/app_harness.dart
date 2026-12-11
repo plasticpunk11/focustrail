@@ -70,9 +70,7 @@ Future<AppHarness> pumpSeededApp(
         const NoopNotificationService(),
       ),
       // 课表时刻线自动刷新的常驻定时器在测试中禁用，避免 pumpAndSettle 卡住。
-      scheduleNowProvider.overrideWith(
-        (ref) => const Stream<DateTime>.empty(),
-      ),
+      scheduleNowProvider.overrideWith((ref) => const Stream<DateTime>.empty()),
     ],
   );
   addTearDown(container.dispose);

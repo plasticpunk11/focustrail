@@ -1,0 +1,7 @@
+# core → domain 历史依赖基线（规则 11 ratchet）。
+# 这些文件在分层挪位（A4）前保留现状；新增文件不得再依赖 domain。
+lib/core/l10n/app_locale.dart
+lib/core/l10n/focus_tag_label.dart
+lib/core/overlay/overlay_controller.dart
+lib/core/services/notification_service_base.dart
+lib/core/services/notification_service_io.dart

@@ -18,26 +18,6 @@ import 'notification_bootstrap.dart';
 import 'router.dart';
 import 'theme/app_shad_theme.dart';
 
-/// 开发预览页（`lib/dev/theme_preview_page.dart`）专用的手动主题开关。
-/// 使用领域枚举 `AppThemeMode`，与设置项单一来源一致。
-final NotifierProvider<ThemeModeController, AppThemeMode> themeModeProvider =
-    NotifierProvider<ThemeModeController, AppThemeMode>(
-      ThemeModeController.new,
-    );
-
-class ThemeModeController extends Notifier<AppThemeMode> {
-  @override
-  AppThemeMode build() => AppThemeMode.light;
-
-  void setMode(AppThemeMode mode) {
-    state = mode;
-  }
-
-  void toggle() {
-    state = state == AppThemeMode.dark ? AppThemeMode.light : AppThemeMode.dark;
-  }
-}
-
 /// 应用主题单一来源：`settings.theme`（Phase 7 与持久化打通）。
 final Provider<AppThemeMode> appThemeModeProvider = Provider<AppThemeMode>((
   ref,

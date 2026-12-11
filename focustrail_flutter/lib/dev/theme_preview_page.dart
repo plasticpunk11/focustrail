@@ -2,8 +2,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../app/app.dart';
 import '../core/theme/design_tokens.dart';
+import '../core/theme/layout.dart';
 import '../core/theme/motion.dart';
 import '../core/theme/text_styles.dart';
 import '../core/widgets/app_button.dart';
@@ -11,6 +11,7 @@ import '../core/widgets/app_icon_button.dart';
 import '../domain/models/enums.dart';
 import 'cozyroom_preview_page.dart';
 import 'map_style_smoke_page.dart';
+import 'theme_mode_controller.dart';
 
 /// Phase 0 的主题基线页：核对 9 个 token、三族字体与明暗切换。
 ///
@@ -28,7 +29,7 @@ class ThemePreviewPage extends ConsumerWidget {
       child: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 430),
+            constraints: const BoxConstraints(maxWidth: kAppMaxWidth),
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(20, 24, 20, 40),
               child: Column(

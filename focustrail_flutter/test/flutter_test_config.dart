@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:focustrail_flutter/core/theme/text_styles.dart';
 
 /// 测试环境统一固定为简体中文。
 ///
@@ -15,5 +16,7 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   binding.platformDispatcher.localesTestValue = const <Locale>[
     Locale('zh', 'CN'),
   ];
+  // AppFonts 的语言状态是进程级静态字段，用例之间必须复位。
+  setUp(AppFonts.resetForTest);
   await testMain();
 }

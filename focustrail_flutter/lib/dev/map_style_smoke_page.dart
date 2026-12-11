@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 
 import '../core/theme/design_tokens.dart';
+import '../core/theme/layout.dart';
 import '../core/theme/text_styles.dart';
 
 /// 地图样式冒烟页：验证 4 份 asset 样式能被 MapLibre 原生/Web 正确加载，
@@ -82,7 +83,7 @@ class _MapStyleSmokePageState extends State<MapStyleSmokePage> {
               child: Padding(
                 padding: const EdgeInsets.all(12),
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 430),
+                  constraints: const BoxConstraints(maxWidth: kAppMaxWidth),
                   child: _InfoPanel(
                     variant: _variant,
                     status: _status,

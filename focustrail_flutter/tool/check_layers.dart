@@ -10,16 +10,28 @@ import 'dart:io';
 /// 5. feature 禁止直接使用 Scaffold / ScaffoldMessenger / SnackBar 与
 ///    路由级 Dialog/Sheet API；
 /// 6. core/shared/data/domain 禁止 import lib/app/**；
-/// 7. features 禁止 import lib/app/**（迁移期基线 tool/layer_allowlist.txt）；
+/// 7. features 禁止 import lib/app/**（迁移期基线 tool/layer_allowlist.txt，
+///    2026-12 已清零并删除，规则从此无豁免）；
 /// 8. 非 dev 文件禁止 import lib/dev/**；
 /// 9. features 只允许通过 lib/data/providers.dart 访问数据层；
+/// 11. `lib/core/**` 禁止 import `lib/domain/**`（core 是叶子基础设施层）。
 /// 10. domain / data 禁止 import `l10n/**`（多语言边界见
 ///     docs/i18n-localization-execution-plan.md D1：领域层只产出类型化值）。
+/// 12. `lib/shared/**` 只允许依赖显式清单内的层（core / domain / shared /
+///     l10n/generated）：shared 依赖 l10n 是历史职责，显式承认而非默认放行。
 ///
 /// 基线收缩：搬迁完成后运行 `dart run tool/check_layers.dart --update-baseline`。
 void main(List<String> args) {
   final bool updateBaseline = args.contains('--update-baseline');
   final List<String> violations = <String>[];
+
+  // 规则 12：shared 可依赖的根前缀（显式清单，不随目录新增自动放行）。
+  const List<String> sharedAllowedImports = <String>[
+    'core/',
+    'domain/',
+    'shared/',
+    'l10n/generated/',
+  ];
 
   final RegExp importPattern = RegExp(
     r'''^\s*(?:import|export|part)\s+['"]([^'"]+)['"]''',
@@ -101,6 +113,44 @@ void main(List<String> args) {
         if (target.startsWith('package:flutter/') || target == 'dart:ui') {
           violations.add(
             '${file.path}:${i + 1} domain 层禁止依赖 Flutter → $target',
+          );
+        }
+      }
+    }
+  }
+
+  // ---- 规则 11：core 禁止反向依赖 domain（既有 5 个文件走基线收口） ----
+  // 基线见 `tool/core_domain_allowlist.txt`：只允许历史文件继续依赖，
+  // 新增文件一律失败，`geo.dart` 已按本条迁到 domain/services。
+  final Set<String> coreDomainBaseline = <String>{};
+  final File coreDomainAllowlist = File('tool/core_domain_allowlist.txt');
+  if (coreDomainAllowlist.existsSync()) {
+    for (final String line in coreDomainAllowlist.readAsLinesSync()) {
+      final String trimmed = line.trim();
+      if (trimmed.isEmpty || trimmed.startsWith('#')) continue;
+      coreDomainBaseline.add(trimmed.replaceAll(Platform.pathSeparator, '/'));
+    }
+  }
+
+  final Directory coreDir = Directory('lib/core');
+  if (coreDir.existsSync()) {
+    for (final File file
+        in coreDir
+            .listSync(recursive: true)
+            .whereType<File>()
+            .where((File f) => f.path.endsWith('.dart'))) {
+      final List<String> lines = file.readAsLinesSync();
+      for (int i = 0; i < lines.length; i += 1) {
+        final RegExpMatch? match = importPattern.firstMatch(lines[i]);
+        if (match == null) continue;
+        if (match.group(1)!.contains('/domain/')) {
+          final String normalized = file.path.replaceAll(
+            Platform.pathSeparator,
+            '/',
+          );
+          if (coreDomainBaseline.contains(normalized)) continue;
+          violations.add(
+            '${file.path}:${i + 1} core 层禁止依赖 domain → ${match.group(1)}',
           );
         }
       }
@@ -286,6 +336,19 @@ void main(List<String> args) {
         violations.add(
           '$source:${i + 1} feature 只允许 import data/providers.dart → $target',
         );
+      }
+
+      // 规则 12：shared 层的跨层依赖必须落在显式清单内（A4-04）。
+      if (source.startsWith('shared/')) {
+        final bool allowed = sharedAllowedImports.any(
+          (String prefix) => target.startsWith(prefix),
+        );
+        if (!allowed) {
+          violations.add(
+            '$source:${i + 1} shared 只允许依赖 '
+            '${sharedAllowedImports.join(' / ')} → $target',
+          );
+        }
       }
 
       // 规则 10：ARB 生成类依赖 Flutter，domain/data 不得引 l10n。

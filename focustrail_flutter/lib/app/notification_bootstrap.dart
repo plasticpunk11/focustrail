@@ -13,7 +13,9 @@ import '../domain/models/plan_item.dart';
 import '../domain/models/plan_occurrence.dart';
 import '../domain/models/plan_occurrence_override.dart';
 import '../domain/models/schedule_date.dart';
+import '../domain/services/occurrence_key.dart';
 import '../domain/services/plan_occurrence_expander.dart';
+import '../domain/services/reminder_payload.dart';
 import 'router.dart';
 
 /// 应用级通知引导：初始化通道、注册点击回调、处理冷启动点击。
@@ -30,8 +32,6 @@ class NotificationBootstrap extends ConsumerStatefulWidget {
 }
 
 class _NotificationBootstrapState extends ConsumerState<NotificationBootstrap> {
-  static const String _prefix = 'schedule:';
-
   @override
   void initState() {
     super.initState();
@@ -50,12 +50,13 @@ class _NotificationBootstrapState extends ConsumerState<NotificationBootstrap> {
   }
 
   Future<void> _handlePayload(String payload) async {
-    if (!payload.startsWith(_prefix)) return;
-    final String reference = payload.substring(_prefix.length);
-    final int separator = reference.lastIndexOf('@');
-    final String itemId = separator > 0
-        ? reference.substring(0, separator)
-        : reference;
+    final ({String itemId, String? date})? tap = parseReminderPayload(payload);
+    if (tap == null) return;
+    final String itemId = tap.itemId;
+    final String? date = tap.date;
+    final String reference = date == null
+        ? itemId
+        : occurrenceKey(itemId: itemId, date: date);
 
     // 冷启动时日程流可能尚未就绪：等待首帧数据再匹配，避免静默丢弃点击。
     final List<PlanItem> items = await ref.read(planItemsProvider.future);
@@ -69,12 +70,11 @@ class _NotificationBootstrapState extends ConsumerState<NotificationBootstrap> {
     if (item == null || !mounted) return;
 
     PlanOccurrence? occurrence;
-    if (separator > 0) {
+    if (date != null) {
       final List<PlanOccurrenceOverride> overrides = await ref.read(
         planOccurrenceOverridesProvider.future,
       );
-      final String originalDate = reference.substring(separator + 1);
-      final DateTime? original = tryParseDateKey(originalDate);
+      final DateTime? original = tryParseDateKey(date);
       if (original != null && mounted) {
         occurrence = const PlanOccurrenceExpander()
             .forDate(

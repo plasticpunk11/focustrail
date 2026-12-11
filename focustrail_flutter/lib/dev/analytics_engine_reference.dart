@@ -1,10 +1,12 @@
+// 迁移期「Web 对拍参照物」，非运行时：生产统计唯一走 `ArchiveAnalytics`。
+// 仅 `test/domain/analytics_summary_test.dart` 与 `golden_parity_test.dart` 引用。
 import 'dart:math' as math;
 
-import '../../core/utils/date_key.dart';
-import '../../core/utils/format.dart';
-import '../models/enums.dart';
-import '../models/focus_session.dart';
-import '../models/focus_tag.dart';
+import '../core/utils/date_key.dart';
+import '../core/utils/format.dart';
+import '../domain/models/enums.dart';
+import '../domain/models/focus_session.dart';
+import '../domain/models/focus_tag.dart';
 
 /// 热力图单元格。
 ///

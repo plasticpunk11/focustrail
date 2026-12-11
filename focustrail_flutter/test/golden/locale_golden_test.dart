@@ -65,9 +65,7 @@ void main() {
         ),
       ]);
       await tester.pumpAndSettle();
-      await tester.tap(
-        find.byKey(const ValueKey<String>('nav-tab-schedule')),
-      );
+      await tester.tap(find.byKey(const ValueKey<String>('nav-tab-schedule')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pumpAndSettle();

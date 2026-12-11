@@ -24,7 +24,6 @@ import '../features/settings/ui/settings_view.dart';
 import '../features/settlement/ui/settlement_view.dart';
 import '../features/store/ui/store_view.dart';
 
-
 /// 覆盖层挂载点：读取 `overlayControllerProvider` 的栈并渲染。
 ///
 /// Phase 7 起所有覆盖层均为真实页面，仍保持「单一状态源」结构。
@@ -74,14 +73,13 @@ class OverlayHost extends ConsumerWidget {
           routeId: routeId,
         );
       case PartyWaitingOverlay():
-        return const PartyWaitingView();
+        return const PartyWaitingView(key: ValueKey<String>('party-waiting'));
       case PartySettleOverlay(:final result):
         return PartySettleView(
           key: ValueKey<String>('party-settle-${result.session.id}'),
           result: result,
         );
       case SettlementOverlay(:final result):
-
         return SettlementView(
           key: ValueKey<String>('settlement-${result.session.id}'),
           result: result,
@@ -97,29 +95,54 @@ class OverlayHost extends ConsumerWidget {
           trekId: trekId,
         );
       case StoreOverlay():
-        return const StoreView();
+        return const StoreView(key: ValueKey<String>('store'));
       case SettingsOverlay():
-        return const SettingsView();
+        return const SettingsView(key: ValueKey<String>('settings'));
       case CozyWardrobeOverlay():
-        return const CozyWardrobeView();
+        return const CozyWardrobeView(key: ValueKey<String>('cozy-wardrobe'));
       case CozyCollectiblesOverlay():
-        return const CozyCollectiblesView();
+        return const CozyCollectiblesView(
+          key: ValueKey<String>('cozy-collectibles'),
+        );
       case CozyDiaryOverlay(:final initialTrailEntryId):
-        return CozyDiaryView(initialTrailEntryId: initialTrailEntryId);
+        // 带实例参数：key 必须随参数变化，避免 OverlayController 按类型去重时
+        // 复用旧 State 导致 initialTrailEntryId 被忽略。
+        return CozyDiaryView(
+          key: ValueKey<String>('diary-${initialTrailEntryId ?? ''}'),
+          initialTrailEntryId: initialTrailEntryId,
+        );
       case CozyChestRewardOverlay(:final reward):
-        return CozyChestRewardView(reward: reward);
+        return CozyChestRewardView(
+          key: ValueKey<String>(
+            'chest-${reward.collectibleId ?? reward.coins}',
+          ),
+          reward: reward,
+        );
       case BookOverlay(:final BookKind kind, :final initialEncounterId):
         return switch (kind) {
-          BookKind.souvenir => const SouvenirBookView(),
-          BookKind.achievement => const AchievementBookView(),
-          BookKind.encounter =>
-            EncounterBookView(initialEncounterId: initialEncounterId),
+          BookKind.souvenir => const SouvenirBookView(
+            key: ValueKey<String>('book-souvenir'),
+          ),
+          BookKind.achievement => const AchievementBookView(
+            key: ValueKey<String>('book-achievement'),
+          ),
+          BookKind.encounter => EncounterBookView(
+            key: ValueKey<String>('book-encounter-${initialEncounterId ?? ''}'),
+            initialEncounterId: initialEncounterId,
+          ),
         };
       case BaseModalOverlay(:final BaseModalKind kind, :final initialPhotoId):
         return switch (kind) {
-          BaseModalKind.journal => const JournalModal(),
-          BaseModalKind.photo => PhotoAlbumModal(initialPhotoId: initialPhotoId),
-          BaseModalKind.handbook => const BaseStatsModal(),
+          BaseModalKind.journal => const JournalModal(
+            key: ValueKey<String>('modal-journal'),
+          ),
+          BaseModalKind.photo => PhotoAlbumModal(
+            key: ValueKey<String>('modal-photo-${initialPhotoId ?? ''}'),
+            initialPhotoId: initialPhotoId,
+          ),
+          BaseModalKind.handbook => const BaseStatsModal(
+            key: ValueKey<String>('modal-handbook'),
+          ),
         };
     }
   }

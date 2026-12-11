@@ -3,13 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/navigation/app_tab.dart';
+import '../core/navigation/app_tab_scope.dart';
 import '../core/overlay/overlay_controller.dart';
 import '../core/widgets/bottom_nav.dart';
 import '../data/providers.dart';
 import '../domain/models/app_state_data.dart';
 import '../features/explore/controller/explore_controller.dart';
 import '../features/onboarding/ui/onboarding_flow.dart';
-import 'app_tab_scope.dart';
 import 'overlay_host.dart';
 import 'plan_reminder_coordinator.dart';
 import 'scaffolding/app_scaffold.dart';
