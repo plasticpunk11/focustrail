@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+  html,body{margin:0;background:#0f1113;color:#e8e8e8;font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  h1{font-size:16px;margin:12px 16px 4px;font-weight:600}
+  .note{font-size:12px;color:#9a9a9a;margin:0 16px 12px;line-height:1.6}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 16px}
+  .cell{position:relative;height:380px;border-radius:10px;overflow:hidden;border:1px solid #333}
+  .cap{position:absolute;z-index:5;top:8px;left:8px;background:rgba(0,0,0,.64);backdrop-filter:blur(6px);color:#fff;font:600 12px/1.4 monospace;padding:6px 9px;border-radius:7px;max-width:78%}
+  .cap small{display:block;font-weight:400;color:#c9c9c9;font-size:10px;margin-top:2px}
+  .sw{display:flex;gap:4px;margin-top:6px}
+  .sw i{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid rgba(255,255,255,.25)}
+  .cell .map{position:absolute;inset:0}
+  .tag{font-size:10px;color:#7fdc9c;font-weight:600}
+</style></head>
+<body>
+<h1>GoMap 浅色调色 · 中性/清爽候选对比（多洛米蒂 · 同视角 zoom 12.6 / pitch 58°）</h1>
+<p class="note">左上是<b>现状</b>（发白、山顶纯白高光，易像雪地）。其余 3 套是"更中性、清爽、不像冬季"的候选。真实 OpenFreeMap 底图 + DEM 山体阴影，仅改调色板（等同烘焙脚本里改色后重烘焙的效果）。选一套我就改 <b>tools/bake_gomap_styles.js</b> 重烘焙。</p>
+<div class="grid">
+  <div class="cell"><div class="cap"><span style="color:#bbb">现状 · GoMap</span><small>bg #F7F5F0 · 高光纯白 · 植被极淡</small><div class="sw"><i style="background:#F7F5F0"></i><i style="background:#E2EBD5"></i><i style="background:#B9DCEA"></i><i style="background:#FFFFFF"></i><i style="background:#8E9B7C"></i></div></div><div class="map" id="m0"></div></div>
+  <div class="cell"><div class="cap"><span class="tag">方案 A · 中性灰白（推荐）</span><small>去暖底 · 降白高光 · 植被回暖绿 · 水更清</small><div class="sw"><i style="background:#F1F2EF"></i><i style="background:#D8E3CC"></i><i style="background:#A9D4E8"></i><i style="background:#F2F4EE"></i><i style="background:#7E8A72"></i></div></div><div class="map" id="mA"></div></div>
+  <div class="cell"><div class="cap"><span class="tag">方案 B · 清爽青绿</span><small>更明显绿意 · 清透水蓝 · 最不像雪</small><div class="sw"><i style="background:#EFF3ED"></i><i style="background:#D0E1BF"></i><i style="background:#9FD0E6"></i><i style="background:#EEF3E6"></i><i style="background:#75855E"></i></div></div><div class="map" id="mB"></div></div>
+  <div class="cell"><div class="cap"><span class="tag">方案 C · 微凉石板</span><small>冷静中性灰 · 低饱和 · 近 Apple</small><div class="sw"><i style="background:#ECEFF1"></i><i style="background:#DCE5DE"></i><i style="background:#A6CCE0"></i><i style="background:#EEF1F2"></i><i style="background:#7C857C"></i></div></div><div class="map" id="mC"></div></div>
+</div>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+const CENTER = [11.844, 46.544];
+const ZOOM = 12.6, PITCH = 58, BEARING = -18;
+
+const P_LIGHT = { bg:'#F7F5F0', water:'#B9DCEA', wood:'#D8E4C9', grass:'#E2EBD5', park:'#DFE8D2', sand:'#F0E8D8', building:'#EAE7E0', residential:'#ECE8DF', cemetery:'#E6EADC', amenity:'#F0EEE8', roadMain:'#FFFFFF', roadMinor:'#FDFCFA', roadServ:'#F6F4EF', casing:'#CFC6B6', rail:'#D8D3C8', label:'#6E737B', halo:'#F7F5F0', hillShadow:'#8E9B7C', hillHighlight:'#FFFFFF', hillAccent:'#B6BFA6', hillExag:0.4 };
+const P_A = { bg:'#F1F2EF', water:'#A9D4E8', wood:'#CDDAC0', grass:'#D8E3CC', park:'#D2DEC6', sand:'#EDE7DA', building:'#E7E6E2', residential:'#EAE9E5', cemetery:'#E4E8DC', amenity:'#EEEBE4', roadMain:'#FFFFFF', roadMinor:'#FBFAF7', roadServ:'#F4F3EF', casing:'#C8C2B6', rail:'#D5D2C8', label:'#666B72', halo:'#F1F2EF', hillShadow:'#7E8A72', hillHighlight:'#F2F4EE', hillAccent:'#A9B49B', hillExag:0.45 };
+const P_B = { bg:'#EFF3ED', water:'#9FD0E6', wood:'#C4D8B4', grass:'#D0E1BF', park:'#C8DBB4', sand:'#EBE6D5', building:'#E4E7DF', residential:'#E7EBE2', cemetery:'#E2E9DA', amenity:'#EAF0E4', roadMain:'#FDFEFB', roadMinor:'#F7FAF2', roadServ:'#EFF4E9', casing:'#BCCAAF', rail:'#CFD5C6', label:'#5E6E5E', halo:'#EFF3ED', hillShadow:'#75855E', hillHighlight:'#EEF3E6', hillAccent:'#9DB28A', hillExag:0.46 };
+const P_C = { bg:'#ECEFF1', water:'#A6CCE0', wood:'#D0DCD4', grass:'#DCE5DE', park:'#D5E0D8', sand:'#E9E6DE', building:'#E2E5E6', residential:'#E6E9EA', cemetery:'#E1E5E6', amenity:'#E8ECEC', roadMain:'#FDFDFC', roadMinor:'#F8F9F8', roadServ:'#F1F3F2', casing:'#C4C8C6', rail:'#CFD3D1', label:'#5F666E', halo:'#ECEFF1', hillShadow:'#7C857C', hillHighlight:'#EEF1F2', hillAccent:'#A6B0A8', hillExag:0.44 };
+
+function set(id, prop, val){ try { const m = this; m.setPaintProperty(id, prop, val); } catch(e){} }
+
+function recolor(map, P){
+  const style = map.getStyle();
+  const ids = style.layers.map(l => l.id);
+  const layerById = {};
+  style.layers.forEach(l => layerById[l.id] = l);
+  const paint = (id, prop, val) => { try { map.setPaintProperty(id, prop, val); } catch(e){} };
+
+  style.layers.forEach(l => {
+    const id = l.id.toLowerCase();
+    if (l.type === 'background') { paint(l.id, 'background-color', P.bg); return; }
+    if (l.type === 'fill') {
+      if (/water|ocean|sea/.test(id)) paint(l.id, 'fill-color', P.water);
+      else if (/wood|forest/.test(id)) paint(l.id, 'fill-color', P.wood);
+      else if (/grass|meadow|scrub/.test(id)) paint(l.id, 'fill-color', P.grass);
+      else if (/park|golf|garden|national/.test(id)) paint(l.id, 'fill-color', P.park);
+      else if (/sand|beach/.test(id)) paint(l.id, 'fill-color', P.sand);
+      else if (/cemetery/.test(id)) paint(l.id, 'fill-color', P.cemetery);
+      else if (/hospital|school|amenity|institution/.test(id)) paint(l.id, 'fill-color', P.amenity);
+      else if (/residential/.test(id)) paint(l.id, 'fill-color', P.residential);
+      else if (/building/.test(id)) paint(l.id, 'fill-color', P.building);
+      return;
+    }
+    if (l.type === 'line') {
+      if (/water|river|stream|waterway|ocean/.test(id)) paint(l.id, 'line-color', P.water);
+      else if (/casing/.test(id)) paint(l.id, 'line-color', P.casing);
+      else if (/motorway|trunk|primary/.test(id)) paint(l.id, 'line-color', P.roadMain);
+      else if (/secondary|tertiary|minor|service|track|path|pedestrian|rail/.test(id)) {
+        if (/rail/.test(id)) paint(l.id, 'line-color', P.rail); else paint(l.id, 'line-color', P.roadMinor);
+      }
+      return;
+    }
+    if (l.type === 'symbol') {
+      paint(l.id, 'text-color', P.label);
+      try { map.setPaintProperty(l.id, 'text-halo-color', P.halo); } catch(e){}
+      return;
+    }
+  });
+
+  const firstSymbol = style.layers.find(l => l.type === 'symbol');
+  map.addSource('demx', { type:'raster-dem', tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding:'terrarium', tileSize:256, maxzoom:15 });
+  map.addLayer({ id:'hs', type:'hillshade', source:'demx',
+    paint:{ 'hillshade-exaggeration':P.hillExag, 'hillshade-shadow-color':P.hillShadow, 'hillshade-highlight-color':P.hillHighlight, 'hillshade-accent-color':P.hillAccent, 'hillshade-illumination-anchor':'viewport' }
+  }, firstSymbol && firstSymbol.id);
+}
+
+function makeMap(id, P){
+  const m = new maplibregl.Map({ container:id, style:'https://tiles.openfreemap.org/styles/liberty', center:CENTER, zoom:ZOOM, pitch:PITCH, bearing:BEARING, maxPitch:80 });
+  m.on('load', () => recolor(m, P));
+}
+makeMap('m0', P_LIGHT);
+makeMap('mA', P_A);
+makeMap('mB', P_B);
+makeMap('mC', P_C);
+</script>
+</body></html>

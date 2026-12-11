@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>日程页重构 · 静态稿 v3</title>
+<style>
+  /* 与 Flutter 端 AppFonts 一致的可变字体 */
+  @font-face {
+    font-family: 'Jakarta';
+    src: url('../focustrail_flutter/assets/fonts/PlusJakartaSans-Variable.ttf') format('truetype');
+    font-weight: 100 900;
+  }
+  @font-face {
+    font-family: 'NotoSC';
+    src: url('../focustrail_flutter/assets/fonts/NotoSansSC-Variable.ttf') format('truetype');
+    font-weight: 100 900;
+  }
+  @font-face {
+    font-family: 'Mono';
+    src: url('../focustrail_flutter/assets/fonts/JetBrainsMono-Variable.ttf') format('truetype');
+    font-weight: 100 800;
+  }
+
+  /* DesignTokens.light 逐项对应 */
+  :root {
+    --canvas: #F6F6F4;
+    --surface: #FFFFFF;
+    --ink: #111112;
+    --ink-2: #5C5C62;
+    --ink-3: #6E6E76;      /* 较原 inkMuted #8C8C94 加深，满足小字 4.5:1 */
+    --hairline: rgba(17, 17, 18, 0.10);
+    --hairline-soft: rgba(17, 17, 18, 0.07);
+    --cta: #141416;
+    --cta-ink: #F8F8F6;
+    --obsidian: #18181B;
+    --cobalt: #0284C7;
+    --moss: #059669;
+    --amber: #D97706;
+    --rose: #E11D48;
+    --violet: #7C3AED;
+    --sans: 'Jakarta', 'NotoSC', -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'Mono', 'NotoSC', ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+  body {
+    background: #ECECE8;
+    color: var(--ink);
+    font-family: var(--sans);
+    padding: 52px 48px 64px;
+    min-height: 100vh;
+  }
+  .stage { max-width: 1000px; margin: 0 auto; }
+
+  .kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  h1 {
+    margin-top: 10px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+  .lede {
+    margin-top: 10px;
+    max-width: 640px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+  .lede b { color: var(--ink); font-weight: 600; }
+  .lede code {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: rgba(17,17,18,.06);
+  }
+
+  .frames {
+    display: flex;
+    gap: 64px;
+    align-items: flex-start;
+    margin-top: 40px;
+  }
+  .frame-wrap { width: 390px; flex: none; }
+  .frame-cap {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-left: 4px;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .frame-cap b { font-size: 12px; font-weight: 600; color: var(--ink); }
+  .frame-cap .tag {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 2px 6px;
+    border: 1px solid var(--hairline);
+    border-radius: 5px;
+    background: rgba(255,255,255,.6);
+  }
+
+  .phone {
+    position: relative;
+    width: 390px;
+    height: 844px;
+    background: var(--canvas);
+    border-radius: 44px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 2px rgba(17,17,18,.06), 0 28px 64px rgba(17,17,18,.12);
+  }
+  .status {
+    height: 44px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 26px 0 30px;
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .status .right { display: flex; align-items: center; gap: 6px; }
+
+  /* 1. 单行页头 */
+  .hd {
+    height: 44px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+  }
+  .hd-title {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .hd-title svg { color: var(--ink-3); }
+  .seg {
+    margin-left: auto;
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    height: 30px;
+    border-radius: 10px;
+    background: rgba(17, 17, 18, 0.06);
+  }
+  .seg span {
+    display: flex;
+    align-items: center;
+    padding: 0 9px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .seg .on {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(17,17,18,.09);
+  }
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    color: var(--ink-2);
+  }
+  .icon-btn.primary {
+    background: var(--cta);
+    border-color: var(--cta);
+    color: var(--cta-ink);
+  }
+
+  /* 2. 周条：每日负荷 */
+  .strip {
+    height: 56px;
+    flex: none;
+    display: flex;
+    gap: 2px;
+    padding: 4px 8px;
+  }
+  .day {
+    flex: 1;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  .day .wd { font-size: 10.5px; font-weight: 500; color: var(--ink-3); line-height: 1; }
+  .day .num { font-size: 15px; font-weight: 700; line-height: 1.1; color: var(--ink-2); }
+  .day .load {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .day.today:not(.on) { box-shadow: inset 0 0 0 1px rgba(17,17,18,.16); }
+  .day.today:not(.on) .num { color: var(--ink); }
+  .day.on { background: var(--cta); }
+  .day.on .wd { color: rgba(248,248,246,.62); }
+  .day.on .num { color: var(--cta-ink); }
+  .day.on .load { color: rgba(248,248,246,.72); }
+
+  /* 3/4. 现在条 + 预算轨 */
+  .nowbar {
+    flex: none;
+    padding: 8px 12px 9px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nowline-1 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 18px;
+  }
+  .nowdot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); flex: none; }
+  .nowtime {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .nowtext {
+    font-size: 12px;
+    color: var(--ink-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pill-focus {
+    margin-left: auto;
+    flex: none;
+    height: 26px;
+    padding: 0 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border-radius: 8px;
+    background: var(--cta);
+    color: var(--cta-ink);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .rail {
+    position: relative;
+    height: 4px;
+    margin-top: 8px;
+    border-radius: 2px;
+    background: rgba(17,17,18,.07);
+  }
+  .rail .past {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 54.5%;
+    background: rgba(17,17,18,.14);
+    border-radius: 2px 0 0 2px;
+  }
+  .rail .plan {
+    position: absolute; top: 0; bottom: 0;
+    min-width: 2px;
+    background: rgba(17,17,18,.55);
+    border-radius: 1px;
+  }
+  .rail .tick {
+    position: absolute;
+    left: 54.5%;
+    top: -3px;
+    width: 2px; height: 10px;
+    background: var(--ink);
+    border-radius: 1px;
+  }
+  .rail-legend {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    line-height: 1.2;
+    color: var(--ink-3);
+    letter-spacing: 0.01em;
+  }
+  .rail-legend b { font-weight: 600; color: var(--ink-2); }
+
+  /* 5. 时间轴 */
+  .grid {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    padding-top: 2px;
+  }
+  .collapsed {
+    height: 34px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 14px;
+    background: rgba(17,17,18,.025);
+    border-bottom: 1px dashed rgba(17,17,18,.14);
+    font-size: 10.5px;
+    color: var(--ink-2);
+  }
+  .collapsed .t { font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
+  .collapsed .sep { color: rgba(17,17,18,.25); }
+  .collapsed .act { margin-left: auto; font-size: 10.5px; font-weight: 600; color: var(--ink); }
+
+  .rows { display: flex; position: relative; }
+  .axis { width: 44px; flex: none; position: relative; }
+  .axis .lab {
+    position: absolute;
+    right: 7px;
+    transform: translateY(-50%);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    color: var(--ink-3);
+    letter-spacing: -0.02em;
+  }
+  .axis .nowpill {
+    position: absolute;
+    right: 4px;
+    transform: translateY(-50%);
+    height: 17px;
+    padding: 0 5px;
+    display: flex;
+    align-items: center;
+    background: var(--ink);
+    color: var(--cta-ink);
+    border-radius: 5px;
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+  .canvas {
+    flex: 1;
+    position: relative;
+    margin-right: 10px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      var(--hairline-soft) 0 1px,
+      transparent 1px 64px
+    );
+  }
+  .nowline {
+    position: absolute;
+    left: -6px; right: 0;
+    height: 1.5px;
+    background: rgba(17,17,18,.75);
+    z-index: 3;
+  }
+  .nowline::before {
+    content: '';
+    position: absolute;
+    left: -2px; top: -3px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: 0 0 0 1.5px var(--canvas);
+  }
+
+  /* 日程块：白卡 + 3px 色条 */
+  .blk {
+    position: absolute;
+    left: 2px; right: 4px;
+    display: flex;
+    background: var(--surface);
+    border: 1px solid var(--hairline-soft);
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(17,17,18,.035);
+    overflow: hidden;
+  }
+  .blk .bar { width: 3px; flex: none; }
+  .blk .body {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 7px 5px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    justify-content: center;
+  }
+  .blk .r1 { display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .blk .title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .blk .meta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .blk .check {
+    margin-left: auto;
+    width: 17px; height: 17px;
+    flex: none;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.4px rgba(17,17,18,.20);
+    display: grid;
+    place-items: center;
+  }
+  .blk .check.done { background: var(--ink); box-shadow: none; }
+  .blk.slim .body { padding: 2px 7px 2px 8px; flex-direction: row; align-items: center; gap: 6px; }
+  .blk.slim .title { font-size: 12px; }
+  .blk.ongoing { border-color: rgba(17,17,18,.20); }
+  .blk.ongoing .remain { font-family: var(--mono); font-size: 9.5px; font-weight: 650; color: var(--ink); }
+  .blk.completed .title { color: var(--ink-3); text-decoration: line-through; }
+  .blk.completed .meta { color: var(--ink-3); }
+
+  /* 6. 就地空档 */
+  .gap {
+    position: absolute;
+    left: 2px; right: 4px;
+    border: 1px dashed rgba(17,17,18,.18);
+    border-radius: 10px;
+    background: rgba(255,255,255,.55);
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+  }
+  .gap .l1 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    color: var(--ink-3);
+  }
+  .gap .badge {
+    padding: 1px 4px;
+    border-radius: 4px;
+    border: 1px solid var(--hairline);
+    background: rgba(255,255,255,.9);
+    font-family: var(--mono);
+    font-size: 8.5px;
+    color: var(--ink-2);
+  }
+  .gap .l2 {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* 底部导航 */
+  .nav {
+    position: absolute;
+    left: 14px; right: 14px; bottom: 14px;
+    height: 70px;
+    border-radius: 35px;
+    background: var(--surface);
+    box-shadow: 0 1px 2px rgba(17,17,18,.05), 0 12px 34px rgba(17,17,18,.10);
+    display: flex;
+    align-items: center;
+    padding: 7px;
+    gap: 2px;
+    z-index: 6;
+  }
+  .nav .item {
+    flex: 1;
+    height: 56px;
+    border-radius: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #6E6E76;
+  }
+  .nav .item.on {
+    flex: 1.4;
+    background: rgba(11,11,12,.07);
+    color: #0B0B0C;
+  }
+  .nav .item .lbl { font-size: 12px; font-weight: 600; letter-spacing: -0.01em; }
+  .home-ind {
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    width: 132px; height: 5px;
+    margin-left: -66px;
+    border-radius: 3px;
+    background: rgba(17,17,18,.22);
+  }
+
+  /* 三日视图 */
+  .datehead { height: 42px; flex: none; display: flex; padding-right: 0; }
+  .datehead .blank { width: 44px; flex: none; }
+  .datehead .cells { flex: 1; display: flex; }
+  .dh {
+    flex: 1;
+    padding: 7px 6px 6px;
+    border-right: 1px solid var(--hairline-soft);
+    border-bottom: 1px solid var(--hairline-soft);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .dh .top { margin-bottom: 2px; }
+  .dh .top { display: flex; align-items: baseline; gap: 3px; }
+  .dh .wd { font-size: 10px; font-weight: 500; color: var(--ink-3); }
+  .dh .num { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .dh .num.today { background: var(--cta); color: var(--cta-ink); padding: 0 4px; border-radius: 5px; }
+  .dh .track { height: 2px; border-radius: 99px; background: rgba(17,17,18,.08); overflow: hidden; }
+  .dh .fill { height: 100%; background: rgba(17,17,18,.72); border-radius: 99px; }
+
+  .cols { position: relative; display: flex; height: 512px; }
+  .col { flex: 1; position: relative; border-right: 1px solid var(--hairline-soft); }
+  .mini {
+    position: absolute;
+    left: 2px; right: 3px;
+    background: var(--surface);
+    border: 1px solid var(--hairline-soft);
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(17,17,18,.035);
+    overflow: hidden;
+    padding: 4px 5px 4px 9px;
+  }
+  .mini::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--tag);
+  }
+  .mini .t {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mini .m { font-family: var(--mono); font-size: 9px; color: var(--ink-3); white-space: nowrap; }
+  .mini.ongoing { border-color: rgba(17,17,18,.22); }
+  .ghost {
+    position: absolute;
+    left: 2px; right: 3px;
+    border: 1px dashed rgba(17,17,18,.14);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    color: var(--ink-3);
+  }
+
+  /* 说明 */
+  .notes {
+    margin-top: 52px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(17,17,18,.12);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px 40px;
+  }
+  .note .n { font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
+  .note h3 { margin-top: 6px; font-size: 13.5px; font-weight: 650; letter-spacing: -0.01em; }
+  .note p { margin-top: 5px; font-size: 12px; line-height: 1.65; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="kicker">FocusTrail · Schedule Redesign .v3</div>
+  <h1>今天的时间预算</h1>
+  <p class="lede">
+    一屏回答三件事：<b>现在做什么</b>、<b>下一件是什么</b>、<b>今天还剩多少可自由支配时间</b>。
+    左为日视图，右为三日视图；颜色全部取自现有 <code>DesignTokens.light</code>，
+    分类色只出现在 3px 色条上，不再填充整块。
+  </p>
+
+  <div class="frames">
+    <!-- ========== 屏 1：日视图 ========== -->
+    <div class="frame-wrap">
+      <div class="frame-cap"><b>日视图</b> 有日程 · 13:05 <span class="tag">390 × 844</span></div>
+      <div class="phone">
+        <div class="status">
+          <span>9:41</span>
+          <span class="right">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="none"><rect x="0" y="7" width="3" height="4" rx="1" fill="#111112"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#111112"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#111112"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#111112"/></svg>
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="none"><path d="M8 9.6 5.9 7.4a3 3 0 0 1 4.2 0L8 9.6Z" fill="#111112"/><path d="M8 6.1a6 6 0 0 0-4.2 1.7L2.4 6.4a8 8 0 0 1 11.2 0l-1.4 1.4A6 6 0 0 0 8 6.1Z" fill="#111112" opacity=".9"/><path d="M8 2.6a9.6 9.6 0 0 0-6.7 2.7L0 4a11.6 11.6 0 0 1 16 0l-1.3 1.3A9.6 9.6 0 0 0 8 2.6Z" fill="#111112" opacity=".8"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.2" stroke="#111112" opacity=".35"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#111112"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4Z" fill="#111112" opacity=".4"/></svg>
+          </span>
+        </div>
+
+        <div class="hd">
+          <div class="hd-title">
+            12月9日 周三
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+          <div class="seg">
+            <span class="on">日</span><span>三日</span><span>周</span>
+          </div>
+          <div class="icon-btn primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+        </div>
+
+        <div class="strip">
+          <div class="day"><span class="wd">一</span><span class="num">7</span><span class="load">2h15</span></div>
+          <div class="day"><span class="wd">二</span><span class="num">8</span><span class="load">—</span></div>
+          <div class="day on today"><span class="wd">三</span><span class="num">9</span><span class="load">5h15</span></div>
+          <div class="day"><span class="wd">四</span><span class="num">10</span><span class="load">1h30</span></div>
+          <div class="day"><span class="wd">五</span><span class="num">11</span><span class="load">3h</span></div>
+          <div class="day"><span class="wd">六</span><span class="num">12</span><span class="load">—</span></div>
+          <div class="day"><span class="wd">日</span><span class="num">13</span><span class="load">4h</span></div>
+        </div>
+
+        <div class="nowbar">
+          <div class="nowline-1">
+            <span class="nowdot"></span>
+            <span class="nowtime">13:05</span>
+            <span class="nowtext">路线规划 · 剩 40 分钟</span>
+            <span class="pill-focus">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg>
+              专注
+            </span>
+          </div>
+          <div class="rail">
+            <span class="past"></span>
+            <span class="plan" style="left:54.2%;width:1.9%"></span>
+            <span class="plan" style="left:62.5%;width:3.1%"></span>
+            <span class="plan" style="left:83.3%;width:3.2%"></span>
+            <span class="tick"></span>
+          </div>
+          <div class="rail-legend">
+            <span>已过 <b>13h05m</b> · 接下来已排 <b>1h25m</b></span>
+            <span>自由 <b>9h30m</b></span>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="collapsed">
+            <span class="t">00:00–08:00</span><span class="sep">·</span><span>空闲 8 小时</span>
+            <span class="act">展开</span>
+          </div>
+
+          <div class="rows">
+            <div class="axis" style="height:512px">
+              <span class="lab" style="top:0">08:00</span>
+              <span class="lab" style="top:64px">09:00</span>
+              <span class="lab" style="top:128px">10:00</span>
+              <span class="lab" style="top:192px">11:00</span>
+              <span class="lab" style="top:256px">12:00</span>
+              <span class="nowpill" style="top:325px">13:05</span>
+              <span class="lab" style="top:384px">14:00</span>
+              <span class="lab" style="top:448px">15:00</span>
+              <span class="lab" style="top:506px">16:00</span>
+            </div>
+
+            <div class="canvas" style="height:512px">
+              <!-- 08:00–08:45 晨跑（已完成） -->
+              <div class="blk completed" style="top:1px;height:46px">
+                <span class="bar" style="background:var(--moss)"></span>
+                <div class="body">
+                  <div class="r1">
+                    <span class="title">晨跑</span>
+                    <span class="check done">
+                      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#F8F8F6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+                    </span>
+                  </div>
+                  <div class="meta"><span>08:00–08:45</span><span>·</span><span>45m</span></div>
+                </div>
+              </div>
+
+              <!-- 09:00–10:30 深度阅读 -->
+              <div class="blk" style="top:65px;height:94px">
+                <span class="bar" style="background:var(--cobalt)"></span>
+                <div class="body">
+                  <div class="r1">
+                    <span class="title">深度阅读</span>
+                    <span class="check"></span>
+                  </div>
+                  <div class="meta"><span>09:00–10:30</span><span>·</span><span>1h30</span></div>
+                </div>
+              </div>
+
+              <!-- 10:45–11:15 站会（紧凑） -->
+              <div class="blk slim" style="top:177px;height:30px">
+                <span class="bar" style="background:var(--amber)"></span>
+                <div class="body">
+                  <span class="title">站会</span>
+                  <span class="meta">10:45–11:15 · 30m</span>
+                </div>
+              </div>
+
+              <!-- 12:00–13:00 午餐 -->
+              <div class="blk" style="top:257px;height:62px">
+                <span class="bar" style="background:var(--obsidian)"></span>
+                <div class="body">
+                  <div class="r1">
+                    <span class="title">午餐 · 散步</span>
+                    <span class="check"></span>
+                  </div>
+                  <div class="meta"><span>12:00–13:00</span><span>·</span><span>1h</span></div>
+                </div>
+              </div>
+
+              <!-- 13:00–13:45 路线规划（进行中） -->
+              <div class="blk ongoing" style="top:321px;height:46px">
+                <span class="bar" style="background:var(--rose)"></span>
+                <div class="body">
+                  <div class="r1">
+                    <span class="title">路线规划</span>
+                    <span class="remain">40m</span>
+                  </div>
+                  <div class="meta"><span>13:00–13:45</span></div>
+                </div>
+              </div>
+
+              <!-- 就地空档 -->
+              <div class="gap" style="top:367px;height:76px">
+                <div class="l1"><span>13:45–15:00 · 空着 1h15m</span><span class="badge">弹性 2</span></div>
+                <div class="l2">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                  在这里排一件事
+                </div>
+              </div>
+
+              <!-- 15:00–15:45 复盘 -->
+              <div class="blk" style="top:449px;height:46px">
+                <span class="bar" style="background:var(--violet)"></span>
+                <div class="body">
+                  <div class="r1">
+                    <span class="title">复盘</span>
+                    <span class="check"></span>
+                  </div>
+                  <div class="meta"><span>15:00–15:45</span><span>·</span><span>45m</span></div>
+                </div>
+              </div>
+
+              <div class="nowline" style="top:325px"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav">
+          <div class="item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>
+          </div>
+          <div class="item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+          </div>
+          <div class="item on">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+            <span class="lbl">日程</span>
+          </div>
+          <div class="item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-8Z"/></svg>
+          </div>
+          <div class="item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a4 4 0 0 1 0 8h-4a4 4 0 0 0 0 4h5.5"/></svg>
+          </div>
+        </div>
+        <span class="home-ind"></span>
+      </div>
+    </div>
+
+    <!-- ========== 屏 2：三日视图 ========== -->
+    <div class="frame-wrap">
+      <div class="frame-cap"><b>三日视图</b> 列头带负荷 · 重叠收敛 <span class="tag">390 × 844</span></div>
+      <div class="phone">
+        <div class="status">
+          <span>9:41</span>
+          <span class="right">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="none"><rect x="0" y="7" width="3" height="4" rx="1" fill="#111112"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#111112"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#111112"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#111112"/></svg>
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="none"><path d="M8 9.6 5.9 7.4a3 3 0 0 1 4.2 0L8 9.6Z" fill="#111112"/><path d="M8 6.1a6 6 0 0 0-4.2 1.7L2.4 6.4a8 8 0 0 1 11.2 0l-1.4 1.4A6 6 0 0 0 8 6.1Z" fill="#111112" opacity=".9"/><path d="M8 2.6a9.6 9.6 0 0 0-6.7 2.7L0 4a11.6 11.6 0 0 1 16 0l-1.3 1.3A9.6 9.6 0 0 0 8 2.6Z" fill="#111112" opacity=".8"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.2" stroke="#111112" opacity=".35"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#111112"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4Z" fill="#111112" opacity=".4"/></svg>
+          </span>
+        </div>
+
+        <div class="hd">
+          <div class="hd-title">
+            12月9日–11日
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+          <div class="seg">
+            <span>日</span><span class="on">三日</span><span>周</span>
+          </div>
+          <div class="icon-btn primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+        </div>
+
+        <div class="datehead">
+          <div class="blank"></div>
+          <div class="cells">
+            <div class="dh">
+              <div class="top"><span class="wd">三</span><span class="num today">9</span></div>
+              <div class="track"><div class="fill" style="width:46%"></div></div>
+            </div>
+            <div class="dh">
+              <div class="top"><span class="wd">四</span><span class="num">10</span></div>
+              <div class="track"><div class="fill" style="width:26%"></div></div>
+            </div>
+            <div class="dh">
+              <div class="top"><span class="wd">五</span><span class="num">11</span></div>
+              <div class="track"><div class="fill" style="width:0%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nowbar" style="border-bottom:none">
+          <div class="nowline-1">
+            <span class="nowdot"></span>
+            <span class="nowtime">13:05</span>
+            <span class="nowtext">三天已排 5h · 今天剩 40 分钟</span>
+          </div>
+          <div class="rail">
+            <span class="past"></span>
+            <span class="plan" style="left:54.2%;width:1.9%"></span>
+            <span class="tick"></span>
+          </div>
+          <div class="rail-legend">
+            <span>已过 <b>13h05m</b></span>
+            <span>自由 <b>9h30m</b></span>
+          </div>
+        </div>
+
+        <div class="grid" style="padding-top:0">
+          <div class="collapsed">
+            <span class="t">00:00–08:00</span><span class="sep">·</span><span>空闲 8 小时</span>
+            <span class="act">展开</span>
+          </div>
+
+          <div class="rows">
+            <div class="axis" style="height:512px">
+              <span class="lab" style="top:0">08:00</span>
+              <span class="lab" style="top:64px">09:00</span>
+              <span class="lab" style="top:128px">10:00</span>
+              <span class="lab" style="top:192px">11:00</span>
+              <span class="lab" style="top:256px">12:00</span>
+              <span class="nowpill" style="top:325px">13:05</span>
+              <span class="lab" style="top:384px">14:00</span>
+              <span class="lab" style="top:448px">15:00</span>
+              <span class="lab" style="top:506px">16:00</span>
+            </div>
+
+            <div class="canvas" style="height:512px;margin-right:0;display:flex">
+              <!-- 12/9 -->
+              <div class="col" style="height:512px">
+                <div class="mini" style="top:65px;height:94px;--tag:var(--cobalt)">
+                  <div class="t">深度阅读</div>
+                  <div class="m">09:00–10:30</div>
+                </div>
+                <div class="mini ongoing" style="top:321px;height:46px;--tag:var(--rose)">
+                  <div class="t">路线规划</div>
+                  <div class="m">13:00–13:45</div>
+                </div>
+              </div>
+              <!-- 12/10 -->
+              <div class="col" style="height:512px">
+                <div class="mini" style="top:129px;height:62px;--tag:var(--amber)">
+                  <div class="t">站会 +1</div>
+                  <div class="m">10:00–11:00</div>
+                </div>
+                <div class="mini" style="top:449px;height:46px;--tag:var(--violet)">
+                  <div class="t">复盘</div>
+                  <div class="m">15:00–15:45</div>
+                </div>
+              </div>
+              <!-- 12/11 -->
+              <div class="col" style="height:512px;border-right:none">
+                <div class="ghost" style="top:65px;height:46px">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>
+                </div>
+                <div class="mini" style="top:385px;height:46px;--tag:var(--moss)">
+                  <div class="t">徒步</div>
+                  <div class="m">14:00–14:45</div>
+                </div>
+              </div>
+              <div class="nowline" style="top:325px"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav">
+          <div class="item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>
+          </div>
+          <div class="item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+          </div>
+          <div class="item on">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+            <span class="lbl">日程</span>
+          </div>
+          <div class="item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-8Z"/></svg>
+          </div>
+          <div class="item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a4 4 0 0 1 0 8h-4a4 4 0 0 0 0 4h5.5"/></svg>
+          </div>
+        </div>
+        <span class="home-ind"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <div class="note">
+      <div class="n">01 · 页头</div>
+      <h3>日期只出现一次</h3>
+      <p>单行页头：标题点开日历跳转，筛选 · 折叠 · 全屏收进标题菜单，右端只留新建。标题不因“回今天”出现而左右漂移。</p>
+    </div>
+    <div class="note">
+      <div class="n">02 · 周条</div>
+      <h3>每天显示已排时长</h3>
+      <p>“—/1h30/5h15”替掉 4px 圆点：一眼看出这周哪天有空、哪天过载。选中黑卡、今天只描边，不再两个“选中态”打架。</p>
+    </div>
+    <div class="note">
+      <div class="n">03 · 现在条</div>
+      <h3>现在 + 下一件 + 一键专注</h3>
+      <p>固定在周条下方，滚走也不丢。左侧黑点是“现在”，右侧只放当前可执行的那一个动作，替掉装饰性的环形进度。</p>
+    </div>
+    <div class="note">
+      <div class="n">04 · 预算轨</div>
+      <h3>今天还剩多少自由时间</h3>
+      <p>4px 轨道三段：已过 / 已排 / 自由，右侧直接给数字。这是“时间预算”定位的核心读数，空日同样成立。</p>
+    </div>
+    <div class="note">
+      <div class="n">05 · 日程块</div>
+      <h3>白卡 + 3px 色条</h3>
+      <p>颜色退回识别层，6 类同屏也不花；勾选、进行中、已完成都保持 AA 对比度。字号收敛到 13 / 12 / 10.5 三档。</p>
+    </div>
+    <div class="note">
+      <div class="n">06 · 空档</div>
+      <h3>空白处直接可排</h3>
+      <p>空档变成一张虚线卡：“空着 1h15m · 弹性 2 · 在这里排一件事”。底部那张永远滚不到的空态卡可以删掉。</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

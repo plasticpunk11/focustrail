@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maptoolkit 七样式预览</title>
+<link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet" />
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+<style>
+  :root {
+    --ink: #18181b;
+    --ink-soft: #71717a;
+    --paper: #ffffff;
+    --line: #e4e4e7;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  #map { position: absolute; inset: 0; }
+
+  .panel {
+    position: absolute; z-index: 10;
+    background: rgba(255,255,255,.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+
+  /* 顶部：标题 + 说明 */
+  .header {
+    top: 16px; left: 50%; transform: translateX(-50%);
+    padding: 12px 22px;
+    text-align: center;
+    max-width: 92vw;
+  }
+  .header h1 { font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: .01em; }
+  .header p { font-size: 11.5px; color: var(--ink-soft); margin-top: 3px; }
+
+  /* 底部：样式切换 chips */
+  .style-bar {
+    bottom: 56px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 6px; padding: 8px;
+  }
+  .style-bar button {
+    appearance: none; border: 1px solid transparent; background: transparent;
+    font: inherit; font-size: 13px; font-weight: 600;
+    color: var(--ink-soft);
+    padding: 8px 14px; border-radius: 10px; cursor: pointer;
+    transition: all .18s ease;
+    white-space: nowrap;
+  }
+  .style-bar button:hover { color: var(--ink); background: rgba(24,24,27,.06); }
+  .style-bar button.active {
+    background: var(--ink); color: #fff; border-color: var(--ink);
+  }
+
+  /* 左上：地点预设 */
+  .place-bar { top: 84px; left: 16px; display: flex; flex-direction: column; gap: 4px; padding: 8px; }
+  .place-bar button {
+    appearance: none; border: none; background: transparent;
+    font: inherit; font-size: 12px; font-weight: 500;
+    color: var(--ink-soft); text-align: left;
+    padding: 6px 10px; border-radius: 8px; cursor: pointer;
+    transition: all .15s ease; white-space: nowrap;
+  }
+  .place-bar button:hover { color: var(--ink); background: rgba(24,24,27,.06); }
+  .place-bar button.active { color: var(--ink); background: rgba(24,24,27,.09); font-weight: 700; }
+
+  /* 右上：3D 倾斜 */
+  .tilt-btn { top: 84px; right: 16px; padding: 10px 16px; font: inherit; font-size: 12.5px; font-weight: 600;
+    color: var(--ink); cursor: pointer; }
+  .tilt-btn.on { background: var(--ink); color: #fff; }
+
+  /* 许可要求的署名（Maptoolkit Community License） */
+  .license-logo {
+    position: absolute; left: 12px; bottom: 12px; z-index: 20;
+    background: rgba(255,255,255,.85); border-radius: 6px; padding: 3px 6px;
+    display: flex; align-items: center;
+  }
+  .license-logo img { height: 24px; display: block; }
+  .maplibregl-ctrl-attrib {
+    z-index: 20;
+  }
+
+  /* 切换样式时的加载提示（首拉全家桶约 10-15s） */
+  .loading {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    z-index: 30;
+    background: rgba(24,24,27,.82); color: #fff;
+    padding: 10px 20px; border-radius: 12px;
+    font-size: 13px; font-weight: 600;
+    display: none; pointer-events: none;
+  }
+  .loading.show { display: block; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div class="panel header">
+  <h1>Maptoolkit.org 七种免费样式预览</h1>
+  <p>点击底部切换样式 · 左侧切换示例地点 · 右上 3D 看山体阴影与地形</p>
+</div>
+
+<div class="panel place-bar" id="places"></div>
+
+<button class="panel tilt-btn" id="tiltBtn">3D 倾斜</button>
+
+<div class="panel style-bar" id="styles"></div>
+
+<div class="loading" id="loading">样式加载中，首次约需 10~15 秒…</div>
+
+<div class="license-logo" title="Community License 要求的左下 logo（≥24px）">
+  <img src="https://www.maptoolkit.org/assets/maptoolkit-attribution.png" alt="Maptoolkit"
+       onerror="this.style.display='none'" />
+</div>
+
+<script>
+  const STYLES = [
+    { id: 'light',   label: 'Light',   note: '浅色简洁（最贴黑白灰）' },
+    { id: 'dark',    label: 'Dark',    note: '深色模式配套' },
+    { id: 'hiking',  label: 'Hiking',  note: '徒步·含等高线山体阴影' },
+    { id: 'summer',  label: 'Summer',  note: '夏日自然彩调' },
+    { id: 'cycling', label: 'Cycling', note: '骑行优先级' },
+    { id: 'winter',  label: 'Winter',  note: '雪地配色' },
+    { id: 'street',  label: 'Street',  note: '城市街道·含 3D 建筑' },
+  ];
+
+  const PLACES = [
+    { label: '武功山',    center: [114.1663, 27.2555],   zoom: 12.2 },
+    { label: 'SF 旧金山', center: [-122.4194, 37.7749],  zoom: 12.5 },
+    { label: 'Alps 阿尔卑斯（马特洪峰）', center: [7.6586, 45.9763], zoom: 11.5 },
+    { label: 'London 伦敦', center: [-0.1276, 51.5072],  zoom: 11.5 },
+    { label: 'Hawaii 夏威夷（基拉韦厄）', center: [-155.28, 19.42], zoom: 10.5 },
+    { label: 'Japan 富士山', center: [138.7274, 35.3606], zoom: 10.5 },
+    { label: 'Amsterdam 阿姆斯特丹', center: [4.89797, 52.377956], zoom: 12.5 },
+  ];
+
+  let currentStyle = 'light';
+  const initialStyle = new URLSearchParams(location.search).get('style');
+  if (initialStyle && STYLES.some(s => s.id === initialStyle)) currentStyle = initialStyle;
+  let currentPlace = PLACES[0];
+  let tilted = false;
+
+  const map = new maplibregl.Map({
+    container: 'map',
+    style: `https://styles.maptoolkit.org/${currentStyle}.json`,
+    center: currentPlace.center,
+    zoom: currentPlace.zoom,
+    attributionControl: { compact: false },
+  });
+  map.addControl(new maplibregl.NavigationControl(), 'bottom-right');
+
+  // 版权行由样式 JSON 自带 attribution 渲染在右下角（MapLibre AttributionControl）。
+
+  const loading = document.getElementById('loading');
+
+
+  const styleBar = document.getElementById('styles');
+  STYLES.forEach((s) => {
+    const b = document.createElement('button');
+    b.textContent = s.label;
+    b.title = s.note;
+    if (s.id === currentStyle) b.classList.add('active');
+    b.onclick = () => {
+      if (currentStyle === s.id) return;
+      currentStyle = s.id;
+      styleBar.querySelectorAll('button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      loading.classList.add('show');
+      map.setStyle(`https://styles.maptoolkit.org/${s.id}.json`);
+      map.once('idle', () => loading.classList.remove('show'));
+      setTimeout(() => loading.classList.remove('show'), 30000);
+    };
+    styleBar.appendChild(b);
+  });
+
+  const placeBar = document.getElementById('places');
+  PLACES.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.textContent = p.label;
+    if (i === 0) b.classList.add('active');
+    b.onclick = () => {
+      currentPlace = p;
+      placeBar.querySelectorAll('button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      map.flyTo({ center: p.center, zoom: p.zoom, speed: 1.2 });
+    };
+    placeBar.appendChild(b);
+  });
+
+  window.__map = map;
+  map.once('idle', () => { window.__ready = true; });
+  setTimeout(() => { window.__ready = true; }, 45000);
+
+  const tiltBtn = document.getElementById('tiltBtn');
+  tiltBtn.onclick = () => {
+    tilted = !tilted;
+    tiltBtn.classList.toggle('on', tilted);
+    map.easeTo({ pitch: tilted ? 60 : 0, bearing: tilted ? -20 : 0, duration: 500 });
+  };
+</script>
+</body>
+</html>

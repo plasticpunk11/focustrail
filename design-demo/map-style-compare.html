@@ -1,0 +1,1020 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOCUSTRAIL · 地图底图样式对比选择</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+:root{
+  --bg:#F3F2EF;
+  --panel:#FFFFFF;
+  --panel2:#EFEEE9;
+  --ink:#151514;
+  --muted:#6E6D68;
+  --line:#DCD9D2;
+  --line2:#C9C5BC;
+  --dark:#151514;
+  --dark2:#2A2A28;
+  --radius:16px;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:
+    radial-gradient(circle at 8% 0%, #FFFFFF 0%, transparent 38%),
+    linear-gradient(180deg,#F7F6F3 0%, var(--bg) 60%);
+  color:var(--ink);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+}
+.shell{max-width:1480px;margin:0 auto;padding:22px 24px 60px}
+.crumb{font:600 11px/1 var(--mono);letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+h1{font-size:clamp(26px,3.4vw,42px);line-height:1.08;letter-spacing:-.03em;margin:14px 0 8px;font-weight:760}
+.lede{margin:0;max-width:860px;color:#4B4A46;font-size:14px;line-height:1.7}
+.lede b{color:var(--ink)}
+.verdict{
+  margin-top:18px;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px 18px;display:grid;
+  grid-template-columns:112px 1fr;gap:4px 16px;box-shadow:0 1px 0 rgba(0,0,0,.03)
+}
+.verdict .tag{font:600 10px/1.4 var(--mono);letter-spacing:.12em;color:var(--muted);padding-top:3px}
+.verdict p{margin:0;font-size:14px;line-height:1.62}
+.verdict .chips{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font:500 11px/1 var(--mono);border:1px solid var(--line);border-radius:999px;padding:7px 10px;color:#3D3C38;background:#FAF9F6}
+
+.workspace{display:grid;grid-template-columns:354px minmax(0,1fr);gap:16px;margin-top:18px;align-items:stretch;height:calc(100vh - 330px);min-height:620px}
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;height:100%;overflow:auto;
+  box-shadow:0 1px 0 rgba(0,0,0,.03)
+}
+.panel h2{font-size:11px;letter-spacing:.10em;text-transform:uppercase;color:var(--muted);margin:20px 0 10px;font-weight:700}
+.panel h2:first-child{margin-top:0}
+.hint{font-size:11.5px;line-height:1.6;color:var(--muted);margin:9px 0 0}
+.hint b{color:#3C3B37}
+
+.candidates{display:grid;gap:7px}
+.cand{
+  text-align:left;background:#FAF9F6;border:1px solid var(--line);border-radius:12px;
+  padding:10px 11px;cursor:pointer;display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;
+  align-items:center;transition:border-color .15s, background .15s, transform .15s
+}
+.cand:hover{border-color:var(--line2);transform:translateY(-1px)}
+.cand[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:#F5F4EF}
+.cand .swatch{width:42px;height:30px;border-radius:6px;overflow:hidden;display:grid;grid-template-rows:1fr 1fr;border:1px solid rgba(0,0,0,.12)}
+.cand .swatch i{display:block}
+.cand .name{font-size:12.5px;font-weight:650;line-height:1.25;display:flex;gap:7px;align-items:center}
+.cand .meta{font:400 10px/1.3 var(--mono);color:var(--muted);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap}
+.cand[aria-pressed="true"] .meta{color:#B9B7AE}
+.cand .flag{font:600 8.5px/1 var(--mono);letter-spacing:.08em;border:1px solid currentColor;border-radius:999px;padding:4px 6px;text-transform:uppercase;opacity:.8}
+.cand[aria-pressed="true"] .flag{opacity:.9}
+
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#EDEBE5;border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;border-radius:7px;padding:9px 6px;font:650 12px/1 var(--sans);color:#55544F;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--dark);color:#F7F6F1;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+
+.switches{display:grid;gap:1px;margin-top:8px}
+.switch{display:grid;grid-template-columns:minmax(0,1fr) 42px;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px dashed #E6E3DC}
+.switch:last-child{border-bottom:0}
+.switch .label{font-size:12px;line-height:1.3}
+.switch .label small{display:block;font:400 10px/1.35 var(--mono);color:var(--muted);margin-top:3px}
+.toggle{position:relative;width:40px;height:22px;display:inline-block}
+.toggle input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.toggle span{position:absolute;inset:0;border-radius:999px;background:#D9D6CE;transition:.18s;border:1px solid #C7C3B9}
+.toggle span::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.18s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.toggle input:checked + span{background:var(--dark);border-color:var(--dark)}
+.toggle input:checked + span::after{transform:translateX(18px)}
+.toggle input:disabled + span{opacity:.35}
+
+.subseg{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.subseg button{border:1px solid var(--line);background:#FAF9F6;border-radius:999px;padding:6px 9px;font:500 10.5px/1 var(--mono);color:#4A4944;cursor:pointer}
+.subseg button[aria-pressed="true"]{border-color:var(--dark);background:var(--dark);color:#F7F6F1}
+
+.stage{position:relative;min-height:620px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#D9D7CF}
+.map-fallback{position:absolute;inset:0;z-index:1;pointer-events:none}
+.map-fallback svg{width:100%;height:100%;display:block}
+#map{position:absolute;inset:0;z-index:2}
+.map-top{position:absolute;z-index:5;top:12px;left:12px;right:12px;display:flex;gap:8px;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.map-badge{
+  pointer-events:auto;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);
+  border:1px solid rgba(0,0,0,.1);border-radius:10px;padding:8px 10px;
+  font:600 10.5px/1.35 var(--mono);color:#1C1B19;box-shadow:0 2px 12px rgba(0,0,0,.07)
+}
+.map-badge b{font-weight:750}
+.map-badge .thin{color:#6E6D68;font-weight:400}
+.locations{pointer-events:auto;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:58%}
+.locations button{
+  border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.88);backdrop-filter:blur(10px);
+  border-radius:999px;padding:7px 10px;font:500 10.5px/1 var(--mono);color:#3A3934;cursor:pointer;
+  box-shadow:0 1px 2px rgba(0,0,0,.05)
+}
+.locations button[aria-pressed="true"]{background:var(--dark);color:#F8F7F2;border-color:var(--dark)}
+.map-bottom{position:absolute;z-index:5;left:12px;right:12px;bottom:12px;display:flex;gap:10px;align-items:flex-end;justify-content:space-between;pointer-events:none}
+.legend{
+  pointer-events:auto;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);
+  border:1px solid rgba(0,0,0,.1);border-radius:10px;padding:9px 11px;max-width:70%;
+  font:400 10.5px/1.55 var(--mono);color:#4A4944;box-shadow:0 2px 12px rgba(0,0,0,.07)
+}
+.legend b{color:#1C1B19}
+.legend .row{display:flex;gap:9px;flex-wrap:wrap}
+.legend .dot{display:inline-flex;align-items:center;gap:4px}
+.legend .dot i{width:8px;height:8px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.12)}
+.attribution{
+  pointer-events:auto;font:400 9px/1.4 var(--mono);color:#5A5953;text-align:right;max-width:300px;
+  background:rgba(255,255,255,.75);padding:5px 7px;border-radius:7px;border:1px solid rgba(0,0,0,.08)
+}
+.attribution a{color:#373632;text-decoration:none}
+
+.map-msg{
+  position:absolute;z-index:8;inset:auto 14px 14px 14px;background:#1A1917;color:#F6F5F0;
+  border-radius:12px;padding:12px 14px;font:400 11.5px/1.55 var(--mono);display:none
+}
+.map-msg.show{display:block}
+.map-msg b{color:#FFD59E}
+
+.section-title{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:30px 0 12px}
+.section-title h2{margin:0;font-size:clamp(19px,2vw,24px);letter-spacing:-.02em}
+.section-title p{margin:0;color:var(--muted);font-size:11.5px;max-width:560px;line-height:1.6;text-align:right}
+
+.compare{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.table-scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:11.5px;min-width:980px}
+thead th{
+  position:sticky;top:0;background:#F1EFEA;color:#55544F;font:650 10px/1.2 var(--mono);
+  letter-spacing:.06em;text-align:left;padding:11px 12px;border-bottom:1px solid var(--line2);white-space:nowrap
+}
+tbody td{padding:11px 12px;border-bottom:1px solid #EEECE6;vertical-align:top;line-height:1.5}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#FBFAF7}
+td.name{font-weight:680;white-space:nowrap}
+td.name small{display:block;font:400 9.5px/1.35 var(--mono);color:var(--muted);margin-top:2px;font-weight:400}
+.badge{display:inline-block;font:600 9px/1 var(--mono);letter-spacing:.05em;border-radius:4px;padding:4px 6px;border:1px solid}
+.b-ok{color:#265F45;border-color:#BBD6C6;background:#EFF7F1}
+.b-warn{color:#7E511B;border-color:#E9CFAC;background:#FFF7EA}
+.b-no{color:#7B3434;border-color:#E4BEBE;background:#FFF0F0}
+.b-neutral{color:#5B5A55;border-color:#D8D5CC;background:#F6F5F1}
+td .rec{color:#24513B;font-weight:650}
+
+.cost-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cost-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.cost-card .k{font:600 9.5px/1 var(--mono);letter-spacing:.10em;color:var(--muted);text-transform:uppercase}
+.cost-card h3{margin:8px 0 0;font-size:15px;letter-spacing:-.01em}
+.cost-card p{margin:0;font-size:12px;line-height:1.6;color:#4C4B46}
+.cost-card .bar{height:3px;background:#E8E5DE;border-radius:2px;margin:10px 0 0;overflow:hidden}
+.cost-card .bar i{display:block;height:100%;background:var(--dark)}
+
+.next{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:12px}
+.next-card{background:var(--dark);color:#F6F5EF;border-radius:16px;padding:18px 18px 16px;border:1px solid #000}
+.next-card h3{margin:0 0 8px;font-size:15px;letter-spacing:-.01em;color:#fff}
+.next-card p{margin:0;font-size:12px;line-height:1.65;color:#C9C7BE}
+.next-card .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+.next-card .chip{background:#262624;border-color:#3A3935;color:#E8E6DE}
+.next-card.light{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.next-card.light p{color:#4C4B46}
+.next-card.light h3{color:var(--ink)}
+.next-card.light .chip{background:#F4F2EC;border-color:var(--line);color:#3E3D38}
+
+footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start}
+footer p{margin:0;font-size:10.5px;line-height:1.65;color:var(--muted);max-width:900px}
+footer .sig{font:600 9.5px/1.5 var(--mono);letter-spacing:.09em;color:#8D8B83;text-align:right;text-transform:uppercase}
+
+@media(max-width:1060px){
+  .workspace{grid-template-columns:1fr}
+  .panel{position:relative;top:0;max-height:none;min-height:0}
+  .stage{min-height:62vh}
+  .next{grid-template-columns:1fr}
+  .cost-grid{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .shell{padding:16px 12px 40px}
+  .verdict{grid-template-columns:1fr}
+  .verdict .chips{grid-column:1}
+  .map-top{flex-direction:column}
+  .locations{max-width:100%}
+  .map-bottom{flex-direction:column;align-items:stretch}
+  .legend{max-width:100%}
+  .attribution{text-align:left;max-width:none}
+  .section-title{flex-direction:column;align-items:flex-start}
+  .section-title p{text-align:left}
+  footer{grid-template-columns:1fr}
+  footer .sig{text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="crumb">FOCUSTRAIL / MAP STYLE LAB / 2026-12-06</div>
+  <h1>地图底图，怎么换更划算</h1>
+  <p class="lede">要在 <b>2D / 3D 切换</b>、<b>删掉车道线与山体杂线</b>、<b>户外清新彩色</b>、<b>Flutter + Web 共用</b>、<b>免费额度多</b> 这五件事上做取舍。前六个候选按同一套 OpenFreeMap 底图做视觉模拟，最后两个 Massif 是真实开源样式；点击卡片即可切换对照。</p>
+
+  <div class="verdict">
+    <div class="tag">结论先行</div>
+    <p><b>不用换技术栈。</b>现有 <b>maplibre_gl + OpenFreeMap</b> 已经能完成全部五条：2D/3D 只是相机 pitch 与地形图层的开关，删线改 JSON，颜色在烘焙脚本里调。真正要换的只是“底图数据源和风格包”。如果要把户外风格做得更专业，优先直接接 <b>Massif 的 outdoor / topo</b> 现成样式；Maptoolkit 社区版作为另一备选，MapTiler 适合愿意注册换省心的人。</p>
+    <div class="chips">
+      <span class="chip">零成本优先</span>
+      <span class="chip">无 key / 无账单</span>
+      <span class="chip">可商用</span>
+      <span class="chip">改样式为主</span>
+      <span class="chip">不换引擎</span>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <aside class="panel">
+      <h2>1 · 选一个候选</h2>
+      <div class="candidates" id="candidates"></div>
+      <p class="hint" id="candidateHint">每个方块是候选的配色缩影；选中后大图会按该方案配色渲染。</p>
+
+      <h2>2 · 2D / 3D</h2>
+      <div class="seg" role="group" aria-label="2D 3D 切换">
+        <button type="button" id="dim2d" aria-pressed="true">2D 平面</button>
+        <button type="button" id="dim3d" aria-pressed="false">3D 立体</button>
+      </div>
+      <p class="hint">3D 会抬起相机、启用 DEM 地形和建筑体积；建筑层在 2D 时回到平面填充。</p>
+
+      <h2>3 · 删掉不需要的线</h2>
+      <div class="switches">
+        <label class="switch">
+          <span class="label">机动车道线 <small>motorway · trunk · primary</small></span>
+          <span class="toggle"><input type="checkbox" id="swRoad" checked><span></span></span>
+        </label>
+        <label class="switch">
+          <span class="label">步道 / 小路 <small>path · pedestrian · service</small></span>
+          <span class="toggle"><input type="checkbox" id="swPath" checked><span></span></span>
+        </label>
+        <label class="switch">
+          <span class="label">铁路线 <small>rail · transit</small></span>
+          <span class="toggle"><input type="checkbox" id="swRail" checked><span></span></span>
+        </label>
+        <label class="switch">
+          <span class="label">建筑轮廓 <small>building fill / extrusion</small></span>
+          <span class="toggle"><input type="checkbox" id="swBuilding" checked><span></span></span>
+        </label>
+        <label class="switch">
+          <span class="label">山体阴影 / 等高线 <small>hillshade · contour</small></span>
+          <span class="toggle"><input type="checkbox" id="swHill" checked><span></span></span>
+        </label>
+        <label class="switch">
+          <span class="label">POI 与地名 <small>place · poi · water name</small></span>
+          <span class="toggle"><input type="checkbox" id="swLabel" checked><span></span></span>
+        </label>
+      </div>
+      <p class="hint" id="hillHint">OpenFreeMap Liberty 底图不自带等高线；这里的“山体阴影”用 DEM 实时生成。若要真等高线，MapTiler / Maptoolkit 的户外风格自带，可在样式里删。</p>
+
+      <h2>4 · 场景地点</h2>
+      <div class="subseg" id="locSeg">
+        <button type="button" data-loc="innsbruck" aria-pressed="true">因斯布鲁克</button>
+        <button type="button" data-loc="dolomites" aria-pressed="false">多洛米蒂</button>
+        <button type="button" data-loc="alps" aria-pressed="false">勃朗峰</button>
+        <button type="button" data-loc="shanghai" aria-pressed="false">上海城区</button>
+      </div>
+
+      <h2>5 · 当前口径</h2>
+      <p class="hint" id="currentNote">起点：OpenFreeMap · Liberity · 可删线 · 适合户外与城区双场景。</p>
+    </aside>
+
+    <div class="stage">
+      <div class="map-fallback" aria-hidden="true">
+        <svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice">
+          <rect class="fb-bg" width="1000" height="700"></rect>
+          <path class="fb-green" d="M0,70 C150,20 260,120 420,95 C590,68 720,150 1000,96 L1000,0 L0,0 Z"></path>
+          <path class="fb-green" d="M610,700 C690,545 820,520 1000,548 L1000,700 Z"></path>
+          <path class="fb-wood" d="M40,250 C140,190 260,230 300,330 C340,430 250,510 150,480 C50,450 10,340 40,250 Z"></path>
+          <path class="fb-water" d="M930,-30 C880,120 790,190 690,290 C590,390 520,520 470,730" fill="none" stroke-width="44" stroke-linecap="round"></path>
+          <ellipse class="fb-water" cx="250" cy="545" rx="86" ry="42"></ellipse>
+          <g class="fb-contours" fill="none">
+            <path d="M0,650 C170,590 330,620 430,560 C540,495 650,520 780,470" stroke-width="1"></path>
+            <path d="M0,690 C190,630 350,668 470,600 C590,532 700,566 830,510" stroke-width="1"></path>
+            <path d="M340,700 C400,620 520,610 600,660" stroke-width="1"></path>
+          </g>
+          <g class="fb-road" fill="none" stroke-width="15" stroke-linecap="round">
+            <path d="M-40,420 C160,376 300,480 520,432 C710,392 830,300 1040,336"></path>
+            <path d="M180,730 C230,560 370,500 420,350"></path>
+          </g>
+          <g class="fb-road2" fill="none" stroke-width="8" stroke-linecap="round">
+            <path d="M-20,560 C120,530 220,590 360,560 C480,534 540,470 650,470"></path>
+            <path d="M600,700 C650,590 760,560 850,470"></path>
+          </g>
+          <g class="fb-build">
+            <rect x="690" y="430" width="46" height="34" rx="2"></rect>
+            <rect x="744" y="420" width="34" height="28" rx="2"></rect>
+            <rect x="786" y="438" width="56" height="30" rx="2"></rect>
+            <rect x="708" y="478" width="40" height="26" rx="2"></rect>
+            <rect x="758" y="476" width="30" height="22" rx="2"></rect>
+            <rect x="798" y="482" width="44" height="28" rx="2"></rect>
+            <rect x="852" y="430" width="30" height="24" rx="2"></rect>
+            <rect x="860" y="474" width="42" height="30" rx="2"></rect>
+          </g>
+        </svg>
+      </div>
+      <div id="map"></div>
+      <div class="map-top">
+        <div class="map-badge">
+          <b id="badgeName">OpenFreeMap</b> · <span id="badgeMode">2D</span><br>
+          <span class="thin" id="badgeSub">Liberity / 矢量瓦片 / 模拟配色</span>
+        </div>
+        <div class="locations" id="quickLoc">
+          <button type="button" data-loc="innsbruck" aria-pressed="true">因斯布鲁克</button>
+          <button type="button" data-loc="dolomites" aria-pressed="false">多洛米蒂</button>
+          <button type="button" data-loc="alps" aria-pressed="false">勃朗峰</button>
+          <button type="button" data-loc="shanghai" aria-pressed="false">上海</button>
+        </div>
+      </div>
+      <div class="map-bottom">
+        <div class="legend">
+          <div class="row">
+            <span class="dot"><i id="dotBg"></i><b id="legBg">底</b></span>
+            <span class="dot"><i id="dotGreen"></i><b id="legGreen">绿地</b></span>
+            <span class="dot"><i id="dotWater"></i><b id="legWater">水</b></span>
+            <span class="dot"><i id="dotRoad"></i><b id="legRoad">道路</b></span>
+            <span class="dot"><i id="dotBuild"></i><b id="legBuild">建筑</b></span>
+          </div>
+          <div style="margin-top:6px"><b id="legName">Liberity 清新彩色</b> · <span id="legNote">低饱和彩色 · 车道线可删 · 3D 建筑白模</span></div>
+        </div>
+        <div class="attribution">
+          视觉模拟 · 非官方瓦片<br>
+          <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> ©
+          <a href="https://www.openmaptiles.org" target="_blank" rel="noopener">OpenMapTiles</a> ·
+          Data <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a>
+        </div>
+      </div>
+      <div class="map-msg" id="mapMsg"></div>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2>八个候选，一张表看清</h2>
+    <p>额度与授权按 2026-12 各官网公开口径整理；实际以签约时为准。金额单位统一为美元/月。</p>
+  </div>
+
+  <section class="compare">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>候选</th>
+            <th>免费额度</th>
+            <th>要 key 吗</th>
+            <th>3D 地形</th>
+            <th>3D 建筑</th>
+            <th>删线自由度</th>
+            <th>Flutter / Web</th>
+            <th>商业授权</th>
+            <th>一句话结论</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name">OpenFreeMap<small>现状 · Liberity</small></td>
+            <td><span class="badge b-ok">无限</span><br>无请求上限、无注册</td>
+            <td><span class="badge b-ok">不需要</span></td>
+            <td><span class="badge b-warn">需自配</span><br>DEM 自加</td>
+            <td><span class="badge b-ok">数据自带</span><br>fill-extrusion</td>
+            <td><span class="badge b-ok">最高</span><br>JSON 本地任意删</td>
+            <td><span class="badge b-ok">原生共用</span><br>maplibre_gl + GL JS</td>
+            <td><span class="badge b-ok">MIT · 可商用</span></td>
+            <td class="rec">零成本首选，改造成本最低；保持现状再加 3D 开关即可。</td>
+          </tr>
+          <tr>
+            <td class="name">MapTiler Cloud<small>Outdoor / Streets</small></td>
+            <td><span class="badge b-warn">5k sessions / 月</span><br>2k 3D sessions、100k API req</td>
+            <td><span class="badge b-warn">需要</span><br>注册 + 1 key</td>
+            <td><span class="badge b-ok">官方 3D</span><br>terrain 内置</td>
+            <td><span class="badge b-ok">官方 3D</span><br>体积建筑</td>
+            <td><span class="badge b-ok">高</span><br>编辑器可隐藏图层</td>
+            <td><span class="badge b-ok">style URL 接入</span><br>maplibre_gl / GL JS</td>
+            <td><span class="badge b-no">免费非商用</span><br>带 logo</td>
+            <td>样式最省心，3D 开箱即用；免费额度偏小，商用要付费。</td>
+          </tr>
+          <tr>
+            <td class="name">Maptoolkit 社区版<small>Hiking / Outdoor</small></td>
+            <td><span class="badge b-ok">无请求上限</span><br>社区版免费、免 key</td>
+            <td><span class="badge b-ok">不需要</span><br>注册只提额度</td>
+            <td><span class="badge b-warn">Web terrain</span><br>Flutter 原生仅建筑块</td>
+            <td><span class="badge b-warn">建筑块</span><br>Web 有 roof 形状</td>
+            <td><span class="badge b-ok">高</span><br>JSON 可删，Hiking 自带等高线</td>
+            <td><span class="badge b-ok">支持</span><br>社区版 Flutter 可接</td>
+            <td><span class="badge b-warn">需署名</span><br>≤€1M 营收可商用</td>
+            <td>户外味最正、额度最豪；必须留 logo 与 OpenStreetMap 署名。</td>
+          </tr>
+          <tr>
+            <td class="name">Stadia Maps<small>Stamen / Alidade</small></td>
+            <td><span class="badge b-ok">200k credits / 月</span><br>约 20 万矢量瓦片，非商用</td>
+            <td><span class="badge b-warn">需要</span><br>注册 + key</td>
+            <td><span class="badge b-warn">MapLibre 可接</span><br>需自配地形</td>
+            <td><span class="badge b-warn">需自配</span><br>Stamen 建筑块</td>
+            <td><span class="badge b-ok">高</span><br>样式源可控</td>
+            <td><span class="badge b-ok">支持</span><br>maplibre_gl / GL JS</td>
+            <td><span class="badge b-no">免费非商用</span><br>商用需订阅</td>
+            <td>额度大、风格辨识度高；仍然要注册，且非商用限制明确。</td>
+          </tr>
+          <tr>
+            <td class="name">Mapbox<small>Standard / Outdoors</small></td>
+            <td><span class="badge b-warn">50k 地图加载 / 月</span><br>200k 矢量瓦片请求</td>
+            <td><span class="badge b-warn">需要</span><br>token</td>
+            <td><span class="badge b-ok">最强</span><br>terrain + 光照</td>
+            <td><span class="badge b-ok">最强</span><br>3D 建筑开箱即用</td>
+            <td><span class="badge b-ok">高</span><br>可配置 POI / 图层</td>
+            <td><span class="badge b-warn">要换 SDK</span><br>官方 Flutter / GL JS</td>
+            <td><span class="badge b-warn">按量付费</span><br>有免费层</td>
+            <td>3D 效果天花板，但换栈成本高、免费额度按加载计，不是省心路线。</td>
+          </tr>
+          <tr>
+            <td class="name">Protomaps<small>PMTiles 自托管</small></td>
+            <td><span class="badge b-ok">软件免费</span><br>只付存储 / 流量</td>
+            <td><span class="badge b-ok">不需要</span><br>自建对象存储</td>
+            <td><span class="badge b-warn">需自配</span><br>DEM 自加</td>
+            <td><span class="badge b-warn">需自配</span><br>轮廓自建</td>
+            <td><span class="badge b-ok">最高</span><br>完全自定义</td>
+            <td><span class="badge b-warn">Flutter 较弱</span><br>需额外插件 / 本地服务</td>
+            <td><span class="badge b-ok">开源 · 可商用</span></td>
+            <td>可控性最强，但要自己管数据与运维；当前阶段不建议。</td>
+          </tr>
+          <tr>
+            <td class="name">Massif Maps<small>Outdoor / Topo / Streets / E-Ink</small></td>
+            <td><span class="badge b-ok">开源免费</span><br>无请求上限、无注册</td>
+            <td><span class="badge b-ok">不需要</span><br>用 OpenFreeMap 瓦片</td>
+            <td><span class="badge b-ok">自带 dem</span><br>terrain 内置</td>
+            <td><span class="badge b-ok">内置</span><br>building-3d</td>
+            <td><span class="badge b-ok">最高</span><br>JSON 可删，255 层</td>
+            <td><span class="badge b-warn">样式可直接用</span><br>原生 SDK 无 Flutter 绑定</td>
+            <td><span class="badge b-ok">MIT-0</span><br>数据需 OSM 署名</td>
+            <td class="rec">户外皮肤最强候选，零成本；直接用它的 Maplibre 样式即可，不必换栈。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="section-title">
+    <h2>改造成本，分三档看</h2>
+    <p>“改造成本”只看工程动作，不按天报价。A 档只动烘焙脚本，B 档动 TrailMap 相机参数，C 档才换 SDK。</p>
+  </div>
+  <div class="cost-grid">
+    <div class="cost-card">
+      <div class="k">A · 只换样式</div>
+      <h3>Keep · OpenFreeMap</h3>
+      <p>改 <code>bake_gomap_styles.js</code> 的色板与图层白名单，删掉车道线 / 建筑轮廓 / 杂线；再补一套“户外彩色 + 城区白模”皮肤。运行时代码不动。</p>
+      <div class="bar"><i style="width:26%"></i></div>
+    </div>
+    <div class="cost-card">
+      <div class="k">B · 加 2D/3D</div>
+      <h3>Extend · maplibre_gl</h3>
+      <p>给 <code>TrailMap</code> 加 pitch / terrain / building-extrusion 开关；<code>focus_extras</code> 已有 62° 倾斜与 hillshade，可复用。Web 端同步 GL JS 参数。</p>
+      <div class="bar"><i style="width:52%"></i></div>
+    </div>
+    <div class="cost-card">
+      <div class="k">C · 换供应商</div>
+      <h3>Switch · Mapbox / Stadia</h3>
+      <p>换 SDK、重写适配层、处理 token 与授权。Maptoolkit 社区版最轻（style URL），MapTiler 次之，Mapbox 最重。</p>
+      <div class="bar"><i style="width:86%"></i></div>
+    </div>
+  </div>
+
+  <div class="next">
+    <div class="next-card">
+      <h3>推荐落地顺序</h3>
+      <p>先保持 maplibre_gl + OpenFreeMap 底座，户外皮肤优先直接接 Massif 的 outdoor / topo（现成、零成本），城区白模沿用现有样式；再把 2D/3D 开关接到现有 TrailMap 相机。Maptoolkit 社区版作为另一套户外 A/B 备选。这样每一步都能回退，不押注单一供应商。</p>
+      <div class="chips">
+        <span class="chip">1 · 两套皮肤</span>
+        <span class="chip">2 · 3D 开关</span>
+        <span class="chip">3 · 户外 A/B</span>
+      </div>
+    </div>
+    <div class="next-card light">
+      <h3>下一步需要你定</h3>
+      <p>对比页只是视觉模拟。真正接入前，需要确认：户外彩色与城区白模是否分成两套独立皮肤？3D 默认开启还是默认 2D？POI 与等高线保留到什么密度？这三点会直接决定样式 JSON 怎么写。</p>
+      <div class="chips">
+        <span class="chip">两套 or 一套</span>
+        <span class="chip">3D 默认值</span>
+        <span class="chip">线密度</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>说明：本页前六个候选的配色为视觉模拟，最后两个 Massif 为真实开源样式（Maplibre 版 JSON，直接跑 OpenFreeMap 免费瓦片，加载时已剔除本底图不支持的图层）。地图底图统一为 OpenFreeMap + OpenMapTiles，并叠加 DEM 山体阴影。MapTiler、Maptoolkit、Stadia、Mapbox 的真实风格需各自 key 接入后确认。额度与授权信息来自各官网 2026-12 公开页面，可能随套餐调整。Flutter 端基于 maplibre_gl，Web 端基于 MapLibre GL JS。</p>
+    <div class="sig">Focustrail · Map Style Lab<br>built for comparison, not for production</div>
+  </footer>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+const CANDIDATES = [
+  {
+    id: 'openfreemap',
+    name: 'OpenFreeMap',
+    sub: 'Liberity · 现状',
+    quota: '无限 · 免 key',
+    flag: '首选',
+    note: '零成本、可商用、样式 JSON 完全可控；3D 需自配 DEM，建筑数据自带。',
+    legend: 'Liberity 清新彩色',
+    legendNote: '低饱和彩色 · 车道线可删 · 3D 建筑白模',
+    palette: {
+      bg: '#F7F5F0', water: '#A9D6E6', green: '#DCE8C9', wood: '#D6E0C2', grass: '#E2EBD5',
+      sand: '#F0E8D8', building: '#EAE7E0', building3d: '#EAE7E0',
+      road: '#FFFFFF', roadMinor: '#F7F4EC', roadCasing: '#D9D1C2',
+      rail: '#D8D3C8', boundary: '#CFC9BC', label: '#6E737B', halo: '#F7F5F0',
+      hill: '#8E9B7C', hillHi: '#FFFFFF', hillAccent: '#B6BFA6'
+    }
+  },
+  {
+    id: 'maptiler',
+    name: 'MapTiler',
+    sub: 'Outdoor · Streets',
+    quota: '5k sessions / 月',
+    flag: '省心',
+    note: '官方 3D terrain 与体积建筑开箱即用；免费带 logo、非商用，商用要付费。',
+    legend: 'Outdoor 户外暖色',
+    legendNote: '暖草绿 · 水蓝 · 道路淡黄 · 3D 地形内置',
+    palette: {
+      bg: '#F5F0E4', water: '#9FC9D8', green: '#DCE4C4', wood: '#CBD3A9', grass: '#E7EDD5',
+      sand: '#EFE1C9', building: '#E9E2D2', building3d: '#E5DDCD',
+      road: '#FFF9EA', roadMinor: '#F8F0DE', roadCasing: '#D9CBAE',
+      rail: '#D4C8B3', boundary: '#C8BCA2', label: '#5C5B4F', halo: '#F5F0E4',
+      hill: '#A7A98A', hillHi: '#FFF8E7', hillAccent: '#C9C9A8'
+    }
+  },
+  {
+    id: 'maptoolkit',
+    name: 'Maptoolkit',
+    sub: 'Hiking · 社区版',
+    quota: '无上限 · 免 key',
+    flag: '户外',
+    note: '户外风格最正，自带等高线与山体；社区版要求 logo 与 OSM 署名，小商业可免费用。',
+    legend: 'Hiking 徒步绿',
+    legendNote: '草绿 · 水青 · 暖米 · 等高线可见',
+    palette: {
+      bg: '#F4F0E2', water: '#8EC7D4', green: '#CAD5A9', wood: '#B7C18F', grass: '#DDE5C1',
+      sand: '#E8DCC0', building: '#E4DDCB', building3d: '#E0D8C2',
+      road: '#FFFDF4', roadMinor: '#F5F0DF', roadCasing: '#CBBE9E',
+      rail: '#C9BFA9', boundary: '#BCB294', label: '#4B5543', halo: '#F4F0E2',
+      hill: '#8A9062', hillHi: '#F4F6E4', hillAccent: '#B5B98C'
+    }
+  },
+  {
+    id: 'stadia',
+    name: 'Stadia',
+    sub: 'Stamen / Alidade',
+    quota: '200k credits / 月',
+    flag: '额度大',
+    note: '免费额度大、风格有辨识度；需要注册 key，免费版不允许商业使用。',
+    legend: 'Stamen 地形暖调',
+    legendNote: '暖黄绿 · 水灰蓝 · 地形晕渲 · 道路奶白',
+    palette: {
+      bg: '#F2EBDC', water: '#A9C7D4', green: '#DFDCB8', wood: '#CFC9A4', grass: '#EAE7CD',
+      sand: '#EDE0C7', building: '#DED5C2', building3d: '#D8CEB9',
+      road: '#FFFDF6', roadMinor: '#F6F0E2', roadCasing: '#CEC1A9',
+      rail: '#C8BCA6', boundary: '#C3B79B', label: '#6B5F4A', halo: '#F2EBDC',
+      hill: '#B3A47C', hillHi: '#FBF4E2', hillAccent: '#D5C7A3'
+    }
+  },
+  {
+    id: 'mapbox',
+    name: 'Mapbox',
+    sub: 'Standard · Outdoors',
+    quota: '50k 加载 / 月',
+    flag: '天花板',
+    note: '3D 效果最强、开箱即用；但要换官方 SDK，免费额度按地图加载计。',
+    legend: 'Standard 白模',
+    legendNote: '浅灰白 · 低饱和 · 建筑体积感强',
+    palette: {
+      bg: '#F4F4F1', water: '#C9DDE4', green: '#E5E8DF', wood: '#DDE2D6', grass: '#EEF0E9',
+      sand: '#EDE9E1', building: '#FBFBFA', building3d: '#F4F3EF',
+      road: '#FFFFFF', roadMinor: '#F8F8F6', roadCasing: '#DEDED9',
+      rail: '#D9D9D3', boundary: '#D1D1CB', label: '#5A5955', halo: '#F4F4F1',
+      hill: '#C8C9C0', hillHi: '#FFFFFF', hillAccent: '#E2E2DB'
+    }
+  },
+  {
+    id: 'protomaps',
+    name: 'Protomaps',
+    sub: 'PMTiles · 自托管',
+    quota: '软件免费 · 付存储',
+    flag: '自建',
+    note: '可控性最强，但数据、存储、运维都得自己来；Flutter 接入最弱。',
+    legend: 'Minimal 浅色极简',
+    legendNote: '米白 · 低饱和 · 细线 · 留白多',
+    palette: {
+      bg: '#FAFAF7', water: '#C6DDE3', green: '#E8EDE4', wood: '#E1E7DB', grass: '#F0F3EC',
+      sand: '#EFEBE3', building: '#EFEFEB', building3d: '#EAEAE5',
+      road: '#FFFFFF', roadMinor: '#F8F8F5', roadCasing: '#DCDCD6',
+      rail: '#D6D6D0', boundary: '#D2D2CC', label: '#6B6A64', halo: '#FAFAF7',
+      hill: '#D0D1C8', hillHi: '#FFFFFF', hillAccent: '#E5E5DE'
+    }
+  },
+  {
+    id: 'massif-outdoor',
+    name: 'Massif Outdoor',
+    sub: 'Massif Maps · 户外',
+    quota: '开源免费 · 免 key',
+    flag: '户外',
+    real: true,
+    styleUrl: 'https://unpkg.com/@massif-maps/styles@2.0.0/maplibre/outdoor.json',
+    note: '真实 MapLibre 样式，直接跑 OpenFreeMap 免费瓦片；步行道分层、山体着色、POI 齐全。',
+    legend: 'Massif Outdoor',
+    legendNote: '真实样式 · 步道分层 · 山体着色 · 免 key',
+    palette: {
+      bg: '#F3F0E6', water: '#8FC3D6', green: '#C7D9A8', wood: '#B9CE97', grass: '#DCE7C4',
+      sand: '#EADFC6', building: '#E7E0D0', building3d: '#E7E0D0',
+      road: '#FFFFFF', roadMinor: '#F5F1E6', roadCasing: '#CFC4AC',
+      rail: '#C9BFA9', boundary: '#C3B79D', label: '#5A5A46', halo: '#F3F0E6',
+      hill: '#8E9B6E', hillHi: '#FFFFFF', hillAccent: '#C4CFA6'
+    }
+  },
+  {
+    id: 'massif-topo',
+    name: 'Massif Topo',
+    sub: 'Massif Maps · 地形',
+    quota: '开源免费 · 免 key',
+    flag: '户外',
+    real: true,
+    styleUrl: 'https://unpkg.com/@massif-maps/styles@2.0.0/maplibre/topo.json',
+    note: '地形图风格，地貌与等高线更突出；同样基于 OpenFreeMap 瓦片，MIT-0。',
+    legend: 'Massif Topo',
+    legendNote: '真实样式 · 地形突出 · 等高线 · 免 key',
+    palette: {
+      bg: '#F5EFE0', water: '#9FC6D4', green: '#D8DDB8', wood: '#C9CFA0', grass: '#E6E8CE',
+      sand: '#EADFC4', building: '#E5DDC8', building3d: '#E5DDC8',
+      road: '#FFFFFF', roadMinor: '#F6F0DE', roadCasing: '#D2C6A8',
+      rail: '#CBBFA4', boundary: '#C6B998', label: '#5C5A44', halo: '#F5EFE0',
+      hill: '#A7A47C', hillHi: '#FFF8E7', hillAccent: '#CFC9A4'
+    }
+  }
+];
+
+const LOCATIONS = {
+  innsbruck: { center: [11.392, 47.268], zoom: 14.1, pitch: 58, label: '因斯布鲁克 · 城区 + 阿尔卑斯山脚' },
+  dolomites: { center: [11.844, 46.544], zoom: 13.2, pitch: 60, label: '多洛米蒂 · 山体地形' },
+  alps: { center: [6.865, 45.852], zoom: 12.6, pitch: 62, label: '勃朗峰 · 高海拔户外' },
+  shanghai: { center: [121.473, 31.230], zoom: 13.2, pitch: 52, label: '上海 · 城区白模' }
+};
+
+const state = {
+  candidate: 'openfreemap',
+  mode: '2d',
+  location: 'innsbruck',
+  road: true,
+  path: true,
+  rail: true,
+  building: true,
+  hill: true,
+  label: true
+};
+
+let map;
+let styleReady = false;
+let currentStyleKey = 'liberty';
+const hillLayerId = 'lab-hillshade';
+
+function candidateById(id) {
+  return CANDIDATES.find(c => c.id === id) || CANDIDATES[0];
+}
+
+function paint(layerId, prop, value) {
+  try { map.setPaintProperty(layerId, prop, value); } catch (e) {}
+}
+
+function layout(layerId, prop, value) {
+  try { map.setLayoutProperty(layerId, prop, value); } catch (e) {}
+}
+
+function eachLayer(fn) {
+  const style = map.getStyle();
+  if (!style || !style.layers) return;
+  style.layers.forEach(fn);
+}
+
+function isFill(layer) { return layer.type === 'fill'; }
+function isLine(layer) { return layer.type === 'line'; }
+function isExtrusion(layer) { return layer.type === 'fill-extrusion'; }
+function isSymbol(layer) { return layer.type === 'symbol'; }
+
+function applyPalette() {
+  if (!styleReady) return;
+  const p = candidateById(state.candidate).palette;
+
+  eachLayer(layer => {
+    const id = String(layer.id || '');
+
+    if (layer.type === 'background') {
+      paint(id, 'background-color', p.bg);
+      return;
+    }
+
+    if (isExtrusion(layer)) {
+      if (/building/i.test(id)) {
+        paint(id, 'fill-extrusion-color', p.building3d);
+        paint(id, 'fill-extrusion-opacity', 0.82);
+      }
+      return;
+    }
+
+    if (isFill(layer)) {
+      if (/^water$|waterway|water_/i.test(id)) paint(id, 'fill-color', p.water);
+      else if (/^park$|park_|landcover_grass|landuse_pitch|landuse_track|landcover_ice/i.test(id)) paint(id, 'fill-color', p.green);
+      else if (/landcover_wood|landcover_wetland|wood/i.test(id)) paint(id, 'fill-color', p.wood);
+      else if (/landcover_sand|sand/i.test(id)) paint(id, 'fill-color', p.sand);
+      else if (/building/i.test(id)) {
+        paint(id, 'fill-color', p.building);
+        paint(id, 'fill-outline-color', p.roadCasing);
+      }
+      else if (/residential|cemetery|hospital|school|amenity|aeroway/i.test(id)) paint(id, 'fill-color', p.grass);
+      else paint(id, 'fill-color', p.grass);
+      return;
+    }
+
+    if (isLine(layer)) {
+      if (/park_outline|boundary|boundary_/i.test(id)) paint(id, 'line-color', p.boundary);
+      else if (/waterway|water_/i.test(id)) paint(id, 'line-color', p.water);
+      else if (/rail|transit/i.test(id)) paint(id, 'line-color', p.rail);
+      else if (/casing/i.test(id)) paint(id, 'line-color', p.roadCasing);
+      else if (/motorway|trunk|primary|secondary/i.test(id)) paint(id, 'line-color', p.road);
+      else if (/road|tunnel|bridge|path|service/i.test(id)) paint(id, 'line-color', p.roadMinor);
+      else paint(id, 'line-color', p.roadCasing);
+      return;
+    }
+
+    if (isSymbol(layer)) {
+      paint(id, 'text-color', p.label);
+      paint(id, 'text-halo-color', p.halo);
+      paint(id, 'text-halo-width', 1.2);
+      return;
+    }
+  });
+
+  if (map.getLayer(hillLayerId)) {
+    paint(hillLayerId, 'hillshade-shadow-color', p.hill);
+    paint(hillLayerId, 'hillshade-highlight-color', p.hillHi);
+    paint(hillLayerId, 'hillshade-accent-color', p.hillAccent);
+  }
+
+  updateLegend();
+}
+
+function updateLegend() {
+  const c = candidateById(state.candidate);
+
+  $('#dotBg').style.background = c.palette.bg;
+  $('#dotGreen').style.background = c.palette.green;
+  $('#dotWater').style.background = c.palette.water;
+  $('#dotRoad').style.background = c.palette.road;
+  $('#dotBuild').style.background = c.palette.building;
+  $('#legName').textContent = c.legend;
+  $('#legNote').textContent = c.legendNote;
+  $('#badgeName').textContent = c.name;
+  $('#badgeSub').textContent = c.sub + ' / 模拟配色';
+
+  const setAll = (sel, attr, value) => $$(sel).forEach(el => el.setAttribute(attr, value));
+  setAll('.fb-bg', 'fill', c.palette.bg);
+  setAll('.fb-green', 'fill', c.palette.green);
+  setAll('.fb-wood', 'fill', c.palette.wood);
+  setAll('.fb-water', 'fill', c.palette.water);
+  setAll('.fb-water', 'stroke', c.palette.water);
+  setAll('.fb-road', 'stroke', c.palette.road);
+  setAll('.fb-road2', 'stroke', c.palette.roadMinor);
+  setAll('.fb-build', 'fill', c.palette.building);
+  setAll('.fb-contours', 'stroke', c.palette.roadCasing);
+}
+
+function classify(id) {
+  const s = String(id || '').toLowerCase();
+  if (/^building/.test(s)) return 'building';
+  if (/(^|[-_])contour([-_]|$)/.test(s)) return 'contour';
+  if (/(^|[-_])rail([-_]|$)|rail-tracks|rail-emphasis|rail-bridge|(^|[-_])tram([-_]|$)/.test(s)) return 'rail';
+  if (/^(trail|urban-path|path-osm|bridge-path|tunnel-path|bridge-steps|tunnel-steps)|[-_]steps([-_]|$)|[-_]path([-_]|$)|[-_]trail([-_]|$)/.test(s)) return 'path';
+  if (/^(road|bridge|tunnel)([-_]|$)/.test(s) || /motorway|trunk|primary/.test(s)) return 'road';
+  if (/^(place|poi|airport)|water[-_]name|waterway-label|stream-label|[-_]label([-_]|$)|shield/.test(s)) return 'label';
+  return '';
+}
+
+function refreshVisibility() {
+  if (!styleReady) return;
+
+  eachLayer(layer => {
+    const id = String(layer.id || '');
+    const c = classify(id);
+
+    if (c === 'building') {
+      if (/building[-_]?3d/i.test(id)) {
+        layout(id, 'visibility', state.mode === '3d' && state.building ? 'visible' : 'none');
+      } else {
+        layout(id, 'visibility', state.mode === '2d' && state.building ? 'visible' : 'none');
+      }
+      return;
+    }
+    if (c === 'contour') { layout(id, 'visibility', state.hill ? 'visible' : 'none'); return; }
+    if (c === 'road') { layout(id, 'visibility', state.road ? 'visible' : 'none'); return; }
+    if (c === 'path') { layout(id, 'visibility', state.path ? 'visible' : 'none'); return; }
+    if (c === 'rail') { layout(id, 'visibility', state.rail ? 'visible' : 'none'); return; }
+    if (c === 'label') { layout(id, 'visibility', state.label ? 'visible' : 'none'); return; }
+  });
+
+  if (map.getLayer(hillLayerId)) {
+    layout(hillLayerId, 'visibility', state.hill ? 'visible' : 'none');
+  }
+}
+
+function findDemSource() {
+  const sources = (map.getStyle() && map.getStyle().sources) || {};
+  if (sources['lab-terrain-dem']) return 'lab-terrain-dem';
+  for (const k in sources) {
+    if (sources[k] && sources[k].type === 'raster-dem') return k;
+  }
+  return null;
+}
+
+function applyMode() {
+  if (!styleReady) return;
+  const loc = LOCATIONS[state.location];
+
+  if (state.mode === '3d') {
+    let sid = findDemSource();
+    if (!sid) { ensureTerrain(); sid = findDemSource(); }
+    if (sid) map.setTerrain({ source: sid, exaggeration: 1.15 });
+    map.easeTo({ pitch: loc.pitch || 58, bearing: -18, duration: 650 });
+  } else {
+    map.setTerrain(null);
+    map.easeTo({ pitch: 0, bearing: 0, duration: 650 });
+  }
+
+  $('#badgeMode').textContent = state.mode === '3d' ? '3D' : '2D';
+  $('#dim2d').setAttribute('aria-pressed', state.mode === '2d');
+  $('#dim3d').setAttribute('aria-pressed', state.mode === '3d');
+  refreshVisibility();
+}
+
+function ensureTerrain() {
+  if (!map.getSource('lab-terrain-dem')) {
+    map.addSource('lab-terrain-dem', {
+      type: 'raster-dem',
+      tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+      encoding: 'terrarium',
+      tileSize: 256,
+      maxzoom: 12
+    });
+  }
+
+  if (!map.getLayer(hillLayerId)) {
+    const styleLayers = map.getStyle().layers;
+    const before = styleLayers.find(l => l.id === 'park')
+      || styleLayers.find(l => l.id === 'water')
+      || styleLayers.find(l => /^(road|tunnel|bridge)[-_]/.test(String(l.id)));
+    map.addLayer({
+      id: hillLayerId,
+      type: 'hillshade',
+      source: 'lab-terrain-dem',
+      layout: { visibility: state.hill ? 'visible' : 'none' },
+      paint: {
+        'hillshade-exaggeration': 0.35,
+        'hillshade-shadow-color': '#7F8F72',
+        'hillshade-highlight-color': '#FFFFFF',
+        'hillshade-accent-color': '#B6BFA6'
+      }
+    }, before && before.id);
+  }
+}
+
+function loadStyle(cand) {
+  const key = cand.real ? cand.id : 'liberty';
+  if (key === currentStyleKey) return Promise.resolve(false);
+  currentStyleKey = key;
+  return new Promise(resolve => {
+    map.once('style.load', () => resolve(true));
+    if (!cand.real) {
+      map.setStyle('https://tiles.openfreemap.org/styles/liberty');
+    } else {
+      fetch(cand.styleUrl)
+        .then(r => r.json())
+        .then(style => {
+          const drop = ['bathymap', 'contours', 'routes'];
+          drop.forEach(k => { delete style.sources[k]; });
+          return fetch('https://tiles.openfreemap.org/planet')
+            .then(r => r.json())
+            .catch(() => ({ vector_layers: [] }))
+            .then(tj => {
+              const vl = new Set(((tj && tj.vector_layers) || []).map(v => v.id));
+              const keys = new Set(Object.keys(style.sources));
+              style.layers = (style.layers || []).filter(l => {
+                if (l.source && !keys.has(l.source)) return false;
+                if (l.source === 'openmaptiles' && l['source-layer'] && vl.size && !vl.has(l['source-layer'])) return false;
+                return true;
+              });
+              map.setStyle(style);
+            });
+        })
+        .catch(() => { currentStyleKey = 'liberty'; resolve(false); });
+    }
+  });
+}
+
+async function selectCandidate(id) {
+  state.candidate = id;
+  $$('#candidates .cand').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+  const c = candidateById(id);
+  $('#candidateHint').textContent = c.note;
+  $('#currentNote').textContent = '当前：' + c.name + ' · ' + c.sub + ' · ' + c.quota + '。';
+  updateLegend();
+  await loadStyle(c);
+  styleReady = true;
+  if (!c.real) applyPalette();
+  refreshVisibility();
+  applyMode();
+}
+
+function selectLocation(id) {
+  state.location = id;
+  const loc = LOCATIONS[id];
+  $$('#locSeg button, #quickLoc button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.loc === id)));
+  if (map) {
+    const pitch = state.mode === '3d' ? (loc.pitch || 58) : 0;
+    map.flyTo({ center: loc.center, zoom: loc.zoom, pitch: pitch, bearing: state.mode === '3d' ? -18 : 0, duration: 900 });
+  }
+}
+
+function buildCandidates() {
+  const wrap = $('#candidates');
+  wrap.innerHTML = CANDIDATES.map(c => `
+    <button type="button" class="cand" data-id="${c.id}" aria-pressed="${c.id === state.candidate}">
+      <span class="swatch" aria-hidden="true">
+        <i style="background:${c.palette.bg}"></i>
+        <i style="background:linear-gradient(90deg, ${c.palette.green} 0 45%, ${c.palette.water} 45% 72%, ${c.palette.road} 72% 100%)"></i>
+      </span>
+      <span>
+        <span class="name">${c.name} <span class="flag">${c.flag}</span></span>
+        <span class="meta"><span>${c.sub}</span><span>${c.quota}</span></span>
+      </span>
+    </button>
+  `).join('');
+
+  wrap.addEventListener('click', e => {
+    const btn = e.target.closest('.cand');
+    if (btn) selectCandidate(btn.dataset.id);
+  });
+}
+
+function bindControls() {
+  $('#dim2d').addEventListener('click', () => { state.mode = '2d'; applyMode(); });
+  $('#dim3d').addEventListener('click', () => { state.mode = '3d'; applyMode(); });
+
+  const binds = [
+    ['swRoad', 'road'], ['swPath', 'path'], ['swRail', 'rail'],
+    ['swBuilding', 'building'], ['swHill', 'hill'], ['swLabel', 'label']
+  ];
+  binds.forEach(([elId, key]) => {
+    const el = $('#' + elId);
+    el.checked = state[key];
+    el.addEventListener('change', () => {
+      state[key] = el.checked;
+      refreshVisibility();
+    });
+  });
+
+  $$('#locSeg button, #quickLoc button').forEach(btn => {
+    btn.addEventListener('click', () => selectLocation(btn.dataset.loc));
+  });
+}
+
+function initMap() {
+  const loc = LOCATIONS[state.location];
+  map = new maplibregl.Map({
+    container: 'map',
+    style: 'https://tiles.openfreemap.org/styles/liberty',
+    center: loc.center,
+    zoom: loc.zoom,
+    pitch: 0,
+    bearing: 0,
+    maxPitch: 75
+  });
+
+  map.on('error', e => {
+    const msg = $('#mapMsg');
+    const text = (e && e.error && e.error.message) ? e.error.message : '地图资源加载失败，请检查网络后刷新。';
+    msg.innerHTML = '<b>预览加载异常</b><br>' + text;
+    msg.classList.add('show');
+  });
+
+map.on('load', () => {
+    styleReady = true;
+    applyPalette();
+    refreshVisibility();
+    applyMode();
+    const want = new URLSearchParams(location.search).get('cand');
+    if (want && want !== state.candidate && CANDIDATES.some(c => c.id === want)) selectCandidate(want);
+  });
+
+}
+
+buildCandidates();
+bindControls();
+initMap();
+</script>
+</body>
+</html>

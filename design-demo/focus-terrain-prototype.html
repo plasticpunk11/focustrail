@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>专注页 · WebView 真 3D 原型（三峰山环线）</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+  html,body{margin:0;height:100%;background:#0b0d0f;overflow:hidden;
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  #map{position:absolute;inset:0}
+  /* ↓↓↓ 下面这些是「模拟专注页外壳」，真实 Flutter 里由 Flutter 用 Stack 叠在 WebView 上，这里用 DOM 演示外观 ↓↓↓ */
+  .topcard{position:absolute;z-index:10;top:14px;left:14px;right:14px;
+    background:rgba(20,22,25,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    color:#fff;border-radius:16px;padding:12px 14px;display:flex;justify-content:space-between;
+    align-items:center;border:1px solid rgba(255,255,255,.08);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .topcard .name{font-weight:600;font-size:14px;letter-spacing:.2px}
+  .topcard .sub{font-size:11px;color:#94a3b8;margin-top:3px}
+  .badge{font-size:11px;padding:5px 9px;border-radius:9px;background:rgba(56,189,248,.16);
+    color:#7dd3fc;white-space:nowrap}
+  .bottom{position:absolute;z-index:10;left:14px;right:14px;bottom:16px;
+    background:rgba(20,22,25,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-radius:16px;padding:14px 14px 12px;color:#fff;border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .prog{height:6px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden}
+  .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#22d3ee);
+    border-radius:3px;transition:width .12s linear}
+  .nums{display:flex;justify-content:space-between;font-size:12px;margin-top:9px;color:#cbd5e1}
+  .nums b{color:#fff;font-weight:600}
+  .hint{position:absolute;z-index:10;left:50%;top:64px;transform:translateX(-50%);
+    font-size:11px;color:#0b0d0f;background:rgba(255,255,255,.82);padding:4px 10px;border-radius:20px}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="topcard">
+  <div>
+    <div class="name">三峰山环线 · 真 3D 原型</div>
+    <div class="sub">Tre Cime di Lavaredo · 7.8 km · +303 m</div>
+  </div>
+  <div class="badge">WebView 真 3D</div>
+</div>
+<div class="hint">点击地图：暂停 / 继续跟随</div>
+<div class="bottom">
+  <div class="prog"><i id="bar"></i></div>
+  <div class="nums">
+    <span>已行 <b id="moved">0.0</b> km</span>
+    <span><b id="pct">0%</b></span>
+    <span>剩余 <b id="left">7.8</b> km</span>
+  </div>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+const COORDS = [[12.296049,46.612335],[12.296412,46.612223],[12.296761,46.613342],[12.297638,46.613599],[12.299151,46.613654],[12.30163,46.614258],[12.304011,46.614184],[12.304961,46.61359],[12.307297,46.613509],[12.308434,46.613971],[12.308697,46.614881],[12.309496,46.615577],[12.309974,46.616576],[12.31106,46.61784],[12.31081,46.618339],[12.310581,46.618293],[12.310284,46.619328],[12.310579,46.620751],[12.311838,46.623274],[12.312133,46.623627],[12.313617,46.624252],[12.313717,46.624704],[12.313567,46.628718],[12.312529,46.630025],[12.311761,46.630622],[12.311908,46.63234],[12.312575,46.634417],[12.312251,46.63492],[12.311837,46.635135],[12.311518,46.636455],[12.311061,46.636755],[12.311275,46.63672],[12.311061,46.636755],[12.311518,46.636455],[12.311837,46.635135],[12.312251,46.63492],[12.312575,46.634417],[12.311908,46.63234],[12.311761,46.630622],[12.312529,46.630025],[12.313567,46.628718],[12.313717,46.624704],[12.313556,46.624154],[12.312458,46.623478],[12.311453,46.622499],[12.310579,46.620751],[12.310284,46.619328],[12.310581,46.618293],[12.31081,46.618339],[12.31106,46.61784],[12.309974,46.616576],[12.309496,46.615577],[12.308697,46.614881],[12.308434,46.613971],[12.307297,46.613509],[12.304961,46.61359],[12.304011,46.614184],[12.30163,46.614258],[12.299151,46.613654],[12.297638,46.613599],[12.296761,46.613342],[12.296412,46.612223],[12.296049,46.612335]];
+const TOTAL_KM = 7.8;
+
+const toR = Math.PI/180;
+function hav(a,b){
+  const R=6371000;
+  const dLat=(b[1]-a[1])*toR, dLon=(b[0]-a[0])*toR;
+  const la1=a[1]*toR, la2=b[1]*toR;
+  const h=Math.sin(dLat/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin(dLon/2)**2;
+  return 2*R*Math.asin(Math.sqrt(h));
+}
+const N = COORDS.length;
+const CUM = [0];
+for(let i=1;i<N;i++) CUM[i]=CUM[i-1]+hav(COORDS[i-1],COORDS[i]);
+const TOTAL = CUM[N-1] || 1;
+
+function bearingBetween(a,b){
+  const dLon=(b[0]-a[0])*toR, la=(a[1]+b[1])/2*toR;
+  const east=dLon*Math.cos(la), north=(b[1]-a[1])*toR;
+  let deg=Math.atan2(east,north)*180/Math.PI;
+  return (deg+360)%360;
+}
+function pointAt(dist){
+  let i=1; while(i<N && CUM[i]<dist) i++;
+  if(i>=N) i=N-1;
+  const seg=(CUM[i]-CUM[i-1])||1;
+  const t=Math.min(1,Math.max(0,(dist-CUM[i-1])/seg));
+  const a=COORDS[i-1], b=COORDS[i];
+  const pos=[a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t];
+  return {pos, idx:i, bearing:bearingBetween(a,b)};
+}
+function fc(coords){return {type:'Feature',geometry:{type:'LineString',coordinates:coords},properties:{}};}
+
+const map = new maplibregl.Map({
+  container:'map',
+  style:'https://tiles.openfreemap.org/styles/liberty',
+  center: COORDS[0],
+  zoom: 13.4,
+  pitch: 55,
+  bearing: 0,
+  maxPitch: 82,
+  attributionControl: true
+});
+
+const hikerEl=document.createElement('div');
+hikerEl.style.cssText='width:18px;height:18px;border-radius:50%;background:#38bdf8;'+
+  'border:3px solid #fff;box-shadow:0 0 0 6px rgba(56,189,248,.28),0 2px 8px rgba(0,0,0,.55)';
+
+let hiker, started=false, progress=0, playing=true, lastTs=0;
+const speed = TOTAL/42; // 42 秒走完一圈（演示用）
+
+map.on('load', () => {
+  // 1) DEM + hillshade + 真 3D 地形（AWS terrarium，与 Flutter 专注页同步）
+  map.addSource('dem', {
+    type:'raster-dem',
+    tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+    encoding:'terrarium', tileSize:256, maxzoom:15
+  });
+  map.addLayer({
+    id:'hs', type:'hillshade', source:'dem',
+    paint:{
+      'hillshade-exaggeration':0.55,
+      'hillshade-shadow-color':'#8da399',
+      'hillshade-highlight-color':'#ffffff',
+      'hillshade-accent-color':'#b7cbbd',
+      'hillshade-illumination-anchor':'viewport'
+    }
+  });
+  map.setTerrain({source:'dem', exaggeration:1.2});
+
+  // 2) 轨迹：未走(虚线) + 已走(实线)
+  map.addSource('remaining',{type:'geojson',data:fc(COORDS)});
+  map.addSource('walked',{type:'geojson',data:fc([COORDS[0]])});
+  map.addLayer({id:'remaining',type:'line',source:'remaining',
+    paint:{'line-color':'#e5e7eb','line-width':3,'line-dasharray':[2,2],'line-opacity':0.75}});
+  map.addLayer({id:'walked',type:'line',source:'walked',
+    paint:{'line-color':'#38bdf8','line-width':5,'line-opacity':0.95,'line-blur':0.4}});
+
+  // 3) 起终点标记 + 徒步者
+  new maplibregl.Marker({color:'#22c55e'}).setLngLat(COORDS[0]).addTo(map);
+  hiker = new maplibregl.Marker({element:hikerEl}).setLngLat(COORDS[0]).addTo(map);
+
+  started=true;
+  requestAnimationFrame(frame);
+});
+
+function frame(ts){
+  if(!started){return;}
+  const dt = lastTs? (ts-lastTs)/1000 : 0;
+  lastTs = ts;
+  if(playing){
+    progress += speed*dt;
+    if(progress>=TOTAL) progress -= TOTAL; // 环线循环
+  }
+  update(progress);
+  requestAnimationFrame(frame);
+}
+
+function update(dist){
+  const p = pointAt(dist);
+  const walkedCoords = COORDS.slice(0,p.idx); walkedCoords.push(p.pos);
+  const remCoords = [p.pos].concat(COORDS.slice(p.idx));
+  map.getSource('walked').setData(fc(walkedCoords));
+  map.getSource('remaining').setData(fc(remCoords));
+  hiker.setLngLat(p.pos);
+  map.jumpTo({center:p.pos, bearing:p.bearing, pitch:55});
+
+  const km = (dist/1000);
+  const pct = Math.round(dist/TOTAL*100);
+  document.getElementById('bar').style.width = pct+'%';
+  document.getElementById('moved').textContent = km.toFixed(1);
+  document.getElementById('pct').textContent = pct+'%';
+  document.getElementById('left').textContent = (TOTAL_KM - km>0? (TOTAL_KM-km):0).toFixed(1);
+}
+
+map.on('click', ()=>{ playing=!playing; });
+map.on('error', e=>console.log('maplibre error', e && e.error));
+</script>
+</body>
+</html>
