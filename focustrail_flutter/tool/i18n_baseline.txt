@@ -1,0 +1,7 @@
+# 裸中文字面量基线（tool/i18n.dart --update-baseline 写入）
+# 每行：<lib 内路径> = <出现次数>
+# 规则：只允许减少。迁移时改文件后重跑本命令收缩。
+lib/dev/component_gallery_page.dart = 13
+lib/dev/cozyroom_preview_page.dart = 2
+lib/dev/map_style_smoke_page.dart = 7
+lib/dev/theme_preview_page.dart = 20

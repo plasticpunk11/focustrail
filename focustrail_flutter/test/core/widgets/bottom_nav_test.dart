@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/core/navigation/app_tab.dart';
 import 'package:focustrail_flutter/core/theme/design_tokens.dart';
 import 'package:focustrail_flutter/core/widgets/bottom_nav.dart';
+import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
 
 Future<ValueNotifier<int>> _pumpNav(
   WidgetTester tester, {
@@ -31,33 +32,37 @@ Future<ValueNotifier<int>> _pumpNav(
   await tester.pumpWidget(
     Directionality(
       textDirection: TextDirection.ltr,
-      child: DesignTokensScope(
-        tokens: brightness == Brightness.dark
-            ? DesignTokens.dark
-            : DesignTokens.light,
-        child: MediaQuery(
-          data: MediaQueryData(
-            size: size,
-            disableAnimations: disableAnimations,
-            textScaler: TextScaler.linear(textScale),
-          ),
-          child: ColoredBox(
-            color:
-                (brightness == Brightness.dark
-                        ? DesignTokens.dark
-                        : DesignTokens.light)
-                    .bgCanvas,
-            child: Align(
-              alignment: Alignment.bottomCenter,
-              child: ValueListenableBuilder<int>(
-                valueListenable: currentIndex,
-                builder: (BuildContext context, int index, Widget? child) {
-                  return BottomNav(
-                    currentIndex: index,
-                    hidden: hidden,
-                    onSelect: (int value) => currentIndex.value = value,
-                  );
-                },
+      child: Localizations(
+        locale: const Locale('zh'),
+        delegates: AppLocalizations.localizationsDelegates,
+        child: DesignTokensScope(
+          tokens: brightness == Brightness.dark
+              ? DesignTokens.dark
+              : DesignTokens.light,
+          child: MediaQuery(
+            data: MediaQueryData(
+              size: size,
+              disableAnimations: disableAnimations,
+              textScaler: TextScaler.linear(textScale),
+            ),
+            child: ColoredBox(
+              color:
+                  (brightness == Brightness.dark
+                          ? DesignTokens.dark
+                          : DesignTokens.light)
+                      .bgCanvas,
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: ValueListenableBuilder<int>(
+                  valueListenable: currentIndex,
+                  builder: (BuildContext context, int index, Widget? child) {
+                    return BottomNav(
+                      currentIndex: index,
+                      hidden: hidden,
+                      onSelect: (int value) => currentIndex.value = value,
+                    );
+                  },
+                ),
               ),
             ),
           ),
@@ -96,7 +101,7 @@ void main() {
       ];
   for (final ({double width, double dpr}) entry in alignmentCases) {
     testWidgets(
-      '${entry.width.toInt()}dp / DPR ${entry.dpr.toInt()} 等宽 Tab 与展开项对齐',
+      '${entry.width.toInt()}dp / DPR ${entry.dpr.toInt()} 选中项 1.4 权重加宽且槽位对齐',
       (WidgetTester tester) async {
         await _pumpNav(
           tester,
@@ -105,14 +110,14 @@ void main() {
           initialIndex: AppTab.explore.index,
         );
 
-        final Rect slotRect = tester.getRect(_tabKey(AppTab.explore.label));
-        final Rect iconRect = tester.getRect(_iconKey(AppTab.explore.label));
-        final Rect labelRect = tester.getRect(_labelKey(AppTab.explore.label));
+        final Rect slotRect = tester.getRect(_tabKey(AppTab.explore.id));
+        final Rect iconRect = tester.getRect(_iconKey(AppTab.explore.id));
+        final Rect labelRect = tester.getRect(_labelKey(AppTab.explore.id));
         expect(iconRect.center.dy, closeTo(slotRect.center.dy, 0.5));
         final Rect trayRect = tester.getRect(
           find
               .ancestor(
-                of: _tabKey(AppTab.explore.label),
+                of: _tabKey(AppTab.explore.id),
                 matching: find.byType(ClipRRect),
               )
               .first,
@@ -123,28 +128,30 @@ void main() {
         expect(labelRect.center.dy, closeTo(slotRect.center.dy, 0.5));
 
         final double activeWidth = tester
-            .getSize(_tabKey(AppTab.explore.label))
+            .getSize(_tabKey(AppTab.explore.id))
             .width;
         final double inactiveWidth = tester
-            .getSize(_tabKey(AppTab.home.label))
+            .getSize(_tabKey(AppTab.home.id))
             .width;
-        expect(activeWidth, closeTo(inactiveWidth, 0.5));
+        // 非严格等宽是有意设计（对齐 design-demo flex-grow 1.4）：
+        // 选中项与未选中项的宽度比应收敛到 1.4，其余槽位保持等宽。
+        expect(activeWidth / inactiveWidth, closeTo(1.4, 0.05));
 
         final List<double> slotCenters = <double>[
           for (final AppTab tab in AppTab.values)
-            tester.getCenter(_tabKey(tab.label)).dx,
+            tester.getCenter(_tabKey(tab.id)).dx,
         ];
         for (int index = 1; index < slotCenters.length; index++) {
           expect(slotCenters[index], greaterThan(slotCenters[index - 1]));
         }
 
-        final Size hitSize = tester.getSize(_tabKey(AppTab.explore.label));
+        final Size hitSize = tester.getSize(_tabKey(AppTab.explore.id));
         expect(hitSize.height, greaterThanOrEqualTo(48));
         expect(hitSize.width, greaterThanOrEqualTo(48));
 
         for (final AppTab tab in AppTab.values) {
           expect(
-            _labelFade(tester, tab.label).opacity.value,
+            _labelFade(tester, tab.id).opacity.value,
             tab == AppTab.explore ? 1 : 0,
             reason: '只有选中项显示文字',
           );
@@ -156,34 +163,34 @@ void main() {
 
   testWidgets('Tab 切换存在中间帧，文字在图标右侧淡入', (WidgetTester tester) async {
     final ValueNotifier<int> currentIndex = await _pumpNav(tester);
-    final Offset before = tester.getCenter(_iconKey(AppTab.explore.label));
-    expect(_labelFade(tester, AppTab.explore.label).opacity.value, 0);
+    final Offset before = tester.getCenter(_iconKey(AppTab.explore.id));
+    expect(_labelFade(tester, AppTab.explore.id).opacity.value, 0);
 
-    await tester.tap(_tabKey(AppTab.explore.label));
+    await tester.tap(_tabKey(AppTab.explore.id));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 
-    final Offset during = tester.getCenter(_iconKey(AppTab.explore.label));
+    final Offset during = tester.getCenter(_iconKey(AppTab.explore.id));
     final double duringLabelOpacity = _labelFade(
       tester,
-      AppTab.explore.label,
+      AppTab.explore.id,
     ).opacity.value;
     expect(during.dx, lessThan(before.dx - 1));
     expect(duringLabelOpacity, inExclusiveRange(0, 1));
     expect(
-      _labelFade(tester, AppTab.home.label).opacity.value,
+      _labelFade(tester, AppTab.home.id).opacity.value,
       inExclusiveRange(0, 1),
     );
 
     await tester.pumpAndSettle();
-    final Offset after = tester.getCenter(_iconKey(AppTab.explore.label));
+    final Offset after = tester.getCenter(_iconKey(AppTab.explore.id));
     expect((during.dx - after.dx).abs(), greaterThan(0.5));
     expect(currentIndex.value, AppTab.explore.index);
-    expect(_labelFade(tester, AppTab.explore.label).opacity.value, 1);
-    expect(_labelFade(tester, AppTab.home.label).opacity.value, 0);
+    expect(_labelFade(tester, AppTab.explore.id).opacity.value, 1);
+    expect(_labelFade(tester, AppTab.home.id).opacity.value, 0);
 
-    final Rect slotRect = tester.getRect(_tabKey(AppTab.explore.label));
-    final Rect labelRect = tester.getRect(_labelKey(AppTab.explore.label));
+    final Rect slotRect = tester.getRect(_tabKey(AppTab.explore.id));
+    final Rect labelRect = tester.getRect(_labelKey(AppTab.explore.id));
     expect(labelRect.left, greaterThanOrEqualTo(slotRect.left));
     expect(labelRect.right, lessThanOrEqualTo(slotRect.right + 0.5));
   });
@@ -199,7 +206,7 @@ void main() {
 
     for (final AppTab tab in AppTab.values) {
       expect(
-        _labelFade(tester, tab.label).opacity.value,
+        _labelFade(tester, tab.id).opacity.value,
         tab == AppTab.cabin ? 1 : 0,
       );
     }
@@ -208,30 +215,30 @@ void main() {
 
   testWidgets('重复点击当前 Tab 不产生位移动画', (WidgetTester tester) async {
     await _pumpNav(tester, initialIndex: AppTab.explore.index);
-    final Offset before = tester.getCenter(_iconKey(AppTab.explore.label));
+    final Offset before = tester.getCenter(_iconKey(AppTab.explore.id));
 
-    await tester.tap(_tabKey(AppTab.explore.label));
+    await tester.tap(_tabKey(AppTab.explore.id));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 
-    final Offset after = tester.getCenter(_iconKey(AppTab.explore.label));
+    final Offset after = tester.getCenter(_iconKey(AppTab.explore.id));
     expect(after.dx, closeTo(before.dx, 0.5));
     expect(after.dy, closeTo(before.dy, 0.5));
-    expect(_labelFade(tester, AppTab.explore.label).opacity.value, 1);
+    expect(_labelFade(tester, AppTab.explore.id).opacity.value, 1);
   });
 
   testWidgets('减弱动效时立即呈现最终选中状态', (WidgetTester tester) async {
     await _pumpNav(tester, disableAnimations: true);
 
-    await tester.tap(_tabKey(AppTab.explore.label));
+    await tester.tap(_tabKey(AppTab.explore.id));
     await tester.pump();
 
-    final Rect slotRect = tester.getRect(_tabKey(AppTab.explore.label));
-    final Rect iconRect = tester.getRect(_iconKey(AppTab.explore.label));
+    final Rect slotRect = tester.getRect(_tabKey(AppTab.explore.id));
+    final Rect iconRect = tester.getRect(_iconKey(AppTab.explore.id));
     expect(slotRect.center.dy, closeTo(iconRect.center.dy, 0.5));
-    expect(_labelFade(tester, AppTab.explore.label).opacity.value, 1);
+    expect(_labelFade(tester, AppTab.explore.id).opacity.value, 1);
     expect(
-      tester.widget<AnimatedOpacity>(_labelKey(AppTab.explore.label)).duration,
+      tester.widget<AnimatedOpacity>(_labelKey(AppTab.explore.id)).duration,
       Duration.zero,
     );
   });
@@ -244,8 +251,8 @@ void main() {
       initialIndex: AppTab.cabin.index,
     );
 
-    final Rect slotRect = tester.getRect(_tabKey(AppTab.cabin.label));
-    final Rect labelRect = tester.getRect(_labelKey(AppTab.cabin.label));
+    final Rect slotRect = tester.getRect(_tabKey(AppTab.cabin.id));
+    final Rect labelRect = tester.getRect(_labelKey(AppTab.cabin.id));
     expect(labelRect.left, greaterThanOrEqualTo(slotRect.left));
     expect(labelRect.right, lessThanOrEqualTo(slotRect.right + 0.5));
     expect(tester.takeException(), isNull);
@@ -287,7 +294,7 @@ void main() {
       final AnimatedContainer activeItem = tester.widget<AnimatedContainer>(
         find
             .descendant(
-              of: _tabKey(AppTab.home.label),
+              of: _tabKey(AppTab.home.id),
               matching: find.byType(AnimatedContainer),
             )
             .first,
@@ -297,7 +304,7 @@ void main() {
       expect(decoration.borderRadius, BorderRadius.circular(28));
 
       final SvgPicture icon = tester.widget<SvgPicture>(
-        _iconKey(AppTab.home.label),
+        _iconKey(AppTab.home.id),
       );
       expect(icon.bytesLoader, isA<SvgAssetLoader>());
       expect(
@@ -313,14 +320,14 @@ void main() {
       await _pumpNav(tester, initialIndex: AppTab.archive.index);
 
       final SemanticsNode selected = tester.getSemantics(
-        _tabKey(AppTab.archive.label),
+        _tabKey(AppTab.archive.id),
       );
       expect(selected.flagsCollection.isButton, isTrue);
       expect(selected.flagsCollection.isSelected, Tristate.isTrue);
-      expect(selected.label, AppTab.archive.label);
+      expect(selected.label, '足迹');
 
       final SemanticsNode unselected = tester.getSemantics(
-        _tabKey(AppTab.home.label),
+        _tabKey(AppTab.home.id),
       );
       expect(unselected.flagsCollection.isButton, isTrue);
       expect(unselected.flagsCollection.isSelected, Tristate.isFalse);

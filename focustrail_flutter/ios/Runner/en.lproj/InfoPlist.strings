@@ -1,0 +1,4 @@
+/* 应用名（品牌名四语言一致）与原生权限文案；随系统语言生效。 */
+"CFBundleDisplayName" = "FocusTrail";
+"CFBundleName" = "FocusTrail";
+"NSPhotoLibraryAddUsageDescription" = "Saves your focus posters and encounter postcards to your photo library.";

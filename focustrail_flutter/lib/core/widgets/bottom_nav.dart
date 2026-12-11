@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../l10n/generated/app_localizations.dart';
 import '../navigation/app_tab.dart';
 import '../theme/text_styles.dart';
 
@@ -269,12 +270,13 @@ class _NavItemState extends State<_NavItem> {
         ? BottomNav._fadeDuration
         : Duration.zero;
     final bool showInteraction = _hovered || _focusNode.hasFocus;
+    final String tabLabel = widget.tab.label(AppLocalizations.of(context));
 
     return Semantics(
-      key: ValueKey<String>('nav-tab-${widget.tab.label}'),
+      key: ValueKey<String>('nav-tab-${widget.tab.id}'),
       button: true,
       selected: widget.active,
-      label: widget.tab.label,
+      label: tabLabel,
       excludeSemantics: true,
       child: Focus(
         focusNode: _focusNode,
@@ -330,7 +332,7 @@ class _NavItemState extends State<_NavItem> {
                             : (showInteraction ? 0.85 : 0.64),
                         child: SvgPicture.asset(
                           widget.tab.iconAsset,
-                          key: ValueKey<String>('nav-icon-${widget.tab.label}'),
+                          key: ValueKey<String>('nav-icon-${widget.tab.id}'),
                           width: BottomNav._iconSize,
                           height: BottomNav._iconSize,
                           fit: BoxFit.contain,
@@ -344,9 +346,7 @@ class _NavItemState extends State<_NavItem> {
                         duration: expandDuration,
                         curve: BottomNav._expandCurve,
                         child: AnimatedOpacity(
-                          key: ValueKey<String>(
-                            'nav-label-${widget.tab.label}',
-                          ),
+                          key: ValueKey<String>('nav-label-${widget.tab.id}'),
                           opacity: widget.active ? 1 : 0,
                           duration: fadeDuration,
                           curve: Curves.easeOut,
@@ -357,7 +357,7 @@ class _NavItemState extends State<_NavItem> {
                                 maxWidth: BottomNav._labelMaxWidth,
                               ),
                               child: Text(
-                                widget.tab.label,
+                                tabLabel,
                                 maxLines: 1,
                                 softWrap: false,
                                 // 空间不足时溢出绘制而非裁剪（对应 demo

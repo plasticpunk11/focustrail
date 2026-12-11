@@ -20,6 +20,7 @@ final class RouteDetailOverlay extends AppOverlay {
   final String routeId;
 
   @override
+  // i18n-ignore（调试可读标题，暂无 UI 消费方；键设计后接入 l10n）
   String get title => '路线详情';
 }
 
@@ -29,6 +30,7 @@ final class DepartureConfigOverlay extends AppOverlay {
   final String routeId;
 
   @override
+  // i18n-ignore（调试可读标题，暂无 UI 消费方；键设计后接入 l10n）
   String get title => '出发配置';
 }
 
@@ -39,6 +41,7 @@ final class PartyCreateOverlay extends AppOverlay {
   final String routeId;
 
   @override
+  // i18n-ignore（调试可读标题，暂无 UI 消费方；键设计后接入 l10n）
   String get title => '结伴徒步';
 }
 
@@ -47,6 +50,7 @@ final class PartyWaitingOverlay extends AppOverlay {
   const PartyWaitingOverlay();
 
   @override
+  // i18n-ignore（调试可读标题，暂无 UI 消费方；键设计后接入 l10n）
   String get title => '邀请等待厅';
 }
 
@@ -70,6 +74,7 @@ final class FocusSessionOverlay extends AppOverlay {
   int? get restoredSnapshotSavedAtMs => restoredSnapshot?.savedAtMs;
 
   @override
+  // i18n-ignore（调试可读标题，暂无 UI 消费方；键设计后接入 l10n）
   String get title => '专注会话';
 }
 
@@ -80,6 +85,7 @@ final class PartySettleOverlay extends AppOverlay {
   final SettlementResult result;
 
   @override
+  // i18n-ignore（调试可读标题，暂无 UI 消费方；键设计后接入 l10n）
   String get title => '结伴合影';
 }
 
@@ -89,6 +95,7 @@ final class SettlementOverlay extends AppOverlay {
   final SettlementResult result;
 
   @override
+  // i18n-ignore（调试可读标题，暂无 UI 消费方；键设计后接入 l10n）
   String get title => '结算';
 }
 
@@ -99,6 +106,7 @@ final class TrekReportOverlay extends AppOverlay {
   final String trekId;
 
   @override
+  // i18n-ignore（调试可读标题，暂无 UI 消费方；键设计后接入 l10n）
   String get title => '旅程报告';
 }
 
@@ -106,6 +114,7 @@ final class StoreOverlay extends AppOverlay {
   const StoreOverlay();
 
   @override
+  // i18n-ignore（调试可读标题，暂无 UI 消费方；键设计后接入 l10n）
   String get title => '商店';
 }
 
@@ -113,6 +122,7 @@ final class CozyWardrobeOverlay extends AppOverlay {
   const CozyWardrobeOverlay();
 
   @override
+  // i18n-ignore（调试可读标题，暂无 UI 消费方；键设计后接入 l10n）
   String get title => '我的衣柜';
 }
 
@@ -120,13 +130,18 @@ final class CozyCollectiblesOverlay extends AppOverlay {
   const CozyCollectiblesOverlay();
 
   @override
+  // i18n-ignore（调试可读标题，暂无 UI 消费方；键设计后接入 l10n）
   String get title => '卧室收集品';
 }
 
 final class CozyDiaryOverlay extends AppOverlay {
-  const CozyDiaryOverlay();
+  const CozyDiaryOverlay({this.initialTrailEntryId});
+
+  /// 打卡后直接定位到某条日记（可选）。
+  final String? initialTrailEntryId;
 
   @override
+  // i18n-ignore（调试可读标题，暂无 UI 消费方；键设计后接入 l10n）
   String get title => '生活日记';
 }
 
@@ -136,6 +151,7 @@ final class CozyChestRewardOverlay extends AppOverlay {
   final CozyReward reward;
 
   @override
+  // i18n-ignore（调试可读标题，暂无 UI 消费方；键设计后接入 l10n）
   String get title => '惊喜宝箱';
 }
 
@@ -143,13 +159,17 @@ final class SettingsOverlay extends AppOverlay {
   const SettingsOverlay();
 
   @override
+  // i18n-ignore（调试可读标题，暂无 UI 消费方；键设计后接入 l10n）
   String get title => '设置';
 }
 
 /// 3 本图鉴。
 enum BookKind {
+  // i18n-ignore（调试可读标题，暂无 UI 消费方；键设计后接入 l10n）
   souvenir('纪念品'),
+  // i18n-ignore（调试可读标题，暂无 UI 消费方；键设计后接入 l10n）
   achievement('成就'),
+  // i18n-ignore（调试可读标题，暂无 UI 消费方；键设计后接入 l10n）
   encounter('奇遇');
 
   const BookKind(this.label);
@@ -158,18 +178,25 @@ enum BookKind {
 }
 
 final class BookOverlay extends AppOverlay {
-  const BookOverlay({required this.kind});
+  const BookOverlay({required this.kind, this.initialEncounterId});
 
   final BookKind kind;
 
+  /// 打卡后直接定位到某条奇遇（可选）；仅 encounter 图鉴使用。
+  final String? initialEncounterId;
+
   @override
+  // i18n-ignore（调试可读标题，暂无 UI 消费方；键设计后接入 l10n）
   String get title => '${kind.label}图鉴';
 }
 
 /// 基地三件套（日记本 / 影集 / 基地手账）。
 enum BaseModalKind {
+  // i18n-ignore（调试可读标题，暂无 UI 消费方；键设计后接入 l10n）
   journal('日记本'),
+  // i18n-ignore（调试可读标题，暂无 UI 消费方；键设计后接入 l10n）
   photo('影集'),
+  // i18n-ignore（调试可读标题，暂无 UI 消费方；键设计后接入 l10n）
   handbook('基地手账');
 
   const BaseModalKind(this.label);
@@ -178,9 +205,12 @@ enum BaseModalKind {
 }
 
 final class BaseModalOverlay extends AppOverlay {
-  const BaseModalOverlay({required this.kind});
+  const BaseModalOverlay({required this.kind, this.initialPhotoId});
 
   final BaseModalKind kind;
+
+  /// 打卡后直接定位到某张照片（可选）；仅 photo 影集使用。
+  final String? initialPhotoId;
 
   @override
   String get title => kind.label;

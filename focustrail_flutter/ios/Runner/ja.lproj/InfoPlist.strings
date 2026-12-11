@@ -1,0 +1,4 @@
+/* アプリ名（ブランド名は4言語共通）と権限の説明文。 */
+"CFBundleDisplayName" = "FocusTrail";
+"CFBundleName" = "FocusTrail";
+"NSPhotoLibraryAddUsageDescription" = "集中のポスターと出会いのポストカードを写真ライブラリに保存します。";

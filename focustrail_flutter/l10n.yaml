@@ -1,0 +1,7 @@
+# gen-l10n 配置（Flutter 3.50 起 synthetic-package 已废弃，生成物落 output-dir 并入库）
+arb-dir: lib/l10n/arb
+template-arb-file: app_zh.arb
+output-localization-file: app_localizations.dart
+output-dir: lib/l10n/generated
+nullable-getter: false
+untranslated-messages-file: lib/l10n/arb/untranslated.json
