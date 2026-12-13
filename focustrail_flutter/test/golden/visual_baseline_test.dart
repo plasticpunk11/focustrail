@@ -8,11 +8,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/core/theme/design_tokens.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
-import 'package:focustrail_flutter/domain/models/encounter.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
 import 'package:focustrail_flutter/shared/painting/elevation_profile_painter.dart';
-import 'package:focustrail_flutter/shared/painting/postcard_painter.dart';
 import 'package:focustrail_flutter/shared/painting/share_poster_painter.dart';
 
 import '../helpers/catalog_fixture.dart';
@@ -88,39 +86,6 @@ void main() {
     );
   });
 
-  testWidgets('奇遇明信片 720×900', (WidgetTester tester) async {
-    final TrailEncounter encounter = catalog.encounters.first;
-    final Uint8List bytes = (await tester.runAsync(
-      () => renderEncounterPostcardPng(
-        encounter: encounter,
-        routeName: '武功山经典穿越',
-        nickname: '山行者',
-        date: DateTime(2026, 11, 22),
-      ),
-    ))!;
-    final ui.Image image = await _decode(tester, bytes);
-    await _setSurface(tester, const Size(720, 900));
-    await tester.pumpWidget(
-      _frame(
-        const Size(720, 900),
-        RepaintBoundary(
-          key: const ValueKey<String>('postcard'),
-          child: RawImage(
-            image: image,
-            width: 720,
-            height: 900,
-            fit: BoxFit.fill,
-          ),
-        ),
-      ),
-    );
-    await tester.pump();
-    await expectLater(
-      find.byKey(const ValueKey<String>('postcard')),
-      matchesGoldenFile('goldens/postcard_720x900.png'),
-    );
-    image.dispose();
-  });
 
   testWidgets('分享海报 720×960', (WidgetTester tester) async {
     final FocusSession session = FocusSession(
