@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/core/overlay/overlay_controller.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
+import 'package:focustrail_flutter/data/repositories/journal_repository.dart';
 import 'package:focustrail_flutter/data/repositories/settings_repository.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/user_settings.dart';
+import 'package:focustrail_flutter/domain/services/journal_store.dart';
 import 'package:focustrail_flutter/features/settings/ui/settings_view.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
+import '../../data/journal_repository_test.dart' show testJournalEditor;
 import '../../helpers/app_harness.dart';
 import '../../helpers/sqlite_native.dart';
 
@@ -92,6 +95,10 @@ void main() {
 
   testWidgets('设置：清空全部数据 → 空态；重置 demo → 恢复 seed', (WidgetTester tester) async {
     final AppHarness harness = await openSettings(tester);
+    final journal = JournalRepository(harness.db);
+    await journal.savePage(testJournalEditor());
+    await journal.claimAchievement('ach-first-journal');
+    await journal.recordCreativeEvent(JournalCreativeEvent.export);
 
     final Finder clearEntry = find.text('清空全部数据');
     final Finder settingsScroll = find.descendant(
@@ -107,22 +114,21 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(clearEntry);
     await tester.pumpAndSettle();
-    expect(find.text('确认清空全部旅程、日记与照片？'), findsOneWidget);
+    expect(find.text('确认清空全部旅程数据？'), findsOneWidget);
     await tester.tap(find.text('清空'));
     await tester.pumpAndSettle();
 
     expect((await harness.db.select(harness.db.treks).get()).length, 0);
-    expect(
-      (await harness.db.select(harness.db.journalEntries).get()).length,
-      0,
-    );
-    expect((await harness.db.select(harness.db.tripPhotos).get()).length, 0);
+    expect((await journal.getPages()).pages, isEmpty);
+    expect(await journal.getDraft(), isNull);
+    expect(await journal.getClaimedAchievements(), isEmpty);
+    expect((await journal.getCreativeStats()).exportCount, 0);
     final AppStateRow state = await harness.db
         .select(harness.db.appState)
         .getSingle();
     expect(state.hasSeenOnboarding, isTrue, reason: '清空后仍保持已看过引导');
 
-    // 重置 demo：恢复 4 条 trek / 3 篇日记 / 4 张照片。
+    // 重置 demo：恢复 4 条 trek。
     final Finder resetEntry = find.text('重置 Demo 数据');
     await tester.scrollUntilVisible(
       resetEntry,
@@ -137,10 +143,5 @@ void main() {
     await tester.pumpAndSettle();
 
     expect((await harness.db.select(harness.db.treks).get()).length, 4);
-    expect(
-      (await harness.db.select(harness.db.journalEntries).get()).length,
-      3,
-    );
-    expect((await harness.db.select(harness.db.tripPhotos).get()).length, 4);
   });
 }

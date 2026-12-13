@@ -2,7 +2,6 @@ import 'package:flutter/widgets.dart';
 
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/text_styles.dart';
-import '../../../l10n/generated/app_localizations.dart';
 
 // 头像 / 徒步小人线描已下沉到 shared，供地图与专注页跨 feature 复用；
 // 这里再导出，保持等待厅 / 创建房间既有的 `import 'party_widgets.dart'` 不变。
@@ -95,7 +94,6 @@ class PartySizeSegment extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
     final DesignTokens tokens = context.tokens;
     return Row(
       children: <Widget>[
@@ -105,7 +103,7 @@ class PartySizeSegment extends StatelessWidget {
             child: Semantics(
               button: true,
               selected: sizes[i] == selected,
-              label: l10n.partySizeOption(sizes[i]),
+              label: '${sizes[i]} 人',
               child: GestureDetector(
                 onTap: () => onChanged(sizes[i]),
                 behavior: HitTestBehavior.opaque,
@@ -125,7 +123,7 @@ class PartySizeSegment extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    l10n.partySizeOption(sizes[i]),
+                    '${sizes[i]} 人',
                     style: AppTextStyles.mono(
                       size: 16,
                       weight: FontWeight.w600,
@@ -172,7 +170,10 @@ class PartySectionLabel extends StatelessWidget {
             color: tokens.inkSecondary,
           ),
         ),
-        if (trailing != null) ...<Widget>[const Spacer(), trailing!],
+        if (trailing != null) ...<Widget>[
+          const Spacer(),
+          trailing!,
+        ],
       ],
     );
   }

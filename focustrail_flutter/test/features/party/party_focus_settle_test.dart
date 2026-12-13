@@ -8,10 +8,8 @@ import 'package:focustrail_flutter/core/services/notification_providers.dart';
 import 'package:focustrail_flutter/core/services/notification_service_base.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
 import 'package:focustrail_flutter/data/providers_io.dart';
-import 'package:focustrail_flutter/data/repositories/settings_repository.dart';
 import 'package:focustrail_flutter/data/seed/demo_seeder.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
-import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/party.dart';
 import 'package:focustrail_flutter/features/focus_session/ui/focus_session_view.dart';
 import 'package:focustrail_flutter/features/party/ui/party_settle_view.dart';
@@ -55,11 +53,6 @@ void main() {
       db: db,
       catalog: catalog,
     ).seed(now: now, hasSeenOnboarding: true);
-    // 断言走 zh 文案：覆盖 seed 写入的语言偏好（与 app_harness 同法）。
-    final SettingsRepository settingsRepository = SettingsRepository(db);
-    await settingsRepository.save(
-      (await settingsRepository.get()).copyWith(locale: AppLocalePref.zh),
-    );
 
     final ProviderContainer container = ProviderContainer(
       overrides: <Override>[
@@ -125,7 +118,10 @@ void main() {
     await tester.tap(find.byKey(const Key('focus-settle-confirm')));
 
     // 进入结伴合影（多人结算）。
-    await _pumpUntil(tester, () => find.text('生成结伴合影').evaluate().isNotEmpty);
+    await _pumpUntil(
+      tester,
+      () => find.text('生成结伴合影').evaluate().isNotEmpty,
+    );
     await tester.pumpAndSettle();
 
     expect(find.byType(PartySettleView), findsOneWidget);

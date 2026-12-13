@@ -16,7 +16,6 @@ import '../../../core/widgets/app_spinner.dart';
 import '../../../domain/models/party.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/settlement_result.dart';
-import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/painting/export.dart';
 import '../../../shared/painting/party_poster_painter.dart';
 import '../../../shared/party/party_avatar.dart';
@@ -62,11 +61,9 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
     final OverlayController overlay = ref.read(
       overlayControllerProvider.notifier,
     );
-    // 先关层再 reset：反过来的话结算页会在重建时读到 party==null，
-    // 闪一帧「已结束」占位（A3-party-07）。
+    _resetParty();
     overlay.closeIfContains<PartySettleOverlay>();
     overlay.closeIfContains<SettlementOverlay>();
-    _resetParty();
     overlay.open(PartyCreateOverlay(routeId: routeId));
   }
 
@@ -74,9 +71,9 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
     final OverlayController overlay = ref.read(
       overlayControllerProvider.notifier,
     );
+    _resetParty();
     overlay.closeIfContains<PartySettleOverlay>();
     overlay.closeIfContains<SettlementOverlay>();
-    _resetParty();
     context.go(AppTab.home.path);
   }
 
@@ -84,40 +81,19 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
     if (_posterBusy) return;
     setState(() => _posterBusy = true);
     try {
-      final AppLocalizations l10n = AppLocalizations.of(context);
-      final DateTime now = DateTime.now();
-      final String dateStr = '${now.year}.${pad2(now.month)}.${pad2(now.day)}';
       final Uint8List bytes = await renderPartyPosterPng(
         route: _result.route,
         members: summary.posterMembers,
         teamTotalMeters: summary.teamTotalMeters,
         partnerCount: summary.partnerCount,
         progressPct: summary.progressPct,
-        heroLabel: l10n.partySettleHeroLabel,
-        metaText: l10n.posterPartyMeta(
-          dateStr,
-          summary.partnerCount,
-          _result.route.distanceKm.toStringAsFixed(1),
-        ),
-        progressText: l10n.posterPartyProgress(
-          summary.progressPct.toStringAsFixed(1),
-        ),
-        walkedText: l10n.partySettleTeamWalked(
-          formatDistance(summary.teamTotalMeters),
-        ),
-        failureText: l10n.posterPartyFailed,
-        date: now,
+        date: DateTime.now(),
       );
       if (!mounted) return;
       setState(() => _posterBytes = bytes);
     } on Object catch (error) {
       if (mounted) {
-        showAppToast(
-          context,
-          message: AppLocalizations.of(
-            context,
-          ).partySettlePosterFailed('$error'),
-        );
+        showAppToast(context, message: '结伴合影生成失败：$error');
       }
     } finally {
       if (mounted) setState(() => _posterBusy = false);
@@ -135,19 +111,9 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
             'focustrail-party-${_result.route.id}-'
             '${DateTime.now().millisecondsSinceEpoch}',
       );
-      if (mounted) {
-        showAppToast(
-          context,
-          message: AppLocalizations.of(context).settlementSavedToGallery,
-        );
-      }
+      if (mounted) showAppToast(context, message: '已保存到相册');
     } on Object catch (error) {
-      if (mounted) {
-        showAppToast(
-          context,
-          message: AppLocalizations.of(context).settlementSaveFailed('$error'),
-        );
-      }
+      if (mounted) showAppToast(context, message: '保存失败：$error');
     } finally {
       if (mounted) setState(() => _posterBusy = false);
     }
@@ -161,24 +127,18 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
       await sharePng(
         bytes,
         name: 'focustrail-party-${_result.route.id}',
-        text: AppLocalizations.of(context).partySettleShareText(
-          _result.route.name,
-          formatDistance(summary.teamTotalMeters),
-        ),
+        text:
+            '${_result.route.name} · '
+            '今天，我们一起走了 ${formatDistance(summary.teamTotalMeters)}',
       );
     } on Object catch (error) {
-      if (mounted) {
-        showAppToast(
-          context,
-          message: AppLocalizations.of(context).settlementShareFailed('$error'),
-        );
-      }
+      if (mounted) showAppToast(context, message: '分享失败：$error');
     } finally {
       if (mounted) setState(() => _posterBusy = false);
     }
   }
 
-  _PartySummary _summary(PartyState party, AppLocalizations l10n) {
+  _PartySummary _summary(PartyState party) {
     final Map<String, PartyMember> byId = <String, PartyMember>{
       for (final PartyMember member in party.members) member.memberId: member,
     };
@@ -196,36 +156,34 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
 
     final List<PartyPosterMember> posterMembers = <PartyPosterMember>[
       PartyPosterMember(
-        nickname: self?.nickname ?? l10n.settingsDefaultNickname,
+        nickname: self?.nickname ?? '山行者',
         runMeters: selfRun,
         isSelf: true,
         avatarId: self?.avatarId ?? 'dark',
-        subtitle: l10n.partySettleSelfSubtitle,
+        subtitle: '队长 · 全程在线',
       ),
       for (final TeammateSnapshot t in party.teammates)
         PartyPosterMember(
-          nickname:
-              byId[t.memberId]?.nickname ?? l10n.focusSessionTeammateFallback,
+          nickname: byId[t.memberId]?.nickname ?? '队友',
           runMeters: t.runWalkedMeters,
           isSelf: false,
           avatarId: byId[t.memberId]?.avatarId ?? 'soft',
-          subtitle: _statusSubtitle(l10n, t.status),
+          subtitle: _statusSubtitle(t.status),
         ),
     ];
 
     final List<_PartyRowData> rows = <_PartyRowData>[
       _PartyRowData(
-        nickname: self?.nickname ?? l10n.settingsDefaultNickname,
-        subtitle: l10n.partySettleSelfSubtitle,
+        nickname: self?.nickname ?? '山行者',
+        subtitle: '队长 · 全程在线',
         avatarId: self?.avatarId ?? 'dark',
         isSelf: true,
         runMeters: selfRun,
       ),
       for (final TeammateSnapshot t in party.teammates)
         _PartyRowData(
-          nickname:
-              byId[t.memberId]?.nickname ?? l10n.focusSessionTeammateFallback,
-          subtitle: _statusSubtitle(l10n, t.status),
+          nickname: byId[t.memberId]?.nickname ?? '队友',
+          subtitle: _statusSubtitle(t.status),
           avatarId: byId[t.memberId]?.avatarId ?? 'soft',
           isSelf: false,
           runMeters: t.runWalkedMeters,
@@ -233,10 +191,6 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
     ];
 
     // 共同专注：在线成员（不含离线）本场平均有效分钟。
-    //
-    // 口径说明：本机分钟取 `session.effectiveSeconds`（唯一权威值）；
-    // 队友只上报里程，分钟按 `kMetersPerFocusMinute` 反推——两条链无法
-    // 合并成同一字段，这里显式写清而不是再各算一套（A3-party-03）。
     final double selfMinutes = _result.session.effectiveSeconds / 60;
     double minutesSum = selfMinutes;
     int onlineCount = 1;
@@ -258,18 +212,16 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
     );
   }
 
-  static String _statusSubtitle(AppLocalizations l10n, TeammateStatus status) =>
-      switch (status) {
-        TeammateStatus.focusing => l10n.partySettleStatusFocusing,
-        TeammateStatus.resting => l10n.partySettleStatusResting,
-        TeammateStatus.arrived => l10n.partySettleStatusArrived,
-        TeammateStatus.offline => l10n.partySettleStatusOffline,
-        TeammateStatus.joined => l10n.partySettleStatusJoined,
-      };
+  static String _statusSubtitle(TeammateStatus status) => switch (status) {
+    TeammateStatus.focusing => '一路专注',
+    TeammateStatus.resting => '中途在路边歇了一会儿',
+    TeammateStatus.arrived => '已抵达终点',
+    TeammateStatus.offline => '离线',
+    TeammateStatus.joined => '中途加入 · 从起点出发',
+  };
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
     final DesignTokens tokens = context.tokens;
     final PartyState? party = ref.watch(partyControllerProvider);
 
@@ -281,12 +233,15 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               Text(
-                l10n.partySettleEnded,
-                style: AppTextStyles.sans(size: 14, color: tokens.inkSecondary),
+                '队伍已结束',
+                style: AppTextStyles.sans(
+                  size: 14,
+                  color: tokens.inkSecondary,
+                ),
               ),
               const SizedBox(height: 12),
               AppButton(
-                label: l10n.partySettleGoHome,
+                label: '回到旅程',
                 variant: AppButtonVariant.ghost,
                 onPressed: _goHome,
               ),
@@ -296,12 +251,12 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
       );
     }
 
-    final _PartySummary summary = _summary(party, l10n);
+    final _PartySummary summary = _summary(party);
     final String startLabel = _result.route.milestones.isEmpty
-        ? l10n.exploreMilestoneStart
+        ? '起点'
         : _result.route.milestones.first.name;
     final String finishLabel = _result.route.milestones.isEmpty
-        ? l10n.exploreMilestoneFinish
+        ? '终点'
         : _result.route.milestones.last.name;
 
     return ColoredBox(
@@ -331,9 +286,7 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
                     _PartyMemberList(rows: summary.rows, tokens: tokens),
                     const SizedBox(height: 18),
                     Text(
-                      l10n.partySettleTeamWalked(
-                        formatDistance(summary.teamTotalMeters),
-                      ),
+                      '今天，你们一起走了 ${formatDistance(summary.teamTotalMeters)}',
                       textAlign: TextAlign.center,
                       style: AppTextStyles.editorial(
                         size: 15,
@@ -423,8 +376,9 @@ class _PartyHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
     final DateTime now = DateTime.now();
+    final String dateStr =
+        '${now.year}.${pad2(now.month)}.${pad2(now.day)}';
     const double avatarSize = 58;
     const double overlap = 12;
     final double rowWidth = members.isEmpty
@@ -448,7 +402,7 @@ class _PartyHero extends StatelessWidget {
       child: Column(
         children: <Widget>[
           Text(
-            l10n.partySettleHeroLabel,
+            '结伴合影 · PARTY TREK',
             style: AppTextStyles.mono(
               size: 9.5,
               letterSpacing: 2.6,
@@ -476,7 +430,7 @@ class _PartyHero extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            l10n.partySettleHeroTitle(route.name),
+            '${route.name} · 一起走过的路',
             textAlign: TextAlign.center,
             style: AppTextStyles.sans(
               size: 22,
@@ -487,11 +441,8 @@ class _PartyHero extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            l10n.partySettleHeroMeta(
-              now,
-              partnerCount,
-              route.distanceKm.toStringAsFixed(1),
-            ),
+            '$dateStr · $partnerCount 人同行 · '
+            '${route.distanceKm.toStringAsFixed(1)}km',
             style: AppTextStyles.mono(
               size: 11.5,
               color: const Color(0xB3FFFFFF),
@@ -550,7 +501,6 @@ class _PartyStatsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -564,22 +514,22 @@ class _PartyStatsCard extends StatelessWidget {
             children: <Widget>[
               _StatItem(
                 value: formatDistance(summary.teamTotalMeters),
-                label: l10n.partySettleTotalDistance,
+                label: '队伍总里程',
                 tokens: tokens,
               ),
               _StatItem(
                 value: '${summary.avgFocusMinutes} min',
-                label: l10n.partySettleAvgFocus,
+                label: '共同专注',
                 tokens: tokens,
               ),
               _StatItem(
-                value: l10n.partySizeOption(summary.partnerCount),
-                label: l10n.partySettlePartners,
+                value: '${summary.partnerCount} 人',
+                label: '同行伙伴',
                 tokens: tokens,
               ),
               _StatItem(
                 value: '${summary.progressPct.toStringAsFixed(1)}%',
-                label: l10n.partySettleProgress,
+                label: '队伍进度',
                 tokens: tokens,
               ),
             ],
@@ -587,11 +537,9 @@ class _PartyStatsCard extends StatelessWidget {
           const SizedBox(height: 16),
           _ProgressStrip(
             factor: (summary.progressPct / 100).clamp(0.0, 1.0),
-            leftLabel: l10n.partySettleStartLabel(startLabel),
-            rightLabel: l10n.partySettleProgressLabel(
-              finishLabel,
-              summary.progressPct.toStringAsFixed(1),
-            ),
+            leftLabel: '$startLabel · 起点',
+            rightLabel:
+                '$finishLabel · 已行 ${summary.progressPct.toStringAsFixed(1)}%',
             tokens: tokens,
           ),
         ],
@@ -695,7 +643,10 @@ class _ProgressStrip extends StatelessWidget {
             const Spacer(),
             Text(
               rightLabel,
-              style: AppTextStyles.mono(size: 10.5, color: tokens.inkSecondary),
+              style: AppTextStyles.mono(
+                size: 10.5,
+                color: tokens.inkSecondary,
+              ),
             ),
           ],
         ),
@@ -712,7 +663,6 @@ class _PartyMemberList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
     return Container(
       decoration: BoxDecoration(
         color: tokens.bgSurface,
@@ -722,9 +672,13 @@ class _PartyMemberList extends StatelessWidget {
       child: Column(
         children: <Widget>[
           for (int i = 0; i < rows.length; i++) ...<Widget>[
-            if (i > 0) Container(height: 1, color: tokens.hairline),
+            if (i > 0)
+              Container(height: 1, color: tokens.hairline),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 12,
+              ),
               child: Row(
                 children: <Widget>[
                   PartyAvatar(avatarId: rows[i].avatarId, size: 34),
@@ -736,7 +690,7 @@ class _PartyMemberList extends StatelessWidget {
                       children: <Widget>[
                         Text(
                           rows[i].isSelf
-                              ? l10n.partyMemberSelfName(rows[i].nickname)
+                              ? '${rows[i].nickname}（我）'
                               : rows[i].nickname,
                           style: AppTextStyles.sans(
                             size: 12.5,
@@ -790,7 +744,6 @@ class _BottomActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
     return Container(
       padding: EdgeInsets.fromLTRB(
         16,
@@ -814,7 +767,7 @@ class _BottomActions extends StatelessWidget {
         children: <Widget>[
           AppButton(
             key: const Key('party-settle-generate'),
-            label: l10n.partySettleGeneratePoster,
+            label: '生成结伴合影',
             expand: true,
             icon: const Icon(LucideIcons.download, size: 16),
             onPressed: busy ? null : onPoster,
@@ -825,7 +778,7 @@ class _BottomActions extends StatelessWidget {
               Expanded(
                 child: AppButton(
                   key: const Key('party-settle-again'),
-                  label: l10n.settlementAgain,
+                  label: '再来一次',
                   variant: AppButtonVariant.ghost,
                   expand: true,
                   onPressed: onAgain,
@@ -835,7 +788,7 @@ class _BottomActions extends StatelessWidget {
               Expanded(
                 child: AppButton(
                   key: const Key('party-settle-home'),
-                  label: l10n.partySettleGoHome,
+                  label: '回到旅程',
                   variant: AppButtonVariant.ghost,
                   expand: true,
                   onPressed: onHome,
@@ -868,7 +821,6 @@ class _PosterPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
     return Positioned.fill(
       child: GestureDetector(
         onTap: onClose,
@@ -894,7 +846,7 @@ class _PosterPreview extends StatelessWidget {
                         children: <Widget>[
                           Expanded(
                             child: AppButton(
-                              label: l10n.partySettleSaveToGallery,
+                              label: '保存到相册',
                               variant: AppButtonVariant.outline,
                               height: 44,
                               expand: true,
@@ -905,7 +857,7 @@ class _PosterPreview extends StatelessWidget {
                           const SizedBox(width: 10),
                           Expanded(
                             child: AppButton(
-                              label: l10n.commonShare,
+                              label: '分享',
                               height: 44,
                               expand: true,
                               icon: const Icon(LucideIcons.share, size: 15),
@@ -916,7 +868,7 @@ class _PosterPreview extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       AppButton(
-                        label: l10n.commonClose,
+                        label: '关闭',
                         variant: AppButtonVariant.ghost,
                         onPressed: onClose,
                       ),

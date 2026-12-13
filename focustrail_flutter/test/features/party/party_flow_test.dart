@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/core/overlay/overlay_controller.dart';
-import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/party.dart';
 import 'package:focustrail_flutter/shared/party/party_controller.dart';
 
@@ -16,7 +15,6 @@ void main() {
     final AppHarness harness = await pumpSeededApp(
       tester,
       size: const Size(390, 1600),
-      locale: AppLocalePref.zh,
     );
 
     harness.container
@@ -65,7 +63,6 @@ void main() {
     final AppHarness harness = await pumpSeededApp(
       tester,
       size: const Size(390, 1600),
-      locale: AppLocalePref.zh,
     );
 
     harness.container
@@ -110,7 +107,6 @@ void main() {
     final AppHarness harness = await pumpSeededApp(
       tester,
       size: const Size(390, 1600),
-      locale: AppLocalePref.zh,
     );
 
     harness.container
@@ -124,9 +120,7 @@ void main() {
 
     expect(find.text('创建房间并邀请'), findsOneWidget);
     expect(
-      harness.container
-          .read(overlayControllerProvider)
-          .contains<PartyCreateOverlay>(),
+      harness.container.read(overlayControllerProvider).contains<PartyCreateOverlay>(),
       isTrue,
     );
 
@@ -139,7 +133,6 @@ void main() {
     final AppHarness harness = await pumpSeededApp(
       tester,
       size: const Size(390, 1600),
-      locale: AppLocalePref.zh,
     );
 
     harness.container
@@ -170,7 +163,6 @@ void main() {
     final AppHarness harness = await pumpSeededApp(
       tester,
       size: const Size(390, 1800),
-      locale: AppLocalePref.zh,
     );
 
     final Finder banner = find.byKey(const Key('home-party-banner'));

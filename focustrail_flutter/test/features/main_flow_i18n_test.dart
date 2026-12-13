@@ -115,7 +115,7 @@ void main() {
             prevWalkedMeters: 0,
             newWalkedMeters: 300,
             newlyHitMilestones: const [],
-            newlyUnlockedEncounters: const [],
+
             newlyGeneratedJournals: const [],
             newlyCapturedPhotos: const [],
             justFinished: false,

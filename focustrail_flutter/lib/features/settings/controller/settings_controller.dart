@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../data/providers.dart';
+import '../../../domain/services/journal_store.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/user_settings.dart';
 
@@ -32,11 +33,9 @@ class SettingsActions {
   Future<void> resetDemoData() => _ref.read(focusStoreProvider).resetDemoData();
 
   Future<void> clearAllData() async {
+    final JournalStore journal = _ref.read(journalStoreProvider);
     await _ref.read(focusStoreProvider).clearAllData();
-    _ref.invalidate(cozyRoomStoreProvider);
-    _ref.invalidate(cozyProfileProvider);
-    _ref.invalidate(cozyFurnitureProvider);
-    _ref.invalidate(cozyUnlockedCollectibleIdsProvider);
-    _ref.invalidate(cozyDiaryEntriesProvider);
+    // IO 的白名单清表已包含旅记；Web 内存实现需要显式清空。
+    await journal.clearAll();
   }
 }

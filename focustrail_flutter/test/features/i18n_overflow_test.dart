@@ -14,7 +14,7 @@ import '../helpers/app_harness.dart';
 /// 不用 `pumpAndSettle`：cozyroom 场景有常驻动画，settle 永不收敛；改用固定
 /// 帧推进，并在结束前卸载整棵树清掉场景定时器。
 void main() {
-  const List<String> tabs = <String>['home', 'explore', 'archive', 'cabin'];
+  const List<String> tabs = <String>['home', 'explore', 'archive', 'journal'];
 
   const Map<String, AppLocalePref> locales = <String, AppLocalePref>{
     'ja': AppLocalePref.ja,

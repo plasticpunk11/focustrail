@@ -16,15 +16,12 @@ import '../../../core/widgets/app_sheet.dart';
 import '../../../core/widgets/app_spinner.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/app_state_data.dart';
-import '../../../domain/models/encounter.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/focus_session.dart';
 import '../../../domain/models/focus_tag.dart';
-import '../../../domain/models/journal_entry.dart';
 import '../../../domain/models/plan_item.dart';
 import '../../../domain/models/plan_occurrence_override.dart';
 import '../../../domain/models/trek.dart';
-import '../../../domain/models/trip_photo.dart';
 import '../../../domain/models/user_settings.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/painting/export.dart';
@@ -516,13 +513,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
       final List<FocusSession> sessions = await ref.read(
         sessionsProvider.future,
       );
-      final List<JournalEntry> journals = await ref.read(
-        journalEntriesProvider.future,
-      );
-      final List<TripPhoto> photos = await ref.read(tripPhotosProvider.future);
-      final List<UnlockedEncounter> encounters = await ref.read(
-        unlockedEncountersProvider.future,
-      );
+
       final List<FocusTag> tags = await ref.read(focusTagsProvider.future);
       final List<PlanItem> planItems = await ref.read(planItemsProvider.future);
       final List<PlanOccurrenceOverride> planOverrides = await ref.read(
@@ -530,9 +521,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
       );
       final UserSettings settings = await ref.read(settingsProvider.future);
       final AppStateData appState = await ref.read(appStateProvider.future);
-      final Set<String> souvenirIds = await ref.read(
-        souvenirIdsProvider.future,
-      );
+
       final Set<String> unlockedRouteIds = await ref.read(
         unlockedRouteIdsProvider.future,
       );
@@ -558,16 +547,10 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
         'focusTags': tags.map((FocusTag tag) => tag.toJson()).toList(),
         'treks': treks.map((Trek trek) => trek.toJson()).toList(),
         'sessions': sessions.map((FocusSession s) => s.toJson()).toList(),
-        'journalEntries': journals.map((JournalEntry e) => e.toJson()).toList(),
-        'tripPhotos': photos.map((TripPhoto p) => p.toJson()).toList(),
-        'unlockedEncounters': encounters
-            .map((UnlockedEncounter e) => e.toJson())
-            .toList(),
         'planItems': planItems.map((PlanItem item) => item.toJson()).toList(),
         'planOccurrenceOverrides': planOverrides
             .map((PlanOccurrenceOverride o) => o.toJson())
             .toList(),
-        'souvenirIds': souvenirIds.toList(),
         'unlockedRouteIds': unlockedRouteIds.toList(),
       };
 
