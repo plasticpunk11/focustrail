@@ -50,7 +50,773 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tabSchedule => '予定';
 
   @override
-  String get tabCabin => '拠点';
+  String get tabJournal => '旅ノート';
+
+  @override
+  String get journalHubTitle => '旅の記録';
+
+  @override
+  String journalSectionPages(int count) {
+    return 'ページ ($count)';
+  }
+
+  @override
+  String get journalSectionAchievements => '実績';
+
+  @override
+  String get journalCreate => '作る';
+
+  @override
+  String get journalContinueDraft => '下書きを続ける';
+
+  @override
+  String get journalNewPage => '新しいページ';
+
+  @override
+  String get journalEditPage => 'このページを編集';
+
+  @override
+  String get journalDeletePage => 'ページを削除';
+
+  @override
+  String get journalDeletePageTitle => 'このページを削除しますか？';
+
+  @override
+  String get journalDeletePageMessage => '元に戻せません。獲得済みの実績と制作累計は保持されます。';
+
+  @override
+  String get journalSaving => '保存中';
+
+  @override
+  String get journalSave => '保存';
+
+  @override
+  String get journalSaved => '手帳に収録しました';
+
+  @override
+  String get journalSaveFailed => '保存できませんでした。再試行してください。';
+
+  @override
+  String get journalDraftSaveFailed => '下書きを保存できません。空き容量を確認してください。';
+
+  @override
+  String get journalDiscardTitle => '未保存の変更を破棄しますか？';
+
+  @override
+  String get journalDiscardMessage => '終了前に手帳へ保存できます。破棄しても自動下書きは次の保存まで残ります。';
+
+  @override
+  String get journalDiscard => '破棄';
+
+  @override
+  String get journalContinueEditing => '編集を続ける';
+
+  @override
+  String get journalUndo => '元に戻す';
+
+  @override
+  String get journalRedo => 'やり直す';
+
+  @override
+  String get journalNoPages => '保存済みのページはありません';
+
+  @override
+  String journalPageCounter(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get journalPreviousPage => '前のページ';
+
+  @override
+  String get journalNextPage => '次のページ';
+
+  @override
+  String get journalToolTrip => '旅';
+
+  @override
+  String get journalToolTemplate => '版式';
+
+  @override
+  String get journalToolSticker => 'シール';
+
+  @override
+  String get journalToolFrame => '額縁';
+
+  @override
+  String get journalToolBrush => 'ペン';
+
+  @override
+  String get journalToolStyle => 'スタイル';
+
+  @override
+  String get journalSelectRoute => 'ルートを選択';
+
+  @override
+  String get journalRoutePending => '未出発';
+
+  @override
+  String get journalRemix => 'シャッフル';
+
+  @override
+  String get journalSameLayoutCycle => '同じ版で着せ替え';
+
+  @override
+  String journalStyleVariantCount(int current) {
+    return 'スタイル $current/3';
+  }
+
+  @override
+  String get journalGenreMapGuide => 'マップガイド';
+
+  @override
+  String get journalGenreEditorial => '雑誌ミニマル';
+
+  @override
+  String get journalGenreFilm => 'フィルム';
+
+  @override
+  String get journalGenreScrapbook => 'スクラップ';
+
+  @override
+  String journalPhotoCountUnit(int count) {
+    return '$count枚';
+  }
+
+  @override
+  String get journalHasMapBadge => 'マップ';
+
+  @override
+  String get journalPaper => '紙';
+
+  @override
+  String get journalFrame => '額縁';
+
+  @override
+  String get journalRotateLeft => '左へ回転';
+
+  @override
+  String get journalRotateRight => '右へ回転';
+
+  @override
+  String get journalLayerUp => '前面へ';
+
+  @override
+  String get journalLayerDown => '背面へ';
+
+  @override
+  String get journalDeleteElement => '要素を削除';
+
+  @override
+  String get journalEditText => '文字を編集';
+
+  @override
+  String get journalTextTitle => 'タイトル';
+
+  @override
+  String get journalTextSubtitle => 'サブタイトル';
+
+  @override
+  String get journalTextBody => '本文';
+
+  @override
+  String get journalTextCaption => '文字';
+
+  @override
+  String get journalTextMeta => '小さな文字 / 日時と場所';
+
+  @override
+  String get journalHeading => '見出し';
+
+  @override
+  String get journalOk => '完了';
+
+  @override
+  String get journalBrushPen => 'ペン';
+
+  @override
+  String get journalBrushHighlighter => '蛍光ペン';
+
+  @override
+  String get journalBrushUndo => '線を元に戻す';
+
+  @override
+  String get journalBrushClear => '線を消去';
+
+  @override
+  String get journalPhotos => 'ルート写真';
+
+  @override
+  String get journalRouteImageHint => 'ルート資料の画像で、今回の実際の写真ではありません';
+
+  @override
+  String get journalReplacePhoto => '写真を変更';
+
+  @override
+  String get journalAddPhoto => '写真を追加';
+
+  @override
+  String get journalLockedReward => '実績を受け取ると解放';
+
+  @override
+  String journalLockedRewardCondition(String title, String condition) {
+    return '「$title」を受け取ると解放：$condition';
+  }
+
+  @override
+  String get journalLoadingRoutes => 'ルートを読み込み中…';
+
+  @override
+  String get journalLoadFailed => '旅記を読み込めません';
+
+  @override
+  String journalCorruptedPages(int count) {
+    return '破損した $count ページをスキップしました';
+  }
+
+  @override
+  String get journalAchDomainFocus => '集中の深さ';
+
+  @override
+  String get journalAchDomainRhythm => 'リズム';
+
+  @override
+  String get journalAchDomainRoute => 'ルートと探索';
+
+  @override
+  String get journalAchDomainCollection => 'コレクションと手帳';
+
+  @override
+  String get journalAchClaim => '受け取る';
+
+  @override
+  String get journalAchClaimed => '収録済み';
+
+  @override
+  String get journalAchGoUse => '使う';
+
+  @override
+  String journalAchProgress(String current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String get journalTravelerRankTrail01 => '山道の旅人';
+
+  @override
+  String get journalTravelerRankVoyager06 => '山径の旅人';
+
+  @override
+  String get journalTravelerRankRanger12 => '深林の歩き手';
+
+  @override
+  String get journalTravelerRankSummit24 => '山と海の旅人';
+
+  @override
+  String get journalAchFirstStepTitle => '最初の一歩';
+
+  @override
+  String get journalAchFirstStepDesc => '最初の集中を完了する';
+
+  @override
+  String get journalAchTenHoursTitle => '十時間の山道';
+
+  @override
+  String get journalAchTenHoursDesc => '有効集中時間を累計 600 分にする';
+
+  @override
+  String get journalAchZeroDistractTitle => '静水の心';
+
+  @override
+  String get journalAchZeroDistractDesc => '分心ゼロの集中を 5 回完了する';
+
+  @override
+  String get journalAchFiftyMinutesTitle => '一気呵成';
+
+  @override
+  String get journalAchFiftyMinutesDesc => '1 回の集中で 50 分に到達する';
+
+  @override
+  String get journalAchNinetyZenTitle => '深林独行';
+
+  @override
+  String get journalAchNinetyZenDesc => '同じ集中で 90 分以上、かつ分心ゼロ';
+
+  @override
+  String get journalAchDayFourHoursTitle => '山中の一日';
+
+  @override
+  String get journalAchDayFourHoursDesc => '1 日の有効集中が 240 分に到達する';
+
+  @override
+  String get journalAchFiftySessionsTitle => '歩みを止めず';
+
+  @override
+  String get journalAchFiftySessionsDesc => '集中セッションを 50 回完了する';
+
+  @override
+  String get journalAchThreeDayStreakTitle => '三日の息づかい';
+
+  @override
+  String get journalAchThreeDayStreakDesc => '最長連続 3 日の集中記録を達成する';
+
+  @override
+  String get journalAchSevenDayStreakTitle => '七日の山行';
+
+  @override
+  String get journalAchSevenDayStreakDesc => '最長連続 7 日の集中記録を達成する';
+
+  @override
+  String get journalAchFiveDaysWeekTitle => '一週間に五程';
+
+  @override
+  String get journalAchFiveDaysWeekDesc => '任意の 7 日間で 5 日集中する';
+
+  @override
+  String get journalAchDawnFocusTitle => '晨光の出発';
+
+  @override
+  String get journalAchDawnFocusDesc => '05:00〜08:00 に集中を完了する';
+
+  @override
+  String get journalAchNightFocusTitle => '星夜の帰路';
+
+  @override
+  String get journalAchNightFocusDesc => '22:00〜02:00 に集中を完了する';
+
+  @override
+  String get journalAchFirstFinishTitle => '最初の到着';
+
+  @override
+  String get journalAchFirstFinishDesc => '最初の実ルートを完走する';
+
+  @override
+  String get journalAchThreePeaksTitle => '尾根の漫游者';
+
+  @override
+  String get journalAchThreePeaksDesc => '3 ルート完走、または 3 ルートの手帳を保存';
+
+  @override
+  String get journalAchHundredKmTitle => '百キロの丈量';
+
+  @override
+  String get journalAchHundredKmDesc => '累計徒步距離が 100 km に到達する';
+
+  @override
+  String get journalAchRouteRevisitTitle => '故道との再会';
+
+  @override
+  String get journalAchRouteRevisitDesc => '同じルートを 5 回完走する';
+
+  @override
+  String get journalAchRouteSingleRunTitle => '一気に走完';
+
+  @override
+  String get journalAchRouteSingleRunDesc => '1 回の集中でルート全距離を進む';
+
+  @override
+  String get journalAchFiveRoutesTitle => '五つの径';
+
+  @override
+  String get journalAchFiveRoutesDesc => '異なる 5 ルートを完走する';
+
+  @override
+  String get journalAchThousandKmTitle => '千里の道';
+
+  @override
+  String get journalAchThousandKmDesc => '累計徒步距離が 1000 km に到達する';
+
+  @override
+  String get journalAchTenStrokesTitle => '筆の痕';
+
+  @override
+  String get journalAchTenStrokesDesc => '制作台で筆跡を累計 10 本残す';
+
+  @override
+  String get journalAchThreeExportsTitle => '山頁を送る';
+
+  @override
+  String get journalAchThreeExportsDesc => '手帳画像の書き出しに 3 回成功する';
+
+  @override
+  String get journalAchFirstJournalTitle => '最初の言葉';
+
+  @override
+  String get journalAchFirstJournalDesc => '最初の手帳ページを保存する';
+
+  @override
+  String get journalAchTenJournalsTitle => '山の日記';
+
+  @override
+  String get journalAchTenJournalsDesc => '手帳ページを 10 枚保存する';
+
+  @override
+  String get journalAchTenPhotosTitle => '光と影';
+
+  @override
+  String get journalAchTenPhotosDesc => '保存済みページに写真を 10 枚収録する';
+
+  @override
+  String get journalExportBook => '本全体を長画像で書き出す';
+
+  @override
+  String get journalExportSuccess => '手帳画像を保存しました';
+
+  @override
+  String get journalExportFailed => '書き出しに失敗しました。再試行してください。';
+
+  @override
+  String get journalExporting => '書き出し中…';
+
+  @override
+  String get journalBookExportTitle => '拾光旅行総手帳';
+
+  @override
+  String journalBookExportSubtitle(int count) {
+    return '$count ページの旅の記録';
+  }
+
+  @override
+  String get journalGenHighlightsTitle => '見どころ';
+
+  @override
+  String get journalGenHike => 'ハイキング';
+
+  @override
+  String get journalGenSlowNote => '補給を忘れず、ゆっくり歩こう〜';
+
+  @override
+  String journalGenWeatherSlowNote(String weather) {
+    return '$weather、ゆっくり歩こう〜';
+  }
+
+  @override
+  String journalGenRouteDistance(String km, int elevation) {
+    return '$km km · 登り $elevation m';
+  }
+
+  @override
+  String journalGenBestSeason(String season) {
+    return 'ベストシーズン：$season';
+  }
+
+  @override
+  String journalGenTotalDistance(String km, int elevation) {
+    return '全長 $km km、累計登り $elevation m';
+  }
+
+  @override
+  String journalGenViaMilestones(String milestones) {
+    return '$milestonesを経由';
+  }
+
+  @override
+  String get journalGenMilestoneSeparator => '、';
+
+  @override
+  String journalGenDifficultyCaption(int difficulty, String km, int elevation) {
+    return '難易度 $difficulty/5 · $km km · 登り $elevation m。';
+  }
+
+  @override
+  String journalGenFallbackQuote(int days, String theme) {
+    return '$days 日間 · $theme、ゆっくり歩く価値あり。';
+  }
+
+  @override
+  String journalGenFieldAtlasDay(String distance) {
+    return '軌跡ルート · $distance';
+  }
+
+  @override
+  String get journalGenNightEdition => 'NIGHT EDITION · 夜の特刊';
+
+  @override
+  String get journalGenTravelEssay => 'TRAVEL ESSAY · 旅のエッセイ';
+
+  @override
+  String journalGenTimelineDay(String day, String date) {
+    return '$day 日目 · $date';
+  }
+
+  @override
+  String get journalTplRouteGuide => 'ルートガイド';
+
+  @override
+  String get journalTplRouteGuideDesc => 'ルートマップ＋写真2枚＋見どころ';
+
+  @override
+  String get journalTplFieldAtlas => 'フィールド手描き図鑑';
+
+  @override
+  String get journalTplFieldAtlasDesc => '大きな地図＋写真1枚＋タイムスケジュール';
+
+  @override
+  String get journalTplEditorial => '雑誌風2カラム';
+
+  @override
+  String get journalTplEditorialDesc => '大型ビジュアル＋長文エッセイ · シールなし';
+
+  @override
+  String get journalTplGallery => 'ミニマル三連ギャラリー';
+
+  @override
+  String get journalTplGalleryDesc => '余白のある3枚グリッド · 短いコピー';
+
+  @override
+  String get journalTplFilm => '暗室35mmフィルム';
+
+  @override
+  String get journalTplFilmDesc => 'ダークなネガ＋3コマフィルム＋半券';
+
+  @override
+  String get journalTplPostcard => '航空便ポストカード';
+
+  @override
+  String get journalTplPostcardDesc => '切手付きポストカード＋クラフト紙の一筆箋';
+
+  @override
+  String get journalTplPolaroid => 'ポラロイドコラージュ';
+
+  @override
+  String get journalTplPolaroidDesc => '傾けた3枚＋付箋＋小さな星';
+
+  @override
+  String get journalTplQuad => '4コマ写真ウォール';
+
+  @override
+  String get journalTplQuadDesc => '4枚のミックスフレーム＋切符＋落書き';
+
+  @override
+  String get journalTplTimeline => 'スロータイム手帳';
+
+  @override
+  String get journalTplTimelineDesc => 'タイムライン＋写真2枚＋手書きメモ';
+
+  @override
+  String get journalMix1p => '1枚・長文エッセイ';
+
+  @override
+  String get journalMix1pDesc => 'メイン写真1枚と長文エッセイ';
+
+  @override
+  String get journalMix2p => '2枚・ルートガイド';
+
+  @override
+  String get journalMix2pDesc => '手描きマップと写真2枚、見どころ';
+
+  @override
+  String get journalMix3p => '3枚・ライトな付箋風';
+
+  @override
+  String get journalMix3pDesc => '写真3枚のコラージュに付箋と切符';
+
+  @override
+  String get journalMix4p => '4枚・4コマ写真ウォール';
+
+  @override
+  String get journalMix4pDesc => '旅の一瞬4枚と簡潔なフレーズ';
+
+  @override
+  String get journalVarMintJournal => 'ミント手帳';
+
+  @override
+  String get journalVarKraftRetro => 'クラフトレトロ';
+
+  @override
+  String get journalVarSageGuide => 'セージガイド';
+
+  @override
+  String get journalVarSageAtlas => 'セージ図鑑';
+
+  @override
+  String get journalVarCreamMirror => 'クリームミラー';
+
+  @override
+  String get journalVarNewsNotes => '新聞手記';
+
+  @override
+  String get journalVarNewsDay => '新聞の昼';
+
+  @override
+  String get journalVarDarkIssue => 'ダーク特刊';
+
+  @override
+  String get journalVarLinenGrid => '生成りの方眼';
+
+  @override
+  String get journalVarWhiteGallery => 'ホワイトギャラリー';
+
+  @override
+  String get journalVarDarkGallery => 'ダークギャラリー';
+
+  @override
+  String get journalVarNewsInstant => 'クラフトポラロイド';
+
+  @override
+  String get journalVarDarkRoom => '暗室ブラック';
+
+  @override
+  String get journalVarKraftProof => 'クラフト校正刷り';
+
+  @override
+  String get journalVarWhitePrint => 'ホワイトプリント';
+
+  @override
+  String get journalVarKraftAir => 'クラフト航空便';
+
+  @override
+  String get journalVarCreamMail => 'クリームの便り';
+
+  @override
+  String get journalVarMintBreeze => 'ミントブリーズ';
+
+  @override
+  String get journalVarCreamCollage => 'クリームコラージュ';
+
+  @override
+  String get journalVarMintMirror => 'ミントミラー';
+
+  @override
+  String get journalVarKraftMail => 'クラフトの便り';
+
+  @override
+  String get journalVarCreamQuad => 'クリーム4コマ';
+
+  @override
+  String get journalVarDarkWall => '暗室フィルムウォール';
+
+  @override
+  String get journalVarSageMix => 'セージミックス';
+
+  @override
+  String get journalVarMintSchedule => 'ミントスケジュール';
+
+  @override
+  String get journalVarCreamSymmetry => 'クリームシンメトリー';
+
+  @override
+  String get journalVarNewsDocumentary => '新聞ドキュメンタリー';
+
+  @override
+  String get journalPaperMintDots => 'ミントドット';
+
+  @override
+  String get journalPaperCreamDots => 'クリームドット';
+
+  @override
+  String get journalPaperKraftDots => 'クラフトドット';
+
+  @override
+  String get journalPaperLinenGrid => 'リネン方眼';
+
+  @override
+  String get journalPaperDarkFilm => '暗室ブラック';
+
+  @override
+  String get journalPaperSageMatte => 'セージ';
+
+  @override
+  String get journalPaperNewsprint => '古新聞';
+
+  @override
+  String get journalPaperParchmentMap => '羊皮紙マップ';
+
+  @override
+  String get journalPaperCyanotypeStar => 'シアノタイプ星夜';
+
+  @override
+  String get journalPaperSakuraLetter => '桜の便箋';
+
+  @override
+  String get journalFontHandwriting => '手書き';
+
+  @override
+  String get journalFontLiterary => '文学';
+
+  @override
+  String get journalFontPlayful => '遊び心';
+
+  @override
+  String get journalFontRetro => 'レトロ';
+
+  @override
+  String get journalFramePolaroid => 'ポラロイド';
+
+  @override
+  String get journalFrameWashiTape => '和紙テープ';
+
+  @override
+  String get journalFrameRoundClip => '円形トリミング';
+
+  @override
+  String get journalFrameDieCut => 'ダイカット白縁';
+
+  @override
+  String get journalFrameFilmStrip => '映画フィルム';
+
+  @override
+  String get journalFramePostcard => '航空便ポストカード';
+
+  @override
+  String get journalFrameEditorialMat => '雑誌風マット';
+
+  @override
+  String get journalTapeYellowDots => 'イエロードット';
+
+  @override
+  String get journalTapeBlueStripes => 'ブルーストライプ';
+
+  @override
+  String get journalTapeSageKraft => 'セージ';
+
+  @override
+  String get journalTapeCrimsonGingham => 'レッドギンガム';
+
+  @override
+  String get journalDoodleHeart => 'ハート';
+
+  @override
+  String get journalDoodleStar => '星';
+
+  @override
+  String get journalDoodleArrow => '矢印';
+
+  @override
+  String get journalDoodleCompass => 'コンパス';
+
+  @override
+  String get journalDoodleSpark => 'きらめき';
+
+  @override
+  String get journalDoodlePin => 'ピン';
+
+  @override
+  String get journalDoodleWaxSeal => 'シーリングスタンプ';
+
+  @override
+  String get journalDoodleBoardingPass => '搭乗券';
+
+  @override
+  String get journalDoodleDaisy => 'デイジー';
+
+  @override
+  String get journalDoodlePostPigeon => '伝書鳩';
+
+  @override
+  String get journalDoodleStarOrbit => '星の軌道';
+
+  @override
+  String get journalExportPng => '現在のページを書き出す';
+
+  @override
+  String get journalBrushWidthFine => '細';
+
+  @override
+  String get journalBrushWidthMedium => '中';
+
+  @override
+  String get journalBrushWidthBold => '太';
 
   @override
   String get tabArchive => '軌跡';
@@ -804,11 +1570,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String focusSessionMomentAfterSession(String summary) {
-    return '$summary（終了後に確認できます）';
-  }
-
-  @override
   String get focusSessionOvertime => '集中フロー延長中';
 
   @override
@@ -997,16 +1758,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String focusSessionEncounterUnlocked(String title) {
-    return '出会いを解放：$title';
-  }
-
-  @override
-  String focusSessionEncounterSubtitle(String name) {
-    return '$name · 終了後にポストカードを確認できます';
-  }
-
-  @override
   String focusSessionSettleFailed(String error) {
     return '精算に失敗しました：$error';
   }
@@ -1021,20 +1772,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settlementDefaultTag => '静かな探索';
-
-  @override
-  String get settlementOtherMoments => 'この旅のほかの思い出';
-
-  @override
-  String get settlementStoredInBag => 'リュックに収納済み';
-
-  @override
-  String settlementEncounterPostcards(int count) {
-    return '沿道の出会いのポストカード ($count)';
-  }
-
-  @override
-  String get settlementEncountersCollected => '出会い図鑑に追加済み';
 
   @override
   String settlementTodayStats(int minutes, int days) {
@@ -1116,28 +1853,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get settlementSouvenirBackSemantics => 'ルート記念カードの裏面';
-
-  @override
-  String get settlementSouvenirFrontSemantics => 'ルート記念カード。タップして開く';
-
-  @override
-  String get settlementSouvenirDelivered => 'ルートの記念品が届きました';
-
-  @override
-  String get settlementTapToFlip => 'タップして記念カードを開く';
-
-  @override
-  String get settlementSouvenirBaseHint => '拠点の陳列ケースに自動で飾られます';
-
-  @override
-  String get settlementContinueBag => 'リュックにしまう';
-
-  @override
-  String get settlementContinueSouvenir => '拠点で記念品を飾る';
-
-  @override
-  String get settlementContinuePostcards => '拠点で新しいポストカードを見る';
+  String get settlementContinueSouvenir => '旅の記録を見る';
 
   @override
   String get settlementBackHome => 'ホームに戻る';
@@ -1147,23 +1863,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settlementGenerateShareCard => '共有カードを作る';
-
-  @override
-  String get settlementTodayPage => '今日の1ページ';
-
-  @override
-  String get settlementRoutePhotos => 'ルートの写真';
-
-  @override
-  String get settlementSavedDiary => '拠点の「山行日記」に収録済み';
-
-  @override
-  String get settlementTripData => '今回の行程データ';
-
-  @override
-  String settlementMomentSemantics(String title, String place) {
-    return '$title、$place';
-  }
 
   @override
   String get archiveLoadFailed => '集中記録を読み込めませんでした';
@@ -1495,136 +2194,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String collectionEncounterBookTitle(int owned, int total) {
-    return '出会いのポストカード ($owned/$total)';
-  }
-
-  @override
-  String get collectionEncounterBookSubtitle => '拠点 · ポストカードラック';
-
-  @override
-  String get collectionSavePostcardPng => 'ポストカード PNG を保存';
-
-  @override
-  String get collectionPostcardFilter => 'ポストカードの絞り込み';
-
-  @override
-  String get collectionFilterAll => 'すべて';
-
-  @override
-  String get collectionFilterWildlife => '野生生物';
-
-  @override
-  String get collectionFilterVista => '景色';
-
-  @override
-  String get collectionFilterUnlocked => '解放済み';
-
-  @override
-  String get collectionNoUnlockedPostcards => '解放済みのポストカードはまだありません';
-
-  @override
-  String get collectionEncounterEmptyHint =>
-      '集中中にルートのマイルストーンへ到達すると、野生生物や山の風景のポストカードを自動で収集します。';
-
-  @override
-  String get collectionBackToPostcards => '← ポストカードラックへ戻る';
-
-  @override
-  String get collectionFallbackRoute => '山のルート';
-
-  @override
-  String collectionViewRoute(String route) {
-    return '対応ルートを見る：$route →';
-  }
-
-  @override
-  String get collectionPostcardSaved => 'ポストカードを写真に保存しました';
-
-  @override
-  String get collectionGalleryPermissionDenied => '写真ライブラリへのアクセスが許可されていません';
-
-  @override
-  String collectionSaveFailed(String error) {
-    return '保存に失敗しました：$error';
-  }
-
-  @override
-  String collectionShareFailed(String error) {
-    return '共有に失敗しました：$error';
-  }
-
-  @override
-  String get collectionEncounterNotMetWildlife => '生き物との出会いなし';
-
-  @override
-  String get collectionEncounterNotMetVista => '絶景との出会いなし';
-
-  @override
-  String collectionEncounterUnlockHint(String route, String milestone) {
-    return '「$route · $milestone」に到達すると解放';
-  }
-
-  @override
-  String get collectionFallbackTrail => '山道';
-
-  @override
-  String collectionSouvenirBookTitle(int owned, int total) {
-    return 'お土産コレクション ($owned/$total)';
-  }
-
-  @override
-  String get collectionSouvenirBookSubtitle => '拠点 · ディスプレイ棚';
-
-  @override
-  String get collectionBackToSouvenirs => '← すべてのお土産へ戻る';
-
-  @override
-  String collectionViewRouteNoArrow(String route) {
-    return '対応ルートを見る：$route';
-  }
-
-  @override
-  String get collectionSouvenirLocked => 'お土産未取得';
-
-  @override
-  String collectionSouvenirUnlockHint(String route) {
-    return '「$route」を歩き切ると解放';
-  }
-
-  @override
-  String get collectionAchievementTitle => '実績図鑑';
-
-  @override
-  String get collectionAchievementSubtitle => '暖炉の灯 · 旅の軌跡';
-
-  @override
-  String collectionAchievementProgressSemantics(
-    String title,
-    int current,
-    int target,
-  ) {
-    return '$titleの進捗 $current/$target';
-  }
-
-  @override
-  String get collectionPostcardWildlife => '沿道の野生生物';
-
-  @override
-  String get collectionPostcardVista => '山の風景';
-
-  @override
-  String get collectionNewlyCollected => '今回新たに収録';
-
-  @override
-  String collectionObtainedDate(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$dateString';
-  }
-
-  @override
   String get storeTitle => '山の商店';
 
   @override
@@ -1906,7 +2475,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsClearAllSubtitle => '旅・日記・写真・集中記録を削除';
 
   @override
-  String get settingsClearAllMessage => 'すべての旅・日記・写真を消去しますか？';
+  String get settingsClearAllMessage => 'すべての旅程データを消去しますか？';
 
   @override
   String get settingsClearAllConfirm => '消去';
@@ -1946,42 +2515,190 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsFooterTagline => 'SNS なし · 位置情報の収集ゼロ';
 
   @override
-  String get onboardingSlide1Kicker => 'FOCUSTRAIL · 集中ハイキング';
+  String get onboardingCoverTitle => '静けさを少し、\n山野を一歩。';
 
   @override
-  String get onboardingSlide1Title => 'その集中、すべてを\n本物の道の上へ';
+  String get onboardingCoverBody => '歩くほどに書き込まれる手帳。集中のたびに、道の一頁が増えていきます。';
 
   @override
-  String get onboardingSlide1Body =>
-      '実在するハイキングルートを選んで集中を始めると、画面上の旅人が 1:1 の地図軌跡を一歩ずつ進みます。';
+  String get onboardingCoverFootnote => '登録不要 · 位置情報なし';
 
   @override
-  String get onboardingSlide2Kicker => '1 分 = 100 m';
+  String get onboardingCoverVolume => '第一巻';
 
   @override
-  String get onboardingSlide2Title => 'やさしい中断の保存\n不安をあおる罰則なし';
+  String get onboardingCoverCta => '最初の頁をひらく';
 
   @override
-  String get onboardingSlide2Body =>
-      '20 秒以内の切り替えはペナルティなし。途中でやめてもチェックポイントは残ります。いつでも野営して休み、次はその地点から再出発できます。';
+  String get onboardingRouteKicker => 'ルート';
 
   @override
-  String get onboardingSlide3Kicker => '登録不要 · ローカル優先';
+  String get onboardingRouteTitle => 'まずは本物の\n道を選ぶ';
 
   @override
-  String get onboardingSlide3Title => '登録も位置情報も不要\n山野をあなたの拠点へ';
+  String get onboardingRouteBody => '武功山、富士山、TMB——ルートは実在の軌跡から。仮想の風景ではありません。';
 
   @override
-  String get onboardingSlide3Body =>
-      'ルートを歩き切ると、2.5D の室内拠点に飾れる記念品が手に入ります。集中終了の通知はローカル表示のみで、位置情報は一切収集しません。';
+  String get onboardingRouteChip => '実際の軌跡';
 
   @override
-  String onboardingInitFailed(String error) {
-    return '初期化に失敗しました。もう一度お試しください（$error）';
+  String get onboardingRouteMistName => '武功山';
+
+  @override
+  String get onboardingRouteMistMeta => '龍山村 · 江西省';
+
+  @override
+  String get onboardingRouteFujiName => '富士山';
+
+  @override
+  String get onboardingRouteFujiMeta => '吉田ルート · 日本';
+
+  @override
+  String get onboardingRouteTmbName => 'モンブラン周遊';
+
+  @override
+  String get onboardingRouteTmbMeta => 'TMB · フランス';
+
+  @override
+  String get onboardingConvertKicker => '換算';
+
+  @override
+  String get onboardingConvertTitle => '一分で、\n百メートル';
+
+  @override
+  String get onboardingConvertBody => '集中しているあいだ、旅人は実在のルートを進みます。25 分で 2.50 km。';
+
+  @override
+  String get onboardingConvertClockLabel => '集中時間';
+
+  @override
+  String get onboardingConvertDistanceLabel => '移動距離';
+
+  @override
+  String get onboardingConvertNote => '1 分 = 100 m · 集中時間で進む';
+
+  @override
+  String get onboardingGraceKicker => '猶予';
+
+  @override
+  String get onboardingGraceTitle => '少し離れても\n進みは残る';
+
+  @override
+  String get onboardingGraceBody =>
+      '20 秒以内の切り替えは逸脱になりません。途中で止めてもチェックポイントは保存されます。';
+
+  @override
+  String get onboardingGraceLive => '集中中';
+
+  @override
+  String get onboardingGraceRoute => '武功山 · 発雲界';
+
+  @override
+  String onboardingGraceAway(int seconds) {
+    return '$seconds 秒離脱';
   }
 
   @override
-  String get onboardingStart => '旅をはじめる';
+  String onboardingGraceProgress(int percent) {
+    return '$percent% 進行';
+  }
+
+  @override
+  String onboardingGraceRemaining(String distance) {
+    return '残り $distance km';
+  }
+
+  @override
+  String get onboardingCollectKicker => '収録';
+
+  @override
+  String get onboardingCollectTitle => '歩いた道は\n残っていく';
+
+  @override
+  String get onboardingCollectBody => '写真も、出会いも、記念品も。この一巻に自動で収まります。';
+
+  @override
+  String get onboardingCollectCaption => '日の出 · 発雲界';
+
+  @override
+  String get onboardingCollectTagPhoto => '写真';
+
+  @override
+  String get onboardingCollectTagEncounter => '出会い';
+
+  @override
+  String get onboardingCollectTagKeepsake => '記念品';
+
+  @override
+  String get onboardingCollectStamp => '記念';
+
+  @override
+  String get onboardingPrivacyKicker => 'プライバシー';
+
+  @override
+  String get onboardingPrivacyTitle => '距離は記録しても\n位置は記録しない';
+
+  @override
+  String get onboardingPrivacyBody => '位置情報の許可もアカウントも不要。記録はこの端末だけに残ります。';
+
+  @override
+  String get onboardingPrivacyStart => '起点';
+
+  @override
+  String get onboardingPrivacyEnd => '終点';
+
+  @override
+  String get onboardingPrivacyPoint1Title => '位置情報ゼロ';
+
+  @override
+  String get onboardingPrivacyPoint1Body => '位置情報の許可は不要。進行は集中時間だけで決まります';
+
+  @override
+  String get onboardingPrivacyPoint2Title => 'アカウント不要';
+
+  @override
+  String get onboardingPrivacyPoint2Body => 'ひらけば歩ける。登録もログインもありません';
+
+  @override
+  String get onboardingPrivacyPoint3Title => '端末内のみ';
+
+  @override
+  String get onboardingPrivacyPoint3Body => '記録はこの端末に残り、送信されません';
+
+  @override
+  String get onboardingBeginKicker => 'はじまり';
+
+  @override
+  String get onboardingBeginTitle => '最初の旅は\nここから';
+
+  @override
+  String get onboardingBeginBody => '最初の頁はもう開いてあります。あとは一歩を踏み出すだけ。';
+
+  @override
+  String get onboardingBeginFootnote => '「設定 · ガイドを再表示」でいつでも見られます';
+
+  @override
+  String onboardingBeginEntry(String distance) {
+    return '今日は $distance km 歩きました。';
+  }
+
+  @override
+  String get onboardingBeginSign => '第一巻 · 第 1 頁';
+
+  @override
+  String get onboardingBeginStamp => '第一巻';
+
+  @override
+  String get onboardingBeginNotifyTitle => '集中終了時に知らせる';
+
+  @override
+  String get onboardingBeginNotifyBody => '端末内の通知のみ。いつでもオフにできます';
+
+  @override
+  String get onboardingBeginCta => '最初の旅をはじめる';
+
+  @override
+  String get onboardingBackSemantics => '前の画面に戻る';
 
   @override
   String get onboardingContinue => '次へ';
@@ -1993,28 +2710,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingSkip => 'スキップ';
 
   @override
-  String get onboardingRuleTitle => '集中の換算';
-
-  @override
-  String get onboardingRuleTier => '標準設定';
-
-  @override
-  String get onboardingRuleHint => '猶予 20 秒以内の切り替えは逸脱に数えません · チェックポイントは自動保存';
-
-  @override
-  String get onboardingNoLocationTitle => '位置情報の許可は不要';
-
-  @override
-  String get onboardingNoLocationBody => '集中時間だけで進む · 位置情報の収集ゼロ';
-
-  @override
   String get onboardingNotifySemantics => '集中終了の通知をオンにする';
-
-  @override
-  String get onboardingNotifyEnabled => '集中終了の通知はオン';
-
-  @override
-  String get onboardingNotifyAction => '集中終了の通知をオンにする（任意）';
 
   @override
   String get onboardingNotifyDenied => '通知の許可が得られませんでした。あとでシステム設定から有効にできます。';
@@ -2029,9 +2725,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsReplayConfirmMessage => '導入フローに戻ります。既存のデータには影響しません。';
 
   @override
-  String get onboardingNotifyGrant => '許可';
-
-  @override
   String onboardingPageSemantics(int page) {
     return '$page ページ目';
   }
@@ -2044,18 +2737,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get commonDeleteFailed => '削除に失敗しました。もう一度お試しください。';
-
-  @override
-  String get cabinDeleteJournalTitle => 'この随記を削除しますか？';
-
-  @override
-  String get cabinDeleteJournalMessage => '削除すると元に戻せません。';
-
-  @override
-  String get cabinDeletePhotoTitle => 'この写真を削除しますか？';
-
-  @override
-  String get cabinDeletePhotoMessage => '削除すると元に戻せません。';
 
   @override
   String get commonSave => '保存';
@@ -2964,936 +3645,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get partySettleSaveToGallery => '写真に保存';
 
   @override
-  String get cabinBaseTierForest => '林間拠点';
-
-  @override
-  String get cabinBaseTierRidge => '尾根拠点';
-
-  @override
-  String get cabinBaseTierCloud => '雲上拠点';
-
-  @override
-  String cabinBaseTitle(String nickname) {
-    return '$nicknameの拠点';
-  }
-
-  @override
-  String get cabinBaseSubtitle => 'CozyRoom 寝室 · 拠点の記録';
-
-  @override
-  String get cabinBaseSpecLabel => '現在の拠点グレード';
-
-  @override
-  String cabinBaseLevelTitle(int level, String tier) {
-    return 'Lv.$level · $tier';
-  }
-
-  @override
-  String cabinFireplaceLevel(int level) {
-    return '暖炉 Lv.$level';
-  }
-
-  @override
-  String get cabinDayNightNight => '現在の時間帯：星夜';
-
-  @override
-  String get cabinDayNightDay => '現在の時間帯：昼';
-
-  @override
-  String get cabinBedroomFixedDaylight => '寝室はずっと昼の明るさです';
-
-  @override
-  String get cabinOwnerLabel => '拠点の主の呼び名';
-
-  @override
-  String get cabinTotalFocus => '累計集中';
-
-  @override
-  String get cabinTotalDistance => '累計距離';
-
-  @override
-  String get cabinRoutesCompleted => '完了ルート';
-
-  @override
-  String cabinStreakDays(int days) {
-    return '$days 日';
-  }
-
-  @override
-  String get cabinStreakLabel => '連続集中';
-
-  @override
-  String get cabinIndexTitle => 'FocusTrail 拠点インデックス';
-
-  @override
-  String get cabinIndexJournal => '山行日記';
-
-  @override
-  String get cabinIndexPhotos => '旅の写真';
-
-  @override
-  String get cabinIndexSouvenirs => '記念品コレクション';
-
-  @override
-  String get cabinIndexAchievements => '実績図鑑';
-
-  @override
-  String get cabinIndexEncounters => '出会いのポストカード · 道中の生き物と風景';
-
-  @override
-  String get cabinIndexFootnote =>
-      'FocusTrail の累計データは拠点の記録に残ります。CozyRoom の寝室は自由に模様替えできます';
-
-  @override
-  String get cabinBaseRecentPhotoFallback => '道中の写真';
-
-  @override
-  String get cabinMoodCalm => '静かな集中';
-
-  @override
-  String get cabinMoodUpright => '満ちて伸びやか';
-
-  @override
-  String get cabinMoodSteady => '余力を蓄えて';
-
-  @override
-  String get cabinMoodClear => '視界が開ける';
-
-  @override
-  String get cabinMoodTired => '少し疲れて野営';
-
-  @override
-  String get cabinWeatherClearBreeze => '晴れの微風';
-
-  @override
-  String get cabinWeatherRidgeMist => '尾根の薄霧';
-
-  @override
-  String get cabinWeatherCloudSea => '雲海の始まり';
-
-  @override
-  String get cabinWeatherStarryCold => '星夜の冷気';
-
-  @override
-  String get cabinWeatherForestRain => '森の小雨';
-
-  @override
-  String cabinJournalTitleCount(int count) {
-    return '山行日記 ($count)';
-  }
-
-  @override
-  String get cabinJournalSubtitle => '机 · 旅の日記帳';
-
-  @override
-  String get cabinJournalBackToRead => '読む画面に戻る';
-
-  @override
-  String get cabinJournalWriteNew => '日記を書く';
-
-  @override
-  String get cabinFieldRoute => 'ルート';
-
-  @override
-  String get cabinFieldTitle => '日記のタイトル';
-
-  @override
-  String get cabinJournalTitlePlaceholder => '例：尾根を越えた静かな夕暮れ';
-
-  @override
-  String get cabinFieldMood => '心境';
-
-  @override
-  String get cabinFieldWeather => '天気';
-
-  @override
-  String get cabinFieldBody => '日記の本文';
-
-  @override
-  String get cabinJournalBodyPlaceholder => 'この集中の旅の気持ち、ひと休みの瞬間、ひらめきを書き留めて…';
-
-  @override
-  String get cabinJournalSave => '日記帳を閉じて保存';
-
-  @override
-  String get cabinJournalAll => 'すべての日記';
-
-  @override
-  String get cabinJournalEmptyTitle => 'このルートのノートはまだありません';
-
-  @override
-  String get cabinJournalEmptyBody => '右上の「日記を書く」から、集中で歩いた山道を記録しましょう。';
-
-  @override
-  String get cabinJournalValidation => '日記のタイトルと本文を入力してください';
-
-  @override
-  String cabinJournalRouteLink(String route) {
-    return 'ルート：$route →';
-  }
-
-  @override
-  String cabinJournalCardMeta(String date, String mood, String weather) {
-    return '$date · $mood · $weather';
-  }
-
-  @override
-  String cabinJournalDate(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$dateString';
-  }
-
-  @override
-  String get cabinPhotoPresetMeadow => '武功山の草原';
-
-  @override
-  String get cabinPhotoPresetValley => '谷の秋林';
-
-  @override
-  String get cabinPhotoPresetSnowline => '雪線の礫地';
-
-  @override
-  String get cabinPhotoPresetFir => 'モミの朝霧';
-
-  @override
-  String cabinPhotoTitleCount(int count) {
-    return '山野アルバム ($count)';
-  }
-
-  @override
-  String get cabinPhotoSubtitle => '旅の写真 · 記憶の一枚';
-
-  @override
-  String get cabinPhotoBackToAlbum => 'アルバムに戻る';
-
-  @override
-  String get cabinPhotoAddNew => '写真を飾る';
-
-  @override
-  String get cabinFieldPhotoScene => '写真の風景を選ぶ';
-
-  @override
-  String get cabinFieldLocation => '場所の記録';
-
-  @override
-  String get cabinPhotoLocationPlaceholder => '例：四姑娘山 · 長坪溝';
-
-  @override
-  String get cabinFieldElevation => '標高 (m)';
-
-  @override
-  String get cabinFieldCaption => '写真のキャプション';
-
-  @override
-  String get cabinPhotoCaptionPlaceholder => 'この写真の風景と時刻を書き留めて…';
-
-  @override
-  String get cabinPhotoSave => '旅の写真に飾る';
-
-  @override
-  String get cabinPhotoBackToList => '← 写真一覧に戻る';
-
-  @override
-  String get cabinPhotoRemove => '写真を外す';
-
-  @override
-  String cabinPhotoElevation(int elevation) {
-    return '${elevation}m';
-  }
-
-  @override
-  String cabinPhotoMonthDay(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$dateString';
-  }
-
-  @override
-  String cabinPhotoElevationDate(String elevation, String date) {
-    return '$elevation · $date';
-  }
-
-  @override
-  String cabinPhotoRouteLink(String route) {
-    return '所属ルート：$route →';
-  }
-
-  @override
-  String get cabinPhotoEmptyTitle => '旅の写真はまだありません';
-
-  @override
-  String get cabinPhotoEmptyBody => '右上の「写真を飾る」から、道中で切り取った山野の光を集めましょう。';
-
-  @override
-  String get cabinPhotoValidation => '撮影場所と写真のキャプションを入力してください';
-
-  @override
-  String get cozyFurnitureTypeWardrobe => '木のワードローブ';
-
-  @override
-  String get cozyFurnitureTypeDrawer => '三段引き出しチェスト';
-
-  @override
-  String get cozyFurnitureTypeDeskDiary => '机と日記帳';
-
-  @override
-  String get cozyFurnitureTypeBed => '快適なシングルベッド';
-
-  @override
-  String get cozyFurnitureTypeLamp => '暖光ランプ';
-
-  @override
-  String get cozyFurnitureTypePlant => 'モンステラの鉢植え';
-
-  @override
-  String get cozyFurnitureTypeRug => '幾何学の織りラグ';
-
-  @override
-  String get cozyRoomProfileLoadFailed => '寝室データを読み込めませんでした';
-
-  @override
-  String get cozyRoomFurnitureLoadFailed => '家具データを読み込めませんでした';
-
-  @override
-  String cozyRoomSelected(String name) {
-    return '$nameを選択しました';
-  }
-
-  @override
-  String get cozyFurnitureFallback => '家具';
-
-  @override
-  String get cozyFeedbackWardrobe => 'クローゼットを開いて着替え ✨';
-
-  @override
-  String get cozyFeedbackDrawer => '引き出しのコレクションを覗く ✨';
-
-  @override
-  String get cozyFeedbackDiary => '日記を開く ✎';
-
-  @override
-  String get cozyFeedbackBed => 'ふかふかの枕～';
-
-  @override
-  String get cozyFeedbackPlant => '緑が生き生きしています';
-
-  @override
-  String get cozyFeedbackRug => '暖色の幾何学ラグ';
-
-  @override
-  String get cozyCharacterLineHappy => '今日はいい気分！';
-
-  @override
-  String get cozyCharacterLineOutfit => 'クローゼットで服を替えよう';
-
-  @override
-  String get cozyCharacterLineDiary => '日記も忘れずにね';
-
-  @override
-  String get cozyFeedbackActionFailed => '操作に失敗しました。もう一度お試しください';
-
-  @override
-  String get cozyFeedbackMoved => '移動しました';
-
-  @override
-  String get cozyFeedbackOutOfBounds => '部屋のグリッドの中にだけ移動できます';
-
-  @override
-  String get cozyFeedbackOccupied => 'ここには家具があります。別の場所を選んでください';
-
-  @override
-  String get cozyFeedbackNotFound => 'この家具は見つかりません';
-
-  @override
-  String get cozyFeedbackFlipped => '向きを変えました';
-
-  @override
-  String get cozyFeedbackLayoutReset => '初期レイアウトに戻しました';
-
-  @override
-  String get cozyFeedbackLampOn => '暖光ランプをつけました';
-
-  @override
-  String get cozyFeedbackLampOff => '暖光ランプを消しました';
-
-  @override
-  String get cozySceneLoading => 'シーンを読み込み中…';
-
-  @override
-  String get cozySceneLoadFailed => 'シーンの素材を読み込めませんでした';
-
-  @override
-  String cozySceneSemanticsLabel(String items) {
-    return 'CozyRoom 寝室シーン：$items';
-  }
-
-  @override
-  String cozySceneSemanticsJoin(String leading, String last) {
-    return '$leadingと$last';
-  }
-
-  @override
-  String get cozySceneSemanticsSeparator => '、';
-
-  @override
-  String get cozySceneFurnitureWardrobe => '木のワードローブ';
-
-  @override
-  String get cozySceneFurnitureDeskDiary => '机の日記';
-
-  @override
-  String get cozySceneFurnitureDrawer => '引き出し棚';
-
-  @override
-  String get cozySceneFurnitureBed => 'ベッド';
-
-  @override
-  String get cozySceneFurnitureLamp => '暖光ランプ';
-
-  @override
-  String get cozySceneFurniturePlant => '観葉植物';
-
-  @override
-  String get cozySceneFurnitureRug => 'ラグ';
-
-  @override
-  String get cozySceneInteractiveSemantics => 'CozyRoom 操作できる寝室シーン';
-
-  @override
-  String cozySceneFurnitureLampOn(String name) {
-    return '$name、点灯中';
-  }
-
-  @override
-  String cozySceneFurnitureLampOff(String name) {
-    return '$name、消灯中';
-  }
-
-  @override
-  String get cozySceneCharacter => '寝室のキャラクター';
-
-  @override
-  String get cozyChestEmpty => '開けられる宝箱がありません。集中セッションを完了すると獲得できます。';
-
-  @override
-  String get cozyChestFailed => '宝箱を開けられませんでした。もう一度お試しください。';
-
-  @override
-  String get cozyChestOpen => '宝箱を開ける';
-
-  @override
-  String get cozyChestTitle => 'サプライズ宝箱を開ける';
-
-  @override
-  String get cozyChestSubtitle => 'まじめに暮らすあなたへ、ささやかなご褒美';
-
-  @override
-  String cozyChestCoins(int coins) {
-    return '+$coins コイン';
-  }
-
-  @override
-  String get cozyChestWallet => '寝室の財布に入れました';
-
-  @override
-  String get cozyChestNewCollectible => '新しいコレクションも解放されました';
-
-  @override
-  String get cozyChestClaim => '受け取る';
-
-  @override
-  String get cozyCollectiblesTitle => '寝室のコレクション';
-
-  @override
-  String get cozyCollectiblesSubtitle => '引き出しの秘蔵と山行の記念 · 閲覧のみ';
-
-  @override
-  String get cozyCollectiblesLoadFailed => 'コレクションを読み込めませんでした';
-
-  @override
-  String get cozyCollectiblesTrail => '山行の記念';
-
-  @override
-  String get cozyCollectiblesProgressTitle => 'コレクションの進捗';
-
-  @override
-  String cozyCollectiblesProgress(
-    int cozyOwned,
-    int cozyTotal,
-    int trailOwned,
-    int trailTotal,
-  ) {
-    return '寝室 $cozyOwned/$cozyTotal · 山行 $trailOwned/$trailTotal';
-  }
-
-  @override
-  String get cozyCollectiblesCozyUnlockHint => 'コインで解放できます';
-
-  @override
-  String get cozyCollectiblesTrailSectionHint => 'ルート完了後の閲覧専用コレクション';
-
-  @override
-  String get cozyCollectibleOwned => '獲得済み';
-
-  @override
-  String get cozyCollectibleLocked => '未獲得';
-
-  @override
-  String cozySouvenirSemantics(String name, String state) {
-    return '$name、$state、山行の記念、閲覧のみ';
-  }
-
-  @override
-  String get cozySouvenirLockedTitle => '未獲得の記念品';
-
-  @override
-  String cozySouvenirUnlockHint(String route) {
-    return '「$route」を歩き切ると解放';
-  }
-
-  @override
-  String cozySouvenirLockedBody(String route) {
-    return '「$route」を歩き切ると、この記念品が山行の記念に加わります。';
-  }
-
-  @override
-  String get cozyCollectibleReadOnly => '閲覧のみ';
-
-  @override
-  String cozyCollectibleSemanticsUnlocked(String name) {
-    return '$name、解放済み';
-  }
-
-  @override
-  String cozyCollectibleSemanticsPrice(String name, int price) {
-    return '$name、$price コインで解放';
-  }
-
-  @override
-  String cozyCollectiblePrice(int price) {
-    return '$price コインで解放';
-  }
-
-  @override
-  String cozyCollectibleBalance(int coins) {
-    return '残高 $coins';
-  }
-
-  @override
-  String get cozyCollectibleKeep => 'しまう';
-
-  @override
-  String cozyCollectibleUnlockFor(int price) {
-    return '$price コインで解放する';
-  }
-
-  @override
-  String cozyCollectibleCoinsShort(int price) {
-    return 'コイン不足（$price）';
-  }
-
-  @override
-  String cozyCollectibleUnlockedToast(String name) {
-    return '$nameを解放しました';
-  }
-
-  @override
-  String get cozyCollectibleAlreadyUnlocked => 'このコレクションは解放済みです';
-
-  @override
-  String get cozyCollectibleInsufficientCoins => 'コインが足りません。もう少し貯めましょう';
-
-  @override
-  String get cozyCollectibleNotFound => 'このコレクションは見つかりません';
-
-  @override
-  String get cozyCollectibleUnlockFailed => '解放に失敗しました。もう一度お試しください';
-
-  @override
-  String get cozyBaseTitle => '拠点';
-
-  @override
-  String get cozyBaseImmersiveOpen => '部屋を没入表示';
-
-  @override
-  String get cozyBaseMenuOpen => '拠点のメニューを開く';
-
-  @override
-  String get cozyBaseRoomTitle => 'わたしの部屋';
-
-  @override
-  String get cozyBaseEditTitle => '部屋を飾る';
-
-  @override
-  String get cozyBaseImmersiveClose => '没入表示を終了';
-
-  @override
-  String get cozyBaseBuildClose => '配置モードを終了';
-
-  @override
-  String get cozyBaseResetCamera => '視点をリセット';
-
-  @override
-  String get cozyBaseSelectFurniture => '家具を選んでください';
-
-  @override
-  String get cozyBaseBuildHintNone => '家具をタップすると、グリッド移動や向きの切り替えができます。';
-
-  @override
-  String get cozyBaseBuildHintSelected => '床のグリッドをタップして家具を移動します。';
-
-  @override
-  String get cozyBaseFlip => '向きを変える';
-
-  @override
-  String get cozyBaseOverlayUnavailable => 'アプリの拠点画面からご利用ください';
-
-  @override
-  String get cozyBaseArchiveUnavailable => '下部ナビの「足跡」から開いてください';
-
-  @override
-  String get cozyBaseExploreUnavailable => '下部ナビから「探索」を選んでください';
-
-  @override
-  String get cozyBaseFocusUnavailable => '下部ナビの「旅」に戻って集中を始めてください';
-
-  @override
-  String get cozyBaseResetConfirmTitle => '寝室の初期レイアウトに戻しますか？';
-
-  @override
-  String get cozyBaseResetConfirmBody => '家具の位置・向き・ランプの状態が初期値に戻ります。';
-
-  @override
-  String get cozyBaseResetConfirmAction => '初期に戻す';
-
-  @override
-  String get cozyWardrobeTitle => 'わたしのクローゼット';
-
-  @override
-  String get cozyWardrobeSubtitle => 'リアルタイムプレビュー · 着替えは寝室に自動反映';
-
-  @override
-  String get cozyWardrobeCategoryLabel => 'カテゴリ';
-
-  @override
-  String get cozyWardrobeCategoryHat => '帽子';
-
-  @override
-  String get cozyWardrobeCategoryHair => 'ヘア';
-
-  @override
-  String get cozyWardrobeCategoryTop => 'トップス';
-
-  @override
-  String get cozyWardrobeCategoryBottom => 'ボトムス';
-
-  @override
-  String cozyWardrobeWearing(String name) {
-    return '$name、着用中';
-  }
-
-  @override
-  String cozyWardrobeEquipped(String name) {
-    return '$nameに着替えました';
-  }
-
-  @override
-  String get cozyWardrobeUpdateFailed => '着替えに失敗しました。もう一度お試しください';
-
-  @override
-  String get cozyWardrobeLoadFailed => '衣装を読み込めませんでした';
-
-  @override
-  String get cozyBaseRecentTitle => '最近の拾光';
-
-  @override
-  String get cozyBaseCollectionTitle => 'わたしの陳列';
-
-  @override
-  String get cozyBaseCollectionBook => 'コレクション帳';
-
-  @override
-  String get cozyBaseArchiveFooter => '旅の記録は「足跡」でご覧ください';
-
-  @override
-  String get cozyBaseRecentEmptyTitle => '旅の記録はまだありません';
-
-  @override
-  String get cozyBaseRecentEmptyBody => '集中を1回終えると、日記・写真・出会いがここに並びます。';
-
-  @override
-  String get cozyBaseMetricSouvenir => '記念品';
-
-  @override
-  String get cozyBaseUnitSouvenir => '点';
-
-  @override
-  String get cozyBaseNoteSouvenir => 'ルート完了で獲得';
-
-  @override
-  String get cozyBaseMetricEncounter => '出会いのポストカード';
-
-  @override
-  String get cozyBaseUnitEncounter => '枚';
-
-  @override
-  String get cozyBaseNoteEncounter => '道中で出会う風景';
-
-  @override
-  String get cozyBaseMetricAchievement => '実績';
-
-  @override
-  String get cozyBaseNoteAchievement => '一歩ずつ響いています';
-
-  @override
-  String get cozyBaseMetricPhotoJournal => '写真と手帳';
-
-  @override
-  String cozyBasePhotoJournalUnit(int count) {
-    return '枚 · $count 件';
-  }
-
-  @override
-  String get cozyBaseNotePhotoJournal => 'すべて足跡で見る';
-
-  @override
-  String get cozyBaseFirstTrail => 'ルートを選ぶ';
-
-  @override
-  String get cozyBaseStartFocus => '今日の集中を始める';
-
-  @override
-  String get cozyBasePanelCollapse => '最近の拾光と陳列パネルを閉じる';
-
-  @override
-  String get cozyBasePanelExpand => '最近の拾光と陳列パネルを開く';
-
-  @override
-  String get cozyBaseRecentDateUnknown => '時刻未定';
-
-  @override
-  String cozyBaseRecentSemantics(String kind, String title, String date) {
-    return '$kind：$title、$date';
-  }
-
-  @override
-  String get cozyBaseRecentFallbackRoute => '旅のコレクション';
-
-  @override
-  String get cozyBaseLoadPartial => '一部の旅コンテンツを読み込めていません。現在のコレクションを表示しています。';
-
-  @override
-  String get cozyBaseRecentJournal => '旅の手帳';
-
-  @override
-  String get cozyBaseRecentPhoto => '道中の写真';
-
-  @override
-  String get cozyMenuTitle => '寝室拠点のショートカット';
-
-  @override
-  String get cozyMenuSubtitle => 'CozyRoom の寝室機能と FocusTrail の拠点機能はここから開けます。';
-
-  @override
-  String get cozyMenuSectionCozy => 'わたしの寝室';
-
-  @override
-  String get cozyMenuWardrobeSubtitle => '髪型・帽子・服を変える';
-
-  @override
-  String get cozyMenuCollectiblesSubtitle => '秘蔵を見る・コレクションを解放';
-
-  @override
-  String get cozyMenuDiarySubtitle => '今日の小さな幸せを記す';
-
-  @override
-  String get cozyMenuFurnitureTitle => '家具リスト';
-
-  @override
-  String get cozyMenuFurnitureSubtitle => 'キーボードとスクリーンリーダー向けの入口';
-
-  @override
-  String get cozyMenuResetTitle => '寝室の初期レイアウトに戻す';
-
-  @override
-  String get cozyMenuResetSubtitle => 'すべての家具を初期位置に戻します';
-
-  @override
-  String get cozyMenuSectionTrail => 'FocusTrail の拠点機能';
-
-  @override
-  String get cozyMenuJournalSubtitle => '旅の記録を文字で';
-
-  @override
-  String get cozyMenuPhotoTitle => '旅の写真';
-
-  @override
-  String get cozyMenuPhotoSubtitle => '足跡にある旅の写真';
-
-  @override
-  String get cozyMenuSouvenirTitle => '記念品コレクション';
-
-  @override
-  String get cozyMenuSouvenirSubtitle => 'ルート完了後のコレクション';
-
-  @override
-  String get cozyMenuEncounterTitle => '出会いのポストカード帳';
-
-  @override
-  String get cozyMenuEncounterSubtitle => '道中の生きものと風景の出会い';
-
-  @override
-  String get cozyMenuAchievementTitle => '実績図鑑';
-
-  @override
-  String get cozyMenuAchievementSubtitle => '集中と旅の実績';
-
-  @override
-  String get cozyMenuHandbookTitle => '拠点の記録';
-
-  @override
-  String get cozyMenuHandbookSubtitle => 'ニックネーム・累計集中・距離・拠点レベル';
-
-  @override
-  String get cozyMenuArchiveTitle => '足跡アーカイブ';
-
-  @override
-  String get cozyMenuArchiveSubtitle => 'メニューを閉じて足跡タブを開く';
-
-  @override
-  String get cozyMenuShowLabels => '家具ラベルを表示';
-
-  @override
-  String get cozyMenuShowLabelsSubtitle => 'シーンに家具名を表示';
-
-  @override
-  String cozyMenuFurniturePosition(int x, int y) {
-    return '位置 $x, $y';
-  }
-
-  @override
-  String get cozyDiaryTitle => '暮らしの日記';
-
-  @override
-  String get cozyDiarySubtitle => '暮らしの記録と山行の日記 · 閲覧のみ';
-
-  @override
-  String get cozyDiaryTrail => '山行の日記';
-
-  @override
-  String get cozyDiaryLoadFailed => '日記を読み込めませんでした';
-
-  @override
-  String get cozyDiaryWriteNew => '暮らしの日記を書く';
-
-  @override
-  String get cozyDiaryFilterAll => 'すべて';
-
-  @override
-  String get cozyDiaryAllRoutes => 'すべてのルート';
-
-  @override
-  String get cozyDiaryDateUnknown => '日付不明';
-
-  @override
-  String get cozyDiaryReadOnlyNote => '山行の日記はここでは閲覧のみです。元のページで管理してください。';
-
-  @override
-  String get cozyDiaryNewTitle => '新しい日記を書く';
-
-  @override
-  String get cozyDiaryEditTitle => '日記を編集';
-
-  @override
-  String get cozyDiaryEditorSubtitle => '本文は必須です。タイトルが空のときは「無題の記録」になります';
-
-  @override
-  String get cozyDiaryFieldTitle => 'タイトル';
-
-  @override
-  String get cozyDiaryTitlePlaceholder => '無題の記録';
-
-  @override
-  String get cozyDiaryFieldContent => '今日あったこと';
-
-  @override
-  String get cozyDiaryContentPlaceholder => '残しておきたい小さなことを書きましょう…';
-
-  @override
-  String get cozyDiarySave => '日記を保存';
-
-  @override
-  String get cozyDiarySaveHint => '本文を書いてから保存してください';
-
-  @override
-  String get cozyDiarySavedToast => '日記を保存しました';
-
-  @override
-  String get cozyDiaryUpdatedToast => '日記を更新しました';
-
-  @override
-  String get cozyDiarySaveFailedToast => '保存に失敗しました。もう一度お試しください';
-
-  @override
-  String get cozyDiaryDeleteConfirmTitle => 'この日記を削除しますか？';
-
-  @override
-  String cozyDiaryDeleteConfirmBody(String title) {
-    return '「$title」は削除すると元に戻せません。';
-  }
-
-  @override
-  String get cozyDiaryDeletedToast => '日記を削除しました';
-
-  @override
-  String get cozyDiaryDeleteFailedToast => '削除に失敗しました。もう一度お試しください';
-
-  @override
-  String get cozyDiaryEmptyTrailTitle => '山行の日記はまだありません';
-
-  @override
-  String get cozyDiaryEmptyTitle => 'このタブにはまだ日記がありません';
-
-  @override
-  String get cozyDiaryEmptyTrailBody => '集中の旅は山行の日記ページで記録します';
-
-  @override
-  String get cozyDiaryEmptyBody => '今日の部屋のできごとを書きましょう';
-
-  @override
-  String get cozyDiaryWriteShort => '日記を書く';
-
-  @override
-  String cozyDiaryCozyCardSemantics(String title, String mood) {
-    return '$title、$mood、暮らしの日記を編集';
-  }
-
-  @override
-  String cozyDiaryTrailCardSemantics(String title, String mood) {
-    return '$title、山行の日記、$mood、閲覧のみ';
-  }
-
-  @override
-  String cozyDiaryDeleteLabel(String title) {
-    return '$titleを削除';
-  }
-
-  @override
-  String get cozyDiaryMoodHappy => 'うれしい';
-
-  @override
-  String get cozyDiaryMoodCalm => 'おだやか';
-
-  @override
-  String get cozyDiaryMoodInspired => 'ひらめき';
-
-  @override
-  String get cozyDiaryMoodJoy => '小さな幸せ';
-
-  @override
   String get mapOfflineIllustration => 'オフライン表示 · 軌跡とタイマーは動作中';
 
   @override
@@ -3982,9 +3733,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get posterPostcardFailed => 'ポストカードを作成できませんでした';
-
-  @override
   String posterShareFocus(int minutes, String pct) {
     return '有効集中 $minutes 分 · ルートの進捗 $pct%';
   }
@@ -4003,137 +3751,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get cozyCollectibleRocketName => 'ローポリロケット';
-
-  @override
-  String get cozyCollectibleRocketCategory => '机の置物';
-
-  @override
-  String get cozyCollectibleRocketDescription =>
-      '赤と白の幾何学的な小さなロケット。引き出しの一段目にしまっておいた子ども時代の夢。';
-
-  @override
-  String get cozyCollectibleCatName => '幾何学の招き猫';
-
-  @override
-  String get cozyCollectibleCatCategory => '幸運のお守り';
-
-  @override
-  String get cozyCollectibleCatDescription =>
-      '六つの三角面で組んだ乳白色の子猫。いつも静かに寝室を見つめている。';
-
-  @override
-  String get cozyCollectibleVinylName => '快晴のレコード';
-
-  @override
-  String get cozyCollectibleVinylCategory => '音楽の記憶';
-
-  @override
-  String get cozyCollectibleVinylDescription =>
-      'ジャケットには斜め45度の波のライン。夜にランプの灯りで聴くのが似合う。';
-
-  @override
-  String get cozyCollectibleCameraName => 'レトロなフィルムカメラ';
-
-  @override
-  String get cozyCollectibleCameraCategory => '旅の記念';
-
-  @override
-  String get cozyCollectibleCameraDescription =>
-      'コーラルオレンジの低ポリカメラ。日々の良い天気を記録してくれる。';
-
-  @override
-  String get cozyCollectibleGlobeName => 'クリスタルスノードーム';
-
-  @override
-  String get cozyCollectibleGlobeCategory => '不思議な小物';
-
-  @override
-  String get cozyCollectibleGlobeDescription => '振ると幾何学の雪が舞う小さなガラス玉。';
-
-  @override
-  String get cozyCollectibleTrophyName => '陽だまりの小さな金杯';
-
-  @override
-  String get cozyCollectibleTrophyCategory => '達成のバッジ';
-
-  @override
-  String get cozyCollectibleTrophyDescription => '毎日きちんと気分を記録して、部屋を整えるあなたへ。';
-
-  @override
-  String get cozyCollectibleCactusName => 'ミニサボテン';
-
-  @override
-  String get cozyCollectibleCactusCategory => '植物標本';
-
-  @override
-  String get cozyCollectibleCactusDescription =>
-      '土の鉢に収まった低ポリの小さな棘の玉。水やりはほとんど要らない。';
-
-  @override
-  String get cozyCollectibleCompassName => '真鍮のコンパス';
-
-  @override
-  String get cozyCollectibleCompassCategory => '探検コレクション';
-
-  @override
-  String get cozyCollectibleCompassDescription => 'どこへ行っても、針は心地よいわが家へ連れ戻してくれる。';
-
-  @override
-  String get cozyOutfitHatNone => '帽子なし';
-
-  @override
-  String get cozyOutfitHatBeanieCoral => 'コーラルのニット帽';
-
-  @override
-  String get cozyOutfitHatCapSky => '快晴のキャップ';
-
-  @override
-  String get cozyOutfitHatCrownGold => 'ミニ王冠';
-
-  @override
-  String get cozyOutfitHatBeretMint => 'ミントのベレー帽';
-
-  @override
-  String get cozyOutfitHairBobBrown => '栗色のボブ';
-
-  @override
-  String get cozyOutfitHairSunnyBlonde => '陽だまりの金髪';
-
-  @override
-  String get cozyOutfitHairInkBlack => '漆黒のショート';
-
-  @override
-  String get cozyOutfitHairBerryPink => 'ベリーピンク';
-
-  @override
-  String get cozyOutfitTopCoral => '鮮やかコーラル';
-
-  @override
-  String get cozyOutfitTopSky => '快晴ブルーのパーカー';
-
-  @override
-  String get cozyOutfitTopSunny => 'レモンクリームのシャツ';
-
-  @override
-  String get cozyOutfitTopMint => 'フレッシュミント';
-
-  @override
-  String get cozyOutfitTopLavender => 'タロウパープルのニット';
-
-  @override
-  String get cozyOutfitBottomDenim => '定番デニム';
-
-  @override
-  String get cozyOutfitBottomCharcoal => 'ミニマルチャコール';
-
-  @override
-  String get cozyOutfitBottomKhaki => 'ウォームサンドのカーキ';
-
-  @override
-  String get cozyOutfitBottomCream => 'クリームホワイト';
-
-  @override
   String planReminderTitle(String tag) {
     return '🌿 出発時間です · $tag';
   }
@@ -4142,9 +3759,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String planReminderBody(String tag, int minutes) {
     return '$tag · $minutes 分。タップして集中を始めましょう。';
   }
-
-  @override
-  String get cozyDiaryUntitled => '無題のメモ';
 
   @override
   String focusMomentWhisper(String place) {

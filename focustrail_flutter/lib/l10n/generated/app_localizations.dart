@@ -177,11 +177,1475 @@ abstract class AppLocalizations {
   /// **'日程'**
   String get tabSchedule;
 
-  /// No description provided for @tabCabin.
+  /// No description provided for @tabJournal.
   ///
   /// In zh, this message translates to:
-  /// **'基地'**
-  String get tabCabin;
+  /// **'旅记'**
+  String get tabJournal;
+
+  /// No description provided for @journalHubTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'拾光旅记'**
+  String get journalHubTitle;
+
+  /// No description provided for @journalSectionPages.
+  ///
+  /// In zh, this message translates to:
+  /// **'手账本 ({count})'**
+  String journalSectionPages(int count);
+
+  /// No description provided for @journalSectionAchievements.
+  ///
+  /// In zh, this message translates to:
+  /// **'成就'**
+  String get journalSectionAchievements;
+
+  /// No description provided for @journalCreate.
+  ///
+  /// In zh, this message translates to:
+  /// **'创作'**
+  String get journalCreate;
+
+  /// No description provided for @journalContinueDraft.
+  ///
+  /// In zh, this message translates to:
+  /// **'继续草稿'**
+  String get journalContinueDraft;
+
+  /// No description provided for @journalNewPage.
+  ///
+  /// In zh, this message translates to:
+  /// **'新建一页'**
+  String get journalNewPage;
+
+  /// No description provided for @journalEditPage.
+  ///
+  /// In zh, this message translates to:
+  /// **'编辑此页'**
+  String get journalEditPage;
+
+  /// No description provided for @journalDeletePage.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除当前页'**
+  String get journalDeletePage;
+
+  /// No description provided for @journalDeletePageTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除这页手账？'**
+  String get journalDeletePageTitle;
+
+  /// No description provided for @journalDeletePageMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除后无法恢复，已获得的成就与创作累计会保留。'**
+  String get journalDeletePageMessage;
+
+  /// No description provided for @journalSaving.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存中'**
+  String get journalSaving;
+
+  /// No description provided for @journalSave.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存'**
+  String get journalSave;
+
+  /// No description provided for @journalSaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'已收录至总手账本'**
+  String get journalSaved;
+
+  /// No description provided for @journalSaveFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存失败，请重试'**
+  String get journalSaveFailed;
+
+  /// No description provided for @journalDraftSaveFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'草稿保存失败，请检查存储空间'**
+  String get journalDraftSaveFailed;
+
+  /// No description provided for @journalDiscardTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'放弃未保存的修改？'**
+  String get journalDiscardTitle;
+
+  /// No description provided for @journalDiscardMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'离开前可以先保存到总手账本；放弃后仍保留自动草稿直到下次保存。'**
+  String get journalDiscardMessage;
+
+  /// No description provided for @journalDiscard.
+  ///
+  /// In zh, this message translates to:
+  /// **'放弃修改'**
+  String get journalDiscard;
+
+  /// No description provided for @journalContinueEditing.
+  ///
+  /// In zh, this message translates to:
+  /// **'继续编辑'**
+  String get journalContinueEditing;
+
+  /// No description provided for @journalUndo.
+  ///
+  /// In zh, this message translates to:
+  /// **'撤销'**
+  String get journalUndo;
+
+  /// No description provided for @journalRedo.
+  ///
+  /// In zh, this message translates to:
+  /// **'重做'**
+  String get journalRedo;
+
+  /// No description provided for @journalNoPages.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有已保存的手账页'**
+  String get journalNoPages;
+
+  /// No description provided for @journalPageCounter.
+  ///
+  /// In zh, this message translates to:
+  /// **'{current} / {total}'**
+  String journalPageCounter(int current, int total);
+
+  /// No description provided for @journalPreviousPage.
+  ///
+  /// In zh, this message translates to:
+  /// **'上一页'**
+  String get journalPreviousPage;
+
+  /// No description provided for @journalNextPage.
+  ///
+  /// In zh, this message translates to:
+  /// **'下一页'**
+  String get journalNextPage;
+
+  /// No description provided for @journalToolTrip.
+  ///
+  /// In zh, this message translates to:
+  /// **'旅途'**
+  String get journalToolTrip;
+
+  /// No description provided for @journalToolTemplate.
+  ///
+  /// In zh, this message translates to:
+  /// **'换版'**
+  String get journalToolTemplate;
+
+  /// No description provided for @journalToolSticker.
+  ///
+  /// In zh, this message translates to:
+  /// **'图贴'**
+  String get journalToolSticker;
+
+  /// No description provided for @journalToolFrame.
+  ///
+  /// In zh, this message translates to:
+  /// **'相框'**
+  String get journalToolFrame;
+
+  /// No description provided for @journalToolBrush.
+  ///
+  /// In zh, this message translates to:
+  /// **'画笔'**
+  String get journalToolBrush;
+
+  /// No description provided for @journalToolStyle.
+  ///
+  /// In zh, this message translates to:
+  /// **'样式'**
+  String get journalToolStyle;
+
+  /// No description provided for @journalSelectRoute.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择旅途'**
+  String get journalSelectRoute;
+
+  /// No description provided for @journalRoutePending.
+  ///
+  /// In zh, this message translates to:
+  /// **'待出发'**
+  String get journalRoutePending;
+
+  /// No description provided for @journalRemix.
+  ///
+  /// In zh, this message translates to:
+  /// **'随机整理'**
+  String get journalRemix;
+
+  /// No description provided for @journalSameLayoutCycle.
+  ///
+  /// In zh, this message translates to:
+  /// **'同版换风'**
+  String get journalSameLayoutCycle;
+
+  /// No description provided for @journalStyleVariantCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'样式 {current}/3'**
+  String journalStyleVariantCount(int current);
+
+  /// No description provided for @journalGenreMapGuide.
+  ///
+  /// In zh, this message translates to:
+  /// **'导览地图'**
+  String get journalGenreMapGuide;
+
+  /// No description provided for @journalGenreEditorial.
+  ///
+  /// In zh, this message translates to:
+  /// **'杂志极简'**
+  String get journalGenreEditorial;
+
+  /// No description provided for @journalGenreFilm.
+  ///
+  /// In zh, this message translates to:
+  /// **'胶片复古'**
+  String get journalGenreFilm;
+
+  /// No description provided for @journalGenreScrapbook.
+  ///
+  /// In zh, this message translates to:
+  /// **'手账拼贴'**
+  String get journalGenreScrapbook;
+
+  /// No description provided for @journalPhotoCountUnit.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count}图'**
+  String journalPhotoCountUnit(int count);
+
+  /// No description provided for @journalHasMapBadge.
+  ///
+  /// In zh, this message translates to:
+  /// **'地图'**
+  String get journalHasMapBadge;
+
+  /// No description provided for @journalPaper.
+  ///
+  /// In zh, this message translates to:
+  /// **'纸张'**
+  String get journalPaper;
+
+  /// No description provided for @journalFrame.
+  ///
+  /// In zh, this message translates to:
+  /// **'相框'**
+  String get journalFrame;
+
+  /// No description provided for @journalRotateLeft.
+  ///
+  /// In zh, this message translates to:
+  /// **'向左旋转'**
+  String get journalRotateLeft;
+
+  /// No description provided for @journalRotateRight.
+  ///
+  /// In zh, this message translates to:
+  /// **'向右旋转'**
+  String get journalRotateRight;
+
+  /// No description provided for @journalLayerUp.
+  ///
+  /// In zh, this message translates to:
+  /// **'图层上移'**
+  String get journalLayerUp;
+
+  /// No description provided for @journalLayerDown.
+  ///
+  /// In zh, this message translates to:
+  /// **'图层下移'**
+  String get journalLayerDown;
+
+  /// No description provided for @journalDeleteElement.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除元素'**
+  String get journalDeleteElement;
+
+  /// No description provided for @journalEditText.
+  ///
+  /// In zh, this message translates to:
+  /// **'编辑文字'**
+  String get journalEditText;
+
+  /// No description provided for @journalTextTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'标题'**
+  String get journalTextTitle;
+
+  /// No description provided for @journalTextSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'副标题'**
+  String get journalTextSubtitle;
+
+  /// No description provided for @journalTextBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'正文'**
+  String get journalTextBody;
+
+  /// No description provided for @journalTextCaption.
+  ///
+  /// In zh, this message translates to:
+  /// **'文字内容'**
+  String get journalTextCaption;
+
+  /// No description provided for @journalTextMeta.
+  ///
+  /// In zh, this message translates to:
+  /// **'小字 / 时间地点'**
+  String get journalTextMeta;
+
+  /// No description provided for @journalHeading.
+  ///
+  /// In zh, this message translates to:
+  /// **'标题'**
+  String get journalHeading;
+
+  /// No description provided for @journalOk.
+  ///
+  /// In zh, this message translates to:
+  /// **'完成'**
+  String get journalOk;
+
+  /// No description provided for @journalBrushPen.
+  ///
+  /// In zh, this message translates to:
+  /// **'普通笔'**
+  String get journalBrushPen;
+
+  /// No description provided for @journalBrushHighlighter.
+  ///
+  /// In zh, this message translates to:
+  /// **'荧光笔'**
+  String get journalBrushHighlighter;
+
+  /// No description provided for @journalBrushUndo.
+  ///
+  /// In zh, this message translates to:
+  /// **'撤销上一笔'**
+  String get journalBrushUndo;
+
+  /// No description provided for @journalBrushClear.
+  ///
+  /// In zh, this message translates to:
+  /// **'清空笔迹'**
+  String get journalBrushClear;
+
+  /// No description provided for @journalPhotos.
+  ///
+  /// In zh, this message translates to:
+  /// **'路线图片'**
+  String get journalPhotos;
+
+  /// No description provided for @journalRouteImageHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'以下为路线资料图片，不是本次实拍'**
+  String get journalRouteImageHint;
+
+  /// No description provided for @journalReplacePhoto.
+  ///
+  /// In zh, this message translates to:
+  /// **'替换照片'**
+  String get journalReplacePhoto;
+
+  /// No description provided for @journalAddPhoto.
+  ///
+  /// In zh, this message translates to:
+  /// **'添加照片'**
+  String get journalAddPhoto;
+
+  /// No description provided for @journalLockedReward.
+  ///
+  /// In zh, this message translates to:
+  /// **'领取对应成就后解锁'**
+  String get journalLockedReward;
+
+  /// No description provided for @journalLockedRewardCondition.
+  ///
+  /// In zh, this message translates to:
+  /// **'「{title}」领取后解锁：{condition}'**
+  String journalLockedRewardCondition(String title, String condition);
+
+  /// No description provided for @journalLoadingRoutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在加载路线…'**
+  String get journalLoadingRoutes;
+
+  /// No description provided for @journalLoadFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'旅记加载失败'**
+  String get journalLoadFailed;
+
+  /// No description provided for @journalCorruptedPages.
+  ///
+  /// In zh, this message translates to:
+  /// **'有 {count} 页数据损坏，已暂时跳过'**
+  String journalCorruptedPages(int count);
+
+  /// No description provided for @journalAchDomainFocus.
+  ///
+  /// In zh, this message translates to:
+  /// **'专注深度与时长'**
+  String get journalAchDomainFocus;
+
+  /// No description provided for @journalAchDomainRhythm.
+  ///
+  /// In zh, this message translates to:
+  /// **'节律与连续'**
+  String get journalAchDomainRhythm;
+
+  /// No description provided for @journalAchDomainRoute.
+  ///
+  /// In zh, this message translates to:
+  /// **'路线与探索'**
+  String get journalAchDomainRoute;
+
+  /// No description provided for @journalAchDomainCollection.
+  ///
+  /// In zh, this message translates to:
+  /// **'收藏与手记'**
+  String get journalAchDomainCollection;
+
+  /// No description provided for @journalAchClaim.
+  ///
+  /// In zh, this message translates to:
+  /// **'领取'**
+  String get journalAchClaim;
+
+  /// No description provided for @journalAchClaimed.
+  ///
+  /// In zh, this message translates to:
+  /// **'已收录'**
+  String get journalAchClaimed;
+
+  /// No description provided for @journalAchGoUse.
+  ///
+  /// In zh, this message translates to:
+  /// **'去使用'**
+  String get journalAchGoUse;
+
+  /// No description provided for @journalAchProgress.
+  ///
+  /// In zh, this message translates to:
+  /// **'{current} / {target}'**
+  String journalAchProgress(String current, int target);
+
+  /// No description provided for @journalTravelerRankTrail01.
+  ///
+  /// In zh, this message translates to:
+  /// **'初踏山路旅人'**
+  String get journalTravelerRankTrail01;
+
+  /// No description provided for @journalTravelerRankVoyager06.
+  ///
+  /// In zh, this message translates to:
+  /// **'山径拾光旅人'**
+  String get journalTravelerRankVoyager06;
+
+  /// No description provided for @journalTravelerRankRanger12.
+  ///
+  /// In zh, this message translates to:
+  /// **'深林漫游行者'**
+  String get journalTravelerRankRanger12;
+
+  /// No description provided for @journalTravelerRankSummit24.
+  ///
+  /// In zh, this message translates to:
+  /// **'山海归途旅者'**
+  String get journalTravelerRankSummit24;
+
+  /// No description provided for @journalAchFirstStepTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'踏上山路'**
+  String get journalAchFirstStepTitle;
+
+  /// No description provided for @journalAchFirstStepDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'完成首次专注，开启属于你的山径之旅'**
+  String get journalAchFirstStepDesc;
+
+  /// No description provided for @journalAchTenHoursTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'十小时长路'**
+  String get journalAchTenHoursTitle;
+
+  /// No description provided for @journalAchTenHoursDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'累计有效专注时长达到 600 分钟'**
+  String get journalAchTenHoursDesc;
+
+  /// No description provided for @journalAchZeroDistractTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'止水心境'**
+  String get journalAchZeroDistractTitle;
+
+  /// No description provided for @journalAchZeroDistractDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'完成 5 次全程零分心专注'**
+  String get journalAchZeroDistractDesc;
+
+  /// No description provided for @journalAchFiftyMinutesTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'一气呵成'**
+  String get journalAchFiftyMinutesTitle;
+
+  /// No description provided for @journalAchFiftyMinutesDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'单次有效专注达到 50 分钟'**
+  String get journalAchFiftyMinutesDesc;
+
+  /// No description provided for @journalAchNinetyZenTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'深林独行'**
+  String get journalAchNinetyZenTitle;
+
+  /// No description provided for @journalAchNinetyZenDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'同一次专注 ≥90 分钟且保持零分心'**
+  String get journalAchNinetyZenDesc;
+
+  /// No description provided for @journalAchDayFourHoursTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'山中一日'**
+  String get journalAchDayFourHoursTitle;
+
+  /// No description provided for @journalAchDayFourHoursDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'单日累计有效专注达到 240 分钟'**
+  String get journalAchDayFourHoursDesc;
+
+  /// No description provided for @journalAchFiftySessionsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'步履不停'**
+  String get journalAchFiftySessionsTitle;
+
+  /// No description provided for @journalAchFiftySessionsDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'累计完成 50 次专注行程'**
+  String get journalAchFiftySessionsDesc;
+
+  /// No description provided for @journalAchThreeDayStreakTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'三日不息'**
+  String get journalAchThreeDayStreakTitle;
+
+  /// No description provided for @journalAchThreeDayStreakDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'历史最长连续 3 个自然日有专注记录'**
+  String get journalAchThreeDayStreakDesc;
+
+  /// No description provided for @journalAchSevenDayStreakTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'七日山行'**
+  String get journalAchSevenDayStreakTitle;
+
+  /// No description provided for @journalAchSevenDayStreakDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'历史最长连续 7 个自然日有专注记录'**
+  String get journalAchSevenDayStreakDesc;
+
+  /// No description provided for @journalAchFiveDaysWeekTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'一周五程'**
+  String get journalAchFiveDaysWeekTitle;
+
+  /// No description provided for @journalAchFiveDaysWeekDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'任意连续 7 个自然日内有 5 天专注'**
+  String get journalAchFiveDaysWeekDesc;
+
+  /// No description provided for @journalAchDawnFocusTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'晨光启程'**
+  String get journalAchDawnFocusTitle;
+
+  /// No description provided for @journalAchDawnFocusDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'在清晨 05:00–08:00 完成一次专注'**
+  String get journalAchDawnFocusDesc;
+
+  /// No description provided for @journalAchNightFocusTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'星夜归途'**
+  String get journalAchNightFocusTitle;
+
+  /// No description provided for @journalAchNightFocusDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'在夜晚 22:00–02:00 完成一次专注'**
+  String get journalAchNightFocusDesc;
+
+  /// No description provided for @journalAchFirstFinishTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'初次抵达'**
+  String get journalAchFirstFinishTitle;
+
+  /// No description provided for @journalAchFirstFinishDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'走完第 1 条真实徒步路线'**
+  String get journalAchFirstFinishDesc;
+
+  /// No description provided for @journalAchThreePeaksTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'山脊漫游者'**
+  String get journalAchThreePeaksTitle;
+
+  /// No description provided for @journalAchThreePeaksDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'走完 3 条不同路线，或为 3 条路线保存手账'**
+  String get journalAchThreePeaksDesc;
+
+  /// No description provided for @journalAchHundredKmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'百公里丈量'**
+  String get journalAchHundredKmTitle;
+
+  /// No description provided for @journalAchHundredKmDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'累计徒步里程达到 100 公里'**
+  String get journalAchHundredKmDesc;
+
+  /// No description provided for @journalAchRouteRevisitTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'故道重逢'**
+  String get journalAchRouteRevisitTitle;
+
+  /// No description provided for @journalAchRouteRevisitDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'同一条路线累计走完 5 次'**
+  String get journalAchRouteRevisitDesc;
+
+  /// No description provided for @journalAchRouteSingleRunTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'一气走完'**
+  String get journalAchRouteSingleRunTitle;
+
+  /// No description provided for @journalAchRouteSingleRunDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'单场专注换算里程达到该路线全程'**
+  String get journalAchRouteSingleRunDesc;
+
+  /// No description provided for @journalAchFiveRoutesTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'五径通幽'**
+  String get journalAchFiveRoutesTitle;
+
+  /// No description provided for @journalAchFiveRoutesDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'走完 5 条不同的徒步路线'**
+  String get journalAchFiveRoutesDesc;
+
+  /// No description provided for @journalAchThousandKmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'千里之行'**
+  String get journalAchThousandKmTitle;
+
+  /// No description provided for @journalAchThousandKmDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'累计徒步里程达到 1000 公里'**
+  String get journalAchThousandKmDesc;
+
+  /// No description provided for @journalAchTenStrokesTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'落笔成痕'**
+  String get journalAchTenStrokesTitle;
+
+  /// No description provided for @journalAchTenStrokesDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'在创作台累计留下 10 条画笔笔迹'**
+  String get journalAchTenStrokesDesc;
+
+  /// No description provided for @journalAchThreeExportsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'寄出山页'**
+  String get journalAchThreeExportsTitle;
+
+  /// No description provided for @journalAchThreeExportsDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'成功导出 3 次手账图片'**
+  String get journalAchThreeExportsDesc;
+
+  /// No description provided for @journalAchFirstJournalTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'提笔时刻'**
+  String get journalAchFirstJournalTitle;
+
+  /// No description provided for @journalAchFirstJournalDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存第 1 篇手账至总手账本'**
+  String get journalAchFirstJournalDesc;
+
+  /// No description provided for @journalAchTenJournalsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'山中日记'**
+  String get journalAchTenJournalsTitle;
+
+  /// No description provided for @journalAchTenJournalsDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'累计保存 10 篇手账'**
+  String get journalAchTenJournalsDesc;
+
+  /// No description provided for @journalAchTenPhotosTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'光影拾遗'**
+  String get journalAchTenPhotosTitle;
+
+  /// No description provided for @journalAchTenPhotosDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前手账页中累计收录 10 张照片'**
+  String get journalAchTenPhotosDesc;
+
+  /// No description provided for @journalExportBook.
+  ///
+  /// In zh, this message translates to:
+  /// **'导出整本长图'**
+  String get journalExportBook;
+
+  /// No description provided for @journalExportSuccess.
+  ///
+  /// In zh, this message translates to:
+  /// **'手账图片已保存'**
+  String get journalExportSuccess;
+
+  /// No description provided for @journalExportFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'导出失败，请重试'**
+  String get journalExportFailed;
+
+  /// No description provided for @journalExporting.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在导出…'**
+  String get journalExporting;
+
+  /// No description provided for @journalBookExportTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'拾光旅行总手账本'**
+  String get journalBookExportTitle;
+
+  /// No description provided for @journalBookExportSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'共 {count} 篇旅途记录'**
+  String journalBookExportSubtitle(int count);
+
+  /// No description provided for @journalGenHighlightsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'看点'**
+  String get journalGenHighlightsTitle;
+
+  /// No description provided for @journalGenHike.
+  ///
+  /// In zh, this message translates to:
+  /// **'徒步'**
+  String get journalGenHike;
+
+  /// No description provided for @journalGenSlowNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'注意补给，慢慢走~'**
+  String get journalGenSlowNote;
+
+  /// No description provided for @journalGenWeatherSlowNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'{weather}，慢慢走~'**
+  String journalGenWeatherSlowNote(String weather);
+
+  /// No description provided for @journalGenRouteDistance.
+  ///
+  /// In zh, this message translates to:
+  /// **'{km} 公里 · {elevation} 米爬升'**
+  String journalGenRouteDistance(String km, int elevation);
+
+  /// No description provided for @journalGenBestSeason.
+  ///
+  /// In zh, this message translates to:
+  /// **'最佳季节：{season}'**
+  String journalGenBestSeason(String season);
+
+  /// No description provided for @journalGenTotalDistance.
+  ///
+  /// In zh, this message translates to:
+  /// **'全程 {km} 公里，累计爬升 {elevation} 米'**
+  String journalGenTotalDistance(String km, int elevation);
+
+  /// No description provided for @journalGenViaMilestones.
+  ///
+  /// In zh, this message translates to:
+  /// **'途经{milestones}'**
+  String journalGenViaMilestones(String milestones);
+
+  /// No description provided for @journalGenMilestoneSeparator.
+  ///
+  /// In zh, this message translates to:
+  /// **'、'**
+  String get journalGenMilestoneSeparator;
+
+  /// No description provided for @journalGenDifficultyCaption.
+  ///
+  /// In zh, this message translates to:
+  /// **'难度 {difficulty}/5 · {km} 公里 · 爬升 {elevation} 米。'**
+  String journalGenDifficultyCaption(int difficulty, String km, int elevation);
+
+  /// No description provided for @journalGenFallbackQuote.
+  ///
+  /// In zh, this message translates to:
+  /// **'{days} 天 · {theme}，值得慢慢走。'**
+  String journalGenFallbackQuote(int days, String theme);
+
+  /// No description provided for @journalGenFieldAtlasDay.
+  ///
+  /// In zh, this message translates to:
+  /// **'行迹路线 · {distance}'**
+  String journalGenFieldAtlasDay(String distance);
+
+  /// No description provided for @journalGenNightEdition.
+  ///
+  /// In zh, this message translates to:
+  /// **'NIGHT EDITION · 夜间特刊'**
+  String get journalGenNightEdition;
+
+  /// No description provided for @journalGenTravelEssay.
+  ///
+  /// In zh, this message translates to:
+  /// **'TRAVEL ESSAY · 旅途随笔'**
+  String get journalGenTravelEssay;
+
+  /// No description provided for @journalGenTimelineDay.
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {day} 天 · {date}'**
+  String journalGenTimelineDay(String day, String date);
+
+  /// No description provided for @journalTplRouteGuide.
+  ///
+  /// In zh, this message translates to:
+  /// **'路线导览版'**
+  String get journalTplRouteGuide;
+
+  /// No description provided for @journalTplRouteGuideDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'路线图 + 双图 + 看点提示'**
+  String get journalTplRouteGuideDesc;
+
+  /// No description provided for @journalTplFieldAtlas.
+  ///
+  /// In zh, this message translates to:
+  /// **'田野手绘志'**
+  String get journalTplFieldAtlas;
+
+  /// No description provided for @journalTplFieldAtlasDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'大地图 + 1图 + 时刻日程'**
+  String get journalTplFieldAtlasDesc;
+
+  /// No description provided for @journalTplEditorial.
+  ///
+  /// In zh, this message translates to:
+  /// **'杂志双栏画报'**
+  String get journalTplEditorial;
+
+  /// No description provided for @journalTplEditorialDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'大画幅 + 长随笔 · 无贴纸'**
+  String get journalTplEditorialDesc;
+
+  /// No description provided for @journalTplGallery.
+  ///
+  /// In zh, this message translates to:
+  /// **'极简画廊三联'**
+  String get journalTplGallery;
+
+  /// No description provided for @journalTplGalleryDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'3图留白网格 · 极简短句'**
+  String get journalTplGalleryDesc;
+
+  /// No description provided for @journalTplFilm.
+  ///
+  /// In zh, this message translates to:
+  /// **'暗房35mm胶片'**
+  String get journalTplFilm;
+
+  /// No description provided for @journalTplFilmDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'暗黑底片 + 3连胶卷 + 票根'**
+  String get journalTplFilmDesc;
+
+  /// No description provided for @journalTplPostcard.
+  ///
+  /// In zh, this message translates to:
+  /// **'航空明信片'**
+  String get journalTplPostcard;
+
+  /// No description provided for @journalTplPostcardDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'邮票明信片 + 牛皮纸短札'**
+  String get journalTplPostcardDesc;
+
+  /// No description provided for @journalTplPolaroid.
+  ///
+  /// In zh, this message translates to:
+  /// **'拍立得拼贴'**
+  String get journalTplPolaroid;
+
+  /// No description provided for @journalTplPolaroidDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'3图错落 + 便利贴 + 小星星'**
+  String get journalTplPolaroidDesc;
+
+  /// No description provided for @journalTplQuad.
+  ///
+  /// In zh, this message translates to:
+  /// **'四格照片墙'**
+  String get journalTplQuad;
+
+  /// No description provided for @journalTplQuadDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'4图混搭框 + 车票 + 涂鸦'**
+  String get journalTplQuadDesc;
+
+  /// No description provided for @journalTplTimeline.
+  ///
+  /// In zh, this message translates to:
+  /// **'慢时光日程本'**
+  String get journalTplTimeline;
+
+  /// No description provided for @journalTplTimelineDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'时间轴 + 双图 + 随手批注'**
+  String get journalTplTimelineDesc;
+
+  /// No description provided for @journalMix1p.
+  ///
+  /// In zh, this message translates to:
+  /// **'1图·长文画报'**
+  String get journalMix1p;
+
+  /// No description provided for @journalMix1pDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'单张主图配刊物长随笔'**
+  String get journalMix1pDesc;
+
+  /// No description provided for @journalMix2p.
+  ///
+  /// In zh, this message translates to:
+  /// **'2图·路线攻略'**
+  String get journalMix2p;
+
+  /// No description provided for @journalMix2pDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'手绘地图配双图与看点'**
+  String get journalMix2pDesc;
+
+  /// No description provided for @journalMix3p.
+  ///
+  /// In zh, this message translates to:
+  /// **'3图·轻便签风'**
+  String get journalMix3p;
+
+  /// No description provided for @journalMix3pDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'三图拼贴配便签与车票'**
+  String get journalMix3pDesc;
+
+  /// No description provided for @journalMix4p.
+  ///
+  /// In zh, this message translates to:
+  /// **'4图·四格照片墙'**
+  String get journalMix4p;
+
+  /// No description provided for @journalMix4pDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'四张同程瞬间搭精简短句'**
+  String get journalMix4pDesc;
+
+  /// No description provided for @journalVarMintJournal.
+  ///
+  /// In zh, this message translates to:
+  /// **'浅青手账'**
+  String get journalVarMintJournal;
+
+  /// No description provided for @journalVarKraftRetro.
+  ///
+  /// In zh, this message translates to:
+  /// **'牛皮复古'**
+  String get journalVarKraftRetro;
+
+  /// No description provided for @journalVarSageGuide.
+  ///
+  /// In zh, this message translates to:
+  /// **'松绿导览'**
+  String get journalVarSageGuide;
+
+  /// No description provided for @journalVarSageAtlas.
+  ///
+  /// In zh, this message translates to:
+  /// **'松绿图志'**
+  String get journalVarSageAtlas;
+
+  /// No description provided for @journalVarCreamMirror.
+  ///
+  /// In zh, this message translates to:
+  /// **'暖米镜像'**
+  String get journalVarCreamMirror;
+
+  /// No description provided for @journalVarNewsNotes.
+  ///
+  /// In zh, this message translates to:
+  /// **'报刊手记'**
+  String get journalVarNewsNotes;
+
+  /// No description provided for @journalVarNewsDay.
+  ///
+  /// In zh, this message translates to:
+  /// **'报刊白昼'**
+  String get journalVarNewsDay;
+
+  /// No description provided for @journalVarDarkIssue.
+  ///
+  /// In zh, this message translates to:
+  /// **'暗夜特刊'**
+  String get journalVarDarkIssue;
+
+  /// No description provided for @journalVarLinenGrid.
+  ///
+  /// In zh, this message translates to:
+  /// **'素白方格'**
+  String get journalVarLinenGrid;
+
+  /// No description provided for @journalVarWhiteGallery.
+  ///
+  /// In zh, this message translates to:
+  /// **'素白展陈'**
+  String get journalVarWhiteGallery;
+
+  /// No description provided for @journalVarDarkGallery.
+  ///
+  /// In zh, this message translates to:
+  /// **'暗黑画廊'**
+  String get journalVarDarkGallery;
+
+  /// No description provided for @journalVarNewsInstant.
+  ///
+  /// In zh, this message translates to:
+  /// **'暖纸拍立得'**
+  String get journalVarNewsInstant;
+
+  /// No description provided for @journalVarDarkRoom.
+  ///
+  /// In zh, this message translates to:
+  /// **'暗房黑底'**
+  String get journalVarDarkRoom;
+
+  /// No description provided for @journalVarKraftProof.
+  ///
+  /// In zh, this message translates to:
+  /// **'牛皮小样'**
+  String get journalVarKraftProof;
+
+  /// No description provided for @journalVarWhitePrint.
+  ///
+  /// In zh, this message translates to:
+  /// **'素白印相'**
+  String get journalVarWhitePrint;
+
+  /// No description provided for @journalVarKraftAir.
+  ///
+  /// In zh, this message translates to:
+  /// **'牛皮航空'**
+  String get journalVarKraftAir;
+
+  /// No description provided for @journalVarCreamMail.
+  ///
+  /// In zh, this message translates to:
+  /// **'暖米邮札'**
+  String get journalVarCreamMail;
+
+  /// No description provided for @journalVarMintBreeze.
+  ///
+  /// In zh, this message translates to:
+  /// **'浅青海风'**
+  String get journalVarMintBreeze;
+
+  /// No description provided for @journalVarCreamCollage.
+  ///
+  /// In zh, this message translates to:
+  /// **'暖米拼贴'**
+  String get journalVarCreamCollage;
+
+  /// No description provided for @journalVarMintMirror.
+  ///
+  /// In zh, this message translates to:
+  /// **'浅青镜像'**
+  String get journalVarMintMirror;
+
+  /// No description provided for @journalVarKraftMail.
+  ///
+  /// In zh, this message translates to:
+  /// **'牛皮邮札'**
+  String get journalVarKraftMail;
+
+  /// No description provided for @journalVarCreamQuad.
+  ///
+  /// In zh, this message translates to:
+  /// **'暖米四格'**
+  String get journalVarCreamQuad;
+
+  /// No description provided for @journalVarDarkWall.
+  ///
+  /// In zh, this message translates to:
+  /// **'暗房胶片墙'**
+  String get journalVarDarkWall;
+
+  /// No description provided for @journalVarSageMix.
+  ///
+  /// In zh, this message translates to:
+  /// **'松绿混搭'**
+  String get journalVarSageMix;
+
+  /// No description provided for @journalVarMintSchedule.
+  ///
+  /// In zh, this message translates to:
+  /// **'浅青日程'**
+  String get journalVarMintSchedule;
+
+  /// No description provided for @journalVarCreamSymmetry.
+  ///
+  /// In zh, this message translates to:
+  /// **'暖米对称'**
+  String get journalVarCreamSymmetry;
+
+  /// No description provided for @journalVarNewsDocumentary.
+  ///
+  /// In zh, this message translates to:
+  /// **'报刊纪实'**
+  String get journalVarNewsDocumentary;
+
+  /// No description provided for @journalPaperMintDots.
+  ///
+  /// In zh, this message translates to:
+  /// **'薄荷点阵'**
+  String get journalPaperMintDots;
+
+  /// No description provided for @journalPaperCreamDots.
+  ///
+  /// In zh, this message translates to:
+  /// **'暖米点阵'**
+  String get journalPaperCreamDots;
+
+  /// No description provided for @journalPaperKraftDots.
+  ///
+  /// In zh, this message translates to:
+  /// **'牛皮点阵'**
+  String get journalPaperKraftDots;
+
+  /// No description provided for @journalPaperLinenGrid.
+  ///
+  /// In zh, this message translates to:
+  /// **'亚麻方格'**
+  String get journalPaperLinenGrid;
+
+  /// No description provided for @journalPaperDarkFilm.
+  ///
+  /// In zh, this message translates to:
+  /// **'暗房黑'**
+  String get journalPaperDarkFilm;
+
+  /// No description provided for @journalPaperSageMatte.
+  ///
+  /// In zh, this message translates to:
+  /// **'鼠尾草'**
+  String get journalPaperSageMatte;
+
+  /// No description provided for @journalPaperNewsprint.
+  ///
+  /// In zh, this message translates to:
+  /// **'旧报纸'**
+  String get journalPaperNewsprint;
+
+  /// No description provided for @journalPaperParchmentMap.
+  ///
+  /// In zh, this message translates to:
+  /// **'羊皮地图'**
+  String get journalPaperParchmentMap;
+
+  /// No description provided for @journalPaperCyanotypeStar.
+  ///
+  /// In zh, this message translates to:
+  /// **'蓝晒星夜'**
+  String get journalPaperCyanotypeStar;
+
+  /// No description provided for @journalPaperSakuraLetter.
+  ///
+  /// In zh, this message translates to:
+  /// **'樱花信笺'**
+  String get journalPaperSakuraLetter;
+
+  /// No description provided for @journalFontHandwriting.
+  ///
+  /// In zh, this message translates to:
+  /// **'手写'**
+  String get journalFontHandwriting;
+
+  /// No description provided for @journalFontLiterary.
+  ///
+  /// In zh, this message translates to:
+  /// **'文学'**
+  String get journalFontLiterary;
+
+  /// No description provided for @journalFontPlayful.
+  ///
+  /// In zh, this message translates to:
+  /// **'童趣'**
+  String get journalFontPlayful;
+
+  /// No description provided for @journalFontRetro.
+  ///
+  /// In zh, this message translates to:
+  /// **'复古'**
+  String get journalFontRetro;
+
+  /// No description provided for @journalFramePolaroid.
+  ///
+  /// In zh, this message translates to:
+  /// **'拍立得'**
+  String get journalFramePolaroid;
+
+  /// No description provided for @journalFrameWashiTape.
+  ///
+  /// In zh, this message translates to:
+  /// **'和纸胶带'**
+  String get journalFrameWashiTape;
+
+  /// No description provided for @journalFrameRoundClip.
+  ///
+  /// In zh, this message translates to:
+  /// **'圆形裁切'**
+  String get journalFrameRoundClip;
+
+  /// No description provided for @journalFrameDieCut.
+  ///
+  /// In zh, this message translates to:
+  /// **'模切白边'**
+  String get journalFrameDieCut;
+
+  /// No description provided for @journalFrameFilmStrip.
+  ///
+  /// In zh, this message translates to:
+  /// **'电影胶片'**
+  String get journalFrameFilmStrip;
+
+  /// No description provided for @journalFramePostcard.
+  ///
+  /// In zh, this message translates to:
+  /// **'航空明信片'**
+  String get journalFramePostcard;
+
+  /// No description provided for @journalFrameEditorialMat.
+  ///
+  /// In zh, this message translates to:
+  /// **'杂志衬边'**
+  String get journalFrameEditorialMat;
+
+  /// No description provided for @journalTapeYellowDots.
+  ///
+  /// In zh, this message translates to:
+  /// **'黄点胶带'**
+  String get journalTapeYellowDots;
+
+  /// No description provided for @journalTapeBlueStripes.
+  ///
+  /// In zh, this message translates to:
+  /// **'蓝条纹'**
+  String get journalTapeBlueStripes;
+
+  /// No description provided for @journalTapeSageKraft.
+  ///
+  /// In zh, this message translates to:
+  /// **'鼠尾草'**
+  String get journalTapeSageKraft;
+
+  /// No description provided for @journalTapeCrimsonGingham.
+  ///
+  /// In zh, this message translates to:
+  /// **'红格纹'**
+  String get journalTapeCrimsonGingham;
+
+  /// No description provided for @journalDoodleHeart.
+  ///
+  /// In zh, this message translates to:
+  /// **'爱心'**
+  String get journalDoodleHeart;
+
+  /// No description provided for @journalDoodleStar.
+  ///
+  /// In zh, this message translates to:
+  /// **'星星'**
+  String get journalDoodleStar;
+
+  /// No description provided for @journalDoodleArrow.
+  ///
+  /// In zh, this message translates to:
+  /// **'箭头'**
+  String get journalDoodleArrow;
+
+  /// No description provided for @journalDoodleCompass.
+  ///
+  /// In zh, this message translates to:
+  /// **'指南针'**
+  String get journalDoodleCompass;
+
+  /// No description provided for @journalDoodleSpark.
+  ///
+  /// In zh, this message translates to:
+  /// **'闪光'**
+  String get journalDoodleSpark;
+
+  /// No description provided for @journalDoodlePin.
+  ///
+  /// In zh, this message translates to:
+  /// **'定位'**
+  String get journalDoodlePin;
+
+  /// No description provided for @journalDoodleWaxSeal.
+  ///
+  /// In zh, this message translates to:
+  /// **'火漆印'**
+  String get journalDoodleWaxSeal;
+
+  /// No description provided for @journalDoodleBoardingPass.
+  ///
+  /// In zh, this message translates to:
+  /// **'登机牌'**
+  String get journalDoodleBoardingPass;
+
+  /// No description provided for @journalDoodleDaisy.
+  ///
+  /// In zh, this message translates to:
+  /// **'雏菊'**
+  String get journalDoodleDaisy;
+
+  /// No description provided for @journalDoodlePostPigeon.
+  ///
+  /// In zh, this message translates to:
+  /// **'信鸽'**
+  String get journalDoodlePostPigeon;
+
+  /// No description provided for @journalDoodleStarOrbit.
+  ///
+  /// In zh, this message translates to:
+  /// **'星轨'**
+  String get journalDoodleStarOrbit;
+
+  /// No description provided for @journalExportPng.
+  ///
+  /// In zh, this message translates to:
+  /// **'导出当前页'**
+  String get journalExportPng;
+
+  /// No description provided for @journalBrushWidthFine.
+  ///
+  /// In zh, this message translates to:
+  /// **'细'**
+  String get journalBrushWidthFine;
+
+  /// No description provided for @journalBrushWidthMedium.
+  ///
+  /// In zh, this message translates to:
+  /// **'中'**
+  String get journalBrushWidthMedium;
+
+  /// No description provided for @journalBrushWidthBold.
+  ///
+  /// In zh, this message translates to:
+  /// **'粗'**
+  String get journalBrushWidthBold;
 
   /// No description provided for @tabArchive.
   ///
@@ -1425,12 +2889,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, other{已记 {count} 段随笔 · 拍下 {count} 张照片}}'**
   String focusSessionMomentSummary(int count);
 
-  /// No description provided for @focusSessionMomentAfterSession.
-  ///
-  /// In zh, this message translates to:
-  /// **'{summary}（结束后可查看）'**
-  String focusSessionMomentAfterSession(String summary);
-
   /// No description provided for @focusSessionOvertime.
   ///
   /// In zh, this message translates to:
@@ -1722,18 +3180,6 @@ abstract class AppLocalizations {
   /// **'已抵达里程碑「{name}」'**
   String focusSessionMilestoneReached(String name);
 
-  /// No description provided for @focusSessionEncounterUnlocked.
-  ///
-  /// In zh, this message translates to:
-  /// **'奇遇解锁：{title}'**
-  String focusSessionEncounterUnlocked(String title);
-
-  /// No description provided for @focusSessionEncounterSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'{name} · 结束后可查看明信片'**
-  String focusSessionEncounterSubtitle(String name);
-
   /// No description provided for @focusSessionSettleFailed.
   ///
   /// In zh, this message translates to:
@@ -1757,30 +3203,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'静心探索'**
   String get settlementDefaultTag;
-
-  /// No description provided for @settlementOtherMoments.
-  ///
-  /// In zh, this message translates to:
-  /// **'这一程的其他拾光'**
-  String get settlementOtherMoments;
-
-  /// No description provided for @settlementStoredInBag.
-  ///
-  /// In zh, this message translates to:
-  /// **'已收入行囊'**
-  String get settlementStoredInBag;
-
-  /// No description provided for @settlementEncounterPostcards.
-  ///
-  /// In zh, this message translates to:
-  /// **'沿途奇遇明信片 ({count})'**
-  String settlementEncounterPostcards(int count);
-
-  /// No description provided for @settlementEncountersCollected.
-  ///
-  /// In zh, this message translates to:
-  /// **'已收入奇遇图鉴'**
-  String get settlementEncountersCollected;
 
   /// No description provided for @settlementTodayStats.
   ///
@@ -1896,53 +3318,11 @@ abstract class AppLocalizations {
   /// **'解锁新里程碑：{names}'**
   String settlementMilestoneUnlocked(String names);
 
-  /// No description provided for @settlementSouvenirBackSemantics.
-  ///
-  /// In zh, this message translates to:
-  /// **'路线纪念卡背面'**
-  String get settlementSouvenirBackSemantics;
-
-  /// No description provided for @settlementSouvenirFrontSemantics.
-  ///
-  /// In zh, this message translates to:
-  /// **'路线纪念卡，轻触翻开'**
-  String get settlementSouvenirFrontSemantics;
-
-  /// No description provided for @settlementSouvenirDelivered.
-  ///
-  /// In zh, this message translates to:
-  /// **'路线纪念品已送达'**
-  String get settlementSouvenirDelivered;
-
-  /// No description provided for @settlementTapToFlip.
-  ///
-  /// In zh, this message translates to:
-  /// **'轻触翻开纪念卡'**
-  String get settlementTapToFlip;
-
-  /// No description provided for @settlementSouvenirBaseHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'将自动陈列于「基地」陈列柜中'**
-  String get settlementSouvenirBaseHint;
-
-  /// No description provided for @settlementContinueBag.
-  ///
-  /// In zh, this message translates to:
-  /// **'收入行囊'**
-  String get settlementContinueBag;
-
   /// No description provided for @settlementContinueSouvenir.
   ///
   /// In zh, this message translates to:
-  /// **'去「基地」陈列纪念品'**
+  /// **'打开旅记看看这趟旅程'**
   String get settlementContinueSouvenir;
-
-  /// No description provided for @settlementContinuePostcards.
-  ///
-  /// In zh, this message translates to:
-  /// **'去「基地」查看新奇遇明信片'**
-  String get settlementContinuePostcards;
 
   /// No description provided for @settlementBackHome.
   ///
@@ -1961,36 +3341,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'生成分享卡'**
   String get settlementGenerateShareCard;
-
-  /// No description provided for @settlementTodayPage.
-  ///
-  /// In zh, this message translates to:
-  /// **'今日一页'**
-  String get settlementTodayPage;
-
-  /// No description provided for @settlementRoutePhotos.
-  ///
-  /// In zh, this message translates to:
-  /// **'路线影像'**
-  String get settlementRoutePhotos;
-
-  /// No description provided for @settlementSavedDiary.
-  ///
-  /// In zh, this message translates to:
-  /// **'已收入基地「山行日记」'**
-  String get settlementSavedDiary;
-
-  /// No description provided for @settlementTripData.
-  ///
-  /// In zh, this message translates to:
-  /// **'本次行程数据'**
-  String get settlementTripData;
-
-  /// No description provided for @settlementMomentSemantics.
-  ///
-  /// In zh, this message translates to:
-  /// **'{title}，{place}'**
-  String settlementMomentSemantics(String title, String place);
 
   /// No description provided for @archiveLoadFailed.
   ///
@@ -2538,214 +3888,6 @@ abstract class AppLocalizations {
   /// **'有效 {minutes} 分钟 · 分心 {distractions} 次'**
   String archiveSessionDetail(int minutes, int distractions);
 
-  /// No description provided for @collectionEncounterBookTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'奇遇明信片册 ({owned}/{total})'**
-  String collectionEncounterBookTitle(int owned, int total);
-
-  /// No description provided for @collectionEncounterBookSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'基地 · 明信片架'**
-  String get collectionEncounterBookSubtitle;
-
-  /// No description provided for @collectionSavePostcardPng.
-  ///
-  /// In zh, this message translates to:
-  /// **'保存明信片 PNG'**
-  String get collectionSavePostcardPng;
-
-  /// No description provided for @collectionPostcardFilter.
-  ///
-  /// In zh, this message translates to:
-  /// **'明信片筛选'**
-  String get collectionPostcardFilter;
-
-  /// No description provided for @collectionFilterAll.
-  ///
-  /// In zh, this message translates to:
-  /// **'全部'**
-  String get collectionFilterAll;
-
-  /// No description provided for @collectionFilterWildlife.
-  ///
-  /// In zh, this message translates to:
-  /// **'野生物'**
-  String get collectionFilterWildlife;
-
-  /// No description provided for @collectionFilterVista.
-  ///
-  /// In zh, this message translates to:
-  /// **'风景'**
-  String get collectionFilterVista;
-
-  /// No description provided for @collectionFilterUnlocked.
-  ///
-  /// In zh, this message translates to:
-  /// **'已解锁'**
-  String get collectionFilterUnlocked;
-
-  /// No description provided for @collectionNoUnlockedPostcards.
-  ///
-  /// In zh, this message translates to:
-  /// **'暂无已解锁的明信片'**
-  String get collectionNoUnlockedPostcards;
-
-  /// No description provided for @collectionEncounterEmptyHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'每次专注抵达路线沿途里程碑时，将自动收录野生物与山野风景明信片。'**
-  String get collectionEncounterEmptyHint;
-
-  /// No description provided for @collectionBackToPostcards.
-  ///
-  /// In zh, this message translates to:
-  /// **'← 返回明信片架'**
-  String get collectionBackToPostcards;
-
-  /// No description provided for @collectionFallbackRoute.
-  ///
-  /// In zh, this message translates to:
-  /// **'山野路线'**
-  String get collectionFallbackRoute;
-
-  /// No description provided for @collectionViewRoute.
-  ///
-  /// In zh, this message translates to:
-  /// **'查看对应路线：{route} →'**
-  String collectionViewRoute(String route);
-
-  /// No description provided for @collectionPostcardSaved.
-  ///
-  /// In zh, this message translates to:
-  /// **'已保存明信片到相册'**
-  String get collectionPostcardSaved;
-
-  /// No description provided for @collectionGalleryPermissionDenied.
-  ///
-  /// In zh, this message translates to:
-  /// **'未获得相册保存权限'**
-  String get collectionGalleryPermissionDenied;
-
-  /// No description provided for @collectionSaveFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'保存失败：{error}'**
-  String collectionSaveFailed(String error);
-
-  /// No description provided for @collectionShareFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'分享失败：{error}'**
-  String collectionShareFailed(String error);
-
-  /// No description provided for @collectionEncounterNotMetWildlife.
-  ///
-  /// In zh, this message translates to:
-  /// **'未邂逅生灵'**
-  String get collectionEncounterNotMetWildlife;
-
-  /// No description provided for @collectionEncounterNotMetVista.
-  ///
-  /// In zh, this message translates to:
-  /// **'未邂逅胜景'**
-  String get collectionEncounterNotMetVista;
-
-  /// No description provided for @collectionEncounterUnlockHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'抵达「{route} · {milestone}」解锁'**
-  String collectionEncounterUnlockHint(String route, String milestone);
-
-  /// No description provided for @collectionFallbackTrail.
-  ///
-  /// In zh, this message translates to:
-  /// **'山路'**
-  String get collectionFallbackTrail;
-
-  /// No description provided for @collectionSouvenirBookTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'纪念品收藏册 ({owned}/{total})'**
-  String collectionSouvenirBookTitle(int owned, int total);
-
-  /// No description provided for @collectionSouvenirBookSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'基地 · 陈列柜'**
-  String get collectionSouvenirBookSubtitle;
-
-  /// No description provided for @collectionBackToSouvenirs.
-  ///
-  /// In zh, this message translates to:
-  /// **'← 返回全部纪念品'**
-  String get collectionBackToSouvenirs;
-
-  /// No description provided for @collectionViewRouteNoArrow.
-  ///
-  /// In zh, this message translates to:
-  /// **'查看对应路线：{route}'**
-  String collectionViewRouteNoArrow(String route);
-
-  /// No description provided for @collectionSouvenirLocked.
-  ///
-  /// In zh, this message translates to:
-  /// **'未获得纪念品'**
-  String get collectionSouvenirLocked;
-
-  /// No description provided for @collectionSouvenirUnlockHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'走完「{route}」解锁'**
-  String collectionSouvenirUnlockHint(String route);
-
-  /// No description provided for @collectionAchievementTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'成就图鉴'**
-  String get collectionAchievementTitle;
-
-  /// No description provided for @collectionAchievementSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'壁炉微光 · 历程印记'**
-  String get collectionAchievementSubtitle;
-
-  /// No description provided for @collectionAchievementProgressSemantics.
-  ///
-  /// In zh, this message translates to:
-  /// **'{title}进度 {current}/{target}'**
-  String collectionAchievementProgressSemantics(
-    String title,
-    int current,
-    int target,
-  );
-
-  /// No description provided for @collectionPostcardWildlife.
-  ///
-  /// In zh, this message translates to:
-  /// **'沿途野生物'**
-  String get collectionPostcardWildlife;
-
-  /// No description provided for @collectionPostcardVista.
-  ///
-  /// In zh, this message translates to:
-  /// **'山野风光'**
-  String get collectionPostcardVista;
-
-  /// No description provided for @collectionNewlyCollected.
-  ///
-  /// In zh, this message translates to:
-  /// **'本次新收录'**
-  String get collectionNewlyCollected;
-
-  /// No description provided for @collectionObtainedDate.
-  ///
-  /// In zh, this message translates to:
-  /// **'{date}'**
-  String collectionObtainedDate(DateTime date);
-
   /// No description provided for @storeTitle.
   ///
   /// In zh, this message translates to:
@@ -3253,7 +4395,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsClearAllMessage.
   ///
   /// In zh, this message translates to:
-  /// **'确认清空全部旅程、日记与照片？'**
+  /// **'确认清空全部旅程数据？'**
   String get settingsClearAllMessage;
 
   /// No description provided for @settingsClearAllConfirm.
@@ -3328,71 +4470,359 @@ abstract class AppLocalizations {
   /// **'纯净无社交 · 隐私零位置采集'**
   String get settingsFooterTagline;
 
-  /// No description provided for @onboardingSlide1Kicker.
+  /// No description provided for @onboardingCoverTitle.
   ///
   /// In zh, this message translates to:
-  /// **'FOCUSTRAIL · 专注徒步'**
-  String get onboardingSlide1Kicker;
+  /// **'少一点喧嚣，\n多一步山野。'**
+  String get onboardingCoverTitle;
 
-  /// No description provided for @onboardingSlide1Title.
+  /// No description provided for @onboardingCoverBody.
   ///
   /// In zh, this message translates to:
-  /// **'让每一次专注\n都走在真实的路上'**
-  String get onboardingSlide1Title;
+  /// **'一本会随你走路的手记。每一次专注，都是路上的一页。'**
+  String get onboardingCoverBody;
 
-  /// No description provided for @onboardingSlide1Body.
+  /// No description provided for @onboardingCoverFootnote.
   ///
   /// In zh, this message translates to:
-  /// **'选择一条真实世界徒步路线。开始专注，屏幕上的旅者便沿 1:1 地图轨迹一步步向前行进。'**
-  String get onboardingSlide1Body;
+  /// **'无需注册 · 不采集位置'**
+  String get onboardingCoverFootnote;
 
-  /// No description provided for @onboardingSlide2Kicker.
+  /// No description provided for @onboardingCoverVolume.
   ///
   /// In zh, this message translates to:
-  /// **'1 分钟 = 100 米'**
-  String get onboardingSlide2Kicker;
+  /// **'第一卷'**
+  String get onboardingCoverVolume;
 
-  /// No description provided for @onboardingSlide2Title.
+  /// No description provided for @onboardingCoverCta.
   ///
   /// In zh, this message translates to:
-  /// **'温和的断点保留\n不设焦虑惩罚'**
-  String get onboardingSlide2Title;
+  /// **'翻开第一页'**
+  String get onboardingCoverCta;
 
-  /// No description provided for @onboardingSlide2Body.
+  /// No description provided for @onboardingRouteKicker.
   ///
   /// In zh, this message translates to:
-  /// **'短暂切出 20 秒内无惩罚；中途放弃也会保留已走断点。随时停下扎营，下次从原地继续出发。'**
-  String get onboardingSlide2Body;
+  /// **'选路'**
+  String get onboardingRouteKicker;
 
-  /// No description provided for @onboardingSlide3Kicker.
+  /// No description provided for @onboardingRouteTitle.
   ///
   /// In zh, this message translates to:
-  /// **'零门槛 · 本地优先'**
-  String get onboardingSlide3Kicker;
+  /// **'先选一条\n真实的路'**
+  String get onboardingRouteTitle;
 
-  /// No description provided for @onboardingSlide3Title.
+  /// No description provided for @onboardingRouteBody.
   ///
   /// In zh, this message translates to:
-  /// **'无需注册与定位\n把山野收进你的基地'**
-  String get onboardingSlide3Title;
+  /// **'武功山、富士山、TMB——路线来自真实轨迹，不是虚拟风景。'**
+  String get onboardingRouteBody;
 
-  /// No description provided for @onboardingSlide3Body.
+  /// No description provided for @onboardingRouteChip.
   ///
   /// In zh, this message translates to:
-  /// **'走完路线解锁专属纪念品，陈列在 2.5D 室内基地。专注结束提醒仅作本地提示，不采集任何位置隐私。'**
-  String get onboardingSlide3Body;
+  /// **'真实轨迹'**
+  String get onboardingRouteChip;
 
-  /// No description provided for @onboardingInitFailed.
+  /// No description provided for @onboardingRouteMistName.
   ///
   /// In zh, this message translates to:
-  /// **'初始化失败，请重试（{error}）'**
-  String onboardingInitFailed(String error);
+  /// **'武功山'**
+  String get onboardingRouteMistName;
 
-  /// No description provided for @onboardingStart.
+  /// No description provided for @onboardingRouteMistMeta.
   ///
   /// In zh, this message translates to:
-  /// **'踏上旅程'**
-  String get onboardingStart;
+  /// **'龙山村 · 江西'**
+  String get onboardingRouteMistMeta;
+
+  /// No description provided for @onboardingRouteFujiName.
+  ///
+  /// In zh, this message translates to:
+  /// **'富士山'**
+  String get onboardingRouteFujiName;
+
+  /// No description provided for @onboardingRouteFujiMeta.
+  ///
+  /// In zh, this message translates to:
+  /// **'吉田线 · 日本'**
+  String get onboardingRouteFujiMeta;
+
+  /// No description provided for @onboardingRouteTmbName.
+  ///
+  /// In zh, this message translates to:
+  /// **'环勃朗峰'**
+  String get onboardingRouteTmbName;
+
+  /// No description provided for @onboardingRouteTmbMeta.
+  ///
+  /// In zh, this message translates to:
+  /// **'TMB · 法国'**
+  String get onboardingRouteTmbMeta;
+
+  /// No description provided for @onboardingConvertKicker.
+  ///
+  /// In zh, this message translates to:
+  /// **'换算'**
+  String get onboardingConvertKicker;
+
+  /// No description provided for @onboardingConvertTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'一分钟，\n一百米'**
+  String get onboardingConvertTitle;
+
+  /// No description provided for @onboardingConvertBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'专注时，旅者沿着真实路线前进。25 分钟，就是 2.50 公里。'**
+  String get onboardingConvertBody;
+
+  /// No description provided for @onboardingConvertClockLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'专注时长'**
+  String get onboardingConvertClockLabel;
+
+  /// No description provided for @onboardingConvertDistanceLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'行进距离'**
+  String get onboardingConvertDistanceLabel;
+
+  /// No description provided for @onboardingConvertNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'1 分钟 = 100 米 · 由专注时长驱动'**
+  String get onboardingConvertNote;
+
+  /// No description provided for @onboardingGraceKicker.
+  ///
+  /// In zh, this message translates to:
+  /// **'宽限'**
+  String get onboardingGraceKicker;
+
+  /// No description provided for @onboardingGraceTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'离开一下\n进度还在'**
+  String get onboardingGraceTitle;
+
+  /// No description provided for @onboardingGraceBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'20 秒内切出不记分心；中途停下也会保存断点，下次从原地继续。'**
+  String get onboardingGraceBody;
+
+  /// No description provided for @onboardingGraceLive.
+  ///
+  /// In zh, this message translates to:
+  /// **'专注中'**
+  String get onboardingGraceLive;
+
+  /// No description provided for @onboardingGraceRoute.
+  ///
+  /// In zh, this message translates to:
+  /// **'武功山 · 发云界'**
+  String get onboardingGraceRoute;
+
+  /// No description provided for @onboardingGraceAway.
+  ///
+  /// In zh, this message translates to:
+  /// **'已切出 {seconds}s'**
+  String onboardingGraceAway(int seconds);
+
+  /// No description provided for @onboardingGraceProgress.
+  ///
+  /// In zh, this message translates to:
+  /// **'已走 {percent}%'**
+  String onboardingGraceProgress(int percent);
+
+  /// No description provided for @onboardingGraceRemaining.
+  ///
+  /// In zh, this message translates to:
+  /// **'距终点 {distance} km'**
+  String onboardingGraceRemaining(String distance);
+
+  /// No description provided for @onboardingCollectKicker.
+  ///
+  /// In zh, this message translates to:
+  /// **'收录'**
+  String get onboardingCollectKicker;
+
+  /// No description provided for @onboardingCollectTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'走过的路\n会留下来'**
+  String get onboardingCollectTitle;
+
+  /// No description provided for @onboardingCollectBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'照片、奇遇与纪念品，自动收进这一卷手记。'**
+  String get onboardingCollectBody;
+
+  /// No description provided for @onboardingCollectCaption.
+  ///
+  /// In zh, this message translates to:
+  /// **'日出 · 发云界'**
+  String get onboardingCollectCaption;
+
+  /// No description provided for @onboardingCollectTagPhoto.
+  ///
+  /// In zh, this message translates to:
+  /// **'照片'**
+  String get onboardingCollectTagPhoto;
+
+  /// No description provided for @onboardingCollectTagEncounter.
+  ///
+  /// In zh, this message translates to:
+  /// **'奇遇'**
+  String get onboardingCollectTagEncounter;
+
+  /// No description provided for @onboardingCollectTagKeepsake.
+  ///
+  /// In zh, this message translates to:
+  /// **'纪念品'**
+  String get onboardingCollectTagKeepsake;
+
+  /// No description provided for @onboardingCollectStamp.
+  ///
+  /// In zh, this message translates to:
+  /// **'纪念'**
+  String get onboardingCollectStamp;
+
+  /// No description provided for @onboardingPrivacyKicker.
+  ///
+  /// In zh, this message translates to:
+  /// **'隐私'**
+  String get onboardingPrivacyKicker;
+
+  /// No description provided for @onboardingPrivacyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'只记路程\n不记你的位置'**
+  String get onboardingPrivacyTitle;
+
+  /// No description provided for @onboardingPrivacyBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'不请求定位、不需要账号，所有记录只留在这台设备上。'**
+  String get onboardingPrivacyBody;
+
+  /// No description provided for @onboardingPrivacyStart.
+  ///
+  /// In zh, this message translates to:
+  /// **'起点'**
+  String get onboardingPrivacyStart;
+
+  /// No description provided for @onboardingPrivacyEnd.
+  ///
+  /// In zh, this message translates to:
+  /// **'终点'**
+  String get onboardingPrivacyEnd;
+
+  /// No description provided for @onboardingPrivacyPoint1Title.
+  ///
+  /// In zh, this message translates to:
+  /// **'零位置采集'**
+  String get onboardingPrivacyPoint1Title;
+
+  /// No description provided for @onboardingPrivacyPoint1Body.
+  ///
+  /// In zh, this message translates to:
+  /// **'不请求定位权限，行进只由专注时长驱动'**
+  String get onboardingPrivacyPoint1Body;
+
+  /// No description provided for @onboardingPrivacyPoint2Title.
+  ///
+  /// In zh, this message translates to:
+  /// **'无需账号'**
+  String get onboardingPrivacyPoint2Title;
+
+  /// No description provided for @onboardingPrivacyPoint2Body.
+  ///
+  /// In zh, this message translates to:
+  /// **'打开就能走，没有注册和登录'**
+  String get onboardingPrivacyPoint2Body;
+
+  /// No description provided for @onboardingPrivacyPoint3Title.
+  ///
+  /// In zh, this message translates to:
+  /// **'仅存本机'**
+  String get onboardingPrivacyPoint3Title;
+
+  /// No description provided for @onboardingPrivacyPoint3Body.
+  ///
+  /// In zh, this message translates to:
+  /// **'记录留在这台设备上，不上传'**
+  String get onboardingPrivacyPoint3Body;
+
+  /// No description provided for @onboardingBeginKicker.
+  ///
+  /// In zh, this message translates to:
+  /// **'开始'**
+  String get onboardingBeginKicker;
+
+  /// No description provided for @onboardingBeginTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'第一段旅程\n从这里开始'**
+  String get onboardingBeginTitle;
+
+  /// No description provided for @onboardingBeginBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'我们已经为你翻开第一页。只差你走出第一步。'**
+  String get onboardingBeginBody;
+
+  /// No description provided for @onboardingBeginFootnote.
+  ///
+  /// In zh, this message translates to:
+  /// **'可在「设置 · 重看引导」再次查看'**
+  String get onboardingBeginFootnote;
+
+  /// No description provided for @onboardingBeginEntry.
+  ///
+  /// In zh, this message translates to:
+  /// **'今天，我走了 {distance} 公里。'**
+  String onboardingBeginEntry(String distance);
+
+  /// No description provided for @onboardingBeginSign.
+  ///
+  /// In zh, this message translates to:
+  /// **'第一卷 · 第 1 页'**
+  String get onboardingBeginSign;
+
+  /// No description provided for @onboardingBeginStamp.
+  ///
+  /// In zh, this message translates to:
+  /// **'第一卷'**
+  String get onboardingBeginStamp;
+
+  /// No description provided for @onboardingBeginNotifyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'专注结束时提醒我'**
+  String get onboardingBeginNotifyTitle;
+
+  /// No description provided for @onboardingBeginNotifyBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'仅本地提醒，可随时关闭'**
+  String get onboardingBeginNotifyBody;
+
+  /// No description provided for @onboardingBeginCta.
+  ///
+  /// In zh, this message translates to:
+  /// **'开始第一段旅程'**
+  String get onboardingBeginCta;
+
+  /// No description provided for @onboardingBackSemantics.
+  ///
+  /// In zh, this message translates to:
+  /// **'返回上一页'**
+  String get onboardingBackSemantics;
 
   /// No description provided for @onboardingContinue.
   ///
@@ -3412,53 +4842,11 @@ abstract class AppLocalizations {
   /// **'跳过'**
   String get onboardingSkip;
 
-  /// No description provided for @onboardingRuleTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'专注换算'**
-  String get onboardingRuleTitle;
-
-  /// No description provided for @onboardingRuleTier.
-  ///
-  /// In zh, this message translates to:
-  /// **'标准档位'**
-  String get onboardingRuleTier;
-
-  /// No description provided for @onboardingRuleHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'宽限期 20 秒内切出不计分心 · 断点坐标自动保存'**
-  String get onboardingRuleHint;
-
-  /// No description provided for @onboardingNoLocationTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'无需定位权限'**
-  String get onboardingNoLocationTitle;
-
-  /// No description provided for @onboardingNoLocationBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'纯专注时长驱动 · 零位置采集'**
-  String get onboardingNoLocationBody;
-
   /// No description provided for @onboardingNotifySemantics.
   ///
   /// In zh, this message translates to:
   /// **'开启专注结束通知'**
   String get onboardingNotifySemantics;
-
-  /// No description provided for @onboardingNotifyEnabled.
-  ///
-  /// In zh, this message translates to:
-  /// **'已开启专注结束提醒'**
-  String get onboardingNotifyEnabled;
-
-  /// No description provided for @onboardingNotifyAction.
-  ///
-  /// In zh, this message translates to:
-  /// **'开启专注结束通知（可选）'**
-  String get onboardingNotifyAction;
 
   /// No description provided for @onboardingNotifyDenied.
   ///
@@ -3484,12 +4872,6 @@ abstract class AppLocalizations {
   /// **'将回到引导页重新走一遍流程，已有数据不受影响。'**
   String get settingsReplayConfirmMessage;
 
-  /// No description provided for @onboardingNotifyGrant.
-  ///
-  /// In zh, this message translates to:
-  /// **'授权'**
-  String get onboardingNotifyGrant;
-
   /// No description provided for @onboardingPageSemantics.
   ///
   /// In zh, this message translates to:
@@ -3513,30 +4895,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'删除失败，请重试'**
   String get commonDeleteFailed;
-
-  /// No description provided for @cabinDeleteJournalTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'删除这篇随记？'**
-  String get cabinDeleteJournalTitle;
-
-  /// No description provided for @cabinDeleteJournalMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'删除后无法恢复。'**
-  String get cabinDeleteJournalMessage;
-
-  /// No description provided for @cabinDeletePhotoTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'删除这张照片？'**
-  String get cabinDeletePhotoTitle;
-
-  /// No description provided for @cabinDeletePhotoMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'删除后无法恢复。'**
-  String get cabinDeletePhotoMessage;
 
   /// No description provided for @commonSave.
   ///
@@ -5026,1691 +6384,6 @@ abstract class AppLocalizations {
   /// **'保存到相册'**
   String get partySettleSaveToGallery;
 
-  /// No description provided for @cabinBaseTierForest.
-  ///
-  /// In zh, this message translates to:
-  /// **'林间基地'**
-  String get cabinBaseTierForest;
-
-  /// No description provided for @cabinBaseTierRidge.
-  ///
-  /// In zh, this message translates to:
-  /// **'山脊基地'**
-  String get cabinBaseTierRidge;
-
-  /// No description provided for @cabinBaseTierCloud.
-  ///
-  /// In zh, this message translates to:
-  /// **'云端基地'**
-  String get cabinBaseTierCloud;
-
-  /// No description provided for @cabinBaseTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'{nickname}的基地'**
-  String cabinBaseTitle(String nickname);
-
-  /// No description provided for @cabinBaseSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'CozyRoom 卧室 · 基地档案'**
-  String get cabinBaseSubtitle;
-
-  /// No description provided for @cabinBaseSpecLabel.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前基地规格'**
-  String get cabinBaseSpecLabel;
-
-  /// No description provided for @cabinBaseLevelTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'Lv.{level} · {tier}'**
-  String cabinBaseLevelTitle(int level, String tier);
-
-  /// No description provided for @cabinFireplaceLevel.
-  ///
-  /// In zh, this message translates to:
-  /// **'壁炉 Lv.{level}'**
-  String cabinFireplaceLevel(int level);
-
-  /// No description provided for @cabinDayNightNight.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前昼夜：星夜'**
-  String get cabinDayNightNight;
-
-  /// No description provided for @cabinDayNightDay.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前昼夜：白昼'**
-  String get cabinDayNightDay;
-
-  /// No description provided for @cabinBedroomFixedDaylight.
-  ///
-  /// In zh, this message translates to:
-  /// **'卧室场景保持固定白天'**
-  String get cabinBedroomFixedDaylight;
-
-  /// No description provided for @cabinOwnerLabel.
-  ///
-  /// In zh, this message translates to:
-  /// **'基地主人称呼'**
-  String get cabinOwnerLabel;
-
-  /// No description provided for @cabinTotalFocus.
-  ///
-  /// In zh, this message translates to:
-  /// **'累计专注'**
-  String get cabinTotalFocus;
-
-  /// No description provided for @cabinTotalDistance.
-  ///
-  /// In zh, this message translates to:
-  /// **'累计里程'**
-  String get cabinTotalDistance;
-
-  /// No description provided for @cabinRoutesCompleted.
-  ///
-  /// In zh, this message translates to:
-  /// **'完成路线'**
-  String get cabinRoutesCompleted;
-
-  /// No description provided for @cabinStreakDays.
-  ///
-  /// In zh, this message translates to:
-  /// **'{days} 天'**
-  String cabinStreakDays(int days);
-
-  /// No description provided for @cabinStreakLabel.
-  ///
-  /// In zh, this message translates to:
-  /// **'连续专注'**
-  String get cabinStreakLabel;
-
-  /// No description provided for @cabinIndexTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'FocusTrail 基地索引'**
-  String get cabinIndexTitle;
-
-  /// No description provided for @cabinIndexJournal.
-  ///
-  /// In zh, this message translates to:
-  /// **'山行日记'**
-  String get cabinIndexJournal;
-
-  /// No description provided for @cabinIndexPhotos.
-  ///
-  /// In zh, this message translates to:
-  /// **'旅途照片'**
-  String get cabinIndexPhotos;
-
-  /// No description provided for @cabinIndexSouvenirs.
-  ///
-  /// In zh, this message translates to:
-  /// **'纪念品收藏册'**
-  String get cabinIndexSouvenirs;
-
-  /// No description provided for @cabinIndexAchievements.
-  ///
-  /// In zh, this message translates to:
-  /// **'成就图鉴'**
-  String get cabinIndexAchievements;
-
-  /// No description provided for @cabinIndexEncounters.
-  ///
-  /// In zh, this message translates to:
-  /// **'奇遇明信片册 · 沿途野生物与风景'**
-  String get cabinIndexEncounters;
-
-  /// No description provided for @cabinIndexFootnote.
-  ///
-  /// In zh, this message translates to:
-  /// **'FocusTrail 累计数据保留在基地档案；CozyRoom 卧室家具可自由布置'**
-  String get cabinIndexFootnote;
-
-  /// No description provided for @cabinBaseRecentPhotoFallback.
-  ///
-  /// In zh, this message translates to:
-  /// **'沿途照片'**
-  String get cabinBaseRecentPhotoFallback;
-
-  /// No description provided for @cabinMoodCalm.
-  ///
-  /// In zh, this message translates to:
-  /// **'沉静心流'**
-  String get cabinMoodCalm;
-
-  /// No description provided for @cabinMoodUpright.
-  ///
-  /// In zh, this message translates to:
-  /// **'充实舒展'**
-  String get cabinMoodUpright;
-
-  /// No description provided for @cabinMoodSteady.
-  ///
-  /// In zh, this message translates to:
-  /// **'从容蓄力'**
-  String get cabinMoodSteady;
-
-  /// No description provided for @cabinMoodClear.
-  ///
-  /// In zh, this message translates to:
-  /// **'豁然开朗'**
-  String get cabinMoodClear;
-
-  /// No description provided for @cabinMoodTired.
-  ///
-  /// In zh, this message translates to:
-  /// **'微倦扎营'**
-  String get cabinMoodTired;
-
-  /// No description provided for @cabinWeatherClearBreeze.
-  ///
-  /// In zh, this message translates to:
-  /// **'晴朗微风'**
-  String get cabinWeatherClearBreeze;
-
-  /// No description provided for @cabinWeatherRidgeMist.
-  ///
-  /// In zh, this message translates to:
-  /// **'山脊薄雾'**
-  String get cabinWeatherRidgeMist;
-
-  /// No description provided for @cabinWeatherCloudSea.
-  ///
-  /// In zh, this message translates to:
-  /// **'云海初开'**
-  String get cabinWeatherCloudSea;
-
-  /// No description provided for @cabinWeatherStarryCold.
-  ///
-  /// In zh, this message translates to:
-  /// **'星夜清寒'**
-  String get cabinWeatherStarryCold;
-
-  /// No description provided for @cabinWeatherForestRain.
-  ///
-  /// In zh, this message translates to:
-  /// **'林间细雨'**
-  String get cabinWeatherForestRain;
-
-  /// No description provided for @cabinJournalTitleCount.
-  ///
-  /// In zh, this message translates to:
-  /// **'山行日记 ({count})'**
-  String cabinJournalTitleCount(int count);
-
-  /// No description provided for @cabinJournalSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'书桌 · 旅途日记本'**
-  String get cabinJournalSubtitle;
-
-  /// No description provided for @cabinJournalBackToRead.
-  ///
-  /// In zh, this message translates to:
-  /// **'返回阅读'**
-  String get cabinJournalBackToRead;
-
-  /// No description provided for @cabinJournalWriteNew.
-  ///
-  /// In zh, this message translates to:
-  /// **'写一篇日记'**
-  String get cabinJournalWriteNew;
-
-  /// No description provided for @cabinFieldRoute.
-  ///
-  /// In zh, this message translates to:
-  /// **'关联路线'**
-  String get cabinFieldRoute;
-
-  /// No description provided for @cabinFieldTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'日记标题'**
-  String get cabinFieldTitle;
-
-  /// No description provided for @cabinJournalTitlePlaceholder.
-  ///
-  /// In zh, this message translates to:
-  /// **'例如：翻过山脊后的静谧黄昏'**
-  String get cabinJournalTitlePlaceholder;
-
-  /// No description provided for @cabinFieldMood.
-  ///
-  /// In zh, this message translates to:
-  /// **'心境'**
-  String get cabinFieldMood;
-
-  /// No description provided for @cabinFieldWeather.
-  ///
-  /// In zh, this message translates to:
-  /// **'天气'**
-  String get cabinFieldWeather;
-
-  /// No description provided for @cabinFieldBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'日记正文'**
-  String get cabinFieldBody;
-
-  /// No description provided for @cabinJournalBodyPlaceholder.
-  ///
-  /// In zh, this message translates to:
-  /// **'写下这段专注旅程的心绪、断点时刻或灵感片段…'**
-  String get cabinJournalBodyPlaceholder;
-
-  /// No description provided for @cabinJournalSave.
-  ///
-  /// In zh, this message translates to:
-  /// **'合上日记本并保存'**
-  String get cabinJournalSave;
-
-  /// No description provided for @cabinJournalAll.
-  ///
-  /// In zh, this message translates to:
-  /// **'全部日记'**
-  String get cabinJournalAll;
-
-  /// No description provided for @cabinJournalEmptyTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'书桌上还没有这一线的笔记'**
-  String get cabinJournalEmptyTitle;
-
-  /// No description provided for @cabinJournalEmptyBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'点击右上角「写一篇日记」，记录每次专注走过的山路。'**
-  String get cabinJournalEmptyBody;
-
-  /// No description provided for @cabinJournalValidation.
-  ///
-  /// In zh, this message translates to:
-  /// **'请填写日记标题和正文内容'**
-  String get cabinJournalValidation;
-
-  /// No description provided for @cabinJournalRouteLink.
-  ///
-  /// In zh, this message translates to:
-  /// **'路线：{route} →'**
-  String cabinJournalRouteLink(String route);
-
-  /// 日记卡片元信息：日期用 cabinJournalDate，心境/天气用预设键映射
-  ///
-  /// In zh, this message translates to:
-  /// **'{date} · {mood} · {weather}'**
-  String cabinJournalCardMeta(String date, String mood, String weather);
-
-  /// 日记创建日期；格式由 intl 按 locale 解析
-  ///
-  /// In zh, this message translates to:
-  /// **'{date}'**
-  String cabinJournalDate(DateTime date);
-
-  /// No description provided for @cabinPhotoPresetMeadow.
-  ///
-  /// In zh, this message translates to:
-  /// **'武功山草甸'**
-  String get cabinPhotoPresetMeadow;
-
-  /// No description provided for @cabinPhotoPresetValley.
-  ///
-  /// In zh, this message translates to:
-  /// **'山谷秋林'**
-  String get cabinPhotoPresetValley;
-
-  /// No description provided for @cabinPhotoPresetSnowline.
-  ///
-  /// In zh, this message translates to:
-  /// **'雪线砾石'**
-  String get cabinPhotoPresetSnowline;
-
-  /// No description provided for @cabinPhotoPresetFir.
-  ///
-  /// In zh, this message translates to:
-  /// **'冷杉晨雾'**
-  String get cabinPhotoPresetFir;
-
-  /// No description provided for @cabinPhotoTitleCount.
-  ///
-  /// In zh, this message translates to:
-  /// **'山野影集 ({count})'**
-  String cabinPhotoTitleCount(int count);
-
-  /// No description provided for @cabinPhotoSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'旅途照片 · 记忆定格'**
-  String get cabinPhotoSubtitle;
-
-  /// No description provided for @cabinPhotoBackToAlbum.
-  ///
-  /// In zh, this message translates to:
-  /// **'返回影集'**
-  String get cabinPhotoBackToAlbum;
-
-  /// No description provided for @cabinPhotoAddNew.
-  ///
-  /// In zh, this message translates to:
-  /// **'挂上新照片'**
-  String get cabinPhotoAddNew;
-
-  /// No description provided for @cabinFieldPhotoScene.
-  ///
-  /// In zh, this message translates to:
-  /// **'选择照片画面'**
-  String get cabinFieldPhotoScene;
-
-  /// No description provided for @cabinFieldLocation.
-  ///
-  /// In zh, this message translates to:
-  /// **'地点标注'**
-  String get cabinFieldLocation;
-
-  /// No description provided for @cabinPhotoLocationPlaceholder.
-  ///
-  /// In zh, this message translates to:
-  /// **'例如：四姑娘山 · 长坪沟'**
-  String get cabinPhotoLocationPlaceholder;
-
-  /// No description provided for @cabinFieldElevation.
-  ///
-  /// In zh, this message translates to:
-  /// **'海拔 (m)'**
-  String get cabinFieldElevation;
-
-  /// No description provided for @cabinFieldCaption.
-  ///
-  /// In zh, this message translates to:
-  /// **'照片配文'**
-  String get cabinFieldCaption;
-
-  /// No description provided for @cabinPhotoCaptionPlaceholder.
-  ///
-  /// In zh, this message translates to:
-  /// **'写下这张照片背后的风景与时刻…'**
-  String get cabinPhotoCaptionPlaceholder;
-
-  /// No description provided for @cabinPhotoSave.
-  ///
-  /// In zh, this message translates to:
-  /// **'挂到旅途照片'**
-  String get cabinPhotoSave;
-
-  /// No description provided for @cabinPhotoBackToList.
-  ///
-  /// In zh, this message translates to:
-  /// **'← 返回照片列表'**
-  String get cabinPhotoBackToList;
-
-  /// No description provided for @cabinPhotoRemove.
-  ///
-  /// In zh, this message translates to:
-  /// **'取下照片'**
-  String get cabinPhotoRemove;
-
-  /// No description provided for @cabinPhotoElevation.
-  ///
-  /// In zh, this message translates to:
-  /// **'{elevation}m'**
-  String cabinPhotoElevation(int elevation);
-
-  /// 照片拍摄月日；格式由 intl 按 locale 解析
-  ///
-  /// In zh, this message translates to:
-  /// **'{date}'**
-  String cabinPhotoMonthDay(DateTime date);
-
-  /// No description provided for @cabinPhotoElevationDate.
-  ///
-  /// In zh, this message translates to:
-  /// **'{elevation} · {date}'**
-  String cabinPhotoElevationDate(String elevation, String date);
-
-  /// No description provided for @cabinPhotoRouteLink.
-  ///
-  /// In zh, this message translates to:
-  /// **'所属路线：{route} →'**
-  String cabinPhotoRouteLink(String route);
-
-  /// No description provided for @cabinPhotoEmptyTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'还没有旅途照片'**
-  String get cabinPhotoEmptyTitle;
-
-  /// No description provided for @cabinPhotoEmptyBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'点击右上角「挂上新照片」，收藏沿途定格的山野光影。'**
-  String get cabinPhotoEmptyBody;
-
-  /// No description provided for @cabinPhotoValidation.
-  ///
-  /// In zh, this message translates to:
-  /// **'请填写拍摄地点与照片配文'**
-  String get cabinPhotoValidation;
-
-  /// No description provided for @cozyFurnitureTypeWardrobe.
-  ///
-  /// In zh, this message translates to:
-  /// **'木质衣柜'**
-  String get cozyFurnitureTypeWardrobe;
-
-  /// No description provided for @cozyFurnitureTypeDrawer.
-  ///
-  /// In zh, this message translates to:
-  /// **'三层抽屉柜'**
-  String get cozyFurnitureTypeDrawer;
-
-  /// No description provided for @cozyFurnitureTypeDeskDiary.
-  ///
-  /// In zh, this message translates to:
-  /// **'书桌与日记本'**
-  String get cozyFurnitureTypeDeskDiary;
-
-  /// No description provided for @cozyFurnitureTypeBed.
-  ///
-  /// In zh, this message translates to:
-  /// **'舒适单人床'**
-  String get cozyFurnitureTypeBed;
-
-  /// No description provided for @cozyFurnitureTypeLamp.
-  ///
-  /// In zh, this message translates to:
-  /// **'暖光台灯'**
-  String get cozyFurnitureTypeLamp;
-
-  /// No description provided for @cozyFurnitureTypePlant.
-  ///
-  /// In zh, this message translates to:
-  /// **'龟背竹盆栽'**
-  String get cozyFurnitureTypePlant;
-
-  /// No description provided for @cozyFurnitureTypeRug.
-  ///
-  /// In zh, this message translates to:
-  /// **'几何编织地毯'**
-  String get cozyFurnitureTypeRug;
-
-  /// No description provided for @cozyRoomProfileLoadFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'卧室数据加载失败'**
-  String get cozyRoomProfileLoadFailed;
-
-  /// No description provided for @cozyRoomFurnitureLoadFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'家具数据加载失败'**
-  String get cozyRoomFurnitureLoadFailed;
-
-  /// No description provided for @cozyRoomSelected.
-  ///
-  /// In zh, this message translates to:
-  /// **'已选中 {name}'**
-  String cozyRoomSelected(String name);
-
-  /// No description provided for @cozyFurnitureFallback.
-  ///
-  /// In zh, this message translates to:
-  /// **'家具'**
-  String get cozyFurnitureFallback;
-
-  /// No description provided for @cozyFeedbackWardrobe.
-  ///
-  /// In zh, this message translates to:
-  /// **'打开衣柜换装 ✨'**
-  String get cozyFeedbackWardrobe;
-
-  /// No description provided for @cozyFeedbackDrawer.
-  ///
-  /// In zh, this message translates to:
-  /// **'翻看抽屉收集品 ✨'**
-  String get cozyFeedbackDrawer;
-
-  /// No description provided for @cozyFeedbackDiary.
-  ///
-  /// In zh, this message translates to:
-  /// **'翻开日记本 ✎'**
-  String get cozyFeedbackDiary;
-
-  /// No description provided for @cozyFeedbackBed.
-  ///
-  /// In zh, this message translates to:
-  /// **'软绵绵的枕头~'**
-  String get cozyFeedbackBed;
-
-  /// No description provided for @cozyFeedbackPlant.
-  ///
-  /// In zh, this message translates to:
-  /// **'绿意生机盎然'**
-  String get cozyFeedbackPlant;
-
-  /// No description provided for @cozyFeedbackRug.
-  ///
-  /// In zh, this message translates to:
-  /// **'暖色几何地毯'**
-  String get cozyFeedbackRug;
-
-  /// No description provided for @cozyCharacterLineHappy.
-  ///
-  /// In zh, this message translates to:
-  /// **'今天心情真不错！'**
-  String get cozyCharacterLineHappy;
-
-  /// No description provided for @cozyCharacterLineOutfit.
-  ///
-  /// In zh, this message translates to:
-  /// **'去衣柜换身新衣服吧'**
-  String get cozyCharacterLineOutfit;
-
-  /// No description provided for @cozyCharacterLineDiary.
-  ///
-  /// In zh, this message translates to:
-  /// **'记得写篇日记哦'**
-  String get cozyCharacterLineDiary;
-
-  /// No description provided for @cozyFeedbackActionFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'操作失败，请重试'**
-  String get cozyFeedbackActionFailed;
-
-  /// No description provided for @cozyFeedbackMoved.
-  ///
-  /// In zh, this message translates to:
-  /// **'已移动位置'**
-  String get cozyFeedbackMoved;
-
-  /// No description provided for @cozyFeedbackOutOfBounds.
-  ///
-  /// In zh, this message translates to:
-  /// **'只能移动到房间网格内'**
-  String get cozyFeedbackOutOfBounds;
-
-  /// No description provided for @cozyFeedbackOccupied.
-  ///
-  /// In zh, this message translates to:
-  /// **'这里已有家具，请换一个位置'**
-  String get cozyFeedbackOccupied;
-
-  /// No description provided for @cozyFeedbackNotFound.
-  ///
-  /// In zh, this message translates to:
-  /// **'未找到这件家具'**
-  String get cozyFeedbackNotFound;
-
-  /// No description provided for @cozyFeedbackFlipped.
-  ///
-  /// In zh, this message translates to:
-  /// **'已切换朝向'**
-  String get cozyFeedbackFlipped;
-
-  /// No description provided for @cozyFeedbackLayoutReset.
-  ///
-  /// In zh, this message translates to:
-  /// **'已恢复默认布局'**
-  String get cozyFeedbackLayoutReset;
-
-  /// No description provided for @cozyFeedbackLampOn.
-  ///
-  /// In zh, this message translates to:
-  /// **'暖光台灯已开启'**
-  String get cozyFeedbackLampOn;
-
-  /// No description provided for @cozyFeedbackLampOff.
-  ///
-  /// In zh, this message translates to:
-  /// **'暖光台灯已关闭'**
-  String get cozyFeedbackLampOff;
-
-  /// No description provided for @cozySceneLoading.
-  ///
-  /// In zh, this message translates to:
-  /// **'场景加载中…'**
-  String get cozySceneLoading;
-
-  /// No description provided for @cozySceneLoadFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'场景资源加载失败'**
-  String get cozySceneLoadFailed;
-
-  /// No description provided for @cozySceneSemanticsLabel.
-  ///
-  /// In zh, this message translates to:
-  /// **'CozyRoom 卧室场景：{items}'**
-  String cozySceneSemanticsLabel(String items);
-
-  /// No description provided for @cozySceneSemanticsJoin.
-  ///
-  /// In zh, this message translates to:
-  /// **'{leading}和{last}'**
-  String cozySceneSemanticsJoin(String leading, String last);
-
-  /// No description provided for @cozySceneSemanticsSeparator.
-  ///
-  /// In zh, this message translates to:
-  /// **'、'**
-  String get cozySceneSemanticsSeparator;
-
-  /// No description provided for @cozySceneFurnitureWardrobe.
-  ///
-  /// In zh, this message translates to:
-  /// **'木质衣柜'**
-  String get cozySceneFurnitureWardrobe;
-
-  /// No description provided for @cozySceneFurnitureDeskDiary.
-  ///
-  /// In zh, this message translates to:
-  /// **'书桌日记'**
-  String get cozySceneFurnitureDeskDiary;
-
-  /// No description provided for @cozySceneFurnitureDrawer.
-  ///
-  /// In zh, this message translates to:
-  /// **'抽屉柜'**
-  String get cozySceneFurnitureDrawer;
-
-  /// No description provided for @cozySceneFurnitureBed.
-  ///
-  /// In zh, this message translates to:
-  /// **'床'**
-  String get cozySceneFurnitureBed;
-
-  /// No description provided for @cozySceneFurnitureLamp.
-  ///
-  /// In zh, this message translates to:
-  /// **'暖光台灯'**
-  String get cozySceneFurnitureLamp;
-
-  /// No description provided for @cozySceneFurniturePlant.
-  ///
-  /// In zh, this message translates to:
-  /// **'盆栽'**
-  String get cozySceneFurniturePlant;
-
-  /// No description provided for @cozySceneFurnitureRug.
-  ///
-  /// In zh, this message translates to:
-  /// **'地毯'**
-  String get cozySceneFurnitureRug;
-
-  /// No description provided for @cozySceneInteractiveSemantics.
-  ///
-  /// In zh, this message translates to:
-  /// **'CozyRoom 交互卧室场景'**
-  String get cozySceneInteractiveSemantics;
-
-  /// No description provided for @cozySceneFurnitureLampOn.
-  ///
-  /// In zh, this message translates to:
-  /// **'{name}，已开启'**
-  String cozySceneFurnitureLampOn(String name);
-
-  /// No description provided for @cozySceneFurnitureLampOff.
-  ///
-  /// In zh, this message translates to:
-  /// **'{name}，已关闭'**
-  String cozySceneFurnitureLampOff(String name);
-
-  /// No description provided for @cozySceneCharacter.
-  ///
-  /// In zh, this message translates to:
-  /// **'卧室角色'**
-  String get cozySceneCharacter;
-
-  /// No description provided for @cozyChestEmpty.
-  ///
-  /// In zh, this message translates to:
-  /// **'暂时没有可开启的宝箱，完成专注会获得新的宝箱。'**
-  String get cozyChestEmpty;
-
-  /// No description provided for @cozyChestFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'开启宝箱失败，请重试'**
-  String get cozyChestFailed;
-
-  /// No description provided for @cozyChestOpen.
-  ///
-  /// In zh, this message translates to:
-  /// **'开启宝箱'**
-  String get cozyChestOpen;
-
-  /// No description provided for @cozyChestTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'开启惊喜宝箱'**
-  String get cozyChestTitle;
-
-  /// No description provided for @cozyChestSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'小小的奖励，给认真生活的你'**
-  String get cozyChestSubtitle;
-
-  /// No description provided for @cozyChestCoins.
-  ///
-  /// In zh, this message translates to:
-  /// **'+{coins} 金币'**
-  String cozyChestCoins(int coins);
-
-  /// No description provided for @cozyChestWallet.
-  ///
-  /// In zh, this message translates to:
-  /// **'已放入你的卧室钱包'**
-  String get cozyChestWallet;
-
-  /// No description provided for @cozyChestNewCollectible.
-  ///
-  /// In zh, this message translates to:
-  /// **'还解锁了一件新收集品'**
-  String get cozyChestNewCollectible;
-
-  /// No description provided for @cozyChestClaim.
-  ///
-  /// In zh, this message translates to:
-  /// **'收下奖励'**
-  String get cozyChestClaim;
-
-  /// No description provided for @cozyCollectiblesTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'卧室收集品'**
-  String get cozyCollectiblesTitle;
-
-  /// No description provided for @cozyCollectiblesSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'抽屉珍藏与山行纪念 · 只读合并展示'**
-  String get cozyCollectiblesSubtitle;
-
-  /// No description provided for @cozyCollectiblesLoadFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'收集品加载失败'**
-  String get cozyCollectiblesLoadFailed;
-
-  /// No description provided for @cozyCollectiblesTrail.
-  ///
-  /// In zh, this message translates to:
-  /// **'山行纪念'**
-  String get cozyCollectiblesTrail;
-
-  /// No description provided for @cozyCollectiblesProgressTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'收藏进度'**
-  String get cozyCollectiblesProgressTitle;
-
-  /// No description provided for @cozyCollectiblesProgress.
-  ///
-  /// In zh, this message translates to:
-  /// **'卧室 {cozyOwned}/{cozyTotal} · 山行 {trailOwned}/{trailTotal}'**
-  String cozyCollectiblesProgress(
-    int cozyOwned,
-    int cozyTotal,
-    int trailOwned,
-    int trailTotal,
-  );
-
-  /// No description provided for @cozyCollectiblesCozyUnlockHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'可用金币解锁'**
-  String get cozyCollectiblesCozyUnlockHint;
-
-  /// No description provided for @cozyCollectiblesTrailSectionHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'路线完成后的只读收藏'**
-  String get cozyCollectiblesTrailSectionHint;
-
-  /// No description provided for @cozyCollectibleOwned.
-  ///
-  /// In zh, this message translates to:
-  /// **'已获得'**
-  String get cozyCollectibleOwned;
-
-  /// No description provided for @cozyCollectibleLocked.
-  ///
-  /// In zh, this message translates to:
-  /// **'未获得'**
-  String get cozyCollectibleLocked;
-
-  /// No description provided for @cozySouvenirSemantics.
-  ///
-  /// In zh, this message translates to:
-  /// **'{name}，{state}，山行纪念，只读'**
-  String cozySouvenirSemantics(String name, String state);
-
-  /// No description provided for @cozySouvenirLockedTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'未获得纪念品'**
-  String get cozySouvenirLockedTitle;
-
-  /// No description provided for @cozySouvenirUnlockHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'走完「{route}」解锁'**
-  String cozySouvenirUnlockHint(String route);
-
-  /// No description provided for @cozySouvenirLockedBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'走完「{route}」后，这件纪念品会出现在山行纪念收藏中。'**
-  String cozySouvenirLockedBody(String route);
-
-  /// No description provided for @cozyCollectibleReadOnly.
-  ///
-  /// In zh, this message translates to:
-  /// **'只读查看'**
-  String get cozyCollectibleReadOnly;
-
-  /// No description provided for @cozyCollectibleSemanticsUnlocked.
-  ///
-  /// In zh, this message translates to:
-  /// **'{name}，已解锁'**
-  String cozyCollectibleSemanticsUnlocked(String name);
-
-  /// No description provided for @cozyCollectibleSemanticsPrice.
-  ///
-  /// In zh, this message translates to:
-  /// **'{name}，{price} 金币解锁'**
-  String cozyCollectibleSemanticsPrice(String name, int price);
-
-  /// No description provided for @cozyCollectiblePrice.
-  ///
-  /// In zh, this message translates to:
-  /// **'{price} 金币解锁'**
-  String cozyCollectiblePrice(int price);
-
-  /// No description provided for @cozyCollectibleBalance.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前余额 {coins}'**
-  String cozyCollectibleBalance(int coins);
-
-  /// No description provided for @cozyCollectibleKeep.
-  ///
-  /// In zh, this message translates to:
-  /// **'收好'**
-  String get cozyCollectibleKeep;
-
-  /// No description provided for @cozyCollectibleUnlockFor.
-  ///
-  /// In zh, this message translates to:
-  /// **'花 {price} 金币解锁'**
-  String cozyCollectibleUnlockFor(int price);
-
-  /// No description provided for @cozyCollectibleCoinsShort.
-  ///
-  /// In zh, this message translates to:
-  /// **'金币不足（{price}）'**
-  String cozyCollectibleCoinsShort(int price);
-
-  /// No description provided for @cozyCollectibleUnlockedToast.
-  ///
-  /// In zh, this message translates to:
-  /// **'已解锁{name}'**
-  String cozyCollectibleUnlockedToast(String name);
-
-  /// No description provided for @cozyCollectibleAlreadyUnlocked.
-  ///
-  /// In zh, this message translates to:
-  /// **'这件收集品已经解锁'**
-  String get cozyCollectibleAlreadyUnlocked;
-
-  /// No description provided for @cozyCollectibleInsufficientCoins.
-  ///
-  /// In zh, this message translates to:
-  /// **'金币不足，再攒一攒吧'**
-  String get cozyCollectibleInsufficientCoins;
-
-  /// No description provided for @cozyCollectibleNotFound.
-  ///
-  /// In zh, this message translates to:
-  /// **'未找到这件收集品'**
-  String get cozyCollectibleNotFound;
-
-  /// No description provided for @cozyCollectibleUnlockFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'解锁失败，请重试'**
-  String get cozyCollectibleUnlockFailed;
-
-  /// No description provided for @cozyBaseTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'基地'**
-  String get cozyBaseTitle;
-
-  /// No description provided for @cozyBaseImmersiveOpen.
-  ///
-  /// In zh, this message translates to:
-  /// **'沉浸查看房间'**
-  String get cozyBaseImmersiveOpen;
-
-  /// No description provided for @cozyBaseMenuOpen.
-  ///
-  /// In zh, this message translates to:
-  /// **'打开基地更多入口'**
-  String get cozyBaseMenuOpen;
-
-  /// No description provided for @cozyBaseRoomTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'我的小屋'**
-  String get cozyBaseRoomTitle;
-
-  /// No description provided for @cozyBaseEditTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'布置房间'**
-  String get cozyBaseEditTitle;
-
-  /// No description provided for @cozyBaseImmersiveClose.
-  ///
-  /// In zh, this message translates to:
-  /// **'退出沉浸查看'**
-  String get cozyBaseImmersiveClose;
-
-  /// No description provided for @cozyBaseBuildClose.
-  ///
-  /// In zh, this message translates to:
-  /// **'退出布置模式'**
-  String get cozyBaseBuildClose;
-
-  /// No description provided for @cozyBaseResetCamera.
-  ///
-  /// In zh, this message translates to:
-  /// **'重置视角'**
-  String get cozyBaseResetCamera;
-
-  /// No description provided for @cozyBaseSelectFurniture.
-  ///
-  /// In zh, this message translates to:
-  /// **'选择一件家具'**
-  String get cozyBaseSelectFurniture;
-
-  /// No description provided for @cozyBaseBuildHintNone.
-  ///
-  /// In zh, this message translates to:
-  /// **'点击家具后，可通过网格移动或切换朝向。'**
-  String get cozyBaseBuildHintNone;
-
-  /// No description provided for @cozyBaseBuildHintSelected.
-  ///
-  /// In zh, this message translates to:
-  /// **'点击地面网格移动所选家具。'**
-  String get cozyBaseBuildHintSelected;
-
-  /// No description provided for @cozyBaseFlip.
-  ///
-  /// In zh, this message translates to:
-  /// **'切换朝向'**
-  String get cozyBaseFlip;
-
-  /// No description provided for @cozyBaseOverlayUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'请在应用基地中使用此入口'**
-  String get cozyBaseOverlayUnavailable;
-
-  /// No description provided for @cozyBaseArchiveUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'请从应用底部导航前往足迹'**
-  String get cozyBaseArchiveUnavailable;
-
-  /// No description provided for @cozyBaseExploreUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'请从底部导航选择探索'**
-  String get cozyBaseExploreUnavailable;
-
-  /// No description provided for @cozyBaseFocusUnavailable.
-  ///
-  /// In zh, this message translates to:
-  /// **'请从底部导航回到旅程开始专注'**
-  String get cozyBaseFocusUnavailable;
-
-  /// No description provided for @cozyBaseResetConfirmTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'恢复默认卧室布局？'**
-  String get cozyBaseResetConfirmTitle;
-
-  /// No description provided for @cozyBaseResetConfirmBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前家具位置、朝向和台灯状态将恢复为初始值。'**
-  String get cozyBaseResetConfirmBody;
-
-  /// No description provided for @cozyBaseResetConfirmAction.
-  ///
-  /// In zh, this message translates to:
-  /// **'恢复默认'**
-  String get cozyBaseResetConfirmAction;
-
-  /// No description provided for @cozyWardrobeTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'我的衣柜'**
-  String get cozyWardrobeTitle;
-
-  /// No description provided for @cozyWardrobeSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'实时预览 · 换装后自动同步回卧室'**
-  String get cozyWardrobeSubtitle;
-
-  /// No description provided for @cozyWardrobeCategoryLabel.
-  ///
-  /// In zh, this message translates to:
-  /// **'服饰分类'**
-  String get cozyWardrobeCategoryLabel;
-
-  /// No description provided for @cozyWardrobeCategoryHat.
-  ///
-  /// In zh, this message translates to:
-  /// **'帽子'**
-  String get cozyWardrobeCategoryHat;
-
-  /// No description provided for @cozyWardrobeCategoryHair.
-  ///
-  /// In zh, this message translates to:
-  /// **'发型'**
-  String get cozyWardrobeCategoryHair;
-
-  /// No description provided for @cozyWardrobeCategoryTop.
-  ///
-  /// In zh, this message translates to:
-  /// **'上衣'**
-  String get cozyWardrobeCategoryTop;
-
-  /// No description provided for @cozyWardrobeCategoryBottom.
-  ///
-  /// In zh, this message translates to:
-  /// **'下装'**
-  String get cozyWardrobeCategoryBottom;
-
-  /// No description provided for @cozyWardrobeWearing.
-  ///
-  /// In zh, this message translates to:
-  /// **'{name}，已穿戴'**
-  String cozyWardrobeWearing(String name);
-
-  /// No description provided for @cozyWardrobeEquipped.
-  ///
-  /// In zh, this message translates to:
-  /// **'已换上{name}'**
-  String cozyWardrobeEquipped(String name);
-
-  /// No description provided for @cozyWardrobeUpdateFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'换装失败，请重试'**
-  String get cozyWardrobeUpdateFailed;
-
-  /// No description provided for @cozyWardrobeLoadFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'服饰加载失败'**
-  String get cozyWardrobeLoadFailed;
-
-  /// No description provided for @cozyBaseRecentTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'最近拾光'**
-  String get cozyBaseRecentTitle;
-
-  /// No description provided for @cozyBaseCollectionTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'我的陈列'**
-  String get cozyBaseCollectionTitle;
-
-  /// No description provided for @cozyBaseCollectionBook.
-  ///
-  /// In zh, this message translates to:
-  /// **'收藏册'**
-  String get cozyBaseCollectionBook;
-
-  /// No description provided for @cozyBaseArchiveFooter.
-  ///
-  /// In zh, this message translates to:
-  /// **'完整旅程记录请前往「足迹」'**
-  String get cozyBaseArchiveFooter;
-
-  /// No description provided for @cozyBaseRecentEmptyTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'还没有带回旅程内容'**
-  String get cozyBaseRecentEmptyTitle;
-
-  /// No description provided for @cozyBaseRecentEmptyBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'完成一次专注，日记、照片和奇遇会出现在这里。'**
-  String get cozyBaseRecentEmptyBody;
-
-  /// No description provided for @cozyBaseMetricSouvenir.
-  ///
-  /// In zh, this message translates to:
-  /// **'纪念品'**
-  String get cozyBaseMetricSouvenir;
-
-  /// No description provided for @cozyBaseUnitSouvenir.
-  ///
-  /// In zh, this message translates to:
-  /// **'枚'**
-  String get cozyBaseUnitSouvenir;
-
-  /// No description provided for @cozyBaseNoteSouvenir.
-  ///
-  /// In zh, this message translates to:
-  /// **'完成路线后获得'**
-  String get cozyBaseNoteSouvenir;
-
-  /// No description provided for @cozyBaseMetricEncounter.
-  ///
-  /// In zh, this message translates to:
-  /// **'奇遇明信片'**
-  String get cozyBaseMetricEncounter;
-
-  /// No description provided for @cozyBaseUnitEncounter.
-  ///
-  /// In zh, this message translates to:
-  /// **'张'**
-  String get cozyBaseUnitEncounter;
-
-  /// No description provided for @cozyBaseNoteEncounter.
-  ///
-  /// In zh, this message translates to:
-  /// **'沿途遇见的风景'**
-  String get cozyBaseNoteEncounter;
-
-  /// No description provided for @cozyBaseMetricAchievement.
-  ///
-  /// In zh, this message translates to:
-  /// **'成就'**
-  String get cozyBaseMetricAchievement;
-
-  /// No description provided for @cozyBaseNoteAchievement.
-  ///
-  /// In zh, this message translates to:
-  /// **'每一步都有回响'**
-  String get cozyBaseNoteAchievement;
-
-  /// No description provided for @cozyBaseMetricPhotoJournal.
-  ///
-  /// In zh, this message translates to:
-  /// **'照片与手账'**
-  String get cozyBaseMetricPhotoJournal;
-
-  /// No description provided for @cozyBasePhotoJournalUnit.
-  ///
-  /// In zh, this message translates to:
-  /// **'张 · {count} 篇'**
-  String cozyBasePhotoJournalUnit(int count);
-
-  /// No description provided for @cozyBaseNotePhotoJournal.
-  ///
-  /// In zh, this message translates to:
-  /// **'在足迹中查看全部'**
-  String get cozyBaseNotePhotoJournal;
-
-  /// No description provided for @cozyBaseFirstTrail.
-  ///
-  /// In zh, this message translates to:
-  /// **'去选一条路线'**
-  String get cozyBaseFirstTrail;
-
-  /// No description provided for @cozyBaseStartFocus.
-  ///
-  /// In zh, this message translates to:
-  /// **'开始今日专注'**
-  String get cozyBaseStartFocus;
-
-  /// No description provided for @cozyBasePanelCollapse.
-  ///
-  /// In zh, this message translates to:
-  /// **'收起最近拾光与陈列面板'**
-  String get cozyBasePanelCollapse;
-
-  /// No description provided for @cozyBasePanelExpand.
-  ///
-  /// In zh, this message translates to:
-  /// **'展开最近拾光与陈列面板'**
-  String get cozyBasePanelExpand;
-
-  /// No description provided for @cozyBaseRecentDateUnknown.
-  ///
-  /// In zh, this message translates to:
-  /// **'时间待补充'**
-  String get cozyBaseRecentDateUnknown;
-
-  /// No description provided for @cozyBaseRecentSemantics.
-  ///
-  /// In zh, this message translates to:
-  /// **'{kind}：{title}，{date}'**
-  String cozyBaseRecentSemantics(String kind, String title, String date);
-
-  /// No description provided for @cozyBaseRecentFallbackRoute.
-  ///
-  /// In zh, this message translates to:
-  /// **'旅程收藏'**
-  String get cozyBaseRecentFallbackRoute;
-
-  /// No description provided for @cozyBaseLoadPartial.
-  ///
-  /// In zh, this message translates to:
-  /// **'部分旅程内容暂未加载，已显示现有收藏。'**
-  String get cozyBaseLoadPartial;
-
-  /// No description provided for @cozyBaseRecentJournal.
-  ///
-  /// In zh, this message translates to:
-  /// **'旅程手账'**
-  String get cozyBaseRecentJournal;
-
-  /// No description provided for @cozyBaseRecentPhoto.
-  ///
-  /// In zh, this message translates to:
-  /// **'沿途照片'**
-  String get cozyBaseRecentPhoto;
-
-  /// No description provided for @cozyMenuTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'卧室基地快捷入口'**
-  String get cozyMenuTitle;
-
-  /// No description provided for @cozyMenuSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'CozyRoom 卧室功能与 FocusTrail 原有基地能力都从这里进入。'**
-  String get cozyMenuSubtitle;
-
-  /// No description provided for @cozyMenuSectionCozy.
-  ///
-  /// In zh, this message translates to:
-  /// **'我的卧室'**
-  String get cozyMenuSectionCozy;
-
-  /// No description provided for @cozyMenuWardrobeSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'更换发型、帽子与穿搭'**
-  String get cozyMenuWardrobeSubtitle;
-
-  /// No description provided for @cozyMenuCollectiblesSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'查看珍藏或解锁收集品'**
-  String get cozyMenuCollectiblesSubtitle;
-
-  /// No description provided for @cozyMenuDiarySubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'记录今日小确幸'**
-  String get cozyMenuDiarySubtitle;
-
-  /// No description provided for @cozyMenuFurnitureTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'家具列表'**
-  String get cozyMenuFurnitureTitle;
-
-  /// No description provided for @cozyMenuFurnitureSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'键盘与屏幕阅读器快捷入口'**
-  String get cozyMenuFurnitureSubtitle;
-
-  /// No description provided for @cozyMenuResetTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'恢复默认卧室布局'**
-  String get cozyMenuResetTitle;
-
-  /// No description provided for @cozyMenuResetSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'将所有家具放回初始位置'**
-  String get cozyMenuResetSubtitle;
-
-  /// No description provided for @cozyMenuSectionTrail.
-  ///
-  /// In zh, this message translates to:
-  /// **'FocusTrail 基地能力'**
-  String get cozyMenuSectionTrail;
-
-  /// No description provided for @cozyMenuJournalSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'旅程中的文字记录'**
-  String get cozyMenuJournalSubtitle;
-
-  /// No description provided for @cozyMenuPhotoTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'旅途照片'**
-  String get cozyMenuPhotoTitle;
-
-  /// No description provided for @cozyMenuPhotoSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'足迹里的旅途照片'**
-  String get cozyMenuPhotoSubtitle;
-
-  /// No description provided for @cozyMenuSouvenirTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'纪念品收藏册'**
-  String get cozyMenuSouvenirTitle;
-
-  /// No description provided for @cozyMenuSouvenirSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'路线完成后的收藏'**
-  String get cozyMenuSouvenirSubtitle;
-
-  /// No description provided for @cozyMenuEncounterTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'奇遇明信片册'**
-  String get cozyMenuEncounterTitle;
-
-  /// No description provided for @cozyMenuEncounterSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'沿途野生物与风景奇遇'**
-  String get cozyMenuEncounterSubtitle;
-
-  /// No description provided for @cozyMenuAchievementTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'成就图鉴'**
-  String get cozyMenuAchievementTitle;
-
-  /// No description provided for @cozyMenuAchievementSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'专注与旅程成就'**
-  String get cozyMenuAchievementSubtitle;
-
-  /// No description provided for @cozyMenuHandbookTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'基地档案'**
-  String get cozyMenuHandbookTitle;
-
-  /// No description provided for @cozyMenuHandbookSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'昵称、累计专注、里程与基地等级'**
-  String get cozyMenuHandbookSubtitle;
-
-  /// No description provided for @cozyMenuArchiveTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'足迹档案'**
-  String get cozyMenuArchiveTitle;
-
-  /// No description provided for @cozyMenuArchiveSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'关闭菜单后前往足迹 Tab'**
-  String get cozyMenuArchiveSubtitle;
-
-  /// No description provided for @cozyMenuShowLabels.
-  ///
-  /// In zh, this message translates to:
-  /// **'显示家具标签'**
-  String get cozyMenuShowLabels;
-
-  /// No description provided for @cozyMenuShowLabelsSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'在场景中显示家具名称'**
-  String get cozyMenuShowLabelsSubtitle;
-
-  /// No description provided for @cozyMenuFurniturePosition.
-  ///
-  /// In zh, this message translates to:
-  /// **'位置 {x}, {y}'**
-  String cozyMenuFurniturePosition(int x, int y);
-
-  /// No description provided for @cozyDiaryTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'生活日记'**
-  String get cozyDiaryTitle;
-
-  /// No description provided for @cozyDiarySubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'生活随记与山行日记 · 只读合并展示'**
-  String get cozyDiarySubtitle;
-
-  /// No description provided for @cozyDiaryTrail.
-  ///
-  /// In zh, this message translates to:
-  /// **'山行日记'**
-  String get cozyDiaryTrail;
-
-  /// No description provided for @cozyDiaryLoadFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'日记加载失败'**
-  String get cozyDiaryLoadFailed;
-
-  /// No description provided for @cozyDiaryWriteNew.
-  ///
-  /// In zh, this message translates to:
-  /// **'写一篇生活日记'**
-  String get cozyDiaryWriteNew;
-
-  /// No description provided for @cozyDiaryFilterAll.
-  ///
-  /// In zh, this message translates to:
-  /// **'全部'**
-  String get cozyDiaryFilterAll;
-
-  /// No description provided for @cozyDiaryAllRoutes.
-  ///
-  /// In zh, this message translates to:
-  /// **'全部路线'**
-  String get cozyDiaryAllRoutes;
-
-  /// No description provided for @cozyDiaryDateUnknown.
-  ///
-  /// In zh, this message translates to:
-  /// **'日期未知'**
-  String get cozyDiaryDateUnknown;
-
-  /// No description provided for @cozyDiaryReadOnlyNote.
-  ///
-  /// In zh, this message translates to:
-  /// **'山行日记为只读展示，请在山行日记原页面管理。'**
-  String get cozyDiaryReadOnlyNote;
-
-  /// No description provided for @cozyDiaryNewTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'记一篇新日记'**
-  String get cozyDiaryNewTitle;
-
-  /// No description provided for @cozyDiaryEditTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'编辑日记'**
-  String get cozyDiaryEditTitle;
-
-  /// No description provided for @cozyDiaryEditorSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'正文不能为空，标题留空会自动命名为“无题随记”'**
-  String get cozyDiaryEditorSubtitle;
-
-  /// No description provided for @cozyDiaryFieldTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'标题'**
-  String get cozyDiaryFieldTitle;
-
-  /// No description provided for @cozyDiaryTitlePlaceholder.
-  ///
-  /// In zh, this message translates to:
-  /// **'无题随记'**
-  String get cozyDiaryTitlePlaceholder;
-
-  /// No description provided for @cozyDiaryFieldContent.
-  ///
-  /// In zh, this message translates to:
-  /// **'今天发生了什么'**
-  String get cozyDiaryFieldContent;
-
-  /// No description provided for @cozyDiaryContentPlaceholder.
-  ///
-  /// In zh, this message translates to:
-  /// **'写下此刻想留住的小事…'**
-  String get cozyDiaryContentPlaceholder;
-
-  /// No description provided for @cozyDiarySave.
-  ///
-  /// In zh, this message translates to:
-  /// **'保存日记'**
-  String get cozyDiarySave;
-
-  /// No description provided for @cozyDiarySaveHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'请先写下正文再保存'**
-  String get cozyDiarySaveHint;
-
-  /// No description provided for @cozyDiarySavedToast.
-  ///
-  /// In zh, this message translates to:
-  /// **'日记已保存'**
-  String get cozyDiarySavedToast;
-
-  /// No description provided for @cozyDiaryUpdatedToast.
-  ///
-  /// In zh, this message translates to:
-  /// **'日记已更新'**
-  String get cozyDiaryUpdatedToast;
-
-  /// No description provided for @cozyDiarySaveFailedToast.
-  ///
-  /// In zh, this message translates to:
-  /// **'保存失败，请重试'**
-  String get cozyDiarySaveFailedToast;
-
-  /// No description provided for @cozyDiaryDeleteConfirmTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'删除这篇日记？'**
-  String get cozyDiaryDeleteConfirmTitle;
-
-  /// No description provided for @cozyDiaryDeleteConfirmBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'“{title}”删除后无法恢复。'**
-  String cozyDiaryDeleteConfirmBody(String title);
-
-  /// No description provided for @cozyDiaryDeletedToast.
-  ///
-  /// In zh, this message translates to:
-  /// **'日记已删除'**
-  String get cozyDiaryDeletedToast;
-
-  /// No description provided for @cozyDiaryDeleteFailedToast.
-  ///
-  /// In zh, this message translates to:
-  /// **'删除失败，请重试'**
-  String get cozyDiaryDeleteFailedToast;
-
-  /// No description provided for @cozyDiaryEmptyTrailTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'还没有山行日记'**
-  String get cozyDiaryEmptyTrailTitle;
-
-  /// No description provided for @cozyDiaryEmptyTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'这一栏还没有日记'**
-  String get cozyDiaryEmptyTitle;
-
-  /// No description provided for @cozyDiaryEmptyTrailBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'在山行日记原页面记录专注旅程'**
-  String get cozyDiaryEmptyTrailBody;
-
-  /// No description provided for @cozyDiaryEmptyBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'写下今天发生在小屋的故事吧'**
-  String get cozyDiaryEmptyBody;
-
-  /// No description provided for @cozyDiaryWriteShort.
-  ///
-  /// In zh, this message translates to:
-  /// **'写日记'**
-  String get cozyDiaryWriteShort;
-
-  /// No description provided for @cozyDiaryCozyCardSemantics.
-  ///
-  /// In zh, this message translates to:
-  /// **'{title}，{mood}，编辑生活日记'**
-  String cozyDiaryCozyCardSemantics(String title, String mood);
-
-  /// No description provided for @cozyDiaryTrailCardSemantics.
-  ///
-  /// In zh, this message translates to:
-  /// **'{title}，山行日记，{mood}，只读'**
-  String cozyDiaryTrailCardSemantics(String title, String mood);
-
-  /// No description provided for @cozyDiaryDeleteLabel.
-  ///
-  /// In zh, this message translates to:
-  /// **'删除{title}'**
-  String cozyDiaryDeleteLabel(String title);
-
-  /// No description provided for @cozyDiaryMoodHappy.
-  ///
-  /// In zh, this message translates to:
-  /// **'开心'**
-  String get cozyDiaryMoodHappy;
-
-  /// No description provided for @cozyDiaryMoodCalm.
-  ///
-  /// In zh, this message translates to:
-  /// **'平静'**
-  String get cozyDiaryMoodCalm;
-
-  /// No description provided for @cozyDiaryMoodInspired.
-  ///
-  /// In zh, this message translates to:
-  /// **'灵感'**
-  String get cozyDiaryMoodInspired;
-
-  /// No description provided for @cozyDiaryMoodJoy.
-  ///
-  /// In zh, this message translates to:
-  /// **'小确幸'**
-  String get cozyDiaryMoodJoy;
-
   /// No description provided for @mapOfflineIllustration.
   ///
   /// In zh, this message translates to:
@@ -6855,12 +6528,6 @@ abstract class AppLocalizations {
   /// **'{year}年{month}月{day}日'**
   String posterDateYmd(int year, int month, int day);
 
-  /// No description provided for @posterPostcardFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'明信片生成失败'**
-  String get posterPostcardFailed;
-
   /// No description provided for @posterShareFocus.
   ///
   /// In zh, this message translates to:
@@ -6885,258 +6552,6 @@ abstract class AppLocalizations {
   /// **'+{gain}m 爬升'**
   String posterElevationGain(int gain);
 
-  /// No description provided for @cozyCollectibleRocketName.
-  ///
-  /// In zh, this message translates to:
-  /// **'低多边形火箭'**
-  String get cozyCollectibleRocketName;
-
-  /// No description provided for @cozyCollectibleRocketCategory.
-  ///
-  /// In zh, this message translates to:
-  /// **'桌面摆件'**
-  String get cozyCollectibleRocketCategory;
-
-  /// No description provided for @cozyCollectibleRocketDescription.
-  ///
-  /// In zh, this message translates to:
-  /// **'红白配色几何小火箭，放在抽屉第一格的童年梦。'**
-  String get cozyCollectibleRocketDescription;
-
-  /// No description provided for @cozyCollectibleCatName.
-  ///
-  /// In zh, this message translates to:
-  /// **'几何招财猫'**
-  String get cozyCollectibleCatName;
-
-  /// No description provided for @cozyCollectibleCatCategory.
-  ///
-  /// In zh, this message translates to:
-  /// **'幸运好物'**
-  String get cozyCollectibleCatCategory;
-
-  /// No description provided for @cozyCollectibleCatDescription.
-  ///
-  /// In zh, this message translates to:
-  /// **'用六个三角面拼出的奶白小猫，总在安静地看着卧室。'**
-  String get cozyCollectibleCatDescription;
-
-  /// No description provided for @cozyCollectibleVinylName.
-  ///
-  /// In zh, this message translates to:
-  /// **'晴空黑胶唱片'**
-  String get cozyCollectibleVinylName;
-
-  /// No description provided for @cozyCollectibleVinylCategory.
-  ///
-  /// In zh, this message translates to:
-  /// **'音乐记忆'**
-  String get cozyCollectibleVinylCategory;
-
-  /// No description provided for @cozyCollectibleVinylDescription.
-  ///
-  /// In zh, this message translates to:
-  /// **'封套印着斜 45° 的海浪线条，适合夜晚配着台灯聆听。'**
-  String get cozyCollectibleVinylDescription;
-
-  /// No description provided for @cozyCollectibleCameraName.
-  ///
-  /// In zh, this message translates to:
-  /// **'复古胶片机'**
-  String get cozyCollectibleCameraName;
-
-  /// No description provided for @cozyCollectibleCameraCategory.
-  ///
-  /// In zh, this message translates to:
-  /// **'旅行纪念'**
-  String get cozyCollectibleCameraCategory;
-
-  /// No description provided for @cozyCollectibleCameraDescription.
-  ///
-  /// In zh, this message translates to:
-  /// **'珊瑚橙蒙皮的低多边形小相机，记录生活里的好天气。'**
-  String get cozyCollectibleCameraDescription;
-
-  /// No description provided for @cozyCollectibleGlobeName.
-  ///
-  /// In zh, this message translates to:
-  /// **'水晶雪花球'**
-  String get cozyCollectibleGlobeName;
-
-  /// No description provided for @cozyCollectibleGlobeCategory.
-  ///
-  /// In zh, this message translates to:
-  /// **'奇趣小物'**
-  String get cozyCollectibleGlobeCategory;
-
-  /// No description provided for @cozyCollectibleGlobeDescription.
-  ///
-  /// In zh, this message translates to:
-  /// **'摇一摇就会飘起几何雪花的小玻璃球。'**
-  String get cozyCollectibleGlobeDescription;
-
-  /// No description provided for @cozyCollectibleTrophyName.
-  ///
-  /// In zh, this message translates to:
-  /// **'阳光小金杯'**
-  String get cozyCollectibleTrophyName;
-
-  /// No description provided for @cozyCollectibleTrophyCategory.
-  ///
-  /// In zh, this message translates to:
-  /// **'成就徽章'**
-  String get cozyCollectibleTrophyCategory;
-
-  /// No description provided for @cozyCollectibleTrophyDescription.
-  ///
-  /// In zh, this message translates to:
-  /// **'送给每天认真记录心情和打理小屋的你。'**
-  String get cozyCollectibleTrophyDescription;
-
-  /// No description provided for @cozyCollectibleCactusName.
-  ///
-  /// In zh, this message translates to:
-  /// **'迷你仙人掌'**
-  String get cozyCollectibleCactusName;
-
-  /// No description provided for @cozyCollectibleCactusCategory.
-  ///
-  /// In zh, this message translates to:
-  /// **'植物标本'**
-  String get cozyCollectibleCactusCategory;
-
-  /// No description provided for @cozyCollectibleCactusDescription.
-  ///
-  /// In zh, this message translates to:
-  /// **'陶土盆里的低多边形小刺球，几乎不用浇水。'**
-  String get cozyCollectibleCactusDescription;
-
-  /// No description provided for @cozyCollectibleCompassName.
-  ///
-  /// In zh, this message translates to:
-  /// **'黄铜指南针'**
-  String get cozyCollectibleCompassName;
-
-  /// No description provided for @cozyCollectibleCompassCategory.
-  ///
-  /// In zh, this message translates to:
-  /// **'探险收藏'**
-  String get cozyCollectibleCompassCategory;
-
-  /// No description provided for @cozyCollectibleCompassDescription.
-  ///
-  /// In zh, this message translates to:
-  /// **'无论走到哪里，指针总会带你回到舒适的小窝。'**
-  String get cozyCollectibleCompassDescription;
-
-  /// No description provided for @cozyOutfitHatNone.
-  ///
-  /// In zh, this message translates to:
-  /// **'无帽子'**
-  String get cozyOutfitHatNone;
-
-  /// No description provided for @cozyOutfitHatBeanieCoral.
-  ///
-  /// In zh, this message translates to:
-  /// **'珊瑚毛线帽'**
-  String get cozyOutfitHatBeanieCoral;
-
-  /// No description provided for @cozyOutfitHatCapSky.
-  ///
-  /// In zh, this message translates to:
-  /// **'晴空棒球帽'**
-  String get cozyOutfitHatCapSky;
-
-  /// No description provided for @cozyOutfitHatCrownGold.
-  ///
-  /// In zh, this message translates to:
-  /// **'迷你小皇冠'**
-  String get cozyOutfitHatCrownGold;
-
-  /// No description provided for @cozyOutfitHatBeretMint.
-  ///
-  /// In zh, this message translates to:
-  /// **'薄荷贝雷帽'**
-  String get cozyOutfitHatBeretMint;
-
-  /// No description provided for @cozyOutfitHairBobBrown.
-  ///
-  /// In zh, this message translates to:
-  /// **'栗棕短发'**
-  String get cozyOutfitHairBobBrown;
-
-  /// No description provided for @cozyOutfitHairSunnyBlonde.
-  ///
-  /// In zh, this message translates to:
-  /// **'暖阳金发'**
-  String get cozyOutfitHairSunnyBlonde;
-
-  /// No description provided for @cozyOutfitHairInkBlack.
-  ///
-  /// In zh, this message translates to:
-  /// **'乌黑碎发'**
-  String get cozyOutfitHairInkBlack;
-
-  /// No description provided for @cozyOutfitHairBerryPink.
-  ///
-  /// In zh, this message translates to:
-  /// **'莓果粉发'**
-  String get cozyOutfitHairBerryPink;
-
-  /// No description provided for @cozyOutfitTopCoral.
-  ///
-  /// In zh, this message translates to:
-  /// **'活力珊瑚橙'**
-  String get cozyOutfitTopCoral;
-
-  /// No description provided for @cozyOutfitTopSky.
-  ///
-  /// In zh, this message translates to:
-  /// **'晴空蓝卫衣'**
-  String get cozyOutfitTopSky;
-
-  /// No description provided for @cozyOutfitTopSunny.
-  ///
-  /// In zh, this message translates to:
-  /// **'柠檬奶黄衫'**
-  String get cozyOutfitTopSunny;
-
-  /// No description provided for @cozyOutfitTopMint.
-  ///
-  /// In zh, this message translates to:
-  /// **'清新薄荷绿'**
-  String get cozyOutfitTopMint;
-
-  /// No description provided for @cozyOutfitTopLavender.
-  ///
-  /// In zh, this message translates to:
-  /// **'香芋紫针织'**
-  String get cozyOutfitTopLavender;
-
-  /// No description provided for @cozyOutfitBottomDenim.
-  ///
-  /// In zh, this message translates to:
-  /// **'经典牛仔蓝'**
-  String get cozyOutfitBottomDenim;
-
-  /// No description provided for @cozyOutfitBottomCharcoal.
-  ///
-  /// In zh, this message translates to:
-  /// **'极简炭灰裤'**
-  String get cozyOutfitBottomCharcoal;
-
-  /// No description provided for @cozyOutfitBottomKhaki.
-  ///
-  /// In zh, this message translates to:
-  /// **'暖沙卡其裤'**
-  String get cozyOutfitBottomKhaki;
-
-  /// No description provided for @cozyOutfitBottomCream.
-  ///
-  /// In zh, this message translates to:
-  /// **'奶油白长裤'**
-  String get cozyOutfitBottomCream;
-
   /// No description provided for @planReminderTitle.
   ///
   /// In zh, this message translates to:
@@ -7148,12 +6563,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'{tag} · {minutes} 分钟，点按开始专注。'**
   String planReminderBody(String tag, int minutes);
-
-  /// No description provided for @cozyDiaryUntitled.
-  ///
-  /// In zh, this message translates to:
-  /// **'无题随记'**
-  String get cozyDiaryUntitled;
 
   /// No description provided for @focusMomentWhisper.
   ///

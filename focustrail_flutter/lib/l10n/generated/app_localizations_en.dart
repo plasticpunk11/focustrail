@@ -50,7 +50,805 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabSchedule => 'Schedule';
 
   @override
-  String get tabCabin => 'Base';
+  String get tabJournal => 'Journal';
+
+  @override
+  String get journalHubTitle => 'Travelogue';
+
+  @override
+  String journalSectionPages(int count) {
+    return 'Pages ($count)';
+  }
+
+  @override
+  String get journalSectionAchievements => 'Achievements';
+
+  @override
+  String get journalCreate => 'Create';
+
+  @override
+  String get journalContinueDraft => 'Continue draft';
+
+  @override
+  String get journalNewPage => 'New page';
+
+  @override
+  String get journalEditPage => 'Edit page';
+
+  @override
+  String get journalDeletePage => 'Delete page';
+
+  @override
+  String get journalDeletePageTitle => 'Delete this journal page?';
+
+  @override
+  String get journalDeletePageMessage =>
+      'This cannot be undone. Earned achievements and creative totals will be kept.';
+
+  @override
+  String get journalSaving => 'Saving';
+
+  @override
+  String get journalSave => 'Save';
+
+  @override
+  String get journalSaved => 'Added to your master book';
+
+  @override
+  String get journalSaveFailed => 'Could not save. Try again.';
+
+  @override
+  String get journalDraftSaveFailed =>
+      'Could not save the draft. Check available storage.';
+
+  @override
+  String get journalDiscardTitle => 'Discard unsaved changes?';
+
+  @override
+  String get journalDiscardMessage =>
+      'You can save to your master book before leaving. The auto-saved draft remains until your next save.';
+
+  @override
+  String get journalDiscard => 'Discard';
+
+  @override
+  String get journalContinueEditing => 'Keep editing';
+
+  @override
+  String get journalUndo => 'Undo';
+
+  @override
+  String get journalRedo => 'Redo';
+
+  @override
+  String get journalNoPages => 'No saved pages yet';
+
+  @override
+  String journalPageCounter(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get journalPreviousPage => 'Previous page';
+
+  @override
+  String get journalNextPage => 'Next page';
+
+  @override
+  String get journalToolTrip => 'Trip';
+
+  @override
+  String get journalToolTemplate => 'Layout';
+
+  @override
+  String get journalToolSticker => 'Stickers';
+
+  @override
+  String get journalToolFrame => 'Frame';
+
+  @override
+  String get journalToolBrush => 'Brush';
+
+  @override
+  String get journalToolStyle => 'Style';
+
+  @override
+  String get journalSelectRoute => 'Choose a route';
+
+  @override
+  String get journalRoutePending => 'Not started';
+
+  @override
+  String get journalRemix => 'Shuffle';
+
+  @override
+  String get journalSameLayoutCycle => 'Restyle layout';
+
+  @override
+  String journalStyleVariantCount(int current) {
+    return 'Style $current/3';
+  }
+
+  @override
+  String get journalGenreMapGuide => 'Map guide';
+
+  @override
+  String get journalGenreEditorial => 'Editorial';
+
+  @override
+  String get journalGenreFilm => 'Film';
+
+  @override
+  String get journalGenreScrapbook => 'Scrapbook';
+
+  @override
+  String journalPhotoCountUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get journalHasMapBadge => 'Map';
+
+  @override
+  String get journalPaper => 'Paper';
+
+  @override
+  String get journalFrame => 'Frame';
+
+  @override
+  String get journalRotateLeft => 'Rotate left';
+
+  @override
+  String get journalRotateRight => 'Rotate right';
+
+  @override
+  String get journalLayerUp => 'Bring forward';
+
+  @override
+  String get journalLayerDown => 'Send backward';
+
+  @override
+  String get journalDeleteElement => 'Delete element';
+
+  @override
+  String get journalEditText => 'Edit text';
+
+  @override
+  String get journalTextTitle => 'Title';
+
+  @override
+  String get journalTextSubtitle => 'Subtitle';
+
+  @override
+  String get journalTextBody => 'Body';
+
+  @override
+  String get journalTextCaption => 'Text';
+
+  @override
+  String get journalTextMeta => 'Small text / date and place';
+
+  @override
+  String get journalHeading => 'Heading';
+
+  @override
+  String get journalOk => 'Done';
+
+  @override
+  String get journalBrushPen => 'Pen';
+
+  @override
+  String get journalBrushHighlighter => 'Highlighter';
+
+  @override
+  String get journalBrushUndo => 'Undo stroke';
+
+  @override
+  String get journalBrushClear => 'Clear strokes';
+
+  @override
+  String get journalPhotos => 'Route photos';
+
+  @override
+  String get journalRouteImageHint =>
+      'Route reference images, not photos from this trip';
+
+  @override
+  String get journalReplacePhoto => 'Replace photo';
+
+  @override
+  String get journalAddPhoto => 'Add photo';
+
+  @override
+  String get journalLockedReward => 'Unlock by claiming its achievement';
+
+  @override
+  String journalLockedRewardCondition(String title, String condition) {
+    return 'Claim “$title” to unlock: $condition';
+  }
+
+  @override
+  String get journalLoadingRoutes => 'Loading routes…';
+
+  @override
+  String get journalLoadFailed => 'Could not load journal';
+
+  @override
+  String journalCorruptedPages(int count) {
+    return '$count damaged page(s) were skipped';
+  }
+
+  @override
+  String get journalAchDomainFocus => 'Focus depth';
+
+  @override
+  String get journalAchDomainRhythm => 'Rhythm';
+
+  @override
+  String get journalAchDomainRoute => 'Routes';
+
+  @override
+  String get journalAchDomainCollection => 'Collection & journal';
+
+  @override
+  String get journalAchClaim => 'Claim';
+
+  @override
+  String get journalAchClaimed => 'Claimed';
+
+  @override
+  String get journalAchGoUse => 'Use reward';
+
+  @override
+  String journalAchProgress(String current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String get journalTravelerRankTrail01 => 'First Trail Traveler';
+
+  @override
+  String get journalTravelerRankVoyager06 => 'Mountain Path Wanderer';
+
+  @override
+  String get journalTravelerRankRanger12 => 'Forest Ranger';
+
+  @override
+  String get journalTravelerRankSummit24 => 'Mountain & Sea Traveler';
+
+  @override
+  String get journalAchFirstStepTitle => 'First Step';
+
+  @override
+  String get journalAchFirstStepDesc => 'Complete your first focus session.';
+
+  @override
+  String get journalAchTenHoursTitle => 'Ten Hours on the Trail';
+
+  @override
+  String get journalAchTenHoursDesc =>
+      'Accumulate 600 effective focus minutes.';
+
+  @override
+  String get journalAchZeroDistractTitle => 'Still Water';
+
+  @override
+  String get journalAchZeroDistractDesc =>
+      'Complete 5 distraction-free sessions.';
+
+  @override
+  String get journalAchFiftyMinutesTitle => 'In One Breath';
+
+  @override
+  String get journalAchFiftyMinutesDesc =>
+      'Reach 50 effective minutes in one session.';
+
+  @override
+  String get journalAchNinetyZenTitle => 'Deep Forest';
+
+  @override
+  String get journalAchNinetyZenDesc =>
+      'Stay distraction-free for at least 90 minutes in one session.';
+
+  @override
+  String get journalAchDayFourHoursTitle => 'A Day in the Mountains';
+
+  @override
+  String get journalAchDayFourHoursDesc =>
+      'Accumulate 240 effective minutes in one local day.';
+
+  @override
+  String get journalAchFiftySessionsTitle => 'Keep Walking';
+
+  @override
+  String get journalAchFiftySessionsDesc => 'Complete 50 focus sessions.';
+
+  @override
+  String get journalAchThreeDayStreakTitle => 'Three Days';
+
+  @override
+  String get journalAchThreeDayStreakDesc =>
+      'Reach a historical longest streak of 3 active days.';
+
+  @override
+  String get journalAchSevenDayStreakTitle => 'Seven Days on the Trail';
+
+  @override
+  String get journalAchSevenDayStreakDesc =>
+      'Reach a historical longest streak of 7 active days.';
+
+  @override
+  String get journalAchFiveDaysWeekTitle => 'Five in a Week';
+
+  @override
+  String get journalAchFiveDaysWeekDesc =>
+      'Be active on 5 days within any 7-day window.';
+
+  @override
+  String get journalAchDawnFocusTitle => 'Dawn Departure';
+
+  @override
+  String get journalAchDawnFocusDesc =>
+      'Complete a session between 05:00 and 08:00.';
+
+  @override
+  String get journalAchNightFocusTitle => 'Night Journey';
+
+  @override
+  String get journalAchNightFocusDesc =>
+      'Complete a session between 22:00 and 02:00.';
+
+  @override
+  String get journalAchFirstFinishTitle => 'First Arrival';
+
+  @override
+  String get journalAchFirstFinishDesc =>
+      'Finish your first real hiking route.';
+
+  @override
+  String get journalAchThreePeaksTitle => 'Ridge Wanderer';
+
+  @override
+  String get journalAchThreePeaksDesc =>
+      'Finish 3 routes or save pages for 3 routes.';
+
+  @override
+  String get journalAchHundredKmTitle => 'A Hundred Kilometers';
+
+  @override
+  String get journalAchHundredKmDesc => 'Accumulate 100 km of trekking.';
+
+  @override
+  String get journalAchRouteRevisitTitle => 'Old Paths, New Meetings';
+
+  @override
+  String get journalAchRouteRevisitDesc => 'Finish the same route 5 times.';
+
+  @override
+  String get journalAchRouteSingleRunTitle => 'All at Once';
+
+  @override
+  String get journalAchRouteSingleRunDesc =>
+      'Cover a route\'s full distance in one focus session.';
+
+  @override
+  String get journalAchFiveRoutesTitle => 'Five Paths';
+
+  @override
+  String get journalAchFiveRoutesDesc => 'Finish 5 different routes.';
+
+  @override
+  String get journalAchThousandKmTitle => 'A Thousand Li';
+
+  @override
+  String get journalAchThousandKmDesc => 'Accumulate 1000 km of trekking.';
+
+  @override
+  String get journalAchTenStrokesTitle => 'Traces of Ink';
+
+  @override
+  String get journalAchTenStrokesDesc => 'Draw 10 brush strokes in the studio.';
+
+  @override
+  String get journalAchThreeExportsTitle => 'Pages Sent Afar';
+
+  @override
+  String get journalAchThreeExportsDesc =>
+      'Successfully export journal images 3 times.';
+
+  @override
+  String get journalAchFirstJournalTitle => 'First Words';
+
+  @override
+  String get journalAchFirstJournalDesc => 'Save your first journal page.';
+
+  @override
+  String get journalAchTenJournalsTitle => 'Mountain Diary';
+
+  @override
+  String get journalAchTenJournalsDesc => 'Save 10 journal pages.';
+
+  @override
+  String get journalAchTenPhotosTitle => 'Light and Shadow';
+
+  @override
+  String get journalAchTenPhotosDesc => 'Include 10 photos across saved pages.';
+
+  @override
+  String get journalExportBook => 'Export book as long image';
+
+  @override
+  String get journalExportSuccess => 'Journal image saved';
+
+  @override
+  String get journalExportFailed => 'Export failed. Try again.';
+
+  @override
+  String get journalExporting => 'Exporting…';
+
+  @override
+  String get journalBookExportTitle => 'Wandernote Master Book';
+
+  @override
+  String journalBookExportSubtitle(int count) {
+    return '$count travel pages';
+  }
+
+  @override
+  String get journalGenHighlightsTitle => 'Highlights';
+
+  @override
+  String get journalGenHike => 'Hike';
+
+  @override
+  String get journalGenSlowNote => 'Pack supplies and take it slow~';
+
+  @override
+  String journalGenWeatherSlowNote(String weather) {
+    return '$weather, take it slow~';
+  }
+
+  @override
+  String journalGenRouteDistance(String km, int elevation) {
+    return '$km km · $elevation m ascent';
+  }
+
+  @override
+  String journalGenBestSeason(String season) {
+    return 'Best season: $season';
+  }
+
+  @override
+  String journalGenTotalDistance(String km, int elevation) {
+    return '$km km total · $elevation m elevation gain';
+  }
+
+  @override
+  String journalGenViaMilestones(String milestones) {
+    return 'Via $milestones';
+  }
+
+  @override
+  String get journalGenMilestoneSeparator => ', ';
+
+  @override
+  String journalGenDifficultyCaption(int difficulty, String km, int elevation) {
+    return 'Difficulty $difficulty/5 · $km km · $elevation m ascent.';
+  }
+
+  @override
+  String journalGenFallbackQuote(int days, String theme) {
+    return '$days days · $theme, worth taking the slow road.';
+  }
+
+  @override
+  String journalGenFieldAtlasDay(String distance) {
+    return 'Trail route · $distance';
+  }
+
+  @override
+  String get journalGenNightEdition => 'NIGHT EDITION · Night Issue';
+
+  @override
+  String get journalGenTravelEssay => 'TRAVEL ESSAY · Field Notes';
+
+  @override
+  String journalGenTimelineDay(String day, String date) {
+    return 'Day $day · $date';
+  }
+
+  @override
+  String get journalTplRouteGuide => 'Route Guide';
+
+  @override
+  String get journalTplRouteGuideDesc => 'Route map + two photos + highlights';
+
+  @override
+  String get journalTplFieldAtlas => 'Field Sketchbook';
+
+  @override
+  String get journalTplFieldAtlasDesc =>
+      'Large map + one photo + daily schedule';
+
+  @override
+  String get journalTplEditorial => 'Editorial Two-Column';
+
+  @override
+  String get journalTplEditorialDesc =>
+      'Large format + long essay · no stickers';
+
+  @override
+  String get journalTplGallery => 'Minimal Triptych';
+
+  @override
+  String get journalTplGalleryDesc =>
+      'Three-photo whitespace grid · concise captions';
+
+  @override
+  String get journalTplFilm => '35mm Darkroom Film';
+
+  @override
+  String get journalTplFilmDesc =>
+      'Dark negatives + three-frame filmstrip + ticket stub';
+
+  @override
+  String get journalTplPostcard => 'Airmail Postcard';
+
+  @override
+  String get journalTplPostcardDesc => 'Stamped postcard + kraft-paper note';
+
+  @override
+  String get journalTplPolaroid => 'Polaroid Collage';
+
+  @override
+  String get journalTplPolaroidDesc =>
+      'Three tilted photos + sticky notes + little stars';
+
+  @override
+  String get journalTplQuad => 'Four-Frame Photo Wall';
+
+  @override
+  String get journalTplQuadDesc => 'Four mixed frames + ticket + doodles';
+
+  @override
+  String get journalTplTimeline => 'Slow Days Timeline';
+
+  @override
+  String get journalTplTimelineDesc =>
+      'Timeline + two photos + handwritten notes';
+
+  @override
+  String get journalMix1p => '1 Photo · Long-Form Pictorial';
+
+  @override
+  String get journalMix1pDesc => 'One hero photo with a long essay';
+
+  @override
+  String get journalMix2p => '2 Photos · Route Guide';
+
+  @override
+  String get journalMix2pDesc =>
+      'Illustrated map with two photos and highlights';
+
+  @override
+  String get journalMix3p => '3 Photos · Light Notes';
+
+  @override
+  String get journalMix3pDesc => 'Three-photo collage with notes and tickets';
+
+  @override
+  String get journalMix4p => '4 Photos · Four-Frame Wall';
+
+  @override
+  String get journalMix4pDesc =>
+      'Four moments from the journey with concise captions';
+
+  @override
+  String get journalVarMintJournal => 'Mint Journal';
+
+  @override
+  String get journalVarKraftRetro => 'Kraft Retro';
+
+  @override
+  String get journalVarSageGuide => 'Sage Guide';
+
+  @override
+  String get journalVarSageAtlas => 'Sage Atlas';
+
+  @override
+  String get journalVarCreamMirror => 'Cream Mirror';
+
+  @override
+  String get journalVarNewsNotes => 'Newspaper Notes';
+
+  @override
+  String get journalVarNewsDay => 'Newspaper Daylight';
+
+  @override
+  String get journalVarDarkIssue => 'Dark Issue';
+
+  @override
+  String get journalVarLinenGrid => 'Linen Grid';
+
+  @override
+  String get journalVarWhiteGallery => 'White Gallery';
+
+  @override
+  String get journalVarDarkGallery => 'Dark Gallery';
+
+  @override
+  String get journalVarNewsInstant => 'Warm Polaroid';
+
+  @override
+  String get journalVarDarkRoom => 'Darkroom Black';
+
+  @override
+  String get journalVarKraftProof => 'Kraft Proof';
+
+  @override
+  String get journalVarWhitePrint => 'White Print';
+
+  @override
+  String get journalVarKraftAir => 'Kraft Airmail';
+
+  @override
+  String get journalVarCreamMail => 'Cream Letter';
+
+  @override
+  String get journalVarMintBreeze => 'Mint Breeze';
+
+  @override
+  String get journalVarCreamCollage => 'Cream Collage';
+
+  @override
+  String get journalVarMintMirror => 'Mint Mirror';
+
+  @override
+  String get journalVarKraftMail => 'Kraft Letter';
+
+  @override
+  String get journalVarCreamQuad => 'Cream Four-Frame';
+
+  @override
+  String get journalVarDarkWall => 'Darkroom Film Wall';
+
+  @override
+  String get journalVarSageMix => 'Sage Mix';
+
+  @override
+  String get journalVarMintSchedule => 'Mint Schedule';
+
+  @override
+  String get journalVarCreamSymmetry => 'Cream Symmetry';
+
+  @override
+  String get journalVarNewsDocumentary => 'Documentary Newsprint';
+
+  @override
+  String get journalPaperMintDots => 'Mint Dots';
+
+  @override
+  String get journalPaperCreamDots => 'Cream Dots';
+
+  @override
+  String get journalPaperKraftDots => 'Kraft Dots';
+
+  @override
+  String get journalPaperLinenGrid => 'Linen Grid';
+
+  @override
+  String get journalPaperDarkFilm => 'Darkroom Black';
+
+  @override
+  String get journalPaperSageMatte => 'Sage';
+
+  @override
+  String get journalPaperNewsprint => 'Newsprint';
+
+  @override
+  String get journalPaperParchmentMap => 'Parchment Map';
+
+  @override
+  String get journalPaperCyanotypeStar => 'Cyanotype Starry Night';
+
+  @override
+  String get journalPaperSakuraLetter => 'Sakura Letter Paper';
+
+  @override
+  String get journalFontHandwriting => 'Handwritten';
+
+  @override
+  String get journalFontLiterary => 'Literary';
+
+  @override
+  String get journalFontPlayful => 'Playful';
+
+  @override
+  String get journalFontRetro => 'Retro';
+
+  @override
+  String get journalFramePolaroid => 'Polaroid';
+
+  @override
+  String get journalFrameWashiTape => 'Washi Tape';
+
+  @override
+  String get journalFrameRoundClip => 'Circle Crop';
+
+  @override
+  String get journalFrameDieCut => 'Die-Cut White Border';
+
+  @override
+  String get journalFrameFilmStrip => 'Filmstrip';
+
+  @override
+  String get journalFramePostcard => 'Airmail Postcard';
+
+  @override
+  String get journalFrameEditorialMat => 'Editorial Mat';
+
+  @override
+  String get journalTapeYellowDots => 'Yellow Dots';
+
+  @override
+  String get journalTapeBlueStripes => 'Blue Stripes';
+
+  @override
+  String get journalTapeSageKraft => 'Sage';
+
+  @override
+  String get journalTapeCrimsonGingham => 'Red Gingham';
+
+  @override
+  String get journalDoodleHeart => 'Heart';
+
+  @override
+  String get journalDoodleStar => 'Star';
+
+  @override
+  String get journalDoodleArrow => 'Arrow';
+
+  @override
+  String get journalDoodleCompass => 'Compass';
+
+  @override
+  String get journalDoodleSpark => 'Sparkle';
+
+  @override
+  String get journalDoodlePin => 'Location Pin';
+
+  @override
+  String get journalDoodleWaxSeal => 'Wax Seal';
+
+  @override
+  String get journalDoodleBoardingPass => 'Boarding Pass';
+
+  @override
+  String get journalDoodleDaisy => 'Daisy';
+
+  @override
+  String get journalDoodlePostPigeon => 'Carrier Pigeon';
+
+  @override
+  String get journalDoodleStarOrbit => 'Star Orbit';
+
+  @override
+  String get journalExportPng => 'Export current page';
+
+  @override
+  String get journalBrushWidthFine => 'Fine';
+
+  @override
+  String get journalBrushWidthMedium => 'Medium';
+
+  @override
+  String get journalBrushWidthBold => 'Bold';
 
   @override
   String get tabArchive => 'Footprints';
@@ -834,11 +1632,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String focusSessionMomentAfterSession(String summary) {
-    return '$summary · view after finishing';
-  }
-
-  @override
   String get focusSessionOvertime => 'In the flow, overtime';
 
   @override
@@ -1029,16 +1822,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String focusSessionEncounterUnlocked(String title) {
-    return 'Encounter unlocked: $title';
-  }
-
-  @override
-  String focusSessionEncounterSubtitle(String name) {
-    return '$name · postcard available after finishing';
-  }
-
-  @override
   String focusSessionSettleFailed(String error) {
     return 'Settlement failed: $error';
   }
@@ -1053,20 +1836,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settlementDefaultTag => 'Quiet exploration';
-
-  @override
-  String get settlementOtherMoments => 'More moments from this journey';
-
-  @override
-  String get settlementStoredInBag => 'Packed away';
-
-  @override
-  String settlementEncounterPostcards(int count) {
-    return 'Encounter postcards ($count)';
-  }
-
-  @override
-  String get settlementEncountersCollected => 'Added to encounter book';
 
   @override
   String settlementTodayStats(int minutes, int days) {
@@ -1149,31 +1918,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get settlementSouvenirBackSemantics => 'Route souvenir card, back';
-
-  @override
-  String get settlementSouvenirFrontSemantics =>
-      'Route souvenir card. Tap to flip';
-
-  @override
-  String get settlementSouvenirDelivered => 'Your route souvenir has arrived';
-
-  @override
-  String get settlementTapToFlip => 'Tap to flip the card';
-
-  @override
-  String get settlementSouvenirBaseHint =>
-      'It will appear in your Base display cabinet';
-
-  @override
-  String get settlementContinueBag => 'Pack into bag';
-
-  @override
-  String get settlementContinueSouvenir => 'Display souvenir at Base';
-
-  @override
-  String get settlementContinuePostcards =>
-      'View new encounter postcards at Base';
+  String get settlementContinueSouvenir => 'Open the travelogue';
 
   @override
   String get settlementBackHome => 'Back home';
@@ -1183,23 +1928,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settlementGenerateShareCard => 'Create share card';
-
-  @override
-  String get settlementTodayPage => 'Today’s page';
-
-  @override
-  String get settlementRoutePhotos => 'Route photos';
-
-  @override
-  String get settlementSavedDiary => 'Added to Base trail journal';
-
-  @override
-  String get settlementTripData => 'Trip stats';
-
-  @override
-  String settlementMomentSemantics(String title, String place) {
-    return '$title, $place';
-  }
 
   @override
   String get archiveLoadFailed => 'Couldn’t load focus records';
@@ -1533,137 +2261,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String collectionEncounterBookTitle(int owned, int total) {
-    return 'Encounter postcards ($owned/$total)';
-  }
-
-  @override
-  String get collectionEncounterBookSubtitle => 'Base · Postcard rack';
-
-  @override
-  String get collectionSavePostcardPng => 'Save postcard PNG';
-
-  @override
-  String get collectionPostcardFilter => 'Postcard filter';
-
-  @override
-  String get collectionFilterAll => 'All';
-
-  @override
-  String get collectionFilterWildlife => 'Wildlife';
-
-  @override
-  String get collectionFilterVista => 'Scenery';
-
-  @override
-  String get collectionFilterUnlocked => 'Unlocked';
-
-  @override
-  String get collectionNoUnlockedPostcards => 'No unlocked postcards yet';
-
-  @override
-  String get collectionEncounterEmptyHint =>
-      'Reach milestones during focus sessions to collect wildlife and landscape postcards automatically.';
-
-  @override
-  String get collectionBackToPostcards => '← Back to postcards';
-
-  @override
-  String get collectionFallbackRoute => 'Trail';
-
-  @override
-  String collectionViewRoute(String route) {
-    return 'View route: $route →';
-  }
-
-  @override
-  String get collectionPostcardSaved => 'Postcard saved to photos';
-
-  @override
-  String get collectionGalleryPermissionDenied =>
-      'Photo library access not granted';
-
-  @override
-  String collectionSaveFailed(String error) {
-    return 'Save failed: $error';
-  }
-
-  @override
-  String collectionShareFailed(String error) {
-    return 'Share failed: $error';
-  }
-
-  @override
-  String get collectionEncounterNotMetWildlife => 'Wildlife not encountered';
-
-  @override
-  String get collectionEncounterNotMetVista => 'Vista not encountered';
-
-  @override
-  String collectionEncounterUnlockHint(String route, String milestone) {
-    return 'Reach “$route · $milestone” to unlock';
-  }
-
-  @override
-  String get collectionFallbackTrail => 'Trail';
-
-  @override
-  String collectionSouvenirBookTitle(int owned, int total) {
-    return 'Souvenir collection ($owned/$total)';
-  }
-
-  @override
-  String get collectionSouvenirBookSubtitle => 'Base · Display cabinet';
-
-  @override
-  String get collectionBackToSouvenirs => '← Back to all souvenirs';
-
-  @override
-  String collectionViewRouteNoArrow(String route) {
-    return 'View route: $route';
-  }
-
-  @override
-  String get collectionSouvenirLocked => 'Souvenir not earned';
-
-  @override
-  String collectionSouvenirUnlockHint(String route) {
-    return 'Finish “$route” to unlock';
-  }
-
-  @override
-  String get collectionAchievementTitle => 'Achievements';
-
-  @override
-  String get collectionAchievementSubtitle => 'Hearthlight · Journey marks';
-
-  @override
-  String collectionAchievementProgressSemantics(
-    String title,
-    int current,
-    int target,
-  ) {
-    return '$title progress $current/$target';
-  }
-
-  @override
-  String get collectionPostcardWildlife => 'Wildlife along the trail';
-
-  @override
-  String get collectionPostcardVista => 'Mountain scenery';
-
-  @override
-  String get collectionNewlyCollected => 'New this session';
-
-  @override
-  String collectionObtainedDate(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$dateString';
-  }
-
-  @override
   String get storeTitle => 'Trail shop';
 
   @override
@@ -1964,8 +2561,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Delete journeys, diaries, photos and focus records';
 
   @override
-  String get settingsClearAllMessage =>
-      'Erase all journeys, diaries and photos?';
+  String get settingsClearAllMessage => 'Erase all journey data?';
 
   @override
   String get settingsClearAllConfirm => 'Erase';
@@ -2005,42 +2601,203 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsFooterTagline => 'No social feed · Zero location tracking';
 
   @override
-  String get onboardingSlide1Kicker => 'FOCUSTRAIL · FOCUS HIKING';
+  String get onboardingCoverTitle =>
+      'A little less noise,\none more step into the wild.';
 
   @override
-  String get onboardingSlide1Title => 'Every focus session\nwalks a real trail';
+  String get onboardingCoverBody =>
+      'A journal that walks with you. Every focus session becomes a page on the trail.';
 
   @override
-  String get onboardingSlide1Body =>
-      'Pick a real-world hiking route, start a session, and your hiker advances step by step along a 1:1 map trail.';
+  String get onboardingCoverFootnote => 'No sign-up · No location tracking';
 
   @override
-  String get onboardingSlide2Kicker => '1 minute = 100 m';
+  String get onboardingCoverVolume => 'Volume one';
 
   @override
-  String get onboardingSlide2Title => 'Gentle checkpoints\nno guilt penalties';
+  String get onboardingCoverCta => 'Open the first page';
 
   @override
-  String get onboardingSlide2Body =>
-      'Leaving for up to 20 seconds costs nothing, and even quitting keeps your checkpoint. Stop and camp anytime, then set off from where you left.';
+  String get onboardingRouteKicker => 'Route';
 
   @override
-  String get onboardingSlide3Kicker => 'No sign-up · Local-first';
+  String get onboardingRouteTitle => 'Start with a\nreal trail';
 
   @override
-  String get onboardingSlide3Title => 'No account or GPS\nbring the wild home';
+  String get onboardingRouteBody =>
+      'Wugong Mountain, Mount Fuji, the TMB — these routes come from real tracks, not virtual scenery.';
 
   @override
-  String get onboardingSlide3Body =>
-      'Finish a route to unlock a souvenir for your 2.5D base. Focus-end reminders are local only and never track your location.';
+  String get onboardingRouteChip => 'Real track';
 
   @override
-  String onboardingInitFailed(String error) {
-    return 'Setup failed. Please try again ($error)';
+  String get onboardingRouteMistName => 'Wugong Mountain';
+
+  @override
+  String get onboardingRouteMistMeta => 'Longshan Village · Jiangxi';
+
+  @override
+  String get onboardingRouteFujiName => 'Mount Fuji';
+
+  @override
+  String get onboardingRouteFujiMeta => 'Yoshida Trail · Japan';
+
+  @override
+  String get onboardingRouteTmbName => 'Tour du Mont Blanc';
+
+  @override
+  String get onboardingRouteTmbMeta => 'TMB · France';
+
+  @override
+  String get onboardingConvertKicker => 'Conversion';
+
+  @override
+  String get onboardingConvertTitle => 'One minute,\none hundred meters';
+
+  @override
+  String get onboardingConvertBody =>
+      'While you focus, the hiker follows a real route. Twenty-five minutes is 2.50 km.';
+
+  @override
+  String get onboardingConvertClockLabel => 'Focus time';
+
+  @override
+  String get onboardingConvertDistanceLabel => 'Distance';
+
+  @override
+  String get onboardingConvertNote => '1 minute = 100 m · driven by focus time';
+
+  @override
+  String get onboardingGraceKicker => 'Grace';
+
+  @override
+  String get onboardingGraceTitle => 'Step away,\nkeep the progress';
+
+  @override
+  String get onboardingGraceBody =>
+      'Switching out within 20 seconds is not a distraction, and stopping midway saves your checkpoint.';
+
+  @override
+  String get onboardingGraceLive => 'Focusing';
+
+  @override
+  String get onboardingGraceRoute => 'Wugong · Fayunjie';
+
+  @override
+  String onboardingGraceAway(int seconds) {
+    return 'Away ${seconds}s';
   }
 
   @override
-  String get onboardingStart => 'Start the journey';
+  String onboardingGraceProgress(int percent) {
+    return '$percent% done';
+  }
+
+  @override
+  String onboardingGraceRemaining(String distance) {
+    return '$distance km left';
+  }
+
+  @override
+  String get onboardingCollectKicker => 'Keepsakes';
+
+  @override
+  String get onboardingCollectTitle => 'The road you walk\nstays with you';
+
+  @override
+  String get onboardingCollectBody =>
+      'Photos, encounters and keepsakes are filed into this volume for you.';
+
+  @override
+  String get onboardingCollectCaption => 'Sunrise · Fayunjie';
+
+  @override
+  String get onboardingCollectTagPhoto => 'Photo';
+
+  @override
+  String get onboardingCollectTagEncounter => 'Encounter';
+
+  @override
+  String get onboardingCollectTagKeepsake => 'Keepsake';
+
+  @override
+  String get onboardingCollectStamp => 'Souvenir';
+
+  @override
+  String get onboardingPrivacyKicker => 'Privacy';
+
+  @override
+  String get onboardingPrivacyTitle =>
+      'We record the distance,\nnot your location';
+
+  @override
+  String get onboardingPrivacyBody =>
+      'No location permission and no account. Every record stays on this device.';
+
+  @override
+  String get onboardingPrivacyStart => 'Start';
+
+  @override
+  String get onboardingPrivacyEnd => 'Finish';
+
+  @override
+  String get onboardingPrivacyPoint1Title => 'Zero location';
+
+  @override
+  String get onboardingPrivacyPoint1Body =>
+      'No GPS permission; progress comes from focus time alone';
+
+  @override
+  String get onboardingPrivacyPoint2Title => 'No account';
+
+  @override
+  String get onboardingPrivacyPoint2Body =>
+      'Open and walk — no sign-up, no login';
+
+  @override
+  String get onboardingPrivacyPoint3Title => 'On this device';
+
+  @override
+  String get onboardingPrivacyPoint3Body =>
+      'Records stay here and are never uploaded';
+
+  @override
+  String get onboardingBeginKicker => 'Begin';
+
+  @override
+  String get onboardingBeginTitle => 'Your first journey\nstarts here';
+
+  @override
+  String get onboardingBeginBody =>
+      'We have turned to the first page. All that is left is your first step.';
+
+  @override
+  String get onboardingBeginFootnote =>
+      'Replay anytime from Settings · Replay intro';
+
+  @override
+  String onboardingBeginEntry(String distance) {
+    return 'Today I walked $distance km.';
+  }
+
+  @override
+  String get onboardingBeginSign => 'Volume one · Page 1';
+
+  @override
+  String get onboardingBeginStamp => 'Volume one';
+
+  @override
+  String get onboardingBeginNotifyTitle => 'Remind me when focus ends';
+
+  @override
+  String get onboardingBeginNotifyBody =>
+      'Local reminders only. Turn off anytime.';
+
+  @override
+  String get onboardingBeginCta => 'Start the first journey';
+
+  @override
+  String get onboardingBackSemantics => 'Back to the previous page';
 
   @override
   String get onboardingContinue => 'Continue';
@@ -2052,31 +2809,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingSkip => 'Skip';
 
   @override
-  String get onboardingRuleTitle => 'Focus conversion';
-
-  @override
-  String get onboardingRuleTier => 'Standard';
-
-  @override
-  String get onboardingRuleHint =>
-      'Leaving within the 20s grace period is not a distraction · Checkpoints save automatically';
-
-  @override
-  String get onboardingNoLocationTitle => 'No location permission';
-
-  @override
-  String get onboardingNoLocationBody =>
-      'Driven purely by focus time · Zero location tracking';
-
-  @override
   String get onboardingNotifySemantics => 'Enable focus end notifications';
-
-  @override
-  String get onboardingNotifyEnabled => 'Focus-end reminders are on';
-
-  @override
-  String get onboardingNotifyAction =>
-      'Enable focus end notifications (optional)';
 
   @override
   String get onboardingNotifyDenied =>
@@ -2093,9 +2826,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'You will return to the intro flow. Your existing data is not affected.';
 
   @override
-  String get onboardingNotifyGrant => 'Allow';
-
-  @override
   String onboardingPageSemantics(int page) {
     return 'Page $page';
   }
@@ -2108,18 +2838,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonDeleteFailed => 'Could not delete. Please try again.';
-
-  @override
-  String get cabinDeleteJournalTitle => 'Delete this entry?';
-
-  @override
-  String get cabinDeleteJournalMessage => 'This cannot be undone.';
-
-  @override
-  String get cabinDeletePhotoTitle => 'Delete this photo?';
-
-  @override
-  String get cabinDeletePhotoMessage => 'This cannot be undone.';
 
   @override
   String get commonSave => 'Save';
@@ -3040,974 +3758,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get partySettleSaveToGallery => 'Save to photos';
 
   @override
-  String get cabinBaseTierForest => 'Forest Base';
-
-  @override
-  String get cabinBaseTierRidge => 'Ridge Base';
-
-  @override
-  String get cabinBaseTierCloud => 'Cloud Base';
-
-  @override
-  String cabinBaseTitle(String nickname) {
-    return '$nickname\'s Base';
-  }
-
-  @override
-  String get cabinBaseSubtitle => 'CozyRoom bedroom · Base record';
-
-  @override
-  String get cabinBaseSpecLabel => 'Current base tier';
-
-  @override
-  String cabinBaseLevelTitle(int level, String tier) {
-    return 'Lv.$level · $tier';
-  }
-
-  @override
-  String cabinFireplaceLevel(int level) {
-    return 'Fireplace Lv.$level';
-  }
-
-  @override
-  String get cabinDayNightNight => 'Time of day: starry night';
-
-  @override
-  String get cabinDayNightDay => 'Time of day: daylight';
-
-  @override
-  String get cabinBedroomFixedDaylight => 'The bedroom stays in daylight';
-
-  @override
-  String get cabinOwnerLabel => 'Base owner';
-
-  @override
-  String get cabinTotalFocus => 'Total focus';
-
-  @override
-  String get cabinTotalDistance => 'Total distance';
-
-  @override
-  String get cabinRoutesCompleted => 'Routes done';
-
-  @override
-  String cabinStreakDays(int days) {
-    return '$days days';
-  }
-
-  @override
-  String get cabinStreakLabel => 'Focus streak';
-
-  @override
-  String get cabinIndexTitle => 'FocusTrail base index';
-
-  @override
-  String get cabinIndexJournal => 'Trail journal';
-
-  @override
-  String get cabinIndexPhotos => 'Trip photos';
-
-  @override
-  String get cabinIndexSouvenirs => 'Souvenir album';
-
-  @override
-  String get cabinIndexAchievements => 'Achievements';
-
-  @override
-  String get cabinIndexEncounters =>
-      'Encounter postcards · Wildlife and views along the way';
-
-  @override
-  String get cabinIndexFootnote =>
-      'FocusTrail keeps your running totals in the base record; the CozyRoom bedroom is yours to arrange';
-
-  @override
-  String get cabinBaseRecentPhotoFallback => 'Trail photo';
-
-  @override
-  String get cabinMoodCalm => 'Quiet flow';
-
-  @override
-  String get cabinMoodUpright => 'Open and fulfilled';
-
-  @override
-  String get cabinMoodSteady => 'Steady reserve';
-
-  @override
-  String get cabinMoodClear => 'Sudden clarity';
-
-  @override
-  String get cabinMoodTired => 'Weary camp';
-
-  @override
-  String get cabinWeatherClearBreeze => 'Clear breeze';
-
-  @override
-  String get cabinWeatherRidgeMist => 'Ridge mist';
-
-  @override
-  String get cabinWeatherCloudSea => 'Sea of clouds';
-
-  @override
-  String get cabinWeatherStarryCold => 'Cold starry night';
-
-  @override
-  String get cabinWeatherForestRain => 'Forest drizzle';
-
-  @override
-  String cabinJournalTitleCount(int count) {
-    return 'Trail journal ($count)';
-  }
-
-  @override
-  String get cabinJournalSubtitle => 'Desk · Trail journal';
-
-  @override
-  String get cabinJournalBackToRead => 'Back to reading';
-
-  @override
-  String get cabinJournalWriteNew => 'Write an entry';
-
-  @override
-  String get cabinFieldRoute => 'Route';
-
-  @override
-  String get cabinFieldTitle => 'Entry title';
-
-  @override
-  String get cabinJournalTitlePlaceholder =>
-      'e.g. A quiet dusk beyond the ridge';
-
-  @override
-  String get cabinFieldMood => 'Mood';
-
-  @override
-  String get cabinFieldWeather => 'Weather';
-
-  @override
-  String get cabinFieldBody => 'Entry body';
-
-  @override
-  String get cabinJournalBodyPlaceholder =>
-      'Write down the feelings, pauses and sparks of this focus journey…';
-
-  @override
-  String get cabinJournalSave => 'Close the journal and save';
-
-  @override
-  String get cabinJournalAll => 'All entries';
-
-  @override
-  String get cabinJournalEmptyTitle =>
-      'No notes for this route on the desk yet';
-
-  @override
-  String get cabinJournalEmptyBody =>
-      'Tap “Write an entry” at the top right to record the trails each focus takes you.';
-
-  @override
-  String get cabinJournalValidation =>
-      'Please fill in both the entry title and body';
-
-  @override
-  String cabinJournalRouteLink(String route) {
-    return 'Route: $route →';
-  }
-
-  @override
-  String cabinJournalCardMeta(String date, String mood, String weather) {
-    return '$date · $mood · $weather';
-  }
-
-  @override
-  String cabinJournalDate(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$dateString';
-  }
-
-  @override
-  String get cabinPhotoPresetMeadow => 'Wugongshan meadow';
-
-  @override
-  String get cabinPhotoPresetValley => 'Valley in autumn';
-
-  @override
-  String get cabinPhotoPresetSnowline => 'Snowline scree';
-
-  @override
-  String get cabinPhotoPresetFir => 'Fir trees in morning mist';
-
-  @override
-  String cabinPhotoTitleCount(int count) {
-    return 'Mountain album ($count)';
-  }
-
-  @override
-  String get cabinPhotoSubtitle => 'Trip photos · Moments held still';
-
-  @override
-  String get cabinPhotoBackToAlbum => 'Back to album';
-
-  @override
-  String get cabinPhotoAddNew => 'Pin a new photo';
-
-  @override
-  String get cabinFieldPhotoScene => 'Choose the scene';
-
-  @override
-  String get cabinFieldLocation => 'Location';
-
-  @override
-  String get cabinPhotoLocationPlaceholder =>
-      'e.g. Siguniang Mountain · Changping Valley';
-
-  @override
-  String get cabinFieldElevation => 'Elevation (m)';
-
-  @override
-  String get cabinFieldCaption => 'Caption';
-
-  @override
-  String get cabinPhotoCaptionPlaceholder =>
-      'Write down the view and the moment behind this photo…';
-
-  @override
-  String get cabinPhotoSave => 'Pin to trip photos';
-
-  @override
-  String get cabinPhotoBackToList => '← Back to photo list';
-
-  @override
-  String get cabinPhotoRemove => 'Remove photo';
-
-  @override
-  String cabinPhotoElevation(int elevation) {
-    return '${elevation}m';
-  }
-
-  @override
-  String cabinPhotoMonthDay(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$dateString';
-  }
-
-  @override
-  String cabinPhotoElevationDate(String elevation, String date) {
-    return '$elevation · $date';
-  }
-
-  @override
-  String cabinPhotoRouteLink(String route) {
-    return 'Route: $route →';
-  }
-
-  @override
-  String get cabinPhotoEmptyTitle => 'No trip photos yet';
-
-  @override
-  String get cabinPhotoEmptyBody =>
-      'Tap “Pin a new photo” at the top right to keep the mountain light you caught on the way.';
-
-  @override
-  String get cabinPhotoValidation =>
-      'Please fill in both the location and the caption';
-
-  @override
-  String get cozyFurnitureTypeWardrobe => 'Wooden wardrobe';
-
-  @override
-  String get cozyFurnitureTypeDrawer => 'Three-drawer chest';
-
-  @override
-  String get cozyFurnitureTypeDeskDiary => 'Desk and diary';
-
-  @override
-  String get cozyFurnitureTypeBed => 'Cozy single bed';
-
-  @override
-  String get cozyFurnitureTypeLamp => 'Warm lamp';
-
-  @override
-  String get cozyFurnitureTypePlant => 'Monstera in a pot';
-
-  @override
-  String get cozyFurnitureTypeRug => 'Woven geometric rug';
-
-  @override
-  String get cozyRoomProfileLoadFailed => 'Couldn\'t load your bedroom data';
-
-  @override
-  String get cozyRoomFurnitureLoadFailed =>
-      'Couldn\'t load your furniture data';
-
-  @override
-  String cozyRoomSelected(String name) {
-    return 'Selected $name';
-  }
-
-  @override
-  String get cozyFurnitureFallback => 'Furniture';
-
-  @override
-  String get cozyFeedbackWardrobe => 'Open the wardrobe to change ✨';
-
-  @override
-  String get cozyFeedbackDrawer => 'Browse the drawer keepsakes ✨';
-
-  @override
-  String get cozyFeedbackDiary => 'Open the diary ✎';
-
-  @override
-  String get cozyFeedbackBed => 'A soft, fluffy pillow~';
-
-  @override
-  String get cozyFeedbackPlant => 'So green and alive';
-
-  @override
-  String get cozyFeedbackRug => 'A warm geometric rug';
-
-  @override
-  String get cozyCharacterLineHappy => 'Feeling good today!';
-
-  @override
-  String get cozyCharacterLineOutfit => 'Let\'s pick a new outfit';
-
-  @override
-  String get cozyCharacterLineDiary => 'Remember to write a diary';
-
-  @override
-  String get cozyFeedbackActionFailed => 'Something went wrong. Try again';
-
-  @override
-  String get cozyFeedbackMoved => 'Moved';
-
-  @override
-  String get cozyFeedbackOutOfBounds =>
-      'You can only move inside the room grid';
-
-  @override
-  String get cozyFeedbackOccupied =>
-      'Something is already here. Pick another spot';
-
-  @override
-  String get cozyFeedbackNotFound => 'That furniture wasn\'t found';
-
-  @override
-  String get cozyFeedbackFlipped => 'Facing flipped';
-
-  @override
-  String get cozyFeedbackLayoutReset => 'Default layout restored';
-
-  @override
-  String get cozyFeedbackLampOn => 'Warm lamp is on';
-
-  @override
-  String get cozyFeedbackLampOff => 'Warm lamp is off';
-
-  @override
-  String get cozySceneLoading => 'Loading the scene…';
-
-  @override
-  String get cozySceneLoadFailed => 'Couldn\'t load scene assets';
-
-  @override
-  String cozySceneSemanticsLabel(String items) {
-    return 'CozyRoom bedroom scene: $items';
-  }
-
-  @override
-  String cozySceneSemanticsJoin(String leading, String last) {
-    return '$leading and $last';
-  }
-
-  @override
-  String get cozySceneSemanticsSeparator => ', ';
-
-  @override
-  String get cozySceneFurnitureWardrobe => 'Wooden wardrobe';
-
-  @override
-  String get cozySceneFurnitureDeskDiary => 'Desk diary';
-
-  @override
-  String get cozySceneFurnitureDrawer => 'Drawer chest';
-
-  @override
-  String get cozySceneFurnitureBed => 'Bed';
-
-  @override
-  String get cozySceneFurnitureLamp => 'Warm lamp';
-
-  @override
-  String get cozySceneFurniturePlant => 'Plant';
-
-  @override
-  String get cozySceneFurnitureRug => 'Rug';
-
-  @override
-  String get cozySceneInteractiveSemantics =>
-      'CozyRoom interactive bedroom scene';
-
-  @override
-  String cozySceneFurnitureLampOn(String name) {
-    return '$name, on';
-  }
-
-  @override
-  String cozySceneFurnitureLampOff(String name) {
-    return '$name, off';
-  }
-
-  @override
-  String get cozySceneCharacter => 'Bedroom character';
-
-  @override
-  String get cozyChestEmpty =>
-      'No chests to open right now. Complete a focus session to earn one.';
-
-  @override
-  String get cozyChestFailed => 'Could not open the chest. Please try again.';
-
-  @override
-  String get cozyChestOpen => 'Open chest';
-
-  @override
-  String get cozyChestTitle => 'Open the surprise chest';
-
-  @override
-  String get cozyChestSubtitle => 'A small reward for living earnestly';
-
-  @override
-  String cozyChestCoins(int coins) {
-    return '+$coins coins';
-  }
-
-  @override
-  String get cozyChestWallet => 'Added to your bedroom wallet';
-
-  @override
-  String get cozyChestNewCollectible => 'You also unlocked a new collectible';
-
-  @override
-  String get cozyChestClaim => 'Claim reward';
-
-  @override
-  String get cozyCollectiblesTitle => 'Bedroom collectibles';
-
-  @override
-  String get cozyCollectiblesSubtitle =>
-      'Drawer keepsakes and trail souvenirs · read-only';
-
-  @override
-  String get cozyCollectiblesLoadFailed => 'Couldn\'t load collectibles';
-
-  @override
-  String get cozyCollectiblesTrail => 'Trail souvenirs';
-
-  @override
-  String get cozyCollectiblesProgressTitle => 'Collection progress';
-
-  @override
-  String cozyCollectiblesProgress(
-    int cozyOwned,
-    int cozyTotal,
-    int trailOwned,
-    int trailTotal,
-  ) {
-    return 'Bedroom $cozyOwned/$cozyTotal · Trail $trailOwned/$trailTotal';
-  }
-
-  @override
-  String get cozyCollectiblesCozyUnlockHint => 'Unlock with coins';
-
-  @override
-  String get cozyCollectiblesTrailSectionHint =>
-      'Read-only keepsakes from finished routes';
-
-  @override
-  String get cozyCollectibleOwned => 'Obtained';
-
-  @override
-  String get cozyCollectibleLocked => 'Not yet';
-
-  @override
-  String cozySouvenirSemantics(String name, String state) {
-    return '$name, $state, trail souvenir, read-only';
-  }
-
-  @override
-  String get cozySouvenirLockedTitle => 'Souvenir not unlocked';
-
-  @override
-  String cozySouvenirUnlockHint(String route) {
-    return 'Finish “$route” to unlock';
-  }
-
-  @override
-  String cozySouvenirLockedBody(String route) {
-    return 'Once you finish “$route”, this souvenir joins your trail souvenirs.';
-  }
-
-  @override
-  String get cozyCollectibleReadOnly => 'View only';
-
-  @override
-  String cozyCollectibleSemanticsUnlocked(String name) {
-    return '$name, unlocked';
-  }
-
-  @override
-  String cozyCollectibleSemanticsPrice(String name, int price) {
-    return '$name, $price coins to unlock';
-  }
-
-  @override
-  String cozyCollectiblePrice(int price) {
-    return '$price coins to unlock';
-  }
-
-  @override
-  String cozyCollectibleBalance(int coins) {
-    return 'Balance $coins';
-  }
-
-  @override
-  String get cozyCollectibleKeep => 'Keep it';
-
-  @override
-  String cozyCollectibleUnlockFor(int price) {
-    return 'Spend $price coins to unlock';
-  }
-
-  @override
-  String cozyCollectibleCoinsShort(int price) {
-    return 'Not enough coins ($price)';
-  }
-
-  @override
-  String cozyCollectibleUnlockedToast(String name) {
-    return 'Unlocked $name';
-  }
-
-  @override
-  String get cozyCollectibleAlreadyUnlocked =>
-      'This collectible is already unlocked';
-
-  @override
-  String get cozyCollectibleInsufficientCoins => 'Not enough coins yet';
-
-  @override
-  String get cozyCollectibleNotFound => 'That collectible wasn\'t found';
-
-  @override
-  String get cozyCollectibleUnlockFailed => 'Unlock failed. Try again';
-
-  @override
-  String get cozyBaseTitle => 'Base';
-
-  @override
-  String get cozyBaseImmersiveOpen => 'View the room full screen';
-
-  @override
-  String get cozyBaseMenuOpen => 'Open more base options';
-
-  @override
-  String get cozyBaseRoomTitle => 'My room';
-
-  @override
-  String get cozyBaseEditTitle => 'Arrange room';
-
-  @override
-  String get cozyBaseImmersiveClose => 'Exit full screen';
-
-  @override
-  String get cozyBaseBuildClose => 'Exit arranging';
-
-  @override
-  String get cozyBaseResetCamera => 'Reset view';
-
-  @override
-  String get cozyBaseSelectFurniture => 'Select a piece of furniture';
-
-  @override
-  String get cozyBaseBuildHintNone =>
-      'Tap a piece of furniture to move it on the grid or flip its facing.';
-
-  @override
-  String get cozyBaseBuildHintSelected =>
-      'Tap the floor grid to move the selected furniture.';
-
-  @override
-  String get cozyBaseFlip => 'Flip facing';
-
-  @override
-  String get cozyBaseOverlayUnavailable =>
-      'Use this entry from the base screen in the app';
-
-  @override
-  String get cozyBaseArchiveUnavailable =>
-      'Open Trails from the bottom navigation';
-
-  @override
-  String get cozyBaseExploreUnavailable =>
-      'Choose Explore from the bottom navigation';
-
-  @override
-  String get cozyBaseFocusUnavailable =>
-      'Return to Journey from the bottom navigation to start focusing';
-
-  @override
-  String get cozyBaseResetConfirmTitle => 'Restore the default bedroom layout?';
-
-  @override
-  String get cozyBaseResetConfirmBody =>
-      'Furniture positions, facing and lamp state return to their initial values.';
-
-  @override
-  String get cozyBaseResetConfirmAction => 'Restore default';
-
-  @override
-  String get cozyWardrobeTitle => 'My wardrobe';
-
-  @override
-  String get cozyWardrobeSubtitle =>
-      'Live preview · outfits sync back to your room';
-
-  @override
-  String get cozyWardrobeCategoryLabel => 'Category';
-
-  @override
-  String get cozyWardrobeCategoryHat => 'Hats';
-
-  @override
-  String get cozyWardrobeCategoryHair => 'Hair';
-
-  @override
-  String get cozyWardrobeCategoryTop => 'Tops';
-
-  @override
-  String get cozyWardrobeCategoryBottom => 'Bottoms';
-
-  @override
-  String cozyWardrobeWearing(String name) {
-    return '$name, wearing';
-  }
-
-  @override
-  String cozyWardrobeEquipped(String name) {
-    return 'Now wearing $name';
-  }
-
-  @override
-  String get cozyWardrobeUpdateFailed =>
-      'Couldn\'t change the outfit. Try again';
-
-  @override
-  String get cozyWardrobeLoadFailed => 'Couldn\'t load outfits';
-
-  @override
-  String get cozyBaseRecentTitle => 'Recent finds';
-
-  @override
-  String get cozyBaseCollectionTitle => 'My collection';
-
-  @override
-  String get cozyBaseCollectionBook => 'Collection book';
-
-  @override
-  String get cozyBaseArchiveFooter => 'See Trails for the full journey record';
-
-  @override
-  String get cozyBaseRecentEmptyTitle => 'No journey content yet';
-
-  @override
-  String get cozyBaseRecentEmptyBody =>
-      'Finish a focus session and diaries, photos and encounters show up here.';
-
-  @override
-  String get cozyBaseMetricSouvenir => 'Souvenirs';
-
-  @override
-  String get cozyBaseUnitSouvenir => 'pcs';
-
-  @override
-  String get cozyBaseNoteSouvenir => 'Earned by finishing routes';
-
-  @override
-  String get cozyBaseMetricEncounter => 'Encounter postcards';
-
-  @override
-  String get cozyBaseUnitEncounter => 'pcs';
-
-  @override
-  String get cozyBaseNoteEncounter => 'Scenery met along the way';
-
-  @override
-  String get cozyBaseMetricAchievement => 'Achievements';
-
-  @override
-  String get cozyBaseNoteAchievement => 'Every step echoes';
-
-  @override
-  String get cozyBaseMetricPhotoJournal => 'Photos & journals';
-
-  @override
-  String cozyBasePhotoJournalUnit(int count) {
-    return 'photos · $count journals';
-  }
-
-  @override
-  String get cozyBaseNotePhotoJournal => 'See everything in Trails';
-
-  @override
-  String get cozyBaseFirstTrail => 'Choose a route';
-
-  @override
-  String get cozyBaseStartFocus => 'Start today\'s focus';
-
-  @override
-  String get cozyBasePanelCollapse =>
-      'Collapse the recent and collection panel';
-
-  @override
-  String get cozyBasePanelExpand => 'Expand the recent and collection panel';
-
-  @override
-  String get cozyBaseRecentDateUnknown => 'Time pending';
-
-  @override
-  String cozyBaseRecentSemantics(String kind, String title, String date) {
-    return '$kind: $title, $date';
-  }
-
-  @override
-  String get cozyBaseRecentFallbackRoute => 'Journey keepsake';
-
-  @override
-  String get cozyBaseLoadPartial =>
-      'Some journey content didn\'t load; showing what\'s already collected.';
-
-  @override
-  String get cozyBaseRecentJournal => 'Journey journal';
-
-  @override
-  String get cozyBaseRecentPhoto => 'Trail photos';
-
-  @override
-  String get cozyMenuTitle => 'Bedroom base shortcuts';
-
-  @override
-  String get cozyMenuSubtitle =>
-      'CozyRoom bedroom features and the original FocusTrail base tools both start here.';
-
-  @override
-  String get cozyMenuSectionCozy => 'My bedroom';
-
-  @override
-  String get cozyMenuWardrobeSubtitle => 'Change hair, hats and outfits';
-
-  @override
-  String get cozyMenuCollectiblesSubtitle =>
-      'Browse keepsakes or unlock collectibles';
-
-  @override
-  String get cozyMenuDiarySubtitle => 'Note today\'s small joys';
-
-  @override
-  String get cozyMenuFurnitureTitle => 'Furniture list';
-
-  @override
-  String get cozyMenuFurnitureSubtitle => 'Keyboard and screen reader shortcut';
-
-  @override
-  String get cozyMenuResetTitle => 'Restore the default bedroom layout';
-
-  @override
-  String get cozyMenuResetSubtitle =>
-      'Put every piece of furniture back in place';
-
-  @override
-  String get cozyMenuSectionTrail => 'FocusTrail base tools';
-
-  @override
-  String get cozyMenuJournalSubtitle => 'Written notes from your journeys';
-
-  @override
-  String get cozyMenuPhotoTitle => 'Journey photos';
-
-  @override
-  String get cozyMenuPhotoSubtitle => 'Journey photos from Trails';
-
-  @override
-  String get cozyMenuSouvenirTitle => 'Souvenir collection';
-
-  @override
-  String get cozyMenuSouvenirSubtitle => 'Keepsakes from finished routes';
-
-  @override
-  String get cozyMenuEncounterTitle => 'Encounter postcards';
-
-  @override
-  String get cozyMenuEncounterSubtitle => 'Wildlife and scenery along the way';
-
-  @override
-  String get cozyMenuAchievementTitle => 'Achievement book';
-
-  @override
-  String get cozyMenuAchievementSubtitle => 'Focus and journey achievements';
-
-  @override
-  String get cozyMenuHandbookTitle => 'Base profile';
-
-  @override
-  String get cozyMenuHandbookSubtitle =>
-      'Nickname, total focus, distance and base level';
-
-  @override
-  String get cozyMenuArchiveTitle => 'Trail archive';
-
-  @override
-  String get cozyMenuArchiveSubtitle => 'Closes this menu and opens Trails';
-
-  @override
-  String get cozyMenuShowLabels => 'Show furniture labels';
-
-  @override
-  String get cozyMenuShowLabelsSubtitle => 'Show furniture names in the scene';
-
-  @override
-  String cozyMenuFurniturePosition(int x, int y) {
-    return 'Position $x, $y';
-  }
-
-  @override
-  String get cozyDiaryTitle => 'Life diary';
-
-  @override
-  String get cozyDiarySubtitle => 'Life notes and trail diaries · read-only';
-
-  @override
-  String get cozyDiaryTrail => 'Trail diary';
-
-  @override
-  String get cozyDiaryLoadFailed => 'Couldn\'t load diaries';
-
-  @override
-  String get cozyDiaryWriteNew => 'Write a life diary';
-
-  @override
-  String get cozyDiaryFilterAll => 'All';
-
-  @override
-  String get cozyDiaryAllRoutes => 'All routes';
-
-  @override
-  String get cozyDiaryDateUnknown => 'Date unknown';
-
-  @override
-  String get cozyDiaryReadOnlyNote =>
-      'Trail diaries are read-only here; manage them on their own page.';
-
-  @override
-  String get cozyDiaryNewTitle => 'New diary';
-
-  @override
-  String get cozyDiaryEditTitle => 'Edit diary';
-
-  @override
-  String get cozyDiaryEditorSubtitle =>
-      'The body can\'t be empty. An empty title becomes “Untitled note”';
-
-  @override
-  String get cozyDiaryFieldTitle => 'Title';
-
-  @override
-  String get cozyDiaryTitlePlaceholder => 'Untitled note';
-
-  @override
-  String get cozyDiaryFieldContent => 'What happened today';
-
-  @override
-  String get cozyDiaryContentPlaceholder =>
-      'Write down the little things you want to keep…';
-
-  @override
-  String get cozyDiarySave => 'Save diary';
-
-  @override
-  String get cozyDiarySaveHint => 'Write the body before saving';
-
-  @override
-  String get cozyDiarySavedToast => 'Diary saved';
-
-  @override
-  String get cozyDiaryUpdatedToast => 'Diary updated';
-
-  @override
-  String get cozyDiarySaveFailedToast => 'Couldn\'t save. Try again';
-
-  @override
-  String get cozyDiaryDeleteConfirmTitle => 'Delete this diary?';
-
-  @override
-  String cozyDiaryDeleteConfirmBody(String title) {
-    return '“$title” can\'t be restored once deleted.';
-  }
-
-  @override
-  String get cozyDiaryDeletedToast => 'Diary deleted';
-
-  @override
-  String get cozyDiaryDeleteFailedToast => 'Couldn\'t delete. Try again';
-
-  @override
-  String get cozyDiaryEmptyTrailTitle => 'No trail diaries yet';
-
-  @override
-  String get cozyDiaryEmptyTitle => 'No diaries here yet';
-
-  @override
-  String get cozyDiaryEmptyTrailBody =>
-      'Record your focus journeys on the trail diary page';
-
-  @override
-  String get cozyDiaryEmptyBody => 'Write the story of today in your room';
-
-  @override
-  String get cozyDiaryWriteShort => 'Write diary';
-
-  @override
-  String cozyDiaryCozyCardSemantics(String title, String mood) {
-    return '$title, $mood, edit life diary';
-  }
-
-  @override
-  String cozyDiaryTrailCardSemantics(String title, String mood) {
-    return '$title, trail diary, $mood, read-only';
-  }
-
-  @override
-  String cozyDiaryDeleteLabel(String title) {
-    return 'Delete $title';
-  }
-
-  @override
-  String get cozyDiaryMoodHappy => 'Happy';
-
-  @override
-  String get cozyDiaryMoodCalm => 'Calm';
-
-  @override
-  String get cozyDiaryMoodInspired => 'Inspired';
-
-  @override
-  String get cozyDiaryMoodJoy => 'Small joy';
-
-  @override
   String get mapOfflineIllustration =>
       'Offline preview · Route and timer keep running';
 
@@ -4097,9 +3847,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get posterPostcardFailed => 'Couldn\'t create the postcard';
-
-  @override
   String posterShareFocus(int minutes, String pct) {
     return 'Focused $minutes min · Route progress $pct%';
   }
@@ -4118,140 +3865,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get cozyCollectibleRocketName => 'Low-poly rocket';
-
-  @override
-  String get cozyCollectibleRocketCategory => 'Desk ornament';
-
-  @override
-  String get cozyCollectibleRocketDescription =>
-      'A red-and-white geometric rocket — a childhood dream kept on the drawer\'s first shelf.';
-
-  @override
-  String get cozyCollectibleCatName => 'Geometric lucky cat';
-
-  @override
-  String get cozyCollectibleCatCategory => 'Lucky charm';
-
-  @override
-  String get cozyCollectibleCatDescription =>
-      'A cream-white kitten built from six triangles, quietly watching the bedroom.';
-
-  @override
-  String get cozyCollectibleVinylName => 'Clear-sky vinyl';
-
-  @override
-  String get cozyCollectibleVinylCategory => 'Musical memory';
-
-  @override
-  String get cozyCollectibleVinylDescription =>
-      'The sleeve carries a 45° wave line — made for listening by the lamp at night.';
-
-  @override
-  String get cozyCollectibleCameraName => 'Vintage film camera';
-
-  @override
-  String get cozyCollectibleCameraCategory => 'Travel keepsake';
-
-  @override
-  String get cozyCollectibleCameraDescription =>
-      'A coral-orange low-poly camera for the good-weather days of ordinary life.';
-
-  @override
-  String get cozyCollectibleGlobeName => 'Crystal snow globe';
-
-  @override
-  String get cozyCollectibleGlobeCategory => 'Curious trinket';
-
-  @override
-  String get cozyCollectibleGlobeDescription =>
-      'A small glass globe that swirls with geometric snowflakes when you shake it.';
-
-  @override
-  String get cozyCollectibleTrophyName => 'Little sunshine cup';
-
-  @override
-  String get cozyCollectibleTrophyCategory => 'Achievement badge';
-
-  @override
-  String get cozyCollectibleTrophyDescription =>
-      'For the you who logs every mood and keeps the little room tidy.';
-
-  @override
-  String get cozyCollectibleCactusName => 'Mini cactus';
-
-  @override
-  String get cozyCollectibleCactusCategory => 'Plant specimen';
-
-  @override
-  String get cozyCollectibleCactusDescription =>
-      'A low-poly spiked ball in a clay pot that almost never needs watering.';
-
-  @override
-  String get cozyCollectibleCompassName => 'Brass compass';
-
-  @override
-  String get cozyCollectibleCompassCategory => 'Explorer\'s collection';
-
-  @override
-  String get cozyCollectibleCompassDescription =>
-      'Wherever you go, the needle brings you back to your cozy nook.';
-
-  @override
-  String get cozyOutfitHatNone => 'No hat';
-
-  @override
-  String get cozyOutfitHatBeanieCoral => 'Coral beanie';
-
-  @override
-  String get cozyOutfitHatCapSky => 'Sky baseball cap';
-
-  @override
-  String get cozyOutfitHatCrownGold => 'Mini crown';
-
-  @override
-  String get cozyOutfitHatBeretMint => 'Mint beret';
-
-  @override
-  String get cozyOutfitHairBobBrown => 'Chestnut bob';
-
-  @override
-  String get cozyOutfitHairSunnyBlonde => 'Sunny blonde';
-
-  @override
-  String get cozyOutfitHairInkBlack => 'Ink-black crop';
-
-  @override
-  String get cozyOutfitHairBerryPink => 'Berry pink';
-
-  @override
-  String get cozyOutfitTopCoral => 'Vivid coral';
-
-  @override
-  String get cozyOutfitTopSky => 'Sky-blue hoodie';
-
-  @override
-  String get cozyOutfitTopSunny => 'Lemon cream tee';
-
-  @override
-  String get cozyOutfitTopMint => 'Fresh mint';
-
-  @override
-  String get cozyOutfitTopLavender => 'Taro purple knit';
-
-  @override
-  String get cozyOutfitBottomDenim => 'Classic denim';
-
-  @override
-  String get cozyOutfitBottomCharcoal => 'Minimal charcoal';
-
-  @override
-  String get cozyOutfitBottomKhaki => 'Warm sand khaki';
-
-  @override
-  String get cozyOutfitBottomCream => 'Cream white';
-
-  @override
   String planReminderTitle(String tag) {
     return '🌿 Time to head out · $tag';
   }
@@ -4260,9 +3873,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String planReminderBody(String tag, int minutes) {
     return '$tag · $minutes min. Tap to start focusing.';
   }
-
-  @override
-  String get cozyDiaryUntitled => 'Untitled note';
 
   @override
   String focusMomentWhisper(String place) {

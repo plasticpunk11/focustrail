@@ -50,7 +50,773 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tabSchedule => '日程';
 
   @override
-  String get tabCabin => '基地';
+  String get tabJournal => '旅记';
+
+  @override
+  String get journalHubTitle => '拾光旅记';
+
+  @override
+  String journalSectionPages(int count) {
+    return '手账本 ($count)';
+  }
+
+  @override
+  String get journalSectionAchievements => '成就';
+
+  @override
+  String get journalCreate => '创作';
+
+  @override
+  String get journalContinueDraft => '继续草稿';
+
+  @override
+  String get journalNewPage => '新建一页';
+
+  @override
+  String get journalEditPage => '编辑此页';
+
+  @override
+  String get journalDeletePage => '删除当前页';
+
+  @override
+  String get journalDeletePageTitle => '删除这页手账？';
+
+  @override
+  String get journalDeletePageMessage => '删除后无法恢复，已获得的成就与创作累计会保留。';
+
+  @override
+  String get journalSaving => '保存中';
+
+  @override
+  String get journalSave => '保存';
+
+  @override
+  String get journalSaved => '已收录至总手账本';
+
+  @override
+  String get journalSaveFailed => '保存失败，请重试';
+
+  @override
+  String get journalDraftSaveFailed => '草稿保存失败，请检查存储空间';
+
+  @override
+  String get journalDiscardTitle => '放弃未保存的修改？';
+
+  @override
+  String get journalDiscardMessage => '离开前可以先保存到总手账本；放弃后仍保留自动草稿直到下次保存。';
+
+  @override
+  String get journalDiscard => '放弃修改';
+
+  @override
+  String get journalContinueEditing => '继续编辑';
+
+  @override
+  String get journalUndo => '撤销';
+
+  @override
+  String get journalRedo => '重做';
+
+  @override
+  String get journalNoPages => '还没有已保存的手账页';
+
+  @override
+  String journalPageCounter(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get journalPreviousPage => '上一页';
+
+  @override
+  String get journalNextPage => '下一页';
+
+  @override
+  String get journalToolTrip => '旅途';
+
+  @override
+  String get journalToolTemplate => '换版';
+
+  @override
+  String get journalToolSticker => '图贴';
+
+  @override
+  String get journalToolFrame => '相框';
+
+  @override
+  String get journalToolBrush => '画笔';
+
+  @override
+  String get journalToolStyle => '样式';
+
+  @override
+  String get journalSelectRoute => '选择旅途';
+
+  @override
+  String get journalRoutePending => '待出发';
+
+  @override
+  String get journalRemix => '随机整理';
+
+  @override
+  String get journalSameLayoutCycle => '同版换风';
+
+  @override
+  String journalStyleVariantCount(int current) {
+    return '样式 $current/3';
+  }
+
+  @override
+  String get journalGenreMapGuide => '导览地图';
+
+  @override
+  String get journalGenreEditorial => '杂志极简';
+
+  @override
+  String get journalGenreFilm => '胶片复古';
+
+  @override
+  String get journalGenreScrapbook => '手账拼贴';
+
+  @override
+  String journalPhotoCountUnit(int count) {
+    return '$count图';
+  }
+
+  @override
+  String get journalHasMapBadge => '地图';
+
+  @override
+  String get journalPaper => '纸张';
+
+  @override
+  String get journalFrame => '相框';
+
+  @override
+  String get journalRotateLeft => '向左旋转';
+
+  @override
+  String get journalRotateRight => '向右旋转';
+
+  @override
+  String get journalLayerUp => '图层上移';
+
+  @override
+  String get journalLayerDown => '图层下移';
+
+  @override
+  String get journalDeleteElement => '删除元素';
+
+  @override
+  String get journalEditText => '编辑文字';
+
+  @override
+  String get journalTextTitle => '标题';
+
+  @override
+  String get journalTextSubtitle => '副标题';
+
+  @override
+  String get journalTextBody => '正文';
+
+  @override
+  String get journalTextCaption => '文字内容';
+
+  @override
+  String get journalTextMeta => '小字 / 时间地点';
+
+  @override
+  String get journalHeading => '标题';
+
+  @override
+  String get journalOk => '完成';
+
+  @override
+  String get journalBrushPen => '普通笔';
+
+  @override
+  String get journalBrushHighlighter => '荧光笔';
+
+  @override
+  String get journalBrushUndo => '撤销上一笔';
+
+  @override
+  String get journalBrushClear => '清空笔迹';
+
+  @override
+  String get journalPhotos => '路线图片';
+
+  @override
+  String get journalRouteImageHint => '以下为路线资料图片，不是本次实拍';
+
+  @override
+  String get journalReplacePhoto => '替换照片';
+
+  @override
+  String get journalAddPhoto => '添加照片';
+
+  @override
+  String get journalLockedReward => '领取对应成就后解锁';
+
+  @override
+  String journalLockedRewardCondition(String title, String condition) {
+    return '「$title」领取后解锁：$condition';
+  }
+
+  @override
+  String get journalLoadingRoutes => '正在加载路线…';
+
+  @override
+  String get journalLoadFailed => '旅记加载失败';
+
+  @override
+  String journalCorruptedPages(int count) {
+    return '有 $count 页数据损坏，已暂时跳过';
+  }
+
+  @override
+  String get journalAchDomainFocus => '专注深度与时长';
+
+  @override
+  String get journalAchDomainRhythm => '节律与连续';
+
+  @override
+  String get journalAchDomainRoute => '路线与探索';
+
+  @override
+  String get journalAchDomainCollection => '收藏与手记';
+
+  @override
+  String get journalAchClaim => '领取';
+
+  @override
+  String get journalAchClaimed => '已收录';
+
+  @override
+  String get journalAchGoUse => '去使用';
+
+  @override
+  String journalAchProgress(String current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String get journalTravelerRankTrail01 => '初踏山路旅人';
+
+  @override
+  String get journalTravelerRankVoyager06 => '山径拾光旅人';
+
+  @override
+  String get journalTravelerRankRanger12 => '深林漫游行者';
+
+  @override
+  String get journalTravelerRankSummit24 => '山海归途旅者';
+
+  @override
+  String get journalAchFirstStepTitle => '踏上山路';
+
+  @override
+  String get journalAchFirstStepDesc => '完成首次专注，开启属于你的山径之旅';
+
+  @override
+  String get journalAchTenHoursTitle => '十小时长路';
+
+  @override
+  String get journalAchTenHoursDesc => '累计有效专注时长达到 600 分钟';
+
+  @override
+  String get journalAchZeroDistractTitle => '止水心境';
+
+  @override
+  String get journalAchZeroDistractDesc => '完成 5 次全程零分心专注';
+
+  @override
+  String get journalAchFiftyMinutesTitle => '一气呵成';
+
+  @override
+  String get journalAchFiftyMinutesDesc => '单次有效专注达到 50 分钟';
+
+  @override
+  String get journalAchNinetyZenTitle => '深林独行';
+
+  @override
+  String get journalAchNinetyZenDesc => '同一次专注 ≥90 分钟且保持零分心';
+
+  @override
+  String get journalAchDayFourHoursTitle => '山中一日';
+
+  @override
+  String get journalAchDayFourHoursDesc => '单日累计有效专注达到 240 分钟';
+
+  @override
+  String get journalAchFiftySessionsTitle => '步履不停';
+
+  @override
+  String get journalAchFiftySessionsDesc => '累计完成 50 次专注行程';
+
+  @override
+  String get journalAchThreeDayStreakTitle => '三日不息';
+
+  @override
+  String get journalAchThreeDayStreakDesc => '历史最长连续 3 个自然日有专注记录';
+
+  @override
+  String get journalAchSevenDayStreakTitle => '七日山行';
+
+  @override
+  String get journalAchSevenDayStreakDesc => '历史最长连续 7 个自然日有专注记录';
+
+  @override
+  String get journalAchFiveDaysWeekTitle => '一周五程';
+
+  @override
+  String get journalAchFiveDaysWeekDesc => '任意连续 7 个自然日内有 5 天专注';
+
+  @override
+  String get journalAchDawnFocusTitle => '晨光启程';
+
+  @override
+  String get journalAchDawnFocusDesc => '在清晨 05:00–08:00 完成一次专注';
+
+  @override
+  String get journalAchNightFocusTitle => '星夜归途';
+
+  @override
+  String get journalAchNightFocusDesc => '在夜晚 22:00–02:00 完成一次专注';
+
+  @override
+  String get journalAchFirstFinishTitle => '初次抵达';
+
+  @override
+  String get journalAchFirstFinishDesc => '走完第 1 条真实徒步路线';
+
+  @override
+  String get journalAchThreePeaksTitle => '山脊漫游者';
+
+  @override
+  String get journalAchThreePeaksDesc => '走完 3 条不同路线，或为 3 条路线保存手账';
+
+  @override
+  String get journalAchHundredKmTitle => '百公里丈量';
+
+  @override
+  String get journalAchHundredKmDesc => '累计徒步里程达到 100 公里';
+
+  @override
+  String get journalAchRouteRevisitTitle => '故道重逢';
+
+  @override
+  String get journalAchRouteRevisitDesc => '同一条路线累计走完 5 次';
+
+  @override
+  String get journalAchRouteSingleRunTitle => '一气走完';
+
+  @override
+  String get journalAchRouteSingleRunDesc => '单场专注换算里程达到该路线全程';
+
+  @override
+  String get journalAchFiveRoutesTitle => '五径通幽';
+
+  @override
+  String get journalAchFiveRoutesDesc => '走完 5 条不同的徒步路线';
+
+  @override
+  String get journalAchThousandKmTitle => '千里之行';
+
+  @override
+  String get journalAchThousandKmDesc => '累计徒步里程达到 1000 公里';
+
+  @override
+  String get journalAchTenStrokesTitle => '落笔成痕';
+
+  @override
+  String get journalAchTenStrokesDesc => '在创作台累计留下 10 条画笔笔迹';
+
+  @override
+  String get journalAchThreeExportsTitle => '寄出山页';
+
+  @override
+  String get journalAchThreeExportsDesc => '成功导出 3 次手账图片';
+
+  @override
+  String get journalAchFirstJournalTitle => '提笔时刻';
+
+  @override
+  String get journalAchFirstJournalDesc => '保存第 1 篇手账至总手账本';
+
+  @override
+  String get journalAchTenJournalsTitle => '山中日记';
+
+  @override
+  String get journalAchTenJournalsDesc => '累计保存 10 篇手账';
+
+  @override
+  String get journalAchTenPhotosTitle => '光影拾遗';
+
+  @override
+  String get journalAchTenPhotosDesc => '当前手账页中累计收录 10 张照片';
+
+  @override
+  String get journalExportBook => '导出整本长图';
+
+  @override
+  String get journalExportSuccess => '手账图片已保存';
+
+  @override
+  String get journalExportFailed => '导出失败，请重试';
+
+  @override
+  String get journalExporting => '正在导出…';
+
+  @override
+  String get journalBookExportTitle => '拾光旅行总手账本';
+
+  @override
+  String journalBookExportSubtitle(int count) {
+    return '共 $count 篇旅途记录';
+  }
+
+  @override
+  String get journalGenHighlightsTitle => '看点';
+
+  @override
+  String get journalGenHike => '徒步';
+
+  @override
+  String get journalGenSlowNote => '注意补给，慢慢走~';
+
+  @override
+  String journalGenWeatherSlowNote(String weather) {
+    return '$weather，慢慢走~';
+  }
+
+  @override
+  String journalGenRouteDistance(String km, int elevation) {
+    return '$km 公里 · $elevation 米爬升';
+  }
+
+  @override
+  String journalGenBestSeason(String season) {
+    return '最佳季节：$season';
+  }
+
+  @override
+  String journalGenTotalDistance(String km, int elevation) {
+    return '全程 $km 公里，累计爬升 $elevation 米';
+  }
+
+  @override
+  String journalGenViaMilestones(String milestones) {
+    return '途经$milestones';
+  }
+
+  @override
+  String get journalGenMilestoneSeparator => '、';
+
+  @override
+  String journalGenDifficultyCaption(int difficulty, String km, int elevation) {
+    return '难度 $difficulty/5 · $km 公里 · 爬升 $elevation 米。';
+  }
+
+  @override
+  String journalGenFallbackQuote(int days, String theme) {
+    return '$days 天 · $theme，值得慢慢走。';
+  }
+
+  @override
+  String journalGenFieldAtlasDay(String distance) {
+    return '行迹路线 · $distance';
+  }
+
+  @override
+  String get journalGenNightEdition => 'NIGHT EDITION · 夜间特刊';
+
+  @override
+  String get journalGenTravelEssay => 'TRAVEL ESSAY · 旅途随笔';
+
+  @override
+  String journalGenTimelineDay(String day, String date) {
+    return '第 $day 天 · $date';
+  }
+
+  @override
+  String get journalTplRouteGuide => '路线导览版';
+
+  @override
+  String get journalTplRouteGuideDesc => '路线图 + 双图 + 看点提示';
+
+  @override
+  String get journalTplFieldAtlas => '田野手绘志';
+
+  @override
+  String get journalTplFieldAtlasDesc => '大地图 + 1图 + 时刻日程';
+
+  @override
+  String get journalTplEditorial => '杂志双栏画报';
+
+  @override
+  String get journalTplEditorialDesc => '大画幅 + 长随笔 · 无贴纸';
+
+  @override
+  String get journalTplGallery => '极简画廊三联';
+
+  @override
+  String get journalTplGalleryDesc => '3图留白网格 · 极简短句';
+
+  @override
+  String get journalTplFilm => '暗房35mm胶片';
+
+  @override
+  String get journalTplFilmDesc => '暗黑底片 + 3连胶卷 + 票根';
+
+  @override
+  String get journalTplPostcard => '航空明信片';
+
+  @override
+  String get journalTplPostcardDesc => '邮票明信片 + 牛皮纸短札';
+
+  @override
+  String get journalTplPolaroid => '拍立得拼贴';
+
+  @override
+  String get journalTplPolaroidDesc => '3图错落 + 便利贴 + 小星星';
+
+  @override
+  String get journalTplQuad => '四格照片墙';
+
+  @override
+  String get journalTplQuadDesc => '4图混搭框 + 车票 + 涂鸦';
+
+  @override
+  String get journalTplTimeline => '慢时光日程本';
+
+  @override
+  String get journalTplTimelineDesc => '时间轴 + 双图 + 随手批注';
+
+  @override
+  String get journalMix1p => '1图·长文画报';
+
+  @override
+  String get journalMix1pDesc => '单张主图配刊物长随笔';
+
+  @override
+  String get journalMix2p => '2图·路线攻略';
+
+  @override
+  String get journalMix2pDesc => '手绘地图配双图与看点';
+
+  @override
+  String get journalMix3p => '3图·轻便签风';
+
+  @override
+  String get journalMix3pDesc => '三图拼贴配便签与车票';
+
+  @override
+  String get journalMix4p => '4图·四格照片墙';
+
+  @override
+  String get journalMix4pDesc => '四张同程瞬间搭精简短句';
+
+  @override
+  String get journalVarMintJournal => '浅青手账';
+
+  @override
+  String get journalVarKraftRetro => '牛皮复古';
+
+  @override
+  String get journalVarSageGuide => '松绿导览';
+
+  @override
+  String get journalVarSageAtlas => '松绿图志';
+
+  @override
+  String get journalVarCreamMirror => '暖米镜像';
+
+  @override
+  String get journalVarNewsNotes => '报刊手记';
+
+  @override
+  String get journalVarNewsDay => '报刊白昼';
+
+  @override
+  String get journalVarDarkIssue => '暗夜特刊';
+
+  @override
+  String get journalVarLinenGrid => '素白方格';
+
+  @override
+  String get journalVarWhiteGallery => '素白展陈';
+
+  @override
+  String get journalVarDarkGallery => '暗黑画廊';
+
+  @override
+  String get journalVarNewsInstant => '暖纸拍立得';
+
+  @override
+  String get journalVarDarkRoom => '暗房黑底';
+
+  @override
+  String get journalVarKraftProof => '牛皮小样';
+
+  @override
+  String get journalVarWhitePrint => '素白印相';
+
+  @override
+  String get journalVarKraftAir => '牛皮航空';
+
+  @override
+  String get journalVarCreamMail => '暖米邮札';
+
+  @override
+  String get journalVarMintBreeze => '浅青海风';
+
+  @override
+  String get journalVarCreamCollage => '暖米拼贴';
+
+  @override
+  String get journalVarMintMirror => '浅青镜像';
+
+  @override
+  String get journalVarKraftMail => '牛皮邮札';
+
+  @override
+  String get journalVarCreamQuad => '暖米四格';
+
+  @override
+  String get journalVarDarkWall => '暗房胶片墙';
+
+  @override
+  String get journalVarSageMix => '松绿混搭';
+
+  @override
+  String get journalVarMintSchedule => '浅青日程';
+
+  @override
+  String get journalVarCreamSymmetry => '暖米对称';
+
+  @override
+  String get journalVarNewsDocumentary => '报刊纪实';
+
+  @override
+  String get journalPaperMintDots => '薄荷点阵';
+
+  @override
+  String get journalPaperCreamDots => '暖米点阵';
+
+  @override
+  String get journalPaperKraftDots => '牛皮点阵';
+
+  @override
+  String get journalPaperLinenGrid => '亚麻方格';
+
+  @override
+  String get journalPaperDarkFilm => '暗房黑';
+
+  @override
+  String get journalPaperSageMatte => '鼠尾草';
+
+  @override
+  String get journalPaperNewsprint => '旧报纸';
+
+  @override
+  String get journalPaperParchmentMap => '羊皮地图';
+
+  @override
+  String get journalPaperCyanotypeStar => '蓝晒星夜';
+
+  @override
+  String get journalPaperSakuraLetter => '樱花信笺';
+
+  @override
+  String get journalFontHandwriting => '手写';
+
+  @override
+  String get journalFontLiterary => '文学';
+
+  @override
+  String get journalFontPlayful => '童趣';
+
+  @override
+  String get journalFontRetro => '复古';
+
+  @override
+  String get journalFramePolaroid => '拍立得';
+
+  @override
+  String get journalFrameWashiTape => '和纸胶带';
+
+  @override
+  String get journalFrameRoundClip => '圆形裁切';
+
+  @override
+  String get journalFrameDieCut => '模切白边';
+
+  @override
+  String get journalFrameFilmStrip => '电影胶片';
+
+  @override
+  String get journalFramePostcard => '航空明信片';
+
+  @override
+  String get journalFrameEditorialMat => '杂志衬边';
+
+  @override
+  String get journalTapeYellowDots => '黄点胶带';
+
+  @override
+  String get journalTapeBlueStripes => '蓝条纹';
+
+  @override
+  String get journalTapeSageKraft => '鼠尾草';
+
+  @override
+  String get journalTapeCrimsonGingham => '红格纹';
+
+  @override
+  String get journalDoodleHeart => '爱心';
+
+  @override
+  String get journalDoodleStar => '星星';
+
+  @override
+  String get journalDoodleArrow => '箭头';
+
+  @override
+  String get journalDoodleCompass => '指南针';
+
+  @override
+  String get journalDoodleSpark => '闪光';
+
+  @override
+  String get journalDoodlePin => '定位';
+
+  @override
+  String get journalDoodleWaxSeal => '火漆印';
+
+  @override
+  String get journalDoodleBoardingPass => '登机牌';
+
+  @override
+  String get journalDoodleDaisy => '雏菊';
+
+  @override
+  String get journalDoodlePostPigeon => '信鸽';
+
+  @override
+  String get journalDoodleStarOrbit => '星轨';
+
+  @override
+  String get journalExportPng => '导出当前页';
+
+  @override
+  String get journalBrushWidthFine => '细';
+
+  @override
+  String get journalBrushWidthMedium => '中';
+
+  @override
+  String get journalBrushWidthBold => '粗';
 
   @override
   String get tabArchive => '足迹';
@@ -802,11 +1568,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String focusSessionMomentAfterSession(String summary) {
-    return '$summary（结束后可查看）';
-  }
-
-  @override
   String get focusSessionOvertime => '心流加班中';
 
   @override
@@ -993,16 +1754,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String focusSessionEncounterUnlocked(String title) {
-    return '奇遇解锁：$title';
-  }
-
-  @override
-  String focusSessionEncounterSubtitle(String name) {
-    return '$name · 结束后可查看明信片';
-  }
-
-  @override
   String focusSessionSettleFailed(String error) {
     return '结算失败：$error';
   }
@@ -1017,20 +1768,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settlementDefaultTag => '静心探索';
-
-  @override
-  String get settlementOtherMoments => '这一程的其他拾光';
-
-  @override
-  String get settlementStoredInBag => '已收入行囊';
-
-  @override
-  String settlementEncounterPostcards(int count) {
-    return '沿途奇遇明信片 ($count)';
-  }
-
-  @override
-  String get settlementEncountersCollected => '已收入奇遇图鉴';
 
   @override
   String settlementTodayStats(int minutes, int days) {
@@ -1112,28 +1849,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get settlementSouvenirBackSemantics => '路线纪念卡背面';
-
-  @override
-  String get settlementSouvenirFrontSemantics => '路线纪念卡，轻触翻开';
-
-  @override
-  String get settlementSouvenirDelivered => '路线纪念品已送达';
-
-  @override
-  String get settlementTapToFlip => '轻触翻开纪念卡';
-
-  @override
-  String get settlementSouvenirBaseHint => '将自动陈列于「基地」陈列柜中';
-
-  @override
-  String get settlementContinueBag => '收入行囊';
-
-  @override
-  String get settlementContinueSouvenir => '去「基地」陈列纪念品';
-
-  @override
-  String get settlementContinuePostcards => '去「基地」查看新奇遇明信片';
+  String get settlementContinueSouvenir => '打开旅记看看这趟旅程';
 
   @override
   String get settlementBackHome => '回到首页';
@@ -1143,23 +1859,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settlementGenerateShareCard => '生成分享卡';
-
-  @override
-  String get settlementTodayPage => '今日一页';
-
-  @override
-  String get settlementRoutePhotos => '路线影像';
-
-  @override
-  String get settlementSavedDiary => '已收入基地「山行日记」';
-
-  @override
-  String get settlementTripData => '本次行程数据';
-
-  @override
-  String settlementMomentSemantics(String title, String place) {
-    return '$title，$place';
-  }
 
   @override
   String get archiveLoadFailed => '专注记录加载失败';
@@ -1489,135 +2188,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String collectionEncounterBookTitle(int owned, int total) {
-    return '奇遇明信片册 ($owned/$total)';
-  }
-
-  @override
-  String get collectionEncounterBookSubtitle => '基地 · 明信片架';
-
-  @override
-  String get collectionSavePostcardPng => '保存明信片 PNG';
-
-  @override
-  String get collectionPostcardFilter => '明信片筛选';
-
-  @override
-  String get collectionFilterAll => '全部';
-
-  @override
-  String get collectionFilterWildlife => '野生物';
-
-  @override
-  String get collectionFilterVista => '风景';
-
-  @override
-  String get collectionFilterUnlocked => '已解锁';
-
-  @override
-  String get collectionNoUnlockedPostcards => '暂无已解锁的明信片';
-
-  @override
-  String get collectionEncounterEmptyHint => '每次专注抵达路线沿途里程碑时，将自动收录野生物与山野风景明信片。';
-
-  @override
-  String get collectionBackToPostcards => '← 返回明信片架';
-
-  @override
-  String get collectionFallbackRoute => '山野路线';
-
-  @override
-  String collectionViewRoute(String route) {
-    return '查看对应路线：$route →';
-  }
-
-  @override
-  String get collectionPostcardSaved => '已保存明信片到相册';
-
-  @override
-  String get collectionGalleryPermissionDenied => '未获得相册保存权限';
-
-  @override
-  String collectionSaveFailed(String error) {
-    return '保存失败：$error';
-  }
-
-  @override
-  String collectionShareFailed(String error) {
-    return '分享失败：$error';
-  }
-
-  @override
-  String get collectionEncounterNotMetWildlife => '未邂逅生灵';
-
-  @override
-  String get collectionEncounterNotMetVista => '未邂逅胜景';
-
-  @override
-  String collectionEncounterUnlockHint(String route, String milestone) {
-    return '抵达「$route · $milestone」解锁';
-  }
-
-  @override
-  String get collectionFallbackTrail => '山路';
-
-  @override
-  String collectionSouvenirBookTitle(int owned, int total) {
-    return '纪念品收藏册 ($owned/$total)';
-  }
-
-  @override
-  String get collectionSouvenirBookSubtitle => '基地 · 陈列柜';
-
-  @override
-  String get collectionBackToSouvenirs => '← 返回全部纪念品';
-
-  @override
-  String collectionViewRouteNoArrow(String route) {
-    return '查看对应路线：$route';
-  }
-
-  @override
-  String get collectionSouvenirLocked => '未获得纪念品';
-
-  @override
-  String collectionSouvenirUnlockHint(String route) {
-    return '走完「$route」解锁';
-  }
-
-  @override
-  String get collectionAchievementTitle => '成就图鉴';
-
-  @override
-  String get collectionAchievementSubtitle => '壁炉微光 · 历程印记';
-
-  @override
-  String collectionAchievementProgressSemantics(
-    String title,
-    int current,
-    int target,
-  ) {
-    return '$title进度 $current/$target';
-  }
-
-  @override
-  String get collectionPostcardWildlife => '沿途野生物';
-
-  @override
-  String get collectionPostcardVista => '山野风光';
-
-  @override
-  String get collectionNewlyCollected => '本次新收录';
-
-  @override
-  String collectionObtainedDate(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$dateString';
-  }
-
-  @override
   String get storeTitle => '山野商店';
 
   @override
@@ -1896,7 +2466,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsClearAllSubtitle => '删除旅程、日记、照片与专注记录';
 
   @override
-  String get settingsClearAllMessage => '确认清空全部旅程、日记与照片？';
+  String get settingsClearAllMessage => '确认清空全部旅程数据？';
 
   @override
   String get settingsClearAllConfirm => '清空';
@@ -1935,42 +2505,189 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsFooterTagline => '纯净无社交 · 隐私零位置采集';
 
   @override
-  String get onboardingSlide1Kicker => 'FOCUSTRAIL · 专注徒步';
+  String get onboardingCoverTitle => '少一点喧嚣，\n多一步山野。';
 
   @override
-  String get onboardingSlide1Title => '让每一次专注\n都走在真实的路上';
+  String get onboardingCoverBody => '一本会随你走路的手记。每一次专注，都是路上的一页。';
 
   @override
-  String get onboardingSlide1Body =>
-      '选择一条真实世界徒步路线。开始专注，屏幕上的旅者便沿 1:1 地图轨迹一步步向前行进。';
+  String get onboardingCoverFootnote => '无需注册 · 不采集位置';
 
   @override
-  String get onboardingSlide2Kicker => '1 分钟 = 100 米';
+  String get onboardingCoverVolume => '第一卷';
 
   @override
-  String get onboardingSlide2Title => '温和的断点保留\n不设焦虑惩罚';
+  String get onboardingCoverCta => '翻开第一页';
 
   @override
-  String get onboardingSlide2Body =>
-      '短暂切出 20 秒内无惩罚；中途放弃也会保留已走断点。随时停下扎营，下次从原地继续出发。';
+  String get onboardingRouteKicker => '选路';
 
   @override
-  String get onboardingSlide3Kicker => '零门槛 · 本地优先';
+  String get onboardingRouteTitle => '先选一条\n真实的路';
 
   @override
-  String get onboardingSlide3Title => '无需注册与定位\n把山野收进你的基地';
+  String get onboardingRouteBody => '武功山、富士山、TMB——路线来自真实轨迹，不是虚拟风景。';
 
   @override
-  String get onboardingSlide3Body =>
-      '走完路线解锁专属纪念品，陈列在 2.5D 室内基地。专注结束提醒仅作本地提示，不采集任何位置隐私。';
+  String get onboardingRouteChip => '真实轨迹';
 
   @override
-  String onboardingInitFailed(String error) {
-    return '初始化失败，请重试（$error）';
+  String get onboardingRouteMistName => '武功山';
+
+  @override
+  String get onboardingRouteMistMeta => '龙山村 · 江西';
+
+  @override
+  String get onboardingRouteFujiName => '富士山';
+
+  @override
+  String get onboardingRouteFujiMeta => '吉田线 · 日本';
+
+  @override
+  String get onboardingRouteTmbName => '环勃朗峰';
+
+  @override
+  String get onboardingRouteTmbMeta => 'TMB · 法国';
+
+  @override
+  String get onboardingConvertKicker => '换算';
+
+  @override
+  String get onboardingConvertTitle => '一分钟，\n一百米';
+
+  @override
+  String get onboardingConvertBody => '专注时，旅者沿着真实路线前进。25 分钟，就是 2.50 公里。';
+
+  @override
+  String get onboardingConvertClockLabel => '专注时长';
+
+  @override
+  String get onboardingConvertDistanceLabel => '行进距离';
+
+  @override
+  String get onboardingConvertNote => '1 分钟 = 100 米 · 由专注时长驱动';
+
+  @override
+  String get onboardingGraceKicker => '宽限';
+
+  @override
+  String get onboardingGraceTitle => '离开一下\n进度还在';
+
+  @override
+  String get onboardingGraceBody => '20 秒内切出不记分心；中途停下也会保存断点，下次从原地继续。';
+
+  @override
+  String get onboardingGraceLive => '专注中';
+
+  @override
+  String get onboardingGraceRoute => '武功山 · 发云界';
+
+  @override
+  String onboardingGraceAway(int seconds) {
+    return '已切出 ${seconds}s';
   }
 
   @override
-  String get onboardingStart => '踏上旅程';
+  String onboardingGraceProgress(int percent) {
+    return '已走 $percent%';
+  }
+
+  @override
+  String onboardingGraceRemaining(String distance) {
+    return '距终点 $distance km';
+  }
+
+  @override
+  String get onboardingCollectKicker => '收录';
+
+  @override
+  String get onboardingCollectTitle => '走过的路\n会留下来';
+
+  @override
+  String get onboardingCollectBody => '照片、奇遇与纪念品，自动收进这一卷手记。';
+
+  @override
+  String get onboardingCollectCaption => '日出 · 发云界';
+
+  @override
+  String get onboardingCollectTagPhoto => '照片';
+
+  @override
+  String get onboardingCollectTagEncounter => '奇遇';
+
+  @override
+  String get onboardingCollectTagKeepsake => '纪念品';
+
+  @override
+  String get onboardingCollectStamp => '纪念';
+
+  @override
+  String get onboardingPrivacyKicker => '隐私';
+
+  @override
+  String get onboardingPrivacyTitle => '只记路程\n不记你的位置';
+
+  @override
+  String get onboardingPrivacyBody => '不请求定位、不需要账号，所有记录只留在这台设备上。';
+
+  @override
+  String get onboardingPrivacyStart => '起点';
+
+  @override
+  String get onboardingPrivacyEnd => '终点';
+
+  @override
+  String get onboardingPrivacyPoint1Title => '零位置采集';
+
+  @override
+  String get onboardingPrivacyPoint1Body => '不请求定位权限，行进只由专注时长驱动';
+
+  @override
+  String get onboardingPrivacyPoint2Title => '无需账号';
+
+  @override
+  String get onboardingPrivacyPoint2Body => '打开就能走，没有注册和登录';
+
+  @override
+  String get onboardingPrivacyPoint3Title => '仅存本机';
+
+  @override
+  String get onboardingPrivacyPoint3Body => '记录留在这台设备上，不上传';
+
+  @override
+  String get onboardingBeginKicker => '开始';
+
+  @override
+  String get onboardingBeginTitle => '第一段旅程\n从这里开始';
+
+  @override
+  String get onboardingBeginBody => '我们已经为你翻开第一页。只差你走出第一步。';
+
+  @override
+  String get onboardingBeginFootnote => '可在「设置 · 重看引导」再次查看';
+
+  @override
+  String onboardingBeginEntry(String distance) {
+    return '今天，我走了 $distance 公里。';
+  }
+
+  @override
+  String get onboardingBeginSign => '第一卷 · 第 1 页';
+
+  @override
+  String get onboardingBeginStamp => '第一卷';
+
+  @override
+  String get onboardingBeginNotifyTitle => '专注结束时提醒我';
+
+  @override
+  String get onboardingBeginNotifyBody => '仅本地提醒，可随时关闭';
+
+  @override
+  String get onboardingBeginCta => '开始第一段旅程';
+
+  @override
+  String get onboardingBackSemantics => '返回上一页';
 
   @override
   String get onboardingContinue => '继续';
@@ -1982,28 +2699,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingSkip => '跳过';
 
   @override
-  String get onboardingRuleTitle => '专注换算';
-
-  @override
-  String get onboardingRuleTier => '标准档位';
-
-  @override
-  String get onboardingRuleHint => '宽限期 20 秒内切出不计分心 · 断点坐标自动保存';
-
-  @override
-  String get onboardingNoLocationTitle => '无需定位权限';
-
-  @override
-  String get onboardingNoLocationBody => '纯专注时长驱动 · 零位置采集';
-
-  @override
   String get onboardingNotifySemantics => '开启专注结束通知';
-
-  @override
-  String get onboardingNotifyEnabled => '已开启专注结束提醒';
-
-  @override
-  String get onboardingNotifyAction => '开启专注结束通知（可选）';
 
   @override
   String get onboardingNotifyDenied => '未获得通知权限，可稍后在系统设置中开启';
@@ -2018,9 +2714,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsReplayConfirmMessage => '将回到引导页重新走一遍流程，已有数据不受影响。';
 
   @override
-  String get onboardingNotifyGrant => '授权';
-
-  @override
   String onboardingPageSemantics(int page) {
     return '第 $page 页';
   }
@@ -2033,18 +2726,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get commonDeleteFailed => '删除失败，请重试';
-
-  @override
-  String get cabinDeleteJournalTitle => '删除这篇随记？';
-
-  @override
-  String get cabinDeleteJournalMessage => '删除后无法恢复。';
-
-  @override
-  String get cabinDeletePhotoTitle => '删除这张照片？';
-
-  @override
-  String get cabinDeletePhotoMessage => '删除后无法恢复。';
 
   @override
   String get commonSave => '保存';
@@ -2951,935 +3632,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get partySettleSaveToGallery => '保存到相册';
 
   @override
-  String get cabinBaseTierForest => '林间基地';
-
-  @override
-  String get cabinBaseTierRidge => '山脊基地';
-
-  @override
-  String get cabinBaseTierCloud => '云端基地';
-
-  @override
-  String cabinBaseTitle(String nickname) {
-    return '$nickname的基地';
-  }
-
-  @override
-  String get cabinBaseSubtitle => 'CozyRoom 卧室 · 基地档案';
-
-  @override
-  String get cabinBaseSpecLabel => '当前基地规格';
-
-  @override
-  String cabinBaseLevelTitle(int level, String tier) {
-    return 'Lv.$level · $tier';
-  }
-
-  @override
-  String cabinFireplaceLevel(int level) {
-    return '壁炉 Lv.$level';
-  }
-
-  @override
-  String get cabinDayNightNight => '当前昼夜：星夜';
-
-  @override
-  String get cabinDayNightDay => '当前昼夜：白昼';
-
-  @override
-  String get cabinBedroomFixedDaylight => '卧室场景保持固定白天';
-
-  @override
-  String get cabinOwnerLabel => '基地主人称呼';
-
-  @override
-  String get cabinTotalFocus => '累计专注';
-
-  @override
-  String get cabinTotalDistance => '累计里程';
-
-  @override
-  String get cabinRoutesCompleted => '完成路线';
-
-  @override
-  String cabinStreakDays(int days) {
-    return '$days 天';
-  }
-
-  @override
-  String get cabinStreakLabel => '连续专注';
-
-  @override
-  String get cabinIndexTitle => 'FocusTrail 基地索引';
-
-  @override
-  String get cabinIndexJournal => '山行日记';
-
-  @override
-  String get cabinIndexPhotos => '旅途照片';
-
-  @override
-  String get cabinIndexSouvenirs => '纪念品收藏册';
-
-  @override
-  String get cabinIndexAchievements => '成就图鉴';
-
-  @override
-  String get cabinIndexEncounters => '奇遇明信片册 · 沿途野生物与风景';
-
-  @override
-  String get cabinIndexFootnote => 'FocusTrail 累计数据保留在基地档案；CozyRoom 卧室家具可自由布置';
-
-  @override
-  String get cabinBaseRecentPhotoFallback => '沿途照片';
-
-  @override
-  String get cabinMoodCalm => '沉静心流';
-
-  @override
-  String get cabinMoodUpright => '充实舒展';
-
-  @override
-  String get cabinMoodSteady => '从容蓄力';
-
-  @override
-  String get cabinMoodClear => '豁然开朗';
-
-  @override
-  String get cabinMoodTired => '微倦扎营';
-
-  @override
-  String get cabinWeatherClearBreeze => '晴朗微风';
-
-  @override
-  String get cabinWeatherRidgeMist => '山脊薄雾';
-
-  @override
-  String get cabinWeatherCloudSea => '云海初开';
-
-  @override
-  String get cabinWeatherStarryCold => '星夜清寒';
-
-  @override
-  String get cabinWeatherForestRain => '林间细雨';
-
-  @override
-  String cabinJournalTitleCount(int count) {
-    return '山行日记 ($count)';
-  }
-
-  @override
-  String get cabinJournalSubtitle => '书桌 · 旅途日记本';
-
-  @override
-  String get cabinJournalBackToRead => '返回阅读';
-
-  @override
-  String get cabinJournalWriteNew => '写一篇日记';
-
-  @override
-  String get cabinFieldRoute => '关联路线';
-
-  @override
-  String get cabinFieldTitle => '日记标题';
-
-  @override
-  String get cabinJournalTitlePlaceholder => '例如：翻过山脊后的静谧黄昏';
-
-  @override
-  String get cabinFieldMood => '心境';
-
-  @override
-  String get cabinFieldWeather => '天气';
-
-  @override
-  String get cabinFieldBody => '日记正文';
-
-  @override
-  String get cabinJournalBodyPlaceholder => '写下这段专注旅程的心绪、断点时刻或灵感片段…';
-
-  @override
-  String get cabinJournalSave => '合上日记本并保存';
-
-  @override
-  String get cabinJournalAll => '全部日记';
-
-  @override
-  String get cabinJournalEmptyTitle => '书桌上还没有这一线的笔记';
-
-  @override
-  String get cabinJournalEmptyBody => '点击右上角「写一篇日记」，记录每次专注走过的山路。';
-
-  @override
-  String get cabinJournalValidation => '请填写日记标题和正文内容';
-
-  @override
-  String cabinJournalRouteLink(String route) {
-    return '路线：$route →';
-  }
-
-  @override
-  String cabinJournalCardMeta(String date, String mood, String weather) {
-    return '$date · $mood · $weather';
-  }
-
-  @override
-  String cabinJournalDate(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$dateString';
-  }
-
-  @override
-  String get cabinPhotoPresetMeadow => '武功山草甸';
-
-  @override
-  String get cabinPhotoPresetValley => '山谷秋林';
-
-  @override
-  String get cabinPhotoPresetSnowline => '雪线砾石';
-
-  @override
-  String get cabinPhotoPresetFir => '冷杉晨雾';
-
-  @override
-  String cabinPhotoTitleCount(int count) {
-    return '山野影集 ($count)';
-  }
-
-  @override
-  String get cabinPhotoSubtitle => '旅途照片 · 记忆定格';
-
-  @override
-  String get cabinPhotoBackToAlbum => '返回影集';
-
-  @override
-  String get cabinPhotoAddNew => '挂上新照片';
-
-  @override
-  String get cabinFieldPhotoScene => '选择照片画面';
-
-  @override
-  String get cabinFieldLocation => '地点标注';
-
-  @override
-  String get cabinPhotoLocationPlaceholder => '例如：四姑娘山 · 长坪沟';
-
-  @override
-  String get cabinFieldElevation => '海拔 (m)';
-
-  @override
-  String get cabinFieldCaption => '照片配文';
-
-  @override
-  String get cabinPhotoCaptionPlaceholder => '写下这张照片背后的风景与时刻…';
-
-  @override
-  String get cabinPhotoSave => '挂到旅途照片';
-
-  @override
-  String get cabinPhotoBackToList => '← 返回照片列表';
-
-  @override
-  String get cabinPhotoRemove => '取下照片';
-
-  @override
-  String cabinPhotoElevation(int elevation) {
-    return '${elevation}m';
-  }
-
-  @override
-  String cabinPhotoMonthDay(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$dateString';
-  }
-
-  @override
-  String cabinPhotoElevationDate(String elevation, String date) {
-    return '$elevation · $date';
-  }
-
-  @override
-  String cabinPhotoRouteLink(String route) {
-    return '所属路线：$route →';
-  }
-
-  @override
-  String get cabinPhotoEmptyTitle => '还没有旅途照片';
-
-  @override
-  String get cabinPhotoEmptyBody => '点击右上角「挂上新照片」，收藏沿途定格的山野光影。';
-
-  @override
-  String get cabinPhotoValidation => '请填写拍摄地点与照片配文';
-
-  @override
-  String get cozyFurnitureTypeWardrobe => '木质衣柜';
-
-  @override
-  String get cozyFurnitureTypeDrawer => '三层抽屉柜';
-
-  @override
-  String get cozyFurnitureTypeDeskDiary => '书桌与日记本';
-
-  @override
-  String get cozyFurnitureTypeBed => '舒适单人床';
-
-  @override
-  String get cozyFurnitureTypeLamp => '暖光台灯';
-
-  @override
-  String get cozyFurnitureTypePlant => '龟背竹盆栽';
-
-  @override
-  String get cozyFurnitureTypeRug => '几何编织地毯';
-
-  @override
-  String get cozyRoomProfileLoadFailed => '卧室数据加载失败';
-
-  @override
-  String get cozyRoomFurnitureLoadFailed => '家具数据加载失败';
-
-  @override
-  String cozyRoomSelected(String name) {
-    return '已选中 $name';
-  }
-
-  @override
-  String get cozyFurnitureFallback => '家具';
-
-  @override
-  String get cozyFeedbackWardrobe => '打开衣柜换装 ✨';
-
-  @override
-  String get cozyFeedbackDrawer => '翻看抽屉收集品 ✨';
-
-  @override
-  String get cozyFeedbackDiary => '翻开日记本 ✎';
-
-  @override
-  String get cozyFeedbackBed => '软绵绵的枕头~';
-
-  @override
-  String get cozyFeedbackPlant => '绿意生机盎然';
-
-  @override
-  String get cozyFeedbackRug => '暖色几何地毯';
-
-  @override
-  String get cozyCharacterLineHappy => '今天心情真不错！';
-
-  @override
-  String get cozyCharacterLineOutfit => '去衣柜换身新衣服吧';
-
-  @override
-  String get cozyCharacterLineDiary => '记得写篇日记哦';
-
-  @override
-  String get cozyFeedbackActionFailed => '操作失败，请重试';
-
-  @override
-  String get cozyFeedbackMoved => '已移动位置';
-
-  @override
-  String get cozyFeedbackOutOfBounds => '只能移动到房间网格内';
-
-  @override
-  String get cozyFeedbackOccupied => '这里已有家具，请换一个位置';
-
-  @override
-  String get cozyFeedbackNotFound => '未找到这件家具';
-
-  @override
-  String get cozyFeedbackFlipped => '已切换朝向';
-
-  @override
-  String get cozyFeedbackLayoutReset => '已恢复默认布局';
-
-  @override
-  String get cozyFeedbackLampOn => '暖光台灯已开启';
-
-  @override
-  String get cozyFeedbackLampOff => '暖光台灯已关闭';
-
-  @override
-  String get cozySceneLoading => '场景加载中…';
-
-  @override
-  String get cozySceneLoadFailed => '场景资源加载失败';
-
-  @override
-  String cozySceneSemanticsLabel(String items) {
-    return 'CozyRoom 卧室场景：$items';
-  }
-
-  @override
-  String cozySceneSemanticsJoin(String leading, String last) {
-    return '$leading和$last';
-  }
-
-  @override
-  String get cozySceneSemanticsSeparator => '、';
-
-  @override
-  String get cozySceneFurnitureWardrobe => '木质衣柜';
-
-  @override
-  String get cozySceneFurnitureDeskDiary => '书桌日记';
-
-  @override
-  String get cozySceneFurnitureDrawer => '抽屉柜';
-
-  @override
-  String get cozySceneFurnitureBed => '床';
-
-  @override
-  String get cozySceneFurnitureLamp => '暖光台灯';
-
-  @override
-  String get cozySceneFurniturePlant => '盆栽';
-
-  @override
-  String get cozySceneFurnitureRug => '地毯';
-
-  @override
-  String get cozySceneInteractiveSemantics => 'CozyRoom 交互卧室场景';
-
-  @override
-  String cozySceneFurnitureLampOn(String name) {
-    return '$name，已开启';
-  }
-
-  @override
-  String cozySceneFurnitureLampOff(String name) {
-    return '$name，已关闭';
-  }
-
-  @override
-  String get cozySceneCharacter => '卧室角色';
-
-  @override
-  String get cozyChestEmpty => '暂时没有可开启的宝箱，完成专注会获得新的宝箱。';
-
-  @override
-  String get cozyChestFailed => '开启宝箱失败，请重试';
-
-  @override
-  String get cozyChestOpen => '开启宝箱';
-
-  @override
-  String get cozyChestTitle => '开启惊喜宝箱';
-
-  @override
-  String get cozyChestSubtitle => '小小的奖励，给认真生活的你';
-
-  @override
-  String cozyChestCoins(int coins) {
-    return '+$coins 金币';
-  }
-
-  @override
-  String get cozyChestWallet => '已放入你的卧室钱包';
-
-  @override
-  String get cozyChestNewCollectible => '还解锁了一件新收集品';
-
-  @override
-  String get cozyChestClaim => '收下奖励';
-
-  @override
-  String get cozyCollectiblesTitle => '卧室收集品';
-
-  @override
-  String get cozyCollectiblesSubtitle => '抽屉珍藏与山行纪念 · 只读合并展示';
-
-  @override
-  String get cozyCollectiblesLoadFailed => '收集品加载失败';
-
-  @override
-  String get cozyCollectiblesTrail => '山行纪念';
-
-  @override
-  String get cozyCollectiblesProgressTitle => '收藏进度';
-
-  @override
-  String cozyCollectiblesProgress(
-    int cozyOwned,
-    int cozyTotal,
-    int trailOwned,
-    int trailTotal,
-  ) {
-    return '卧室 $cozyOwned/$cozyTotal · 山行 $trailOwned/$trailTotal';
-  }
-
-  @override
-  String get cozyCollectiblesCozyUnlockHint => '可用金币解锁';
-
-  @override
-  String get cozyCollectiblesTrailSectionHint => '路线完成后的只读收藏';
-
-  @override
-  String get cozyCollectibleOwned => '已获得';
-
-  @override
-  String get cozyCollectibleLocked => '未获得';
-
-  @override
-  String cozySouvenirSemantics(String name, String state) {
-    return '$name，$state，山行纪念，只读';
-  }
-
-  @override
-  String get cozySouvenirLockedTitle => '未获得纪念品';
-
-  @override
-  String cozySouvenirUnlockHint(String route) {
-    return '走完「$route」解锁';
-  }
-
-  @override
-  String cozySouvenirLockedBody(String route) {
-    return '走完「$route」后，这件纪念品会出现在山行纪念收藏中。';
-  }
-
-  @override
-  String get cozyCollectibleReadOnly => '只读查看';
-
-  @override
-  String cozyCollectibleSemanticsUnlocked(String name) {
-    return '$name，已解锁';
-  }
-
-  @override
-  String cozyCollectibleSemanticsPrice(String name, int price) {
-    return '$name，$price 金币解锁';
-  }
-
-  @override
-  String cozyCollectiblePrice(int price) {
-    return '$price 金币解锁';
-  }
-
-  @override
-  String cozyCollectibleBalance(int coins) {
-    return '当前余额 $coins';
-  }
-
-  @override
-  String get cozyCollectibleKeep => '收好';
-
-  @override
-  String cozyCollectibleUnlockFor(int price) {
-    return '花 $price 金币解锁';
-  }
-
-  @override
-  String cozyCollectibleCoinsShort(int price) {
-    return '金币不足（$price）';
-  }
-
-  @override
-  String cozyCollectibleUnlockedToast(String name) {
-    return '已解锁$name';
-  }
-
-  @override
-  String get cozyCollectibleAlreadyUnlocked => '这件收集品已经解锁';
-
-  @override
-  String get cozyCollectibleInsufficientCoins => '金币不足，再攒一攒吧';
-
-  @override
-  String get cozyCollectibleNotFound => '未找到这件收集品';
-
-  @override
-  String get cozyCollectibleUnlockFailed => '解锁失败，请重试';
-
-  @override
-  String get cozyBaseTitle => '基地';
-
-  @override
-  String get cozyBaseImmersiveOpen => '沉浸查看房间';
-
-  @override
-  String get cozyBaseMenuOpen => '打开基地更多入口';
-
-  @override
-  String get cozyBaseRoomTitle => '我的小屋';
-
-  @override
-  String get cozyBaseEditTitle => '布置房间';
-
-  @override
-  String get cozyBaseImmersiveClose => '退出沉浸查看';
-
-  @override
-  String get cozyBaseBuildClose => '退出布置模式';
-
-  @override
-  String get cozyBaseResetCamera => '重置视角';
-
-  @override
-  String get cozyBaseSelectFurniture => '选择一件家具';
-
-  @override
-  String get cozyBaseBuildHintNone => '点击家具后，可通过网格移动或切换朝向。';
-
-  @override
-  String get cozyBaseBuildHintSelected => '点击地面网格移动所选家具。';
-
-  @override
-  String get cozyBaseFlip => '切换朝向';
-
-  @override
-  String get cozyBaseOverlayUnavailable => '请在应用基地中使用此入口';
-
-  @override
-  String get cozyBaseArchiveUnavailable => '请从应用底部导航前往足迹';
-
-  @override
-  String get cozyBaseExploreUnavailable => '请从底部导航选择探索';
-
-  @override
-  String get cozyBaseFocusUnavailable => '请从底部导航回到旅程开始专注';
-
-  @override
-  String get cozyBaseResetConfirmTitle => '恢复默认卧室布局？';
-
-  @override
-  String get cozyBaseResetConfirmBody => '当前家具位置、朝向和台灯状态将恢复为初始值。';
-
-  @override
-  String get cozyBaseResetConfirmAction => '恢复默认';
-
-  @override
-  String get cozyWardrobeTitle => '我的衣柜';
-
-  @override
-  String get cozyWardrobeSubtitle => '实时预览 · 换装后自动同步回卧室';
-
-  @override
-  String get cozyWardrobeCategoryLabel => '服饰分类';
-
-  @override
-  String get cozyWardrobeCategoryHat => '帽子';
-
-  @override
-  String get cozyWardrobeCategoryHair => '发型';
-
-  @override
-  String get cozyWardrobeCategoryTop => '上衣';
-
-  @override
-  String get cozyWardrobeCategoryBottom => '下装';
-
-  @override
-  String cozyWardrobeWearing(String name) {
-    return '$name，已穿戴';
-  }
-
-  @override
-  String cozyWardrobeEquipped(String name) {
-    return '已换上$name';
-  }
-
-  @override
-  String get cozyWardrobeUpdateFailed => '换装失败，请重试';
-
-  @override
-  String get cozyWardrobeLoadFailed => '服饰加载失败';
-
-  @override
-  String get cozyBaseRecentTitle => '最近拾光';
-
-  @override
-  String get cozyBaseCollectionTitle => '我的陈列';
-
-  @override
-  String get cozyBaseCollectionBook => '收藏册';
-
-  @override
-  String get cozyBaseArchiveFooter => '完整旅程记录请前往「足迹」';
-
-  @override
-  String get cozyBaseRecentEmptyTitle => '还没有带回旅程内容';
-
-  @override
-  String get cozyBaseRecentEmptyBody => '完成一次专注，日记、照片和奇遇会出现在这里。';
-
-  @override
-  String get cozyBaseMetricSouvenir => '纪念品';
-
-  @override
-  String get cozyBaseUnitSouvenir => '枚';
-
-  @override
-  String get cozyBaseNoteSouvenir => '完成路线后获得';
-
-  @override
-  String get cozyBaseMetricEncounter => '奇遇明信片';
-
-  @override
-  String get cozyBaseUnitEncounter => '张';
-
-  @override
-  String get cozyBaseNoteEncounter => '沿途遇见的风景';
-
-  @override
-  String get cozyBaseMetricAchievement => '成就';
-
-  @override
-  String get cozyBaseNoteAchievement => '每一步都有回响';
-
-  @override
-  String get cozyBaseMetricPhotoJournal => '照片与手账';
-
-  @override
-  String cozyBasePhotoJournalUnit(int count) {
-    return '张 · $count 篇';
-  }
-
-  @override
-  String get cozyBaseNotePhotoJournal => '在足迹中查看全部';
-
-  @override
-  String get cozyBaseFirstTrail => '去选一条路线';
-
-  @override
-  String get cozyBaseStartFocus => '开始今日专注';
-
-  @override
-  String get cozyBasePanelCollapse => '收起最近拾光与陈列面板';
-
-  @override
-  String get cozyBasePanelExpand => '展开最近拾光与陈列面板';
-
-  @override
-  String get cozyBaseRecentDateUnknown => '时间待补充';
-
-  @override
-  String cozyBaseRecentSemantics(String kind, String title, String date) {
-    return '$kind：$title，$date';
-  }
-
-  @override
-  String get cozyBaseRecentFallbackRoute => '旅程收藏';
-
-  @override
-  String get cozyBaseLoadPartial => '部分旅程内容暂未加载，已显示现有收藏。';
-
-  @override
-  String get cozyBaseRecentJournal => '旅程手账';
-
-  @override
-  String get cozyBaseRecentPhoto => '沿途照片';
-
-  @override
-  String get cozyMenuTitle => '卧室基地快捷入口';
-
-  @override
-  String get cozyMenuSubtitle => 'CozyRoom 卧室功能与 FocusTrail 原有基地能力都从这里进入。';
-
-  @override
-  String get cozyMenuSectionCozy => '我的卧室';
-
-  @override
-  String get cozyMenuWardrobeSubtitle => '更换发型、帽子与穿搭';
-
-  @override
-  String get cozyMenuCollectiblesSubtitle => '查看珍藏或解锁收集品';
-
-  @override
-  String get cozyMenuDiarySubtitle => '记录今日小确幸';
-
-  @override
-  String get cozyMenuFurnitureTitle => '家具列表';
-
-  @override
-  String get cozyMenuFurnitureSubtitle => '键盘与屏幕阅读器快捷入口';
-
-  @override
-  String get cozyMenuResetTitle => '恢复默认卧室布局';
-
-  @override
-  String get cozyMenuResetSubtitle => '将所有家具放回初始位置';
-
-  @override
-  String get cozyMenuSectionTrail => 'FocusTrail 基地能力';
-
-  @override
-  String get cozyMenuJournalSubtitle => '旅程中的文字记录';
-
-  @override
-  String get cozyMenuPhotoTitle => '旅途照片';
-
-  @override
-  String get cozyMenuPhotoSubtitle => '足迹里的旅途照片';
-
-  @override
-  String get cozyMenuSouvenirTitle => '纪念品收藏册';
-
-  @override
-  String get cozyMenuSouvenirSubtitle => '路线完成后的收藏';
-
-  @override
-  String get cozyMenuEncounterTitle => '奇遇明信片册';
-
-  @override
-  String get cozyMenuEncounterSubtitle => '沿途野生物与风景奇遇';
-
-  @override
-  String get cozyMenuAchievementTitle => '成就图鉴';
-
-  @override
-  String get cozyMenuAchievementSubtitle => '专注与旅程成就';
-
-  @override
-  String get cozyMenuHandbookTitle => '基地档案';
-
-  @override
-  String get cozyMenuHandbookSubtitle => '昵称、累计专注、里程与基地等级';
-
-  @override
-  String get cozyMenuArchiveTitle => '足迹档案';
-
-  @override
-  String get cozyMenuArchiveSubtitle => '关闭菜单后前往足迹 Tab';
-
-  @override
-  String get cozyMenuShowLabels => '显示家具标签';
-
-  @override
-  String get cozyMenuShowLabelsSubtitle => '在场景中显示家具名称';
-
-  @override
-  String cozyMenuFurniturePosition(int x, int y) {
-    return '位置 $x, $y';
-  }
-
-  @override
-  String get cozyDiaryTitle => '生活日记';
-
-  @override
-  String get cozyDiarySubtitle => '生活随记与山行日记 · 只读合并展示';
-
-  @override
-  String get cozyDiaryTrail => '山行日记';
-
-  @override
-  String get cozyDiaryLoadFailed => '日记加载失败';
-
-  @override
-  String get cozyDiaryWriteNew => '写一篇生活日记';
-
-  @override
-  String get cozyDiaryFilterAll => '全部';
-
-  @override
-  String get cozyDiaryAllRoutes => '全部路线';
-
-  @override
-  String get cozyDiaryDateUnknown => '日期未知';
-
-  @override
-  String get cozyDiaryReadOnlyNote => '山行日记为只读展示，请在山行日记原页面管理。';
-
-  @override
-  String get cozyDiaryNewTitle => '记一篇新日记';
-
-  @override
-  String get cozyDiaryEditTitle => '编辑日记';
-
-  @override
-  String get cozyDiaryEditorSubtitle => '正文不能为空，标题留空会自动命名为“无题随记”';
-
-  @override
-  String get cozyDiaryFieldTitle => '标题';
-
-  @override
-  String get cozyDiaryTitlePlaceholder => '无题随记';
-
-  @override
-  String get cozyDiaryFieldContent => '今天发生了什么';
-
-  @override
-  String get cozyDiaryContentPlaceholder => '写下此刻想留住的小事…';
-
-  @override
-  String get cozyDiarySave => '保存日记';
-
-  @override
-  String get cozyDiarySaveHint => '请先写下正文再保存';
-
-  @override
-  String get cozyDiarySavedToast => '日记已保存';
-
-  @override
-  String get cozyDiaryUpdatedToast => '日记已更新';
-
-  @override
-  String get cozyDiarySaveFailedToast => '保存失败，请重试';
-
-  @override
-  String get cozyDiaryDeleteConfirmTitle => '删除这篇日记？';
-
-  @override
-  String cozyDiaryDeleteConfirmBody(String title) {
-    return '“$title”删除后无法恢复。';
-  }
-
-  @override
-  String get cozyDiaryDeletedToast => '日记已删除';
-
-  @override
-  String get cozyDiaryDeleteFailedToast => '删除失败，请重试';
-
-  @override
-  String get cozyDiaryEmptyTrailTitle => '还没有山行日记';
-
-  @override
-  String get cozyDiaryEmptyTitle => '这一栏还没有日记';
-
-  @override
-  String get cozyDiaryEmptyTrailBody => '在山行日记原页面记录专注旅程';
-
-  @override
-  String get cozyDiaryEmptyBody => '写下今天发生在小屋的故事吧';
-
-  @override
-  String get cozyDiaryWriteShort => '写日记';
-
-  @override
-  String cozyDiaryCozyCardSemantics(String title, String mood) {
-    return '$title，$mood，编辑生活日记';
-  }
-
-  @override
-  String cozyDiaryTrailCardSemantics(String title, String mood) {
-    return '$title，山行日记，$mood，只读';
-  }
-
-  @override
-  String cozyDiaryDeleteLabel(String title) {
-    return '删除$title';
-  }
-
-  @override
-  String get cozyDiaryMoodHappy => '开心';
-
-  @override
-  String get cozyDiaryMoodCalm => '平静';
-
-  @override
-  String get cozyDiaryMoodInspired => '灵感';
-
-  @override
-  String get cozyDiaryMoodJoy => '小确幸';
-
-  @override
   String get mapOfflineIllustration => '地图离线示意 · 轨迹与计时正常运行';
 
   @override
@@ -3968,9 +3720,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get posterPostcardFailed => '明信片生成失败';
-
-  @override
   String posterShareFocus(int minutes, String pct) {
     return '有效专注 $minutes 分钟 · 路线总进度 $pct%';
   }
@@ -3989,132 +3738,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get cozyCollectibleRocketName => '低多边形火箭';
-
-  @override
-  String get cozyCollectibleRocketCategory => '桌面摆件';
-
-  @override
-  String get cozyCollectibleRocketDescription => '红白配色几何小火箭，放在抽屉第一格的童年梦。';
-
-  @override
-  String get cozyCollectibleCatName => '几何招财猫';
-
-  @override
-  String get cozyCollectibleCatCategory => '幸运好物';
-
-  @override
-  String get cozyCollectibleCatDescription => '用六个三角面拼出的奶白小猫，总在安静地看着卧室。';
-
-  @override
-  String get cozyCollectibleVinylName => '晴空黑胶唱片';
-
-  @override
-  String get cozyCollectibleVinylCategory => '音乐记忆';
-
-  @override
-  String get cozyCollectibleVinylDescription => '封套印着斜 45° 的海浪线条，适合夜晚配着台灯聆听。';
-
-  @override
-  String get cozyCollectibleCameraName => '复古胶片机';
-
-  @override
-  String get cozyCollectibleCameraCategory => '旅行纪念';
-
-  @override
-  String get cozyCollectibleCameraDescription => '珊瑚橙蒙皮的低多边形小相机，记录生活里的好天气。';
-
-  @override
-  String get cozyCollectibleGlobeName => '水晶雪花球';
-
-  @override
-  String get cozyCollectibleGlobeCategory => '奇趣小物';
-
-  @override
-  String get cozyCollectibleGlobeDescription => '摇一摇就会飘起几何雪花的小玻璃球。';
-
-  @override
-  String get cozyCollectibleTrophyName => '阳光小金杯';
-
-  @override
-  String get cozyCollectibleTrophyCategory => '成就徽章';
-
-  @override
-  String get cozyCollectibleTrophyDescription => '送给每天认真记录心情和打理小屋的你。';
-
-  @override
-  String get cozyCollectibleCactusName => '迷你仙人掌';
-
-  @override
-  String get cozyCollectibleCactusCategory => '植物标本';
-
-  @override
-  String get cozyCollectibleCactusDescription => '陶土盆里的低多边形小刺球，几乎不用浇水。';
-
-  @override
-  String get cozyCollectibleCompassName => '黄铜指南针';
-
-  @override
-  String get cozyCollectibleCompassCategory => '探险收藏';
-
-  @override
-  String get cozyCollectibleCompassDescription => '无论走到哪里，指针总会带你回到舒适的小窝。';
-
-  @override
-  String get cozyOutfitHatNone => '无帽子';
-
-  @override
-  String get cozyOutfitHatBeanieCoral => '珊瑚毛线帽';
-
-  @override
-  String get cozyOutfitHatCapSky => '晴空棒球帽';
-
-  @override
-  String get cozyOutfitHatCrownGold => '迷你小皇冠';
-
-  @override
-  String get cozyOutfitHatBeretMint => '薄荷贝雷帽';
-
-  @override
-  String get cozyOutfitHairBobBrown => '栗棕短发';
-
-  @override
-  String get cozyOutfitHairSunnyBlonde => '暖阳金发';
-
-  @override
-  String get cozyOutfitHairInkBlack => '乌黑碎发';
-
-  @override
-  String get cozyOutfitHairBerryPink => '莓果粉发';
-
-  @override
-  String get cozyOutfitTopCoral => '活力珊瑚橙';
-
-  @override
-  String get cozyOutfitTopSky => '晴空蓝卫衣';
-
-  @override
-  String get cozyOutfitTopSunny => '柠檬奶黄衫';
-
-  @override
-  String get cozyOutfitTopMint => '清新薄荷绿';
-
-  @override
-  String get cozyOutfitTopLavender => '香芋紫针织';
-
-  @override
-  String get cozyOutfitBottomDenim => '经典牛仔蓝';
-
-  @override
-  String get cozyOutfitBottomCharcoal => '极简炭灰裤';
-
-  @override
-  String get cozyOutfitBottomKhaki => '暖沙卡其裤';
-
-  @override
-  String get cozyOutfitBottomCream => '奶油白长裤';
-
-  @override
   String planReminderTitle(String tag) {
     return '🌿 该出发了 · $tag';
   }
@@ -4123,9 +3746,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String planReminderBody(String tag, int minutes) {
     return '$tag · $minutes 分钟，点按开始专注。';
   }
-
-  @override
-  String get cozyDiaryUntitled => '无题随记';
 
   @override
   String focusMomentWhisper(String place) {
@@ -4179,7 +3799,773 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get tabSchedule => '日程';
 
   @override
-  String get tabCabin => '基地';
+  String get tabJournal => '旅記';
+
+  @override
+  String get journalHubTitle => '拾光旅記';
+
+  @override
+  String journalSectionPages(int count) {
+    return '手帳本 ($count)';
+  }
+
+  @override
+  String get journalSectionAchievements => '成就';
+
+  @override
+  String get journalCreate => '創作';
+
+  @override
+  String get journalContinueDraft => '繼續草稿';
+
+  @override
+  String get journalNewPage => '新建一頁';
+
+  @override
+  String get journalEditPage => '編輯此頁';
+
+  @override
+  String get journalDeletePage => '刪除當前頁';
+
+  @override
+  String get journalDeletePageTitle => '刪除這頁手帳？';
+
+  @override
+  String get journalDeletePageMessage => '刪除後無法復原，已獲得的成就與創作累計會保留。';
+
+  @override
+  String get journalSaving => '儲存中';
+
+  @override
+  String get journalSave => '儲存';
+
+  @override
+  String get journalSaved => '已收錄至總手帳本';
+
+  @override
+  String get journalSaveFailed => '儲存失敗，請重試';
+
+  @override
+  String get journalDraftSaveFailed => '草稿儲存失敗，請檢查儲存空間';
+
+  @override
+  String get journalDiscardTitle => '放棄未儲存的修改？';
+
+  @override
+  String get journalDiscardMessage => '離開前可以先儲存到總手帳本；放棄後仍保留自動草稿直到下次儲存。';
+
+  @override
+  String get journalDiscard => '放棄修改';
+
+  @override
+  String get journalContinueEditing => '繼續編輯';
+
+  @override
+  String get journalUndo => '復原';
+
+  @override
+  String get journalRedo => '重做';
+
+  @override
+  String get journalNoPages => '還沒有已儲存的手帳頁';
+
+  @override
+  String journalPageCounter(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get journalPreviousPage => '上一頁';
+
+  @override
+  String get journalNextPage => '下一頁';
+
+  @override
+  String get journalToolTrip => '旅途';
+
+  @override
+  String get journalToolTemplate => '換版';
+
+  @override
+  String get journalToolSticker => '圖貼';
+
+  @override
+  String get journalToolFrame => '相框';
+
+  @override
+  String get journalToolBrush => '畫筆';
+
+  @override
+  String get journalToolStyle => '樣式';
+
+  @override
+  String get journalSelectRoute => '選擇旅途';
+
+  @override
+  String get journalRoutePending => '待出發';
+
+  @override
+  String get journalRemix => '隨機整理';
+
+  @override
+  String get journalSameLayoutCycle => '同版換風';
+
+  @override
+  String journalStyleVariantCount(int current) {
+    return '樣式 $current/3';
+  }
+
+  @override
+  String get journalGenreMapGuide => '導覽地圖';
+
+  @override
+  String get journalGenreEditorial => '雜誌極簡';
+
+  @override
+  String get journalGenreFilm => '膠片復古';
+
+  @override
+  String get journalGenreScrapbook => '手帳拼貼';
+
+  @override
+  String journalPhotoCountUnit(int count) {
+    return '$count圖';
+  }
+
+  @override
+  String get journalHasMapBadge => '地圖';
+
+  @override
+  String get journalPaper => '紙張';
+
+  @override
+  String get journalFrame => '相框';
+
+  @override
+  String get journalRotateLeft => '向左旋轉';
+
+  @override
+  String get journalRotateRight => '向右旋轉';
+
+  @override
+  String get journalLayerUp => '圖層上移';
+
+  @override
+  String get journalLayerDown => '圖層下移';
+
+  @override
+  String get journalDeleteElement => '刪除元素';
+
+  @override
+  String get journalEditText => '編輯文字';
+
+  @override
+  String get journalTextTitle => '標題';
+
+  @override
+  String get journalTextSubtitle => '副標題';
+
+  @override
+  String get journalTextBody => '正文';
+
+  @override
+  String get journalTextCaption => '文字內容';
+
+  @override
+  String get journalTextMeta => '小字 / 時間地點';
+
+  @override
+  String get journalHeading => '標題';
+
+  @override
+  String get journalOk => '完成';
+
+  @override
+  String get journalBrushPen => '普通筆';
+
+  @override
+  String get journalBrushHighlighter => '螢光筆';
+
+  @override
+  String get journalBrushUndo => '復原上一筆';
+
+  @override
+  String get journalBrushClear => '清空筆跡';
+
+  @override
+  String get journalPhotos => '路線圖片';
+
+  @override
+  String get journalRouteImageHint => '以下為路線資料圖片，不是本次實拍';
+
+  @override
+  String get journalReplacePhoto => '替換照片';
+
+  @override
+  String get journalAddPhoto => '新增照片';
+
+  @override
+  String get journalLockedReward => '領取對應成就後解鎖';
+
+  @override
+  String journalLockedRewardCondition(String title, String condition) {
+    return '「$title」領取後解鎖：$condition';
+  }
+
+  @override
+  String get journalLoadingRoutes => '正在載入路線…';
+
+  @override
+  String get journalLoadFailed => '旅記載入失敗';
+
+  @override
+  String journalCorruptedPages(int count) {
+    return '有 $count 頁資料損壞，已暫時跳過';
+  }
+
+  @override
+  String get journalAchDomainFocus => '專注深度與時長';
+
+  @override
+  String get journalAchDomainRhythm => '節律與連續';
+
+  @override
+  String get journalAchDomainRoute => '路線與探索';
+
+  @override
+  String get journalAchDomainCollection => '收藏與手記';
+
+  @override
+  String get journalAchClaim => '領取';
+
+  @override
+  String get journalAchClaimed => '已收錄';
+
+  @override
+  String get journalAchGoUse => '去使用';
+
+  @override
+  String journalAchProgress(String current, int target) {
+    return '$current / $target';
+  }
+
+  @override
+  String get journalTravelerRankTrail01 => '初踏山路旅人';
+
+  @override
+  String get journalTravelerRankVoyager06 => '山徑拾光旅人';
+
+  @override
+  String get journalTravelerRankRanger12 => '深林漫游行者';
+
+  @override
+  String get journalTravelerRankSummit24 => '山海歸途旅者';
+
+  @override
+  String get journalAchFirstStepTitle => '踏上山路';
+
+  @override
+  String get journalAchFirstStepDesc => '完成首次專注，開啟屬於你的山徑之旅';
+
+  @override
+  String get journalAchTenHoursTitle => '十小時長路';
+
+  @override
+  String get journalAchTenHoursDesc => '累計有效專注時長達到 600 分鐘';
+
+  @override
+  String get journalAchZeroDistractTitle => '止水心境';
+
+  @override
+  String get journalAchZeroDistractDesc => '完成 5 次全程零分心專注';
+
+  @override
+  String get journalAchFiftyMinutesTitle => '一氣呵成';
+
+  @override
+  String get journalAchFiftyMinutesDesc => '單次有效專注達到 50 分鐘';
+
+  @override
+  String get journalAchNinetyZenTitle => '深林獨行';
+
+  @override
+  String get journalAchNinetyZenDesc => '同一次專注 ≥90 分鐘且保持零分心';
+
+  @override
+  String get journalAchDayFourHoursTitle => '山中一日';
+
+  @override
+  String get journalAchDayFourHoursDesc => '單日累計有效專注達到 240 分鐘';
+
+  @override
+  String get journalAchFiftySessionsTitle => '步履不停';
+
+  @override
+  String get journalAchFiftySessionsDesc => '累計完成 50 次專注行程';
+
+  @override
+  String get journalAchThreeDayStreakTitle => '三日不息';
+
+  @override
+  String get journalAchThreeDayStreakDesc => '歷史最長連續 3 個自然日有專注記錄';
+
+  @override
+  String get journalAchSevenDayStreakTitle => '七日山行';
+
+  @override
+  String get journalAchSevenDayStreakDesc => '歷史最長連續 7 個自然日有專注記錄';
+
+  @override
+  String get journalAchFiveDaysWeekTitle => '一周五程';
+
+  @override
+  String get journalAchFiveDaysWeekDesc => '任意連續 7 個自然日內有 5 天專注';
+
+  @override
+  String get journalAchDawnFocusTitle => '晨光啟程';
+
+  @override
+  String get journalAchDawnFocusDesc => '在清晨 05:00–08:00 完成一次專注';
+
+  @override
+  String get journalAchNightFocusTitle => '星夜歸途';
+
+  @override
+  String get journalAchNightFocusDesc => '在夜晚 22:00–02:00 完成一次專注';
+
+  @override
+  String get journalAchFirstFinishTitle => '初次抵達';
+
+  @override
+  String get journalAchFirstFinishDesc => '走完第 1 條真實徒步路線';
+
+  @override
+  String get journalAchThreePeaksTitle => '山脊漫游者';
+
+  @override
+  String get journalAchThreePeaksDesc => '走完 3 條不同路線，或為 3 條路線保存手帳';
+
+  @override
+  String get journalAchHundredKmTitle => '百公里丈量';
+
+  @override
+  String get journalAchHundredKmDesc => '累計徒步里程達到 100 公里';
+
+  @override
+  String get journalAchRouteRevisitTitle => '故道重逢';
+
+  @override
+  String get journalAchRouteRevisitDesc => '同一條路線累計走完 5 次';
+
+  @override
+  String get journalAchRouteSingleRunTitle => '一氣走完';
+
+  @override
+  String get journalAchRouteSingleRunDesc => '單場專注換算里程達到該路線全程';
+
+  @override
+  String get journalAchFiveRoutesTitle => '五徑通幽';
+
+  @override
+  String get journalAchFiveRoutesDesc => '走完 5 條不同的徒步路線';
+
+  @override
+  String get journalAchThousandKmTitle => '千里之行';
+
+  @override
+  String get journalAchThousandKmDesc => '累計徒步里程達到 1000 公里';
+
+  @override
+  String get journalAchTenStrokesTitle => '落筆成痕';
+
+  @override
+  String get journalAchTenStrokesDesc => '在創作台累計留下 10 條畫筆筆跡';
+
+  @override
+  String get journalAchThreeExportsTitle => '寄出山頁';
+
+  @override
+  String get journalAchThreeExportsDesc => '成功匯出 3 次手帳圖片';
+
+  @override
+  String get journalAchFirstJournalTitle => '提筆時刻';
+
+  @override
+  String get journalAchFirstJournalDesc => '保存第 1 篇手帳至總手帳本';
+
+  @override
+  String get journalAchTenJournalsTitle => '山中日記';
+
+  @override
+  String get journalAchTenJournalsDesc => '累計保存 10 篇手帳';
+
+  @override
+  String get journalAchTenPhotosTitle => '光影拾遺';
+
+  @override
+  String get journalAchTenPhotosDesc => '當前手帳頁中累計收錄 10 張照片';
+
+  @override
+  String get journalExportBook => '匯出整本長圖';
+
+  @override
+  String get journalExportSuccess => '手帳圖片已儲存';
+
+  @override
+  String get journalExportFailed => '匯出失敗，請重試';
+
+  @override
+  String get journalExporting => '正在匯出…';
+
+  @override
+  String get journalBookExportTitle => '拾光旅行總手帳本';
+
+  @override
+  String journalBookExportSubtitle(int count) {
+    return '共 $count 篇旅途記錄';
+  }
+
+  @override
+  String get journalGenHighlightsTitle => '看點';
+
+  @override
+  String get journalGenHike => '健行';
+
+  @override
+  String get journalGenSlowNote => '注意補給，慢慢走～';
+
+  @override
+  String journalGenWeatherSlowNote(String weather) {
+    return '$weather，慢慢走～';
+  }
+
+  @override
+  String journalGenRouteDistance(String km, int elevation) {
+    return '$km 公里 · $elevation 公尺爬升';
+  }
+
+  @override
+  String journalGenBestSeason(String season) {
+    return '最佳季節：$season';
+  }
+
+  @override
+  String journalGenTotalDistance(String km, int elevation) {
+    return '全程 $km 公里，累計爬升 $elevation 公尺';
+  }
+
+  @override
+  String journalGenViaMilestones(String milestones) {
+    return '途經$milestones';
+  }
+
+  @override
+  String get journalGenMilestoneSeparator => '、';
+
+  @override
+  String journalGenDifficultyCaption(int difficulty, String km, int elevation) {
+    return '難度 $difficulty/5 · $km 公里 · 爬升 $elevation 公尺。';
+  }
+
+  @override
+  String journalGenFallbackQuote(int days, String theme) {
+    return '$days 天 · $theme，值得慢慢走。';
+  }
+
+  @override
+  String journalGenFieldAtlasDay(String distance) {
+    return '行跡路線 · $distance';
+  }
+
+  @override
+  String get journalGenNightEdition => 'NIGHT EDITION · 夜間特刊';
+
+  @override
+  String get journalGenTravelEssay => 'TRAVEL ESSAY · 旅途隨筆';
+
+  @override
+  String journalGenTimelineDay(String day, String date) {
+    return '第 $day 天 · $date';
+  }
+
+  @override
+  String get journalTplRouteGuide => '路線導覽版';
+
+  @override
+  String get journalTplRouteGuideDesc => '路線圖＋雙圖＋看點提示';
+
+  @override
+  String get journalTplFieldAtlas => '田野手繪誌';
+
+  @override
+  String get journalTplFieldAtlasDesc => '大地圖＋1圖＋時刻日程';
+
+  @override
+  String get journalTplEditorial => '雜誌雙欄畫報';
+
+  @override
+  String get journalTplEditorialDesc => '大畫幅＋長隨筆 · 無貼紙';
+
+  @override
+  String get journalTplGallery => '極簡畫廊三聯';
+
+  @override
+  String get journalTplGalleryDesc => '3圖留白網格 · 極簡短句';
+
+  @override
+  String get journalTplFilm => '暗房35mm底片';
+
+  @override
+  String get journalTplFilmDesc => '暗黑底片＋3連膠卷＋票根';
+
+  @override
+  String get journalTplPostcard => '航空明信片';
+
+  @override
+  String get journalTplPostcardDesc => '郵票明信片＋牛皮紙短札';
+
+  @override
+  String get journalTplPolaroid => '拍立得拼貼';
+
+  @override
+  String get journalTplPolaroidDesc => '3圖錯落＋便利貼＋小星星';
+
+  @override
+  String get journalTplQuad => '四格照片牆';
+
+  @override
+  String get journalTplQuadDesc => '4圖混搭框＋車票＋塗鴉';
+
+  @override
+  String get journalTplTimeline => '慢時光日程本';
+
+  @override
+  String get journalTplTimelineDesc => '時間軸＋雙圖＋隨手批註';
+
+  @override
+  String get journalMix1p => '1圖·長文畫報';
+
+  @override
+  String get journalMix1pDesc => '單張主圖配刊物長隨筆';
+
+  @override
+  String get journalMix2p => '2圖·路線攻略';
+
+  @override
+  String get journalMix2pDesc => '手繪地圖配雙圖與看點';
+
+  @override
+  String get journalMix3p => '3圖·輕便簽風';
+
+  @override
+  String get journalMix3pDesc => '三圖拼貼配便簽與車票';
+
+  @override
+  String get journalMix4p => '4圖·四格照片牆';
+
+  @override
+  String get journalMix4pDesc => '四張同程瞬間搭精簡短句';
+
+  @override
+  String get journalVarMintJournal => '淺青手帳';
+
+  @override
+  String get journalVarKraftRetro => '牛皮復古';
+
+  @override
+  String get journalVarSageGuide => '松綠導覽';
+
+  @override
+  String get journalVarSageAtlas => '松綠圖誌';
+
+  @override
+  String get journalVarCreamMirror => '暖米鏡像';
+
+  @override
+  String get journalVarNewsNotes => '報刊手記';
+
+  @override
+  String get journalVarNewsDay => '報刊白晝';
+
+  @override
+  String get journalVarDarkIssue => '暗夜特刊';
+
+  @override
+  String get journalVarLinenGrid => '素白方格';
+
+  @override
+  String get journalVarWhiteGallery => '素白展陳';
+
+  @override
+  String get journalVarDarkGallery => '暗黑畫廊';
+
+  @override
+  String get journalVarNewsInstant => '暖紙拍立得';
+
+  @override
+  String get journalVarDarkRoom => '暗房黑底';
+
+  @override
+  String get journalVarKraftProof => '牛皮小樣';
+
+  @override
+  String get journalVarWhitePrint => '素白印相';
+
+  @override
+  String get journalVarKraftAir => '牛皮航空';
+
+  @override
+  String get journalVarCreamMail => '暖米郵札';
+
+  @override
+  String get journalVarMintBreeze => '淺青海風';
+
+  @override
+  String get journalVarCreamCollage => '暖米拼貼';
+
+  @override
+  String get journalVarMintMirror => '淺青鏡像';
+
+  @override
+  String get journalVarKraftMail => '牛皮郵札';
+
+  @override
+  String get journalVarCreamQuad => '暖米四格';
+
+  @override
+  String get journalVarDarkWall => '暗房膠片牆';
+
+  @override
+  String get journalVarSageMix => '松綠混搭';
+
+  @override
+  String get journalVarMintSchedule => '淺青日程';
+
+  @override
+  String get journalVarCreamSymmetry => '暖米對稱';
+
+  @override
+  String get journalVarNewsDocumentary => '報刊紀實';
+
+  @override
+  String get journalPaperMintDots => '薄荷點陣';
+
+  @override
+  String get journalPaperCreamDots => '暖米點陣';
+
+  @override
+  String get journalPaperKraftDots => '牛皮點陣';
+
+  @override
+  String get journalPaperLinenGrid => '亞麻方格';
+
+  @override
+  String get journalPaperDarkFilm => '暗房黑';
+
+  @override
+  String get journalPaperSageMatte => '鼠尾草';
+
+  @override
+  String get journalPaperNewsprint => '舊報紙';
+
+  @override
+  String get journalPaperParchmentMap => '羊皮地圖';
+
+  @override
+  String get journalPaperCyanotypeStar => '藍曬星夜';
+
+  @override
+  String get journalPaperSakuraLetter => '櫻花信箋';
+
+  @override
+  String get journalFontHandwriting => '手寫';
+
+  @override
+  String get journalFontLiterary => '文學';
+
+  @override
+  String get journalFontPlayful => '童趣';
+
+  @override
+  String get journalFontRetro => '復古';
+
+  @override
+  String get journalFramePolaroid => '拍立得';
+
+  @override
+  String get journalFrameWashiTape => '和紙膠帶';
+
+  @override
+  String get journalFrameRoundClip => '圓形裁切';
+
+  @override
+  String get journalFrameDieCut => '模切白邊';
+
+  @override
+  String get journalFrameFilmStrip => '電影膠片';
+
+  @override
+  String get journalFramePostcard => '航空明信片';
+
+  @override
+  String get journalFrameEditorialMat => '雜誌襯邊';
+
+  @override
+  String get journalTapeYellowDots => '黃點膠帶';
+
+  @override
+  String get journalTapeBlueStripes => '藍條紋';
+
+  @override
+  String get journalTapeSageKraft => '鼠尾草';
+
+  @override
+  String get journalTapeCrimsonGingham => '紅格紋';
+
+  @override
+  String get journalDoodleHeart => '愛心';
+
+  @override
+  String get journalDoodleStar => '星星';
+
+  @override
+  String get journalDoodleArrow => '箭頭';
+
+  @override
+  String get journalDoodleCompass => '指南針';
+
+  @override
+  String get journalDoodleSpark => '閃光';
+
+  @override
+  String get journalDoodlePin => '定位';
+
+  @override
+  String get journalDoodleWaxSeal => '火漆印';
+
+  @override
+  String get journalDoodleBoardingPass => '登機牌';
+
+  @override
+  String get journalDoodleDaisy => '雛菊';
+
+  @override
+  String get journalDoodlePostPigeon => '信鴿';
+
+  @override
+  String get journalDoodleStarOrbit => '星軌';
+
+  @override
+  String get journalExportPng => '匯出當前頁';
+
+  @override
+  String get journalBrushWidthFine => '細';
+
+  @override
+  String get journalBrushWidthMedium => '中';
+
+  @override
+  String get journalBrushWidthBold => '粗';
 
   @override
   String get tabArchive => '足跡';
@@ -4931,11 +5317,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String focusSessionMomentAfterSession(String summary) {
-    return '$summary（結束後可查看）';
-  }
-
-  @override
   String get focusSessionOvertime => '心流加班中';
 
   @override
@@ -5122,16 +5503,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String focusSessionEncounterUnlocked(String title) {
-    return '奇遇解鎖：$title';
-  }
-
-  @override
-  String focusSessionEncounterSubtitle(String name) {
-    return '$name · 結束後可查看明信片';
-  }
-
-  @override
   String focusSessionSettleFailed(String error) {
     return '結算失敗：$error';
   }
@@ -5146,20 +5517,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settlementDefaultTag => '靜心探索';
-
-  @override
-  String get settlementOtherMoments => '這一程的其他拾光';
-
-  @override
-  String get settlementStoredInBag => '已收入行囊';
-
-  @override
-  String settlementEncounterPostcards(int count) {
-    return '沿途奇遇明信片 ($count)';
-  }
-
-  @override
-  String get settlementEncountersCollected => '已收入奇遇圖鑑';
 
   @override
   String settlementTodayStats(int minutes, int days) {
@@ -5241,28 +5598,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get settlementSouvenirBackSemantics => '路線紀念卡背面';
-
-  @override
-  String get settlementSouvenirFrontSemantics => '路線紀念卡，輕觸翻開';
-
-  @override
-  String get settlementSouvenirDelivered => '路線紀念品已送達';
-
-  @override
-  String get settlementTapToFlip => '輕觸翻開紀念卡';
-
-  @override
-  String get settlementSouvenirBaseHint => '將自動陳列於「基地」陳列櫃中';
-
-  @override
-  String get settlementContinueBag => '收入行囊';
-
-  @override
-  String get settlementContinueSouvenir => '去「基地」陳列紀念品';
-
-  @override
-  String get settlementContinuePostcards => '去「基地」查看新奇遇明信片';
+  String get settlementContinueSouvenir => '打開旅記看看這趟旅程';
 
   @override
   String get settlementBackHome => '回到首頁';
@@ -5272,23 +5608,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settlementGenerateShareCard => '生成分享卡';
-
-  @override
-  String get settlementTodayPage => '今日一頁';
-
-  @override
-  String get settlementRoutePhotos => '路線影像';
-
-  @override
-  String get settlementSavedDiary => '已收入基地「山行日記」';
-
-  @override
-  String get settlementTripData => '本次行程資料';
-
-  @override
-  String settlementMomentSemantics(String title, String place) {
-    return '$title，$place';
-  }
 
   @override
   String get archiveLoadFailed => '專注記錄載入失敗';
@@ -5618,136 +5937,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String collectionEncounterBookTitle(int owned, int total) {
-    return '奇遇明信片冊 ($owned/$total)';
-  }
-
-  @override
-  String get collectionEncounterBookSubtitle => '基地 · 明信片架';
-
-  @override
-  String get collectionSavePostcardPng => '儲存明信片 PNG';
-
-  @override
-  String get collectionPostcardFilter => '明信片篩選';
-
-  @override
-  String get collectionFilterAll => '全部';
-
-  @override
-  String get collectionFilterWildlife => '野生生物';
-
-  @override
-  String get collectionFilterVista => '風景';
-
-  @override
-  String get collectionFilterUnlocked => '已解鎖';
-
-  @override
-  String get collectionNoUnlockedPostcards => '尚無已解鎖的明信片';
-
-  @override
-  String get collectionEncounterEmptyHint =>
-      '每次專注抵達路線沿途里程碑時，將自動收錄野生生物與山野風景明信片。';
-
-  @override
-  String get collectionBackToPostcards => '← 返回明信片架';
-
-  @override
-  String get collectionFallbackRoute => '山野路線';
-
-  @override
-  String collectionViewRoute(String route) {
-    return '查看對應路線：$route →';
-  }
-
-  @override
-  String get collectionPostcardSaved => '已儲存明信片到相簿';
-
-  @override
-  String get collectionGalleryPermissionDenied => '未獲得相簿儲存權限';
-
-  @override
-  String collectionSaveFailed(String error) {
-    return '儲存失敗：$error';
-  }
-
-  @override
-  String collectionShareFailed(String error) {
-    return '分享失敗：$error';
-  }
-
-  @override
-  String get collectionEncounterNotMetWildlife => '未邂逅生靈';
-
-  @override
-  String get collectionEncounterNotMetVista => '未邂逅勝景';
-
-  @override
-  String collectionEncounterUnlockHint(String route, String milestone) {
-    return '抵達「$route · $milestone」解鎖';
-  }
-
-  @override
-  String get collectionFallbackTrail => '山路';
-
-  @override
-  String collectionSouvenirBookTitle(int owned, int total) {
-    return '紀念品收藏冊 ($owned/$total)';
-  }
-
-  @override
-  String get collectionSouvenirBookSubtitle => '基地 · 陳列櫃';
-
-  @override
-  String get collectionBackToSouvenirs => '← 返回全部紀念品';
-
-  @override
-  String collectionViewRouteNoArrow(String route) {
-    return '查看對應路線：$route';
-  }
-
-  @override
-  String get collectionSouvenirLocked => '未獲得紀念品';
-
-  @override
-  String collectionSouvenirUnlockHint(String route) {
-    return '走完「$route」解鎖';
-  }
-
-  @override
-  String get collectionAchievementTitle => '成就圖鑑';
-
-  @override
-  String get collectionAchievementSubtitle => '壁爐微光 · 歷程印記';
-
-  @override
-  String collectionAchievementProgressSemantics(
-    String title,
-    int current,
-    int target,
-  ) {
-    return '$title進度 $current/$target';
-  }
-
-  @override
-  String get collectionPostcardWildlife => '沿途野生生物';
-
-  @override
-  String get collectionPostcardVista => '山野風光';
-
-  @override
-  String get collectionNewlyCollected => '本次新收錄';
-
-  @override
-  String collectionObtainedDate(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$dateString';
-  }
-
-  @override
   String get storeTitle => '山野商店';
 
   @override
@@ -6026,7 +6215,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settingsClearAllSubtitle => '刪除旅程、日記、照片與專注紀錄';
 
   @override
-  String get settingsClearAllMessage => '確認清除全部旅程、日記與照片？';
+  String get settingsClearAllMessage => '確認清除全部旅程資料？';
 
   @override
   String get settingsClearAllConfirm => '清除';
@@ -6065,42 +6254,189 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settingsFooterTagline => '純淨無社群 · 隱私零位置蒐集';
 
   @override
-  String get onboardingSlide1Kicker => 'FOCUSTRAIL · 專注徒步';
+  String get onboardingCoverTitle => '少一點喧囂，\n多一步山野。';
 
   @override
-  String get onboardingSlide1Title => '讓每一次專注\n都走在真實的路上';
+  String get onboardingCoverBody => '一本會隨你走路的手記。每一次專注，都是路上的一頁。';
 
   @override
-  String get onboardingSlide1Body =>
-      '選擇一條真實世界健行路線。開始專注，螢幕上的旅人便沿 1:1 地圖軌跡一步步向前行進。';
+  String get onboardingCoverFootnote => '無需註冊 · 不蒐集位置';
 
   @override
-  String get onboardingSlide2Kicker => '1 分鐘 = 100 公尺';
+  String get onboardingCoverVolume => '第一卷';
 
   @override
-  String get onboardingSlide2Title => '溫和的斷點保留\n不設焦慮懲罰';
+  String get onboardingCoverCta => '翻開第一頁';
 
   @override
-  String get onboardingSlide2Body =>
-      '短暫切出 20 秒內無懲罰；中途放棄也會保留已走斷點。隨時停下紮營，下次從原地繼續出發。';
+  String get onboardingRouteKicker => '選路';
 
   @override
-  String get onboardingSlide3Kicker => '零門檻 · 本機優先';
+  String get onboardingRouteTitle => '先選一條\n真實的路';
 
   @override
-  String get onboardingSlide3Title => '無需註冊與定位\n把山野收進你的基地';
+  String get onboardingRouteBody => '武功山、富士山、TMB——路線來自真實軌跡，不是虛擬風景。';
 
   @override
-  String get onboardingSlide3Body =>
-      '走完路線解鎖專屬紀念品，陳列在 2.5D 室內基地。專注結束提醒僅作本機提示，不蒐集任何位置隱私。';
+  String get onboardingRouteChip => '真實軌跡';
 
   @override
-  String onboardingInitFailed(String error) {
-    return '初始化失敗，請重試（$error）';
+  String get onboardingRouteMistName => '武功山';
+
+  @override
+  String get onboardingRouteMistMeta => '龍山村 · 江西';
+
+  @override
+  String get onboardingRouteFujiName => '富士山';
+
+  @override
+  String get onboardingRouteFujiMeta => '吉田線 · 日本';
+
+  @override
+  String get onboardingRouteTmbName => '環白朗峰';
+
+  @override
+  String get onboardingRouteTmbMeta => 'TMB · 法國';
+
+  @override
+  String get onboardingConvertKicker => '換算';
+
+  @override
+  String get onboardingConvertTitle => '一分鐘，\n一百公尺';
+
+  @override
+  String get onboardingConvertBody => '專注時，旅者沿著真實路線前進。25 分鐘，就是 2.50 公里。';
+
+  @override
+  String get onboardingConvertClockLabel => '專注時長';
+
+  @override
+  String get onboardingConvertDistanceLabel => '行進距離';
+
+  @override
+  String get onboardingConvertNote => '1 分鐘 = 100 公尺 · 由專注時長驅動';
+
+  @override
+  String get onboardingGraceKicker => '寬限';
+
+  @override
+  String get onboardingGraceTitle => '離開一下\n進度還在';
+
+  @override
+  String get onboardingGraceBody => '20 秒內切出不記分心；中途停下也會儲存斷點，下次從原地繼續。';
+
+  @override
+  String get onboardingGraceLive => '專注中';
+
+  @override
+  String get onboardingGraceRoute => '武功山 · 發雲界';
+
+  @override
+  String onboardingGraceAway(int seconds) {
+    return '已切出 ${seconds}s';
   }
 
   @override
-  String get onboardingStart => '踏上旅程';
+  String onboardingGraceProgress(int percent) {
+    return '已走 $percent%';
+  }
+
+  @override
+  String onboardingGraceRemaining(String distance) {
+    return '距終點 $distance km';
+  }
+
+  @override
+  String get onboardingCollectKicker => '收錄';
+
+  @override
+  String get onboardingCollectTitle => '走過的路\n會留下來';
+
+  @override
+  String get onboardingCollectBody => '照片、奇遇與紀念品，自動收進這一卷手記。';
+
+  @override
+  String get onboardingCollectCaption => '日出 · 發雲界';
+
+  @override
+  String get onboardingCollectTagPhoto => '照片';
+
+  @override
+  String get onboardingCollectTagEncounter => '奇遇';
+
+  @override
+  String get onboardingCollectTagKeepsake => '紀念品';
+
+  @override
+  String get onboardingCollectStamp => '紀念';
+
+  @override
+  String get onboardingPrivacyKicker => '隱私';
+
+  @override
+  String get onboardingPrivacyTitle => '只記路程\n不記你的位置';
+
+  @override
+  String get onboardingPrivacyBody => '不請求定位、不需要帳號，所有記錄只留在這台裝置上。';
+
+  @override
+  String get onboardingPrivacyStart => '起點';
+
+  @override
+  String get onboardingPrivacyEnd => '終點';
+
+  @override
+  String get onboardingPrivacyPoint1Title => '零位置蒐集';
+
+  @override
+  String get onboardingPrivacyPoint1Body => '不請求定位權限，行進只由專注時長驅動';
+
+  @override
+  String get onboardingPrivacyPoint2Title => '無需帳號';
+
+  @override
+  String get onboardingPrivacyPoint2Body => '打開就能走，沒有註冊和登入';
+
+  @override
+  String get onboardingPrivacyPoint3Title => '僅存本機';
+
+  @override
+  String get onboardingPrivacyPoint3Body => '記錄留在這台裝置上，不上傳';
+
+  @override
+  String get onboardingBeginKicker => '開始';
+
+  @override
+  String get onboardingBeginTitle => '第一段旅程\n從這裡開始';
+
+  @override
+  String get onboardingBeginBody => '我們已經為你翻開第一頁。只差你走出第一步。';
+
+  @override
+  String get onboardingBeginFootnote => '可在「設定 · 重看引導」再次查看';
+
+  @override
+  String onboardingBeginEntry(String distance) {
+    return '今天，我走了 $distance 公里。';
+  }
+
+  @override
+  String get onboardingBeginSign => '第一卷 · 第 1 頁';
+
+  @override
+  String get onboardingBeginStamp => '第一卷';
+
+  @override
+  String get onboardingBeginNotifyTitle => '專注結束時提醒我';
+
+  @override
+  String get onboardingBeginNotifyBody => '僅本機提醒，可隨時關閉';
+
+  @override
+  String get onboardingBeginCta => '開始第一段旅程';
+
+  @override
+  String get onboardingBackSemantics => '返回上一頁';
 
   @override
   String get onboardingContinue => '繼續';
@@ -6112,28 +6448,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get onboardingSkip => '跳過';
 
   @override
-  String get onboardingRuleTitle => '專注換算';
-
-  @override
-  String get onboardingRuleTier => '標準檔位';
-
-  @override
-  String get onboardingRuleHint => '寬限期 20 秒內切出不計分心 · 斷點座標自動儲存';
-
-  @override
-  String get onboardingNoLocationTitle => '無需定位權限';
-
-  @override
-  String get onboardingNoLocationBody => '純專注時長驅動 · 零位置蒐集';
-
-  @override
   String get onboardingNotifySemantics => '開啟專注結束通知';
-
-  @override
-  String get onboardingNotifyEnabled => '已開啟專注結束提醒';
-
-  @override
-  String get onboardingNotifyAction => '開啟專注結束通知（選填）';
 
   @override
   String get onboardingNotifyDenied => '未取得通知權限，可稍後在系統設定中開啟';
@@ -6148,9 +6463,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settingsReplayConfirmMessage => '將回到引導頁重新走一遍流程，既有資料不受影響。';
 
   @override
-  String get onboardingNotifyGrant => '授權';
-
-  @override
   String onboardingPageSemantics(int page) {
     return '第 $page 頁';
   }
@@ -6163,18 +6475,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get commonDeleteFailed => '刪除失敗，請重試';
-
-  @override
-  String get cabinDeleteJournalTitle => '刪除這篇隨記？';
-
-  @override
-  String get cabinDeleteJournalMessage => '刪除後無法復原。';
-
-  @override
-  String get cabinDeletePhotoTitle => '刪除這張照片？';
-
-  @override
-  String get cabinDeletePhotoMessage => '刪除後無法復原。';
 
   @override
   String get commonSave => '儲存';
@@ -7081,935 +7381,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get partySettleSaveToGallery => '儲存到相簿';
 
   @override
-  String get cabinBaseTierForest => '林間基地';
-
-  @override
-  String get cabinBaseTierRidge => '山脊基地';
-
-  @override
-  String get cabinBaseTierCloud => '雲端基地';
-
-  @override
-  String cabinBaseTitle(String nickname) {
-    return '$nickname的基地';
-  }
-
-  @override
-  String get cabinBaseSubtitle => 'CozyRoom 臥室 · 基地檔案';
-
-  @override
-  String get cabinBaseSpecLabel => '當前基地規格';
-
-  @override
-  String cabinBaseLevelTitle(int level, String tier) {
-    return 'Lv.$level · $tier';
-  }
-
-  @override
-  String cabinFireplaceLevel(int level) {
-    return '壁爐 Lv.$level';
-  }
-
-  @override
-  String get cabinDayNightNight => '當前晝夜：星夜';
-
-  @override
-  String get cabinDayNightDay => '當前晝夜：白晝';
-
-  @override
-  String get cabinBedroomFixedDaylight => '臥室場景保持固定白天';
-
-  @override
-  String get cabinOwnerLabel => '基地主人稱呼';
-
-  @override
-  String get cabinTotalFocus => '累計專注';
-
-  @override
-  String get cabinTotalDistance => '累計里程';
-
-  @override
-  String get cabinRoutesCompleted => '完成路線';
-
-  @override
-  String cabinStreakDays(int days) {
-    return '$days 天';
-  }
-
-  @override
-  String get cabinStreakLabel => '連續專注';
-
-  @override
-  String get cabinIndexTitle => 'FocusTrail 基地索引';
-
-  @override
-  String get cabinIndexJournal => '山行日記';
-
-  @override
-  String get cabinIndexPhotos => '旅途照片';
-
-  @override
-  String get cabinIndexSouvenirs => '紀念品收藏冊';
-
-  @override
-  String get cabinIndexAchievements => '成就圖鑑';
-
-  @override
-  String get cabinIndexEncounters => '奇遇明信片冊 · 沿途野生物與風景';
-
-  @override
-  String get cabinIndexFootnote => 'FocusTrail 累計資料保留在基地檔案；CozyRoom 臥室家具可自由佈置';
-
-  @override
-  String get cabinBaseRecentPhotoFallback => '沿途照片';
-
-  @override
-  String get cabinMoodCalm => '沉靜心流';
-
-  @override
-  String get cabinMoodUpright => '充實舒展';
-
-  @override
-  String get cabinMoodSteady => '從容蓄力';
-
-  @override
-  String get cabinMoodClear => '豁然開朗';
-
-  @override
-  String get cabinMoodTired => '微倦紮營';
-
-  @override
-  String get cabinWeatherClearBreeze => '晴朗微風';
-
-  @override
-  String get cabinWeatherRidgeMist => '山脊薄霧';
-
-  @override
-  String get cabinWeatherCloudSea => '雲海初開';
-
-  @override
-  String get cabinWeatherStarryCold => '星夜清寒';
-
-  @override
-  String get cabinWeatherForestRain => '林間細雨';
-
-  @override
-  String cabinJournalTitleCount(int count) {
-    return '山行日記 ($count)';
-  }
-
-  @override
-  String get cabinJournalSubtitle => '書桌 · 旅途日記本';
-
-  @override
-  String get cabinJournalBackToRead => '返回閱讀';
-
-  @override
-  String get cabinJournalWriteNew => '寫一篇日記';
-
-  @override
-  String get cabinFieldRoute => '關聯路線';
-
-  @override
-  String get cabinFieldTitle => '日記標題';
-
-  @override
-  String get cabinJournalTitlePlaceholder => '例如：翻過山脊後的靜謐黃昏';
-
-  @override
-  String get cabinFieldMood => '心境';
-
-  @override
-  String get cabinFieldWeather => '天氣';
-
-  @override
-  String get cabinFieldBody => '日記正文';
-
-  @override
-  String get cabinJournalBodyPlaceholder => '寫下這段專注旅程的心緒、斷點時刻或靈感片段…';
-
-  @override
-  String get cabinJournalSave => '闔上日記本並儲存';
-
-  @override
-  String get cabinJournalAll => '全部日記';
-
-  @override
-  String get cabinJournalEmptyTitle => '書桌上還沒有這一線的筆記';
-
-  @override
-  String get cabinJournalEmptyBody => '點擊右上角「寫一篇日記」，記錄每次專注走過的山路。';
-
-  @override
-  String get cabinJournalValidation => '請填寫日記標題和正文內容';
-
-  @override
-  String cabinJournalRouteLink(String route) {
-    return '路線：$route →';
-  }
-
-  @override
-  String cabinJournalCardMeta(String date, String mood, String weather) {
-    return '$date · $mood · $weather';
-  }
-
-  @override
-  String cabinJournalDate(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$dateString';
-  }
-
-  @override
-  String get cabinPhotoPresetMeadow => '武功山草甸';
-
-  @override
-  String get cabinPhotoPresetValley => '山谷秋林';
-
-  @override
-  String get cabinPhotoPresetSnowline => '雪線礫石';
-
-  @override
-  String get cabinPhotoPresetFir => '冷杉晨霧';
-
-  @override
-  String cabinPhotoTitleCount(int count) {
-    return '山野相簿 ($count)';
-  }
-
-  @override
-  String get cabinPhotoSubtitle => '旅途照片 · 記憶定格';
-
-  @override
-  String get cabinPhotoBackToAlbum => '返回相簿';
-
-  @override
-  String get cabinPhotoAddNew => '掛上新照片';
-
-  @override
-  String get cabinFieldPhotoScene => '選擇照片畫面';
-
-  @override
-  String get cabinFieldLocation => '地點標註';
-
-  @override
-  String get cabinPhotoLocationPlaceholder => '例如：四姑娘山 · 長坪溝';
-
-  @override
-  String get cabinFieldElevation => '海拔 (m)';
-
-  @override
-  String get cabinFieldCaption => '照片配文';
-
-  @override
-  String get cabinPhotoCaptionPlaceholder => '寫下這張照片背後的風景與時刻…';
-
-  @override
-  String get cabinPhotoSave => '掛到旅途照片';
-
-  @override
-  String get cabinPhotoBackToList => '← 返回照片列表';
-
-  @override
-  String get cabinPhotoRemove => '取下照片';
-
-  @override
-  String cabinPhotoElevation(int elevation) {
-    return '${elevation}m';
-  }
-
-  @override
-  String cabinPhotoMonthDay(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$dateString';
-  }
-
-  @override
-  String cabinPhotoElevationDate(String elevation, String date) {
-    return '$elevation · $date';
-  }
-
-  @override
-  String cabinPhotoRouteLink(String route) {
-    return '所屬路線：$route →';
-  }
-
-  @override
-  String get cabinPhotoEmptyTitle => '還沒有旅途照片';
-
-  @override
-  String get cabinPhotoEmptyBody => '點擊右上角「掛上新照片」，收藏沿途定格的山野光影。';
-
-  @override
-  String get cabinPhotoValidation => '請填寫拍攝地點與照片配文';
-
-  @override
-  String get cozyFurnitureTypeWardrobe => '木質衣櫃';
-
-  @override
-  String get cozyFurnitureTypeDrawer => '三層抽屜櫃';
-
-  @override
-  String get cozyFurnitureTypeDeskDiary => '書桌與日記本';
-
-  @override
-  String get cozyFurnitureTypeBed => '舒適單人床';
-
-  @override
-  String get cozyFurnitureTypeLamp => '暖光檯燈';
-
-  @override
-  String get cozyFurnitureTypePlant => '龜背芋盆栽';
-
-  @override
-  String get cozyFurnitureTypeRug => '幾何編織地毯';
-
-  @override
-  String get cozyRoomProfileLoadFailed => '臥室資料載入失敗';
-
-  @override
-  String get cozyRoomFurnitureLoadFailed => '家具資料載入失敗';
-
-  @override
-  String cozyRoomSelected(String name) {
-    return '已選取 $name';
-  }
-
-  @override
-  String get cozyFurnitureFallback => '家具';
-
-  @override
-  String get cozyFeedbackWardrobe => '開啟衣櫃換裝 ✨';
-
-  @override
-  String get cozyFeedbackDrawer => '翻看抽屜收藏品 ✨';
-
-  @override
-  String get cozyFeedbackDiary => '翻開日記本 ✎';
-
-  @override
-  String get cozyFeedbackBed => '軟綿綿的枕頭～';
-
-  @override
-  String get cozyFeedbackPlant => '綠意生機盎然';
-
-  @override
-  String get cozyFeedbackRug => '暖色幾何地毯';
-
-  @override
-  String get cozyCharacterLineHappy => '今天心情真不錯！';
-
-  @override
-  String get cozyCharacterLineOutfit => '去衣櫃換身新衣服吧';
-
-  @override
-  String get cozyCharacterLineDiary => '記得寫篇日記喔';
-
-  @override
-  String get cozyFeedbackActionFailed => '操作失敗，請重試';
-
-  @override
-  String get cozyFeedbackMoved => '已移動位置';
-
-  @override
-  String get cozyFeedbackOutOfBounds => '只能移動到房間格線內';
-
-  @override
-  String get cozyFeedbackOccupied => '這裡已有家具，請換一個位置';
-
-  @override
-  String get cozyFeedbackNotFound => '找不到這件家具';
-
-  @override
-  String get cozyFeedbackFlipped => '已切換朝向';
-
-  @override
-  String get cozyFeedbackLayoutReset => '已恢復預設佈局';
-
-  @override
-  String get cozyFeedbackLampOn => '暖光檯燈已開啟';
-
-  @override
-  String get cozyFeedbackLampOff => '暖光檯燈已關閉';
-
-  @override
-  String get cozySceneLoading => '場景載入中…';
-
-  @override
-  String get cozySceneLoadFailed => '場景資源載入失敗';
-
-  @override
-  String cozySceneSemanticsLabel(String items) {
-    return 'CozyRoom 臥室場景：$items';
-  }
-
-  @override
-  String cozySceneSemanticsJoin(String leading, String last) {
-    return '$leading和$last';
-  }
-
-  @override
-  String get cozySceneSemanticsSeparator => '、';
-
-  @override
-  String get cozySceneFurnitureWardrobe => '木質衣櫃';
-
-  @override
-  String get cozySceneFurnitureDeskDiary => '書桌日記';
-
-  @override
-  String get cozySceneFurnitureDrawer => '抽屜櫃';
-
-  @override
-  String get cozySceneFurnitureBed => '床';
-
-  @override
-  String get cozySceneFurnitureLamp => '暖光檯燈';
-
-  @override
-  String get cozySceneFurniturePlant => '盆栽';
-
-  @override
-  String get cozySceneFurnitureRug => '地毯';
-
-  @override
-  String get cozySceneInteractiveSemantics => 'CozyRoom 互動臥室場景';
-
-  @override
-  String cozySceneFurnitureLampOn(String name) {
-    return '$name，已開啟';
-  }
-
-  @override
-  String cozySceneFurnitureLampOff(String name) {
-    return '$name，已關閉';
-  }
-
-  @override
-  String get cozySceneCharacter => '臥室角色';
-
-  @override
-  String get cozyChestEmpty => '目前沒有可開啟的寶箱，完成專注可獲得新寶箱。';
-
-  @override
-  String get cozyChestFailed => '開啟寶箱失敗，請重試';
-
-  @override
-  String get cozyChestOpen => '開啟寶箱';
-
-  @override
-  String get cozyChestTitle => '開啟驚喜寶箱';
-
-  @override
-  String get cozyChestSubtitle => '小小的獎勵，給認真生活的你';
-
-  @override
-  String cozyChestCoins(int coins) {
-    return '+$coins 金幣';
-  }
-
-  @override
-  String get cozyChestWallet => '已放入你的臥室錢包';
-
-  @override
-  String get cozyChestNewCollectible => '還解鎖了一件新收藏品';
-
-  @override
-  String get cozyChestClaim => '收下獎勵';
-
-  @override
-  String get cozyCollectiblesTitle => '臥室收藏品';
-
-  @override
-  String get cozyCollectiblesSubtitle => '抽屜珍藏與山行紀念 · 唯讀合併展示';
-
-  @override
-  String get cozyCollectiblesLoadFailed => '收藏品載入失敗';
-
-  @override
-  String get cozyCollectiblesTrail => '山行紀念';
-
-  @override
-  String get cozyCollectiblesProgressTitle => '收藏進度';
-
-  @override
-  String cozyCollectiblesProgress(
-    int cozyOwned,
-    int cozyTotal,
-    int trailOwned,
-    int trailTotal,
-  ) {
-    return '臥室 $cozyOwned/$cozyTotal · 山行 $trailOwned/$trailTotal';
-  }
-
-  @override
-  String get cozyCollectiblesCozyUnlockHint => '可用金幣解鎖';
-
-  @override
-  String get cozyCollectiblesTrailSectionHint => '路線完成後的唯讀收藏';
-
-  @override
-  String get cozyCollectibleOwned => '已獲得';
-
-  @override
-  String get cozyCollectibleLocked => '未獲得';
-
-  @override
-  String cozySouvenirSemantics(String name, String state) {
-    return '$name，$state，山行紀念，唯讀';
-  }
-
-  @override
-  String get cozySouvenirLockedTitle => '未獲得紀念品';
-
-  @override
-  String cozySouvenirUnlockHint(String route) {
-    return '走完「$route」解鎖';
-  }
-
-  @override
-  String cozySouvenirLockedBody(String route) {
-    return '走完「$route」後，這件紀念品會出現在山行紀念收藏中。';
-  }
-
-  @override
-  String get cozyCollectibleReadOnly => '唯讀檢視';
-
-  @override
-  String cozyCollectibleSemanticsUnlocked(String name) {
-    return '$name，已解鎖';
-  }
-
-  @override
-  String cozyCollectibleSemanticsPrice(String name, int price) {
-    return '$name，$price 金幣解鎖';
-  }
-
-  @override
-  String cozyCollectiblePrice(int price) {
-    return '$price 金幣解鎖';
-  }
-
-  @override
-  String cozyCollectibleBalance(int coins) {
-    return '目前餘額 $coins';
-  }
-
-  @override
-  String get cozyCollectibleKeep => '收好';
-
-  @override
-  String cozyCollectibleUnlockFor(int price) {
-    return '花 $price 金幣解鎖';
-  }
-
-  @override
-  String cozyCollectibleCoinsShort(int price) {
-    return '金幣不足（$price）';
-  }
-
-  @override
-  String cozyCollectibleUnlockedToast(String name) {
-    return '已解鎖$name';
-  }
-
-  @override
-  String get cozyCollectibleAlreadyUnlocked => '這件收藏品已經解鎖';
-
-  @override
-  String get cozyCollectibleInsufficientCoins => '金幣不足，再存一下吧';
-
-  @override
-  String get cozyCollectibleNotFound => '找不到這件收藏品';
-
-  @override
-  String get cozyCollectibleUnlockFailed => '解鎖失敗，請重試';
-
-  @override
-  String get cozyBaseTitle => '基地';
-
-  @override
-  String get cozyBaseImmersiveOpen => '沉浸檢視房間';
-
-  @override
-  String get cozyBaseMenuOpen => '開啟基地更多入口';
-
-  @override
-  String get cozyBaseRoomTitle => '我的小屋';
-
-  @override
-  String get cozyBaseEditTitle => '佈置房間';
-
-  @override
-  String get cozyBaseImmersiveClose => '退出沉浸檢視';
-
-  @override
-  String get cozyBaseBuildClose => '退出佈置模式';
-
-  @override
-  String get cozyBaseResetCamera => '重設視角';
-
-  @override
-  String get cozyBaseSelectFurniture => '選擇一件家具';
-
-  @override
-  String get cozyBaseBuildHintNone => '點擊家具後，可透過格線移動或切換朝向。';
-
-  @override
-  String get cozyBaseBuildHintSelected => '點擊地面格線移動所選家具。';
-
-  @override
-  String get cozyBaseFlip => '切換朝向';
-
-  @override
-  String get cozyBaseOverlayUnavailable => '請在應用基地中使用此入口';
-
-  @override
-  String get cozyBaseArchiveUnavailable => '請從應用底部導覽前往足跡';
-
-  @override
-  String get cozyBaseExploreUnavailable => '請從底部導覽選擇探索';
-
-  @override
-  String get cozyBaseFocusUnavailable => '請從底部導覽回到旅程開始專注';
-
-  @override
-  String get cozyBaseResetConfirmTitle => '恢復預設臥室佈局？';
-
-  @override
-  String get cozyBaseResetConfirmBody => '目前家具位置、朝向和檯燈狀態將恢復為初始值。';
-
-  @override
-  String get cozyBaseResetConfirmAction => '恢復預設';
-
-  @override
-  String get cozyWardrobeTitle => '我的衣櫃';
-
-  @override
-  String get cozyWardrobeSubtitle => '即時預覽 · 換裝後自動同步回臥室';
-
-  @override
-  String get cozyWardrobeCategoryLabel => '服飾分類';
-
-  @override
-  String get cozyWardrobeCategoryHat => '帽子';
-
-  @override
-  String get cozyWardrobeCategoryHair => '髮型';
-
-  @override
-  String get cozyWardrobeCategoryTop => '上衣';
-
-  @override
-  String get cozyWardrobeCategoryBottom => '下著';
-
-  @override
-  String cozyWardrobeWearing(String name) {
-    return '$name，已穿戴';
-  }
-
-  @override
-  String cozyWardrobeEquipped(String name) {
-    return '已換上$name';
-  }
-
-  @override
-  String get cozyWardrobeUpdateFailed => '換裝失敗，請重試';
-
-  @override
-  String get cozyWardrobeLoadFailed => '服飾載入失敗';
-
-  @override
-  String get cozyBaseRecentTitle => '最近拾光';
-
-  @override
-  String get cozyBaseCollectionTitle => '我的陳列';
-
-  @override
-  String get cozyBaseCollectionBook => '收藏冊';
-
-  @override
-  String get cozyBaseArchiveFooter => '完整旅程記錄請前往「足跡」';
-
-  @override
-  String get cozyBaseRecentEmptyTitle => '還沒有帶回旅程內容';
-
-  @override
-  String get cozyBaseRecentEmptyBody => '完成一次專注，日記、照片和奇遇會出現在這裡。';
-
-  @override
-  String get cozyBaseMetricSouvenir => '紀念品';
-
-  @override
-  String get cozyBaseUnitSouvenir => '枚';
-
-  @override
-  String get cozyBaseNoteSouvenir => '完成路線後獲得';
-
-  @override
-  String get cozyBaseMetricEncounter => '奇遇明信片';
-
-  @override
-  String get cozyBaseUnitEncounter => '張';
-
-  @override
-  String get cozyBaseNoteEncounter => '沿途遇見的風景';
-
-  @override
-  String get cozyBaseMetricAchievement => '成就';
-
-  @override
-  String get cozyBaseNoteAchievement => '每一步都有回響';
-
-  @override
-  String get cozyBaseMetricPhotoJournal => '照片與手帳';
-
-  @override
-  String cozyBasePhotoJournalUnit(int count) {
-    return '張 · $count 篇';
-  }
-
-  @override
-  String get cozyBaseNotePhotoJournal => '在足跡中檢視全部';
-
-  @override
-  String get cozyBaseFirstTrail => '去選一條路線';
-
-  @override
-  String get cozyBaseStartFocus => '開始今日專注';
-
-  @override
-  String get cozyBasePanelCollapse => '收起最近拾光與陳列面板';
-
-  @override
-  String get cozyBasePanelExpand => '展開最近拾光與陳列面板';
-
-  @override
-  String get cozyBaseRecentDateUnknown => '時間待補充';
-
-  @override
-  String cozyBaseRecentSemantics(String kind, String title, String date) {
-    return '$kind：$title，$date';
-  }
-
-  @override
-  String get cozyBaseRecentFallbackRoute => '旅程收藏';
-
-  @override
-  String get cozyBaseLoadPartial => '部分旅程內容暫未載入，已顯示現有收藏。';
-
-  @override
-  String get cozyBaseRecentJournal => '旅程手帳';
-
-  @override
-  String get cozyBaseRecentPhoto => '沿途照片';
-
-  @override
-  String get cozyMenuTitle => '臥室基地快捷入口';
-
-  @override
-  String get cozyMenuSubtitle => 'CozyRoom 臥室功能與 FocusTrail 原有基地能力都從這裡進入。';
-
-  @override
-  String get cozyMenuSectionCozy => '我的臥室';
-
-  @override
-  String get cozyMenuWardrobeSubtitle => '更換髮型、帽子與穿搭';
-
-  @override
-  String get cozyMenuCollectiblesSubtitle => '檢視珍藏或解鎖收藏品';
-
-  @override
-  String get cozyMenuDiarySubtitle => '記錄今日小確幸';
-
-  @override
-  String get cozyMenuFurnitureTitle => '家具列表';
-
-  @override
-  String get cozyMenuFurnitureSubtitle => '鍵盤與螢幕閱讀器快捷入口';
-
-  @override
-  String get cozyMenuResetTitle => '恢復預設臥室佈局';
-
-  @override
-  String get cozyMenuResetSubtitle => '將所有家具放回初始位置';
-
-  @override
-  String get cozyMenuSectionTrail => 'FocusTrail 基地能力';
-
-  @override
-  String get cozyMenuJournalSubtitle => '旅程中的文字記錄';
-
-  @override
-  String get cozyMenuPhotoTitle => '旅途照片';
-
-  @override
-  String get cozyMenuPhotoSubtitle => '足跡裡的旅途照片';
-
-  @override
-  String get cozyMenuSouvenirTitle => '紀念品收藏冊';
-
-  @override
-  String get cozyMenuSouvenirSubtitle => '路線完成後的收藏';
-
-  @override
-  String get cozyMenuEncounterTitle => '奇遇明信片冊';
-
-  @override
-  String get cozyMenuEncounterSubtitle => '沿途野生物與風景奇遇';
-
-  @override
-  String get cozyMenuAchievementTitle => '成就圖鑑';
-
-  @override
-  String get cozyMenuAchievementSubtitle => '專注與旅程成就';
-
-  @override
-  String get cozyMenuHandbookTitle => '基地檔案';
-
-  @override
-  String get cozyMenuHandbookSubtitle => '暱稱、累計專注、里程與基地等級';
-
-  @override
-  String get cozyMenuArchiveTitle => '足跡檔案';
-
-  @override
-  String get cozyMenuArchiveSubtitle => '關閉選單後前往足跡分頁';
-
-  @override
-  String get cozyMenuShowLabels => '顯示家具標籤';
-
-  @override
-  String get cozyMenuShowLabelsSubtitle => '在場景中顯示家具名稱';
-
-  @override
-  String cozyMenuFurniturePosition(int x, int y) {
-    return '位置 $x, $y';
-  }
-
-  @override
-  String get cozyDiaryTitle => '生活日記';
-
-  @override
-  String get cozyDiarySubtitle => '生活隨記與山行日記 · 唯讀合併展示';
-
-  @override
-  String get cozyDiaryTrail => '山行日記';
-
-  @override
-  String get cozyDiaryLoadFailed => '日記載入失敗';
-
-  @override
-  String get cozyDiaryWriteNew => '寫一篇生活日記';
-
-  @override
-  String get cozyDiaryFilterAll => '全部';
-
-  @override
-  String get cozyDiaryAllRoutes => '全部路線';
-
-  @override
-  String get cozyDiaryDateUnknown => '日期未知';
-
-  @override
-  String get cozyDiaryReadOnlyNote => '山行日記為唯讀展示，請在山行日記原頁面管理。';
-
-  @override
-  String get cozyDiaryNewTitle => '記一篇新日記';
-
-  @override
-  String get cozyDiaryEditTitle => '編輯日記';
-
-  @override
-  String get cozyDiaryEditorSubtitle => '正文不能為空，標題留空會自動命名為「無題隨記」';
-
-  @override
-  String get cozyDiaryFieldTitle => '標題';
-
-  @override
-  String get cozyDiaryTitlePlaceholder => '無題隨記';
-
-  @override
-  String get cozyDiaryFieldContent => '今天發生了什麼';
-
-  @override
-  String get cozyDiaryContentPlaceholder => '寫下此刻想留住的小事…';
-
-  @override
-  String get cozyDiarySave => '儲存日記';
-
-  @override
-  String get cozyDiarySaveHint => '請先寫下正文再儲存';
-
-  @override
-  String get cozyDiarySavedToast => '日記已儲存';
-
-  @override
-  String get cozyDiaryUpdatedToast => '日記已更新';
-
-  @override
-  String get cozyDiarySaveFailedToast => '儲存失敗，請重試';
-
-  @override
-  String get cozyDiaryDeleteConfirmTitle => '刪除這篇日記？';
-
-  @override
-  String cozyDiaryDeleteConfirmBody(String title) {
-    return '「$title」刪除後無法恢復。';
-  }
-
-  @override
-  String get cozyDiaryDeletedToast => '日記已刪除';
-
-  @override
-  String get cozyDiaryDeleteFailedToast => '刪除失敗，請重試';
-
-  @override
-  String get cozyDiaryEmptyTrailTitle => '還沒有山行日記';
-
-  @override
-  String get cozyDiaryEmptyTitle => '這一欄還沒有日記';
-
-  @override
-  String get cozyDiaryEmptyTrailBody => '在山行日記原頁面記錄專注旅程';
-
-  @override
-  String get cozyDiaryEmptyBody => '寫下今天發生在小屋的故事吧';
-
-  @override
-  String get cozyDiaryWriteShort => '寫日記';
-
-  @override
-  String cozyDiaryCozyCardSemantics(String title, String mood) {
-    return '$title，$mood，編輯生活日記';
-  }
-
-  @override
-  String cozyDiaryTrailCardSemantics(String title, String mood) {
-    return '$title，山行日記，$mood，唯讀';
-  }
-
-  @override
-  String cozyDiaryDeleteLabel(String title) {
-    return '刪除$title';
-  }
-
-  @override
-  String get cozyDiaryMoodHappy => '開心';
-
-  @override
-  String get cozyDiaryMoodCalm => '平靜';
-
-  @override
-  String get cozyDiaryMoodInspired => '靈感';
-
-  @override
-  String get cozyDiaryMoodJoy => '小確幸';
-
-  @override
   String get mapOfflineIllustration => '地圖離線示意 · 軌跡與計時正常運作';
 
   @override
@@ -8098,9 +7469,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get posterPostcardFailed => '明信片產生失敗';
-
-  @override
   String posterShareFocus(int minutes, String pct) {
     return '有效專注 $minutes 分鐘 · 路線總進度 $pct%';
   }
@@ -8119,132 +7487,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get cozyCollectibleRocketName => '低多邊形火箭';
-
-  @override
-  String get cozyCollectibleRocketCategory => '桌面擺飾';
-
-  @override
-  String get cozyCollectibleRocketDescription => '紅白配色幾何小火箭，放在抽屜第一格的童年夢。';
-
-  @override
-  String get cozyCollectibleCatName => '幾何招財貓';
-
-  @override
-  String get cozyCollectibleCatCategory => '幸運好物';
-
-  @override
-  String get cozyCollectibleCatDescription => '用六個三角面拼出的奶白小貓，總在安靜地看著臥室。';
-
-  @override
-  String get cozyCollectibleVinylName => '晴空黑膠唱片';
-
-  @override
-  String get cozyCollectibleVinylCategory => '音樂記憶';
-
-  @override
-  String get cozyCollectibleVinylDescription => '封套印著斜 45° 的海浪線條，適合夜晚配著檯燈聆聽。';
-
-  @override
-  String get cozyCollectibleCameraName => '復古膠片機';
-
-  @override
-  String get cozyCollectibleCameraCategory => '旅行紀念';
-
-  @override
-  String get cozyCollectibleCameraDescription => '珊瑚橙蒙皮的低多邊形小相機，記錄生活裡的好天氣。';
-
-  @override
-  String get cozyCollectibleGlobeName => '水晶雪花球';
-
-  @override
-  String get cozyCollectibleGlobeCategory => '奇趣小物';
-
-  @override
-  String get cozyCollectibleGlobeDescription => '搖一搖就會飄起幾何雪花的小玻璃球。';
-
-  @override
-  String get cozyCollectibleTrophyName => '陽光小金杯';
-
-  @override
-  String get cozyCollectibleTrophyCategory => '成就徽章';
-
-  @override
-  String get cozyCollectibleTrophyDescription => '送給每天認真記錄心情和打理小屋的你。';
-
-  @override
-  String get cozyCollectibleCactusName => '迷你仙人掌';
-
-  @override
-  String get cozyCollectibleCactusCategory => '植物標本';
-
-  @override
-  String get cozyCollectibleCactusDescription => '陶土盆裡的低多邊形小刺球，幾乎不用澆水。';
-
-  @override
-  String get cozyCollectibleCompassName => '黃銅指南針';
-
-  @override
-  String get cozyCollectibleCompassCategory => '探險收藏';
-
-  @override
-  String get cozyCollectibleCompassDescription => '無論走到哪裡，指針總會帶你回到舒適的小窩。';
-
-  @override
-  String get cozyOutfitHatNone => '無帽子';
-
-  @override
-  String get cozyOutfitHatBeanieCoral => '珊瑚毛線帽';
-
-  @override
-  String get cozyOutfitHatCapSky => '晴空棒球帽';
-
-  @override
-  String get cozyOutfitHatCrownGold => '迷你小皇冠';
-
-  @override
-  String get cozyOutfitHatBeretMint => '薄荷貝雷帽';
-
-  @override
-  String get cozyOutfitHairBobBrown => '栗棕短髮';
-
-  @override
-  String get cozyOutfitHairSunnyBlonde => '暖陽金髮';
-
-  @override
-  String get cozyOutfitHairInkBlack => '烏黑碎髮';
-
-  @override
-  String get cozyOutfitHairBerryPink => '莓果粉髮';
-
-  @override
-  String get cozyOutfitTopCoral => '活力珊瑚橙';
-
-  @override
-  String get cozyOutfitTopSky => '晴空藍衛衣';
-
-  @override
-  String get cozyOutfitTopSunny => '檸檬奶黃衫';
-
-  @override
-  String get cozyOutfitTopMint => '清新薄荷綠';
-
-  @override
-  String get cozyOutfitTopLavender => '香芋紫針織';
-
-  @override
-  String get cozyOutfitBottomDenim => '經典牛仔藍';
-
-  @override
-  String get cozyOutfitBottomCharcoal => '極簡炭灰褲';
-
-  @override
-  String get cozyOutfitBottomKhaki => '暖沙卡其褲';
-
-  @override
-  String get cozyOutfitBottomCream => '奶油白長褲';
-
-  @override
   String planReminderTitle(String tag) {
     return '🌿 該出發了 · $tag';
   }
@@ -8253,9 +7495,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String planReminderBody(String tag, int minutes) {
     return '$tag · $minutes 分鐘，點按開始專注。';
   }
-
-  @override
-  String get cozyDiaryUntitled => '無題隨記';
 
   @override
   String focusMomentWhisper(String place) {
@@ -8309,7 +7548,774 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get tabSchedule => '⟦日程·⟧';
 
   @override
-  String get tabCabin => '⟦基地·⟧';
+  String get tabJournal => '⟦旅记·⟧';
+
+  @override
+  String get journalHubTitle => '⟦拾光旅记·⟧';
+
+  @override
+  String journalSectionPages(int count) {
+    return '⟦手账本 ($count)·····⟧';
+  }
+
+  @override
+  String get journalSectionAchievements => '⟦成就·⟧';
+
+  @override
+  String get journalCreate => '⟦创作·⟧';
+
+  @override
+  String get journalContinueDraft => '⟦继续草稿·⟧';
+
+  @override
+  String get journalNewPage => '⟦新建一页·⟧';
+
+  @override
+  String get journalEditPage => '⟦编辑此页·⟧';
+
+  @override
+  String get journalDeletePage => '⟦删除当前页··⟧';
+
+  @override
+  String get journalDeletePageTitle => '⟦删除这页手账？··⟧';
+
+  @override
+  String get journalDeletePageMessage => '⟦删除后无法恢复，已获得的成就与创作累计会保留。········⟧';
+
+  @override
+  String get journalSaving => '⟦保存中·⟧';
+
+  @override
+  String get journalSave => '⟦保存·⟧';
+
+  @override
+  String get journalSaved => '⟦已收录至总手账本···⟧';
+
+  @override
+  String get journalSaveFailed => '⟦保存失败，请重试···⟧';
+
+  @override
+  String get journalDraftSaveFailed => '⟦草稿保存失败，请检查存储空间·····⟧';
+
+  @override
+  String get journalDiscardTitle => '⟦放弃未保存的修改？···⟧';
+
+  @override
+  String get journalDiscardMessage =>
+      '⟦离开前可以先保存到总手账本；放弃后仍保留自动草稿直到下次保存。···········⟧';
+
+  @override
+  String get journalDiscard => '⟦放弃修改·⟧';
+
+  @override
+  String get journalContinueEditing => '⟦继续编辑·⟧';
+
+  @override
+  String get journalUndo => '⟦撤销·⟧';
+
+  @override
+  String get journalRedo => '⟦重做·⟧';
+
+  @override
+  String get journalNoPages => '⟦还没有已保存的手账页····⟧';
+
+  @override
+  String journalPageCounter(int current, int total) {
+    return '⟦$current / $total·······⟧';
+  }
+
+  @override
+  String get journalPreviousPage => '⟦上一页·⟧';
+
+  @override
+  String get journalNextPage => '⟦下一页·⟧';
+
+  @override
+  String get journalToolTrip => '⟦旅途·⟧';
+
+  @override
+  String get journalToolTemplate => '⟦换版·⟧';
+
+  @override
+  String get journalToolSticker => '⟦图贴·⟧';
+
+  @override
+  String get journalToolFrame => '⟦相框·⟧';
+
+  @override
+  String get journalToolBrush => '⟦画笔·⟧';
+
+  @override
+  String get journalToolStyle => '⟦样式·⟧';
+
+  @override
+  String get journalSelectRoute => '⟦选择旅途·⟧';
+
+  @override
+  String get journalRoutePending => '⟦待出发·⟧';
+
+  @override
+  String get journalRemix => '⟦随机整理·⟧';
+
+  @override
+  String get journalSameLayoutCycle => '⟦同版换风·⟧';
+
+  @override
+  String journalStyleVariantCount(int current) {
+    return '⟦样式 $current/3·····⟧';
+  }
+
+  @override
+  String get journalGenreMapGuide => '⟦导览地图·⟧';
+
+  @override
+  String get journalGenreEditorial => '⟦杂志极简·⟧';
+
+  @override
+  String get journalGenreFilm => '⟦胶片复古·⟧';
+
+  @override
+  String get journalGenreScrapbook => '⟦手账拼贴·⟧';
+
+  @override
+  String journalPhotoCountUnit(int count) {
+    return '⟦$count图···⟧';
+  }
+
+  @override
+  String get journalHasMapBadge => '⟦地图·⟧';
+
+  @override
+  String get journalPaper => '⟦纸张·⟧';
+
+  @override
+  String get journalFrame => '⟦相框·⟧';
+
+  @override
+  String get journalRotateLeft => '⟦向左旋转·⟧';
+
+  @override
+  String get journalRotateRight => '⟦向右旋转·⟧';
+
+  @override
+  String get journalLayerUp => '⟦图层上移·⟧';
+
+  @override
+  String get journalLayerDown => '⟦图层下移·⟧';
+
+  @override
+  String get journalDeleteElement => '⟦删除元素·⟧';
+
+  @override
+  String get journalEditText => '⟦编辑文字·⟧';
+
+  @override
+  String get journalTextTitle => '⟦标题·⟧';
+
+  @override
+  String get journalTextSubtitle => '⟦副标题·⟧';
+
+  @override
+  String get journalTextBody => '⟦正文·⟧';
+
+  @override
+  String get journalTextCaption => '⟦文字内容·⟧';
+
+  @override
+  String get journalTextMeta => '⟦小字 / 时间地点···⟧';
+
+  @override
+  String get journalHeading => '⟦标题·⟧';
+
+  @override
+  String get journalOk => '⟦完成·⟧';
+
+  @override
+  String get journalBrushPen => '⟦普通笔·⟧';
+
+  @override
+  String get journalBrushHighlighter => '⟦荧光笔·⟧';
+
+  @override
+  String get journalBrushUndo => '⟦撤销上一笔··⟧';
+
+  @override
+  String get journalBrushClear => '⟦清空笔迹·⟧';
+
+  @override
+  String get journalPhotos => '⟦路线图片·⟧';
+
+  @override
+  String get journalRouteImageHint => '⟦以下为路线资料图片，不是本次实拍······⟧';
+
+  @override
+  String get journalReplacePhoto => '⟦替换照片·⟧';
+
+  @override
+  String get journalAddPhoto => '⟦添加照片·⟧';
+
+  @override
+  String get journalLockedReward => '⟦领取对应成就后解锁···⟧';
+
+  @override
+  String journalLockedRewardCondition(String title, String condition) {
+    return '⟦「$title」领取后解锁：$condition·········⟧';
+  }
+
+  @override
+  String get journalLoadingRoutes => '⟦正在加载路线…··⟧';
+
+  @override
+  String get journalLoadFailed => '⟦旅记加载失败··⟧';
+
+  @override
+  String journalCorruptedPages(int count) {
+    return '⟦有 $count 页数据损坏，已暂时跳过·······⟧';
+  }
+
+  @override
+  String get journalAchDomainFocus => '⟦专注深度与时长··⟧';
+
+  @override
+  String get journalAchDomainRhythm => '⟦节律与连续··⟧';
+
+  @override
+  String get journalAchDomainRoute => '⟦路线与探索··⟧';
+
+  @override
+  String get journalAchDomainCollection => '⟦收藏与手记··⟧';
+
+  @override
+  String get journalAchClaim => '⟦领取·⟧';
+
+  @override
+  String get journalAchClaimed => '⟦已收录·⟧';
+
+  @override
+  String get journalAchGoUse => '⟦去使用·⟧';
+
+  @override
+  String journalAchProgress(String current, int target) {
+    return '⟦$current / $target·······⟧';
+  }
+
+  @override
+  String get journalTravelerRankTrail01 => '⟦初踏山路旅人··⟧';
+
+  @override
+  String get journalTravelerRankVoyager06 => '⟦山径拾光旅人··⟧';
+
+  @override
+  String get journalTravelerRankRanger12 => '⟦深林漫游行者··⟧';
+
+  @override
+  String get journalTravelerRankSummit24 => '⟦山海归途旅者··⟧';
+
+  @override
+  String get journalAchFirstStepTitle => '⟦踏上山路·⟧';
+
+  @override
+  String get journalAchFirstStepDesc => '⟦完成首次专注，开启属于你的山径之旅······⟧';
+
+  @override
+  String get journalAchTenHoursTitle => '⟦十小时长路··⟧';
+
+  @override
+  String get journalAchTenHoursDesc => '⟦累计有效专注时长达到 600 分钟······⟧';
+
+  @override
+  String get journalAchZeroDistractTitle => '⟦止水心境·⟧';
+
+  @override
+  String get journalAchZeroDistractDesc => '⟦完成 5 次全程零分心专注·····⟧';
+
+  @override
+  String get journalAchFiftyMinutesTitle => '⟦一气呵成·⟧';
+
+  @override
+  String get journalAchFiftyMinutesDesc => '⟦单次有效专注达到 50 分钟·····⟧';
+
+  @override
+  String get journalAchNinetyZenTitle => '⟦深林独行·⟧';
+
+  @override
+  String get journalAchNinetyZenDesc => '⟦同一次专注 ≥90 分钟且保持零分心······⟧';
+
+  @override
+  String get journalAchDayFourHoursTitle => '⟦山中一日·⟧';
+
+  @override
+  String get journalAchDayFourHoursDesc => '⟦单日累计有效专注达到 240 分钟······⟧';
+
+  @override
+  String get journalAchFiftySessionsTitle => '⟦步履不停·⟧';
+
+  @override
+  String get journalAchFiftySessionsDesc => '⟦累计完成 50 次专注行程·····⟧';
+
+  @override
+  String get journalAchThreeDayStreakTitle => '⟦三日不息·⟧';
+
+  @override
+  String get journalAchThreeDayStreakDesc => '⟦历史最长连续 3 个自然日有专注记录······⟧';
+
+  @override
+  String get journalAchSevenDayStreakTitle => '⟦七日山行·⟧';
+
+  @override
+  String get journalAchSevenDayStreakDesc => '⟦历史最长连续 7 个自然日有专注记录······⟧';
+
+  @override
+  String get journalAchFiveDaysWeekTitle => '⟦一周五程·⟧';
+
+  @override
+  String get journalAchFiveDaysWeekDesc => '⟦任意连续 7 个自然日内有 5 天专注·······⟧';
+
+  @override
+  String get journalAchDawnFocusTitle => '⟦晨光启程·⟧';
+
+  @override
+  String get journalAchDawnFocusDesc => '⟦在清晨 05:00–08:00 完成一次专注········⟧';
+
+  @override
+  String get journalAchNightFocusTitle => '⟦星夜归途·⟧';
+
+  @override
+  String get journalAchNightFocusDesc => '⟦在夜晚 22:00–02:00 完成一次专注········⟧';
+
+  @override
+  String get journalAchFirstFinishTitle => '⟦初次抵达·⟧';
+
+  @override
+  String get journalAchFirstFinishDesc => '⟦走完第 1 条真实徒步路线·····⟧';
+
+  @override
+  String get journalAchThreePeaksTitle => '⟦山脊漫游者··⟧';
+
+  @override
+  String get journalAchThreePeaksDesc => '⟦走完 3 条不同路线，或为 3 条路线保存手账········⟧';
+
+  @override
+  String get journalAchHundredKmTitle => '⟦百公里丈量··⟧';
+
+  @override
+  String get journalAchHundredKmDesc => '⟦累计徒步里程达到 100 公里·····⟧';
+
+  @override
+  String get journalAchRouteRevisitTitle => '⟦故道重逢·⟧';
+
+  @override
+  String get journalAchRouteRevisitDesc => '⟦同一条路线累计走完 5 次·····⟧';
+
+  @override
+  String get journalAchRouteSingleRunTitle => '⟦一气走完·⟧';
+
+  @override
+  String get journalAchRouteSingleRunDesc => '⟦单场专注换算里程达到该路线全程·····⟧';
+
+  @override
+  String get journalAchFiveRoutesTitle => '⟦五径通幽·⟧';
+
+  @override
+  String get journalAchFiveRoutesDesc => '⟦走完 5 条不同的徒步路线·····⟧';
+
+  @override
+  String get journalAchThousandKmTitle => '⟦千里之行·⟧';
+
+  @override
+  String get journalAchThousandKmDesc => '⟦累计徒步里程达到 1000 公里······⟧';
+
+  @override
+  String get journalAchTenStrokesTitle => '⟦落笔成痕·⟧';
+
+  @override
+  String get journalAchTenStrokesDesc => '⟦在创作台累计留下 10 条画笔笔迹······⟧';
+
+  @override
+  String get journalAchThreeExportsTitle => '⟦寄出山页·⟧';
+
+  @override
+  String get journalAchThreeExportsDesc => '⟦成功导出 3 次手账图片····⟧';
+
+  @override
+  String get journalAchFirstJournalTitle => '⟦提笔时刻·⟧';
+
+  @override
+  String get journalAchFirstJournalDesc => '⟦保存第 1 篇手账至总手账本·····⟧';
+
+  @override
+  String get journalAchTenJournalsTitle => '⟦山中日记·⟧';
+
+  @override
+  String get journalAchTenJournalsDesc => '⟦累计保存 10 篇手账····⟧';
+
+  @override
+  String get journalAchTenPhotosTitle => '⟦光影拾遗·⟧';
+
+  @override
+  String get journalAchTenPhotosDesc => '⟦当前手账页中累计收录 10 张照片······⟧';
+
+  @override
+  String get journalExportBook => '⟦导出整本长图··⟧';
+
+  @override
+  String get journalExportSuccess => '⟦手账图片已保存··⟧';
+
+  @override
+  String get journalExportFailed => '⟦导出失败，请重试···⟧';
+
+  @override
+  String get journalExporting => '⟦正在导出…··⟧';
+
+  @override
+  String get journalBookExportTitle => '⟦拾光旅行总手账本···⟧';
+
+  @override
+  String journalBookExportSubtitle(int count) {
+    return '⟦共 $count 篇旅途记录·····⟧';
+  }
+
+  @override
+  String get journalGenHighlightsTitle => '⟦看点·⟧';
+
+  @override
+  String get journalGenHike => '⟦徒步·⟧';
+
+  @override
+  String get journalGenSlowNote => '⟦注意补给，慢慢走~···⟧';
+
+  @override
+  String journalGenWeatherSlowNote(String weather) {
+    return '⟦$weather，慢慢走~·····⟧';
+  }
+
+  @override
+  String journalGenRouteDistance(String km, int elevation) {
+    return '⟦$km 公里 · $elevation 米爬升·········⟧';
+  }
+
+  @override
+  String journalGenBestSeason(String season) {
+    return '⟦最佳季节：$season·····⟧';
+  }
+
+  @override
+  String journalGenTotalDistance(String km, int elevation) {
+    return '⟦全程 $km 公里，累计爬升 $elevation 米··········⟧';
+  }
+
+  @override
+  String journalGenViaMilestones(String milestones) {
+    return '⟦途经$milestones·····⟧';
+  }
+
+  @override
+  String get journalGenMilestoneSeparator => '⟦、⟧';
+
+  @override
+  String journalGenDifficultyCaption(int difficulty, String km, int elevation) {
+    return '⟦难度 $difficulty/5 · $km 公里 · 爬升 $elevation 米。················⟧';
+  }
+
+  @override
+  String journalGenFallbackQuote(int days, String theme) {
+    return '⟦$days 天 · $theme，值得慢慢走。·········⟧';
+  }
+
+  @override
+  String journalGenFieldAtlasDay(String distance) {
+    return '⟦行迹路线 · $distance······⟧';
+  }
+
+  @override
+  String get journalGenNightEdition => '⟦ÑÍGHT ÉDÍTÍÓÑ · 夜间特刊·······⟧';
+
+  @override
+  String get journalGenTravelEssay => '⟦TRÁVÉL ÉŠŠÁÝ · 旅途随笔·······⟧';
+
+  @override
+  String journalGenTimelineDay(String day, String date) {
+    return '⟦第 $day 天 · $date······⟧';
+  }
+
+  @override
+  String get journalTplRouteGuide => '⟦路线导览版··⟧';
+
+  @override
+  String get journalTplRouteGuideDesc => '⟦路线图 + 双图 + 看点提示·····⟧';
+
+  @override
+  String get journalTplFieldAtlas => '⟦田野手绘志··⟧';
+
+  @override
+  String get journalTplFieldAtlasDesc => '⟦大地图 + 1图 + 时刻日程·····⟧';
+
+  @override
+  String get journalTplEditorial => '⟦杂志双栏画报··⟧';
+
+  @override
+  String get journalTplEditorialDesc => '⟦大画幅 + 长随笔 · 无贴纸·····⟧';
+
+  @override
+  String get journalTplGallery => '⟦极简画廊三联··⟧';
+
+  @override
+  String get journalTplGalleryDesc => '⟦3图留白网格 · 极简短句·····⟧';
+
+  @override
+  String get journalTplFilm => '⟦暗房35mm胶片···⟧';
+
+  @override
+  String get journalTplFilmDesc => '⟦暗黑底片 + 3连胶卷 + 票根······⟧';
+
+  @override
+  String get journalTplPostcard => '⟦航空明信片··⟧';
+
+  @override
+  String get journalTplPostcardDesc => '⟦邮票明信片 + 牛皮纸短札·····⟧';
+
+  @override
+  String get journalTplPolaroid => '⟦拍立得拼贴··⟧';
+
+  @override
+  String get journalTplPolaroidDesc => '⟦3图错落 + 便利贴 + 小星星······⟧';
+
+  @override
+  String get journalTplQuad => '⟦四格照片墙··⟧';
+
+  @override
+  String get journalTplQuadDesc => '⟦4图混搭框 + 车票 + 涂鸦·····⟧';
+
+  @override
+  String get journalTplTimeline => '⟦慢时光日程本··⟧';
+
+  @override
+  String get journalTplTimelineDesc => '⟦时间轴 + 双图 + 随手批注·····⟧';
+
+  @override
+  String get journalMix1p => '⟦1图·长文画报··⟧';
+
+  @override
+  String get journalMix1pDesc => '⟦单张主图配刊物长随笔····⟧';
+
+  @override
+  String get journalMix2p => '⟦2图·路线攻略··⟧';
+
+  @override
+  String get journalMix2pDesc => '⟦手绘地图配双图与看点····⟧';
+
+  @override
+  String get journalMix3p => '⟦3图·轻便签风··⟧';
+
+  @override
+  String get journalMix3pDesc => '⟦三图拼贴配便签与车票····⟧';
+
+  @override
+  String get journalMix4p => '⟦4图·四格照片墙···⟧';
+
+  @override
+  String get journalMix4pDesc => '⟦四张同程瞬间搭精简短句····⟧';
+
+  @override
+  String get journalVarMintJournal => '⟦浅青手账·⟧';
+
+  @override
+  String get journalVarKraftRetro => '⟦牛皮复古·⟧';
+
+  @override
+  String get journalVarSageGuide => '⟦松绿导览·⟧';
+
+  @override
+  String get journalVarSageAtlas => '⟦松绿图志·⟧';
+
+  @override
+  String get journalVarCreamMirror => '⟦暖米镜像·⟧';
+
+  @override
+  String get journalVarNewsNotes => '⟦报刊手记·⟧';
+
+  @override
+  String get journalVarNewsDay => '⟦报刊白昼·⟧';
+
+  @override
+  String get journalVarDarkIssue => '⟦暗夜特刊·⟧';
+
+  @override
+  String get journalVarLinenGrid => '⟦素白方格·⟧';
+
+  @override
+  String get journalVarWhiteGallery => '⟦素白展陈·⟧';
+
+  @override
+  String get journalVarDarkGallery => '⟦暗黑画廊·⟧';
+
+  @override
+  String get journalVarNewsInstant => '⟦暖纸拍立得··⟧';
+
+  @override
+  String get journalVarDarkRoom => '⟦暗房黑底·⟧';
+
+  @override
+  String get journalVarKraftProof => '⟦牛皮小样·⟧';
+
+  @override
+  String get journalVarWhitePrint => '⟦素白印相·⟧';
+
+  @override
+  String get journalVarKraftAir => '⟦牛皮航空·⟧';
+
+  @override
+  String get journalVarCreamMail => '⟦暖米邮札·⟧';
+
+  @override
+  String get journalVarMintBreeze => '⟦浅青海风·⟧';
+
+  @override
+  String get journalVarCreamCollage => '⟦暖米拼贴·⟧';
+
+  @override
+  String get journalVarMintMirror => '⟦浅青镜像·⟧';
+
+  @override
+  String get journalVarKraftMail => '⟦牛皮邮札·⟧';
+
+  @override
+  String get journalVarCreamQuad => '⟦暖米四格·⟧';
+
+  @override
+  String get journalVarDarkWall => '⟦暗房胶片墙··⟧';
+
+  @override
+  String get journalVarSageMix => '⟦松绿混搭·⟧';
+
+  @override
+  String get journalVarMintSchedule => '⟦浅青日程·⟧';
+
+  @override
+  String get journalVarCreamSymmetry => '⟦暖米对称·⟧';
+
+  @override
+  String get journalVarNewsDocumentary => '⟦报刊纪实·⟧';
+
+  @override
+  String get journalPaperMintDots => '⟦薄荷点阵·⟧';
+
+  @override
+  String get journalPaperCreamDots => '⟦暖米点阵·⟧';
+
+  @override
+  String get journalPaperKraftDots => '⟦牛皮点阵·⟧';
+
+  @override
+  String get journalPaperLinenGrid => '⟦亚麻方格·⟧';
+
+  @override
+  String get journalPaperDarkFilm => '⟦暗房黑·⟧';
+
+  @override
+  String get journalPaperSageMatte => '⟦鼠尾草·⟧';
+
+  @override
+  String get journalPaperNewsprint => '⟦旧报纸·⟧';
+
+  @override
+  String get journalPaperParchmentMap => '⟦羊皮地图·⟧';
+
+  @override
+  String get journalPaperCyanotypeStar => '⟦蓝晒星夜·⟧';
+
+  @override
+  String get journalPaperSakuraLetter => '⟦樱花信笺·⟧';
+
+  @override
+  String get journalFontHandwriting => '⟦手写·⟧';
+
+  @override
+  String get journalFontLiterary => '⟦文学·⟧';
+
+  @override
+  String get journalFontPlayful => '⟦童趣·⟧';
+
+  @override
+  String get journalFontRetro => '⟦复古·⟧';
+
+  @override
+  String get journalFramePolaroid => '⟦拍立得·⟧';
+
+  @override
+  String get journalFrameWashiTape => '⟦和纸胶带·⟧';
+
+  @override
+  String get journalFrameRoundClip => '⟦圆形裁切·⟧';
+
+  @override
+  String get journalFrameDieCut => '⟦模切白边·⟧';
+
+  @override
+  String get journalFrameFilmStrip => '⟦电影胶片·⟧';
+
+  @override
+  String get journalFramePostcard => '⟦航空明信片··⟧';
+
+  @override
+  String get journalFrameEditorialMat => '⟦杂志衬边·⟧';
+
+  @override
+  String get journalTapeYellowDots => '⟦黄点胶带·⟧';
+
+  @override
+  String get journalTapeBlueStripes => '⟦蓝条纹·⟧';
+
+  @override
+  String get journalTapeSageKraft => '⟦鼠尾草·⟧';
+
+  @override
+  String get journalTapeCrimsonGingham => '⟦红格纹·⟧';
+
+  @override
+  String get journalDoodleHeart => '⟦爱心·⟧';
+
+  @override
+  String get journalDoodleStar => '⟦星星·⟧';
+
+  @override
+  String get journalDoodleArrow => '⟦箭头·⟧';
+
+  @override
+  String get journalDoodleCompass => '⟦指南针·⟧';
+
+  @override
+  String get journalDoodleSpark => '⟦闪光·⟧';
+
+  @override
+  String get journalDoodlePin => '⟦定位·⟧';
+
+  @override
+  String get journalDoodleWaxSeal => '⟦火漆印·⟧';
+
+  @override
+  String get journalDoodleBoardingPass => '⟦登机牌·⟧';
+
+  @override
+  String get journalDoodleDaisy => '⟦雏菊·⟧';
+
+  @override
+  String get journalDoodlePostPigeon => '⟦信鸽·⟧';
+
+  @override
+  String get journalDoodleStarOrbit => '⟦星轨·⟧';
+
+  @override
+  String get journalExportPng => '⟦导出当前页··⟧';
+
+  @override
+  String get journalBrushWidthFine => '⟦细⟧';
+
+  @override
+  String get journalBrushWidthMedium => '⟦中⟧';
+
+  @override
+  String get journalBrushWidthBold => '⟦粗⟧';
 
   @override
   String get tabArchive => '⟦足迹·⟧';
@@ -8703,15 +8709,15 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get homeEditorsNote => '⟦—— 编辑手记··⟧';
 
   @override
-  String get homeOrphanSnapshotTitle => '⟦发现无法恢复的未结算记录·········⟧';
+  String get homeOrphanSnapshotTitle => '⟦发现无法恢复的未结算记录····⟧';
 
   @override
   String homeOrphanSnapshotBody(String routeId) {
-    return '⟦该路线已从目录中移除（$routeId），记录不再可恢复，可清理后继续。··················⟧';
+    return '⟦该路线已从目录中移除（$routeId），记录不再可恢复，可清理后继续。·············⟧';
   }
 
   @override
-  String get homeOrphanSnapshotDiscard => '⟦清理记录····⟧';
+  String get homeOrphanSnapshotDiscard => '⟦清理记录·⟧';
 
   @override
   String homePendingFocusDetected(String route) {
@@ -9062,11 +9068,6 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   }
 
   @override
-  String focusSessionMomentAfterSession(String summary) {
-    return '⟦$summary（结束后可查看）······⟧';
-  }
-
-  @override
   String get focusSessionOvertime => '⟦心流加班中··⟧';
 
   @override
@@ -9255,16 +9256,6 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   }
 
   @override
-  String focusSessionEncounterUnlocked(String title) {
-    return '⟦奇遇解锁：$title····⟧';
-  }
-
-  @override
-  String focusSessionEncounterSubtitle(String name) {
-    return '⟦$name · 结束后可查看明信片······⟧';
-  }
-
-  @override
   String focusSessionSettleFailed(String error) {
     return '⟦结算失败：$error····⟧';
   }
@@ -9279,20 +9270,6 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get settlementDefaultTag => '⟦静心探索·⟧';
-
-  @override
-  String get settlementOtherMoments => '⟦这一程的其他拾光···⟧';
-
-  @override
-  String get settlementStoredInBag => '⟦已收入行囊··⟧';
-
-  @override
-  String settlementEncounterPostcards(int count) {
-    return '⟦沿途奇遇明信片 ($count)······⟧';
-  }
-
-  @override
-  String get settlementEncountersCollected => '⟦已收入奇遇图鉴··⟧';
 
   @override
   String settlementTodayStats(int minutes, int days) {
@@ -9374,28 +9351,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   }
 
   @override
-  String get settlementSouvenirBackSemantics => '⟦路线纪念卡背面··⟧';
-
-  @override
-  String get settlementSouvenirFrontSemantics => '⟦路线纪念卡，轻触翻开····⟧';
-
-  @override
-  String get settlementSouvenirDelivered => '⟦路线纪念品已送达···⟧';
-
-  @override
-  String get settlementTapToFlip => '⟦轻触翻开纪念卡··⟧';
-
-  @override
-  String get settlementSouvenirBaseHint => '⟦将自动陈列于「基地」陈列柜中·····⟧';
-
-  @override
-  String get settlementContinueBag => '⟦收入行囊·⟧';
-
-  @override
-  String get settlementContinueSouvenir => '⟦去「基地」陈列纪念品····⟧';
-
-  @override
-  String get settlementContinuePostcards => '⟦去「基地」查看新奇遇明信片·····⟧';
+  String get settlementContinueSouvenir => '⟦打开旅记看看这趟旅程····⟧';
 
   @override
   String get settlementBackHome => '⟦回到首页·⟧';
@@ -9405,23 +9361,6 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get settlementGenerateShareCard => '⟦生成分享卡··⟧';
-
-  @override
-  String get settlementTodayPage => '⟦今日一页·⟧';
-
-  @override
-  String get settlementRoutePhotos => '⟦路线影像·⟧';
-
-  @override
-  String get settlementSavedDiary => '⟦已收入基地「山行日记」····⟧';
-
-  @override
-  String get settlementTripData => '⟦本次行程数据··⟧';
-
-  @override
-  String settlementMomentSemantics(String title, String place) {
-    return '⟦$title，$place·····⟧';
-  }
 
   @override
   String get archiveLoadFailed => '⟦专注记录加载失败···⟧';
@@ -9597,7 +9536,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String archiveHeatCellTagSemantics(String date, int minutes, String tag) {
-    return '⟦$date 专注 $minutes 分钟，主要标签「$tag」·········⟧';
+    return '⟦$date 专注 $minutes 分钟，主要标签「$tag」············⟧';
   }
 
   @override
@@ -9752,136 +9691,6 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   }
 
   @override
-  String collectionEncounterBookTitle(int owned, int total) {
-    return '⟦奇遇明信片册 ($owned/$total)········⟧';
-  }
-
-  @override
-  String get collectionEncounterBookSubtitle => '⟦基地 · 明信片架···⟧';
-
-  @override
-  String get collectionSavePostcardPng => '⟦保存明信片 PÑG···⟧';
-
-  @override
-  String get collectionPostcardFilter => '⟦明信片筛选··⟧';
-
-  @override
-  String get collectionFilterAll => '⟦全部·⟧';
-
-  @override
-  String get collectionFilterWildlife => '⟦野生物·⟧';
-
-  @override
-  String get collectionFilterVista => '⟦风景·⟧';
-
-  @override
-  String get collectionFilterUnlocked => '⟦已解锁·⟧';
-
-  @override
-  String get collectionNoUnlockedPostcards => '⟦暂无已解锁的明信片···⟧';
-
-  @override
-  String get collectionEncounterEmptyHint =>
-      '⟦每次专注抵达路线沿途里程碑时，将自动收录野生物与山野风景明信片。···········⟧';
-
-  @override
-  String get collectionBackToPostcards => '⟦← 返回明信片架···⟧';
-
-  @override
-  String get collectionFallbackRoute => '⟦山野路线·⟧';
-
-  @override
-  String collectionViewRoute(String route) {
-    return '⟦查看对应路线：$route →······⟧';
-  }
-
-  @override
-  String get collectionPostcardSaved => '⟦已保存明信片到相册···⟧';
-
-  @override
-  String get collectionGalleryPermissionDenied => '⟦未获得相册保存权限···⟧';
-
-  @override
-  String collectionSaveFailed(String error) {
-    return '⟦保存失败：$error····⟧';
-  }
-
-  @override
-  String collectionShareFailed(String error) {
-    return '⟦分享失败：$error····⟧';
-  }
-
-  @override
-  String get collectionEncounterNotMetWildlife => '⟦未邂逅生灵··⟧';
-
-  @override
-  String get collectionEncounterNotMetVista => '⟦未邂逅胜景··⟧';
-
-  @override
-  String collectionEncounterUnlockHint(String route, String milestone) {
-    return '⟦抵达「$route · $milestone」解锁·········⟧';
-  }
-
-  @override
-  String get collectionFallbackTrail => '⟦山路·⟧';
-
-  @override
-  String collectionSouvenirBookTitle(int owned, int total) {
-    return '⟦纪念品收藏册 ($owned/$total)········⟧';
-  }
-
-  @override
-  String get collectionSouvenirBookSubtitle => '⟦基地 · 陈列柜···⟧';
-
-  @override
-  String get collectionBackToSouvenirs => '⟦← 返回全部纪念品···⟧';
-
-  @override
-  String collectionViewRouteNoArrow(String route) {
-    return '⟦查看对应路线：$route·····⟧';
-  }
-
-  @override
-  String get collectionSouvenirLocked => '⟦未获得纪念品··⟧';
-
-  @override
-  String collectionSouvenirUnlockHint(String route) {
-    return '⟦走完「$route」解锁·····⟧';
-  }
-
-  @override
-  String get collectionAchievementTitle => '⟦成就图鉴·⟧';
-
-  @override
-  String get collectionAchievementSubtitle => '⟦壁炉微光 · 历程印记····⟧';
-
-  @override
-  String collectionAchievementProgressSemantics(
-    String title,
-    int current,
-    int target,
-  ) {
-    return '⟦$title进度 $current/$target··········⟧';
-  }
-
-  @override
-  String get collectionPostcardWildlife => '⟦沿途野生物··⟧';
-
-  @override
-  String get collectionPostcardVista => '⟦山野风光·⟧';
-
-  @override
-  String get collectionNewlyCollected => '⟦本次新收录··⟧';
-
-  @override
-  String collectionObtainedDate(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '⟦$dateString··⟧';
-  }
-
-  @override
   String get storeTitle => '⟦山野商店·⟧';
 
   @override
@@ -9955,7 +9764,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get storeUnlocked => '⟦已解锁·⟧';
 
   @override
-  String get storePriceTbd => '⟦价格待定···⟧';
+  String get storePriceTbd => '⟦价格待定·⟧';
 
   @override
   String get storeProOnly => '⟦Pró 专属··⟧';
@@ -10037,7 +9846,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get settingsReminderPermissionDenied =>
-      '⟦未获得通知权限，提醒无法送达。请到系统设置中允许通知。··········⟧';
+      '⟦未获得通知权限，提醒无法送达。请到系统设置中允许通知。·········⟧';
 
   @override
   String get settingsReminderSubtitle => '⟦到点轻提醒；专注中 / 当天已出发不打扰·······⟧';
@@ -10163,7 +9972,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get settingsClearAllSubtitle => '⟦删除旅程、日记、照片与专注记录·····⟧';
 
   @override
-  String get settingsClearAllMessage => '⟦确认清空全部旅程、日记与照片？·····⟧';
+  String get settingsClearAllMessage => '⟦确认清空全部旅程数据？····⟧';
 
   @override
   String get settingsClearAllConfirm => '⟦清空·⟧';
@@ -10202,42 +10011,191 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get settingsFooterTagline => '⟦纯净无社交 · 隐私零位置采集·····⟧';
 
   @override
-  String get onboardingSlide1Kicker => '⟦FÓÇÚŠTRÁÍL · 专注徒步······⟧';
+  String get onboardingCoverTitle => '⟦少一点喧嚣，\n多一步山野。·····⟧';
 
   @override
-  String get onboardingSlide1Title => '⟦让每一次专注\n都走在真实的路上·····⟧';
+  String get onboardingCoverBody => '⟦一本会随你走路的手记。每一次专注，都是路上的一页。·········⟧';
 
   @override
-  String get onboardingSlide1Body =>
-      '⟦选择一条真实世界徒步路线。开始专注，屏幕上的旅者便沿 1:1 地图轨迹一步步向前行进。···············⟧';
+  String get onboardingCoverFootnote => '⟦无需注册 · 不采集位置····⟧';
 
   @override
-  String get onboardingSlide2Kicker => '⟦1 分钟 = 100 米····⟧';
+  String get onboardingCoverVolume => '⟦第一卷·⟧';
 
   @override
-  String get onboardingSlide2Title => '⟦温和的断点保留\n不设焦虑惩罚·····⟧';
+  String get onboardingCoverCta => '⟦翻开第一页··⟧';
 
   @override
-  String get onboardingSlide2Body =>
-      '⟦短暂切出 20 秒内无惩罚；中途放弃也会保留已走断点。随时停下扎营，下次从原地继续出发。···············⟧';
+  String get onboardingRouteKicker => '⟦选路·⟧';
 
   @override
-  String get onboardingSlide3Kicker => '⟦零门槛 · 本地优先····⟧';
+  String get onboardingRouteTitle => '⟦先选一条\n真实的路···⟧';
 
   @override
-  String get onboardingSlide3Title => '⟦无需注册与定位\n把山野收进你的基地······⟧';
+  String get onboardingRouteBody => '⟦武功山、富士山、TMB——路线来自真实轨迹，不是虚拟风景。··········⟧';
 
   @override
-  String get onboardingSlide3Body =>
-      '⟦走完路线解锁专属纪念品，陈列在 2.5D 室内基地。专注结束提醒仅作本地提示，不采集任何位置隐私。·················⟧';
+  String get onboardingRouteChip => '⟦真实轨迹·⟧';
 
   @override
-  String onboardingInitFailed(String error) {
-    return '⟦初始化失败，请重试（$error）······⟧';
+  String get onboardingRouteMistName => '⟦武功山·⟧';
+
+  @override
+  String get onboardingRouteMistMeta => '⟦龙山村 · 江西···⟧';
+
+  @override
+  String get onboardingRouteFujiName => '⟦富士山·⟧';
+
+  @override
+  String get onboardingRouteFujiMeta => '⟦吉田线 · 日本···⟧';
+
+  @override
+  String get onboardingRouteTmbName => '⟦环勃朗峰·⟧';
+
+  @override
+  String get onboardingRouteTmbMeta => '⟦TMB · 法国···⟧';
+
+  @override
+  String get onboardingConvertKicker => '⟦换算·⟧';
+
+  @override
+  String get onboardingConvertTitle => '⟦一分钟，\n一百米···⟧';
+
+  @override
+  String get onboardingConvertBody =>
+      '⟦专注时，旅者沿着真实路线前进。25 分钟，就是 2.50 公里。···········⟧';
+
+  @override
+  String get onboardingConvertClockLabel => '⟦专注时长·⟧';
+
+  @override
+  String get onboardingConvertDistanceLabel => '⟦行进距离·⟧';
+
+  @override
+  String get onboardingConvertNote => '⟦1 分钟 = 100 米 · 由专注时长驱动········⟧';
+
+  @override
+  String get onboardingGraceKicker => '⟦宽限·⟧';
+
+  @override
+  String get onboardingGraceTitle => '⟦离开一下\n进度还在···⟧';
+
+  @override
+  String get onboardingGraceBody =>
+      '⟦20 秒内切出不记分心；中途停下也会保存断点，下次从原地继续。···········⟧';
+
+  @override
+  String get onboardingGraceLive => '⟦专注中·⟧';
+
+  @override
+  String get onboardingGraceRoute => '⟦武功山 · 发云界···⟧';
+
+  @override
+  String onboardingGraceAway(int seconds) {
+    return '⟦已切出 $secondsš·····⟧';
   }
 
   @override
-  String get onboardingStart => '⟦踏上旅程·⟧';
+  String onboardingGraceProgress(int percent) {
+    return '⟦已走 $percent%·····⟧';
+  }
+
+  @override
+  String onboardingGraceRemaining(String distance) {
+    return '⟦距终点 $distance km······⟧';
+  }
+
+  @override
+  String get onboardingCollectKicker => '⟦收录·⟧';
+
+  @override
+  String get onboardingCollectTitle => '⟦走过的路\n会留下来···⟧';
+
+  @override
+  String get onboardingCollectBody => '⟦照片、奇遇与纪念品，自动收进这一卷手记。·······⟧';
+
+  @override
+  String get onboardingCollectCaption => '⟦日出 · 发云界···⟧';
+
+  @override
+  String get onboardingCollectTagPhoto => '⟦照片·⟧';
+
+  @override
+  String get onboardingCollectTagEncounter => '⟦奇遇·⟧';
+
+  @override
+  String get onboardingCollectTagKeepsake => '⟦纪念品·⟧';
+
+  @override
+  String get onboardingCollectStamp => '⟦纪念·⟧';
+
+  @override
+  String get onboardingPrivacyKicker => '⟦隐私·⟧';
+
+  @override
+  String get onboardingPrivacyTitle => '⟦只记路程\n不记你的位置····⟧';
+
+  @override
+  String get onboardingPrivacyBody => '⟦不请求定位、不需要账号，所有记录只留在这台设备上。·········⟧';
+
+  @override
+  String get onboardingPrivacyStart => '⟦起点·⟧';
+
+  @override
+  String get onboardingPrivacyEnd => '⟦终点·⟧';
+
+  @override
+  String get onboardingPrivacyPoint1Title => '⟦零位置采集··⟧';
+
+  @override
+  String get onboardingPrivacyPoint1Body => '⟦不请求定位权限，行进只由专注时长驱动······⟧';
+
+  @override
+  String get onboardingPrivacyPoint2Title => '⟦无需账号·⟧';
+
+  @override
+  String get onboardingPrivacyPoint2Body => '⟦打开就能走，没有注册和登录·····⟧';
+
+  @override
+  String get onboardingPrivacyPoint3Title => '⟦仅存本机·⟧';
+
+  @override
+  String get onboardingPrivacyPoint3Body => '⟦记录留在这台设备上，不上传·····⟧';
+
+  @override
+  String get onboardingBeginKicker => '⟦开始·⟧';
+
+  @override
+  String get onboardingBeginTitle => '⟦第一段旅程\n从这里开始····⟧';
+
+  @override
+  String get onboardingBeginBody => '⟦我们已经为你翻开第一页。只差你走出第一步。·······⟧';
+
+  @override
+  String get onboardingBeginFootnote => '⟦可在「设置 · 重看引导」再次查看······⟧';
+
+  @override
+  String onboardingBeginEntry(String distance) {
+    return '⟦今天，我走了 $distance 公里。·······⟧';
+  }
+
+  @override
+  String get onboardingBeginSign => '⟦第一卷 · 第 1 页····⟧';
+
+  @override
+  String get onboardingBeginStamp => '⟦第一卷·⟧';
+
+  @override
+  String get onboardingBeginNotifyTitle => '⟦专注结束时提醒我···⟧';
+
+  @override
+  String get onboardingBeginNotifyBody => '⟦仅本地提醒，可随时关闭····⟧';
+
+  @override
+  String get onboardingBeginCta => '⟦开始第一段旅程··⟧';
+
+  @override
+  String get onboardingBackSemantics => '⟦返回上一页··⟧';
 
   @override
   String get onboardingContinue => '⟦继续·⟧';
@@ -10249,44 +10207,20 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get onboardingSkip => '⟦跳过·⟧';
 
   @override
-  String get onboardingRuleTitle => '⟦专注换算·⟧';
-
-  @override
-  String get onboardingRuleTier => '⟦标准档位·⟧';
-
-  @override
-  String get onboardingRuleHint => '⟦宽限期 20 秒内切出不计分心 · 断点坐标自动保存·········⟧';
-
-  @override
-  String get onboardingNoLocationTitle => '⟦无需定位权限··⟧';
-
-  @override
-  String get onboardingNoLocationBody => '⟦纯专注时长驱动 · 零位置采集·····⟧';
-
-  @override
   String get onboardingNotifySemantics => '⟦开启专注结束通知···⟧';
 
   @override
-  String get onboardingNotifyEnabled => '⟦已开启专注结束提醒···⟧';
+  String get onboardingNotifyDenied => '⟦未获得通知权限，可稍后在系统设置中开启·······⟧';
 
   @override
-  String get onboardingNotifyAction => '⟦开启专注结束通知（可选）····⟧';
+  String get onboardingInitFailedRetry => '⟦初始化失败，请重试···⟧';
 
   @override
-  String get onboardingNotifyDenied => '⟦未获得通知权限，可稍后在系统设置中开启··········⟧';
-
-  @override
-  String get onboardingInitFailedRetry => '⟦初始化失败，请重试······⟧';
-
-  @override
-  String get settingsReplayConfirmTitle => '⟦重看首次引导？·····⟧';
+  String get settingsReplayConfirmTitle => '⟦重看首次引导？··⟧';
 
   @override
   String get settingsReplayConfirmMessage =>
-      '⟦将回到引导页重新走一遍流程，已有数据不受影响。················⟧';
-
-  @override
-  String get onboardingNotifyGrant => '⟦授权·⟧';
+      '⟦将回到引导页重新走一遍流程，已有数据不受影响。········⟧';
 
   @override
   String onboardingPageSemantics(int page) {
@@ -10297,22 +10231,10 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get onboardingPreparing => '⟦正在准备…··⟧';
 
   @override
-  String get commonSaveFailed => '⟦保存失败，请重试·····⟧';
+  String get commonSaveFailed => '⟦保存失败，请重试···⟧';
 
   @override
-  String get commonDeleteFailed => '⟦删除失败，请重试·····⟧';
-
-  @override
-  String get cabinDeleteJournalTitle => '⟦删除这篇随记？······⟧';
-
-  @override
-  String get cabinDeleteJournalMessage => '⟦删除后无法恢复。······⟧';
-
-  @override
-  String get cabinDeletePhotoTitle => '⟦删除这张照片？······⟧';
-
-  @override
-  String get cabinDeletePhotoMessage => '⟦删除后无法恢复。······⟧';
+  String get commonDeleteFailed => '⟦删除失败，请重试···⟧';
 
   @override
   String get commonSave => '⟦保存·⟧';
@@ -10524,7 +10446,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String scheduleOvernightTime(String time) {
-    return '⟦次日 $time·⟧';
+    return '⟦次日 $time···⟧';
   }
 
   @override
@@ -11006,13 +10928,13 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get partyCreateMissingRoute => '⟦路线不存在或已下架···⟧';
 
   @override
-  String get partyWaitingExpired => '⟦房间已超时关闭，可重新发起·······⟧';
+  String get partyWaitingExpired => '⟦房间已超时关闭，可重新发起·····⟧';
 
   @override
   String get partyWaitingCodeCopied => '⟦邀请码已复制··⟧';
 
   @override
-  String get partyWaitingShareGenerated => '⟦分享功能即将上线，可先复制邀请码·········⟧';
+  String get partyWaitingShareGenerated => '⟦分享功能即将上线，可先复制邀请码······⟧';
 
   @override
   String get partyWaitingInvalid => '⟦房间已失效··⟧';
@@ -11221,937 +11143,6 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get partySettleSaveToGallery => '⟦保存到相册··⟧';
 
   @override
-  String get cabinBaseTierForest => '⟦林间基地·⟧';
-
-  @override
-  String get cabinBaseTierRidge => '⟦山脊基地·⟧';
-
-  @override
-  String get cabinBaseTierCloud => '⟦云端基地·⟧';
-
-  @override
-  String cabinBaseTitle(String nickname) {
-    return '⟦$nickname的基地·····⟧';
-  }
-
-  @override
-  String get cabinBaseSubtitle => '⟦ÇóžýRóóm 卧室 · 基地档案······⟧';
-
-  @override
-  String get cabinBaseSpecLabel => '⟦当前基地规格··⟧';
-
-  @override
-  String cabinBaseLevelTitle(int level, String tier) {
-    return '⟦Lv.$level · $tier·······⟧';
-  }
-
-  @override
-  String cabinFireplaceLevel(int level) {
-    return '⟦壁炉 Lv.$level·····⟧';
-  }
-
-  @override
-  String get cabinDayNightNight => '⟦当前昼夜：星夜··⟧';
-
-  @override
-  String get cabinDayNightDay => '⟦当前昼夜：白昼··⟧';
-
-  @override
-  String get cabinBedroomFixedDaylight => '⟦卧室场景保持固定白天····⟧';
-
-  @override
-  String get cabinOwnerLabel => '⟦基地主人称呼··⟧';
-
-  @override
-  String get cabinTotalFocus => '⟦累计专注·⟧';
-
-  @override
-  String get cabinTotalDistance => '⟦累计里程·⟧';
-
-  @override
-  String get cabinRoutesCompleted => '⟦完成路线·⟧';
-
-  @override
-  String cabinStreakDays(int days) {
-    return '⟦$days 天···⟧';
-  }
-
-  @override
-  String get cabinStreakLabel => '⟦连续专注·⟧';
-
-  @override
-  String get cabinIndexTitle => '⟦FóçúšTráíl 基地索引·····⟧';
-
-  @override
-  String get cabinIndexJournal => '⟦山行日记·⟧';
-
-  @override
-  String get cabinIndexPhotos => '⟦旅途照片·⟧';
-
-  @override
-  String get cabinIndexSouvenirs => '⟦纪念品收藏册··⟧';
-
-  @override
-  String get cabinIndexAchievements => '⟦成就图鉴·⟧';
-
-  @override
-  String get cabinIndexEncounters => '⟦奇遇明信片册 · 沿途野生物与风景······⟧';
-
-  @override
-  String get cabinIndexFootnote =>
-      '⟦FóçúšTráíl 累计数据保留在基地档案；ÇóžýRóóm 卧室家具可自由布置··············⟧';
-
-  @override
-  String get cabinBaseRecentPhotoFallback => '⟦沿途照片·⟧';
-
-  @override
-  String get cabinMoodCalm => '⟦沉静心流·⟧';
-
-  @override
-  String get cabinMoodUpright => '⟦充实舒展·⟧';
-
-  @override
-  String get cabinMoodSteady => '⟦从容蓄力·⟧';
-
-  @override
-  String get cabinMoodClear => '⟦豁然开朗·⟧';
-
-  @override
-  String get cabinMoodTired => '⟦微倦扎营·⟧';
-
-  @override
-  String get cabinWeatherClearBreeze => '⟦晴朗微风·⟧';
-
-  @override
-  String get cabinWeatherRidgeMist => '⟦山脊薄雾·⟧';
-
-  @override
-  String get cabinWeatherCloudSea => '⟦云海初开·⟧';
-
-  @override
-  String get cabinWeatherStarryCold => '⟦星夜清寒·⟧';
-
-  @override
-  String get cabinWeatherForestRain => '⟦林间细雨·⟧';
-
-  @override
-  String cabinJournalTitleCount(int count) {
-    return '⟦山行日记 ($count)·····⟧';
-  }
-
-  @override
-  String get cabinJournalSubtitle => '⟦书桌 · 旅途日记本····⟧';
-
-  @override
-  String get cabinJournalBackToRead => '⟦返回阅读·⟧';
-
-  @override
-  String get cabinJournalWriteNew => '⟦写一篇日记··⟧';
-
-  @override
-  String get cabinFieldRoute => '⟦关联路线·⟧';
-
-  @override
-  String get cabinFieldTitle => '⟦日记标题·⟧';
-
-  @override
-  String get cabinJournalTitlePlaceholder => '⟦例如：翻过山脊后的静谧黄昏·····⟧';
-
-  @override
-  String get cabinFieldMood => '⟦心境·⟧';
-
-  @override
-  String get cabinFieldWeather => '⟦天气·⟧';
-
-  @override
-  String get cabinFieldBody => '⟦日记正文·⟧';
-
-  @override
-  String get cabinJournalBodyPlaceholder => '⟦写下这段专注旅程的心绪、断点时刻或灵感片段…········⟧';
-
-  @override
-  String get cabinJournalSave => '⟦合上日记本并保存···⟧';
-
-  @override
-  String get cabinJournalAll => '⟦全部日记·⟧';
-
-  @override
-  String get cabinJournalEmptyTitle => '⟦书桌上还没有这一线的笔记····⟧';
-
-  @override
-  String get cabinJournalEmptyBody => '⟦点击右上角「写一篇日记」，记录每次专注走过的山路。·········⟧';
-
-  @override
-  String get cabinJournalValidation => '⟦请填写日记标题和正文内容····⟧';
-
-  @override
-  String cabinJournalRouteLink(String route) {
-    return '⟦路线：$route →····⟧';
-  }
-
-  @override
-  String cabinJournalCardMeta(String date, String mood, String weather) {
-    return '⟦$date · $mood · $weather·········⟧';
-  }
-
-  @override
-  String cabinJournalDate(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '⟦$dateString··⟧';
-  }
-
-  @override
-  String get cabinPhotoPresetMeadow => '⟦武功山草甸··⟧';
-
-  @override
-  String get cabinPhotoPresetValley => '⟦山谷秋林·⟧';
-
-  @override
-  String get cabinPhotoPresetSnowline => '⟦雪线砾石·⟧';
-
-  @override
-  String get cabinPhotoPresetFir => '⟦冷杉晨雾·⟧';
-
-  @override
-  String cabinPhotoTitleCount(int count) {
-    return '⟦山野影集 ($count)·····⟧';
-  }
-
-  @override
-  String get cabinPhotoSubtitle => '⟦旅途照片 · 记忆定格····⟧';
-
-  @override
-  String get cabinPhotoBackToAlbum => '⟦返回影集·⟧';
-
-  @override
-  String get cabinPhotoAddNew => '⟦挂上新照片··⟧';
-
-  @override
-  String get cabinFieldPhotoScene => '⟦选择照片画面··⟧';
-
-  @override
-  String get cabinFieldLocation => '⟦地点标注·⟧';
-
-  @override
-  String get cabinPhotoLocationPlaceholder => '⟦例如：四姑娘山 · 长坪沟·····⟧';
-
-  @override
-  String get cabinFieldElevation => '⟦海拔 (m)··⟧';
-
-  @override
-  String get cabinFieldCaption => '⟦照片配文·⟧';
-
-  @override
-  String get cabinPhotoCaptionPlaceholder => '⟦写下这张照片背后的风景与时刻…·····⟧';
-
-  @override
-  String get cabinPhotoSave => '⟦挂到旅途照片··⟧';
-
-  @override
-  String get cabinPhotoBackToList => '⟦← 返回照片列表···⟧';
-
-  @override
-  String get cabinPhotoRemove => '⟦取下照片·⟧';
-
-  @override
-  String cabinPhotoElevation(int elevation) {
-    return '⟦${elevation}m····⟧';
-  }
-
-  @override
-  String cabinPhotoMonthDay(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '⟦$dateString··⟧';
-  }
-
-  @override
-  String cabinPhotoElevationDate(String elevation, String date) {
-    return '⟦$elevation · $date·······⟧';
-  }
-
-  @override
-  String cabinPhotoRouteLink(String route) {
-    return '⟦所属路线：$route →·····⟧';
-  }
-
-  @override
-  String get cabinPhotoEmptyTitle => '⟦还没有旅途照片··⟧';
-
-  @override
-  String get cabinPhotoEmptyBody => '⟦点击右上角「挂上新照片」，收藏沿途定格的山野光影。·········⟧';
-
-  @override
-  String get cabinPhotoValidation => '⟦请填写拍摄地点与照片配文····⟧';
-
-  @override
-  String get cozyFurnitureTypeWardrobe => '⟦木质衣柜·⟧';
-
-  @override
-  String get cozyFurnitureTypeDrawer => '⟦三层抽屉柜··⟧';
-
-  @override
-  String get cozyFurnitureTypeDeskDiary => '⟦书桌与日记本··⟧';
-
-  @override
-  String get cozyFurnitureTypeBed => '⟦舒适单人床··⟧';
-
-  @override
-  String get cozyFurnitureTypeLamp => '⟦暖光台灯·⟧';
-
-  @override
-  String get cozyFurnitureTypePlant => '⟦龟背竹盆栽··⟧';
-
-  @override
-  String get cozyFurnitureTypeRug => '⟦几何编织地毯··⟧';
-
-  @override
-  String get cozyRoomProfileLoadFailed => '⟦卧室数据加载失败···⟧';
-
-  @override
-  String get cozyRoomFurnitureLoadFailed => '⟦家具数据加载失败···⟧';
-
-  @override
-  String cozyRoomSelected(String name) {
-    return '⟦已选中 $name····⟧';
-  }
-
-  @override
-  String get cozyFurnitureFallback => '⟦家具·⟧';
-
-  @override
-  String get cozyFeedbackWardrobe => '⟦打开衣柜换装 ✨···⟧';
-
-  @override
-  String get cozyFeedbackDrawer => '⟦翻看抽屉收集品 ✨···⟧';
-
-  @override
-  String get cozyFeedbackDiary => '⟦翻开日记本 ✎··⟧';
-
-  @override
-  String get cozyFeedbackBed => '⟦软绵绵的枕头~··⟧';
-
-  @override
-  String get cozyFeedbackPlant => '⟦绿意生机盎然··⟧';
-
-  @override
-  String get cozyFeedbackRug => '⟦暖色几何地毯··⟧';
-
-  @override
-  String get cozyCharacterLineHappy => '⟦今天心情真不错！···⟧';
-
-  @override
-  String get cozyCharacterLineOutfit => '⟦去衣柜换身新衣服吧···⟧';
-
-  @override
-  String get cozyCharacterLineDiary => '⟦记得写篇日记哦··⟧';
-
-  @override
-  String get cozyFeedbackActionFailed => '⟦操作失败，请重试···⟧';
-
-  @override
-  String get cozyFeedbackMoved => '⟦已移动位置··⟧';
-
-  @override
-  String get cozyFeedbackOutOfBounds => '⟦只能移动到房间网格内····⟧';
-
-  @override
-  String get cozyFeedbackOccupied => '⟦这里已有家具，请换一个位置·····⟧';
-
-  @override
-  String get cozyFeedbackNotFound => '⟦未找到这件家具··⟧';
-
-  @override
-  String get cozyFeedbackFlipped => '⟦已切换朝向··⟧';
-
-  @override
-  String get cozyFeedbackLayoutReset => '⟦已恢复默认布局··⟧';
-
-  @override
-  String get cozyFeedbackLampOn => '⟦暖光台灯已开启··⟧';
-
-  @override
-  String get cozyFeedbackLampOff => '⟦暖光台灯已关闭··⟧';
-
-  @override
-  String get cozySceneLoading => '⟦场景加载中…··⟧';
-
-  @override
-  String get cozySceneLoadFailed => '⟦场景资源加载失败···⟧';
-
-  @override
-  String cozySceneSemanticsLabel(String items) {
-    return '⟦ÇóžýRóóm 卧室场景：$items·······⟧';
-  }
-
-  @override
-  String cozySceneSemanticsJoin(String leading, String last) {
-    return '⟦$leading和$last······⟧';
-  }
-
-  @override
-  String get cozySceneSemanticsSeparator => '⟦、⟧';
-
-  @override
-  String get cozySceneFurnitureWardrobe => '⟦木质衣柜·⟧';
-
-  @override
-  String get cozySceneFurnitureDeskDiary => '⟦书桌日记·⟧';
-
-  @override
-  String get cozySceneFurnitureDrawer => '⟦抽屉柜·⟧';
-
-  @override
-  String get cozySceneFurnitureBed => '⟦床⟧';
-
-  @override
-  String get cozySceneFurnitureLamp => '⟦暖光台灯·⟧';
-
-  @override
-  String get cozySceneFurniturePlant => '⟦盆栽·⟧';
-
-  @override
-  String get cozySceneFurnitureRug => '⟦地毯·⟧';
-
-  @override
-  String get cozySceneInteractiveSemantics => '⟦ÇóžýRóóm 交互卧室场景·····⟧';
-
-  @override
-  String cozySceneFurnitureLampOn(String name) {
-    return '⟦$name，已开启····⟧';
-  }
-
-  @override
-  String cozySceneFurnitureLampOff(String name) {
-    return '⟦$name，已关闭····⟧';
-  }
-
-  @override
-  String get cozySceneCharacter => '⟦卧室角色·⟧';
-
-  @override
-  String get cozyChestEmpty => '⟦暂时没有可开启的宝箱，完成专注会获得新的宝箱。················⟧';
-
-  @override
-  String get cozyChestFailed => '⟦开启宝箱失败，请重试········⟧';
-
-  @override
-  String get cozyChestOpen => '⟦开启宝箱····⟧';
-
-  @override
-  String get cozyChestTitle => '⟦开启惊喜宝箱··⟧';
-
-  @override
-  String get cozyChestSubtitle => '⟦小小的奖励，给认真生活的你·····⟧';
-
-  @override
-  String cozyChestCoins(int coins) {
-    return '⟦+$coins 金币····⟧';
-  }
-
-  @override
-  String get cozyChestWallet => '⟦已放入你的卧室钱包···⟧';
-
-  @override
-  String get cozyChestNewCollectible => '⟦还解锁了一件新收集品····⟧';
-
-  @override
-  String get cozyChestClaim => '⟦收下奖励·⟧';
-
-  @override
-  String get cozyCollectiblesTitle => '⟦卧室收集品··⟧';
-
-  @override
-  String get cozyCollectiblesSubtitle => '⟦抽屉珍藏与山行纪念 · 只读合并展示······⟧';
-
-  @override
-  String get cozyCollectiblesLoadFailed => '⟦收集品加载失败··⟧';
-
-  @override
-  String get cozyCollectiblesTrail => '⟦山行纪念·⟧';
-
-  @override
-  String get cozyCollectiblesProgressTitle => '⟦收藏进度·⟧';
-
-  @override
-  String cozyCollectiblesProgress(
-    int cozyOwned,
-    int cozyTotal,
-    int trailOwned,
-    int trailTotal,
-  ) {
-    return '⟦卧室 $cozyOwned/$cozyTotal · 山行 $trailOwned/$trailTotal····················⟧';
-  }
-
-  @override
-  String get cozyCollectiblesCozyUnlockHint => '⟦可用金币解锁··⟧';
-
-  @override
-  String get cozyCollectiblesTrailSectionHint => '⟦路线完成后的只读收藏····⟧';
-
-  @override
-  String get cozyCollectibleOwned => '⟦已获得·⟧';
-
-  @override
-  String get cozyCollectibleLocked => '⟦未获得·⟧';
-
-  @override
-  String cozySouvenirSemantics(String name, String state) {
-    return '⟦$name，$state，山行纪念，只读········⟧';
-  }
-
-  @override
-  String get cozySouvenirLockedTitle => '⟦未获得纪念品··⟧';
-
-  @override
-  String cozySouvenirUnlockHint(String route) {
-    return '⟦走完「$route」解锁·····⟧';
-  }
-
-  @override
-  String cozySouvenirLockedBody(String route) {
-    return '⟦走完「$route」后，这件纪念品会出现在山行纪念收藏中。···········⟧';
-  }
-
-  @override
-  String get cozyCollectibleReadOnly => '⟦只读查看·⟧';
-
-  @override
-  String cozyCollectibleSemanticsUnlocked(String name) {
-    return '⟦$name，已解锁····⟧';
-  }
-
-  @override
-  String cozyCollectibleSemanticsPrice(String name, int price) {
-    return '⟦$name，$price 金币解锁·······⟧';
-  }
-
-  @override
-  String cozyCollectiblePrice(int price) {
-    return '⟦$price 金币解锁····⟧';
-  }
-
-  @override
-  String cozyCollectibleBalance(int coins) {
-    return '⟦当前余额 $coins····⟧';
-  }
-
-  @override
-  String get cozyCollectibleKeep => '⟦收好·⟧';
-
-  @override
-  String cozyCollectibleUnlockFor(int price) {
-    return '⟦花 $price 金币解锁·····⟧';
-  }
-
-  @override
-  String cozyCollectibleCoinsShort(int price) {
-    return '⟦金币不足（$price）·····⟧';
-  }
-
-  @override
-  String cozyCollectibleUnlockedToast(String name) {
-    return '⟦已解锁$name···⟧';
-  }
-
-  @override
-  String get cozyCollectibleAlreadyUnlocked => '⟦这件收集品已经解锁···⟧';
-
-  @override
-  String get cozyCollectibleInsufficientCoins => '⟦金币不足，再攒一攒吧····⟧';
-
-  @override
-  String get cozyCollectibleNotFound => '⟦未找到这件收集品···⟧';
-
-  @override
-  String get cozyCollectibleUnlockFailed => '⟦解锁失败，请重试···⟧';
-
-  @override
-  String get cozyBaseTitle => '⟦基地·⟧';
-
-  @override
-  String get cozyBaseImmersiveOpen => '⟦沉浸查看房间··⟧';
-
-  @override
-  String get cozyBaseMenuOpen => '⟦打开基地更多入口···⟧';
-
-  @override
-  String get cozyBaseRoomTitle => '⟦我的小屋·⟧';
-
-  @override
-  String get cozyBaseEditTitle => '⟦布置房间·⟧';
-
-  @override
-  String get cozyBaseImmersiveClose => '⟦退出沉浸查看··⟧';
-
-  @override
-  String get cozyBaseBuildClose => '⟦退出布置模式··⟧';
-
-  @override
-  String get cozyBaseResetCamera => '⟦重置视角·⟧';
-
-  @override
-  String get cozyBaseSelectFurniture => '⟦选择一件家具··⟧';
-
-  @override
-  String get cozyBaseBuildHintNone => '⟦点击家具后，可通过网格移动或切换朝向。·······⟧';
-
-  @override
-  String get cozyBaseBuildHintSelected => '⟦点击地面网格移动所选家具。·····⟧';
-
-  @override
-  String get cozyBaseFlip => '⟦切换朝向·⟧';
-
-  @override
-  String get cozyBaseOverlayUnavailable => '⟦请在应用基地中使用此入口····⟧';
-
-  @override
-  String get cozyBaseArchiveUnavailable => '⟦请从应用底部导航前往足迹····⟧';
-
-  @override
-  String get cozyBaseExploreUnavailable => '⟦请从底部导航选择探索····⟧';
-
-  @override
-  String get cozyBaseFocusUnavailable => '⟦请从底部导航回到旅程开始专注·····⟧';
-
-  @override
-  String get cozyBaseResetConfirmTitle => '⟦恢复默认卧室布局？···⟧';
-
-  @override
-  String get cozyBaseResetConfirmBody => '⟦当前家具位置、朝向和台灯状态将恢复为初始值。········⟧';
-
-  @override
-  String get cozyBaseResetConfirmAction => '⟦恢复默认·⟧';
-
-  @override
-  String get cozyWardrobeTitle => '⟦我的衣柜·⟧';
-
-  @override
-  String get cozyWardrobeSubtitle => '⟦实时预览 · 换装后自动同步回卧室······⟧';
-
-  @override
-  String get cozyWardrobeCategoryLabel => '⟦服饰分类·⟧';
-
-  @override
-  String get cozyWardrobeCategoryHat => '⟦帽子·⟧';
-
-  @override
-  String get cozyWardrobeCategoryHair => '⟦发型·⟧';
-
-  @override
-  String get cozyWardrobeCategoryTop => '⟦上衣·⟧';
-
-  @override
-  String get cozyWardrobeCategoryBottom => '⟦下装·⟧';
-
-  @override
-  String cozyWardrobeWearing(String name) {
-    return '⟦$name，已穿戴····⟧';
-  }
-
-  @override
-  String cozyWardrobeEquipped(String name) {
-    return '⟦已换上$name···⟧';
-  }
-
-  @override
-  String get cozyWardrobeUpdateFailed => '⟦换装失败，请重试···⟧';
-
-  @override
-  String get cozyWardrobeLoadFailed => '⟦服饰加载失败··⟧';
-
-  @override
-  String get cozyBaseRecentTitle => '⟦最近拾光·⟧';
-
-  @override
-  String get cozyBaseCollectionTitle => '⟦我的陈列·⟧';
-
-  @override
-  String get cozyBaseCollectionBook => '⟦收藏册·⟧';
-
-  @override
-  String get cozyBaseArchiveFooter => '⟦完整旅程记录请前往「足迹」·····⟧';
-
-  @override
-  String get cozyBaseRecentEmptyTitle => '⟦还没有带回旅程内容···⟧';
-
-  @override
-  String get cozyBaseRecentEmptyBody => '⟦完成一次专注，日记、照片和奇遇会出现在这里。········⟧';
-
-  @override
-  String get cozyBaseMetricSouvenir => '⟦纪念品·⟧';
-
-  @override
-  String get cozyBaseUnitSouvenir => '⟦枚⟧';
-
-  @override
-  String get cozyBaseNoteSouvenir => '⟦完成路线后获得··⟧';
-
-  @override
-  String get cozyBaseMetricEncounter => '⟦奇遇明信片··⟧';
-
-  @override
-  String get cozyBaseUnitEncounter => '⟦张⟧';
-
-  @override
-  String get cozyBaseNoteEncounter => '⟦沿途遇见的风景··⟧';
-
-  @override
-  String get cozyBaseMetricAchievement => '⟦成就·⟧';
-
-  @override
-  String get cozyBaseNoteAchievement => '⟦每一步都有回响··⟧';
-
-  @override
-  String get cozyBaseMetricPhotoJournal => '⟦照片与手账··⟧';
-
-  @override
-  String cozyBasePhotoJournalUnit(int count) {
-    return '⟦张 · $count 篇·····⟧';
-  }
-
-  @override
-  String get cozyBaseNotePhotoJournal => '⟦在足迹中查看全部···⟧';
-
-  @override
-  String get cozyBaseFirstTrail => '⟦去选一条路线··⟧';
-
-  @override
-  String get cozyBaseStartFocus => '⟦开始今日专注··⟧';
-
-  @override
-  String get cozyBasePanelCollapse => '⟦收起最近拾光与陈列面板····⟧';
-
-  @override
-  String get cozyBasePanelExpand => '⟦展开最近拾光与陈列面板····⟧';
-
-  @override
-  String get cozyBaseRecentDateUnknown => '⟦时间待补充··⟧';
-
-  @override
-  String cozyBaseRecentSemantics(String kind, String title, String date) {
-    return '⟦$kind：$title，$date·······⟧';
-  }
-
-  @override
-  String get cozyBaseRecentFallbackRoute => '⟦旅程收藏·⟧';
-
-  @override
-  String get cozyBaseLoadPartial => '⟦部分旅程内容暂未加载，已显示现有收藏。·······⟧';
-
-  @override
-  String get cozyBaseRecentJournal => '⟦旅程手账·⟧';
-
-  @override
-  String get cozyBaseRecentPhoto => '⟦沿途照片·⟧';
-
-  @override
-  String get cozyMenuTitle => '⟦卧室基地快捷入口···⟧';
-
-  @override
-  String get cozyMenuSubtitle =>
-      '⟦ÇóžýRóóm 卧室功能与 FóçúšTráíl 原有基地能力都从这里进入。··············⟧';
-
-  @override
-  String get cozyMenuSectionCozy => '⟦我的卧室·⟧';
-
-  @override
-  String get cozyMenuWardrobeSubtitle => '⟦更换发型、帽子与穿搭····⟧';
-
-  @override
-  String get cozyMenuCollectiblesSubtitle => '⟦查看珍藏或解锁收集品····⟧';
-
-  @override
-  String get cozyMenuDiarySubtitle => '⟦记录今日小确幸··⟧';
-
-  @override
-  String get cozyMenuFurnitureTitle => '⟦家具列表·⟧';
-
-  @override
-  String get cozyMenuFurnitureSubtitle => '⟦键盘与屏幕阅读器快捷入口····⟧';
-
-  @override
-  String get cozyMenuResetTitle => '⟦恢复默认卧室布局···⟧';
-
-  @override
-  String get cozyMenuResetSubtitle => '⟦将所有家具放回初始位置····⟧';
-
-  @override
-  String get cozyMenuSectionTrail => '⟦FóçúšTráíl 基地能力·····⟧';
-
-  @override
-  String get cozyMenuJournalSubtitle => '⟦旅程中的文字记录···⟧';
-
-  @override
-  String get cozyMenuPhotoTitle => '⟦旅途照片·⟧';
-
-  @override
-  String get cozyMenuPhotoSubtitle => '⟦足迹里的旅途照片···⟧';
-
-  @override
-  String get cozyMenuSouvenirTitle => '⟦纪念品收藏册··⟧';
-
-  @override
-  String get cozyMenuSouvenirSubtitle => '⟦路线完成后的收藏···⟧';
-
-  @override
-  String get cozyMenuEncounterTitle => '⟦奇遇明信片册··⟧';
-
-  @override
-  String get cozyMenuEncounterSubtitle => '⟦沿途野生物与风景奇遇····⟧';
-
-  @override
-  String get cozyMenuAchievementTitle => '⟦成就图鉴·⟧';
-
-  @override
-  String get cozyMenuAchievementSubtitle => '⟦专注与旅程成就··⟧';
-
-  @override
-  String get cozyMenuHandbookTitle => '⟦基地档案·⟧';
-
-  @override
-  String get cozyMenuHandbookSubtitle => '⟦昵称、累计专注、里程与基地等级·····⟧';
-
-  @override
-  String get cozyMenuArchiveTitle => '⟦足迹档案·⟧';
-
-  @override
-  String get cozyMenuArchiveSubtitle => '⟦关闭菜单后前往足迹 Táb·····⟧';
-
-  @override
-  String get cozyMenuShowLabels => '⟦显示家具标签··⟧';
-
-  @override
-  String get cozyMenuShowLabelsSubtitle => '⟦在场景中显示家具名称····⟧';
-
-  @override
-  String cozyMenuFurniturePosition(int x, int y) {
-    return '⟦位置 $x, $y····⟧';
-  }
-
-  @override
-  String get cozyDiaryTitle => '⟦生活日记·⟧';
-
-  @override
-  String get cozyDiarySubtitle => '⟦生活随记与山行日记 · 只读合并展示······⟧';
-
-  @override
-  String get cozyDiaryTrail => '⟦山行日记·⟧';
-
-  @override
-  String get cozyDiaryLoadFailed => '⟦日记加载失败··⟧';
-
-  @override
-  String get cozyDiaryWriteNew => '⟦写一篇生活日记··⟧';
-
-  @override
-  String get cozyDiaryFilterAll => '⟦全部·⟧';
-
-  @override
-  String get cozyDiaryAllRoutes => '⟦全部路线·⟧';
-
-  @override
-  String get cozyDiaryDateUnknown => '⟦日期未知·⟧';
-
-  @override
-  String get cozyDiaryReadOnlyNote => '⟦山行日记为只读展示，请在山行日记原页面管理。········⟧';
-
-  @override
-  String get cozyDiaryNewTitle => '⟦记一篇新日记··⟧';
-
-  @override
-  String get cozyDiaryEditTitle => '⟦编辑日记·⟧';
-
-  @override
-  String get cozyDiaryEditorSubtitle => '⟦正文不能为空，标题留空会自动命名为“无题随记”········⟧';
-
-  @override
-  String get cozyDiaryFieldTitle => '⟦标题·⟧';
-
-  @override
-  String get cozyDiaryTitlePlaceholder => '⟦无题随记·⟧';
-
-  @override
-  String get cozyDiaryFieldContent => '⟦今天发生了什么··⟧';
-
-  @override
-  String get cozyDiaryContentPlaceholder => '⟦写下此刻想留住的小事…····⟧';
-
-  @override
-  String get cozyDiarySave => '⟦保存日记·⟧';
-
-  @override
-  String get cozyDiarySaveHint => '⟦请先写下正文再保存···⟧';
-
-  @override
-  String get cozyDiarySavedToast => '⟦日记已保存··⟧';
-
-  @override
-  String get cozyDiaryUpdatedToast => '⟦日记已更新··⟧';
-
-  @override
-  String get cozyDiarySaveFailedToast => '⟦保存失败，请重试···⟧';
-
-  @override
-  String get cozyDiaryDeleteConfirmTitle => '⟦删除这篇日记？··⟧';
-
-  @override
-  String cozyDiaryDeleteConfirmBody(String title) {
-    return '⟦“$title”删除后无法恢复。······⟧';
-  }
-
-  @override
-  String get cozyDiaryDeletedToast => '⟦日记已删除··⟧';
-
-  @override
-  String get cozyDiaryDeleteFailedToast => '⟦删除失败，请重试···⟧';
-
-  @override
-  String get cozyDiaryEmptyTrailTitle => '⟦还没有山行日记··⟧';
-
-  @override
-  String get cozyDiaryEmptyTitle => '⟦这一栏还没有日记···⟧';
-
-  @override
-  String get cozyDiaryEmptyTrailBody => '⟦在山行日记原页面记录专注旅程·····⟧';
-
-  @override
-  String get cozyDiaryEmptyBody => '⟦写下今天发生在小屋的故事吧·····⟧';
-
-  @override
-  String get cozyDiaryWriteShort => '⟦写日记·⟧';
-
-  @override
-  String cozyDiaryCozyCardSemantics(String title, String mood) {
-    return '⟦$title，$mood，编辑生活日记·······⟧';
-  }
-
-  @override
-  String cozyDiaryTrailCardSemantics(String title, String mood) {
-    return '⟦$title，山行日记，$mood，只读········⟧';
-  }
-
-  @override
-  String cozyDiaryDeleteLabel(String title) {
-    return '⟦删除$title···⟧';
-  }
-
-  @override
-  String get cozyDiaryMoodHappy => '⟦开心·⟧';
-
-  @override
-  String get cozyDiaryMoodCalm => '⟦平静·⟧';
-
-  @override
-  String get cozyDiaryMoodInspired => '⟦灵感·⟧';
-
-  @override
-  String get cozyDiaryMoodJoy => '⟦小确幸·⟧';
-
-  @override
   String get mapOfflineIllustration => '⟦地图离线示意 · 轨迹与计时正常运行······⟧';
 
   @override
@@ -12240,9 +11231,6 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   }
 
   @override
-  String get posterPostcardFailed => '⟦明信片生成失败··⟧';
-
-  @override
   String posterShareFocus(int minutes, String pct) {
     return '⟦有效专注 $minutes 分钟 · 路线总进度 $pct%···········⟧';
   }
@@ -12261,138 +11249,6 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   }
 
   @override
-  String get cozyCollectibleRocketName => '⟦低多边形火箭··⟧';
-
-  @override
-  String get cozyCollectibleRocketCategory => '⟦桌面摆件·⟧';
-
-  @override
-  String get cozyCollectibleRocketDescription =>
-      '⟦红白配色几何小火箭，放在抽屉第一格的童年梦。········⟧';
-
-  @override
-  String get cozyCollectibleCatName => '⟦几何招财猫··⟧';
-
-  @override
-  String get cozyCollectibleCatCategory => '⟦幸运好物·⟧';
-
-  @override
-  String get cozyCollectibleCatDescription =>
-      '⟦用六个三角面拼出的奶白小猫，总在安静地看着卧室。········⟧';
-
-  @override
-  String get cozyCollectibleVinylName => '⟦晴空黑胶唱片··⟧';
-
-  @override
-  String get cozyCollectibleVinylCategory => '⟦音乐记忆·⟧';
-
-  @override
-  String get cozyCollectibleVinylDescription =>
-      '⟦封套印着斜 45° 的海浪线条，适合夜晚配着台灯聆听。·········⟧';
-
-  @override
-  String get cozyCollectibleCameraName => '⟦复古胶片机··⟧';
-
-  @override
-  String get cozyCollectibleCameraCategory => '⟦旅行纪念·⟧';
-
-  @override
-  String get cozyCollectibleCameraDescription =>
-      '⟦珊瑚橙蒙皮的低多边形小相机，记录生活里的好天气。········⟧';
-
-  @override
-  String get cozyCollectibleGlobeName => '⟦水晶雪花球··⟧';
-
-  @override
-  String get cozyCollectibleGlobeCategory => '⟦奇趣小物·⟧';
-
-  @override
-  String get cozyCollectibleGlobeDescription => '⟦摇一摇就会飘起几何雪花的小玻璃球。······⟧';
-
-  @override
-  String get cozyCollectibleTrophyName => '⟦阳光小金杯··⟧';
-
-  @override
-  String get cozyCollectibleTrophyCategory => '⟦成就徽章·⟧';
-
-  @override
-  String get cozyCollectibleTrophyDescription => '⟦送给每天认真记录心情和打理小屋的你。······⟧';
-
-  @override
-  String get cozyCollectibleCactusName => '⟦迷你仙人掌··⟧';
-
-  @override
-  String get cozyCollectibleCactusCategory => '⟦植物标本·⟧';
-
-  @override
-  String get cozyCollectibleCactusDescription =>
-      '⟦陶土盆里的低多边形小刺球，几乎不用浇水。·······⟧';
-
-  @override
-  String get cozyCollectibleCompassName => '⟦黄铜指南针··⟧';
-
-  @override
-  String get cozyCollectibleCompassCategory => '⟦探险收藏·⟧';
-
-  @override
-  String get cozyCollectibleCompassDescription =>
-      '⟦无论走到哪里，指针总会带你回到舒适的小窝。·······⟧';
-
-  @override
-  String get cozyOutfitHatNone => '⟦无帽子·⟧';
-
-  @override
-  String get cozyOutfitHatBeanieCoral => '⟦珊瑚毛线帽··⟧';
-
-  @override
-  String get cozyOutfitHatCapSky => '⟦晴空棒球帽··⟧';
-
-  @override
-  String get cozyOutfitHatCrownGold => '⟦迷你小皇冠··⟧';
-
-  @override
-  String get cozyOutfitHatBeretMint => '⟦薄荷贝雷帽··⟧';
-
-  @override
-  String get cozyOutfitHairBobBrown => '⟦栗棕短发·⟧';
-
-  @override
-  String get cozyOutfitHairSunnyBlonde => '⟦暖阳金发·⟧';
-
-  @override
-  String get cozyOutfitHairInkBlack => '⟦乌黑碎发·⟧';
-
-  @override
-  String get cozyOutfitHairBerryPink => '⟦莓果粉发·⟧';
-
-  @override
-  String get cozyOutfitTopCoral => '⟦活力珊瑚橙··⟧';
-
-  @override
-  String get cozyOutfitTopSky => '⟦晴空蓝卫衣··⟧';
-
-  @override
-  String get cozyOutfitTopSunny => '⟦柠檬奶黄衫··⟧';
-
-  @override
-  String get cozyOutfitTopMint => '⟦清新薄荷绿··⟧';
-
-  @override
-  String get cozyOutfitTopLavender => '⟦香芋紫针织··⟧';
-
-  @override
-  String get cozyOutfitBottomDenim => '⟦经典牛仔蓝··⟧';
-
-  @override
-  String get cozyOutfitBottomCharcoal => '⟦极简炭灰裤··⟧';
-
-  @override
-  String get cozyOutfitBottomKhaki => '⟦暖沙卡其裤··⟧';
-
-  @override
-  String get cozyOutfitBottomCream => '⟦奶油白长裤··⟧';
-
-  @override
   String planReminderTitle(String tag) {
     return '⟦🌿 该出发了 · $tag·····⟧';
   }
@@ -12401,9 +11257,6 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String planReminderBody(String tag, int minutes) {
     return '⟦$tag · $minutes 分钟，点按开始专注。··········⟧';
   }
-
-  @override
-  String get cozyDiaryUntitled => '⟦无题随记·⟧';
 
   @override
   String focusMomentWhisper(String place) {

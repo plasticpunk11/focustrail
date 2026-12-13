@@ -2,11 +2,7 @@
 # 格式：<覆盖层文件>\t<路径>
 # 说明：日语与中文同形的专名/汉字词，不应被当作「未翻译」告警。
 #       新增时请确认该词在日语里确实这样写（不是漏翻的简体）。
-encounters.json	encounters[0].milestoneName
-encounters.json	encounters[7].milestoneName
-encounters.json	encounters[14].milestoneName
-encounters.json	encounters[15].milestoneName
-encounters.json	encounters[17].milestoneName
+
 trail_landmarks.json	regionPresets[3].label
 routes.json	[35].themes[2]
 routes.json	[32].themes[2]
