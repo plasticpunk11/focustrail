@@ -69,6 +69,7 @@ flutter:
     - assets/icons/tabbar/
     - assets/audio/ambient/
     - assets/audio/chimes/
+    - assets/journal/stickers/
 
   fonts:
     - family: PlusJakartaSans
@@ -93,6 +94,8 @@ flutter:
     - family: NotoSerifSC
       fonts:
         - asset: assets/fonts/NotoSerifSC-Subset.ttf
+        # 旅记 literary 字体（完整版，补子集外的生僻字；journal 画布用）。
+        - asset: assets/journal/fonts/NotoSerifSC.ttf
     - family: NotoSerifTC
       fonts:
         - asset: assets/fonts/NotoSerifTC-Subset.ttf
@@ -102,6 +105,16 @@ flutter:
     - family: JetBrainsMono
       fonts:
         - asset: assets/fonts/JetBrainsMono-Variable.ttf
+    # 旅记手账手写字体（OFL，journal 画布专用）。
+    - family: MaShanZheng
+      fonts:
+        - asset: assets/journal/fonts/MaShanZheng.ttf
+    - family: ZCOOLKuaiLe
+      fonts:
+        - asset: assets/journal/fonts/ZCOOLKuaiLe.ttf
+    - family: ZCOOLXiaoWei
+      fonts:
+        - asset: assets/journal/fonts/ZCOOLXiaoWei.ttf
 
 flutter_native_splash:
   color: "#0A0A0B"
