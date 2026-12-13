@@ -1,9 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focustrail_flutter/domain/models/achievement.dart';
 import 'package:focustrail_flutter/domain/models/app_state_data.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/departure_config.dart';
-import 'package:focustrail_flutter/domain/models/encounter.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
 import 'package:focustrail_flutter/domain/models/focus_tag.dart';
@@ -13,7 +11,6 @@ import 'package:focustrail_flutter/domain/models/milestone.dart';
 import 'package:focustrail_flutter/domain/models/narrative.dart';
 import 'package:focustrail_flutter/domain/models/pending_moment.dart';
 import 'package:focustrail_flutter/domain/models/route.dart';
-import 'package:focustrail_flutter/domain/models/souvenir.dart';
 import 'package:focustrail_flutter/domain/models/trek.dart';
 import 'package:focustrail_flutter/domain/models/trip_photo.dart';
 import 'package:focustrail_flutter/domain/models/user_settings.dart';
@@ -44,30 +41,13 @@ void main() {
             Milestone.fromJson(milestone.toJson()).hashCode,
           );
         }
-        final Souvenir souvenir = route.souvenir;
-        expect(Souvenir.fromJson(souvenir.toJson()), souvenir);
-        expect(souvenir.copyWith(name: 'x'), isNot(souvenir));
       }
     });
 
-    test('29 条奇遇与调色板', () {
-      for (final TrailEncounter encounter in catalog.encounters) {
-        expect(TrailEncounter.fromJson(encounter.toJson()), encounter);
-        expect(encounter.copyWith(title: 'x'), isNot(encounter));
-        final EncounterPalette palette = encounter.palette;
-        expect(EncounterPalette.fromJson(palette.toJson()), palette);
-        expect(palette.copyWith(accent: '#000000'), isNot(palette));
-      }
-    });
-
-    test('标签 / 成就 / 地标 / 预设 / 叙事 全量往返', () {
+    test('标签 / 地标 / 预设 / 叙事 全量往返', () {
       for (final FocusTag tag in catalog.focusTags) {
         expect(FocusTag.fromJson(tag.toJson()), tag);
         expect(tag.copyWith(name: 'x'), isNot(tag));
-      }
-      for (final AchievementDef achievement in catalog.achievements) {
-        expect(AchievementDef.fromJson(achievement.toJson()), achievement);
-        expect(achievement.copyWith(title: 'x'), isNot(achievement));
       }
       for (final TrailLandmark landmark in catalog.landmarks) {
         expect(TrailLandmark.fromJson(landmark.toJson()), landmark);
@@ -84,36 +64,7 @@ void main() {
       }
     });
 
-    test('UnlockedEncounter / AchievementProgress / AppStateData', () {
-      const UnlockedEncounter unlocked = UnlockedEncounter(
-        encounterId: 'e',
-        routeId: 'r',
-        obtainedAt: '2026-11-21T00:00:00.000Z',
-        focusSecondsAtUnlock: 1200,
-      );
-      expect(UnlockedEncounter.fromJson(unlocked.toJson()), unlocked);
-      expect(unlocked.hashCode, isA<int>());
-      expect(unlocked == unlocked.copyWith(), isTrue);
-      expect(unlocked == unlocked.copyWith(encounterId: 'x'), isFalse);
-      expect(unlocked.copyWith(focusSecondsAtUnlock: 1), isNot(unlocked));
-
-      const AchievementProgress progress = AchievementProgress(
-        id: 'a',
-        current: 1,
-        target: 2,
-        unlocked: false,
-      );
-      expect(progress.toJson()['id'], 'a');
-      expect(
-        progress,
-        const AchievementProgress(
-          id: 'a',
-          current: 1,
-          target: 2,
-          unlocked: false,
-        ),
-      );
-
+    test('AppStateData copyWith', () {
       final AppStateData state = AppStateData.initial().copyWith(
         isPro: true,
         streakDays: 9,
@@ -252,21 +203,10 @@ void main() {
       for (final MilestoneIcon v in MilestoneIcon.values) {
         expect(MilestoneIcon.fromWire(v.wire), v);
       }
-      for (final SouvenirSymbol v in SouvenirSymbol.values) {
-        expect(SouvenirSymbol.fromWire(v.wire), v);
-      }
       for (final FocusTagIcon v in FocusTagIcon.values) {
         expect(FocusTagIcon.fromWire(v.wire), v);
       }
-      for (final EncounterKind v in EncounterKind.values) {
-        expect(EncounterKind.fromWire(v.wire), v);
-      }
-      for (final WildlifeMotif v in WildlifeMotif.values) {
-        expect(WildlifeMotif.fromWire(v.wire), v);
-      }
-      for (final CabinPropKey v in CabinPropKey.values) {
-        expect(CabinPropKey.fromWire(v.wire), v);
-      }
+
       for (final AchievementCategory v in AchievementCategory.values) {
         expect(AchievementCategory.fromWire(v.wire), v);
       }

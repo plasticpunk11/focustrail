@@ -194,28 +194,6 @@ enum MilestoneIcon implements WireEnum {
       _byWire(values, value, 'MilestoneIcon');
 }
 
-/// 纪念品符号。
-enum SouvenirSymbol implements WireEnum {
-  peak('peak'),
-  cloud('cloud'),
-  compass('compass'),
-  shell('shell'),
-  cairn('cairn'),
-  lantern('lantern'),
-  ridge('ridge'),
-  star('star'),
-  alpine('alpine'),
-  stone('stone');
-
-  const SouvenirSymbol(this.wire);
-
-  @override
-  final String wire;
-
-  static SouvenirSymbol fromWire(String value) =>
-      _byWire(values, value, 'SouvenirSymbol');
-}
-
 /// 专注标签图标。
 enum FocusTagIcon implements WireEnum {
   work('work'),
@@ -260,66 +238,6 @@ enum TagColorKey implements WireEnum {
   }
 }
 
-/// 奇遇类型。
-enum EncounterKind implements WireEnum {
-  wildlife('wildlife'),
-  vista('vista');
-
-  const EncounterKind(this.wire);
-
-  @override
-  final String wire;
-
-  static EncounterKind fromWire(String value) =>
-      _byWire(values, value, 'EncounterKind');
-}
-
-/// 奇遇画面母题（18 种，含 vista）。
-enum WildlifeMotif implements WireEnum {
-  chough('chough'),
-  squirrel('squirrel'),
-  falcon('falcon'),
-  ptarmigan('ptarmigan'),
-  stork('stork'),
-  hare('hare'),
-  muskdeer('muskdeer'),
-  monkey('monkey'),
-  pheasant('pheasant'),
-  gazelle('gazelle'),
-  vulture('vulture'),
-  redpanda('redpanda'),
-  snowleopard('snowleopard'),
-  ibex('ibex'),
-  marmot('marmot'),
-  crane('crane'),
-  bharal('bharal'),
-  vista('vista');
-
-  const WildlifeMotif(this.wire);
-
-  @override
-  final String wire;
-
-  static WildlifeMotif fromWire(String value) =>
-      _byWire(values, value, 'WildlifeMotif');
-}
-
-/// 基地摆件键（5 个）。
-enum CabinPropKey implements WireEnum {
-  marmotFigurine('marmot_figurine'),
-  craneTotem('crane_totem'),
-  ibexCarving('ibex_carving'),
-  alpineCairn('alpine_cairn'),
-  starLantern('star_lantern');
-
-  const CabinPropKey(this.wire);
-
-  @override
-  final String wire;
-
-  static CabinPropKey fromWire(String value) =>
-      _byWire(values, value, 'CabinPropKey');
-}
 
 /// 成就分类。
 enum AchievementCategory implements WireEnum {

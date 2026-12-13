@@ -77,93 +77,100 @@ void main() {
       expect(await db.select(db.treks).get(), isEmpty);
     });
 
-    test(
-      'sessions / journals / photos / encounters / tags / unlocks 写入',
-      () async {
-        await db
-            .into(db.focusSessions)
-            .insert(
-              FocusSessionsCompanion.insert(
-                id: 's-1',
-                trekId: 'trek-1',
-                routeId: 'wugongshan-classic',
-                startedAt: '2026-11-21T09:00:00.000Z',
-                endedAt: '2026-11-21T09:25:00.000Z',
-                effectiveSeconds: 1500,
-                metersEarned: 2500,
-                pauseSeconds: 0,
-                distractSeconds: 0,
-                distractCount: 0,
-                convertRate: 100,
-                tagId: const Value('tag-work'),
-                timerMode: const Value('countdown'),
-              ),
-            );
-        await db
-            .into(db.journalEntries)
-            .insert(
-              JournalEntriesCompanion.insert(
-                id: 'j-1',
-                routeId: 'wugongshan-classic',
-                title: '日记',
-                content: '内容',
-                mood: '沉静',
-                weather: '晴',
-                createdAt: '2026-11-21T09:25:00.000Z',
-              ),
-            );
-        await db
-            .into(db.tripPhotos)
-            .insert(
-              TripPhotosCompanion.insert(
-                id: 'p-1',
-                routeId: 'wugongshan-classic',
-                imageUrl: 'assets/images/a.jpg',
-                caption: '照片',
-                locationLabel: '江西 · 武功山',
-                takenAt: '2026-11-21T09:25:00.000Z',
-              ),
-            );
-        await db
-            .into(db.unlockedEncounters)
-            .insert(
-              UnlockedEncountersCompanion.insert(
-                encounterId: 'enc-1',
-                routeId: 'wugongshan-classic',
-                obtainedAt: '2026-11-21T09:25:00.000Z',
-                focusSecondsAtUnlock: 1500,
-              ),
-            );
-        await db
-            .into(db.focusTags)
-            .insert(
-              FocusTagsCompanion.insert(
-                id: 'tag-x',
-                name: '自定义',
-                iconKey: 'spark',
-                isCustom: const Value(true),
-              ),
-            );
-        await db
-            .into(db.unlockedRoutes)
-            .insert(
-              const UnlockedRoutesCompanion(routeId: Value('fuji-yoshida')),
-            );
-        await db
-            .into(db.souvenirs)
-            .insert(
-              const SouvenirsCompanion(souvenirId: Value('souvenir-fuji')),
-            );
+    test('sessions / tags / unlocks / journal pages 写入', () async {
+      await db
+          .into(db.focusSessions)
+          .insert(
+            FocusSessionsCompanion.insert(
+              id: 's-1',
+              trekId: 'trek-1',
+              routeId: 'wugongshan-classic',
+              startedAt: '2026-11-21T09:00:00.000Z',
+              endedAt: '2026-11-21T09:25:00.000Z',
+              effectiveSeconds: 1500,
+              metersEarned: 2500,
+              pauseSeconds: 0,
+              distractSeconds: 0,
+              distractCount: 0,
+              convertRate: 100,
+              tagId: const Value('tag-work'),
+              timerMode: const Value('countdown'),
+            ),
+          );
+      await db
+          .into(db.focusTags)
+          .insert(
+            FocusTagsCompanion.insert(
+              id: 'tag-x',
+              name: '自定义',
+              iconKey: 'spark',
+              isCustom: const Value(true),
+            ),
+          );
+      await db
+          .into(db.unlockedRoutes)
+          .insert(
+            const UnlockedRoutesCompanion(routeId: Value('fuji-yoshida')),
+          );
+      await db
+          .into(db.journalPages)
+          .insert(
+            JournalPagesCompanion.insert(
+              id: 'page-1',
+              tripId: 'trip-1',
+              tripTitle: '武功山两日',
+              location: '江西 · 萍乡',
+              dateLabel: '2026-11-21',
+              templateId: 'route-guide',
+              styleVariant: const Value<int>(1),
+              tripSnapshotJson: const Value<String>('{}'),
+              paperStyle: 'cream-dots',
+              fontStyle: 'literary',
+              elementsJson: '[]',
+              strokesJson: '[]',
+              savedAtMs: 1000,
+              updatedAtMs: 1000,
+            ),
+          );
+      await db
+          .into(db.journalDraft)
+          .insert(
+            JournalDraftCompanion.insert(
+              id: 'draft',
+              tripId: 'trip-1',
+              templateId: 'route-guide',
+              tripSnapshotJson: const Value<String>('{}'),
+              styleVariant: 0,
+              paperStyle: 'cream-dots',
+              fontStyle: 'literary',
+              elementsJson: '[]',
+              strokesJson: '[]',
+              savedAtMs: 1000,
+              isDirty: const Value(true),
+            ),
+          );
+      await db
+          .into(db.journalClaimedAchievements)
+          .insert(
+            const JournalClaimedAchievementsCompanion(
+              achievementId: Value('ach-page-1'),
+              claimedAtMs: Value(1000),
+            ),
+          );
 
-        expect(await db.select(db.focusSessions).get(), hasLength(1));
-        expect(await db.select(db.journalEntries).get(), hasLength(1));
-        expect(await db.select(db.tripPhotos).get(), hasLength(1));
-        expect(await db.select(db.unlockedEncounters).get(), hasLength(1));
-        expect(await db.select(db.focusTags).get(), hasLength(1));
-        expect(await db.select(db.unlockedRoutes).get(), hasLength(1));
-        expect(await db.select(db.souvenirs).get(), hasLength(1));
-      },
-    );
+      expect(await db.select(db.focusSessions).get(), hasLength(1));
+      expect(await db.select(db.focusTags).get(), hasLength(1));
+      expect(await db.select(db.unlockedRoutes).get(), hasLength(1));
+      expect(await db.select(db.journalPages).get(), hasLength(1));
+      expect(await db.select(db.journalDraft).get(), hasLength(1));
+      expect(await db.select(db.journalClaimedAchievements).get(), hasLength(1));
+
+      final JournalDraftRow draft = await db
+          .select(db.journalDraft)
+          .getSingle();
+      expect(draft.isDirty, isTrue);
+      expect(draft.editingPageId, isNull);
+    });
 
     test('clearAllData 清空业务数据但保留单行表', () async {
       await db
@@ -431,6 +438,77 @@ void main() {
           .select(migrated.appState)
           .getSingle();
       expect(state.seededAt, isNotNull);
+    });
+
+    test('v10 → v11 丢弃死表并建手账四表', () async {
+      final Directory temp = await Directory.systemTemp.createTemp(
+        'focustrail_migration_v11',
+      );
+      final String path = p.join(temp.path, 'migrate.sqlite');
+
+      final sqlite.Database raw = sqlite.sqlite3.open(path);
+      raw.execute('''
+        CREATE TABLE app_state (
+          id INTEGER NOT NULL DEFAULT 1,
+          has_seen_onboarding INTEGER NOT NULL DEFAULT 0,
+          is_pro INTEGER NOT NULL DEFAULT 0,
+          streak_days INTEGER NOT NULL DEFAULT 0,
+          last_active_date TEXT NOT NULL DEFAULT '',
+          last_tag_id TEXT NOT NULL DEFAULT 'tag-work',
+          last_timer_mode TEXT NOT NULL DEFAULT 'countdown',
+          active_focus_snapshot TEXT NULL,
+          plan_started_json TEXT NOT NULL DEFAULT '{}',
+          seeded_at TEXT NULL,
+          PRIMARY KEY (id)
+        )
+      ''');
+      raw.execute('''
+        CREATE TABLE souvenirs (
+          souvenir_id TEXT NOT NULL PRIMARY KEY
+        )
+      ''');
+      raw.execute(
+        'INSERT INTO souvenirs (souvenir_id) VALUES (\'souvenir-legacy\')',
+      );
+      raw.execute('INSERT INTO app_state (id) VALUES (1)');
+      raw.execute('PRAGMA user_version = 10');
+      raw.dispose();
+
+      final AppDatabase migrated = AppDatabase(NativeDatabase(File(path)));
+      addTearDown(() async {
+        await migrated.close();
+        await temp.delete(recursive: true);
+      });
+
+      Future<bool> tableExists(String name) async {
+        final QueryRow? row = await migrated
+            .customSelect(
+              'SELECT name FROM sqlite_master '
+              "WHERE type = 'table' AND name = '$name'",
+            )
+            .getSingleOrNull();
+        return row != null;
+      }
+
+      expect(await tableExists('souvenirs'), isFalse);
+      expect(await tableExists('journal_entries'), isFalse);
+      expect(await tableExists('trip_photos'), isFalse);
+      expect(await tableExists('unlocked_encounters'), isFalse);
+      expect(await tableExists('cozy_profiles'), isFalse);
+      expect(await tableExists('cozy_furniture'), isFalse);
+      expect(await tableExists('cozy_unlocked_collectibles'), isFalse);
+      expect(await tableExists('cozy_diary_entries'), isFalse);
+
+      expect(await tableExists('journal_pages'), isTrue);
+      expect(await tableExists('journal_draft'), isTrue);
+      expect(await tableExists('journal_claimed_achievements'), isTrue);
+      expect(await tableExists('journal_creative_stats'), isTrue);
+
+      // 保留体系不受迁移影响。
+      final AppStateRow state = await migrated
+          .select(migrated.appState)
+          .getSingle();
+      expect(state.streakDays, 0);
     });
   });
 }

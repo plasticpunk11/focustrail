@@ -8,38 +8,29 @@ import '../core/l10n/app_locale.dart';
 import '../core/utils/date_key.dart';
 import '../domain/models/app_state_data.dart';
 import '../domain/models/catalog.dart';
-import '../domain/models/cozy_diary_entry.dart';
-import '../domain/models/cozy_furniture.dart';
-import '../domain/models/cozy_profile.dart';
-import '../domain/models/encounter.dart';
 import '../domain/models/enums.dart';
 import '../domain/models/focus_session.dart';
 import '../domain/models/focus_tag.dart';
-import '../domain/models/journal_entry.dart';
+import '../domain/models/journal_models.dart';
 import '../domain/models/plan_item.dart';
 import '../domain/models/plan_occurrence_override.dart';
 import '../domain/models/trek.dart';
-import '../domain/models/trip_photo.dart';
 import '../domain/models/user_settings.dart';
-import '../domain/services/cozy_room_store.dart';
 import '../domain/services/focus_store.dart';
-import '../domain/services/journal_composer.dart';
+import '../domain/services/journal_store.dart';
 import '../domain/services/plan_occurrence_store.dart';
 import '../domain/services/trek_progress_engine.dart';
 import 'database/app_database.dart';
 import 'repositories/app_state_repository.dart';
 import 'repositories/catalog_repository.dart';
-import 'repositories/encounter_repository.dart';
 import 'repositories/focus_tag_repository.dart';
 import 'repositories/journal_repository.dart';
-import 'repositories/photo_repository.dart';
 import 'repositories/plan_occurrence_override_repository.dart';
 import 'repositories/session_repository.dart';
 import 'repositories/settings_repository.dart';
 import 'repositories/trek_repository.dart';
 import 'repositories/unlock_repository.dart';
 import 'seed/demo_seeder.dart';
-import 'store/drift_cozy_room_store.dart';
 import 'store/io_focus_store.dart';
 
 export 'content/route_search_index.dart'
@@ -79,7 +70,7 @@ final Provider<ui.Locale?> catalogLocaleProvider = Provider<ui.Locale?>((ref) {
   );
 });
 
-/// 启动加载一次的只读目录（routes / encounters / narratives / landmarks / achievements）。
+/// 启动加载一次的只读目录（routes / focus_tags / narratives / landmarks）。
 ///
 /// 语言变化时重建（D10）：内容在切换语言后跟随刷新。
 final FutureProvider<TrailCatalog> catalogProvider =
@@ -94,29 +85,6 @@ final Provider<AppStateRepository> appStateRepositoryProvider =
       (ref) => AppStateRepository(ref.watch(databaseProvider)),
     );
 
-final Provider<CozyRoomStore> cozyRoomStoreProvider = Provider<CozyRoomStore>(
-  (ref) => DriftCozyRoomStore(
-    ref.watch(databaseProvider),
-    clock: ref.watch(clockProvider),
-  ),
-);
-final StreamProvider<CozyProfile> cozyProfileProvider =
-    StreamProvider<CozyProfile>(
-      (ref) => ref.watch(cozyRoomStoreProvider).watchProfile(),
-    );
-final StreamProvider<List<CozyFurnitureItem>> cozyFurnitureProvider =
-    StreamProvider<List<CozyFurnitureItem>>(
-      (ref) => ref.watch(cozyRoomStoreProvider).watchFurniture(),
-    );
-final StreamProvider<Set<String>> cozyUnlockedCollectibleIdsProvider =
-    StreamProvider<Set<String>>(
-      (ref) => ref.watch(cozyRoomStoreProvider).watchUnlockedCollectibleIds(),
-    );
-final StreamProvider<List<CozyDiaryEntry>> cozyDiaryEntriesProvider =
-    StreamProvider<List<CozyDiaryEntry>>(
-      (ref) => ref.watch(cozyRoomStoreProvider).watchDiaryEntries(),
-    );
-
 /// 单行应用状态流（引导、Pro、streak、偏好、专注快照）。
 final StreamProvider<AppStateData> appStateProvider =
     StreamProvider<AppStateData>(
@@ -128,7 +96,7 @@ final Provider<SettingsRepository> settingsRepositoryProvider =
       (ref) => SettingsRepository(ref.watch(databaseProvider)),
     );
 
-/// 解锁状态仓库（已解锁路线 + 已获得纪念品）。
+/// 解锁状态仓库（已解锁付费路线）。
 final Provider<UnlockRepository> unlockRepositoryProvider =
     Provider<UnlockRepository>(
       (ref) => UnlockRepository(ref.watch(databaseProvider)),
@@ -138,58 +106,6 @@ final Provider<UnlockRepository> unlockRepositoryProvider =
 final StreamProvider<Set<String>> unlockedRouteIdsProvider =
     StreamProvider<Set<String>>(
       (ref) => ref.watch(focusStoreProvider).watchUnlockedRouteIds(),
-    );
-
-/// 已获得纪念品 id（基地陈列柜与图鉴使用）。
-final StreamProvider<Set<String>> souvenirIdsProvider =
-    StreamProvider<Set<String>>(
-      (ref) => ref.watch(focusStoreProvider).watchSouvenirIds(),
-    );
-
-final Provider<JournalRepository> journalRepositoryProvider =
-    Provider<JournalRepository>(
-      (ref) => JournalRepository(ref.watch(databaseProvider)),
-    );
-
-/// 日记列表（基地日记本、徽标与档案统计共用）。
-/// 读取层三级渲染（D5/P4-3）：renderRef 存在且 contentVersion 一致时，
-/// 按当前目录语言重建标题/正文/位置标签；其余保持存储快照。
-final StreamProvider<List<JournalEntry>> journalEntriesProvider =
-    StreamProvider<List<JournalEntry>>((ref) async* {
-      final TrailCatalog catalog = await ref.watch(catalogProvider.future);
-      final JournalComposer composer = JournalComposer(catalog: catalog);
-      await for (final List<JournalEntry> entries
-          in ref.watch(focusStoreProvider).watchJournals()) {
-        yield entries.map(composer.localizeEntry).toList(growable: false);
-      }
-    });
-
-final Provider<PhotoRepository> photoRepositoryProvider =
-    Provider<PhotoRepository>(
-      (ref) => PhotoRepository(ref.watch(databaseProvider)),
-    );
-
-/// 足迹照片列表。
-/// 照片说明同样按 renderRef 重建（P4-3）。
-final StreamProvider<List<TripPhoto>> tripPhotosProvider =
-    StreamProvider<List<TripPhoto>>((ref) async* {
-      final TrailCatalog catalog = await ref.watch(catalogProvider.future);
-      final JournalComposer composer = JournalComposer(catalog: catalog);
-      await for (final List<TripPhoto> photos
-          in ref.watch(focusStoreProvider).watchPhotos()) {
-        yield photos.map(composer.localizePhoto).toList(growable: false);
-      }
-    });
-
-final Provider<EncounterRepository> encounterRepositoryProvider =
-    Provider<EncounterRepository>(
-      (ref) => EncounterRepository(ref.watch(databaseProvider)),
-    );
-
-/// 已解锁奇遇记录（基地摆件与徽标使用）。
-final StreamProvider<List<UnlockedEncounter>> unlockedEncountersProvider =
-    StreamProvider<List<UnlockedEncounter>>(
-      (ref) => ref.watch(focusStoreProvider).watchUnlockedEncounters(),
     );
 
 final StreamProvider<UserSettings> settingsProvider =
@@ -205,6 +121,31 @@ final Provider<TrekRepository> trekRepositoryProvider =
 final Provider<SessionRepository> sessionRepositoryProvider =
     Provider<SessionRepository>(
       (ref) => SessionRepository(ref.watch(databaseProvider)),
+    );
+
+final Provider<JournalStore> journalStoreProvider = Provider<JournalStore>(
+  (ref) => JournalRepository(ref.watch(databaseProvider)),
+);
+
+final StreamProvider<JournalPageBatch> journalPagesProvider =
+    StreamProvider<JournalPageBatch>(
+      (ref) => ref.watch(journalStoreProvider).watchPages(),
+    );
+
+final StreamProvider<JournalDraft?> journalDraftProvider =
+    StreamProvider<JournalDraft?>(
+      (ref) => ref.watch(journalStoreProvider).watchDraft(),
+    );
+
+final StreamProvider<JournalCreativeStats> journalCreativeStatsProvider =
+    StreamProvider<JournalCreativeStats>(
+      (ref) => ref.watch(journalStoreProvider).watchCreativeStats(),
+    );
+
+final StreamProvider<Map<String, DateTime>>
+journalClaimedAchievementsProvider =
+    StreamProvider<Map<String, DateTime>>(
+      (ref) => ref.watch(journalStoreProvider).watchClaimedAchievements(),
     );
 
 final Provider<FocusTagRepository> focusTagRepositoryProvider =

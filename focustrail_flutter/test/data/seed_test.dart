@@ -14,8 +14,7 @@ import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
 import 'package:focustrail_flutter/domain/models/plan_item.dart';
 import 'package:focustrail_flutter/domain/models/trek.dart';
-import 'package:focustrail_flutter/domain/services/achievement_engine.dart';
-import 'package:focustrail_flutter/domain/services/trek_progress_engine.dart';
+
 
 import '../helpers/catalog_fixture.dart';
 import '../helpers/sqlite_native.dart';
@@ -46,23 +45,15 @@ void main() {
       expect(summary.activeTreks, 1);
       expect(summary.pausedTreks, 1);
       expect(summary.finishedTreks, 2);
-      expect(summary.encounters, 5);
-      expect(summary.journals, 3);
-      expect(summary.photos, 4);
       expect(summary.focusTags, 5);
       // 权益表只存付费解锁；免费路线由 RouteAccess 按 priceType 覆盖，不落库。
       expect(summary.unlockedRoutes, 0);
-      expect(summary.souvenirs, 2);
       expect(summary.streakDays, 5);
 
       expect(await db.select(db.treks).get(), hasLength(4));
       expect(await db.select(db.focusSessions).get(), hasLength(16));
-      expect(await db.select(db.unlockedEncounters).get(), hasLength(5));
-      expect(await db.select(db.journalEntries).get(), hasLength(3));
-      expect(await db.select(db.tripPhotos).get(), hasLength(4));
       expect(await db.select(db.focusTags).get(), hasLength(5));
       expect(await db.select(db.unlockedRoutes).get(), isEmpty);
-      expect(await db.select(db.souvenirs).get(), hasLength(2));
     });
 
     test('trek 状态分布与里程/里程碑', () async {
@@ -99,17 +90,12 @@ void main() {
       expect(summary.dailyMinutesByDate['2026-09-10'], 50);
     });
 
-    test('权益表只存付费解锁（seed 不写免费路线）、纪念品初值', () async {
+    test('权益表只存付费解锁（seed 不写免费路线）', () async {
       await DemoSeeder(db: db, catalog: catalog).seed(now: anchor);
       final Set<String> unlocked = <String>{
         for (final row in await db.select(db.unlockedRoutes).get()) row.routeId,
       };
       expect(unlocked, isEmpty);
-
-      final Set<String> souvenirs = <String>{
-        for (final row in await db.select(db.souvenirs).get()) row.souvenirId,
-      };
-      expect(souvenirs, <String>{'souvenir-xiangshan', 'souvenir-gedisi'});
     });
 
     test('app_state 默认未看过引导；resetDemoData 保持 true', () async {
@@ -127,41 +113,6 @@ void main() {
       expect(reset.hasSeenOnboarding, isTrue);
     });
 
-    test('achievementProgress 初值正确', () async {
-      await DemoSeeder(db: db, catalog: catalog).seed(now: anchor);
-      final sessions = await SessionRepository(db).getAll();
-      final treks = await TrekRepository(db).getAll();
-      const TrekProgressEngine engine = TrekProgressEngine();
-      final progress = const AchievementEngine().progress(
-        definitions: catalog.achievements,
-        sessions: sessions,
-        completedTreks: engine.completedTreks(treks),
-        totalFocusSeconds: engine.totalFocusSeconds(treks),
-        totalWalkedMeters: engine.totalWalkedMeters(treks),
-      );
-      final Map<String, bool> unlocked = <String, bool>{
-        for (final p in progress) p.id: p.unlocked,
-      };
-      final Map<String, int> current = <String, int>{
-        for (final p in progress) p.id: p.current,
-      };
-      expect(current, <String, int>{
-        'ach-first-step': 1,
-        'ach-first-finish': 1,
-        'ach-three-peaks': 2,
-        'ach-ten-hours': 10,
-        'ach-hundred-km': 36,
-        'ach-zero-distract': 5,
-      });
-      expect(unlocked, <String, bool>{
-        'ach-first-step': true,
-        'ach-first-finish': true,
-        'ach-three-peaks': false,
-        'ach-ten-hours': true,
-        'ach-hundred-km': false,
-        'ach-zero-distract': true,
-      });
-    });
 
     test('内置标签保持 Web 顺序', () async {
       await DemoSeeder(db: db, catalog: catalog).seed(now: anchor);

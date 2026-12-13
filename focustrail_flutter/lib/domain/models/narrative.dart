@@ -9,7 +9,7 @@ class NarrativeSegment {
     required this.journalTitles,
     required this.sensoryDetails,
     required this.reflectionHooks,
-    required this.photoUrl,
+    this.photoUrl = '',
     required this.photoCaptions,
   });
 
@@ -30,7 +30,10 @@ class NarrativeSegment {
             jsonList(json['reflectionHooks'], 'segment.reflectionHooks')
                 .map((Object? e) => jsonString(e, 'segment.reflectionHooks[]'))
                 .toList(growable: false),
-        photoUrl: jsonString(json['photoUrl'], 'segment.photoUrl'),
+        // 通用叙事模板可以没有专属照片；结算时回退到当前路线封面。
+        photoUrl: json['photoUrl'] == null
+            ? ''
+            : jsonString(json['photoUrl'], 'segment.photoUrl'),
         photoCaptions: jsonList(json['photoCaptions'], 'segment.photoCaptions')
             .map((Object? e) => jsonString(e, 'segment.photoCaptions[]'))
             .toList(growable: false),

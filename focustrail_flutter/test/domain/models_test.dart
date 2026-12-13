@@ -20,12 +20,7 @@ void main() {
     test('camelCase / 拼接值可双向映射', () {
       expect(MapStyle.fromWire('carto_dark'), MapStyle.cartoDark);
       expect(MapStyle.cartoDark.wire, 'carto_dark');
-      expect(
-        CabinPropKey.fromWire('marmot_figurine'),
-        CabinPropKey.marmotFigurine,
-      );
-      expect(WildlifeMotif.fromWire('snowleopard'), WildlifeMotif.snowleopard);
-      expect(WildlifeMotif.fromWire('muskdeer'), WildlifeMotif.muskdeer);
+
       expect(AmbientSoundType.fromWire('none'), AmbientSoundType.none);
       expect(AmbientSoundType.campfire.channel, AmbientSoundChannel.campfire);
       expect(ConvertRate.fromWire(200), ConvertRate.rate200);

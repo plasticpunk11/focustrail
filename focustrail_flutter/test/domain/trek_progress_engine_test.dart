@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
-import 'package:focustrail_flutter/domain/models/encounter.dart';
+
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/route.dart';
 import 'package:focustrail_flutter/domain/models/trek.dart';
@@ -124,33 +124,8 @@ void main() {
     });
   });
 
-  group('TrekProgressEngine 命中 / 奇遇 / 聚合', () {
+  group('TrekProgressEngine 命中 / 聚合', () {
     final Route route = catalog.requireRoute('wugongshan-classic');
-
-    test('奇遇补发：一次性覆盖所有已过里程碑', () {
-      final List<TrailEncounter> encounters = engine.newlyUnlockedEncounters(
-        route: route,
-        allEncounters: catalog.encounters,
-        newWalkedMeters: 25000,
-        ownedEncounterIds: const <String>{},
-      );
-      expect(encounters.map((TrailEncounter e) => e.id), <String>[
-        'enc-wugong-1',
-        'enc-wugong-2',
-        'enc-wugong-3',
-      ]);
-
-      final List<TrailEncounter> withOwned = engine.newlyUnlockedEncounters(
-        route: route,
-        allEncounters: catalog.encounters,
-        newWalkedMeters: 25000,
-        ownedEncounterIds: const <String>{'enc-wugong-2'},
-      );
-      expect(withOwned.map((TrailEncounter e) => e.id), <String>[
-        'enc-wugong-1',
-        'enc-wugong-3',
-      ]);
-    });
 
     test('newlyHitMilestoneIndices 阈值含 -1 容差', () {
       expect(

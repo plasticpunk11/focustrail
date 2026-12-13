@@ -29,12 +29,7 @@
         "name": "金頂",
         "note": "標高1918m、山風を浴びて白鶴峰の山頂へ"
       }
-    ],
-    "souvenir": {
-      "name": "金頂雲海徽章",
-      "subtitle": "1918m · 白鶴峰",
-      "story": "清晨第一縷光線破開雲海，照亮綿延十萬畝的高山草甸。這枚徽章記錄你用專注走完的第一段山脊。"
-    }
+    ]
   },
   {
     "id": "xiangshan-loop",
@@ -66,12 +61,7 @@
         "name": "八大処",
         "note": "古刹の山門を抜けて、一日の軽い山歩きを終える"
       }
-    ],
-    "souvenir": {
-      "name": "西山松果刻章",
-      "subtitle": "520m · 西山脊線",
-      "story": "在喧囂都市邊緣保留一段安靜的山路。每一次短促而堅定的專注，都能積累成翻越山梁的力量。"
-    }
+    ]
   },
   {
     "id": "gedisi-canyon",
@@ -99,12 +89,7 @@
         "name": "展望の崖台",
         "note": "突然ひらける峡谷の果て、雪峰が霞む"
       }
-    ],
-    "souvenir": {
-      "name": "峽谷溪石拓片",
-      "subtitle": "3540m · 橫斷河谷",
-      "story": "十年流水打磨出一枚圓潤的灰岩溪石，正如每天三十分鐘的專注打磨出的耐性。"
-    }
+    ]
   },
   {
     "id": "yubeng-trek",
@@ -136,12 +121,7 @@
         "name": "神瀑",
         "note": "聖水が雪の崖から落ちる、敬虔な山歩きの完成"
       }
-    ],
-    "souvenir": {
-      "name": "卡瓦格博風馬旗",
-      "subtitle": "3660m · 雨崩神瀑",
-      "story": "風吹過埡口的五彩經幡，在黑白紙面上留下靜默的輪廓。願每一次專注都不被外界打擾。"
-    }
+    ]
   },
   {
     "id": "kailash-kora",
@@ -173,12 +153,7 @@
         "name": "円満なる帰途",
         "note": "タルチェンに戻り、外圈の環が閉じる"
       }
-    ],
-    "souvenir": {
-      "name": "瑪尼石堆印記",
-      "subtitle": "5630m · 卓瑪拉山口",
-      "story": "在五千六百米的稀薄空氣裡，慢即是快。一塊塊疊起的石頭，象徵日積月累的定力。"
-    }
+    ]
   },
   {
     "id": "kula-kangri",
@@ -210,12 +185,7 @@
         "name": "折公三措の終点",
         "note": "連なる高山湖を一望、叙事詩の完成"
       }
-    ],
-    "souvenir": {
-      "name": "白瑪林措星夜章",
-      "subtitle": "7538m 峰群 · 山南秘境",
-      "story": "只有足夠長久的定力，才能抵達人跡罕至的雪域湖畔。這是獻給極致專注者的星夜收藏。"
-    }
+    ]
   },
   {
     "id": "kumano-nakahechi",
@@ -252,12 +222,7 @@
         "name": "熊野本宮大社",
         "note": "熊野三山のひとつ、巡礼の終着点"
       }
-    ],
-    "souvenir": {
-      "name": "熊野三山御守",
-      "subtitle": "中邊路 · 本宮大社",
-      "story": "千年朝聖道上的一枚御守，見證你一步步走向熊野神域。"
-    }
+    ]
   },
   {
     "id": "nakasendo",
@@ -282,12 +247,7 @@
         "name": "妻籠宿",
         "note": "江戸の面影を残す宿場、古道の終点"
       }
-    ],
-    "souvenir": {
-      "name": "驛站木牌徽章",
-      "subtitle": "木曾路 · 馬籠—妻籠",
-      "story": "兩座驛站之間的古道記憶，藏進這一枚木牌。"
-    }
+    ]
   },
   {
     "id": "fuji-yoshida",
@@ -316,12 +276,7 @@
         "name": "剣ヶ峰山頂",
         "note": "標高3776m、日本最高峰"
       }
-    ],
-    "souvenir": {
-      "name": "劍峰日出木札",
-      "subtitle": "3776m · 富士山",
-      "story": "在山頂迎接第一縷日出，這枚木札記住你的登頂。"
-    }
+    ]
   },
   {
     "id": "tiger-leaping-gorge",
@@ -350,12 +305,7 @@
         "name": "中峡宿",
         "note": "ハイトレイルの終点、中峡へ下れる"
       }
-    ],
-    "souvenir": {
-      "name": "金沙江峽谷徽章",
-      "subtitle": "虎跳峽 · 高路",
-      "story": "玉龍哈巴之間的峽谷記憶，二十八道拐一步一景。"
-    }
+    ]
   },
   {
     "id": "everest-ebc",
@@ -388,12 +338,7 @@
         "name": "エベレストBC",
         "note": "標高5364m、クンブ氷瀑が目の前に立つ"
       }
-    ],
-    "souvenir": {
-      "name": "昆布冰瀑羅盤",
-      "subtitle": "5364m · EBC",
-      "story": "面向世界之巔保持沉靜與秩序。每一次專注，都在把你的意志海拔抬高一米。"
-    }
+    ]
   },
   {
     "id": "huangshan",
@@ -423,12 +368,7 @@
         "name": "玉屏楼",
         "note": "迎客松のある場所、典型的な終着点"
       }
-    ],
-    "souvenir": {
-      "name": "迎客松雲海章",
-      "subtitle": "黃山 · 光明頂",
-      "story": "松、石、雲海之間的山嶽記憶。"
-    }
+    ]
   },
   {
     "id": "laugavegur",
@@ -465,12 +405,7 @@
         "name": "ソルスモルク",
         "note": "樺林と氷河の谷の終点"
       }
-    ],
-    "souvenir": {
-      "name": "高地火山岩徽章",
-      "subtitle": "彩色流紋岩 · 冰島",
-      "story": "從彩色山脊到黑沙荒原，這枚徽章封存了冰島高地最濃烈的色彩。"
-    }
+    ]
   },
   {
     "id": "tour-du-mont-blanc",
@@ -504,12 +439,7 @@
         "name": "シャモニーへ帰着",
         "note": "三国を巡ってモンブランの麓へ戻る"
       }
-    ],
-    "souvenir": {
-      "name": "三國界碑銀章",
-      "subtitle": "TMB · 三國穿越",
-      "story": "一條路，三個國家，一段長旅。"
-    }
+    ]
   },
   {
     "id": "alta-via-1",
@@ -538,12 +468,7 @@
         "name": "チヴェッタの岩壁",
         "note": "巨大な石灰岩の岩壁、終点の方角"
       }
-    ],
-    "souvenir": {
-      "name": "多洛米蒂石灰岩徽章",
-      "subtitle": "Alta Via 1",
-      "story": "峰牆與山屋之間的穿越記憶。"
-    }
+    ]
   },
   {
     "id": "west-highland-way",
@@ -576,12 +501,7 @@
         "name": "フォート・ウィリアム",
         "note": "北端の終点、ベン・ネビスの麓"
       }
-    ],
-    "souvenir": {
-      "name": "高地荒原徽章",
-      "subtitle": "96 miles · 蘇格蘭",
-      "story": "湖泊、荒原與霧中的蘇格蘭。"
-    }
+    ]
   },
   {
     "id": "camino-frances",
@@ -614,12 +534,7 @@
         "name": "サンティアゴ",
         "note": "巡礼の終点、大聖堂前の広場"
       }
-    ],
-    "souvenir": {
-      "name": "加利西亞扇貝銅章",
-      "subtitle": "Camino Francés",
-      "story": "一路向西，走向聖地亞哥。"
-    }
+    ]
   },
   {
     "id": "tre-cime",
@@ -648,12 +563,7 @@
         "name": "アウロンツォへ帰着",
         "note": "環状ルートが閉じる、全景がひらける"
       }
-    ],
-    "souvenir": {
-      "name": "三峰全景徽章",
-      "subtitle": "Tre Cime · Dolomiti",
-      "story": "三座岩峰環繞的完整記憶。"
-    }
+    ]
   },
   {
     "id": "cinque-terre",
@@ -682,12 +592,7 @@
         "name": "リオマッジョーレ",
         "note": "南端の村、愛の小道の方角"
       }
-    ],
-    "souvenir": {
-      "name": "五漁村海岸徽章",
-      "subtitle": "Sentiero Azzurro",
-      "story": "彩色村莊串起的海岸線。"
-    }
+    ]
   },
   {
     "id": "mist-trail",
@@ -716,12 +621,7 @@
         "name": "ヴァーナル滝の上",
         "note": "花崗岩の石段を登り切る、水しぶきが迫る"
       }
-    ],
-    "souvenir": {
-      "name": "迷霧瀑布水霧徽章",
-      "subtitle": "Vernal Fall",
-      "story": "被水霧打濕的一小段自然。"
-    }
+    ]
   },
   {
     "id": "south-kaibab",
@@ -750,12 +650,7 @@
         "name": "シーダーリッジ",
         "note": "今回の折り返し点、赤い岩層を一望"
       }
-    ],
-    "souvenir": {
-      "name": "大峽谷紅岩徽章",
-      "subtitle": "Cedar Ridge · 峽谷",
-      "story": "一層層紅色岩壁在腳下展開，這枚徽章記住了你深入峽谷又爬回邊緣的專注。"
-    }
+    ]
   },
   {
     "id": "zion-narrows",
@@ -784,12 +679,7 @@
         "name": "ビッグスプリング",
         "note": "日帰りで到達できる最遠点"
       }
-    ],
-    "souvenir": {
-      "name": "狹縫峽谷岩壁徽章",
-      "subtitle": "The Narrows",
-      "story": "赤壁夾峙的一線天光。"
-    }
+    ]
   },
   {
     "id": "kalalau-trail",
@@ -818,12 +708,7 @@
         "name": "カララウ・ビーチ",
         "note": "全線の終点、宿泊許可が必要"
       }
-    ],
-    "souvenir": {
-      "name": "納帕利海崖徽章",
-      "subtitle": "Kalalau · Kauai",
-      "story": "海崖與熱帶山谷的盡頭。"
-    }
+    ]
   },
   {
     "id": "bryce-queens-garden",
@@ -852,12 +737,7 @@
         "name": "サンセットポイント",
         "note": "環状ルートの終点、ソアーズハンマーのそば"
       }
-    ],
-    "souvenir": {
-      "name": "布萊斯石柱徽章",
-      "subtitle": "Queen's Garden",
-      "story": "石柱林間的短環線記憶。"
-    }
+    ]
   },
   {
     "id": "inca-trail",
@@ -890,12 +770,7 @@
         "name": "マチュピチュ",
         "note": "雲の中の天空都市、終点"
       }
-    ],
-    "souvenir": {
-      "name": "太陽門古城徽章",
-      "subtitle": "Intipunku · Machu Picchu",
-      "story": "穿過太陽門初見馬丘比丘。"
-    }
+    ]
   },
   {
     "id": "w-trek",
@@ -928,12 +803,7 @@
         "name": "グレイ氷河",
         "note": "巨大な氷河の浮氷、終点"
       }
-    ],
-    "souvenir": {
-      "name": "百內三塔徽章",
-      "subtitle": "Base Torres",
-      "story": "三塔之下的風與冰川。"
-    }
+    ]
   },
   {
     "id": "fitz-roy",
@@ -962,12 +832,7 @@
         "name": "三湖",
         "note": "最後の急坂を越えた氷河湖、終点"
       }
-    ],
-    "souvenir": {
-      "name": "菲茨羅伊尖峰徽章",
-      "subtitle": "Laguna de los Tres",
-      "story": "藍綠冰湖之上的花崗岩尖峰。"
-    }
+    ]
   },
   {
     "id": "santa-cruz-trek",
@@ -996,12 +861,7 @@
         "name": "カシャパンパ",
         "note": "谷の終点"
       }
-    ],
-    "souvenir": {
-      "name": "布蘭卡冰川湖徽章",
-      "subtitle": "Santa Cruz · Huascarán",
-      "story": "冰川與高山湖的荒野記憶。"
-    }
+    ]
   },
   {
     "id": "kilimanjaro-machame",
@@ -1034,12 +894,7 @@
         "name": "ウフル峰",
         "note": "標高5895m、アフリカ最高点"
       }
-    ],
-    "souvenir": {
-      "name": "烏呼魯峰徽章",
-      "subtitle": "5895m · Uhuru Peak",
-      "story": "從雨林走向非洲之巔。"
-    }
+    ]
   },
   {
     "id": "table-mountain",
@@ -1064,12 +919,7 @@
         "name": "テーブルマウンテン台地",
         "note": "平らな山頂、ケープタウンと湾を見下ろす"
       }
-    ],
-    "souvenir": {
-      "name": "桌山平頂徽章",
-      "subtitle": "Table Mountain · Cape Town",
-      "story": "城市之上的平坦山頂。"
-    }
+    ]
   },
   {
     "id": "mount-toubkal",
@@ -1098,12 +948,7 @@
         "name": "トゥブカル峰",
         "note": "標高4167m、北アフリカ最高峰"
       }
-    ],
-    "souvenir": {
-      "name": "圖卜卡勒峰徽章",
-      "subtitle": "4167m · 阿特拉斯",
-      "story": "北非之巔的岩石與村落。"
-    }
+    ]
   },
   {
     "id": "milford-track",
@@ -1136,12 +981,7 @@
         "name": "サンドフライポイント",
         "note": "フィヨルドのほとりの終点"
       }
-    ],
-    "souvenir": {
-      "name": "米爾福德峽灣徽章",
-      "subtitle": "Milford Track",
-      "story": "雨林與峽灣之間的四日。"
-    }
+    ]
   },
   {
     "id": "overland-track",
@@ -1174,12 +1014,7 @@
         "name": "セントクレア湖",
         "note": "オーストラリア最深の湖、終点"
       }
-    ],
-    "souvenir": {
-      "name": "跨陸荒野徽章",
-      "subtitle": "Overland Track",
-      "story": "搖籃山到聖克萊爾湖的荒野。"
-    }
+    ]
   },
   {
     "id": "tongariro-crossing",
@@ -1212,12 +1047,7 @@
         "name": "ケテタヒ",
         "note": "縦走の終点、送迎の手配が必要"
       }
-    ],
-    "souvenir": {
-      "name": "翡翠湖火山徽章",
-      "subtitle": "Tongariro Crossing",
-      "story": "紅火山口與翡翠湖的穿越。"
-    }
+    ]
   },
   {
     "id": "larapinta-trail",
@@ -1246,12 +1076,7 @@
         "name": "ソンダー山",
         "note": "トレイル西端の高点、日の出の名所"
       }
-    ],
-    "souvenir": {
-      "name": "紅土荒漠徽章",
-      "subtitle": "Larapinta · NT",
-      "story": "紅色內陸的遼闊記憶。"
-    }
+    ]
   },
   {
     "id": "great-ocean-walk",
@@ -1280,11 +1105,6 @@
         "name": "十二使徒岩",
         "note": "石灰岩の海食柱、終点"
       }
-    ],
-    "souvenir": {
-      "name": "十二使徒徽章",
-      "subtitle": "Great Ocean Walk",
-      "story": "南大洋邊的海岸穿越。"
-    }
+    ]
   }
 ]

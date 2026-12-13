@@ -1,0 +1,24 @@
+{
+  "focusTags": [
+    {
+      "id": "tag-work",
+      "name": "ディープワーク"
+    },
+    {
+      "id": "tag-study",
+      "name": "試験対策"
+    },
+    {
+      "id": "tag-read",
+      "name": "読書と研究"
+    },
+    {
+      "id": "tag-write",
+      "name": "執筆・創作"
+    },
+    {
+      "id": "tag-explore",
+      "name": "静かな探究"
+    }
+  ]
+}

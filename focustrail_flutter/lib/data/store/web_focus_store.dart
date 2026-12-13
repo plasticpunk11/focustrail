@@ -3,7 +3,6 @@ import 'dart:async';
 import '../../../core/utils/date_key.dart';
 import '../../../domain/models/active_focus_snapshot.dart';
 import '../../../domain/models/catalog.dart';
-import '../../../domain/models/encounter.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/focus_session.dart';
 import '../../../domain/models/focus_tag.dart';
@@ -17,7 +16,6 @@ import '../../../domain/models/trip_photo.dart';
 import '../../../domain/models/user_settings.dart';
 import '../../../domain/services/focus_store.dart';
 import '../../../domain/services/focus_tag_naming.dart';
-import '../../../domain/services/narrative_engine.dart';
 import '../../../domain/services/occurrence_key.dart';
 import '../../../domain/services/plan_occurrence_store.dart';
 import '../../../domain/services/settlement_engine.dart';
@@ -28,7 +26,7 @@ import 'web_plan_occurrence_store.dart';
 
 /// Web 预览用的内存 FocusStore（不持久化，迁移计划附录 A）。
 ///
-/// 仅保留走查 Phase 3 全流程所需的状态：专注结束能产出 SettlementResult，
+/// 仅保留走查专注全流程所需的状态：专注结束能产出 SettlementResult，
 /// 会话 / trek / streak 在内存中更新，刷新即重置。
 class WebFocusStore implements FocusStore {
   WebFocusStore({
@@ -57,12 +55,7 @@ class WebFocusStore implements FocusStore {
   final List<Trek> _treks = <Trek>[];
   final List<FocusSession> _sessions = <FocusSession>[];
   List<FocusTag> _tags;
-  final Set<String> _encounterIds = <String>{};
-  final Set<String> _souvenirIds = <String>{};
   final Set<String> _unlockedRouteIds = <String>{};
-  final List<JournalEntry> _journals = <JournalEntry>[];
-  final List<TripPhoto> _photos = <TripPhoto>[];
-  final List<UnlockedEncounter> _encounters = <UnlockedEncounter>[];
 
   final StreamController<List<Trek>> _treksController =
       StreamController<List<Trek>>.broadcast();
@@ -70,15 +63,7 @@ class WebFocusStore implements FocusStore {
       StreamController<List<FocusSession>>.broadcast();
   final StreamController<List<FocusTag>> _tagsController =
       StreamController<List<FocusTag>>.broadcast();
-  final StreamController<List<JournalEntry>> _journalsController =
-      StreamController<List<JournalEntry>>.broadcast();
-  final StreamController<List<TripPhoto>> _photosController =
-      StreamController<List<TripPhoto>>.broadcast();
-  final StreamController<List<UnlockedEncounter>> _encountersController =
-      StreamController<List<UnlockedEncounter>>.broadcast();
   final StreamController<Set<String>> _routeIdsController =
-      StreamController<Set<String>>.broadcast();
-  final StreamController<Set<String>> _souvenirIdsController =
       StreamController<Set<String>>.broadcast();
 
   @override
@@ -263,52 +248,6 @@ class WebFocusStore implements FocusStore {
       plannedSeconds: request.config.plannedSeconds,
     );
 
-    final List<TrailEncounter> newlyUnlocked = _progress
-        .newlyUnlockedEncounters(
-          route: request.route,
-          allEncounters: _catalog.encounters,
-          newWalkedMeters: numbers.newWalkedMeters,
-          ownedEncounterIds: _encounterIds,
-        );
-    _encounterIds.addAll(newlyUnlocked.map((TrailEncounter e) => e.id));
-    if (newlyUnlocked.isNotEmpty) {
-      final double focusAtUnlock =
-          (targetTrek?.focusSecondsTotal ?? 0) + effectiveSeconds;
-      _encounters.insertAll(
-        0,
-        newlyUnlocked.map(
-          (TrailEncounter enc) => UnlockedEncounter(
-            encounterId: enc.id,
-            routeId: enc.routeId,
-            obtainedAt: nowIso,
-            focusSecondsAtUnlock: focusAtUnlock,
-          ),
-        ),
-      );
-      _encountersController.add(
-        List<UnlockedEncounter>.unmodifiable(_encounters),
-      );
-    }
-
-    FocusTag? resolvedTag;
-    for (final FocusTag tag in _tags) {
-      if (tag.id == request.config.tagId) {
-        resolvedTag = tag;
-        break;
-      }
-    }
-
-    final MomentOutputs moments = NarrativeEngine(catalog: _catalog)
-        .assembleMomentOutputs(
-          route: request.route,
-          pendingMoments: request.pendingMoments,
-          focusTag: resolvedTag,
-          effectiveSeconds: effectiveSeconds,
-          sessionId: session.id,
-          abandoned: request.abandoned,
-          now: localNow,
-        );
-
     final Trek updatedTrek = _settlement.buildTrekAfterSettlement(
       targetTrek: targetTrek,
       route: request.route,
@@ -334,29 +273,9 @@ class WebFocusStore implements FocusStore {
       yesterday: yesterdayKey(now: localNow),
     );
 
-    final String? souvenirId = _settlement.souvenirToAward(
-      route: request.route,
-      justFinished: numbers.justFinished,
-      obtainedSouvenirIds: _souvenirIds,
-    );
-    if (souvenirId != null) _souvenirIds.add(souvenirId);
-
-    // 与 IO 实现对齐：结算产出的拾光（日记/照片）同样落入内存集。
-    if (moments.journals.isNotEmpty) {
-      _journals.insertAll(0, moments.journals);
-      _journalsController.add(List<JournalEntry>.unmodifiable(_journals));
-    }
-    if (moments.photos.isNotEmpty) {
-      _photos.insertAll(0, moments.photos);
-      _photosController.add(List<TripPhoto>.unmodifiable(_photos));
-    }
-
     _appState.applySettlement(streakDays: nextStreak, lastActiveDate: today);
     _treksController.add(List<Trek>.unmodifiable(_treks));
     _sessionsController.add(List<FocusSession>.unmodifiable(_sessions));
-    if (souvenirId != null) {
-      _souvenirIdsController.add(Set<String>.unmodifiable(_souvenirIds));
-    }
 
     return SettlementResult(
       session: session,
@@ -367,10 +286,8 @@ class WebFocusStore implements FocusStore {
         route: request.route,
         numbers: numbers,
       ),
-      newlyUnlockedEncounters: newlyUnlocked,
-      newlyGeneratedJournals: moments.journals,
-      newlyCapturedPhotos: moments.photos,
-      moments: moments.moments,
+      newlyGeneratedJournals: const <JournalEntry>[],
+      newlyCapturedPhotos: const <TripPhoto>[],
       justFinished: numbers.justFinished,
       overflowMeters: numbers.overflowMeters,
     );
@@ -386,96 +303,10 @@ class WebFocusStore implements FocusStore {
     return paused;
   }
 
-  // ---------------------------------------------------------------------------
-  // Phase 7：日记 / 影集 / 图鉴 / 商店设置（内存态）。
-  // ---------------------------------------------------------------------------
-
-  @override
-  Stream<List<JournalEntry>> watchJournals() async* {
-    yield List<JournalEntry>.unmodifiable(_journals);
-    yield* _journalsController.stream;
-  }
-
-  @override
-  Stream<List<TripPhoto>> watchPhotos() async* {
-    yield List<TripPhoto>.unmodifiable(_photos);
-    yield* _photosController.stream;
-  }
-
-  @override
-  Stream<List<UnlockedEncounter>> watchUnlockedEncounters() async* {
-    yield List<UnlockedEncounter>.unmodifiable(_encounters);
-    yield* _encountersController.stream;
-  }
-
   @override
   Stream<Set<String>> watchUnlockedRouteIds() async* {
     yield Set<String>.unmodifiable(_unlockedRouteIds);
     yield* _routeIdsController.stream;
-  }
-
-  @override
-  Stream<Set<String>> watchSouvenirIds() async* {
-    yield Set<String>.unmodifiable(_souvenirIds);
-    yield* _souvenirIdsController.stream;
-  }
-
-  @override
-  Future<JournalEntry> addJournalEntry({
-    required String routeId,
-    required String title,
-    required String content,
-    required String mood,
-    required String weather,
-  }) async {
-    final DateTime now = DateTime.now();
-    final JournalEntry entry = JournalEntry(
-      id: 'journal-${now.microsecondsSinceEpoch}',
-      routeId: routeId,
-      title: title.trim(),
-      content: content.trim(),
-      mood: mood,
-      weather: weather,
-      createdAt: now.toUtc().toIso8601String(),
-    );
-    _journals.insert(0, entry);
-    _journalsController.add(List<JournalEntry>.unmodifiable(_journals));
-    return entry;
-  }
-
-  @override
-  Future<void> deleteJournalEntry(String id) async {
-    _journals.removeWhere((JournalEntry entry) => entry.id == id);
-    _journalsController.add(List<JournalEntry>.unmodifiable(_journals));
-  }
-
-  @override
-  Future<TripPhoto> addTripPhoto({
-    required String routeId,
-    required String imageUrl,
-    required String caption,
-    required String locationLabel,
-    double? elevationM,
-  }) async {
-    final DateTime now = DateTime.now();
-    final TripPhoto photo = TripPhoto(
-      id: 'photo-${now.microsecondsSinceEpoch}',
-      routeId: routeId,
-      imageUrl: imageUrl,
-      caption: caption.trim(),
-      locationLabel: locationLabel.trim(),
-      takenAt: now.toUtc().toIso8601String(),
-      elevationM: elevationM,
-    );
-    _photos.insert(0, photo);
-    _photosController.add(List<TripPhoto>.unmodifiable(_photos));
-    return photo;
-  }
-
-  @override
-  Future<void> deleteTripPhoto(String id) async {
-    _photos.removeWhere((TripPhoto photo) => photo.id == id);
-    _photosController.add(List<TripPhoto>.unmodifiable(_photos));
   }
 
   @override
@@ -520,19 +351,10 @@ class WebFocusStore implements FocusStore {
   void _clearMemory() {
     _treks.clear();
     _sessions.clear();
-    _encounterIds.clear();
-    _souvenirIds.clear();
     // 已购路线（权益）不随「清空数据 / 重置演示」消失。
-    _journals.clear();
-    _photos.clear();
-    _encounters.clear();
     _planItems.clear();
     _treksController.add(const <Trek>[]);
     _sessionsController.add(const <FocusSession>[]);
-    _journalsController.add(const <JournalEntry>[]);
-    _photosController.add(const <TripPhoto>[]);
-    _encountersController.add(const <UnlockedEncounter>[]);
-    _souvenirIdsController.add(const <String>{});
     _planItemsController.add(const <PlanItem>[]);
   }
 

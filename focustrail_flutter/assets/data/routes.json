@@ -121,14 +121,7 @@
         "note": "海拔 1918m，迎着山风抵达白鹤峰金顶",
         "isFinish": true
       }
-    ],
-    "souvenir": {
-      "id": "souvenir-wugong",
-      "name": "金顶云海徽章",
-      "subtitle": "1918m · 白鹤峰",
-      "story": "清晨第一缕光线破开云海，照亮绵延十万亩的高山草甸。这枚徽章记录你用专注走完的第一段山脊。",
-      "symbol": "cloud"
-    }
+    ]
   },
   {
     "id": "xiangshan-loop",
@@ -1191,14 +1184,7 @@
         "note": "穿过古刹山门，完成一日轻徒步",
         "isFinish": true
       }
-    ],
-    "souvenir": {
-      "id": "souvenir-xiangshan",
-      "name": "西山松果刻章",
-      "subtitle": "520m · 西山脊线",
-      "story": "在喧嚣都市边缘保留一段安静的山路。每一次短促而坚定的专注，都能积累成翻越山梁的力量。",
-      "symbol": "stone"
-    }
+    ]
   },
   {
     "id": "gedisi-canyon",
@@ -1282,14 +1268,7 @@
         "note": "豁然开朗的峡谷尽头，雪峰隐现",
         "isFinish": true
       }
-    ],
-    "souvenir": {
-      "id": "souvenir-gedisi",
-      "name": "峡谷溪石拓片",
-      "subtitle": "3540m · 横断河谷",
-      "story": "十年流水打磨出一枚圆润的灰岩溪石，正如每天三十分钟的专注打磨出的耐性。",
-      "symbol": "ridge"
-    }
+    ]
   },
   {
     "id": "yubeng-trek",
@@ -1391,14 +1370,7 @@
         "note": "圣水自雪崖垂落，完成虔诚徒步",
         "isFinish": true
       }
-    ],
-    "souvenir": {
-      "id": "souvenir-yubeng",
-      "name": "卡瓦格博风马旗",
-      "subtitle": "3660m · 雨崩神瀑",
-      "story": "风吹过垭口的五彩经幡，在黑白纸面上留下静默的轮廓。愿每一次专注都不被外界打扰。",
-      "symbol": "lantern"
-    }
+    ]
   },
   {
     "id": "kailash-kora",
@@ -3560,14 +3532,7 @@
         "note": "回到塔尔钦，完成外圈闭环",
         "isFinish": true
       }
-    ],
-    "souvenir": {
-      "id": "souvenir-kailash",
-      "name": "玛尼石堆印记",
-      "subtitle": "5630m · 卓玛拉山口",
-      "story": "在五千六百米的稀薄空气里，慢即是快。一块块叠起的石头，象征日积月累的定力。",
-      "symbol": "cairn"
-    }
+    ]
   },
   {
     "id": "kula-kangri",
@@ -3666,14 +3631,7 @@
         "note": "连串高山湖泊尽收眼底，完成史诗",
         "isFinish": true
       }
-    ],
-    "souvenir": {
-      "id": "souvenir-kula",
-      "name": "白玛林措星夜章",
-      "subtitle": "7538m 峰群 · 山南秘境",
-      "story": "只有足够长久的定力，才能抵达人迹罕至的雪域湖畔。这是献给极致专注者的星夜收藏。",
-      "symbol": "star"
-    }
+    ]
   },
   {
     "id": "kumano-nakahechi",
@@ -3705,13 +3663,6 @@
     "intro": "沿着千年朝圣者的足迹，从滝尻王子拾级而上，穿过杉木林与雾中山道，最终抵达熊野本宫大社。石板路、王子社与原始森林交织，每一步都通向神域。",
     "bestSeason": "春、秋较舒适；雨季与台风季需检查步道状况",
     "distanceNote": "文档口径：中边路主线约37.8km（精华段约7–7.5km）；本线取OSM中边路主relation几何",
-    "souvenir": {
-      "id": "souvenir-kumano",
-      "name": "熊野三山御守",
-      "subtitle": "中边路 · 本宫大社",
-      "story": "千年朝圣道上的一枚御守，见证你一步步走向熊野神域。",
-      "symbol": "lantern"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 34.2,
@@ -4775,13 +4726,6 @@
     "intro": "沿江户时代中山道连接马笼宿与妻笼宿两座保存完好的驿站小镇，石板坡道、木造旅笼与森林小径一路相随，是轻量又完整的日本文化体验。",
     "bestSeason": "春、秋最佳；雨雪天注意石板路湿滑",
     "distanceNote": "文档口径：约8km单程；本线取OSM中山道relation几何",
-    "souvenir": {
-      "id": "souvenir-nakasendo",
-      "name": "驿站木牌徽章",
-      "subtitle": "木曾路 · 马笼—妻笼",
-      "story": "两座驿站之间的古道记忆，藏进这一枚木牌。",
-      "symbol": "cairn"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 8.2,
@@ -5224,13 +5168,6 @@
     "intro": "从富士斯巴鲁线五合目出发，沿火山砾石坡逐段攀升，经山小屋群抵达剑峰山顶，在云海之上迎接日出——全球辨识度最高的登顶路线之一。",
     "bestSeason": "官方攀登季通常7月初至9月上旬；以当年入山规定为准",
     "distanceNote": "文档口径：五合目登顶约6.8km、下山约7.0km；本线取上行吉田线轨迹",
-    "souvenir": {
-      "id": "souvenir-fuji",
-      "name": "剑峰日出木札",
-      "subtitle": "3776m · 富士山",
-      "story": "在山顶迎接第一缕日出，这枚木札记住你的登顶。",
-      "symbol": "peak"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 6.6,
@@ -5722,13 +5659,6 @@
     "intro": "金沙江在玉龙与哈巴雪山之间深切出世界级峡谷，高路沿悬崖横切、翻越二十八道拐，垂直景观反差强烈。",
     "bestSeason": "春秋较舒适；雨季前后关注降雨与落石",
     "distanceNote": "文档口径：常见高路约18.6–25km（起终点/轨迹口径不一）；本线取高路主线轨迹",
-    "souvenir": {
-      "id": "souvenir-tiger",
-      "name": "金沙江峡谷徽章",
-      "subtitle": "虎跳峡 · 高路",
-      "story": "玉龙哈巴之间的峡谷记忆，二十八道拐一步一景。",
-      "symbol": "ridge"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 26.1,
@@ -6466,13 +6396,6 @@
     "intro": "从卢克拉沿都德科西河谷深入昆布地区，穿过南池山城、腾波切修道院与冰碛荒原，最终抵达珠峰大本营，是喜马拉雅最具标志性的长线。",
     "bestSeason": "春季与秋季为常见窗口；按当年天气与航班复核",
     "distanceNote": "文档口径：往返约2周、总里程因适应日与支线而异；本线取Lukla→EBC单程主轴线",
-    "souvenir": {
-      "id": "souvenir-ebc",
-      "name": "昆布冰瀑罗盘",
-      "subtitle": "5364m · EBC",
-      "story": "面向世界之巅保持沉静与秩序。每一次专注，都在把你的意志海拔抬高一米。",
-      "symbol": "compass"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 49.4,
@@ -7574,13 +7497,6 @@
     "intro": "从云谷寺拾级而上，经北海、光明顶、鳌鱼峰到玉屏楼，奇松、怪石与云海在石阶两侧不断展开，是中国山岳景观的代表。",
     "bestSeason": "春、秋与冬季雪景各有特点；云海与索道开放受天气影响",
     "distanceNote": "文档口径：无统一全程距离（索道/开放路段/环线差异大）；本线取选定步行段",
-    "souvenir": {
-      "id": "souvenir-huangshan",
-      "name": "迎客松云海章",
-      "subtitle": "黄山 · 光明顶",
-      "story": "松、石、云海之间的山岳记忆。",
-      "symbol": "cloud"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 27.2,
@@ -8499,13 +8415,6 @@
     "bestSeason": "6月下旬至9月中旬（依雪况与高地道路开放）",
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "distanceNote": "文档口径：约54–55km单程；本线取OSM Laugavegur relation几何",
-    "souvenir": {
-      "id": "souvenir-laugavegur",
-      "name": "高地火山岩徽章",
-      "subtitle": "彩色流纹岩 · 冰岛",
-      "story": "从彩色山脊到黑沙荒原，这枚徽章封存了冰岛高地最浓烈的色彩。",
-      "symbol": "ridge"
-    },
     "distanceKm": 56.8,
     "elevationGainM": 1368,
     "coverImage": "assets/images/route_cover_laugavegur.jpg",
@@ -9708,13 +9617,6 @@
     "intro": "一条路线穿越法意瑞三国，冰川、牧场与高山垭口交替出现，是最经典的长距离跨国徒步。",
     "bestSeason": "夏季6月下旬至9月，以山屋开放与雪况为准",
     "distanceNote": "文档口径：约170–174km（随变体变化）；本线取主线relation几何",
-    "souvenir": {
-      "id": "souvenir-tmb",
-      "name": "三国界碑银章",
-      "subtitle": "TMB · 三国穿越",
-      "story": "一条路，三个国家，一段长旅。",
-      "symbol": "alpine"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 173.3,
@@ -13499,13 +13401,6 @@
     "intro": "从布赖埃斯湖进入月球般的高原，石灰岩峰墙与山屋网络一路相伴，最终下到贝卢诺山谷，是阿尔卑斯最著名的高路之一。",
     "bestSeason": "通常6月下旬至9月",
     "distanceNote": "文档口径：约120–125km（约12阶段）；本线取主线relation几何",
-    "souvenir": {
-      "id": "souvenir-altavia1",
-      "name": "多洛米蒂石灰岩徽章",
-      "subtitle": "Alta Via 1",
-      "story": "峰墙与山屋之间的穿越记忆。",
-      "symbol": "ridge"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 114.6,
@@ -15821,13 +15716,6 @@
     "intro": "从米尔盖出发，沿洛蒙德湖、兰诺赫荒原与格伦科山谷一路向北，雾气、湖岸与小村庄交织，是苏格兰最经典的长距离步道。",
     "bestSeason": "春末至初秋；全年天气多变",
     "distanceNote": "文档口径：154km（96英里）；本线取主线relation几何",
-    "souvenir": {
-      "id": "souvenir-whw",
-      "name": "高地荒原徽章",
-      "subtitle": "96 miles · 苏格兰",
-      "story": "湖泊、荒原与雾中的苏格兰。",
-      "symbol": "stone"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 163.2,
@@ -18333,13 +18221,6 @@
     "intro": "从圣让皮耶德波尔翻越比利牛斯，穿越潘普洛纳、布尔戈斯、莱昂直到圣地亚哥大教堂，是一条穿越村庄、古桥与教堂的社会文化长旅。",
     "bestSeason": "春季与秋季常见；夏季内陆高温",
     "distanceNote": "【近似·待补全】仅覆盖 Camino 西班牙部分段约173.5km，全线约765–780km，轨迹与距离待补全。",
-    "souvenir": {
-      "id": "souvenir-camino",
-      "name": "加利西亚扇贝铜章",
-      "subtitle": "Camino Francés",
-      "story": "一路向西，走向圣地亚哥。",
-      "symbol": "shell"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 173.5,
@@ -19611,13 +19492,6 @@
     "intro": "三座巨大岩峰构成极强的视觉符号，环线在草甸与岩壁间展开，是短时间内就能完成的经典山峰环游。",
     "bestSeason": "夏季至初秋，山屋多在6–9月开放",
     "distanceNote": "文档口径：约9.5km环线（约400m爬升）；本线取环线relation几何",
-    "souvenir": {
-      "id": "souvenir-trecime",
-      "name": "三峰全景徽章",
-      "subtitle": "Tre Cime · Dolomiti",
-      "story": "三座岩峰环绕的完整记忆。",
-      "symbol": "peak"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 7.8,
@@ -19993,13 +19867,6 @@
     "intro": "地中海海岸与五座彩色村庄由蓝色小径相连，葡萄梯田、海边房屋与港湾交替出现，与其他山地路线形成鲜明反差。",
     "bestSeason": "春秋较舒适；夏季日晒强、游客多",
     "distanceNote": "文档口径：约12km（部分路段或因维护关闭）；本线取主线relation几何",
-    "souvenir": {
-      "id": "souvenir-cinqueterre",
-      "name": "五渔村海岸徽章",
-      "subtitle": "Sentiero Azzurro",
-      "story": "彩色村庄串起的海岸线。",
-      "symbol": "compass"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 10.6,
@@ -20611,13 +20478,6 @@
     "intro": "极短距离内穿过森林、河流与强烈的水雾，抵达弗纳尔瀑布顶端，是最适合“短时进入自然”的路线。",
     "bestSeason": "春季瀑布水量大；夏季人流多",
     "distanceNote": "文档口径：至Vernal Fall顶约3.9km往返（至Footbridge约2.6km往返）；本线取单程至瀑布顶",
-    "souvenir": {
-      "id": "souvenir-mist",
-      "name": "迷雾瀑布水雾徽章",
-      "subtitle": "Vernal Fall",
-      "story": "被水雾打湿的一小段自然。",
-      "symbol": "cloud"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 2.8,
@@ -20855,13 +20715,6 @@
     "bestSeason": "春秋较适合；夏季高温、冬季冰雪",
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "distanceNote": "文档口径：至Cedar Ridge约4.8km往返（单程约2.4km）；本线取单程Ooh Aah→Cedar Ridge段轨迹",
-    "souvenir": {
-      "id": "souvenir-kaibab",
-      "name": "大峡谷红岩徽章",
-      "subtitle": "Cedar Ridge · 峡谷",
-      "story": "一层层红色岩壁在脚下展开，这枚徽章记住了你深入峡谷又爬回边缘的专注。",
-      "symbol": "stone"
-    },
     "distanceKm": 2.2,
     "elevationGainM": 71,
     "coverImage": "assets/images/route_cover_south-kaibab.jpg",
@@ -21135,13 +20988,6 @@
     "intro": "沿维京河逆流而上，峡谷逐渐收窄成高耸的红色岩壁，是路线库里最沉浸、最不像普通山路的体验。",
     "bestSeason": "需按河流流量与山洪预报决定能否进入",
     "distanceNote": "文档口径：至Big Spring最远约15.1km往返；本线取单程至Big Spring",
-    "souvenir": {
-      "id": "souvenir-narrows",
-      "name": "狭缝峡谷岩壁徽章",
-      "subtitle": "The Narrows",
-      "story": "赤壁夹峙的一线天光。",
-      "symbol": "stone"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 14.9,
@@ -21635,13 +21481,6 @@
     "intro": "海岸断崖、绿色山谷与海滩交替，是热带海岸探险的代表路线。",
     "bestSeason": "天气与降雨影响大；出发前核实公园关闭与海况",
     "distanceNote": "文档口径：全线至Kalalau Beach约17.7km单程；本线取前段有效轨迹",
-    "souvenir": {
-      "id": "souvenir-kalalau",
-      "name": "纳帕利海崖徽章",
-      "subtitle": "Kalalau · Kauai",
-      "story": "海崖与热带山谷的尽头。",
-      "symbol": "compass"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 17.2,
@@ -22493,13 +22332,6 @@
     "intro": "独特的石柱地貌辨识度极高，短距离即可沿女王花园与纳瓦霍环线形成完整的石林体验。",
     "bestSeason": "春秋较舒适；冬季部分Wall Street路段关闭",
     "distanceNote": "文档口径：组合环线约4.6km；本线取环线relation几何",
-    "souvenir": {
-      "id": "souvenir-bryce",
-      "name": "布莱斯石柱徽章",
-      "subtitle": "Queen's Garden",
-      "story": "石柱林间的短环线记忆。",
-      "symbol": "stone"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 4.1,
@@ -22885,13 +22717,6 @@
     "intro": "沿古石路穿过云雾林与印加遗址，翻越死人垭口，最终从太阳门俯瞰马丘比丘，是叙事终点最明确的长线。",
     "bestSeason": "5–9月较干燥；2月常有维护关闭",
     "distanceNote": "【近似·待精修】文档口径：经典4日线路约43km；本线取主线relation几何",
-    "souvenir": {
-      "id": "souvenir-inca",
-      "name": "太阳门古城徽章",
-      "subtitle": "Intipunku · Machu Picchu",
-      "story": "穿过太阳门初见马丘比丘。",
-      "symbol": "cairn"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 49,
@@ -23938,13 +23763,6 @@
     "intro": "三座花岗岩塔、法国谷与格雷冰川构成三组强烈视觉资产，是巴塔哥尼亚的旗舰长线。",
     "bestSeason": "南半球春夏至初秋；冬季需专业向导",
     "distanceNote": "文档口径：约70–80km（依支线/船运/营地组合）；本线取W线主线",
-    "souvenir": {
-      "id": "souvenir-wtrek",
-      "name": "百内三塔徽章",
-      "subtitle": "Base Torres",
-      "story": "三塔之下的风与冰川。",
-      "symbol": "alpine"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 68.8,
@@ -25232,13 +25050,6 @@
     "intro": "菲茨罗伊山群与蓝绿色冰川湖构成经典巴塔哥尼亚画面，有短线与全程两个版本。",
     "bestSeason": "南半球春夏至初秋；冬季检查雪冰与步道",
     "distanceNote": "【近似·待精修】文档口径：至三湖约25km往返（短线至Capri约8km往返）；本线取单程主线",
-    "souvenir": {
-      "id": "souvenir-fitzroy",
-      "name": "菲茨罗伊尖峰徽章",
-      "subtitle": "Laguna de los Tres",
-      "story": "蓝绿冰湖之上的花岗岩尖峰。",
-      "symbol": "peak"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 16.5,
@@ -25749,13 +25560,6 @@
     "intro": "冰川、蓝绿色湖泊与高山垭口连续展开，比印加古道更偏原始自然。",
     "bestSeason": "5–9月较干燥",
     "distanceNote": "【近似·待精修】文档口径：约45–50km（常见4日3夜）；本线取主线relation几何",
-    "souvenir": {
-      "id": "souvenir-santacruz",
-      "name": "布兰卡冰川湖徽章",
-      "subtitle": "Santa Cruz · Huascarán",
-      "story": "冰川与高山湖的荒野记忆。",
-      "symbol": "alpine"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 58.4,
@@ -26852,13 +26656,6 @@
     "intro": "从热带雨林到高山荒漠再到非洲之巅，生态带变化明显，是渐进式的多章节攀登。",
     "bestSeason": "干季较稳定；以公园与当年气象为准",
     "distanceNote": "【近似·待精修】文档口径：约60–65km（6–7日版本）；本线取Machame上行主线",
-    "souvenir": {
-      "id": "souvenir-kilimanjaro",
-      "name": "乌呼鲁峰徽章",
-      "subtitle": "5895m · Uhuru Peak",
-      "story": "从雨林走向非洲之巅。",
-      "symbol": "peak"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 35.1,
@@ -27495,13 +27292,6 @@
     "intro": "从城市边缘直接登上桌山平台，城市、海湾与海洋视野有极强的地理辨识度。",
     "bestSeason": "天气稳定、能见度好时；桌山天气变化快",
     "distanceNote": "文档口径：约3km单程上山；本线取单程轨迹",
-    "souvenir": {
-      "id": "souvenir-table",
-      "name": "桌山平顶徽章",
-      "subtitle": "Table Mountain · Cape Town",
-      "story": "城市之上的平坦山顶。",
-      "symbol": "ridge"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 4.8,
@@ -27796,13 +27586,6 @@
     "intro": "北非最高峰与阿特拉斯山村形成独特的人文高山体验，从伊姆利尔出发经圣所逐步登顶。",
     "bestSeason": "晚春至秋季较温和；冬季需冰雪装备",
     "distanceNote": "文档口径：常见2–3日（里程未锁定统一km）；本线取Imlil→Toubkal轨迹",
-    "souvenir": {
-      "id": "souvenir-toubkal",
-      "name": "图卜卡勒峰徽章",
-      "subtitle": "4167m · 阿特拉斯",
-      "story": "北非之巅的岩石与村落。",
-      "symbol": "stone"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 11.2,
@@ -28249,13 +28032,6 @@
     "intro": "被冰川雕刻的山谷、原始雨林与巨大瀑布连续展开，是新西兰最著名的多日步道。",
     "bestSeason": "Great Walks旺季通常11月至次年4月",
     "distanceNote": "文档口径：53.5km单程；本线取主线relation几何",
-    "souvenir": {
-      "id": "souvenir-milford",
-      "name": "米尔福德峡湾徽章",
-      "subtitle": "Milford Track",
-      "story": "雨林与峡湾之间的四日。",
-      "symbol": "cloud"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 51.3,
@@ -29644,13 +29420,6 @@
     "intro": "冰川谷地、桉树林、草甸与高山平台组成澳大利亚标志性的高山荒野穿越。",
     "bestSeason": "夏季徒步旺季；冬季需荒野与雪地经验",
     "distanceNote": "文档口径：65km单程（含湖岸步行可增约17.5km）；本线取主步道",
-    "souvenir": {
-      "id": "souvenir-overland",
-      "name": "跨陆荒野徽章",
-      "subtitle": "Overland Track",
-      "story": "摇篮山到圣克莱尔湖的荒野。",
-      "symbol": "alpine"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 88.2,
@@ -30985,13 +30754,6 @@
     "intro": "火山地貌变化强烈，红火山口与翡翠湖形成极具记忆点的色彩体验。",
     "bestSeason": "11月至次年4月较适合普通步行者；冬季需高山技能",
     "distanceNote": "文档口径：20.2km单程；本线取单程轨迹",
-    "souvenir": {
-      "id": "souvenir-tongariro",
-      "name": "翡翠湖火山徽章",
-      "subtitle": "Tongariro Crossing",
-      "story": "红火山口与翡翠湖的穿越。",
-      "symbol": "star"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 18.7,
@@ -31638,13 +31400,6 @@
     "intro": "红色岩脊、沙漠山谷与辽阔天空，提供与绿色雨林完全不同的澳洲内陆视觉。",
     "bestSeason": "较凉爽季节；高温期需谨慎补水",
     "distanceNote": "【近似·待精修】文档口径：超过230km（12段）；本线取主线relation几何",
-    "souvenir": {
-      "id": "souvenir-larapinta",
-      "name": "红土荒漠徽章",
-      "subtitle": "Larapinta · NT",
-      "story": "红色内陆的辽阔记忆。",
-      "symbol": "stone"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 133.6,
@@ -33805,13 +33560,6 @@
     "intro": "从森林过渡到海岸草地、海滩与石灰岩海蚀柱，是海岸主题的代表路线。",
     "bestSeason": "春秋较舒适；全年留意海风与降雨",
     "distanceNote": "文档口径：超过100km（Apollo Bay→Twelve Apostles）；本线取主线relation几何",
-    "souvenir": {
-      "id": "souvenir-gow",
-      "name": "十二使徒徽章",
-      "subtitle": "Great Ocean Walk",
-      "story": "南大洋边的海岸穿越。",
-      "symbol": "compass"
-    },
     "disclaimer": "数据仅供参考，真实徒步请以专业轨迹与实地气象为准。",
     "priceType": "free",
     "distanceKm": 91.8,

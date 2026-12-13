@@ -63,8 +63,10 @@ void main() {
           mergeDoc(ContentSchema.narrativeSegments, base, overlay)!
               as Map<String, dynamic>;
       // 有叙事的 10 条路线之一：富士山吉田线。
+      final Map<String, dynamic> fujiNarratives =
+          merged['narratives']! as Map<String, dynamic>;
       final List<dynamic> segs =
-          merged['narratives']['fuji-yoshida'] as List<dynamic>;
+          fujiNarratives['fuji-yoshida']! as List<dynamic>;
       expect(segs, hasLength(4));
       expect((segs.first as Map<String, dynamic>)['placeLabel'], '五合目の林線の縁');
       expect(jsonEncode(merged), contains('御来光'));

@@ -1,17 +1,13 @@
 import '../models/active_focus_snapshot.dart';
 import '../models/departure_config.dart';
-import '../models/encounter.dart';
 import '../models/enums.dart';
 import '../models/focus_session.dart';
 import '../models/focus_tag.dart';
-import '../models/journal_entry.dart';
-import '../models/pending_moment.dart';
 import '../models/plan_item.dart';
 import '../models/plan_occurrence_override.dart';
 import '../models/route.dart';
 import '../models/settlement_result.dart';
 import '../models/trek.dart';
-import '../models/trip_photo.dart';
 import '../models/user_settings.dart';
 import 'trek_progress_engine.dart';
 
@@ -27,7 +23,6 @@ class SettlementRequest {
     required this.distractCount,
     required this.startedAtIso,
     this.abandoned = false,
-    this.pendingMoments = const <PendingMoment>[],
   });
 
   final Route route;
@@ -43,7 +38,6 @@ class SettlementRequest {
   /// 会话开始时刻（ISO-8601，UTC）。
   final String startedAtIso;
   final bool abandoned;
-  final List<PendingMoment> pendingMoments;
 }
 
 /// Phase 3 专注闭环所需的持久化门面。
@@ -91,42 +85,8 @@ abstract interface class FocusStore {
   /// 重走已完成路线：现有 active 置 paused，新建 0 里程 trek。
   Future<List<Trek>> restartCompletedRoute(String routeId, {DateTime? now});
 
-  // ---------------------------------------------------------------------------
-  // Phase 7：日记 / 影集 / 图鉴 / 商店设置所需的持久化门面。
-  // ---------------------------------------------------------------------------
-
-  Stream<List<JournalEntry>> watchJournals();
-
-  Stream<List<TripPhoto>> watchPhotos();
-
-  Stream<List<UnlockedEncounter>> watchUnlockedEncounters();
-
   /// 已解锁的付费路线 id（免费路线不在其中，与 Web `unlockedRouteIds` 一致）。
   Stream<Set<String>> watchUnlockedRouteIds();
-
-  Stream<Set<String>> watchSouvenirIds();
-
-  /// 新增手写日记；时间与 id 由实现生成（对齐 Web `addJournalEntry`）。
-  Future<JournalEntry> addJournalEntry({
-    required String routeId,
-    required String title,
-    required String content,
-    required String mood,
-    required String weather,
-  });
-
-  Future<void> deleteJournalEntry(String id);
-
-  /// 新增影集照片（移动端仅预设图，见附录 A）。
-  Future<TripPhoto> addTripPhoto({
-    required String routeId,
-    required String imageUrl,
-    required String caption,
-    required String locationLabel,
-    double? elevationM,
-  });
-
-  Future<void> deleteTripPhoto(String id);
 
   /// 单路线买断：写入 `unlocked_routes`。
   Future<void> unlockRoute(String routeId);

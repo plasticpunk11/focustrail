@@ -2,7 +2,6 @@ import '../../../core/utils/date_key.dart';
 import '../../../domain/models/active_focus_snapshot.dart';
 import '../../../domain/models/app_state_data.dart';
 import '../../../domain/models/catalog.dart';
-import '../../../domain/models/encounter.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/focus_session.dart';
 import '../../../domain/models/focus_tag.dart';
@@ -16,7 +15,6 @@ import '../../../domain/models/trip_photo.dart';
 import '../../../domain/models/user_settings.dart';
 import '../../../domain/services/focus_store.dart';
 import '../../../domain/services/focus_tag_naming.dart';
-import '../../../domain/services/narrative_engine.dart';
 import '../../../domain/services/occurrence_key.dart';
 import '../../../domain/services/settlement_engine.dart';
 import '../../../domain/services/streak_engine.dart';
@@ -24,10 +22,7 @@ import '../../../domain/services/trek_aggregate_rebuilder.dart';
 import '../../../domain/services/trek_progress_engine.dart';
 import '../database/app_database.dart';
 import '../repositories/app_state_repository.dart';
-import '../repositories/encounter_repository.dart';
 import '../repositories/focus_tag_repository.dart';
-import '../repositories/journal_repository.dart';
-import '../repositories/photo_repository.dart';
 import '../repositories/plan_item_repository.dart';
 import '../repositories/plan_occurrence_override_repository.dart';
 import '../repositories/session_repository.dart';
@@ -189,7 +184,6 @@ class IoFocusStore implements FocusStore {
   }) async {
     final DateTime localNow = (now ?? DateTime.now()).toLocal();
     final String nowIso = localNow.toUtc().toIso8601String();
-    final TrailCatalog catalog = await _catalog();
 
     final List<Trek> allTreks = await _treks.getAll();
     final Trek? targetTrek = _findTargetTrek(allTreks, request.route.id);
@@ -230,39 +224,6 @@ class IoFocusStore implements FocusStore {
       plannedSeconds: request.config.plannedSeconds,
     );
 
-    final List<UnlockedEncounter> owned = await EncounterRepository(
-      _db,
-    ).getAll();
-    final List<TrailEncounter> newlyUnlocked = _progress
-        .newlyUnlockedEncounters(
-          route: request.route,
-          allEncounters: catalog.encounters,
-          newWalkedMeters: numbers.newWalkedMeters,
-          ownedEncounterIds: owned
-              .map((UnlockedEncounter e) => e.encounterId)
-              .toSet(),
-        );
-
-    final List<FocusTag> allTags = await _tags.getAll();
-    FocusTag? resolvedTag;
-    for (final FocusTag tag in allTags) {
-      if (tag.id == request.config.tagId) {
-        resolvedTag = tag;
-        break;
-      }
-    }
-
-    final MomentOutputs moments = NarrativeEngine(catalog: catalog)
-        .assembleMomentOutputs(
-          route: request.route,
-          pendingMoments: request.pendingMoments,
-          focusTag: resolvedTag,
-          effectiveSeconds: effectiveSeconds,
-          sessionId: session.id,
-          abandoned: request.abandoned,
-          now: localNow,
-        );
-
     final Trek updatedTrek = _settlement.buildTrekAfterSettlement(
       targetTrek: targetTrek,
       route: request.route,
@@ -281,28 +242,9 @@ class IoFocusStore implements FocusStore {
       yesterday: yesterdayKey(now: localNow),
     );
 
-    final Set<String> souvenirs = await UnlockRepository(_db).getSouvenirIds();
-    final String? souvenirId = _settlement.souvenirToAward(
-      route: request.route,
-      justFinished: numbers.justFinished,
-      obtainedSouvenirIds: souvenirs,
-    );
-
-    final List<UnlockedEncounter> unlockRecords = _progress
-        .buildUnlockedEncounters(
-          encounters: newlyUnlocked,
-          prevFocusSecondsTotal: targetTrek?.focusSecondsTotal ?? 0,
-          effectiveSeconds: effectiveSeconds,
-          now: localNow,
-        );
-
     await SettlementRepository(_db).apply(
       trek: updatedTrek,
       session: session,
-      journals: moments.journals,
-      photos: moments.photos,
-      encounters: unlockRecords,
-      souvenirId: souvenirId,
       streakDays: nextStreak,
       lastActiveDate: today,
     );
@@ -316,10 +258,8 @@ class IoFocusStore implements FocusStore {
         route: request.route,
         numbers: numbers,
       ),
-      newlyUnlockedEncounters: newlyUnlocked,
-      newlyGeneratedJournals: moments.journals,
-      newlyCapturedPhotos: moments.photos,
-      moments: moments.moments,
+      newlyGeneratedJournals: const <JournalEntry>[],
+      newlyCapturedPhotos: const <TripPhoto>[],
       justFinished: numbers.justFinished,
       overflowMeters: numbers.overflowMeters,
     );
@@ -352,79 +292,9 @@ class IoFocusStore implements FocusStore {
     return paused;
   }
 
-  // ---------------------------------------------------------------------------
-  // Phase 7：日记 / 影集 / 图鉴 / 商店设置。
-  // ---------------------------------------------------------------------------
-
-  @override
-  Stream<List<JournalEntry>> watchJournals() =>
-      JournalRepository(_db).watchAll();
-
-  @override
-  Stream<List<TripPhoto>> watchPhotos() => PhotoRepository(_db).watchAll();
-
-  @override
-  Stream<List<UnlockedEncounter>> watchUnlockedEncounters() =>
-      EncounterRepository(_db).watchAll();
-
   @override
   Stream<Set<String>> watchUnlockedRouteIds() =>
       UnlockRepository(_db).watchRouteIds();
-
-  @override
-  Stream<Set<String>> watchSouvenirIds() =>
-      UnlockRepository(_db).watchSouvenirIds();
-
-  @override
-  Future<JournalEntry> addJournalEntry({
-    required String routeId,
-    required String title,
-    required String content,
-    required String mood,
-    required String weather,
-  }) async {
-    final DateTime now = DateTime.now();
-    final JournalEntry entry = JournalEntry(
-      id: 'journal-${now.microsecondsSinceEpoch}',
-      routeId: routeId,
-      title: title.trim(),
-      content: content.trim(),
-      mood: mood,
-      weather: weather,
-      createdAt: now.toUtc().toIso8601String(),
-    );
-    await JournalRepository(_db).insert(entry);
-    return entry;
-  }
-
-  @override
-  Future<void> deleteJournalEntry(String id) =>
-      JournalRepository(_db).delete(id);
-
-  @override
-  Future<TripPhoto> addTripPhoto({
-    required String routeId,
-    required String imageUrl,
-    required String caption,
-    required String locationLabel,
-    double? elevationM,
-  }) async {
-    final DateTime now = DateTime.now();
-    final TripPhoto photo = TripPhoto(
-      id: 'photo-${now.microsecondsSinceEpoch}',
-      routeId: routeId,
-      imageUrl: imageUrl,
-      caption: caption.trim(),
-      locationLabel: locationLabel.trim(),
-      takenAt: now.toUtc().toIso8601String(),
-      elevationM: elevationM,
-    );
-    await PhotoRepository(_db).insert(photo);
-    return photo;
-  }
-
-  @override
-  Future<void> deleteTripPhoto(String id) => PhotoRepository(_db).delete(id);
 
   @override
   Future<void> unlockRoute(String routeId) =>

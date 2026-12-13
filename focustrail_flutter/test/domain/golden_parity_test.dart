@@ -3,14 +3,12 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/dev/analytics_engine_reference.dart';
-import 'package:focustrail_flutter/domain/models/achievement.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
 import 'package:focustrail_flutter/domain/models/pending_moment.dart';
 import 'package:focustrail_flutter/domain/models/route.dart';
-import 'package:focustrail_flutter/domain/models/trek.dart';
-import 'package:focustrail_flutter/domain/services/achievement_engine.dart';
+
 import 'package:focustrail_flutter/domain/services/narrative_engine.dart';
 import 'package:focustrail_flutter/domain/services/settlement_engine.dart';
 import 'package:focustrail_flutter/domain/services/streak_engine.dart';
@@ -175,38 +173,6 @@ void main() {
             reason: '$caseKey newlyHitMilestoneIndices',
           );
 
-          // 奇遇补发：新增命中的里程碑上的路线奇遇。
-          final List<String> encounterIds = progress
-              .newlyUnlockedEncounters(
-                route: route,
-                allEncounters: catalog.encounters,
-                newWalkedMeters: numbers.newWalkedMeters,
-                ownedEncounterIds: const <String>{},
-              )
-              .map((enc) => enc.id)
-              .toList();
-          final Set<String> expectedEncounterIds = <String>{
-            for (final enc in catalog.encounters)
-              if (enc.routeId == route.id &&
-                  numbers.newlyHitMilestoneIndices.contains(enc.milestoneIndex))
-                enc.id,
-          };
-          expect(
-            encounterIds.toSet(),
-            expectedEncounterIds,
-            reason: '$caseKey newlyUnlockedEncounterIds',
-          );
-
-          // 纪念品：只有完成且未拥有时发放。
-          expect(
-            settlement.souvenirToAward(
-              route: route,
-              justFinished: numbers.justFinished,
-              obtainedSouvenirIds: const <String>{},
-            ),
-            numbers.justFinished ? route.souvenir.id : isNull,
-            reason: '$caseKey souvenirId',
-          );
 
           // 结算有效时长：非放弃原样透传。
           expect(
@@ -408,53 +374,7 @@ void main() {
       }
     });
 
-    test('成就与连续天数一致', () {
-      final Map<String, dynamic> data =
-          fixture['achievements'] as Map<String, dynamic>;
-      final List<Map<String, dynamic>> result = const AchievementEngine()
-          .progress(
-            definitions: catalog.achievements,
-            sessions: List<FocusSession>.generate(
-              (data['sessionsCount'] as num).toInt(),
-              (int i) => FocusSession(
-                id: 's$i',
-                trekId: 't$i',
-                routeId: 'wugongshan-classic',
-                startedAt: '2026-11-21T09:00:00.000Z',
-                endedAt: '2026-11-21T09:25:00.000Z',
-                effectiveSeconds: 1500,
-                metersEarned: 2500,
-                pauseSeconds: 0,
-                distractSeconds: 0,
-                // 13 个零分心 + 3 个分心，与 Web seed 一致。
-                distractCount: i < 13 ? 0 : 1,
-                convertRate: ConvertRate.rate100,
-              ),
-            ),
-            completedTreks: List<Trek>.generate(
-              (data['completedTrekCount'] as num).toInt(),
-              (int i) => Trek(
-                id: 'done-$i',
-                routeId: 'wugongshan-classic',
-                status: TrekStatus.finished,
-                walkedMeters: 1000,
-                focusSecondsTotal: 600,
-                distractionCount: 0,
-                abandonCount: 0,
-                startedAt: '2026-11-20T09:00:00.000Z',
-                updatedAt: '2026-11-21T09:00:00.000Z',
-                finishedAt: '2026-11-21T09:00:00.000Z',
-                hitMilestoneIndices: const <int>[0],
-              ),
-            ),
-            totalFocusSeconds: (data['totalFocusSeconds'] as num).toDouble(),
-            totalWalkedMeters: (data['totalWalkedMeters'] as num).toDouble(),
-          )
-          .map((AchievementProgress p) => p.toJson())
-          .toList();
-      // completedTreks 只使用长度，构造一个长度正确的列表即可。
-      expectJson(result, data['expected'], 'achievements');
-
+    test('连续天数一致', () {
       const StreakEngine streaks = StreakEngine();
       for (final dynamic raw
           in (fixture['streaks'] as List<dynamic>).cast<Object?>()) {

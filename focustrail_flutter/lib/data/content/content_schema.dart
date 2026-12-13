@@ -70,9 +70,6 @@ class ContentSchema {
           'themes[]',
           'milestones[].name',
           'milestones[].note',
-          'souvenir.name',
-          'souvenir.subtitle',
-          'souvenir.story',
         ],
       ),
     ],
@@ -114,28 +111,11 @@ class ContentSchema {
     ],
   );
 
-  /// 奇遇 + 内置标签名（标签名仅作 DB 历史兜底，展示按 id 查 ARB，P3-7）。
-  static const TranslatableDoc encounters = TranslatableDoc(
-    'encounters.json',
+  /// 内置标签名（标签名仅作 DB 历史兜底，展示按 id 查 ARB，P3-7）。
+  static const TranslatableDoc focusTags = TranslatableDoc(
+    'focus_tags.json',
     <TranslatableSection>[
       TranslatableSection('focusTags', joinKey: 'id', fields: <String>['name']),
-      TranslatableSection(
-        'encounters',
-        joinKey: 'id',
-        fields: <String>['milestoneName', 'title', 'subtitle', 'story'],
-      ),
-    ],
-  );
-
-  /// 成就（名称/描述/单位展示时从 catalog 取）。
-  static const TranslatableDoc achievements = TranslatableDoc(
-    'achievements.json',
-    <TranslatableSection>[
-      TranslatableSection(
-        '',
-        joinKey: 'id',
-        fields: <String>['title', 'description', 'unit'],
-      ),
     ],
   );
 
@@ -177,8 +157,7 @@ class ContentSchema {
     routes,
     narrativeSegments,
     narrativeGeneric,
-    encounters,
-    achievements,
+    focusTags,
     trailLandmarks,
     dayparts,
   ];

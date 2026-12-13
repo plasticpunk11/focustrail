@@ -5,7 +5,7 @@
 /// - 空串 / 缺失键回退基线（运行时永不空白，CI 用 check-content 兜住空值）；
 /// - 结构化字段（id / countryCode / terrain / themeCodes / regionParts 等）
 ///   覆盖层不含，天然保持基线值；
-/// - 三种段形状：根数组（routes）/ 列表（encounters.encounters）/
+/// - 三种段形状：根数组（routes）/ 列表（focus_tags.focusTags）/
 ///   对象套列表（narratives.narratives），另有字符串映射与顶层标量。
 library;
 

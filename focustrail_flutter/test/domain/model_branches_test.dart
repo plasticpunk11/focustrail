@@ -1,9 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/domain/models/active_focus_snapshot.dart';
 import 'package:focustrail_flutter/domain/models/app_state_data.dart';
-import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/departure_config.dart';
-import 'package:focustrail_flutter/domain/models/encounter.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
 import 'package:focustrail_flutter/domain/models/journal_entry.dart';
@@ -12,9 +10,6 @@ import 'package:focustrail_flutter/domain/models/trek.dart';
 import 'package:focustrail_flutter/domain/models/trip_photo.dart';
 import 'package:focustrail_flutter/domain/models/user_settings.dart';
 
-import '../helpers/catalog_fixture.dart';
-
-final TrailCatalog _catalog = loadCatalogFromDisk();
 
 /// 每个变体都应改变相等性；同时覆盖 copyWith 的全字段回落分支。
 void expectChanged<T extends Object>(T base, List<T> variants) {
@@ -27,33 +22,6 @@ void expectChanged<T extends Object>(T base, List<T> variants) {
 
 void main() {
   group('模型全字段 copyWith / 相等性分支', () {
-    test('TrailEncounter + EncounterPalette', () {
-      final TrailEncounter base = _catalog.encounters.first;
-      expectChanged(base, <TrailEncounter>[
-        base.copyWith(id: 'x'),
-        base.copyWith(routeId: 'x'),
-        base.copyWith(milestoneIndex: 9),
-        base.copyWith(milestoneName: 'x'),
-        base.copyWith(kind: EncounterKind.vista),
-        base.copyWith(title: 'x'),
-        base.copyWith(subtitle: 'x'),
-        base.copyWith(elevationM: 1),
-        base.copyWith(story: 'x'),
-        base.copyWith(motif: WildlifeMotif.vista),
-        base.copyWith(cabinPropKey: CabinPropKey.starLantern),
-        base.copyWith(palette: base.palette.copyWith(accent: '#000000')),
-      ]);
-
-      final EncounterPalette palette = base.palette;
-      expect(palette.hashCode, isA<int>());
-      expectChanged(palette, <EncounterPalette>[
-        palette.copyWith(skyTop: '#000000'),
-        palette.copyWith(skyBottom: '#000000'),
-        palette.copyWith(ridgeBack: '#000000'),
-        palette.copyWith(ridgeFront: '#000000'),
-        palette.copyWith(accent: '#000000'),
-      ]);
-    });
 
     test('DepartureConfig + AmbientMixLevels', () {
       const DepartureConfig base = DepartureConfig(

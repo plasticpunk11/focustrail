@@ -7,19 +7,15 @@ import 'package:path_provider/path_provider.dart';
 
 import 'tables/app_settings.dart';
 import 'tables/app_state.dart';
-import 'tables/cozy_diary_entries.dart';
-import 'tables/cozy_furniture.dart';
-import 'tables/cozy_profiles.dart';
-import 'tables/cozy_unlocked_collectibles.dart';
 import 'tables/focus_sessions.dart';
 import 'tables/focus_tags.dart';
-import 'tables/journal_entries.dart';
+import 'tables/journal_claimed_achievements.dart';
+import 'tables/journal_creative_stats.dart';
+import 'tables/journal_draft.dart';
+import 'tables/journal_pages.dart';
 import 'tables/plan_items.dart';
 import 'tables/plan_occurrence_overrides.dart';
-import 'tables/souvenirs.dart';
 import 'tables/treks.dart';
-import 'tables/trip_photos.dart';
-import 'tables/unlocked_encounters.dart';
 import 'tables/unlocked_routes.dart';
 
 part 'app_database.g.dart';
@@ -32,22 +28,20 @@ part 'app_database.g.dart';
 /// schema v9：`journal_entries` / `trip_photos` 新增 `render_ref`
 /// （拾光重建引用，NULL = 历史快照）。
 /// schema v10：`app_state.seeded_at`（安装级首启标记）；补齐常用查询索引。
+/// schema v11：旅记手账取代基地 Tab；收集品 / 奇遇 / 纪念品 / 山行日记体系
+/// 整体下线（开发阶段无旧数据兼容：直接 DROP 死表并建手账新表）。
 @DriftDatabase(
   tables: <Type>[
     Treks,
     FocusSessions,
-    JournalEntries,
-    TripPhotos,
-    UnlockedEncounters,
     FocusTags,
     UnlockedRoutes,
-    Souvenirs,
+    JournalPages,
+    JournalDraft,
+    JournalClaimedAchievements,
+    JournalCreativeStats,
     AppSettings,
     AppState,
-    CozyProfiles,
-    CozyFurniture,
-    CozyUnlockedCollectibles,
-    CozyDiaryEntries,
     PlanItems,
     PlanOccurrenceOverrides,
   ],
@@ -59,7 +53,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.memory() : super(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 10;
+  int get schemaVersion => 11;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -77,12 +71,7 @@ class AppDatabase extends _$AppDatabase {
           await _addColumnIfMissing(m, focusTags, focusTags.sortOrder);
         }
       }
-      if (from < 3) {
-        await m.createTable(cozyProfiles);
-        await m.createTable(cozyFurniture);
-        await m.createTable(cozyUnlockedCollectibles);
-        await m.createTable(cozyDiaryEntries);
-      }
+
       if (from < 4) {
         if (await _tableExists('app_settings')) {
           await _addColumnIfMissing(
@@ -134,14 +123,14 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 9) {
         if (await _tableExists('journal_entries')) {
-          await _addColumnIfMissing(
-            m,
-            journalEntries,
-            journalEntries.renderRef,
+          await customStatement(
+            'ALTER TABLE journal_entries ADD COLUMN render_ref TEXT NULL',
           );
         }
         if (await _tableExists('trip_photos')) {
-          await _addColumnIfMissing(m, tripPhotos, tripPhotos.renderRef);
+          await customStatement(
+            'ALTER TABLE trip_photos ADD COLUMN render_ref TEXT NULL',
+          );
         }
       }
       if (from < 10) {
@@ -154,6 +143,41 @@ class AppDatabase extends _$AppDatabase {
           );
         }
         await _createIndexes();
+      }
+      if (from < 11) {
+        // 收集品 / 奇遇 / 纪念品 / 山行日记体系整体下线：开发阶段无旧数据
+        // 兼容诉求，死表直接 DROP（不做留档备份），随后建手账三表。
+        await customStatement('DROP TABLE IF EXISTS journal_entries');
+        await customStatement('DROP TABLE IF EXISTS trip_photos');
+        await customStatement('DROP TABLE IF EXISTS unlocked_encounters');
+        await customStatement('DROP TABLE IF EXISTS souvenirs');
+        await customStatement('DROP TABLE IF EXISTS cozy_profiles');
+        await customStatement('DROP TABLE IF EXISTS cozy_furniture');
+        await customStatement(
+          'DROP TABLE IF EXISTS cozy_unlocked_collectibles',
+        );
+        await customStatement('DROP TABLE IF EXISTS cozy_diary_entries');
+        await m.createTable(journalPages);
+        await m.createTable(journalDraft);
+        await m.createTable(journalClaimedAchievements);
+        await m.createTable(journalCreativeStats);
+      }
+      if (from < 11 || from == 11) {
+        // 兼容 v11 开发期间已经运行过旧中间版本的本地库：幂等补齐快照列与统计表。
+        await _addColumnIfMissing(m, journalPages, journalPages.styleVariant);
+        await _addColumnIfMissing(
+          m,
+          journalPages,
+          journalPages.tripSnapshotJson,
+        );
+        await _addColumnIfMissing(
+          m,
+          journalDraft,
+          journalDraft.tripSnapshotJson,
+        );
+        if (!await _tableExists(journalCreativeStats.actualTableName)) {
+          await m.createTable(journalCreativeStats);
+        }
       }
     },
     beforeOpen: (OpeningDetails details) async {
@@ -240,17 +264,13 @@ class AppDatabase extends _$AppDatabase {
   static const Set<String> contentTableNames = <String>{
     'treks',
     'focus_sessions',
-    'journal_entries',
-    'trip_photos',
-    'unlocked_encounters',
-    'souvenirs',
     'focus_tags',
     'plan_items',
     'plan_occurrence_overrides',
-    'cozy_profiles',
-    'cozy_furniture',
-    'cozy_unlocked_collectibles',
-    'cozy_diary_entries',
+    'journal_pages',
+    'journal_draft',
+    'journal_claimed_achievements',
+    'journal_creative_stats',
   };
 
   /// 清空全部「内容」数据并重建单行表；权益与用户设置保留。
@@ -275,7 +295,7 @@ class AppDatabase extends _$AppDatabase {
   });
 
   /// 当前 schema 版本（与 [schemaVersion] 保持一致）。
-  static const int _currentSchemaVersion = 10;
+  static const int _currentSchemaVersion = 11;
 
   /// 迁移前自动备份。
   ///
@@ -290,7 +310,7 @@ class AppDatabase extends _$AppDatabase {
       if (await marker.exists()) {
         previous = (await marker.readAsString()).trim();
       }
-      final String current = '$_currentSchemaVersion';
+      const String current = '$_currentSchemaVersion';
       if (previous == current) return;
 
       final String tag = (previous == null || previous.isEmpty)

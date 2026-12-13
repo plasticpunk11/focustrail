@@ -7,8 +7,8 @@ import '../../domain/models/catalog.dart';
 import '../content/content_overlay.dart';
 import '../content/content_schema.dart';
 
-/// 启动加载一次的只读目录（routes / encounters / narratives / landmarks /
-/// achievements / dayparts / narrative_generic）。
+/// 启动加载一次的只读目录（routes / focus_tags / narratives / landmarks /
+/// dayparts / narrative_generic）。
 ///
 /// 缓存按 locale 分桶：切换语言后重新加载当前语言的内容，旧语言缓存保留
 /// （来回切换不重复解析）。
@@ -80,10 +80,9 @@ class CatalogRepository {
 
     return parse(
       routesRaw: mergedRaw[ContentSchema.routes.file]!,
-      encountersRaw: mergedRaw[ContentSchema.encounters.file]!,
+      focusTagsRaw: mergedRaw[ContentSchema.focusTags.file]!,
       narrativesRaw: mergedRaw[ContentSchema.narrativeSegments.file]!,
       landmarksRaw: mergedRaw[ContentSchema.trailLandmarks.file]!,
-      achievementsRaw: mergedRaw[ContentSchema.achievements.file]!,
       daypartsRaw: mergedRaw[ContentSchema.dayparts.file]!,
       genericRaw: mergedRaw[ContentSchema.narrativeGeneric.file]!,
       contentVersion: contentVersion,
@@ -103,21 +102,18 @@ class CatalogRepository {
   /// 纯解析入口（单测可直接喂字符串）。
   static TrailCatalog parse({
     required String routesRaw,
-    required String encountersRaw,
+    required String focusTagsRaw,
     required String narrativesRaw,
     required String landmarksRaw,
-    required String achievementsRaw,
     String? daypartsRaw,
     String? genericRaw,
     String contentVersion = '',
   }) {
     final TrailCatalog catalog = TrailCatalog.fromJson(
       routesJson: (jsonDecode(routesRaw) as List<dynamic>).cast<Object?>(),
-      encountersJson: jsonDecode(encountersRaw) as Map<String, dynamic>,
+      encountersJson: jsonDecode(focusTagsRaw) as Map<String, dynamic>,
       narrativesJson: jsonDecode(narrativesRaw) as Map<String, dynamic>,
       landmarksJson: jsonDecode(landmarksRaw) as Map<String, dynamic>,
-      achievementsJson: (jsonDecode(achievementsRaw) as List<dynamic>)
-          .cast<Object?>(),
       daypartsJson: daypartsRaw == null
           ? null
           : jsonDecode(daypartsRaw) as Map<String, dynamic>,

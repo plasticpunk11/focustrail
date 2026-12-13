@@ -1,0 +1,34 @@
+{
+  "focusTags": [
+    {
+      "id": "tag-work",
+      "name": "深度工作",
+      "iconKey": "work",
+      "colorKey": "obsidian"
+    },
+    {
+      "id": "tag-study",
+      "name": "学业备考",
+      "iconKey": "study",
+      "colorKey": "cobalt"
+    },
+    {
+      "id": "tag-read",
+      "name": "阅读研习",
+      "iconKey": "book",
+      "colorKey": "moss"
+    },
+    {
+      "id": "tag-write",
+      "name": "写作创作",
+      "iconKey": "pen",
+      "colorKey": "amber"
+    },
+    {
+      "id": "tag-explore",
+      "name": "静心探索",
+      "iconKey": "compass",
+      "colorKey": "violet"
+    }
+  ]
+}

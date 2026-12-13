@@ -50,32 +50,6 @@ void main() {
       );
     });
 
-    test('纪念品仅在首次完成时发放', () {
-      expect(
-        engine.souvenirToAward(
-          route: route,
-          justFinished: true,
-          obtainedSouvenirIds: const <String>{},
-        ),
-        route.souvenir.id,
-      );
-      expect(
-        engine.souvenirToAward(
-          route: route,
-          justFinished: true,
-          obtainedSouvenirIds: <String>{route.souvenir.id},
-        ),
-        isNull,
-      );
-      expect(
-        engine.souvenirToAward(
-          route: route,
-          justFinished: false,
-          obtainedSouvenirIds: const <String>{},
-        ),
-        isNull,
-      );
-    });
 
     test('旧快照结算使用迁移后的实际会话里程', () {
       final SettlementNumbers numbers = engine.compute(

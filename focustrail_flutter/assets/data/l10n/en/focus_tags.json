@@ -1,0 +1,24 @@
+{
+  "focusTags": [
+    {
+      "id": "tag-work",
+      "name": "Deep work"
+    },
+    {
+      "id": "tag-study",
+      "name": "Exam prep"
+    },
+    {
+      "id": "tag-read",
+      "name": "Reading & study"
+    },
+    {
+      "id": "tag-write",
+      "name": "Writing"
+    },
+    {
+      "id": "tag-explore",
+      "name": "Quiet exploration"
+    }
+  ]
+}

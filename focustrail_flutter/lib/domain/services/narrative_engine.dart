@@ -300,6 +300,7 @@ class NarrativeEngine {
       );
 
       final String photoUrl = _pickPhotoUrl(
+        route: route,
         narratives: narratives,
         segment: seg,
         usedPhotoUrls: usedPhotoUrls,
@@ -352,15 +353,21 @@ class NarrativeEngine {
   }
 
   String _pickPhotoUrl({
+    required Route route,
     required List<NarrativeSegment> narratives,
     required NarrativeSegment segment,
     required Set<String> usedPhotoUrls,
   }) {
-    if (!usedPhotoUrls.contains(segment.photoUrl)) return segment.photoUrl;
+    String usablePhoto(NarrativeSegment value) =>
+        value.photoUrl.isEmpty ? route.coverImage : value.photoUrl;
+
+    final String selected = usablePhoto(segment);
+    if (!usedPhotoUrls.contains(selected)) return selected;
     for (final NarrativeSegment alt in narratives) {
-      if (!usedPhotoUrls.contains(alt.photoUrl)) return alt.photoUrl;
+      final String candidate = usablePhoto(alt);
+      if (!usedPhotoUrls.contains(candidate)) return candidate;
     }
-    return segment.photoUrl;
+    return selected;
   }
 
   DateTime _parseLocalTime(String iso, DateTime fallback) {

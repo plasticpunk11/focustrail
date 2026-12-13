@@ -1,6 +1,4 @@
-import 'achievement.dart';
 import 'dayparts.dart';
-import 'encounter.dart';
 import 'focus_tag.dart';
 import 'json_utils.dart';
 import 'landmark.dart';
@@ -23,25 +21,22 @@ class CatalogValidationException implements Exception {
 class TrailCatalog {
   TrailCatalog({
     required this.routes,
-    required this.encounters,
     required this.focusTags,
     required this.narratives,
     required this.landmarks,
     required this.regionPresets,
     required this.routeShortPlaceLabels,
-    required this.achievements,
     this.dayparts = DaypartsCatalog.empty,
     this.genericSegments = const <NarrativeSegment>[],
     this.contentVersion = '',
   });
 
-  /// 从 7 份 assets JSON 的解码结果构造。
+  /// 从 assets JSON 的解码结果构造。
   factory TrailCatalog.fromJson({
     required List<Object?> routesJson,
     required Map<String, dynamic> encountersJson,
     required Map<String, dynamic> narrativesJson,
     required Map<String, dynamic> landmarksJson,
-    required List<Object?> achievementsJson,
     Map<String, dynamic>? daypartsJson,
     Map<String, dynamic>? genericJson,
     String contentVersion = '',
@@ -53,13 +48,7 @@ class TrailCatalog {
         jsonList(encountersJson['focusTags'], 'encounters.focusTags')
             .map((Object? e) => FocusTag.fromJson(jsonMap(e, 'focusTags[]')))
             .toList(growable: false);
-    final List<TrailEncounter> encounters =
-        jsonList(encountersJson['encounters'], 'encounters.encounters')
-            .map(
-              (Object? e) =>
-                  TrailEncounter.fromJson(jsonMap(e, 'encounters[]')),
-            )
-            .toList(growable: false);
+
     final Map<String, dynamic> rawNarratives = jsonMap(
       narrativesJson['narratives'],
       'narratives.narratives',
@@ -99,11 +88,7 @@ class TrailCatalog {
           'routeShortPlaceLabels.${entry.key}',
         ),
     };
-    final List<AchievementDef> achievements = achievementsJson
-        .map(
-          (Object? e) => AchievementDef.fromJson(jsonMap(e, 'achievements[]')),
-        )
-        .toList(growable: false);
+
 
     final DaypartsCatalog dayparts = daypartsJson == null
         ? DaypartsCatalog.empty
@@ -119,13 +104,11 @@ class TrailCatalog {
 
     return TrailCatalog(
       routes: routes,
-      encounters: encounters,
       focusTags: tags,
       narratives: narratives,
       landmarks: landmarks,
       regionPresets: presets,
       routeShortPlaceLabels: shortLabels,
-      achievements: achievements,
       dayparts: dayparts,
       genericSegments: generic,
       contentVersion: contentVersion,
@@ -133,7 +116,6 @@ class TrailCatalog {
   }
 
   final List<Route> routes;
-  final List<TrailEncounter> encounters;
   final List<FocusTag> focusTags;
 
   /// routeId → 4 段叙事。
@@ -141,7 +123,7 @@ class TrailCatalog {
   final List<TrailLandmark> landmarks;
   final List<MapRegionPreset> regionPresets;
   final Map<String, String> routeShortPlaceLabels;
-  final List<AchievementDef> achievements;
+
 
   /// 时段/天气词池（P3-6）。
   final DaypartsCatalog dayparts;
@@ -167,15 +149,6 @@ class TrailCatalog {
     return route;
   }
 
-  TrailEncounter? encounterForMilestone(String routeId, int milestoneIndex) {
-    for (final TrailEncounter encounter in encounters) {
-      if (encounter.routeId == routeId &&
-          encounter.milestoneIndex == milestoneIndex) {
-        return encounter;
-      }
-    }
-    return null;
-  }
 
   /// 取路线叙事段；缺失返回**空列表**（不再跨路线回落，D8）。
   /// 有无叙事由 `narrativesFor(id).isEmpty` 派生（B10：旧实现还会在
@@ -252,23 +225,6 @@ class TrailCatalog {
       }
     }
 
-    for (final TrailEncounter encounter in encounters) {
-      final Route? route = routeById(encounter.routeId);
-      if (route == null) {
-        errors.add(
-          '奇遇 ${encounter.id} 指向未知路线 ${encounter.routeId}',
-        ); // i18n-ignore: 内部异常消息
-        continue;
-      }
-      if (encounter.milestoneIndex <= 0 ||
-          encounter.milestoneIndex >= route.milestones.length) {
-        errors.add(
-          // i18n-ignore: 内部异常消息
-          '奇遇 ${encounter.id} milestoneIndex 越界: '
-          '${encounter.milestoneIndex}/${route.milestones.length}',
-        );
-      }
-    }
 
     narratives.forEach((String routeId, List<NarrativeSegment> list) {
       if (routeById(routeId) == null) {

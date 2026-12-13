@@ -102,16 +102,6 @@ class SettlementEngine {
       .map((int idx) => route.milestones[idx])
       .toList(growable: false);
 
-  /// 完成后发放纪念品（已拥有则不重复发放）。
-  String? souvenirToAward({
-    required Route route,
-    required bool justFinished,
-    required Set<String> obtainedSouvenirIds,
-  }) {
-    if (!justFinished) return null;
-    if (obtainedSouvenirIds.contains(route.souvenir.id)) return null;
-    return route.souvenir.id;
-  }
 
   /// 当日累计分钟（`prev + round(effective/60)`）。
   int nextDailyMinutes({

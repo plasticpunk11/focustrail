@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
 import 'package:focustrail_flutter/data/repositories/app_state_repository.dart';
 import 'package:focustrail_flutter/data/repositories/focus_tag_repository.dart';
-import 'package:focustrail_flutter/data/repositories/unlock_repository.dart';
+
 import 'package:focustrail_flutter/data/store/io_focus_store.dart';
 import 'package:focustrail_flutter/domain/models/active_focus_snapshot.dart';
 import 'package:focustrail_flutter/domain/models/app_state_data.dart';
@@ -47,7 +47,7 @@ void main() {
     await db.close();
   });
 
-  test('结算落库：会话 / trek / 日记 / streak / 快照清理', () async {
+  test('结算落库：会话 / trek / streak / 快照清理', () async {
     final DateTime now = DateTime(2026, 11, 21, 10, 30);
     await store.saveSnapshot(
       ActiveFocusSnapshot(
@@ -85,9 +85,7 @@ void main() {
     expect(result.session.metersEarned, 1000);
     expect(result.newWalkedMeters, 1000);
     expect(result.justFinished, isFalse);
-    expect(result.newlyGeneratedJournals, hasLength(1));
-    expect(result.newlyCapturedPhotos, hasLength(1));
-    expect(result.moments, hasLength(1));
+
 
     final List<FocusSessionRow> sessions = await db
         .select(db.focusSessions)
@@ -109,7 +107,7 @@ void main() {
     expect(appState.activeFocusSnapshot, isNull);
   });
 
-  test('放弃且 < 3 分钟不产出日记，abandonCount +1', () async {
+  test('放弃且 < 3 分钟按比例折算，abandonCount +1', () async {
     final DateTime now = DateTime(2026, 11, 21, 11);
     final result = await store.settle(
       SettlementRequest(
@@ -129,15 +127,13 @@ void main() {
     );
 
     expect(result.session.effectiveSeconds, 100);
-    expect(result.newlyGeneratedJournals, isEmpty);
-    expect(result.newlyCapturedPhotos, isEmpty);
 
     final List<TrekRow> treks = await db.select(db.treks).get();
     expect(treks.single.abandonCount, 1);
     expect(treks.single.walkedMeters, closeTo(166.67, 0.01));
   });
 
-  test('抵达终点：trek finished、发放纪念品、overflow 为 0', () async {
+  test('抵达终点：trek finished、overflow 为 0', () async {
     final DateTime now = DateTime(2026, 11, 21, 12);
     final double totalSeconds = route.totalMeters / 100 * 60;
     final result = await store.settle(
@@ -164,8 +160,6 @@ void main() {
     expect(treks.single.status, TrekStatus.finished.wire);
     expect(treks.single.finishedAt, isNotNull);
 
-    final Set<String> souvenirs = await UnlockRepository(db).getSouvenirIds();
-    expect(souvenirs, contains(route.souvenir.id));
   });
   test('自定义标签：名称截断 10，未引用标签可硬删除', () async {
     final FocusTagRepository tags = FocusTagRepository(db);

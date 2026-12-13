@@ -6,33 +6,26 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/clock.dart';
 import '../core/l10n/app_locale.dart';
 import '../core/utils/date_key.dart';
-import '../domain/models/achievement.dart';
 import '../domain/models/app_state_data.dart';
 import '../domain/models/catalog.dart';
-import '../domain/models/cozy_diary_entry.dart';
-import '../domain/models/cozy_furniture.dart';
-import '../domain/models/cozy_profile.dart';
-import '../domain/models/encounter.dart';
 import '../domain/models/enums.dart';
 import '../domain/models/focus_session.dart';
 import '../domain/models/focus_tag.dart';
-import '../domain/models/journal_entry.dart';
+import '../domain/models/journal_models.dart';
 import '../domain/models/landmark.dart';
 import '../domain/models/narrative.dart';
 import '../domain/models/plan_item.dart';
 import '../domain/models/plan_occurrence_override.dart';
 import '../domain/models/route.dart';
 import '../domain/models/trek.dart';
-import '../domain/models/trip_photo.dart';
 import '../domain/models/user_settings.dart';
-import '../domain/services/cozy_room_store.dart';
 import '../domain/services/focus_store.dart';
-import '../domain/services/journal_composer.dart';
+import '../domain/services/journal_store.dart';
 import '../domain/services/plan_occurrence_store.dart';
 import '../domain/services/trek_progress_engine.dart';
 import 'repositories/catalog_repository.dart';
 import 'store/web_focus_store.dart';
-import 'store/web_memory_cozy_room_store.dart';
+import 'store/web_memory_journal_store.dart';
 import 'store/web_memory_state.dart';
 import 'store/web_plan_occurrence_store.dart';
 
@@ -40,26 +33,6 @@ export 'content/route_search_index.dart'
     show RouteSearchIndex, routeSearchIndexProvider, searchIndexBundleProvider;
 export 'store/web_memory_state.dart'
     show webMemoryAppStateProvider, webMemorySettingsProvider;
-
-final Provider<CozyRoomStore> cozyRoomStoreProvider = Provider<CozyRoomStore>(
-  (ref) => WebMemoryCozyRoomStore(clock: ref.watch(clockProvider)),
-);
-final StreamProvider<CozyProfile> cozyProfileProvider =
-    StreamProvider<CozyProfile>(
-      (ref) => ref.watch(cozyRoomStoreProvider).watchProfile(),
-    );
-final StreamProvider<List<CozyFurnitureItem>> cozyFurnitureProvider =
-    StreamProvider<List<CozyFurnitureItem>>(
-      (ref) => ref.watch(cozyRoomStoreProvider).watchFurniture(),
-    );
-final StreamProvider<Set<String>> cozyUnlockedCollectibleIdsProvider =
-    StreamProvider<Set<String>>(
-      (ref) => ref.watch(cozyRoomStoreProvider).watchUnlockedCollectibleIds(),
-    );
-final StreamProvider<List<CozyDiaryEntry>> cozyDiaryEntriesProvider =
-    StreamProvider<List<CozyDiaryEntry>>(
-      (ref) => ref.watch(cozyRoomStoreProvider).watchDiaryEntries(),
-    );
 
 /// Web 预览：内存态 Provider（不持久化，刷新即重置）。
 ///
@@ -111,13 +84,11 @@ TrailCatalog _catalogOrEmpty(AsyncValue<TrailCatalog> value) {
   if (loaded != null) return loaded;
   return TrailCatalog(
     routes: const <Route>[],
-    encounters: const <TrailEncounter>[],
     focusTags: const <FocusTag>[],
     narratives: const <String, List<NarrativeSegment>>{},
     landmarks: const <TrailLandmark>[],
     regionPresets: const <MapRegionPreset>[],
     routeShortPlaceLabels: const <String, String>{},
-    achievements: const <AchievementDef>[],
   );
 }
 
@@ -160,6 +131,31 @@ final StreamProvider<List<FocusSession>> sessionsProvider =
       (ref) => ref.watch(focusStoreProvider).watchSessions(),
     );
 
+final Provider<JournalStore> journalStoreProvider = Provider<JournalStore>(
+  (ref) => WebMemoryJournalStore(),
+);
+
+final StreamProvider<JournalPageBatch> journalPagesProvider =
+    StreamProvider<JournalPageBatch>(
+      (ref) => ref.watch(journalStoreProvider).watchPages(),
+    );
+
+final StreamProvider<JournalDraft?> journalDraftProvider =
+    StreamProvider<JournalDraft?>(
+      (ref) => ref.watch(journalStoreProvider).watchDraft(),
+    );
+
+final StreamProvider<JournalCreativeStats> journalCreativeStatsProvider =
+    StreamProvider<JournalCreativeStats>(
+      (ref) => ref.watch(journalStoreProvider).watchCreativeStats(),
+    );
+
+final StreamProvider<Map<String, DateTime>>
+journalClaimedAchievementsProvider =
+    StreamProvider<Map<String, DateTime>>(
+      (ref) => ref.watch(journalStoreProvider).watchClaimedAchievements(),
+    );
+
 final StreamProvider<List<FocusTag>> focusTagsProvider =
     StreamProvider<List<FocusTag>>(
       (ref) => ref.watch(focusStoreProvider).watchFocusTags(),
@@ -190,40 +186,6 @@ final StreamProvider<List<PlanOccurrenceOverride>>
 planOccurrenceOverridesProvider = StreamProvider<List<PlanOccurrenceOverride>>(
   (ref) => ref.watch(planOccurrenceStoreProvider).watchAll(),
 );
-
-/// Web 预览：内存态（不持久化，刷新即重置）。
-/// 读取层三级渲染（D5/P4-3）：renderRef 存在且 contentVersion 一致时，
-/// 按当前目录语言重建标题/正文/位置标签；其余保持存储快照。
-final StreamProvider<List<JournalEntry>> journalEntriesProvider =
-    StreamProvider<List<JournalEntry>>((ref) async* {
-      final TrailCatalog catalog = await ref.watch(catalogProvider.future);
-      final JournalComposer composer = JournalComposer(catalog: catalog);
-      await for (final List<JournalEntry> entries
-          in ref.watch(focusStoreProvider).watchJournals()) {
-        yield entries.map(composer.localizeEntry).toList(growable: false);
-      }
-    });
-
-/// 照片说明同样按 renderRef 重建（P4-3）。
-final StreamProvider<List<TripPhoto>> tripPhotosProvider =
-    StreamProvider<List<TripPhoto>>((ref) async* {
-      final TrailCatalog catalog = await ref.watch(catalogProvider.future);
-      final JournalComposer composer = JournalComposer(catalog: catalog);
-      await for (final List<TripPhoto> photos
-          in ref.watch(focusStoreProvider).watchPhotos()) {
-        yield photos.map(composer.localizePhoto).toList(growable: false);
-      }
-    });
-
-final StreamProvider<List<UnlockedEncounter>> unlockedEncountersProvider =
-    StreamProvider<List<UnlockedEncounter>>(
-      (ref) => ref.watch(focusStoreProvider).watchUnlockedEncounters(),
-    );
-
-final StreamProvider<Set<String>> souvenirIdsProvider =
-    StreamProvider<Set<String>>(
-      (ref) => ref.watch(focusStoreProvider).watchSouvenirIds(),
-    );
 
 final Provider<Trek?> activeTrekProvider = Provider<Trek?>((ref) {
   final List<Trek> treks =

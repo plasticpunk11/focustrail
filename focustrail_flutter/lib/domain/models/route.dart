@@ -2,7 +2,7 @@ import 'enums.dart';
 import 'equality.dart';
 import 'json_utils.dart';
 import 'milestone.dart';
-import 'souvenir.dart';
+
 import 'terrain_profile.dart';
 
 /// 轨迹经纬度点（含海拔）。
@@ -69,7 +69,7 @@ class Route {
     required this.disclaimer,
     required this.coordinates,
     required this.milestones,
-    required this.souvenir,
+
     this.priceYuan,
   }) : assert(
          difficulty >= 1 && difficulty <= 5,
@@ -127,7 +127,7 @@ class Route {
     milestones: jsonList(json['milestones'], 'route.milestones')
         .map((Object? e) => Milestone.fromJson(jsonMap(e, 'milestones[]')))
         .toList(growable: false),
-    souvenir: Souvenir.fromJson(jsonMap(json['souvenir'], 'route.souvenir')),
+
   );
 
   final String id;
@@ -164,7 +164,7 @@ class Route {
   final String disclaimer;
   final List<LatLngPoint> coordinates;
   final List<Milestone> milestones;
-  final Souvenir souvenir;
+
 
   /// 逻辑判断使用的国家码；旧数据缺字段时为空（不参与国内/海外判定）。
   String get resolvedCountryCode => countryCode ?? '';
@@ -201,7 +201,7 @@ class Route {
     'disclaimer': disclaimer,
     'coordinates': coordinates.map((LatLngPoint p) => p.toJson()).toList(),
     'milestones': milestones.map((Milestone m) => m.toJson()).toList(),
-    'souvenir': souvenir.toJson(),
+
   };
 
   Route copyWith({
@@ -228,7 +228,7 @@ class Route {
     String? disclaimer,
     List<LatLngPoint>? coordinates,
     List<Milestone>? milestones,
-    Souvenir? souvenir,
+
   }) => Route(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -253,7 +253,7 @@ class Route {
     disclaimer: disclaimer ?? this.disclaimer,
     coordinates: coordinates ?? this.coordinates,
     milestones: milestones ?? this.milestones,
-    souvenir: souvenir ?? this.souvenir,
+
   );
 
   @override
@@ -281,8 +281,7 @@ class Route {
       other.bestSeason == bestSeason &&
       other.disclaimer == disclaimer &&
       deepListEquals<LatLngPoint>(other.coordinates, coordinates) &&
-      deepListEquals<Milestone>(other.milestones, milestones) &&
-      other.souvenir == souvenir;
+      deepListEquals<Milestone>(other.milestones, milestones);
 
   @override
   int get hashCode => deepHash(<Object?>[
@@ -309,6 +308,5 @@ class Route {
     disclaimer,
     coordinates,
     milestones,
-    souvenir,
   ]);
 }

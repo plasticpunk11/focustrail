@@ -1,0 +1,24 @@
+{
+  "focusTags": [
+    {
+      "id": "tag-work",
+      "name": "深度工作"
+    },
+    {
+      "id": "tag-study",
+      "name": "學業備考"
+    },
+    {
+      "id": "tag-read",
+      "name": "閱讀研習"
+    },
+    {
+      "id": "tag-write",
+      "name": "寫作創作"
+    },
+    {
+      "id": "tag-explore",
+      "name": "靜心探索"
+    }
+  ]
+}

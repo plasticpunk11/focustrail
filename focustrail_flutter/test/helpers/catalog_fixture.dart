@@ -7,12 +7,11 @@ import 'package:focustrail_flutter/domain/models/catalog.dart';
 TrailCatalog loadCatalogFromDisk() {
   return CatalogRepositoryParser.parse(
     routesRaw: File('assets/data/routes.json').readAsStringSync(),
-    encountersRaw: File('assets/data/encounters.json').readAsStringSync(),
+    focusTagsRaw: File('assets/data/focus_tags.json').readAsStringSync(),
     narrativesRaw: File(
       'assets/data/narrative_segments.json',
     ).readAsStringSync(),
     landmarksRaw: File('assets/data/trail_landmarks.json').readAsStringSync(),
-    achievementsRaw: File('assets/data/achievements.json').readAsStringSync(),
   );
 }
 
@@ -20,18 +19,15 @@ TrailCatalog loadCatalogFromDisk() {
 class CatalogRepositoryParser {
   static TrailCatalog parse({
     required String routesRaw,
-    required String encountersRaw,
+    required String focusTagsRaw,
     required String narrativesRaw,
     required String landmarksRaw,
-    required String achievementsRaw,
   }) {
     final TrailCatalog catalog = TrailCatalog.fromJson(
       routesJson: (jsonDecode(routesRaw) as List<dynamic>).cast<Object?>(),
-      encountersJson: jsonDecode(encountersRaw) as Map<String, dynamic>,
+      encountersJson: jsonDecode(focusTagsRaw) as Map<String, dynamic>,
       narrativesJson: jsonDecode(narrativesRaw) as Map<String, dynamic>,
       landmarksJson: jsonDecode(landmarksRaw) as Map<String, dynamic>,
-      achievementsJson: (jsonDecode(achievementsRaw) as List<dynamic>)
-          .cast<Object?>(),
     );
     catalog.validateOrThrow();
     return catalog;

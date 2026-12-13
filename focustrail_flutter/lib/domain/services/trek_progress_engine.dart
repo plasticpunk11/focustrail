@@ -1,6 +1,5 @@
 import '../../core/utils/date_key.dart';
-import '../models/catalog.dart';
-import '../models/encounter.dart';
+
 import '../models/enums.dart';
 import '../models/focus_session.dart';
 import '../models/route.dart';
@@ -23,7 +22,7 @@ class TrekSelectionResult {
   final bool pausedLimitReached;
 }
 
-/// 里程换算、里程碑命中、奇遇判定、搁置上限、trek 聚合。
+/// 里程换算、里程碑命中、搁置上限、trek 聚合。
 class TrekProgressEngine {
   const TrekProgressEngine();
 
@@ -42,27 +41,6 @@ class TrekProgressEngine {
     return result;
   }
 
-  /// 奇遇判定基于 `newWalkedMeters`（补结算会一次性补发）。
-  List<TrailEncounter> newlyUnlockedEncounters({
-    required Route route,
-    required List<TrailEncounter> allEncounters,
-    required double newWalkedMeters,
-    required Set<String> ownedEncounterIds,
-  }) {
-    final Set<String> seen = <String>{...ownedEncounterIds};
-    final List<TrailEncounter> result = <TrailEncounter>[];
-    for (int idx = 1; idx < route.milestones.length; idx += 1) {
-      if (newWalkedMeters < route.milestones[idx].thresholdMeters) continue;
-      for (final TrailEncounter encounter in allEncounters) {
-        if (encounter.routeId == route.id &&
-            encounter.milestoneIndex == idx &&
-            seen.add(encounter.id)) {
-          result.add(encounter);
-        }
-      }
-    }
-    return result;
-  }
 
   bool isRouteUnlocked({
     required RoutePriceType priceType,
@@ -225,31 +203,6 @@ class TrekProgressEngine {
     return updated;
   }
 
-  /// 结算后为新奇遇构造持久化记录。
-  List<UnlockedEncounter> buildUnlockedEncounters({
-    required List<TrailEncounter> encounters,
-    required double prevFocusSecondsTotal,
-    required double effectiveSeconds,
-    required DateTime now,
-  }) {
-    final String nowIso = now.toUtc().toIso8601String();
-    return encounters
-        .map(
-          (TrailEncounter enc) => UnlockedEncounter(
-            encounterId: enc.id,
-            routeId: enc.routeId,
-            obtainedAt: nowIso,
-            focusSecondsAtUnlock: prevFocusSecondsTotal + effectiveSeconds,
-          ),
-        )
-        .toList(growable: false);
-  }
-
-  TrailEncounter? unlockedEncounterByMilestone({
-    required TrailCatalog catalog,
-    required String routeId,
-    required int milestoneIndex,
-  }) => catalog.encounterForMilestone(routeId, milestoneIndex);
 
   Trek? _firstWhereOrNull(List<Trek> list, bool Function(Trek) test) {
     for (final Trek item in list) {

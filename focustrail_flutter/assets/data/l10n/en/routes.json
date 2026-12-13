@@ -29,12 +29,7 @@
         "name": "Summit",
         "note": "At 1,918 m, into the mountain wind at the Bahe Peak summit"
       }
-    ],
-    "souvenir": {
-      "name": "Summit cloud-badge",
-      "subtitle": "1918 m · Bahe Peak",
-      "story": "The first light of morning breaks through the sea of clouds and lights a hundred thousand acres of alpine meadow. This badge marks the first ridge you walked through with focus."
-    }
+    ]
   },
   {
     "id": "xiangshan-loop",
@@ -66,12 +61,7 @@
         "name": "Badachu",
         "note": "Through an old temple gate to finish the day's light hike"
       }
-    ],
-    "souvenir": {
-      "name": "West Hills pine-cone seal",
-      "subtitle": "520 m · West Hills ridge",
-      "story": "A quiet mountain road kept at the edge of a loud city. Every short, firm session of focus adds up to the strength to cross a ridge."
-    }
+    ]
   },
   {
     "id": "gedisi-canyon",
@@ -99,12 +89,7 @@
         "name": "Viewpoint cliff",
         "note": "The canyon opens suddenly, snow peaks faintly appearing"
       }
-    ],
-    "souvenir": {
-      "name": "Canyon stream-stone rubbing",
-      "subtitle": "3540 m · Hengduan valley",
-      "story": "Ten years of running water polish a rounded grey river stone, just as thirty minutes of focus a day polishes patience."
-    }
+    ]
   },
   {
     "id": "yubeng-trek",
@@ -136,12 +121,7 @@
         "name": "Sacred Falls",
         "note": "Sacred water falls from the snow cliff — the pilgrimage complete"
       }
-    ],
-    "souvenir": {
-      "name": "Kawagarbo wind-horse flag",
-      "subtitle": "3660 m · Yubeng sacred falls",
-      "story": "Five-colour prayer flags at the pass leave a silent outline on black-and-white paper. May every session of focus go undisturbed."
-    }
+    ]
   },
   {
     "id": "kailash-kora",
@@ -173,12 +153,7 @@
         "name": "The return",
         "note": "Back in Tarchen, the outer circuit closed"
       }
-    ],
-    "souvenir": {
-      "name": "Mani stone-stack mark",
-      "subtitle": "5630 m · Dolma La",
-      "story": "In the thin air at five thousand six hundred metres, slow is fast. Stones stacked one by one stand for strength built day after day."
-    }
+    ]
   },
   {
     "id": "kula-kangri",
@@ -210,12 +185,7 @@
         "name": "Zhegong Lakes terminus",
         "note": "A chain of alpine lakes at a glance — the epic complete"
       }
-    ],
-    "souvenir": {
-      "name": "Pemaling Tso starlight badge",
-      "subtitle": "7,538 m peaks · Shannan",
-      "story": "Only a long enough steadiness reaches a snow-land lake this remote. A starlit keepsake for those who focus to the extreme."
-    }
+    ]
   },
   {
     "id": "kumano-nakahechi",
@@ -252,12 +222,7 @@
         "name": "Kumano Hongu Taisha",
         "note": "One of the three Kumano shrines — the pilgrimage's end"
       }
-    ],
-    "souvenir": {
-      "name": "Kumano Sanzan charm",
-      "subtitle": "Nakahechi · Hongu Taisha",
-      "story": "A charm from a thousand-year pilgrims' road, witness to your steps toward the sacred ground of Kumano."
-    }
+    ]
   },
   {
     "id": "nakasendo",
@@ -282,12 +247,7 @@
         "name": "Tsumago-juku",
         "note": "A preserved Edo-era inn town, the end of the old road"
       }
-    ],
-    "souvenir": {
-      "name": "Post-town wooden tag",
-      "subtitle": "Kiso road · Magome–Tsumago",
-      "story": "The memory of an old road between two post towns, kept in this wooden tag."
-    }
+    ]
   },
   {
     "id": "fuji-yoshida",
@@ -316,12 +276,7 @@
         "name": "Kengamine summit",
         "note": "3,776 m — the highest point in Japan"
       }
-    ],
-    "souvenir": {
-      "name": "Kengamine sunrise tablet",
-      "subtitle": "3776 m · Mount Fuji",
-      "story": "The first sunrise at the summit; this tablet remembers your climb."
-    }
+    ]
   },
   {
     "id": "tiger-leaping-gorge",
@@ -350,12 +305,7 @@
         "name": "Zhongxia guesthouse",
         "note": "The end of the high trail; drop down to the middle gorge"
       }
-    ],
-    "souvenir": {
-      "name": "Jinsha gorge badge",
-      "subtitle": "Tiger Leaping Gorge · high trail",
-      "story": "A gorge memory between Jade Dragon and Haba, a new view at every one of the twenty-eight bends."
-    }
+    ]
   },
   {
     "id": "everest-ebc",
@@ -388,12 +338,7 @@
         "name": "Everest Base Camp",
         "note": "At 5,364 m, the Khumbu Icefall standing before you"
       }
-    ],
-    "souvenir": {
-      "name": "Khumbu Icefall compass",
-      "subtitle": "5364 m · EBC",
-      "story": "Stay calm and ordered facing the roof of the world. Every session of focus raises your altitude of will by a metre."
-    }
+    ]
   },
   {
     "id": "huangshan",
@@ -423,12 +368,7 @@
         "name": "Yuping Tower",
         "note": "Where the Guest-Greeting Pine stands — the classic finish"
       }
-    ],
-    "souvenir": {
-      "name": "Guest-Greeting Pine cloud badge",
-      "subtitle": "Huangshan · Bright Summit",
-      "story": "A mountain memory among pines, stone and sea of clouds."
-    }
+    ]
   },
   {
     "id": "laugavegur",
@@ -465,12 +405,7 @@
         "name": "Þórsmörk",
         "note": "The finish in birch woods and a glacial valley"
       }
-    ],
-    "souvenir": {
-      "name": "Highland volcanic badge",
-      "subtitle": "Rhyolite · Iceland",
-      "story": "From coloured ridges to black sand desert, this badge seals the strongest colours of the Icelandic highlands."
-    }
+    ]
   },
   {
     "id": "tour-du-mont-blanc",
@@ -504,12 +439,7 @@
         "name": "Back to Chamonix",
         "note": "Three countries circled, back beneath Mont Blanc"
       }
-    ],
-    "souvenir": {
-      "name": "Three-country border silver badge",
-      "subtitle": "TMB · three-country traverse",
-      "story": "One road, three countries, one long journey."
-    }
+    ]
   },
   {
     "id": "alta-via-1",
@@ -538,12 +468,7 @@
         "name": "Civetta wall",
         "note": "Vast limestone walls, the direction of the finish"
       }
-    ],
-    "souvenir": {
-      "name": "Dolomites limestone badge",
-      "subtitle": "Alta Via 1",
-      "story": "A traverse between rock walls and mountain huts."
-    }
+    ]
   },
   {
     "id": "west-highland-way",
@@ -576,12 +501,7 @@
         "name": "Fort William",
         "note": "The northern finish, at the foot of Ben Nevis"
       }
-    ],
-    "souvenir": {
-      "name": "Highland moor badge",
-      "subtitle": "96 miles · Scotland",
-      "story": "Lochs, moor and Scotland in the mist."
-    }
+    ]
   },
   {
     "id": "camino-frances",
@@ -614,12 +534,7 @@
         "name": "Santiago",
         "note": "The pilgrimage's end, the square before the cathedral"
       }
-    ],
-    "souvenir": {
-      "name": "Galician scallop bronze badge",
-      "subtitle": "Camino Francés",
-      "story": "Westward all the way, toward Santiago."
-    }
+    ]
   },
   {
     "id": "tre-cime",
@@ -648,12 +563,7 @@
         "name": "Back at Auronzo",
         "note": "The loop closes, the panorama unlocked"
       }
-    ],
-    "souvenir": {
-      "name": "Tre Cime panorama badge",
-      "subtitle": "Tre Cime · Dolomiti",
-      "story": "A complete memory encircled by three rock towers."
-    }
+    ]
   },
   {
     "id": "cinque-terre",
@@ -682,12 +592,7 @@
         "name": "Riomaggiore",
         "note": "The southern village, toward the Via dell'Amore"
       }
-    ],
-    "souvenir": {
-      "name": "Cinque Terre coast badge",
-      "subtitle": "Sentiero Azzurro",
-      "story": "A coastline strung together by colourful villages."
-    }
+    ]
   },
   {
     "id": "mist-trail",
@@ -716,12 +621,7 @@
         "name": "Top of Vernal Fall",
         "note": "Up granite steps to the top, spray in your face"
       }
-    ],
-    "souvenir": {
-      "name": "Mist Trail spray badge",
-      "subtitle": "Vernal Fall",
-      "story": "A short stretch of nature soaked in spray."
-    }
+    ]
   },
   {
     "id": "south-kaibab",
@@ -750,12 +650,7 @@
         "name": "Cedar Ridge",
         "note": "The turnaround point, red strata all around"
       }
-    ],
-    "souvenir": {
-      "name": "Grand Canyon red-rock badge",
-      "subtitle": "Cedar Ridge · Canyon",
-      "story": "Layer upon layer of red rock opens underfoot; this badge remembers the focus that took you down into the canyon and back up to the rim."
-    }
+    ]
   },
   {
     "id": "zion-narrows",
@@ -784,12 +679,7 @@
         "name": "Big Spring",
         "note": "The furthest point reachable on a day return"
       }
-    ],
-    "souvenir": {
-      "name": "Slot canyon wall badge",
-      "subtitle": "The Narrows",
-      "story": "A single line of daylight between red walls."
-    }
+    ]
   },
   {
     "id": "kalalau-trail",
@@ -818,12 +708,7 @@
         "name": "Kalalau Beach",
         "note": "The end of the full trail; an overnight permit is required"
       }
-    ],
-    "souvenir": {
-      "name": "Na Pali sea-cliff badge",
-      "subtitle": "Kalalau · Kauai",
-      "story": "The end of the sea cliffs and the tropical valley."
-    }
+    ]
   },
   {
     "id": "bryce-queens-garden",
@@ -852,12 +737,7 @@
         "name": "Sunset Point",
         "note": "The end of the loop, beside Thor's Hammer"
       }
-    ],
-    "souvenir": {
-      "name": "Bryce hoodoo badge",
-      "subtitle": "Queen's Garden",
-      "story": "A short loop memory among the stone pillars."
-    }
+    ]
   },
   {
     "id": "inca-trail",
@@ -890,12 +770,7 @@
         "name": "Machu Picchu",
         "note": "The city in the clouds — the finish"
       }
-    ],
-    "souvenir": {
-      "name": "Sun Gate old-city badge",
-      "subtitle": "Intipunku · Machu Picchu",
-      "story": "Through the Sun Gate to a first sight of Machu Picchu."
-    }
+    ]
   },
   {
     "id": "w-trek",
@@ -928,12 +803,7 @@
         "name": "Grey Glacier",
         "note": "Huge floating glacier ice — the finish"
       }
-    ],
-    "souvenir": {
-      "name": "Torres del Paine badge",
-      "subtitle": "Base Torres",
-      "story": "Wind and glacier below the three towers."
-    }
+    ]
   },
   {
     "id": "fitz-roy",
@@ -962,12 +832,7 @@
         "name": "Laguna de los Tres",
         "note": "A glacial lake after the final steep climb — the finish"
       }
-    ],
-    "souvenir": {
-      "name": "Fitz Roy spire badge",
-      "subtitle": "Laguna de los Tres",
-      "story": "A granite spire above a blue-green glacier lake."
-    }
+    ]
   },
   {
     "id": "santa-cruz-trek",
@@ -996,12 +861,7 @@
         "name": "Cashapampa",
         "note": "The end of the valley"
       }
-    ],
-    "souvenir": {
-      "name": "Blanca glacier-lake badge",
-      "subtitle": "Santa Cruz · Huascarán",
-      "story": "A wilderness memory of glaciers and alpine lakes."
-    }
+    ]
   },
   {
     "id": "kilimanjaro-machame",
@@ -1034,12 +894,7 @@
         "name": "Uhuru Peak",
         "note": "5,895 m — the highest point in Africa"
       }
-    ],
-    "souvenir": {
-      "name": "Uhuru Peak badge",
-      "subtitle": "5895 m · Uhuru Peak",
-      "story": "From rainforest to the roof of Africa."
-    }
+    ]
   },
   {
     "id": "table-mountain",
@@ -1064,12 +919,7 @@
         "name": "Table Mountain plateau",
         "note": "The flat summit, Cape Town and the bay below"
       }
-    ],
-    "souvenir": {
-      "name": "Table Mountain flat-top badge",
-      "subtitle": "Table Mountain · Cape Town",
-      "story": "A flat summit above the city."
-    }
+    ]
   },
   {
     "id": "mount-toubkal",
@@ -1098,12 +948,7 @@
         "name": "Toubkal summit",
         "note": "4,167 m — the highest point in North Africa"
       }
-    ],
-    "souvenir": {
-      "name": "Toubkal summit badge",
-      "subtitle": "4167 m · Atlas",
-      "story": "Rock and villages at the roof of North Africa."
-    }
+    ]
   },
   {
     "id": "milford-track",
@@ -1136,12 +981,7 @@
         "name": "Sandfly Point",
         "note": "The finish by the fiord"
       }
-    ],
-    "souvenir": {
-      "name": "Milford Sound badge",
-      "subtitle": "Milford Track",
-      "story": "Four days between rainforest and fiord."
-    }
+    ]
   },
   {
     "id": "overland-track",
@@ -1174,12 +1014,7 @@
         "name": "Lake St Clair",
         "note": "Australia's deepest lake — the finish"
       }
-    ],
-    "souvenir": {
-      "name": "Overland wilderness badge",
-      "subtitle": "Overland Track",
-      "story": "Wilderness from Cradle Mountain to Lake St Clair."
-    }
+    ]
   },
   {
     "id": "tongariro-crossing",
@@ -1212,12 +1047,7 @@
         "name": "Ketetahi",
         "note": "The end of the crossing — arrange a shuttle"
       }
-    ],
-    "souvenir": {
-      "name": "Emerald Lakes volcano badge",
-      "subtitle": "Tongariro Crossing",
-      "story": "A crossing of red crater and emerald lakes."
-    }
+    ]
   },
   {
     "id": "larapinta-trail",
@@ -1246,12 +1076,7 @@
         "name": "Mount Sonder",
         "note": "The western high point, a sunrise spot"
       }
-    ],
-    "souvenir": {
-      "name": "Red desert badge",
-      "subtitle": "Larapinta · NT",
-      "story": "The wide memory of the red outback."
-    }
+    ]
   },
   {
     "id": "great-ocean-walk",
@@ -1280,11 +1105,6 @@
         "name": "Twelve Apostles",
         "note": "Limestone sea stacks — the finish"
       }
-    ],
-    "souvenir": {
-      "name": "Twelve Apostles badge",
-      "subtitle": "Great Ocean Walk",
-      "story": "A coastal traverse beside the Southern Ocean."
-    }
+    ]
   }
 ]

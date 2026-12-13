@@ -1,7 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focustrail_flutter/domain/models/achievement.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
-import 'package:focustrail_flutter/domain/models/encounter.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_tag.dart';
 import 'package:focustrail_flutter/domain/models/landmark.dart';
@@ -15,22 +13,18 @@ final TrailCatalog _base = loadCatalogFromDisk();
 
 TrailCatalog catalogWith({
   List<Route>? routes,
-  List<TrailEncounter>? encounters,
   List<FocusTag>? focusTags,
   Map<String, List<NarrativeSegment>>? narratives,
   List<TrailLandmark>? landmarks,
   List<MapRegionPreset>? regionPresets,
   Map<String, String>? labels,
-  List<AchievementDef>? achievements,
 }) => TrailCatalog(
   routes: routes ?? _base.routes,
-  encounters: encounters ?? _base.encounters,
   focusTags: focusTags ?? _base.focusTags,
   narratives: narratives ?? _base.narratives,
   landmarks: landmarks ?? _base.landmarks,
   regionPresets: regionPresets ?? _base.regionPresets,
   routeShortPlaceLabels: labels ?? _base.routeShortPlaceLabels,
-  achievements: achievements ?? _base.achievements,
 );
 
 void main() {
@@ -40,13 +34,11 @@ void main() {
     test('空目录返回全部数量错误', () {
       final TrailCatalog empty = TrailCatalog(
         routes: const <Route>[],
-        encounters: const <TrailEncounter>[],
         focusTags: const <FocusTag>[],
         narratives: const <String, List<NarrativeSegment>>{},
         landmarks: const <TrailLandmark>[],
         regionPresets: const <MapRegionPreset>[],
         routeShortPlaceLabels: const <String, String>{},
-        achievements: const <AchievementDef>[],
       );
       final List<String> errors = empty.validate();
       // validate 已改为纯结构校验（目录数量动态化，不再有固定条数契约）。
@@ -93,27 +85,10 @@ void main() {
       expect(errors, anyElement(contains('IAP 路线缺少 priceYuan')));
     });
 
-    test('奇遇指向未知路线 / milestoneIndex 越界', () {
-      final List<TrailEncounter> badEncounters = <TrailEncounter>[
-        _base.encounters.first.copyWith(routeId: 'missing-route'),
-        _base.encounters[1].copyWith(milestoneIndex: 99),
-      ];
-      final List<String> errors = catalogWith(
-        encounters: badEncounters,
-      ).validate();
-      expect(errors, anyElement(contains('指向未知路线')));
-      expect(errors, anyElement(contains('milestoneIndex 越界')));
-    });
-
     test('叙事缺失 / 空池 / 图片路径', () {
       final NarrativeSegment segment = _base.narratives[route.id]!.first;
-      // 只保留目标路线的奇遇，避免「指向未知路线」噪声淹没断言。
-      final List<TrailEncounter> ownEncounters = _base.encounters
-          .where((TrailEncounter encounter) => encounter.routeId == route.id)
-          .toList();
       final List<String> errors = catalogWith(
         routes: <Route>[route],
-        encounters: ownEncounters,
         narratives: <String, List<NarrativeSegment>>{
           route.id: <NarrativeSegment>[
             segment.copyWith(
