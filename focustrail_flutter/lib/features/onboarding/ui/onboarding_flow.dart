@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -10,11 +8,15 @@ import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_spinner.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../controller/onboarding_controller.dart';
+import 'onboarding_pages.dart';
+import 'onboarding_theme.dart';
+import 'widgets/paper_scene.dart';
 
-/// 引导流程（对应 `components/OnboardingFlow.tsx`）。
+/// 引导流程：一本刚翻开的旅行手记（7 屏，被动观看）。
 ///
-/// 3 页、页面内淡入上移动画、可选的通知权限请求；完成后写
-/// `hasSeenOnboarding=true` 并落 demo seed。
+/// 封面 → 选路 → 换算 → 宽限 → 收录 → 隐私 → 开始。每屏只播一次动效，
+/// 可跳过、可回看；通知权限只在最后一屏、用户已知全部价值后请求。
+/// 完成后写 `hasSeenOnboarding=true` 并落 demo seed（seed 侧幂等）。
 class OnboardingFlow extends ConsumerStatefulWidget {
   const OnboardingFlow({super.key});
 
@@ -22,44 +24,74 @@ class OnboardingFlow extends ConsumerStatefulWidget {
   ConsumerState<OnboardingFlow> createState() => _OnboardingFlowState();
 }
 
-class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
-  static const Color _bg = Color(0xFF09090A);
-  static const Color _fg = Color(0xFFF5F5F3);
-  static const String _splashArtwork =
-      'assets/images/splash_mist_forest_1795256401111.jpg';
-
-  static const int _slideCount = 3;
+class _OnboardingFlowState extends ConsumerState<OnboardingFlow>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _switch = AnimationController(
+    vsync: this,
+    duration: OnbMotion.settle,
+    value: 1,
+  );
+  late final CurvedAnimation _inCurve = CurvedAnimation(
+    parent: _switch,
+    curve: const Interval(0, 0.82, curve: Curves.easeOut),
+  );
+  late final CurvedAnimation _outCurve = CurvedAnimation(
+    parent: _switch,
+    curve: const Interval(0, 0.86, curve: Curves.easeIn),
+  );
+  late final Animation<double> _outFade = ReverseAnimation(_outCurve);
+  late final Animation<Offset> _inSlide = Tween<Offset>(
+    begin: const Offset(0, 0.022),
+    end: Offset.zero,
+  ).animate(_inCurve);
+  late final Animation<Offset> _outSlide = Tween<Offset>(
+    begin: Offset.zero,
+    end: const Offset(0, -0.016),
+  ).animate(_outFade);
 
   int _step = 0;
+  int? _outgoing;
+  final Set<int> _visited = <int>{0};
   bool _notifyRequested = false;
+  bool _precached = false;
 
-  _OnboardingSlide _slideAt(AppLocalizations l10n, int index) {
-    switch (index) {
-      case 0:
-        return _OnboardingSlide(
-          kicker: l10n.onboardingSlide1Kicker,
-          title: l10n.onboardingSlide1Title,
-          body: l10n.onboardingSlide1Body,
-          visual: _SlideVisual.splash,
-        );
-      case 1:
-        return _OnboardingSlide(
-          kicker: l10n.onboardingSlide2Kicker,
-          title: l10n.onboardingSlide2Title,
-          body: l10n.onboardingSlide2Body,
-          visual: _SlideVisual.rule,
-        );
-      default:
-        return _OnboardingSlide(
-          kicker: l10n.onboardingSlide3Kicker,
-          title: l10n.onboardingSlide3Title,
-          body: l10n.onboardingSlide3Body,
-          visual: _SlideVisual.ready,
-        );
+  @override
+  void initState() {
+    super.initState();
+    _switch.addStatusListener((AnimationStatus status) {
+      if (status == AnimationStatus.completed && _outgoing != null) {
+        setState(() => _outgoing = null);
+        _switch.value = 1;
+      }
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_precached) {
+      return;
+    }
+    _precached = true;
+    // 首帧之后再把照片读进内存：翻到第 2 / 5 屏时是显影，而不是等加载。
+    for (final String asset in onbImages) {
+      precacheImage(
+        AssetImage(asset),
+        context,
+        onError: (Object error, StackTrace? stackTrace) {},
+      );
     }
   }
 
-  bool get _isLast => _step == _slideCount - 1;
+  @override
+  void dispose() {
+    _inCurve.dispose();
+    _outCurve.dispose();
+    _switch.dispose();
+    super.dispose();
+  }
+
+  bool get _isLast => _step == onbPageCount - 1;
 
   Future<void> _requestNotificationPermission() async {
     if (_notifyRequested) {
@@ -72,7 +104,7 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
       return;
     }
     // 三分支：只有真正授予才显示「已开启」；被拒/平台不支持都保持未开启，
-    // 并如实提示（否则用户拒绝系统弹窗后仍看到「已开启 ✓」，A3-onboard-02）。
+    // 并如实提示（否则用户拒绝系统弹窗后仍看到「已开启 ✓」）。
     if (status == NotificationPermissionStatus.granted) {
       setState(() => _notifyRequested = true);
       return;
@@ -89,12 +121,27 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
     await ref.read(onboardingControllerProvider.notifier).complete();
   }
 
-  void _next() {
+  void _goTo(int next) {
+    if (next == _step || next < 0 || next >= onbPageCount) {
+      return;
+    }
+    _switch.stop();
+    setState(() {
+      _outgoing = _step;
+      _step = next;
+      _visited.add(next);
+    });
+    _switch.forward(from: 0);
+  }
+
+  void _back() => _goTo(_step - 1);
+
+  void _primary() {
     if (_isLast) {
       _finish();
-    } else {
-      setState(() => _step += 1);
+      return;
     }
+    _goTo(_step + 1);
   }
 
   @override
@@ -102,544 +149,272 @@ class _OnboardingFlowState extends ConsumerState<OnboardingFlow> {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final AsyncValue<void> completion = ref.watch(onboardingControllerProvider);
     final bool busy = completion.isLoading;
-    final _OnboardingSlide current = _slideAt(l10n, _step);
 
-    return ColoredBox(
-      color: _bg,
-      child: Stack(
-        fit: StackFit.expand,
-        children: <Widget>[
-          Positioned.fill(
-            child: Opacity(
-              opacity: 0.55,
-              child: Image.asset(
-                _splashArtwork,
-                cacheWidth: 860,
-                fit: BoxFit.cover,
-                alignment: Alignment.center,
-                errorBuilder:
-                    (BuildContext context, Object error, StackTrace? stack) =>
-                        const ColoredBox(color: Color(0xFF141618)),
-              ),
-            ),
-          ),
-          const DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: <Color>[
-                  Color(0xBF09090A),
-                  Color(0x7309090A),
-                  Color(0xFF09090A),
-                ],
-              ),
-            ),
-          ),
-          SafeArea(
-            child: Column(
-              children: <Widget>[
-                _TopBar(onSkip: busy ? null : _finish, foreground: _fg),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 24),
-                    child: Center(
-                      child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 250),
-                        switchInCurve: Curves.easeOutCubic,
-                        switchOutCurve: Curves.easeInCubic,
-                        transitionBuilder:
-                            (Widget child, Animation<double> animation) {
-                              final Animation<Offset> offset = Tween<Offset>(
-                                begin: const Offset(0, 0.035),
-                                end: Offset.zero,
-                              ).animate(animation);
-                              return FadeTransition(
-                                opacity: animation,
-                                child: SlideTransition(
-                                  position: offset,
-                                  child: child,
-                                ),
-                              );
-                            },
-                        child: KeyedSubtree(
-                          key: ValueKey<int>(_step),
-                          child: _StageVisual(
-                            visual: current.visual,
-                            notifyRequested: _notifyRequested,
-                            onRequestNotification:
-                                _requestNotificationPermission,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    24,
-                    8,
-                    24,
-                    MediaQuery.paddingOf(context).bottom + 40,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        current.kicker,
-                        style: AppTextStyles.sans(
-                          size: 11,
-                          weight: FontWeight.w500,
-                          letterSpacing: 2,
-                          color: _fg.withValues(alpha: 0.6),
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      Text(
-                        current.title,
-                        style: AppTextStyles.editorial(
-                          size: 30,
-                          weight: FontWeight.w600,
-                          height: 1.2,
-                          color: _fg,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 320),
-                        child: Text(
-                          current.body,
-                          style: AppTextStyles.sans(
-                            size: 14,
-                            height: 1.6,
-                            color: _fg.withValues(alpha: 0.7),
-                          ),
-                        ),
-                      ),
-                      if (completion.hasError) ...<Widget>[
-                        const SizedBox(height: 10),
-                        Text(
-                          l10n.onboardingInitFailedRetry,
-                          style: AppTextStyles.sans(
-                            size: 11,
-                            color: const Color(0xFFFF8A80),
-                          ),
-                        ),
-                      ],
-                      const SizedBox(height: 24),
-                      Row(
-                        children: <Widget>[
-                          _Dots(
-                            count: _slideCount,
-                            current: _step,
-                            onSelect: busy
-                                ? null
-                                : (int index) => setState(() => _step = index),
-                          ),
-                          const Spacer(),
-                          _CtaButton(
-                            label: _isLast
-                                ? l10n.onboardingStart
-                                : l10n.onboardingContinue,
-                            busy: busy,
-                            onTap: _next,
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-enum _SlideVisual { splash, rule, ready }
-
-class _OnboardingSlide {
-  const _OnboardingSlide({
-    required this.kicker,
-    required this.title,
-    required this.body,
-    required this.visual,
-  });
-
-  final String kicker;
-  final String title;
-  final String body;
-  final _SlideVisual visual;
-}
-
-class _TopBar extends StatelessWidget {
-  const _TopBar({required this.onSkip, required this.foreground});
-
-  final VoidCallback? onSkip;
-  final Color foreground;
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 24, 16, 0),
-      child: Row(
-        children: <Widget>[
-          Container(
-            width: 20,
-            height: 1,
-            color: foreground.withValues(alpha: 0.4),
-          ),
-          const SizedBox(width: 8),
-          Text(
-            'FOCUSTRAIL',
-            style: AppTextStyles.sans(
-              size: 11,
-              weight: FontWeight.w500,
-              letterSpacing: 2.4,
-              color: foreground.withValues(alpha: 0.7),
-            ),
-          ),
-          const Spacer(),
-          Semantics(
-            button: true,
-            label: l10n.onboardingSkipSemantics,
-            child: GestureDetector(
-              onTap: onSkip,
-              behavior: HitTestBehavior.opaque,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: SizedBox(
-                  height: 44,
-                  child: Center(
-                    child: Text(
-                      l10n.onboardingSkip,
-                      style: AppTextStyles.sans(
-                        size: 12,
-                        color: foreground.withValues(alpha: 0.65),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _StageVisual extends StatelessWidget {
-  const _StageVisual({
-    required this.visual,
-    required this.notifyRequested,
-    required this.onRequestNotification,
-  });
-
-  final _SlideVisual visual;
-  final bool notifyRequested;
-  final Future<void> Function() onRequestNotification;
-
-  @override
-  Widget build(BuildContext context) {
-    return switch (visual) {
-      _SlideVisual.splash => Align(
-        alignment: Alignment.centerLeft,
-        child: Container(
-          width: 48,
-          height: 48,
-          decoration: BoxDecoration(
-            color: const Color(0xFFFFFFFF).withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: const Color(0xFFFFFFFF).withValues(alpha: 0.2),
-            ),
-          ),
-          child: const Icon(
-            LucideIcons.compass,
-            size: 24,
-            color: Color(0xFFF5F5F3),
-          ),
-        ),
-      ),
-      _SlideVisual.rule => const _RuleCard(),
-      _SlideVisual.ready => _ReadyCard(
-        notifyRequested: notifyRequested,
-        onRequestNotification: onRequestNotification,
-      ),
-    };
-  }
-}
-
-class _FrostedCard extends StatelessWidget {
-  const _FrostedCard({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(16),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-        child: Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: const Color(0xFF000000).withValues(alpha: 0.55),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: const Color(0xFFFFFFFF).withValues(alpha: 0.15),
-            ),
-          ),
-          child: child,
-        ),
-      ),
-    );
-  }
-}
-
-class _RuleCard extends StatelessWidget {
-  const _RuleCard();
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    const Color muted = Color(0xB3FFFFFF);
-    return _FrostedCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Row(
+    return OnbPaper(
+      child: PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (bool didPop, Object? result) {
+          if (didPop) {
+            return;
+          }
+          _back();
+        },
+        child: SafeArea(
+          child: Column(
             children: <Widget>[
-              Text(
-                l10n.onboardingRuleTitle,
-                style: AppTextStyles.sans(size: 11, color: muted),
+              _Header(
+                step: _step,
+                onBack: _back,
+                onSkip: busy ? null : _finish,
               ),
-              const Spacer(),
-              Text(
-                l10n.onboardingRuleTier,
-                style: AppTextStyles.mono(size: 11, color: muted),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: <Widget>[
-                Text(
-                  '25:00',
-                  style: AppTextStyles.mono(
-                    size: 30,
-                    weight: FontWeight.w600,
-                    color: const Color(0xFFF5F5F3),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Text('→', style: AppTextStyles.sans(size: 12, color: muted)),
-                const SizedBox(width: 8),
-                Text(
-                  '2.50 km',
-                  style: AppTextStyles.mono(
-                    size: 20,
-                    weight: FontWeight.w500,
-                    color: const Color(0xFFF5F5F3),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 14),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(999),
-            child: SizedBox(
-              height: 4,
-              child: Stack(
-                children: <Widget>[
-                  ColoredBox(
-                    color: const Color(0xFFFFFFFF).withValues(alpha: 0.15),
-                    child: const SizedBox.expand(),
-                  ),
-                  const FractionallySizedBox(
-                    widthFactor: 0.6,
-                    child: ColoredBox(
-                      color: Color(0xFFFFFFFF),
-                      child: SizedBox.expand(),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 14),
-          Text(
-            l10n.onboardingRuleHint,
-            style: AppTextStyles.sans(size: 11, height: 1.5, color: muted),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ReadyCard extends StatelessWidget {
-  const _ReadyCard({
-    required this.notifyRequested,
-    required this.onRequestNotification,
-  });
-
-  final bool notifyRequested;
-  final Future<void> Function() onRequestNotification;
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    const Color muted = Color(0xB3FFFFFF);
-    return _FrostedCard(
-      child: Column(
-        children: <Widget>[
-          Row(
-            children: <Widget>[
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: const Color(0xFFFFFFFF).withValues(alpha: 0.2),
-                  ),
-                ),
-                child: const Icon(
-                  LucideIcons.mountainSnow,
-                  size: 20,
-                  color: Color(0xFFF5F5F3),
-                ),
-              ),
-              const SizedBox(width: 12),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      l10n.onboardingNoLocationTitle,
-                      style: AppTextStyles.sans(
-                        size: 14,
-                        weight: FontWeight.w500,
-                        color: const Color(0xFFF5F5F3),
-                      ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: ClipRect(
+                    child: Stack(
+                      children: <Widget>[
+                        for (int index = 0; index < onbPageCount; index += 1)
+                          if (_visited.contains(index)) _slot(index),
+                      ],
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      l10n.onboardingNoLocationBody,
-                      style: AppTextStyles.sans(size: 11, color: muted),
-                    ),
-                  ],
+                  ),
                 ),
+              ),
+              _Footer(
+                step: _step,
+                busy: busy,
+                hasError: completion.hasError,
+                label: busy
+                    ? l10n.onboardingPreparing
+                    : _isLast
+                    ? l10n.onboardingBeginCta
+                    : _step == 0
+                    ? l10n.onboardingCoverCta
+                    : l10n.onboardingContinue,
+                onSelect: busy ? null : _goTo,
+                onPrimary: busy ? null : _primary,
+                onRetry: busy ? null : _primary,
               ),
             ],
           ),
-          const SizedBox(height: 16),
-          Semantics(
-            button: true,
-            label: l10n.onboardingNotifySemantics,
-            child: GestureDetector(
-              onTap: notifyRequested ? null : onRequestNotification,
-              behavior: HitTestBehavior.opaque,
-              child: Container(
-                constraints: const BoxConstraints(minHeight: 44),
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFFFFFF).withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: const Color(0xFFFFFFFF).withValues(alpha: 0.2),
-                  ),
-                ),
-                child: Row(
-                  children: <Widget>[
-                    const Icon(
-                      LucideIcons.bell,
-                      size: 16,
-                      color: Color(0xFFF5F5F3),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        notifyRequested
-                            ? l10n.onboardingNotifyEnabled
-                            : l10n.onboardingNotifyAction,
-                        style: AppTextStyles.sans(
-                          size: 12,
-                          color: const Color(0xFFF5F5F3),
-                        ),
-                      ),
-                    ),
-                    Text(
-                      notifyRequested ? '✓' : l10n.onboardingNotifyGrant,
-                      style: AppTextStyles.sans(
-                        size: 12,
-                        color: const Color(0xFFFFFFFF).withValues(alpha: 0.7),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
+        ),
       ),
+    );
+  }
+
+  /// 每一屏一个槽位：页面一旦访问过就常驻，避免切换时重建 State 导致动画
+  /// 从头重播；同时只有当前屏（以及正在退出的那一屏）的 Ticker 在跑。
+  Widget _slot(int index) {
+    final bool isActive = index == _step;
+    final bool isOutgoing = index == _outgoing;
+    final Animation<double> opacity = isActive
+        ? _inCurve
+        : isOutgoing
+        ? _outFade
+        : const AlwaysStoppedAnimation<double>(0);
+    final Animation<Offset> slide = isActive
+        ? _inSlide
+        : isOutgoing
+        ? _outSlide
+        : const AlwaysStoppedAnimation<Offset>(Offset.zero);
+    return Positioned.fill(
+      key: ValueKey<int>(index),
+      child: IgnorePointer(
+        ignoring: !isActive,
+        child: TickerMode(
+          enabled: isActive || isOutgoing,
+          child: FadeTransition(
+            opacity: opacity,
+            child: SlideTransition(position: slide, child: _page(index)),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _page(int index) {
+    return OnboardingPage(
+      index: index,
+      notifyRequested: _notifyRequested,
+      onRequestNotify: _requestNotificationPermission,
     );
   }
 }
 
-class _Dots extends StatelessWidget {
-  const _Dots({
-    required this.count,
-    required this.current,
-    required this.onSelect,
+class _Header extends StatelessWidget {
+  const _Header({
+    required this.step,
+    required this.onBack,
+    required this.onSkip,
   });
 
-  final int count;
-  final int current;
-  final ValueChanged<int>? onSelect;
+  final int step;
+  final VoidCallback onBack;
+  final VoidCallback? onSkip;
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    return Row(
-      children: <Widget>[
-        for (int index = 0; index < count; index++)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-            child: Semantics(
-              button: onSelect != null,
-              label: l10n.onboardingPageSemantics(index + 1),
-              selected: index == current,
+    final OnbPalette palette = OnbPalette.of(context);
+    return SizedBox(
+      height: 54,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: Row(
+          children: <Widget>[
+            SizedBox(
+              width: 34,
+              height: 34,
+              child: Opacity(
+                opacity: step > 0 ? 1 : 0,
+                child: IgnorePointer(
+                  ignoring: step == 0,
+                  child: Semantics(
+                    button: true,
+                    label: l10n.onboardingBackSemantics,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: onBack,
+                      child: Center(
+                        child: Icon(
+                          LucideIcons.chevronLeft,
+                          size: 17,
+                          color: palette.inkSecondary,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(
+              width: 18,
+              height: 1,
+              child: ColoredBox(
+                color: palette.ink.withValues(alpha: 0.45),
+              ),
+            ),
+            const SizedBox(width: 9),
+            Text(
+              'FOCUSTRAIL',
+              style: AppTextStyles.mono(
+                size: 10,
+                height: 1.4,
+                letterSpacing: 2.2,
+                color: palette.inkSecondary,
+              ),
+            ),
+            const Spacer(),
+            Semantics(
+              button: true,
+              label: l10n.onboardingSkipSemantics,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: onSelect == null ? null : () => onSelect!(index),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  curve: Curves.easeOut,
-                  width: index == current ? 24 : 6,
-                  height: 6,
-                  decoration: BoxDecoration(
-                    color: index == current
-                        ? const Color(0xFFFFFFFF)
-                        : const Color(0xFFFFFFFF).withValues(alpha: 0.3),
-                    borderRadius: BorderRadius.circular(999),
+                onTap: onSkip,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 8,
+                  ),
+                  child: Text(
+                    l10n.onboardingSkip,
+                    style: AppTextStyles.sans(
+                      size: 11.5,
+                      color: palette.inkMuted,
+                    ),
                   ),
                 ),
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Footer extends StatelessWidget {
+  const _Footer({
+    required this.step,
+    required this.busy,
+    required this.hasError,
+    required this.label,
+    required this.onSelect,
+    required this.onPrimary,
+    required this.onRetry,
+  });
+
+  final int step;
+  final bool busy;
+  final bool hasError;
+  final String label;
+  final ValueChanged<int>? onSelect;
+  final VoidCallback? onPrimary;
+  final VoidCallback? onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final OnbPalette palette = OnbPalette.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 10, 24, 16),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          if (hasError)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: onRetry,
+                child: Text(
+                  l10n.onboardingInitFailedRetry,
+                  style: AppTextStyles.sans(
+                    size: 11,
+                    color: palette.isDark
+                        ? const Color(0xFFE0A198)
+                        : const Color(0xFF9B463D),
+                  ),
+                ),
+              ),
+            ),
+          Row(
+            children: <Widget>[
+              for (int index = 0; index < onbPageCount; index += 1)
+                Semantics(
+                  button: onSelect != null,
+                  label: l10n.onboardingPageSemantics(index + 1),
+                  selected: index == step,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: onSelect == null ? null : () => onSelect!(index),
+                    child: SizedBox(
+                      width: 22,
+                      height: 44,
+                      child: Center(
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 320),
+                          curve: OnbMotion.settleCurve,
+                          width: index == step ? 20 : 6,
+                          height: 6,
+                          decoration: BoxDecoration(
+                            color: index == step
+                                ? palette.accent
+                                : palette.ink.withValues(alpha: 0.22),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              const Spacer(),
+              _CtaButton(label: label, busy: busy, onTap: onPrimary),
+            ],
           ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -653,24 +428,25 @@ class _CtaButton extends StatelessWidget {
 
   final String label;
   final bool busy;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
+    final OnbPalette palette = OnbPalette.of(context);
     return GestureDetector(
-      onTap: busy ? null : onTap,
       behavior: HitTestBehavior.opaque,
+      onTap: onTap,
       child: Container(
-        height: 48,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        height: 46,
+        padding: const EdgeInsets.only(left: 19, right: 17),
         decoration: BoxDecoration(
-          color: const Color(0xFFFFFFFF),
+          color: palette.ink,
           borderRadius: BorderRadius.circular(999),
           boxShadow: <BoxShadow>[
             BoxShadow(
-              color: const Color(0xFF000000).withValues(alpha: 0.5),
-              blurRadius: 8,
-              offset: const Offset(0, 2),
+              color: palette.ink.withValues(alpha: 0.16),
+              blurRadius: 18,
+              offset: const Offset(0, 6),
             ),
           ],
         ),
@@ -678,25 +454,18 @@ class _CtaButton extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Text(
-              busy ? AppLocalizations.of(context).onboardingPreparing : label,
+              label,
               style: AppTextStyles.sans(
-                size: 14,
+                size: 13,
                 weight: FontWeight.w500,
-                color: _OnboardingFlowState._bg,
+                color: palette.paper,
               ),
             ),
             const SizedBox(width: 10),
-            SizedBox(
-              width: 16,
-              height: 16,
-              child: busy
-                  ? const AppSpinner(size: 16, color: _OnboardingFlowState._bg)
-                  : const Icon(
-                      LucideIcons.arrowRight,
-                      size: 16,
-                      color: _OnboardingFlowState._bg,
-                    ),
-            ),
+            if (busy)
+              AppSpinner(size: 15, color: palette.paper)
+            else
+              Icon(LucideIcons.arrowRight, size: 15, color: palette.paper),
           ],
         ),
       ),
