@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="page-type" content="software" />
+<meta name="site-kind" content="software" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23806037' stroke-width='1.8'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z'/%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'/%3E%3C/svg%3E" />
+<title>旅记 · FocusTrail 旅行手记原型</title>
+<style>
+  @font-face {
+    font-family: 'Jakarta';
+    src: url('../focustrail_flutter/assets/fonts/PlusJakartaSans-Variable.ttf') format('truetype');
+    font-weight: 100 900;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'NotoSansSC';
+    src: url('../focustrail_flutter/assets/fonts/NotoSansSC-Subset.ttf') format('truetype');
+    font-weight: 100 900;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'NotoSerifSC';
+    src: url('../focustrail_flutter/assets/fonts/NotoSerifSC-Subset.ttf') format('truetype');
+    font-weight: 100 900;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Playfair';
+    src: url('../focustrail_flutter/assets/fonts/PlayfairDisplay-Variable.ttf') format('truetype');
+    font-weight: 100 900;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Mono';
+    src: url('../focustrail_flutter/assets/fonts/JetBrainsMono-Variable.ttf') format('truetype');
+    font-weight: 100 800;
+    font-display: swap;
+  }
+
+  :root {
+    --canvas: #F6F6F4;
+    --surface: #FFFFFF;
+    --elevated: #ECECE8;
+    --paper: #FBF9F4;
+    --paper-deep: #F3EEE5;
+    --ink: #111112;
+    --ink-2: #5C5C62;
+    --ink-3: #6E6E76;
+    --line: rgba(17, 17, 18, .10);
+    --line-soft: rgba(17, 17, 18, .065);
+    --cta: #141416;
+    --cta-ink: #F8F8F6;
+    --accent: #806037;
+    --accent-soft: rgba(128, 96, 55, .09);
+    --success: #3F6B52;
+    --scrim: rgba(17, 17, 18, .34);
+    --shadow: 0 1px 2px rgba(17, 17, 18, .035), 0 14px 34px rgba(17, 17, 18, .055);
+    --shadow-float: 0 18px 54px rgba(17, 17, 18, .16);
+    --sans: 'Jakarta', 'NotoSansSC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --serif: 'Playfair', 'NotoSerifSC', Georgia, serif;
+    --mono: 'Mono', 'NotoSansSC', ui-monospace, monospace;
+    --ease: cubic-bezier(.22, .9, .28, 1);
+  }
+
+  html[data-theme="dark"] {
+    --canvas: #0A0A0B;
+    --surface: #131315;
+    --elevated: #1C1C20;
+    --paper: #191816;
+    --paper-deep: #211E1A;
+    --ink: #F5F5F3;
+    --ink-2: #A1A1A8;
+    --ink-3: #B0B0B7;
+    --line: rgba(255, 255, 255, .10);
+    --line-soft: rgba(255, 255, 255, .065);
+    --cta: #F5F5F3;
+    --cta-ink: #0A0A0B;
+    --accent: #D6B783;
+    --accent-soft: rgba(214, 183, 131, .11);
+    --success: #9BC7A9;
+    --scrim: rgba(0, 0, 0, .58);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .18), 0 16px 38px rgba(0, 0, 0, .20);
+    --shadow-float: 0 18px 54px rgba(0, 0, 0, .5);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  button, input, textarea { font: inherit; }
+  button { color: inherit; }
+  button, [role="button"] { -webkit-tap-highlight-color: transparent; }
+  svg {
+    fill: none; stroke: currentColor; stroke-width: 1.75;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .encounter-art svg { stroke: none; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  img { display: block; max-width: 100%; }
+  h1, h2, h3, p { margin: 0; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  body {
+    min-height: 100vh;
+    background: #ECEAE4;
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    display: grid;
+    grid-template-columns: minmax(230px, 290px) 390px;
+    justify-content: center;
+    align-items: center;
+    gap: 72px;
+    padding: 28px;
+  }
+  html[data-theme="dark"] body { background: #111113; }
+
+  .review-panel { align-self: center; }
+  .review-kicker {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .08em;
+    color: #6E6E76; margin-bottom: 18px;
+  }
+  .review-panel h1 {
+    font-family: var(--serif); font-size: 46px; line-height: 1.12;
+    font-weight: 600; letter-spacing: -.035em; color: #171719;
+  }
+  .review-panel .review-lede {
+    margin-top: 18px; max-width: 280px; color: #5C5C62;
+    font-size: 14px; line-height: 1.8;
+  }
+  .review-meta {
+    margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(17,17,18,.1);
+    display: grid; gap: 10px; font-size: 12px; color: #6E6E76; line-height: 1.6;
+  }
+  .review-meta strong { color: #171719; font-weight: 600; }
+  .review-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .review-button {
+    min-height: 44px; padding: 0 14px; border-radius: 22px;
+    border: 1px solid rgba(17,17,18,.13); background: rgba(255,255,255,.5);
+    font-size: 12px; font-weight: 600; cursor: pointer; transition: .18s ease;
+  }
+  .review-button:hover { background: #fff; transform: translateY(-1px); }
+  .review-button.active { background: #141416; color: #F8F8F6; border-color: #141416; }
+  .palette { display: flex; gap: 8px; margin-top: 26px; }
+  .swatch { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(17,17,18,.1); }
+  .swatch:nth-child(1) { background: #F6F6F4; }
+  .swatch:nth-child(2) { background: #FBF9F4; }
+  .swatch:nth-child(3) { background: #806037; }
+  .swatch:nth-child(4) { background: #111112; }
+
+  .device {
+    position: relative;
+    width: 390px;
+    height: min(844px, calc(100vh - 56px));
+    min-height: 640px;
+    overflow: hidden;
+    background: var(--canvas);
+    border-radius: 44px;
+    box-shadow: 0 0 0 1px rgba(17,17,18,.08), 0 28px 80px rgba(17,17,18,.16);
+    display: flex;
+    flex-direction: column;
+    isolation: isolate;
+  }
+
+  .statusbar {
+    height: 44px; flex: 0 0 44px; display: flex; align-items: center;
+    justify-content: space-between; padding: 0 27px 0 30px;
+    font-size: 13px; font-weight: 650; letter-spacing: -.01em;
+    color: var(--ink); position: relative; z-index: 20;
+  }
+  .status-icons { display: flex; align-items: center; gap: 6px; }
+  .status-icons svg { width: 16px; height: 16px; }
+
+  .screen {
+    position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden;
+  }
+  .view {
+    position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain;
+    padding: 0 20px 112px; scrollbar-width: none;
+    opacity: 0; visibility: hidden; transform: translateY(7px);
+    transition: opacity .22s ease, transform .28s var(--ease), visibility .22s;
+    -webkit-overflow-scrolling: touch;
+  }
+  .view::-webkit-scrollbar { display: none; }
+  .view.active { opacity: 1; visibility: visible; transform: none; z-index: 2; }
+  .view.push { transform: translateX(14px); }
+  .view.push.active { transform: none; }
+
+  .home-header {
+    min-height: 70px; display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 16px; padding-top: 10px;
+  }
+  .home-header h1 {
+    font-family: var(--serif); font-size: 29px; line-height: 1.25;
+    font-weight: 600; letter-spacing: -.025em;
+  }
+  .home-header p { margin-top: 5px; color: var(--ink-3); font-size: 12px; line-height: 1.6; }
+  .header-actions { display: flex; gap: 4px; margin-top: 1px; }
+  .icon-button {
+    width: 44px; height: 44px; border: 0; background: transparent; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; color: var(--ink-2); transition: background .16s, color .16s, transform .16s;
+  }
+  .icon-button:hover { background: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink); }
+  .icon-button:active { transform: scale(.94); }
+  .icon-button svg { width: 20px; height: 20px; stroke-width: 1.75; }
+
+  .section { margin-top: 28px; }
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+    margin-bottom: 13px;
+  }
+  .section-head h2 {
+    font-family: var(--serif); font-size: 19px; font-weight: 600;
+    letter-spacing: -.015em; line-height: 1.4;
+  }
+  .text-button {
+    min-height: 44px; padding: 0 4px; border: 0; background: none;
+    color: var(--ink-3); font-size: 12px; font-weight: 550; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 3px;
+  }
+  .text-button:hover { color: var(--ink); }
+  .text-button svg { width: 14px; height: 14px; }
+
+  .recent-card {
+    width: 100%; text-align: left; border: 1px solid var(--line-soft);
+    background: var(--paper); border-radius: 23px; padding: 9px 9px 0;
+    box-shadow: var(--shadow); cursor: pointer; display: block;
+    transition: transform .22s var(--ease), box-shadow .22s ease, border-color .22s;
+  }
+  .recent-card:hover { transform: translateY(-2px); box-shadow: 0 3px 5px rgba(17,17,18,.04), 0 18px 40px rgba(17,17,18,.085); border-color: var(--line); }
+  .recent-card:active { transform: scale(.992); }
+  .photo-print {
+    background: var(--surface); border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--line-soft);
+  }
+  .photo-print img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .6s var(--ease); }
+  .recent-card:hover .photo-print img { transform: scale(1.018); }
+  .recent-body { padding: 15px 9px 16px; }
+  .meta-row {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    color: var(--ink-3); font-size: 12px; line-height: 1.5;
+  }
+  .meta-row .dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .65; }
+  .meta-row .accent { color: var(--accent); }
+  .visit-badge {
+    margin-left: auto; font-family: var(--mono); font-size: 12px;
+    color: var(--accent); background: var(--accent-soft);
+    padding: 3px 7px; border-radius: 6px; white-space: nowrap;
+  }
+  .recent-body h3 {
+    margin-top: 9px; font-family: var(--serif); font-size: 21px; font-weight: 600;
+    line-height: 1.45; letter-spacing: -.02em; text-wrap: balance;
+  }
+  .recent-excerpt {
+    margin-top: 7px; color: var(--ink-2); font-size: 12.5px; line-height: 1.75;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .recent-foot {
+    margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--line-soft);
+    display: flex; align-items: center; justify-content: space-between;
+    color: var(--ink-3); font-size: 12px;
+  }
+  .open-round {
+    width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line);
+    display: grid; place-items: center; color: var(--ink-2);
+  }
+  .open-round svg { width: 14px; height: 14px; }
+
+  .route-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .route-card {
+    min-width: 0; padding: 0; overflow: hidden; text-align: left; cursor: pointer;
+    background: var(--surface); border: 1px solid var(--line-soft); border-radius: 18px;
+    box-shadow: 0 1px 2px rgba(17,17,18,.025);
+    transition: transform .2s var(--ease), border-color .2s, box-shadow .2s;
+  }
+  .route-card:hover { transform: translateY(-2px); border-color: var(--line); box-shadow: var(--shadow); }
+  .route-card:active { transform: scale(.985); }
+  .route-cover { position: relative; overflow: hidden; aspect-ratio: 1.48 / 1; }
+  .route-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s var(--ease); }
+  .route-card:hover .route-cover img { transform: scale(1.025); }
+  .route-cover::after {
+    content: ''; position: absolute; inset: 0; box-shadow: inset 0 -24px 30px rgba(10,10,12,.12);
+    pointer-events: none;
+  }
+  .route-count {
+    position: absolute; right: 8px; bottom: 8px; z-index: 1;
+    padding: 3px 7px; border-radius: 6px; background: rgba(17,17,18,.54);
+    color: #fff; font-size: 12px; backdrop-filter: blur(8px);
+  }
+  .route-info { padding: 12px 12px 13px; }
+  .route-info h3 {
+    font-family: var(--serif); font-size: 16px; line-height: 1.45; font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .route-info p { margin-top: 4px; color: var(--ink-3); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .route-card.extra { display: none; }
+  .route-grid.expanded .route-card.extra { display: block; }
+
+  .collection-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  .collection-card {
+    min-height: 94px; border: 1px solid var(--line-soft); background: var(--surface);
+    border-radius: 16px; padding: 13px 11px; text-align: left; cursor: pointer;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+    transition: background .18s, transform .18s, border-color .18s;
+  }
+  .collection-card:hover { transform: translateY(-1px); border-color: var(--line); background: var(--paper); }
+  .collection-card svg { width: 19px; height: 19px; color: var(--accent); stroke-width: 1.65; }
+  .collection-card .collection-label { color: var(--ink-2); font-size: 12px; }
+  .collection-card strong {
+    font-family: var(--mono); font-size: 14px; font-weight: 500; color: var(--ink);
+    margin-top: 3px; display: block;
+  }
+  .home-note {
+    margin: 28px 0 4px; display: flex; align-items: center; gap: 10px;
+    color: var(--ink-3); font-size: 12px; line-height: 1.7;
+  }
+  .home-note::before, .home-note::after { content: ''; height: 1px; background: var(--line-soft); flex: 1; }
+
+  /* 全屏章节 / 阅读页 */
+  .subview { padding-top: 0; }
+  .sub-header {
+    position: sticky; top: 0; z-index: 10; min-height: 60px;
+    display: flex; align-items: center; gap: 6px; margin: 0 -8px 12px;
+    padding: 6px 8px; background: color-mix(in srgb, var(--canvas) 92%, transparent);
+    backdrop-filter: blur(18px);
+  }
+  .sub-header-titles { min-width: 0; flex: 1; }
+  .sub-header-titles h1 { font-size: 15px; font-weight: 650; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sub-header-titles p { font-size: 12px; color: var(--ink-3); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sub-header .icon-button { width: 44px; height: 44px; flex: none; }
+  .sub-header .edit-label {
+    min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; background: transparent;
+    font-size: 12px; font-weight: 600; color: var(--ink-2); cursor: pointer; border-radius: 12px;
+  }
+  .sub-header .edit-label:hover { background: var(--accent-soft); color: var(--accent); }
+
+  .chapter-cover { border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 9; border: 1px solid var(--line-soft); }
+  .chapter-cover img { width: 100%; height: 100%; object-fit: cover; }
+  .chapter-title { margin-top: 20px; }
+  .chapter-title .eyebrow, .outing-date {
+    font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: .035em;
+  }
+  .chapter-title h2 {
+    margin-top: 7px; font-family: var(--serif); font-size: 27px; line-height: 1.4;
+    font-weight: 600; letter-spacing: -.025em; text-wrap: balance;
+  }
+  .chapter-title p { margin-top: 7px; color: var(--ink-3); font-size: 12px; line-height: 1.7; }
+  .chapter-stats { display: flex; gap: 12px; margin-top: 12px; color: var(--ink-2); font-size: 12px; }
+  .chapter-stats span + span::before { content: '·'; margin-right: 12px; color: var(--ink-3); }
+
+  .keepsake-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+  .keepsake-button {
+    min-height: 70px; border: 1px solid var(--line-soft); border-radius: 15px;
+    background: var(--paper); padding: 12px; display: flex; align-items: center; gap: 10px;
+    text-align: left; cursor: pointer; transition: border-color .18s, transform .18s;
+  }
+  .keepsake-button:hover { border-color: var(--line); transform: translateY(-1px); }
+  .keepsake-icon {
+    width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--accent-soft);
+    display: grid; place-items: center; color: var(--accent);
+  }
+  .keepsake-icon svg { width: 18px; height: 18px; }
+  .keepsake-button strong { display: block; font-size: 12px; font-weight: 600; line-height: 1.5; }
+  .keepsake-button small { display: block; margin-top: 2px; color: var(--ink-3); font-size: 12px; }
+
+  .month-label {
+    margin: 28px 0 11px; font-family: var(--serif); font-size: 16px; font-weight: 600;
+    color: var(--ink-2);
+  }
+  .outing-list { display: grid; gap: 10px; }
+  .outing-row {
+    width: 100%; border: 1px solid var(--line-soft); background: var(--surface);
+    border-radius: 17px; padding: 10px; display: flex; gap: 13px; text-align: left;
+    cursor: pointer; transition: transform .18s, border-color .18s, box-shadow .18s;
+  }
+  .outing-row:hover { transform: translateY(-1px); border-color: var(--line); box-shadow: var(--shadow); }
+  .outing-thumb { width: 92px; height: 92px; flex: none; border-radius: 12px; overflow: hidden; background: var(--elevated); }
+  .outing-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .outing-row-body { min-width: 0; flex: 1; padding: 3px 4px 2px 0; display: flex; flex-direction: column; }
+  .outing-row-body .meta-row { font-size: 12px; }
+  .outing-row-body h3 {
+    margin-top: 7px; font-family: var(--serif); font-size: 16px; font-weight: 600;
+    line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .outing-row-body p {
+    margin-top: 4px; color: var(--ink-3); font-size: 12px; line-height: 1.6;
+    display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .outing-row-body .row-foot { margin-top: auto; color: var(--ink-3); font-size: 12px; }
+  .chapter-write {
+    width: 100%; min-height: 46px; margin-top: 18px; border-radius: 14px;
+    border: 1px solid var(--line); background: transparent; color: var(--ink-2);
+    font-size: 12px; font-weight: 550; cursor: pointer;
+  }
+  .chapter-write:hover { background: var(--surface); }
+
+  /* 出行阅读 */
+  .outing-article { padding-bottom: 12px; }
+  .outing-head { padding: 4px 2px 18px; }
+  .outing-head h2 {
+    margin-top: 9px; font-family: var(--serif); font-size: 27px; line-height: 1.46;
+    font-weight: 600; letter-spacing: -.025em; text-wrap: balance;
+  }
+  .outing-head p { margin-top: 9px; color: var(--ink-3); font-size: 12px; line-height: 1.7; }
+  .outing-photo { margin: 0 -4px; }
+  .outing-photo .photo-print { border-radius: 17px; padding: 8px 8px 0; background: var(--surface); box-shadow: var(--shadow); }
+  .outing-photo img { border-radius: 11px; aspect-ratio: 4 / 3; }
+  .photo-caption {
+    display: flex; gap: 8px; align-items: flex-start; justify-content: space-between;
+    padding: 11px 3px 12px; color: var(--ink-3); font-size: 12px; line-height: 1.6;
+  }
+  .photo-caption span:last-child { white-space: nowrap; font-family: var(--mono); font-size: 12px; }
+  .journal-entry { padding: 20px 2px 4px; }
+  .journal-entry + .journal-entry { margin-top: 18px; padding-top: 24px; border-top: 1px solid var(--line-soft); }
+  .entry-time { color: var(--accent); font-family: var(--mono); font-size: 12px; margin-bottom: 9px; }
+  .journal-entry h3 { font-family: var(--serif); font-size: 19px; font-weight: 600; line-height: 1.5; margin-bottom: 10px; }
+  .journal-entry p {
+    color: var(--ink-2); font-family: var(--serif); font-size: 15px;
+    line-height: 1.9; letter-spacing: .01em; white-space: pre-wrap;
+  }
+  .entry-actions { display: flex; gap: 14px; margin-top: 13px; }
+  .entry-action {
+    min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--ink-3);
+    font-size: 12px; cursor: pointer;
+  }
+  .entry-action:hover { color: var(--ink); }
+
+  .encounter-card {
+    margin-top: 26px; width: 100%; border: 1px solid var(--line-soft); border-radius: 18px;
+    background: var(--paper); overflow: hidden; text-align: left; cursor: pointer; padding: 0;
+  }
+  .encounter-art { height: 126px; position: relative; overflow: hidden; }
+  .encounter-art svg { width: 100%; height: 100%; display: block; }
+  .encounter-body { padding: 14px 15px 15px; display: flex; align-items: center; gap: 12px; }
+  .encounter-body > div { min-width: 0; flex: 1; }
+  .encounter-body .eyebrow { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+  .encounter-body h3 { margin-top: 4px; font-family: var(--serif); font-size: 17px; font-weight: 600; }
+  .encounter-body p { margin-top: 3px; color: var(--ink-3); font-size: 12px; }
+  .encounter-body .open-round { flex: none; }
+
+  .trip-foot {
+    margin-top: 26px; padding: 17px 2px 0; border-top: 1px solid var(--line-soft);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    color: var(--ink-3); font-size: 12px;
+  }
+  .trip-foot strong { color: var(--ink-2); font-weight: 550; }
+  .outing-actions { display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; margin-top: 18px; }
+  .primary-button, .secondary-button {
+    min-height: 48px; border-radius: 15px; padding: 0 16px; cursor: pointer;
+    font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    transition: transform .16s, opacity .16s, background .16s;
+  }
+  .primary-button { background: var(--cta); color: var(--cta-ink); border: 1px solid var(--cta); }
+  .secondary-button { background: transparent; color: var(--ink-2); border: 1px solid var(--line); }
+  .primary-button:hover { opacity: .88; }
+  .secondary-button:hover { background: var(--surface); }
+  .primary-button:active, .secondary-button:active { transform: scale(.98); }
+  .primary-button svg, .secondary-button svg { width: 16px; height: 16px; }
+
+  /* 图鉴 / 其他 Tab */
+  .collection-header { padding-bottom: 8px; }
+  .collection-hero {
+    padding: 22px 4px 18px;
+  }
+  .collection-hero .eyebrow { color: var(--accent); font-family: var(--mono); font-size: 12px; }
+  .collection-hero h2 { margin-top: 8px; font-family: var(--serif); font-size: 27px; font-weight: 600; }
+  .collection-hero p { margin-top: 8px; color: var(--ink-3); font-size: 12px; line-height: 1.75; }
+  .book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .book-item {
+    min-height: 148px; border-radius: 17px; border: 1px solid var(--line-soft);
+    background: var(--paper); padding: 16px; display: flex; flex-direction: column;
+    align-items: flex-start; text-align: left; cursor: pointer;
+  }
+  .book-item.locked { opacity: .58; }
+  .book-medal {
+    width: 44px; height: 44px; border-radius: 50%; background: var(--accent-soft);
+    color: var(--accent); display: grid; place-items: center; margin-bottom: auto;
+  }
+  .book-medal svg { width: 22px; height: 22px; }
+  .book-item h3 { margin-top: 20px; font-family: var(--serif); font-size: 16px; font-weight: 600; line-height: 1.45; text-wrap: balance; }
+  .book-item p { margin-top: 4px; color: var(--ink-3); font-size: 12px; line-height: 1.6; }
+  .placeholder-view { display: grid; place-items: center; text-align: center; padding: 40px 28px 120px; }
+  .placeholder-inner { max-width: 280px; }
+  .placeholder-icon { width: 64px; height: 64px; border-radius: 22px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin: 0 auto 20px; }
+  .placeholder-icon svg { width: 28px; height: 28px; }
+  .placeholder-view h2 { font-family: var(--serif); font-size: 24px; font-weight: 600; }
+  .placeholder-view p { margin-top: 10px; color: var(--ink-3); font-size: 12px; line-height: 1.8; }
+  .placeholder-view .primary-button { margin-top: 22px; }
+
+  /* 底部导航 */
+  .bottomnav {
+    position: absolute; left: 14px; right: 14px; bottom: max(16px, env(safe-area-inset-bottom));
+    height: 70px; z-index: 30; pointer-events: none;
+    transition: transform .28s var(--ease), opacity .22s;
+  }
+  .device[data-nav="hidden"] .bottomnav { transform: translateY(110%); opacity: 0; }
+  .nav-tray {
+    pointer-events: auto; height: 70px; border-radius: 35px; padding: 7px;
+    display: flex; align-items: center;
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    border: 1px solid var(--line-soft);
+    box-shadow: 0 12px 34px rgba(17,17,18,.10);
+    backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
+  }
+  .nav-item {
+    flex: 1 1 0; min-width: 0; height: 56px; border: 0; background: transparent;
+    border-radius: 28px; padding: 0 4px; display: flex; align-items: center; justify-content: center;
+    gap: 7px; color: var(--ink); cursor: pointer; transition: flex .32s var(--ease), background .22s;
+  }
+  .nav-item.active { flex: 1.4 1 0; background: color-mix(in srgb, var(--ink) 7%, transparent); padding: 0 10px; }
+  .nav-item svg, .nav-item img { width: 23px; height: 23px; flex: none; stroke-width: 1.75; opacity: .62; }
+  .nav-item.active svg, .nav-item.active img { opacity: 1; }
+  html[data-theme="dark"] .nav-item img { filter: invert(1); }
+  .nav-label {
+    max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap;
+    font-size: 13px; font-weight: 600; line-height: 1;
+    transition: max-width .3s var(--ease), opacity .18s;
+  }
+  .nav-item.active .nav-label { max-width: 76px; opacity: 1; }
+
+  /* 浮层与表单 */
+  .scrim {
+    position: absolute; inset: 0; z-index: 40; background: var(--scrim);
+    opacity: 0; visibility: hidden; transition: opacity .22s, visibility .22s;
+    border: 0; width: 100%; height: 100%; cursor: default;
+  }
+  .scrim.open { opacity: 1; visibility: visible; }
+  .sheet {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 41;
+    max-height: 88%; background: var(--surface); border-radius: 26px 26px 0 0;
+    border-top: 1px solid var(--line); box-shadow: var(--shadow-float);
+    transform: translateY(104%); transition: transform .32s var(--ease);
+    display: flex; flex-direction: column; padding-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+  .sheet.open { transform: none; }
+  .sheet-handle { width: 38px; height: 4px; border-radius: 2px; background: var(--line); margin: 9px auto 4px; flex: none; }
+  .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px 20px 10px; }
+  .sheet-head h2 { font-family: var(--serif); font-size: 21px; font-weight: 600; line-height: 1.4; }
+  .sheet-head p { margin-top: 4px; color: var(--ink-3); font-size: 12px; line-height: 1.6; }
+  .sheet-head .icon-button { margin: -8px -8px 0 0; }
+  .sheet-body { padding: 6px 20px 16px; overflow-y: auto; }
+  .sheet-tabs { display: flex; gap: 4px; padding: 3px; background: var(--elevated); border-radius: 12px; margin-bottom: 18px; }
+  .sheet-tab { flex: 1; min-height: 36px; border: 0; border-radius: 9px; background: transparent; color: var(--ink-3); font-size: 12px; font-weight: 600; cursor: pointer; }
+  .sheet-tab.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .field { margin-bottom: 15px; }
+  .field label { display: block; margin-bottom: 7px; color: var(--ink-3); font-size: 12px; font-weight: 550; }
+  .field input, .field textarea {
+    width: 100%; border: 1px solid var(--line); border-radius: 13px; background: var(--canvas);
+    color: var(--ink); padding: 12px 13px; font-size: 13px; line-height: 1.7; resize: none;
+  }
+  .field input { min-height: 46px; }
+  .field textarea { min-height: 132px; }
+  .field input::placeholder, .field textarea::placeholder { color: var(--ink-3); opacity: .8; }
+  .sheet-save { width: 100%; margin-top: 4px; }
+  .preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+  .preset { padding: 0; border-radius: 11px; overflow: hidden; border: 2px solid transparent; background: var(--elevated); aspect-ratio: 1; cursor: pointer; }
+  .preset img { width: 100%; height: 100%; object-fit: cover; }
+  .preset.active { border-color: var(--accent); }
+  .menu-list { display: grid; gap: 2px; padding-bottom: 8px; }
+  .menu-row {
+    min-height: 52px; border: 0; background: transparent; border-radius: 12px;
+    display: flex; align-items: center; gap: 12px; padding: 0 10px; text-align: left;
+    color: var(--ink-2); font-size: 13px; cursor: pointer;
+  }
+  .menu-row:hover { background: var(--canvas); color: var(--ink); }
+  .menu-row svg { width: 18px; height: 18px; color: var(--ink-3); }
+  .menu-row span { flex: 1; }
+  .menu-row small { color: var(--ink-3); font-size: 12px; }
+
+  .toast {
+    position: absolute; left: 50%; bottom: 102px; z-index: 60;
+    transform: translate(-50%, 12px); opacity: 0; visibility: hidden;
+    background: var(--cta); color: var(--cta-ink); border-radius: 20px;
+    padding: 10px 16px; font-size: 12px; line-height: 1.5; white-space: nowrap;
+    box-shadow: var(--shadow-float); transition: .22s var(--ease); pointer-events: none;
+    max-width: calc(100% - 40px); overflow: hidden; text-overflow: ellipsis;
+  }
+  .toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+  @media (max-width: 900px) {
+    html, body { height: 100%; overflow: hidden; }
+    body { display: block; padding: 0; background: var(--canvas); }
+    .review-panel { display: none; }
+    .device { width: 100%; height: 100dvh; min-height: 0; border-radius: 0; box-shadow: none; }
+  }
+  @media (max-width: 360px) {
+    .view { padding-left: 16px; padding-right: 16px; }
+    .home-header h1 { font-size: 26px; }
+    .route-info { padding-left: 10px; padding-right: 10px; }
+    .route-info h3 { font-size: 14.5px; }
+    .collection-card { padding-left: 9px; padding-right: 9px; }
+    .outing-thumb { width: 80px; height: 88px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+  <aside class="review-panel" aria-label="原型说明">
+    <div class="review-kicker">FOCUSTRAIL / JOURNAL 01</div>
+    <h1>旅记<br />旅行手记</h1>
+    <p class="review-lede">路线是章节，每一天是一页。照片、手记与沿途奇遇被安静地收在一起；数据退后，回忆靠前。</p>
+    <div class="review-actions" aria-label="直接查看页面">
+      <button class="review-button active" data-jump="home">旅记首页</button>
+      <button class="review-button" data-jump="chapter">路线章节</button>
+      <button class="review-button" data-jump="outing">出行阅读</button>
+    </div>
+    <div class="review-actions">
+      <button class="review-button" id="reviewTheme" type="button">切换深色</button>
+      <button class="review-button" data-jump="empty" type="button">空状态</button>
+    </div>
+    <div class="palette" aria-hidden="true"><span class="swatch"></span><span class="swatch"></span><span class="swatch"></span><span class="swatch"></span></div>
+    <div class="review-meta">
+      <span><strong>视觉基线</strong><br />430px 内容宽度 · 现有 Design Tokens<br />Playfair / Noto Serif · 克制纸感</span>
+      <span><strong>原型范围</strong><br />翻阅、补写、编辑、图鉴与深浅色。<br />示例内容不代表真实用户行程。</span>
+    </div>
+  </aside>
+
+  <div class="device" id="device" data-nav="visible">
+    <div class="statusbar" aria-hidden="true">
+      <span>9:41</span>
+      <div class="status-icons">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18h2v3H3zM8 14h2v7H8zM13 10h2v11h-2zM18 6h2v15h-2z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M6 10v4h10v-4z"/></svg>
+      </div>
+    </div>
+
+    <main class="screen" id="screen">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+          <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+          <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+          <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></symbol>
+          <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+          <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+          <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></symbol>
+          <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></symbol>
+          <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+          <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4M6 4h12v5a6 6 0 0 1-12 0V4ZM12 15v3M8 22h8M10 18h4v4h-4z"/></symbol>
+          <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+          <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+          <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+          <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h5a4 4 0 0 0 0-8H10a4 4 0 0 1 0-8h5"/></symbol>
+          <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/></symbol>
+          <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10Z"/><path d="M9 22v-8h6v8"/></symbol>
+          <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+          <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+          <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+          <symbol id="i-footprints" viewBox="0 0 24 24"><path d="M4 16v-3a4 4 0 0 1 8 0v3a4 4 0 0 1-8 0ZM12 20v-2a4 4 0 0 1 8 0v2a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2Z"/></symbol>
+          <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></symbol>
+          <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M20.4 5.5 16 3a4 4 0 0 1-8 0L3.6 5.5 6 10l2-1v11h8V9l2 1 2.4-4.5Z"/></symbol>
+          <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+          <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 15H6L5 6M10 11v5M14 11v5"/></symbol>
+        </defs>
+      </svg>
+
+      <section class="view active" id="view-home" aria-label="旅记首页">
+        <header class="home-header">
+          <div>
+            <h1>旅行手记</h1>
+            <p>把走过的路，留在纸页里</p>
+          </div>
+          <div class="header-actions">
+            <button class="icon-button" id="themeToggle" aria-label="切换深浅色"><svg><use href="#i-moon"/></svg></button>
+            <button class="icon-button" data-action="more" aria-label="更多"><svg><use href="#i-more"/></svg></button>
+          </div>
+        </header>
+
+        <section class="section" aria-labelledby="recentTitle">
+          <div class="section-head"><h2 id="recentTitle">最近翻开</h2></div>
+          <button class="recent-card" data-action="open-outing" data-outing="dec" aria-label="打开 12 月 7 日武功山出行页">
+            <div class="photo-print">
+              <img src="../focustrail_flutter/assets/images/photo_ridge_sunrise_1795263782120.jpg" alt="云海之上的山脊小径" />
+            </div>
+            <div class="recent-body">
+              <div class="meta-row">
+                <span>12 月 7 日</span><span class="dot"></span><span>武功山</span>
+                <span class="visit-badge">第 2 次行走</span>
+              </div>
+              <h3>发云界的风，把云吹开了一道口</h3>
+              <p class="recent-excerpt">出林线那一刻风突然大了。草甸一直铺到看不见的地方，木桩路标隔几十米一根……</p>
+              <div class="recent-foot">
+                <span>4 张照片 · 2 篇手记</span>
+                <span class="open-round"><svg><use href="#i-arrow-right"/></svg></span>
+              </div>
+            </div>
+          </button>
+        </section>
+
+        <section class="section" aria-labelledby="routesTitle">
+          <div class="section-head">
+            <h2 id="routesTitle">我的路线</h2>
+            <button class="text-button" id="expandRoutes" aria-expanded="false">全部<svg><use href="#i-arrow-right"/></svg></button>
+          </div>
+          <div class="route-grid" id="routeGrid">
+            <button class="route-card" data-action="open-chapter" aria-label="打开武功山章节">
+              <div class="route-cover">
+                <img src="../focustrail_flutter/assets/images/route_cover_wugongshan-classic.jpg" alt="武功山高山草甸" loading="lazy" />
+                <span class="route-count">2 次出行</span>
+              </div>
+              <div class="route-info"><h3>武功山</h3><p>江西 · 萍乡 · 高山草甸</p></div>
+            </button>
+            <button class="route-card" data-action="toast-chapter" data-name="香山" aria-label="查看香山章节示例">
+              <div class="route-cover">
+                <img src="../focustrail_flutter/assets/images/route_cover_xiangshan-loop.jpg" alt="香山林间山路" loading="lazy" />
+                <span class="route-count">1 次出行</span>
+              </div>
+              <div class="route-info"><h3>香山</h3><p>北京 · 海淀 · 西山脊线</p></div>
+            </button>
+            <button class="route-card extra" data-action="toast-chapter" data-name="富士吉田" aria-label="富士吉田章节示例">
+              <div class="route-cover">
+                <img src="../focustrail_flutter/assets/images/route_cover_fuji-yoshida.jpg" alt="富士山路线" loading="lazy" />
+                <span class="route-count">1 次出行</span>
+              </div>
+              <div class="route-info"><h3>富士吉田</h3><p>日本 · 山梨 · 火山岩坡</p></div>
+            </button>
+            <button class="route-card extra" data-action="toast-chapter" data-name="格底斯" aria-label="格底斯章节示例">
+              <div class="route-cover">
+                <img src="../focustrail_flutter/assets/images/route_cover_gedisi-canyon.jpg" alt="格底斯峡谷" loading="lazy" />
+                <span class="route-count">1 次出行</span>
+              </div>
+              <div class="route-info"><h3>格底斯</h3><p>四川 · 甘孜 · 峡谷森林</p></div>
+            </button>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="collectionTitle">
+          <div class="section-head"><h2 id="collectionTitle">收藏与成就</h2></div>
+          <div class="collection-grid">
+            <button class="collection-card" data-action="open-book" data-book="souvenir">
+              <svg><use href="#i-award"/></svg><span><span class="collection-label">纪念品</span><strong>3</strong></span>
+            </button>
+            <button class="collection-card" data-action="open-book" data-book="encounter">
+              <svg><use href="#i-mail"/></svg><span><span class="collection-label">奇遇</span><strong>8</strong></span>
+            </button>
+            <button class="collection-card" data-action="open-book" data-book="achievement">
+              <svg><use href="#i-trophy"/></svg><span><span class="collection-label">成就</span><strong>2 / 6</strong></span>
+            </button>
+          </div>
+        </section>
+        <p class="home-note">不必写得完整，记得就好</p>
+      </section>
+
+      <section class="view push subview" id="view-chapter" aria-label="路线章节">
+        <header class="sub-header">
+          <button class="icon-button" data-action="go-home" aria-label="返回旅记首页"><svg><use href="#i-arrow-left"/></svg></button>
+          <div class="sub-header-titles"><h1>武功山</h1><p>路线章节</p></div>
+          <button class="icon-button" data-action="more" aria-label="章节更多操作"><svg><use href="#i-more"/></svg></button>
+        </header>
+        <div class="chapter-cover"><img src="../focustrail_flutter/assets/images/route_cover_wugongshan-classic.jpg" alt="武功山路线封面" /></div>
+        <div class="chapter-title">
+          <div class="eyebrow">CHAPTER 01</div>
+          <h2>武功山经典穿越</h2>
+          <p>中国 · 江西 · 萍乡　/　罗霄山脉</p>
+          <div class="chapter-stats"><span>2 次出行</span><span>4 张照片</span><span>2 篇手记</span></div>
+        </div>
+        <div class="keepsake-row">
+          <button class="keepsake-button" data-action="open-book" data-book="souvenir">
+            <span class="keepsake-icon"><svg><use href="#i-award"/></svg></span>
+            <span><strong>金顶云海徽章</strong><small>本章纪念品</small></span>
+          </button>
+          <button class="keepsake-button" data-action="open-book" data-book="encounter">
+            <span class="keepsake-icon"><svg><use href="#i-mail"/></svg></span>
+            <span><strong>本章奇遇 · 3</strong><small>3 段沿途故事</small></span>
+          </button>
+        </div>
+
+        <h3 class="month-label">2026 年 12 月</h3>
+        <div class="outing-list">
+          <button class="outing-row" data-action="open-outing" data-outing="dec">
+            <span class="outing-thumb"><img src="../focustrail_flutter/assets/images/photo_ridge_sunrise_1795263782120.jpg" alt="" /></span>
+            <span class="outing-row-body">
+              <span class="meta-row"><span>12 月 7 日</span><span class="dot"></span><span class="accent">第 2 次</span></span>
+              <h3>发云界的风，把云吹开了一道口</h3>
+              <p>出林线那一刻风突然大了。草甸一直铺到看不见的地方……</p>
+              <span class="row-foot">4 张照片 · 2 篇手记 · 45 分钟</span>
+            </span>
+          </button>
+        </div>
+        <h3 class="month-label">2026 年 10 月</h3>
+        <div class="outing-list">
+          <button class="outing-row" data-action="open-outing" data-outing="oct">
+            <span class="outing-thumb"><img src="../focustrail_flutter/assets/images/route_wugongshan_1795256401142.jpg" alt="" /></span>
+            <span class="outing-row-body">
+              <span class="meta-row"><span>10 月 2 日</span><span class="dot"></span><span class="accent">第 1 次</span></span>
+              <h3>第一次走完绝望坡</h3>
+              <p>坡比看上去长。我只盯着前面第三根木桩，走完再抬头。</p>
+              <span class="row-foot">2 张照片 · 1 篇手记 · 68 分钟</span>
+            </span>
+          </button>
+        </div>
+        <button class="chapter-write" data-action="route-journal">写一篇路线手记</button>
+      </section>
+
+      <section class="view push subview" id="view-outing" aria-label="出行阅读页">
+        <header class="sub-header">
+          <button class="icon-button" data-action="back-chapter" aria-label="返回路线章节"><svg><use href="#i-arrow-left"/></svg></button>
+          <div class="sub-header-titles"><h1 id="outingHeaderDate">12 月 7 日 · 武功山</h1><p>出行页</p></div>
+          <button class="edit-label" data-action="edit-journal">编辑</button>
+        </header>
+
+        <article class="outing-article">
+          <header class="outing-head">
+            <div class="outing-date" id="outingDate">2026.12.07　/　第 2 次行走</div>
+            <h2 id="outingTitle">发云界的风，把云吹开了一道口</h2>
+            <p id="outingPlace">发云界 · 武功山 · 江西</p>
+          </header>
+
+          <figure class="outing-photo">
+            <div class="photo-print">
+              <img id="outingImage" src="../focustrail_flutter/assets/images/photo_ridge_sunrise_1795263782120.jpg" alt="云海之上的山脊小径" />
+              <figcaption class="photo-caption"><span id="photoCaption">风把草压向同一边，云在山谷里慢慢翻涌。</span><span id="photoMeta">沿途图景</span></figcaption>
+            </div>
+          </figure>
+
+          <section class="journal-entry">
+            <div class="entry-time" id="entryTime">09:40 · 发云界</div>
+            <h3 id="entryTitle">风大起来的那一刻</h3>
+            <p id="entryBody">出林线那一刻风突然大了。草甸一直铺到看不见的地方，木桩路标隔几十米一根。云在下面山谷里慢慢翻，偶尔裂开一道口子。我停下来喝了一口水，水是温的，风是凉的。</p>
+            <div class="entry-actions">
+              <button class="entry-action" data-action="edit-journal">编辑这篇手记</button>
+              <button class="entry-action" data-action="edit-photo">更换图片与配文</button>
+            </div>
+          </section>
+
+          <section class="journal-entry" id="secondEntry">
+            <div class="entry-time">11:05 · 绝望坡</div>
+            <h3>走完第三根木桩再抬头</h3>
+            <p>坡比看上去长。我不去看山顶，只盯着前面第三根木桩，走完再抬头。到第三根的时候，风把汗吹干了。我们在山脊上坐了一会儿，谁也没急着说话。</p>
+          </section>
+
+          <section class="journal-entry" id="addedEntry" hidden>
+            <div class="entry-time">刚刚 · 补记</div>
+            <h3 id="addedEntryTitle"></h3>
+            <p id="addedEntryBody"></p>
+          </section>
+
+          <button class="encounter-card" data-action="open-book" data-book="encounter" aria-label="查看奇遇：云海红嘴山鸦">
+            <div class="encounter-art">
+              <svg viewBox="0 0 350 126" preserveAspectRatio="none" role="img" aria-label="云海与山脊的插画">
+                <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#91A7B4"/><stop offset="1" stop-color="#E4E1D7"/></linearGradient></defs>
+                <rect width="350" height="126" fill="url(#sky)"/>
+                <path d="M0 74 Q55 56 105 72 T210 68 T350 70 V126 H0Z" fill="#788D7D" opacity=".6"/>
+                <path d="M0 94 Q62 72 126 91 T246 86 T350 92 V126 H0Z" fill="#536B59" opacity=".78"/>
+                <path d="M0 112 Q70 88 140 108 T272 104 T350 110 V126 H0Z" fill="#354B3E"/>
+                <path d="M221 42 q7 -6 14 0 q7 -6 14 0" fill="none" stroke="#26382F" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="292" cy="31" r="10" fill="#F2D39B" opacity=".65"/>
+              </svg>
+            </div>
+            <div class="encounter-body">
+              <div><div class="eyebrow">沿途奇遇 · 发云界</div><h3>云海红嘴山鸦</h3><p>Alpine Chough · 1620m</p></div>
+              <span class="open-round"><svg><use href="#i-arrow-right"/></svg></span>
+            </div>
+          </button>
+
+          <footer class="trip-foot"><span><strong id="tripStats">45 分钟 · 4.5 km</strong>　/　这一天的一小段路</span></footer>
+          <div class="outing-actions">
+            <button class="primary-button" data-action="add-journal"><svg><use href="#i-pen"/></svg>补写这一天</button>
+            <button class="secondary-button" data-action="go-footprint"><svg><use href="#i-route"/></svg>查看足迹</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="view push subview" id="view-book" aria-label="收藏图鉴">
+        <header class="sub-header">
+          <button class="icon-button" data-action="back-from-book" aria-label="返回上一页"><svg><use href="#i-arrow-left"/></svg></button>
+          <div class="sub-header-titles"><h1 id="bookHeader">纪念品</h1><p>一路收下的小东西</p></div>
+        </header>
+        <div class="collection-hero"><div class="eyebrow" id="bookEyebrow">SOUVENIRS</div><h2 id="bookTitle">金顶云海徽章</h2><p id="bookDescription">有些纪念不在数据里，而在看到它时，想起的那阵风。</p></div>
+        <div class="book-grid" id="bookGrid"></div>
+      </section>
+
+      <section class="view" id="view-empty" aria-label="空白旅记">
+        <header class="sub-header">
+          <button class="icon-button" data-action="go-home" aria-label="返回旅记首页"><svg><use href="#i-arrow-left"/></svg></button>
+          <div class="sub-header-titles"><h1>旅行手记</h1><p>第一页，还空着</p></div>
+        </header>
+        <div class="placeholder-view"><div class="placeholder-inner">
+          <div class="placeholder-icon"><svg><use href="#i-book"/></svg></div>
+          <h2>第一页，还空着</h2>
+          <p>走完一段路后，这里会收下沿途的照片和手记。你也可以先写几句。</p>
+          <button class="primary-button" data-action="empty-write"><svg><use href="#i-pen"/></svg>写下第一篇手记</button>
+        </div></div>
+      </section>
+
+      <section class="view" id="view-other" aria-label="其他主 Tab 占位">
+        <header class="home-header"><div><h1 id="otherTitle">足迹</h1><p id="otherSubtitle">理性的数据视图仍保留在原页面</p></div></header>
+        <div class="placeholder-view"><div class="placeholder-inner">
+          <div class="placeholder-icon"><svg><use href="#i-route"/></svg></div>
+          <h2 id="otherHeading">这个 Tab 不在本次原型范围内</h2>
+          <p>本次只验证「旅记」的视觉与交互。正式实现时，旅程、探索、日程与足迹保持现有功能不变。</p>
+          <button class="primary-button" data-action="go-home">回到旅记</button>
+        </div></div>
+      </section>
+    </main>
+
+    <nav class="bottomnav" aria-label="主导航">
+      <div class="nav-tray" id="navTray"></div>
+    </nav>
+
+    <button class="scrim" id="scrim" aria-label="关闭浮层"></button>
+    <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+      <div class="sheet-handle"></div>
+      <div id="sheetContent"></div>
+    </section>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+<script>
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const icon = (name) => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
+  const imageBase = '../focustrail_flutter/assets/images/';
+
+  const tabs = [
+    { id: 'home', label: '旅程', icon: 'compass' },
+    { id: 'explore', label: '探索', icon: 'search' },
+    { id: 'schedule', label: '日程', icon: 'calendar' },
+    { id: 'journal', label: '旅记', icon: 'book', active: true },
+    { id: 'archive', label: '足迹', icon: 'route' },
+  ];
+  $('#navTray').innerHTML = tabs.map((tab) => `
+    <button class="nav-item ${tab.active ? 'active' : ''}" data-tab="${tab.id}" aria-label="${tab.label}" ${tab.active ? 'aria-current="page"' : ''}>
+      ${icon(tab.icon)}<span class="nav-label">${tab.label}</span>
+    </button>`).join('');
+
+  const outings = {
+    dec: {
+      header: '12 月 7 日 · 武功山', date: '2026.12.07　/　第 2 次行走',
+      title: '发云界的风，把云吹开了一道口', place: '发云界 · 武功山 · 江西',
+      image: 'photo_ridge_sunrise_1795263782120.jpg', imageAlt: '云海之上的山脊小径',
+      caption: '风把草压向同一边，云在山谷里慢慢翻涌。',
+      time: '09:40 · 发云界', entryTitle: '风大起来的那一刻',
+      body: '出林线那一刻风突然大了。草甸一直铺到看不见的地方，木桩路标隔几十米一根。云在下面山谷里慢慢翻，偶尔裂开一道口子。我停下来喝了一口水，水是温的，风是凉的。',
+      stats: '45 分钟 · 4.5 km', second: true,
+    },
+    oct: {
+      header: '10 月 2 日 · 武功山', date: '2026.10.02　/　第 1 次行走',
+      title: '第一次走完绝望坡', place: '绝望坡 · 武功山 · 江西',
+      image: 'route_wugongshan_1795256401142.jpg', imageAlt: '武功山绿色草坡与石阶',
+      caption: '坡比看上去长，走完再回头看，已经上升了很远。',
+      time: '14:20 · 绝望坡', entryTitle: '盯着第三根木桩',
+      body: '坡比看上去长。我不去看山顶，只盯着前面第三根木桩，走完再抬头。到第三根的时候，风把汗吹干了。回头才看见，刚才走过的路已经贴在云边上。',
+      stats: '68 分钟 · 6.2 km', second: false,
+    },
+    xiang: {
+      header: '11 月 16 日 · 香山', date: '2026.11.16　/　第 1 次行走',
+      title: '西山松林里的一段安静路', place: '香山邮局北线 · 北京',
+      image: 'photo_canyon_stream_1795263782009.jpg', imageAlt: '苔藓覆盖的林间溪流与小径',
+      caption: '溪水声盖过了脚步声，林子里的光很软。',
+      time: '10:10 · 西山林道', entryTitle: '把脚步放慢一点',
+      body: '进林子以后，手机信号变得很弱。石阶上铺着秋叶，路边有溪水的声音。我没有急着赶路，在一块干燥的石头上坐了几分钟，听风从树梢上过去。',
+      stats: '32 分钟 · 2.8 km', second: false,
+    },
+  };
+
+  let currentView = 'home';
+  let previousView = 'home';
+  let currentOuting = 'dec';
+  let currentBook = 'souvenir';
+  let lastFocused = null;
+  let toastTimer = null;
+
+  function scrollViewTop(name) {
+    const view = $(`#view-${name}`);
+    if (view) view.scrollTop = 0;
+  }
+
+  function showView(name, options = {}) {
+    const target = $(`#view-${name}`);
+    if (!target) return;
+    if (currentView !== name) previousView = currentView;
+    $$('.view').forEach((view) => view.classList.toggle('active', view.id === `view-${name}`));
+    currentView = name;
+    $('#device').dataset.nav = ['chapter', 'outing', 'book', 'empty'].includes(name) ? 'hidden' : 'visible';
+    $$('.nav-item').forEach((item) => {
+      const active = name === 'home' && item.dataset.tab === 'journal';
+      item.classList.toggle('active', active);
+      if (active) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
+    });
+    if (options.top !== false) requestAnimationFrame(() => {
+      scrollViewTop(name);
+      window.scrollTo(0, 0);
+    });
+    $$('.review-button[data-jump]').forEach((button) => button.classList.toggle('active', button.dataset.jump === name));
+  }
+
+  function toast(message) {
+    const node = $('#toast');
+    node.textContent = message;
+    node.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => node.classList.remove('show'), 2200);
+  }
+
+  function openOuting(key) {
+    const data = outings[key];
+    if (!data) return;
+    currentOuting = key;
+    $('#outingHeaderDate').textContent = data.header;
+    $('#outingDate').textContent = data.date;
+    $('#outingTitle').textContent = data.title;
+    $('#outingPlace').textContent = data.place;
+    $('#outingImage').src = imageBase + data.image;
+    $('#outingImage').alt = data.imageAlt;
+    $('#photoCaption').textContent = data.caption;
+    $('#entryTime').textContent = data.time;
+    $('#entryTitle').textContent = data.entryTitle;
+    $('#entryBody').textContent = data.body;
+    $('#tripStats').textContent = data.stats;
+    $('#secondEntry').hidden = !data.second;
+    $('#addedEntry').hidden = true;
+    $('#addedEntryTitle').textContent = '';
+    $('#addedEntryBody').textContent = '';
+    showView('outing');
+  }
+
+  const books = {
+    souvenir: {
+      title: '纪念品', eyebrow: 'SOUVENIRS', heading: '走过的路，留下纪念',
+      description: '有些纪念不在数据里，而在看到它时，想起的那阵风。',
+      items: [
+        { title: '金顶云海徽章', note: '1918m · 白鹤峰', icon: 'award' },
+        { title: '西山松果刻章', note: '520m · 西山脊线', icon: 'award' },
+        { title: '雪山石堆明信片', note: '沿途收藏', icon: 'mail' },
+      ],
+    },
+    encounter: {
+      title: '奇遇', eyebrow: 'ENCOUNTERS', heading: '有些相遇，只发生一次',
+      description: '路上遇见的生命、光线和一小段故事，都留在这里。',
+      items: [
+        { title: '云海红嘴山鸦', note: '发云界 · 1620m', icon: 'mail' },
+        { title: '山地灰胸竹鸡', note: '绝望坡 · 1740m', icon: 'mail' },
+        { title: '白鹤峰十万亩云海', note: '金顶 · 1918m', icon: 'mail' },
+        { title: '林间晨雾', note: '香山 · 已收藏', icon: 'mail' },
+      ],
+    },
+    achievement: {
+      title: '成就', eyebrow: 'MILESTONES', heading: '走过的路，留下印记',
+      description: '成就没有精确的解锁时间，因此只放在总收藏中，不虚构到某一天。',
+      items: [
+        { title: '第一次出发', note: '已解锁', icon: 'trophy' },
+        { title: '走完一条路线', note: '已解锁', icon: 'trophy' },
+        { title: '夜间行者', note: '未解锁', icon: 'trophy', locked: true },
+        { title: '十日同行', note: '未解锁', icon: 'trophy', locked: true },
+      ],
+    },
+  };
+
+  function openBook(kind) {
+    const data = books[kind] || books.souvenir;
+    currentBook = kind;
+    $('#bookHeader').textContent = data.title;
+    $('#bookEyebrow').textContent = data.eyebrow;
+    $('#bookTitle').textContent = data.heading;
+    $('#bookDescription').textContent = data.description;
+    $('#bookGrid').innerHTML = data.items.map((item) => `
+      <button class="book-item ${item.locked ? 'locked' : ''}" data-action="book-item" data-title="${item.title}">
+        <span class="book-medal">${icon(item.icon)}</span>
+        <h3>${item.title}</h3><p>${item.note}</p>
+      </button>`).join('');
+    showView('book');
+  }
+
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    $('#themeToggle').innerHTML = icon(theme === 'dark' ? 'sun' : 'moon');
+    $('#themeToggle').setAttribute('aria-label', theme === 'dark' ? '切换浅色' : '切换深色');
+    $('#reviewTheme').textContent = theme === 'dark' ? '切换浅色' : '切换深色';
+  }
+  setTheme('light');
+
+  let sheetOpen = false;
+  let editorMode = 'journal';
+  let dirty = false;
+
+  function closeSheet(force = false) {
+    if (!force && dirty) {
+      if (!window.confirm('还有未保存的内容，确定放弃吗？')) return;
+    }
+    sheetOpen = false;
+    dirty = false;
+    $('#screen').inert = false;
+    $('.bottomnav').inert = false;
+    $('#scrim').classList.remove('open');
+    $('#sheet').classList.remove('open');
+    setTimeout(() => { if (!sheetOpen) $('#sheet').hidden = true; }, 330);
+    if (lastFocused && document.contains(lastFocused)) lastFocused.focus({ preventScroll: true });
+  }
+
+  function sheetShell(title, subtitle, body) {
+    return `<div class="sheet-head">
+      <div><h2 id="sheetTitle">${title}</h2><p>${subtitle}</p></div>
+      <button class="icon-button" data-action="close-sheet" aria-label="关闭编辑层">${icon('close')}</button>
+    </div>${body}`;
+  }
+
+  function openSheet(mode) {
+    lastFocused = document.activeElement;
+    editorMode = mode;
+    dirty = false;
+    let content = '';
+    if (mode === 'more') {
+      content = sheetShell('更多', '旅记与旧版空间', `<div class="sheet-body"><div class="menu-list">
+        <button class="menu-row" data-action="go-footprint">${icon('route')}<span>查看足迹分析</span>${icon('arrow-right')}</button>
+        <button class="menu-row" data-action="toast-feature" data-feature="基地档案">${icon('archive')}<span>基地档案</span>${icon('arrow-right')}</button>
+        <button class="menu-row" data-action="toast-feature" data-feature="小屋与装扮（旧版）">${icon('shirt')}<span>小屋与装扮（旧版）</span><small>临时入口</small></button>
+        <button class="menu-row" data-action="about-content">${icon('info')}<span>关于这页内容</span>${icon('arrow-right')}</button>
+      </div></div>`);
+    } else if (mode === 'about') {
+      content = sheetShell('关于这页内容', '真实记录与路线叙事分开呈现', `<div class="sheet-body">
+        <p style="color:var(--ink-2);font-size:13px;line-height:1.9;margin-bottom:16px;">部分照片与文字来自路线叙事，用于还原旅途中的光线与感受，并不代表你亲自拍摄或书写。你可以随时修改或删除它们。</p>
+        <p style="color:var(--ink-3);font-size:12px;line-height:1.8;">修改自动生成的内容后，它会固定为你的手稿，不再随界面语言自动重建。纪念品与成就没有可靠获得时间时，只在路线章节或总收藏中展示。</p>
+        <button class="primary-button sheet-save" data-action="close-sheet">我知道了</button>
+      </div>`);
+    } else if (mode === 'photo') {
+      content = sheetShell('图片与配文', '首版仅从现有沿途图景中选择', `<div class="sheet-body">
+        <div class="preset-grid">
+          ${['photo_ridge_sunrise_1795263782120.jpg', 'photo_glacier_lake_1795263781697.jpg', 'photo_canyon_stream_1795263782009.jpg', 'route_wugongshan_1795256401142.jpg'].map((src, index) => `<button class="preset ${index === 0 ? 'active' : ''}" data-preset="${src}" aria-label="选择预设图片 ${index + 1}"><img src="${imageBase + src}" alt="" /></button>`).join('')}
+        </div>
+        <div class="field"><label for="photoCaptionInput">照片配文</label><input id="photoCaptionInput" value="${$('#photoCaption').textContent}" maxlength="60" /></div>
+        <div class="field"><label for="photoLocationInput">地点</label><input id="photoLocationInput" value="发云界" maxlength="30" /></div>
+        <button class="primary-button sheet-save" data-action="save-photo">保存配文</button>
+      </div>`);
+    } else {
+      const editing = mode === 'edit-journal';
+      content = sheetShell(editing ? '编辑手记' : '补写这一天', editing ? '修改后，将保留为你的手稿' : '不用写得完整，记得多少就写多少', `<div class="sheet-body">
+        <div class="field"><label for="journalTitleInput">标题</label><input id="journalTitleInput" maxlength="40" value="${editing ? $('#entryTitle').textContent : ''}" placeholder="例如：风大起来的那一刻" /></div>
+        <div class="field"><label for="journalBodyInput">正文</label><textarea id="journalBodyInput" maxlength="500" placeholder="写下此刻还记得的画面、声音和动作">${editing ? $('#entryBody').textContent : ''}</textarea></div>
+        <button class="primary-button sheet-save" data-action="save-journal">${editing ? '保存修改' : '收入这一天'}</button>
+        ${editing ? '<button class="secondary-button sheet-save" style="margin-top:9px;color:var(--danger,#9B463D)" data-action="delete-journal">删除这篇手记</button>' : ''}
+      </div>`);
+    }
+    $('#sheetContent').innerHTML = content;
+    $('#sheet').hidden = false;
+    sheetOpen = true;
+    $('#screen').inert = true;
+    $('.bottomnav').inert = true;
+    requestAnimationFrame(() => {
+      $('#scrim').classList.add('open');
+      $('#sheet').classList.add('open');
+      const input = $('#sheet input:not([type="hidden"]), #sheet textarea');
+      if (input && mode !== 'more' && mode !== 'about') setTimeout(() => input.focus({ preventScroll: true }), 260);
+      window.scrollTo(0, 0);
+    });
+  }
+
+  document.addEventListener('input', (event) => {
+    if (event.target.closest('#sheet')) dirty = true;
+  });
+
+  document.addEventListener('click', (event) => {
+    const target = event.target.closest('button, [role="button"]');
+    if (!target) return;
+    const action = target.dataset.action;
+
+    if (target.id === 'themeToggle' || target.id === 'reviewTheme') {
+      setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+      return;
+    }
+    if (target.classList.contains('preset')) {
+      $$('.preset').forEach((item) => item.classList.toggle('active', item === target));
+      dirty = true;
+      return;
+    }
+    if (target.id === 'expandRoutes') {
+      const expanded = $('#routeGrid').classList.toggle('expanded');
+      target.setAttribute('aria-expanded', String(expanded));
+      target.innerHTML = `${expanded ? '收起' : '全部'}${icon('arrow-right')}`;
+      return;
+    }
+    if (target.dataset.jump) {
+      const jump = target.dataset.jump;
+      if (jump === 'chapter') showView('chapter');
+      else if (jump === 'outing') openOuting('dec');
+      else if (jump === 'empty') showView('empty');
+      else { closeSheet(true); showView('home'); }
+      return;
+    }
+    if (target.dataset.tab) {
+      const tab = target.dataset.tab;
+      closeSheet(true);
+      if (tab === 'journal') showView('home');
+      else {
+        const names = { home: '旅程', explore: '探索', schedule: '日程', archive: '足迹' };
+        $('#otherTitle').textContent = names[tab];
+        $('#otherSubtitle').textContent = tab === 'archive' ? '理性的数据视图仍保留在原页面' : '保持现有功能不变';
+        $('#otherHeading').textContent = `${names[tab]}不在本次原型范围内`;
+        showView('other');
+      }
+      return;
+    }
+
+    switch (action) {
+      case 'open-chapter': showView('chapter'); break;
+      case 'open-outing': openOuting(target.dataset.outing || 'dec'); break;
+      case 'go-home': closeSheet(true); showView('home'); break;
+      case 'back-chapter': showView('chapter'); break;
+      case 'open-book': openBook(target.dataset.book); break;
+      case 'back-from-book': showView(previousView === 'book' ? 'home' : previousView); break;
+      case 'more': openSheet('more'); break;
+      case 'about-content': openSheet('about'); break;
+      case 'add-journal': case 'empty-write': case 'route-journal': openSheet('add-journal'); break;
+      case 'edit-journal': openSheet('edit-journal'); break;
+      case 'edit-photo': openSheet('photo'); break;
+      case 'close-sheet': closeSheet(); break;
+      case 'save-journal': {
+        const title = $('#journalTitleInput').value.trim();
+        const body = $('#journalBodyInput').value.trim();
+        if (!title || !body) { toast('标题和正文都写一点，再保存吧'); return; }
+        if (editorMode === 'edit-journal') {
+          $('#entryTitle').textContent = title;
+          $('#entryBody').textContent = body;
+        } else {
+          $('#addedEntryTitle').textContent = title;
+          $('#addedEntryBody').textContent = body;
+          $('#addedEntry').hidden = false;
+        }
+        closeSheet(true);
+        toast(editorMode === 'edit-journal' ? '修改已保存为你的手稿' : '已收入这一天');
+        if (editorMode !== 'edit-journal') {
+          setTimeout(() => {
+            const view = $('#view-outing');
+            const target = $('#addedEntry');
+            view.scrollTo({ top: Math.max(0, target.offsetTop - 110), behavior: 'smooth' });
+            window.scrollTo(0, 0);
+          }, 360);
+        }
+        break;
+      }
+      case 'save-photo': {
+        const selected = $('.preset.active');
+        if (selected) $('#outingImage').src = imageBase + selected.dataset.preset;
+        $('#photoCaption').textContent = $('#photoCaptionInput').value.trim() || '这一天的沿途图景';
+        closeSheet(true);
+        toast('图片与配文已更新');
+        break;
+      }
+      case 'delete-journal':
+        if (window.confirm('删除这篇手记？删除后无法恢复。')) {
+          $('#entryTitle').textContent = '这一篇已收起';
+          $('#entryBody').textContent = '你仍可以补写这一天，留下新的片段。';
+          closeSheet(true);
+          toast('手记已删除（原型演示）');
+        }
+        break;
+      case 'go-footprint':
+        closeSheet(true);
+        $('#otherTitle').textContent = '足迹';
+        $('#otherSubtitle').textContent = '旅记负责回忆，足迹负责数据';
+        $('#otherHeading').textContent = '这里将回到现有足迹页';
+        showView('other');
+        break;
+      case 'toast-chapter': toast(`${target.dataset.name}章节结构与武功山一致`); break;
+      case 'toast-feature': closeSheet(true); toast(`${target.dataset.feature}保留现有入口`); break;
+      case 'book-item': toast(`「${target.dataset.title}」详情复用现有图鉴`); break;
+      default: break;
+    }
+  });
+
+  $('#scrim').addEventListener('click', () => closeSheet());
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && sheetOpen) closeSheet();
+    if (event.key === 'Tab' && sheetOpen) {
+      const focusable = $$('button:not([disabled]), input, textarea, [tabindex="0"]', $('#sheet'))
+        .filter((el) => el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+    if (event.key === 'Backspace' && !sheetOpen && currentView === 'chapter') { event.preventDefault(); showView('home'); }
+  });
+
+  // 初始路由参数便于截图与分享：?view=outing&theme=dark
+  const params = new URLSearchParams(location.search);
+  if (params.get('theme') === 'dark') setTheme('dark');
+  if (params.get('view') === 'chapter') showView('chapter');
+  else if (params.get('view') === 'outing') openOuting(params.get('outing') || 'dec');
+  else if (params.get('view') === 'empty') showView('empty');
+
+</script>
+</body>
+</html>

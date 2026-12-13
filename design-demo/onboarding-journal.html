@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Onboarding · 翻开第一卷 · FocusTrail</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A6438' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z'/%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'/%3E%3C/svg%3E" />
+<style>
+  @font-face {
+    font-family: 'Jakarta';
+    src: url('../focustrail_flutter/assets/fonts/PlusJakartaSans-Variable.ttf') format('truetype');
+    font-weight: 100 900; font-display: swap;
+  }
+  @font-face {
+    font-family: 'NotoSansSC';
+    src: url('../focustrail_flutter/assets/fonts/NotoSansSC-Subset.ttf') format('truetype');
+    font-weight: 100 900; font-display: swap;
+  }
+  @font-face {
+    font-family: 'NotoSerifSC';
+    src: url('../focustrail_flutter/assets/fonts/NotoSerifSC-Subset.ttf') format('truetype');
+    font-weight: 100 900; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Playfair';
+    src: url('../focustrail_flutter/assets/fonts/PlayfairDisplay-Variable.ttf') format('truetype');
+    font-weight: 100 900; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Mono';
+    src: url('../focustrail_flutter/assets/fonts/JetBrainsMono-Variable.ttf') format('truetype');
+    font-weight: 100 800; font-display: swap;
+  }
+
+  :root {
+    --desk: #ECEAE4;
+    --paper: #FAF7EF;
+    --paper-2: #F3EDE1;
+    --paper-3: #EBE4D5;
+    --surface: #FFFDF8;
+    --ink: #211E19;
+    --ink-2: #5D564B;
+    --ink-3: #7B7365;
+    --line: rgba(33, 30, 25, .12);
+    --line-soft: rgba(33, 30, 25, .07);
+    --accent: #8A6438;
+    --accent-2: #B08048;
+    --accent-soft: rgba(138, 100, 56, .11);
+    --halo: rgba(176, 128, 72, .24);
+    --moss: #5E6B52;
+    --shadow: 0 1px 2px rgba(33, 30, 25, .05), 0 14px 34px rgba(33, 30, 25, .07);
+    --shadow-sm: 0 1px 1px rgba(33, 30, 25, .04), 0 8px 18px rgba(33, 30, 25, .05);
+    --shadow-deep: 0 18px 54px rgba(33, 30, 25, .14);
+    --ease: cubic-bezier(.22, .9, .28, 1);
+    --ease-soft: cubic-bezier(.16, 1, .3, 1);
+    --sans: 'Jakarta', 'NotoSansSC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --serif: 'Playfair', 'NotoSerifSC', Georgia, serif;
+    --mono: 'Mono', 'NotoSansSC', ui-monospace, monospace;
+  }
+
+  html[data-theme="dark"] {
+    --desk: #111113;
+    --paper: #191816;
+    --paper-2: #211E1A;
+    --paper-3: #2A2620;
+    --surface: #1E1B17;
+    --ink: #F5F5F3;
+    --ink-2: #B4ADA2;
+    --ink-3: #8E8779;
+    --line: rgba(255, 255, 255, .12);
+    --line-soft: rgba(255, 255, 255, .07);
+    --accent: #D6B783;
+    --accent-2: #C7A26C;
+    --accent-soft: rgba(214, 183, 131, .12);
+    --halo: rgba(214, 183, 131, .18);
+    --moss: #9BC7A9;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 16px 38px rgba(0, 0, 0, .28);
+    --shadow-sm: 0 1px 1px rgba(0, 0, 0, .25), 0 8px 18px rgba(0, 0, 0, .24);
+    --shadow-deep: 0 18px 54px rgba(0, 0, 0, .5);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--desk);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    display: grid;
+    grid-template-columns: minmax(230px, 286px) 390px;
+    justify-content: center;
+    align-items: center;
+    gap: 76px;
+    padding: 28px;
+    transition: background .3s ease;
+  }
+  button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  img { display: block; max-width: 100%; }
+  h1, h2, h3, p, ul, li, figure { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  /* ── review panel ───────────────────────────── */
+  .review-panel { align-self: center; max-width: 286px; }
+  .review-kicker {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
+    color: var(--ink-3); margin-bottom: 18px;
+  }
+  .review-panel h1 {
+    font-family: var(--serif); font-size: 44px; line-height: 1.1;
+    font-weight: 600; letter-spacing: -.03em; color: var(--ink);
+  }
+  .review-lede {
+    margin-top: 16px; color: var(--ink-2); font-size: 13px; line-height: 1.85;
+  }
+  .review-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .review-button {
+    border: 1px solid var(--line); background: transparent; color: var(--ink-2);
+    border-radius: 999px; padding: 7px 13px; font-size: 11.5px; font-weight: 600;
+    transition: .18s var(--ease);
+  }
+  .review-button:hover { background: var(--surface); color: var(--ink); transform: translateY(-1px); }
+  .review-button.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 20px; }
+  .chips .review-button { padding: 6px 0; text-align: center; font-weight: 500; }
+  .palette { display: flex; gap: 8px; margin-top: 24px; }
+  .swatch { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); }
+  .swatch:nth-child(1) { background: #FAF7EF; }
+  .swatch:nth-child(2) { background: #F3EDE1; }
+  .swatch:nth-child(3) { background: #8A6438; }
+  .swatch:nth-child(4) { background: #211E19; }
+  .review-meta {
+    margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line);
+    display: grid; gap: 10px; font-size: 11px; color: var(--ink-3); line-height: 1.65;
+  }
+  .review-meta strong { color: var(--ink-2); font-weight: 600; }
+
+  /* ── device ─────────────────────────────────── */
+  .device {
+    position: relative;
+    width: 390px;
+    height: min(844px, calc(100vh - 56px));
+    min-height: 640px;
+    overflow: hidden;
+    background: var(--paper);
+    border-radius: 44px;
+    box-shadow: 0 0 0 1px rgba(33, 30, 25, .09), 0 28px 80px rgba(33, 30, 25, .16);
+    display: flex;
+    flex-direction: column;
+    isolation: isolate;
+    transition: background .3s ease;
+  }
+  html[data-theme="dark"] .device {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 28px 80px rgba(0, 0, 0, .6);
+  }
+  .device::before {
+    content: ''; position: absolute; inset: 0; z-index: 30; pointer-events: none;
+    opacity: .5; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+  }
+  html[data-theme="dark"] .device::before { opacity: .3; mix-blend-mode: screen; }
+
+  .statusbar {
+    height: 44px; flex: 0 0 44px; display: flex; align-items: center;
+    justify-content: space-between; padding: 0 27px 0 30px;
+    font-size: 12.5px; font-weight: 650; letter-spacing: -.01em;
+    color: var(--ink); position: relative; z-index: 20;
+  }
+  .status-icons { display: flex; align-items: center; gap: 6px; }
+  .status-icons svg { width: 15px; height: 15px; }
+
+  /* ── header ─────────────────────────────────── */
+  .ob-header {
+    height: 54px; flex: 0 0 54px; display: flex; align-items: center;
+    padding: 0 20px; position: relative; z-index: 20;
+  }
+  .ob-brand { display: flex; align-items: center; gap: 9px; }
+  .ob-brand i { width: 18px; height: 1px; background: var(--ink); opacity: .45; }
+  .ob-brand span {
+    font-family: var(--mono); font-size: 10px; letter-spacing: .22em;
+    color: var(--ink-2);
+  }
+  .ob-back {
+    width: 34px; height: 34px; margin-left: -9px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--ink-2); transition: opacity .25s, background .18s, transform .18s;
+  }
+  .ob-back svg { width: 17px; height: 17px; }
+  .ob-back:hover { background: var(--accent-soft); color: var(--ink); }
+  .ob-back:active { transform: scale(.94); }
+  .device[data-cover="true"] .ob-back { opacity: 0; pointer-events: none; }
+  .ob-skip {
+    margin-left: auto; padding: 8px 10px; font-size: 11.5px; color: var(--ink-3);
+    border-radius: 999px; transition: color .18s, background .18s;
+  }
+  .ob-skip:hover { color: var(--ink); background: var(--accent-soft); }
+
+  /* ── body & pages ───────────────────────────── */
+  .ob-body { position: relative; flex: 1 1 auto; min-height: 0; z-index: 10; }
+  .page {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    padding: 2px 24px 4px;
+    opacity: 0; visibility: hidden; transform: translateY(12px);
+    transition: opacity .42s var(--ease), transform .52s var(--ease), visibility .42s;
+  }
+  .page.is-active { opacity: 1; visibility: visible; transform: none; }
+  .page.is-past { transform: translateY(-8px); }
+  .scene {
+    position: relative; flex: 1 1 auto; min-height: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .copy { flex: 0 0 auto; padding-top: 12px; }
+  .kicker {
+    font-family: var(--mono); font-size: 10px; letter-spacing: .13em;
+    text-transform: uppercase; color: var(--ink-3); margin-bottom: 11px;
+  }
+  .kicker b { color: var(--accent); font-weight: 600; letter-spacing: .1em; }
+  .title {
+    font-family: var(--serif); font-size: 30px; line-height: 1.3;
+    font-weight: 600; letter-spacing: -.02em; color: var(--ink);
+  }
+  .title .line { display: block; overflow: hidden; padding-bottom: 1px; }
+  .title .line > span { display: block; transform: translateY(112%); will-change: transform; }
+  .body {
+    margin-top: 11px; max-width: 306px; font-size: 13px; line-height: 1.78;
+    color: var(--ink-2); letter-spacing: .002em;
+  }
+  .footnote {
+    margin-top: 14px; font-family: var(--mono); font-size: 9.5px;
+    letter-spacing: .08em; color: var(--ink-3); opacity: .85;
+  }
+
+  /* generic entrance */
+  .anim { opacity: 0; }
+  .page.is-active .anim {
+    animation: rise .72s var(--ease) both;
+    animation-delay: var(--d, 0s);
+  }
+  .page.is-active .title .line > span {
+    animation: lineUp .9s var(--ease) both;
+    animation-delay: var(--d, .12s);
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes lineUp {
+    from { transform: translateY(112%); }
+    to { transform: translateY(0); }
+  }
+
+  /* ── footer ─────────────────────────────────── */
+  .ob-footer {
+    flex: 0 0 auto; padding: 10px 24px 26px;
+    display: flex; align-items: center; gap: 12px;
+    position: relative; z-index: 20;
+  }
+  .dots { display: flex; align-items: center; }
+  .dot {
+    width: 22px; height: 44px; display: inline-flex; align-items: center;
+    padding: 0 3px; cursor: pointer;
+  }
+  .dot i {
+    display: block; width: 6px; height: 6px; border-radius: 999px;
+    background: var(--ink); opacity: .22;
+    transition: width .32s var(--ease), opacity .32s, background .32s;
+  }
+  .dot.active i { width: 20px; opacity: 1; background: var(--accent); }
+  .dot:hover i { opacity: .5; }
+  .cta {
+    margin-left: auto; height: 46px; padding: 0 17px 0 19px;
+    display: inline-flex; align-items: center; gap: 10px;
+    white-space: nowrap;
+    background: var(--ink); color: var(--paper);
+    border-radius: 999px; font-size: 13px; font-weight: 500;
+    box-shadow: 0 6px 18px rgba(33, 30, 25, .16);
+    transition: transform .2s var(--ease), opacity .2s, box-shadow .2s;
+  }
+  html[data-theme="dark"] .cta { box-shadow: 0 6px 18px rgba(0, 0, 0, .4); }
+  .cta:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(33, 30, 25, .2); }
+  .cta:active { transform: translateY(0) scale(.985); }
+  .cta svg { width: 15px; height: 15px; transition: transform .25s var(--ease); }
+  .cta:hover svg { transform: translateX(2px); }
+  .cta.done { opacity: .55; pointer-events: none; }
+  .cta.done svg { display: none; }
+
+  /* ── cover ──────────────────────────────────── */
+  .cover-scene {
+    display: flex; flex-direction: column; align-items: flex-start;
+    justify-content: space-between; padding: 30px 0 10px;
+  }
+  .topo {
+    position: absolute; right: -46px; bottom: -18px; width: 340px; height: 286px;
+    overflow: visible; pointer-events: none;
+  }
+  .topo path {
+    fill: none; stroke: var(--accent); stroke-width: .9;
+    stroke-dasharray: 1; stroke-dashoffset: 1;
+  }
+  .topo path:nth-child(1) { opacity: .30; }
+  .topo path:nth-child(2) { opacity: .20; }
+  .topo path:nth-child(3) { opacity: .12; }
+  .page.is-active .topo path { animation: draw 2.2s var(--ease-soft) forwards; }
+  .page.is-active .topo path:nth-child(1) { animation-delay: .25s; }
+  .page.is-active .topo path:nth-child(2) { animation-delay: .45s; }
+  .page.is-active .topo path:nth-child(3) { animation-delay: .65s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  .cover-trail {
+    position: absolute; left: -16px; bottom: 54px; width: 320px; height: 280px;
+    z-index: 0; pointer-events: none;
+  }
+  .cover-trail .trail {
+    fill: none; stroke: var(--accent); stroke-width: 1.3; opacity: .6;
+    stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1;
+  }
+  .page.is-active .cover-trail .trail { animation: draw 2.1s var(--ease-soft) .55s forwards; }
+  .cover-trail .milestone { fill: var(--accent); opacity: .45; }
+  .cover-trail .lead { fill: var(--accent); }
+  .cover-trail .ring {
+    fill: none; stroke: var(--accent); stroke-width: 1; opacity: 0;
+    transform-box: fill-box; transform-origin: center;
+  }
+  .page.is-active .cover-trail .ring {
+    animation: svgPulse 2.4s var(--ease-soft) infinite 1.8s;
+  }
+  @keyframes svgPulse {
+    0% { transform: scale(1); opacity: .45; }
+    70%, 100% { transform: scale(2.8); opacity: 0; }
+  }
+
+  .cover-title {
+    position: relative; z-index: 2;
+    font-family: var(--serif); font-size: 33px; line-height: 1.34;
+    font-weight: 600; letter-spacing: -.025em; color: var(--ink);
+  }
+  .cover-title .line { display: block; overflow: hidden; padding-bottom: 2px; }
+  .cover-title .line > span { display: block; transform: translateY(112%); }
+  .page.is-active .cover-title .line > span {
+    animation: lineUp 1s var(--ease) both;
+  }
+  .page.is-active .cover-title .line:nth-child(1) > span { animation-delay: .2s; }
+  .page.is-active .cover-title .line:nth-child(2) > span { animation-delay: .33s; }
+
+  .cover-rule {
+    margin-top: 22px; width: 44px; height: 1px; background: var(--accent);
+    transform-origin: left center; transform: scaleX(0);
+  }
+  .page.is-active .cover-rule { animation: growX .8s var(--ease) .55s forwards; }
+  @keyframes growX { to { transform: scaleX(1); } }
+
+  .cover-foot {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; gap: 12px;
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em;
+    color: var(--ink-3);
+  }
+  .cover-foot i { width: 30px; height: 1px; background: var(--line); }
+
+  /* ── route stack ────────────────────────────── */
+  .stack { position: relative; width: 296px; height: 356px; }
+  .card-wrap {
+    position: absolute; left: 50%; top: 6px; width: 288px;
+    transform: translateX(-50%) translateY(calc(var(--i) * 80px)) scale(calc(1 - var(--i) * .035));
+    transform-origin: top center;
+    z-index: calc(4 - var(--i));
+  }
+  .route-card {
+    position: relative; padding: 6px; background: var(--surface);
+    border: 1px solid var(--line-soft); border-radius: 5px;
+    box-shadow: var(--shadow);
+  }
+  .route-card .ph {
+    position: relative; height: 150px; overflow: hidden; border-radius: 2px;
+    background: var(--paper-3);
+  }
+  .route-card .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .route-card .ph::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(15, 13, 10, .58) 0%, rgba(15, 13, 10, .12) 42%, transparent 70%);
+  }
+  .route-card figcaption {
+    position: absolute; left: 16px; right: 16px; bottom: 12px; z-index: 3;
+    display: flex; align-items: baseline; gap: 8px; color: #FBF8F1;
+  }
+  .route-card figcaption b {
+    font-family: var(--serif); font-size: 13.5px; font-weight: 600; letter-spacing: .01em;
+  }
+  .route-card figcaption span {
+    font-family: var(--mono); font-size: 8.5px; letter-spacing: .12em; opacity: .72;
+  }
+  .trail-chip {
+    position: absolute; left: 14px; top: 14px; z-index: 3;
+    padding: 4px 8px; border-radius: 999px;
+    background: rgba(20, 17, 13, .42); color: rgba(251, 248, 241, .92);
+    font-family: var(--mono); font-size: 8.5px; letter-spacing: .1em;
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  }
+  .route-trail {
+    position: absolute; inset: 0; z-index: 2;
+    width: 100%; height: 100%; pointer-events: none;
+  }
+  .route-trail path {
+    fill: none; stroke: #FBF8F1; stroke-width: 1.5; stroke-linecap: round;
+    stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .92;
+  }
+  .page.is-active .route-trail path {
+    animation: draw 1.9s var(--ease-soft) .5s forwards;
+  }
+  .route-trail .end {
+    fill: #FBF8F1; stroke: none; opacity: 0;
+  }
+  .page.is-active .route-trail .end { animation: fadeIn .4s ease 2.2s forwards; }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  /* ── conversion ─────────────────────────────── */
+  .convert { width: 300px; display: flex; flex-direction: column; }
+  .figures { display: flex; align-items: flex-end; justify-content: space-between; }
+  .fig { display: flex; flex-direction: column; gap: 8px; }
+  .fig-num {
+    font-family: var(--mono); font-size: 31px; font-weight: 600;
+    letter-spacing: -.02em; line-height: 1; color: var(--ink);
+  }
+  .fig-num.small { font-size: 26px; }
+  .fig-num em {
+    font-style: normal; font-size: .52em; font-weight: 500;
+    letter-spacing: .04em; color: var(--ink-3); margin-left: 2px;
+  }
+  .fig-label {
+    font-family: var(--mono); font-size: 8.5px; letter-spacing: .13em;
+    color: var(--ink-3);
+  }
+  .fig-arrow { width: 34px; height: 14px; margin-bottom: 22px; color: var(--accent); }
+  .ruler { position: relative; height: 42px; margin-top: 26px; }
+  .ruler-ticks {
+    position: absolute; left: 0; right: 0; top: 16px; height: 9px;
+    background-image: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 14.2px);
+  }
+  .ruler-base { position: absolute; left: 0; right: 0; top: 25px; height: 1px; background: var(--line); }
+  .ruler-fill {
+    position: absolute; left: 0; top: 24px; height: 2px; width: 0;
+    background: var(--accent); border-radius: 2px;
+  }
+  .page.is-active .ruler-fill { animation: fill 1.65s var(--ease-soft) .15s forwards; }
+  @keyframes fill { to { width: 100%; } }
+  .ruler-dot {
+    position: absolute; right: -3px; top: 21px; width: 7px; height: 7px;
+    border-radius: 50%; background: var(--accent); opacity: 0;
+  }
+  .page.is-active .ruler-dot { animation: fadeIn .4s ease 1.5s forwards; }
+  .elev { margin-top: 12px; height: 62px; }
+  .elev svg { width: 100%; height: 100%; overflow: visible; }
+  .elev .fill { fill: var(--accent); opacity: .14; }
+  .elev .line { fill: none; stroke: var(--accent); stroke-width: 1; opacity: .55; }
+  .elev-reveal { clip-path: inset(0 100% 0 0); }
+  .page.is-active .elev-reveal { animation: reveal 1.65s var(--ease-soft) .15s forwards; }
+  @keyframes reveal { to { clip-path: inset(0 0 0 0); } }
+  .convert .note {
+    margin-top: 14px; font-family: var(--mono); font-size: 9px;
+    letter-spacing: .08em; color: var(--ink-3);
+  }
+
+  /* ── grace ──────────────────────────────────── */
+  .grace { position: relative; width: 300px; display: flex; justify-content: center; }
+  .halo {
+    position: absolute; width: 326px; height: 326px; top: 50%; left: 50%;
+    margin: -163px 0 0 -163px; border-radius: 50%;
+    background: radial-gradient(circle, var(--halo) 0%, rgba(176, 128, 72, .08) 42%, transparent 68%);
+    opacity: 0; pointer-events: none;
+  }
+  .page.is-active .halo { animation: halo 5.6s var(--ease) .1s forwards; }
+  @keyframes halo {
+    0%, 12% { opacity: 0; transform: scale(.9); }
+    24%, 50% { opacity: 1; transform: scale(1.02); }
+    66%, 100% { opacity: 0; transform: scale(1.06); }
+  }
+  .session-card {
+    position: relative; width: 286px; padding: 17px 18px 15px;
+    background: var(--surface); border: 1px solid var(--line-soft);
+    border-radius: 15px; box-shadow: var(--shadow);
+  }
+  .page.is-active .session-card { animation: graceCard 5.6s var(--ease) .1s forwards; }
+  @keyframes graceCard {
+    0%, 10% { filter: none; }
+    18%, 56% { filter: saturate(.68) brightness(.95); }
+    72%, 100% { filter: none; }
+  }
+  .session-top {
+    display: flex; align-items: center; gap: 7px;
+    font-family: var(--mono); font-size: 8.5px; letter-spacing: .1em; color: var(--ink-3);
+  }
+  .session-top .live {
+    width: 5px; height: 5px; border-radius: 50%; background: var(--moss);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--moss) 14%, transparent);
+  }
+  .session-top .time { margin-left: auto; }
+  .session-route {
+    margin-top: 12px; font-family: var(--serif); font-size: 16px;
+    font-weight: 600; letter-spacing: -.01em;
+  }
+  .session-km {
+    margin-top: 9px; font-family: var(--mono); font-size: 27px; font-weight: 600;
+    line-height: 1; letter-spacing: -.02em;
+  }
+  .session-km em {
+    font-style: normal; font-size: .46em; font-weight: 500;
+    color: var(--ink-3); margin-left: 3px; letter-spacing: .04em;
+  }
+  .bar {
+    position: relative; height: 4px; margin-top: 13px;
+    background: var(--paper-3); border-radius: 999px; overflow: hidden;
+  }
+  .bar i {
+    position: absolute; inset: 0 auto 0 0; width: 60%;
+    background: var(--accent); border-radius: 999px;
+  }
+  .page.is-active .bar i { animation: resume 5.6s var(--ease) .1s forwards; }
+  @keyframes resume {
+    0%, 56% { width: 60%; }
+    82%, 100% { width: 66%; }
+  }
+  .session-foot {
+    margin-top: 11px; display: flex; justify-content: space-between;
+    font-family: var(--mono); font-size: 8.5px; letter-spacing: .07em; color: var(--ink-3);
+  }
+  .away-chip {
+    position: absolute; top: -40px; right: 0;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 10px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line);
+    font-family: var(--mono); font-size: 9px; letter-spacing: .06em; color: var(--accent);
+    box-shadow: var(--shadow-sm); opacity: 0;
+  }
+  .away-chip i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .page.is-active .away-chip { animation: away 5.6s var(--ease) .1s forwards; }
+  @keyframes away {
+    0%, 14% { opacity: 0; transform: translateY(4px) scale(.96); }
+    22%, 50% { opacity: 1; transform: none; }
+    60%, 100% { opacity: 0; transform: translateY(-3px); }
+  }
+
+  /* ── collection ─────────────────────────────── */
+  .collect { width: 322px; display: flex; flex-direction: column; }
+  .book {
+    position: relative; display: flex; height: 222px;
+    background: var(--paper-2); border: 1px solid var(--line-soft);
+    border-radius: 5px; box-shadow: var(--shadow); overflow: hidden;
+  }
+  .book::after {
+    content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 14px;
+    margin-left: -7px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(33, 30, 25, .13), transparent);
+  }
+  html[data-theme="dark"] .book::after {
+    background: linear-gradient(90deg, transparent, rgba(0, 0, 0, .45), transparent);
+  }
+  .book-page {
+    flex: 1 1 50%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 9px; padding: 14px 12px;
+  }
+  .print {
+    width: 128px; padding: 5px; background: var(--surface);
+    border: 1px solid var(--line-soft); box-shadow: var(--shadow-sm);
+  }
+  .print img { width: 100%; height: 130px; object-fit: cover; }
+  .print-cap {
+    font-family: var(--mono); font-size: 8px; letter-spacing: .1em; color: var(--ink-3);
+  }
+  .page.is-active .print img { animation: develop 1.5s var(--ease-soft) .25s both; }
+  @keyframes develop {
+    0% { opacity: 0; filter: blur(9px) saturate(.55); transform: scale(1.03); }
+    100% { opacity: 1; filter: none; transform: none; }
+  }
+  .postcard {
+    position: relative; width: 128px; padding: 4px; background: var(--surface);
+    border: 1px solid var(--line-soft); box-shadow: var(--shadow-sm);
+  }
+  .postcard img { width: 100%; height: 76px; object-fit: cover; }
+  .postcard .lines { margin-top: 5px; display: grid; gap: 3px; }
+  .postcard .lines i { height: 1px; background: var(--line); display: block; }
+  .stamp {
+    width: 58px; height: 58px; border-radius: 50%;
+    border: 1.5px solid var(--accent); color: var(--accent);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; opacity: .82; transform: scale(1.18);
+    box-shadow: inset 0 0 0 3px var(--paper-2), inset 0 0 0 4px var(--accent);
+  }
+  .stamp svg { width: 17px; height: 17px; }
+  .stamp span { font-family: var(--mono); font-size: 7.5px; letter-spacing: .16em; }
+  .page.is-active .postcard { animation: slideIn .8s var(--ease) .5s both; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+  .page.is-active .stamp { animation: press .5s var(--ease-soft) .95s both; }
+  @keyframes press {
+    0% { opacity: 0; transform: scale(1.3); }
+    60% { opacity: .9; }
+    100% { opacity: .82; transform: scale(1); }
+  }
+  .tags { display: flex; gap: 8px; margin-top: 14px; justify-content: center; }
+  .tags span {
+    font-family: var(--mono); font-size: 8.5px; letter-spacing: .1em;
+    color: var(--ink-3); padding: 4px 9px; border: 1px solid var(--line);
+    border-radius: 999px; opacity: 0;
+  }
+  .page.is-active .tags span { animation: rise .6s var(--ease) both; }
+  .page.is-active .tags span:nth-child(1) { animation-delay: 1.25s; }
+  .page.is-active .tags span:nth-child(2) { animation-delay: 1.35s; }
+  .page.is-active .tags span:nth-child(3) { animation-delay: 1.45s; }
+
+  /* ── privacy ────────────────────────────────── */
+  .privacy { width: 300px; }
+  .privacy-route { position: relative; height: 104px; }
+  .privacy-route svg { width: 100%; height: 100%; overflow: visible; }
+  .privacy-route path.route {
+    fill: none; stroke: var(--ink-3); stroke-width: 1.2;
+    stroke-dasharray: 3 5; stroke-linecap: round; opacity: .75;
+  }
+  .privacy-route .flag { fill: var(--accent); }
+  .privacy-route .flag-line { stroke: var(--accent); stroke-width: 1.2; }
+  .privacy-route .lbl {
+    font-family: var(--mono); font-size: 8px; letter-spacing: .12em;
+    fill: var(--ink-3);
+  }
+  .privacy-route path.route { stroke-dashoffset: 220; }
+  .page.is-active .privacy-route path.route { animation: dash 2.2s var(--ease-soft) .15s forwards; }
+  @keyframes dash { to { stroke-dashoffset: 0; } }
+  .page.is-active .privacy-route .flag-wrap { animation: fadeIn .5s ease 1.9s both; }
+  .privacy-route .flag-wrap { opacity: 0; }
+  .promise { margin-top: 10px; display: grid; gap: 0; }
+  .promise li {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 13px 0; border-top: 1px solid var(--line-soft);
+  }
+  .promise li:first-child { border-top: 0; }
+  .promise .idx {
+    font-family: var(--mono); font-size: 9px; letter-spacing: .08em;
+    color: var(--accent); padding-top: 3px;
+  }
+  .promise b {
+    display: block; font-size: 13px; font-weight: 600; letter-spacing: .01em;
+  }
+  .promise p { margin-top: 3px; font-size: 11.5px; color: var(--ink-3); }
+
+  /* ── begin ──────────────────────────────────── */
+  .begin { width: 314px; display: flex; flex-direction: column; gap: 14px; }
+  .entry {
+    position: relative; height: 208px; padding: 20px 20px 0;
+    background: var(--surface); border: 1px solid var(--line-soft);
+    border-radius: 5px; box-shadow: var(--shadow);
+    background-image: repeating-linear-gradient(
+      to bottom, transparent 0 35px, var(--line-soft) 35px 36px
+    );
+    background-position: 0 19px;
+  }
+  .entry-date {
+    font-family: var(--mono); font-size: 8.5px; letter-spacing: .12em;
+    color: var(--ink-3); text-align: right;
+  }
+  .entry-text {
+    margin-top: 26px; display: flex; align-items: center; gap: 9px;
+    font-family: var(--serif); font-size: 16px; font-weight: 500;
+    letter-spacing: .01em; color: var(--ink);
+  }
+  .entry-text i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: 0 0 auto; }
+  .entry-sign {
+    position: absolute; right: 20px; bottom: 22px;
+    font-family: var(--mono); font-size: 8px; letter-spacing: .12em; color: var(--ink-3);
+  }
+  .stamp-lg {
+    position: absolute; right: 20px; bottom: 50px; width: 62px; height: 62px;
+    border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 8.5px; letter-spacing: .14em;
+    opacity: 0;
+    box-shadow: inset 0 0 0 3px var(--surface), inset 0 0 0 4px var(--accent);
+  }
+  .page.is-active .stamp-lg { animation: press .55s var(--ease-soft) 1.15s both; }
+  .device.is-done .stamp-lg { animation: press .55s var(--ease-soft) both; }
+  @keyframes press {
+    0% { opacity: 0; transform: scale(1.3); }
+    60% { opacity: .95; }
+    100% { opacity: .85; transform: scale(1); }
+  }
+  .notify {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    padding: 13px 15px; text-align: left;
+    background: var(--surface); border: 1px solid var(--line-soft);
+    border-radius: 13px; box-shadow: var(--shadow-sm);
+    transition: border-color .2s, background .2s;
+  }
+  .notify:hover { border-color: var(--line); }
+  .notify svg.bell { width: 18px; height: 18px; color: var(--ink-2); flex: 0 0 auto; }
+  .notify-copy { flex: 1 1 auto; min-width: 0; }
+  .notify-copy b { display: block; font-size: 12.5px; font-weight: 600; }
+  .notify-copy small { display: block; margin-top: 3px; font-size: 10.5px; color: var(--ink-3); }
+  .switch {
+    width: 38px; height: 22px; border-radius: 999px; flex: 0 0 auto;
+    background: var(--paper-3); position: relative; transition: background .25s;
+  }
+  .switch i {
+    position: absolute; top: 3px; left: 3px; width: 16px; height: 16px;
+    border-radius: 50%; background: var(--surface);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .18);
+    transition: transform .28s var(--ease-soft);
+  }
+  .notify[aria-pressed="true"] .switch { background: var(--moss); }
+  .notify[aria-pressed="true"] .switch i { transform: translateX(16px); }
+
+  /* ── toast ──────────────────────────────────── */
+  .toast {
+    position: absolute; left: 50%; bottom: 100px; z-index: 40;
+    transform: translate(-50%, 8px); opacity: 0; visibility: hidden;
+    padding: 10px 15px; border-radius: 10px;
+    background: var(--ink); color: var(--paper);
+    font-size: 11.5px; line-height: 1.4; white-space: nowrap;
+    box-shadow: var(--shadow-deep); transition: .28s var(--ease);
+    max-width: calc(100% - 48px); overflow: hidden; text-overflow: ellipsis;
+  }
+  .toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+  @media (max-width: 900px) {
+    html, body { height: 100%; overflow: hidden; }
+    body { display: block; padding: 0; background: var(--paper); }
+    .review-panel { display: none; }
+    .device { width: 100%; height: 100dvh; min-height: 0; border-radius: 0; box-shadow: none; }
+  }
+  @media (max-height: 720px) {
+    .page { padding-top: 0; }
+    .title { font-size: 27px; }
+    .cover-title { font-size: 29px; }
+    .copy { padding-top: 8px; }
+    .body { font-size: 12.5px; }
+    .stack { transform: scale(.94); }
+    .book { height: 198px; }
+    .entry { height: 184px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: .01ms !important;
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+    .anim, .title .line > span, .cover-title .line > span { opacity: 1 !important; transform: none !important; }
+    .topo path, .cover-trail .trail, .route-trail path, .privacy-route path.route { stroke-dashoffset: 0 !important; }
+    .ruler-fill { width: 100% !important; }
+    .elev-reveal { clip-path: none !important; }
+    .away-chip { opacity: 1 !important; transform: none !important; }
+    .stamp, .stamp-lg, .halo { opacity: .85 !important; transform: none !important; }
+    .print img, .postcard, .tags span, .route-trail .end, .ruler-dot, .privacy-route .flag-wrap,
+    .cover-rule { opacity: 1 !important; transform: none !important; filter: none !important; }
+  }
+  html.still *, html.still *::before, html.still *::after {
+    animation: none !important; transition: none !important;
+  }
+  html.still .anim, html.still .title .line > span, html.still .cover-title .line > span {
+    opacity: 1 !important; transform: none !important;
+  }
+  html.still .topo path, html.still .cover-trail .trail, html.still .route-trail path,
+  html.still .privacy-route path.route {
+    stroke-dashoffset: 0 !important;
+  }
+  html.still .ruler-fill { width: 100% !important; }
+  html.still .elev-reveal { clip-path: none !important; }
+  html.still .away-chip { opacity: 1 !important; transform: none !important; }
+  html.still .stamp, html.still .halo { opacity: .85 !important; transform: none !important; }
+  html.still .stamp-lg { opacity: .85 !important; }
+  html.still .print img, html.still .postcard, html.still .tags span, html.still .route-trail .end,
+  html.still .ruler-dot, html.still .privacy-route .flag-wrap, html.still .cover-rule {
+    opacity: 1 !important; transform: none !important; filter: none !important;
+  }
+</style>
+</head>
+<body>
+  <aside class="review-panel" aria-label="原型说明">
+    <div class="review-kicker">FOCUSTRAIL / ONBOARDING 01</div>
+    <h1>翻开<br />第一卷</h1>
+    <p class="review-lede">七屏、被动观看。把引导做成一本刚刚翻开的旅行手记：有纸、有照片、有路线、有印章，文案只做旁白。</p>
+    <div class="review-actions">
+      <button class="review-button" id="prev" type="button">上一页</button>
+      <button class="review-button" id="next" type="button">下一页</button>
+      <button class="review-button" id="auto" type="button">自动播放</button>
+      <button class="review-button" id="restart" type="button">从头播放</button>
+    </div>
+    <div class="chips" aria-label="跳转到指定屏">
+      <button class="review-button" data-jump="0" type="button">封面</button>
+      <button class="review-button" data-jump="1" type="button">选路</button>
+      <button class="review-button" data-jump="2" type="button">换算</button>
+      <button class="review-button" data-jump="3" type="button">宽限</button>
+      <button class="review-button" data-jump="4" type="button">收录</button>
+      <button class="review-button" data-jump="5" type="button">隐私</button>
+      <button class="review-button" data-jump="6" type="button">开始</button>
+    </div>
+    <div class="review-actions">
+      <button class="review-button" id="theme" type="button">切换深色</button>
+    </div>
+    <div class="palette" aria-hidden="true">
+      <span class="swatch"></span><span class="swatch"></span><span class="swatch"></span><span class="swatch"></span>
+    </div>
+    <div class="review-meta">
+      <span><strong>视觉基线</strong><br />暖白纸张 · Playfair / Noto Serif<br />单线墨色 · 强调色不超过 5%</span>
+      <span><strong>动效基线</strong><br />落纸 460ms · 显影 1.2s · 生长 1.6s<br />每屏一个主动效，减少动态时退化为淡化</span>
+      <span><strong>原型范围</strong><br />仅演示节奏与气质，不含真实数据<br />示例路线来自项目现有素材</span>
+    </div>
+  </aside>
+
+  <div class="device" id="device" data-cover="true">
+    <div class="statusbar" aria-hidden="true">
+      <span>9:41</span>
+      <div class="status-icons">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18h2v3H3zM8 14h2v7H8zM13 10h2v11h-2zM18 6h2v15h-2z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M6 10v4h10v-4z"/></svg>
+      </div>
+    </div>
+
+    <header class="ob-header">
+      <button class="ob-back" id="back" type="button" aria-label="上一屏">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div class="ob-brand" aria-hidden="true"><i></i><span>FOCUSTRAIL</span></div>
+      <button class="ob-skip" id="skip" type="button">跳过</button>
+    </header>
+
+    <main class="ob-body" id="body">
+      <!-- 0 封面 -->
+      <section class="page page--cover is-active" data-page="0" aria-label="封面">
+        <div class="scene cover-scene">
+          <svg class="topo" viewBox="0 0 340 286" aria-hidden="true">
+            <path pathLength="1" d="M-40 214 C 44 160 84 232 156 190 S 268 108 380 158" />
+            <path pathLength="1" d="M-40 248 C 52 198 100 268 178 224 S 292 146 384 196" />
+            <path pathLength="1" d="M-40 282 C 62 240 118 300 202 258 S 316 188 388 234" />
+          </svg>
+          <svg class="cover-trail" viewBox="0 0 320 280" aria-hidden="true">
+            <path class="trail" pathLength="1" d="M12 264 C 74 248 66 196 128 184 S 214 148 268 100" />
+            <circle class="milestone" cx="128" cy="184" r="2.2" />
+            <circle class="milestone" cx="206" cy="150" r="2.2" />
+            <circle class="ring" cx="268" cy="100" r="4.2" />
+            <circle class="lead" cx="268" cy="100" r="3.2" />
+          </svg>
+
+          <h1 class="cover-title">
+            <span class="line"><span>少一点喧嚣，</span></span>
+            <span class="line"><span>多一步山野。</span></span>
+          </h1>
+          <span class="cover-rule" aria-hidden="true"></span>
+
+          <div class="cover-foot anim" style="--d:.72s">
+            <span>2026</span><i></i><span>第一卷</span>
+          </div>
+        </div>
+        <div class="copy">
+          <p class="body anim" style="--d:.6s">一本会随你走路的手记。每一次专注，都是路上的一页。</p>
+          <p class="footnote anim" style="--d:.78s">无需注册 · 不采集位置</p>
+        </div>
+      </section>
+
+      <!-- 1 选路 -->
+      <section class="page" data-page="1" aria-label="选一条真实的路">
+        <div class="scene">
+          <div class="stack">
+            <div class="card-wrap" style="--i:2">
+              <figure class="route-card anim" style="--d:.02s">
+                <div class="ph">
+                  <img src="../focustrail_flutter/assets/images/route_cover_tour-du-mont-blanc.jpg" alt="环勃朗峰路线" />
+                  <figcaption><b>环勃朗峰</b><span>TMB · 法国</span></figcaption>
+                </div>
+              </figure>
+            </div>
+            <div class="card-wrap" style="--i:1">
+              <figure class="route-card anim" style="--d:.13s">
+                <div class="ph">
+                  <img src="../focustrail_flutter/assets/images/route_cover_fuji-yoshida.jpg" alt="富士山吉田线" />
+                  <figcaption><b>富士山</b><span>吉田线 · 日本</span></figcaption>
+                </div>
+              </figure>
+            </div>
+            <div class="card-wrap" style="--i:0">
+              <figure class="route-card anim" style="--d:.24s">
+                <div class="ph">
+                  <img src="../focustrail_flutter/assets/images/route_cover_mist-trail.jpg" alt="武功山雾中步道" />
+                  <span class="trail-chip">真实轨迹</span>
+                  <svg class="route-trail" viewBox="0 0 288 152" preserveAspectRatio="none" aria-hidden="true">
+                    <path pathLength="1" d="M20 122 C 58 104 74 62 122 72 S 204 102 262 34" />
+                    <circle class="end" cx="262" cy="34" r="3.2" />
+                  </svg>
+                  <figcaption><b>武功山</b><span>龙山村 · 江西</span></figcaption>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="copy">
+          <p class="kicker anim" style="--d:.1s"><b>01</b> 选路</p>
+          <h2 class="title">
+            <span class="line"><span style="--d:.16s">先选一条</span></span>
+            <span class="line"><span style="--d:.24s">真实的路</span></span>
+          </h2>
+          <p class="body anim" style="--d:.4s">武功山、富士山、TMB——路线来自真实轨迹，不是虚拟风景。</p>
+        </div>
+      </section>
+
+      <!-- 2 换算 -->
+      <section class="page" data-page="2" aria-label="一分钟一百米">
+        <div class="scene">
+          <div class="convert">
+            <div class="figures">
+              <div class="fig">
+                <span class="fig-num mono" id="clock">00:00</span>
+                <span class="fig-label">专注时长</span>
+              </div>
+              <svg class="fig-arrow" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 7h30M25 2l6 5-6 5" />
+              </svg>
+              <div class="fig">
+                <span class="fig-num small mono" id="dist">0.00 <em>km</em></span>
+                <span class="fig-label">行进距离</span>
+              </div>
+            </div>
+            <div class="ruler" aria-hidden="true">
+              <span class="ruler-ticks"></span>
+              <span class="ruler-base"></span>
+              <span class="ruler-fill"></span>
+              <span class="ruler-dot"></span>
+            </div>
+            <div class="elev" aria-hidden="true">
+              <svg viewBox="0 0 300 62" preserveAspectRatio="none">
+                <g class="elev-reveal">
+                  <path class="fill" d="M0 58 L18 52 L36 54 L56 40 L74 44 L94 30 L116 36 L136 24 L158 28 L180 16 L202 22 L224 12 L246 18 L268 8 L300 12 L300 62 L0 62 Z" />
+                  <path class="line" d="M0 58 L18 52 L36 54 L56 40 L74 44 L94 30 L116 36 L136 24 L158 28 L180 16 L202 22 L224 12 L246 18 L268 8 L300 12" />
+                </g>
+              </svg>
+            </div>
+            <p class="note">1 分钟 = 100 米 · 由专注时长驱动</p>
+          </div>
+        </div>
+        <div class="copy">
+          <p class="kicker anim" style="--d:.1s"><b>02</b> 换算</p>
+          <h2 class="title">
+            <span class="line"><span style="--d:.16s">一分钟，</span></span>
+            <span class="line"><span style="--d:.24s">一百米</span></span>
+          </h2>
+          <p class="body anim" style="--d:.4s">专注时，旅者沿着真实路线前进。25 分钟，就是 2.50 公里。</p>
+        </div>
+      </section>
+
+      <!-- 3 宽限 -->
+      <section class="page" data-page="3" aria-label="离开一下进度还在">
+        <div class="scene">
+          <div class="grace">
+            <span class="halo" aria-hidden="true"></span>
+            <div class="session-card">
+              <div class="session-top">
+                <i class="live"></i><span>专注中</span><span class="time">15:00</span>
+              </div>
+              <div class="session-route">武功山 · 发云界</div>
+              <div class="session-km">1.50 <em>km</em></div>
+              <div class="bar" aria-hidden="true"><i></i></div>
+              <div class="session-foot"><span>已走 60%</span><span>距终点 1.00 km</span></div>
+            </div>
+            <span class="away-chip"><i></i>已切出 12s</span>
+          </div>
+        </div>
+        <div class="copy">
+          <p class="kicker anim" style="--d:.1s"><b>03</b> 宽限</p>
+          <h2 class="title">
+            <span class="line"><span style="--d:.16s">离开一下</span></span>
+            <span class="line"><span style="--d:.24s">进度还在</span></span>
+          </h2>
+          <p class="body anim" style="--d:.4s">20 秒内切出不记分心；中途停下也会保存断点，下次从原地继续。</p>
+        </div>
+      </section>
+
+      <!-- 4 收录 -->
+      <section class="page" data-page="4" aria-label="走过的路会留下来">
+        <div class="scene">
+          <div class="collect">
+            <div class="book">
+              <div class="book-page">
+                <div class="print">
+                  <img src="../focustrail_flutter/assets/images/photo_ridge_sunrise_1795263782120.jpg" alt="山脊日出" />
+                </div>
+                <span class="print-cap">日出 · 发云界</span>
+              </div>
+              <div class="book-page">
+                <div class="postcard">
+                  <img src="../focustrail_flutter/assets/images/photo_canyon_stream_1795263782009.jpg" alt="峡谷溪流" />
+                  <div class="lines" aria-hidden="true"><i></i><i></i><i></i></div>
+                </div>
+                <div class="stamp" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 19 6-8 4 5 3-4 5 7Z"/><circle cx="16.5" cy="6.5" r="1.8"/></svg>
+                  <span>纪念</span>
+                </div>
+              </div>
+            </div>
+            <div class="tags" aria-hidden="true"><span>照片</span><span>奇遇</span><span>纪念品</span></div>
+          </div>
+        </div>
+        <div class="copy">
+          <p class="kicker anim" style="--d:.1s"><b>04</b> 收录</p>
+          <h2 class="title">
+            <span class="line"><span style="--d:.16s">走过的路</span></span>
+            <span class="line"><span style="--d:.24s">会留下来</span></span>
+          </h2>
+          <p class="body anim" style="--d:.4s">照片、奇遇与纪念品，自动收进这一卷手记。</p>
+        </div>
+      </section>
+
+      <!-- 5 隐私 -->
+      <section class="page" data-page="5" aria-label="只记路程不记位置">
+        <div class="scene">
+          <div class="privacy">
+            <div class="privacy-route" aria-hidden="true">
+              <svg viewBox="0 0 300 104" fill="none">
+                <path class="route" d="M14 82 C 50 66 62 30 104 38 S 168 78 206 62 244 26 274 24" />
+                <g class="flag-wrap">
+                  <path class="flag-line" d="M274 24v-14" />
+                  <path class="flag" d="M274 11l15 4-15 4Z" />
+                </g>
+                <text class="lbl" x="14" y="98">起点</text>
+                <text class="lbl" x="247" y="98">终点</text>
+              </svg>
+            </div>
+            <ul class="promise">
+              <li class="anim" style="--d:.5s">
+                <span class="idx">01</span>
+                <div><b>零位置采集</b><p>不请求定位权限，行进只由专注时长驱动</p></div>
+              </li>
+              <li class="anim" style="--d:.62s">
+                <span class="idx">02</span>
+                <div><b>无需账号</b><p>打开就能走，没有注册和登录</p></div>
+              </li>
+              <li class="anim" style="--d:.74s">
+                <span class="idx">03</span>
+                <div><b>仅存本机</b><p>记录留在这台设备上，不上传</p></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="copy">
+          <p class="kicker anim" style="--d:.1s"><b>05</b> 隐私</p>
+          <h2 class="title">
+            <span class="line"><span style="--d:.16s">只记路程</span></span>
+            <span class="line"><span style="--d:.24s">不记你的位置</span></span>
+          </h2>
+          <p class="body anim" style="--d:.4s">不请求定位、不需要账号，所有记录只留在这台设备上。</p>
+        </div>
+      </section>
+
+      <!-- 6 开始 -->
+      <section class="page" data-page="6" aria-label="第一段旅程从这里开始">
+        <div class="scene">
+          <div class="begin">
+            <div class="entry">
+              <div class="entry-date">2026 / 12 / 12</div>
+              <p class="entry-text"><i></i>今天，我走了 0.4 公里。</p>
+              <span class="entry-sign">第一卷 · 第 1 页</span>
+              <span class="stamp-lg" aria-hidden="true">第一卷</span>
+            </div>
+            <button class="notify" id="notify" type="button" aria-pressed="false">
+              <svg class="bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+              <span class="notify-copy">
+                <b>专注结束时提醒我</b>
+                <small>仅本地提醒，可随时关闭</small>
+              </span>
+              <span class="switch" aria-hidden="true"><i></i></span>
+            </button>
+          </div>
+        </div>
+        <div class="copy">
+          <p class="kicker anim" style="--d:.1s"><b>06</b> 开始</p>
+          <h2 class="title">
+            <span class="line"><span style="--d:.16s">第一段旅程</span></span>
+            <span class="line"><span style="--d:.24s">从这里开始</span></span>
+          </h2>
+          <p class="body anim" style="--d:.4s">我们已经为你翻开第一页。只差你走出第一步。</p>
+          <p class="footnote anim" style="--d:.5s">可在「设置 · 重看引导」再次查看</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ob-footer">
+      <div class="dots" id="dots" role="tablist" aria-label="引导进度"></div>
+      <button class="cta" id="cta" type="button">
+        <span id="ctaLabel">翻开第一页</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </button>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <p class="sr-only" id="live" aria-live="polite"></p>
+  </div>
+
+<script>
+(() => {
+  const device = document.getElementById('device');
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const dotsBox = document.getElementById('dots');
+  const cta = document.getElementById('cta');
+  const ctaLabel = document.getElementById('ctaLabel');
+  const back = document.getElementById('back');
+  const skip = document.getElementById('skip');
+  const toast = document.getElementById('toast');
+  const live = document.getElementById('live');
+  const notify = document.getElementById('notify');
+  const autoBtn = document.getElementById('auto');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const params = new URLSearchParams(location.search);
+  const STILL = params.has('still');
+  if (STILL) document.documentElement.classList.add('still');
+
+  const CTA = ['翻开第一页', '继续', '继续', '继续', '继续', '继续', '开始第一段旅程'];
+  const NAMES = ['封面', '选路', '换算', '宽限', '收录', '隐私', '开始'];
+  const DWELL = 6200;
+
+  let index = 0;
+  let raf = 0;
+  let autoTimer = 0;
+  let toastTimer = 0;
+  let done = false;
+
+  // dots
+  pages.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dot';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-label', NAMES[i]);
+    b.innerHTML = '<i></i>';
+    b.addEventListener('click', () => { stopAuto(); show(i); });
+    dotsBox.appendChild(b);
+  });
+  const dots = Array.from(dotsBox.children);
+
+  function show(i, opts = {}) {
+    index = Math.max(0, Math.min(pages.length - 1, i));
+    pages.forEach((p, idx) => {
+      p.classList.toggle('is-active', idx === index);
+      p.classList.toggle('is-past', idx < index);
+    });
+    dots.forEach((d, idx) => {
+      d.classList.toggle('active', idx === index);
+      d.setAttribute('aria-selected', idx === index ? 'true' : 'false');
+    });
+    device.dataset.cover = String(index === 0);
+    ctaLabel.textContent = done ? '已翻开' : CTA[index];
+    live.textContent = `第 ${index + 1} 屏，共 ${pages.length} 屏：${NAMES[index]}`;
+
+    cancelAnimationFrame(raf);
+    if (index === 2) runCounters();
+    if (opts.toast) showToast(opts.toast);
+  }
+
+  function next() {
+    if (index >= pages.length - 1) return complete();
+    show(index + 1);
+  }
+  function prev() {
+    if (index > 0) show(index - 1);
+  }
+
+  function complete() {
+    if (done) return;
+    done = true;
+    device.classList.add('is-done');
+    cta.classList.add('done');
+    ctaLabel.textContent = '已翻开';
+    showToast('第一卷已打开 · 已为你准备好第一段旅程');
+  }
+
+  function resetDone() {
+    if (!done) return;
+    done = false;
+    device.classList.remove('is-done');
+    cta.classList.remove('done');
+    ctaLabel.textContent = CTA[6];
+  }
+
+  function runCounters() {
+    const clock = document.getElementById('clock');
+    const dist = document.getElementById('dist');
+    if (reduceMotion || STILL) {
+      clock.textContent = '25:00';
+      dist.innerHTML = '2.50 <em>km</em>';
+      return;
+    }
+    const start = performance.now();
+    const dur = 1650;
+    clock.textContent = '00:00';
+    dist.innerHTML = '0.00 <em>km</em>';
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / dur);
+      const e = 1 - Math.pow(1 - t, 3);
+      const sec = Math.round(1500 * e);
+      const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+      const ss = String(sec % 60).padStart(2, '0');
+      clock.textContent = `${mm}:${ss}`;
+      dist.innerHTML = `${(2.5 * e).toFixed(2)} <em>km</em>`;
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  }
+
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+
+  function stopAuto() {
+    clearInterval(autoTimer);
+    autoTimer = 0;
+    autoBtn.textContent = '自动播放';
+    autoBtn.classList.remove('active');
+  }
+  function toggleAuto() {
+    if (autoTimer) return stopAuto();
+    autoBtn.textContent = '暂停播放';
+    autoBtn.classList.add('active');
+    autoTimer = setInterval(() => {
+      if (index >= pages.length - 1) return stopAuto();
+      show(index + 1);
+      if (index >= pages.length - 1) stopAuto();
+    }, DWELL);
+  }
+
+  cta.addEventListener('click', () => { stopAuto(); next(); });
+  back.addEventListener('click', () => { stopAuto(); prev(); });
+  skip.addEventListener('click', () => { stopAuto(); show(6, { toast: '已跳过 · 可在设置中重看引导' }); });
+
+  document.getElementById('prev').addEventListener('click', () => { stopAuto(); prev(); });
+  document.getElementById('next').addEventListener('click', () => { stopAuto(); next(); });
+  autoBtn.addEventListener('click', toggleAuto);
+  document.getElementById('restart').addEventListener('click', () => {
+    stopAuto();
+    resetDone();
+    show(0);
+    toast.classList.remove('show');
+  });
+
+  document.querySelectorAll('[data-jump]').forEach((b) => {
+    b.addEventListener('click', () => { stopAuto(); show(Number(b.dataset.jump)); });
+  });
+
+  notify.addEventListener('click', () => {
+    const on = notify.getAttribute('aria-pressed') === 'true';
+    notify.setAttribute('aria-pressed', String(!on));
+    showToast(!on ? '已开启专注结束提醒（原型）' : '已关闭专注结束提醒');
+  });
+
+  const themeBtn = document.getElementById('theme');
+  themeBtn.addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    document.documentElement.dataset.theme = dark ? 'light' : 'dark';
+    themeBtn.textContent = dark ? '切换深色' : '切换浅色';
+  });
+
+  if (params.get('theme') === 'dark') {
+    document.documentElement.dataset.theme = 'dark';
+    themeBtn.textContent = '切换浅色';
+  }
+
+  // swipe
+  let sx = null, sy = null;
+  device.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; });
+  device.addEventListener('pointerup', (e) => {
+    if (sx === null) return;
+    const dx = e.clientX - sx;
+    const dy = e.clientY - sy;
+    sx = null; sy = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      stopAuto();
+      if (dx < 0) next(); else prev();
+    }
+  });
+  device.addEventListener('pointercancel', () => { sx = null; sy = null; });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { stopAuto(); next(); }
+    if (e.key === 'ArrowLeft') { stopAuto(); prev(); }
+  });
+
+  const startAt = Number(params.get('p'));
+  show(Number.isFinite(startAt) && startAt > 0 ? Math.min(startAt, pages.length - 1) : 0);
+})();
+</script>
+</body>
+</html>
