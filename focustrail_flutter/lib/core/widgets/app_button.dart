@@ -54,9 +54,13 @@ class AppButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ShadThemeData theme = ShadTheme.of(context);
-    final TextStyle labelStyle = labelColor == null
-        ? theme.textTheme.p
-        : theme.textTheme.p.copyWith(color: labelColor);
+    // 语言切换后必须使用「当前 locale」的 CJK fallback 链：主题是 static final，
+    // 其中捕获的 fallback 顺序停留在首次构建时的语言，直接在按钮上复用会出现
+    // 日文/繁体字形缺失（tofu）。这里按构建时的 AppFonts 状态覆盖 fallback。
+    final TextStyle labelStyle = theme.textTheme.p.copyWith(
+      fontFamilyFallback: AppFonts.sansCjkFallback,
+      color: labelColor ?? theme.textTheme.p.color,
+    );
 
     // 约束修正：shadcn 0.61.2 的按钮内部用 `Row(mainAxisSize: min)`
     // 排布内容，Flutter 的 Flex 协议给非 flex 子项**无界主轴约束**，
@@ -128,9 +132,10 @@ class AppButton extends StatelessWidget {
     final TextPainter painter = TextPainter(
       text: TextSpan(
         text: label,
-        style: labelColor == null
-            ? theme.textTheme.p
-            : theme.textTheme.p.copyWith(color: labelColor),
+        style: theme.textTheme.p.copyWith(
+          fontFamilyFallback: AppFonts.sansCjkFallback,
+          color: labelColor ?? theme.textTheme.p.color,
+        ),
       ),
       textDirection: TextDirection.ltr,
       maxLines: 1,

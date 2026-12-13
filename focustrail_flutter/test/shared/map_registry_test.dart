@@ -1,15 +1,15 @@
 ﻿import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:focustrail_flutter/domain/services/track_geometry.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/route.dart';
-import 'package:focustrail_flutter/domain/services/route_access.dart';
-import 'package:focustrail_flutter/domain/services/track_geometry.dart';
 import 'package:focustrail_flutter/shared/map/map_runtime.dart';
 import 'package:focustrail_flutter/shared/map/style_registry.dart';
 import 'package:focustrail_flutter/shared/map/trail_layers.dart';
 import 'package:focustrail_flutter/shared/map/trail_map.dart';
 import 'package:focustrail_flutter/shared/map/viewport_route_filter.dart';
+import 'package:focustrail_flutter/domain/services/route_access.dart';
 
 import '../helpers/catalog_fixture.dart';
 

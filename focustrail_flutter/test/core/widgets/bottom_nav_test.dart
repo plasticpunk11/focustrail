@@ -200,14 +200,14 @@ void main() {
 
     currentIndex.value = AppTab.archive.index;
     await tester.pump();
-    currentIndex.value = AppTab.cabin.index;
+    currentIndex.value = AppTab.journal.index;
     await tester.pump();
     await tester.pumpAndSettle();
 
     for (final AppTab tab in AppTab.values) {
       expect(
         _labelFade(tester, tab.id).opacity.value,
-        tab == AppTab.cabin ? 1 : 0,
+        tab == AppTab.journal ? 1 : 0,
       );
     }
     expect(tester.takeException(), isNull);
@@ -248,11 +248,11 @@ void main() {
       tester,
       size: const Size(320, 640),
       textScale: 2,
-      initialIndex: AppTab.cabin.index,
+      initialIndex: AppTab.journal.index,
     );
 
-    final Rect slotRect = tester.getRect(_tabKey(AppTab.cabin.id));
-    final Rect labelRect = tester.getRect(_labelKey(AppTab.cabin.id));
+    final Rect slotRect = tester.getRect(_tabKey(AppTab.journal.id));
+    final Rect labelRect = tester.getRect(_labelKey(AppTab.journal.id));
     expect(labelRect.left, greaterThanOrEqualTo(slotRect.left));
     expect(labelRect.right, lessThanOrEqualTo(slotRect.right + 0.5));
     expect(tester.takeException(), isNull);

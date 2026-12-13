@@ -3,24 +3,33 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../domain/models/active_focus_snapshot.dart';
 import '../../domain/models/departure_config.dart';
 import '../../domain/models/settlement_result.dart';
-import '../../domain/services/cozy_room_rules.dart';
+
 
 /// 覆盖层类型。所有覆盖层都由 `overlayControllerProvider` 驱动，
 /// 不使用额外路由（迁移计划 §3 规则 6）。
 sealed class AppOverlay {
   const AppOverlay();
+
+  /// 返回键 / 关闭按钮使用的可读标题。
+  String get title;
 }
 
 final class RouteDetailOverlay extends AppOverlay {
   const RouteDetailOverlay({required this.routeId});
 
   final String routeId;
+
+  @override
+  String get title => '路线详情';
 }
 
 final class DepartureConfigOverlay extends AppOverlay {
   const DepartureConfigOverlay({required this.routeId});
 
   final String routeId;
+
+  @override
+  String get title => '出发配置';
 }
 
 /// 结伴徒步 · 创建房间（半屏抽屉）。
@@ -28,11 +37,17 @@ final class PartyCreateOverlay extends AppOverlay {
   const PartyCreateOverlay({required this.routeId});
 
   final String routeId;
+
+  @override
+  String get title => '结伴徒步';
 }
 
 /// 结伴徒步 · 邀请等待厅（全屏覆盖层）。
 final class PartyWaitingOverlay extends AppOverlay {
   const PartyWaitingOverlay();
+
+  @override
+  String get title => '邀请等待厅';
 }
 
 final class FocusSessionOverlay extends AppOverlay {
@@ -53,6 +68,9 @@ final class FocusSessionOverlay extends AppOverlay {
   final bool isParty;
 
   int? get restoredSnapshotSavedAtMs => restoredSnapshot?.savedAtMs;
+
+  @override
+  String get title => '专注会话';
 }
 
 /// 结伴徒步 · 合影结算（全屏覆盖层）。
@@ -60,12 +78,18 @@ final class PartySettleOverlay extends AppOverlay {
   const PartySettleOverlay({required this.result});
 
   final SettlementResult result;
+
+  @override
+  String get title => '结伴合影';
 }
 
 final class SettlementOverlay extends AppOverlay {
   const SettlementOverlay({required this.result});
 
   final SettlementResult result;
+
+  @override
+  String get title => '结算';
 }
 
 /// 旅程报告（Phase 7：替代 Phase 4 的页级回放入口）。
@@ -73,59 +97,23 @@ final class TrekReportOverlay extends AppOverlay {
   const TrekReportOverlay({required this.trekId});
 
   final String trekId;
+
+  @override
+  String get title => '旅程报告';
 }
 
 final class StoreOverlay extends AppOverlay {
   const StoreOverlay();
-}
 
-final class CozyWardrobeOverlay extends AppOverlay {
-  const CozyWardrobeOverlay();
-}
-
-final class CozyCollectiblesOverlay extends AppOverlay {
-  const CozyCollectiblesOverlay();
-}
-
-final class CozyDiaryOverlay extends AppOverlay {
-  const CozyDiaryOverlay({this.initialTrailEntryId});
-
-  /// 打卡后直接定位到某条日记（可选）。
-  final String? initialTrailEntryId;
-}
-
-final class CozyChestRewardOverlay extends AppOverlay {
-  const CozyChestRewardOverlay({required this.reward});
-
-  final CozyReward reward;
+  @override
+  String get title => '商店';
 }
 
 final class SettingsOverlay extends AppOverlay {
   const SettingsOverlay();
-}
 
-/// 3 本图鉴。
-enum BookKind { souvenir, achievement, encounter }
-
-final class BookOverlay extends AppOverlay {
-  const BookOverlay({required this.kind, this.initialEncounterId});
-
-  final BookKind kind;
-
-  /// 打卡后直接定位到某条奇遇（可选）；仅 encounter 图鉴使用。
-  final String? initialEncounterId;
-}
-
-/// 基地三件套（日记本 / 影集 / 基地手账）。
-enum BaseModalKind { journal, photo, handbook }
-
-final class BaseModalOverlay extends AppOverlay {
-  const BaseModalOverlay({required this.kind, this.initialPhotoId});
-
-  final BaseModalKind kind;
-
-  /// 打卡后直接定位到某张照片（可选）；仅 photo 影集使用。
-  final String? initialPhotoId;
+  @override
+  String get title => '设置';
 }
 
 /// 覆盖层栈（后进者在上）。

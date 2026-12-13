@@ -54,10 +54,10 @@ void main() {
   });
 
   test('close 只移除指定实例，closeAll 清空', () {
-    const BookOverlay book = BookOverlay(kind: BookKind.encounter);
-    controller.open(book);
+    const RouteDetailOverlay detail = RouteDetailOverlay(routeId: 'a');
+    controller.open(detail);
     controller.open(const SettingsOverlay());
-    controller.close(book);
+    controller.close(detail);
     expect(stackTypes(), <Type>[SettingsOverlay]);
     controller.closeAll();
     expect(container.read(overlayControllerProvider).isEmpty, isTrue);

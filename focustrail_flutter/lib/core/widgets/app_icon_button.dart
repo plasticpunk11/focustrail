@@ -11,6 +11,7 @@ class AppIconButton extends StatelessWidget {
     required this.label,
     this.onPressed,
     this.size = 24,
+    this.hitSize = 44,
     this.variant = AppIconButtonVariant.ghost,
     this.enabled = true,
   });
@@ -20,6 +21,9 @@ class AppIconButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
   final double size;
+
+  /// 可点击区域尺寸；视觉图标大小仍由 [size] 控制。
+  final double hitSize;
   final AppIconButtonVariant variant;
   final bool enabled;
 
@@ -33,29 +37,29 @@ class AppIconButton extends StatelessWidget {
       AppIconButtonVariant.primary => ShadIconButton(
         icon: iconWidget,
         onPressed: action,
-        width: 44,
-        height: 44,
+        width: hitSize,
+        height: hitSize,
         enabled: isEnabled,
       ),
       AppIconButtonVariant.outline => ShadIconButton.outline(
         icon: iconWidget,
         onPressed: action,
-        width: 44,
-        height: 44,
+        width: hitSize,
+        height: hitSize,
         enabled: isEnabled,
       ),
       AppIconButtonVariant.destructive => ShadIconButton.destructive(
         icon: iconWidget,
         onPressed: action,
-        width: 44,
-        height: 44,
+        width: hitSize,
+        height: hitSize,
         enabled: isEnabled,
       ),
       AppIconButtonVariant.ghost => ShadIconButton.ghost(
         icon: iconWidget,
         onPressed: action,
-        width: 44,
-        height: 44,
+        width: hitSize,
+        height: hitSize,
         enabled: isEnabled,
       ),
     };

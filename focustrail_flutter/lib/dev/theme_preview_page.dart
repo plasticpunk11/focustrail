@@ -9,7 +9,7 @@ import '../core/theme/text_styles.dart';
 import '../core/widgets/app_button.dart';
 import '../core/widgets/app_icon_button.dart';
 import '../domain/models/enums.dart';
-import 'cozyroom_preview_page.dart';
+
 import 'map_style_smoke_page.dart';
 import 'theme_mode_controller.dart';
 
@@ -79,8 +79,7 @@ class ThemePreviewPage extends ConsumerWidget {
                   _MotionSection(tokens: tokens),
                   const SizedBox(height: 28),
                   _MapEntry(tokens: tokens),
-                  const SizedBox(height: 12),
-                  _CozyRoomEntry(tokens: tokens),
+
                 ],
               ),
             ),
@@ -365,55 +364,6 @@ class _MotionSection extends StatelessWidget {
   }
 }
 
-class _CozyRoomEntry extends StatelessWidget {
-  const _CozyRoomEntry({required this.tokens});
-
-  final DesignTokens tokens;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: tokens.bgSurface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: tokens.hairline),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Text(
-            'CozyRoom 场景（阶段 6/7）',
-            style: AppTextStyles.sans(
-              size: 14,
-              weight: FontWeight.w600,
-              color: tokens.inkPrimary,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            '完整卧室、只读合并展示与 FocusTrail 基地能力；Web 使用内存 Provider。',
-            style: AppTextStyles.sans(size: 12, color: tokens.inkSecondary),
-          ),
-          const SizedBox(height: 12),
-          AppButton(
-            label: '打开 CozyRoom 场景预览',
-            onPressed: () {
-              Navigator.of(context).push<void>(
-                PageRouteBuilder<void>(
-                  pageBuilder: (_, _, _) => const CozyRoomPreviewPage(),
-                  transitionsBuilder: (_, animation, _, child) =>
-                      FadeTransition(opacity: animation, child: child),
-                ),
-              );
-            },
-          ),
-        ],
-      ),
-    );
-  }
-}
 
 class _MapEntry extends StatelessWidget {
   const _MapEntry({required this.tokens});

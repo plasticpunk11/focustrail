@@ -85,8 +85,3 @@ String displayNickname(AppLocalizations l10n, String? raw) {
   return trimmed.isEmpty ? l10n.settingsDefaultNickname : trimmed;
 }
 
-/// CozyRoom 随记标题展示值：空串回落当前语言的「无题随记」。
-String displayCozyDiaryTitle(AppLocalizations l10n, String? raw) {
-  final String trimmed = (raw ?? '').trim();
-  return trimmed.isEmpty ? l10n.cozyDiaryUntitled : trimmed;
-}

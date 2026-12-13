@@ -1,11 +1,10 @@
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/core/theme/design_tokens.dart';
+import 'package:focustrail_flutter/domain/services/track_geometry.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/route.dart';
-import 'package:focustrail_flutter/domain/services/track_geometry.dart';
-import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
 import 'package:focustrail_flutter/shared/map/focus_extras.dart';
 import 'package:focustrail_flutter/shared/map/style_registry.dart';
 import 'package:focustrail_flutter/shared/map/trail_map.dart';
@@ -114,25 +113,21 @@ void main() {
 
   testWidgets('专注页挂载 TrailMap 且离线环境仍有轨迹示意', (WidgetTester tester) async {
     await tester.pumpWidget(
-      Localizations(
-        locale: const Locale('zh'),
-        delegates: AppLocalizations.localizationsDelegates,
-        child: Directionality(
-          textDirection: TextDirection.ltr,
-          child: DesignTokensScope(
-            tokens: DesignTokens.dark,
-            child: ColoredBox(
-              color: DesignTokens.dark.bgCanvas,
-              child: SizedBox(
-                width: 390,
-                height: 420,
-                child: TrailMap(
-                  mode: TrailMapMode.focus,
-                  theme: AppThemeMode.dark,
-                  route: route,
-                  landmarks: catalog.landmarks,
-                  walkedMeters: 4200,
-                ),
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: DesignTokensScope(
+          tokens: DesignTokens.dark,
+          child: ColoredBox(
+            color: DesignTokens.dark.bgCanvas,
+            child: SizedBox(
+              width: 390,
+              height: 420,
+              child: TrailMap(
+                mode: TrailMapMode.focus,
+                theme: AppThemeMode.dark,
+                route: route,
+                landmarks: catalog.landmarks,
+                walkedMeters: 4200,
               ),
             ),
           ),

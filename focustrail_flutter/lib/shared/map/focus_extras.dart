@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:maplibre_gl/maplibre_gl.dart';
 
+import '../../domain/services/track_geometry.dart';
 import '../../domain/models/enums.dart';
 import '../../domain/models/route.dart';
-import '../../domain/services/track_geometry.dart';
 import 'style_registry.dart';
 
 /// 专注页 3D 导航图层的运行期 id（附录 C.8：仅允许 `focus-*`）。
@@ -99,7 +99,6 @@ Future<FocusExtrasResult> installFocusExtras(
   try {
     await controller.setLayerVisibility('hillshade-gomap', false);
   } catch (error) {
-    // i18n-ignore（日志/调试文案）
     debugPrint('[focus-extras] 隐藏 gomap hillshade 失败: $error');
   }
 
@@ -116,7 +115,6 @@ Future<FocusExtrasResult> installFocusExtras(
     );
     source = true;
   } catch (error) {
-    // i18n-ignore（日志/调试文案）
     debugPrint('[focus-extras] DEM 源加载失败，已关闭地形阴影: $error');
   }
 
@@ -138,7 +136,6 @@ Future<FocusExtrasResult> installFocusExtras(
         );
         relief = true;
       } catch (error) {
-        // i18n-ignore（日志/调试文案）
         debugPrint('[focus-extras] color relief 不可用，已跳过: $error');
       }
     }
@@ -159,7 +156,6 @@ Future<FocusExtrasResult> installFocusExtras(
       );
       hillshade = true;
     } catch (error) {
-      // i18n-ignore（日志/调试文案）
       debugPrint('[focus-extras] hillshade 不可用，已跳过: $error');
     }
   }
@@ -174,7 +170,6 @@ Future<FocusExtrasResult> installFocusExtras(
         ),
       );
     } catch (error) {
-      // i18n-ignore（日志/调试文案）
       debugPrint('[focus-extras] setLight 失败（保持默认打光）: $error');
     }
   }
@@ -204,7 +199,6 @@ Future<String?> _resolveInsertionLayer(MapLibreMapController controller) async {
       if (layers.contains(candidate)) return candidate;
     }
   } catch (error) {
-    // i18n-ignore（日志/调试文案）
     debugPrint('[focus-extras] 读取图层列表失败: $error');
   }
   return null;
@@ -223,7 +217,6 @@ Future<void> _applyBuildingExtrusion(
     if (!layers.contains('building-3d')) return;
     await controller.setLayerVisibility('building-3d', visible);
   } catch (error) {
-    // i18n-ignore（日志/调试文案）
     debugPrint('[focus-extras] building-3d 可见性切换失败: $error');
   }
 }

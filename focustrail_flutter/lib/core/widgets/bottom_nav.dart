@@ -1,5 +1,6 @@
 import 'dart:ui' as ui;
 
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -7,12 +8,8 @@ import '../../l10n/generated/app_localizations.dart';
 import '../navigation/app_tab.dart';
 import '../theme/design_tokens.dart';
 import '../theme/text_styles.dart';
-import 'app_pressable.dart';
 
-/// 底部导航：胶囊玻璃托盘承托五个 Tab（选中项 1.4 倍权重加宽）。
-///
-/// 颜色全部来自 `context.tokens`：浅色为白 74% 玻璃，深色为深表面 82%，
-/// 图标/选中底/焦点环随主题切换。
+/// 底部导航：白色胶囊玻璃托盘承托五个 Tab（选中项 1.4 倍权重加宽）。
 ///
 /// 与 design-demo 的 `.bottomnav` / `.navitem` 对齐：
 /// - 未选中只显示 Kubai 图标（灰），选中项平滑展开文字并叠加浅墨底色；
@@ -26,10 +23,12 @@ class BottomNav extends StatelessWidget {
     required this.currentIndex,
     required this.onSelect,
     this.hidden = false,
+    this.journalClaimableCount = 0,
   });
 
   final int currentIndex;
   final ValueChanged<int> onSelect;
+  final int journalClaimableCount;
 
   /// 探索页拖动地图 / 搜索面板展开时让位（不可见且不可点击）。
   final bool hidden;
@@ -43,10 +42,13 @@ class BottomNav extends StatelessWidget {
   static const double _iconSize = 24;
   static const double _labelMaxWidth = 80;
 
+  static const Color _ink = Color(0xFF0B0B0C);
+
   static const Duration _chromeDuration = Duration(milliseconds: 260);
   static const Duration _bgDuration = Duration(milliseconds: 240);
   static const Duration _expandDuration = Duration(milliseconds: 340);
   static const Duration _fadeDuration = Duration(milliseconds: 180);
+  static const Duration _pressDuration = Duration(milliseconds: 120);
   static const Curve _expandCurve = Cubic(0.22, 0.9, 0.28, 1);
 
   /// BottomNav 实际占位：70dp 托盘 + 底部安全区（至少 16dp）。
@@ -84,6 +86,7 @@ class BottomNav extends StatelessWidget {
                   currentIndex: currentIndex,
                   onSelect: onSelect,
                   reduceMotion: reduceMotion,
+                  journalClaimableCount: journalClaimableCount,
                 ),
               ),
             ),
@@ -99,25 +102,24 @@ class _GlassTray extends StatelessWidget {
     required this.currentIndex,
     required this.onSelect,
     required this.reduceMotion,
+    required this.journalClaimableCount,
   });
 
   final int currentIndex;
   final ValueChanged<int> onSelect;
   final bool reduceMotion;
+  final int journalClaimableCount;
 
   @override
   Widget build(BuildContext context) {
-    final DesignTokens tokens = context.tokens;
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(BottomNav._barRadius),
-        boxShadow: <BoxShadow>[
+        boxShadow: const <BoxShadow>[
           BoxShadow(
-            color: tokens.isDark
-                ? const Color(0x66000000)
-                : const Color(0x1C000000),
+            color: Color(0x1C000000),
             blurRadius: 34,
-            offset: const Offset(0, 12),
+            offset: Offset(0, 12),
           ),
         ],
       ),
@@ -128,15 +130,8 @@ class _GlassTray extends StatelessWidget {
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(BottomNav._barRadius),
-              // 玻璃托盘跟随主题：浅色白 74%，深色用深表面 82%。
-              color: tokens.bgSurface.withValues(
-                alpha: tokens.isDark ? 0.82 : 0.74,
-              ),
-              border: Border.all(
-                color: tokens.isDark
-                    ? const Color(0x1AFFFFFF)
-                    : const Color(0x0F000000),
-              ),
+              color: const Color(0xBDFFFFFF),
+              border: Border.all(color: const Color(0x0F000000)),
             ),
             child: Stack(
               alignment: Alignment.center,
@@ -147,14 +142,12 @@ class _GlassTray extends StatelessWidget {
                   right: BottomNav._barRadius,
                   child: Container(
                     height: 1,
-                    decoration: BoxDecoration(
+                    decoration: const BoxDecoration(
                       gradient: LinearGradient(
                         colors: <Color>[
-                          const Color(0x00FFFFFF),
-                          tokens.isDark
-                              ? const Color(0x2EFFFFFF)
-                              : const Color(0xB3FFFFFF),
-                          const Color(0x00FFFFFF),
+                          Color(0x00FFFFFF),
+                          Color(0xB3FFFFFF),
+                          Color(0x00FFFFFF),
                         ],
                       ),
                     ),
@@ -174,6 +167,9 @@ class _GlassTray extends StatelessWidget {
                             tab: AppTab.values[index],
                             active: index == currentIndex,
                             reduceMotion: reduceMotion,
+                            badgeCount: AppTab.values[index] == AppTab.journal
+                                ? journalClaimableCount
+                                : 0,
                             onTap: () => onSelect(index),
                           ),
                         ),
@@ -228,11 +224,13 @@ class _NavItem extends StatefulWidget {
     required this.active,
     required this.reduceMotion,
     required this.onTap,
+    this.badgeCount = 0,
   });
 
   final AppTab tab;
   final bool active;
   final bool reduceMotion;
+  final int badgeCount;
   final VoidCallback onTap;
 
   @override
@@ -241,6 +239,7 @@ class _NavItem extends StatefulWidget {
 
 class _NavItemState extends State<_NavItem> {
   final FocusNode _focusNode = FocusNode();
+  bool _pressed = false;
   bool _hovered = false;
 
   @override
@@ -260,8 +259,20 @@ class _NavItemState extends State<_NavItem> {
     if (mounted) setState(() {});
   }
 
+  void _setPressed(bool value) {
+    if (_pressed == value) return;
+    setState(() => _pressed = value);
+  }
+
+  void _setHovered(bool value) {
+    if (_hovered == value) return;
+    setState(() => _hovered = value);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final String tabLabel = widget.tab.label(AppLocalizations.of(context));
+    final DesignTokens tokens = context.tokens;
     final bool animate = !widget.reduceMotion;
     final Duration bgDuration = animate ? BottomNav._bgDuration : Duration.zero;
     final Duration expandDuration = animate
@@ -270,93 +281,158 @@ class _NavItemState extends State<_NavItem> {
     final Duration fadeDuration = animate
         ? BottomNav._fadeDuration
         : Duration.zero;
-    final DesignTokens tokens = context.tokens;
     final bool showInteraction = _hovered || _focusNode.hasFocus;
-    final String tabLabel = widget.tab.label(AppLocalizations.of(context));
 
-    // 按压 / 键盘 / 悬停 / 焦点统一由 AppPressable 承担；这里只保留导航的
-    // 视觉树（托盘内单项），按压缩放量 0.96 与 design-demo 一致。
-    return AppPressable(
+    return Semantics(
       key: ValueKey<String>('nav-tab-${widget.tab.id}'),
-      focusNode: _focusNode,
-      onTap: widget.onTap,
-      semanticsLabel: tabLabel,
-      semanticsSelected: widget.active,
-      excludeChildSemantics: true,
-      pressedScale: animate ? 0.96 : 1,
-      onFocusChange: (bool _) => setState(() {}),
-      onHoverChange: (bool hovered) {
-        if (_hovered != hovered) setState(() => _hovered = hovered);
-      },
-      child: AnimatedContainer(
-        height: BottomNav._itemHeight,
-        duration: bgDuration,
-        padding: EdgeInsets.symmetric(horizontal: widget.active ? 10 : 4),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(BottomNav._itemRadius),
-          color: widget.active
-              ? tokens.inkPrimary.withValues(alpha: 0.07)
-              : const Color(0x00000000),
-          border: _focusNode.hasFocus
-              ? Border.all(color: tokens.ctaBg, width: 2)
-              : null,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            AnimatedScale(
-              scale: widget.active ? 1.03 : 1,
-              duration: expandDuration,
-              curve: BottomNav._expandCurve,
-              child: Opacity(
-                opacity: widget.active ? 1 : (showInteraction ? 0.85 : 0.64),
-                child: SvgPicture.asset(
-                  widget.tab.iconAsset,
-                  key: ValueKey<String>('nav-icon-${widget.tab.id}'),
-                  width: BottomNav._iconSize,
-                  height: BottomNav._iconSize,
-                  fit: BoxFit.contain,
+      button: true,
+      selected: widget.active,
+      label: tabLabel,
+      excludeSemantics: true,
+      child: Focus(
+        focusNode: _focusNode,
+        onKeyEvent: (FocusNode node, KeyEvent event) {
+          if (event is KeyDownEvent &&
+              (event.logicalKey == LogicalKeyboardKey.enter ||
+                  event.logicalKey == LogicalKeyboardKey.space)) {
+            widget.onTap();
+            return KeyEventResult.handled;
+          }
+          return KeyEventResult.ignored;
+        },
+        child: MouseRegion(
+          cursor: SystemMouseCursors.click,
+          onEnter: (_) => _setHovered(true),
+          onExit: (_) => _setHovered(false),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: widget.onTap,
+            onTapDown: (_) => _setPressed(true),
+            onTapUp: (_) => _setPressed(false),
+            onTapCancel: () => _setPressed(false),
+            child: AnimatedScale(
+              scale: _pressed && animate ? 0.96 : 1,
+              duration: animate ? BottomNav._pressDuration : Duration.zero,
+              curve: Curves.easeOut,
+              child: AnimatedContainer(
+                height: BottomNav._itemHeight,
+                duration: bgDuration,
+                padding: EdgeInsets.symmetric(
+                  horizontal: widget.active ? 10 : 4,
                 ),
-              ),
-            ),
-            Flexible(
-              child: AnimatedAlign(
-                alignment: Alignment.centerLeft,
-                widthFactor: widget.active ? 1 : 0,
-                duration: expandDuration,
-                curve: BottomNav._expandCurve,
-                child: AnimatedOpacity(
-                  key: ValueKey<String>('nav-label-${widget.tab.id}'),
-                  opacity: widget.active ? 1 : 0,
-                  duration: fadeDuration,
-                  curve: Curves.easeOut,
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 8),
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        maxWidth: BottomNav._labelMaxWidth,
-                      ),
-                      child: Text(
-                        tabLabel,
-                        maxLines: 1,
-                        softWrap: false,
-                        // 空间不足时溢出绘制而非裁剪（对应 demo
-                        // .navlabel 的 flex-shrink:0，文字挤入内边距区）。
-                        overflow: TextOverflow.visible,
-                        style: AppTextStyles.sans(
-                          size: 14,
-                          weight: FontWeight.w600,
-                          height: 1,
-                          color: tokens.inkPrimary,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(BottomNav._itemRadius),
+                  color: widget.active
+                      ? tokens.inkPrimary.withValues(alpha: 0.07)
+                      : const Color(0x00000000),
+                  border: _focusNode.hasFocus
+                      ? Border.all(color: tokens.ctaBg, width: 2)
+                      : null,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    AnimatedScale(
+                      scale: widget.active ? 1.03 : 1,
+                      duration: expandDuration,
+                      curve: BottomNav._expandCurve,
+                      child: Opacity(
+                        opacity: widget.active
+                            ? 1
+                            : (showInteraction ? 0.85 : 0.64),
+                        child: Stack(
+                          clipBehavior: Clip.none,
+                          children: <Widget>[
+                            SvgPicture.asset(
+                              widget.tab.iconAsset,
+                              key: ValueKey<String>(
+                                'nav-icon-${widget.tab.id}',
+                              ),
+                              width: BottomNav._iconSize,
+                              height: BottomNav._iconSize,
+                              fit: BoxFit.contain,
+                            ),
+                            if (widget.badgeCount > 0)
+                              Positioned(
+                                right: -8,
+                                top: -5,
+                                child: Container(
+                                  key: const ValueKey<String>(
+                                    'journal-claimable-badge',
+                                  ),
+                                  constraints: const BoxConstraints(
+                                    minWidth: 15,
+                                    minHeight: 15,
+                                  ),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 4,
+                                  ),
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFF9B463D),
+                                    borderRadius: BorderRadius.circular(99),
+                                    border: Border.all(
+                                      color: const Color(0xFFFFFFFF),
+                                      width: 1.5,
+                                    ),
+                                  ),
+                                  child: Text(
+                                    '${widget.badgeCount > 99 ? '99+' : widget.badgeCount}',
+                                    style: const TextStyle(
+                                      fontSize: 8,
+                                      height: 1.1,
+                                      color: Color(0xFFFFFFFF),
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
                         ),
                       ),
                     ),
-                  ),
+                    Flexible(
+                      child: AnimatedAlign(
+                        alignment: Alignment.centerLeft,
+                        widthFactor: widget.active ? 1 : 0,
+                        duration: expandDuration,
+                        curve: BottomNav._expandCurve,
+                        child: AnimatedOpacity(
+                          key: ValueKey<String>('nav-label-${widget.tab.id}'),
+                          opacity: widget.active ? 1 : 0,
+                          duration: fadeDuration,
+                          curve: Curves.easeOut,
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: 8),
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(
+                                maxWidth: BottomNav._labelMaxWidth,
+                              ),
+                              child: Text(
+                                tabLabel,
+                                maxLines: 1,
+                                softWrap: false,
+                                // 空间不足时溢出绘制而非裁剪（对应 demo
+                                // .navlabel 的 flex-shrink:0，文字挤入内边距区）。
+                                overflow: TextOverflow.visible,
+                                style: AppTextStyles.sans(
+                                  size: 14,
+                                  weight: FontWeight.w600,
+                                  height: 1,
+                                  color: BottomNav._ink,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
-          ],
+          ),
         ),
       ),
     );

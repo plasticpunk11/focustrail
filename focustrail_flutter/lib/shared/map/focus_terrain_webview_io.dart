@@ -104,7 +104,6 @@ class _FocusTerrainWebViewState extends State<FocusTerrainWebView> {
       await _loadStyleForTheme();
       await _controller.loadFlutterAsset(_htmlAsset);
     } catch (error) {
-      // i18n-ignore（日志/调试文案）
       widget.onUnavailable?.call('加载 WebView 资源失败: $error');
     }
   }
@@ -145,7 +144,6 @@ class _FocusTerrainWebViewState extends State<FocusTerrainWebView> {
     try {
       await _loadStyleForTheme();
     } catch (error) {
-      // i18n-ignore（日志/调试文案）
       widget.onUnavailable?.call('切换主题样式失败: $error');
       return;
     }
@@ -164,7 +162,6 @@ class _FocusTerrainWebViewState extends State<FocusTerrainWebView> {
         if (type == 'ready') {
           widget.onReady?.call();
         } else if (type == 'error') {
-          // i18n-ignore（日志/调试文案）
           widget.onUnavailable?.call('${decoded['message'] ?? '未知错误'}');
         } else if (type == 'tap') {
           widget.onTap?.call();

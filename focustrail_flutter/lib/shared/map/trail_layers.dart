@@ -1,11 +1,10 @@
 import 'dart:math' as math;
 
+import '../../domain/services/track_geometry.dart';
 import '../../domain/models/landmark.dart';
 import '../../domain/models/milestone.dart';
 import '../../domain/models/party.dart';
 import '../../domain/models/route.dart';
-import '../../domain/services/track_geometry.dart';
-import '../../l10n/generated/app_localizations.dart';
 
 /// 运行期创建的图层 / 数据源 id（附录 C.8：仅允许 `trail-*` / `hiker-*`）。
 abstract final class TrailLayerIds {
@@ -273,13 +272,7 @@ List<TrailMarkerSpec> buildRouteEndpointMarkers({
     if (route.coordinates.length < 2) continue;
     final bool isLoop = routeIsLoop(route);
     result.add(
-      _endpointFor(
-        route,
-        completedRouteIds,
-        selectedRouteId,
-        false,
-        loop: isLoop,
-      ),
+      _endpointFor(route, completedRouteIds, selectedRouteId, false, loop: isLoop),
     );
     if (!isLoop && includeEnd) {
       result.add(_endpointFor(route, completedRouteIds, selectedRouteId, true));
@@ -403,7 +396,7 @@ List<TrailMarkerSpec> buildRouteEndpointMarkersLod({
           completedRouteIds,
           selectedRouteId,
           endpoint.isEnd,
-          loop: routeIsLoop(endpoint.route),
+        loop: routeIsLoop(endpoint.route),
         ),
       );
       continue;
@@ -448,43 +441,26 @@ List<TrailMarkerSpec> buildRouteEndpointMarkersLod({
   return result;
 }
 
-/// 国家 → 大区稳定键（全球视角地区入口）。
-/// 键为目录数据（catalog JSON）中的国家名，属内容标识而非 UI 串。
-const Map<String, String> _regionKeyOf = <String, String>{
-  '中国': 'china', // i18n-ignore
-  '日本': 'japan', // i18n-ignore
-  '美国': 'northAmerica', // i18n-ignore
-  '意大利': 'europe', // i18n-ignore
-  '法国': 'europe', // i18n-ignore
-  '英国': 'europe', // i18n-ignore
-  '西班牙': 'europe', // i18n-ignore
-  '冰岛': 'europe', // i18n-ignore
-  '澳大利亚': 'oceania', // i18n-ignore
-  '新西兰': 'oceania', // i18n-ignore
-  '秘鲁': 'southAmerica', // i18n-ignore
-  '智利': 'southAmerica', // i18n-ignore
-  '阿根廷': 'southAmerica', // i18n-ignore
-  '坦桑尼亚': 'africa', // i18n-ignore
-  '南非': 'africa', // i18n-ignore
-  '摩洛哥': 'africa', // i18n-ignore
-  '尼泊尔': 'himalaya', // i18n-ignore
+/// 国家 → 大区（全球视角地区入口）。
+const Map<String, String> _regionOf = <String, String>{
+  '中国': '中国',
+  '日本': '日本',
+  '美国': '北美',
+  '意大利': '欧洲',
+  '法国': '欧洲',
+  '英国': '欧洲',
+  '西班牙': '欧洲',
+  '冰岛': '欧洲',
+  '澳大利亚': '大洋洲',
+  '新西兰': '大洋洲',
+  '秘鲁': '南美',
+  '智利': '南美',
+  '阿根廷': '南美',
+  '坦桑尼亚': '非洲',
+  '南非': '非洲',
+  '摩洛哥': '非洲',
+  '尼泊尔': '喜马拉雅',
 };
-
-/// 大区稳定键 → 本地化显示名（无 l10n 时回退稳定键，供纯逻辑测试用）。
-String _regionLabel(AppLocalizations? l10n, String key) {
-  if (l10n == null) return key;
-  return switch (key) {
-    'china' => l10n.mapRegionChina,
-    'japan' => l10n.mapRegionJapan,
-    'northAmerica' => l10n.mapRegionNorthAmerica,
-    'europe' => l10n.mapRegionEurope,
-    'oceania' => l10n.mapRegionOceania,
-    'southAmerica' => l10n.mapRegionSouthAmerica,
-    'africa' => l10n.mapRegionAfrica,
-    'himalaya' => l10n.mapRegionHimalaya,
-    _ => key,
-  };
-}
 
 class _RegionAgg {
   _RegionAgg(this.name);
@@ -499,16 +475,12 @@ class _RegionAgg {
 /// 全球视角（Z0）：按大区聚合的「地区入口胶囊」。
 List<TrailMarkerSpec> buildRegionCapsuleMarkers({
   required List<Route> routes,
-  AppLocalizations? l10n,
 }) {
   final Map<String, _RegionAgg> groups = <String, _RegionAgg>{};
   for (final Route route in routes) {
     if (route.coordinates.isEmpty) continue;
-    final String regionKey = _regionKeyOf[route.country] ?? route.country;
-    final _RegionAgg agg = groups.putIfAbsent(
-      regionKey,
-      () => _RegionAgg(regionKey),
-    );
+    final String region = _regionOf[route.country] ?? route.country;
+    final _RegionAgg agg = groups.putIfAbsent(region, () => _RegionAgg(region));
     agg.count += 1;
     for (final LatLngPoint p in route.coordinates) {
       agg.sumLat += p.lat;
@@ -520,26 +492,24 @@ List<TrailMarkerSpec> buildRegionCapsuleMarkers({
       if (p.lng > agg.maxLng) agg.maxLng = p.lng;
     }
   }
-  return groups.values
-      .map((_RegionAgg g) {
-        return TrailMarkerSpec(
-          id: 'region-${g.name}',
-          point: LatLngPoint(
-            lat: g.n > 0 ? g.sumLat / g.n : (g.minLat + g.maxLat) / 2,
-            lng: g.n > 0 ? g.sumLng / g.n : (g.minLng + g.maxLng) / 2,
-            ele: 0,
-          ),
-          kind: TrailMarkerKind.regionCapsule,
-          zIndex: 500,
-          label: _regionLabel(l10n, g.name),
-          clusterCount: g.count,
-          boundsMinLat: g.minLat,
-          boundsMinLng: g.minLng,
-          boundsMaxLat: g.maxLat,
-          boundsMaxLng: g.maxLng,
-        );
-      })
-      .toList(growable: false);
+  return groups.values.map((_RegionAgg g) {
+    return TrailMarkerSpec(
+      id: 'region-${g.name}',
+      point: LatLngPoint(
+        lat: g.n > 0 ? g.sumLat / g.n : (g.minLat + g.maxLat) / 2,
+        lng: g.n > 0 ? g.sumLng / g.n : (g.minLng + g.maxLng) / 2,
+        ele: 0,
+      ),
+      kind: TrailMarkerKind.regionCapsule,
+      zIndex: 500,
+      label: g.name,
+      clusterCount: g.count,
+      boundsMinLat: g.minLat,
+      boundsMinLng: g.minLng,
+      boundsMaxLat: g.maxLat,
+      boundsMaxLng: g.maxLng,
+    );
+  }).toList(growable: false);
 }
 
 /// 概览地名标签（探索 zoom < 8 / 足迹仅已完成）。
@@ -602,7 +572,6 @@ TrailMarkerSpec buildHikerMarker(TrackPosition position) => TrailMarkerSpec(
   kind: TrailMarkerKind.hiker,
   zIndex: 500,
 );
-
 /// 结伴徒步地图上的一个成员（自己或队友），位置由【本场】`runWalkedMeters`
 /// 换算，绝不叠加历史 `Trek.walkedMeters`。
 class TrailTeammate {

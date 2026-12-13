@@ -46,7 +46,6 @@ class DebugCameraPanel extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
               const Text(
-                // i18n-ignore（日志/调试文案）
                 '镜头调试 · 临时',
                 style: TextStyle(
                   color: Color(0xFFF2F4F7),
@@ -60,7 +59,6 @@ class DebugCameraPanel extends StatelessWidget {
                 child: const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   child: Text(
-                    // i18n-ignore（日志/调试文案）
                     '复位',
                     style: TextStyle(color: Color(0xFF9AA4B2), fontSize: 12),
                   ),
@@ -70,7 +68,6 @@ class DebugCameraPanel extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           _SliderRow(
-            // i18n-ignore（日志/调试文案）
             label: '缩放 zoom',
             readout: zoom.toStringAsFixed(2),
             value: zoom,
@@ -80,7 +77,6 @@ class DebugCameraPanel extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           _SliderRow(
-            // i18n-ignore（日志/调试文案）
             label: '俯仰 tilt',
             readout: '${tilt.toStringAsFixed(0)}°',
             value: tilt,
@@ -90,7 +86,6 @@ class DebugCameraPanel extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           const Text(
-            // i18n-ignore（日志/调试文案）
             '满意后把这两个数值回填到\nFocusCamera.zoomForRoute / tilt',
             style: TextStyle(
               color: Color(0xFF7F8896),

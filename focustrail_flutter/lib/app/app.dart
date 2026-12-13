@@ -12,6 +12,7 @@ import '../core/theme/text_styles.dart';
 import '../data/providers.dart';
 import '../domain/models/enums.dart';
 import '../domain/models/user_settings.dart';
+import '../features/journal/ui/journal_feedback.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'app_frame.dart';
 import 'notification_bootstrap.dart';
@@ -85,7 +86,9 @@ class FocusTrailApp extends ConsumerWidget {
               ? DesignTokens.dark
               : DesignTokens.light,
           child: NotificationBootstrap(
-            child: AppFrame(child: child ?? const SizedBox.shrink()),
+            child: JournalFeedbackHost(
+              child: AppFrame(child: child ?? const SizedBox.shrink()),
+            ),
           ),
         );
       },

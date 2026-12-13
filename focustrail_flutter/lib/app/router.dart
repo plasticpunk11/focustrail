@@ -4,9 +4,9 @@ import 'package:go_router/go_router.dart';
 
 import '../core/navigation/app_tab.dart';
 import '../features/archive/ui/archive_view.dart';
-import '../features/cozyroom/ui/cozy_room_base_view.dart';
 import '../features/explore/ui/explore_view.dart';
 import '../features/home/ui/home_view.dart';
+import '../features/journal/ui/journal_page.dart';
 import '../features/schedule/ui/schedule_view.dart';
 import 'app_shell.dart';
 
@@ -50,6 +50,6 @@ Widget _viewFor(AppTab tab) => switch (tab) {
   AppTab.home => const HomeView(),
   AppTab.explore => const ExploreView(),
   AppTab.schedule => const ScheduleView(),
-  AppTab.cabin => const CozyRoomBaseView(),
+  AppTab.journal => const JournalPage(),
   AppTab.archive => const ArchiveView(),
 };

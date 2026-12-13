@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart';
 
 import '../../core/theme/design_tokens.dart';
-import '../../l10n/generated/app_localizations.dart';
 
 /// 预设「黑白徒步小人」头像（等待厅 / 地图 / 合影共用）。
 ///
@@ -38,8 +37,7 @@ class PartyAvatar extends StatelessWidget {
 
     return Semantics(
       image: true,
-      label:
-          semanticsLabel ?? AppLocalizations.of(context).partyAvatarSemantics,
+      label: semanticsLabel ?? '徒步小人',
       child: Container(
         width: size,
         height: size,

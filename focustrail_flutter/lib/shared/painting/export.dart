@@ -13,19 +13,21 @@ Future<void> savePngToGallery(Uint8List bytes, {required String name}) async {
 }
 
 /// 调起系统分享面板分享 PNG。
-Future<void> sharePng(
+Future<bool> sharePng(
   Uint8List bytes, {
   required String name,
   String? text,
 }) async {
-  await SharePlus.instance.share(
+  final result = await SharePlus.instance.share(
     ShareParams(
       files: <XFile>[
         XFile.fromData(bytes, mimeType: 'image/png', name: '$name.png'),
       ],
       text: text,
+      downloadFallbackEnabled: true,
     ),
   );
+  return result.status != ShareResultStatus.dismissed;
 }
 
 class GalleryPermissionDenied implements Exception {

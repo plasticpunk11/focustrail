@@ -8,7 +8,7 @@ enum AppTab {
   home('/home', 'home'),
   explore('/explore', 'explore'),
   schedule('/schedule', 'schedule'),
-  cabin('/cabin', 'cabin'),
+  journal('/journal', 'journal'),
   archive('/archive', 'archive');
 
   const AppTab(this.path, this.id);
@@ -23,7 +23,7 @@ enum AppTab {
     AppTab.home => l10n.tabHome,
     AppTab.explore => l10n.tabExplore,
     AppTab.schedule => l10n.tabSchedule,
-    AppTab.cabin => l10n.tabCabin,
+    AppTab.journal => l10n.tabJournal,
     AppTab.archive => l10n.tabArchive,
   };
 
@@ -32,7 +32,7 @@ enum AppTab {
     AppTab.home => 'assets/icons/tabbar/compass.svg',
     AppTab.explore => 'assets/icons/tabbar/search.svg',
     AppTab.schedule => 'assets/icons/tabbar/calendar.svg',
-    AppTab.cabin => 'assets/icons/tabbar/home.svg',
+    AppTab.journal => 'assets/icons/tabbar/home.svg',
     AppTab.archive => 'assets/icons/tabbar/route.svg',
   };
 }

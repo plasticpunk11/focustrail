@@ -9,6 +9,7 @@ import '../core/widgets/bottom_nav.dart';
 import '../data/providers.dart';
 import '../domain/models/app_state_data.dart';
 import '../features/explore/controller/explore_controller.dart';
+import '../features/journal/controller/journal_achievements_controller.dart';
 import '../features/onboarding/ui/onboarding_flow.dart';
 import 'overlay_host.dart';
 import 'plan_reminder_coordinator.dart';
@@ -36,6 +37,7 @@ class AppShell extends ConsumerWidget {
     );
     final bool showOnboarding =
         appState.valueOrNull?.hasSeenOnboarding == false;
+    final int journalClaimable = ref.watch(journalClaimableCountProvider);
 
     return PopScope(
       canPop: overlay.isEmpty && !showOnboarding,
@@ -66,6 +68,7 @@ class AppShell extends ConsumerWidget {
                 hidden:
                     navigationShell.currentIndex == AppTab.explore.index &&
                     exploreChromeHidden,
+                journalClaimableCount: journalClaimable,
               ),
             ),
             const Positioned.fill(child: OverlayHost()),
