@@ -174,6 +174,11 @@ class FocusSessionController
 
   DateTime get _now => _clock();
 
+  /// Toast / 结算错误等文案按当前 catalog 语言解析，避免在引擎层写死中文。
+  AppLocalizations get _l10n => lookupAppLocalizations(
+    ref.read(catalogLocaleProvider) ?? const Locale('zh'),
+  );
+
   bool get _screenAlwaysOn =>
       ref.read(settingsProvider).valueOrNull?.screenAlwaysOn ?? true;
 
@@ -311,7 +316,7 @@ class FocusSessionController
     if (index == null) return;
 
     final String name = route.milestones[index].name;
-    _toastTitle = '已抵达里程碑「$name」';
+    _toastTitle = _l10n.focusSessionMilestoneReached(name);
     _toastSubtitle = route.milestones[index].note;
 
     _audio.playMilestoneChime();
@@ -341,9 +346,7 @@ class FocusSessionController
               title: route.name,
               body: lookupAppLocalizations(
                 ref.read(catalogLocaleProvider) ?? const Locale('zh'),
-              ).notificationFocusTargetBody(
-                _engine.config.durationMinutes,
-              ),
+              ).notificationFocusTargetBody(_engine.config.durationMinutes),
             ),
       );
       return;
@@ -467,7 +470,6 @@ class FocusSessionController
           distractCount: _engine.distractCount,
           startedAtIso: _engine.startedAt.toUtc().toIso8601String(),
           abandoned: abandoned,
-
         ),
         now: _now,
       );
@@ -486,7 +488,7 @@ class FocusSessionController
     } on Object catch (error) {
       _settling = false;
       _finished = false;
-      _errorMessage = '结算失败：$error';
+      _errorMessage = _l10n.focusSessionSettleFailed('$error');
       _startTicker();
       state = _snapshot();
     }
@@ -514,10 +516,10 @@ class FocusSessionController
       pomodoroBreak: _engine.isPomodoroBreak,
       pomodoroPhaseLabel: _engine.isPomodoro
           ? (_engine.pomodoroPhase == PomodoroPhase.longBreak
-                ? '长歇'
+                ? _l10n.focusSessionPhaseLongBreak
                 : _engine.pomodoroPhase == PomodoroPhase.shortBreak
-                ? '歇脚'
-                : '行军')
+                ? _l10n.focusSessionPhaseShortBreak
+                : _l10n.focusSessionPhaseFocus)
           : '',
       pomodoroRemainingSeconds: _engine.isPomodoro
           ? _engine.pomodoroPhaseRemainingSeconds
@@ -540,6 +542,6 @@ class FocusSessionController
     for (final FocusTag tag in arg.catalog.focusTags) {
       if (tag.id == tagId) return tag.name;
     }
-    return '深度工作';
+    return _l10n.focusSessionDefaultTag;
   }
 }

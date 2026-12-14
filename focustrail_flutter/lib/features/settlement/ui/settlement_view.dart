@@ -66,7 +66,6 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
     final int streakDays =
         ref.watch(appStateProvider).valueOrNull?.streakDays ?? 0;
 
-
     return ColoredBox(
       color: tokens.bgCanvas,
       child: Stack(
@@ -197,7 +196,11 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
       _showMessage(l10n.settlementSavedToGallery);
     } on Object catch (error) {
       _showMessage(
-        l10n.settlementSaveFailed(error.toString()),
+        l10n.settlementSaveFailed(
+          error is GalleryPermissionDenied
+              ? l10n.galleryPermissionDenied
+              : error.toString(),
+        ),
         destructive: true,
       );
     } finally {
@@ -234,9 +237,7 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
       overlayControllerProvider.notifier,
     );
     overlay.closeIfContains<SettlementOverlay>();
-    context.go(
-      _result.justFinished ? AppTab.journal.path : AppTab.home.path,
-    );
+    context.go(_result.justFinished ? AppTab.journal.path : AppTab.home.path);
   }
 
   void _showMessage(String message, {bool destructive = false}) {
@@ -447,7 +448,6 @@ class _Stat extends StatelessWidget {
   }
 }
 
-
 class _MilestoneCard extends StatelessWidget {
   const _MilestoneCard({required this.result, required this.tokens});
 
@@ -504,7 +504,6 @@ class _MilestoneCard extends StatelessWidget {
     );
   }
 }
-
 
 class _PosterPreview extends StatelessWidget {
   const _PosterPreview({
@@ -665,4 +664,3 @@ class _BottomActions extends StatelessWidget {
     );
   }
 }
-

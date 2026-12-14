@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/core/overlay/overlay_controller.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
@@ -8,6 +7,7 @@ import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/user_settings.dart';
 import 'package:focustrail_flutter/domain/services/journal_store.dart';
 import 'package:focustrail_flutter/features/settings/ui/settings_view.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../../data/journal_repository_test.dart' show testJournalEditor;

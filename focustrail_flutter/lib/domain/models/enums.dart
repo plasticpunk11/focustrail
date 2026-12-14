@@ -238,7 +238,6 @@ enum TagColorKey implements WireEnum {
   }
 }
 
-
 /// 成就分类。
 enum AchievementCategory implements WireEnum {
   route('route'),
@@ -343,9 +342,4 @@ T _byWire<T extends Enum>(List<T> values, String wire, String label) {
 /// 让 [_byWire] 在泛型上能读取 wire 值。
 abstract interface class WireEnum {
   String get wire;
-}
-
-/// 给需要「空」语义的枚举提供 wire 名称。
-extension AmbientSoundTypeWire on AmbientSoundType {
-  bool get isNone => this == AmbientSoundType.none;
 }

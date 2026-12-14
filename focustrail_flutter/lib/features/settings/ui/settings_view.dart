@@ -10,6 +10,7 @@ import '../../../core/overlay/app_confirm.dart';
 import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/services/notification_permission.dart';
 import '../../../core/theme/design_tokens.dart';
+import '../../../core/theme/layout.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/app_sheet.dart';
@@ -26,7 +27,6 @@ import '../../../domain/models/user_settings.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/painting/export.dart';
 import '../controller/settings_controller.dart';
-import '../../../core/theme/layout.dart';
 
 /// 设置（视觉对齐 design-demo `renderSettings` 的 st-* 体系）。
 ///
@@ -208,6 +208,10 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                                     );
                                     return;
                                   }
+                                  // 文案在 await 之前取好：
+                                  // 后续分支不再跨异步边界读 context。
+                                  final String deniedText =
+                                      l10n.settingsReminderPermissionDenied;
                                   final NotificationPermissionStatus
                                   status = await ref
                                       .read(
@@ -225,13 +229,9 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                                     (UserSettings c) =>
                                         c.copyWith(scheduleEnabled: granted),
                                   );
-                                  if (!granted && mounted) {
-                                    _toast(
-                                      AppLocalizations.of(
-                                        context,
-                                      ).settingsReminderPermissionDenied,
-                                      destructive: true,
-                                    );
+                                  if (!mounted) return;
+                                  if (!granted) {
+                                    _toast(deniedText, destructive: true);
                                   }
                                 },
                               ),

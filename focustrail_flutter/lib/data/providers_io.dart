@@ -142,8 +142,7 @@ final StreamProvider<JournalCreativeStats> journalCreativeStatsProvider =
       (ref) => ref.watch(journalStoreProvider).watchCreativeStats(),
     );
 
-final StreamProvider<Map<String, DateTime>>
-journalClaimedAchievementsProvider =
+final StreamProvider<Map<String, DateTime>> journalClaimedAchievementsProvider =
     StreamProvider<Map<String, DateTime>>(
       (ref) => ref.watch(journalStoreProvider).watchClaimedAchievements(),
     );

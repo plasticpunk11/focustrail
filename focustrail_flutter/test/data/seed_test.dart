@@ -15,7 +15,6 @@ import 'package:focustrail_flutter/domain/models/focus_session.dart';
 import 'package:focustrail_flutter/domain/models/plan_item.dart';
 import 'package:focustrail_flutter/domain/models/trek.dart';
 
-
 import '../helpers/catalog_fixture.dart';
 import '../helpers/sqlite_native.dart';
 
@@ -112,7 +111,6 @@ void main() {
       final AppStateRow reset = await db.select(db.appState).getSingle();
       expect(reset.hasSeenOnboarding, isTrue);
     });
-
 
     test('内置标签保持 Web 顺序', () async {
       await DemoSeeder(db: db, catalog: catalog).seed(now: anchor);

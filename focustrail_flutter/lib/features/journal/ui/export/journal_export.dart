@@ -21,7 +21,9 @@ Future<Uint8List> captureJournalCanvas(
   }
   final RenderObject? renderObject = context.findRenderObject();
   if (renderObject is! RenderRepaintBoundary) {
-    throw const JournalExportException('Canvas boundary is not a RepaintBoundary');
+    throw const JournalExportException(
+      'Canvas boundary is not a RepaintBoundary',
+    );
   }
   await _waitForImages(context);
   final RenderRepaintBoundary boundary = renderObject;

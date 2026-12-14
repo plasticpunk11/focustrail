@@ -1,9 +1,9 @@
 import 'dart:io';
 
+import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/data/content/route_search_index.dart';
 import 'package:focustrail_flutter/domain/models/route.dart';
 import 'package:focustrail_flutter/features/explore/controller/explore_controller.dart';
-import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/catalog_fixture.dart';
 

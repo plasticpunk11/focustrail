@@ -38,11 +38,28 @@ Route _route({
     coordinates: const <LatLngPoint>[
       LatLngPoint(lat: 27.43, lng: 114.17, ele: 300),
     ],
-    milestones: milestones ??
+    milestones:
+        milestones ??
         const <Milestone>[
-          Milestone(name: '龙山村', km: 0, icon: MilestoneIcon.start, note: '起点村，补水最后机会'),
-          Milestone(name: '发云界', km: 6, icon: MilestoneIcon.pass, note: '十万亩草甸观景点'),
-          Milestone(name: '金顶', km: 13.5, icon: MilestoneIcon.peak, note: '白鹤峰峰顶，可看云海日出', isFinish: true),
+          Milestone(
+            name: '龙山村',
+            km: 0,
+            icon: MilestoneIcon.start,
+            note: '起点村，补水最后机会',
+          ),
+          Milestone(
+            name: '发云界',
+            km: 6,
+            icon: MilestoneIcon.pass,
+            note: '十万亩草甸观景点',
+          ),
+          Milestone(
+            name: '金顶',
+            km: 13.5,
+            icon: MilestoneIcon.peak,
+            note: '白鹤峰峰顶，可看云海日出',
+            isFinish: true,
+          ),
         ],
   );
 }
@@ -76,7 +93,10 @@ const NarrativeSegment _seg1 = NarrativeSegment(
 void main() {
   group('journal_trip_factory 派生映射', () {
     test('基本字段派生自 Route', () {
-      final TripData trip = buildJournalTripData(_route(), copy: journalTestCopy);
+      final TripData trip = buildJournalTripData(
+        _route(),
+        copy: journalTestCopy,
+      );
 
       expect(trip.id, 'wugongshan-classic');
       expect(trip.title, '武功山经典线');
@@ -92,7 +112,10 @@ void main() {
     });
 
     test('里程碑 → 途经点/城镇/日程（L1 规则：首 0 末 distanceKm）', () {
-      final TripData trip = buildJournalTripData(_route(), copy: journalTestCopy);
+      final TripData trip = buildJournalTripData(
+        _route(),
+        copy: journalTestCopy,
+      );
 
       expect(trip.routeStops.length, 3);
       expect(trip.routeStops.first.num, 1);
@@ -112,7 +135,10 @@ void main() {
     });
 
     test('dateLabel/dayNumber 跟随会话历史', () {
-      final TripData fresh = buildJournalTripData(_route(), copy: journalTestCopy);
+      final TripData fresh = buildJournalTripData(
+        _route(),
+        copy: journalTestCopy,
+      );
       expect(fresh.dayNumber, '1');
       expect(fresh.dateLabel, '待出发');
 
@@ -129,7 +155,11 @@ void main() {
     });
 
     test('叙事段驱动文案与照片池（去重、封面保底）', () {
-      final TripData trip = buildJournalTripData(_route(), segments: const <NarrativeSegment>[_seg0, _seg1], copy: journalTestCopy);
+      final TripData trip = buildJournalTripData(
+        _route(),
+        segments: const <NarrativeSegment>[_seg0, _seg1],
+        copy: journalTestCopy,
+      );
 
       expect(trip.editorialHeading, '石阶入竹林的安静起步');
       expect(trip.editorialProse, contains('石阶两旁全是高耸的翠竹'));
@@ -141,13 +171,19 @@ void main() {
 
       // 封面 + 2 段各 1 张（seg0 与 seg2 同源去重 → 不重复）。
       expect(trip.photos.length, 3);
-      expect(trip.photos.first.src, 'assets/images/route_cover_wugongshan-classic.jpg');
+      expect(
+        trip.photos.first.src,
+        'assets/images/route_cover_wugongshan-classic.jpg',
+      );
       expect(trip.photos.first.aspect, JournalPhotoAspect.square);
       expect(trip.photos[1].aspect, JournalPhotoAspect.landscape);
     });
 
     test('叙事段缺失时走结构兜底（纯函数对任意路线可用）', () {
-      final TripData trip = buildJournalTripData(_route(), copy: journalTestCopy);
+      final TripData trip = buildJournalTripData(
+        _route(),
+        copy: journalTestCopy,
+      );
 
       expect(trip.editorialHeading, '武功山经典线');
       expect(trip.editorialProse, contains('这条路线风景优美。'));
@@ -161,7 +197,10 @@ void main() {
     });
 
     test('地形映射三档', () {
-      expect(buildJournalTripData(_route(), copy: journalTestCopy).mapTerrain, TripMapTerrain.alpine);
+      expect(
+        buildJournalTripData(_route(), copy: journalTestCopy).mapTerrain,
+        TripMapTerrain.alpine,
+      );
       expect(
         buildJournalTripData(
           _route(terrain: <TerrainTag>[TerrainTag.forest, TerrainTag.creek]),
@@ -179,7 +218,11 @@ void main() {
     });
 
     test('JSON 往返稳定', () {
-      final TripData trip = buildJournalTripData(_route(), segments: const <NarrativeSegment>[_seg0, _seg1], copy: journalTestCopy);
+      final TripData trip = buildJournalTripData(
+        _route(),
+        segments: const <NarrativeSegment>[_seg0, _seg1],
+        copy: journalTestCopy,
+      );
       final TripData roundTrip = TripData.fromJson(trip.toJson());
       expect(roundTrip == trip, isTrue);
     });

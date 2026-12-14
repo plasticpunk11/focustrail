@@ -89,7 +89,6 @@ class TrailCatalog {
         ),
     };
 
-
     final DaypartsCatalog dayparts = daypartsJson == null
         ? DaypartsCatalog.empty
         : DaypartsCatalog.fromJson(daypartsJson);
@@ -124,7 +123,6 @@ class TrailCatalog {
   final List<MapRegionPreset> regionPresets;
   final Map<String, String> routeShortPlaceLabels;
 
-
   /// 时段/天气词池（P3-6）。
   final DaypartsCatalog dayparts;
 
@@ -144,11 +142,11 @@ class TrailCatalog {
 
   Route requireRoute(String routeId) {
     final Route? route = routeById(routeId);
-    if (route == null)
+    if (route == null) {
       throw StateError('未知路线: $routeId'); // i18n-ignore: 内部异常消息
+    }
     return route;
   }
-
 
   /// 取路线叙事段；缺失返回**空列表**（不再跨路线回落，D8）。
   /// 有无叙事由 `narrativesFor(id).isEmpty` 派生（B10：旧实现还会在
@@ -189,13 +187,15 @@ class TrailCatalog {
       for (final LatLngPoint point in route.coordinates) {
         if (point.lat < -90 || point.lat > 90) {
           errors.add(
+            // i18n-ignore: 内部异常消息
             '${route.id} 坐标 lat 越界: ${point.lat}',
-          ); // i18n-ignore: 内部异常消息
+          );
         }
         if (point.lng < -180 || point.lng > 180) {
           errors.add(
+            // i18n-ignore: 内部异常消息
             '${route.id} 坐标 lng 越界: ${point.lng}',
-          ); // i18n-ignore: 内部异常消息
+          );
         }
       }
       if (route.milestones.isEmpty) {
@@ -208,8 +208,9 @@ class TrailCatalog {
       for (int i = 1; i < route.milestones.length; i += 1) {
         if (route.milestones[i].km <= route.milestones[i - 1].km) {
           errors.add(
+            // i18n-ignore: 内部异常消息
             '${route.id} 里程碑 km 未严格递增（index $i）',
-          ); // i18n-ignore: 内部异常消息
+          );
         }
       }
       if (!route.milestones.last.isFinish) {
@@ -217,14 +218,14 @@ class TrailCatalog {
       }
       if (!route.coverImage.startsWith('assets/images/')) {
         errors.add(
+          // i18n-ignore: 内部异常消息
           '${route.id} 封面路径未映射为 asset: ${route.coverImage}',
-        ); // i18n-ignore: 内部异常消息
+        );
       }
       if (route.priceType.wire == 'iap' && route.priceYuan == null) {
         errors.add('${route.id} IAP 路线缺少 priceYuan'); // i18n-ignore: 内部异常消息
       }
     }
-
 
     narratives.forEach((String routeId, List<NarrativeSegment> list) {
       if (routeById(routeId) == null) {
@@ -246,8 +247,9 @@ class TrailCatalog {
             segment.reflectionHooks.isEmpty ||
             segment.photoCaptions.isEmpty) {
           errors.add(
+            // i18n-ignore: 内部异常消息
             '$routeId 叙事段存在空池: ${segment.placeLabel}',
-          ); // i18n-ignore: 内部异常消息
+          );
         }
       }
     });

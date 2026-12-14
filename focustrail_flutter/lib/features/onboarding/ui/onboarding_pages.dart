@@ -736,8 +736,9 @@ class _ConvertPageState extends OnbPageState<_ConvertPage> {
     final OnbPalette palette = OnbPalette.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment:
-          alignEnd ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+      crossAxisAlignment: alignEnd
+          ? CrossAxisAlignment.end
+          : CrossAxisAlignment.start,
       children: <Widget>[
         Row(
           mainAxisSize: MainAxisSize.min,
@@ -925,48 +926,46 @@ class _GracePageState extends OnbPageState<_GracePage> {
   @override
   int get timelineMs => 5600;
 
-  late final Animation<double> _dim = TweenSequence<double>(
-    <TweenSequenceItem<double>>[
-      TweenSequenceItem<double>(
-        tween: Tween<double>(
-          begin: 0,
-          end: 1,
-        ).chain(CurveTween(curve: Curves.easeInOut)),
-        weight: 8,
-      ),
-      TweenSequenceItem<double>(tween: ConstantTween<double>(1), weight: 38),
-      TweenSequenceItem<double>(
-        tween: Tween<double>(
-          begin: 1,
-          end: 0,
-        ).chain(CurveTween(curve: Curves.easeInOut)),
-        weight: 16,
-      ),
-      TweenSequenceItem<double>(tween: ConstantTween<double>(0), weight: 38),
-    ],
-  ).animate(timeline);
+  late final Animation<double> _dim =
+      TweenSequence<double>(<TweenSequenceItem<double>>[
+        TweenSequenceItem<double>(
+          tween: Tween<double>(
+            begin: 0,
+            end: 1,
+          ).chain(CurveTween(curve: Curves.easeInOut)),
+          weight: 8,
+        ),
+        TweenSequenceItem<double>(tween: ConstantTween<double>(1), weight: 38),
+        TweenSequenceItem<double>(
+          tween: Tween<double>(
+            begin: 1,
+            end: 0,
+          ).chain(CurveTween(curve: Curves.easeInOut)),
+          weight: 16,
+        ),
+        TweenSequenceItem<double>(tween: ConstantTween<double>(0), weight: 38),
+      ]).animate(timeline);
 
-  late final Animation<double> _haloOpacity = TweenSequence<double>(
-    <TweenSequenceItem<double>>[
-      TweenSequenceItem<double>(tween: ConstantTween<double>(0), weight: 12),
-      TweenSequenceItem<double>(
-        tween: Tween<double>(
-          begin: 0,
-          end: 1,
-        ).chain(CurveTween(curve: Curves.easeOut)),
-        weight: 12,
-      ),
-      TweenSequenceItem<double>(tween: ConstantTween<double>(1), weight: 26),
-      TweenSequenceItem<double>(
-        tween: Tween<double>(
-          begin: 1,
-          end: 0,
-        ).chain(CurveTween(curve: Curves.easeIn)),
-        weight: 16,
-      ),
-      TweenSequenceItem<double>(tween: ConstantTween<double>(0), weight: 34),
-    ],
-  ).animate(timeline);
+  late final Animation<double> _haloOpacity =
+      TweenSequence<double>(<TweenSequenceItem<double>>[
+        TweenSequenceItem<double>(tween: ConstantTween<double>(0), weight: 12),
+        TweenSequenceItem<double>(
+          tween: Tween<double>(
+            begin: 0,
+            end: 1,
+          ).chain(CurveTween(curve: Curves.easeOut)),
+          weight: 12,
+        ),
+        TweenSequenceItem<double>(tween: ConstantTween<double>(1), weight: 26),
+        TweenSequenceItem<double>(
+          tween: Tween<double>(
+            begin: 1,
+            end: 0,
+          ).chain(CurveTween(curve: Curves.easeIn)),
+          weight: 16,
+        ),
+        TweenSequenceItem<double>(tween: ConstantTween<double>(0), weight: 34),
+      ]).animate(timeline);
 
   late final Animation<double> _haloScale = TweenSequence<double>(
     <TweenSequenceItem<double>>[
@@ -983,27 +982,26 @@ class _GracePageState extends OnbPageState<_GracePage> {
     ],
   ).animate(timeline);
 
-  late final Animation<double> _chipOpacity = TweenSequence<double>(
-    <TweenSequenceItem<double>>[
-      TweenSequenceItem<double>(tween: ConstantTween<double>(0), weight: 14),
-      TweenSequenceItem<double>(
-        tween: Tween<double>(
-          begin: 0,
-          end: 1,
-        ).chain(CurveTween(curve: Curves.easeOut)),
-        weight: 8,
-      ),
-      TweenSequenceItem<double>(tween: ConstantTween<double>(1), weight: 28),
-      TweenSequenceItem<double>(
-        tween: Tween<double>(
-          begin: 1,
-          end: 0,
-        ).chain(CurveTween(curve: Curves.easeIn)),
-        weight: 10,
-      ),
-      TweenSequenceItem<double>(tween: ConstantTween<double>(0), weight: 40),
-    ],
-  ).animate(timeline);
+  late final Animation<double> _chipOpacity =
+      TweenSequence<double>(<TweenSequenceItem<double>>[
+        TweenSequenceItem<double>(tween: ConstantTween<double>(0), weight: 14),
+        TweenSequenceItem<double>(
+          tween: Tween<double>(
+            begin: 0,
+            end: 1,
+          ).chain(CurveTween(curve: Curves.easeOut)),
+          weight: 8,
+        ),
+        TweenSequenceItem<double>(tween: ConstantTween<double>(1), weight: 28),
+        TweenSequenceItem<double>(
+          tween: Tween<double>(
+            begin: 1,
+            end: 0,
+          ).chain(CurveTween(curve: Curves.easeIn)),
+          weight: 10,
+        ),
+        TweenSequenceItem<double>(tween: ConstantTween<double>(0), weight: 40),
+      ]).animate(timeline);
 
   /// 进度条停在原处（60%），不回到起点——这正是本页要说的事。
   late final Animation<double> _bar = const AlwaysStoppedAnimation<double>(0.6);
@@ -1489,8 +1487,7 @@ class _CollectPageState extends OnbPageState<_CollectPage> {
                                           size: 58,
                                           press: _stamp,
                                           icon: LucideIcons.mountain,
-                                          label:
-                                              l10n.onboardingCollectStamp,
+                                          label: l10n.onboardingCollectStamp,
                                           background: palette.paperDeep,
                                         ),
                                       ],
@@ -1560,10 +1557,7 @@ class _CollectPageState extends OnbPageState<_CollectPage> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
       child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: children,
-        ),
+        child: Column(mainAxisSize: MainAxisSize.min, children: children),
       ),
     );
   }
@@ -1702,7 +1696,9 @@ class _PrivacyPageState extends OnbPageState<_PrivacyPage> {
                                   opacity: t,
                                   child: CustomPaint(
                                     size: const Size(22, 28),
-                                    painter: _FlagPainter(color: palette.accent),
+                                    painter: _FlagPainter(
+                                      color: palette.accent,
+                                    ),
                                   ),
                                 );
                               },
@@ -1799,9 +1795,7 @@ class _PrivacyPageState extends OnbPageState<_PrivacyPage> {
         padding: const EdgeInsets.symmetric(vertical: 13),
         decoration: divided
             ? BoxDecoration(
-                border: Border(
-                  top: BorderSide(color: palette.hairlineSoft),
-                ),
+                border: Border(top: BorderSide(color: palette.hairlineSoft)),
               )
             : null,
         child: Row(
@@ -1898,7 +1892,6 @@ class _BeginPage extends StatefulWidget {
 }
 
 class _BeginPageState extends OnbPageState<_BeginPage> {
-
   @override
   int get timelineMs => 3000;
 

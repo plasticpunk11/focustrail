@@ -34,9 +34,9 @@ void main() {
     );
     if (!enabled) return;
 
-    Directory('test/features/journal/journal-evidence').createSync(
-      recursive: true,
-    );
+    Directory(
+      'test/features/journal/journal-evidence',
+    ).createSync(recursive: true);
     await setJournalSurface(tester);
     await _loadFonts();
 
@@ -239,7 +239,10 @@ void main() {
     for (final MapEntry<String, Locale> entry in <String, Locale>{
       'en': const Locale('en'),
       'ja': const Locale('ja'),
-      'zh-hant': const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
+      'zh-hant': const Locale.fromSubtags(
+        languageCode: 'zh',
+        scriptCode: 'Hant',
+      ),
     }.entries) {
       await tester.pumpWidget(
         journalTestApp(

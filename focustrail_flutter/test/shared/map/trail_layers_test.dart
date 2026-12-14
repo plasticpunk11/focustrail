@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
+import 'package:focustrail_flutter/domain/models/map_region.dart';
 import 'package:focustrail_flutter/domain/models/route.dart';
 import 'package:focustrail_flutter/shared/map/trail_layers.dart';
 
@@ -42,11 +43,7 @@ void main() {
       0,
       (int sum, Route route) => sum + (routeIsLoop(route) ? 1 : 2),
     );
-    expect(
-      covered,
-      expectedEndpoints,
-      reason: '每条路线覆盖起点与终点（环线仅 1 个起止合一）',
-    );
+    expect(covered, expectedEndpoints, reason: '每条路线覆盖起点与终点（环线仅 1 个起止合一）');
   });
 
   test('选中路线永远单独成点，不被聚合吞掉', () {
@@ -135,10 +132,72 @@ void main() {
     expect(total, routes.length);
     for (final TrailMarkerSpec c in caps) {
       expect(c.kind, TrailMarkerKind.regionCapsule);
-      expect(c.label, isNotNull);
+      // 已登记大区只带稳定 id（展示名由 UI 按 l10n 解析），
+      // 未登记大区的国家胶囊才带内容层国家名。
+      expect(c.region != null || c.label != null, isTrue);
       expect(c.boundsMinLat, isNotNull);
       expect(c.boundsMinLat! <= c.boundsMaxLat!, isTrue);
       expect(c.boundsMinLng! <= c.boundsMaxLng!, isTrue);
+    }
+  });
+
+  test('地区胶囊：大区分组只依赖 countryCode，不随内容层国名变化', () {
+    List<String> idsFor(Route Function(Route route) rename) {
+      final List<Route> localized = routes
+          .map((Route route) => rename(route))
+          .toList(growable: false);
+      final List<TrailMarkerSpec> caps = buildRegionCapsuleMarkers(
+        routes: localized,
+      );
+      final int total = caps.fold<int>(
+        0,
+        (int sum, TrailMarkerSpec c) => sum + (c.clusterCount ?? 0),
+      );
+      expect(total, routes.length);
+      return caps.map((TrailMarkerSpec c) => c.id).toList(growable: false)
+        ..sort();
+    }
+
+    // 同一份数据，内容层把 country 翻成 en / zh_Hant 形态：
+    // 聚合 id 与条数必须完全一致，否则 Z0 会退化成国家胶囊且 id 随 locale 漂移。
+    final List<String> zh = idsFor((Route route) => route);
+    final List<String> en = idsFor(
+      (Route route) => route.copyWith(country: 'Country ${route.countryCode}'),
+    );
+    final List<String> hant = idsFor(
+      (Route route) => route.copyWith(country: '國家 ${route.countryCode}'),
+    );
+    expect(en, zh);
+    expect(hant, zh);
+    // 17 个国家聚合为 8 个大区。
+    expect(zh, hasLength(8));
+    expect(
+      zh,
+      containsAll(<String>[
+        'region-china',
+        'region-japan',
+        'region-northAmerica',
+        'region-europe',
+        'region-oceania',
+        'region-southAmerica',
+        'region-africa',
+        'region-himalaya',
+      ]),
+    );
+  });
+
+  test('catalog 内所有路线都有可解析大区的 countryCode', () {
+    for (final Route route in routes) {
+      expect(
+        route.resolvedCountryCode,
+        isNotEmpty,
+        reason: '${route.id} 缺少 countryCode，Z0 聚合会退化成国家胶囊',
+      );
+      expect(
+        MapRegion.fromCountryCode(route.resolvedCountryCode),
+        isNotNull,
+        reason: '${route.id} 的 countryCode 未登记进 MapRegion',
+      );
     }
   });
 

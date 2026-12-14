@@ -79,7 +79,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,7 +88,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -140,12 +143,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'加载中'**
   String get commonLoading;
-
-  /// No description provided for @commonPleaseSelect.
-  ///
-  /// In zh, this message translates to:
-  /// **'请选择'**
-  String get commonPleaseSelect;
 
   /// No description provided for @commonOptions.
   ///
@@ -1659,41 +1656,11 @@ abstract class AppLocalizations {
   /// **'专注'**
   String get focusDefaultTagName;
 
-  /// No description provided for @notificationFocusTargetTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'FocusTrail · 本程目标已达成'**
-  String get notificationFocusTargetTitle;
-
   /// No description provided for @notificationFocusTargetBody.
   ///
   /// In zh, this message translates to:
   /// **'已完成 {minutes} 分钟专注，点击结算或继续前行。'**
   String notificationFocusTargetBody(int minutes);
-
-  /// No description provided for @notificationPlanReminderTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'🌿 该出发了 · {title}'**
-  String notificationPlanReminderTitle(String title);
-
-  /// No description provided for @notificationPlanReminderTitleUntitled.
-  ///
-  /// In zh, this message translates to:
-  /// **'🌿 该出发了'**
-  String get notificationPlanReminderTitleUntitled;
-
-  /// No description provided for @notificationPlanReminderBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'{title} · {minutes} 分钟，点按开始专注。'**
-  String notificationPlanReminderBody(String title, int minutes);
-
-  /// No description provided for @notificationPlanReminderBodyUntitled.
-  ///
-  /// In zh, this message translates to:
-  /// **'{minutes} 分钟，点按开始专注。'**
-  String notificationPlanReminderBodyUntitled(int minutes);
 
   /// No description provided for @commonReset.
   ///
@@ -1872,14 +1839,8 @@ abstract class AppLocalizations {
   /// No description provided for @exploreTrailPreview.
   ///
   /// In zh, this message translates to:
-  /// **'真实轨迹预览'**
+  /// **'路线轨迹'**
   String get exploreTrailPreview;
-
-  /// No description provided for @exploreTapToLocate.
-  ///
-  /// In zh, this message translates to:
-  /// **'点节点定位'**
-  String get exploreTapToLocate;
 
   /// No description provided for @exploreMilestonesCount.
   ///
@@ -1956,7 +1917,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreGoUnlock.
   ///
   /// In zh, this message translates to:
-  /// **'去解锁'**
+  /// **'解锁路线'**
   String get exploreGoUnlock;
 
   /// No description provided for @exploreMyProgress.
@@ -2034,19 +1995,19 @@ abstract class AppLocalizations {
   /// No description provided for @exploreHikeAgain.
   ///
   /// In zh, this message translates to:
-  /// **'再次徒步（重走此路）'**
+  /// **'重走此路线'**
   String get exploreHikeAgain;
 
   /// No description provided for @exploreResumeFromCheckpoint.
   ///
   /// In zh, this message translates to:
-  /// **'从断点继续出发'**
-  String get exploreResumeFromCheckpoint;
+  /// **'继续徒步 · 已走 {distance}'**
+  String exploreResumeFromCheckpoint(String distance);
 
   /// No description provided for @exploreStartFromHere.
   ///
   /// In zh, this message translates to:
-  /// **'从这里出发'**
+  /// **'开始徒步此路线'**
   String get exploreStartFromHere;
 
   /// No description provided for @exploreUpgradePro.
@@ -2193,18 +2154,6 @@ abstract class AppLocalizations {
   /// **'今日日程 · {count} 项 · 完成 {done}'**
   String homeScheduleSummary(int count, int done);
 
-  /// No description provided for @homeNextSchedule.
-  ///
-  /// In zh, this message translates to:
-  /// **'下一项 · {title} · {time}'**
-  String homeNextSchedule(String title, String time);
-
-  /// No description provided for @homeDepart.
-  ///
-  /// In zh, this message translates to:
-  /// **'出发'**
-  String get homeDepart;
-
   /// No description provided for @homeViewSchedule.
   ///
   /// In zh, this message translates to:
@@ -2264,24 +2213,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'—— 编辑手记'**
   String get homeEditorsNote;
-
-  /// No description provided for @homeOrphanSnapshotTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'发现无法恢复的未结算记录'**
-  String get homeOrphanSnapshotTitle;
-
-  /// No description provided for @homeOrphanSnapshotBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'该路线已从目录中移除（{routeId}），记录不再可恢复，可清理后继续。'**
-  String homeOrphanSnapshotBody(String routeId);
-
-  /// No description provided for @homeOrphanSnapshotDiscard.
-  ///
-  /// In zh, this message translates to:
-  /// **'清理记录'**
-  String get homeOrphanSnapshotDiscard;
 
   /// No description provided for @homePendingFocusDetected.
   ///
@@ -2547,24 +2478,6 @@ abstract class AppLocalizations {
   /// **'山行者'**
   String get settingsDefaultNickname;
 
-  /// No description provided for @storyComingSoon.
-  ///
-  /// In zh, this message translates to:
-  /// **'叙事筹备中'**
-  String get storyComingSoon;
-
-  /// No description provided for @storyComingSoonHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'这条路线的手记与照片文案仍在筹备，完成后会随更新自动补齐。'**
-  String get storyComingSoonHint;
-
-  /// 占位符与复数示例：中文无语数变化，统一走 other
-  ///
-  /// In zh, this message translates to:
-  /// **'{count, plural, other{今日 {count} 次专注}}'**
-  String focusSessionsToday(num count);
-
   /// No description provided for @commonDone.
   ///
   /// In zh, this message translates to:
@@ -2600,12 +2513,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'分享'**
   String get commonShare;
-
-  /// No description provided for @commonExpand.
-  ///
-  /// In zh, this message translates to:
-  /// **'展开'**
-  String get commonExpand;
 
   /// No description provided for @commonCollapse.
   ///
@@ -2882,12 +2789,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'路线不存在或已下架'**
   String get focusSessionRouteMissing;
-
-  /// No description provided for @focusSessionMomentSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'{count, plural, other{已记 {count} 段随笔 · 拍下 {count} 张照片}}'**
-  String focusSessionMomentSummary(int count);
 
   /// No description provided for @focusSessionOvertime.
   ///
@@ -4890,12 +4791,6 @@ abstract class AppLocalizations {
   /// **'保存失败，请重试'**
   String get commonSaveFailed;
 
-  /// No description provided for @commonDeleteFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'删除失败，请重试'**
-  String get commonDeleteFailed;
-
   /// No description provided for @commonSave.
   ///
   /// In zh, this message translates to:
@@ -6030,23 +5925,11 @@ abstract class AppLocalizations {
   /// **'路线不存在或已下架'**
   String get partyCreateMissingRoute;
 
-  /// No description provided for @partyWaitingExpired.
-  ///
-  /// In zh, this message translates to:
-  /// **'房间已超时关闭，可重新发起'**
-  String get partyWaitingExpired;
-
   /// No description provided for @partyWaitingCodeCopied.
   ///
   /// In zh, this message translates to:
   /// **'邀请码已复制'**
   String get partyWaitingCodeCopied;
-
-  /// No description provided for @partyWaitingShareGenerated.
-  ///
-  /// In zh, this message translates to:
-  /// **'分享功能即将上线，可先复制邀请码'**
-  String get partyWaitingShareGenerated;
 
   /// No description provided for @partyWaitingInvalid.
   ///
@@ -6510,18 +6393,6 @@ abstract class AppLocalizations {
   /// **'今天，你们一起走了 {distance}'**
   String posterPartyFooter(String distance);
 
-  /// No description provided for @posterPartyFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'结伴合影生成失败'**
-  String get posterPartyFailed;
-
-  /// No description provided for @posterPostcardCollector.
-  ///
-  /// In zh, this message translates to:
-  /// **'采集者：{nickname}'**
-  String posterPostcardCollector(String nickname);
-
   /// No description provided for @posterDateYmd.
   ///
   /// In zh, this message translates to:
@@ -6569,6 +6440,36 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'在{place}停了一会儿 · 拍下一张，记了几行（结束后可看）'**
   String focusMomentWhisper(String place);
+
+  /// No description provided for @galleryPermissionDenied.
+  ///
+  /// In zh, this message translates to:
+  /// **'未获得相册保存权限'**
+  String get galleryPermissionDenied;
+
+  /// 演示机器人队友昵称（专名）。zh_Hant 用「阿藍」，因 TC 字体子集未收录「嵐」
+  ///
+  /// In zh, this message translates to:
+  /// **'阿岚'**
+  String get partyRobotAlan;
+
+  /// No description provided for @partyRobotXiaoye.
+  ///
+  /// In zh, this message translates to:
+  /// **'小野'**
+  String get partyRobotXiaoye;
+
+  /// No description provided for @partyRobotAche.
+  ///
+  /// In zh, this message translates to:
+  /// **'阿澈'**
+  String get partyRobotAche;
+
+  /// No description provided for @partyWaitingShareReady.
+  ///
+  /// In zh, this message translates to:
+  /// **'已生成分享链接'**
+  String get partyWaitingShareReady;
 }
 
 class _AppLocalizationsDelegate

@@ -84,4 +84,3 @@ String displayNickname(AppLocalizations l10n, String? raw) {
   final String trimmed = (raw ?? '').trim();
   return trimmed.isEmpty ? l10n.settingsDefaultNickname : trimmed;
 }
-

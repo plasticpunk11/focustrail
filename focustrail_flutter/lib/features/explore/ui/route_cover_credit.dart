@@ -13,6 +13,10 @@ class RouteCoverCredit {
   final String? sourceUrl;
 
   String get summary => '$author · $license · $source';
+
+  /// 页面署名行展示用：CC BY* 等要求保留作者署名的许可显示完整信息；
+  /// Pexels / CC0 / Public Domain 等不要求作者署名的只列来源（一行）。
+  String get displaySummary => license.startsWith('CC BY') ? summary : source;
 }
 
 /// routeId → 封面照片署名。

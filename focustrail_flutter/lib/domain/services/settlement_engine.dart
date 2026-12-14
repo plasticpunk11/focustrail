@@ -102,7 +102,6 @@ class SettlementEngine {
       .map((int idx) => route.milestones[idx])
       .toList(growable: false);
 
-
   /// 当日累计分钟（`prev + round(effective/60)`）。
   int nextDailyMinutes({
     required int prevMinutes,

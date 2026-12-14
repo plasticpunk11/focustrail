@@ -78,7 +78,7 @@ void main() {
       overlay.open(
         FocusSessionOverlay(
           routeId: routeId,
-          config: DepartureConfig(
+          config: const DepartureConfig(
             durationMinutes: 1,
             timerMode: TimerMode.countdown,
             tagId: 'tag-work',

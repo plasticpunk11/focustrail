@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 /// 临时镜头调试面板：拖动 zoom / tilt 实时预览专注页相机，确认后删除。
+///
+/// 仅开发调试使用，不面向终端用户，文案统一 `i18n-ignore`，不进 ARB。
 class DebugCameraPanel extends StatelessWidget {
   const DebugCameraPanel({
     super.key,
@@ -46,6 +48,7 @@ class DebugCameraPanel extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
               const Text(
+                // i18n-ignore: 仅开发调试面板
                 '镜头调试 · 临时',
                 style: TextStyle(
                   color: Color(0xFFF2F4F7),
@@ -59,6 +62,7 @@ class DebugCameraPanel extends StatelessWidget {
                 child: const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   child: Text(
+                    // i18n-ignore: 仅开发调试面板
                     '复位',
                     style: TextStyle(color: Color(0xFF9AA4B2), fontSize: 12),
                   ),
@@ -68,6 +72,7 @@ class DebugCameraPanel extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           _SliderRow(
+            // i18n-ignore: 仅开发调试面板
             label: '缩放 zoom',
             readout: zoom.toStringAsFixed(2),
             value: zoom,
@@ -77,6 +82,7 @@ class DebugCameraPanel extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           _SliderRow(
+            // i18n-ignore: 仅开发调试面板
             label: '俯仰 tilt',
             readout: '${tilt.toStringAsFixed(0)}°',
             value: tilt,
@@ -86,6 +92,7 @@ class DebugCameraPanel extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           const Text(
+            // i18n-ignore: 仅开发调试面板
             '满意后把这两个数值回填到\nFocusCamera.zoomForRoute / tilt',
             style: TextStyle(
               color: Color(0xFF7F8896),

@@ -10,7 +10,6 @@ import 'package:focustrail_flutter/domain/models/trek.dart';
 import 'package:focustrail_flutter/domain/models/trip_photo.dart';
 import 'package:focustrail_flutter/domain/models/user_settings.dart';
 
-
 /// 每个变体都应改变相等性；同时覆盖 copyWith 的全字段回落分支。
 void expectChanged<T extends Object>(T base, List<T> variants) {
   expect(base.hashCode, isA<int>());
@@ -22,7 +21,6 @@ void expectChanged<T extends Object>(T base, List<T> variants) {
 
 void main() {
   group('模型全字段 copyWith / 相等性分支', () {
-
     test('DepartureConfig + AmbientMixLevels', () {
       const DepartureConfig base = DepartureConfig(
         durationMinutes: 25,

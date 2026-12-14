@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../data/providers.dart';
-import '../../../domain/services/journal_store.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/user_settings.dart';
+import '../../../domain/services/journal_store.dart';
 
 /// 设置页持久化动作集合。
 ///

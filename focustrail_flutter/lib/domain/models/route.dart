@@ -73,8 +73,9 @@ class Route {
     this.priceYuan,
   }) : assert(
          difficulty >= 1 && difficulty <= 5,
+         // i18n-ignore: 内部异常消息
          '难度必须为 1..5',
-       ); // i18n-ignore: 内部异常消息
+       );
 
   factory Route.fromJson(Map<String, dynamic> json) => Route(
     id: jsonString(json['id'], 'route.id'),
@@ -127,7 +128,6 @@ class Route {
     milestones: jsonList(json['milestones'], 'route.milestones')
         .map((Object? e) => Milestone.fromJson(jsonMap(e, 'milestones[]')))
         .toList(growable: false),
-
   );
 
   final String id;
@@ -165,7 +165,6 @@ class Route {
   final List<LatLngPoint> coordinates;
   final List<Milestone> milestones;
 
-
   /// 逻辑判断使用的国家码；旧数据缺字段时为空（不参与国内/海外判定）。
   String get resolvedCountryCode => countryCode ?? '';
 
@@ -201,7 +200,6 @@ class Route {
     'disclaimer': disclaimer,
     'coordinates': coordinates.map((LatLngPoint p) => p.toJson()).toList(),
     'milestones': milestones.map((Milestone m) => m.toJson()).toList(),
-
   };
 
   Route copyWith({
@@ -228,7 +226,6 @@ class Route {
     String? disclaimer,
     List<LatLngPoint>? coordinates,
     List<Milestone>? milestones,
-
   }) => Route(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -253,7 +250,6 @@ class Route {
     disclaimer: disclaimer ?? this.disclaimer,
     coordinates: coordinates ?? this.coordinates,
     milestones: milestones ?? this.milestones,
-
   );
 
   @override

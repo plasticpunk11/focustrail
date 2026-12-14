@@ -51,9 +51,13 @@ void main() {
         route: route,
         members: members,
         teamTotalMeters: 12400,
-        partnerCount: 4,
         progressPct: 62.4,
-        date: DateTime(2026, 12, 3),
+        copy: const PartyPosterCopy(
+          label: '结伴合影 · PARTY TREK',
+          meta: '2026.12.03  ·  4 人同行  ·  12.4km',
+          progress: '队伍总里程 · 队伍进度 62.4%',
+          footer: '今天，你们一起走了 12.40 km',
+        ),
       ),
     );
     expect(bytes, isNotNull);

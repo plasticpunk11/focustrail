@@ -3,7 +3,6 @@ library;
 
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/core/theme/design_tokens.dart';
@@ -12,6 +11,7 @@ import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
 import 'package:focustrail_flutter/shared/painting/elevation_profile_painter.dart';
 import 'package:focustrail_flutter/shared/painting/share_poster_painter.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../helpers/catalog_fixture.dart';
 
@@ -85,7 +85,6 @@ void main() {
       matchesGoldenFile('goldens/elevation_profile_light.png'),
     );
   });
-
 
   testWidgets('分享海报 720×960', (WidgetTester tester) async {
     final FocusSession session = FocusSession(

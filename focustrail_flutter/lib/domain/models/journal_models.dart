@@ -24,7 +24,8 @@ enum JournalPaperStyle implements WireEnum {
   @override
   final String wire;
 
-  static JournalPaperStyle fromWire(String value) => _journalByWire(values, value, 'JournalPaperStyle');
+  static JournalPaperStyle fromWire(String value) =>
+      _journalByWire(values, value, 'JournalPaperStyle');
 }
 
 /// 字体风格（4 种）。
@@ -39,7 +40,8 @@ enum JournalFontStyle implements WireEnum {
   @override
   final String wire;
 
-  static JournalFontStyle fromWire(String value) => _journalByWire(values, value, 'JournalFontStyle');
+  static JournalFontStyle fromWire(String value) =>
+      _journalByWire(values, value, 'JournalFontStyle');
 }
 
 /// 照片相框样式（7 种）。
@@ -57,7 +59,8 @@ enum JournalPhotoFrameStyle implements WireEnum {
   @override
   final String wire;
 
-  static JournalPhotoFrameStyle fromWire(String value) => _journalByWire(values, value, 'JournalPhotoFrameStyle');
+  static JournalPhotoFrameStyle fromWire(String value) =>
+      _journalByWire(values, value, 'JournalPhotoFrameStyle');
 }
 
 /// 胶带样式（4 种）。
@@ -72,7 +75,8 @@ enum JournalTapeStyle implements WireEnum {
   @override
   final String wire;
 
-  static JournalTapeStyle fromWire(String value) => _journalByWire(values, value, 'JournalTapeStyle');
+  static JournalTapeStyle fromWire(String value) =>
+      _journalByWire(values, value, 'JournalTapeStyle');
 }
 
 /// 版式模板（10 种；`postcardCutout` 会被引擎归一化为 `vintagePostcard`）。
@@ -93,7 +97,8 @@ enum JournalTemplateId implements WireEnum {
   @override
   final String wire;
 
-  static JournalTemplateId fromWire(String value) => _journalByWire(values, value, 'JournalTemplateId');
+  static JournalTemplateId fromWire(String value) =>
+      _journalByWire(values, value, 'JournalTemplateId');
 }
 
 /// 模板流派（反相似洗牌用）。
@@ -108,7 +113,8 @@ enum JournalTemplateGenre implements WireEnum {
   @override
   final String wire;
 
-  static JournalTemplateGenre fromWire(String value) => _journalByWire(values, value, 'JournalTemplateGenre');
+  static JournalTemplateGenre fromWire(String value) =>
+      _journalByWire(values, value, 'JournalTemplateGenre');
 }
 
 /// 标题徽章变体。
@@ -123,7 +129,8 @@ enum JournalHeaderVariant implements WireEnum {
   @override
   final String wire;
 
-  static JournalHeaderVariant fromWire(String value) => _journalByWire(values, value, 'JournalHeaderVariant');
+  static JournalHeaderVariant fromWire(String value) =>
+      _journalByWire(values, value, 'JournalHeaderVariant');
 }
 
 /// 涂鸦/贴纸图案（11 种）。
@@ -145,7 +152,8 @@ enum JournalDoodleKind implements WireEnum {
   @override
   final String wire;
 
-  static JournalDoodleKind fromWire(String value) => _journalByWire(values, value, 'JournalDoodleKind');
+  static JournalDoodleKind fromWire(String value) =>
+      _journalByWire(values, value, 'JournalDoodleKind');
 }
 
 /// 手账地图地形（影响 RouteMapCard 的程序化底纹）。
@@ -159,7 +167,8 @@ enum TripMapTerrain implements WireEnum {
   @override
   final String wire;
 
-  static TripMapTerrain fromWire(String value) => _journalByWire(values, value, 'TripMapTerrain');
+  static TripMapTerrain fromWire(String value) =>
+      _journalByWire(values, value, 'TripMapTerrain');
 }
 
 /// 看点列表的项目符号。
@@ -173,7 +182,8 @@ enum JournalBulletStyle implements WireEnum {
   @override
   final String wire;
 
-  static JournalBulletStyle fromWire(String value) => _journalByWire(values, value, 'JournalBulletStyle');
+  static JournalBulletStyle fromWire(String value) =>
+      _journalByWire(values, value, 'JournalBulletStyle');
 }
 
 /// 极简短句对齐方式。
@@ -186,7 +196,8 @@ enum JournalCaptionAlign implements WireEnum {
   @override
   final String wire;
 
-  static JournalCaptionAlign fromWire(String value) => _journalByWire(values, value, 'JournalCaptionAlign');
+  static JournalCaptionAlign fromWire(String value) =>
+      _journalByWire(values, value, 'JournalCaptionAlign');
 }
 
 /// 便签底色。
@@ -200,7 +211,8 @@ enum JournalStickyTone implements WireEnum {
   @override
   final String wire;
 
-  static JournalStickyTone fromWire(String value) => _journalByWire(values, value, 'JournalStickyTone');
+  static JournalStickyTone fromWire(String value) =>
+      _journalByWire(values, value, 'JournalStickyTone');
 }
 
 /// 照片纵横比。
@@ -213,7 +225,8 @@ enum JournalPhotoAspect implements WireEnum {
   @override
   final String wire;
 
-  static JournalPhotoAspect fromWire(String value) => _journalByWire(values, value, 'JournalPhotoAspect');
+  static JournalPhotoAspect fromWire(String value) =>
+      _journalByWire(values, value, 'JournalPhotoAspect');
 }
 
 /// 模板线框骨架（蓝图元数据）。
@@ -233,7 +246,8 @@ enum JournalTemplateWireframe implements WireEnum {
   @override
   final String wire;
 
-  static JournalTemplateWireframe fromWire(String value) => _journalByWire(values, value, 'JournalTemplateWireframe');
+  static JournalTemplateWireframe fromWire(String value) =>
+      _journalByWire(values, value, 'JournalTemplateWireframe');
 }
 
 T _journalByWire<T extends Enum>(List<T> values, String wire, String label) {
@@ -261,13 +275,14 @@ class JournalRouteStop {
     this.labelSide,
   });
 
-  factory JournalRouteStop.fromJson(Map<String, dynamic> json) => JournalRouteStop(
-    num: jsonInt(json['num'], 'routeStop.num'),
-    name: jsonString(json['name'], 'routeStop.name'),
-    x: jsonDouble(json['x'], 'routeStop.x'),
-    y: jsonDouble(json['y'], 'routeStop.y'),
-    labelSide: jsonStringOrNull(json['labelSide'], 'routeStop.labelSide'),
-  );
+  factory JournalRouteStop.fromJson(Map<String, dynamic> json) =>
+      JournalRouteStop(
+        num: jsonInt(json['num'], 'routeStop.num'),
+        name: jsonString(json['name'], 'routeStop.name'),
+        x: jsonDouble(json['x'], 'routeStop.x'),
+        y: jsonDouble(json['y'], 'routeStop.y'),
+        labelSide: jsonStringOrNull(json['labelSide'], 'routeStop.labelSide'),
+      );
 
   final int num;
   final String name;
@@ -314,11 +329,18 @@ class JournalMapTown {
   final double x;
   final double y;
 
-  Map<String, dynamic> toJson() => <String, dynamic>{'name': name, 'x': x, 'y': y};
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'name': name,
+    'x': x,
+    'y': y,
+  };
 
   @override
   bool operator ==(Object other) =>
-      other is JournalMapTown && other.name == name && other.x == x && other.y == y;
+      other is JournalMapTown &&
+      other.name == name &&
+      other.x == x &&
+      other.y == y;
 
   @override
   int get hashCode => deepHash(<Object?>[name, x, y]);
@@ -326,19 +348,28 @@ class JournalMapTown {
 
 /// 日程条目。
 class JournalScheduleItem {
-  const JournalScheduleItem({required this.time, required this.title, required this.sub});
+  const JournalScheduleItem({
+    required this.time,
+    required this.title,
+    required this.sub,
+  });
 
-  factory JournalScheduleItem.fromJson(Map<String, dynamic> json) => JournalScheduleItem(
-    time: jsonString(json['time'], 'scheduleItem.time'),
-    title: jsonString(json['title'], 'scheduleItem.title'),
-    sub: jsonString(json['sub'], 'scheduleItem.sub'),
-  );
+  factory JournalScheduleItem.fromJson(Map<String, dynamic> json) =>
+      JournalScheduleItem(
+        time: jsonString(json['time'], 'scheduleItem.time'),
+        title: jsonString(json['title'], 'scheduleItem.title'),
+        sub: jsonString(json['sub'], 'scheduleItem.sub'),
+      );
 
   final String time;
   final String title;
   final String sub;
 
-  Map<String, dynamic> toJson() => <String, dynamic>{'time': time, 'title': title, 'sub': sub};
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'time': time,
+    'title': title,
+    'sub': sub,
+  };
 
   @override
   bool operator ==(Object other) =>
@@ -361,13 +392,16 @@ class JournalTripPhoto {
     required this.aspect,
   });
 
-  factory JournalTripPhoto.fromJson(Map<String, dynamic> json) => JournalTripPhoto(
-    id: jsonString(json['id'], 'tripPhoto.id'),
-    src: jsonString(json['src'], 'tripPhoto.src'),
-    alt: jsonString(json['alt'], 'tripPhoto.alt'),
-    caption: jsonString(json['caption'], 'tripPhoto.caption'),
-    aspect: JournalPhotoAspect.fromWire(jsonString(json['aspect'], 'tripPhoto.aspect')),
-  );
+  factory JournalTripPhoto.fromJson(Map<String, dynamic> json) =>
+      JournalTripPhoto(
+        id: jsonString(json['id'], 'tripPhoto.id'),
+        src: jsonString(json['src'], 'tripPhoto.src'),
+        alt: jsonString(json['alt'], 'tripPhoto.alt'),
+        caption: jsonString(json['caption'], 'tripPhoto.caption'),
+        aspect: JournalPhotoAspect.fromWire(
+          jsonString(json['aspect'], 'tripPhoto.aspect'),
+        ),
+      );
 
   final String id;
   final String src;
@@ -439,20 +473,36 @@ class TripData {
     stampSub: jsonString(json['stampSub'], 'trip.stampSub'),
     routeDistance: jsonString(json['routeDistance'], 'trip.routeDistance'),
     routeStops: jsonList(json['routeStops'], 'trip.routeStops')
-        .map((Object? e) => JournalRouteStop.fromJson(jsonMap(e, 'trip.routeStops[]')))
+        .map(
+          (Object? e) =>
+              JournalRouteStop.fromJson(jsonMap(e, 'trip.routeStops[]')),
+        )
         .toList(growable: false),
     mapTowns: jsonList(json['mapTowns'], 'trip.mapTowns')
-        .map((Object? e) => JournalMapTown.fromJson(jsonMap(e, 'trip.mapTowns[]')))
+        .map(
+          (Object? e) => JournalMapTown.fromJson(jsonMap(e, 'trip.mapTowns[]')),
+        )
         .toList(growable: false),
-    mapTerrain: TripMapTerrain.fromWire(jsonString(json['mapTerrain'], 'trip.mapTerrain')),
-    highlightsTitle: jsonString(json['highlightsTitle'], 'trip.highlightsTitle'),
+    mapTerrain: TripMapTerrain.fromWire(
+      jsonString(json['mapTerrain'], 'trip.mapTerrain'),
+    ),
+    highlightsTitle: jsonString(
+      json['highlightsTitle'],
+      'trip.highlightsTitle',
+    ),
     highlights: jsonList(json['highlights'], 'trip.highlights')
         .map((Object? e) => jsonString(e, 'trip.highlights[]'))
         .toList(growable: false),
     schedule: jsonList(json['schedule'], 'trip.schedule')
-        .map((Object? e) => JournalScheduleItem.fromJson(jsonMap(e, 'trip.schedule[]')))
+        .map(
+          (Object? e) =>
+              JournalScheduleItem.fromJson(jsonMap(e, 'trip.schedule[]')),
+        )
         .toList(growable: false),
-    editorialHeading: jsonString(json['editorialHeading'], 'trip.editorialHeading'),
+    editorialHeading: jsonString(
+      json['editorialHeading'],
+      'trip.editorialHeading',
+    ),
     editorialProse: jsonString(json['editorialProse'], 'trip.editorialProse'),
     minimalCaption: jsonString(json['minimalCaption'], 'trip.minimalCaption'),
     stickyQuote: jsonString(json['stickyQuote'], 'trip.stickyQuote'),
@@ -460,7 +510,9 @@ class TripData {
     ticketTitle: jsonString(json['ticketTitle'], 'trip.ticketTitle'),
     ticketNo: jsonString(json['ticketNo'], 'trip.ticketNo'),
     photos: jsonList(json['photos'], 'trip.photos')
-        .map((Object? e) => JournalTripPhoto.fromJson(jsonMap(e, 'trip.photos[]')))
+        .map(
+          (Object? e) => JournalTripPhoto.fromJson(jsonMap(e, 'trip.photos[]')),
+        )
         .toList(growable: false),
   );
 
@@ -521,11 +573,31 @@ class TripData {
 
   @override
   int get hashCode => deepHash(<Object?>[
-    id, title, location, regionTag, coordinates, weatherNote,
-    dayNumber, dateLabel, stampMain, stampSub, routeDistance,
-    routeStops, mapTowns, mapTerrain, highlightsTitle, highlights,
-    schedule, editorialHeading, editorialProse, minimalCaption,
-    stickyQuote, tornNote, ticketTitle, ticketNo, photos,
+    id,
+    title,
+    location,
+    regionTag,
+    coordinates,
+    weatherNote,
+    dayNumber,
+    dateLabel,
+    stampMain,
+    stampSub,
+    routeDistance,
+    routeStops,
+    mapTowns,
+    mapTerrain,
+    highlightsTitle,
+    highlights,
+    schedule,
+    editorialHeading,
+    editorialProse,
+    minimalCaption,
+    stickyQuote,
+    tornNote,
+    ticketTitle,
+    ticketNo,
+    photos,
   ]);
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -598,125 +670,126 @@ class JournalTemplateBlueprint {
 }
 
 /// 9 个版式蓝图（顺序与源一致；`postcard-cutout` 只是展示别名，不设蓝图）。
-const List<JournalTemplateBlueprint> kJournalLayoutTemplates = <JournalTemplateBlueprint>[
-  JournalTemplateBlueprint(
-    id: JournalTemplateId.routeGuide,
-    genre: JournalTemplateGenre.mapGuide,
-    label: 'journalTplRouteGuide',
-    desc: 'journalTplRouteGuideDesc',
-    photoCount: 2,
-    hasMap: true,
-    defaultPaper: JournalPaperStyle.mintDots,
-    defaultFont: JournalFontStyle.handwriting,
-    accentSwatch: '#C83E37',
-    paperSwatch: '#F1F6F2',
-    wireframe: JournalTemplateWireframe.mapHero,
-  ),
-  JournalTemplateBlueprint(
-    id: JournalTemplateId.fieldAtlas,
-    genre: JournalTemplateGenre.mapGuide,
-    label: 'journalTplFieldAtlas',
-    desc: 'journalTplFieldAtlasDesc',
-    photoCount: 1,
-    hasMap: true,
-    defaultPaper: JournalPaperStyle.sageMatte,
-    defaultFont: JournalFontStyle.literary,
-    accentSwatch: '#395A4F',
-    paperSwatch: '#E6ECE7',
-    wireframe: JournalTemplateWireframe.atlasSplit,
-  ),
-  JournalTemplateBlueprint(
-    id: JournalTemplateId.editorialSpread,
-    genre: JournalTemplateGenre.editorial,
-    label: 'journalTplEditorial',
-    desc: 'journalTplEditorialDesc',
-    photoCount: 1,
-    hasMap: false,
-    defaultPaper: JournalPaperStyle.newsprint,
-    defaultFont: JournalFontStyle.literary,
-    accentSwatch: '#1F2924',
-    paperSwatch: '#F6F3EC',
-    wireframe: JournalTemplateWireframe.magazine,
-  ),
-  JournalTemplateBlueprint(
-    id: JournalTemplateId.minimalGallery,
-    genre: JournalTemplateGenre.editorial,
-    label: 'journalTplGallery',
-    desc: 'journalTplGalleryDesc',
-    photoCount: 3,
-    hasMap: false,
-    defaultPaper: JournalPaperStyle.linenGrid,
-    defaultFont: JournalFontStyle.retro,
-    accentSwatch: '#3C403D',
-    paperSwatch: '#FCFBF8',
-    wireframe: JournalTemplateWireframe.triptych,
-  ),
-  JournalTemplateBlueprint(
-    id: JournalTemplateId.filmDarkroom,
-    genre: JournalTemplateGenre.film,
-    label: 'journalTplFilm',
-    desc: 'journalTplFilmDesc',
-    photoCount: 3,
-    hasMap: false,
-    defaultPaper: JournalPaperStyle.darkFilm,
-    defaultFont: JournalFontStyle.retro,
-    accentSwatch: '#E4C07A',
-    paperSwatch: '#212423',
-    wireframe: JournalTemplateWireframe.film,
-  ),
-  JournalTemplateBlueprint(
-    id: JournalTemplateId.vintagePostcard,
-    genre: JournalTemplateGenre.film,
-    label: 'journalTplPostcard',
-    desc: 'journalTplPostcardDesc',
-    photoCount: 2,
-    hasMap: false,
-    defaultPaper: JournalPaperStyle.kraftDots,
-    defaultFont: JournalFontStyle.literary,
-    accentSwatch: '#9E3A33',
-    paperSwatch: '#EFE5D4',
-    wireframe: JournalTemplateWireframe.postcard,
-  ),
-  JournalTemplateBlueprint(
-    id: JournalTemplateId.polaroidMosaic,
-    genre: JournalTemplateGenre.scrapbook,
-    label: 'journalTplPolaroid',
-    desc: 'journalTplPolaroidDesc',
-    photoCount: 3,
-    hasMap: false,
-    defaultPaper: JournalPaperStyle.creamDots,
-    defaultFont: JournalFontStyle.handwriting,
-    accentSwatch: '#D97724',
-    paperSwatch: '#FAF6EE',
-    wireframe: JournalTemplateWireframe.mosaic,
-  ),
-  JournalTemplateBlueprint(
-    id: JournalTemplateId.quadScrapbook,
-    genre: JournalTemplateGenre.scrapbook,
-    label: 'journalTplQuad',
-    desc: 'journalTplQuadDesc',
-    photoCount: 4,
-    hasMap: false,
-    defaultPaper: JournalPaperStyle.creamDots,
-    defaultFont: JournalFontStyle.playful,
-    accentSwatch: '#C83E37',
-    paperSwatch: '#FAF6EE',
-    wireframe: JournalTemplateWireframe.quad,
-  ),
-  JournalTemplateBlueprint(
-    id: JournalTemplateId.timelineNotes,
-    genre: JournalTemplateGenre.scrapbook,
-    label: 'journalTplTimeline',
-    desc: 'journalTplTimelineDesc',
-    photoCount: 2,
-    hasMap: false,
-    defaultPaper: JournalPaperStyle.mintDots,
-    defaultFont: JournalFontStyle.playful,
-    accentSwatch: '#395A4F',
-    paperSwatch: '#F1F6F2',
-    wireframe: JournalTemplateWireframe.timeline,
-  ),
-];
+const List<JournalTemplateBlueprint> kJournalLayoutTemplates =
+    <JournalTemplateBlueprint>[
+      JournalTemplateBlueprint(
+        id: JournalTemplateId.routeGuide,
+        genre: JournalTemplateGenre.mapGuide,
+        label: 'journalTplRouteGuide',
+        desc: 'journalTplRouteGuideDesc',
+        photoCount: 2,
+        hasMap: true,
+        defaultPaper: JournalPaperStyle.mintDots,
+        defaultFont: JournalFontStyle.handwriting,
+        accentSwatch: '#C83E37',
+        paperSwatch: '#F1F6F2',
+        wireframe: JournalTemplateWireframe.mapHero,
+      ),
+      JournalTemplateBlueprint(
+        id: JournalTemplateId.fieldAtlas,
+        genre: JournalTemplateGenre.mapGuide,
+        label: 'journalTplFieldAtlas',
+        desc: 'journalTplFieldAtlasDesc',
+        photoCount: 1,
+        hasMap: true,
+        defaultPaper: JournalPaperStyle.sageMatte,
+        defaultFont: JournalFontStyle.literary,
+        accentSwatch: '#395A4F',
+        paperSwatch: '#E6ECE7',
+        wireframe: JournalTemplateWireframe.atlasSplit,
+      ),
+      JournalTemplateBlueprint(
+        id: JournalTemplateId.editorialSpread,
+        genre: JournalTemplateGenre.editorial,
+        label: 'journalTplEditorial',
+        desc: 'journalTplEditorialDesc',
+        photoCount: 1,
+        hasMap: false,
+        defaultPaper: JournalPaperStyle.newsprint,
+        defaultFont: JournalFontStyle.literary,
+        accentSwatch: '#1F2924',
+        paperSwatch: '#F6F3EC',
+        wireframe: JournalTemplateWireframe.magazine,
+      ),
+      JournalTemplateBlueprint(
+        id: JournalTemplateId.minimalGallery,
+        genre: JournalTemplateGenre.editorial,
+        label: 'journalTplGallery',
+        desc: 'journalTplGalleryDesc',
+        photoCount: 3,
+        hasMap: false,
+        defaultPaper: JournalPaperStyle.linenGrid,
+        defaultFont: JournalFontStyle.retro,
+        accentSwatch: '#3C403D',
+        paperSwatch: '#FCFBF8',
+        wireframe: JournalTemplateWireframe.triptych,
+      ),
+      JournalTemplateBlueprint(
+        id: JournalTemplateId.filmDarkroom,
+        genre: JournalTemplateGenre.film,
+        label: 'journalTplFilm',
+        desc: 'journalTplFilmDesc',
+        photoCount: 3,
+        hasMap: false,
+        defaultPaper: JournalPaperStyle.darkFilm,
+        defaultFont: JournalFontStyle.retro,
+        accentSwatch: '#E4C07A',
+        paperSwatch: '#212423',
+        wireframe: JournalTemplateWireframe.film,
+      ),
+      JournalTemplateBlueprint(
+        id: JournalTemplateId.vintagePostcard,
+        genre: JournalTemplateGenre.film,
+        label: 'journalTplPostcard',
+        desc: 'journalTplPostcardDesc',
+        photoCount: 2,
+        hasMap: false,
+        defaultPaper: JournalPaperStyle.kraftDots,
+        defaultFont: JournalFontStyle.literary,
+        accentSwatch: '#9E3A33',
+        paperSwatch: '#EFE5D4',
+        wireframe: JournalTemplateWireframe.postcard,
+      ),
+      JournalTemplateBlueprint(
+        id: JournalTemplateId.polaroidMosaic,
+        genre: JournalTemplateGenre.scrapbook,
+        label: 'journalTplPolaroid',
+        desc: 'journalTplPolaroidDesc',
+        photoCount: 3,
+        hasMap: false,
+        defaultPaper: JournalPaperStyle.creamDots,
+        defaultFont: JournalFontStyle.handwriting,
+        accentSwatch: '#D97724',
+        paperSwatch: '#FAF6EE',
+        wireframe: JournalTemplateWireframe.mosaic,
+      ),
+      JournalTemplateBlueprint(
+        id: JournalTemplateId.quadScrapbook,
+        genre: JournalTemplateGenre.scrapbook,
+        label: 'journalTplQuad',
+        desc: 'journalTplQuadDesc',
+        photoCount: 4,
+        hasMap: false,
+        defaultPaper: JournalPaperStyle.creamDots,
+        defaultFont: JournalFontStyle.playful,
+        accentSwatch: '#C83E37',
+        paperSwatch: '#FAF6EE',
+        wireframe: JournalTemplateWireframe.quad,
+      ),
+      JournalTemplateBlueprint(
+        id: JournalTemplateId.timelineNotes,
+        genre: JournalTemplateGenre.scrapbook,
+        label: 'journalTplTimeline',
+        desc: 'journalTplTimelineDesc',
+        photoCount: 2,
+        hasMap: false,
+        defaultPaper: JournalPaperStyle.mintDots,
+        defaultFont: JournalFontStyle.playful,
+        accentSwatch: '#395A4F',
+        paperSwatch: '#F1F6F2',
+        wireframe: JournalTemplateWireframe.timeline,
+      ),
+    ];
 
 /// 「多元混排」快速组合预设（T4 工具坞选择器用）。
 class JournalDiverseMixPreset {
@@ -740,44 +813,45 @@ class JournalDiverseMixPreset {
 }
 
 /// 4 个多元混排预设（顺序与源一致）。
-const List<JournalDiverseMixPreset> kJournalDiverseMixPresets = <JournalDiverseMixPreset>[
-  JournalDiverseMixPreset(
-    id: 'mix-1p-3t',
-    label: 'journalMix1p',
-    desc: 'journalMix1pDesc',
-    photoCount: 1,
-    textCount: 3,
-    includeMap: false,
-    includeTicket: false,
-  ),
-  JournalDiverseMixPreset(
-    id: 'mix-2p-map',
-    label: 'journalMix2p',
-    desc: 'journalMix2pDesc',
-    photoCount: 2,
-    textCount: 2,
-    includeMap: true,
-    includeTicket: false,
-  ),
-  JournalDiverseMixPreset(
-    id: 'mix-3p-2t',
-    label: 'journalMix3p',
-    desc: 'journalMix3pDesc',
-    photoCount: 3,
-    textCount: 2,
-    includeMap: false,
-    includeTicket: true,
-  ),
-  JournalDiverseMixPreset(
-    id: 'mix-4p-1t',
-    label: 'journalMix4p',
-    desc: 'journalMix4pDesc',
-    photoCount: 4,
-    textCount: 1,
-    includeMap: false,
-    includeTicket: true,
-  ),
-];
+const List<JournalDiverseMixPreset> kJournalDiverseMixPresets =
+    <JournalDiverseMixPreset>[
+      JournalDiverseMixPreset(
+        id: 'mix-1p-3t',
+        label: 'journalMix1p',
+        desc: 'journalMix1pDesc',
+        photoCount: 1,
+        textCount: 3,
+        includeMap: false,
+        includeTicket: false,
+      ),
+      JournalDiverseMixPreset(
+        id: 'mix-2p-map',
+        label: 'journalMix2p',
+        desc: 'journalMix2pDesc',
+        photoCount: 2,
+        textCount: 2,
+        includeMap: true,
+        includeTicket: false,
+      ),
+      JournalDiverseMixPreset(
+        id: 'mix-3p-2t',
+        label: 'journalMix3p',
+        desc: 'journalMix3pDesc',
+        photoCount: 3,
+        textCount: 2,
+        includeMap: false,
+        includeTicket: true,
+      ),
+      JournalDiverseMixPreset(
+        id: 'mix-4p-1t',
+        label: 'journalMix4p',
+        desc: 'journalMix4pDesc',
+        photoCount: 4,
+        textCount: 1,
+        includeMap: false,
+        includeTicket: true,
+      ),
+    ];
 
 // ---------------------------------------------------------------------------
 // 画布元素（wandernote types/journal.ts 的 JournalElement）
@@ -805,50 +879,94 @@ sealed class JournalElement {
     switch (type) {
       case 'header':
         return JournalHeaderElement(
-          id: id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
+          id: id,
+          x: x,
+          y: y,
+          width: width,
+          rotation: rotation,
+          zIndex: zIndex,
           dayNumber: jsonString(json['dayNumber'], 'header.dayNumber'),
           title: jsonString(json['title'], 'header.title'),
           subtitle: jsonString(json['subtitle'], 'header.subtitle'),
-          variant: _journalWireOrNull(JournalHeaderVariant.values, json['variant']),
+          variant: _journalWireOrNull(
+            JournalHeaderVariant.values,
+            json['variant'],
+          ),
           kicker: jsonStringOrNull(json['kicker'], 'header.kicker'),
         );
       case 'map':
         return JournalMapElement(
-          id: id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
+          id: id,
+          x: x,
+          y: y,
+          width: width,
+          rotation: rotation,
+          zIndex: zIndex,
           tripId: jsonString(json['tripId'], 'map.tripId'),
           height: jsonDouble(json['height'], 'map.height'),
         );
       case 'photo':
         return JournalPhotoElement(
-          id: id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
+          id: id,
+          x: x,
+          y: y,
+          width: width,
+          rotation: rotation,
+          zIndex: zIndex,
           src: jsonString(json['src'], 'photo.src'),
           alt: jsonString(json['alt'], 'photo.alt'),
           caption: jsonString(json['caption'], 'photo.caption'),
-          frameStyle: JournalPhotoFrameStyle.fromWire(jsonString(json['frameStyle'], 'photo.frameStyle')),
-          tapeStyle: JournalTapeStyle.fromWire(jsonString(json['tapeStyle'], 'photo.tapeStyle')),
+          frameStyle: JournalPhotoFrameStyle.fromWire(
+            jsonString(json['frameStyle'], 'photo.frameStyle'),
+          ),
+          tapeStyle: JournalTapeStyle.fromWire(
+            jsonString(json['tapeStyle'], 'photo.tapeStyle'),
+          ),
           height: jsonDouble(json['height'], 'photo.height'),
           filmCode: jsonStringOrNull(json['filmCode'], 'photo.filmCode'),
         );
       case 'highlights':
         return JournalHighlightsElement(
-          id: id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
+          id: id,
+          x: x,
+          y: y,
+          width: width,
+          rotation: rotation,
+          zIndex: zIndex,
           heading: jsonString(json['heading'], 'highlights.heading'),
           items: jsonList(json['items'], 'highlights.items')
               .map((Object? e) => jsonString(e, 'highlights.items[]'))
               .toList(growable: false),
-          bulletStyle: _journalWireOrNull(JournalBulletStyle.values, json['bulletStyle']),
+          bulletStyle: _journalWireOrNull(
+            JournalBulletStyle.values,
+            json['bulletStyle'],
+          ),
         );
       case 'schedule':
         return JournalScheduleElement(
-          id: id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
+          id: id,
+          x: x,
+          y: y,
+          width: width,
+          rotation: rotation,
+          zIndex: zIndex,
           dayLabel: jsonString(json['dayLabel'], 'schedule.dayLabel'),
           items: jsonList(json['items'], 'schedule.items')
-              .map((Object? e) => JournalScheduleItem.fromJson(jsonMap(e, 'schedule.items[]')))
+              .map(
+                (Object? e) => JournalScheduleItem.fromJson(
+                  jsonMap(e, 'schedule.items[]'),
+                ),
+              )
               .toList(growable: false),
         );
       case 'editorial-prose':
         return JournalEditorialProseElement(
-          id: id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
+          id: id,
+          x: x,
+          y: y,
+          width: width,
+          rotation: rotation,
+          zIndex: zIndex,
           kicker: jsonStringOrNull(json['kicker'], 'prose.kicker'),
           heading: jsonString(json['heading'], 'prose.heading'),
           body: jsonString(json['body'], 'prose.body'),
@@ -856,45 +974,85 @@ sealed class JournalElement {
         );
       case 'minimal-caption':
         return JournalMinimalCaptionElement(
-          id: id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
+          id: id,
+          x: x,
+          y: y,
+          width: width,
+          rotation: rotation,
+          zIndex: zIndex,
           text: jsonString(json['text'], 'caption.text'),
           meta: jsonStringOrNull(json['meta'], 'caption.meta'),
-          showRule: json['showRule'] == null ? null : jsonBool(json['showRule'], 'caption.showRule'),
+          showRule: json['showRule'] == null
+              ? null
+              : jsonBool(json['showRule'], 'caption.showRule'),
           align: _journalWireOrNull(JournalCaptionAlign.values, json['align']),
         );
       case 'sticky-note':
         return JournalStickyNoteElement(
-          id: id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
+          id: id,
+          x: x,
+          y: y,
+          width: width,
+          rotation: rotation,
+          zIndex: zIndex,
           text: jsonString(json['text'], 'sticky.text'),
-          tone: JournalStickyTone.fromWire(jsonString(json['tone'], 'sticky.tone')),
-          tapeStyle: JournalTapeStyle.fromWire(jsonString(json['tapeStyle'], 'sticky.tapeStyle')),
+          tone: JournalStickyTone.fromWire(
+            jsonString(json['tone'], 'sticky.tone'),
+          ),
+          tapeStyle: JournalTapeStyle.fromWire(
+            jsonString(json['tapeStyle'], 'sticky.tapeStyle'),
+          ),
         );
       case 'torn-note':
         return JournalTornNoteElement(
-          id: id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
+          id: id,
+          x: x,
+          y: y,
+          width: width,
+          rotation: rotation,
+          zIndex: zIndex,
           text: jsonString(json['text'], 'torn.text'),
         );
       case 'ticket':
         return JournalTicketElement(
-          id: id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
+          id: id,
+          x: x,
+          y: y,
+          width: width,
+          rotation: rotation,
+          zIndex: zIndex,
           title: jsonString(json['title'], 'ticket.title'),
           serial: jsonString(json['serial'], 'ticket.serial'),
         );
       case 'stamp':
         return JournalStampElement(
-          id: id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
+          id: id,
+          x: x,
+          y: y,
+          width: width,
+          rotation: rotation,
+          zIndex: zIndex,
           mainText: jsonString(json['mainText'], 'stamp.mainText'),
           subText: jsonString(json['subText'], 'stamp.subText'),
           color: jsonString(json['color'], 'stamp.color'),
         );
       case 'doodle':
         return JournalDoodleElement(
-          id: id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
-          kind: JournalDoodleKind.fromWire(jsonString(json['kind'], 'doodle.kind')),
+          id: id,
+          x: x,
+          y: y,
+          width: width,
+          rotation: rotation,
+          zIndex: zIndex,
+          kind: JournalDoodleKind.fromWire(
+            jsonString(json['kind'], 'doodle.kind'),
+          ),
           color: jsonString(json['color'], 'doodle.color'),
         );
       default:
-        throw FormatException('element.type 未定义取值: $type'); // i18n-ignore: 内部异常消息
+        throw FormatException(
+          'element.type 未定义取值: $type', // i18n-ignore: 内部异常消息
+        );
     }
   }
 
@@ -1369,10 +1527,11 @@ class JournalDoodleElement extends JournalElement {
 class JournalBrushPoint {
   const JournalBrushPoint({required this.x, required this.y});
 
-  factory JournalBrushPoint.fromJson(Map<String, dynamic> json) => JournalBrushPoint(
-    x: jsonDouble(json['x'], 'brushPoint.x'),
-    y: jsonDouble(json['y'], 'brushPoint.y'),
-  );
+  factory JournalBrushPoint.fromJson(Map<String, dynamic> json) =>
+      JournalBrushPoint(
+        x: jsonDouble(json['x'], 'brushPoint.x'),
+        y: jsonDouble(json['y'], 'brushPoint.y'),
+      );
 
   final double x;
   final double y;
@@ -1397,14 +1556,21 @@ class JournalBrushStroke {
     required this.mode,
   });
 
-  factory JournalBrushStroke.fromJson(Map<String, dynamic> json) => JournalBrushStroke(
+  factory JournalBrushStroke.fromJson(
+    Map<String, dynamic> json,
+  ) => JournalBrushStroke(
     id: jsonString(json['id'], 'brushStroke.id'),
     points: jsonList(json['points'], 'brushStroke.points')
-        .map((Object? e) => JournalBrushPoint.fromJson(jsonMap(e, 'brushStroke.points[]')))
+        .map(
+          (Object? e) =>
+              JournalBrushPoint.fromJson(jsonMap(e, 'brushStroke.points[]')),
+        )
         .toList(growable: false),
     color: jsonString(json['color'], 'brushStroke.color'),
     width: jsonDouble(json['width'], 'brushStroke.width'),
-    mode: JournalBrushMode.fromWire(jsonString(json['mode'], 'brushStroke.mode')),
+    mode: JournalBrushMode.fromWire(
+      jsonString(json['mode'], 'brushStroke.mode'),
+    ),
   );
 
   final String id;
@@ -1444,7 +1610,8 @@ enum JournalBrushMode implements WireEnum {
   @override
   final String wire;
 
-  static JournalBrushMode fromWire(String value) => _journalByWire(values, value, 'JournalBrushMode');
+  static JournalBrushMode fromWire(String value) =>
+      _journalByWire(values, value, 'JournalBrushMode');
 }
 
 /// 创作台可完整恢复的编辑器快照。
@@ -1646,8 +1813,7 @@ class SavedJournalPage {
       other.updatedAt == updatedAt;
 
   @override
-  int get hashCode =>
-      deepHash(<Object?>[id, editor, savedAt, updatedAt]);
+  int get hashCode => deepHash(<Object?>[id, editor, savedAt, updatedAt]);
 }
 
 /// 跨启动恢复的单行草稿。
@@ -1730,17 +1896,21 @@ class JournalPageBatch {
 bool journalElementsShallowEqual(JournalElement a, JournalElement b) => a == b;
 
 /// 元素列表的 JSON 往返（drop-in 供 repository 序列化 elementsJson 列）。
-List<Map<String, dynamic>> journalElementsToJson(List<JournalElement> elements) =>
-    elements.map((JournalElement e) => e.toJson()).toList();
+List<Map<String, dynamic>> journalElementsToJson(
+  List<JournalElement> elements,
+) => elements.map((JournalElement e) => e.toJson()).toList();
 
 /// 元素列表的 JSON 反序列化。
-List<JournalElement> journalElementsFromJson(List<Object?> raw) =>
-    raw.map((Object? e) => JournalElement.fromJson(jsonMap(e, 'elements[]'))).toList();
+List<JournalElement> journalElementsFromJson(List<Object?> raw) => raw
+    .map((Object? e) => JournalElement.fromJson(jsonMap(e, 'elements[]')))
+    .toList();
 
 /// 笔迹列表的 JSON 往返。
-List<Map<String, dynamic>> journalStrokesToJson(List<JournalBrushStroke> strokes) =>
-    strokes.map((JournalBrushStroke e) => e.toJson()).toList();
+List<Map<String, dynamic>> journalStrokesToJson(
+  List<JournalBrushStroke> strokes,
+) => strokes.map((JournalBrushStroke e) => e.toJson()).toList();
 
 /// 笔迹列表的 JSON 反序列化。
-List<JournalBrushStroke> journalStrokesFromJson(List<Object?> raw) =>
-    raw.map((Object? e) => JournalBrushStroke.fromJson(jsonMap(e, 'strokes[]'))).toList();
+List<JournalBrushStroke> journalStrokesFromJson(List<Object?> raw) => raw
+    .map((Object? e) => JournalBrushStroke.fromJson(jsonMap(e, 'strokes[]')))
+    .toList();

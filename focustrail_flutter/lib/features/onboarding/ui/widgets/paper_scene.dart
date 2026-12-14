@@ -67,7 +67,10 @@ class _GrainPainter extends CustomPainter {
     }
     final math.Random random = math.Random(17);
     final Paint paint = Paint()..color = color.withValues(alpha: opacity);
-    final int count = (size.width * size.height / 260).round().clamp(160, 1100).toInt();
+    final int count = (size.width * size.height / 260)
+        .round()
+        .clamp(160, 1100)
+        .toInt();
     for (int i = 0; i < count; i += 1) {
       final double x = random.nextDouble() * size.width;
       final double y = random.nextDouble() * size.height;

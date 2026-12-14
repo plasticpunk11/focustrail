@@ -50,26 +50,36 @@ MapLibre GL JS（无需修改 `web/index.html`）；瓦片与字体来自 OpenFr
 
 - `assets/fonts/`：5 款字体（变量字体 TTF）及 OFL 许可证。Noto Sans SC / Noto Serif SC
   为完整字符集（16.9 MB / 24.0 MB），Phase 9 视包体需要做子集化。
-- `assets/images/`：9 张 jpg，从 Web 版 `src/assets/images` 原样复制。
+- `assets/images/`：46 张 jpg（路线封面、照片、启动图），从 Web 版 `src/assets/images` 复制，
+  新增路线封面由 `../tools/` 下的管线生成。
 - `assets/mapstyles/`：由 `../tools/stylegen.mjs` 从 OpenFreeMap Liberty 派生：
   `soft_dark` / `soft_light`（探索等，扁平圆润）/ `nav_dark` / `nav_light`（专注页 3D 导航）。
   运行底图为 GoMap 家族 `gomap_light` / `gomap_dark`（唯一样式，随主题深浅切换），
   由 `node ../tools/bake_gomap_styles.js` 基于 `soft_light.json` 调色烘焙。
-- `assets/scene/cozyroom/`：CozyRoom 原样复用的 stage、七类家具与宝箱 PNG，共 9 张；
-  `manifest.json` 记录尺寸与校验值。
 
 ```bash
 node ../tools/stylegen.mjs --refresh   # 重新拉取 Liberty 并生成 4 份样式
 ```
 
-## CozyRoom 基地（阶段 8 已切换）
+## 主结构：五个 Tab
 
-- 第四个 Tab 由 `lib/features/cozyroom/` 承载，正式路由为 `/cabin`；旧 `CabinView`、painters 与木屋 assets 已删除。
-- `lib/domain/` 保存 CozyRoom 模型、静态 catalog 与纯规则；`lib/data/store/` 提供 Drift 与 Web 内存实现。
-- `cabin` 目录只保留旧能力 controller 与山行日记、照片、基地档案页面，通过 `OverlayHost` 组合渲染。
-- 场景使用 `CustomPainter` 与原始 sprite，不引入 AndroidView 或游戏引擎；HUD 保持 CozyRoom 视觉，子页面使用 FocusTrail 设计系统。
-- Web 的 CozyRoom 数据为内存态，刷新重置；Android/iOS 使用 Drift 持久化。
-- 独立开发预览入口为 `lib/dev/cozyroom_preview_main.dart`，真机性能探针为 `integration_test/cozyroom_performance_test.dart`。
+底部 5 个 Tab 由 `lib/core/navigation/app_tab.dart` 定义，与 Web 端 `TabKey` 对应
+（`schedule` 为 Flutter 新增）：
+
+| Tab | 路由 | 目录 |
+|---|---|---|
+| 旅程 | `/home` | `lib/features/home/` |
+| 探索 | `/explore` | `lib/features/explore/` |
+| 日程 | `/schedule` | `lib/features/schedule/` |
+| 旅记 | `/journal` | `lib/features/journal/` |
+| 足迹 | `/archive` | `lib/features/archive/` |
+
+- 覆盖层（路线详情、出发配置、结伴创建/等待、专注会话、结算、商店、设置）**不进路由**，
+  统一由 `lib/core/overlay/overlay_controller.dart` 的 `OverlayController` 单一来源管理，
+  由 `OverlayHost` 渲染；Android 返回键按栈关闭。
+- 第四个 Tab 原为 CozyRoom「基地」（`/cabin`），已由「旅记」体系取代。
+  `features/cozyroom`、`features/cabin` 与 `assets/scene/{cozyroom,cabin,source}` 均已删除，
+  旧 `cozyroom_preview_main.dart` 与 `cozyroom_performance_test.dart` 不再存在。
 
 ## Phase 0 验收补充
 

@@ -173,7 +173,6 @@ void main() {
             reason: '$caseKey newlyHitMilestoneIndices',
           );
 
-
           // 结算有效时长：非放弃原样透传。
           expect(
             settlement.effectiveSecondsForSettlement(

@@ -52,6 +52,7 @@ class ThemePreviewPage extends ConsumerWidget {
                             ),
                             const SizedBox(height: 4),
                             Text(
+                              // i18n-ignore: 仅开发预览页，不进 ARB
                               'Phase 0 · 主题基线 / Design tokens',
                               style: AppTextStyles.sans(
                                 size: 12,
@@ -65,6 +66,7 @@ class ThemePreviewPage extends ConsumerWidget {
                         icon: mode == AppThemeMode.dark
                             ? LucideIcons.sun
                             : LucideIcons.moon,
+                        // i18n-ignore: 仅开发预览页，不进 ARB
                         label: mode == AppThemeMode.dark ? '切换到浅色' : '切换到深色',
                         onPressed: () =>
                             ref.read(themeModeProvider.notifier).toggle(),
@@ -79,7 +81,6 @@ class ThemePreviewPage extends ConsumerWidget {
                   _MotionSection(tokens: tokens),
                   const SizedBox(height: 28),
                   _MapEntry(tokens: tokens),
-
                 ],
               ),
             ),
@@ -134,7 +135,9 @@ class _TokenSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         const _SectionTitle(
+          // i18n-ignore: 仅开发预览页，不进 ARB
           title: '9 个设计 token',
+          // i18n-ignore: 仅开发预览页，不进 ARB
           caption: '与 src/index.css 的 CSS 变量逐项一致（含 alpha）。',
         ),
         const SizedBox(height: 12),
@@ -218,8 +221,10 @@ class _TypographySection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         const _SectionTitle(
+          // i18n-ignore: 仅开发预览页，不进 ARB
           title: '三族字体',
           caption:
+              // i18n-ignore: 仅开发预览页，不进 ARB
               '正文 Plus Jakarta Sans + Noto Sans SC；衬线 Playfair Display + Noto Serif SC；等宽 JetBrains Mono。',
         ),
         const SizedBox(height: 12),
@@ -235,6 +240,7 @@ class _TypographySection extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Text(
+                // i18n-ignore: 仅开发预览页，不进 ARB
                 '在真实世界地图上徒步专注',
                 style: AppTextStyles.sans(
                   size: 22,
@@ -244,6 +250,7 @@ class _TypographySection extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
+                // i18n-ignore: 仅开发预览页，不进 ARB
                 '把专注时长换算成里程，沿着真实路线一步步走完全程。',
                 style: AppTextStyles.sans(size: 14, color: tokens.inkPrimary),
               ),
@@ -257,6 +264,7 @@ class _TypographySection extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
+                // i18n-ignore: 仅开发预览页，不进 ARB
                 '山脊上的清晨，比闹钟更早抵达。',
                 style: AppTextStyles.editorial(
                   size: 18,
@@ -307,7 +315,9 @@ class _MotionSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         const _SectionTitle(
+          // i18n-ignore: 仅开发预览页，不进 ARB
           title: '动效基线',
+          // i18n-ignore: 仅开发预览页，不进 ARB
           caption: '对应 index.css 的 hikerPulse（2.4s）与 flameFlicker（1.8s）。',
         ),
         const SizedBox(height: 12),
@@ -349,6 +359,7 @@ class _MotionSection extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
+                  // i18n-ignore: 仅开发预览页，不进 ARB
                   '脉冲 ${FtMotion.hikerPulse.inMilliseconds} ms · 曲线 ${FtMotion.hikerPulseCurve}',
                   style: AppTextStyles.sans(
                     size: 12,
@@ -363,7 +374,6 @@ class _MotionSection extends StatelessWidget {
     );
   }
 }
-
 
 class _MapEntry extends StatelessWidget {
   const _MapEntry({required this.tokens});
@@ -384,6 +394,7 @@ class _MapEntry extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Text(
+            // i18n-ignore: 仅开发预览页，不进 ARB
             '地图样式冒烟（Web / 真机）',
             style: AppTextStyles.sans(
               size: 14,
@@ -393,11 +404,13 @@ class _MapEntry extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
+            // i18n-ignore: 仅开发预览页，不进 ARB
             '加载 soft_dark 与 nav_dark，用 getLayerIds 核验 water / park / road / building / place。',
             style: AppTextStyles.sans(size: 12, color: tokens.inkSecondary),
           ),
           const SizedBox(height: 12),
           AppButton(
+            // i18n-ignore: 仅开发预览页，不进 ARB
             label: '打开地图冒烟页',
             onPressed: () {
               Navigator.of(context).push<void>(

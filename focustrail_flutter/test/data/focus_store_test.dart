@@ -86,7 +86,6 @@ void main() {
     expect(result.newWalkedMeters, 1000);
     expect(result.justFinished, isFalse);
 
-
     final List<FocusSessionRow> sessions = await db
         .select(db.focusSessions)
         .get();
@@ -159,7 +158,6 @@ void main() {
     final List<TrekRow> treks = await db.select(db.treks).get();
     expect(treks.single.status, TrekStatus.finished.wire);
     expect(treks.single.finishedAt, isNotNull);
-
   });
   test('自定义标签：名称截断 10，未引用标签可硬删除', () async {
     final FocusTagRepository tags = FocusTagRepository(db);

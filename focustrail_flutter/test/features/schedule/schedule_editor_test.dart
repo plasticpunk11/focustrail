@@ -63,6 +63,7 @@ void main() {
     expect(items.single.startDate, '2026-12-08');
     expect(items.single.startMinute, 10 * 60 + 30);
     expect(items.single.durationMinutes, 60);
+    await drainUndoTimers(tester);
   });
 
   testWidgets('编辑开始时间写回条目', (WidgetTester tester) async {
@@ -91,6 +92,7 @@ void main() {
     final List<PlanOccurrenceOverride> overrides =
         await PlanOccurrenceOverrideRepository(harness.db).getAll();
     expect(overrides, isEmpty, reason: '单次条目直接写系列字段');
+    await drainUndoTimers(tester);
   });
 
   testWidgets('速记识别条一键应用日期与时长', (WidgetTester tester) async {
@@ -121,6 +123,7 @@ void main() {
     expect(items.single.startDate, '2026-12-09');
     expect(items.single.startMinute, 14 * 60 + 30);
     expect(items.single.durationMinutes, 45);
+    await drainUndoTimers(tester);
   });
 
   testWidgets('编辑态专注写入出发预填', (WidgetTester tester) async {
@@ -177,5 +180,6 @@ void main() {
     expect(overrides.single.deletedAt, isNotNull);
     final List<PlanItem> items = await PlanItemRepository(harness.db).getAll();
     expect(items.length, 1, reason: '系列本身保留');
+    await drainUndoTimers(tester);
   });
 }

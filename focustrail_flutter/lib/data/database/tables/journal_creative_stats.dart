@@ -5,7 +5,8 @@ import 'package:drift/drift.dart';
 class JournalCreativeStats extends Table {
   IntColumn get id => integer()();
   IntColumn get remixCount => integer().withDefault(const Constant(0))();
-  TextColumn get usedTemplateIdsJson => text().withDefault(const Constant('[]'))();
+  TextColumn get usedTemplateIdsJson =>
+      text().withDefault(const Constant('[]'))();
   IntColumn get strokeCountTotal => integer().withDefault(const Constant(0))();
   IntColumn get stickerAddCount => integer().withDefault(const Constant(0))();
   IntColumn get frameChangeCount => integer().withDefault(const Constant(0))();

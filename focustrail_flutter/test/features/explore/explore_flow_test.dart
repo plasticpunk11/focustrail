@@ -140,14 +140,14 @@ void main() {
     expect(find.text('真实长度'), findsOneWidget);
     expect(find.textContaining('难度'), findsOneWidget);
     expect(find.textContaining('海拔剖面'), findsNothing);
-    expect(find.text('从断点继续出发'), findsOneWidget);
+    expect(find.text('继续徒步 · 已走 9.80 km'), findsOneWidget);
 
     await tester.drag(
       find.byKey(const Key('route-detail-scroll')),
       const Offset(0, -460),
     );
     await tester.pumpAndSettle();
-    expect(find.text('真实轨迹预览'), findsOneWidget);
+    expect(find.text('路线轨迹'), findsOneWidget);
 
     final List<TrailMap> maps = tester
         .widgetList<TrailMap>(find.byType(TrailMap))
@@ -260,7 +260,7 @@ void main() {
     container
         .read(overlayControllerProvider.notifier)
         .open(const RouteDetailOverlay(routeId: 'camino-frances'));
-    await _pumpUntil(tester, () => find.text('从这里出发').evaluate().isNotEmpty);
+    await _pumpUntil(tester, () => find.text('开始徒步此路线').evaluate().isNotEmpty);
     await tester.pumpAndSettle();
 
     // camino 无既有 trek，且有 active 路线 + 3 条搁置 → 触发上限文案。

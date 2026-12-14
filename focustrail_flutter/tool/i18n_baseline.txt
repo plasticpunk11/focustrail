@@ -1,25 +1,3 @@
 # 裸中文字面量基线（tool/i18n.dart --update-baseline 写入）
 # 每行：<lib 内路径> = <出现次数>
 # 规则：只允许减少。迁移时改文件后重跑本命令收缩。
-lib/app/plan_reminder_coordinator.dart = 1
-lib/core/overlay/overlay_controller.dart = 10
-lib/core/services/notification_service_io.dart = 2
-lib/dev/component_gallery_page.dart = 13
-lib/dev/map_style_smoke_page.dart = 7
-lib/dev/theme_preview_page.dart = 17
-lib/domain/models/app_state_data.dart = 1
-lib/domain/models/catalog.dart = 5
-lib/domain/models/route.dart = 1
-lib/features/focus_session/controller/focus_session_controller.dart = 6
-lib/features/focus_session/ui/focus_session_view.dart = 72
-lib/features/home/ui/home_view.dart = 78
-lib/features/party/ui/party_settle_view.dart = 38
-lib/features/party/ui/party_waiting_view.dart = 33
-lib/features/party/ui/party_widgets.dart = 2
-lib/shared/map/debug_camera_panel.dart = 5
-lib/shared/map/focus_extras.dart = 7
-lib/shared/map/focus_terrain_webview_io.dart = 3
-lib/shared/map/trail_layers.dart = 34
-lib/shared/map/trail_map.dart = 14
-lib/shared/painting/party_poster_painter.dart = 5
-lib/shared/party/party_avatar.dart = 1

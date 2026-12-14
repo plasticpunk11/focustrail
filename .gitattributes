@@ -1,0 +1,53 @@
+# 统一换行符：Windows 检查出 CRLF 时会反复出现 "LF will be replaced by CRLF"
+# 警告，并让 dart format / golden / 跨平台 diff 的判定不稳定。
+# 这里把文本类固定为 LF（索引侧本来就是 LF），二进制类显式声明避免被当文本转换。
+* text=auto eol=lf
+
+# 文本（显式声明，免得被自动探测误判）
+*.dart text eol=lf
+*.arb text eol=lf
+*.json text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.sh text eol=lf
+*.gradle text eol=lf
+*.xml text eol=lf
+*.plist text eol=lf
+*.csv text eol=lf
+*.txt text eol=lf
+*.lock text eol=lf
+
+# Windows 脚本必须保持 CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# 二进制：不做任何换行/编码转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.wasm binary
+*.so binary
+*.a binary
+*.jar binary
+*.apk binary
+*.zip binary
+*.ogg binary
+*.mp3 binary
+*.mp4 binary
+*.db binary
+*.sqlite binary

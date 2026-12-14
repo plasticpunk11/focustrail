@@ -43,6 +43,7 @@ class _MapStyleSmokePageState extends State<MapStyleSmokePage> {
   int _index = 0;
   MapLibreMapController? _controller;
   List<String> _layerIds = const <String>[];
+  // i18n-ignore: 仅开发预览页，不进 ARB
   String _status = '等待样式加载…';
   bool _passed = false;
 
@@ -93,6 +94,7 @@ class _MapStyleSmokePageState extends State<MapStyleSmokePage> {
                       setState(() {
                         _index = _variants.indexOf(variant);
                         _layerIds = const <String>[];
+                        // i18n-ignore: 仅开发预览页，不进 ARB
                         _status = '等待样式加载…';
                         _passed = false;
                         _controller = null;
@@ -137,7 +139,9 @@ class _MapStyleSmokePageState extends State<MapStyleSmokePage> {
         _layerIds = ids;
         _passed = passed;
         _status = passed
+            // i18n-ignore: 仅开发预览页，不进 ARB
             ? '通过 · ${ids.length} 层（water / park / road / building / place）'
+            // i18n-ignore: 仅开发预览页，不进 ARB
             : '未通过：water=$hasWater park=$hasPark road=$hasRoad '
                   'building=$hasBuilding place=$hasPlace';
       });
@@ -146,6 +150,7 @@ class _MapStyleSmokePageState extends State<MapStyleSmokePage> {
         return;
       }
       setState(() {
+        // i18n-ignore: 仅开发预览页，不进 ARB
         _status = 'getLayerIds 失败：$error';
         _passed = false;
       });
@@ -192,6 +197,7 @@ class _InfoPanel extends StatelessWidget {
             children: <Widget>[
               Expanded(
                 child: Text(
+                  // i18n-ignore: 仅开发预览页，不进 ARB
                   '地图样式冒烟',
                   style: AppTextStyles.sans(
                     size: 14,

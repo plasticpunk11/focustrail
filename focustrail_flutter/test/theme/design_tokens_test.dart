@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/core/theme/design_tokens.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('DesignTokens 与 index.css 对齐', () {

@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/domain/models/journal_models.dart';
 import 'package:focustrail_flutter/domain/services/journal_layout_engine.dart';
 import 'package:focustrail_flutter/features/journal/ui/canvas/journal_canvas.dart';
 import 'package:focustrail_flutter/features/journal/ui/canvas/journal_element_views.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/journal_generation_test_copy.dart';
 
@@ -124,58 +124,133 @@ void main() {
     final TripData trip = buildJournalTestTrip();
     final List<JournalElement> elements = <JournalElement>[
       const JournalHeaderElement(
-        id: 'header', x: 10, y: 10, width: 300, rotation: 0, zIndex: 1,
-        dayNumber: '01', title: '标题', subtitle: '副标题',
+        id: 'header',
+        x: 10,
+        y: 10,
+        width: 300,
+        rotation: 0,
+        zIndex: 1,
+        dayNumber: '01',
+        title: '标题',
+        subtitle: '副标题',
       ),
       JournalMapElement(
-        id: 'map', x: 10, y: 10, width: 340, rotation: 0, zIndex: 2,
-        tripId: trip.id, height: 180,
+        id: 'map',
+        x: 10,
+        y: 10,
+        width: 340,
+        rotation: 0,
+        zIndex: 2,
+        tripId: trip.id,
+        height: 180,
       ),
       for (int i = 0; i < JournalPhotoFrameStyle.values.length; i++)
         JournalPhotoElement(
-          id: 'photo-$i', x: 10, y: 10, width: 220, rotation: 0, zIndex: 3 + i,
-          src: trip.photos.first.src, alt: '路线图片', caption: '图片说明',
+          id: 'photo-$i',
+          x: 10,
+          y: 10,
+          width: 220,
+          rotation: 0,
+          zIndex: 3 + i,
+          src: trip.photos.first.src,
+          alt: '路线图片',
+          caption: '图片说明',
           frameStyle: JournalPhotoFrameStyle.values[i],
-          tapeStyle: JournalTapeStyle.values[i % JournalTapeStyle.values.length],
+          tapeStyle:
+              JournalTapeStyle.values[i % JournalTapeStyle.values.length],
           height: 170,
         ),
       const JournalHighlightsElement(
-        id: 'highlights', x: 10, y: 10, width: 240, rotation: 0, zIndex: 11,
-        heading: '看点', items: <String>['一', '二'],
+        id: 'highlights',
+        x: 10,
+        y: 10,
+        width: 240,
+        rotation: 0,
+        zIndex: 11,
+        heading: '看点',
+        items: <String>['一', '二'],
       ),
       JournalScheduleElement(
-        id: 'schedule', x: 10, y: 10, width: 280, rotation: 0, zIndex: 12,
-        dayLabel: 'D1', items: trip.schedule,
+        id: 'schedule',
+        x: 10,
+        y: 10,
+        width: 280,
+        rotation: 0,
+        zIndex: 12,
+        dayLabel: 'D1',
+        items: trip.schedule,
       ),
       const JournalEditorialProseElement(
-        id: 'prose', x: 10, y: 10, width: 280, rotation: 0, zIndex: 13,
-        heading: '正文标题', body: '正文内容',
+        id: 'prose',
+        x: 10,
+        y: 10,
+        width: 280,
+        rotation: 0,
+        zIndex: 13,
+        heading: '正文标题',
+        body: '正文内容',
       ),
       const JournalMinimalCaptionElement(
-        id: 'caption', x: 10, y: 10, width: 240, rotation: 0, zIndex: 14,
-        text: '短句', meta: '地点',
+        id: 'caption',
+        x: 10,
+        y: 10,
+        width: 240,
+        rotation: 0,
+        zIndex: 14,
+        text: '短句',
+        meta: '地点',
       ),
       const JournalStickyNoteElement(
-        id: 'sticky', x: 10, y: 10, width: 180, rotation: 0, zIndex: 15,
-        text: '便签', tone: JournalStickyTone.yellow,
+        id: 'sticky',
+        x: 10,
+        y: 10,
+        width: 180,
+        rotation: 0,
+        zIndex: 15,
+        text: '便签',
+        tone: JournalStickyTone.yellow,
         tapeStyle: JournalTapeStyle.yellowDots,
       ),
       const JournalTornNoteElement(
-        id: 'torn', x: 10, y: 10, width: 200, rotation: 0, zIndex: 16,
+        id: 'torn',
+        x: 10,
+        y: 10,
+        width: 200,
+        rotation: 0,
+        zIndex: 16,
         text: '撕纸短句',
       ),
       const JournalTicketElement(
-        id: 'ticket', x: 10, y: 10, width: 250, rotation: 0, zIndex: 17,
-        title: '车票', serial: 'No. 0001',
+        id: 'ticket',
+        x: 10,
+        y: 10,
+        width: 250,
+        rotation: 0,
+        zIndex: 17,
+        title: '车票',
+        serial: 'No. 0001',
       ),
       const JournalStampElement(
-        id: 'stamp', x: 10, y: 10, width: 110, rotation: 0, zIndex: 18,
-        mainText: 'WUGONG', subText: 'CN', color: '#6B6258',
+        id: 'stamp',
+        x: 10,
+        y: 10,
+        width: 110,
+        rotation: 0,
+        zIndex: 18,
+        mainText: 'WUGONG',
+        subText: 'CN',
+        color: '#6B6258',
       ),
       for (final JournalDoodleKind kind in JournalDoodleKind.values)
         JournalDoodleElement(
-          id: 'doodle-${kind.wire}', x: 10, y: 10, width: 64, rotation: 0,
-          zIndex: 30, kind: kind, color: '#1F2924',
+          id: 'doodle-${kind.wire}',
+          x: 10,
+          y: 10,
+          width: 64,
+          rotation: 0,
+          zIndex: 30,
+          kind: kind,
+          color: '#1F2924',
         ),
     ];
 
@@ -206,8 +281,18 @@ void main() {
     }
 
     expect(renderedTypes, <String>{
-      'header', 'map', 'photo', 'highlights', 'schedule', 'editorial-prose',
-      'minimal-caption', 'sticky-note', 'torn-note', 'ticket', 'stamp', 'doodle',
+      'header',
+      'map',
+      'photo',
+      'highlights',
+      'schedule',
+      'editorial-prose',
+      'minimal-caption',
+      'sticky-note',
+      'torn-note',
+      'ticket',
+      'stamp',
+      'doodle',
     });
     expect(JournalPhotoFrameStyle.values, hasLength(7));
     expect(JournalTapeStyle.values, hasLength(4));

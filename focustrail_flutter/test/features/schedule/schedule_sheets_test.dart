@@ -161,5 +161,6 @@ void main() {
     expect(overrides, hasLength(1));
     expect(overrides.single.startMinute, 10 * 60 + 30);
     expect(_block('拉伸'), findsOneWidget);
+    await drainUndoTimers(tester);
   });
 }

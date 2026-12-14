@@ -120,7 +120,9 @@ void main() {
 
     expect(find.text('创建房间并邀请'), findsOneWidget);
     expect(
-      harness.container.read(overlayControllerProvider).contains<PartyCreateOverlay>(),
+      harness.container
+          .read(overlayControllerProvider)
+          .contains<PartyCreateOverlay>(),
       isTrue,
     );
 

@@ -10,7 +10,6 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../core/utils/format.dart';
-import '../../../domain/services/track_geometry.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/app_slider.dart';
@@ -26,6 +25,8 @@ import '../../../domain/models/route.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
 import '../../../domain/services/narrative_engine.dart';
+import '../../../domain/services/track_geometry.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/map/focus_terrain_webview.dart';
 import '../../../shared/map/map_runtime.dart';
 import '../../../shared/map/trail_layers.dart';
@@ -34,30 +35,32 @@ import '../../../shared/party/party_avatar.dart';
 import '../../../shared/party/party_controller.dart';
 import '../controller/focus_session_controller.dart';
 
-const List<({AmbientSoundChannel channel, String label, IconData icon})>
-_soundChannels = <({AmbientSoundChannel channel, String label, IconData icon})>[
-  (channel: AmbientSoundChannel.wind, label: '山风', icon: LucideIcons.wind),
-  (channel: AmbientSoundChannel.stream, label: '溪流', icon: LucideIcons.waves),
-  (channel: AmbientSoundChannel.campfire, label: '营火', icon: LucideIcons.flame),
-  (
-    channel: AmbientSoundChannel.rain,
-    label: '细雨',
-    icon: LucideIcons.cloudDrizzle,
-  ),
-  (channel: AmbientSoundChannel.birds, label: '鸟鸣', icon: LucideIcons.bird),
-  (
-    channel: AmbientSoundChannel.footsteps,
-    label: '脚步',
-    icon: LucideIcons.footprints,
-  ),
-  (channel: AmbientSoundChannel.leaves, label: '林叶', icon: LucideIcons.leaf),
-  (
-    channel: AmbientSoundChannel.snowwind,
-    label: '风雪',
-    icon: LucideIcons.snowflake,
-  ),
-  (channel: AmbientSoundChannel.crickets, label: '夜虫', icon: LucideIcons.bug),
-];
+/// 混音台的固定声道顺序与图标；展示名由 `focusSessionSound*` 键解析。
+const List<({AmbientSoundChannel channel, IconData icon})> _soundChannels =
+    <({AmbientSoundChannel channel, IconData icon})>[
+      (channel: AmbientSoundChannel.wind, icon: LucideIcons.wind),
+      (channel: AmbientSoundChannel.stream, icon: LucideIcons.waves),
+      (channel: AmbientSoundChannel.campfire, icon: LucideIcons.flame),
+      (channel: AmbientSoundChannel.rain, icon: LucideIcons.cloudDrizzle),
+      (channel: AmbientSoundChannel.birds, icon: LucideIcons.bird),
+      (channel: AmbientSoundChannel.footsteps, icon: LucideIcons.footprints),
+      (channel: AmbientSoundChannel.leaves, icon: LucideIcons.leaf),
+      (channel: AmbientSoundChannel.snowwind, icon: LucideIcons.snowflake),
+      (channel: AmbientSoundChannel.crickets, icon: LucideIcons.bug),
+    ];
+
+String _soundChannelLabel(AppLocalizations l10n, AmbientSoundChannel channel) =>
+    switch (channel) {
+      AmbientSoundChannel.wind => l10n.focusSessionSoundWind,
+      AmbientSoundChannel.stream => l10n.focusSessionSoundStream,
+      AmbientSoundChannel.campfire => l10n.focusSessionSoundCampfire,
+      AmbientSoundChannel.rain => l10n.focusSessionSoundRain,
+      AmbientSoundChannel.birds => l10n.focusSessionSoundBirds,
+      AmbientSoundChannel.footsteps => l10n.focusSessionSoundFootsteps,
+      AmbientSoundChannel.leaves => l10n.focusSessionSoundLeaves,
+      AmbientSoundChannel.snowwind => l10n.focusSessionSoundSnowWind,
+      AmbientSoundChannel.crickets => l10n.focusSessionSoundCrickets,
+    };
 
 /// 专注会话（全屏页，对齐 `FocusSessionView.tsx`）。
 ///
@@ -100,6 +103,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final DesignTokens tokens = context.tokens;
     final AsyncValue<TrailCatalog> catalogState = ref.watch(catalogProvider);
 
@@ -117,7 +121,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
         color: tokens.bgCanvas,
         child: Center(
           child: Text(
-            '路线不存在或已下架',
+            l10n.focusSessionRouteMissing,
             style: AppTextStyles.sans(size: 14, color: tokens.inkSecondary),
           ),
         ),
@@ -195,11 +199,17 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
 
     final String modeCopy = switch (widget.config.timerMode) {
       TimerMode.countdown =>
-        isOvertime ? '心流加班中' : '目标 ${widget.config.durationMinutes} 分钟',
-      TimerMode.countup => '自由正计时',
-      TimerMode.pomodoro =>
-        '第 ${state.pomodoroRound}/${state.pomodoroCycles} 轮 · '
-            '${state.pomodoroBreak ? state.pomodoroPhaseLabel : '行军'}',
+        isOvertime
+            ? l10n.focusSessionOvertime
+            : l10n.focusSessionTargetMode(widget.config.durationMinutes),
+      TimerMode.countup => l10n.focusSessionCountupMode,
+      TimerMode.pomodoro => l10n.focusSessionPomodoroRound(
+        state.pomodoroRound,
+        state.pomodoroCycles,
+        state.pomodoroBreak
+            ? state.pomodoroPhaseLabel
+            : l10n.focusSessionPhaseFocus,
+      ),
     };
     final String timerText = isOvertime
         ? '+${formatTimerMmSs(displaySeconds)}'
@@ -223,9 +233,9 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
     // 把本机【本场】里程同步进 PartyController（队伍总里程 / 目标进度随之推进）。
     if (widget.isParty) {
       ref.listen<double>(
-        focusSessionControllerProvider(args).select(
-          (FocusSessionState s) => s.sessionMeters,
-        ),
+        focusSessionControllerProvider(
+          args,
+        ).select((FocusSessionState s) => s.sessionMeters),
         (double? previous, double next) {
           if (ref.read(partyControllerProvider) == null) return;
           ref.read(partyControllerProvider.notifier).updateSelfMeters(next);
@@ -248,7 +258,9 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
                     landmarks: catalog.landmarks,
                     teammates: partyTeammates,
                     onUnavailable: (String reason) {
-                      debugPrint('[focus] WebView 真 3D 不可用，回退原生伪 3D: $reason');
+                      debugPrint(
+                        '[focus] WebView 真 3D 不可用，回退原生伪 3D: $reason', // i18n-ignore: 调试日志
+                      );
                       if (mounted) {
                         setState(() => _webviewUnavailable = true);
                       }
@@ -274,8 +286,8 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
                 children: <Widget>[
                   _TopStatusStrip(
                     title: nextMilestone == null
-                        ? '冲刺终点'
-                        : '下一站 ${nextMilestone.name}',
+                        ? l10n.focusSessionSprintFinish
+                        : l10n.focusSessionNextStop(nextMilestone.name),
                     sublabel: route.name,
                     speedMultiplier: state.speedMultiplier,
                     muted: state.soundMuted || !state.hasAnySound,
@@ -302,7 +314,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
                   ),
                   _FocusSheet(
                     taskLine: widget.isParty
-                        ? '${state.tagName} · 结伴同行'
+                        ? l10n.focusSessionPartyTag(state.tagName)
                         : '${state.tagName} · $modeCopy',
                     timerText: timerText,
                     whisper: null,
@@ -346,7 +358,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
                   if (state.awayNotice != null)
                     _NoticeBanner(
                       title: state.awayNotice!,
-                      actionLabel: '知道了',
+                      actionLabel: l10n.commonGotIt,
                       onAction: controller.dismissAwayNotice,
                       tokens: tokens,
                     ),
@@ -428,6 +440,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
     required bool selfPaused,
   }) {
     if (party == null) return const <TrailTeammate>[];
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final Map<String, PartyMember> byId = <String, PartyMember>{
       for (final PartyMember member in party.members) member.memberId: member,
     };
@@ -436,7 +449,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
       if (self != null)
         TrailTeammate(
           memberId: self.memberId,
-          nickname: '我',
+          nickname: l10n.focusSessionSelf,
           avatarId: self.avatarId,
           runWalkedMeters: selfRunMeters,
           status: selfPaused ? TeammateStatus.resting : TeammateStatus.focusing,
@@ -445,7 +458,9 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
       for (final TeammateSnapshot teammate in party.teammates)
         TrailTeammate(
           memberId: teammate.memberId,
-          nickname: byId[teammate.memberId]?.nickname ?? '队友',
+          nickname:
+              byId[teammate.memberId]?.nickname ??
+              l10n.focusSessionTeammateFallback,
           avatarId: byId[teammate.memberId]?.avatarId ?? 'soft',
           runWalkedMeters: teammate.runWalkedMeters,
           status: teammate.status,
@@ -511,6 +526,7 @@ class _TopStatusStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
       child: Row(
@@ -588,7 +604,7 @@ class _TopStatusStrip extends StatelessWidget {
             key: const Key('focus-mixer-toggle'),
             icon: muted ? LucideIcons.volumeX : LucideIcons.volume2,
             size: 18,
-            label: '环境音混音',
+            label: l10n.focusSessionMixer,
             onPressed: onOpenMixer,
           ),
           const SizedBox(width: 2),
@@ -602,7 +618,7 @@ class _TopStatusStrip extends StatelessWidget {
             key: const Key('focus-more-toggle'),
             icon: LucideIcons.moreHorizontal,
             size: 18,
-            label: '更多选项',
+            label: l10n.focusSessionMoreOptions,
             onPressed: onOpenMore,
           ),
         ],
@@ -628,7 +644,9 @@ class _SpeedPill extends StatelessWidget {
     final bool active = multiplier == 60;
     return Semantics(
       button: true,
-      label: 'Demo 倍速 $multiplier×，点击切换',
+      label: AppLocalizations.of(
+        context,
+      ).focusSessionSpeedSemantics(multiplier),
       child: GestureDetector(
         key: const Key('focus-speed-pill'),
         onTap: onTap,
@@ -707,7 +725,9 @@ class _SensoryStrip extends StatelessWidget {
             Icon(LucideIcons.mountain, size: 15, color: tokens.inkSecondary),
             const SizedBox(width: 7),
             Text(
-              '海拔 ${elevationM.round()}m',
+              AppLocalizations.of(
+                context,
+              ).commonElevationMeters(elevationM.round()),
               style: AppTextStyles.mono(size: 11.5, color: tokens.inkPrimary),
             ),
             Text(
@@ -730,6 +750,7 @@ class _PauseMask extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return ColoredBox(
       color: const Color(0xFF000000).withValues(alpha: 0.55),
       child: Center(
@@ -737,7 +758,7 @@ class _PauseMask extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Text(
-              '已暂停行进',
+              l10n.focusSessionPausedTitle,
               style: AppTextStyles.editorial(
                 size: 20,
                 weight: FontWeight.w600,
@@ -746,7 +767,7 @@ class _PauseMask extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              '旅者正在原地休整，点击继续按钮恢复',
+              l10n.focusSessionPausedHint,
               style: AppTextStyles.sans(
                 size: 12,
                 color: const Color(0xFFFFFFFF).withValues(alpha: 0.7),
@@ -758,7 +779,6 @@ class _PauseMask extends StatelessWidget {
     );
   }
 }
-
 
 class _PrimaryActions extends StatelessWidget {
   const _PrimaryActions({
@@ -775,6 +795,7 @@ class _PrimaryActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(
@@ -786,7 +807,9 @@ class _PrimaryActions extends StatelessWidget {
                 color: tokens.bgElevated,
                 child: AppButton(
                   key: const Key('focus-toggle-pause'),
-                  label: paused ? '继续行进' : '暂停',
+                  label: paused
+                      ? l10n.focusSessionResume
+                      : l10n.focusSessionPause,
                   variant: AppButtonVariant.ghost,
                   labelColor: tokens.inkPrimary,
                   icon: Icon(
@@ -804,7 +827,7 @@ class _PrimaryActions extends StatelessWidget {
           Expanded(
             child: AppButton(
               key: const Key('focus-end'),
-              label: '结束专注',
+              label: l10n.focusSessionEnd,
               labelColor: tokens.ctaInk,
               icon: Icon(LucideIcons.square, size: 14, color: tokens.ctaInk),
               expand: true,
@@ -816,7 +839,6 @@ class _PrimaryActions extends StatelessWidget {
     );
   }
 }
-
 
 /// A 版底部磨砂浮层卡：任务行 + 大计时 + 行走进度 + 本次已走 + 暂停/结束。
 class _FocusSheet extends StatelessWidget {
@@ -852,6 +874,7 @@ class _FocusSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final double factor = (progressPct / 100).clamp(0.0, 1.0);
     return ClipRRect(
       borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
@@ -952,9 +975,11 @@ class _FocusSheet extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               Text(
-                '已走 +${formatDistance(sessionMeters)} · '
-                '已行 ${progressPct.toStringAsFixed(0)}% · '
-                '剩余 ${formatDistance(remainingMeters)}',
+                l10n.focusSessionProgressStats(
+                  formatDistance(sessionMeters),
+                  progressPct.toStringAsFixed(0),
+                  formatDistance(remainingMeters),
+                ),
                 textAlign: TextAlign.center,
                 style: AppTextStyles.mono(
                   size: 11.5,
@@ -999,6 +1024,7 @@ class _MixerPopover extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -1018,7 +1044,7 @@ class _MixerPopover extends StatelessWidget {
           Row(
             children: <Widget>[
               Text(
-                '环境音混音台',
+                l10n.focusSessionMixerTitle,
                 style: AppTextStyles.sans(
                   size: 12,
                   weight: FontWeight.w600,
@@ -1028,14 +1054,16 @@ class _MixerPopover extends StatelessWidget {
               const Spacer(),
               AppButton(
                 key: const Key('mixer-toggle-mute'),
-                label: muted ? '取消静音' : '全部静音',
+                label: muted
+                    ? l10n.focusSessionUnmute
+                    : l10n.focusSessionMuteAll,
                 variant: AppButtonVariant.ghost,
                 height: 32,
                 onPressed: onToggleMute,
               ),
               AppButton(
                 key: const Key('mixer-done'),
-                label: '完成',
+                label: l10n.commonDone,
                 variant: AppButtonVariant.ghost,
                 height: 32,
                 onPressed: onDone,
@@ -1043,15 +1071,10 @@ class _MixerPopover extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 4),
-          for (final ({
-                AmbientSoundChannel channel,
-                String label,
-                IconData icon,
-              })
-              c
+          for (final ({AmbientSoundChannel channel, IconData icon}) c
               in _soundChannels)
             _MixRow(
-              label: c.label,
+              label: _soundChannelLabel(l10n, c.channel),
               icon: c.icon,
               level: mix.levelFor(c.channel),
               onChanged: (double value) =>
@@ -1098,7 +1121,9 @@ class _MixRow extends StatelessWidget {
             min: 0,
             max: 1,
             divisions: 20,
-            semanticsLabel: '$label 音量，百分比',
+            semanticsLabel: AppLocalizations.of(
+              context,
+            ).focusSessionVolumeSemantics(label),
             onChanged: onChanged,
           ),
         ),
@@ -1231,6 +1256,7 @@ class _TargetPrompt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Container(
       margin: const EdgeInsets.only(bottom: 6),
       padding: const EdgeInsets.all(14),
@@ -1243,7 +1269,7 @@ class _TargetPrompt extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Text(
-            '已达成 $minutes 分钟目标！',
+            l10n.focusSessionTargetReached(minutes),
             style: AppTextStyles.sans(
               size: 12,
               weight: FontWeight.w600,
@@ -1252,7 +1278,7 @@ class _TargetPrompt extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            '旅者仍在山路上等待你的决定：现在扎营结算，或继续心流加班积累更多里程。',
+            l10n.focusSessionTargetPrompt,
             style: AppTextStyles.sans(
               size: 11,
               height: 1.5,
@@ -1264,7 +1290,7 @@ class _TargetPrompt extends StatelessWidget {
             children: <Widget>[
               Expanded(
                 child: AppButton(
-                  label: '继续心流前行',
+                  label: l10n.focusSessionContinueOvertime,
                   variant: AppButtonVariant.outline,
                   height: 36,
                   expand: true,
@@ -1275,7 +1301,7 @@ class _TargetPrompt extends StatelessWidget {
               Expanded(
                 child: AppButton(
                   key: const Key('focus-settle'),
-                  label: '扎营并结算',
+                  label: l10n.focusSessionCampAndSettle,
                   height: 36,
                   expand: true,
                   onPressed: onSettle,
@@ -1330,6 +1356,7 @@ class _EndConfirmDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final int minutes = math.max(1, (effectiveSeconds / 60).round()).toInt();
     return Positioned.fill(
       child: GestureDetector(
@@ -1352,7 +1379,7 @@ class _EndConfirmDialog extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      '本次先扎营休息？',
+                      l10n.focusSessionEndTitle,
                       style: AppTextStyles.editorial(
                         size: 18,
                         weight: FontWeight.w600,
@@ -1361,9 +1388,12 @@ class _EndConfirmDialog extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      '本次「$tagName」有效专注 $minutes 分钟（累计 '
-                      '${formatTimerMmSs(effectiveSeconds)}），将为你结算 '
-                      '${formatDistance(sessionMeters)} 行程并保存断点。',
+                      l10n.focusSessionEndMessage(
+                        tagName,
+                        minutes,
+                        formatTimerMmSs(effectiveSeconds),
+                        formatDistance(sessionMeters),
+                      ),
                       style: AppTextStyles.sans(
                         size: 12,
                         height: 1.6,
@@ -1375,7 +1405,7 @@ class _EndConfirmDialog extends StatelessWidget {
                       children: <Widget>[
                         Expanded(
                           child: AppButton(
-                            label: '继续专注',
+                            label: l10n.focusSessionContinueFocus,
                             variant: AppButtonVariant.outline,
                             height: 44,
                             expand: true,
@@ -1386,7 +1416,7 @@ class _EndConfirmDialog extends StatelessWidget {
                         Expanded(
                           child: AppButton(
                             key: const Key('focus-settle-confirm'),
-                            label: '确认扎营',
+                            label: l10n.focusSessionConfirmCamp,
                             height: 44,
                             expand: true,
                             onPressed: onConfirm,
@@ -1420,6 +1450,7 @@ class _MoreMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Positioned.fill(
       child: GestureDetector(
         onTap: onClose,
@@ -1459,7 +1490,7 @@ class _MoreMenu extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      '提前扎营，保存本次进度',
+                      l10n.focusSessionAbandonTitle,
                       style: AppTextStyles.editorial(
                         size: 18,
                         weight: FontWeight.w600,
@@ -1468,7 +1499,7 @@ class _MoreMenu extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      '不必苛责自己：已走里程会完整保留在断点处，随时可以回来继续。',
+                      l10n.focusSessionAbandonMessage,
                       style: AppTextStyles.sans(
                         size: 12,
                         height: 1.6,
@@ -1479,7 +1510,7 @@ class _MoreMenu extends StatelessWidget {
                     Row(
                       children: <Widget>[
                         Text(
-                          '向右滑动确认扎营',
+                          l10n.focusSessionSlideToCamp,
                           style: AppTextStyles.sans(
                             size: 11,
                             color: tokens.inkMuted,
@@ -1500,12 +1531,12 @@ class _MoreMenu extends StatelessWidget {
                       value: slide,
                       min: 0,
                       max: 100,
-                      semanticsLabel: '扎营确认进度，百分比',
+                      semanticsLabel: l10n.focusSessionCampProgressSemantics,
                       onChanged: onSlide,
                     ),
                     const SizedBox(height: 8),
                     AppButton(
-                      label: '返回专注',
+                      label: l10n.focusSessionBackToFocus,
                       variant: AppButtonVariant.outline,
                       height: 44,
                       expand: true,
@@ -1521,6 +1552,7 @@ class _MoreMenu extends StatelessWidget {
     );
   }
 }
+
 /// 结伴专注底部「队伍信息条」：重叠小头像 + 在线人数 / 队伍总里程 / 目标还差。
 class _PartyTeamStrip extends StatelessWidget {
   const _PartyTeamStrip({required this.party, required this.tokens});
@@ -1530,10 +1562,11 @@ class _PartyTeamStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final List<PartyMember> members = party.members;
     final int online = party.onlineTeammates.length;
     final String km = (party.teamTotalMeters / 1000).toStringAsFixed(1);
-    final String goalTail = _goalRemainingText(party);
+    final String goalTail = _goalRemainingText(l10n, party);
     final Widget avatars = SizedBox(
       height: 28,
       width: members.isEmpty ? 0 : 28 + (members.length - 1) * 20.0,
@@ -1572,7 +1605,7 @@ class _PartyTeamStrip extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 Text(
-                  '队友 $online 人在线',
+                  l10n.focusSessionPartyOnline(online),
                   style: AppTextStyles.sans(
                     size: 11,
                     weight: FontWeight.w600,
@@ -1581,7 +1614,7 @@ class _PartyTeamStrip extends StatelessWidget {
                 ),
                 const SizedBox(height: 1),
                 Text(
-                  '队伍已同走 $km km$goalTail',
+                  l10n.focusSessionPartyWalked(km, goalTail),
                   style: AppTextStyles.sans(
                     size: 11,
                     color: tokens.inkSecondary,
@@ -1595,16 +1628,18 @@ class _PartyTeamStrip extends StatelessWidget {
     );
   }
 
-  static String _goalRemainingText(PartyState party) {
+  static String _goalRemainingText(AppLocalizations l10n, PartyState party) {
     final PartyGoal? goal = party.room.goal;
     if (goal == null) return '';
     final double progress = party.goalProgress ?? 0;
     if (goal.kind == PartyGoalKind.duration) {
       final int remaining = (goal.targetMinutes * (1 - progress)).round();
-      return ' · 目标还差 $remaining 分钟';
+      return l10n.focusSessionPartyGoalRemainingMinutes(remaining);
     }
-    final String remaining = (goal.targetKm * (1 - progress)).toStringAsFixed(1);
-    return ' · 目标还差 $remaining km';
+    final String remaining = (goal.targetKm * (1 - progress)).toStringAsFixed(
+      1,
+    );
+    return l10n.focusSessionPartyGoalRemainingKm(remaining);
   }
 }
 
@@ -1617,17 +1652,22 @@ class _PartyGoalStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final PartyGoal? goal = party.room.goal;
     final double factor = (party.goalProgress ?? 0).clamp(0.0, 1.0);
     String goalLabel = '';
     String doneLabel = '';
     if (goal != null) {
       if (goal.kind == PartyGoalKind.duration) {
-        goalLabel = '队伍目标 · ${goal.targetMinutes} 分钟';
-        doneLabel = '已完成 ${(goal.targetMinutes * factor).round()} 分钟';
+        goalLabel = l10n.focusSessionPartyGoalMinutes(goal.targetMinutes);
+        doneLabel = l10n.focusSessionPartyGoalDoneMinutes(
+          (goal.targetMinutes * factor).round(),
+        );
       } else {
-        goalLabel = '队伍目标 · ${_km(goal.targetKm)} km';
-        doneLabel = '已完成 ${_km(goal.targetKm * factor)} km';
+        goalLabel = l10n.focusSessionPartyGoalKm(_km(goal.targetKm));
+        doneLabel = l10n.focusSessionPartyGoalDoneKm(
+          _km(goal.targetKm * factor),
+        );
       }
     }
     return Column(
@@ -1673,10 +1713,7 @@ class _PartyGoalStrip extends StatelessWidget {
             const Spacer(),
             Text(
               doneLabel,
-              style: AppTextStyles.mono(
-                size: 10.5,
-                color: tokens.inkSecondary,
-              ),
+              style: AppTextStyles.mono(size: 10.5, color: tokens.inkSecondary),
             ),
           ],
         ),

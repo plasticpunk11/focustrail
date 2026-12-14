@@ -12,7 +12,6 @@ import '../../../core/overlay/app_confirm.dart';
 import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/text_styles.dart';
-
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/app_page.dart';
@@ -27,6 +26,7 @@ import '../../../domain/models/plan_item.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
+import '../../../l10n/generated/app_localizations.dart';
 
 /// 旅程 Tab（A 版：编辑精选画册）。
 ///
@@ -44,7 +44,10 @@ class HomeView extends ConsumerStatefulWidget {
 }
 
 class _HomeViewState extends ConsumerState<HomeView> {
-  late final List<String> _quotes;
+  /// 编辑句子共 12 条，文案在 ARB（`homeQuote1..12`）；这里只洗牌下标，
+  /// 避免把译文拷成 `late final` 常量后切语言不刷新。
+  late final List<int> _quoteOrder;
+  static const int _quoteCount = 12;
   int _quoteIndex = 0;
   Timer? _quoteTimer;
 
@@ -52,10 +55,11 @@ class _HomeViewState extends ConsumerState<HomeView> {
   void initState() {
     super.initState();
     // 每次冷启动重新洗牌：路线卡编辑文案与底部手记都取自同一批句子。
-    _quotes = <String>[..._editorialQuotes]..shuffle(math.Random());
+    _quoteOrder = List<int>.generate(_quoteCount, (int i) => i)
+      ..shuffle(math.Random());
     _quoteTimer = Timer.periodic(const Duration(milliseconds: 3600), (Timer _) {
       if (!mounted) return;
-      setState(() => _quoteIndex = (_quoteIndex + 1) % _quotes.length);
+      setState(() => _quoteIndex = (_quoteIndex + 1) % _quoteOrder.length);
     });
   }
 
@@ -65,11 +69,14 @@ class _HomeViewState extends ConsumerState<HomeView> {
     super.dispose();
   }
 
-  String _quoteFor(int seed) => _quotes[seed % _quotes.length];
+  String _quoteFor(int seed, List<String> quotes) =>
+      quotes[_quoteOrder[seed % _quoteOrder.length]];
 
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final List<String> quotes = _editorialQuotes(l10n);
     final AsyncValue<TrailCatalog> catalogState = ref.watch(catalogProvider);
     final TrailCatalog? catalog = catalogState.valueOrNull;
     final List<Trek> treks =
@@ -91,7 +98,9 @@ class _HomeViewState extends ConsumerState<HomeView> {
     final Route? partyRoute =
         activeRoute ??
         catalog?.routeById('wugongshan-classic') ??
-        (catalog == null || catalog.routes.isEmpty ? null : catalog.routes.first);
+        (catalog == null || catalog.routes.isEmpty
+            ? null
+            : catalog.routes.first);
     final int dailyGoal = settings.dailyGoalMinutes <= 0
         ? 60
         : settings.dailyGoalMinutes;
@@ -122,18 +131,17 @@ class _HomeViewState extends ConsumerState<HomeView> {
     final List<_Pick> editorial = <_Pick>[
       for (int i = 0; i < _editorialPickIds.length; i++)
         if (routeOf(_editorialPickIds[i]) != null)
-          _Pick(routeOf(_editorialPickIds[i])!, _quoteFor(i)),
+          _Pick(routeOf(_editorialPickIds[i])!, _quoteFor(i, quotes)),
     ];
     final List<_Pick> shelf = <_Pick>[
       for (int i = 0; i < _worldShelfIds.length; i++)
         if (routeOf(_worldShelfIds[i]) != null)
-          _Pick(routeOf(_worldShelfIds[i])!, _quoteFor(i + 3)),
+          _Pick(routeOf(_worldShelfIds[i])!, _quoteFor(i + 3, quotes)),
     ];
 
     void openDetail(String routeId) => ref
         .read(overlayControllerProvider.notifier)
         .open(RouteDetailOverlay(routeId: routeId));
-
 
     return ColoredBox(
       color: tokens.bgCanvas,
@@ -167,7 +175,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
                     AppIconButton(
                       key: const Key('home-settings-entry'),
                       icon: LucideIcons.settings,
-                      label: '打开设置',
+                      label: l10n.homeOpenSettings,
                       size: 18,
                       variant: AppIconButtonVariant.outline,
                       onPressed: () => ref
@@ -222,9 +230,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
                         progressPct: progressPct,
                         onTap: () => openDetail(activeRoute.id),
                       )
-                    : _StartStrip(
-                        onTap: () => context.go(AppTab.explore.path),
-                      ),
+                    : _StartStrip(onTap: () => context.go(AppTab.explore.path)),
               ),
               if (partyRoute != null) ...<Widget>[
                 const SizedBox(height: 12),
@@ -237,14 +243,14 @@ class _HomeViewState extends ConsumerState<HomeView> {
                 ),
               ],
 
-              const _SectionHead(
+              _SectionHead(
                 eyebrow: 'SEASONAL',
-                title: '时令策展',
-                more: '左右滑动 ›',
+                title: l10n.homeSeasonal,
+                more: l10n.homeSwipeMore,
               ),
               _Rail(
                 children: <Widget>[
-                  for (final _SeasonPick pick in _seasonalPicks)
+                  for (final _SeasonPick pick in _seasonalPicks(l10n))
                     if (routeOf(pick.routeId) != null)
                       _SeasonCard(
                         pick: pick,
@@ -254,23 +260,23 @@ class _HomeViewState extends ConsumerState<HomeView> {
                 ],
               ),
 
-              const _SectionHead(
+              _SectionHead(
                 eyebrow: 'EDITOR’S PICKS',
-                title: '编辑精选 · 世界路线',
-                more: '全部 ›',
+                title: l10n.homeEditorsPicks,
+                more: l10n.homeAllMore,
               ),
               if (editorial.isNotEmpty)
                 _gutter(_EditorialCollage(picks: editorial)),
               if (editorial.isEmpty) const SizedBox(height: 8),
 
-              const _SectionHead(
+              _SectionHead(
                 eyebrow: 'COLLECTIONS',
-                title: '按心境挑选',
-                more: '左右滑动 ›',
+                title: l10n.homeByMood,
+                more: l10n.homeSwipeMore,
               ),
               _Rail(
                 children: <Widget>[
-                  for (final _Mood mood in _moods)
+                  for (final _Mood mood in _moods(l10n))
                     if (routeOf(mood.routeId) != null)
                       _MoodCard(
                         title: mood.title,
@@ -280,10 +286,10 @@ class _HomeViewState extends ConsumerState<HomeView> {
                 ],
               ),
 
-              const _SectionHead(
+              _SectionHead(
                 eyebrow: 'WORLD ROUTES',
-                title: '世界路线 · 慢慢逛',
-                more: '左右滑动 ›',
+                title: l10n.homeWorldRoutes,
+                more: l10n.homeSwipeMore,
               ),
               _Rail(
                 children: <Widget>[
@@ -297,10 +303,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
 
               const SizedBox(height: 8),
               _gutter(
-                _QuoteBlock(
-                  quote: _quotes[_quoteIndex],
-                  index: _quoteIndex,
-                ),
+                _QuoteBlock(quote: quotes[_quoteIndex], index: _quoteIndex),
               ),
 
               const SizedBox(height: 22),
@@ -310,19 +313,19 @@ class _HomeViewState extends ConsumerState<HomeView> {
                     _AchieveCell(
                       value: totalWalkedKm.toStringAsFixed(1),
                       unit: 'km',
-                      label: '累计里程',
+                      label: l10n.homeTotalMileage,
                     ),
                     const SizedBox(width: 10),
                     _AchieveCell(
                       value: '$finishedCount',
-                      unit: '条',
-                      label: '完成旅程',
+                      unit: l10n.homeJourneyCountUnit,
+                      label: l10n.homeFinishedJourneys,
                     ),
                     const SizedBox(width: 10),
                     _AchieveCell(
                       value: '$routeCount',
-                      unit: '条',
-                      label: '可探索路线',
+                      unit: l10n.homeRouteCountUnit,
+                      label: l10n.homeExplorableRoutes,
                     ),
                   ],
                 ),
@@ -334,8 +337,10 @@ class _HomeViewState extends ConsumerState<HomeView> {
     );
   }
 
-  Widget _gutter(Widget child) =>
-      Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: child);
+  Widget _gutter(Widget child) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 20),
+    child: child,
+  );
 
   Trek? _activeTrek(List<Trek> treks) {
     for (final Trek trek in treks) {
@@ -382,38 +387,38 @@ class _Pick {
   final String quote;
 }
 
-const List<_SeasonPick> _seasonalPicks = <_SeasonPick>[
+List<_SeasonPick> _seasonalPicks(AppLocalizations l10n) => <_SeasonPick>[
   _SeasonPick(
-    kicker: '时令策展 · 立冬',
-    title: '去看今冬第一场雪线',
-    desc: '冷空气南下，雪线正悄悄降低。',
+    kicker: l10n.homeSeason1Kicker,
+    title: l10n.homeSeason1Title,
+    desc: l10n.homeSeason1Desc,
     routeId: 'kula-kangri',
   ),
   _SeasonPick(
-    kicker: '时令策展 · 深秋',
-    title: '去山里捡一片红叶',
-    desc: '层林尽染，一年里最浓的秋天。',
+    kicker: l10n.homeSeason2Kicker,
+    title: l10n.homeSeason2Title,
+    desc: l10n.homeSeason2Desc,
     routeId: 'xiangshan-loop',
   ),
   _SeasonPick(
-    kicker: '时令策展 · 春日',
-    title: '去看漫山草甸返青',
-    desc: '雪线退去，草甸与云海次第醒来。',
+    kicker: l10n.homeSeason3Kicker,
+    title: l10n.homeSeason3Title,
+    desc: l10n.homeSeason3Desc,
     routeId: 'wugongshan-classic',
   ),
   _SeasonPick(
-    kicker: '时令策展 · 夏日',
-    title: '去火山口等一场日出',
-    desc: '七月开山，黎明前登上剑峰。',
+    kicker: l10n.homeSeason4Kicker,
+    title: l10n.homeSeason4Title,
+    desc: l10n.homeSeason4Desc,
     routeId: 'fuji-yoshida',
   ),
 ];
 
-const List<_Mood> _moods = <_Mood>[
-  _Mood('云海之上', 'wugongshan-classic'),
-  _Mood('朝圣长线', 'camino-sarria'),
-  _Mood('雪线挑战', 'everest-ebc'),
-  _Mood('一日山野', 'xiangshan-loop'),
+List<_Mood> _moods(AppLocalizations l10n) => <_Mood>[
+  _Mood(l10n.homeMoodCloudSea, 'wugongshan-classic'),
+  _Mood(l10n.homeMoodPilgrimage, 'camino-sarria'),
+  _Mood(l10n.homeMoodSnowline, 'everest-ebc'),
+  _Mood(l10n.homeMoodDayHike, 'xiangshan-loop'),
 ];
 
 const List<String> _editorialPickIds = <String>[
@@ -432,20 +437,20 @@ const List<String> _worldShelfIds = <String>[
 ];
 
 /// 路线卡编辑文案与底部手记共用的句子池（书籍 / 名言 / 诗句）。
-/// 每次冷启动随机洗牌，为各卡分配不同句子。
-const List<String> _editorialQuotes = <String>[
-  '行到水穷处，坐看云起时。',
-  '会当凌绝顶，一览众山小。',
-  '路漫漫其修远兮，吾将上下而求索。',
-  '山就在那里。',
-  '心远地自偏。',
-  '一蓑烟雨任平生。',
-  '采菊东篱下，悠然见南山。',
-  '我见青山多妩媚。',
-  '千里之行，始于足下。',
-  '不积跬步，无以至千里。',
-  '慢下来，才看得见风景。',
-  '山不向我走来，我便向山走去。',
+/// 每次冷启动按下标洗牌（见 `_HomeViewState._quoteOrder`），为各卡分配不同句子。
+List<String> _editorialQuotes(AppLocalizations l10n) => <String>[
+  l10n.homeQuote1,
+  l10n.homeQuote2,
+  l10n.homeQuote3,
+  l10n.homeQuote4,
+  l10n.homeQuote5,
+  l10n.homeQuote6,
+  l10n.homeQuote7,
+  l10n.homeQuote8,
+  l10n.homeQuote9,
+  l10n.homeQuote10,
+  l10n.homeQuote11,
+  l10n.homeQuote12,
 ];
 
 // ---------------------------------------------------------------------------
@@ -467,7 +472,7 @@ BoxDecoration _cardDecoration(DesignTokens tokens, {double radius = 22}) {
   );
 }
 
-Widget _diffBadge(DesignTokens tokens, int difficulty) {
+Widget _diffBadge(DesignTokens tokens, AppLocalizations l10n, int difficulty) {
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
     decoration: BoxDecoration(
@@ -475,7 +480,7 @@ Widget _diffBadge(DesignTokens tokens, int difficulty) {
       borderRadius: BorderRadius.circular(999),
     ),
     child: Text(
-      '难度 $difficulty',
+      l10n.homeDifficultyShort(difficulty),
       style: AppTextStyles.sans(
         size: 10,
         weight: FontWeight.w600,
@@ -489,9 +494,7 @@ Widget _tagChip(DesignTokens tokens, String text, {bool onImage = false}) {
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
     decoration: BoxDecoration(
-      color: onImage
-          ? const Color(0x33FFFFFF)
-          : tokens.bgElevated,
+      color: onImage ? const Color(0x33FFFFFF) : tokens.bgElevated,
       borderRadius: BorderRadius.circular(999),
     ),
     child: Text(
@@ -546,18 +549,21 @@ class _TodayCard extends StatelessWidget {
   final DateTime now;
   final VoidCallback onOpenSchedule;
 
-  String _hint() {
-    final int left = dailyGoal - todayMinutes > 0 ? dailyGoal - todayMinutes : 0;
-    if (left <= 0) return '今日目标已达成，剩下的都是额外收获。';
+  String _hint(AppLocalizations l10n) {
+    final int left = dailyGoal - todayMinutes > 0
+        ? dailyGoal - todayMinutes
+        : 0;
+    if (left <= 0) return l10n.homeGoalDone;
     final int h = now.hour;
-    if (h >= 23) return '还差 $left 分钟，夜深了，明天继续也好。';
-    if (h < 11) return '还差 $left 分钟，上午正是专注的好时候。';
-    if (h < 18) return '还差 $left 分钟，下午有空就出发。';
-    return '还差 $left 分钟，晚上有空随时出发。';
+    if (h >= 23) return l10n.homeGoalLeftLate(left);
+    if (h < 11) return l10n.homeGoalLeftMorning(left);
+    if (h < 18) return l10n.homeGoalLeftAfternoon(left);
+    return l10n.homeGoalLeftEvening(left);
   }
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     // 新版日程按起始日期与重复规则展开；首页只统计开始日期覆盖今天的
     // 启用项，具体重复实例由日程页负责。这里不恢复已删除的 PlanBlock。
     final String todayIso =
@@ -565,7 +571,9 @@ class _TodayCard extends StatelessWidget {
         '${now.month.toString().padLeft(2, '0')}-'
         '${now.day.toString().padLeft(2, '0')}';
     final List<PlanItem> todays = blocks
-        .where((PlanItem b) => b.enabled && b.startDate.compareTo(todayIso) <= 0)
+        .where(
+          (PlanItem b) => b.enabled && b.startDate.compareTo(todayIso) <= 0,
+        )
         .toList(growable: false);
     final int nowMinute = now.hour * 60 + now.minute;
     final int doneCount = todays.where((PlanItem b) {
@@ -588,12 +596,12 @@ class _TodayCard extends StatelessWidget {
             Row(
               children: <Widget>[
                 Text(
-                  '今日专注',
+                  l10n.homeTodayFocus,
                   style: AppTextStyles.sans(size: 10.5, color: tokens.inkMuted),
                 ),
                 const Spacer(),
                 Text(
-                  '连续 $streakDays 天',
+                  l10n.homeStreakDays(streakDays),
                   style: AppTextStyles.sans(size: 10.5, color: tokens.inkMuted),
                 ),
               ],
@@ -613,11 +621,8 @@ class _TodayCard extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(left: 4, bottom: 3),
                   child: Text(
-                    '/ $dailyGoal 分',
-                    style: AppTextStyles.sans(
-                      size: 12,
-                      color: tokens.inkMuted,
-                    ),
+                    l10n.homeGoalMinutes(dailyGoal),
+                    style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
                   ),
                 ),
               ],
@@ -643,7 +648,7 @@ class _TodayCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              _hint(),
+              _hint(l10n),
               style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
             ),
             const SizedBox(height: 10),
@@ -653,7 +658,7 @@ class _TodayCard extends StatelessWidget {
               children: <Widget>[
                 Expanded(
                   child: Text(
-                    '今日日程 · ${todays.length} 项 · 完成 $doneCount',
+                    l10n.homeScheduleSummary(todays.length, doneCount),
                     style: AppTextStyles.sans(
                       size: 11.5,
                       weight: FontWeight.w600,
@@ -662,7 +667,7 @@ class _TodayCard extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '查看日程 ›',
+                  l10n.homeViewSchedule,
                   style: AppTextStyles.sans(
                     size: 11.5,
                     weight: FontWeight.w600,
@@ -696,6 +701,7 @@ class _CurrentStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
@@ -722,13 +728,10 @@ class _CurrentStrip extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   Text(
-                    '正在进行 · ${route.region}',
+                    l10n.homeCurrentTrek(route.region),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.sans(
-                      size: 10,
-                      color: tokens.inkMuted,
-                    ),
+                    style: AppTextStyles.sans(size: 10, color: tokens.inkMuted),
                   ),
                   const SizedBox(height: 2),
                   Text(
@@ -769,6 +772,7 @@ class _StartStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
@@ -796,7 +800,7 @@ class _StartStrip extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text(
-                    '开始一段旅程',
+                    l10n.homeStartJourney,
                     style: AppTextStyles.editorial(
                       size: 15,
                       weight: FontWeight.w600,
@@ -805,20 +809,13 @@ class _StartStrip extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    '挑选一条世界路线，马上出发',
-                    style: AppTextStyles.sans(
-                      size: 11,
-                      color: tokens.inkMuted,
-                    ),
+                    l10n.homeStartJourneySubtitle,
+                    style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
                   ),
                 ],
               ),
             ),
-            Icon(
-              LucideIcons.arrowUpRight,
-              size: 18,
-              color: tokens.inkMuted,
-            ),
+            Icon(LucideIcons.arrowUpRight, size: 18, color: tokens.inkMuted),
           ],
         ),
       ),
@@ -838,107 +835,104 @@ class _PartyBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Semantics(
       button: true,
-      label: '结伴徒步，发起组队',
+      label: l10n.homePartySemantics,
       child: GestureDetector(
         key: const Key('home-party-banner'),
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
         child: Container(
           decoration: _cardDecoration(tokens, radius: 20),
-        padding: const EdgeInsets.all(14),
-        child: Row(
-          children: <Widget>[
-            Container(
-              width: 46,
-              height: 46,
-              decoration: BoxDecoration(
-                color: tokens.ctaBg,
-                borderRadius: BorderRadius.circular(15),
-                boxShadow: const <BoxShadow>[
-                  BoxShadow(
-                    color: Color(0x2E000000),
-                    blurRadius: 18,
-                    offset: Offset(0, 8),
-                  ),
-                ],
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: <Widget>[
+              Container(
+                width: 46,
+                height: 46,
+                decoration: BoxDecoration(
+                  color: tokens.ctaBg,
+                  borderRadius: BorderRadius.circular(15),
+                  boxShadow: const <BoxShadow>[
+                    BoxShadow(
+                      color: Color(0x2E000000),
+                      blurRadius: 18,
+                      offset: Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: Icon(
+                  LucideIcons.usersRound,
+                  size: 23,
+                  color: tokens.ctaInk,
+                ),
               ),
-              child: Icon(
-                LucideIcons.usersRound,
-                size: 23,
-                color: tokens.ctaInk,
+              const SizedBox(width: 13),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      'PARTY TREK',
+                      style: AppTextStyles.mono(
+                        size: 9.5,
+                        letterSpacing: 1.6,
+                        color: tokens.inkMuted,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      l10n.homePartyTitle,
+                      style: AppTextStyles.sans(
+                        size: 14.5,
+                        weight: FontWeight.w700,
+                        letterSpacing: -0.1,
+                        color: tokens.inkPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      l10n.homePartySubtitle,
+                      style: AppTextStyles.sans(
+                        size: 11.5,
+                        height: 1.35,
+                        color: tokens.inkMuted,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: 13),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              const SizedBox(width: 8),
+              Row(
+                mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   Text(
-                    'PARTY TREK',
-                    style: AppTextStyles.mono(
-                      size: 9.5,
-                      letterSpacing: 1.6,
-                      color: tokens.inkMuted,
+                    l10n.homePartyCreate,
+                    style: AppTextStyles.sans(
+                      size: 12,
+                      weight: FontWeight.w600,
+                      color: tokens.inkSecondary,
                     ),
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    '结伴徒步',
-                    style: AppTextStyles.sans(
-                      size: 14.5,
-                      weight: FontWeight.w700,
-                      letterSpacing: -0.1,
-                      color: tokens.inkPrimary,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    '拉上好友，一起走一段路 · 最多 4 人',
-                    style: AppTextStyles.sans(
-                      size: 11.5,
-                      height: 1.35,
-                      color: tokens.inkMuted,
-                    ),
+                  const SizedBox(width: 2),
+                  Icon(
+                    LucideIcons.chevronRight,
+                    size: 14,
+                    color: tokens.inkSecondary,
                   ),
                 ],
               ),
-            ),
-            const SizedBox(width: 8),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Text(
-                  '发起',
-                  style: AppTextStyles.sans(
-                    size: 12,
-                    weight: FontWeight.w600,
-                    color: tokens.inkSecondary,
-                  ),
-                ),
-                const SizedBox(width: 2),
-                Icon(
-                  LucideIcons.chevronRight,
-                  size: 14,
-                  color: tokens.inkSecondary,
-                ),
-              ],
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
       ),
     );
   }
 }
 
 class _SectionHead extends StatelessWidget {
-  const _SectionHead({
-    required this.eyebrow,
-    required this.title,
-    this.more,
-  });
+  const _SectionHead({required this.eyebrow, required this.title, this.more});
 
   final String eyebrow;
   final String title;
@@ -1150,6 +1144,7 @@ class _BigPick extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final Route route = pick.route;
     return GestureDetector(
       onTap: () => _open(context),
@@ -1181,7 +1176,7 @@ class _BigPick extends StatelessWidget {
             Positioned(
               top: 10,
               left: 10,
-              child: _diffBadge(tokens, route.difficulty),
+              child: _diffBadge(tokens, l10n, route.difficulty),
             ),
             Positioned(
               left: 13,
@@ -1246,6 +1241,7 @@ class _SmallPick extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final Route route = pick.route;
     return GestureDetector(
       onTap: () => _openDetail(context, route.id),
@@ -1273,7 +1269,7 @@ class _SmallPick extends StatelessWidget {
             Positioned(
               top: 8,
               left: 8,
-              child: _diffBadge(tokens, route.difficulty),
+              child: _diffBadge(tokens, l10n, route.difficulty),
             ),
             Positioned(
               left: 11,
@@ -1328,6 +1324,7 @@ class _MoodCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
@@ -1364,13 +1361,13 @@ class _MoodCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    '${route.distanceKm.toStringAsFixed(1)} km · 难度 ${route.difficulty}',
+                    l10n.homeRouteMeta(
+                      route.distanceKm.toStringAsFixed(1),
+                      route.difficulty,
+                    ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.mono(
-                      size: 10,
-                      color: tokens.inkMuted,
-                    ),
+                    style: AppTextStyles.mono(size: 10, color: tokens.inkMuted),
                   ),
                 ],
               ),
@@ -1390,6 +1387,7 @@ class _WorldCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final Route route = pick.route;
     return GestureDetector(
       onTap: onTap,
@@ -1414,7 +1412,7 @@ class _WorldCard extends StatelessWidget {
                   Positioned(
                     top: 10,
                     left: 10,
-                    child: _diffBadge(tokens, route.difficulty),
+                    child: _diffBadge(tokens, l10n, route.difficulty),
                   ),
                 ],
               ),
@@ -1493,6 +1491,7 @@ class _QuoteBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.only(left: 16),
       decoration: BoxDecoration(
@@ -1527,7 +1526,7 @@ class _QuoteBlock extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            '—— 编辑手记',
+            l10n.homeEditorsNote,
             style: AppTextStyles.mono(
               size: 10,
               letterSpacing: 1.6,
@@ -1627,6 +1626,7 @@ class _SnapshotCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final int minutes = math
         .max(1, (snapshot.effectiveSeconds / 60).round())
         .toInt();
@@ -1640,7 +1640,7 @@ class _SnapshotCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  '检测到未结算专注：${route.name}',
+                  l10n.homePendingFocusDetected(route.name),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.sans(
@@ -1651,7 +1651,7 @@ class _SnapshotCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '已记录 $minutes 分钟',
+                  l10n.homePendingFocusMinutes(minutes),
                   style: AppTextStyles.mono(size: 11, color: tokens.inkMuted),
                 ),
               ],
@@ -1659,24 +1659,29 @@ class _SnapshotCard extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           AppButton(
-            label: '丢弃',
+            label: l10n.homeDiscard,
             variant: AppButtonVariant.ghost,
             height: 32,
-            semanticsLabel: '丢弃未结算专注',
+            semanticsLabel: l10n.homeDiscardPendingSemantics,
             onPressed: () => _confirmDiscard(context, minutes),
           ),
-          AppButton(label: '恢复计时', height: 32, onPressed: onResume),
+          AppButton(
+            label: l10n.homeResumeTimer,
+            height: 32,
+            onPressed: onResume,
+          ),
         ],
       ),
     );
   }
 
   Future<void> _confirmDiscard(BuildContext context, int minutes) async {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final bool confirmed = await showAppConfirm(
       context: context,
-      title: '丢弃未结算专注',
-      message: '确认丢弃？已记录的 $minutes 分钟不会计入旅程。',
-      confirmLabel: '丢弃',
+      title: l10n.homeDiscardPendingTitle,
+      message: l10n.homeDiscardPendingMessage(minutes),
+      confirmLabel: l10n.homeDiscard,
       destructive: true,
     );
     if (confirmed) onDiscard();

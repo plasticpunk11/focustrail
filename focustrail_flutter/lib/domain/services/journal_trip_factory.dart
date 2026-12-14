@@ -12,7 +12,10 @@ import 'journal_generation_copy.dart';
 
 /// 该路线的用户会话历史摘要（工厂输入，与存储层解耦）。
 class JournalTripHistory {
-  const JournalTripHistory({required this.sessionCount, this.lastSessionEndedAt});
+  const JournalTripHistory({
+    required this.sessionCount,
+    this.lastSessionEndedAt,
+  });
 
   /// 该路线已完成的专注会话次数。
   final int sessionCount;
@@ -29,7 +32,9 @@ TripData buildJournalTripData(
   required JournalGenerationCopy copy,
 }) {
   final double totalKm = route.distanceKm;
-  final NarrativeSegment s0 = segments.isNotEmpty ? segments.first : _kEmptySegment;
+  final NarrativeSegment s0 = segments.isNotEmpty
+      ? segments.first
+      : _kEmptySegment;
   final NarrativeSegment s1 = segments.length > 1 ? segments[1] : s0;
   final NarrativeSegment s2 = segments.length > 2 ? segments[2] : s0;
 
@@ -39,7 +44,9 @@ TripData buildJournalTripData(
     location: route.region,
     regionTag: route.mountainRange,
     coordinates: _formatCoordinates(route),
-    weatherNote: s0.weatherPool.isNotEmpty ? s0.weatherPool.first : route.bestSeason,
+    weatherNote: s0.weatherPool.isNotEmpty
+        ? s0.weatherPool.first
+        : route.bestSeason,
     dayNumber: _dayNumber(history),
     dateLabel: _dateLabel(history, copy),
     stampMain: _stampMain(route),
@@ -51,15 +58,21 @@ TripData buildJournalTripData(
     highlightsTitle: copy.highlightsTitle,
     highlights: _highlights(route, totalKm, copy),
     schedule: _schedule(route),
-    editorialHeading: s0.journalTitles.isNotEmpty ? s0.journalTitles.first : route.name,
+    editorialHeading: s0.journalTitles.isNotEmpty
+        ? s0.journalTitles.first
+        : route.name,
     editorialProse: _editorialProse(route, s0, s1),
     minimalCaption: s0.photoCaptions.isNotEmpty
         ? s0.photoCaptions.first
-        : (s0.reflectionHooks.isNotEmpty ? s0.reflectionHooks.first : _fallbackCaption(route, copy)),
+        : (s0.reflectionHooks.isNotEmpty
+              ? s0.reflectionHooks.first
+              : _fallbackCaption(route, copy)),
     stickyQuote: s0.reflectionHooks.isNotEmpty
         ? s0.reflectionHooks.first
         : _fallbackQuote(route, copy),
-    tornNote: s0.weatherPool.isNotEmpty ? copy.weatherSlowNote(s0.weatherPool.first) : copy.slowNote,
+    tornNote: s0.weatherPool.isNotEmpty
+        ? copy.weatherSlowNote(s0.weatherPool.first)
+        : copy.slowNote,
     ticketTitle: '${route.mountainRange} · ${copy.hike}',
     ticketNo: _ticketNo(route),
     photos: _photos(route, s0, s1, s2),
@@ -112,13 +125,15 @@ List<JournalRouteStop> _routeStops(Route route, double totalKm) {
   final List<JournalRouteStop> stops = <JournalRouteStop>[];
   for (int i = 0; i < route.milestones.length; i++) {
     final Milestone m = route.milestones[i];
-    stops.add(JournalRouteStop(
-      num: i + 1,
-      name: m.name,
-      x: _stopX(m.km, totalKm),
-      y: i.isEven ? 42 : 60,
-      labelSide: sides[i % sides.length],
-    ));
+    stops.add(
+      JournalRouteStop(
+        num: i + 1,
+        name: m.name,
+        x: _stopX(m.km, totalKm),
+        y: i.isEven ? 42 : 60,
+        labelSide: sides[i % sides.length],
+      ),
+    );
   }
   return stops;
 }
@@ -129,11 +144,13 @@ List<JournalMapTown> _mapTowns(Route route, double totalKm) {
   final int count = route.milestones.length < 4 ? route.milestones.length : 4;
   for (int i = 0; i < count; i++) {
     final Milestone m = route.milestones[i];
-    towns.add(JournalMapTown(
-      name: m.name,
-      x: _stopX(m.km, totalKm),
-      y: 18.0 + (i % 3) * 28,
-    ));
+    towns.add(
+      JournalMapTown(
+        name: m.name,
+        x: _stopX(m.km, totalKm),
+        y: 18.0 + (i % 3) * 28,
+      ),
+    );
   }
   return towns;
 }
@@ -148,44 +165,67 @@ double _stopX(double km, double totalKm) {
 TripMapTerrain _mapTerrain(Route route) {
   final List<TerrainTag> tags = route.terrain;
   const Set<TerrainTag> alpineLike = <TerrainTag>{
-    TerrainTag.alpine, TerrainTag.peak, TerrainTag.snow, TerrainTag.pass, TerrainTag.scree,
+    TerrainTag.alpine,
+    TerrainTag.peak,
+    TerrainTag.snow,
+    TerrainTag.pass,
+    TerrainTag.scree,
   };
   const Set<TerrainTag> riverLike = <TerrainTag>{
-    TerrainTag.creek, TerrainTag.meadow, TerrainTag.forest, TerrainTag.lowland,
-    TerrainTag.village, TerrainTag.camp,
+    TerrainTag.creek,
+    TerrainTag.meadow,
+    TerrainTag.forest,
+    TerrainTag.lowland,
+    TerrainTag.village,
+    TerrainTag.camp,
   };
   if (tags.any(alpineLike.contains)) return TripMapTerrain.alpine;
   if (tags.any(riverLike.contains)) return TripMapTerrain.riverHills;
   return TripMapTerrain.alpine;
 }
 
-List<String> _highlights(Route route, double totalKm, JournalGenerationCopy copy) {
+List<String> _highlights(
+  Route route,
+  double totalKm,
+  JournalGenerationCopy copy,
+) {
   return <String>[
     copy.bestSeason(route.bestSeason),
     copy.totalDistance(_kmText(totalKm), route.elevationGainM),
     if (route.milestones.isNotEmpty)
-      copy.viaMilestones(route.milestones.map((Milestone m) => m.name).join(copy.milestoneSeparator)),
+      copy.viaMilestones(
+        route.milestones
+            .map((Milestone m) => m.name)
+            .join(copy.milestoneSeparator),
+      ),
   ];
 }
 
 List<JournalScheduleItem> _schedule(Route route) {
   return route.milestones
-      .map((Milestone m) => JournalScheduleItem(
-            time: '${m.km == m.km.roundToDouble() ? m.km.round() : m.km.toStringAsFixed(1)} km',
-            title: m.name,
-            sub: m.note,
-          ))
+      .map(
+        (Milestone m) => JournalScheduleItem(
+          time:
+              '${m.km == m.km.roundToDouble() ? m.km.round() : m.km.toStringAsFixed(1)} km',
+          title: m.name,
+          sub: m.note,
+        ),
+      )
       .toList();
 }
 
 String _editorialProse(Route route, NarrativeSegment s0, NarrativeSegment s1) {
   final List<String> sentences = <String>[];
   if (s0.sensoryDetails.isNotEmpty) sentences.add(s0.sensoryDetails.first);
-  if (s1.sensoryDetails.isNotEmpty && s1 != s0) sentences.add(s1.sensoryDetails.first);
+  if (s1.sensoryDetails.isNotEmpty && s1 != s0) {
+    sentences.add(s1.sensoryDetails.first);
+  }
   if (sentences.length < 2) {
     // 叙事段缺失：从路线简介拆句兜底。
-    final List<String> introSentences =
-        route.intro.split('。').where((String s) => s.trim().isNotEmpty).toList();
+    final List<String> introSentences = route.intro
+        .split('。')
+        .where((String s) => s.trim().isNotEmpty)
+        .toList();
     for (final String s in introSentences) {
       if (sentences.length >= 2) break;
       sentences.add(s.endsWith('。') ? s : '$s。');
@@ -204,7 +244,12 @@ String _ticketNo(Route route) {
 }
 
 /// 照片池：封面 + 叙事段实拍（按 src 去重，素材为项目内资产）。
-List<JournalTripPhoto> _photos(Route route, NarrativeSegment s0, NarrativeSegment s1, NarrativeSegment s2) {
+List<JournalTripPhoto> _photos(
+  Route route,
+  NarrativeSegment s0,
+  NarrativeSegment s1,
+  NarrativeSegment s2,
+) {
   final List<JournalTripPhoto> photos = <JournalTripPhoto>[
     JournalTripPhoto(
       id: '${route.id}-cover',
@@ -222,17 +267,18 @@ List<JournalTripPhoto> _photos(Route route, NarrativeSegment s0, NarrativeSegmen
     if (s == _kEmptySegment || !usedSegs.add(s)) continue;
     if (s.photoCaptions.isEmpty || s.photoUrl.isEmpty) continue;
     if (!usedSrc.add(s.photoUrl)) continue;
-    photos.add(JournalTripPhoto(
-      id: '${route.id}-seg-$i',
-      src: s.photoUrl,
-      alt: s.placeLabel,
-      caption: s.photoCaptions.first,
-      aspect: JournalPhotoAspect.landscape,
-    ));
+    photos.add(
+      JournalTripPhoto(
+        id: '${route.id}-seg-$i',
+        src: s.photoUrl,
+        alt: s.placeLabel,
+        caption: s.photoCaptions.first,
+        aspect: JournalPhotoAspect.landscape,
+      ),
+    );
   }
   return photos;
 }
-
 
 /// 兜底图说：结构参数句（不与 intro 重复）。
 String _fallbackCaption(Route route, JournalGenerationCopy copy) {

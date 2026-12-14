@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,6 +12,7 @@ import '../../../core/theme/layout.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../core/utils/format.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_pressable.dart';
 import '../../../core/widgets/app_progress.dart';
 import '../../../core/widgets/app_separator.dart';
 import '../../../core/widgets/app_spinner.dart';
@@ -54,6 +57,7 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
   bool _starting = false;
   bool _collapsed = false;
   final ScrollController _scrollController = ScrollController();
+  final GlobalKey _mapCardKey = GlobalKey();
 
   /// 顶部固定标题栏高度（对齐原 kToolbarHeight）。
   static const double _barHeight = 56;
@@ -193,9 +197,6 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                             route: route,
                             tokens: tokens,
                             topInset: topInset,
-                            hasNarrative: catalog
-                                .narrativesFor(route.id)
-                                .isNotEmpty,
                           ),
                         ),
                       ),
@@ -212,7 +213,7 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                                   children: <Widget>[
                                     Icon(
                                       LucideIcons.slidersHorizontal,
-                                      size: 11,
+                                      size: 12,
                                       color: tokens.inkMuted,
                                     ),
                                     const SizedBox(width: 4),
@@ -222,7 +223,7 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                                           kMetersPerFocusMinute,
                                         ),
                                         style: AppTextStyles.sans(
-                                          size: 10,
+                                          size: 12,
                                           height: 1.4,
                                           color: tokens.inkSecondary,
                                         ),
@@ -252,11 +253,11 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                               const SizedBox(height: 26),
                               _SectionHeader(
                                 title: l10n.exploreTrailPreview,
-                                trailing: l10n.exploreTapToLocate,
                                 tokens: tokens,
                               ),
                               const SizedBox(height: 10),
                               _MapCard(
+                                key: _mapCardKey,
                                 route: route,
                                 catalog: catalog,
                                 settings: settings,
@@ -283,7 +284,6 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                                 title: l10n.exploreMilestonesCount(
                                   route.milestones.length,
                                 ),
-                                trailing: l10n.exploreTapToLocate,
                                 tokens: tokens,
                               ),
                               const SizedBox(height: 10),
@@ -291,7 +291,7 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                                 route: route,
                                 walkedMeters: walkedMeters,
                                 tokens: tokens,
-                                onTap: (Milestone milestone) {
+                                onTap: (Milestone milestone) async {
                                   final TrackPosition position =
                                       getPositionAtMeters(
                                         buildCumulativeTrack(
@@ -300,6 +300,21 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                                         ),
                                         milestone.km * 1000,
                                       );
+                                  // P0：先把地图滚入视口再定位，否则用户看不到
+                                  // 定位结果（地图在里程碑上方，常已滚出屏幕）。
+                                  final BuildContext? mapContext =
+                                      _mapCardKey.currentContext;
+                                  if (mapContext != null) {
+                                    await Scrollable.ensureVisible(
+                                      mapContext,
+                                      duration: const Duration(
+                                        milliseconds: 240,
+                                      ),
+                                      curve: Curves.easeOut,
+                                      alignment: 0.12,
+                                    );
+                                  }
+                                  if (!mounted) return;
                                   setState(() {
                                     _focusNonce += 1;
                                     _focusTarget = MapFocusTarget(
@@ -318,9 +333,11 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                                 const AppSeparator(),
                                 const SizedBox(height: 10),
                                 Text(
-                                  l10n.exploreCoverCredit(credit.summary),
+                                  l10n.exploreCoverCredit(
+                                    credit.displaySummary,
+                                  ),
                                   style: AppTextStyles.sans(
-                                    size: 9,
+                                    size: 11.5,
                                     height: 1.4,
                                     color: tokens.inkMuted,
                                   ),
@@ -347,7 +364,12 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                       child: Container(
                         height: topInset + _barHeight,
                         padding: EdgeInsets.only(top: topInset),
-                        color: tokens.bgCanvas,
+                        decoration: BoxDecoration(
+                          color: tokens.bgCanvas,
+                          border: Border(
+                            bottom: BorderSide(color: tokens.hairline),
+                          ),
+                        ),
                         alignment: Alignment.center,
                         child: Text(
                           route.name,
@@ -481,8 +503,8 @@ class _RoundBackButton extends StatelessWidget {
           behavior: HitTestBehavior.opaque,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 160),
-            width: 40,
-            height: 40,
+            width: 44,
+            height: 44,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: collapsed
@@ -507,15 +529,11 @@ class _CoverHeader extends StatelessWidget {
     required this.route,
     required this.tokens,
     required this.topInset,
-    required this.hasNarrative,
   });
 
   final Route route;
   final DesignTokens tokens;
   final double topInset;
-
-  /// 无专属叙事（D8）：显示「叙事筹备中」徽标。
-  final bool hasNarrative;
 
   @override
   Widget build(BuildContext context) {
@@ -523,7 +541,6 @@ class _CoverHeader extends StatelessWidget {
     final List<Shadow>? photoShadows = isDark
         ? const <Shadow>[Shadow(color: Color(0x66000000), blurRadius: 8)]
         : null;
-    final AppLocalizations l10n = AppLocalizations.of(context);
     return Stack(
       fit: StackFit.expand,
       children: <Widget>[
@@ -615,29 +632,6 @@ class _CoverHeader extends StatelessWidget {
                   color: tokens.inkMuted,
                 ).copyWith(shadows: photoShadows),
               ),
-              // D8 / P3-9：无叙事路线显示「叙事筹备中」，不再回落他线文案。
-              if (!hasNarrative)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: tokens.bgElevated.withValues(alpha: 0.7),
-                      borderRadius: BorderRadius.circular(999),
-                      border: Border.all(color: tokens.hairline, width: 0.8),
-                    ),
-                    child: Text(
-                      l10n.storyComingSoon,
-                      style: AppTextStyles.sans(
-                        size: 10.5,
-                        color: tokens.inkSecondary,
-                      ),
-                    ),
-                  ),
-                ),
             ],
           ),
         ),
@@ -721,8 +715,8 @@ class _MetricCell extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           label,
-          maxLines: 1,
-          style: AppTextStyles.sans(size: 11, color: tokens.inkSecondary),
+          maxLines: 2,
+          style: AppTextStyles.sans(size: 12, color: tokens.inkSecondary),
         ),
       ],
     );
@@ -749,12 +743,11 @@ class _DifficultyMetric extends StatelessWidget {
               for (int i = 0; i < 5; i += 1)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 0.3),
-                  child: Icon(
-                    LucideIcons.star,
+                  child: _SolidStar(
                     size: 12,
                     color: i < difficulty
                         ? tokens.inkPrimary
-                        : tokens.inkMuted.withValues(alpha: 0.35),
+                        : tokens.inkMuted.withValues(alpha: 0.2),
                   ),
                 ),
             ],
@@ -763,8 +756,8 @@ class _DifficultyMetric extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           l10n.exploreDifficultyValue(_difficultyLabel(l10n, difficulty)),
-          maxLines: 1,
-          style: AppTextStyles.sans(size: 11, color: tokens.inkSecondary),
+          maxLines: 2,
+          style: AppTextStyles.sans(size: 12, color: tokens.inkSecondary),
         ),
       ],
     );
@@ -783,14 +776,9 @@ class _MetricDivider extends StatelessWidget {
 }
 
 class _SectionHeader extends StatelessWidget {
-  const _SectionHeader({
-    required this.title,
-    required this.trailing,
-    required this.tokens,
-  });
+  const _SectionHeader({required this.title, required this.tokens});
 
   final String title;
-  final String trailing;
   final DesignTokens tokens;
 
   @override
@@ -815,18 +803,6 @@ class _SectionHeader extends StatelessWidget {
             color: tokens.inkPrimary,
           ),
         ),
-        const Spacer(),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Icon(LucideIcons.mapPin, size: 11, color: tokens.inkMuted),
-            const SizedBox(width: 4),
-            Text(
-              trailing,
-              style: AppTextStyles.sans(size: 10.5, color: tokens.inkSecondary),
-            ),
-          ],
-        ),
       ],
     );
   }
@@ -834,6 +810,7 @@ class _SectionHeader extends StatelessWidget {
 
 class _MapCard extends StatelessWidget {
   const _MapCard({
+    super.key,
     required this.route,
     required this.catalog,
     required this.settings,
@@ -881,13 +858,11 @@ class _MapCard extends StatelessWidget {
             if (!unlocked)
               Positioned(
                 left: 10,
-                right: 10,
-                bottom: 10,
+                right: 56,
+                top: 10,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 8,
-                  ),
+                  constraints: const BoxConstraints(minHeight: 44),
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
                   decoration: BoxDecoration(
                     color: const Color(0xFF000000).withValues(alpha: 0.75),
                     borderRadius: BorderRadius.circular(12),
@@ -903,21 +878,35 @@ class _MapCard extends StatelessWidget {
                       Expanded(
                         child: Text(
                           AppLocalizations.of(context).exploreLockedMapHint,
+                          maxLines: 2,
                           style: AppTextStyles.sans(
-                            size: 11,
+                            size: 12,
+                            height: 1.35,
                             color: const Color(0xFFFFFFFF),
                           ),
                         ),
                       ),
-                      GestureDetector(
+                      const SizedBox(width: 6),
+                      // P0：≥44px 命中区的 chip 按钮（原 11px 裸文本链接）。
+                      // 行为不变：打开 StoreOverlay。
+                      AppPressable(
                         onTap: onUnlock,
-                        child: Text(
-                          AppLocalizations.of(context).exploreGoUnlock,
-                          style: AppTextStyles.sans(
-                            size: 11,
-                            weight: FontWeight.w600,
-                            color: const Color(0xFFFFFFFF),
-                          ).copyWith(decoration: TextDecoration.underline),
+                        semanticsLabel: AppLocalizations.of(
+                          context,
+                        ).exploreGoUnlock,
+                        pressedScale: 0.96,
+                        child: Container(
+                          constraints: const BoxConstraints(minHeight: 44),
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          alignment: Alignment.center,
+                          child: Text(
+                            AppLocalizations.of(context).exploreGoUnlock,
+                            style: AppTextStyles.sans(
+                              size: 12,
+                              weight: FontWeight.w600,
+                              color: const Color(0xFFFFFFFF),
+                            ),
+                          ),
                         ),
                       ),
                     ],
@@ -997,15 +986,12 @@ class _ProgressCard extends StatelessWidget {
                 l10n.exploreRemainingDistance(
                   formatDistance(route.totalMeters - walkedMeters),
                 ),
-                style: AppTextStyles.mono(
-                  size: 10.5,
-                  color: tokens.inkSecondary,
-                ),
+                style: AppTextStyles.mono(size: 12, color: tokens.inkSecondary),
               ),
               const Spacer(),
               Text(
                 l10n.exploreTotalDistance(route.distanceKm.toStringAsFixed(2)),
-                style: AppTextStyles.mono(size: 10.5, color: tokens.inkMuted),
+                style: AppTextStyles.mono(size: 12, color: tokens.inkMuted),
               ),
             ],
           ),
@@ -1016,7 +1002,7 @@ class _ProgressCard extends StatelessWidget {
               trek.distractionCount,
               trek.abandonCount,
             ),
-            style: AppTextStyles.mono(size: 10.5, color: tokens.inkSecondary),
+            style: AppTextStyles.mono(size: 12, color: tokens.inkSecondary),
           ),
         ],
       ),
@@ -1105,133 +1091,131 @@ class _MilestoneRow extends StatelessWidget {
               ? l10n.exploreMilestoneFinish
               : l10n.exploreMilestoneNext)
         : (milestone.isFinish ? l10n.exploreMilestoneFinish : null);
-    return Semantics(
-      button: true,
-      label: l10n.exploreMilestoneSemantics(milestone.name, distanceLabel),
-      child: Focus(
-        onKeyEvent: (FocusNode node, KeyEvent event) {
-          if (event is KeyDownEvent &&
-              (event.logicalKey == LogicalKeyboardKey.enter ||
-                  event.logicalKey == LogicalKeyboardKey.space)) {
-            onTap();
-            return KeyEventResult.handled;
-          }
-          return KeyEventResult.ignored;
-        },
-        child: GestureDetector(
-          onTap: onTap,
-          behavior: HitTestBehavior.opaque,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                SizedBox(
-                  width: 26,
-                  child: Center(
-                    child: Container(
-                      width: 22,
-                      height: 22,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: reached
-                            ? tokens.ctaBg
-                            : (isNext
-                                  ? tokens.ctaBg.withValues(alpha: 0.12)
-                                  : tokens.bgSurface),
-                        border: Border.all(
-                          color: reached
-                              ? const Color(0x00000000)
-                              : (isNext ? tokens.ctaBg : tokens.hairline),
-                          width: isNext ? 1.6 : 1,
-                        ),
-                      ),
-                      child: Icon(
-                        reached ? LucideIcons.check : _milestoneIcon(milestone),
-                        size: reached ? 12 : 11,
-                        color: reached
-                            ? tokens.ctaInk
-                            : (isNext ? tokens.inkPrimary : tokens.inkMuted),
-                      ),
+    return AppPressable(
+      onTap: onTap,
+      semanticsLabel: l10n.exploreMilestoneSemantics(
+        milestone.name,
+        distanceLabel,
+      ),
+      excludeChildSemantics: true,
+      pressedScale: 1,
+      pressedColor: tokens.bgElevated.withValues(alpha: 0.6),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            SizedBox(
+              width: 26,
+              child: Center(
+                child: Container(
+                  width: 22,
+                  height: 22,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: reached
+                        ? tokens.ctaBg
+                        : (isNext
+                              ? tokens.ctaBg.withValues(alpha: 0.12)
+                              : tokens.bgSurface),
+                    border: Border.all(
+                      color: reached
+                          ? const Color(0x00000000)
+                          : (isNext ? tokens.ctaBg : tokens.hairline),
+                      width: isNext ? 1.6 : 1,
                     ),
                   ),
+                  child: Icon(
+                    reached ? LucideIcons.check : _milestoneIcon(milestone),
+                    size: reached ? 12 : 11,
+                    color: reached
+                        ? tokens.ctaInk
+                        : (isNext ? tokens.inkPrimary : tokens.inkMuted),
+                  ),
                 ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Row(
                     children: <Widget>[
-                      Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: Text(
-                              milestone.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTextStyles.sans(
-                                size: 14,
-                                weight: FontWeight.w500,
-                                color: tokens.inkPrimary,
-                              ),
-                            ),
+                      Expanded(
+                        child: Text(
+                          milestone.name,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTextStyles.sans(
+                            size: 14,
+                            weight: FontWeight.w500,
+                            color: tokens.inkPrimary,
                           ),
-                          Text(
-                            distanceLabel,
-                            style: AppTextStyles.mono(
-                              size: 10.5,
-                              color: tokens.inkMuted,
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
-                      const SizedBox(height: 2),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          if (badge != null) ...<Widget>[
-                            Container(
-                              margin: const EdgeInsets.only(top: 1),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 6,
-                                vertical: 2,
-                              ),
-                              decoration: BoxDecoration(
-                                color: isNext && !reached
-                                    ? tokens.ctaBg
-                                    : tokens.bgElevated.withValues(alpha: 0.6),
-                                borderRadius: BorderRadius.circular(999),
-                              ),
-                              child: Text(
-                                badge,
-                                style: AppTextStyles.sans(
-                                  size: 9,
-                                  weight: FontWeight.w600,
-                                  color: isNext && !reached
-                                      ? tokens.ctaInk
-                                      : tokens.inkMuted,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 6),
-                          ],
-                          Expanded(
-                            child: Text(
-                              milestone.note,
-                              style: AppTextStyles.sans(
-                                size: 11.5,
-                                height: 1.55,
-                                color: tokens.inkSecondary,
-                              ),
-                            ),
-                          ),
-                        ],
+                      Text(
+                        distanceLabel,
+                        style: AppTextStyles.mono(
+                          size: 12,
+                          color: tokens.inkMuted,
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      // P0：行内「可定位」affordance，替代「点节点定位」黑话。
+                      Icon(
+                        LucideIcons.mapPin,
+                        size: 12,
+                        color: tokens.inkMuted,
                       ),
                     ],
                   ),
-                ),
-              ],
+                  const SizedBox(height: 2),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      if (badge != null) ...<Widget>[
+                        Container(
+                          margin: const EdgeInsets.only(top: 1),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: isNext && !reached
+                                ? tokens.ctaBg
+                                : tokens.bgElevated.withValues(alpha: 0.6),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Text(
+                            badge,
+                            style: AppTextStyles.sans(
+                              size: 11,
+                              weight: FontWeight.w600,
+                              color: isNext && !reached
+                                  ? tokens.ctaInk
+                                  : tokens.inkMuted,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                      ],
+                      Expanded(
+                        child: Text(
+                          milestone.note,
+                          style: AppTextStyles.sans(
+                            size: 12,
+                            height: 1.55,
+                            color: tokens.inkSecondary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );
@@ -1263,7 +1247,7 @@ class _Disclaimer extends StatelessWidget {
             child: Text(
               l10n.explorePreTripNotice(route.disclaimer),
               style: AppTextStyles.sans(
-                size: 10.5,
+                size: 12,
                 height: 1.6,
                 color: tokens.inkMuted,
               ),
@@ -1308,7 +1292,7 @@ class _BottomCta extends StatelessWidget {
         : isCompleted
         ? l10n.exploreHikeAgain
         : walkedMeters > 0
-        ? l10n.exploreResumeFromCheckpoint
+        ? l10n.exploreResumeFromCheckpoint(formatDistance(walkedMeters))
         : l10n.exploreStartFromHere;
     final double safeBottom = MediaQuery.paddingOf(context).bottom;
 
@@ -1415,4 +1399,48 @@ IconData _milestoneIcon(Milestone milestone) {
     case MilestoneIcon.peak:
       return LucideIcons.mountainSnow;
   }
+}
+
+/// P0：实心难度星。原线框星仅改颜色，5/5 满难度看起来像「未评分」。
+class _SolidStar extends StatelessWidget {
+  const _SolidStar({required this.size, required this.color});
+
+  final double size;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(size: Size(size, size), painter: _StarPainter(color));
+  }
+}
+
+class _StarPainter extends CustomPainter {
+  const _StarPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double cx = size.width / 2;
+    final double cy = size.height / 2;
+    final double outer = size.width / 2;
+    final double inner = outer * 0.42;
+    final Path path = Path();
+    for (int i = 0; i < 10; i += 1) {
+      final double radius = i.isEven ? outer : inner;
+      final double angle = -math.pi / 2 + i * math.pi / 5;
+      final double x = cx + radius * math.cos(angle);
+      final double y = cy + radius * math.sin(angle);
+      if (i == 0) {
+        path.moveTo(x, y);
+      } else {
+        path.lineTo(x, y);
+      }
+    }
+    path.close();
+    canvas.drawPath(path, Paint()..color = color);
+  }
+
+  @override
+  bool shouldRepaint(_StarPainter oldDelegate) => oldDelegate.color != color;
 }

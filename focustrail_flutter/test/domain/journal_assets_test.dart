@@ -15,10 +15,12 @@ void main() {
       final Set<String> assets = <String>{};
       for (final MapEntry<String, JournalStickerAssetMeta> entry
           in kJournalStickerAssets.entries) {
-        final ByteData data =
-            await rootBundle.load(entry.value.asset);
-        expect(data.lengthInBytes, greaterThan(1000),
-            reason: '${entry.key} PNG 过小');
+        final ByteData data = await rootBundle.load(entry.value.asset);
+        expect(
+          data.lengthInBytes,
+          greaterThan(1000),
+          reason: '${entry.key} PNG 过小',
+        );
         // PNG 魔数：89 50 4E 47。
         expect(data.getUint8(0), 0x89, reason: '${entry.key} 非 PNG');
         expect(data.getUint8(1), 0x50, reason: '${entry.key} 非 PNG');
@@ -41,11 +43,20 @@ void main() {
     test('贴纸尺寸与 PNG 实际尺寸一致', () {
       for (final MapEntry<String, JournalStickerAssetMeta> entry
           in kJournalStickerAssets.entries) {
-        final List<int> bytes =
-            File(joinAsset(entry.value.asset)).readAsBytesSync();
+        final List<int> bytes = File(
+          joinAsset(entry.value.asset),
+        ).readAsBytesSync();
         // PNG IHDR: 宽高位于固定偏移（8 字节签名 + 4 长度 + 4 'IHDR' 后）。
-        final int width = (bytes[16] << 24) | (bytes[17] << 16) | (bytes[18] << 8) | bytes[19];
-        final int height = (bytes[20] << 24) | (bytes[21] << 16) | (bytes[22] << 8) | bytes[23];
+        final int width =
+            (bytes[16] << 24) |
+            (bytes[17] << 16) |
+            (bytes[18] << 8) |
+            bytes[19];
+        final int height =
+            (bytes[20] << 24) |
+            (bytes[21] << 16) |
+            (bytes[22] << 8) |
+            bytes[23];
         expect(width, entry.value.width, reason: '${entry.key} 宽不符');
         expect(height, entry.value.height, reason: '${entry.key} 高不符');
       }
@@ -64,7 +75,11 @@ void main() {
       for (final String file in fontFiles) {
         final ByteData data = await rootBundle.load(file);
         // 完整中文字体至少 1MB；10KB 级即子集切片，会导致正文缺字。
-        expect(data.lengthInBytes, greaterThan(1024 * 1024), reason: '$file 疑似子集切片');
+        expect(
+          data.lengthInBytes,
+          greaterThan(1024 * 1024),
+          reason: '$file 疑似子集切片',
+        );
         // ttf 魔数 0x00010000 或 'OTTO'。
         final int magic = data.getUint32(0, Endian.big);
         expect(

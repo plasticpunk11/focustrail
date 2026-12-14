@@ -7,49 +7,46 @@ import 'package:focustrail_flutter/domain/services/journal_store.dart';
 
 import '../helpers/sqlite_native.dart';
 
-TripData _trip({String title = '武功山', String date = '2026.12.13'}) =>
-    TripData(
-      id: 'wugongshan-classic',
-      title: title,
-      location: '江西 · 萍乡',
-      regionTag: '罗霄山脉',
-      coordinates: "27°27'N · 114°10'E",
-      weatherNote: '多云',
-      dayNumber: '2',
-      dateLabel: date,
-      stampMain: 'WUGONG',
-      stampSub: 'CN',
-      routeDistance: '22 km · 1800 m 爬升',
-      routeStops: const <JournalRouteStop>[
-        JournalRouteStop(num: 1, name: '山脚', x: 8, y: 42),
-        JournalRouteStop(num: 2, name: '金顶', x: 92, y: 60),
-      ],
-      mapTowns: const <JournalMapTown>[
-        JournalMapTown(name: '萍乡', x: 20, y: 30),
-      ],
-      mapTerrain: TripMapTerrain.alpine,
-      highlightsTitle: '看点',
-      highlights: const <String>['高山草甸', '云海'],
-      schedule: const <JournalScheduleItem>[
-        JournalScheduleItem(time: '0 km', title: '山脚', sub: '出发'),
-      ],
-      editorialHeading: '云中草甸',
-      editorialProse: '风从山脊吹过。',
-      minimalCaption: '发云界的早晨',
-      stickyQuote: '慢慢走',
-      tornNote: '注意补给',
-      ticketTitle: '徒步 · 武功山',
-      ticketNo: 'No. 0001',
-      photos: const <JournalTripPhoto>[
-        JournalTripPhoto(
-          id: 'cover',
-          src: 'assets/images/route_cover_wugongshan-classic.jpg',
-          alt: '武功山路线图',
-          caption: '路线资料图',
-          aspect: JournalPhotoAspect.square,
-        ),
-      ],
-    );
+TripData _trip({String title = '武功山', String date = '2026.12.13'}) => TripData(
+  id: 'wugongshan-classic',
+  title: title,
+  location: '江西 · 萍乡',
+  regionTag: '罗霄山脉',
+  coordinates: "27°27'N · 114°10'E",
+  weatherNote: '多云',
+  dayNumber: '2',
+  dateLabel: date,
+  stampMain: 'WUGONG',
+  stampSub: 'CN',
+  routeDistance: '22 km · 1800 m 爬升',
+  routeStops: const <JournalRouteStop>[
+    JournalRouteStop(num: 1, name: '山脚', x: 8, y: 42),
+    JournalRouteStop(num: 2, name: '金顶', x: 92, y: 60),
+  ],
+  mapTowns: const <JournalMapTown>[JournalMapTown(name: '萍乡', x: 20, y: 30)],
+  mapTerrain: TripMapTerrain.alpine,
+  highlightsTitle: '看点',
+  highlights: const <String>['高山草甸', '云海'],
+  schedule: const <JournalScheduleItem>[
+    JournalScheduleItem(time: '0 km', title: '山脚', sub: '出发'),
+  ],
+  editorialHeading: '云中草甸',
+  editorialProse: '风从山脊吹过。',
+  minimalCaption: '发云界的早晨',
+  stickyQuote: '慢慢走',
+  tornNote: '注意补给',
+  ticketTitle: '徒步 · 武功山',
+  ticketNo: 'No. 0001',
+  photos: const <JournalTripPhoto>[
+    JournalTripPhoto(
+      id: 'cover',
+      src: 'assets/images/route_cover_wugongshan-classic.jpg',
+      alt: '武功山路线图',
+      caption: '路线资料图',
+      aspect: JournalPhotoAspect.square,
+    ),
+  ],
+);
 
 JournalEditorSnapshot _editor({String title = '武功山'}) {
   final TripData trip = _trip(title: title);
@@ -146,10 +143,7 @@ void main() {
     expect(updated.savedAt, created.savedAt);
     expect(updated.updatedAt, second.toIso8601String());
     expect((await repository.getPages()).pages, hasLength(1));
-    expect(
-      (await repository.getPages()).pages.single.tripTitle,
-      '更新后的路线快照',
-    );
+    expect((await repository.getPages()).pages.single.tripTitle, '更新后的路线快照');
   });
 
   test('草稿完整恢复，清空后不存在', () async {
@@ -218,10 +212,7 @@ void main() {
     final Map<String, DateTime> claimed = await repository
         .getClaimedAchievements();
     expect(claimed.values.single, at);
-    expect(
-      () => repository.claimAchievement('fake-id'),
-      throwsArgumentError,
-    );
+    expect(() => repository.claimAchievement('fake-id'), throwsArgumentError);
 
     await repository.savePage(_editor());
     await repository.saveDraft(

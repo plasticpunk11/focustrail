@@ -20,10 +20,8 @@ class JournalRepository implements JournalStore {
   final AppDatabase _db;
 
   @override
-  Stream<JournalPageBatch> watchPages() => _db
-      .select(_db.journalPages)
-      .watch()
-      .map(_rowsToBatch);
+  Stream<JournalPageBatch> watchPages() =>
+      _db.select(_db.journalPages).watch().map(_rowsToBatch);
 
   @override
   Future<JournalPageBatch> getPages() async =>
@@ -79,8 +77,7 @@ class JournalRepository implements JournalStore {
       )..where((t) => t.id.equals(id))).getSingleOrNull();
       if (existing != null) savedMs = existing.savedAtMs;
     }
-    final String effectiveId =
-        id ?? 'page-${timestamp.microsecondsSinceEpoch}';
+    final String effectiveId = id ?? 'page-${timestamp.microsecondsSinceEpoch}';
     final SavedJournalPage page = SavedJournalPage(
       id: effectiveId,
       trip: editor.trip,
@@ -93,9 +90,11 @@ class JournalRepository implements JournalStore {
       savedAt: _dateTimeFromMs(savedMs).toUtc().toIso8601String(),
       updatedAt: timestamp.toIso8601String(),
     );
-    await _db.into(_db.journalPages).insertOnConflictUpdate(
-      _pageCompanion(page, savedMs: savedMs, updatedMs: updatedMs),
-    );
+    await _db
+        .into(_db.journalPages)
+        .insertOnConflictUpdate(
+          _pageCompanion(page, savedMs: savedMs, updatedMs: updatedMs),
+        );
     return page;
   }
 
@@ -177,32 +176,33 @@ class JournalRepository implements JournalStore {
   Future<void> saveDraft(JournalDraft draft) async {
     final JournalEditorSnapshot editor = draft.editor;
     final int nowMs = draft.updatedAt.toUtc().millisecondsSinceEpoch;
-    await _db.into(_db.journalDraft).insertOnConflictUpdate(
-      JournalDraftCompanion.insert(
-        id: draftId,
-        editingPageId: Value<String?>(draft.editingPageId),
-        isDirty: Value<bool>(draft.isDirty),
-        tripId: editor.tripId,
-        tripSnapshotJson: Value<String>(jsonEncode(editor.trip.toJson())),
-        templateId: editor.templateId.wire,
-        styleVariant: editor.styleVariant,
-        paperStyle: editor.paperStyle.wire,
-        fontStyle: editor.fontStyle.wire,
-        elementsJson: jsonEncode(
-          editor.elements.map((JournalElement e) => e.toJson()).toList(),
-        ),
-        strokesJson: jsonEncode(
-          editor.strokes.map((JournalBrushStroke e) => e.toJson()).toList(),
-        ),
-        savedAtMs: nowMs,
-      ),
-    );
+    await _db
+        .into(_db.journalDraft)
+        .insertOnConflictUpdate(
+          JournalDraftCompanion.insert(
+            id: draftId,
+            editingPageId: Value<String?>(draft.editingPageId),
+            isDirty: Value<bool>(draft.isDirty),
+            tripId: editor.tripId,
+            tripSnapshotJson: Value<String>(jsonEncode(editor.trip.toJson())),
+            templateId: editor.templateId.wire,
+            styleVariant: editor.styleVariant,
+            paperStyle: editor.paperStyle.wire,
+            fontStyle: editor.fontStyle.wire,
+            elementsJson: jsonEncode(
+              editor.elements.map((JournalElement e) => e.toJson()).toList(),
+            ),
+            strokesJson: jsonEncode(
+              editor.strokes.map((JournalBrushStroke e) => e.toJson()).toList(),
+            ),
+            savedAtMs: nowMs,
+          ),
+        );
   }
 
   @override
-  Future<void> clearDraft() => (_db.delete(
-    _db.journalDraft,
-  )..where((t) => t.id.equals(draftId))).go();
+  Future<void> clearDraft() =>
+      (_db.delete(_db.journalDraft)..where((t) => t.id.equals(draftId))).go();
 
   @override
   Stream<JournalCreativeStats> watchCreativeStats() => _db
@@ -240,10 +240,12 @@ class JournalRepository implements JournalStore {
   }
 
   Future<void> _ensureStatsRow() async {
-    await _db.into(_db.journalCreativeStats).insert(
-      const JournalCreativeStatsCompanion(id: Value<int>(statsId)),
-      mode: InsertMode.insertOrIgnore,
-    );
+    await _db
+        .into(_db.journalCreativeStats)
+        .insert(
+          const JournalCreativeStatsCompanion(id: Value<int>(statsId)),
+          mode: InsertMode.insertOrIgnore,
+        );
   }
 
   @override
@@ -256,18 +258,16 @@ class JournalRepository implements JournalStore {
       final JournalCreativeStats current = await getCreativeStats();
       final Set<JournalTemplateId> used = current.usedTemplates.toSet()
         ..add(template);
-      await (_db.update(_db.journalCreativeStats)
-            ..where((t) => t.id.equals(statsId)))
-          .write(
-            JournalCreativeStatsCompanion(
-              remixCount: Value<int>(
-                current.remixCount + (remix ? 1 : 0),
-              ),
-              usedTemplateIdsJson: Value<String>(
-                jsonEncode(used.map((JournalTemplateId e) => e.wire).toList()),
-              ),
-            ),
-          );
+      await (_db.update(
+        _db.journalCreativeStats,
+      )..where((t) => t.id.equals(statsId))).write(
+        JournalCreativeStatsCompanion(
+          remixCount: Value<int>(current.remixCount + (remix ? 1 : 0)),
+          usedTemplateIdsJson: Value<String>(
+            jsonEncode(used.map((JournalTemplateId e) => e.wire).toList()),
+          ),
+        ),
+      );
     });
   }
 
@@ -276,30 +276,28 @@ class JournalRepository implements JournalStore {
     await _db.transaction(() async {
       await _ensureStatsRow();
       final JournalCreativeStats current = await getCreativeStats();
-      await (_db.update(_db.journalCreativeStats)
-            ..where((t) => t.id.equals(statsId)))
-          .write(switch (event) {
-            JournalCreativeEvent.stroke => JournalCreativeStatsCompanion(
-              strokeCountTotal: Value<int>(current.strokeCountTotal + 1),
-            ),
-            JournalCreativeEvent.sticker => JournalCreativeStatsCompanion(
-              stickerAddCount: Value<int>(current.stickerAddCount + 1),
-            ),
-            JournalCreativeEvent.frame => JournalCreativeStatsCompanion(
-              frameChangeCount: Value<int>(current.frameChangeCount + 1),
-            ),
-            JournalCreativeEvent.export => JournalCreativeStatsCompanion(
-              exportCount: Value<int>(current.exportCount + 1),
-            ),
-          });
+      await (_db.update(
+        _db.journalCreativeStats,
+      )..where((t) => t.id.equals(statsId))).write(switch (event) {
+        JournalCreativeEvent.stroke => JournalCreativeStatsCompanion(
+          strokeCountTotal: Value<int>(current.strokeCountTotal + 1),
+        ),
+        JournalCreativeEvent.sticker => JournalCreativeStatsCompanion(
+          stickerAddCount: Value<int>(current.stickerAddCount + 1),
+        ),
+        JournalCreativeEvent.frame => JournalCreativeStatsCompanion(
+          frameChangeCount: Value<int>(current.frameChangeCount + 1),
+        ),
+        JournalCreativeEvent.export => JournalCreativeStatsCompanion(
+          exportCount: Value<int>(current.exportCount + 1),
+        ),
+      });
     });
   }
 
   @override
-  Stream<Map<String, DateTime>> watchClaimedAchievements() => _db
-      .select(_db.journalClaimedAchievements)
-      .watch()
-      .map(_claimedRowsToMap);
+  Stream<Map<String, DateTime>> watchClaimedAchievements() =>
+      _db.select(_db.journalClaimedAchievements).watch().map(_claimedRowsToMap);
 
   @override
   Future<Map<String, DateTime>> getClaimedAchievements() async =>
@@ -319,16 +317,22 @@ class JournalRepository implements JournalStore {
     DateTime? claimedAt,
   }) async {
     if (!kJournalAchievementIdSet.contains(achievementId)) {
-      throw ArgumentError.value(achievementId, 'achievementId', '未知成就 ID'); // i18n-ignore
+      throw ArgumentError.value(
+        achievementId,
+        'achievementId',
+        '未知成就 ID', // i18n-ignore: 内部异常消息，数据层不面向终端用户
+      );
     }
     final DateTime at = (claimedAt ?? DateTime.now()).toUtc();
-    await _db.into(_db.journalClaimedAchievements).insert(
-      JournalClaimedAchievementsCompanion.insert(
-        achievementId: achievementId,
-        claimedAtMs: at.millisecondsSinceEpoch,
-      ),
-      mode: InsertMode.insertOrIgnore,
-    );
+    await _db
+        .into(_db.journalClaimedAchievements)
+        .insert(
+          JournalClaimedAchievementsCompanion.insert(
+            achievementId: achievementId,
+            claimedAtMs: at.millisecondsSinceEpoch,
+          ),
+          mode: InsertMode.insertOrIgnore,
+        );
     final JournalClaimedAchievementRow? row = await (_db.select(
       _db.journalClaimedAchievements,
     )..where((t) => t.achievementId.equals(achievementId))).getSingleOrNull();
@@ -347,13 +351,17 @@ class JournalRepository implements JournalStore {
 
   static List<JournalElement> _elementsFromDb(String raw) {
     final Object? decoded = jsonDecode(raw);
-    if (decoded is! List) throw const FormatException('elementsJson 不是数组'); // i18n-ignore
+    if (decoded is! List) {
+      throw const FormatException('elementsJson 不是数组'); // i18n-ignore
+    }
     return journalElementsFromJson(decoded);
   }
 
   static List<JournalBrushStroke> _strokesFromDb(String raw) {
     final Object? decoded = jsonDecode(raw);
-    if (decoded is! List) throw const FormatException('strokesJson 不是数组'); // i18n-ignore
+    if (decoded is! List) {
+      throw const FormatException('strokesJson 不是数组'); // i18n-ignore
+    }
     return journalStrokesFromJson(decoded);
   }
 

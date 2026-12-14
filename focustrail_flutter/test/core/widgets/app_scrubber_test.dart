@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/core/widgets/app_scrubber.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   Widget build(int value) => MaterialApp(

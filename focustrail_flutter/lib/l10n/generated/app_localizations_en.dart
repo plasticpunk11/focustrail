@@ -30,9 +30,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonLoading => 'Loading';
 
   @override
-  String get commonPleaseSelect => 'Select';
-
-  @override
   String get commonOptions => 'Options';
 
   @override
@@ -857,30 +854,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get focusDefaultTagName => 'Focus';
 
   @override
-  String get notificationFocusTargetTitle =>
-      'FocusTrail · Focus target reached';
-
-  @override
   String notificationFocusTargetBody(int minutes) {
     return 'You completed $minutes minutes of focus. Tap to wrap up or keep going.';
-  }
-
-  @override
-  String notificationPlanReminderTitle(String title) {
-    return '🌿 Time to set off · $title';
-  }
-
-  @override
-  String get notificationPlanReminderTitleUntitled => '🌿 Time to set off';
-
-  @override
-  String notificationPlanReminderBody(String title, int minutes) {
-    return '$title · $minutes min, tap to start focusing.';
-  }
-
-  @override
-  String notificationPlanReminderBodyUntitled(int minutes) {
-    return '$minutes min, tap to start focusing.';
   }
 
   @override
@@ -1007,10 +982,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get exploreTrailPreview => 'Actual trail preview';
-
-  @override
-  String get exploreTapToLocate => 'Tap a node to locate';
+  String get exploreTrailPreview => 'Route track';
 
   @override
   String exploreMilestonesCount(int count) {
@@ -1058,7 +1030,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Locked routes show only the start preview';
 
   @override
-  String get exploreGoUnlock => 'Unlock';
+  String get exploreGoUnlock => 'Unlock route';
 
   @override
   String get exploreMyProgress => 'My progress';
@@ -1111,13 +1083,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get exploreHikeAgain => 'Hike again';
+  String get exploreHikeAgain => 'Walk this route again';
 
   @override
-  String get exploreResumeFromCheckpoint => 'Resume from checkpoint';
+  String exploreResumeFromCheckpoint(String distance) {
+    return 'Resume · $distance walked';
+  }
 
   @override
-  String get exploreStartFromHere => 'Start here';
+  String get exploreStartFromHere => 'Start this trek';
 
   @override
   String get exploreUpgradePro => 'Upgrade to Pro';
@@ -1210,14 +1184,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String homeNextSchedule(String title, String time) {
-    return 'Next · $title · $time';
-  }
-
-  @override
-  String get homeDepart => 'Start';
-
-  @override
   String get homeViewSchedule => 'View schedule ›';
 
   @override
@@ -1250,17 +1216,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeEditorsNote => '—— Editor’s note';
-
-  @override
-  String get homeOrphanSnapshotTitle => 'Unrecoverable unfinished session';
-
-  @override
-  String homeOrphanSnapshotBody(String routeId) {
-    return 'This route is no longer in the catalog ($routeId); the session cannot be restored. You can clear it and continue.';
-  }
-
-  @override
-  String get homeOrphanSnapshotDiscard => 'Clear record';
 
   @override
   String homePendingFocusDetected(String route) {
@@ -1412,25 +1367,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsDefaultNickname => 'Wayfarer';
 
   @override
-  String get storyComingSoon => 'Story coming soon';
-
-  @override
-  String get storyComingSoonHint =>
-      'Journal and photo writing for this trail is still in preparation. It will fill in automatically with a future update.';
-
-  @override
-  String focusSessionsToday(num count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count sessions today',
-      one: '1 session today',
-      zero: 'No sessions today',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get commonDone => 'Done';
 
   @override
@@ -1447,9 +1383,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonShare => 'Share';
-
-  @override
-  String get commonExpand => 'Expand';
 
   @override
   String get commonCollapse => 'Collapse';
@@ -1619,17 +1552,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get focusSessionRouteMissing => 'This route is unavailable';
-
-  @override
-  String focusSessionMomentSummary(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count journal notes · $count photos',
-      one: '1 journal note · 1 photo',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get focusSessionOvertime => 'In the flow, overtime';
@@ -2837,9 +2759,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonSaveFailed => 'Could not save. Please try again.';
 
   @override
-  String get commonDeleteFailed => 'Could not delete. Please try again.';
-
-  @override
   String get commonSave => 'Save';
 
   @override
@@ -3539,15 +3458,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get partyCreateMissingRoute => 'This route is no longer available';
 
   @override
-  String get partyWaitingExpired =>
-      'The room timed out and was closed. You can start a new one.';
-
-  @override
   String get partyWaitingCodeCopied => 'Invite code copied';
-
-  @override
-  String get partyWaitingShareGenerated =>
-      'Sharing is coming soon. Copy the invite code for now.';
 
   @override
   String get partyWaitingInvalid => 'This room has expired';
@@ -3834,14 +3745,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get posterPartyFailed => 'Couldn\'t create the group poster';
-
-  @override
-  String posterPostcardCollector(String nickname) {
-    return 'Collected by $nickname';
-  }
-
-  @override
   String posterDateYmd(int year, int month, int day) {
     return '$month/$day/$year';
   }
@@ -3878,4 +3781,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String focusMomentWhisper(String place) {
     return 'Paused at $place · snapped a photo, jotted a few lines (view after the session)';
   }
+
+  @override
+  String get galleryPermissionDenied => 'Photo library access was not granted';
+
+  @override
+  String get partyRobotAlan => 'Alan';
+
+  @override
+  String get partyRobotXiaoye => 'Xiaoye';
+
+  @override
+  String get partyRobotAche => 'Ache';
+
+  @override
+  String get partyWaitingShareReady => 'Share link ready';
 }

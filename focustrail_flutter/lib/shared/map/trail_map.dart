@@ -9,12 +9,13 @@ import 'package:maplibre_gl/maplibre_gl.dart';
 
 import '../../core/theme/design_tokens.dart';
 import '../../core/theme/text_styles.dart';
-import '../../domain/services/track_geometry.dart';
 import '../../domain/models/enums.dart';
 import '../../domain/models/landmark.dart';
+import '../../domain/models/map_region.dart';
 import '../../domain/models/milestone.dart';
 import '../../domain/models/party.dart';
 import '../../domain/models/route.dart';
+import '../../domain/services/track_geometry.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../party/party_avatar.dart';
 import 'debug_camera_panel.dart';
@@ -119,7 +120,6 @@ class TrailMap extends StatefulWidget {
   final ValueChanged<String>? onSelectRoute;
   final ValueChanged<List<String>>? onVisibleRoutesChange;
 
-
   /// 选中路线的屏幕锚点（用于探索页内联气泡跟随标记）。
   final ValueChanged<Offset?>? onSelectedRouteAnchor;
 
@@ -175,7 +175,6 @@ class _TrailMapState extends State<TrailMap>
   Timer? _visibleTimer;
   Timer? _hintTimer;
   Timer? _followTimer;
-
 
   final ValueNotifier<List<_ProjectedMarker>> _projectedNotifier =
       ValueNotifier<List<_ProjectedMarker>>(const <_ProjectedMarker>[]);
@@ -365,7 +364,6 @@ class _TrailMapState extends State<TrailMap>
     final bool focusSoft =
         _isFocus && focusUsesFlatBasemap(widget.animationQuality);
     final MapStyleSpec spec = MapStyleRegistry.resolve(
-
       theme: widget.theme,
       focusMode: _isFocus && !focusSoft,
     );
@@ -423,9 +421,13 @@ class _TrailMapState extends State<TrailMap>
               trackCameraPosition: true,
               attributionButtonPosition: widget.mode == TrailMapMode.explore
                   ? AttributionButtonPosition.bottomLeft
+                  : widget.mode == TrailMapMode.preview
+                  ? AttributionButtonPosition.bottomRight
                   : null,
               attributionButtonMargins: widget.mode == TrailMapMode.explore
                   ? math.Point<int>(12, widget.attributionBottomInset.round())
+                  : widget.mode == TrailMapMode.preview
+                  ? const math.Point<int>(10, 10)
                   : null,
               minMaxZoomPreference: const MinMaxZoomPreference(2.0, 18.0),
               onMapCreated: (MapLibreMapController controller) {
@@ -448,20 +450,21 @@ class _TrailMapState extends State<TrailMap>
             Positioned.fill(
               child: ValueListenableBuilder<List<_ProjectedMarker>>(
                 valueListenable: _projectedNotifier,
-                builder: (
-                  BuildContext context,
-                  List<_ProjectedMarker> projected,
-                  Widget? child,
-                ) {
-                  if (projected.isEmpty) return const SizedBox.shrink();
-                  return Stack(
-                    clipBehavior: Clip.none,
-                    children: <Widget>[
-                      for (final _ProjectedMarker marker in projected)
-                        _buildMarker(marker, palette, tokens),
-                    ],
-                  );
-                },
+                builder:
+                    (
+                      BuildContext context,
+                      List<_ProjectedMarker> projected,
+                      Widget? child,
+                    ) {
+                      if (projected.isEmpty) return const SizedBox.shrink();
+                      return Stack(
+                        clipBehavior: Clip.none,
+                        children: <Widget>[
+                          for (final _ProjectedMarker marker in projected)
+                            _buildMarker(marker, palette, tokens, l10n),
+                        ],
+                      );
+                    },
               ),
             ),
             if (_styleFailed)
@@ -575,7 +578,12 @@ class _TrailMapState extends State<TrailMap>
     ];
     if (points.isEmpty) return globalTrailBounds;
     final MapViewBounds b = MapViewBounds.fromPoints(points);
-    return GeoBounds(south: b.south, west: b.west, north: b.north, east: b.east);
+    return GeoBounds(
+      south: b.south,
+      west: b.west,
+      north: b.north,
+      east: b.east,
+    );
   }
 
   GeoBounds _routeBounds(Route? route) {
@@ -616,7 +624,6 @@ class _TrailMapState extends State<TrailMap>
         _isFocus && focusUsesFlatBasemap(widget.animationQuality);
     final bool detailedFocus = _isFocus && !focusSoft;
     final MapStyleSpec spec = MapStyleRegistry.resolve(
-
       theme: widget.theme,
       focusMode: detailedFocus,
     );
@@ -777,6 +784,7 @@ class _TrailMapState extends State<TrailMap>
         minzoom: widget.mode == TrailMapMode.explore ? 6.0 : null,
       );
     } catch (error) {
+      // i18n-ignore: 调试日志
       debugPrint('[trail-map] 图层安装失败: $error');
       if (mounted) setState(() => _styleFailed = true);
     } finally {
@@ -791,6 +799,7 @@ class _TrailMapState extends State<TrailMap>
         belowLayerId: TrailLayerIds.routeCasing,
       );
       if (!extras.any && !_focusExtrasLogged) {
+        // i18n-ignore: 调试日志
         debugPrint('[trail-map] 专注页 3D 增强不可用，仅保留轨迹与俯仰');
       }
       _focusExtrasLogged = true;
@@ -868,6 +877,7 @@ class _TrailMapState extends State<TrailMap>
         ),
       );
     } catch (error) {
+      // i18n-ignore: 调试日志
       debugPrint('[trail-map] 同步轨迹失败: $error');
     }
   }
@@ -943,6 +953,7 @@ class _TrailMapState extends State<TrailMap>
         );
       }
     } catch (error) {
+      // i18n-ignore: 调试日志
       debugPrint('[trail-map] 专注相机跟随失败: $error');
     } finally {
       _followInFlight = false;
@@ -970,6 +981,7 @@ class _TrailMapState extends State<TrailMap>
         MapSession.instance.rememberCamera(_ownerId, camera);
       }
     } catch (error) {
+      // i18n-ignore: 调试日志
       debugPrint('[trail-map] 读取视野失败: $error');
     }
     if (widget.mode == TrailMapMode.explore) {
@@ -1084,7 +1096,6 @@ class _TrailMapState extends State<TrailMap>
   }
 
   void _applyProjected(List<_ProjectedMarker> markers) {
-
     _projectedNotifier.value = markers;
   }
 
@@ -1119,18 +1130,18 @@ class _TrailMapState extends State<TrailMap>
             ),
           );
         }
-          if (_zoom < 5) {
-            specs.addAll(buildRegionCapsuleMarkers(routes: widget.routes));
-          } else {
-            specs.addAll(
-              buildRouteEndpointMarkers(
-                routes: widget.routes,
-                completedRouteIds: widget.completedRouteIds,
-                selectedRouteId: widget.selectedRouteId,
-                includeEnd: _zoom >= 8,
-              ),
-            );
-          }
+        if (_zoom < 5) {
+          specs.addAll(buildRegionCapsuleMarkers(routes: widget.routes));
+        } else {
+          specs.addAll(
+            buildRouteEndpointMarkers(
+              routes: widget.routes,
+              completedRouteIds: widget.completedRouteIds,
+              selectedRouteId: widget.selectedRouteId,
+              includeEnd: _zoom >= 8,
+            ),
+          );
+        }
       case TrailMapMode.footprint:
         specs.addAll(
           buildRouteStartMarkers(
@@ -1216,6 +1227,7 @@ class _TrailMapState extends State<TrailMap>
       _applyProjected(_dedupeProjected(projected));
       widget.onSelectedRouteAnchor?.call(_selectedRouteAnchor(projected));
     } catch (error) {
+      // i18n-ignore: 调试日志
       debugPrint('[trail-map] 标签投影失败: $error');
     }
   }
@@ -1311,6 +1323,7 @@ class _TrailMapState extends State<TrailMap>
       }
       widget.onMapBackgroundTap?.call();
     } catch (error) {
+      // i18n-ignore: 调试日志
       debugPrint('[trail-map] 点击查询失败: $error');
     }
   }
@@ -1341,6 +1354,7 @@ class _TrailMapState extends State<TrailMap>
     _ProjectedMarker marker,
     TrailPalette palette,
     DesignTokens tokens,
+    AppLocalizations l10n,
   ) {
     final TrailMarkerSpec spec = marker.spec;
     final Offset offset = marker.offset;
@@ -1435,7 +1449,7 @@ class _TrailMapState extends State<TrailMap>
               behavior: HitTestBehavior.opaque,
               onTap: () => _flyToRegion(spec),
               child: _RegionCapsule(
-                name: spec.label ?? '',
+                name: _regionCapsuleLabel(l10n, spec),
                 count: spec.clusterCount ?? 0,
                 palette: palette,
               ),
@@ -1535,7 +1549,7 @@ class _TrailMapState extends State<TrailMap>
                 _CircleToolbarButton(
                   tokens: tokens,
                   icon: LucideIcons.globe,
-                  label: '全球全览',
+                  label: AppLocalizations.of(context).mapGlobalOverview,
                   onTap: () {
                     widget.onResetGlobal?.call();
                     _animateGlobalOverview();
@@ -1800,8 +1814,16 @@ class _FinishFlagPainter extends CustomPainter {
       ..strokeWidth = 1.8
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke;
-    canvas.drawLine(Offset(px, s.height * 0.10), Offset(px, s.height * 0.92), haloStroke);
-    canvas.drawLine(Offset(px, s.height * 0.10), Offset(px, s.height * 0.92), pole);
+    canvas.drawLine(
+      Offset(px, s.height * 0.10),
+      Offset(px, s.height * 0.92),
+      haloStroke,
+    );
+    canvas.drawLine(
+      Offset(px, s.height * 0.10),
+      Offset(px, s.height * 0.92),
+      pole,
+    );
     final Path flag = Path()
       ..moveTo(px, s.height * 0.08)
       ..lineTo(s.width * 0.92, s.height * 0.22)
@@ -1887,6 +1909,33 @@ class _LoopPainter extends CustomPainter {
 }
 
 /// 全球视角地区入口胶囊：白底 + 地区名 + 条数徽章。
+/// 地区胶囊展示名：按 [TrailMarkerSpec.region] 的稳定 id 解析 `mapRegion*` ARB 键。
+///
+/// `region == null` 的国家胶囊直接用 [TrailMarkerSpec.label]——那条路径的文案
+/// 来自内容覆盖层，已按当前 locale 翻译过。
+String _regionCapsuleLabel(AppLocalizations l10n, TrailMarkerSpec spec) {
+  switch (spec.region) {
+    case MapRegion.china:
+      return l10n.mapRegionChina;
+    case MapRegion.japan:
+      return l10n.mapRegionJapan;
+    case MapRegion.northAmerica:
+      return l10n.mapRegionNorthAmerica;
+    case MapRegion.europe:
+      return l10n.mapRegionEurope;
+    case MapRegion.oceania:
+      return l10n.mapRegionOceania;
+    case MapRegion.southAmerica:
+      return l10n.mapRegionSouthAmerica;
+    case MapRegion.africa:
+      return l10n.mapRegionAfrica;
+    case MapRegion.himalaya:
+      return l10n.mapRegionHimalaya;
+    case null:
+      return spec.label ?? '';
+  }
+}
+
 class _RegionCapsule extends StatelessWidget {
   const _RegionCapsule({
     required this.name,
@@ -2114,10 +2163,12 @@ class _TeammateMarker extends StatelessWidget {
     final bool arrived = statusKey == 'arrived';
     final bool joined = statusKey == 'joined';
 
-    String name = spec.label ?? '';
-    if (resting) name = '$name · 休息';
-    if (offline) name = '$name · 离线';
-    if (joined) name = '$name · 刚加入';
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final String baseName = spec.label ?? '';
+    String name = baseName;
+    if (resting) name = l10n.mapTeammateLabelResting(baseName);
+    if (offline) name = l10n.mapTeammateLabelOffline(baseName);
+    if (joined) name = l10n.mapTeammateLabelJoined(baseName);
 
     Widget avatar = PartyAvatar(
       avatarId: spec.avatarId ?? (isSelf ? 'dark' : 'soft'),
@@ -2237,7 +2288,6 @@ class _Chip extends StatelessWidget {
   }
 }
 
-
 class _ZoomControls extends StatelessWidget {
   const _ZoomControls({
     required this.tokens,
@@ -2255,6 +2305,7 @@ class _ZoomControls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     Widget button(IconData icon, String label, VoidCallback onTap) => Semantics(
       button: true,
       label: label,
@@ -2278,12 +2329,12 @@ class _ZoomControls extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          button(LucideIcons.plus, '放大地图', onZoomIn),
+          button(LucideIcons.plus, l10n.mapZoomIn, onZoomIn),
           Container(height: 1, color: tokens.hairline),
-          button(LucideIcons.minus, '缩小地图', onZoomOut),
+          button(LucideIcons.minus, l10n.mapZoomOut, onZoomOut),
           if (showGlobe) ...<Widget>[
             Container(height: 1, color: tokens.hairline),
-            button(LucideIcons.globe, '全球全览', onGlobe),
+            button(LucideIcons.globe, l10n.mapGlobalOverview, onGlobe),
           ],
         ],
       ),

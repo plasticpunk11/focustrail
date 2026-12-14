@@ -1,8 +1,11 @@
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/domain/models/party.dart';
+import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
 import 'package:focustrail_flutter/shared/party/local_party_source.dart';
 
 final DateTime _t0 = DateTime(2026, 12, 3, 10);
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('zh'));
 
 LocalPartySource _sourceWithRobots(
   List<RobotTeammateSpec> robots, {
@@ -48,7 +51,7 @@ LocalPartySource _focusingSource({
 
 void main() {
   test('demo：1 房间 + 3 机器人，等待态总里程为 0', () {
-    final LocalPartySource source = LocalPartySource.demo(now: _t0);
+    final LocalPartySource source = LocalPartySource.demo(_l10n, now: _t0);
     final PartyState state = source.stateAt(_t0);
 
     expect(state.room.inviteCode, 'WUGONG');
@@ -298,7 +301,7 @@ void main() {
   });
 
   test('满员时 addMember 不加人', () {
-    final LocalPartySource source = LocalPartySource.demo(now: _t0);
+    final LocalPartySource source = LocalPartySource.demo(_l10n, now: _t0);
     final PartyState state = source.addMember(
       memberId: 'bot-extra',
       nickname: '多出来的人',
@@ -310,7 +313,7 @@ void main() {
   });
 
   test('准备状态可切换，且不能移出自己 / 队长', () {
-    final LocalPartySource source = LocalPartySource.demo(now: _t0);
+    final LocalPartySource source = LocalPartySource.demo(_l10n, now: _t0);
     final String robotId = source.stateAt(_t0).teammates.first.memberId;
     final PartyState ready = source.setReady(robotId, false, _t0);
     expect(

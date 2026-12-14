@@ -30,9 +30,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonLoading => '加载中';
 
   @override
-  String get commonPleaseSelect => '请选择';
-
-  @override
   String get commonOptions => '选项';
 
   @override
@@ -825,29 +822,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get focusDefaultTagName => '专注';
 
   @override
-  String get notificationFocusTargetTitle => 'FocusTrail · 本程目标已达成';
-
-  @override
   String notificationFocusTargetBody(int minutes) {
     return '已完成 $minutes 分钟专注，点击结算或继续前行。';
-  }
-
-  @override
-  String notificationPlanReminderTitle(String title) {
-    return '🌿 该出发了 · $title';
-  }
-
-  @override
-  String get notificationPlanReminderTitleUntitled => '🌿 该出发了';
-
-  @override
-  String notificationPlanReminderBody(String title, int minutes) {
-    return '$title · $minutes 分钟，点按开始专注。';
-  }
-
-  @override
-  String notificationPlanReminderBodyUntitled(int minutes) {
-    return '$minutes 分钟，点按开始专注。';
   }
 
   @override
@@ -967,10 +943,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get exploreTrailPreview => '真实轨迹预览';
-
-  @override
-  String get exploreTapToLocate => '点节点定位';
+  String get exploreTrailPreview => '路线轨迹';
 
   @override
   String exploreMilestonesCount(int count) {
@@ -1017,7 +990,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exploreLockedMapHint => '未解锁路线仅展示起点预览';
 
   @override
-  String get exploreGoUnlock => '去解锁';
+  String get exploreGoUnlock => '解锁路线';
 
   @override
   String get exploreMyProgress => '我的进度';
@@ -1070,13 +1043,15 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get exploreHikeAgain => '再次徒步（重走此路）';
+  String get exploreHikeAgain => '重走此路线';
 
   @override
-  String get exploreResumeFromCheckpoint => '从断点继续出发';
+  String exploreResumeFromCheckpoint(String distance) {
+    return '继续徒步 · 已走 $distance';
+  }
 
   @override
-  String get exploreStartFromHere => '从这里出发';
+  String get exploreStartFromHere => '开始徒步此路线';
 
   @override
   String get exploreUpgradePro => '升级 Pro';
@@ -1168,14 +1143,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String homeNextSchedule(String title, String time) {
-    return '下一项 · $title · $time';
-  }
-
-  @override
-  String get homeDepart => '出发';
-
-  @override
   String get homeViewSchedule => '查看日程 ›';
 
   @override
@@ -1208,17 +1175,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get homeEditorsNote => '—— 编辑手记';
-
-  @override
-  String get homeOrphanSnapshotTitle => '发现无法恢复的未结算记录';
-
-  @override
-  String homeOrphanSnapshotBody(String routeId) {
-    return '该路线已从目录中移除（$routeId），记录不再可恢复，可清理后继续。';
-  }
-
-  @override
-  String get homeOrphanSnapshotDiscard => '清理记录';
 
   @override
   String homePendingFocusDetected(String route) {
@@ -1359,22 +1315,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsDefaultNickname => '山行者';
 
   @override
-  String get storyComingSoon => '叙事筹备中';
-
-  @override
-  String get storyComingSoonHint => '这条路线的手记与照片文案仍在筹备，完成后会随更新自动补齐。';
-
-  @override
-  String focusSessionsToday(num count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '今日 $count 次专注',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get commonDone => '完成';
 
   @override
@@ -1391,9 +1331,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get commonShare => '分享';
-
-  @override
-  String get commonExpand => '展开';
 
   @override
   String get commonCollapse => '收起';
@@ -1556,16 +1493,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get focusSessionRouteMissing => '路线不存在或已下架';
-
-  @override
-  String focusSessionMomentSummary(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '已记 $count 段随笔 · 拍下 $count 张照片',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get focusSessionOvertime => '心流加班中';
@@ -2725,9 +2652,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonSaveFailed => '保存失败，请重试';
 
   @override
-  String get commonDeleteFailed => '删除失败，请重试';
-
-  @override
   String get commonSave => '保存';
 
   @override
@@ -3417,13 +3341,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get partyCreateMissingRoute => '路线不存在或已下架';
 
   @override
-  String get partyWaitingExpired => '房间已超时关闭，可重新发起';
-
-  @override
   String get partyWaitingCodeCopied => '邀请码已复制';
-
-  @override
-  String get partyWaitingShareGenerated => '分享功能即将上线，可先复制邀请码';
 
   @override
   String get partyWaitingInvalid => '房间已失效';
@@ -3707,14 +3625,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get posterPartyFailed => '结伴合影生成失败';
-
-  @override
-  String posterPostcardCollector(String nickname) {
-    return '采集者：$nickname';
-  }
-
-  @override
   String posterDateYmd(int year, int month, int day) {
     return '$year年$month月$day日';
   }
@@ -3751,6 +3661,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String focusMomentWhisper(String place) {
     return '在$place停了一会儿 · 拍下一张，记了几行（结束后可看）';
   }
+
+  @override
+  String get galleryPermissionDenied => '未获得相册保存权限';
+
+  @override
+  String get partyRobotAlan => '阿岚';
+
+  @override
+  String get partyRobotXiaoye => '小野';
+
+  @override
+  String get partyRobotAche => '阿澈';
+
+  @override
+  String get partyWaitingShareReady => '已生成分享链接';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3777,9 +3702,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get commonLoading => '載入中';
-
-  @override
-  String get commonPleaseSelect => '請選擇';
 
   @override
   String get commonOptions => '選項';
@@ -4574,29 +4496,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get focusDefaultTagName => '專注';
 
   @override
-  String get notificationFocusTargetTitle => 'FocusTrail · 本程目標已達成';
-
-  @override
   String notificationFocusTargetBody(int minutes) {
     return '已完成 $minutes 分鐘專注，點擊結算或繼續前行。';
-  }
-
-  @override
-  String notificationPlanReminderTitle(String title) {
-    return '🌿 該出發了 · $title';
-  }
-
-  @override
-  String get notificationPlanReminderTitleUntitled => '🌿 該出發了';
-
-  @override
-  String notificationPlanReminderBody(String title, int minutes) {
-    return '$title · $minutes 分鐘，點按開始專注。';
-  }
-
-  @override
-  String notificationPlanReminderBodyUntitled(int minutes) {
-    return '$minutes 分鐘，點按開始專注。';
   }
 
   @override
@@ -4716,10 +4617,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get exploreTrailPreview => '真實軌跡預覽';
-
-  @override
-  String get exploreTapToLocate => '點節點定位';
+  String get exploreTrailPreview => '路線軌跡';
 
   @override
   String exploreMilestonesCount(int count) {
@@ -4766,7 +4664,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get exploreLockedMapHint => '未解鎖路線僅展示起點預覽';
 
   @override
-  String get exploreGoUnlock => '去解鎖';
+  String get exploreGoUnlock => '解鎖路線';
 
   @override
   String get exploreMyProgress => '我的進度';
@@ -4819,13 +4717,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get exploreHikeAgain => '再次徒步（重走此路）';
+  String get exploreHikeAgain => '重走此路線';
 
   @override
-  String get exploreResumeFromCheckpoint => '從斷點繼續出發';
+  String exploreResumeFromCheckpoint(String distance) {
+    return '繼續徒步 · 已走 $distance';
+  }
 
   @override
-  String get exploreStartFromHere => '從這裡出發';
+  String get exploreStartFromHere => '開始徒步此路線';
 
   @override
   String get exploreUpgradePro => '升級 Pro';
@@ -4917,14 +4817,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String homeNextSchedule(String title, String time) {
-    return '下一項 · $title · $time';
-  }
-
-  @override
-  String get homeDepart => '出發';
-
-  @override
   String get homeViewSchedule => '查看日程 ›';
 
   @override
@@ -4957,17 +4849,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get homeEditorsNote => '—— 編輯手記';
-
-  @override
-  String get homeOrphanSnapshotTitle => '發現無法復原的未結算紀錄';
-
-  @override
-  String homeOrphanSnapshotBody(String routeId) {
-    return '此路線已從目錄移除（$routeId），紀錄無法復原，可清理後繼續。';
-  }
-
-  @override
-  String get homeOrphanSnapshotDiscard => '清理紀錄';
 
   @override
   String homePendingFocusDetected(String route) {
@@ -5108,22 +4989,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settingsDefaultNickname => '山行者';
 
   @override
-  String get storyComingSoon => '敘事籌備中';
-
-  @override
-  String get storyComingSoonHint => '這條路線的手記與照片文案仍在籌備，完成後會隨更新自動補齊。';
-
-  @override
-  String focusSessionsToday(num count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '今日 $count 次專注',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get commonDone => '完成';
 
   @override
@@ -5140,9 +5005,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get commonShare => '分享';
-
-  @override
-  String get commonExpand => '展開';
 
   @override
   String get commonCollapse => '收起';
@@ -5305,16 +5167,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get focusSessionRouteMissing => '路線不存在或已下架';
-
-  @override
-  String focusSessionMomentSummary(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '已記 $count 段隨筆 · 拍下 $count 張照片',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get focusSessionOvertime => '心流加班中';
@@ -6474,9 +6326,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get commonSaveFailed => '儲存失敗，請重試';
 
   @override
-  String get commonDeleteFailed => '刪除失敗，請重試';
-
-  @override
   String get commonSave => '儲存';
 
   @override
@@ -7166,13 +7015,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get partyCreateMissingRoute => '路線不存在或已下架';
 
   @override
-  String get partyWaitingExpired => '房間已逾時關閉，可重新發起';
-
-  @override
   String get partyWaitingCodeCopied => '邀請碼已複製';
-
-  @override
-  String get partyWaitingShareGenerated => '分享功能即將上線，可先複製邀請碼';
 
   @override
   String get partyWaitingInvalid => '房間已失效';
@@ -7456,14 +7299,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get posterPartyFailed => '結伴合影產生失敗';
-
-  @override
-  String posterPostcardCollector(String nickname) {
-    return '採集者：$nickname';
-  }
-
-  @override
   String posterDateYmd(int year, int month, int day) {
     return '$year年$month月$day日';
   }
@@ -7500,6 +7335,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String focusMomentWhisper(String place) {
     return '在$place停了一會兒 · 拍下一張，記了幾行（結束後可看）';
   }
+
+  @override
+  String get galleryPermissionDenied => '未取得相簿儲存權限';
+
+  @override
+  String get partyRobotAlan => '阿藍';
+
+  @override
+  String get partyRobotXiaoye => '小野';
+
+  @override
+  String get partyRobotAche => '阿澈';
+
+  @override
+  String get partyWaitingShareReady => '已產生分享連結';
 }
 
 /// The translations for Chinese (`zh_XA`).
@@ -7526,9 +7376,6 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get commonLoading => '⟦加载中·⟧';
-
-  @override
-  String get commonPleaseSelect => '⟦请选择·⟧';
 
   @override
   String get commonOptions => '⟦选项·⟧';
@@ -8324,29 +8171,8 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get focusDefaultTagName => '⟦专注·⟧';
 
   @override
-  String get notificationFocusTargetTitle => '⟦FóçúšTráíl · 本程目标已达成·······⟧';
-
-  @override
   String notificationFocusTargetBody(int minutes) {
     return '⟦已完成 $minutes 分钟专注，点击结算或继续前行。··········⟧';
-  }
-
-  @override
-  String notificationPlanReminderTitle(String title) {
-    return '⟦🌿 该出发了 · $title······⟧';
-  }
-
-  @override
-  String get notificationPlanReminderTitleUntitled => '⟦🌿 该出发了··⟧';
-
-  @override
-  String notificationPlanReminderBody(String title, int minutes) {
-    return '⟦$title · $minutes 分钟，点按开始专注。···········⟧';
-  }
-
-  @override
-  String notificationPlanReminderBodyUntitled(int minutes) {
-    return '⟦$minutes 分钟，点按开始专注。·······⟧';
   }
 
   @override
@@ -8466,10 +8292,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   }
 
   @override
-  String get exploreTrailPreview => '⟦真实轨迹预览··⟧';
-
-  @override
-  String get exploreTapToLocate => '⟦点节点定位··⟧';
+  String get exploreTrailPreview => '⟦路线轨迹·⟧';
 
   @override
   String exploreMilestonesCount(int count) {
@@ -8516,7 +8339,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get exploreLockedMapHint => '⟦未解锁路线仅展示起点预览····⟧';
 
   @override
-  String get exploreGoUnlock => '⟦去解锁·⟧';
+  String get exploreGoUnlock => '⟦解锁路线·⟧';
 
   @override
   String get exploreMyProgress => '⟦我的进度·⟧';
@@ -8569,13 +8392,15 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   }
 
   @override
-  String get exploreHikeAgain => '⟦再次徒步（重走此路）····⟧';
+  String get exploreHikeAgain => '⟦重走此路线··⟧';
 
   @override
-  String get exploreResumeFromCheckpoint => '⟦从断点继续出发··⟧';
+  String exploreResumeFromCheckpoint(String distance) {
+    return '⟦继续徒步 · 已走 $distance·······⟧';
+  }
 
   @override
-  String get exploreStartFromHere => '⟦从这里出发··⟧';
+  String get exploreStartFromHere => '⟦开始徒步此路线··⟧';
 
   @override
   String get exploreUpgradePro => '⟦升级 Pró··⟧';
@@ -8667,14 +8492,6 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   }
 
   @override
-  String homeNextSchedule(String title, String time) {
-    return '⟦下一项 · $title · $time········⟧';
-  }
-
-  @override
-  String get homeDepart => '⟦出发·⟧';
-
-  @override
   String get homeViewSchedule => '⟦查看日程 ›··⟧';
 
   @override
@@ -8707,17 +8524,6 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get homeEditorsNote => '⟦—— 编辑手记··⟧';
-
-  @override
-  String get homeOrphanSnapshotTitle => '⟦发现无法恢复的未结算记录····⟧';
-
-  @override
-  String homeOrphanSnapshotBody(String routeId) {
-    return '⟦该路线已从目录中移除（$routeId），记录不再可恢复，可清理后继续。·············⟧';
-  }
-
-  @override
-  String get homeOrphanSnapshotDiscard => '⟦清理记录·⟧';
 
   @override
   String homePendingFocusDetected(String route) {
@@ -8858,22 +8664,6 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get settingsDefaultNickname => '⟦山行者·⟧';
 
   @override
-  String get storyComingSoon => '⟦叙事筹备中··⟧';
-
-  @override
-  String get storyComingSoonHint => '⟦这条路线的手记与照片文案仍在筹备，完成后会随更新自动补齐。··········⟧';
-
-  @override
-  String focusSessionsToday(num count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '今日 $count 次专注',
-    );
-    return '⟦$_temp0·············⟧';
-  }
-
-  @override
   String get commonDone => '⟦完成·⟧';
 
   @override
@@ -8890,9 +8680,6 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get commonShare => '⟦分享·⟧';
-
-  @override
-  String get commonExpand => '⟦展开·⟧';
 
   @override
   String get commonCollapse => '⟦收起·⟧';
@@ -9056,16 +8843,6 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get focusSessionRouteMissing => '⟦路线不存在或已下架···⟧';
-
-  @override
-  String focusSessionMomentSummary(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '已记 $count 段随笔 · 拍下 $count 张照片',
-    );
-    return '⟦$_temp0···················⟧';
-  }
 
   @override
   String get focusSessionOvertime => '⟦心流加班中··⟧';
@@ -10234,9 +10011,6 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get commonSaveFailed => '⟦保存失败，请重试···⟧';
 
   @override
-  String get commonDeleteFailed => '⟦删除失败，请重试···⟧';
-
-  @override
   String get commonSave => '⟦保存·⟧';
 
   @override
@@ -10928,13 +10702,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get partyCreateMissingRoute => '⟦路线不存在或已下架···⟧';
 
   @override
-  String get partyWaitingExpired => '⟦房间已超时关闭，可重新发起·····⟧';
-
-  @override
   String get partyWaitingCodeCopied => '⟦邀请码已复制··⟧';
-
-  @override
-  String get partyWaitingShareGenerated => '⟦分享功能即将上线，可先复制邀请码······⟧';
 
   @override
   String get partyWaitingInvalid => '⟦房间已失效··⟧';
@@ -11218,14 +10986,6 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   }
 
   @override
-  String get posterPartyFailed => '⟦结伴合影生成失败···⟧';
-
-  @override
-  String posterPostcardCollector(String nickname) {
-    return '⟦采集者：$nickname·····⟧';
-  }
-
-  @override
   String posterDateYmd(int year, int month, int day) {
     return '⟦$year年$month月$day日·······⟧';
   }
@@ -11262,4 +11022,19 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String focusMomentWhisper(String place) {
     return '⟦在$place停了一会儿 · 拍下一张，记了几行（结束后可看）···········⟧';
   }
+
+  @override
+  String get galleryPermissionDenied => '⟦未获得相册保存权限···⟧';
+
+  @override
+  String get partyRobotAlan => '⟦阿岚·⟧';
+
+  @override
+  String get partyRobotXiaoye => '⟦小野·⟧';
+
+  @override
+  String get partyRobotAche => '⟦阿澈·⟧';
+
+  @override
+  String get partyWaitingShareReady => '⟦已生成分享链接··⟧';
 }

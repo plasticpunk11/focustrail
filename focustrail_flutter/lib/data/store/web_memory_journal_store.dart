@@ -152,7 +152,11 @@ class WebMemoryJournalStore implements JournalStore {
     DateTime? claimedAt,
   }) async {
     if (!kJournalAchievementIdSet.contains(achievementId)) {
-      throw ArgumentError.value(achievementId, 'achievementId', '未知成就 ID'); // i18n-ignore
+      throw ArgumentError.value(
+        achievementId,
+        'achievementId',
+        '未知成就 ID', // i18n-ignore: 内部异常消息，数据层不面向终端用户
+      );
     }
     if (_claimed.containsKey(achievementId)) return false;
     _claimed[achievementId] = (claimedAt ?? DateTime.now()).toUtc();

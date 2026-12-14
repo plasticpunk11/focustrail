@@ -23,14 +23,38 @@ class PartyPosterMember {
   final String? subtitle;
 }
 
+/// 海报上的本地化文案快照。
+///
+/// painter 不读 Locale：由调用方（`party_settle_view`）按当前语言解析后传入，
+/// 保证存到相册的图片与界面语言一致。
+class PartyPosterCopy {
+  const PartyPosterCopy({
+    required this.label,
+    required this.meta,
+    required this.progress,
+    required this.footer,
+  });
+
+  /// 顶部小标（`结伴合影 · PARTY TREK`）。
+  final String label;
+
+  /// 日期 · 人数 · 里程。
+  final String meta;
+
+  /// 里程标题 + 队伍进度百分比。
+  final String progress;
+
+  /// 底部一句（今天一起走了多远）。
+  final String footer;
+}
+
 /// 720×960「结伴合影」多人海报（黑底、重叠头像、队伍统计、每人里程）。
 Future<Uint8List> renderPartyPosterPng({
   required Route route,
   required List<PartyPosterMember> members,
   required double teamTotalMeters,
-  required int partnerCount,
   required double progressPct,
-  DateTime? date,
+  required PartyPosterCopy copy,
 }) async {
   const int width = 720;
   const int height = 960;
@@ -74,7 +98,7 @@ Future<Uint8List> renderPartyPosterPng({
   }
 
   text(
-    '结伴合影 · PARTY TREK',
+    copy.label,
     72,
     92,
     size: 20,
@@ -108,16 +132,7 @@ Future<Uint8List> renderPartyPosterPng({
     weight: FontWeight.w600,
     family: 'PlayfairDisplay',
   );
-  final DateTime local = (date ?? DateTime.now()).toLocal();
-  final String dateStr =
-      '${local.year}.${pad2(local.month)}.${pad2(local.day)}';
-  text(
-    '$dateStr  ·  $partnerCount 人同行  ·  ${route.distanceKm.toStringAsFixed(1)}km',
-    72,
-    366,
-    size: 22,
-    color: const Color(0xFFA1A1A8),
-  );
+  text(copy.meta, 72, 366, size: 22, color: const Color(0xFFA1A1A8));
 
   text(
     formatDistance(teamTotalMeters),
@@ -127,13 +142,7 @@ Future<Uint8List> renderPartyPosterPng({
     weight: FontWeight.w600,
     family: 'JetBrainsMono',
   );
-  text(
-    '队伍总里程 · 队伍进度 ${progressPct.toStringAsFixed(1)}%',
-    72,
-    566,
-    size: 24,
-    color: const Color(0xFF8C8C92),
-  );
+  text(copy.progress, 72, 566, size: 24, color: const Color(0xFF8C8C92));
 
   canvas.drawRect(
     const Rect.fromLTWH(72, 626, 576, 8),
@@ -181,19 +190,14 @@ Future<Uint8List> renderPartyPosterPng({
     rowY += rowStep;
   }
 
-  text(
-    '今天，你们一起走了 ${formatDistance(teamTotalMeters)}',
-    72,
-    902,
-    size: 20,
-    color: const Color(0xFF8C8C92),
-  );
+  text(copy.footer, 72, 902, size: 20, color: const Color(0xFF8C8C92));
 
   final ui.Image image = await recorder.endRecording().toImage(width, height);
   final ByteData? data = await image.toByteData(format: ui.ImageByteFormat.png);
   image.dispose();
   if (data == null) {
-    throw StateError('结伴合影生成失败');
+    // i18n-ignore: 内部异常消息（调用方用 partySettlePosterFailed 展示）
+    throw StateError('party poster png encode failed');
   }
   return data.buffer.asUint8List();
 }

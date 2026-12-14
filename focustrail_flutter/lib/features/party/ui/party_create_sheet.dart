@@ -7,19 +7,19 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/l10n/app_locale.dart';
 import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/theme/design_tokens.dart';
+import '../../../core/theme/layout.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_icon_button.dart';
-
 import '../../../core/widgets/app_spinner.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/party.dart';
 import '../../../domain/models/route.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/party/local_party_source.dart';
 import '../../../shared/party/party_controller.dart';
 import 'party_widgets.dart';
-import '../../../core/theme/layout.dart';
 
 enum _GoalChoice { none, duration, distance }
 
@@ -52,8 +52,9 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
   };
 
   void _create(Route route) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final String nickname = displayNickname(
-      AppLocalizations.of(context),
+      l10n,
       ref.read(settingsProvider).valueOrNull?.nickname,
     );
     ref
@@ -66,6 +67,7 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
           goal: _partyGoal,
           maxMembers: _size,
           initialRobotCount: math.max(0, _size - 2),
+          robots: defaultRobotTeammates(l10n),
           inviteCode: 'WUGONG',
         );
     ref.read(overlayControllerProvider.notifier)

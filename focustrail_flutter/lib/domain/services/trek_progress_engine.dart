@@ -41,7 +41,6 @@ class TrekProgressEngine {
     return result;
   }
 
-
   bool isRouteUnlocked({
     required RoutePriceType priceType,
     required bool isPro,
@@ -202,7 +201,6 @@ class TrekProgressEngine {
     );
     return updated;
   }
-
 
   Trek? _firstWhereOrNull(List<Trek> list, bool Function(Trek) test) {
     for (final Trek item in list) {

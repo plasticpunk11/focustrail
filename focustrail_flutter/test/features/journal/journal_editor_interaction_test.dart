@@ -103,17 +103,13 @@ void main() {
     await tester.pump();
   });
 
-  testWidgets('外层横向 PageView 不与元素拖动抢手势', (
-    WidgetTester tester,
-  ) async {
+  testWidgets('外层横向 PageView 不与元素拖动抢手势', (WidgetTester tester) async {
     final store = MemoryJournalStore();
     final container = ProviderContainer(
       overrides: journalProviderOverrides(store),
     );
     addTearDown(container.dispose);
-    final controller = container.read(
-      journalStudioControllerProvider.notifier,
-    );
+    final controller = container.read(journalStudioControllerProvider.notifier);
     final base = testJournalEditor();
     const header = JournalHeaderElement(
       id: 'horizontal-hit',

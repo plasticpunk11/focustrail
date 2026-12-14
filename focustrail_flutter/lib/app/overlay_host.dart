@@ -15,7 +15,6 @@ import '../features/settings/ui/settings_view.dart';
 import '../features/settlement/ui/settlement_view.dart';
 import '../features/store/ui/store_view.dart';
 
-
 /// 覆盖层挂载点：读取 `overlayControllerProvider` 的栈并渲染。
 ///
 /// Phase 7 起所有覆盖层均为真实页面，仍保持「单一状态源」结构。
@@ -72,7 +71,6 @@ class OverlayHost extends ConsumerWidget {
           result: result,
         );
       case SettlementOverlay(:final result):
-
         return SettlementView(
           key: ValueKey<String>('settlement-${result.session.id}'),
           result: result,
@@ -94,4 +92,3 @@ class OverlayHost extends ConsumerWidget {
     }
   }
 }
-

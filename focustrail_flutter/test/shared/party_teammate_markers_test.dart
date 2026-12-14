@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focustrail_flutter/domain/services/track_geometry.dart';
 import 'package:focustrail_flutter/domain/models/party.dart';
 import 'package:focustrail_flutter/domain/models/route.dart';
+import 'package:focustrail_flutter/domain/services/track_geometry.dart';
 import 'package:focustrail_flutter/shared/map/trail_layers.dart';
 
 void main() {

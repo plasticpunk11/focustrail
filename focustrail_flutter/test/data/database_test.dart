@@ -163,7 +163,10 @@ void main() {
       expect(await db.select(db.unlockedRoutes).get(), hasLength(1));
       expect(await db.select(db.journalPages).get(), hasLength(1));
       expect(await db.select(db.journalDraft).get(), hasLength(1));
-      expect(await db.select(db.journalClaimedAchievements).get(), hasLength(1));
+      expect(
+        await db.select(db.journalClaimedAchievements).get(),
+        hasLength(1),
+      );
 
       final JournalDraftRow draft = await db
           .select(db.journalDraft)

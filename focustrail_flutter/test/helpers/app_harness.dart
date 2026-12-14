@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/app/app.dart';
@@ -13,8 +12,19 @@ import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/user_settings.dart';
 import 'package:focustrail_flutter/features/schedule/controller/schedule_view_controller.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'catalog_fixture.dart';
+
+/// 用例收尾：把 5 秒撤销条的定时器先触发掉。
+///
+/// `ScheduleUndoController` 只在 `ref.onDispose` 里取消定时器，而 `container.dispose`
+/// 挂在 `addTearDown`，执行顺序晚于 `flutter_test` 的“用例体内不得有 pending timer”断言
+/// （3.47.9 会断言，3.50.2 放行；见 `_verifyInvariants`）。这里把假时钟推过 5 秒，
+/// 让定时器在用例体内自然结束，两个 SDK 下都成立。
+Future<void> drainUndoTimers(WidgetTester tester) async {
+  await tester.pump(const Duration(seconds: 5));
+}
 
 /// 带 demo seed 的应用 Harness（Phase 7 外围界面测试共用）。
 class AppHarness {

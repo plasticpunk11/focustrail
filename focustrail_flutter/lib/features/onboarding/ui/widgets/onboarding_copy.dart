@@ -183,10 +183,11 @@ class _OnbTitleState extends State<OnbTitle> {
           ClipRect(
             child: AnimatedBuilder(
               animation: _linesProgress[i],
-              builder: (BuildContext context, Widget? child) => FractionalTranslation(
-                translation: Offset(0, 1 - _linesProgress[i].value),
-                child: child,
-              ),
+              builder: (BuildContext context, Widget? child) =>
+                  FractionalTranslation(
+                    translation: Offset(0, 1 - _linesProgress[i].value),
+                    child: child,
+                  ),
               child: Text(_lines[i], style: style),
             ),
           ),

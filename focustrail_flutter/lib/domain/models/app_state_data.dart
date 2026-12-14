@@ -38,6 +38,7 @@ class AppStateData {
 
   /// 兼容旧调用：历史上 `initial()` 返回的是「演示已跑 5 天」的状态，
   /// 名字会误导真实首启路径。新代码请用 `empty()` / `demo()`。
+  // i18n-ignore: 开发提示（@Deprecated 注解，不渲染到界面）
   @Deprecated('用 AppStateData.demo()（演示）或 AppStateData.empty()（真实首启）')
   factory AppStateData.initial() => AppStateData.demo();
 

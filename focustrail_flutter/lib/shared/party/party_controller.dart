@@ -6,8 +6,11 @@ import 'local_party_source.dart';
 import 'party_source.dart';
 
 /// 组队数据源（第一期本地内存；测试与 Web 预览可覆盖）。
+///
+/// 数据源不读 Locale：机器人昵称由调用方（`party_create_sheet`）按当前
+/// 语言解析后通过 `createRoom(robots: ...)` 注入，避免切换语言后沿用旧文案。
 final Provider<PartySource> partySourceProvider = Provider<PartySource>((ref) {
-  return LocalPartySource(robots: kDefaultRobotTeammates);
+  return LocalPartySource();
 });
 
 /// 独立组队控制器：只产出 `PartyState`，不接管本机专注计时。
@@ -42,6 +45,7 @@ class PartyController extends Notifier<PartyState?> {
     PartyGoal? goal,
     int maxMembers = 4,
     int? initialRobotCount,
+    List<RobotTeammateSpec>? robots,
     String inviteCode = 'WUGONG',
     DateTime? now,
   }) {
@@ -54,6 +58,7 @@ class PartyController extends Notifier<PartyState?> {
         goal: goal,
         maxMembers: maxMembers,
         initialRobotCount: initialRobotCount,
+        robots: robots,
         inviteCode: inviteCode,
         now: _now(now),
       ),

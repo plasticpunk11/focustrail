@@ -31,6 +31,8 @@ dependencies:
   flutter_soloud: 4.1.7
   shadcn_ui: 0.61.2
   lucide_icons_flutter: 4.0.3
+  # 测试与 app.dart 直接使用 material_ui（shadcn_ui 0.61.2 已依赖，补直接声明消除 depend_on_referenced_packages）
+  material_ui: ^1.13.0
   flutter_svg: ^2.5.1
   webview_flutter: ^4.14.1
   flutter_timezone: ^5.1.1
@@ -64,8 +66,6 @@ flutter:
     - assets/images/
     - assets/mapstyles/
     - assets/webview/
-    - assets/scene/cozyroom/
-    - assets/icons/kubai/
     - assets/icons/tabbar/
     - assets/audio/ambient/
     - assets/audio/chimes/

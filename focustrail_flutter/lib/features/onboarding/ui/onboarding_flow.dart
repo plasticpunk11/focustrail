@@ -290,9 +290,7 @@ class _Header extends StatelessWidget {
             SizedBox(
               width: 18,
               height: 1,
-              child: ColoredBox(
-                color: palette.ink.withValues(alpha: 0.45),
-              ),
+              child: ColoredBox(color: palette.ink.withValues(alpha: 0.45)),
             ),
             const SizedBox(width: 9),
             Text(

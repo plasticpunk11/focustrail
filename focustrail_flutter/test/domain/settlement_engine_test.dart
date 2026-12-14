@@ -50,7 +50,6 @@ void main() {
       );
     });
 
-
     test('旧快照结算使用迁移后的实际会话里程', () {
       final SettlementNumbers numbers = engine.compute(
         route: route,

@@ -212,6 +212,7 @@ class IoNotificationService implements NotificationService {
       }
     } on Object catch (error, stack) {
       // 未授权 / 无实现：降级但不静默——「提醒时好时坏」必须留痕（A3-schedule-01）。
+      // i18n-ignore: 内部日志
       debugPrint('IoNotificationService: 排程日程提醒失败 $error $stack');
     }
   }
@@ -222,6 +223,7 @@ class IoNotificationService implements NotificationService {
     try {
       await _cancelScheduled();
     } on Object catch (error, stack) {
+      // i18n-ignore: 内部日志
       debugPrint('IoNotificationService: 取消日程提醒失败 $error $stack');
     }
   }

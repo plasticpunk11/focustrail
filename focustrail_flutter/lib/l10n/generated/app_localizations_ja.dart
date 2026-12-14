@@ -30,9 +30,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get commonLoading => '読み込み中';
 
   @override
-  String get commonPleaseSelect => '選択してください';
-
-  @override
   String get commonOptions => 'オプション';
 
   @override
@@ -825,29 +822,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get focusDefaultTagName => '集中';
 
   @override
-  String get notificationFocusTargetTitle => 'FocusTrail · 目標時間に到達しました';
-
-  @override
   String notificationFocusTargetBody(int minutes) {
     return '$minutes 分間集中しました。タップして振り返るか、そのまま進みましょう。';
-  }
-
-  @override
-  String notificationPlanReminderTitle(String title) {
-    return '🌿 そろそろ出発の時間です · $title';
-  }
-
-  @override
-  String get notificationPlanReminderTitleUntitled => '🌿 そろそろ出発の時間です';
-
-  @override
-  String notificationPlanReminderBody(String title, int minutes) {
-    return '$title · $minutes 分、タップして集中を開始。';
-  }
-
-  @override
-  String notificationPlanReminderBodyUntitled(int minutes) {
-    return '$minutes 分、タップして集中を開始。';
   }
 
   @override
@@ -967,10 +943,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get exploreTrailPreview => '実際の轨迹プレビュー';
-
-  @override
-  String get exploreTapToLocate => 'ノードをタップして位置を表示';
+  String get exploreTrailPreview => 'ルート軌跡';
 
   @override
   String exploreMilestonesCount(int count) {
@@ -1017,7 +990,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get exploreLockedMapHint => '未解放のルートは起点のプレビューのみ表示';
 
   @override
-  String get exploreGoUnlock => '解放する';
+  String get exploreGoUnlock => 'ルートをアンロック';
 
   @override
   String get exploreMyProgress => 'マイ進捗';
@@ -1070,13 +1043,15 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get exploreHikeAgain => 'もう一度歩く';
+  String get exploreHikeAgain => 'このルートをもう一度歩く';
 
   @override
-  String get exploreResumeFromCheckpoint => '続きから出発';
+  String exploreResumeFromCheckpoint(String distance) {
+    return '続きから歩く · $distance 済み';
+  }
 
   @override
-  String get exploreStartFromHere => 'ここから出発';
+  String get exploreStartFromHere => 'このトレックを開始';
 
   @override
   String get exploreUpgradePro => 'Pro にアップグレード';
@@ -1168,14 +1143,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String homeNextSchedule(String title, String time) {
-    return '次 · $title · $time';
-  }
-
-  @override
-  String get homeDepart => '出発';
-
-  @override
   String get homeViewSchedule => '予定を見る ›';
 
   @override
@@ -1208,17 +1175,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get homeEditorsNote => '—— 編集部のひとこと';
-
-  @override
-  String get homeOrphanSnapshotTitle => '復元できない未精算セッション';
-
-  @override
-  String homeOrphanSnapshotBody(String routeId) {
-    return 'このルートはカタログから削除されています（$routeId）。復元できないため、記録を削除して続行できます。';
-  }
-
-  @override
-  String get homeOrphanSnapshotDiscard => '記録を削除';
 
   @override
   String homePendingFocusDetected(String route) {
@@ -1359,23 +1315,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsDefaultNickname => '山の旅人';
 
   @override
-  String get storyComingSoon => '物語は準備中';
-
-  @override
-  String get storyComingSoonHint =>
-      'このルートの記録と写真の文章は準備中です。今後のアップデートで自動的に追加されます。';
-
-  @override
-  String focusSessionsToday(num count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '今日の集中 $count 回',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get commonDone => '完了';
 
   @override
@@ -1392,9 +1331,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get commonShare => '共有';
-
-  @override
-  String get commonExpand => '展開';
 
   @override
   String get commonCollapse => '閉じる';
@@ -1558,16 +1494,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get focusSessionRouteMissing => 'ルートが見つからないか、公開されていません';
-
-  @override
-  String focusSessionMomentSummary(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '記録 $count 件 · 写真 $count 枚',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get focusSessionOvertime => '集中フロー延長中';
@@ -2736,9 +2662,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get commonSaveFailed => '保存に失敗しました。もう一度お試しください。';
 
   @override
-  String get commonDeleteFailed => '削除に失敗しました。もう一度お試しください。';
-
-  @override
   String get commonSave => '保存';
 
   @override
@@ -3430,13 +3353,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get partyCreateMissingRoute => 'このルートは公開が終了しました';
 
   @override
-  String get partyWaitingExpired => 'ルームはタイムアウトで閉じられました。新しく作成できます。';
-
-  @override
   String get partyWaitingCodeCopied => '招待コードをコピーしました';
-
-  @override
-  String get partyWaitingShareGenerated => '共有は近日公開予定です。今は招待コードをコピーしてください。';
 
   @override
   String get partyWaitingInvalid => 'このルームは終了しました';
@@ -3720,14 +3637,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get posterPartyFailed => '記念フォトを作成できませんでした';
-
-  @override
-  String posterPostcardCollector(String nickname) {
-    return '採集者：$nickname';
-  }
-
-  @override
   String posterDateYmd(int year, int month, int day) {
     return '$year年$month月$day日';
   }
@@ -3764,4 +3673,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String focusMomentWhisper(String place) {
     return '$placeでひと休み · 一枚撮って、数行綴った（セッション後に見られます）';
   }
+
+  @override
+  String get galleryPermissionDenied => '写真アルバムへのアクセスが許可されていません';
+
+  @override
+  String get partyRobotAlan => 'アラン';
+
+  @override
+  String get partyRobotXiaoye => 'シャオイエ';
+
+  @override
+  String get partyRobotAche => 'アチェ';
+
+  @override
+  String get partyWaitingShareReady => '共有リンクを作成しました';
 }

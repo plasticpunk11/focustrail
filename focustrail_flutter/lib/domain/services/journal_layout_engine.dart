@@ -37,7 +37,8 @@ class Mulberry32 implements math.Random {
   static int _imul(int a, int b) => (a * b) & 0xFFFFFFFF;
 }
 
-math.Random _rngOf(math.Random? rng) => rng ?? Mulberry32(DateTime.now().microsecondsSinceEpoch);
+math.Random _rngOf(math.Random? rng) =>
+    rng ?? Mulberry32(DateTime.now().microsecondsSinceEpoch);
 
 /// 与 JS `Math.round` 一致（Dart `round()` 对 -0.5 行为不同）。
 double _tsRound(double v) => (v + 0.5).floorToDouble();
@@ -59,11 +60,14 @@ String _uid(String prefix, math.Random rng) {
 double _jitter(double amount, math.Random rng) =>
     _tsRound((rng.nextDouble() * 2 - 1) * amount * 10) / 10;
 
-T _pickRandom<T>(List<T> list, math.Random rng) => list[(rng.nextDouble() * list.length).floor()];
+T _pickRandom<T>(List<T> list, math.Random rng) =>
+    list[(rng.nextDouble() * list.length).floor()];
 
 /// `postcard-cutout` 是展示别名，引擎内归一化为 `vintage-postcard`。
 JournalTemplateId normalizeJournalTemplateId(JournalTemplateId id) =>
-    id == JournalTemplateId.postcardCutout ? JournalTemplateId.vintagePostcard : id;
+    id == JournalTemplateId.postcardCutout
+    ? JournalTemplateId.vintagePostcard
+    : id;
 
 JournalTemplateBlueprint getJournalTemplateBlueprint(JournalTemplateId id) {
   final JournalTemplateId normalized = normalizeJournalTemplateId(id);
@@ -96,56 +100,167 @@ class JournalVariantTheme {
   int get hashCode => Object.hash(paperStyle, fontStyle, label);
 }
 
-const Map<JournalTemplateId, List<JournalVariantTheme>> _kJournalTemplateVariantThemes =
-    <JournalTemplateId, List<JournalVariantTheme>>{
+const Map<JournalTemplateId, List<JournalVariantTheme>>
+_kJournalTemplateVariantThemes = <JournalTemplateId, List<JournalVariantTheme>>{
   JournalTemplateId.routeGuide: <JournalVariantTheme>[
-    JournalVariantTheme(paperStyle: JournalPaperStyle.mintDots, fontStyle: JournalFontStyle.handwriting, label: 'journalVarMintJournal'),
-    JournalVariantTheme(paperStyle: JournalPaperStyle.kraftDots, fontStyle: JournalFontStyle.retro, label: 'journalVarKraftRetro'),
-    JournalVariantTheme(paperStyle: JournalPaperStyle.sageMatte, fontStyle: JournalFontStyle.literary, label: 'journalVarSageGuide'),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.mintDots,
+      fontStyle: JournalFontStyle.handwriting,
+      label: 'journalVarMintJournal',
+    ),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.kraftDots,
+      fontStyle: JournalFontStyle.retro,
+      label: 'journalVarKraftRetro',
+    ),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.sageMatte,
+      fontStyle: JournalFontStyle.literary,
+      label: 'journalVarSageGuide',
+    ),
   ],
   JournalTemplateId.fieldAtlas: <JournalVariantTheme>[
-    JournalVariantTheme(paperStyle: JournalPaperStyle.sageMatte, fontStyle: JournalFontStyle.literary, label: 'journalVarSageAtlas'),
-    JournalVariantTheme(paperStyle: JournalPaperStyle.creamDots, fontStyle: JournalFontStyle.retro, label: 'journalVarCreamMirror'),
-    JournalVariantTheme(paperStyle: JournalPaperStyle.newsprint, fontStyle: JournalFontStyle.handwriting, label: 'journalVarNewsNotes'),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.sageMatte,
+      fontStyle: JournalFontStyle.literary,
+      label: 'journalVarSageAtlas',
+    ),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.creamDots,
+      fontStyle: JournalFontStyle.retro,
+      label: 'journalVarCreamMirror',
+    ),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.newsprint,
+      fontStyle: JournalFontStyle.handwriting,
+      label: 'journalVarNewsNotes',
+    ),
   ],
   JournalTemplateId.editorialSpread: <JournalVariantTheme>[
-    JournalVariantTheme(paperStyle: JournalPaperStyle.newsprint, fontStyle: JournalFontStyle.literary, label: 'journalVarNewsDay'),
-    JournalVariantTheme(paperStyle: JournalPaperStyle.darkFilm, fontStyle: JournalFontStyle.retro, label: 'journalVarDarkIssue'),
-    JournalVariantTheme(paperStyle: JournalPaperStyle.linenGrid, fontStyle: JournalFontStyle.literary, label: 'journalVarLinenGrid'),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.newsprint,
+      fontStyle: JournalFontStyle.literary,
+      label: 'journalVarNewsDay',
+    ),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.darkFilm,
+      fontStyle: JournalFontStyle.retro,
+      label: 'journalVarDarkIssue',
+    ),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.linenGrid,
+      fontStyle: JournalFontStyle.literary,
+      label: 'journalVarLinenGrid',
+    ),
   ],
   JournalTemplateId.minimalGallery: <JournalVariantTheme>[
-    JournalVariantTheme(paperStyle: JournalPaperStyle.linenGrid, fontStyle: JournalFontStyle.retro, label: 'journalVarWhiteGallery'),
-    JournalVariantTheme(paperStyle: JournalPaperStyle.darkFilm, fontStyle: JournalFontStyle.literary, label: 'journalVarDarkGallery'),
-    JournalVariantTheme(paperStyle: JournalPaperStyle.newsprint, fontStyle: JournalFontStyle.literary, label: 'journalVarNewsInstant'),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.linenGrid,
+      fontStyle: JournalFontStyle.retro,
+      label: 'journalVarWhiteGallery',
+    ),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.darkFilm,
+      fontStyle: JournalFontStyle.literary,
+      label: 'journalVarDarkGallery',
+    ),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.newsprint,
+      fontStyle: JournalFontStyle.literary,
+      label: 'journalVarNewsInstant',
+    ),
   ],
   JournalTemplateId.filmDarkroom: <JournalVariantTheme>[
-    JournalVariantTheme(paperStyle: JournalPaperStyle.darkFilm, fontStyle: JournalFontStyle.retro, label: 'journalVarDarkRoom'),
-    JournalVariantTheme(paperStyle: JournalPaperStyle.kraftDots, fontStyle: JournalFontStyle.retro, label: 'journalVarKraftProof'),
-    JournalVariantTheme(paperStyle: JournalPaperStyle.linenGrid, fontStyle: JournalFontStyle.literary, label: 'journalVarWhitePrint'),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.darkFilm,
+      fontStyle: JournalFontStyle.retro,
+      label: 'journalVarDarkRoom',
+    ),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.kraftDots,
+      fontStyle: JournalFontStyle.retro,
+      label: 'journalVarKraftProof',
+    ),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.linenGrid,
+      fontStyle: JournalFontStyle.literary,
+      label: 'journalVarWhitePrint',
+    ),
   ],
   JournalTemplateId.vintagePostcard: <JournalVariantTheme>[
-    JournalVariantTheme(paperStyle: JournalPaperStyle.kraftDots, fontStyle: JournalFontStyle.literary, label: 'journalVarKraftAir'),
-    JournalVariantTheme(paperStyle: JournalPaperStyle.creamDots, fontStyle: JournalFontStyle.handwriting, label: 'journalVarCreamMail'),
-    JournalVariantTheme(paperStyle: JournalPaperStyle.mintDots, fontStyle: JournalFontStyle.retro, label: 'journalVarMintBreeze'),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.kraftDots,
+      fontStyle: JournalFontStyle.literary,
+      label: 'journalVarKraftAir',
+    ),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.creamDots,
+      fontStyle: JournalFontStyle.handwriting,
+      label: 'journalVarCreamMail',
+    ),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.mintDots,
+      fontStyle: JournalFontStyle.retro,
+      label: 'journalVarMintBreeze',
+    ),
   ],
   JournalTemplateId.polaroidMosaic: <JournalVariantTheme>[
-    JournalVariantTheme(paperStyle: JournalPaperStyle.creamDots, fontStyle: JournalFontStyle.handwriting, label: 'journalVarCreamCollage'),
-    JournalVariantTheme(paperStyle: JournalPaperStyle.mintDots, fontStyle: JournalFontStyle.playful, label: 'journalVarMintMirror'),
-    JournalVariantTheme(paperStyle: JournalPaperStyle.kraftDots, fontStyle: JournalFontStyle.retro, label: 'journalVarKraftMail'),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.creamDots,
+      fontStyle: JournalFontStyle.handwriting,
+      label: 'journalVarCreamCollage',
+    ),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.mintDots,
+      fontStyle: JournalFontStyle.playful,
+      label: 'journalVarMintMirror',
+    ),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.kraftDots,
+      fontStyle: JournalFontStyle.retro,
+      label: 'journalVarKraftMail',
+    ),
   ],
   JournalTemplateId.quadScrapbook: <JournalVariantTheme>[
-    JournalVariantTheme(paperStyle: JournalPaperStyle.creamDots, fontStyle: JournalFontStyle.playful, label: 'journalVarCreamQuad'),
-    JournalVariantTheme(paperStyle: JournalPaperStyle.darkFilm, fontStyle: JournalFontStyle.retro, label: 'journalVarDarkWall'),
-    JournalVariantTheme(paperStyle: JournalPaperStyle.sageMatte, fontStyle: JournalFontStyle.handwriting, label: 'journalVarSageMix'),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.creamDots,
+      fontStyle: JournalFontStyle.playful,
+      label: 'journalVarCreamQuad',
+    ),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.darkFilm,
+      fontStyle: JournalFontStyle.retro,
+      label: 'journalVarDarkWall',
+    ),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.sageMatte,
+      fontStyle: JournalFontStyle.handwriting,
+      label: 'journalVarSageMix',
+    ),
   ],
   JournalTemplateId.timelineNotes: <JournalVariantTheme>[
-    JournalVariantTheme(paperStyle: JournalPaperStyle.mintDots, fontStyle: JournalFontStyle.playful, label: 'journalVarMintSchedule'),
-    JournalVariantTheme(paperStyle: JournalPaperStyle.creamDots, fontStyle: JournalFontStyle.handwriting, label: 'journalVarCreamSymmetry'),
-    JournalVariantTheme(paperStyle: JournalPaperStyle.newsprint, fontStyle: JournalFontStyle.literary, label: 'journalVarNewsDocumentary'),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.mintDots,
+      fontStyle: JournalFontStyle.playful,
+      label: 'journalVarMintSchedule',
+    ),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.creamDots,
+      fontStyle: JournalFontStyle.handwriting,
+      label: 'journalVarCreamSymmetry',
+    ),
+    JournalVariantTheme(
+      paperStyle: JournalPaperStyle.newsprint,
+      fontStyle: JournalFontStyle.literary,
+      label: 'journalVarNewsDocumentary',
+    ),
   ],
 };
 
-JournalVariantTheme getJournalTemplateVariantTheme(JournalTemplateId id, [int variant = 0]) {
+JournalVariantTheme getJournalTemplateVariantTheme(
+  JournalTemplateId id, [
+  int variant = 0,
+]) {
   final JournalTemplateId normalized = normalizeJournalTemplateId(id);
   final int idx = ((variant % 3) + 3) % 3;
   return _kJournalTemplateVariantThemes[normalized]![idx];
@@ -186,7 +301,8 @@ JournalExtractedContentBag extractJournalContentFromElements(
 }) {
   final math.Random r = _rngOf(rng);
 
-  final Iterable<JournalHeaderElement> headers = elements.whereType<JournalHeaderElement>();
+  final Iterable<JournalHeaderElement> headers = elements
+      .whereType<JournalHeaderElement>();
   final JournalHeaderElement header = headers.isNotEmpty
       ? headers.first
       : JournalHeaderElement(
@@ -202,22 +318,33 @@ JournalExtractedContentBag extractJournalContentFromElements(
           variant: JournalHeaderVariant.badge,
         );
 
-  final Iterable<JournalMapElement> maps = elements.whereType<JournalMapElement>();
+  final Iterable<JournalMapElement> maps = elements
+      .whereType<JournalMapElement>();
   final JournalMapElement? map = maps.isNotEmpty ? maps.first : null;
 
-  final List<JournalPhotoElement> photos = elements.whereType<JournalPhotoElement>().toList(growable: false);
-  final List<JournalElement> textBlocks = elements
-      .where((JournalElement e) =>
-          e is JournalHighlightsElement ||
-          e is JournalScheduleElement ||
-          e is JournalStickyNoteElement ||
-          e is JournalTornNoteElement ||
-          e is JournalEditorialProseElement ||
-          e is JournalMinimalCaptionElement)
+  final List<JournalPhotoElement> photos = elements
+      .whereType<JournalPhotoElement>()
       .toList(growable: false);
-  final List<JournalTicketElement> tickets = elements.whereType<JournalTicketElement>().toList(growable: false);
-  final List<JournalStampElement> stamps = elements.whereType<JournalStampElement>().toList(growable: false);
-  final List<JournalDoodleElement> doodles = elements.whereType<JournalDoodleElement>().toList(growable: false);
+  final List<JournalElement> textBlocks = elements
+      .where(
+        (JournalElement e) =>
+            e is JournalHighlightsElement ||
+            e is JournalScheduleElement ||
+            e is JournalStickyNoteElement ||
+            e is JournalTornNoteElement ||
+            e is JournalEditorialProseElement ||
+            e is JournalMinimalCaptionElement,
+      )
+      .toList(growable: false);
+  final List<JournalTicketElement> tickets = elements
+      .whereType<JournalTicketElement>()
+      .toList(growable: false);
+  final List<JournalStampElement> stamps = elements
+      .whereType<JournalStampElement>()
+      .toList(growable: false);
+  final List<JournalDoodleElement> doodles = elements
+      .whereType<JournalDoodleElement>()
+      .toList(growable: false);
 
   return JournalExtractedContentBag(
     header: header,
@@ -242,7 +369,9 @@ int _estimateTextHeight(JournalElement block) {
     return 28 + (lines < 2 ? 2 : lines) * 22;
   }
   if (block is JournalEditorialProseElement) {
-    final int charsPerLine = (block.width / 14).floor() < 14 ? 14 : (block.width / 14).floor();
+    final int charsPerLine = (block.width / 14).floor() < 14
+        ? 14
+        : (block.width / 14).floor();
     final int lines = (block.body.length / charsPerLine).ceil();
     return 44 + lines * 21 + (block.pullQuote != null ? 52 : 0);
   }
@@ -286,7 +415,14 @@ List<JournalElement> _clampElementsToSafeBounds(List<JournalElement> elements) {
     final double y = el.y < safeMargin
         ? safeMargin
         : (el.y > yMax ? yMax : el.y);
-    return _withGeometry(el, x: x, y: y, width: width, rotation: el.rotation, zIndex: el.zIndex);
+    return _withGeometry(
+      el,
+      x: x,
+      y: y,
+      width: width,
+      rotation: el.rotation,
+      zIndex: el.zIndex,
+    );
   }).toList();
 }
 
@@ -301,42 +437,139 @@ JournalElement _withGeometry(
 }) {
   return switch (el) {
     final JournalHeaderElement e => JournalHeaderElement(
-        id: e.id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
-        dayNumber: e.dayNumber, title: e.title, subtitle: e.subtitle,
-        variant: e.variant, kicker: e.kicker),
+      id: e.id,
+      x: x,
+      y: y,
+      width: width,
+      rotation: rotation,
+      zIndex: zIndex,
+      dayNumber: e.dayNumber,
+      title: e.title,
+      subtitle: e.subtitle,
+      variant: e.variant,
+      kicker: e.kicker,
+    ),
     final JournalMapElement e => JournalMapElement(
-        id: e.id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
-        tripId: e.tripId, height: e.height),
+      id: e.id,
+      x: x,
+      y: y,
+      width: width,
+      rotation: rotation,
+      zIndex: zIndex,
+      tripId: e.tripId,
+      height: e.height,
+    ),
     final JournalPhotoElement e => JournalPhotoElement(
-        id: e.id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
-        src: e.src, alt: e.alt, caption: e.caption, frameStyle: e.frameStyle,
-        tapeStyle: e.tapeStyle, height: e.height, filmCode: e.filmCode),
+      id: e.id,
+      x: x,
+      y: y,
+      width: width,
+      rotation: rotation,
+      zIndex: zIndex,
+      src: e.src,
+      alt: e.alt,
+      caption: e.caption,
+      frameStyle: e.frameStyle,
+      tapeStyle: e.tapeStyle,
+      height: e.height,
+      filmCode: e.filmCode,
+    ),
     final JournalHighlightsElement e => JournalHighlightsElement(
-        id: e.id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
-        heading: e.heading, items: e.items, bulletStyle: e.bulletStyle),
+      id: e.id,
+      x: x,
+      y: y,
+      width: width,
+      rotation: rotation,
+      zIndex: zIndex,
+      heading: e.heading,
+      items: e.items,
+      bulletStyle: e.bulletStyle,
+    ),
     final JournalScheduleElement e => JournalScheduleElement(
-        id: e.id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
-        dayLabel: e.dayLabel, items: e.items),
+      id: e.id,
+      x: x,
+      y: y,
+      width: width,
+      rotation: rotation,
+      zIndex: zIndex,
+      dayLabel: e.dayLabel,
+      items: e.items,
+    ),
     final JournalEditorialProseElement e => JournalEditorialProseElement(
-        id: e.id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
-        kicker: e.kicker, heading: e.heading, body: e.body, pullQuote: e.pullQuote),
+      id: e.id,
+      x: x,
+      y: y,
+      width: width,
+      rotation: rotation,
+      zIndex: zIndex,
+      kicker: e.kicker,
+      heading: e.heading,
+      body: e.body,
+      pullQuote: e.pullQuote,
+    ),
     final JournalMinimalCaptionElement e => JournalMinimalCaptionElement(
-        id: e.id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
-        text: e.text, meta: e.meta, showRule: e.showRule, align: e.align),
+      id: e.id,
+      x: x,
+      y: y,
+      width: width,
+      rotation: rotation,
+      zIndex: zIndex,
+      text: e.text,
+      meta: e.meta,
+      showRule: e.showRule,
+      align: e.align,
+    ),
     final JournalStickyNoteElement e => JournalStickyNoteElement(
-        id: e.id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
-        text: e.text, tone: e.tone, tapeStyle: e.tapeStyle),
+      id: e.id,
+      x: x,
+      y: y,
+      width: width,
+      rotation: rotation,
+      zIndex: zIndex,
+      text: e.text,
+      tone: e.tone,
+      tapeStyle: e.tapeStyle,
+    ),
     final JournalTornNoteElement e => JournalTornNoteElement(
-        id: e.id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex, text: e.text),
+      id: e.id,
+      x: x,
+      y: y,
+      width: width,
+      rotation: rotation,
+      zIndex: zIndex,
+      text: e.text,
+    ),
     final JournalTicketElement e => JournalTicketElement(
-        id: e.id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
-        title: e.title, serial: e.serial),
+      id: e.id,
+      x: x,
+      y: y,
+      width: width,
+      rotation: rotation,
+      zIndex: zIndex,
+      title: e.title,
+      serial: e.serial,
+    ),
     final JournalStampElement e => JournalStampElement(
-        id: e.id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
-        mainText: e.mainText, subText: e.subText, color: e.color),
+      id: e.id,
+      x: x,
+      y: y,
+      width: width,
+      rotation: rotation,
+      zIndex: zIndex,
+      mainText: e.mainText,
+      subText: e.subText,
+      color: e.color,
+    ),
     final JournalDoodleElement e => JournalDoodleElement(
-        id: e.id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
-        kind: e.kind, color: e.color),
+      id: e.id,
+      x: x,
+      y: y,
+      width: width,
+      rotation: rotation,
+      zIndex: zIndex,
+      kind: e.kind,
+      color: e.color,
+    ),
   };
 }
 
@@ -349,8 +582,14 @@ JournalMapElement _relocateMap(
   required int zIndex,
 }) {
   return JournalMapElement(
-    id: e.id, x: x, y: y, width: width, rotation: 0, zIndex: zIndex,
-    tripId: e.tripId, height: height,
+    id: e.id,
+    x: x,
+    y: y,
+    width: width,
+    rotation: 0,
+    zIndex: zIndex,
+    tripId: e.tripId,
+    height: height,
   );
 }
 
@@ -366,9 +605,19 @@ JournalPhotoElement _relocatePhoto(
   required JournalTapeStyle tapeStyle,
 }) {
   return JournalPhotoElement(
-    id: e.id, x: x, y: y, width: width, rotation: rotation, zIndex: zIndex,
-    src: e.src, alt: e.alt, caption: e.caption,
-    frameStyle: frameStyle, tapeStyle: tapeStyle, height: height, filmCode: e.filmCode,
+    id: e.id,
+    x: x,
+    y: y,
+    width: width,
+    rotation: rotation,
+    zIndex: zIndex,
+    src: e.src,
+    alt: e.alt,
+    caption: e.caption,
+    frameStyle: frameStyle,
+    tapeStyle: tapeStyle,
+    height: height,
+    filmCode: e.filmCode,
   );
 }
 
@@ -382,19 +631,23 @@ List<JournalElement> generateJournalLayoutElements(
   required JournalGenerationCopy copy,
 }) {
   final math.Random r = _rngOf(rng);
-  final JournalTemplateId templateId = normalizeJournalTemplateId(rawTemplateId);
+  final JournalTemplateId templateId = normalizeJournalTemplateId(
+    rawTemplateId,
+  );
   final int v = ((styleVariant % 3) + 3) % 3;
   final List<JournalTripPhoto> photos = trip.photos;
   final JournalTripPhoto p0 = photos[0];
   final JournalTripPhoto p1 = photos.length > 1 ? photos[1] : photos[0];
   final JournalTripPhoto p2 = photos.length > 2 ? photos[2] : photos[0];
-  final JournalTripPhoto p3 =
-      photos.length > 3 ? photos[3] : (photos.length > 1 ? photos[1] : photos[0]);
+  final JournalTripPhoto p3 = photos.length > 3
+      ? photos[3]
+      : (photos.length > 1 ? photos[1] : photos[0]);
 
   double tilt(double base) =>
       randomizeVariation ? _toFixed1(base + _jitter(1.2, r)) : base;
-  int shift(double base, [int max = 3]) =>
-      randomizeVariation ? _tsRound(base + _jitter(max.toDouble(), r)).toInt() : base.toInt();
+  int shift(double base, [int max = 3]) => randomizeVariation
+      ? _tsRound(base + _jitter(max.toDouble(), r)).toInt()
+      : base.toInt();
 
   final List<JournalElement> els = <JournalElement>[];
 
@@ -402,65 +655,112 @@ List<JournalElement> generateJournalLayoutElements(
   if (templateId == JournalTemplateId.routeGuide) {
     final JournalTripPhoto heroPhoto = v == 0 ? p0 : (v == 1 ? p3 : p1);
     final JournalTripPhoto subPhoto = v == 0 ? p1 : (v == 1 ? p2 : p3);
-    final String stampColor = v == 0 ? '#C83E37' : (v == 1 ? '#9E3A33' : '#395A4F');
+    final String stampColor = v == 0
+        ? '#C83E37'
+        : (v == 1 ? '#9E3A33' : '#395A4F');
 
     els.addAll(<JournalElement>[
       JournalHeaderElement(
-        id: _uid('header', r), x: 20, y: 18, width: 248, rotation: 0, zIndex: 14,
-        dayNumber: trip.dayNumber, title: trip.title, subtitle: trip.location,
-        variant: v == 2 ? JournalHeaderVariant.editorial : JournalHeaderVariant.badge,
+        id: _uid('header', r),
+        x: 20,
+        y: 18,
+        width: 248,
+        rotation: 0,
+        zIndex: 14,
+        dayNumber: trip.dayNumber,
+        title: trip.title,
+        subtitle: trip.location,
+        variant: v == 2
+            ? JournalHeaderVariant.editorial
+            : JournalHeaderVariant.badge,
         kicker: v == 2 ? '${trip.regionTag} · ${trip.dateLabel}' : null,
       ),
       JournalStampElement(
-        id: _uid('stamp', r), x: shift(298).toDouble(), y: shift(18).toDouble(),
-        width: 90, rotation: tilt(-10), zIndex: 26,
-        mainText: trip.stampMain, subText: trip.stampSub, color: stampColor,
+        id: _uid('stamp', r),
+        x: shift(298).toDouble(),
+        y: shift(18).toDouble(),
+        width: 90,
+        rotation: tilt(-10),
+        zIndex: 26,
+        mainText: trip.stampMain,
+        subText: trip.stampSub,
+        color: stampColor,
       ),
       JournalMapElement(
-        id: _uid('map', r), x: 16, y: 84, width: 388, height: 202, rotation: 0, zIndex: 5,
+        id: _uid('map', r),
+        x: 16,
+        y: 84,
+        width: 388,
+        height: 202,
+        rotation: 0,
+        zIndex: 5,
         tripId: trip.id,
       ),
       JournalPhotoElement(
         id: _uid('photo-1', r),
         x: (v == 1 ? shift(24) : shift(116)).toDouble(),
         y: shift(212).toDouble(),
-        width: 274, height: 156,
-        rotation: tilt(v == 1 ? -1.1 : 0.8), zIndex: 14,
-        src: heroPhoto.src, alt: heroPhoto.alt, caption: heroPhoto.caption,
+        width: 274,
+        height: 156,
+        rotation: tilt(v == 1 ? -1.1 : 0.8),
+        zIndex: 14,
+        src: heroPhoto.src,
+        alt: heroPhoto.alt,
+        caption: heroPhoto.caption,
         frameStyle: v == 0
             ? JournalPhotoFrameStyle.dieCut
-            : (v == 1 ? JournalPhotoFrameStyle.washiTape : JournalPhotoFrameStyle.editorialMat),
-        tapeStyle: v == 1 ? JournalTapeStyle.crimsonGingham : JournalTapeStyle.yellowDots,
+            : (v == 1
+                  ? JournalPhotoFrameStyle.washiTape
+                  : JournalPhotoFrameStyle.editorialMat),
+        tapeStyle: v == 1
+            ? JournalTapeStyle.crimsonGingham
+            : JournalTapeStyle.yellowDots,
       ),
       JournalHighlightsElement(
-        id: _uid('highlights', r), x: 24, y: 384, width: 344, rotation: 0, zIndex: 16,
-        heading: trip.highlightsTitle, items: trip.highlights,
+        id: _uid('highlights', r),
+        x: 24,
+        y: 384,
+        width: 344,
+        rotation: 0,
+        zIndex: 16,
+        heading: trip.highlightsTitle,
+        items: trip.highlights,
         bulletStyle: v == 2 ? JournalBulletStyle.dash : JournalBulletStyle.star,
       ),
       JournalPhotoElement(
         id: _uid('photo-2', r),
         x: (v == 1 ? shift(218) : shift(26)).toDouble(),
         y: shift(504).toDouble(),
-        width: 170, height: 142,
-        rotation: tilt(v == 1 ? 2.2 : -2.4), zIndex: 17,
-        src: subPhoto.src, alt: subPhoto.alt, caption: subPhoto.caption,
+        width: 170,
+        height: 142,
+        rotation: tilt(v == 1 ? 2.2 : -2.4),
+        zIndex: 17,
+        src: subPhoto.src,
+        alt: subPhoto.alt,
+        caption: subPhoto.caption,
         frameStyle: v == 0
             ? JournalPhotoFrameStyle.polaroid
-            : (v == 1 ? JournalPhotoFrameStyle.roundClip : JournalPhotoFrameStyle.postcard),
+            : (v == 1
+                  ? JournalPhotoFrameStyle.roundClip
+                  : JournalPhotoFrameStyle.postcard),
         tapeStyle: JournalTapeStyle.blueStripes,
       ),
       JournalTornNoteElement(
         id: _uid('torn', r),
         x: (v == 1 ? shift(24) : shift(208)).toDouble(),
         y: shift(564).toDouble(),
-        width: 184, rotation: tilt(v == 1 ? 1.5 : -1.8), zIndex: 22,
+        width: 184,
+        rotation: tilt(v == 1 ? 1.5 : -1.8),
+        zIndex: 22,
         text: trip.tornNote,
       ),
       JournalDoodleElement(
         id: _uid('doodle-accent', r),
         x: (v == 1 ? shift(28) : shift(352)).toDouble(),
         y: shift(444).toDouble(),
-        width: 40, rotation: tilt(v == 2 ? 0 : 6), zIndex: 24,
+        width: 40,
+        rotation: tilt(v == 2 ? 0 : 6),
+        zIndex: 24,
         kind: v == 2
             ? JournalDoodleKind.compass
             : (v == 1 ? JournalDoodleKind.pin : JournalDoodleKind.heart),
@@ -474,54 +774,110 @@ List<JournalElement> generateJournalLayoutElements(
   if (templateId == JournalTemplateId.fieldAtlas) {
     final JournalTripPhoto photo = v == 0 ? p3 : (v == 1 ? p2 : p0);
     final bool mirror = v == 1;
-    els.add(JournalHeaderElement(
-      id: _uid('header', r), x: 20, y: 18, width: v == 2 ? 264 : 376, rotation: 0, zIndex: 14,
-      dayNumber: trip.dayNumber, title: trip.title,
-      subtitle: '${trip.location} · ${trip.dateLabel}',
-      variant: JournalHeaderVariant.editorial,
-      kicker: 'FIELD ATLAS · ${trip.coordinates}',
-    ));
+    els.add(
+      JournalHeaderElement(
+        id: _uid('header', r),
+        x: 20,
+        y: 18,
+        width: v == 2 ? 264 : 376,
+        rotation: 0,
+        zIndex: 14,
+        dayNumber: trip.dayNumber,
+        title: trip.title,
+        subtitle: '${trip.location} · ${trip.dateLabel}',
+        variant: JournalHeaderVariant.editorial,
+        kicker: 'FIELD ATLAS · ${trip.coordinates}',
+      ),
+    );
     if (v == 2) {
-      els.add(JournalStampElement(
-        id: _uid('stamp', r), x: 304, y: 16, width: 86, rotation: -8, zIndex: 25,
-        mainText: trip.stampMain, subText: trip.stampSub, color: '#395A4F',
-      ));
+      els.add(
+        JournalStampElement(
+          id: _uid('stamp', r),
+          x: 304,
+          y: 16,
+          width: 86,
+          rotation: -8,
+          zIndex: 25,
+          mainText: trip.stampMain,
+          subText: trip.stampSub,
+          color: '#395A4F',
+        ),
+      );
     }
     els.addAll(<JournalElement>[
       JournalMapElement(
-        id: _uid('map', r), x: 18, y: 96, width: 384, height: 214, rotation: 0, zIndex: 6,
+        id: _uid('map', r),
+        x: 18,
+        y: 96,
+        width: 384,
+        height: 214,
+        rotation: 0,
+        zIndex: 6,
         tripId: trip.id,
       ),
       JournalDoodleElement(
-        id: _uid('doodle-compass', r), x: mirror ? 24 : 348, y: 266, width: 46, rotation: 0, zIndex: 22,
-        kind: JournalDoodleKind.compass, color: v == 1 ? '#9E3A33' : '#395A4F',
+        id: _uid('doodle-compass', r),
+        x: mirror ? 24 : 348,
+        y: 266,
+        width: 46,
+        rotation: 0,
+        zIndex: 22,
+        kind: JournalDoodleKind.compass,
+        color: v == 1 ? '#9E3A33' : '#395A4F',
       ),
       if (v == 2)
         JournalHighlightsElement(
-          id: _uid('highlights', r), x: 20, y: 334, width: 206, rotation: 0, zIndex: 16,
-          heading: trip.highlightsTitle, items: trip.highlights,
+          id: _uid('highlights', r),
+          x: 20,
+          y: 334,
+          width: 206,
+          rotation: 0,
+          zIndex: 16,
+          heading: trip.highlightsTitle,
+          items: trip.highlights,
           bulletStyle: JournalBulletStyle.dash,
         )
       else
         JournalScheduleElement(
-          id: _uid('schedule', r), x: mirror ? 196 : 20, y: 332, width: 206, rotation: 0, zIndex: 16,
-          dayLabel: copy.fieldAtlasDayLabel(trip.routeDistance), items: trip.schedule,
+          id: _uid('schedule', r),
+          x: mirror ? 196 : 20,
+          y: 332,
+          width: 206,
+          rotation: 0,
+          zIndex: 16,
+          dayLabel: copy.fieldAtlasDayLabel(trip.routeDistance),
+          items: trip.schedule,
         ),
       JournalPhotoElement(
         id: _uid('photo-1', r),
         x: (mirror ? shift(20) : shift(234)).toDouble(),
         y: shift(336).toDouble(),
-        width: 166, height: 166,
-        rotation: tilt(mirror ? -1.8 : 1.4), zIndex: 15,
-        src: photo.src, alt: photo.alt, caption: photo.caption,
+        width: 166,
+        height: 166,
+        rotation: tilt(mirror ? -1.8 : 1.4),
+        zIndex: 15,
+        src: photo.src,
+        alt: photo.alt,
+        caption: photo.caption,
         frameStyle: v == 0
             ? JournalPhotoFrameStyle.washiTape
-            : (v == 1 ? JournalPhotoFrameStyle.polaroid : JournalPhotoFrameStyle.editorialMat),
-        tapeStyle: v == 1 ? JournalTapeStyle.yellowDots : JournalTapeStyle.sageKraft,
+            : (v == 1
+                  ? JournalPhotoFrameStyle.polaroid
+                  : JournalPhotoFrameStyle.editorialMat),
+        tapeStyle: v == 1
+            ? JournalTapeStyle.yellowDots
+            : JournalTapeStyle.sageKraft,
       ),
       JournalMinimalCaptionElement(
-        id: _uid('caption', r), x: mirror ? 20 : 234, y: 526, width: 166, rotation: 0, zIndex: 18,
-        text: photo.caption, meta: trip.weatherNote, showRule: true,
+        id: _uid('caption', r),
+        x: mirror ? 20 : 234,
+        y: 526,
+        width: 166,
+        rotation: 0,
+        zIndex: 18,
+        text: photo.caption,
+        meta: trip.weatherNote,
+        showRule: true,
         align: JournalCaptionAlign.left,
       ),
     ]);
@@ -533,27 +889,59 @@ List<JournalElement> generateJournalLayoutElements(
     final JournalTripPhoto heroPhoto = v == 0 ? p0 : (v == 1 ? p2 : p3);
     els.addAll(<JournalElement>[
       JournalHeaderElement(
-        id: _uid('header', r), x: 22, y: 20, width: 376, rotation: 0, zIndex: 14,
-        dayNumber: trip.dayNumber, title: trip.title, subtitle: trip.location,
-        variant: v == 1 ? JournalHeaderVariant.darkroom : JournalHeaderVariant.editorial,
-        kicker: 'ISSUE 0${trip.dayNumber} · ${trip.regionTag} · ${trip.dateLabel}',
+        id: _uid('header', r),
+        x: 22,
+        y: 20,
+        width: 376,
+        rotation: 0,
+        zIndex: 14,
+        dayNumber: trip.dayNumber,
+        title: trip.title,
+        subtitle: trip.location,
+        variant: v == 1
+            ? JournalHeaderVariant.darkroom
+            : JournalHeaderVariant.editorial,
+        kicker:
+            'ISSUE 0${trip.dayNumber} · ${trip.regionTag} · ${trip.dateLabel}',
       ),
       JournalPhotoElement(
-        id: _uid('photo-1', r), x: 22, y: 100, width: 376, height: 236, rotation: 0, zIndex: 12,
-        src: heroPhoto.src, alt: heroPhoto.alt, caption: heroPhoto.caption,
-        frameStyle: v == 2 ? JournalPhotoFrameStyle.washiTape : JournalPhotoFrameStyle.editorialMat,
+        id: _uid('photo-1', r),
+        x: 22,
+        y: 100,
+        width: 376,
+        height: 236,
+        rotation: 0,
+        zIndex: 12,
+        src: heroPhoto.src,
+        alt: heroPhoto.alt,
+        caption: heroPhoto.caption,
+        frameStyle: v == 2
+            ? JournalPhotoFrameStyle.washiTape
+            : JournalPhotoFrameStyle.editorialMat,
         tapeStyle: JournalTapeStyle.sageKraft,
       ),
       JournalEditorialProseElement(
-        id: _uid('prose', r), x: 22, y: 356, width: 376, rotation: 0, zIndex: 16,
+        id: _uid('prose', r),
+        x: 22,
+        y: 356,
+        width: 376,
+        rotation: 0,
+        zIndex: 16,
         kicker: v == 1 ? copy.nightEditionKicker : copy.travelEssayKicker,
-        heading: trip.editorialHeading, body: trip.editorialProse,
+        heading: trip.editorialHeading,
+        body: trip.editorialProse,
         pullQuote: v == 2 ? null : trip.stickyQuote,
       ),
       JournalMinimalCaptionElement(
-        id: _uid('caption', r), x: 22, y: 626, width: 376, rotation: 0, zIndex: 18,
+        id: _uid('caption', r),
+        x: 22,
+        y: 626,
+        width: 376,
+        rotation: 0,
+        zIndex: 18,
         text: v == 2 ? trip.stickyQuote : trip.minimalCaption,
-        meta: '${trip.coordinates} · ${trip.weatherNote}', showRule: true,
+        meta: '${trip.coordinates} · ${trip.weatherNote}',
+        showRule: true,
         align: v == 2 ? JournalCaptionAlign.center : JournalCaptionAlign.left,
       ),
     ]);
@@ -563,36 +951,78 @@ List<JournalElement> generateJournalLayoutElements(
   // 4. 极简画廊三联 (Minimal Gallery: 3 sub-styles)
   if (templateId == JournalTemplateId.minimalGallery) {
     final bool flipVertical = v == 1;
-    final JournalPhotoFrameStyle frame =
-        v == 2 ? JournalPhotoFrameStyle.polaroid : JournalPhotoFrameStyle.editorialMat;
+    final JournalPhotoFrameStyle frame = v == 2
+        ? JournalPhotoFrameStyle.polaroid
+        : JournalPhotoFrameStyle.editorialMat;
 
     if (flipVertical) {
       els.addAll(<JournalElement>[
         JournalHeaderElement(
-          id: _uid('header', r), x: 20, y: 26, width: 380, rotation: 0, zIndex: 14,
-          dayNumber: trip.dayNumber, title: trip.title,
+          id: _uid('header', r),
+          x: 20,
+          y: 26,
+          width: 380,
+          rotation: 0,
+          zIndex: 14,
+          dayNumber: trip.dayNumber,
+          title: trip.title,
           subtitle: '${trip.location} · ${trip.dateLabel}',
-          variant: JournalHeaderVariant.minimal, kicker: trip.coordinates,
+          variant: JournalHeaderVariant.minimal,
+          kicker: trip.coordinates,
         ),
         JournalPhotoElement(
-          id: _uid('photo-1', r), x: 22, y: 112, width: 181, height: 172, rotation: 0, zIndex: 13,
-          src: p1.src, alt: p1.alt, caption: p1.caption,
-          frameStyle: frame, tapeStyle: JournalTapeStyle.sageKraft,
+          id: _uid('photo-1', r),
+          x: 22,
+          y: 112,
+          width: 181,
+          height: 172,
+          rotation: 0,
+          zIndex: 13,
+          src: p1.src,
+          alt: p1.alt,
+          caption: p1.caption,
+          frameStyle: frame,
+          tapeStyle: JournalTapeStyle.sageKraft,
         ),
         JournalPhotoElement(
-          id: _uid('photo-2', r), x: 217, y: 112, width: 181, height: 172, rotation: 0, zIndex: 14,
-          src: p3.src, alt: p3.alt, caption: p3.caption,
-          frameStyle: frame, tapeStyle: JournalTapeStyle.sageKraft,
+          id: _uid('photo-2', r),
+          x: 217,
+          y: 112,
+          width: 181,
+          height: 172,
+          rotation: 0,
+          zIndex: 14,
+          src: p3.src,
+          alt: p3.alt,
+          caption: p3.caption,
+          frameStyle: frame,
+          tapeStyle: JournalTapeStyle.sageKraft,
         ),
         JournalPhotoElement(
-          id: _uid('photo-3', r), x: 22, y: 300, width: 376, height: 204, rotation: 0, zIndex: 12,
-          src: p2.src, alt: p2.alt, caption: p2.caption,
-          frameStyle: frame, tapeStyle: JournalTapeStyle.sageKraft,
+          id: _uid('photo-3', r),
+          x: 22,
+          y: 300,
+          width: 376,
+          height: 204,
+          rotation: 0,
+          zIndex: 12,
+          src: p2.src,
+          alt: p2.alt,
+          caption: p2.caption,
+          frameStyle: frame,
+          tapeStyle: JournalTapeStyle.sageKraft,
         ),
         JournalMinimalCaptionElement(
-          id: _uid('caption', r), x: 34, y: 544, width: 352, rotation: 0, zIndex: 18,
-          text: trip.minimalCaption, meta: '${trip.regionTag} · ${trip.weatherNote}',
-          showRule: true, align: JournalCaptionAlign.center,
+          id: _uid('caption', r),
+          x: 34,
+          y: 544,
+          width: 352,
+          rotation: 0,
+          zIndex: 18,
+          text: trip.minimalCaption,
+          meta: '${trip.regionTag} · ${trip.weatherNote}',
+          showRule: true,
+          align: JournalCaptionAlign.center,
         ),
       ]);
     } else {
@@ -601,30 +1031,71 @@ List<JournalElement> generateJournalLayoutElements(
       final JournalTripPhoto rightP = p3;
       els.addAll(<JournalElement>[
         JournalHeaderElement(
-          id: _uid('header', r), x: 20, y: 26, width: 380, rotation: 0, zIndex: 14,
-          dayNumber: trip.dayNumber, title: trip.title,
+          id: _uid('header', r),
+          x: 20,
+          y: 26,
+          width: 380,
+          rotation: 0,
+          zIndex: 14,
+          dayNumber: trip.dayNumber,
+          title: trip.title,
           subtitle: '${trip.location} · ${trip.dateLabel}',
-          variant: JournalHeaderVariant.minimal, kicker: trip.coordinates,
+          variant: JournalHeaderVariant.minimal,
+          kicker: trip.coordinates,
         ),
         JournalPhotoElement(
-          id: _uid('photo-1', r), x: 22, y: 112, width: 376, height: 204, rotation: 0, zIndex: 12,
-          src: topP.src, alt: topP.alt, caption: topP.caption,
-          frameStyle: frame, tapeStyle: JournalTapeStyle.sageKraft,
+          id: _uid('photo-1', r),
+          x: 22,
+          y: 112,
+          width: 376,
+          height: 204,
+          rotation: 0,
+          zIndex: 12,
+          src: topP.src,
+          alt: topP.alt,
+          caption: topP.caption,
+          frameStyle: frame,
+          tapeStyle: JournalTapeStyle.sageKraft,
         ),
         JournalPhotoElement(
-          id: _uid('photo-2', r), x: 22, y: 332, width: 181, height: 172, rotation: 0, zIndex: 13,
-          src: leftP.src, alt: leftP.alt, caption: leftP.caption,
-          frameStyle: frame, tapeStyle: JournalTapeStyle.sageKraft,
+          id: _uid('photo-2', r),
+          x: 22,
+          y: 332,
+          width: 181,
+          height: 172,
+          rotation: 0,
+          zIndex: 13,
+          src: leftP.src,
+          alt: leftP.alt,
+          caption: leftP.caption,
+          frameStyle: frame,
+          tapeStyle: JournalTapeStyle.sageKraft,
         ),
         JournalPhotoElement(
-          id: _uid('photo-3', r), x: 217, y: 332, width: 181, height: 172, rotation: 0, zIndex: 14,
-          src: rightP.src, alt: rightP.alt, caption: rightP.caption,
-          frameStyle: frame, tapeStyle: JournalTapeStyle.sageKraft,
+          id: _uid('photo-3', r),
+          x: 217,
+          y: 332,
+          width: 181,
+          height: 172,
+          rotation: 0,
+          zIndex: 14,
+          src: rightP.src,
+          alt: rightP.alt,
+          caption: rightP.caption,
+          frameStyle: frame,
+          tapeStyle: JournalTapeStyle.sageKraft,
         ),
         JournalMinimalCaptionElement(
-          id: _uid('caption', r), x: 34, y: 544, width: 352, rotation: 0, zIndex: 18,
-          text: trip.minimalCaption, meta: '${trip.regionTag} · ${trip.weatherNote}',
-          showRule: true, align: JournalCaptionAlign.center,
+          id: _uid('caption', r),
+          x: 34,
+          y: 544,
+          width: 352,
+          rotation: 0,
+          zIndex: 18,
+          text: trip.minimalCaption,
+          meta: '${trip.regionTag} · ${trip.weatherNote}',
+          showRule: true,
+          align: JournalCaptionAlign.center,
         ),
       ]);
     }
@@ -637,65 +1108,111 @@ List<JournalElement> generateJournalLayoutElements(
     final JournalTripPhoto f1 = v == 0 ? p0 : (v == 1 ? p3 : p1);
     final JournalTripPhoto f2 = v == 0 ? p2 : (v == 1 ? p0 : p3);
     final JournalTripPhoto f3 = v == 0 ? p1 : (v == 1 ? p2 : p0);
-    final String stampColor = v == 0 ? '#E4C07A' : (v == 1 ? '#C83E37' : '#2E322E');
+    final String stampColor = v == 0
+        ? '#E4C07A'
+        : (v == 1 ? '#C83E37' : '#2E322E');
 
     els.addAll(<JournalElement>[
       JournalHeaderElement(
-        id: _uid('header', r), x: 20, y: 20, width: 268, rotation: 0, zIndex: 14,
-        dayNumber: trip.dayNumber, title: trip.title,
+        id: _uid('header', r),
+        x: 20,
+        y: 20,
+        width: 268,
+        rotation: 0,
+        zIndex: 14,
+        dayNumber: trip.dayNumber,
+        title: trip.title,
         subtitle: '${trip.location} · ${trip.dateLabel}',
-        variant: v == 0 ? JournalHeaderVariant.darkroom : JournalHeaderVariant.editorial,
+        variant: v == 0
+            ? JournalHeaderVariant.darkroom
+            : JournalHeaderVariant.editorial,
         kicker: 'PORTRA 400 · ROLL 0${trip.dayNumber}',
       ),
       JournalStampElement(
-        id: _uid('stamp', r), x: shift(304).toDouble(), y: shift(16).toDouble(),
-        width: 88, rotation: tilt(-8), zIndex: 25,
-        mainText: trip.stampMain, subText: trip.dateLabel, color: stampColor,
+        id: _uid('stamp', r),
+        x: shift(304).toDouble(),
+        y: shift(16).toDouble(),
+        width: 88,
+        rotation: tilt(-8),
+        zIndex: 25,
+        mainText: trip.stampMain,
+        subText: trip.dateLabel,
+        color: stampColor,
       ),
       JournalPhotoElement(
         id: _uid('photo-1', r),
         x: (mirror ? shift(168) : shift(20)).toDouble(),
         y: shift(96).toDouble(),
-        width: 232, height: 158,
-        rotation: tilt(mirror ? 1.5 : -1.5), zIndex: 14,
-        src: f1.src, alt: f1.alt, caption: f1.caption,
-        frameStyle: JournalPhotoFrameStyle.filmStrip, tapeStyle: JournalTapeStyle.yellowDots,
+        width: 232,
+        height: 158,
+        rotation: tilt(mirror ? 1.5 : -1.5),
+        zIndex: 14,
+        src: f1.src,
+        alt: f1.alt,
+        caption: f1.caption,
+        frameStyle: JournalPhotoFrameStyle.filmStrip,
+        tapeStyle: JournalTapeStyle.yellowDots,
         filmCode: v == 2 ? '11A' : '24A',
       ),
       JournalPhotoElement(
         id: _uid('photo-2', r),
         x: (mirror ? shift(20) : shift(170)).toDouble(),
         y: shift(264).toDouble(),
-        width: 230, height: 156,
-        rotation: tilt(mirror ? -1.8 : 1.8), zIndex: 16,
-        src: f2.src, alt: f2.alt, caption: f2.caption,
-        frameStyle: JournalPhotoFrameStyle.filmStrip, tapeStyle: JournalTapeStyle.blueStripes,
+        width: 230,
+        height: 156,
+        rotation: tilt(mirror ? -1.8 : 1.8),
+        zIndex: 16,
+        src: f2.src,
+        alt: f2.alt,
+        caption: f2.caption,
+        frameStyle: JournalPhotoFrameStyle.filmStrip,
+        tapeStyle: JournalTapeStyle.blueStripes,
         filmCode: v == 2 ? '12A' : '25A',
       ),
       JournalPhotoElement(
         id: _uid('photo-3', r),
         x: (mirror ? shift(184) : shift(22)).toDouble(),
         y: shift(428).toDouble(),
-        width: 214, height: 150,
-        rotation: tilt(mirror ? 1.2 : -1.1), zIndex: 17,
-        src: f3.src, alt: f3.alt, caption: f3.caption,
-        frameStyle: JournalPhotoFrameStyle.filmStrip, tapeStyle: JournalTapeStyle.sageKraft,
+        width: 214,
+        height: 150,
+        rotation: tilt(mirror ? 1.2 : -1.1),
+        zIndex: 17,
+        src: f3.src,
+        alt: f3.alt,
+        caption: f3.caption,
+        frameStyle: JournalPhotoFrameStyle.filmStrip,
+        tapeStyle: JournalTapeStyle.sageKraft,
         filmCode: v == 2 ? '13A' : '26A',
       ),
       JournalTicketElement(
         id: _uid('ticket', r),
         x: (mirror ? shift(22) : shift(248)).toDouble(),
         y: shift(454).toDouble(),
-        width: 150, rotation: tilt(mirror ? -3.0 : 3.2), zIndex: 20,
-        title: trip.ticketTitle, serial: trip.ticketNo,
+        width: 150,
+        rotation: tilt(mirror ? -3.0 : 3.2),
+        zIndex: 20,
+        title: trip.ticketTitle,
+        serial: trip.ticketNo,
       ),
       JournalTornNoteElement(
-        id: _uid('torn', r), x: shift(24).toDouble(), y: shift(598).toDouble(),
-        width: 184, rotation: tilt(-1.4), zIndex: 22, text: trip.tornNote,
+        id: _uid('torn', r),
+        x: shift(24).toDouble(),
+        y: shift(598).toDouble(),
+        width: 184,
+        rotation: tilt(-1.4),
+        zIndex: 22,
+        text: trip.tornNote,
       ),
       JournalMinimalCaptionElement(
-        id: _uid('caption', r), x: 224, y: 594, width: 174, rotation: 0, zIndex: 19,
-        text: trip.minimalCaption, meta: trip.coordinates, showRule: false,
+        id: _uid('caption', r),
+        x: 224,
+        y: 594,
+        width: 174,
+        rotation: 0,
+        zIndex: 19,
+        text: trip.minimalCaption,
+        meta: trip.coordinates,
+        showRule: false,
         align: JournalCaptionAlign.left,
       ),
     ]);
@@ -711,51 +1228,102 @@ List<JournalElement> generateJournalLayoutElements(
 
     els.addAll(<JournalElement>[
       JournalHeaderElement(
-        id: _uid('header', r), x: 20, y: 18, width: 266, rotation: 0, zIndex: 14,
-        dayNumber: trip.dayNumber, title: trip.title, subtitle: trip.location,
+        id: _uid('header', r),
+        x: 20,
+        y: 18,
+        width: 266,
+        rotation: 0,
+        zIndex: 14,
+        dayNumber: trip.dayNumber,
+        title: trip.title,
+        subtitle: trip.location,
         variant: JournalHeaderVariant.editorial,
         kicker: 'PAR AVION · ${trip.dateLabel}',
       ),
       JournalStampElement(
-        id: _uid('stamp', r), x: shift(300).toDouble(), y: shift(18).toDouble(),
-        width: 90, rotation: tilt(-11), zIndex: 26,
-        mainText: trip.stampMain, subText: trip.stampSub, color: stampColor,
+        id: _uid('stamp', r),
+        x: shift(300).toDouble(),
+        y: shift(18).toDouble(),
+        width: 90,
+        rotation: tilt(-11),
+        zIndex: 26,
+        mainText: trip.stampMain,
+        subText: trip.stampSub,
+        color: stampColor,
       ),
       JournalPhotoElement(
-        id: _uid('photo-1', r), x: shift(22).toDouble(), y: 96, width: 376, height: 222,
-        rotation: tilt(mirror ? 0.6 : -0.7), zIndex: 14,
-        src: mainP.src, alt: mainP.alt, caption: mainP.caption,
-        frameStyle: JournalPhotoFrameStyle.postcard, tapeStyle: JournalTapeStyle.crimsonGingham,
+        id: _uid('photo-1', r),
+        x: shift(22).toDouble(),
+        y: 96,
+        width: 376,
+        height: 222,
+        rotation: tilt(mirror ? 0.6 : -0.7),
+        zIndex: 14,
+        src: mainP.src,
+        alt: mainP.alt,
+        caption: mainP.caption,
+        frameStyle: JournalPhotoFrameStyle.postcard,
+        tapeStyle: JournalTapeStyle.crimsonGingham,
       ),
       JournalEditorialProseElement(
-        id: _uid('prose', r), x: mirror ? 192 : 22, y: 336, width: 206, rotation: 0, zIndex: 16,
-        kicker: 'POSTCARD MEMO', heading: trip.editorialHeading, body: trip.stickyQuote,
+        id: _uid('prose', r),
+        x: mirror ? 192 : 22,
+        y: 336,
+        width: 206,
+        rotation: 0,
+        zIndex: 16,
+        kicker: 'POSTCARD MEMO',
+        heading: trip.editorialHeading,
+        body: trip.stickyQuote,
       ),
       JournalPhotoElement(
         id: _uid('photo-2', r),
         x: (mirror ? shift(22) : shift(240)).toDouble(),
         y: shift(340).toDouble(),
-        width: 158, height: 150,
-        rotation: tilt(mirror ? -2.3 : 2.3), zIndex: 15,
-        src: subP.src, alt: subP.alt, caption: subP.caption,
+        width: 158,
+        height: 150,
+        rotation: tilt(mirror ? -2.3 : 2.3),
+        zIndex: 15,
+        src: subP.src,
+        alt: subP.alt,
+        caption: subP.caption,
         frameStyle: v == 2
             ? JournalPhotoFrameStyle.roundClip
-            : (v == 1 ? JournalPhotoFrameStyle.polaroid : JournalPhotoFrameStyle.washiTape),
-        tapeStyle: v == 2 ? JournalTapeStyle.sageKraft : JournalTapeStyle.crimsonGingham,
+            : (v == 1
+                  ? JournalPhotoFrameStyle.polaroid
+                  : JournalPhotoFrameStyle.washiTape),
+        tapeStyle: v == 2
+            ? JournalTapeStyle.sageKraft
+            : JournalTapeStyle.crimsonGingham,
       ),
       JournalDoodleElement(
-        id: _uid('doodle-arrow', r), x: mirror ? 88 : 266, y: 506, width: 52,
-        rotation: tilt(mirror ? 8 : -8), zIndex: 21,
-        kind: JournalDoodleKind.arrow, color: '#2F2D29',
+        id: _uid('doodle-arrow', r),
+        x: mirror ? 88 : 266,
+        y: 506,
+        width: 52,
+        rotation: tilt(mirror ? 8 : -8),
+        zIndex: 21,
+        kind: JournalDoodleKind.arrow,
+        color: '#2F2D29',
       ),
       JournalTicketElement(
-        id: _uid('ticket', r), x: shift(24).toDouble(), y: shift(578).toDouble(),
-        width: 158, rotation: tilt(-2.4), zIndex: 20,
-        title: trip.ticketTitle, serial: trip.ticketNo,
+        id: _uid('ticket', r),
+        x: shift(24).toDouble(),
+        y: shift(578).toDouble(),
+        width: 158,
+        rotation: tilt(-2.4),
+        zIndex: 20,
+        title: trip.ticketTitle,
+        serial: trip.ticketNo,
       ),
       JournalTornNoteElement(
-        id: _uid('torn', r), x: shift(206).toDouble(), y: shift(584).toDouble(),
-        width: 190, rotation: tilt(1.6), zIndex: 22, text: trip.tornNote,
+        id: _uid('torn', r),
+        x: shift(206).toDouble(),
+        y: shift(584).toDouble(),
+        width: 190,
+        rotation: tilt(1.6),
+        zIndex: 22,
+        text: trip.tornNote,
       ),
     ]);
     return _clampElementsToSafeBounds(els);
@@ -770,69 +1338,134 @@ List<JournalElement> generateJournalLayoutElements(
 
     els.addAll(<JournalElement>[
       JournalHeaderElement(
-        id: _uid('header', r), x: 20, y: 18, width: 248, rotation: 0, zIndex: 14,
-        dayNumber: trip.dayNumber, title: trip.title, subtitle: trip.location,
+        id: _uid('header', r),
+        x: 20,
+        y: 18,
+        width: 248,
+        rotation: 0,
+        zIndex: 14,
+        dayNumber: trip.dayNumber,
+        title: trip.title,
+        subtitle: trip.location,
         variant: JournalHeaderVariant.badge,
       ),
       JournalStampElement(
-        id: _uid('stamp', r), x: shift(296).toDouble(), y: shift(18).toDouble(),
-        width: 90, rotation: tilt(-9), zIndex: 26,
-        mainText: trip.stampMain, subText: trip.stampSub,
+        id: _uid('stamp', r),
+        x: shift(296).toDouble(),
+        y: shift(18).toDouble(),
+        width: 90,
+        rotation: tilt(-9),
+        zIndex: 26,
+        mainText: trip.stampMain,
+        subText: trip.stampSub,
         color: v == 2 ? '#9E3A33' : '#C83E37',
       ),
       JournalPhotoElement(
-        id: _uid('photo-1', r), x: shift(20).toDouble(), y: shift(92).toDouble(),
-        width: mirror ? 168 : 194, height: mirror ? 168 : 158,
-        rotation: tilt(-2.8), zIndex: 15,
-        src: pA.src, alt: pA.alt, caption: pA.caption,
+        id: _uid('photo-1', r),
+        x: shift(20).toDouble(),
+        y: shift(92).toDouble(),
+        width: mirror ? 168 : 194,
+        height: mirror ? 168 : 158,
+        rotation: tilt(-2.8),
+        zIndex: 15,
+        src: pA.src,
+        alt: pA.alt,
+        caption: pA.caption,
         frameStyle: mirror
             ? JournalPhotoFrameStyle.roundClip
-            : (v == 2 ? JournalPhotoFrameStyle.postcard : JournalPhotoFrameStyle.polaroid),
+            : (v == 2
+                  ? JournalPhotoFrameStyle.postcard
+                  : JournalPhotoFrameStyle.polaroid),
         tapeStyle: JournalTapeStyle.yellowDots,
       ),
       JournalPhotoElement(
-        id: _uid('photo-2', r), x: shift(mirror ? 204 : 228).toDouble(), y: shift(96).toDouble(),
-        width: mirror ? 192 : 168, height: mirror ? 156 : 168,
-        rotation: tilt(2.6), zIndex: 16,
-        src: pB.src, alt: pB.alt, caption: pB.caption,
+        id: _uid('photo-2', r),
+        x: shift(mirror ? 204 : 228).toDouble(),
+        y: shift(96).toDouble(),
+        width: mirror ? 192 : 168,
+        height: mirror ? 156 : 168,
+        rotation: tilt(2.6),
+        zIndex: 16,
+        src: pB.src,
+        alt: pB.alt,
+        caption: pB.caption,
         frameStyle: mirror
             ? JournalPhotoFrameStyle.polaroid
-            : (v == 2 ? JournalPhotoFrameStyle.washiTape : JournalPhotoFrameStyle.roundClip),
+            : (v == 2
+                  ? JournalPhotoFrameStyle.washiTape
+                  : JournalPhotoFrameStyle.roundClip),
         tapeStyle: JournalTapeStyle.blueStripes,
       ),
       JournalStickyNoteElement(
-        id: _uid('sticky', r), x: shift(mirror ? 202 : 24).toDouble(), y: shift(274).toDouble(),
-        width: 194, rotation: tilt(mirror ? 1.8 : -1.8), zIndex: 18,
+        id: _uid('sticky', r),
+        x: shift(mirror ? 202 : 24).toDouble(),
+        y: shift(274).toDouble(),
+        width: 194,
+        rotation: tilt(mirror ? 1.8 : -1.8),
+        zIndex: 18,
         text: trip.stickyQuote,
         tone: v == 1
             ? JournalStickyTone.mint
             : (v == 2 ? JournalStickyTone.cream : JournalStickyTone.yellow),
-        tapeStyle: v == 2 ? JournalTapeStyle.crimsonGingham : JournalTapeStyle.blueStripes,
+        tapeStyle: v == 2
+            ? JournalTapeStyle.crimsonGingham
+            : JournalTapeStyle.blueStripes,
       ),
       JournalPhotoElement(
-        id: _uid('photo-3', r), x: shift(mirror ? 24 : 228).toDouble(), y: shift(284).toDouble(),
-        width: 168, height: 138,
-        rotation: tilt(mirror ? -2.2 : 2.2), zIndex: 17,
-        src: pC.src, alt: pC.alt, caption: pC.caption,
-        frameStyle: v == 2 ? JournalPhotoFrameStyle.polaroid : JournalPhotoFrameStyle.washiTape,
+        id: _uid('photo-3', r),
+        x: shift(mirror ? 24 : 228).toDouble(),
+        y: shift(284).toDouble(),
+        width: 168,
+        height: 138,
+        rotation: tilt(mirror ? -2.2 : 2.2),
+        zIndex: 17,
+        src: pC.src,
+        alt: pC.alt,
+        caption: pC.caption,
+        frameStyle: v == 2
+            ? JournalPhotoFrameStyle.polaroid
+            : JournalPhotoFrameStyle.washiTape,
         tapeStyle: JournalTapeStyle.yellowDots,
       ),
       JournalHighlightsElement(
-        id: _uid('highlights', r), x: 24, y: 454, width: 286, rotation: 0, zIndex: 19,
-        heading: trip.highlightsTitle, items: trip.highlights,
+        id: _uid('highlights', r),
+        x: 24,
+        y: 454,
+        width: 286,
+        rotation: 0,
+        zIndex: 19,
+        heading: trip.highlightsTitle,
+        items: trip.highlights,
         bulletStyle: JournalBulletStyle.star,
       ),
       JournalTornNoteElement(
-        id: _uid('torn', r), x: shift(218).toDouble(), y: shift(592).toDouble(),
-        width: 178, rotation: tilt(2.1), zIndex: 23, text: trip.tornNote,
+        id: _uid('torn', r),
+        x: shift(218).toDouble(),
+        y: shift(592).toDouble(),
+        width: 178,
+        rotation: tilt(2.1),
+        zIndex: 23,
+        text: trip.tornNote,
       ),
       JournalDoodleElement(
-        id: _uid('doodle-star', r), x: 344, y: 446, width: 40, rotation: tilt(10), zIndex: 25,
-        kind: v == 2 ? JournalDoodleKind.spark : JournalDoodleKind.star, color: '#E3A72F',
+        id: _uid('doodle-star', r),
+        x: 344,
+        y: 446,
+        width: 40,
+        rotation: tilt(10),
+        zIndex: 25,
+        kind: v == 2 ? JournalDoodleKind.spark : JournalDoodleKind.star,
+        color: '#E3A72F',
       ),
       JournalDoodleElement(
-        id: _uid('doodle-heart', r), x: 36, y: 598, width: 38, rotation: tilt(-10), zIndex: 25,
-        kind: JournalDoodleKind.heart, color: '#D14545',
+        id: _uid('doodle-heart', r),
+        x: 36,
+        y: 598,
+        width: 38,
+        rotation: tilt(-10),
+        zIndex: 25,
+        kind: JournalDoodleKind.heart,
+        color: '#D14545',
       ),
     ]);
     return _clampElementsToSafeBounds(els);
@@ -842,7 +1475,9 @@ List<JournalElement> generateJournalLayoutElements(
   if (templateId == JournalTemplateId.quadScrapbook) {
     final List<JournalTripPhoto> order = v == 0
         ? <JournalTripPhoto>[p0, p1, p2, p3]
-        : (v == 1 ? <JournalTripPhoto>[p2, p3, p0, p1] : <JournalTripPhoto>[p3, p2, p1, p0]);
+        : (v == 1
+              ? <JournalTripPhoto>[p2, p3, p0, p1]
+              : <JournalTripPhoto>[p3, p2, p1, p0]);
     final List<JournalPhotoFrameStyle> frames = v == 0
         ? const <JournalPhotoFrameStyle>[
             JournalPhotoFrameStyle.polaroid,
@@ -851,61 +1486,115 @@ List<JournalElement> generateJournalLayoutElements(
             JournalPhotoFrameStyle.dieCut,
           ]
         : (v == 1
-            ? const <JournalPhotoFrameStyle>[
-                JournalPhotoFrameStyle.filmStrip,
-                JournalPhotoFrameStyle.filmStrip,
-                JournalPhotoFrameStyle.polaroid,
-                JournalPhotoFrameStyle.filmStrip,
-              ]
-            : const <JournalPhotoFrameStyle>[
-                JournalPhotoFrameStyle.editorialMat,
-                JournalPhotoFrameStyle.washiTape,
-                JournalPhotoFrameStyle.postcard,
-                JournalPhotoFrameStyle.roundClip,
-              ]);
+              ? const <JournalPhotoFrameStyle>[
+                  JournalPhotoFrameStyle.filmStrip,
+                  JournalPhotoFrameStyle.filmStrip,
+                  JournalPhotoFrameStyle.polaroid,
+                  JournalPhotoFrameStyle.filmStrip,
+                ]
+              : const <JournalPhotoFrameStyle>[
+                  JournalPhotoFrameStyle.editorialMat,
+                  JournalPhotoFrameStyle.washiTape,
+                  JournalPhotoFrameStyle.postcard,
+                  JournalPhotoFrameStyle.roundClip,
+                ]);
 
     els.addAll(<JournalElement>[
       JournalHeaderElement(
-        id: _uid('header', r), x: 20, y: 18, width: 248, rotation: 0, zIndex: 14,
-        dayNumber: trip.dayNumber, title: trip.title, subtitle: trip.location,
-        variant: v == 1 ? JournalHeaderVariant.darkroom : JournalHeaderVariant.badge,
+        id: _uid('header', r),
+        x: 20,
+        y: 18,
+        width: 248,
+        rotation: 0,
+        zIndex: 14,
+        dayNumber: trip.dayNumber,
+        title: trip.title,
+        subtitle: trip.location,
+        variant: v == 1
+            ? JournalHeaderVariant.darkroom
+            : JournalHeaderVariant.badge,
         kicker: v == 1 ? 'QUAD CONTACT · ${trip.dateLabel}' : null,
       ),
       JournalStampElement(
-        id: _uid('stamp', r), x: shift(298).toDouble(), y: shift(18).toDouble(),
-        width: 88, rotation: tilt(-10), zIndex: 26,
-        mainText: trip.stampMain, subText: trip.stampSub,
+        id: _uid('stamp', r),
+        x: shift(298).toDouble(),
+        y: shift(18).toDouble(),
+        width: 88,
+        rotation: tilt(-10),
+        zIndex: 26,
+        mainText: trip.stampMain,
+        subText: trip.stampSub,
         color: v == 1 ? '#E4C07A' : '#C83E37',
       ),
       JournalPhotoElement(
-        id: _uid('photo-1', r), x: shift(20).toDouble(), y: shift(90).toDouble(),
-        width: 180, height: 142, rotation: tilt(-2.1), zIndex: 14,
-        src: order[0].src, alt: order[0].alt, caption: order[0].caption,
+        id: _uid('photo-1', r),
+        x: shift(20).toDouble(),
+        y: shift(90).toDouble(),
+        width: 180,
+        height: 142,
+        rotation: tilt(-2.1),
+        zIndex: 14,
+        src: order[0].src,
+        alt: order[0].alt,
+        caption: order[0].caption,
         frameStyle: frames[0],
-        tapeStyle: v == 2 ? JournalTapeStyle.crimsonGingham : JournalTapeStyle.yellowDots,
+        tapeStyle: v == 2
+            ? JournalTapeStyle.crimsonGingham
+            : JournalTapeStyle.yellowDots,
         filmCode: '01A',
       ),
       JournalPhotoElement(
-        id: _uid('photo-2', r), x: shift(216).toDouble(), y: shift(94).toDouble(),
-        width: 180, height: 138, rotation: tilt(2.3), zIndex: 15,
-        src: order[1].src, alt: order[1].alt, caption: order[1].caption,
-        frameStyle: frames[1], tapeStyle: JournalTapeStyle.blueStripes, filmCode: '02A',
+        id: _uid('photo-2', r),
+        x: shift(216).toDouble(),
+        y: shift(94).toDouble(),
+        width: 180,
+        height: 138,
+        rotation: tilt(2.3),
+        zIndex: 15,
+        src: order[1].src,
+        alt: order[1].alt,
+        caption: order[1].caption,
+        frameStyle: frames[1],
+        tapeStyle: JournalTapeStyle.blueStripes,
+        filmCode: '02A',
       ),
       JournalPhotoElement(
-        id: _uid('photo-3', r), x: shift(24).toDouble(), y: shift(254).toDouble(),
-        width: 170, height: 162, rotation: tilt(-1.8), zIndex: 16,
-        src: order[2].src, alt: order[2].alt, caption: order[2].caption,
-        frameStyle: frames[2], tapeStyle: JournalTapeStyle.sageKraft, filmCode: '03A',
+        id: _uid('photo-3', r),
+        x: shift(24).toDouble(),
+        y: shift(254).toDouble(),
+        width: 170,
+        height: 162,
+        rotation: tilt(-1.8),
+        zIndex: 16,
+        src: order[2].src,
+        alt: order[2].alt,
+        caption: order[2].caption,
+        frameStyle: frames[2],
+        tapeStyle: JournalTapeStyle.sageKraft,
+        filmCode: '03A',
       ),
       JournalPhotoElement(
-        id: _uid('photo-4', r), x: shift(210).toDouble(), y: shift(260).toDouble(),
-        width: 184, height: 148, rotation: tilt(1.9), zIndex: 17,
-        src: order[3].src, alt: order[3].alt, caption: order[3].caption,
-        frameStyle: frames[3], tapeStyle: JournalTapeStyle.crimsonGingham, filmCode: '04A',
+        id: _uid('photo-4', r),
+        x: shift(210).toDouble(),
+        y: shift(260).toDouble(),
+        width: 184,
+        height: 148,
+        rotation: tilt(1.9),
+        zIndex: 17,
+        src: order[3].src,
+        alt: order[3].alt,
+        caption: order[3].caption,
+        frameStyle: frames[3],
+        tapeStyle: JournalTapeStyle.crimsonGingham,
+        filmCode: '04A',
       ),
       JournalStickyNoteElement(
-        id: _uid('sticky', r), x: shift(24).toDouble(), y: shift(444).toDouble(),
-        width: 204, rotation: tilt(-1.3), zIndex: 19,
+        id: _uid('sticky', r),
+        x: shift(24).toDouble(),
+        y: shift(444).toDouble(),
+        width: 204,
+        rotation: tilt(-1.3),
+        zIndex: 19,
         text: trip.minimalCaption,
         tone: v == 1
             ? JournalStickyTone.yellow
@@ -913,21 +1602,43 @@ List<JournalElement> generateJournalLayoutElements(
         tapeStyle: JournalTapeStyle.yellowDots,
       ),
       JournalTicketElement(
-        id: _uid('ticket', r), x: shift(242).toDouble(), y: shift(454).toDouble(),
-        width: 154, rotation: tilt(2.8), zIndex: 20,
-        title: trip.ticketTitle, serial: trip.ticketNo,
+        id: _uid('ticket', r),
+        x: shift(242).toDouble(),
+        y: shift(454).toDouble(),
+        width: 154,
+        rotation: tilt(2.8),
+        zIndex: 20,
+        title: trip.ticketTitle,
+        serial: trip.ticketNo,
       ),
       JournalTornNoteElement(
-        id: _uid('torn', r), x: shift(112).toDouble(), y: shift(598).toDouble(),
-        width: 194, rotation: tilt(-1.2), zIndex: 22, text: trip.tornNote,
+        id: _uid('torn', r),
+        x: shift(112).toDouble(),
+        y: shift(598).toDouble(),
+        width: 194,
+        rotation: tilt(-1.2),
+        zIndex: 22,
+        text: trip.tornNote,
       ),
       JournalDoodleElement(
-        id: _uid('doodle-spark', r), x: 344, y: 556, width: 38, rotation: tilt(8), zIndex: 24,
-        kind: JournalDoodleKind.spark, color: v == 1 ? '#E4C07A' : '#D97724',
+        id: _uid('doodle-spark', r),
+        x: 344,
+        y: 556,
+        width: 38,
+        rotation: tilt(8),
+        zIndex: 24,
+        kind: JournalDoodleKind.spark,
+        color: v == 1 ? '#E4C07A' : '#D97724',
       ),
       JournalDoodleElement(
-        id: _uid('doodle-heart', r), x: 34, y: 586, width: 38, rotation: tilt(-8), zIndex: 24,
-        kind: JournalDoodleKind.heart, color: '#D14545',
+        id: _uid('doodle-heart', r),
+        x: 34,
+        y: 586,
+        width: 38,
+        rotation: tilt(-8),
+        zIndex: 24,
+        kind: JournalDoodleKind.heart,
+        color: '#D14545',
       ),
     ]);
     return _clampElementsToSafeBounds(els);
@@ -940,46 +1651,80 @@ List<JournalElement> generateJournalLayoutElements(
 
   els.addAll(<JournalElement>[
     JournalHeaderElement(
-      id: _uid('header', r), x: 20, y: 18, width: 248, rotation: 0, zIndex: 14,
-      dayNumber: trip.dayNumber, title: trip.title, subtitle: trip.location,
-      variant: v == 2 ? JournalHeaderVariant.editorial : JournalHeaderVariant.badge,
+      id: _uid('header', r),
+      x: 20,
+      y: 18,
+      width: 248,
+      rotation: 0,
+      zIndex: 14,
+      dayNumber: trip.dayNumber,
+      title: trip.title,
+      subtitle: trip.location,
+      variant: v == 2
+          ? JournalHeaderVariant.editorial
+          : JournalHeaderVariant.badge,
       kicker: v == 2 ? 'JOURNAL LOG · ${trip.dateLabel}' : null,
     ),
     JournalStampElement(
-      id: _uid('stamp', r), x: shift(294).toDouble(), y: shift(18).toDouble(),
-      width: 90, rotation: tilt(-10), zIndex: 26,
-      mainText: trip.stampMain, subText: trip.stampSub,
+      id: _uid('stamp', r),
+      x: shift(294).toDouble(),
+      y: shift(18).toDouble(),
+      width: 90,
+      rotation: tilt(-10),
+      zIndex: 26,
+      mainText: trip.stampMain,
+      subText: trip.stampSub,
       color: v == 2 ? '#395A4F' : '#C83E37',
     ),
     JournalScheduleElement(
-      id: _uid('schedule', r), x: mirror ? 196 : 20, y: 98, width: 206, rotation: 0, zIndex: 16,
-      dayLabel: copy.timelineDayLabel(trip.dayNumber, trip.dateLabel), items: trip.schedule,
+      id: _uid('schedule', r),
+      x: mirror ? 196 : 20,
+      y: 98,
+      width: 206,
+      rotation: 0,
+      zIndex: 16,
+      dayLabel: copy.timelineDayLabel(trip.dayNumber, trip.dateLabel),
+      items: trip.schedule,
     ),
     JournalPhotoElement(
       id: _uid('photo-1', r),
       x: (mirror ? shift(20) : shift(234)).toDouble(),
       y: shift(102).toDouble(),
-      width: 164, height: 144,
-      rotation: tilt(mirror ? -2.2 : 2.2), zIndex: 15,
-      src: tp1.src, alt: tp1.alt, caption: tp1.caption,
-      frameStyle: v == 2 ? JournalPhotoFrameStyle.editorialMat : JournalPhotoFrameStyle.washiTape,
+      width: 164,
+      height: 144,
+      rotation: tilt(mirror ? -2.2 : 2.2),
+      zIndex: 15,
+      src: tp1.src,
+      alt: tp1.alt,
+      caption: tp1.caption,
+      frameStyle: v == 2
+          ? JournalPhotoFrameStyle.editorialMat
+          : JournalPhotoFrameStyle.washiTape,
       tapeStyle: JournalTapeStyle.blueStripes,
     ),
     JournalPhotoElement(
       id: _uid('photo-2', r),
       x: (mirror ? shift(20) : shift(220)).toDouble(),
       y: shift(274).toDouble(),
-      width: 176, height: 148,
-      rotation: tilt(mirror ? 1.8 : -1.8), zIndex: 17,
-      src: tp2.src, alt: tp2.alt, caption: tp2.caption,
-      frameStyle: v == 2 ? JournalPhotoFrameStyle.postcard : JournalPhotoFrameStyle.polaroid,
+      width: 176,
+      height: 148,
+      rotation: tilt(mirror ? 1.8 : -1.8),
+      zIndex: 17,
+      src: tp2.src,
+      alt: tp2.alt,
+      caption: tp2.caption,
+      frameStyle: v == 2
+          ? JournalPhotoFrameStyle.postcard
+          : JournalPhotoFrameStyle.polaroid,
       tapeStyle: JournalTapeStyle.yellowDots,
     ),
     JournalStickyNoteElement(
       id: _uid('sticky', r),
       x: (mirror ? shift(204) : shift(22)).toDouble(),
       y: shift(378).toDouble(),
-      width: 184, rotation: tilt(mirror ? 2.1 : -2.1), zIndex: 18,
+      width: 184,
+      rotation: tilt(mirror ? 2.1 : -2.1),
+      zIndex: 18,
       text: trip.stickyQuote,
       tone: v == 1
           ? JournalStickyTone.yellow
@@ -987,18 +1732,33 @@ List<JournalElement> generateJournalLayoutElements(
       tapeStyle: JournalTapeStyle.sageKraft,
     ),
     JournalDoodleElement(
-      id: _uid('doodle-arrow', r), x: mirror ? 142 : 256, y: 454, width: 52,
-      rotation: tilt(mirror ? 6 : -6), zIndex: 21,
-      kind: JournalDoodleKind.arrow, color: '#1F2924',
+      id: _uid('doodle-arrow', r),
+      x: mirror ? 142 : 256,
+      y: 454,
+      width: 52,
+      rotation: tilt(mirror ? 6 : -6),
+      zIndex: 21,
+      kind: JournalDoodleKind.arrow,
+      color: '#1F2924',
     ),
     JournalTicketElement(
-      id: _uid('ticket', r), x: shift(24).toDouble(), y: shift(578).toDouble(),
-      width: 156, rotation: tilt(-2.2), zIndex: 20,
-      title: trip.ticketTitle, serial: trip.ticketNo,
+      id: _uid('ticket', r),
+      x: shift(24).toDouble(),
+      y: shift(578).toDouble(),
+      width: 156,
+      rotation: tilt(-2.2),
+      zIndex: 20,
+      title: trip.ticketTitle,
+      serial: trip.ticketNo,
     ),
     JournalTornNoteElement(
-      id: _uid('torn', r), x: shift(206).toDouble(), y: shift(584).toDouble(),
-      width: 188, rotation: tilt(1.6), zIndex: 22, text: trip.tornNote,
+      id: _uid('torn', r),
+      x: shift(206).toDouble(),
+      y: shift(584).toDouble(),
+      width: 188,
+      rotation: tilt(1.6),
+      zIndex: 22,
+      text: trip.tornNote,
     ),
   ]);
   return _clampElementsToSafeBounds(els);
@@ -1026,23 +1786,33 @@ JournalHighContrastPick pickHighContrastJournalTemplate(
   math.Random? rng,
 }) {
   final math.Random r = _rngOf(rng);
-  final JournalTemplateBlueprint current = getJournalTemplateBlueprint(currentId);
-  final List<JournalTemplateId> recent =
-      recentHistory.length > 3 ? recentHistory.sublist(recentHistory.length - 3) : recentHistory;
-  final Set<JournalTemplateId> recentSet =
-      recent.map<JournalTemplateId>(normalizeJournalTemplateId).toSet();
+  final JournalTemplateBlueprint current = getJournalTemplateBlueprint(
+    currentId,
+  );
+  final List<JournalTemplateId> recent = recentHistory.length > 3
+      ? recentHistory.sublist(recentHistory.length - 3)
+      : recentHistory;
+  final Set<JournalTemplateId> recentSet = recent
+      .map<JournalTemplateId>(normalizeJournalTemplateId)
+      .toSet();
 
   List<JournalTemplateBlueprint> candidates = kJournalLayoutTemplates
-      .where((JournalTemplateBlueprint t) =>
-          t.id != current.id &&
-          t.genre != current.genre &&
-          (t.photoCount != current.photoCount || t.hasMap != current.hasMap) &&
-          !recentSet.contains(t.id))
+      .where(
+        (JournalTemplateBlueprint t) =>
+            t.id != current.id &&
+            t.genre != current.genre &&
+            (t.photoCount != current.photoCount ||
+                t.hasMap != current.hasMap) &&
+            !recentSet.contains(t.id),
+      )
       .toList();
 
   if (candidates.isEmpty) {
     candidates = kJournalLayoutTemplates
-        .where((JournalTemplateBlueprint t) => t.id != current.id && t.genre != current.genre)
+        .where(
+          (JournalTemplateBlueprint t) =>
+              t.id != current.id && t.genre != current.genre,
+        )
         .toList();
   }
 
@@ -1054,7 +1824,10 @@ JournalHighContrastPick pickHighContrastJournalTemplate(
 
   final JournalTemplateBlueprint chosen = _pickRandom(candidates, r);
   final int styleVariant = (r.nextDouble() * 3).floor();
-  final JournalVariantTheme theme = getJournalTemplateVariantTheme(chosen.id, styleVariant);
+  final JournalVariantTheme theme = getJournalTemplateVariantTheme(
+    chosen.id,
+    styleVariant,
+  );
   return JournalHighContrastPick(
     template: chosen,
     paperStyle: theme.paperStyle,
@@ -1074,29 +1847,39 @@ List<JournalElement> composeAdaptiveJournalLayout(
   final List<JournalElement> result = <JournalElement>[];
   double tilt(double base) =>
       randomizeVariation ? _toFixed1(base + _jitter(1.6, r)) : base;
-  int shift(double base, [int max = 4]) =>
-      randomizeVariation ? _tsRound(base + _jitter(max.toDouble(), r)).toInt() : base.toInt();
-  JournalTapeStyle pickTape() =>
-      randomizeVariation ? _pickRandom(_kJournalTapes, r) : JournalTapeStyle.yellowDots;
+  int shift(double base, [int max = 4]) => randomizeVariation
+      ? _tsRound(base + _jitter(max.toDouble(), r)).toInt()
+      : base.toInt();
+  JournalTapeStyle pickTape() => randomizeVariation
+      ? _pickRandom(_kJournalTapes, r)
+      : JournalTapeStyle.yellowDots;
 
   final int nPhotos = bag.photos.length;
   final bool hasMap = bag.map != null;
 
-  result.add(_withGeometry(
-    bag.header,
-    x: 20, y: 18, width: 248, rotation: 0, zIndex: 14,
-  ));
+  result.add(
+    _withGeometry(
+      bag.header,
+      x: 20,
+      y: 18,
+      width: 248,
+      rotation: 0,
+      zIndex: 14,
+    ),
+  );
 
   for (int idx = 0; idx < bag.stamps.length; idx++) {
     final JournalStampElement st = bag.stamps[idx];
-    result.add(_withGeometry(
-      st,
-      x: (idx == 0 ? shift(298, 5) : shift(36, 10)).toDouble(),
-      y: (idx == 0 ? shift(18, 4) : shift(580, 10)).toDouble(),
-      width: 90,
-      rotation: tilt(idx == 0 ? -10 : 12),
-      zIndex: 28 + idx,
-    ));
+    result.add(
+      _withGeometry(
+        st,
+        x: (idx == 0 ? shift(298, 5) : shift(36, 10)).toDouble(),
+        y: (idx == 0 ? shift(18, 4) : shift(580, 10)).toDouble(),
+        width: 90,
+        rotation: tilt(idx == 0 ? -10 : 12),
+        zIndex: 28 + idx,
+      ),
+    );
   }
 
   void placeTextsInZone(
@@ -1124,19 +1907,21 @@ List<JournalElement> composeAdaptiveJournalLayout(
         JournalTornNoteElement _ => tilt(-1.5),
         _ => 0,
       };
-      result.add(_withGeometry(
-        blk,
-        x: blk is JournalTornNoteElement
-            ? shift(
-                _tsMin(210, startX + _tsMax(0, width - adjustedWidth) * 0.5),
-                5,
-              ).toDouble()
-            : startX,
-        y: cursorY,
-        width: adjustedWidth,
-        rotation: rot,
-        zIndex: baseZ + idx,
-      ));
+      result.add(
+        _withGeometry(
+          blk,
+          x: blk is JournalTornNoteElement
+              ? shift(
+                  _tsMin(210, startX + _tsMax(0, width - adjustedWidth) * 0.5),
+                  5,
+                ).toDouble()
+              : startX,
+          y: cursorY,
+          width: adjustedWidth,
+          rotation: rot,
+          zIndex: baseZ + idx,
+        ),
+      );
       cursorY += h + 12;
     }
   }
@@ -1144,80 +1929,170 @@ List<JournalElement> composeAdaptiveJournalLayout(
   if (nPhotos == 0) {
     double curY = 92;
     if (bag.map != null) {
-      result.add(_relocateMap(
-        bag.map!,
-        x: 16, y: curY, width: 388, height: 196, zIndex: 6,
-      ));
+      result.add(
+        _relocateMap(
+          bag.map!,
+          x: 16,
+          y: curY,
+          width: 388,
+          height: 196,
+          zIndex: 6,
+        ),
+      );
       curY += 210;
     }
     placeTextsInZone(bag.textBlocks, 24, curY, 368, 660);
   } else if (nPhotos == 1) {
-    result.add(_relocatePhoto(
-      bag.photos[0],
-      x: 24, y: 96, width: 372, height: 224, rotation: 0, zIndex: 15,
-      frameStyle: JournalPhotoFrameStyle.editorialMat, tapeStyle: pickTape(),
-    ));
+    result.add(
+      _relocatePhoto(
+        bag.photos[0],
+        x: 24,
+        y: 96,
+        width: 372,
+        height: 224,
+        rotation: 0,
+        zIndex: 15,
+        frameStyle: JournalPhotoFrameStyle.editorialMat,
+        tapeStyle: pickTape(),
+      ),
+    );
     placeTextsInZone(bag.textBlocks, 24, 342, 372, 670);
   } else if (nPhotos == 2) {
     final JournalPhotoElement p1 = bag.photos[0];
     final JournalPhotoElement p2 = bag.photos[1];
     if (hasMap && bag.map != null) {
-      result.add(_relocateMap(
-        bag.map!,
-        x: 16, y: 86, width: 388, height: 202, zIndex: 5,
-      ));
-      result.add(_relocatePhoto(
-        p1,
-        x: shift(116, 5).toDouble(), y: shift(214, 4).toDouble(),
-        width: 272, height: 154, rotation: tilt(0.8), zIndex: 14,
-        frameStyle: JournalPhotoFrameStyle.dieCut, tapeStyle: pickTape(),
-      ));
-      placeTextsInZone(_slice(bag.textBlocks, 0, 1), 24, 384, 340, 492, baseZ: 15);
-      result.add(_relocatePhoto(
-        p2,
-        x: shift(28, 4).toDouble(), y: shift(504, 4).toDouble(),
-        width: 164, height: 138, rotation: tilt(-2.4), zIndex: 16,
-        frameStyle: JournalPhotoFrameStyle.polaroid, tapeStyle: pickTape(),
-      ));
-      placeTextsInZone(_slice(bag.textBlocks, 1), 206, 514, 192, 675, baseZ: 20);
+      result.add(
+        _relocateMap(
+          bag.map!,
+          x: 16,
+          y: 86,
+          width: 388,
+          height: 202,
+          zIndex: 5,
+        ),
+      );
+      result.add(
+        _relocatePhoto(
+          p1,
+          x: shift(116, 5).toDouble(),
+          y: shift(214, 4).toDouble(),
+          width: 272,
+          height: 154,
+          rotation: tilt(0.8),
+          zIndex: 14,
+          frameStyle: JournalPhotoFrameStyle.dieCut,
+          tapeStyle: pickTape(),
+        ),
+      );
+      placeTextsInZone(
+        _slice(bag.textBlocks, 0, 1),
+        24,
+        384,
+        340,
+        492,
+        baseZ: 15,
+      );
+      result.add(
+        _relocatePhoto(
+          p2,
+          x: shift(28, 4).toDouble(),
+          y: shift(504, 4).toDouble(),
+          width: 164,
+          height: 138,
+          rotation: tilt(-2.4),
+          zIndex: 16,
+          frameStyle: JournalPhotoFrameStyle.polaroid,
+          tapeStyle: pickTape(),
+        ),
+      );
+      placeTextsInZone(
+        _slice(bag.textBlocks, 1),
+        206,
+        514,
+        192,
+        675,
+        baseZ: 20,
+      );
     } else {
-      result.add(_relocatePhoto(
-        p1,
-        x: shift(22, 4).toDouble(), y: 94,
-        width: 192, height: 158, rotation: tilt(-2.4), zIndex: 15,
-        frameStyle: JournalPhotoFrameStyle.polaroid, tapeStyle: pickTape(),
-      ));
-      result.add(_relocatePhoto(
-        p2,
-        x: shift(222, 4).toDouble(), y: 108,
-        width: 170, height: 158, rotation: tilt(2.5), zIndex: 16,
-        frameStyle: JournalPhotoFrameStyle.washiTape, tapeStyle: pickTape(),
-      ));
+      result.add(
+        _relocatePhoto(
+          p1,
+          x: shift(22, 4).toDouble(),
+          y: 94,
+          width: 192,
+          height: 158,
+          rotation: tilt(-2.4),
+          zIndex: 15,
+          frameStyle: JournalPhotoFrameStyle.polaroid,
+          tapeStyle: pickTape(),
+        ),
+      );
+      result.add(
+        _relocatePhoto(
+          p2,
+          x: shift(222, 4).toDouble(),
+          y: 108,
+          width: 170,
+          height: 158,
+          rotation: tilt(2.5),
+          zIndex: 16,
+          frameStyle: JournalPhotoFrameStyle.washiTape,
+          tapeStyle: pickTape(),
+        ),
+      );
       placeTextsInZone(bag.textBlocks, 24, 286, 368, 675, baseZ: 18);
     }
   } else if (nPhotos == 3) {
     final JournalPhotoElement p1 = bag.photos[0];
     final JournalPhotoElement p2 = bag.photos[1];
     final JournalPhotoElement p3 = bag.photos[2];
-    result.add(_relocatePhoto(
-      p1,
-      x: shift(20, 4).toDouble(), y: 92,
-      width: 184, height: 150, rotation: tilt(-2.2), zIndex: 15,
-      frameStyle: JournalPhotoFrameStyle.polaroid, tapeStyle: pickTape(),
-    ));
-    result.add(_relocatePhoto(
-      p2,
-      x: shift(220, 4).toDouble(), y: 96,
-      width: 172, height: 172, rotation: tilt(2.3), zIndex: 16,
-      frameStyle: JournalPhotoFrameStyle.roundClip, tapeStyle: pickTape(),
-    ));
-    result.add(_relocatePhoto(
-      p3,
-      x: shift(218, 4).toDouble(), y: 288,
-      width: 178, height: 144, rotation: tilt(1.9), zIndex: 17,
-      frameStyle: JournalPhotoFrameStyle.washiTape, tapeStyle: pickTape(),
-    ));
-    placeTextsInZone(_slice(bag.textBlocks, 0, 1), 24, 276, 182, 444, baseZ: 18);
+    result.add(
+      _relocatePhoto(
+        p1,
+        x: shift(20, 4).toDouble(),
+        y: 92,
+        width: 184,
+        height: 150,
+        rotation: tilt(-2.2),
+        zIndex: 15,
+        frameStyle: JournalPhotoFrameStyle.polaroid,
+        tapeStyle: pickTape(),
+      ),
+    );
+    result.add(
+      _relocatePhoto(
+        p2,
+        x: shift(220, 4).toDouble(),
+        y: 96,
+        width: 172,
+        height: 172,
+        rotation: tilt(2.3),
+        zIndex: 16,
+        frameStyle: JournalPhotoFrameStyle.roundClip,
+        tapeStyle: pickTape(),
+      ),
+    );
+    result.add(
+      _relocatePhoto(
+        p3,
+        x: shift(218, 4).toDouble(),
+        y: 288,
+        width: 178,
+        height: 144,
+        rotation: tilt(1.9),
+        zIndex: 17,
+        frameStyle: JournalPhotoFrameStyle.washiTape,
+        tapeStyle: pickTape(),
+      ),
+    );
+    placeTextsInZone(
+      _slice(bag.textBlocks, 0, 1),
+      24,
+      276,
+      182,
+      444,
+      baseZ: 18,
+    );
     placeTextsInZone(_slice(bag.textBlocks, 1), 24, 464, 368, 675, baseZ: 19);
   } else {
     final JournalPhotoElement p1 = bag.photos[0];
@@ -1227,27 +2102,47 @@ List<JournalElement> composeAdaptiveJournalLayout(
     result.addAll(<JournalElement>[
       _relocatePhoto(
         p1,
-        x: shift(20, 4).toDouble(), y: 90,
-        width: 178, height: 138, rotation: tilt(-2.1), zIndex: 14,
-        frameStyle: JournalPhotoFrameStyle.polaroid, tapeStyle: pickTape(),
+        x: shift(20, 4).toDouble(),
+        y: 90,
+        width: 178,
+        height: 138,
+        rotation: tilt(-2.1),
+        zIndex: 14,
+        frameStyle: JournalPhotoFrameStyle.polaroid,
+        tapeStyle: pickTape(),
       ),
       _relocatePhoto(
         p2,
-        x: shift(216, 4).toDouble(), y: 94,
-        width: 178, height: 138, rotation: tilt(2.1), zIndex: 15,
-        frameStyle: JournalPhotoFrameStyle.washiTape, tapeStyle: pickTape(),
+        x: shift(216, 4).toDouble(),
+        y: 94,
+        width: 178,
+        height: 138,
+        rotation: tilt(2.1),
+        zIndex: 15,
+        frameStyle: JournalPhotoFrameStyle.washiTape,
+        tapeStyle: pickTape(),
       ),
       _relocatePhoto(
         p3,
-        x: shift(22, 4).toDouble(), y: 256,
-        width: 166, height: 166, rotation: tilt(-1.8), zIndex: 16,
-        frameStyle: JournalPhotoFrameStyle.roundClip, tapeStyle: pickTape(),
+        x: shift(22, 4).toDouble(),
+        y: 256,
+        width: 166,
+        height: 166,
+        rotation: tilt(-1.8),
+        zIndex: 16,
+        frameStyle: JournalPhotoFrameStyle.roundClip,
+        tapeStyle: pickTape(),
       ),
       _relocatePhoto(
         p4,
-        x: shift(210, 4).toDouble(), y: 262,
-        width: 184, height: 144, rotation: tilt(1.8), zIndex: 17,
-        frameStyle: JournalPhotoFrameStyle.dieCut, tapeStyle: pickTape(),
+        x: shift(210, 4).toDouble(),
+        y: 262,
+        width: 184,
+        height: 144,
+        rotation: tilt(1.8),
+        zIndex: 17,
+        frameStyle: JournalPhotoFrameStyle.dieCut,
+        tapeStyle: pickTape(),
       ),
     ]);
     placeTextsInZone(bag.textBlocks, 24, 448, 368, 675, baseZ: 18);
@@ -1255,31 +2150,37 @@ List<JournalElement> composeAdaptiveJournalLayout(
 
   for (int idx = 0; idx < bag.tickets.length; idx++) {
     final JournalTicketElement tk = bag.tickets[idx];
-    result.add(_withGeometry(
-      tk,
-      x: (idx == 0 ? shift(24, 5) : shift(236, 5)).toDouble(),
-      y: (nPhotos >= 4 ? shift(578, 4) : shift(590, 6)).toDouble(),
-      width: 152,
-      rotation: tilt(-2.2),
-      zIndex: 23 + idx,
-    ));
+    result.add(
+      _withGeometry(
+        tk,
+        x: (idx == 0 ? shift(24, 5) : shift(236, 5)).toDouble(),
+        y: (nPhotos >= 4 ? shift(578, 4) : shift(590, 6)).toDouble(),
+        width: 152,
+        rotation: tilt(-2.2),
+        zIndex: 23 + idx,
+      ),
+    );
   }
 
-  const List<MapEntry<double, double>> kDoodlePositions = <MapEntry<double, double>>[
-    MapEntry<double, double>(348, 448),
-    MapEntry<double, double>(342, 556),
-  ];
+  const List<MapEntry<double, double>> kDoodlePositions =
+      <MapEntry<double, double>>[
+        MapEntry<double, double>(348, 448),
+        MapEntry<double, double>(342, 556),
+      ];
   for (int idx = 0; idx < bag.doodles.length; idx++) {
     final JournalDoodleElement dd = bag.doodles[idx];
-    final MapEntry<double, double> pos = kDoodlePositions[idx % kDoodlePositions.length];
-    result.add(_withGeometry(
-      dd,
-      x: shift(pos.key, 6).toDouble(),
-      y: shift(pos.value, 6).toDouble(),
-      width: dd.width,
-      rotation: tilt(dd.rotation),
-      zIndex: 26 + idx,
-    ));
+    final MapEntry<double, double> pos =
+        kDoodlePositions[idx % kDoodlePositions.length];
+    result.add(
+      _withGeometry(
+        dd,
+        x: shift(pos.key, 6).toDouble(),
+        y: shift(pos.value, 6).toDouble(),
+        width: dd.width,
+        rotation: tilt(dd.rotation),
+        zIndex: 26 + idx,
+      ),
+    );
   }
 
   return _clampElementsToSafeBounds(result);
@@ -1313,10 +2214,16 @@ JournalDiverseMixResult generateJournalDiverseMixElements(
     'mix-3p-2t': JournalTemplateId.polaroidMosaic,
     'mix-4p-1t': JournalTemplateId.quadScrapbook,
   };
-  final JournalTemplateId targetTpl = mixMap[mixId] ?? JournalTemplateId.routeGuide;
+  final JournalTemplateId targetTpl =
+      mixMap[mixId] ?? JournalTemplateId.routeGuide;
   final JournalTemplateBlueprint bp = getJournalTemplateBlueprint(targetTpl);
-  final List<JournalElement> elements =
-      generateJournalLayoutElements(trip, targetTpl, randomizeVariation: true, rng: rng, copy: copy);
+  final List<JournalElement> elements = generateJournalLayoutElements(
+    trip,
+    targetTpl,
+    randomizeVariation: true,
+    rng: rng,
+    copy: copy,
+  );
   return JournalDiverseMixResult(
     elements: elements,
     templateId: targetTpl,
@@ -1325,10 +2232,13 @@ JournalDiverseMixResult generateJournalDiverseMixElements(
   );
 }
 
-JournalTemplateId pickNextJournalTemplate(JournalTemplateId current, {math.Random? rng}) =>
-    pickHighContrastJournalTemplate(current, rng: rng).template.id;
+JournalTemplateId pickNextJournalTemplate(
+  JournalTemplateId current, {
+  math.Random? rng,
+}) => pickHighContrastJournalTemplate(current, rng: rng).template.id;
 
-JournalPaperStyle pickRandomJournalPaper({math.Random? rng}) => _pickRandom(const <JournalPaperStyle>[
+JournalPaperStyle pickRandomJournalPaper({math.Random? rng}) =>
+    _pickRandom(const <JournalPaperStyle>[
       JournalPaperStyle.mintDots,
       JournalPaperStyle.creamDots,
       JournalPaperStyle.kraftDots,
@@ -1338,7 +2248,8 @@ JournalPaperStyle pickRandomJournalPaper({math.Random? rng}) => _pickRandom(cons
       JournalPaperStyle.darkFilm,
     ], _rngOf(rng));
 
-JournalFontStyle pickRandomJournalFont({math.Random? rng}) => _pickRandom(const <JournalFontStyle>[
+JournalFontStyle pickRandomJournalFont({math.Random? rng}) =>
+    _pickRandom(const <JournalFontStyle>[
       JournalFontStyle.handwriting,
       JournalFontStyle.literary,
       JournalFontStyle.playful,

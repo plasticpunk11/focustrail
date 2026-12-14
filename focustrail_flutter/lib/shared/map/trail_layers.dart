@@ -1,10 +1,11 @@
 import 'dart:math' as math;
 
-import '../../domain/services/track_geometry.dart';
 import '../../domain/models/landmark.dart';
+import '../../domain/models/map_region.dart';
 import '../../domain/models/milestone.dart';
 import '../../domain/models/party.dart';
 import '../../domain/models/route.dart';
+import '../../domain/services/track_geometry.dart';
 
 /// 运行期创建的图层 / 数据源 id（附录 C.8：仅允许 `trail-*` / `hiker-*`）。
 abstract final class TrailLayerIds {
@@ -198,6 +199,7 @@ class TrailMarkerSpec {
     this.routeId,
     this.landmarkKind,
     this.clusterCount,
+    this.region,
     this.isSelf = false,
     this.avatarId,
     this.statusKey,
@@ -229,6 +231,10 @@ class TrailMarkerSpec {
 
   /// 聚合簇包含的端点数（仅 `kind == cluster`）。
   final int? clusterCount;
+
+  /// 大区（仅 `kind == regionCapsule`）：稳定 id 的来源，展示名由 UI 层按此解析；
+  /// 未登记大区的国家胶囊为 null，此时 [label] 是该国家在内容层的译名。
+  final MapRegion? region;
 
   /// 是否本机自己（仅 `kind == teammate`；决定黑底 / 最上层）。
   final bool isSelf;
@@ -272,7 +278,13 @@ List<TrailMarkerSpec> buildRouteEndpointMarkers({
     if (route.coordinates.length < 2) continue;
     final bool isLoop = routeIsLoop(route);
     result.add(
-      _endpointFor(route, completedRouteIds, selectedRouteId, false, loop: isLoop),
+      _endpointFor(
+        route,
+        completedRouteIds,
+        selectedRouteId,
+        false,
+        loop: isLoop,
+      ),
     );
     if (!isLoop && includeEnd) {
       result.add(_endpointFor(route, completedRouteIds, selectedRouteId, true));
@@ -396,7 +408,7 @@ List<TrailMarkerSpec> buildRouteEndpointMarkersLod({
           completedRouteIds,
           selectedRouteId,
           endpoint.isEnd,
-        loop: routeIsLoop(endpoint.route),
+          loop: routeIsLoop(endpoint.route),
         ),
       );
       continue;
@@ -441,30 +453,18 @@ List<TrailMarkerSpec> buildRouteEndpointMarkersLod({
   return result;
 }
 
-/// 国家 → 大区（全球视角地区入口）。
-const Map<String, String> _regionOf = <String, String>{
-  '中国': '中国',
-  '日本': '日本',
-  '美国': '北美',
-  '意大利': '欧洲',
-  '法国': '欧洲',
-  '英国': '欧洲',
-  '西班牙': '欧洲',
-  '冰岛': '欧洲',
-  '澳大利亚': '大洋洲',
-  '新西兰': '大洋洲',
-  '秘鲁': '南美',
-  '智利': '南美',
-  '阿根廷': '南美',
-  '坦桑尼亚': '非洲',
-  '南非': '非洲',
-  '摩洛哥': '非洲',
-  '尼泊尔': '喜马拉雅',
-};
-
 class _RegionAgg {
-  _RegionAgg(this.name);
-  final String name;
+  _RegionAgg({required this.id, this.region, this.countryLabel});
+
+  /// 稳定分组 id：`region-<大区 id>`；未登记大区的国家退化为 `region-<国家码>`。
+  final String id;
+
+  /// 已登记的大区；null 表示该国家不在 [MapRegion] 表内。
+  final MapRegion? region;
+
+  /// 未登记大区时的兜底展示名（内容层已翻译的国家名）。
+  final String? countryLabel;
+
   int count = 0;
   int n = 0;
   double sumLat = 0;
@@ -473,14 +473,33 @@ class _RegionAgg {
 }
 
 /// 全球视角（Z0）：按大区聚合的「地区入口胶囊」。
-List<TrailMarkerSpec> buildRegionCapsuleMarkers({
-  required List<Route> routes,
-}) {
+///
+/// 分组键必须来自 `route.resolvedCountryCode`（ISO alpha-2），**不能用 `route.country`**：
+/// 后者是内容层可翻译字段（en = `China`、zh_Hant = `中國`），拿它做键会让
+/// en / ja / zh_Hant 下的聚合全部失配，Z0 退化成国家胶囊、marker id 随 locale 漂移。
+/// 展示名也不在这里拼：UI 层按 [TrailMarkerSpec.region] 解析 `mapRegion*` ARB 键。
+List<TrailMarkerSpec> buildRegionCapsuleMarkers({required List<Route> routes}) {
   final Map<String, _RegionAgg> groups = <String, _RegionAgg>{};
   for (final Route route in routes) {
     if (route.coordinates.isEmpty) continue;
-    final String region = _regionOf[route.country] ?? route.country;
-    final _RegionAgg agg = groups.putIfAbsent(region, () => _RegionAgg(region));
+    final MapRegion? region = MapRegion.fromCountryCode(
+      route.resolvedCountryCode,
+    );
+    // 未登记的国家按国家码兜底（国家码同样不随 locale 变化）；连国家码都缺失时
+    // 才退回内容层国家名，由 catalog 侧的“countryCode 可解析”测试兜住数据质量。
+    final String groupId = region != null
+        ? 'region-${region.id}'
+        : (route.resolvedCountryCode.isNotEmpty
+              ? 'region-${route.resolvedCountryCode.toLowerCase()}'
+              : 'region-${route.country}');
+    final _RegionAgg agg = groups.putIfAbsent(
+      groupId,
+      () => _RegionAgg(
+        id: groupId,
+        region: region,
+        countryLabel: region == null ? route.country : null,
+      ),
+    );
     agg.count += 1;
     for (final LatLngPoint p in route.coordinates) {
       agg.sumLat += p.lat;
@@ -492,24 +511,27 @@ List<TrailMarkerSpec> buildRegionCapsuleMarkers({
       if (p.lng > agg.maxLng) agg.maxLng = p.lng;
     }
   }
-  return groups.values.map((_RegionAgg g) {
-    return TrailMarkerSpec(
-      id: 'region-${g.name}',
-      point: LatLngPoint(
-        lat: g.n > 0 ? g.sumLat / g.n : (g.minLat + g.maxLat) / 2,
-        lng: g.n > 0 ? g.sumLng / g.n : (g.minLng + g.maxLng) / 2,
-        ele: 0,
-      ),
-      kind: TrailMarkerKind.regionCapsule,
-      zIndex: 500,
-      label: g.name,
-      clusterCount: g.count,
-      boundsMinLat: g.minLat,
-      boundsMinLng: g.minLng,
-      boundsMaxLat: g.maxLat,
-      boundsMaxLng: g.maxLng,
-    );
-  }).toList(growable: false);
+  return groups.values
+      .map((_RegionAgg g) {
+        return TrailMarkerSpec(
+          id: g.id,
+          point: LatLngPoint(
+            lat: g.n > 0 ? g.sumLat / g.n : (g.minLat + g.maxLat) / 2,
+            lng: g.n > 0 ? g.sumLng / g.n : (g.minLng + g.maxLng) / 2,
+            ele: 0,
+          ),
+          kind: TrailMarkerKind.regionCapsule,
+          zIndex: 500,
+          region: g.region,
+          label: g.countryLabel,
+          clusterCount: g.count,
+          boundsMinLat: g.minLat,
+          boundsMinLng: g.minLng,
+          boundsMaxLat: g.maxLat,
+          boundsMaxLng: g.maxLng,
+        );
+      })
+      .toList(growable: false);
 }
 
 /// 概览地名标签（探索 zoom < 8 / 足迹仅已完成）。
@@ -572,6 +594,7 @@ TrailMarkerSpec buildHikerMarker(TrackPosition position) => TrailMarkerSpec(
   kind: TrailMarkerKind.hiker,
   zIndex: 500,
 );
+
 /// 结伴徒步地图上的一个成员（自己或队友），位置由【本场】`runWalkedMeters`
 /// 换算，绝不叠加历史 `Trek.walkedMeters`。
 class TrailTeammate {

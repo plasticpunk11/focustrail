@@ -54,7 +54,7 @@ void main() {
         locale: locale.value,
       );
       await PlanItemRepository(harness.db).upsertAll(<PlanItem>[
-        PlanItem(
+        const PlanItem(
           id: 'l10n-a',
           title: null,
           tagId: 'tag-work',

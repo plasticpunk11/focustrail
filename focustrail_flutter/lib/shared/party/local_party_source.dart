@@ -2,57 +2,36 @@ import 'dart:math' as math;
 
 import '../../domain/models/enums.dart';
 import '../../domain/models/party.dart';
+import '../../l10n/generated/app_localizations.dart';
 import 'party_source.dart';
 
-/// 机器人队友配置（第一期本地假数据）。
-class RobotTeammateSpec {
-  const RobotTeammateSpec({
-    required this.memberId,
-    required this.nickname,
-    required this.avatarId,
-    this.status = TeammateStatus.focusing,
-    this.metersPerMinute = 100,
-    this.isReady = true,
-    this.joinedAt,
-  });
-
-  final String memberId;
-  final String nickname;
-  final String avatarId;
-  final TeammateStatus status;
-
-  /// 与 [kMetersPerFocusMinute] 保持一致（100 米/分钟）。
-  final double metersPerMinute;
-  final bool isReady;
-
-  /// 中途加入时刻；为 null 表示开场即在队。
-  final DateTime? joinedAt;
-}
+export 'party_source.dart' show RobotTeammateSpec;
 
 /// 演示用默认机器人队友（阿岚休息 / 小野专注 / 阿澈离线）。
-const List<RobotTeammateSpec> kDefaultRobotTeammates = <RobotTeammateSpec>[
-  RobotTeammateSpec(
-    memberId: 'bot-alan',
-    // i18n-ignore: demo 内容，P3 内容层
-    nickname: '阿岚',
-    avatarId: 'mid',
-    status: TeammateStatus.resting,
-  ),
-  RobotTeammateSpec(
-    memberId: 'bot-xiaoye',
-    // i18n-ignore: demo 内容，P3 内容层
-    nickname: '小野',
-    avatarId: 'soft',
-    status: TeammateStatus.focusing,
-  ),
-  RobotTeammateSpec(
-    memberId: 'bot-ache',
-    // i18n-ignore: demo 内容，P3 内容层
-    nickname: '阿澈',
-    avatarId: 'plain',
-    status: TeammateStatus.offline,
-  ),
-];
+///
+/// 昵称属于面向用户的文案，按当前语言解析后由调用方注入；
+/// 数据源本身不读 Locale。
+List<RobotTeammateSpec> defaultRobotTeammates(AppLocalizations l10n) =>
+    <RobotTeammateSpec>[
+      RobotTeammateSpec(
+        memberId: 'bot-alan',
+        nickname: l10n.partyRobotAlan,
+        avatarId: 'mid',
+        status: TeammateStatus.resting,
+      ),
+      RobotTeammateSpec(
+        memberId: 'bot-xiaoye',
+        nickname: l10n.partyRobotXiaoye,
+        avatarId: 'soft',
+        status: TeammateStatus.focusing,
+      ),
+      RobotTeammateSpec(
+        memberId: 'bot-ache',
+        nickname: l10n.partyRobotAche,
+        avatarId: 'plain',
+        status: TeammateStatus.offline,
+      ),
+    ];
 
 /// 机器人运行态：在配置之上叠加「当前状态从何时开始 + 切换时已跑里程」。
 class _RobotRuntime {
@@ -76,12 +55,13 @@ class LocalPartySource implements PartySource {
   }) : _defaultRobots = robots,
        _routeDistanceMeters = routeDistanceMeters;
 
-  /// 演示房间：队长「山行者」+ 阿岚（休息）/ 小野（专注）/ 阿澈（离线）。
-  factory LocalPartySource.demo({
+  /// 演示房间：队长（默认昵称取当前语言的 `settingsDefaultNickname`）
+  /// + 阿岚（休息）/ 小野（专注）/ 阿澈（离线）。
+  factory LocalPartySource.demo(
+    AppLocalizations l10n, {
     String routeId = 'wugongshan-classic',
     double routeDistanceMeters = 24600,
-    // i18n-ignore: demo 内容，P3 内容层
-    String hostNickname = '山行者',
+    String? hostNickname,
     String hostAvatarId = 'dark',
     PartyGoal? goal = const PartyGoal.duration(45),
     int maxMembers = 4,
@@ -89,12 +69,12 @@ class LocalPartySource implements PartySource {
     DateTime? now,
   }) {
     final LocalPartySource source = LocalPartySource(
-      robots: kDefaultRobotTeammates,
+      robots: defaultRobotTeammates(l10n),
       routeDistanceMeters: routeDistanceMeters,
     );
     source.createRoom(
       routeId: routeId,
-      hostNickname: hostNickname,
+      hostNickname: hostNickname ?? l10n.settingsDefaultNickname,
       hostAvatarId: hostAvatarId,
       routeDistanceMeters: routeDistanceMeters,
       goal: goal,
@@ -136,6 +116,7 @@ class LocalPartySource implements PartySource {
     PartyGoal? goal,
     int maxMembers = 4,
     int? initialRobotCount,
+    List<RobotTeammateSpec>? robots,
     String inviteCode = 'WUGONG',
     DateTime? now,
   }) {
@@ -152,14 +133,17 @@ class LocalPartySource implements PartySource {
 
     final int maxRobots = math.max(0, cappedMax - 1);
     final int requested = initialRobotCount ?? maxRobots;
+    final List<RobotTeammateSpec> pool = robots ?? _defaultRobots;
     final int robotCount = math.min(
-      _defaultRobots.length,
+      pool.length,
       requested < 0 ? 0 : (requested > maxRobots ? maxRobots : requested),
     );
-    final List<RobotTeammateSpec> robots = _defaultRobots
+    final List<RobotTeammateSpec> chosenRobots = pool
         .take(robotCount)
         .toList(growable: false);
-    _runtimes = List<_RobotRuntime>.unmodifiable(robots.map(_RobotRuntime.new));
+    _runtimes = List<_RobotRuntime>.unmodifiable(
+      chosenRobots.map(_RobotRuntime.new),
+    );
 
     final List<PartyMember> members = <PartyMember>[
       PartyMember(
@@ -169,7 +153,7 @@ class LocalPartySource implements PartySource {
         isHost: true,
         isReady: true,
       ),
-      for (final RobotTeammateSpec robot in robots)
+      for (final RobotTeammateSpec robot in chosenRobots)
         PartyMember(
           memberId: robot.memberId,
           nickname: robot.nickname,

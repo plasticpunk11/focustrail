@@ -116,6 +116,7 @@ void main() {
     expect(saved.first.startMinute, 10 * 60 + 15);
     final List<PlanItem> items = await PlanItemRepository(harness.db).getAll();
     expect(items.single.startMinute, 10 * 60, reason: '系列本身不应被改动');
+    await drainUndoTimers(tester);
   });
 
   testWidgets('拖动底边手柄改时长', (WidgetTester tester) async {
@@ -144,5 +145,6 @@ void main() {
     expect(saved.length, 1);
     expect(saved.first.durationMinutes, 75);
     expect(saved.first.startMinute, isNull, reason: '只改时长，不改开始时间');
+    await drainUndoTimers(tester);
   });
 }

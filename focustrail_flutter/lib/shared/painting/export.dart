@@ -35,7 +35,7 @@ class GalleryPermissionDenied implements Exception {
 
   @override
   String toString() =>
-      // i18n-ignore: 内部异常消息（展示层用 collectionGalleryPermissionDenied）
+      // i18n-ignore: 内部异常消息（展示层映射为 galleryPermissionDenied）
       '未获得相册保存权限';
 }
 

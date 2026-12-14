@@ -118,10 +118,7 @@ void main() {
     await tester.tap(find.byKey(const Key('focus-settle-confirm')));
 
     // 进入结伴合影（多人结算）。
-    await _pumpUntil(
-      tester,
-      () => find.text('生成结伴合影').evaluate().isNotEmpty,
-    );
+    await _pumpUntil(tester, () => find.text('生成结伴合影').evaluate().isNotEmpty);
     await tester.pumpAndSettle();
 
     expect(find.byType(PartySettleView), findsOneWidget);

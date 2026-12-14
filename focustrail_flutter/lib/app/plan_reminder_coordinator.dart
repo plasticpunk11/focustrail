@@ -61,6 +61,7 @@ class PlanReminderCoordinator {
       Object error,
       StackTrace stack,
     ) {
+      // i18n-ignore: 内部日志
       debugPrint('PlanReminderCoordinator: 重排提醒失败 $error');
     });
   }

@@ -1,4 +1,3 @@
-﻿import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/app/app.dart';
@@ -9,6 +8,7 @@ import 'package:focustrail_flutter/domain/models/app_state_data.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/features/onboarding/ui/onboarding_flow.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../helpers/catalog_fixture.dart';
 import '../helpers/sqlite_native.dart';
@@ -63,10 +63,7 @@ void main() {
   ) async {
     final AppDatabase db = await _pumpApp(tester);
 
-    await _pumpUntil(
-      tester,
-      () => find.text('少一点喧嚣，').evaluate().isNotEmpty,
-    );
+    await _pumpUntil(tester, () => find.text('少一点喧嚣，').evaluate().isNotEmpty);
     expect(find.byType(OnboardingFlow), findsOneWidget);
 
     await tester.tap(find.text('翻开第一页'));
@@ -111,10 +108,7 @@ void main() {
   testWidgets('Onboarding 跳过：任意屏都能直接完成', (WidgetTester tester) async {
     final AppDatabase db = await _pumpApp(tester);
 
-    await _pumpUntil(
-      tester,
-      () => find.text('少一点喧嚣，').evaluate().isNotEmpty,
-    );
+    await _pumpUntil(tester, () => find.text('少一点喧嚣，').evaluate().isNotEmpty);
     await tester.tap(find.text('翻开第一页'));
     await tester.pump(const Duration(milliseconds: 600));
 
@@ -128,15 +122,10 @@ void main() {
     expect(state.hasSeenOnboarding, isTrue);
   });
 
-  testWidgets('Onboarding 返回：回到上一屏，封面再返回停在封面', (
-    WidgetTester tester,
-  ) async {
+  testWidgets('Onboarding 返回：回到上一屏，封面再返回停在封面', (WidgetTester tester) async {
     await _pumpApp(tester);
 
-    await _pumpUntil(
-      tester,
-      () => find.text('少一点喧嚣，').evaluate().isNotEmpty,
-    );
+    await _pumpUntil(tester, () => find.text('少一点喧嚣，').evaluate().isNotEmpty);
     await tester.tap(find.text('翻开第一页'));
     await tester.pump(const Duration(milliseconds: 600));
     expect(find.text('先选一条'), findsOneWidget);

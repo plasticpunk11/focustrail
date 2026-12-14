@@ -34,6 +34,14 @@ jobs:
         run: dart format --set-exit-if-changed .
       - name: Analyze
         run: flutter analyze
+      - name: i18n baseline
+        run: dart run tool/i18n.dart
+      - name: i18n content overlays
+        run: dart run tool/i18n.dart check-content
+      - name: Generated localizations up to date
+        run: |
+          flutter gen-l10n
+          git diff --exit-code -- lib/l10n/generated
       - name: Layer boundaries
         run: dart run tool/check_layers.dart
       - name: Test

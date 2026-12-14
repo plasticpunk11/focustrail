@@ -46,3 +46,10 @@ design-demo/shots/
 .trae/
 # web/ 新 Next.js 项目暂不入库（含 node_modules）
 web/
+
+# 一次性探针 / 临时产物（不入库；见 i18n 计划的 W0）
+*_probe.dart
+flutter_ver.txt
+analyze_out.txt
+_arb_delete.txt
+.trae-html-share-packages/
