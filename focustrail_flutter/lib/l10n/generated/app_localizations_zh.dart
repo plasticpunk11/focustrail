@@ -8371,11 +8371,11 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String explorePaceMain(int meters) {
-    return '⟦专注 1 分钟，前进 $meters 米·····⟧';
+    return '⟦专注 1 分钟，前进 $meters 米·······⟧';
   }
 
   @override
-  String get explorePaceSub => '⟦可分多次完成 · 进度自动保存········⟧';
+  String get explorePaceSub => '⟦可分多次完成 · 进度自动保存·····⟧';
 
   @override
   String exploreBestSeason(String season) {
@@ -8397,7 +8397,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String exploreFocusCost(String duration) {
-    return '⟦需专注 $duration··⟧';
+    return '⟦需专注 $duration·····⟧';
   }
 
   @override
@@ -8441,7 +8441,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String exploreProfileSemantics(String walked, String total, int max) {
-    return '⟦海拔剖面，已走 $walked / 共 $total，最高 $max 米··········⟧';
+    return '⟦海拔剖面，已走 $walked / 共 $total，最高 $max 米··············⟧';
   }
 
   @override
@@ -8449,12 +8449,12 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String exploreNextStopFocus(String name, String duration) {
-    return '⟦下一站 $name · 还需专注 $duration········⟧';
+    return '⟦下一站 $name · 还需专注 $duration··········⟧';
   }
 
   @override
   String exploreFocusRemaining(String duration) {
-    return '⟦还需专注 $duration···⟧';
+    return '⟦还需专注 $duration·····⟧';
   }
 
   @override
@@ -8465,11 +8465,11 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
     final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
     final String dateString = dateDateFormat.format(date);
 
-    return '⟦完走 · $dateString··⟧';
+    return '⟦完走 · $dateString····⟧';
   }
 
   @override
-  String get exploreFocusTotalLabel => '⟦累计专注··⟧';
+  String get exploreFocusTotalLabel => '⟦累计专注·⟧';
 
   @override
   String exploreHikeProgressSemantics(String percent) {
@@ -8512,7 +8512,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String exploreAltitudeRisk(int ele) {
-    return '⟦最高点 $ele m，有高原反应风险；真实徒步请预留海拔适应时间。················⟧';
+    return '⟦最高点 $ele m，有高原反应风险；真实徒步请预留海拔适应时间。············⟧';
   }
 
   @override
