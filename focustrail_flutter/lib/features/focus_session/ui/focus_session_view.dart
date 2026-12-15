@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -96,10 +95,11 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
   double _abandonSlide = 0;
 
   /// WebView 真 3D 初始化失败后回退到原生伪 3D（保证「一定有山体」）。
+  /// Web 上同样启用：W-3 后 iframe 复用 focus_map.html，与真机同源；
+  /// 加载失败仍由 onUnavailable 回退到 TrailMap。
   bool _webviewUnavailable = false;
 
-  bool get _useWebView =>
-      !kIsWeb && mapRuntimeSupported && !_webviewUnavailable;
+  bool get _useWebView => mapRuntimeSupported && !_webviewUnavailable;
 
   @override
   Widget build(BuildContext context) {

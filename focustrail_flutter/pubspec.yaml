@@ -36,6 +36,8 @@ dependencies:
   flutter_svg: ^2.5.1
   webview_flutter: ^4.14.1
   flutter_timezone: ^5.1.1
+  # W-3：Flutter web 3D iframe 适配（dart:ui_web + package:web），web-only 但需直接声明
+  web: 1.1.2
 
 dev_dependencies:
   flutter_test:
