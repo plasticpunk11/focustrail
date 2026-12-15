@@ -17,7 +17,7 @@
 //   package_config consistent.
 
 import { spawn } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -26,8 +26,63 @@ const flutterRoot = path.resolve(here, '..');
 const logDir = path.join(flutterRoot, 'gates_log');
 mkdirSync(logDir, { recursive: true });
 
-const FLUTTER = process.env.FLUTTER_BIN || 'D:/flutter-3.47.9/bin/flutter.bat';
-const DART = process.env.DART_BIN || 'D:/flutter-3.47.9/bin/dart.bat';
+const EXPECTED_VERSION = '3.47.9';
+// SDK 根目录优先由 FOCUSTRAIL_FLUTTER_SDK 指定（与 use-flutter.ps1 同名，
+// 换机可移植）；未设置才回退到本机默认路径。FLUTTER_BIN / DART_BIN 仍保留
+// 为显式覆盖（走绝对路径的场景），但会被下面的版本预检拦下不匹配的 SDK。
+const sdkRoot = process.env.FOCUSTRAIL_FLUTTER_SDK || 'D:/flutter-3.47.9';
+const FLUTTER = process.env.FLUTTER_BIN || path.join(sdkRoot, 'bin', 'flutter.bat');
+const DART = process.env.DART_BIN || path.join(sdkRoot, 'bin', 'dart.bat');
+
+// ——— SDK 版本预检（P0-1）—————————————————————————————
+// 目的：让"用错 SDK"在 0 步就失败，而不是跑到一半才发现缓存指纹分叉、
+// 产生一次全量重编。只读 version.json（毫秒级），不启动 flutter（秒级）。
+function readFrameworkVersion(flutterBin) {
+  // <sdk>/bin/flutter.bat -> <sdk>/bin/cache/flutter.version.json
+  const versionFile = path.join(path.dirname(flutterBin), 'cache', 'flutter.version.json');
+  if (!existsSync(versionFile)) return null;
+  try {
+    return JSON.parse(readFileSync(versionFile, 'utf8')).frameworkVersion || null;
+  } catch {
+    return null;
+  }
+}
+
+function preflight() {
+  const failures = [];
+  const fv = readFrameworkVersion(FLUTTER);
+  if (!fv) {
+    failures.push(`无法读取 SDK 版本文件（${path.join(path.dirname(FLUTTER), 'cache', 'flutter.version.json')}），请确认 FOCUSTRAIL_FLUTTER_SDK 指向完整安装的 3.47.9 SDK。`);
+  } else if (!fv.startsWith(EXPECTED_VERSION)) {
+    const hint = process.env.FOCUSTRAIL_FLUTTER_SDK
+      ? `FOCUSTRAIL_FLUTTER_SDK 当前指向 ${process.env.FOCUSTRAIL_FLUTTER_SDK}（${fv}），请改为 ${EXPECTED_VERSION} SDK 根目录`
+      : `请设置 FOCUSTRAIL_FLUTTER_SDK 指向 ${EXPECTED_VERSION} SDK 根目录，或用 tool/use-flutter.cmd`;
+    failures.push(`FLUTTER 解析到 ${fv}，期望 ${EXPECTED_VERSION}。${hint}。`);
+  }
+  // dart.bat 必须与 flutter.bat 同属一个 SDK，否则 analyze/format 与 test 用不同工具链。
+  const dartDir = path.dirname(DART).toLowerCase();
+  const flutterDir = path.dirname(FLUTTER).toLowerCase();
+  if (dartDir !== flutterDir) {
+    failures.push(`DART 与 FLUTTER 来自不同目录（${path.dirname(DART)} vs ${path.dirname(FLUTTER)}），请统一 SDK。`);
+  }
+  // .dart_tool/version 是上次 pub get / build 写入的 SDK 指纹；不一致即会触发全量重编。
+  const dotToolVersion = path.join(flutterRoot, '.dart_tool', 'version');
+  if (existsSync(dotToolVersion)) {
+    const cached = readFileSync(dotToolVersion, 'utf8').trim();
+    if (cached && cached !== EXPECTED_VERSION) {
+      failures.push(`.dart_tool/version=${cached}，期望 ${EXPECTED_VERSION}（缓存指纹会分叉；确认用对 SDK 后可删 .dart_tool 重建）。`);
+    }
+  }
+  if (failures.length) {
+    console.error('[run_gates] SDK 预检失败：');
+    for (const f of failures) console.error('  - ' + f);
+    process.exit(2);
+  }
+  console.log(`[run_gates] SDK 预检通过：${fv}（${path.dirname(FLUTTER)}）`);
+}
+
+preflight();
+
 const skipBuilds = process.argv.includes('--skip-builds');
 const skipGolden =
   process.argv.includes('--skip-golden') || process.argv.includes('--smoke');

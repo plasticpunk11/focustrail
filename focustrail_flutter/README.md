@@ -10,11 +10,33 @@ FocusTrail 的 Flutter 移动端实现，对应 Web 版 `../src`（React 19 + Vi
 | Flutter | 3.47.9 stable | 本机路径 `D:/flutter-3.47.9`，门禁脚本默认使用该工具链 |
 | Dart | 3.13.7 | 随 SDK |
 | flutter_riverpod | 2.6.1 | Riverpod 3.x / riverpod_lint 3.x 要求 Dart 3.12+，当前 SDK 不满足 |
-| maplibre_gl | 0.27.1 | 0.28 要求 Flutter 3.44+；0.27.1 已包含 Web、fill-extrusion、hillshade、getLayerIds、setLayerProperties |
+| maplibre_gl | 0.28.1 | 需要 Flutter 3.44+，当前 3.47.9 满足；含 Web、fill-extrusion、hillshade、getLayerIds、setLayerProperties |
 | go_router | 17.5.0 | Phase 2 使用 |
 | intl | 0.20.3 | 日期/数字格式化 |
 
 > 工具链升级需同步 `pubspec.yaml`、CI 与 `tool/run_gates.mjs`，并重跑样式冒烟、分层检查和全部测试。
+
+### 项目内固定 SDK（推荐）
+
+不要依赖 PATH 上的 `flutter`（本机默认可能解析到 3.50.2）。进入 `focustrail_flutter/` 后任选一种方式：
+
+```powershell
+# PowerShell：当前窗口生效（开头的点不能省）
+. .\tool\use-flutter.ps1
+flutter --version   # 应显示 3.47.9
+```
+
+```bat
+rem cmd：打开一个已固定的新窗口
+tool\use-flutter.cmd
+
+rem 或直接执行命令，不改变当前窗口
+tool\use-flutter.cmd analyze
+tool\use-flutter.cmd test --exclude-tags golden
+```
+
+脚本会校验 SDK 版本必须为 3.47.9；其他机器可用 `FOCUSTRAIL_FLUTTER_SDK` 指定 SDK 根目录。
+固定后 `flutter` 与 `dart` 都来自同一 SDK，避免引擎与 framework 版本混用。
 
 ## 目录
 
@@ -30,6 +52,8 @@ lib/
 ```
 
 ## 运行
+
+以下命令均在已固定 SDK 的窗口内执行（见上文）：
 
 ```bash
 flutter pub get
