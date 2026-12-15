@@ -44,8 +44,10 @@ design-demo/shots/
 .box-agent/
 .box-agent-scratch/
 .trae/
-# web/ 新 Next.js 项目暂不入库（含 node_modules）
-web/
+# web/（上线网页版 Next.js）源码入库（W-2）；构建产物与依赖由 web/.gitignore 忽略：
+#   node_modules/ .next/ out/ .wrangler/ .shots/ public/maplibre/ *.tsbuildinfo
+# .preview.log 是本地预览日志，不入库
+web/.preview.log
 
 # 一次性探针 / 临时产物（不入库；见 i18n 计划的 W0）
 *_probe.dart
