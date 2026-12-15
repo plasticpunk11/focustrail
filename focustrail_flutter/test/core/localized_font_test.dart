@@ -48,6 +48,8 @@ void main() {
           ..addFont(rootBundle.load('assets/fonts/$family-Subset.ttf'));
         await loader.load();
       }
+      // 探针 PNG 输出到 build/i18n（不入库）；目录可能未创建，先确保存在。
+      await Directory('build/i18n').create(recursive: true);
       for (final MapEntry<String, Locale> entry in <String, Locale>{
         'zh': const Locale('zh'),
         'ja': const Locale('ja'),

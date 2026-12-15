@@ -15,7 +15,7 @@ void main() {
         'assets/fonts/NotoSansSC-Subset.ttf',
         'assets/fonts/NotoSansTC-Subset.ttf',
         'assets/fonts/NotoSansJP-Subset.ttf',
-        'assets/fonts/NotoSerifSC-Subset.ttf',
+        // P1-1：NotoSerifSC 只用 assets/journal/fonts/ 下的全量版（子集码位被其完全包含）。
         'assets/fonts/NotoSerifTC-Subset.ttf',
         'assets/fonts/NotoSerifJP-Subset.ttf',
       ];
