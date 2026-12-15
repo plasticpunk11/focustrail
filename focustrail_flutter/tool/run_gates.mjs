@@ -114,6 +114,12 @@ const steps = [
     timeoutMs: 240_000,
   },
   {
+    name: 'fn-scan',
+    cmd: DART,
+    args: ['run', 'tool/fn_scan.dart', '--max-lines=200'],
+    timeoutMs: 120_000,
+  },
+  {
     name: 'tests',
     cmd: FLUTTER,
     args: smoke
