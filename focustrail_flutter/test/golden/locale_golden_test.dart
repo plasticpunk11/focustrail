@@ -25,17 +25,18 @@ const Map<String, AppLocalePref> _locales = <String, AppLocalePref>{
 Future<void> _loadAppFonts() async {
   Future<void> load(String family, String asset) async {
     final FontLoader loader = FontLoader(family);
-    loader.addFont(rootBundle.load('assets/fonts/$asset'));
+    loader.addFont(rootBundle.load(asset));
     await loader.load();
   }
 
-  await load('PlusJakartaSans', 'PlusJakartaSans-Variable.ttf');
-  await load('NotoSansSC', 'NotoSansSC-Subset.ttf');
-  await load('NotoSansTC', 'NotoSansTC-Subset.ttf');
-  await load('NotoSansJP', 'NotoSansJP-Subset.ttf');
-  await load('NotoSerifSC', 'NotoSerifSC-Subset.ttf');
-  await load('PlayfairDisplay', 'PlayfairDisplay-Variable.ttf');
-  await load('JetBrainsMono', 'JetBrainsMono-Variable.ttf');
+  await load('PlusJakartaSans', 'assets/fonts/PlusJakartaSans-Variable.ttf');
+  await load('NotoSansSC', 'assets/fonts/NotoSansSC-Subset.ttf');
+  await load('NotoSansTC', 'assets/fonts/NotoSansTC-Subset.ttf');
+  await load('NotoSansJP', 'assets/fonts/NotoSansJP-Subset.ttf');
+  // P1-1：NotoSerifSC 只用全量版（子集码位被其完全包含）。
+  await load('NotoSerifSC', 'assets/journal/fonts/NotoSerifSC.ttf');
+  await load('PlayfairDisplay', 'assets/fonts/PlayfairDisplay-Variable.ttf');
+  await load('JetBrainsMono', 'assets/fonts/JetBrainsMono-Variable.ttf');
 }
 
 void main() {

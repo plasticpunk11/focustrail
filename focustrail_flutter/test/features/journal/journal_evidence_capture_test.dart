@@ -285,10 +285,8 @@ Future<void> _precacheImages(WidgetTester tester) async {
 Future<void> _loadFonts() async {
   const Map<String, List<String>> families = <String, List<String>>{
     'MaShanZheng': <String>['assets/journal/fonts/MaShanZheng.ttf'],
-    'NotoSerifSC': <String>[
-      'assets/fonts/NotoSerifSC-Subset.ttf',
-      'assets/journal/fonts/NotoSerifSC.ttf',
-    ],
+    // P1-1：NotoSerifSC 只用全量版（子集码位被其完全包含）。
+    'NotoSerifSC': <String>['assets/journal/fonts/NotoSerifSC.ttf'],
     'ZCOOLKuaiLe': <String>['assets/journal/fonts/ZCOOLKuaiLe.ttf'],
     'ZCOOLXiaoWei': <String>['assets/journal/fonts/ZCOOLXiaoWei.ttf'],
     'NotoSansSC': <String>['assets/fonts/NotoSansSC-Subset.ttf'],

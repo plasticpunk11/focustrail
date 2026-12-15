@@ -181,7 +181,8 @@ Future<void> _loadAppFonts() async {
   await load('PlayfairDisplay', <String>[
     'assets/fonts/PlayfairDisplay-Variable.ttf',
   ]);
-  await load('NotoSerifSC', <String>['assets/fonts/NotoSerifSC-Subset.ttf']);
+  // P1-1：NotoSerifSC 只用全量版（子集码位被其完全包含）。
+  await load('NotoSerifSC', <String>['assets/journal/fonts/NotoSerifSC.ttf']);
   await load('JetBrainsMono', <String>[
     'assets/fonts/JetBrainsMono-Variable.ttf',
   ]);
