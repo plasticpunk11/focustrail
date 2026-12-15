@@ -71,48 +71,52 @@ flutter:
     - assets/audio/chimes/
     - assets/journal/stickers/
 
+  # 字体族命名与使用范围（AppFonts，见 lib/core/theme/text_styles.dart）：
+  # - 拉丁/展示：PlusJakartaSans(UI sans) / PlayfairDisplay(UI serif) /
+  #   JetBrainsMono(等宽数字)。
+  # - CJK 按语言子集化，同一族名按 locale 决定 fallback 顺序（AppFonts.applyLocale）：
+  #   ja → JP→SC，zh_Hant → TC→SC，其余(含 en 与用户中文) → SC。
+  # - 中文 serif(NotoSerifSC) 只用全量：子集 4038 码位已被全量 30928 完全包含，
+  #   且 journal 画布/PNG 导出要覆盖用户任意输入（生僻字），故不保留子集。
+  # - 装饰体 MaShanZheng/ZCOOLKuaiLe/ZCOOLXiaoWei 仅 journal 画布手写/活泼/复古样式，
+  #   不参与 UI fallback；用系统字体回退会在 iOS/Android 出现字形差异，故随包。
   fonts:
-    - family: PlusJakartaSans
+    - family: PlusJakartaSans # UI sans（拉丁 + 数字），fallback → NotoSans* CJK
       fonts:
         - asset: assets/fonts/PlusJakartaSans-Variable.ttf
-    # P5/D9：按语言子集化（tool/fonts/subset_fonts.py），三语各带字形变体。
-    # 同一族名按 locale 决定 fallback 顺序，见 AppFonts.applyLocale。
-    - family: NotoSansSC
+    - family: NotoSansSC # UI 正文简体；locale 默认/sh_Hans 优先
       fonts:
         - asset: assets/fonts/NotoSansSC-Subset.ttf
-    - family: NotoSansTC
+    - family: NotoSansTC # UI 正文繁体；zh_Hant 优先，回退 NotoSansSC
       fonts:
         - asset: assets/fonts/NotoSansTC-Subset.ttf
-    - family: NotoSansJP
+    - family: NotoSansJP # UI 正文日文；ja 优先，回退 NotoSansSC
       fonts:
         - asset: assets/fonts/NotoSansJP-Subset.ttf
-    - family: PlayfairDisplay
+    - family: PlayfairDisplay # UI serif（拉丁展示标题），fallback → NotoSerif* CJK
       fonts:
         - asset: assets/fonts/PlayfairDisplay-Variable.ttf
         - asset: assets/fonts/PlayfairDisplay-Italic-Variable.ttf
           style: italic
-    - family: NotoSerifSC
+    - family: NotoSerifSC # UI serif 简体 + journal literary 正文/导出；仅全量，勿删
       fonts:
-        - asset: assets/fonts/NotoSerifSC-Subset.ttf
-        # 旅记 literary 字体（完整版，补子集外的生僻字；journal 画布用）。
         - asset: assets/journal/fonts/NotoSerifSC.ttf
-    - family: NotoSerifTC
+    - family: NotoSerifTC # UI serif 繁体；zh_Hant 优先，回退 NotoSerifSC
       fonts:
         - asset: assets/fonts/NotoSerifTC-Subset.ttf
-    - family: NotoSerifJP
+    - family: NotoSerifJP # UI serif 日文；ja 优先，回退 NotoSerifSC
       fonts:
         - asset: assets/fonts/NotoSerifJP-Subset.ttf
-    - family: JetBrainsMono
+    - family: JetBrainsMono # 等宽（数字/计时/热力格），无 CJK 字形
       fonts:
         - asset: assets/fonts/JetBrainsMono-Variable.ttf
-    # 旅记手账手写字体（OFL，journal 画布专用）。
-    - family: MaShanZheng
+    - family: MaShanZheng # journal 手写体（OFL，画布专用），不参与 UI fallback
       fonts:
         - asset: assets/journal/fonts/MaShanZheng.ttf
-    - family: ZCOOLKuaiLe
+    - family: ZCOOLKuaiLe # journal 活泼体（OFL，画布专用），不参与 UI fallback
       fonts:
         - asset: assets/journal/fonts/ZCOOLKuaiLe.ttf
-    - family: ZCOOLXiaoWei
+    - family: ZCOOLXiaoWei # journal 复古体（OFL，画布专用），不参与 UI fallback
       fonts:
         - asset: assets/journal/fonts/ZCOOLXiaoWei.ttf
 

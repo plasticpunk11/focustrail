@@ -1,7 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focustrail_flutter/dev/analytics_engine_reference.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
+
+import '../support/analytics_engine_reference.dart';
 
 FocusSession _session({
   required String id,

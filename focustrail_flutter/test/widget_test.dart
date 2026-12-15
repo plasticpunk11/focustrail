@@ -4,12 +4,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/app/theme/app_shad_theme.dart';
 import 'package:focustrail_flutter/core/theme/design_tokens.dart';
 import 'package:focustrail_flutter/core/theme/text_styles.dart';
-import 'package:focustrail_flutter/dev/theme_mode_controller.dart';
-import 'package:focustrail_flutter/dev/theme_preview_page.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart' as mui;
 import 'package:shadcn_ui/shadcn_ui.dart';
+
+import 'support/theme_mode_controller.dart';
+import 'support/theme_preview_page.dart';
 
 /// 主题基线回归测试（P11 起不再依赖 Material Harness）。
 class _ThemeHarness extends ConsumerWidget {

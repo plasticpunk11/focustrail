@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focustrail_flutter/dev/analytics_engine_reference.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
@@ -15,6 +14,7 @@ import 'package:focustrail_flutter/domain/services/streak_engine.dart';
 import 'package:focustrail_flutter/domain/services/trek_progress_engine.dart';
 
 import '../helpers/catalog_fixture.dart';
+import '../support/analytics_engine_reference.dart';
 
 /// 对拍 JSON 深度比较（数字容差 1e-6）。
 void expectJson(Object? actual, Object? expected, String path) {

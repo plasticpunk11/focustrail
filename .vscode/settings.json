@@ -1,3 +1,28 @@
 {
-  "dart.flutterSdkPath": "D:/flutter-3.47.9"
+  "dart.flutterSdkPath": "D:/flutter-3.47.9",
+  // P1-5：工作区隔离——生成物/构建产物/副本不参与 watcher 与全局搜索。
+  // src/ 空目录已删除（P3-2），无需再加。
+  "search.exclude": {
+    "**/web/node_modules": true,
+    "**/node_modules": true,
+    "**/web/.next": true,
+    "**/web/out": true,
+    "output": true,
+    ".box-agent-scratch": true,
+    "focustrail_flutter/build": true,
+    "focustrail_flutter/.dart_tool": true,
+    "focustrail_flutter/gates_log": true,
+    "focustrail_flutter/test/golden/goldens": true
+  },
+  "files.watcherExclude": {
+    "**/web/node_modules/**": true,
+    "**/node_modules/**": true,
+    "**/web/.next/**": true,
+    "**/web/out/**": true,
+    "**/output/**": true,
+    "**/.box-agent-scratch/**": true,
+    "**/focustrail_flutter/build/**": true,
+    "**/focustrail_flutter/.dart_tool/**": true,
+    "**/focustrail_flutter/gates_log/**": true
+  }
 }
