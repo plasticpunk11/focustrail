@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,34 +6,25 @@ import '../../../core/feedback/toast.dart';
 import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/layout.dart';
-import '../../../core/theme/text_styles.dart';
-import '../../../core/widgets/app_separator.dart';
-import '../../../core/widgets/app_spinner.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/app_state_data.dart';
 import '../../../domain/models/catalog.dart';
-import '../../../domain/models/enums.dart';
 import '../../../domain/models/milestone.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
 import '../../../domain/services/focus_store.dart';
-import '../../../domain/services/route_access.dart';
 import '../../../domain/services/track_geometry.dart';
 import '../../../domain/services/trek_progress_engine.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/map/trail_map.dart';
-import 'route_cover_credit.dart';
 import 'widgets/route_detail_back_button.dart';
-import 'widgets/route_detail_bottom_cta.dart';
-import 'widgets/route_detail_cover.dart';
-import 'widgets/route_detail_disclaimer.dart';
-import 'widgets/route_detail_map_card.dart';
-import 'widgets/route_detail_metrics.dart';
-import 'widgets/route_detail_milestones.dart';
-import 'widgets/route_detail_profile_strip.dart';
-import 'widgets/route_detail_progress_cards.dart';
-import 'widgets/route_detail_title.dart';
+import 'widgets/route_detail_bottom_layer.dart';
+import 'widgets/route_detail_collapsed_bar.dart';
+import 'widgets/route_detail_data.dart';
+import 'widgets/route_detail_scroll_content.dart';
+import 'widgets/route_detail_scroll_view.dart';
+import 'widgets/route_detail_unavailable.dart';
 
 /// 路线详情（全屏覆盖层）。
 ///
@@ -129,7 +118,6 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet>
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
-    final AppLocalizations l10n = AppLocalizations.of(context);
     final TrailCatalog? catalog = ref.watch(catalogProvider).valueOrNull;
     final UserSettings settings =
         ref.watch(settingsProvider).valueOrNull ?? UserSettings.defaults();
@@ -143,13 +131,6 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet>
         (AppOverlayState value) => value.top is RouteDetailOverlay,
       ),
     );
-
-    void close() {
-      ref
-          .read(overlayControllerProvider.notifier)
-          .closeIfContains<RouteDetailOverlay>();
-    }
-
     final double topInset = MediaQuery.paddingOf(context).top;
     final double bottomInset = MediaQuery.paddingOf(context).bottom;
     final double heroHeight = _heroHeightFor(context);
@@ -157,56 +138,27 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet>
       key: const Key('route-detail-back'),
       tokens: tokens,
       collapsed: _collapsed,
-      onTap: close,
+      onTap: _close,
     );
-
     final Route? route = catalog?.routeById(widget.routeId);
     if (catalog == null || route == null) {
-      return ColoredBox(
-        color: tokens.bgCanvas,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: kAppMaxWidth),
-            child: SizedBox.expand(
-              child: Stack(
-                children: <Widget>[
-                  Center(
-                    child: catalog == null
-                        ? const AppSpinner(size: 22)
-                        : Text(
-                            l10n.exploreRouteNotFound(widget.routeId),
-                            style: AppTextStyles.sans(
-                              size: 12,
-                              color: tokens.inkMuted,
-                            ),
-                          ),
-                  ),
-                  Positioned(top: topInset + 8, left: 12, child: backButton),
-                ],
-              ),
-            ),
-          ),
-        ),
+      return RouteDetailUnavailable(
+        tokens: tokens,
+        topInset: topInset,
+        routeId: widget.routeId,
+        catalogLoading: catalog == null,
+        backButton: backButton,
       );
     }
 
-    final bool unlocked = RouteAccess.isUnlocked(
+    final RouteDetailData data = RouteDetailData.from(
       route: route,
-      isPro: appState?.isPro ?? false,
-      unlockedRouteIds: unlockedIds,
+      treks: treks,
+      appState: appState,
+      unlockedIds: unlockedIds,
+      topInset: topInset,
+      heroHeight: heroHeight,
     );
-    final Trek? existingTrek = RouteAccess.existingTrek(treks, route.id);
-    final bool isCompleted = existingTrek?.status == TrekStatus.finished;
-    final double walkedMeters = existingTrek?.walkedMeters ?? 0;
-    // totalMeters 为 0 时 NaN.clamp 仍是 NaN，会渲染成 "NaN%"（A3-explore-02）。
-    final double progressPct = route.totalMeters <= 0
-        ? 0
-        : (walkedMeters / route.totalMeters * 100).clamp(0.0, 100.0);
-    final RouteCoverCredit? credit = routeCoverCredits[route.id];
-    final double maxEle = route.coordinates.isEmpty
-        ? 0
-        : route.coordinates.map((LatLngPoint p) => p.ele).reduce(math.max);
-    final double expandedHeight = heroHeight + topInset;
 
     return ColoredBox(
       color: tokens.bgCanvas,
@@ -222,216 +174,55 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet>
             child: Stack(
               children: <Widget>[
                 Positioned.fill(
-                  child: CustomScrollView(
-                    key: const Key('route-detail-scroll'),
+                  child: RouteDetailScrollView(
                     controller: _scrollController,
-                    slivers: <Widget>[
-                      SliverToBoxAdapter(
-                        child: SizedBox(
-                          height: expandedHeight,
-                          child: RouteDetailCoverPhoto(
-                            route: route,
-                            topInset: topInset,
-                            scale: _photoScale,
-                          ),
-                        ),
-                      ),
-                      SliverToBoxAdapter(
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              RouteDetailTitleBlock(
-                                route: route,
-                                tokens: tokens,
-                                reveal: _titleReveal,
-                              ),
-                              const SizedBox(height: 20),
-                              RouteDetailMetricsRow(
-                                route: route,
-                                tokens: tokens,
-                                maxEle: maxEle,
-                              ),
-                              const SizedBox(height: 12),
-                              const RouteDetailPaceExplainer(),
-                              if (existingTrek != null) ...<Widget>[
-                                const SizedBox(height: 20),
-                                if (isCompleted)
-                                  RouteDetailAchievementCard(
-                                    trek: existingTrek,
-                                    tokens: tokens,
-                                  )
-                                else
-                                  RouteDetailProgressCard(
-                                    route: route,
-                                    trek: existingTrek,
-                                    walkedMeters: walkedMeters,
-                                    progressPct: progressPct,
-                                    tokens: tokens,
-                                  ),
-                              ],
-                              const SizedBox(height: 28),
-                              RouteDetailSectionHeader(
-                                title: l10n.exploreTrailPreview,
-                                tokens: tokens,
-                              ),
-                              const SizedBox(height: 10),
-                              RouteDetailMapCard(
-                                key: _mapCardKey,
-                                route: route,
-                                catalog: catalog,
-                                settings: settings,
-                                walkedMeters: walkedMeters,
-                                unlocked: unlocked,
-                                isTop: isTop,
-                                focusTarget: _focusTarget,
-                                onUnlock: () => ref
-                                    .read(overlayControllerProvider.notifier)
-                                    .open(const StoreOverlay()),
-                              ),
-                              if (unlocked) ...<Widget>[
-                                const SizedBox(height: 8),
-                                RouteDetailProfileStrip(
-                                  route: route,
-                                  walkedMeters: walkedMeters,
-                                  maxEle: maxEle,
-                                  tokens: tokens,
-                                ),
-                              ],
-                              const SizedBox(height: 28),
-                              RouteDetailSectionHeader(
-                                title: l10n.exploreMilestonesCount(
-                                  route.milestones.length,
-                                ),
-                                tokens: tokens,
-                              ),
-                              const SizedBox(height: 10),
-                              RouteDetailMilestoneTimeline(
-                                route: route,
-                                walkedMeters: walkedMeters,
-                                tokens: tokens,
-                                onTap: (Milestone milestone) async {
-                                  final TrackPosition position =
-                                      getPositionAtMeters(
-                                        buildCumulativeTrack(
-                                          route.coordinates,
-                                          route.distanceKm,
-                                        ),
-                                        milestone.km * 1000,
-                                      );
-                                  // P0：先把地图滚入视口再定位，否则用户看不到
-                                  // 定位结果（地图在里程碑上方，常已滚出屏幕）。
-                                  final BuildContext? mapContext =
-                                      _mapCardKey.currentContext;
-                                  if (mapContext != null) {
-                                    await Scrollable.ensureVisible(
-                                      mapContext,
-                                      duration: const Duration(
-                                        milliseconds: 240,
-                                      ),
-                                      curve: Curves.easeOut,
-                                      alignment: 0.12,
-                                    );
-                                  }
-                                  if (!mounted) return;
-                                  setState(() {
-                                    _focusNonce += 1;
-                                    _focusTarget = MapFocusTarget(
-                                      lat: position.lat,
-                                      lng: position.lng,
-                                      zoom: 13,
-                                      nonce: _focusNonce,
-                                    );
-                                  });
-                                },
-                              ),
-                              const SizedBox(height: 28),
-                              RouteDetailDisclaimer(
-                                route: route,
-                                tokens: tokens,
-                                maxEle: maxEle,
-                              ),
-                              if (credit != null) ...<Widget>[
-                                const SizedBox(height: 18),
-                                const AppSeparator(),
-                                const SizedBox(height: 10),
-                                Text(
-                                  l10n.exploreCoverCredit(
-                                    credit.displaySummary,
-                                  ),
-                                  style: AppTextStyles.sans(
-                                    size: 11.5,
-                                    height: 1.4,
-                                    color: tokens.inkMuted,
-                                  ),
-                                ),
-                              ],
-                              SizedBox(height: 96 + bottomInset),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
+                    expandedHeight: data.expandedHeight,
+                    topInset: topInset,
+                    route: route,
+                    photoScale: _photoScale,
+                    content: RouteDetailScrollContent(
+                      route: route,
+                      catalog: catalog,
+                      settings: settings,
+                      tokens: tokens,
+                      titleReveal: _titleReveal,
+                      data: data,
+                      isTop: isTop,
+                      focusTarget: _focusTarget,
+                      mapCardKey: _mapCardKey,
+                      bottomInset: bottomInset,
+                      onUnlock: _openStore,
+                      onMilestoneTap: (Milestone milestone) =>
+                          _focusMilestone(route, milestone),
+                    ),
                   ),
                 ),
-                // 收起后的固定标题栏（替代 SliverAppBar pinned）。
                 Positioned(
                   left: 0,
                   right: 0,
                   top: 0,
-                  child: IgnorePointer(
-                    ignoring: !_collapsed,
-                    child: AnimatedOpacity(
-                      opacity: _collapsed ? 1 : 0,
-                      duration: const Duration(milliseconds: 160),
-                      child: Container(
-                        height: topInset + _barHeight,
-                        padding: EdgeInsets.only(top: topInset),
-                        decoration: BoxDecoration(
-                          color: tokens.bgCanvas,
-                          border: Border(
-                            bottom: BorderSide(color: tokens.hairline),
-                          ),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          route.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.sans(
-                            size: 14,
-                            weight: FontWeight.w600,
-                            color: tokens.inkPrimary,
-                          ),
-                        ),
-                      ),
-                    ),
+                  child: RouteDetailCollapsedBar(
+                    tokens: tokens,
+                    topInset: topInset,
+                    barHeight: _barHeight,
+                    collapsed: _collapsed,
+                    routeName: route.name,
                   ),
                 ),
                 Positioned(top: topInset + 8, left: 12, child: backButton),
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  child: RouteDetailBottomCta(
-                    tokens: tokens,
-                    unlocked: unlocked,
-                    isCompleted: isCompleted,
-                    walkedMeters: walkedMeters,
+                RouteDetailBottomLayer(
+                  tokens: tokens,
+                  route: route,
+                  data: data,
+                  limitNotice: _limitNotice,
+                  starting: _starting,
+                  onStart: () => _handleStart(
                     route: route,
-                    limitNotice: _limitNotice,
-                    starting: _starting,
-                    onStart: () => _handleStart(
-                      route: route,
-                      unlocked: unlocked,
-                      isCompleted: isCompleted,
-                      isPro: appState?.isPro ?? false,
-                    ),
-                    onUpgrade: () => ref
-                        .read(overlayControllerProvider.notifier)
-                        .open(const StoreOverlay()),
+                    unlocked: data.unlocked,
+                    isCompleted: data.isCompleted,
+                    isPro: appState?.isPro ?? false,
                   ),
+                  onUpgrade: _openStore,
                 ),
               ],
             ),
@@ -439,6 +230,44 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet>
         ),
       ),
     );
+  }
+
+  void _openStore() {
+    ref.read(overlayControllerProvider.notifier).open(const StoreOverlay());
+  }
+
+  void _close() {
+    ref
+        .read(overlayControllerProvider.notifier)
+        .closeIfContains<RouteDetailOverlay>();
+  }
+
+  Future<void> _focusMilestone(Route route, Milestone milestone) async {
+    final TrackPosition position = getPositionAtMeters(
+      buildCumulativeTrack(route.coordinates, route.distanceKm),
+      milestone.km * 1000,
+    );
+    // P0：先把地图滚入视口再定位，否则用户看不到定位结果
+    // （地图在里程碑上方，常已滚出屏幕）。
+    final BuildContext? mapContext = _mapCardKey.currentContext;
+    if (mapContext != null) {
+      await Scrollable.ensureVisible(
+        mapContext,
+        duration: const Duration(milliseconds: 240),
+        curve: Curves.easeOut,
+        alignment: 0.12,
+      );
+    }
+    if (!mounted) return;
+    setState(() {
+      _focusNonce += 1;
+      _focusTarget = MapFocusTarget(
+        lat: position.lat,
+        lng: position.lng,
+        zoom: 13,
+        nonce: _focusNonce,
+      );
+    });
   }
 
   Future<void> _handleStart({
