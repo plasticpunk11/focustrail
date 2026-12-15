@@ -1,7 +1,25 @@
 # FocusTrail Flutter
 
-FocusTrail 的 Flutter 移动端实现，对应 Web 版 `../src`（React 19 + Vite + TypeScript）。
-工程规范与验收依据见 `../docs/flutter-migration-plan.md`。
+FocusTrail 的 Flutter 移动端实现，也是产品的功能真源。工程规范与验收依据见
+`../docs/flutter-migration-plan.md`。
+
+## 两条 web 的关系（先读这个）
+
+仓库里有两个 web，职责不同，不要混淆：
+
+| 路径 | 角色 | 生命周期 |
+|---|---|---|
+| `focustrail_flutter/web/` | Flutter web 构建目标，**开发期预览通道**（W-1） | 持续使用 |
+| `web/`（仓库根，Next.js 16） | **上线网页版**（SEO + 下载转化），Flutter v1 冻结后移植 | 已入库，移植期转正 |
+
+- 预览一律走 Flutter web（`tool\use-flutter.cmd run -d chrome`），与移动端同一份 Dart、
+  同一套动效；3D 地形在 web 上复用 `assets/webview/focus_map.html`（W-3），与真机同源。
+- `web/` 在移植前**只跟随数据（`node web/scripts/sync-data.mjs`）并保持可构建，不新增功能**（W-4），
+  避免同一需求写两遍。移植时以 `../docs/navigation-motion-spec.md` 为唯一动效真源做对拍（W-5）；
+  3D 因共享 HTML 无需对拍。
+- 预览盲区（已知、不影响开发效率）：`providers_web` 为内存态、不持久化，持久化/迁移类改动
+  需在真机或集成测试验证。
+- `../src`（旧 React 19 + Vite 版）已删除，历史副本在 `.box-agent-scratch/`，不是当前工程。
 
 ## 环境锁定（Phase 0，2026-11-21）
 
@@ -48,8 +66,11 @@ lib/
 ├── data/           # drift、repository、seed（Phase 1）
 ├── shared/         # 跨 feature 业务共享层（地图、绘制）
 ├── features/       # 仅 ui/ + controller/，每个 feature 附 README
-└── dev/            # Phase 0 验收页（主题基线、地图冒烟），后续可删除
+└── dev/            # 地图样式冒烟工具 + 独立入口（web_map_smoke_main.dart）
 ```
+
+> 测试专用实现（主题预览页、Web 统计对拍参照物、主题开关）已迁至 `test/support/`，
+> `lib/` 下不再有测试基准代码（P1-4）。
 
 ## 运行
 
@@ -57,25 +78,33 @@ lib/
 
 ```bash
 flutter pub get
-flutter run -d chrome          # Web 预览（需要浏览器支持 WebGL2）
+tool\use-flutter.cmd run -d chrome   # W-1：固定 3.47.9 的 Web 预览（需 WebGL2）
 flutter run -d <android-device>
 flutter analyze
 flutter test
-node tool/run_gates.mjs          # 全量门禁；--skip-builds 跳过 Web/APK 构建
+node tool/run_gates.mjs          # 提交前全量门禁；--skip-builds 跳过 Web/APK 构建
 node tool/run_gates.mjs --smoke  # 日常快速门禁；聚焦导航/主题冒烟，跳过 Golden 与构建
 node tool/run_gates.mjs --skip-builds --skip-golden # 全量非 Golden 测试，不构建
 ```
 
+**验证节奏（P0-4）**：日常改动只跑 `--smoke`（目标 <60s），提交前才跑全量门禁。
+基线数据见 `../docs/dx-baseline.md`（`node tool/measure_dx.mjs` 可复测）。
+
+**改文案（ARB）时**：`lib/l10n/arb/` 有 4 份真实语言 + 1 份伪语言。改完 ARB 必须在
+**同一提交**里跑 `dart run tool/i18n.dart pseudo` 再 `flutter gen-l10n` 重新生成
+`lib/l10n/generated/`；生成物已标记 `linguist-generated`，review 默认折叠。
+
 Web 预览为验收辅助目标，不列入上架范围。Maplibre 在 Web 上由插件自动加载
 MapLibre GL JS（无需修改 `web/index.html`）；瓦片与字体来自 OpenFreeMap，
-需要联网。
+需要联网。专注页 3D 地形走 `assets/webview/focus_map.html`（W-3 单一真源）。
 
 ## 资产
 
-- `assets/fonts/`：5 款字体（变量字体 TTF）及 OFL 许可证。Noto Sans SC / Noto Serif SC
-  为完整字符集（16.9 MB / 24.0 MB），Phase 9 视包体需要做子集化。
-- `assets/images/`：46 张 jpg（路线封面、照片、启动图），从 Web 版 `src/assets/images` 复制，
-  新增路线封面由 `../tools/` 下的管线生成。
+- `assets/fonts/`：UI 字体已按语言子集化（Noto Sans/Serif 的 SC/TC/JP），配套 OFL 许可证；
+  Noto Serif SC 只保留全量版（`assets/journal/fonts/`，子集码位被其完全包含，P1-1）。
+  字体族命名、使用范围与回退链见 `pubspec.yaml` 注释与 `AppFonts.applyLocale`。
+  journal 手写/活泼/复古三款装饰体随包，避免系统回退造成 iOS/Android 字形差异。
+- `assets/images/`：46 张 jpg（路线封面、照片、启动图），由 `../tools/` 下的管线生成。
 - `assets/mapstyles/`：由 `../tools/stylegen.mjs` 从 OpenFreeMap Liberty 派生：
   `soft_dark` / `soft_light`（探索等，扁平圆润）/ `nav_dark` / `nav_light`（专注页 3D 导航）。
   运行底图为 GoMap 家族 `gomap_light` / `gomap_dark`（唯一样式，随主题深浅切换），
