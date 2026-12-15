@@ -1,0 +1,277 @@
+import 'package:flutter/widgets.dart' hide Route;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/text_styles.dart';
+import '../../../../core/utils/format.dart';
+import '../../../../core/widgets/app_pressable.dart';
+import '../../../../domain/models/enums.dart';
+import '../../../../domain/models/milestone.dart';
+import '../../../../domain/models/route.dart';
+import '../../../../domain/services/track_geometry.dart';
+import '../../../../l10n/generated/app_localizations.dart';
+
+/// 沿途里程碑时间线：轨迹插值海拔前缀 + 已达/下一站状态。
+class RouteDetailMilestoneTimeline extends StatelessWidget {
+  const RouteDetailMilestoneTimeline({
+    super.key,
+    required this.route,
+    required this.walkedMeters,
+    required this.tokens,
+    required this.onTap,
+  });
+
+  final Route route;
+  final double walkedMeters;
+  final DesignTokens tokens;
+  final ValueChanged<Milestone> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    // 海拔前缀由轨迹插值统一计算，note 文案不再内嵌海拔（四语数据已清理）。
+    final CumulativeTrack track = buildCumulativeTrack(
+      route.coordinates,
+      route.distanceKm,
+    );
+    int nextIndex = -1;
+    for (int i = 0; i < route.milestones.length; i += 1) {
+      if (walkedMeters < route.milestones[i].km * 1000 - 1) {
+        nextIndex = i;
+        break;
+      }
+    }
+    return Container(
+      decoration: BoxDecoration(
+        color: tokens.bgSurface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: tokens.hairline),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
+        children: <Widget>[
+          Positioned(
+            left: 27,
+            top: 30,
+            bottom: 30,
+            child: Container(width: 1, color: tokens.hairline),
+          ),
+          Column(
+            children: <Widget>[
+              for (int i = 0; i < route.milestones.length; i += 1)
+                RouteDetailMilestoneRow(
+                  milestone: route.milestones[i],
+                  noteText:
+                      '${getPositionAtMeters(track, route.milestones[i].km * 1000).ele.round()} m'
+                      ' · ${route.milestones[i].note}',
+                  reached: walkedMeters >= route.milestones[i].km * 1000 - 1,
+                  isNext: i == nextIndex,
+                  focusRemaining: i == nextIndex && walkedMeters > 0
+                      ? l10n.exploreFocusRemaining(
+                          formatDurationCompact(
+                            (route.milestones[i].km * 1000 - walkedMeters) /
+                                kMetersPerFocusMinute *
+                                60,
+                          ),
+                        )
+                      : null,
+                  tokens: tokens,
+                  onTap: () => onTap(route.milestones[i]),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class RouteDetailMilestoneRow extends StatelessWidget {
+  const RouteDetailMilestoneRow({
+    super.key,
+    required this.milestone,
+    required this.noteText,
+    required this.reached,
+    required this.isNext,
+    required this.tokens,
+    required this.onTap,
+    this.focusRemaining,
+  });
+
+  final Milestone milestone;
+  final String noteText;
+  final bool reached;
+  final bool isNext;
+  final DesignTokens tokens;
+  final VoidCallback onTap;
+
+  /// 进行中状态下「下一站」的专注倒计时副文案（规格 §3.2E）。
+  final String? focusRemaining;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final String distanceLabel = milestone.km <= 0
+        ? l10n.exploreMilestoneStart
+        : '${milestone.km.toStringAsFixed(1)} km';
+    final String? badge = isNext
+        ? (milestone.isFinish
+              ? l10n.exploreMilestoneFinish
+              : l10n.exploreMilestoneNext)
+        : (milestone.isFinish ? l10n.exploreMilestoneFinish : null);
+    return AppPressable(
+      onTap: onTap,
+      semanticsLabel: l10n.exploreMilestoneSemantics(
+        milestone.name,
+        distanceLabel,
+      ),
+      excludeChildSemantics: true,
+      pressedScale: 1,
+      pressedColor: tokens.bgElevated.withValues(alpha: 0.6),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            SizedBox(
+              width: 26,
+              child: Center(
+                child: Container(
+                  width: 22,
+                  height: 22,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: reached
+                        ? tokens.ctaBg
+                        : (isNext
+                              ? tokens.ctaBg.withValues(alpha: 0.12)
+                              : tokens.bgSurface),
+                    border: Border.all(
+                      color: reached
+                          ? const Color(0x00000000)
+                          : (isNext ? tokens.ctaBg : tokens.hairline),
+                      width: isNext ? 1.6 : 1,
+                    ),
+                  ),
+                  child: Icon(
+                    reached ? LucideIcons.check : _milestoneIcon(milestone),
+                    size: reached ? 12 : 11,
+                    color: reached
+                        ? tokens.ctaInk
+                        : (isNext ? tokens.inkPrimary : tokens.inkMuted),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: Text(
+                          milestone.name,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTextStyles.sans(
+                            size: 14,
+                            weight: FontWeight.w500,
+                            color: tokens.inkPrimary,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        distanceLabel,
+                        style: AppTextStyles.mono(
+                          size: 12,
+                          color: tokens.inkMuted,
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      // P0：行内「可定位」affordance，替代「点节点定位」黑话。
+                      Icon(
+                        LucideIcons.mapPin,
+                        size: 12,
+                        color: tokens.inkMuted,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 2),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      if (badge != null) ...<Widget>[
+                        Container(
+                          margin: const EdgeInsets.only(top: 1),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: isNext && !reached
+                                ? tokens.ctaBg
+                                : tokens.bgElevated.withValues(alpha: 0.6),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Text(
+                            badge,
+                            style: AppTextStyles.sans(
+                              size: 11.5,
+                              weight: FontWeight.w600,
+                              color: isNext && !reached
+                                  ? tokens.ctaInk
+                                  : tokens.inkMuted,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                      ],
+                      Expanded(
+                        child: Text(
+                          noteText,
+                          style: AppTextStyles.sans(
+                            size: 12.5,
+                            height: 1.55,
+                            color: tokens.inkSecondary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (focusRemaining != null) ...<Widget>[
+                    const SizedBox(height: 4),
+                    Text(
+                      focusRemaining!,
+                      style: AppTextStyles.mono(
+                        size: 11.5,
+                        color: tokens.inkSecondary,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+IconData _milestoneIcon(Milestone milestone) {
+  if (milestone.isFinish) return LucideIcons.flag;
+  switch (milestone.icon) {
+    case MilestoneIcon.start:
+      return LucideIcons.flag;
+    case MilestoneIcon.village:
+      return LucideIcons.house;
+    case MilestoneIcon.camp:
+      return LucideIcons.tent;
+    case MilestoneIcon.pass:
+      return LucideIcons.mountain;
+    case MilestoneIcon.peak:
+      return LucideIcons.mountainSnow;
+  }
+}
