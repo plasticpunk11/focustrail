@@ -1,0 +1,735 @@
+// `trail_map.dart` 的覆盖层 widget part：徽标/图钉/徒步者/队友/控件等自绘组件。
+part of 'trail_map.dart';
+
+class _ProjectedMarker {
+  const _ProjectedMarker({required this.spec, required this.offset});
+
+  final TrailMarkerSpec spec;
+  final Offset offset;
+}
+
+/// 聚合簇（30px 白圆 + 数量），点击放大两级。
+class _ClusterMarker extends StatelessWidget {
+  const _ClusterMarker({required this.label, required this.palette});
+
+  final String label;
+  final TrailPalette palette;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color background = palette.isDarkSurface
+        ? const Color(0xFF1C1C1E)
+        : const Color(0xFFFFFFFF);
+    final Color foreground = palette.isDarkSurface
+        ? const Color(0xFFFFFFFF)
+        : palette.strokePrimary;
+    return Container(
+      width: 30,
+      height: 30,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: background,
+        shape: BoxShape.circle,
+        border: Border.all(color: palette.labelBorder),
+        boxShadow: <BoxShadow>[
+          BoxShadow(
+            color: const Color(0xFF000000).withValues(alpha: 0.18),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Text(
+        label,
+        style: AppTextStyles.mono(
+          size: 11,
+          weight: FontWeight.w600,
+          color: foreground,
+        ),
+      ),
+    );
+  }
+}
+
+/// 控件让位壳：拖动地图时 220ms 淡出并禁止点击。
+class _ControlsShell extends StatelessWidget {
+  const _ControlsShell({required this.hidden, required this.child});
+
+  final bool hidden;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      ignoring: hidden,
+      child: AnimatedOpacity(
+        opacity: hidden ? 0 : 1,
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOut,
+        child: child,
+      ),
+    );
+  }
+}
+
+/// 探索页 40px 圆形工具钮（图层 / 全球全览）。
+class _CircleToolbarButton extends StatelessWidget {
+  const _CircleToolbarButton({
+    required this.tokens,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final DesignTokens tokens;
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: label,
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: Container(
+          width: 40,
+          height: 40,
+          decoration: BoxDecoration(
+            color: tokens.bgSurface.withValues(alpha: 0.9),
+            shape: BoxShape.circle,
+            border: Border.all(color: tokens.hairline),
+            boxShadow: <BoxShadow>[
+              BoxShadow(
+                color: const Color(0xFF000000).withValues(alpha: 0.1),
+                blurRadius: 12,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Icon(icon, size: 16, color: tokens.inkPrimary),
+        ),
+      ),
+    );
+  }
+}
+
+/// 起点：白晕 + 黑点（放大后仍清晰、不抢镜）。已完成的内点为空心环。
+class _StartDot extends StatelessWidget {
+  const _StartDot({
+    required this.size,
+    required this.completed,
+    required this.palette,
+  });
+
+  final double size;
+  final bool completed;
+  final TrailPalette palette;
+
+  @override
+  Widget build(BuildContext context) {
+    const Color dot = Color(0xFF0B0B0C);
+    final Color halo = palette.isDarkSurface
+        ? const Color(0xFFFFFFFF)
+        : const Color(0xFFFFFFFF);
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: halo,
+        boxShadow: <BoxShadow>[
+          BoxShadow(
+            color: const Color(0xFF000000).withValues(alpha: 0.18),
+            blurRadius: 4,
+            offset: const Offset(0, 1),
+          ),
+        ],
+      ),
+      child: Center(
+        child: Container(
+          width: size * 0.5,
+          height: size * 0.5,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: completed ? halo : dot,
+            border: completed ? Border.all(color: dot, width: 1.4) : null,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 终点：细杆三角小旗（形状天然区别于圆点）。
+class _FinishFlag extends StatelessWidget {
+  const _FinishFlag({required this.size, required this.palette});
+
+  final double size;
+  final TrailPalette palette;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: size,
+      height: size * 1.25,
+      child: CustomPaint(
+        painter: _FinishFlagPainter(
+          color: const Color(0xFF0B0B0C),
+          halo: palette.isDarkSurface
+              ? const Color(0xFFFFFFFF)
+              : const Color(0xFFFFFFFF),
+        ),
+      ),
+    );
+  }
+}
+
+class _FinishFlagPainter extends CustomPainter {
+  const _FinishFlagPainter({required this.color, required this.halo});
+
+  final Color color;
+  final Color halo;
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    final double px = s.width * 0.30;
+    final Paint haloStroke = Paint()
+      ..color = halo
+      ..strokeWidth = 4
+      ..strokeCap = StrokeCap.round
+      ..style = PaintingStyle.stroke;
+    final Paint pole = Paint()
+      ..color = color
+      ..strokeWidth = 1.8
+      ..strokeCap = StrokeCap.round
+      ..style = PaintingStyle.stroke;
+    canvas.drawLine(
+      Offset(px, s.height * 0.10),
+      Offset(px, s.height * 0.92),
+      haloStroke,
+    );
+    canvas.drawLine(
+      Offset(px, s.height * 0.10),
+      Offset(px, s.height * 0.92),
+      pole,
+    );
+    final Path flag = Path()
+      ..moveTo(px, s.height * 0.08)
+      ..lineTo(s.width * 0.92, s.height * 0.22)
+      ..lineTo(px, s.height * 0.36)
+      ..close();
+    canvas.drawPath(
+      flag,
+      Paint()
+        ..color = halo
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..strokeJoin = StrokeJoin.round,
+    );
+    canvas.drawPath(flag, Paint()..color = color);
+  }
+
+  @override
+  bool shouldRepaint(_FinishFlagPainter old) =>
+      old.color != color || old.halo != halo;
+}
+
+/// 环线：单点「起止合一」——白晕圆 + 环箭头 + 中心点。
+class _LoopMarker extends StatelessWidget {
+  const _LoopMarker({required this.size, required this.palette});
+
+  final double size;
+  final TrailPalette palette;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: size,
+      height: size,
+      child: CustomPaint(
+        painter: _LoopPainter(
+          color: const Color(0xFF0B0B0C),
+          halo: palette.isDarkSurface
+              ? const Color(0xFFFFFFFF)
+              : const Color(0xFFFFFFFF),
+        ),
+      ),
+    );
+  }
+}
+
+class _LoopPainter extends CustomPainter {
+  const _LoopPainter({required this.color, required this.halo});
+
+  final Color color;
+  final Color halo;
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    final Offset center = Offset(s.width / 2, s.height / 2);
+    canvas.drawCircle(center, s.width * 0.5, Paint()..color = halo);
+    final double ar = s.width * 0.34;
+    final Paint arcPaint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = s.width * 0.09
+      ..strokeCap = StrokeCap.round;
+    canvas.drawArc(
+      Rect.fromCircle(center: center, radius: ar),
+      math.pi * 0.15,
+      math.pi * 1.6,
+      false,
+      arcPaint,
+    );
+    final double ax = center.dx + ar * math.cos(math.pi * 0.15);
+    final double ay = center.dy + ar * math.sin(math.pi * 0.15);
+    final Path tri = Path()
+      ..moveTo(ax + s.width * 0.10, ay)
+      ..lineTo(ax - s.width * 0.02, ay - s.width * 0.09)
+      ..lineTo(ax - s.width * 0.02, ay + s.width * 0.09)
+      ..close();
+    canvas.drawPath(tri, Paint()..color = color);
+    canvas.drawCircle(center, s.width * 0.11, Paint()..color = color);
+  }
+
+  @override
+  bool shouldRepaint(_LoopPainter old) =>
+      old.color != color || old.halo != halo;
+}
+
+/// 全球视角地区入口胶囊：白底 + 地区名 + 条数徽章。
+/// 地区胶囊展示名：按 [TrailMarkerSpec.region] 的稳定 id 解析 `mapRegion*` ARB 键。
+///
+/// `region == null` 的国家胶囊直接用 [TrailMarkerSpec.label]——那条路径的文案
+/// 来自内容覆盖层，已按当前 locale 翻译过。
+String _regionCapsuleLabel(AppLocalizations l10n, TrailMarkerSpec spec) {
+  switch (spec.region) {
+    case MapRegion.china:
+      return l10n.mapRegionChina;
+    case MapRegion.japan:
+      return l10n.mapRegionJapan;
+    case MapRegion.northAmerica:
+      return l10n.mapRegionNorthAmerica;
+    case MapRegion.europe:
+      return l10n.mapRegionEurope;
+    case MapRegion.oceania:
+      return l10n.mapRegionOceania;
+    case MapRegion.southAmerica:
+      return l10n.mapRegionSouthAmerica;
+    case MapRegion.africa:
+      return l10n.mapRegionAfrica;
+    case MapRegion.himalaya:
+      return l10n.mapRegionHimalaya;
+    case null:
+      return spec.label ?? '';
+  }
+}
+
+class _RegionCapsule extends StatelessWidget {
+  const _RegionCapsule({
+    required this.name,
+    required this.count,
+    required this.palette,
+  });
+
+  final String name;
+  final int count;
+  final TrailPalette palette;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color halo = palette.isDarkSurface
+        ? const Color(0xFFFFFFFF)
+        : const Color(0xFFFFFFFF);
+    final Color ink = palette.isDarkSurface
+        ? const Color(0xFFF4F4F2)
+        : const Color(0xFF0B0B0C);
+    return Container(
+      padding: const EdgeInsets.only(left: 12, right: 8, top: 6, bottom: 6),
+      decoration: BoxDecoration(
+        color: halo,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: ink.withValues(alpha: 0.12)),
+        boxShadow: <BoxShadow>[
+          BoxShadow(
+            color: const Color(0xFF000000).withValues(alpha: 0.14),
+            blurRadius: 10,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Text(
+            name,
+            style: AppTextStyles.sans(
+              size: 12.5,
+              weight: FontWeight.w600,
+              height: 1.1,
+              color: ink,
+            ),
+          ),
+          const SizedBox(width: 6),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+            decoration: BoxDecoration(
+              color: ink,
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              '$count',
+              style: AppTextStyles.mono(size: 10.5, height: 1.2, color: halo),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LabelBadge extends StatelessWidget {
+  const _LabelBadge({
+    required this.label,
+    required this.palette,
+    this.meta,
+    this.glyph,
+    this.glyphColor,
+    this.highlighted = false,
+  });
+
+  final String label;
+  final String? meta;
+  final String? glyph;
+  final Color? glyphColor;
+  final TrailPalette palette;
+  final bool highlighted;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color background = highlighted
+        ? palette.strokePrimary
+        : palette.labelSurface;
+    final Color textColor = highlighted
+        ? (palette.isDarkSurface
+              ? const Color(0xFF0A0A0B)
+              : const Color(0xFFFFFFFF))
+        : palette.labelText;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: highlighted ? palette.strokePrimary : palette.labelBorder,
+        ),
+        boxShadow: <BoxShadow>[
+          BoxShadow(
+            color: const Color(0xFF000000).withValues(alpha: 0.26),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          if (glyph != null) ...<Widget>[
+            Text(
+              glyph!,
+              style: AppTextStyles.sans(
+                size: 9,
+                height: 1.2,
+                color: highlighted ? textColor : glyphColor,
+              ),
+            ),
+            const SizedBox(width: 4),
+          ],
+          Text(
+            label,
+            maxLines: 1,
+            style: AppTextStyles.sans(
+              size: 10,
+              weight: FontWeight.w600,
+              height: 1.2,
+              color: textColor,
+            ),
+          ),
+          if (meta != null) ...<Widget>[
+            const SizedBox(width: 4),
+            Text(
+              meta!,
+              style: AppTextStyles.mono(
+                size: 9,
+                height: 1.2,
+                color: textColor.withValues(alpha: 0.7),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _HikerMarker extends StatelessWidget {
+  const _HikerMarker({required this.pulse, required this.palette});
+
+  final Animation<double> pulse;
+  final TrailPalette palette;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 28,
+      height: 28,
+      child: AnimatedBuilder(
+        animation: pulse,
+        builder: (BuildContext context, Widget? child) {
+          final double t = pulse.value;
+          return Stack(
+            alignment: Alignment.center,
+            children: <Widget>[
+              Transform.scale(
+                scale: 1 + t * 0.85,
+                child: Opacity(
+                  opacity: (1 - t) * 0.72,
+                  child: Container(
+                    width: 26,
+                    height: 26,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: palette.strokePrimary,
+                        width: 2,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              child!,
+            ],
+          );
+        },
+        child: Container(
+          width: 14,
+          height: 14,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: palette.strokePrimary,
+            border: Border.all(
+              color: palette.isDarkSurface
+                  ? const Color(0xFF0A0A0B)
+                  : const Color(0xFFFFFFFF),
+              width: 2.5,
+            ),
+            boxShadow: <BoxShadow>[
+              BoxShadow(
+                color: const Color(0xFF000000).withValues(alpha: 0.45),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TeammateMarker extends StatelessWidget {
+  const _TeammateMarker({required this.spec, required this.tokens});
+
+  final TrailMarkerSpec spec;
+  final DesignTokens tokens;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isSelf = spec.isSelf;
+    final String statusKey = spec.statusKey ?? 'focusing';
+    final bool resting = statusKey == 'resting';
+    final bool offline = statusKey == 'offline';
+    final bool arrived = statusKey == 'arrived';
+    final bool joined = statusKey == 'joined';
+
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final String baseName = spec.label ?? '';
+    String name = baseName;
+    if (resting) name = l10n.mapTeammateLabelResting(baseName);
+    if (offline) name = l10n.mapTeammateLabelOffline(baseName);
+    if (joined) name = l10n.mapTeammateLabelJoined(baseName);
+
+    Widget avatar = PartyAvatar(
+      avatarId: spec.avatarId ?? (isSelf ? 'dark' : 'soft'),
+      size: 34,
+      semanticsLabel: name,
+    );
+    if (resting) {
+      avatar = Opacity(opacity: 0.62, child: avatar);
+    } else if (offline) {
+      avatar = Opacity(
+        opacity: 0.5,
+        child: ColorFiltered(
+          colorFilter: const ColorFilter.matrix(<double>[
+            0.2126, 0.7152, 0.0722, 0, 0, //
+            0.2126, 0.7152, 0.0722, 0, 0, //
+            0.2126, 0.7152, 0.0722, 0, 0, //
+            0, 0, 0, 1, 0, //
+          ]),
+          child: avatar,
+        ),
+      );
+    }
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Stack(
+          clipBehavior: Clip.none,
+          children: <Widget>[
+            Container(
+              padding: const EdgeInsets.all(1.6),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: isSelf ? tokens.ctaBg : tokens.bgSurface,
+                border: Border.all(
+                  color: resting ? tokens.inkMuted : tokens.inkPrimary,
+                  width: 1.6,
+                ),
+                boxShadow: <BoxShadow>[
+                  BoxShadow(
+                    color: const Color(0xFF000000).withValues(alpha: 0.16),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: avatar,
+            ),
+            if (arrived)
+              Positioned(
+                top: -3,
+                right: -3,
+                child: Container(
+                  width: 14,
+                  height: 14,
+                  decoration: BoxDecoration(
+                    color: tokens.ctaBg,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: tokens.bgSurface, width: 1.5),
+                  ),
+                  child: Icon(LucideIcons.check, size: 8, color: tokens.ctaInk),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
+          decoration: BoxDecoration(
+            color: isSelf
+                ? tokens.ctaBg
+                : tokens.bgSurface.withValues(alpha: 0.92),
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: isSelf ? tokens.ctaBg : tokens.hairline),
+            boxShadow: <BoxShadow>[
+              BoxShadow(
+                color: const Color(0xFF000000).withValues(alpha: 0.12),
+                blurRadius: 6,
+                offset: const Offset(0, 2),
+              ),
+            ],
+          ),
+          child: Text(
+            name,
+            style: AppTextStyles.sans(
+              size: 9.5,
+              weight: FontWeight.w600,
+              color: isSelf ? tokens.ctaInk : tokens.inkPrimary,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _Chip extends StatelessWidget {
+  const _Chip({required this.label, required this.tokens});
+
+  final String label;
+  final DesignTokens tokens;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: tokens.bgSurface.withValues(alpha: 0.85),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: tokens.hairline),
+      ),
+      child: Text(
+        label,
+        style: AppTextStyles.sans(size: 10, color: tokens.inkMuted),
+      ),
+    );
+  }
+}
+
+class _ZoomControls extends StatelessWidget {
+  const _ZoomControls({
+    required this.tokens,
+    required this.onZoomIn,
+    required this.onZoomOut,
+    required this.showGlobe,
+    required this.onGlobe,
+  });
+
+  final DesignTokens tokens;
+  final VoidCallback onZoomIn;
+  final VoidCallback onZoomOut;
+  final bool showGlobe;
+  final VoidCallback onGlobe;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    Widget button(IconData icon, String label, VoidCallback onTap) => Semantics(
+      button: true,
+      label: label,
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: SizedBox(
+          width: 36,
+          height: 36,
+          child: Icon(icon, size: 16, color: tokens.inkPrimary),
+        ),
+      ),
+    );
+
+    return Container(
+      decoration: BoxDecoration(
+        color: tokens.bgSurface.withValues(alpha: 0.9),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: tokens.hairline),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          button(LucideIcons.plus, l10n.mapZoomIn, onZoomIn),
+          Container(height: 1, color: tokens.hairline),
+          button(LucideIcons.minus, l10n.mapZoomOut, onZoomOut),
+          if (showGlobe) ...<Widget>[
+            Container(height: 1, color: tokens.hairline),
+            button(LucideIcons.globe, l10n.mapGlobalOverview, onGlobe),
+          ],
+        ],
+      ),
+    );
+  }
+}
