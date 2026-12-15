@@ -358,8 +358,10 @@ git diff --exit-code -- lib/l10n/arb/app_zh_XA.arb
 
 review 端则靠 S1 的 `linguist-generated=true` 折叠。
 
+**状态（2026-12-15）**：已落地 `.github/workflows/flutter-ci.yml` 的「Pseudo localization up to date」步骤；首次启用即发现并刷新 `app_zh_XA.arb` 与 `app_localizations_zh.dart` 的 9 处漂移。
+
 **S4｜治理 key 数量（唯一能真正减小生成物的办法）。**
-1,069 个 key 里是否存在重复语义（如多个页面各自的 "取消/确认/完成"）？合并 `common*` 复用可以把生成物规模降下来，同时减少 4 份语言的同步工作量。这是内容治理，需要一次盘点，收益是长期的。
+4. 治理 key 数量（唯一能真正减小生成物的办法）。**已盘点，未直接合并**：见 `docs/i18n-key-audit.md`——4 语言各 1,069 个 key，跨语言完全一致的重复 26 组 / 31 个冗余 key（全合并 `1069→1038`，−2.9%）；其中 A 类高置信 14 组 / 16 键、B 类需语境确认 12 组 / 15 键。后续按批次合并并同步调用点，合并时同提交刷新伪语言与生成物。
 
 **明确不做：** 按 feature 拆多套 delegate（S1–S3 已覆盖 90% 的痛点，S4 覆盖剩余部分，而拆分带来的归属判断成本会长期存在）。
 
@@ -453,6 +455,8 @@ review 端则靠 S1 的 `linguist-generated=true` 折叠。
 | P1-5 | 工作区隔离 | 把 `web/`、`output/`、`.box-agent-scratch/`、`node_modules/` 加入 `.vscode/settings.json` 的 `files.watcherExclude` / `search.exclude`（`src/` 已删，不用再加） | 全局搜索不再命中 node_modules 与副本 | 无 |
 | P1-6 | 保守的受影响测试选择（`--changed`，可选） | 不先写手工 feature→test 映射。先用 import 关系 + 测试目录约定做**保守选择**：变更在 `features/<x>` → 跑 `test/features/<x>`（存在时）+ `test/widget_test.dart`；变更触及 `app/core/data/domain/l10n/shared` 或映射不到 → 直接全量。上线前回放历史提交验证 **0 漏检**；做不到就不启用，只保留 `--smoke` + 全量 | 单 feature 改动验证 < 90s；回放 0 漏检；不满足则明确不交付 | 中。启发式误判会导致漏测，宁可不做 |
 | P1-7 | 文档与规则同步 | ① README 首行改成真实结构（`web/` 是完成后移植的上线网页版；`focustrail_flutter/web/` 只做预览；W-4 移植前不加功能），删掉已不存在的 `../src` 描述；② README/AGENTS 写清：改 ARB → `dart run tool/i18n.dart pseudo` + `flutter gen-l10n` → 同提交；日常用 `tool\use-flutter.cmd` 与 `--smoke`，提交前全量 | 文档可查、与仓库一致 | 无 |
+
+> **P1 状态（2026-12-15）**：P1-1～P1-5、P1-7 已完成（根级 `AGENTS.md` 已补齐，并与 `focustrail_flutter/README.md` 对齐）；P1-6 `--changed` 评估后明确不启用。
 
 ### P2｜降变更扇出与认知负荷（2–3 周，需设计）
 
@@ -851,7 +855,7 @@ find lib -name "*.dart" ! -name "*.g.dart" ! -path "*/l10n/generated/*" -exec wc
 cd focustrail_flutter && python ../.box-agent-scratch/fnscan.py lib
 ```
 
-若长期使用，建议移到 `tool/fn_scan.dart` 并纳入门禁（阈值：单函数 >200 行告警）。
+若长期使用，建议移到 `tool/fn_scan.dart` 并纳入门禁（阈值：单函数 >200 行告警）。**已落地（2026-12-15）**：`tool/fn_scan.dart` 已加入 `run_gates.mjs` 的 `fn-scan` 步骤（>200 行告警、不阻断）；当前 5 个函数超过 200 行。
 
 ### A.5 验证 l10n 拆分的收益前提
 
