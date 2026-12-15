@@ -1,0 +1,31 @@
+{
+  "name": "focustrail-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "sync-data": "node scripts/sync-data.mjs",
+    "gen-assets": "node scripts/gen-assets.mjs",
+    "gen-fonts": "node scripts/gen-fonts.mjs",
+    "gen-og": "node scripts/gen-og.mjs",
+    "prebuild": "npm run sync-data && npm run gen-assets && npm run gen-fonts && node scripts/gen-og.mjs && node scripts/copy-worker.mjs && node scripts/copy-audio.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "node scripts/preview.mjs",
+    "deploy": "wrangler pages deploy out --project-name focustrail-web"
+  },
+  "dependencies": {
+    "maplibre-gl": "6.21.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "puppeteer-core": "^26.0.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^4.0.0"
+  }
+}

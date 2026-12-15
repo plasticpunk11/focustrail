@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+.wrangler/
+.shots/
+public/maplibre/
+*.tsbuildinfo
+.DS_Store

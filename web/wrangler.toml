@@ -1,0 +1,8 @@
+name = "focustrail-web"
+pages_build_output_dir = "out"
+compatibility_date = "2026-12-01"
+
+# Cloudflare Pages 纯静态部署
+# 首次部署前：npx wrangler login （浏览器授权，无需手动贴 API Token）
+# 然后：npm run build && npm run deploy
+# 本地预览：npm run preview  ->  http://localhost:4173
