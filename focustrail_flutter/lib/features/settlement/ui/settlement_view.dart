@@ -20,8 +20,10 @@ import '../../../core/widgets/app_spinner.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/settlement_result.dart';
+import '../../../domain/services/route_progress.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/painting/export.dart';
+import '../../../shared/painting/poster_actions.dart';
 import '../../../shared/painting/share_poster_painter.dart';
 
 /// 结算（全屏页，对齐 `SettlementView.tsx`）。
@@ -35,8 +37,18 @@ class SettlementView extends ConsumerStatefulWidget {
 }
 
 class _SettlementViewState extends ConsumerState<SettlementView> {
-  bool _posterBusy = false;
-  Uint8List? _posterBytes;
+  late final PosterActions _poster = PosterActions(
+    fileNameBase: 'focustrail-${widget.result.route.id}',
+    specBuilder: _posterSpec,
+    onStateChanged: () {
+      if (mounted) setState(() {});
+    },
+    isMounted: () => mounted,
+    showMessage: _showMessage,
+  );
+
+  bool get _posterBusy => _poster.busy;
+  Uint8List? get _posterBytes => _poster.bytes;
 
   SettlementResult get _result => widget.result;
 
@@ -45,11 +57,10 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
     final DesignTokens tokens = context.tokens;
     final AppLocalizations l10n = AppLocalizations.of(context);
     final SettlementResult result = _result;
-    final double progressPct = result.route.totalMeters <= 0
-        ? 0
-        : (result.newWalkedMeters / result.route.totalMeters * 100)
-              .clamp(0.0, 100.0)
-              .toDouble();
+    final double progressPct = routeProgressPct(
+      metersEarned: result.newWalkedMeters,
+      totalMeters: result.route.totalMeters,
+    );
 
     final List<FocusTag> tags =
         ref.watch(focusTagsProvider).valueOrNull ?? const <FocusTag>[];
@@ -109,7 +120,7 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
 
                 posterBusy: _posterBusy,
                 onReplay: _replay,
-                onPoster: _generatePoster,
+                onPoster: _poster.generate,
                 onContinue: _continue,
                 tokens: tokens,
               ),
@@ -120,9 +131,9 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
             _PosterPreview(
               bytes: _posterBytes!,
               busy: _posterBusy,
-              onSave: _savePoster,
-              onShare: _sharePoster,
-              onClose: () => setState(() => _posterBytes = null),
+              onSave: _poster.save,
+              onShare: _poster.share,
+              onClose: _poster.close,
             ),
         ],
       ),
@@ -137,38 +148,46 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
     overlay.open(DepartureConfigOverlay(routeId: _result.route.id));
   }
 
-  Future<void> _generatePoster() async {
-    if (_posterBusy) return;
+  /// 每次海报动作开始时构造：读取当前 locale 与数据，注入 renderer 与文案。
+  PosterActionSpec _posterSpec() {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    setState(() => _posterBusy = true);
-    try {
-      final Uint8List bytes = await renderSharePosterPng(
-        route: _result.route,
-        session: _result.session,
+    final SettlementResult result = _result;
+    return PosterActionSpec(
+      render: () => renderSharePosterPng(
+        route: result.route,
+        session: result.session,
         tagName: _sessionTagName(),
         nickname: displayNickname(
-          AppLocalizations.of(context),
+          l10n,
           ref.read(settingsProvider).valueOrNull?.nickname,
         ),
-        progressPct: _result.route.totalMeters <= 0
-            ? 0
-            : _result.newWalkedMeters / _result.route.totalMeters * 100,
-        journal: _result.newlyGeneratedJournals.isEmpty
+        progressPct: routeProgressPct(
+          metersEarned: result.newWalkedMeters,
+          totalMeters: result.route.totalMeters,
+        ),
+        journal: result.newlyGeneratedJournals.isEmpty
             ? null
-            : _result.newlyGeneratedJournals.first,
+            : result.newlyGeneratedJournals.first,
         date: DateTime.now(),
         l10n: l10n,
-      );
-      if (!mounted) return;
-      setState(() => _posterBytes = bytes);
-    } on Object catch (error) {
-      _showMessage(
-        l10n.settlementPosterFailed(error.toString()),
-        destructive: true,
-      );
-    } finally {
-      if (mounted) setState(() => _posterBusy = false);
-    }
+      ),
+      messages: PosterMessages(
+        generateFailed: (Object error) =>
+            l10n.settlementPosterFailed(error.toString()),
+        saveFailed: (Object error) => l10n.settlementSaveFailed(
+          error is GalleryPermissionDenied
+              ? l10n.galleryPermissionDenied
+              : error.toString(),
+        ),
+        shareFailed: (Object error) =>
+            l10n.settlementShareFailed(error.toString()),
+        saved: l10n.settlementSavedToGallery,
+        shareText: l10n.settlementShareText(
+          result.route.name,
+          formatDistance(result.session.metersEarned),
+        ),
+      ),
+    );
   }
 
   String _sessionTagName() {
@@ -179,57 +198,6 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
       if (tag.id == tagId) return tag.name;
     }
     return AppLocalizations.of(context).settlementDefaultTag;
-  }
-
-  Future<void> _savePoster() async {
-    final Uint8List? bytes = _posterBytes;
-    if (bytes == null || _posterBusy) return;
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    setState(() => _posterBusy = true);
-    try {
-      await savePngToGallery(
-        bytes,
-        name:
-            'focustrail-${_result.route.id}-'
-            '${DateTime.now().millisecondsSinceEpoch}',
-      );
-      _showMessage(l10n.settlementSavedToGallery);
-    } on Object catch (error) {
-      _showMessage(
-        l10n.settlementSaveFailed(
-          error is GalleryPermissionDenied
-              ? l10n.galleryPermissionDenied
-              : error.toString(),
-        ),
-        destructive: true,
-      );
-    } finally {
-      if (mounted) setState(() => _posterBusy = false);
-    }
-  }
-
-  Future<void> _sharePoster() async {
-    final Uint8List? bytes = _posterBytes;
-    if (bytes == null || _posterBusy) return;
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    setState(() => _posterBusy = true);
-    try {
-      await sharePng(
-        bytes,
-        name: 'focustrail-${_result.route.id}',
-        text: l10n.settlementShareText(
-          _result.route.name,
-          formatDistance(_result.session.metersEarned),
-        ),
-      );
-    } on Object catch (error) {
-      _showMessage(
-        l10n.settlementShareFailed(error.toString()),
-        destructive: true,
-      );
-    } finally {
-      if (mounted) setState(() => _posterBusy = false);
-    }
   }
 
   void _continue() {

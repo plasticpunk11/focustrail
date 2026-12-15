@@ -16,9 +16,11 @@ import '../../../core/widgets/app_spinner.dart';
 import '../../../domain/models/party.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/settlement_result.dart';
+import '../../../domain/services/route_progress.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/painting/export.dart';
 import '../../../shared/painting/party_poster_painter.dart';
+import '../../../shared/painting/poster_actions.dart';
 import '../../../shared/party/party_avatar.dart';
 import '../../../shared/party/party_controller.dart';
 
@@ -36,8 +38,18 @@ class PartySettleView extends ConsumerStatefulWidget {
 }
 
 class _PartySettleViewState extends ConsumerState<PartySettleView> {
-  bool _posterBusy = false;
-  Uint8List? _posterBytes;
+  late final PosterActions _poster = PosterActions(
+    fileNameBase: 'focustrail-party-${widget.result.route.id}',
+    specBuilder: _posterSpec,
+    onStateChanged: () {
+      if (mounted) setState(() {});
+    },
+    isMounted: () => mounted,
+    showMessage: _showMessage,
+  );
+
+  bool get _posterBusy => _poster.busy;
+  Uint8List? get _posterBytes => _poster.bytes;
 
   SettlementResult get _result => widget.result;
 
@@ -78,31 +90,61 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
     context.go(AppTab.home.path);
   }
 
-  Future<void> _generatePoster(_PartySummary summary) async {
-    if (_posterBusy) return;
+  /// 每次海报动作开始时构造：重读当前 locale，复用 build 时缓存的摘要。
+  /// 海报按钮只在 party 非空时出现；触发动作时 party 已被 _again/_goHome
+  /// 重置的风险由缓存摘要兜底，避免空指针且保持文案口径一致。
+  PosterActionSpec _posterSpec() {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    setState(() => _posterBusy = true);
-    try {
-      final Uint8List bytes = await renderPartyPosterPng(
+    final PartyState? live = ref.read(partyControllerProvider);
+    final _PartySummary summary = live != null
+        ? _summary(l10n, live)
+        : (_cachedSummary ?? _summary(l10n, _asParty(l10n)));
+    return PosterActionSpec(
+      render: () => renderPartyPosterPng(
         route: _result.route,
         members: summary.posterMembers,
         teamTotalMeters: summary.teamTotalMeters,
         progressPct: summary.progressPct,
         copy: _posterCopy(l10n, summary),
-      );
-      if (!mounted) return;
-      setState(() => _posterBytes = bytes);
-    } on Object catch (error) {
-      if (mounted) {
-        showAppToast(
-          context,
-          message: l10n.partySettlePosterFailed(_errorText(l10n, error)),
-        );
-      }
-    } finally {
-      if (mounted) setState(() => _posterBusy = false);
-    }
+      ),
+      messages: PosterMessages(
+        generateFailed: (Object error) =>
+            l10n.partySettlePosterFailed(_errorText(l10n, error)),
+        saveFailed: (Object error) =>
+            l10n.partySettleSaveFailed(_errorText(l10n, error)),
+        shareFailed: (Object error) =>
+            l10n.partySettleShareFailed(_errorText(l10n, error)),
+        saved: l10n.partySettleSaved,
+        shareText: l10n.partySettleShareText(
+          _result.route.name,
+          formatDistance(summary.teamTotalMeters),
+        ),
+      ),
+    );
   }
+
+  /// 仅作最后兜底：无 live 队伍且无缓存时，造一个只有自己、0 里程的最小队伍。
+  PartyState _asParty(AppLocalizations l10n) => PartyState(
+    room: PartyRoom(
+      id: '',
+      inviteCode: '',
+      routeId: _result.route.id,
+      hostMemberId: '',
+      createdAt: DateTime.now().toUtc(),
+    ),
+    members: <PartyMember>[
+      PartyMember(
+        memberId: 'self',
+        nickname: l10n.settingsDefaultNickname,
+        avatarId: 'dark',
+        isHost: true,
+      ),
+    ],
+    teammates: const <TeammateSnapshot>[],
+    selfMemberId: 'self',
+  );
+
+  _PartySummary? _cachedSummary;
 
   /// 海报文案快照：painter 不读 Locale，由调用方按当前语言解析后传入。
   PartyPosterCopy _posterCopy(AppLocalizations l10n, _PartySummary summary) {
@@ -128,55 +170,9 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
       ? l10n.galleryPermissionDenied
       : '$error';
 
-  Future<void> _savePoster() async {
-    final Uint8List? bytes = _posterBytes;
-    if (bytes == null || _posterBusy) return;
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    setState(() => _posterBusy = true);
-    try {
-      await savePngToGallery(
-        bytes,
-        name:
-            'focustrail-party-${_result.route.id}-'
-            '${DateTime.now().millisecondsSinceEpoch}',
-      );
-      if (mounted) showAppToast(context, message: l10n.partySettleSaved);
-    } on Object catch (error) {
-      if (mounted) {
-        showAppToast(
-          context,
-          message: l10n.partySettleSaveFailed(_errorText(l10n, error)),
-        );
-      }
-    } finally {
-      if (mounted) setState(() => _posterBusy = false);
-    }
-  }
-
-  Future<void> _sharePoster(_PartySummary summary) async {
-    final Uint8List? bytes = _posterBytes;
-    if (bytes == null || _posterBusy) return;
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    setState(() => _posterBusy = true);
-    try {
-      await sharePng(
-        bytes,
-        name: 'focustrail-party-${_result.route.id}',
-        text: l10n.partySettleShareText(
-          _result.route.name,
-          formatDistance(summary.teamTotalMeters),
-        ),
-      );
-    } on Object catch (error) {
-      if (mounted) {
-        showAppToast(
-          context,
-          message: l10n.partySettleShareFailed(_errorText(l10n, error)),
-        );
-      }
-    } finally {
-      if (mounted) setState(() => _posterBusy = false);
-    }
+  void _showMessage(String message, {bool destructive = false}) {
+    if (!mounted) return;
+    showAppToast(context, message: message, destructive: destructive);
   }
 
   _PartySummary _summary(AppLocalizations l10n, PartyState party) {
@@ -191,9 +187,10 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
           0,
           (double sum, TeammateSnapshot t) => sum + t.runWalkedMeters,
         );
-    final double progressPct = _result.route.totalMeters <= 0
-        ? 0
-        : (selfRun / _result.route.totalMeters * 100).clamp(0.0, 100.0);
+    final double progressPct = routeProgressPct(
+      metersEarned: selfRun,
+      totalMeters: _result.route.totalMeters,
+    );
 
     final List<PartyPosterMember> posterMembers = <PartyPosterMember>[
       PartyPosterMember(
@@ -294,6 +291,7 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
     }
 
     final _PartySummary summary = _summary(l10n, party);
+    _cachedSummary = summary;
     final String startLabel = _result.route.milestones.isEmpty
         ? l10n.partySettleStart
         : _result.route.milestones.first.name;
@@ -342,7 +340,7 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
               ),
               _BottomActions(
                 busy: _posterBusy,
-                onPoster: () => _generatePoster(summary),
+                onPoster: _poster.generate,
                 onAgain: () => _again(_result.route.id),
                 onHome: _goHome,
                 tokens: tokens,
@@ -353,9 +351,9 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
             _PosterPreview(
               bytes: _posterBytes!,
               busy: _posterBusy,
-              onClose: () => setState(() => _posterBytes = null),
-              onSave: _savePoster,
-              onShare: () => _sharePoster(summary),
+              onClose: _poster.close,
+              onSave: _poster.save,
+              onShare: _poster.share,
               tokens: tokens,
             ),
           if (_posterBusy)
