@@ -1,39 +1,28 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/text_styles.dart';
-import '../../../core/utils/format.dart';
 import '../../../core/widgets/app_spinner.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/active_focus_snapshot.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/departure_config.dart';
-import '../../../domain/models/enums.dart';
-import '../../../domain/models/milestone.dart';
 import '../../../domain/models/party.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
-import '../../../domain/services/narrative_engine.dart';
-import '../../../domain/services/track_geometry.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../../../shared/map/focus_terrain_webview.dart';
 import '../../../shared/map/map_runtime.dart';
 import '../../../shared/map/trail_layers.dart';
-import '../../../shared/map/trail_map.dart';
 import '../../../shared/party/party_controller.dart';
 import '../controller/focus_session_controller.dart';
-import 'widgets/focus_session_banners.dart';
-import 'widgets/focus_session_dialogs.dart';
-import 'widgets/focus_session_hud.dart';
-import 'widgets/focus_session_mixer.dart';
+import 'widgets/focus_session_overlays.dart';
 import 'widgets/focus_session_party.dart';
-import 'widgets/focus_session_sheet.dart';
-import 'widgets/focus_session_top_strip.dart';
+import 'widgets/focus_session_presentation.dart';
+import 'widgets/focus_session_scene.dart';
 
 /// 专注会话（全屏页，对齐 `FocusSessionView.tsx`）。
 ///
@@ -83,25 +72,12 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
     final DesignTokens tokens = context.tokens;
     final AsyncValue<TrailCatalog> catalogState = ref.watch(catalogProvider);
 
-    if (catalogState.isLoading) {
-      return ColoredBox(
-        color: tokens.bgCanvas,
-        child: const Center(child: AppSpinner(size: 22)),
-      );
-    }
+    if (catalogState.isLoading) return _loadingView(tokens);
 
     final TrailCatalog? catalog = catalogState.valueOrNull;
     final Route? route = catalog?.routeById(widget.routeId);
     if (catalog == null || route == null) {
-      return ColoredBox(
-        color: tokens.bgCanvas,
-        child: Center(
-          child: Text(
-            l10n.focusSessionRouteMissing,
-            style: AppTextStyles.sans(size: 14, color: tokens.inkSecondary),
-          ),
-        ),
-      );
+      return _missingView(tokens, l10n);
     }
 
     final FocusSessionArgs args = FocusSessionArgs(
@@ -117,89 +93,27 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
     final FocusSessionController controller = ref.read(
       focusSessionControllerProvider(args).notifier,
     );
-
     // 结伴模式：队友与队伍汇总数据来自独立 PartyController，不碰单人计时状态机。
     final PartyState? party = widget.isParty
         ? ref.watch(partyControllerProvider)
         : null;
-
     final List<Trek> treks =
         ref.watch(treksProvider).valueOrNull ?? const <Trek>[];
     final UserSettings settings =
         ref.watch(settingsProvider).valueOrNull ?? UserSettings.defaults();
-    final Trek? baseTrek = _baseTrek(treks, route.id);
-    final double baseWalkedMeters = widget.isParty
-        ? 0
-        : (baseTrek?.walkedMeters ?? 0);
-    final double sessionMeters = state.sessionMeters;
-    final double totalRouteMeters = route.totalMeters;
-    final double currentWalkedMeters = math.min(
-      totalRouteMeters,
-      baseWalkedMeters + sessionMeters,
-    );
-    final double progressPct = totalRouteMeters <= 0
-        ? 0
-        : math.min(100.0, currentWalkedMeters / totalRouteMeters * 100);
-    final CumulativeTrack track = buildCumulativeTrack(
-      route.coordinates,
-      route.distanceKm,
-    );
-    final TrackPosition position = getPositionAtMeters(
-      track,
-      currentWalkedMeters,
-    );
-    final NarrativeEngine narrative = NarrativeEngine(catalog: catalog);
-    final int segmentIndex = narrative.segmentIndexForProgress(
-      currentWalkedMeters,
-      totalRouteMeters,
-    );
-    final String weather = narrative.weatherForRouteElevation(
-      route.id,
-      position.ele,
-      segmentIndex,
-    );
-    final Milestone? nextMilestone = _nextMilestone(route, currentWalkedMeters);
-
-    final int targetSeconds = widget.config.durationMinutes * 60;
-    final bool isOvertime =
-        widget.config.timerMode == TimerMode.countdown &&
-        state.effectiveSeconds > targetSeconds;
-    final double displaySeconds = switch (widget.config.timerMode) {
-      TimerMode.countdown =>
-        state.overtimeAccepted || state.effectiveSeconds > targetSeconds
-            ? state.effectiveSeconds - targetSeconds
-            : math.max(0.0, targetSeconds - state.effectiveSeconds),
-      TimerMode.countup => state.effectiveSeconds,
-      TimerMode.pomodoro => state.pomodoroRemainingSeconds,
-    };
-
-    final String modeCopy = switch (widget.config.timerMode) {
-      TimerMode.countdown =>
-        isOvertime
-            ? l10n.focusSessionOvertime
-            : l10n.focusSessionTargetMode(widget.config.durationMinutes),
-      TimerMode.countup => l10n.focusSessionCountupMode,
-      TimerMode.pomodoro => l10n.focusSessionPomodoroRound(
-        state.pomodoroRound,
-        state.pomodoroCycles,
-        state.pomodoroBreak
-            ? state.pomodoroPhaseLabel
-            : l10n.focusSessionPhaseFocus,
-      ),
-    };
-    final String timerText = isOvertime
-        ? '+${formatTimerMmSs(displaySeconds)}'
-        : formatTimerMmSs(displaySeconds);
-    final double remainingMeters = math.max(
-      0.0,
-      totalRouteMeters - currentWalkedMeters,
+    final FocusSessionPresentation presentation = FocusSessionPresentation.from(
+      route: route,
+      catalog: catalog,
+      state: state,
+      treks: treks,
+      config: widget.config,
+      isParty: widget.isParty,
+      l10n: l10n,
     );
     final double bottomInset = MediaQuery.viewPaddingOf(context).bottom;
-
-    // 组队模式：队友头像与队伍条。
     final List<TrailTeammate> partyTeammates = _buildPartyTeammates(
       party: party,
-      selfRunMeters: currentWalkedMeters,
+      selfRunMeters: presentation.currentWalkedMeters,
       selfPaused: state.isPaused,
     );
     final Widget? partyPanel = widget.isParty && party != null
@@ -224,194 +138,106 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
       child: Stack(
         children: <Widget>[
           Positioned.fill(
-            child: _useWebView
-                ? FocusTerrainWebView(
-                    route: route,
-                    walkedMeters: currentWalkedMeters,
-                    paused: state.isPaused || state.settling,
-                    theme: settings.theme,
-                    quality: settings.animationQuality,
-                    landmarks: catalog.landmarks,
-                    teammates: partyTeammates,
-                    onUnavailable: (String reason) {
-                      debugPrint(
-                        '[focus] WebView 真 3D 不可用，回退原生伪 3D: $reason', // i18n-ignore: 调试日志
-                      );
-                      if (mounted) {
-                        setState(() => _webviewUnavailable = true);
-                      }
-                    },
-                    onTap: () => controller.togglePause(),
-                  )
-                : TrailMap(
-                    mode: TrailMapMode.focus,
-                    theme: settings.theme,
-                    route: route,
-                    landmarks: catalog.landmarks,
-                    walkedMeters: currentWalkedMeters,
-                    animationQuality: settings.animationQuality,
-                    cameraFollowPaused: state.isPaused || state.settling,
-                    teammates: partyTeammates,
-                  ),
+            child: FocusSessionScene(
+              route: route,
+              catalog: catalog,
+              settings: settings,
+              state: state,
+              presentation: presentation,
+              useWebView: _useWebView,
+              partyTeammates: partyTeammates,
+              partyPanel: partyPanel,
+              bottomInset: bottomInset,
+              tokens: tokens,
+              onWebViewUnavailable: _handleWebViewUnavailable,
+              onTogglePause: controller.togglePause,
+              onToggleSpeed: () => controller.setSpeedMultiplier(
+                state.speedMultiplier == 1 ? 60 : 1,
+              ),
+              onOpenMixer: () => setState(() => _showMixer = !_showMixer),
+              onOpenMore: () => setState(() => _showMoreMenu = true),
+              onEnd: () => setState(() => _showEndConfirm = true),
+            ),
           ),
-          if (state.isPaused)
-            const Positioned.fill(child: FocusSessionPauseMask()),
           Positioned.fill(
-            child: SafeArea(
-              bottom: false,
-              child: Column(
-                children: <Widget>[
-                  FocusSessionTopStatusStrip(
-                    title: nextMilestone == null
-                        ? l10n.focusSessionSprintFinish
-                        : l10n.focusSessionNextStop(nextMilestone.name),
-                    sublabel: route.name,
-                    speedMultiplier: state.speedMultiplier,
-                    muted: state.soundMuted || !state.hasAnySound,
-                    onToggleSpeed: () => controller.setSpeedMultiplier(
-                      state.speedMultiplier == 1 ? 60 : 1,
-                    ),
-                    onOpenMixer: () => setState(() => _showMixer = !_showMixer),
-                    onOpenMore: () => setState(() => _showMoreMenu = true),
-                    tokens: tokens,
-                  ),
-                  const Spacer(),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: FocusSessionSensoryStrip(
-                        elevationM: position.ele,
-                        weather: weather.isEmpty
-                            ? narrative.weatherForAltitude(position.ele)
-                            : weather,
-                        tokens: tokens,
-                      ),
-                    ),
-                  ),
-                  FocusSessionSheet(
-                    taskLine: widget.isParty
-                        ? l10n.focusSessionPartyTag(state.tagName)
-                        : '${state.tagName} · $modeCopy',
-                    timerText: timerText,
-                    whisper: null,
-                    progressPct: progressPct,
-                    sessionMeters: sessionMeters,
-                    remainingMeters: remainingMeters,
-                    paused: state.isPaused,
-                    onTogglePause: () => controller.togglePause(),
-                    onEnd: () => setState(() => _showEndConfirm = true),
-                    bottomInset: bottomInset,
-                    tokens: tokens,
-                    partyPanel: partyPanel,
-                  ),
-                ],
-              ),
+            child: FocusSessionOverlays(
+              state: state,
+              durationMinutes: widget.config.durationMinutes,
+              tokens: tokens,
+              showMixer: _showMixer,
+              showEndConfirm: _showEndConfirm,
+              showMoreMenu: _showMoreMenu,
+              abandonSlide: _abandonSlide,
+              onToggleMute: controller.toggleMute,
+              onMixerChanged: controller.setAmbientMix,
+              onCloseMixer: () => setState(() => _showMixer = false),
+              onDismissAwayNotice: controller.dismissAwayNotice,
+              onAcceptOvertime: controller.acceptOvertime,
+              onSettle: () => unawaited(controller.finish(abandoned: false)),
+              onCancelEnd: () => setState(() => _showEndConfirm = false),
+              onConfirmEnd: () => _confirmEnd(controller, state, party),
+              onSlide: (double value) => _handleAbandonSlide(value, controller),
+              onCloseMore: _closeMoreMenu,
             ),
           ),
-          if (_showMixer)
-            Positioned(
-              top: 56,
-              left: 16,
-              right: 16,
-              child: FocusSessionMixerPopover(
-                mix: state.ambientMix,
-                muted: state.soundMuted,
-                onToggleMute: controller.toggleMute,
-                onChanged: controller.setAmbientMix,
-                onDone: () => setState(() => _showMixer = false),
-                tokens: tokens,
-              ),
-            ),
-          if (state.awayNotice != null ||
-              state.encounterToastTitle != null ||
-              state.targetPromptVisible)
-            Positioned(
-              top: 56,
-              left: 16,
-              right: 16,
-              child: Column(
-                children: <Widget>[
-                  if (state.awayNotice != null)
-                    FocusSessionNoticeBanner(
-                      title: state.awayNotice!,
-                      actionLabel: l10n.commonGotIt,
-                      onAction: controller.dismissAwayNotice,
-                      tokens: tokens,
-                    ),
-                  if (state.encounterToastTitle != null)
-                    FocusSessionEncounterToast(
-                      title: state.encounterToastTitle!,
-                      subtitle: state.encounterToastSubtitle ?? '',
-                      tokens: tokens,
-                    ),
-                  if (state.targetPromptVisible)
-                    FocusSessionTargetPrompt(
-                      minutes: widget.config.durationMinutes,
-                      onContinue: controller.acceptOvertime,
-                      onSettle: () {
-                        unawaited(controller.finish(abandoned: false));
-                      },
-                      tokens: tokens,
-                    ),
-                ],
-              ),
-            ),
-          if (state.errorMessage != null)
-            Positioned(
-              left: 16,
-              right: 16,
-              bottom: 340,
-              child: FocusSessionErrorBanner(
-                message: state.errorMessage!,
-                tokens: tokens,
-              ),
-            ),
-          if (_showEndConfirm)
-            FocusSessionEndConfirmDialog(
-              tagName: state.tagName,
-              effectiveSeconds: state.effectiveSeconds,
-              sessionMeters: sessionMeters,
-              onCancel: () => setState(() => _showEndConfirm = false),
-              onConfirm: () {
-                setState(() => _showEndConfirm = false);
-                if (widget.isParty && party != null) {
-                  final PartyController partyController = ref.read(
-                    partyControllerProvider.notifier,
-                  );
-                  partyController.updateSelfMeters(state.sessionMeters);
-                  partyController.finish();
-                }
-                unawaited(controller.finish(abandoned: false));
-              },
-              tokens: tokens,
-            ),
-          if (_showMoreMenu)
-            FocusSessionMoreMenu(
-              slide: _abandonSlide,
-              onSlide: (double value) {
-                setState(() => _abandonSlide = value);
-                if (value >= 96) {
-                  setState(() => _showMoreMenu = false);
-                  unawaited(controller.finish(abandoned: true));
-                }
-              },
-              onClose: () => setState(() {
-                _showMoreMenu = false;
-                _abandonSlide = 0;
-              }),
-              tokens: tokens,
-            ),
-          if (state.settling)
-            const Positioned.fill(
-              child: ColoredBox(
-                color: Color(0x99000000),
-                child: Center(child: AppSpinner(size: 22)),
-              ),
-            ),
         ],
       ),
     );
+  }
+
+  Widget _loadingView(DesignTokens tokens) => ColoredBox(
+    color: tokens.bgCanvas,
+    child: const Center(child: AppSpinner(size: 22)),
+  );
+
+  Widget _missingView(DesignTokens tokens, AppLocalizations l10n) => ColoredBox(
+    color: tokens.bgCanvas,
+    child: Center(
+      child: Text(
+        l10n.focusSessionRouteMissing,
+        style: AppTextStyles.sans(size: 14, color: tokens.inkSecondary),
+      ),
+    ),
+  );
+
+  void _handleWebViewUnavailable(String reason) {
+    debugPrint(
+      '[focus] WebView 真 3D 不可用，回退原生伪 3D: $reason', // i18n-ignore: 调试日志
+    );
+    if (mounted) {
+      setState(() => _webviewUnavailable = true);
+    }
+  }
+
+  void _confirmEnd(
+    FocusSessionController controller,
+    FocusSessionState state,
+    PartyState? party,
+  ) {
+    setState(() => _showEndConfirm = false);
+    if (widget.isParty && party != null) {
+      final PartyController partyController = ref.read(
+        partyControllerProvider.notifier,
+      );
+      partyController.updateSelfMeters(state.sessionMeters);
+      partyController.finish();
+    }
+    unawaited(controller.finish(abandoned: false));
+  }
+
+  void _handleAbandonSlide(double value, FocusSessionController controller) {
+    setState(() => _abandonSlide = value);
+    if (value >= 96) {
+      setState(() => _showMoreMenu = false);
+      unawaited(controller.finish(abandoned: true));
+    }
+  }
+
+  void _closeMoreMenu() {
+    setState(() {
+      _showMoreMenu = false;
+      _abandonSlide = 0;
+    });
   }
 
   List<TrailTeammate> _buildPartyTeammates({
@@ -460,24 +286,5 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
         ],
       ],
     );
-  }
-
-  Trek? _baseTrek(List<Trek> treks, String routeId) {
-    Trek? paused;
-    for (final Trek trek in treks) {
-      if (trek.routeId != routeId || trek.status == TrekStatus.finished) {
-        continue;
-      }
-      if (trek.status == TrekStatus.active) return trek;
-      paused ??= trek;
-    }
-    return paused;
-  }
-
-  Milestone? _nextMilestone(Route route, double walkedMeters) {
-    for (final Milestone milestone in route.milestones) {
-      if (milestone.km * 1000 > walkedMeters + 1) return milestone;
-    }
-    return null;
   }
 }
