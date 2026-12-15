@@ -59,15 +59,20 @@ class ElevationProfileGeometry {
 
     final List<ElevationMilestonePoint> milestones =
         <ElevationMilestonePoint>[];
+    bool nextAssigned = false;
     for (final Milestone milestone in route.milestones) {
       final double km = milestone.km;
       final TrackPosition position = getPositionAtMeters(track, km * 1000);
+      final bool reached = walkedMeters >= km * 1000 - 1;
+      final bool isNext = !reached && !nextAssigned;
+      if (isNext) nextAssigned = true;
       milestones.add(
         ElevationMilestonePoint(
           name: milestone.name,
           x: toX(km * 1000),
           y: toY(position.ele),
-          reached: walkedMeters >= km * 1000 - 1,
+          reached: reached,
+          isNext: isNext,
         ),
       );
     }
@@ -114,6 +119,7 @@ class ElevationMilestonePoint {
     required this.x,
     required this.y,
     required this.reached,
+    this.isNext = false,
   });
 
   final String name;
@@ -121,11 +127,15 @@ class ElevationMilestonePoint {
   final double y;
   final bool reached;
 
+  /// 首个未到达的里程碑（「下一站」），描边加粗与里程碑列表同语言。
+  final bool isNext;
+
   Map<String, Object?> toJson() => <String, Object?>{
     'name': name,
     'x': x,
     'y': y,
     'reached': reached,
+    'isNext': isNext,
   };
 }
 
@@ -207,6 +217,9 @@ class ElevationProfilePainter extends CustomPainter {
     this.height = 104,
     this.padX = 12,
     this.padY = 18,
+    this.unwalkedColor,
+    this.unwalkedAlpha = 0.25,
+    this.fillTopAlpha = 0.18,
   });
 
   final ElevationProfileGeometry geometry;
@@ -216,6 +229,11 @@ class ElevationProfilePainter extends CustomPainter {
   final double height;
   final double padX;
   final double padY;
+
+  /// 未走段虚线颜色（默认同 [lineColor]，详情页紧凑条传 inkMuted）。
+  final Color? unwalkedColor;
+  final double unwalkedAlpha;
+  final double fillTopAlpha;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -241,7 +259,7 @@ class ElevationProfilePainter extends CustomPainter {
     final Path line = _linePath(points);
 
     final Paint unwalked = Paint()
-      ..color = lineColor.withValues(alpha: 0.25)
+      ..color = (unwalkedColor ?? lineColor).withValues(alpha: unwalkedAlpha)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5;
     _drawDashed(canvas, line, unwalked);
@@ -258,7 +276,7 @@ class ElevationProfilePainter extends CustomPainter {
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
         colors: <Color>[
-          lineColor.withValues(alpha: 0.18),
+          lineColor.withValues(alpha: fillTopAlpha),
           lineColor.withValues(alpha: 0.01),
         ],
       ).createShader(Rect.fromLTWH(0, 0, width, height));
@@ -296,7 +314,7 @@ class ElevationProfilePainter extends CustomPainter {
         Paint()
           ..color = lineColor
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.3,
+          ..strokeWidth = milestone.isNext ? 2.2 : 1.3,
       );
     }
 
@@ -361,5 +379,8 @@ class ElevationProfilePainter extends CustomPainter {
   bool shouldRepaint(ElevationProfilePainter oldDelegate) =>
       oldDelegate.geometry != geometry ||
       oldDelegate.lineColor != lineColor ||
-      oldDelegate.surfaceColor != surfaceColor;
+      oldDelegate.surfaceColor != surfaceColor ||
+      oldDelegate.unwalkedColor != unwalkedColor ||
+      oldDelegate.unwalkedAlpha != unwalkedAlpha ||
+      oldDelegate.fillTopAlpha != fillTopAlpha;
 }

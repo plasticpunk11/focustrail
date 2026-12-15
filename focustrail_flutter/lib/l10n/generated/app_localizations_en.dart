@@ -972,9 +972,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String exploreFocusPaceHint(int meters) {
-    return 'Each focus minute covers $meters m · Split across sessions, progress saves automatically';
+  String explorePaceMain(int meters) {
+    return 'Focus 1 minute, advance $meters m';
   }
+
+  @override
+  String get explorePaceSub =>
+      'Split across sessions · progress saves automatically';
 
   @override
   String exploreBestSeason(String season) {
@@ -995,10 +999,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get exploreTotalFocus => 'Total focus';
+  String exploreFocusCost(String duration) {
+    return '$duration of focus';
+  }
 
   @override
-  String get exploreRealDistance => 'Distance';
+  String exploreGainAndMax(int max) {
+    return 'Total ascent · max $max m';
+  }
 
   @override
   String exploreDifficultySemantics(int difficulty) {
@@ -1033,7 +1041,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exploreGoUnlock => 'Unlock route';
 
   @override
-  String get exploreMyProgress => 'My progress';
+  String get exploreYouAreHere => 'You are here';
+
+  @override
+  String exploreProfileSemantics(String walked, String total, int max) {
+    return 'Elevation profile, walked $walked of $total, highest $max m';
+  }
+
+  @override
+  String get exploreYourJourney => 'Your journey';
+
+  @override
+  String exploreNextStopFocus(String name, String duration) {
+    return 'Next: $name · $duration of focus to go';
+  }
+
+  @override
+  String exploreFocusRemaining(String duration) {
+    return '$duration of focus to go';
+  }
+
+  @override
+  String get exploreFinished => 'Completed';
+
+  @override
+  String exploreFinishedOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Completed · $dateString';
+  }
+
+  @override
+  String get exploreFocusTotalLabel => 'Total focus';
 
   @override
   String exploreHikeProgressSemantics(String percent) {
@@ -1072,6 +1112,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String explorePreTripNotice(String notice) {
     return 'Before you go: $notice';
+  }
+
+  @override
+  String exploreAltitudeRisk(int ele) {
+    return 'Highest point $ele m — risk of altitude sickness; allow time to acclimatize on real hikes.';
   }
 
   @override

@@ -16,6 +16,7 @@ import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/app_page.dart';
 import '../../../core/widgets/inverted_image.dart';
+import '../../../core/widgets/view_swap.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/active_focus_snapshot.dart';
 import '../../../domain/models/app_state_data.dart';
@@ -1500,19 +1501,7 @@ class _QuoteBlock extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 320),
-            transitionBuilder: (Widget child, Animation<double> anim) =>
-                FadeTransition(
-                  opacity: anim,
-                  child: SlideTransition(
-                    position: Tween<Offset>(
-                      begin: const Offset(0, 0.08),
-                      end: Offset.zero,
-                    ).animate(anim),
-                    child: child,
-                  ),
-                ),
+          ViewSwap(
             child: Text(
               '「$quote」',
               key: ValueKey<int>(index),

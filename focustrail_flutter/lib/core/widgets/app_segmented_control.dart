@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../theme/motion_tokens.dart';
 import 'app_pressable.dart';
 
 /// 短选项分段控件：纯 Flutter 实现。
@@ -318,7 +319,9 @@ class _SegmentChipState extends State<_SegmentChip> {
             child: GestureDetector(
               onTap: widget.enabled ? widget.onTap : null,
               child: AnimatedContainer(
-                duration: const Duration(milliseconds: 150),
+                duration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : MotionTokens.segment,
                 height: widget.height,
                 padding: widget.padding,
                 constraints: widget.constraints,

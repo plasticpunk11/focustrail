@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../../core/clock.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
+import '../../../../core/widgets/app_icon_button.dart';
 import '../../../../core/widgets/app_sheet.dart';
 import '../../../../domain/models/schedule_date.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -22,12 +23,18 @@ class ScheduleHeader extends ConsumerWidget {
     required this.onFilter,
     required this.onCreate,
     required this.onOpenFlexible,
+    this.fullscreen = false,
+    this.onExitFullscreen,
   });
 
   final VoidCallback onToggleFullscreen;
   final VoidCallback onFilter;
   final VoidCallback onCreate;
   final VoidCallback onOpenFlexible;
+
+  /// 全屏课表是同一页面的就地展开：页头多一个收起入口，隐藏次要操作。
+  final bool fullscreen;
+  final VoidCallback? onExitFullscreen;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -48,6 +55,14 @@ class ScheduleHeader extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(12, 4, 8, 4),
         child: Row(
           children: <Widget>[
+            if (fullscreen && onExitFullscreen != null)
+              AppIconButton(
+                key: const Key('schedule-collapse'),
+                icon: LucideIcons.arrowLeft,
+                label: l10n.commonBack,
+                size: 20,
+                onPressed: onExitFullscreen!,
+              ),
             Expanded(
               child: Align(
                 alignment: Alignment.centerLeft,
@@ -63,9 +78,11 @@ class ScheduleHeader extends ConsumerWidget {
                 ),
               ),
             ),
-            _ModeSegmented(mode: view.mode, onSelect: controller.setMode),
-            const SizedBox(width: 4),
-            _CreateButton(onTap: onCreate),
+            if (!fullscreen) ...<Widget>[
+              _ModeSegmented(mode: view.mode, onSelect: controller.setMode),
+              const SizedBox(width: 4),
+              _CreateButton(onTap: onCreate),
+            ],
           ],
         ),
       ),
@@ -403,12 +420,13 @@ class _HeaderMenuSheet extends ConsumerWidget {
           trailing: view.hasFilter ? l10n.scheduleMenuFilterEnabled : null,
           onTap: () => run(onFilter),
         ),
-        _MenuRow(
-          icon: LucideIcons.maximize2,
-          label: l10n.scheduleMenuFullscreen,
-          tokens: tokens,
-          onTap: () => run(onFullscreen),
-        ),
+        if (!view.fullscreen)
+          _MenuRow(
+            icon: LucideIcons.maximize2,
+            label: l10n.scheduleMenuFullscreen,
+            tokens: tokens,
+            onTap: () => run(onFullscreen),
+          ),
       ],
     );
   }

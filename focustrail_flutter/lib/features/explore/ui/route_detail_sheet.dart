@@ -31,12 +31,14 @@ import '../../../domain/services/track_geometry.dart';
 import '../../../domain/services/trek_progress_engine.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/map/trail_map.dart';
+import '../../../shared/painting/elevation_profile_painter.dart';
 import 'route_cover_credit.dart';
 
 /// 路线详情（全屏覆盖层）。
 ///
-/// 首屏以当地风景大图为主视觉，叠加标题与三项核心指标；下滑后展示
-/// 真实轨迹预览、个人进度与沿途里程碑。海拔剖面在此页不再展示。
+/// 首屏为干净风景照片 + 纸面标题块；其下依次为双单位指标行、机制说明、
+/// 个人进度（进行中/已完成）、轨迹地图与海拔剖面（已解锁）、沿途里程碑
+/// 与行前提示。重设计规格见 docs/route-detail-redesign.md。
 ///
 /// P6 迁移说明：原 Material `SliverAppBar` 改为 CustomScrollView + 自绘
 /// 固定标题栏（收起淡入），返回按钮改 `AppIconButton` 语义等价实现，
@@ -50,7 +52,8 @@ class RouteDetailSheet extends ConsumerStatefulWidget {
   ConsumerState<RouteDetailSheet> createState() => _RouteDetailSheetState();
 }
 
-class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
+class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet>
+    with SingleTickerProviderStateMixin {
   MapFocusTarget? _focusTarget;
   String? _limitNotice;
   int _focusNonce = 0;
@@ -58,6 +61,9 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
   bool _collapsed = false;
   final ScrollController _scrollController = ScrollController();
   final GlobalKey _mapCardKey = GlobalKey();
+  late final AnimationController _entrance;
+  late final Animation<double> _photoScale;
+  late final Animation<double> _titleReveal;
 
   /// 顶部固定标题栏高度（对齐原 kToolbarHeight）。
   static const double _barHeight = 56;
@@ -66,19 +72,41 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
   void initState() {
     super.initState();
     _scrollController.addListener(_handleScroll);
+    _entrance = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1100),
+    );
+    _photoScale = Tween<double>(
+      begin: 1.05,
+      end: 1,
+    ).animate(CurvedAnimation(parent: _entrance, curve: Curves.easeOut));
+    // 标题块：照片起始 200ms 后，520ms fade-up（规格 §5.1）。
+    _titleReveal = CurvedAnimation(
+      parent: _entrance,
+      curve: const Interval(200 / 1100, 720 / 1100, curve: Curves.easeOut),
+    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (MediaQuery.disableAnimationsOf(context)) {
+        _entrance.value = 1;
+      } else {
+        _entrance.forward();
+      }
+    });
   }
 
   @override
   void dispose() {
     _scrollController.removeListener(_handleScroll);
     _scrollController.dispose();
+    _entrance.dispose();
     super.dispose();
   }
 
   static double _heroHeightFor(BuildContext context) {
     final double screenHeight = MediaQuery.sizeOf(context).height;
     final double topInset = MediaQuery.paddingOf(context).top;
-    return (screenHeight * 0.60 - topInset).clamp(360.0, 560.0).toDouble();
+    return (screenHeight * 0.48 - topInset).clamp(260.0, 460.0).toDouble();
   }
 
   void _handleScroll() {
@@ -170,6 +198,9 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
         ? 0
         : (walkedMeters / route.totalMeters * 100).clamp(0.0, 100.0);
     final RouteCoverCredit? credit = routeCoverCredits[route.id];
+    final double maxEle = route.coordinates.isEmpty
+        ? 0
+        : route.coordinates.map((LatLngPoint p) => p.ele).reduce(math.max);
     final double expandedHeight = heroHeight + topInset;
 
     return ColoredBox(
@@ -193,10 +224,10 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                       SliverToBoxAdapter(
                         child: SizedBox(
                           height: expandedHeight,
-                          child: _CoverHeader(
+                          child: _CoverPhoto(
                             route: route,
-                            tokens: tokens,
                             topInset: topInset,
+                            scale: _photoScale,
                           ),
                         ),
                       ),
@@ -206,51 +237,36 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
-                              _MetricsRow(route: route, tokens: tokens),
-                              Padding(
-                                padding: const EdgeInsets.only(top: 8, left: 2),
-                                child: Row(
-                                  children: <Widget>[
-                                    Icon(
-                                      LucideIcons.slidersHorizontal,
-                                      size: 12,
-                                      color: tokens.inkMuted,
-                                    ),
-                                    const SizedBox(width: 4),
-                                    Expanded(
-                                      child: Text(
-                                        l10n.exploreFocusPaceHint(
-                                          kMetersPerFocusMinute,
-                                        ),
-                                        style: AppTextStyles.sans(
-                                          size: 12,
-                                          height: 1.4,
-                                          color: tokens.inkSecondary,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                              _TitleBlock(
+                                route: route,
+                                tokens: tokens,
+                                reveal: _titleReveal,
                               ),
                               const SizedBox(height: 20),
-                              Text(
-                                route.intro,
-                                style: AppTextStyles.sans(
-                                  size: 13,
-                                  height: 1.75,
-                                  color: tokens.inkSecondary,
-                                ),
+                              _MetricsRow(
+                                route: route,
+                                tokens: tokens,
+                                maxEle: maxEle,
                               ),
-                              const SizedBox(height: 10),
-                              Text(
-                                l10n.exploreBestSeason(route.bestSeason),
-                                style: AppTextStyles.sans(
-                                  size: 12,
-                                  height: 1.5,
-                                  color: tokens.inkSecondary,
-                                ),
-                              ),
-                              const SizedBox(height: 26),
+                              const SizedBox(height: 12),
+                              const _PaceExplainer(),
+                              if (existingTrek != null) ...<Widget>[
+                                const SizedBox(height: 20),
+                                if (isCompleted)
+                                  _AchievementCard(
+                                    trek: existingTrek,
+                                    tokens: tokens,
+                                  )
+                                else
+                                  _ProgressCard(
+                                    route: route,
+                                    trek: existingTrek,
+                                    walkedMeters: walkedMeters,
+                                    progressPct: progressPct,
+                                    tokens: tokens,
+                                  ),
+                              ],
+                              const SizedBox(height: 28),
                               _SectionHeader(
                                 title: l10n.exploreTrailPreview,
                                 tokens: tokens,
@@ -269,17 +285,16 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                                     .read(overlayControllerProvider.notifier)
                                     .open(const StoreOverlay()),
                               ),
-                              if (existingTrek != null) ...<Widget>[
-                                const SizedBox(height: 16),
-                                _ProgressCard(
+                              if (unlocked) ...<Widget>[
+                                const SizedBox(height: 8),
+                                _ProfileStrip(
                                   route: route,
-                                  trek: existingTrek,
                                   walkedMeters: walkedMeters,
-                                  progressPct: progressPct,
+                                  maxEle: maxEle,
                                   tokens: tokens,
                                 ),
                               ],
-                              const SizedBox(height: 26),
+                              const SizedBox(height: 28),
                               _SectionHeader(
                                 title: l10n.exploreMilestonesCount(
                                   route.milestones.length,
@@ -326,8 +341,12 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                                   });
                                 },
                               ),
-                              const SizedBox(height: 24),
-                              _Disclaimer(route: route, tokens: tokens),
+                              const SizedBox(height: 28),
+                              _Disclaimer(
+                                route: route,
+                                tokens: tokens,
+                                maxEle: maxEle,
+                              ),
                               if (credit != null) ...<Widget>[
                                 const SizedBox(height: 18),
                                 const AppSeparator(),
@@ -343,7 +362,7 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet> {
                                   ),
                                 ),
                               ],
-                              SizedBox(height: 168 + bottomInset),
+                              SizedBox(height: 96 + bottomInset),
                             ],
                           ),
                         ),
@@ -524,113 +543,199 @@ class _RoundBackButton extends StatelessWidget {
   }
 }
 
-class _CoverHeader extends StatelessWidget {
-  const _CoverHeader({
+/// Hero 照片：干净无字，仅顶部 scrim 保护状态栏与返回键。
+/// 入场 scale 1.05→1（一次性，仅 transform；规格 §5.1）。
+class _CoverPhoto extends StatelessWidget {
+  const _CoverPhoto({
+    required this.route,
+    required this.topInset,
+    required this.scale,
+  });
+
+  final Route route;
+  final double topInset;
+  final Animation<double> scale;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRect(
+      child: AnimatedBuilder(
+        animation: scale,
+        builder: (BuildContext context, Widget? child) {
+          return Transform.scale(scale: scale.value, child: child);
+        },
+        child: Stack(
+          fit: StackFit.expand,
+          children: <Widget>[
+            InvertedImage(
+              assetPath: route.coverImage,
+              cacheWidth: 1080,
+              invertInDark: false,
+              fit: BoxFit.cover,
+              alignment: Alignment.center,
+            ),
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              height: topInset + 96,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: <Color>[
+                      const Color(0xFF000000).withValues(alpha: 0.35),
+                      const Color(0x00000000),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 纸面标题块：breadcrumb / 路线名 / 英文名 / intro / 最佳季节。
+/// 入场 opacity 0→1 + translateY 12→0（一次性；规格 §5.1）。
+class _TitleBlock extends StatelessWidget {
+  const _TitleBlock({
     required this.route,
     required this.tokens,
-    required this.topInset,
+    required this.reveal,
   });
 
   final Route route;
   final DesignTokens tokens;
-  final double topInset;
+  final Animation<double> reveal;
 
   @override
   Widget build(BuildContext context) {
-    final bool isDark = tokens.isDark;
-    final List<Shadow>? photoShadows = isDark
-        ? const <Shadow>[Shadow(color: Color(0x66000000), blurRadius: 8)]
-        : null;
-    return Stack(
-      fit: StackFit.expand,
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return AnimatedBuilder(
+      animation: reveal,
+      builder: (BuildContext context, Widget? child) {
+        return Opacity(
+          opacity: reveal.value,
+          child: Transform.translate(
+            offset: Offset(0, 12 * (1 - reveal.value)),
+            child: child,
+          ),
+        );
+      },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(
+            '${route.region} · ${route.themes.join(' · ')}',
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.sans(size: 12, color: tokens.inkSecondary),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            route.name,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.editorial(
+              size: 28,
+              weight: FontWeight.w600,
+              height: 1.15,
+              letterSpacing: -0.2,
+              color: tokens.inkPrimary,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            route.englishName,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.sans(
+              size: 12,
+              letterSpacing: 0.2,
+              color: tokens.inkMuted,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            route.intro,
+            style: AppTextStyles.sans(
+              size: 14,
+              height: 1.7,
+              color: tokens.inkSecondary,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Icon(
+                  LucideIcons.calendar,
+                  size: 12,
+                  color: tokens.inkMuted,
+                ),
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  l10n.exploreBestSeason(route.bestSeason),
+                  style: AppTextStyles.sans(
+                    size: 12,
+                    height: 1.5,
+                    color: tokens.inkMuted,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 机制说明：全页唯一一次完整表述核心机制（one fact, one wording）。
+class _PaceExplainer extends StatelessWidget {
+  const _PaceExplainer();
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        InvertedImage(
-          assetPath: route.coverImage,
-          cacheWidth: 1080,
-          invertInDark: false,
-          fit: BoxFit.cover,
-          alignment: Alignment.center,
+        Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: Icon(LucideIcons.timer, size: 14, color: tokens.inkSecondary),
         ),
-        Positioned(
-          top: 0,
-          left: 0,
-          right: 0,
-          height: topInset + 112,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: <Color>[
-                  const Color(0xFF000000).withValues(alpha: 0.42),
-                  const Color(0x00000000),
-                ],
-              ),
-            ),
-          ),
-        ),
-        Positioned(
-          left: 0,
-          right: 0,
-          bottom: 0,
-          height: 260,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.bottomCenter,
-                end: Alignment.topCenter,
-                stops: const <double>[0, 0.5, 1],
-                colors: <Color>[
-                  tokens.bgCanvas,
-                  tokens.bgCanvas.withValues(alpha: 0.9),
-                  tokens.bgCanvas.withValues(alpha: 0),
-                ],
-              ),
-            ),
-          ),
-        ),
-        Positioned(
-          left: 20,
-          right: 20,
-          bottom: 24,
+        const SizedBox(width: 8),
+        Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Text(
-                '${route.region} · ${route.themes.join(' · ')}',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                l10n.explorePaceMain(kMetersPerFocusMinute),
                 style: AppTextStyles.sans(
-                  size: 11,
-                  color: tokens.inkSecondary,
-                ).copyWith(shadows: photoShadows),
-              ),
-              const SizedBox(height: 6),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  route.name,
-                  maxLines: 1,
-                  style: AppTextStyles.editorial(
-                    size: 28,
-                    weight: FontWeight.w600,
-                    height: 1.15,
-                    letterSpacing: -0.2,
-                    color: tokens.inkPrimary,
-                  ),
+                  size: 12.5,
+                  weight: FontWeight.w500,
+                  height: 1.4,
+                  color: tokens.inkPrimary,
                 ),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 2),
               Text(
-                route.englishName,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                l10n.explorePaceSub,
                 style: AppTextStyles.sans(
-                  size: 11.5,
-                  letterSpacing: 0.2,
-                  color: tokens.inkMuted,
-                ).copyWith(shadows: photoShadows),
+                  size: 12,
+                  height: 1.4,
+                  color: tokens.inkSecondary,
+                ),
               ),
             ],
           ),
@@ -641,10 +746,15 @@ class _CoverHeader extends StatelessWidget {
 }
 
 class _MetricsRow extends StatelessWidget {
-  const _MetricsRow({required this.route, required this.tokens});
+  const _MetricsRow({
+    required this.route,
+    required this.tokens,
+    required this.maxEle,
+  });
 
   final Route route;
   final DesignTokens tokens;
+  final double maxEle;
 
   @override
   Widget build(BuildContext context) {
@@ -654,23 +764,23 @@ class _MetricsRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 4),
       decoration: BoxDecoration(
         color: tokens.bgSurface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: tokens.hairline),
       ),
       child: Row(
         children: <Widget>[
           Expanded(
             child: _MetricCell(
-              value: formatDurationCompact(focusSeconds),
-              label: l10n.exploreTotalFocus,
+              value: '${_formatKm(route.distanceKm)} km',
+              label: l10n.exploreFocusCost(formatDurationCompact(focusSeconds)),
               tokens: tokens,
             ),
           ),
           _MetricDivider(tokens: tokens),
           Expanded(
             child: _MetricCell(
-              value: '${_formatKm(route.distanceKm)} km',
-              label: l10n.exploreRealDistance,
+              value: '${route.elevationGainM} m',
+              label: l10n.exploreGainAndMax(maxEle.round()),
               tokens: tokens,
             ),
           ),
@@ -703,20 +813,28 @@ class _MetricCell extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Text(
-          value,
-          maxLines: 1,
-          style: AppTextStyles.mono(
-            size: 16,
-            weight: FontWeight.w600,
-            color: tokens.inkPrimary,
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            value,
+            maxLines: 1,
+            style: AppTextStyles.mono(
+              size: 22,
+              weight: FontWeight.w600,
+              color: tokens.inkPrimary,
+            ),
           ),
         ),
         const SizedBox(height: 4),
         Text(
           label,
           maxLines: 2,
-          style: AppTextStyles.sans(size: 12, color: tokens.inkSecondary),
+          textAlign: TextAlign.center,
+          style: AppTextStyles.sans(
+            size: 12,
+            height: 1.35,
+            color: tokens.inkSecondary,
+          ),
         ),
       ],
     );
@@ -746,7 +864,7 @@ class _DifficultyMetric extends StatelessWidget {
                   child: _SolidStar(
                     size: 12,
                     color: i < difficulty
-                        ? tokens.inkPrimary
+                        ? tokens.ctaBg
                         : tokens.inkMuted.withValues(alpha: 0.2),
                   ),
                 ),
@@ -757,7 +875,12 @@ class _DifficultyMetric extends StatelessWidget {
         Text(
           l10n.exploreDifficultyValue(_difficultyLabel(l10n, difficulty)),
           maxLines: 2,
-          style: AppTextStyles.sans(size: 12, color: tokens.inkSecondary),
+          textAlign: TextAlign.center,
+          style: AppTextStyles.sans(
+            size: 12,
+            height: 1.35,
+            color: tokens.inkSecondary,
+          ),
         ),
       ],
     );
@@ -787,7 +910,7 @@ class _SectionHeader extends StatelessWidget {
       children: <Widget>[
         Container(
           width: 3,
-          height: 13,
+          height: 14,
           decoration: BoxDecoration(
             color: tokens.ctaBg,
             borderRadius: BorderRadius.circular(2),
@@ -797,7 +920,7 @@ class _SectionHeader extends StatelessWidget {
         Text(
           title,
           style: AppTextStyles.sans(
-            size: 13.5,
+            size: 15,
             weight: FontWeight.w600,
             letterSpacing: 0.2,
             color: tokens.inkPrimary,
@@ -835,7 +958,7 @@ class _MapCard extends StatelessWidget {
     final DesignTokens tokens = context.tokens;
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: tokens.hairline),
       ),
       clipBehavior: Clip.antiAlias,
@@ -920,6 +1043,209 @@ class _MapCard extends StatelessWidget {
   }
 }
 
+/// 紧凑海拔剖面条（仅已解锁显示；规格 §3.2D）。
+///
+/// 复用 [ElevationProfileGeometry] 与现有 painter：已走段 ctaBg 填充 10%，
+/// 未走段 inkMuted 40% 虚线；进行中显示「你在这里」旗标标签。
+class _ProfileStrip extends StatelessWidget {
+  const _ProfileStrip({
+    required this.route,
+    required this.walkedMeters,
+    required this.maxEle,
+    required this.tokens,
+  });
+
+  final Route route;
+  final double walkedMeters;
+  final double maxEle;
+  final DesignTokens tokens;
+
+  static const double _chartHeight = 70;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final ElevationProfileGeometry geometry = ElevationProfileGeometry.compute(
+      route: route,
+      walkedMeters: walkedMeters,
+      height: _chartHeight,
+    );
+    final bool showHere = walkedMeters > 0 && walkedMeters < route.totalMeters;
+    return Semantics(
+      label: l10n.exploreProfileSemantics(
+        formatDistance(walkedMeters),
+        formatDistance(route.totalMeters),
+        maxEle.round(),
+      ),
+      container: true,
+      excludeSemantics: true,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
+        decoration: BoxDecoration(
+          color: tokens.bgSurface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: tokens.hairline),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              '${maxEle.round()} m',
+              style: AppTextStyles.mono(size: 11.5, color: tokens.inkMuted),
+            ),
+            const SizedBox(height: 2),
+            LayoutBuilder(
+              builder: (BuildContext context, BoxConstraints constraints) {
+                // painter 按 viewBox 320×70 等比缩放，标签坐标同比例换算。
+                final double scale = constraints.maxWidth / 320;
+                final double hereX = geometry.walkedX * scale;
+                final double flagTopY = (geometry.walkedPoint.dy - 13) * scale;
+                return SizedBox(
+                  height: _chartHeight * scale,
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: <Widget>[
+                      Positioned.fill(
+                        child: CustomPaint(
+                          painter: ElevationProfilePainter(
+                            geometry: geometry,
+                            lineColor: tokens.ctaBg,
+                            surfaceColor: tokens.bgSurface,
+                            height: _chartHeight,
+                            unwalkedColor: tokens.inkMuted,
+                            unwalkedAlpha: 0.4,
+                            fillTopAlpha: 0.10,
+                          ),
+                        ),
+                      ),
+                      if (showHere)
+                        Positioned(
+                          left: (hereX - 30).clamp(
+                            0.0,
+                            math.max(0.0, constraints.maxWidth - 60),
+                          ),
+                          top: math.max(0.0, flagTopY - 16),
+                          child: SizedBox(
+                            width: 60,
+                            child: Text(
+                              l10n.exploreYouAreHere,
+                              textAlign: TextAlign.center,
+                              style: AppTextStyles.sans(
+                                size: 11.5,
+                                color: tokens.inkSecondary,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: 2),
+            Row(
+              children: <Widget>[
+                Text(
+                  '0 km',
+                  style: AppTextStyles.mono(size: 11.5, color: tokens.inkMuted),
+                ),
+                const Spacer(),
+                Text(
+                  '${_formatKm(route.distanceKm)} km',
+                  style: AppTextStyles.mono(size: 11.5, color: tokens.inkMuted),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 已完成态成就卡（规格 §3.2F）：完走日期 + 累计专注大数字。
+/// 「查看徒步手账」入口属 P2，暂不加入。
+class _AchievementCard extends StatelessWidget {
+  const _AchievementCard({required this.trek, required this.tokens});
+
+  final Trek trek;
+  final DesignTokens tokens;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final DateTime? finishedAt = trek.finishedAt == null
+        ? null
+        : DateTime.tryParse(trek.finishedAt!);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: tokens.bgSurface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: tokens.hairline),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Icon(LucideIcons.circleCheck, size: 16, color: tokens.ctaBg),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  finishedAt != null
+                      ? l10n.exploreFinishedOn(finishedAt)
+                      : l10n.exploreFinished,
+                  style: AppTextStyles.sans(
+                    size: 14,
+                    weight: FontWeight.w600,
+                    color: tokens.inkPrimary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: <Widget>[
+              Text(
+                formatDurationCompact(trek.focusSecondsTotal),
+                style: AppTextStyles.mono(
+                  size: 20,
+                  weight: FontWeight.w600,
+                  color: tokens.inkPrimary,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 2),
+                child: Text(
+                  l10n.exploreFocusTotalLabel,
+                  style: AppTextStyles.sans(
+                    size: 12,
+                    color: tokens.inkSecondary,
+                  ),
+                ),
+              ),
+              const Spacer(),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 2),
+                child: Text(
+                  formatDistance(trek.walkedMeters),
+                  style: AppTextStyles.mono(size: 12, color: tokens.inkMuted),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 进行中进度卡（规格 §3.2F）：前置到地图之前，新增下一站专注倒计时主行。
 class _ProgressCard extends StatelessWidget {
   const _ProgressCard({
     required this.route,
@@ -938,12 +1264,27 @@ class _ProgressCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
+    Milestone? next;
+    for (final Milestone milestone in route.milestones) {
+      if (walkedMeters < milestone.km * 1000 - 1) {
+        next = milestone;
+        break;
+      }
+    }
+    final String? nextLine = next == null
+        ? null
+        : l10n.exploreNextStopFocus(
+            next.name,
+            formatDurationCompact(
+              (next.km * 1000 - walkedMeters) / kMetersPerFocusMinute * 60,
+            ),
+          );
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: tokens.bgSurface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: tokens.hairline),
       ),
       child: Column(
@@ -952,10 +1293,10 @@ class _ProgressCard extends StatelessWidget {
           Row(
             children: <Widget>[
               Text(
-                l10n.exploreMyProgress,
+                l10n.exploreYourJourney,
                 style: AppTextStyles.sans(
-                  size: 12,
-                  weight: FontWeight.w500,
+                  size: 14,
+                  weight: FontWeight.w600,
                   color: tokens.inkPrimary,
                 ),
               ),
@@ -979,6 +1320,17 @@ class _ProgressCard extends StatelessWidget {
               progressPct.toStringAsFixed(1),
             ),
           ),
+          if (nextLine != null) ...<Widget>[
+            const SizedBox(height: 10),
+            Text(
+              nextLine,
+              style: AppTextStyles.sans(
+                size: 14,
+                weight: FontWeight.w500,
+                color: tokens.inkPrimary,
+              ),
+            ),
+          ],
           const SizedBox(height: 8),
           Row(
             children: <Widget>[
@@ -1025,6 +1377,12 @@ class _MilestoneTimeline extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    // 海拔前缀由轨迹插值统一计算，note 文案不再内嵌海拔（四语数据已清理）。
+    final CumulativeTrack track = buildCumulativeTrack(
+      route.coordinates,
+      route.distanceKm,
+    );
     int nextIndex = -1;
     for (int i = 0; i < route.milestones.length; i += 1) {
       if (walkedMeters < route.milestones[i].km * 1000 - 1) {
@@ -1035,7 +1393,7 @@ class _MilestoneTimeline extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: tokens.bgSurface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: tokens.hairline),
       ),
       clipBehavior: Clip.antiAlias,
@@ -1052,8 +1410,20 @@ class _MilestoneTimeline extends StatelessWidget {
               for (int i = 0; i < route.milestones.length; i += 1)
                 _MilestoneRow(
                   milestone: route.milestones[i],
+                  noteText:
+                      '${getPositionAtMeters(track, route.milestones[i].km * 1000).ele.round()} m'
+                      ' · ${route.milestones[i].note}',
                   reached: walkedMeters >= route.milestones[i].km * 1000 - 1,
                   isNext: i == nextIndex,
+                  focusRemaining: i == nextIndex && walkedMeters > 0
+                      ? l10n.exploreFocusRemaining(
+                          formatDurationCompact(
+                            (route.milestones[i].km * 1000 - walkedMeters) /
+                                kMetersPerFocusMinute *
+                                60,
+                          ),
+                        )
+                      : null,
                   tokens: tokens,
                   onTap: () => onTap(route.milestones[i]),
                 ),
@@ -1068,17 +1438,23 @@ class _MilestoneTimeline extends StatelessWidget {
 class _MilestoneRow extends StatelessWidget {
   const _MilestoneRow({
     required this.milestone,
+    required this.noteText,
     required this.reached,
     required this.isNext,
     required this.tokens,
     required this.onTap,
+    this.focusRemaining,
   });
 
   final Milestone milestone;
+  final String noteText;
   final bool reached;
   final bool isNext;
   final DesignTokens tokens;
   final VoidCallback onTap;
+
+  /// 进行中状态下「下一站」的专注倒计时副文案（规格 §3.2E）。
+  final String? focusRemaining;
 
   @override
   Widget build(BuildContext context) {
@@ -1190,7 +1566,7 @@ class _MilestoneRow extends StatelessWidget {
                           child: Text(
                             badge,
                             style: AppTextStyles.sans(
-                              size: 11,
+                              size: 11.5,
                               weight: FontWeight.w600,
                               color: isNext && !reached
                                   ? tokens.ctaInk
@@ -1202,9 +1578,9 @@ class _MilestoneRow extends StatelessWidget {
                       ],
                       Expanded(
                         child: Text(
-                          milestone.note,
+                          noteText,
                           style: AppTextStyles.sans(
-                            size: 12,
+                            size: 12.5,
                             height: 1.55,
                             color: tokens.inkSecondary,
                           ),
@@ -1212,6 +1588,16 @@ class _MilestoneRow extends StatelessWidget {
                       ),
                     ],
                   ),
+                  if (focusRemaining != null) ...<Widget>[
+                    const SizedBox(height: 4),
+                    Text(
+                      focusRemaining!,
+                      style: AppTextStyles.mono(
+                        size: 11.5,
+                        color: tokens.inkSecondary,
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -1223,20 +1609,30 @@ class _MilestoneRow extends StatelessWidget {
 }
 
 class _Disclaimer extends StatelessWidget {
-  const _Disclaimer({required this.route, required this.tokens});
+  const _Disclaimer({
+    required this.route,
+    required this.tokens,
+    required this.maxEle,
+  });
 
   final Route route;
   final DesignTokens tokens;
+  final double maxEle;
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
+    // 数据驱动的高海拔风险行（规格 §3.2G）：最高 ele ≥ 5000 才追加。
+    final String notice = maxEle >= 5000
+        ? '${route.disclaimer}\n'
+              '${l10n.exploreAltitudeRisk(maxEle.round())}'
+        : route.disclaimer;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: tokens.bgElevated.withValues(alpha: 0.45),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1245,7 +1641,7 @@ class _Disclaimer extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              l10n.explorePreTripNotice(route.disclaimer),
+              l10n.explorePreTripNotice(notice),
               style: AppTextStyles.sans(
                 size: 12,
                 height: 1.6,
@@ -1332,21 +1728,29 @@ class _BottomCta extends StatelessWidget {
                     child: Text(
                       limitNotice!,
                       style: AppTextStyles.sans(
-                        size: 11,
+                        size: 11.5,
                         height: 1.4,
                         color: tokens.inkPrimary,
                       ),
                     ),
                   ),
-                  GestureDetector(
+                  // ≥44px 命中区（原裸文本链接），行为不变：打开 StoreOverlay。
+                  AppPressable(
                     onTap: onUpgrade,
-                    child: Text(
-                      l10n.exploreUpgradePro,
-                      style: AppTextStyles.sans(
-                        size: 11,
-                        weight: FontWeight.w500,
-                        color: tokens.inkPrimary,
-                      ).copyWith(decoration: TextDecoration.underline),
+                    semanticsLabel: l10n.exploreUpgradePro,
+                    pressedScale: 0.96,
+                    child: Container(
+                      constraints: const BoxConstraints(minHeight: 44),
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      alignment: Alignment.center,
+                      child: Text(
+                        l10n.exploreUpgradePro,
+                        style: AppTextStyles.sans(
+                          size: 11.5,
+                          weight: FontWeight.w500,
+                          color: tokens.inkPrimary,
+                        ).copyWith(decoration: TextDecoration.underline),
+                      ),
                     ),
                   ),
                 ],

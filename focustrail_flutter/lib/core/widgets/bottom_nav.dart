@@ -7,16 +7,22 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../navigation/app_tab.dart';
 import '../theme/design_tokens.dart';
+import '../theme/motion_tokens.dart';
 import '../theme/text_styles.dart';
 
-/// 底部导航：白色胶囊玻璃托盘承托五个 Tab（选中项 1.4 倍权重加宽）。
+/// 底部导航：白色胶囊玻璃托盘承托五个 Tab。
 ///
-/// 与 design-demo 的 `.bottomnav` / `.navitem` 对齐：
-/// - 未选中只显示 Kubai 图标（灰），选中项平滑展开文字并叠加浅墨底色；
-/// - 非严格等宽：选中项 flex 权重 1.4 平滑加宽，给展开文字让出空间；
-///   无滑动指示器、无选中圆点；
-/// - 探索页拖动地图 / 搜索面板展开时整体让位；
-/// - 底部安全区由自身 [SafeArea] 承担。
+/// 视觉与 design-demo 的 `.bottomnav` / `.navitem` 对齐（玻璃托盘、选中项
+/// 1.4 倍权重加宽、展开文字），但动效按「一个手势」重写：
+/// - 整栏只由一个 [AnimationController] 驱动，胶囊、槽位宽度、文字揭示共用
+///   同一条时间线，读数来自同一次插值 —— 不会再出现三条动画互相追赶；
+/// - 选中底色不再是每个 Tab 各自淡入，而是**一个胶囊**从旧槽滑到新槽
+///   （一个元素在移动，而不是两个背景互相交叉淡入）；
+/// - 槽位宽度按权重连续插值（1.0 → 1.4），不再量化成 10 档；
+/// - 文字用裁剪揭示，布局不重排；透明度只负责收尾。
+///
+/// 选中项的 flex 比例仍是 1.4（对齐 design-demo `flex-grow:1.4`），
+/// 只是把"跳档"换成了亚像素连续值。
 class BottomNav extends StatelessWidget {
   const BottomNav({
     super.key,
@@ -41,15 +47,9 @@ class BottomNav extends StatelessWidget {
   static const double _itemRadius = 28;
   static const double _iconSize = 24;
   static const double _labelMaxWidth = 80;
+  static const double _itemPaddingH = 6;
 
   static const Color _ink = Color(0xFF0B0B0C);
-
-  static const Duration _chromeDuration = Duration(milliseconds: 260);
-  static const Duration _bgDuration = Duration(milliseconds: 240);
-  static const Duration _expandDuration = Duration(milliseconds: 340);
-  static const Duration _fadeDuration = Duration(milliseconds: 180);
-  static const Duration _pressDuration = Duration(milliseconds: 120);
-  static const Curve _expandCurve = Cubic(0.22, 0.9, 0.28, 1);
 
   /// BottomNav 实际占位：70dp 托盘 + 底部安全区（至少 16dp）。
   static double reservedHeight(BuildContext context) =>
@@ -61,21 +61,18 @@ class BottomNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool reduceMotion = MediaQuery.disableAnimationsOf(context);
-    final Duration chromeDuration = reduceMotion
-        ? Duration.zero
-        : _chromeDuration;
 
     return SafeArea(
       top: false,
       minimum: const EdgeInsets.only(bottom: 16),
       child: AnimatedSlide(
         offset: hidden ? const Offset(0, 1.3) : Offset.zero,
-        duration: chromeDuration,
-        curve: Curves.easeOutCubic,
+        duration: reduceMotion ? Duration.zero : MotionTokens.chrome,
+        curve: MotionTokens.easeOutStrong,
         child: AnimatedOpacity(
           opacity: hidden ? 0 : 1,
-          duration: chromeDuration,
-          curve: Curves.easeOut,
+          duration: reduceMotion ? Duration.zero : MotionTokens.chrome,
+          curve: MotionTokens.easeOutStrong,
           child: IgnorePointer(
             ignoring: hidden,
             child: Padding(
@@ -156,24 +153,14 @@ class _GlassTray extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: BottomNav._barPaddingH,
+                    vertical:
+                        (BottomNav._barHeight - BottomNav._itemHeight) / 2,
                   ),
-                  child: Row(
-                    children: <Widget>[
-                      for (int index = 0; index < AppTab.values.length; index++)
-                        _NavSlot(
-                          active: index == currentIndex,
-                          reduceMotion: reduceMotion,
-                          child: _NavItem(
-                            tab: AppTab.values[index],
-                            active: index == currentIndex,
-                            reduceMotion: reduceMotion,
-                            badgeCount: AppTab.values[index] == AppTab.journal
-                                ? journalClaimableCount
-                                : 0,
-                            onTap: () => onSelect(index),
-                          ),
-                        ),
-                    ],
+                  child: _NavBar(
+                    currentIndex: currentIndex,
+                    onSelect: onSelect,
+                    reduceMotion: reduceMotion,
+                    journalClaimableCount: journalClaimableCount,
                   ),
                 ),
               ],
@@ -185,35 +172,185 @@ class _GlassTray extends StatelessWidget {
   }
 }
 
-/// 单个 Tab 的槽位：选中项 flex 权重放大（1.0 → 1.4），平滑插值。
-///
-/// 对齐 design-demo `.navitem{flex:1 1 0}` / `.navitem.active{flex-grow:1.4}`：
-/// 打破严格等分给展开文字让出空间，配合 label 不可压缩，文字永不裁剪。
-class _NavSlot extends StatelessWidget {
-  const _NavSlot({
-    required this.active,
+/// 五等分（选中项 1.4 倍）的托盘内容：一条时间线同时决定槽位宽度、选中胶囊
+/// 的位置和文字的揭示进度。
+class _NavBar extends StatefulWidget {
+  const _NavBar({
+    required this.currentIndex,
+    required this.onSelect,
     required this.reduceMotion,
-    required this.child,
+    required this.journalClaimableCount,
   });
 
-  final bool active;
+  final int currentIndex;
+  final ValueChanged<int> onSelect;
   final bool reduceMotion;
-  final Widget child;
+  final int journalClaimableCount;
+
+  @override
+  State<_NavBar> createState() => _NavBarState();
+}
+
+class _NavBarState extends State<_NavBar> with SingleTickerProviderStateMixin {
+  /// 选中项相对未选中项的宽度权重（对齐 design-demo `flex-grow:1.4`）。
+  static const double _activeWeight = 1.4;
+
+  late final AnimationController _controller;
+
+  /// 连续的"选中位置"（Tab 索引的小数值）。用小数而不是整数 from/to，
+  /// 是为了让中途再次点击时能从**当前视觉位置**继续，而不是先跳回上一个
+  /// 目标位再滑 —— 打断时不能有位置断点。
+  late double _posFrom;
+  late double _posTo;
+
+  double _posAt(double value) =>
+      _posFrom +
+      (_posTo - _posFrom) * MotionTokens.easeOutStrong.transform(value);
+
+  @override
+  void initState() {
+    super.initState();
+    _posFrom = widget.currentIndex.toDouble();
+    _posTo = _posFrom;
+    _controller = AnimationController(
+      vsync: this,
+      duration: MotionTokens.capsule,
+      value: 1,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant _NavBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.currentIndex == _posTo.round()) {
+      if (widget.reduceMotion) {
+        // 中途开启"减弱动效"：不等当前动画跑完，直接落到终态。
+        _controller.value = 1;
+      }
+      return;
+    }
+    // 从当前插值位置重定向：连续点击不会产生位移跳变。
+    _posFrom = widget.reduceMotion
+        ? widget.currentIndex.toDouble()
+        : _posAt(_controller.value);
+    _posTo = widget.currentIndex.toDouble();
+    if (widget.reduceMotion) {
+      _controller.value = 1;
+    } else {
+      _controller.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  /// 第 [index] 个槽位在位置 [pos] 的"选中存在感"：相邻槽位线性过渡，
+  /// 其余为 0。权重之和恒为常数，槽位总宽不会在切换中呼吸。
+  double _presence(int index, double pos) =>
+      (1 - (pos - index).abs()).clamp(0.0, 1.0);
 
   @override
   Widget build(BuildContext context) {
-    return TweenAnimationBuilder<double>(
-      tween: Tween<double>(end: active ? 1.4 : 1.0),
-      duration: reduceMotion ? Duration.zero : BottomNav._expandDuration,
-      curve: BottomNav._expandCurve,
-      builder: (BuildContext context, double factor, Widget? child) {
-        return Flexible(
-          flex: (factor * 10).round(),
-          fit: FlexFit.tight,
-          child: child!,
+    final DesignTokens tokens = context.tokens;
+
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final double available = constraints.maxWidth;
+        return AnimatedBuilder(
+          animation: _controller,
+          builder: (BuildContext context, Widget? _) {
+            // 曲线只在这里取一次，槽位宽、胶囊、文字全部读同一个位置。
+            final double pos = _posAt(_controller.value);
+            final List<double> weights = <double>[
+              for (int index = 0; index < AppTab.values.length; index++)
+                1 + (_activeWeight - 1) * _presence(index, pos),
+            ];
+            double total = 0;
+            for (final double weight in weights) {
+              total += weight;
+            }
+            final List<double> widths = <double>[
+              for (final double weight in weights) available * weight / total,
+            ];
+            final List<double> lefts = <double>[];
+            double offset = 0;
+            for (final double width in widths) {
+              lefts.add(offset);
+              offset += width;
+            }
+
+            // 胶囊在相邻槽位之间插值：位置和宽度一起走，读起来是一个元素
+            // 在滑动并拉伸，而不是两块底色交替。
+            final int lower = pos.floor().clamp(0, AppTab.values.length - 1);
+            final int upper = pos.ceil().clamp(0, AppTab.values.length - 1);
+            final double fraction = pos - lower;
+            final double pillLeft = ui.lerpDouble(
+              lefts[lower],
+              lefts[upper],
+              fraction,
+            )!;
+            final double pillWidth = ui.lerpDouble(
+              widths[lower],
+              widths[upper],
+              fraction,
+            )!;
+
+            return Stack(
+              clipBehavior: Clip.none,
+              children: <Widget>[
+                Positioned(
+                  key: const ValueKey<String>('nav-selected-pill'),
+                  left: pillLeft,
+                  top: 0,
+                  width: pillWidth,
+                  height: BottomNav._itemHeight,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(
+                        BottomNav._itemRadius,
+                      ),
+                      color: tokens.inkPrimary.withValues(alpha: 0.07),
+                    ),
+                  ),
+                ),
+                Row(
+                  children: <Widget>[
+                    for (int index = 0; index < AppTab.values.length; index++)
+                      SizedBox(
+                        width: widths[index],
+                        height: BottomNav._itemHeight,
+                        child: _NavItem(
+                          tab: AppTab.values[index],
+                          presence: _presence(index, pos),
+                          active: index == _posTo.round(),
+                          labelMaxWidth:
+                              (widths[index] -
+                                      BottomNav._iconSize -
+                                      BottomNav._itemPaddingH * 2 -
+                                      12)
+                                  .clamp(0, BottomNav._labelMaxWidth),
+                          reduceMotion: widget.reduceMotion,
+                          badgeCount: AppTab.values[index] == AppTab.journal
+                              ? widget.journalClaimableCount
+                              : 0,
+                          onTap: () {
+                            if (index != widget.currentIndex) {
+                              HapticFeedback.selectionClick();
+                            }
+                            widget.onSelect(index);
+                          },
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+            );
+          },
         );
       },
-      child: child,
     );
   }
 }
@@ -221,14 +358,20 @@ class _NavSlot extends StatelessWidget {
 class _NavItem extends StatefulWidget {
   const _NavItem({
     required this.tab,
+    required this.presence,
     required this.active,
+    required this.labelMaxWidth,
     required this.reduceMotion,
     required this.onTap,
     this.badgeCount = 0,
   });
 
   final AppTab tab;
+
+  /// 0 = 完全未选中，1 = 完全选中；过渡期间为连续值。
+  final double presence;
   final bool active;
+  final double labelMaxWidth;
   final bool reduceMotion;
   final int badgeCount;
   final VoidCallback onTap;
@@ -241,11 +384,20 @@ class _NavItemState extends State<_NavItem> {
   final FocusNode _focusNode = FocusNode();
   bool _pressed = false;
   bool _hovered = false;
+  late final SvgPicture _icon;
 
   @override
   void initState() {
     super.initState();
     _focusNode.addListener(_handleFocusChange);
+    // 图标只构建一次：过渡期间每帧重建的是几何，不是矢量资源。
+    _icon = SvgPicture.asset(
+      widget.tab.iconAsset,
+      key: ValueKey<String>('nav-icon-${widget.tab.id}'),
+      width: BottomNav._iconSize,
+      height: BottomNav._iconSize,
+      fit: BoxFit.contain,
+    );
   }
 
   @override
@@ -274,14 +426,19 @@ class _NavItemState extends State<_NavItem> {
     final String tabLabel = widget.tab.label(AppLocalizations.of(context));
     final DesignTokens tokens = context.tokens;
     final bool animate = !widget.reduceMotion;
-    final Duration bgDuration = animate ? BottomNav._bgDuration : Duration.zero;
-    final Duration expandDuration = animate
-        ? BottomNav._expandDuration
-        : Duration.zero;
-    final Duration fadeDuration = animate
-        ? BottomNav._fadeDuration
-        : Duration.zero;
+    final double presence = widget.presence.clamp(0.0, 1.0);
     final bool showInteraction = _hovered || _focusNode.hasFocus;
+
+    // 文字揭示比胶囊晚 18% 起步，让"胶囊先动、文字跟上"读起来是一次动作。
+    final double reveal = const Interval(
+      0.18,
+      1,
+      curve: MotionTokens.easeOutStrong,
+    ).transform(presence);
+
+    final double restIconOpacity = showInteraction ? 0.85 : 0.64;
+    final double iconOpacity =
+        restIconOpacity + (1 - restIconOpacity) * presence;
 
     return Semantics(
       key: ValueKey<String>('nav-tab-${widget.tab.id}'),
@@ -310,129 +467,120 @@ class _NavItemState extends State<_NavItem> {
             onTapDown: (_) => _setPressed(true),
             onTapUp: (_) => _setPressed(false),
             onTapCancel: () => _setPressed(false),
-            child: AnimatedScale(
-              scale: _pressed && animate ? 0.96 : 1,
-              duration: animate ? BottomNav._pressDuration : Duration.zero,
-              curve: Curves.easeOut,
-              child: AnimatedContainer(
-                height: BottomNav._itemHeight,
-                duration: bgDuration,
-                padding: EdgeInsets.symmetric(
-                  horizontal: widget.active ? 10 : 4,
-                ),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(BottomNav._itemRadius),
-                  color: widget.active
-                      ? tokens.inkPrimary.withValues(alpha: 0.07)
-                      : const Color(0x00000000),
-                  border: _focusNode.hasFocus
-                      ? Border.all(color: tokens.ctaBg, width: 2)
-                      : null,
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    AnimatedScale(
-                      scale: widget.active ? 1.03 : 1,
-                      duration: expandDuration,
-                      curve: BottomNav._expandCurve,
-                      child: Opacity(
-                        opacity: widget.active
-                            ? 1
-                            : (showInteraction ? 0.85 : 0.64),
-                        child: Stack(
-                          clipBehavior: Clip.none,
-                          children: <Widget>[
-                            SvgPicture.asset(
-                              widget.tab.iconAsset,
-                              key: ValueKey<String>(
-                                'nav-icon-${widget.tab.id}',
-                              ),
-                              width: BottomNav._iconSize,
-                              height: BottomNav._iconSize,
-                              fit: BoxFit.contain,
-                            ),
-                            if (widget.badgeCount > 0)
-                              Positioned(
-                                right: -8,
-                                top: -5,
-                                child: Container(
-                                  key: const ValueKey<String>(
-                                    'journal-claimable-badge',
-                                  ),
-                                  constraints: const BoxConstraints(
-                                    minWidth: 15,
-                                    minHeight: 15,
-                                  ),
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 4,
-                                  ),
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFF9B463D),
-                                    borderRadius: BorderRadius.circular(99),
-                                    border: Border.all(
-                                      color: const Color(0xFFFFFFFF),
-                                      width: 1.5,
-                                    ),
-                                  ),
-                                  child: Text(
-                                    '${widget.badgeCount > 99 ? '99+' : widget.badgeCount}',
-                                    style: const TextStyle(
-                                      fontSize: 8,
-                                      height: 1.1,
-                                      color: Color(0xFFFFFFFF),
-                                      fontWeight: FontWeight.w700,
-                                    ),
+            child: DecoratedBox(
+              decoration: _focusNode.hasFocus
+                  ? BoxDecoration(
+                      borderRadius: BorderRadius.circular(
+                        BottomNav._itemRadius,
+                      ),
+                      border: Border.all(color: tokens.ctaBg, width: 2),
+                    )
+                  : const BoxDecoration(),
+              child: AnimatedScale(
+                scale: _pressed && animate ? 0.97 : 1,
+                duration: animate ? MotionTokens.press : Duration.zero,
+                curve: MotionTokens.easeOutStrong,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: BottomNav._itemPaddingH,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: <Widget>[
+                      Transform.scale(
+                        scale: 1 + 0.03 * presence,
+                        child: Opacity(
+                          opacity: iconOpacity,
+                          child: Stack(
+                            clipBehavior: Clip.none,
+                            children: <Widget>[
+                              _icon,
+                              if (widget.badgeCount > 0)
+                                Positioned(
+                                  right: -8,
+                                  top: -5,
+                                  child: _ClaimableBadge(
+                                    count: widget.badgeCount,
                                   ),
                                 ),
-                              ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    Flexible(
-                      child: AnimatedAlign(
-                        alignment: Alignment.centerLeft,
-                        widthFactor: widget.active ? 1 : 0,
-                        duration: expandDuration,
-                        curve: BottomNav._expandCurve,
-                        child: AnimatedOpacity(
-                          key: ValueKey<String>('nav-label-${widget.tab.id}'),
-                          opacity: widget.active ? 1 : 0,
-                          duration: fadeDuration,
-                          curve: Curves.easeOut,
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 8),
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(
-                                maxWidth: BottomNav._labelMaxWidth,
-                              ),
-                              child: Text(
-                                tabLabel,
-                                maxLines: 1,
-                                softWrap: false,
-                                // 空间不足时溢出绘制而非裁剪（对应 demo
-                                // .navlabel 的 flex-shrink:0，文字挤入内边距区）。
-                                overflow: TextOverflow.visible,
-                                style: AppTextStyles.sans(
-                                  size: 14,
-                                  weight: FontWeight.w600,
-                                  height: 1,
-                                  color: BottomNav._ink,
+                      Flexible(
+                        child: ClipRect(
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            widthFactor: reveal,
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 8),
+                              child: ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  maxWidth: widget.labelMaxWidth,
+                                ),
+                                child: AnimatedOpacity(
+                                  key: ValueKey<String>(
+                                    'nav-label-${widget.tab.id}',
+                                  ),
+                                  opacity: widget.active ? 1 : 0,
+                                  duration: animate
+                                      ? MotionTokens.label
+                                      : Duration.zero,
+                                  curve: MotionTokens.easeOutStrong,
+                                  child: Text(
+                                    tabLabel,
+                                    maxLines: 1,
+                                    softWrap: false,
+                                    overflow: TextOverflow.visible,
+                                    style: AppTextStyles.sans(
+                                      size: 14,
+                                      weight: FontWeight.w600,
+                                      height: 1,
+                                      color: BottomNav._ink,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ClaimableBadge extends StatelessWidget {
+  const _ClaimableBadge({required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      key: const ValueKey<String>('journal-claimable-badge'),
+      constraints: const BoxConstraints(minWidth: 15, minHeight: 15),
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: const Color(0xFF9B463D),
+        borderRadius: BorderRadius.circular(99),
+        border: Border.all(color: const Color(0xFFFFFFFF), width: 1.5),
+      ),
+      child: Text(
+        '${count > 99 ? '99+' : count}',
+        style: const TextStyle(
+          fontSize: 8,
+          height: 1.1,
+          color: Color(0xFFFFFFFF),
+          fontWeight: FontWeight.w700,
         ),
       ),
     );

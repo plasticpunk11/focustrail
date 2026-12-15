@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/overlay/app_confirm.dart';
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/motion_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_icon_button.dart';
@@ -20,24 +21,48 @@ import 'journal_tool_dock.dart';
 class JournalStudioPage extends ConsumerWidget {
   const JournalStudioPage({super.key});
 
-  static Future<SavedJournalPage?> open(BuildContext context) =>
-      // 创作台是全屏沉浸页：使用根 Navigator 覆盖 AppShell，避免外层
-      // BottomNav 继续悬浮在画布和工具 dock 上方。
-      Navigator.of(context, rootNavigator: true).push<SavedJournalPage>(
-        PageRouteBuilder<SavedJournalPage>(
-          transitionDuration: const Duration(milliseconds: 220),
-          reverseTransitionDuration: const Duration(milliseconds: 180),
-          pageBuilder: (BuildContext context, _, _) =>
-              const JournalStudioPage(),
-          transitionsBuilder:
-              (
-                BuildContext context,
-                Animation<double> animation,
-                Animation<double> secondary,
-                Widget child,
-              ) => FadeTransition(opacity: animation, child: child),
-        ),
-      );
+  static Future<SavedJournalPage?> open(BuildContext context) {
+    final bool reduceMotion = MediaQuery.disableAnimationsOf(context);
+    // 创作台是全屏沉浸页：使用根 Navigator 覆盖 AppShell，避免外层
+    // BottomNav 继续悬浮在画布和工具 dock 上方。
+    //
+    // 它是「一层任务」，不是「下一页」：从底部升起 340ms，退出 260ms。
+    // 减弱动效时只保留 150ms 淡入，不做纵向位移。
+    return Navigator.of(context, rootNavigator: true).push<SavedJournalPage>(
+      PageRouteBuilder<SavedJournalPage>(
+        transitionDuration: reduceMotion
+            ? const Duration(milliseconds: 150)
+            : MotionTokens.modalIn,
+        reverseTransitionDuration: reduceMotion
+            ? const Duration(milliseconds: 150)
+            : MotionTokens.modalOut,
+        pageBuilder: (BuildContext context, _, _) => const JournalStudioPage(),
+        transitionsBuilder:
+            (
+              BuildContext context,
+              Animation<double> animation,
+              Animation<double> secondary,
+              Widget child,
+            ) {
+              if (MediaQuery.disableAnimationsOf(context)) {
+                return FadeTransition(opacity: animation, child: child);
+              }
+              final Animation<double> curved = CurvedAnimation(
+                parent: animation,
+                curve: MotionTokens.easeDrawer,
+                reverseCurve: MotionTokens.easeDrawer,
+              );
+              return SlideTransition(
+                position: Tween<Offset>(
+                  begin: const Offset(0, 1),
+                  end: Offset.zero,
+                ).animate(curved),
+                child: child,
+              );
+            },
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

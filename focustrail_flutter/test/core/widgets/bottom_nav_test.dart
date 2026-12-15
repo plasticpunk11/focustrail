@@ -168,7 +168,8 @@ void main() {
 
     await tester.tap(_tabKey(AppTab.explore.id));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
+    // 180ms 的胶囊在 100ms 时已接近终点；取 50ms 才能稳定采到中间帧。
+    await tester.pump(const Duration(milliseconds: 50));
 
     final Offset during = tester.getCenter(_iconKey(AppTab.explore.id));
     final double duringLabelOpacity = _labelFade(
@@ -193,6 +194,31 @@ void main() {
     final Rect labelRect = tester.getRect(_labelKey(AppTab.explore.id));
     expect(labelRect.left, greaterThanOrEqualTo(slotRect.left));
     expect(labelRect.right, lessThanOrEqualTo(slotRect.right + 0.5));
+  });
+
+  testWidgets('切换中途再点别的 Tab：胶囊从当前位置继续，不回跳', (WidgetTester tester) async {
+    final ValueNotifier<int> currentIndex = await _pumpNav(tester);
+    final Finder pill = find.byKey(const ValueKey<String>('nav-selected-pill'));
+
+    currentIndex.value = AppTab.archive.index;
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 110));
+    final Rect mid = tester.getRect(pill);
+
+    // 半路改去 journal：第一帧必须接在当前位置上。
+    currentIndex.value = AppTab.journal.index;
+    await tester.pump();
+    final Rect afterRetarget = tester.getRect(pill);
+    expect(afterRetarget.center.dx, closeTo(mid.center.dx, 1.5));
+    expect(afterRetarget.width, closeTo(mid.width, 1.5));
+
+    await tester.pumpAndSettle();
+    final Rect settled = tester.getRect(pill);
+    expect(
+      settled.center.dx,
+      closeTo(tester.getCenter(_tabKey(AppTab.journal.id)).dx, 0.5),
+    );
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('快速连续切换后只有最终 Tab 可见', (WidgetTester tester) async {
@@ -291,20 +317,24 @@ void main() {
         initialIndex: AppTab.home.index,
       );
 
-      final AnimatedContainer activeItem = tester.widget<AnimatedContainer>(
-        find
-            .descendant(
-              of: _tabKey(AppTab.home.id),
-              matching: find.byType(AnimatedContainer),
-            )
-            .first,
+      final Finder pillFinder = find.byKey(
+        const ValueKey<String>('nav-selected-pill'),
       );
-      final BoxDecoration decoration = activeItem.decoration! as BoxDecoration;
+      final DecoratedBox pill = tester.widget<DecoratedBox>(
+        find.descendant(of: pillFinder, matching: find.byType(DecoratedBox)),
+      );
+      final BoxDecoration decoration = pill.decoration as BoxDecoration;
       final DesignTokens tokens = brightness == Brightness.dark
           ? DesignTokens.dark
           : DesignTokens.light;
       expect(decoration.color, tokens.inkPrimary.withValues(alpha: 0.07));
       expect(decoration.borderRadius, BorderRadius.circular(28));
+
+      // 胶囊是唯一的选中底：静止时必须精确盖住当前槽位。
+      final Rect pillRect = tester.getRect(pillFinder);
+      final Rect slotRect = tester.getRect(_tabKey(AppTab.home.id));
+      expect(pillRect.left, closeTo(slotRect.left, 0.5));
+      expect(pillRect.width, closeTo(slotRect.width, 0.5));
 
       final SvgPicture icon = tester.widget<SvgPicture>(
         _iconKey(AppTab.home.id),

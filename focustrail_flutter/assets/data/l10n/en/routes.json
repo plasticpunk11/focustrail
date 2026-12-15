@@ -27,7 +27,7 @@
       },
       {
         "name": "Summit",
-        "note": "At 1,918 m, into the mountain wind at the Bahe Peak summit"
+        "note": "Into the mountain wind at the Bahe Peak summit"
       }
     ]
   },
@@ -111,7 +111,7 @@
       },
       {
         "name": "Nanzheng pass",
-        "note": "At 3,729 m the snow peaks unfold in full for the first time"
+        "note": "The snow peaks unfold in full for the first time"
       },
       {
         "name": "Lower Yubeng",
@@ -147,7 +147,7 @@
       },
       {
         "name": "Dolma La",
-        "note": "The 5,630 m pass, countless cairns and driving snow"
+        "note": "The highest pass, countless cairns and driving snow"
       },
       {
         "name": "The return",
@@ -158,7 +158,7 @@
   {
     "id": "kula-kangri",
     "name": "Kula Kangri Snow Peak Circuit",
-    "intro": "The ultimate snow-peak feast of Shannan's hidden country. Circle the 7,000-metre Kula Kangri range, visiting Zhegong Tso, Pemaling Tso and Jiejiu Tso in turn, and finish a high-altitude epic among reflections on ice-blue water.",
+    "intro": "A 110 km high-altitude circuit around the 7,000-metre Kula Kangri range, linking three sacred lakes: Zhegong Tso, Pemaling Tso and Jiejiu Tso.",
     "bestSeason": "May–June and October",
     "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
     "country": "China",
@@ -179,11 +179,11 @@
       },
       {
         "name": "Golakari pass",
-        "note": "At 5,060 m, snow cornices on sheer walls and a glacier panorama"
+        "note": "Snow cornices on sheer walls and a glacier panorama"
       },
       {
         "name": "Zhegong Lakes terminus",
-        "note": "A chain of alpine lakes at a glance — the epic complete"
+        "note": "A chain of alpine lakes at a glance"
       }
     ]
   },
@@ -274,7 +274,7 @@
       },
       {
         "name": "Kengamine summit",
-        "note": "3,776 m — the highest point in Japan"
+        "note": "The highest point in Japan"
       }
     ]
   },
@@ -336,7 +336,7 @@
       },
       {
         "name": "Everest Base Camp",
-        "note": "At 5,364 m, the Khumbu Icefall standing before you"
+        "note": "The Khumbu Icefall standing before you"
       }
     ]
   },
@@ -760,7 +760,7 @@
       },
       {
         "name": "Dead Woman's Pass",
-        "note": "The highest point of the route, around 4,215 m"
+        "note": "The highest point of the route"
       },
       {
         "name": "Sun Gate",
@@ -855,7 +855,7 @@
       },
       {
         "name": "Union pass",
-        "note": "A high pass at about 4,750 m"
+        "note": "A high mountain pass"
       },
       {
         "name": "Cashapampa",
@@ -892,7 +892,7 @@
       },
       {
         "name": "Uhuru Peak",
-        "note": "5,895 m — the highest point in Africa"
+        "note": "The highest point in Africa"
       }
     ]
   },
@@ -942,11 +942,11 @@
       },
       {
         "name": "Toubkal refuge",
-        "note": "A summit base at about 3,207 m"
+        "note": "A summit base"
       },
       {
         "name": "Toubkal summit",
-        "note": "4,167 m — the highest point in North Africa"
+        "note": "The highest point in North Africa"
       }
     ]
   },

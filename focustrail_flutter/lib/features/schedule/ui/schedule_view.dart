@@ -5,8 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../../../core/clock.dart';
 import '../../../core/navigation/app_tab.dart';
 import '../../../core/theme/design_tokens.dart';
+import '../../../core/theme/motion_tokens.dart';
 import '../../../core/widgets/bottom_nav.dart';
-import '../../../core/widgets/fullscreen_page.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/plan_occurrence.dart';
@@ -56,15 +56,21 @@ class ScheduleView extends ConsumerWidget {
             Column(
               children: <Widget>[
                 ScheduleHeader(
-                  onToggleFullscreen: () => _openFullscreen(context, ref),
+                  onToggleFullscreen: () => ref
+                      .read(scheduleViewProvider.notifier)
+                      .setFullscreen(!view.fullscreen),
                   onFilter: () => ScheduleFilterSheet.show(context),
                   onCreate: () => _openEditor(context, ref),
                   onOpenFlexible: () => ScheduleFlexibleSheet.show(
                     context,
                     date: view.anchorDate,
                   ),
+                  fullscreen: view.fullscreen,
+                  onExitFullscreen: () => ref
+                      .read(scheduleViewProvider.notifier)
+                      .setFullscreen(false),
                 ),
-                if (view.mode == ScheduleViewMode.day)
+                if (view.mode == ScheduleViewMode.day || view.fullscreen)
                   const ScheduleWeekStrip(),
                 ScheduleNowBar(
                   dates: dates,
@@ -117,113 +123,20 @@ class ScheduleView extends ConsumerWidget {
                 ),
               ],
             ),
-            Positioned(
+            AnimatedPositioned(
+              duration: MediaQuery.disableAnimationsOf(context)
+                  ? Duration.zero
+                  : MotionTokens.expandIn,
+              curve: MotionTokens.easeInOutStrong,
               left: 16,
               right: 16,
-              bottom: BottomNav.reservedHeight(context) + 12,
+              bottom: view.fullscreen
+                  ? MediaQuery.paddingOf(context).bottom + 12
+                  : BottomNav.reservedHeight(context) + 12,
               child: const ScheduleUndoBar(),
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  void _openFullscreen(BuildContext context, WidgetRef ref) {
-    // 不切换共享 mode：全屏页与底层页面共用同一个控制器，先改 mode 会让
-    // 底层页面首帧闪切为周视图；全屏页自身固定展示周条即可（A3-schedule-09）。
-    Navigator.of(context).push(
-      PageRouteBuilder<void>(
-        transitionDuration: const Duration(milliseconds: 220),
-        reverseTransitionDuration: const Duration(milliseconds: 180),
-        pageBuilder: (BuildContext context, _, _) =>
-            const _FullscreenSchedule(),
-        transitionsBuilder:
-            (
-              BuildContext context,
-              Animation<double> animation,
-              Animation<double> secondaryAnimation,
-              Widget child,
-            ) => FadeTransition(opacity: animation, child: child),
-      ),
-    );
-  }
-}
-
-class _FullscreenSchedule extends ConsumerWidget {
-  const _FullscreenSchedule();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final ScheduleViewState view = ref.watch(scheduleViewProvider);
-    final List<PlanOccurrence> occurrences = ref.watch(
-      scheduleVisibleOccurrencesProvider,
-    );
-    final TimelineLayout layout = buildTimelineLayout(
-      occurrences: occurrences,
-      collapseEmpty: view.collapseEmpty,
-      expandedHours: view.expandedHours,
-    );
-    final DateTime now =
-        ref.watch(scheduleNowProvider).valueOrNull ??
-        ref.watch(clockProvider)();
-
-    return FullscreenPage(
-      title: AppLocalizations.of(context).tabSchedule,
-      child: Column(
-        children: <Widget>[
-          // 全屏视图固定展示周条：原来的 `mode == day` 分支永远不成立（A3-schedule-09）。
-          const ScheduleWeekStrip(),
-          ScheduleNowBar(
-            dates: ref.watch(scheduleVisibleDatesProvider),
-            anchorDate: view.anchorDate,
-            occurrences: occurrences,
-            titleOf: (PlanOccurrence occurrence) {
-              final Map<String, FocusTag> tags = _tagMap(ref);
-              return occurrence.titleFor(
-                tags[occurrence.tagId]?.name,
-                fallback: AppLocalizations.of(context).scheduleUntitled,
-              );
-            },
-            now: now,
-            isDayMode: view.mode == ScheduleViewMode.day,
-            onStartFocus: (PlanOccurrence occurrence) =>
-                _startFocus(context, ref, occurrence),
-          ),
-          Expanded(
-            child: ScheduleGrid(
-              dates: ref.watch(scheduleVisibleDatesProvider),
-              occurrences: occurrences,
-              tags: _tagMap(ref),
-              layout: layout,
-              now: now,
-              isDayMode: view.mode == ScheduleViewMode.day,
-              onTapOccurrence: (PlanOccurrence occurrence) =>
-                  ScheduleEditorSheet.show(context, occurrence: occurrence),
-              onToggleComplete: (PlanOccurrence occurrence) =>
-                  setOccurrenceCompleted(
-                    ref,
-                    occurrence,
-                    !occurrence.isCompleted,
-                  ),
-              onExpandSegment: (TimelineSegment segment) => ref
-                  .read(scheduleViewProvider.notifier)
-                  .expandSegment(segment),
-              onCreateAt: (DateTime date, int startMinute) =>
-                  ScheduleEditorSheet.show(
-                    context,
-                    date: date,
-                    startMinute: startMinute,
-                  ),
-              onTapCluster: (List<PlanOccurrence> occurrences) =>
-                  ScheduleOverlapSheet.show(context, occurrences),
-              onOpenFlexibleDate: (DateTime date) =>
-                  ScheduleFlexibleSheet.show(context, date: date),
-              onMoveOccurrence: _moveHandler(context, ref),
-              onResizeOccurrence: _resizeHandler(context, ref),
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -247,6 +160,8 @@ Future<void> _startFocus(
   PlanOccurrence occurrence,
 ) async {
   final GoRouter router = GoRouter.of(context);
+  // 离开日程页前收起全屏态，回来时保持普通课表布局。
+  ref.read(scheduleViewProvider.notifier).setFullscreen(false);
   await prepareFocusFromOccurrence(ref, occurrence);
   if (!context.mounted) return;
   router.go(AppTab.explore.path);

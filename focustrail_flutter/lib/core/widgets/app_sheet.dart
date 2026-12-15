@@ -3,6 +3,7 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../theme/design_tokens.dart';
 import '../theme/layout.dart';
+import '../theme/motion_tokens.dart';
 
 /// 标准底部 Sheet 入口：shadcn `showShadSheet` 的薄封装
 /// （迁移计划 §6：`showModalBottomSheet / AppBottomSheet` → `AppSheet`）。
@@ -61,6 +62,22 @@ Future<T?> _showShadSheet<T>(
     useRootNavigator: true,
     backgroundColor: context.tokens.bgSurface,
     barrierColor: const Color(0xB3000000),
+    animateIn: const [
+      SlideEffect(
+        begin: Offset(0, 1),
+        end: Offset.zero,
+        duration: MotionTokens.sheetIn,
+        curve: MotionTokens.easeDrawer,
+      ),
+    ],
+    animateOut: const [
+      SlideEffect(
+        begin: Offset.zero,
+        end: Offset(0, 1),
+        duration: MotionTokens.sheetOut,
+        curve: MotionTokens.easeDrawer,
+      ),
+    ],
     builder: (BuildContext sheetContext) => ShadSheet(
       constraints: BoxConstraints(
         minWidth: width < kAppMaxWidth ? width : kAppMaxWidth,

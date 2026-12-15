@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
+import '../../../../core/widgets/view_swap.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../controller/schedule_undo.dart';
 
@@ -15,26 +16,8 @@ class ScheduleUndoBar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final ScheduleUndoCommand? command = ref.watch(scheduleUndoProvider);
     final DesignTokens tokens = context.tokens;
-    final bool reduceMotion = MediaQuery.disableAnimationsOf(context);
-
-    return AnimatedSwitcher(
-      duration: reduceMotion
-          ? Duration.zero
-          : const Duration(milliseconds: 180),
-      switchInCurve: Curves.easeOutCubic,
-      switchOutCurve: Curves.easeInCubic,
-      transitionBuilder: (Widget child, Animation<double> animation) {
-        return FadeTransition(
-          opacity: animation,
-          child: SlideTransition(
-            position: Tween<Offset>(
-              begin: const Offset(0, 0.35),
-              end: Offset.zero,
-            ).animate(animation),
-            child: child,
-          ),
-        );
-      },
+    return ViewSwap(
+      begin: const Offset(0, 0.35),
       child: command == null
           ? const SizedBox.shrink(key: ValueKey<String>('schedule-undo-empty'))
           : Container(

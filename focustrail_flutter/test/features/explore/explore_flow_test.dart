@@ -135,11 +135,14 @@ void main() {
       () => find.byKey(const Key('route-detail-start')).evaluate().isNotEmpty,
     );
     await tester.pumpAndSettle();
-    expect(find.text('全程累计专注'), findsOneWidget);
-    expect(find.textContaining('每专注 1 分钟前进 100 米'), findsOneWidget);
-    expect(find.text('真实长度'), findsOneWidget);
+    // P1 重设计：双单位指标 + 机制说明 + 进度卡前置 + 剖面条（free 路线已解锁）。
+    expect(find.text('需专注 4h 6m'), findsOneWidget);
+    expect(find.textContaining('专注 1 分钟，前进 100 米'), findsOneWidget);
+    expect(find.textContaining('累计爬升'), findsOneWidget);
     expect(find.textContaining('难度'), findsOneWidget);
-    expect(find.textContaining('海拔剖面'), findsNothing);
+    expect(find.text('你的旅程'), findsOneWidget);
+    expect(find.textContaining('下一站'), findsWidgets);
+    expect(find.text('你在这里'), findsOneWidget);
     expect(find.text('继续徒步 · 已走 9.80 km'), findsOneWidget);
 
     await tester.drag(

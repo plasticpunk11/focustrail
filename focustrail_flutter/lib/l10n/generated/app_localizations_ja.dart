@@ -933,9 +933,12 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String exploreFocusPaceHint(int meters) {
-    return '集中 1 分につき $meters m 進みます · 分割して何度でも、進捗は自動保存';
+  String explorePaceMain(int meters) {
+    return '集中 1 分で $meters m 前進';
   }
+
+  @override
+  String get explorePaceSub => '分割して何度でも · 進捗は自動保存';
 
   @override
   String exploreBestSeason(String season) {
@@ -956,10 +959,14 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get exploreTotalFocus => '累計集中時間';
+  String exploreFocusCost(String duration) {
+    return '必要集中 $duration';
+  }
 
   @override
-  String get exploreRealDistance => '実際の距離';
+  String exploreGainAndMax(int max) {
+    return '累積標高 · 最高 $max m';
+  }
 
   @override
   String exploreDifficultySemantics(int difficulty) {
@@ -993,7 +1000,39 @@ class AppLocalizationsJa extends AppLocalizations {
   String get exploreGoUnlock => 'ルートをアンロック';
 
   @override
-  String get exploreMyProgress => 'マイ進捗';
+  String get exploreYouAreHere => '現在地';
+
+  @override
+  String exploreProfileSemantics(String walked, String total, int max) {
+    return '標高プロフィール、$walked / $total 歩行、最高 $max m';
+  }
+
+  @override
+  String get exploreYourJourney => 'あなたの旅';
+
+  @override
+  String exploreNextStopFocus(String name, String duration) {
+    return '次の地点 $name · あと $duration の集中';
+  }
+
+  @override
+  String exploreFocusRemaining(String duration) {
+    return 'あと $duration の集中';
+  }
+
+  @override
+  String get exploreFinished => '完歩';
+
+  @override
+  String exploreFinishedOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '完歩 · $dateString';
+  }
+
+  @override
+  String get exploreFocusTotalLabel => '累計集中';
 
   @override
   String exploreHikeProgressSemantics(String percent) {
@@ -1032,6 +1071,11 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String explorePreTripNotice(String notice) {
     return '出発前の注意：$notice';
+  }
+
+  @override
+  String exploreAltitudeRisk(int ele) {
+    return '最高点 $ele m — 高山病のリスクがあります。実際の登山では高度順応の時間を確保してください。';
   }
 
   @override

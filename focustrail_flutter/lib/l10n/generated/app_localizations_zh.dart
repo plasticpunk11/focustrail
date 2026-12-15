@@ -933,9 +933,12 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String exploreFocusPaceHint(int meters) {
-    return '每专注 1 分钟前进 $meters 米 · 可分多次完成，进度自动保存';
+  String explorePaceMain(int meters) {
+    return '专注 1 分钟，前进 $meters 米';
   }
+
+  @override
+  String get explorePaceSub => '可分多次完成 · 进度自动保存';
 
   @override
   String exploreBestSeason(String season) {
@@ -947,7 +950,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String exploreMilestonesCount(int count) {
-    return '沿途里程碑 ($count)';
+    return '沿途里程碑（$count）';
   }
 
   @override
@@ -956,10 +959,14 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get exploreTotalFocus => '全程累计专注';
+  String exploreFocusCost(String duration) {
+    return '需专注 $duration';
+  }
 
   @override
-  String get exploreRealDistance => '真实长度';
+  String exploreGainAndMax(int max) {
+    return '累计爬升 · 最高 $max m';
+  }
 
   @override
   String exploreDifficultySemantics(int difficulty) {
@@ -993,7 +1000,39 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exploreGoUnlock => '解锁路线';
 
   @override
-  String get exploreMyProgress => '我的进度';
+  String get exploreYouAreHere => '你在这里';
+
+  @override
+  String exploreProfileSemantics(String walked, String total, int max) {
+    return '海拔剖面，已走 $walked / 共 $total，最高 $max 米';
+  }
+
+  @override
+  String get exploreYourJourney => '你的旅程';
+
+  @override
+  String exploreNextStopFocus(String name, String duration) {
+    return '下一站 $name · 还需专注 $duration';
+  }
+
+  @override
+  String exploreFocusRemaining(String duration) {
+    return '还需专注 $duration';
+  }
+
+  @override
+  String get exploreFinished => '完走';
+
+  @override
+  String exploreFinishedOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '完走 · $dateString';
+  }
+
+  @override
+  String get exploreFocusTotalLabel => '累计专注';
 
   @override
   String exploreHikeProgressSemantics(String percent) {
@@ -1032,6 +1071,11 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String explorePreTripNotice(String notice) {
     return '行前提示：$notice';
+  }
+
+  @override
+  String exploreAltitudeRisk(int ele) {
+    return '最高点 $ele m，有高原反应风险；真实徒步请预留海拔适应时间。';
   }
 
   @override
@@ -4607,9 +4651,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String exploreFocusPaceHint(int meters) {
-    return '每專注 1 分鐘前進 $meters 公尺 · 可分多次完成，進度自動儲存';
+  String explorePaceMain(int meters) {
+    return '專注 1 分鐘，前進 $meters 公尺';
   }
+
+  @override
+  String get explorePaceSub => '可分多次完成 · 進度自動儲存';
 
   @override
   String exploreBestSeason(String season) {
@@ -4621,7 +4668,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String exploreMilestonesCount(int count) {
-    return '沿途里程碑 ($count)';
+    return '沿途里程碑（$count）';
   }
 
   @override
@@ -4630,10 +4677,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get exploreTotalFocus => '全程累計專注';
+  String exploreFocusCost(String duration) {
+    return '需專注 $duration';
+  }
 
   @override
-  String get exploreRealDistance => '真實長度';
+  String exploreGainAndMax(int max) {
+    return '累計爬升 · 最高 $max m';
+  }
 
   @override
   String exploreDifficultySemantics(int difficulty) {
@@ -4667,7 +4718,39 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get exploreGoUnlock => '解鎖路線';
 
   @override
-  String get exploreMyProgress => '我的進度';
+  String get exploreYouAreHere => '你在這裡';
+
+  @override
+  String exploreProfileSemantics(String walked, String total, int max) {
+    return '海拔剖面，已走 $walked / 共 $total，最高 $max 米';
+  }
+
+  @override
+  String get exploreYourJourney => '你的旅程';
+
+  @override
+  String exploreNextStopFocus(String name, String duration) {
+    return '下一站 $name · 還需專注 $duration';
+  }
+
+  @override
+  String exploreFocusRemaining(String duration) {
+    return '還需專注 $duration';
+  }
+
+  @override
+  String get exploreFinished => '完走';
+
+  @override
+  String exploreFinishedOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '完走 · $dateString';
+  }
+
+  @override
+  String get exploreFocusTotalLabel => '累計專注';
 
   @override
   String exploreHikeProgressSemantics(String percent) {
@@ -4706,6 +4789,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String explorePreTripNotice(String notice) {
     return '行前提示：$notice';
+  }
+
+  @override
+  String exploreAltitudeRisk(int ele) {
+    return '最高點 $ele m，有高原反應風險；真實徒步請預留海拔適應時間。';
   }
 
   @override
@@ -8282,9 +8370,12 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   }
 
   @override
-  String exploreFocusPaceHint(int meters) {
-    return '⟦每专注 1 分钟前进 $meters 米 · 可分多次完成，进度自动保存·············⟧';
+  String explorePaceMain(int meters) {
+    return '⟦专注 1 分钟，前进 $meters 米·····⟧';
   }
+
+  @override
+  String get explorePaceSub => '⟦可分多次完成 · 进度自动保存········⟧';
 
   @override
   String exploreBestSeason(String season) {
@@ -8296,7 +8387,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String exploreMilestonesCount(int count) {
-    return '⟦沿途里程碑 ($count)·····⟧';
+    return '⟦沿途里程碑（$count）·····⟧';
   }
 
   @override
@@ -8305,10 +8396,14 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   }
 
   @override
-  String get exploreTotalFocus => '⟦全程累计专注··⟧';
+  String exploreFocusCost(String duration) {
+    return '⟦需专注 $duration··⟧';
+  }
 
   @override
-  String get exploreRealDistance => '⟦真实长度·⟧';
+  String exploreGainAndMax(int max) {
+    return '⟦累计爬升 · 最高 $max m······⟧';
+  }
 
   @override
   String exploreDifficultySemantics(int difficulty) {
@@ -8342,7 +8437,39 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get exploreGoUnlock => '⟦解锁路线·⟧';
 
   @override
-  String get exploreMyProgress => '⟦我的进度·⟧';
+  String get exploreYouAreHere => '⟦你在这里·⟧';
+
+  @override
+  String exploreProfileSemantics(String walked, String total, int max) {
+    return '⟦海拔剖面，已走 $walked / 共 $total，最高 $max 米··········⟧';
+  }
+
+  @override
+  String get exploreYourJourney => '⟦你的旅程·⟧';
+
+  @override
+  String exploreNextStopFocus(String name, String duration) {
+    return '⟦下一站 $name · 还需专注 $duration········⟧';
+  }
+
+  @override
+  String exploreFocusRemaining(String duration) {
+    return '⟦还需专注 $duration···⟧';
+  }
+
+  @override
+  String get exploreFinished => '⟦完走·⟧';
+
+  @override
+  String exploreFinishedOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '⟦完走 · $dateString··⟧';
+  }
+
+  @override
+  String get exploreFocusTotalLabel => '⟦累计专注··⟧';
 
   @override
   String exploreHikeProgressSemantics(String percent) {
@@ -8381,6 +8508,11 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   @override
   String explorePreTripNotice(String notice) {
     return '⟦行前提示：$notice·····⟧';
+  }
+
+  @override
+  String exploreAltitudeRisk(int ele) {
+    return '⟦最高点 $ele m，有高原反应风险；真实徒步请预留海拔适应时间。················⟧';
   }
 
   @override

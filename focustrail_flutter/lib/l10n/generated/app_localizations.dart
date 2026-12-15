@@ -1824,11 +1824,17 @@ abstract class AppLocalizations {
   /// **'未找到路线 {routeId}'**
   String exploreRouteNotFound(String routeId);
 
-  /// No description provided for @exploreFocusPaceHint.
+  /// No description provided for @explorePaceMain.
   ///
   /// In zh, this message translates to:
-  /// **'每专注 1 分钟前进 {meters} 米 · 可分多次完成，进度自动保存'**
-  String exploreFocusPaceHint(int meters);
+  /// **'专注 1 分钟，前进 {meters} 米'**
+  String explorePaceMain(int meters);
+
+  /// No description provided for @explorePaceSub.
+  ///
+  /// In zh, this message translates to:
+  /// **'可分多次完成 · 进度自动保存'**
+  String get explorePaceSub;
 
   /// No description provided for @exploreBestSeason.
   ///
@@ -1845,7 +1851,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreMilestonesCount.
   ///
   /// In zh, this message translates to:
-  /// **'沿途里程碑 ({count})'**
+  /// **'沿途里程碑（{count}）'**
   String exploreMilestonesCount(int count);
 
   /// No description provided for @exploreCoverCredit.
@@ -1854,17 +1860,17 @@ abstract class AppLocalizations {
   /// **'封面照片：{credit}'**
   String exploreCoverCredit(String credit);
 
-  /// No description provided for @exploreTotalFocus.
+  /// No description provided for @exploreFocusCost.
   ///
   /// In zh, this message translates to:
-  /// **'全程累计专注'**
-  String get exploreTotalFocus;
+  /// **'需专注 {duration}'**
+  String exploreFocusCost(String duration);
 
-  /// No description provided for @exploreRealDistance.
+  /// No description provided for @exploreGainAndMax.
   ///
   /// In zh, this message translates to:
-  /// **'真实长度'**
-  String get exploreRealDistance;
+  /// **'累计爬升 · 最高 {max} m'**
+  String exploreGainAndMax(int max);
 
   /// No description provided for @exploreDifficultySemantics.
   ///
@@ -1920,11 +1926,53 @@ abstract class AppLocalizations {
   /// **'解锁路线'**
   String get exploreGoUnlock;
 
-  /// No description provided for @exploreMyProgress.
+  /// No description provided for @exploreYouAreHere.
   ///
   /// In zh, this message translates to:
-  /// **'我的进度'**
-  String get exploreMyProgress;
+  /// **'你在这里'**
+  String get exploreYouAreHere;
+
+  /// No description provided for @exploreProfileSemantics.
+  ///
+  /// In zh, this message translates to:
+  /// **'海拔剖面，已走 {walked} / 共 {total}，最高 {max} 米'**
+  String exploreProfileSemantics(String walked, String total, int max);
+
+  /// No description provided for @exploreYourJourney.
+  ///
+  /// In zh, this message translates to:
+  /// **'你的旅程'**
+  String get exploreYourJourney;
+
+  /// No description provided for @exploreNextStopFocus.
+  ///
+  /// In zh, this message translates to:
+  /// **'下一站 {name} · 还需专注 {duration}'**
+  String exploreNextStopFocus(String name, String duration);
+
+  /// No description provided for @exploreFocusRemaining.
+  ///
+  /// In zh, this message translates to:
+  /// **'还需专注 {duration}'**
+  String exploreFocusRemaining(String duration);
+
+  /// No description provided for @exploreFinished.
+  ///
+  /// In zh, this message translates to:
+  /// **'完走'**
+  String get exploreFinished;
+
+  /// No description provided for @exploreFinishedOn.
+  ///
+  /// In zh, this message translates to:
+  /// **'完走 · {date}'**
+  String exploreFinishedOn(DateTime date);
+
+  /// No description provided for @exploreFocusTotalLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'累计专注'**
+  String get exploreFocusTotalLabel;
 
   /// No description provided for @exploreHikeProgressSemantics.
   ///
@@ -1979,6 +2027,12 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'行前提示：{notice}'**
   String explorePreTripNotice(String notice);
+
+  /// No description provided for @exploreAltitudeRisk.
+  ///
+  /// In zh, this message translates to:
+  /// **'最高点 {ele} m，有高原反应风险；真实徒步请预留海拔适应时间。'**
+  String exploreAltitudeRisk(int ele);
 
   /// No description provided for @exploreUnlockPro.
   ///
