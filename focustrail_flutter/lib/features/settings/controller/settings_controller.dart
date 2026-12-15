@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/services/notification_permission.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/app_state_data.dart';
 import '../../../domain/models/enums.dart';
@@ -29,6 +30,14 @@ class SettingsActions {
   /// 主题切换（底图随主题自动切换，无需联动样式字段）。
   Future<void> setTheme(AppThemeMode theme) =>
       update((UserSettings current) => current.copyWith(theme: theme));
+
+  /// 请求系统通知权限；设置页按返回值决定是否开启提醒并提示失败。
+  Future<bool> requestNotificationPermission() async {
+    final NotificationPermissionStatus status = await _ref
+        .read(notificationPermissionRequesterProvider)
+        .request();
+    return status == NotificationPermissionStatus.granted;
+  }
 
   Future<void> replayOnboarding() =>
       _ref.read(focusStoreProvider).setHasSeenOnboarding(false);

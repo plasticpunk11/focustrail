@@ -2,16 +2,13 @@ import 'dart:convert';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/feedback/toast.dart';
 import '../../../core/l10n/app_locale.dart';
 import '../../../core/overlay/app_confirm.dart';
 import '../../../core/overlay/overlay_controller.dart';
-import '../../../core/services/notification_permission.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/layout.dart';
-import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_sheet.dart';
 import '../../../core/widgets/app_spinner.dart';
 import '../../../data/providers.dart';
@@ -20,13 +17,15 @@ import '../../../domain/models/user_settings.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/painting/export.dart';
 import '../controller/settings_controller.dart';
-import 'widgets/settings_controls.dart';
+import 'widgets/settings_appearance_section.dart';
+import 'widgets/settings_danger_section.dart';
+import 'widgets/settings_data_section.dart';
+import 'widgets/settings_focus_section.dart';
 import 'widgets/settings_footer.dart';
 import 'widgets/settings_header.dart';
 import 'widgets/settings_language_sheet.dart';
 import 'widgets/settings_profile_card.dart';
-import 'widgets/settings_rows.dart';
-import 'widgets/settings_section_card.dart';
+import 'widgets/settings_schedule_section.dart';
 
 /// 设置（视觉对齐 design-demo `renderSettings` 的 st-* 体系）。
 ///
@@ -90,319 +89,37 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                         cloudConnected: settings.cloudSyncedEmail != null,
                         onSync: () => _toggleCloudSync(settings),
                       ),
-                      SettingsSection(
-                        label: l10n.settingsSectionFocus,
-                        meta: 'FOCUS',
+                      SettingsFocusSection(
                         tokens: tokens,
-                        child: SettingsCard(
-                          tokens: tokens,
-                          children: <Widget>[
-                            SettingsRow(
-                              tokens: tokens,
-                              icon: LucideIcons.target,
-                              title: l10n.settingsDailyGoalTitle,
-                              subtitle: l10n.settingsDailyGoalSubtitle,
-                              trailing: SettingsStepper(
-                                tokens: tokens,
-                                value: l10n.settingsDailyGoalValue(
-                                  settings.dailyGoalMinutes,
-                                ),
-                                onDecrement: settings.dailyGoalMinutes <= 15
-                                    ? null
-                                    : () => _update(
-                                        (UserSettings c) => c.copyWith(
-                                          dailyGoalMinutes:
-                                              (c.dailyGoalMinutes - 15).clamp(
-                                                15,
-                                                240,
-                                              ),
-                                        ),
-                                      ),
-                                onIncrement: settings.dailyGoalMinutes >= 240
-                                    ? null
-                                    : () => _update(
-                                        (UserSettings c) => c.copyWith(
-                                          dailyGoalMinutes:
-                                              (c.dailyGoalMinutes + 15).clamp(
-                                                15,
-                                                240,
-                                              ),
-                                        ),
-                                      ),
-                              ),
-                            ),
-                            SettingsRow(
-                              tokens: tokens,
-                              icon: LucideIcons.timer,
-                              title: l10n.settingsGraceTitle,
-                              subtitle: l10n.settingsGraceSubtitle,
-                            ),
-                            SettingsSubBlock(
-                              child: SettingsSegmented<int>(
-                                tokens: tokens,
-                                value: settings.graceSeconds,
-                                onChanged: (int seconds) => _update(
-                                  (UserSettings c) =>
-                                      c.copyWith(graceSeconds: seconds),
-                                ),
-                                options: <int, String>{
-                                  10: l10n.settingsGraceSeconds(10),
-                                  20: l10n.settingsGraceSeconds(20),
-                                  60: l10n.settingsGraceSeconds(60),
-                                  0: l10n.settingsGraceOff,
-                                },
-                              ),
-                            ),
-                            SettingsRow(
-                              tokens: tokens,
-                              icon: LucideIcons.shield,
-                              title: l10n.settingsDistractionTitle,
-                              subtitle: l10n.settingsDistractionSubtitle,
-                              trailing: SettingsSwitch(
-                                tokens: tokens,
-                                label: l10n.settingsDistractionTitle,
-                                value: settings.focusModeSync,
-                                onChanged: (bool v) => _update(
-                                  (UserSettings c) =>
-                                      c.copyWith(focusModeSync: v),
-                                ),
-                              ),
-                            ),
-                            SettingsRow(
-                              tokens: tokens,
-                              icon: LucideIcons.smartphone,
-                              title: l10n.settingsScreenOnTitle,
-                              subtitle: l10n.settingsScreenOnSubtitle,
-                              trailing: SettingsSwitch(
-                                tokens: tokens,
-                                label: l10n.settingsScreenOnTitle,
-                                value: settings.screenAlwaysOn,
-                                onChanged: (bool v) => _update(
-                                  (UserSettings c) =>
-                                      c.copyWith(screenAlwaysOn: v),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
+                        settings: settings,
+                        onUpdate: _update,
                       ),
-                      SettingsSection(
-                        label: l10n.settingsSectionSchedule,
-                        meta: 'SCHEDULE',
+                      SettingsScheduleSection(
                         tokens: tokens,
-                        child: SettingsCard(
-                          tokens: tokens,
-                          children: <Widget>[
-                            SettingsRow(
-                              tokens: tokens,
-                              icon: LucideIcons.calendar,
-                              title: l10n.settingsReminderTitle,
-                              subtitle: l10n.settingsReminderSubtitle,
-                              trailing: SettingsSwitch(
-                                tokens: tokens,
-                                label: l10n.settingsReminderTitle,
-                                value: settings.scheduleEnabled,
-                                onChanged: (bool value) async {
-                                  if (!value) {
-                                    await _update(
-                                      (UserSettings c) =>
-                                          c.copyWith(scheduleEnabled: false),
-                                    );
-                                    return;
-                                  }
-                                  // 文案在 await 之前取好：
-                                  // 后续分支不再跨异步边界读 context。
-                                  final String deniedText =
-                                      l10n.settingsReminderPermissionDenied;
-                                  final NotificationPermissionStatus
-                                  status = await ref
-                                      .read(
-                                        notificationPermissionRequesterProvider,
-                                      )
-                                      .request();
-                                  if (!mounted) return;
-                                  // 权限三分支：只有 granted 才是真的开启；
-                                  // denied / unsupported 都回落 false 并提示，
-                                  // 不能静默把开关拨回去（A3-settings-02）。
-                                  final bool granted =
-                                      status ==
-                                      NotificationPermissionStatus.granted;
-                                  await _update(
-                                    (UserSettings c) =>
-                                        c.copyWith(scheduleEnabled: granted),
-                                  );
-                                  if (!mounted) return;
-                                  if (!granted) {
-                                    _toast(deniedText, destructive: true);
-                                  }
-                                },
-                              ),
-                            ),
-                          ],
-                        ),
+                        settings: settings,
+                        onScheduleChanged: _toggleSchedule,
                       ),
-                      SettingsSection(
-                        label: l10n.settingsSectionAppearance,
-                        meta: 'APPEARANCE',
+                      SettingsAppearanceSection(
                         tokens: tokens,
-                        child: SettingsCard(
-                          tokens: tokens,
-                          children: <Widget>[
-                            SettingsActionRow(
-                              tokens: tokens,
-                              icon: LucideIcons.languages,
-                              title: l10n.settingsLanguage,
-                              subtitle: l10n.settingsLanguageSubtitle,
-                              trailingLabel: _languageLabel(
-                                l10n,
-                                settings.locale,
-                              ),
-                              onTap: () => _pickLanguage(),
-                            ),
-                            SettingsRow(
-                              tokens: tokens,
-                              icon: LucideIcons.sun,
-                              title: l10n.settingsThemeTitle,
-                              subtitle: l10n.settingsThemeSubtitle,
-                            ),
-                            SettingsSubBlock(
-                              child: Row(
-                                children: <Widget>[
-                                  Expanded(
-                                    child: SettingsThemeCard(
-                                      tokens: tokens,
-                                      label: l10n.settingsThemeLight,
-                                      dark: false,
-                                      selected:
-                                          settings.theme == AppThemeMode.light,
-                                      onTap: () =>
-                                          _setTheme(AppThemeMode.light),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 10),
-                                  Expanded(
-                                    child: SettingsThemeCard(
-                                      tokens: tokens,
-                                      label: l10n.settingsThemeDark,
-                                      dark: true,
-                                      selected:
-                                          settings.theme == AppThemeMode.dark,
-                                      onTap: () => _setTheme(AppThemeMode.dark),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            SettingsRow(
-                              tokens: tokens,
-                              icon: LucideIcons.map,
-                              title: l10n.settingsMapTitle,
-                              subtitle: l10n.settingsMapSubtitle,
-                              trailing: Text(
-                                l10n.settingsMapFollowTheme,
-                                style: AppTextStyles.sans(
-                                  size: 12,
-                                  color: tokens.inkMuted,
-                                ),
-                              ),
-                            ),
-                            SettingsRow(
-                              tokens: tokens,
-                              icon: LucideIcons.sparkles,
-                              title: l10n.settingsAnimationTitle,
-                              subtitle: l10n.settingsAnimationSubtitle,
-                              trailing: SettingsSwitch(
-                                tokens: tokens,
-                                label: l10n.settingsAnimationTitle,
-                                value:
-                                    settings.animationQuality ==
-                                    AnimationQuality.high,
-                                onChanged: (bool v) => _update(
-                                  (UserSettings c) => c.copyWith(
-                                    animationQuality: v
-                                        ? AnimationQuality.high
-                                        : AnimationQuality.low,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
+                        settings: settings,
+                        languageLabel: _languageLabel(l10n, settings.locale),
+                        onPickLanguage: _pickLanguage,
+                        onThemeSelected: _setTheme,
+                        onUpdate: _update,
                       ),
-                      SettingsSection(
-                        label: l10n.settingsSectionData,
-                        meta: 'DATA',
+                      SettingsDataSection(
                         tokens: tokens,
-                        child: SettingsCard(
-                          tokens: tokens,
-                          children: <Widget>[
-                            SettingsActionRow(
-                              tokens: tokens,
-                              icon: LucideIcons.download,
-                              title: l10n.settingsExportTitle,
-                              subtitle: l10n.settingsExportSubtitle,
-                              trailingLabel: _exporting
-                                  ? l10n.settingsExportBusy
-                                  : l10n.settingsExportAction,
-                              busy: _exporting,
-                              onTap: _exporting ? null : _exportJson,
-                            ),
-                            SettingsActionRow(
-                              tokens: tokens,
-                              icon: LucideIcons.refreshCw,
-                              title: l10n.settingsRestoreTitle,
-                              subtitle: l10n.settingsRestoreSubtitle,
-                              trailingLabel: _restoring
-                                  ? l10n.settingsRestoreBusy
-                                  : l10n.settingsRestoreAction,
-                              busy: _restoring,
-                              onTap: _restoring ? null : _restorePurchases,
-                            ),
-                            SettingsActionRow(
-                              tokens: tokens,
-                              icon: LucideIcons.undo2,
-                              title: l10n.settingsReplayTitle,
-                              subtitle: l10n.settingsReplaySubtitle,
-                              trailingLabel: l10n.settingsViewAction,
-                              onTap: _replayOnboarding,
-                            ),
-                            SettingsActionRow(
-                              tokens: tokens,
-                              icon: LucideIcons.info,
-                              title: l10n.settingsPrivacyTitle,
-                              subtitle: l10n.settingsPrivacySubtitle,
-                              trailingLabel: l10n.settingsPrivacyAction,
-                              onTap: _showPrivacy,
-                            ),
-                          ],
-                        ),
+                        exporting: _exporting,
+                        restoring: _restoring,
+                        onExport: _exportJson,
+                        onRestore: _restorePurchases,
+                        onReplayOnboarding: _replayOnboarding,
+                        onShowPrivacy: _showPrivacy,
                       ),
-                      SettingsSection(
-                        label: l10n.settingsSectionDanger,
-                        meta: 'DEMO ONLY',
+                      SettingsDangerSection(
                         tokens: tokens,
-                        child: SettingsCard(
-                          tokens: tokens,
-                          danger: true,
-                          children: <Widget>[
-                            SettingsActionRow(
-                              tokens: tokens,
-                              icon: LucideIcons.rotateCcw,
-                              title: l10n.settingsResetDemoTitle,
-                              subtitle: l10n.settingsResetDemoSubtitle,
-                              destructive: true,
-                              onTap: _resetDemo,
-                            ),
-                            SettingsActionRow(
-                              tokens: tokens,
-                              icon: LucideIcons.trash2,
-                              title: l10n.settingsClearAllTitle,
-                              subtitle: l10n.settingsClearAllSubtitle,
-                              destructive: true,
-                              onTap: _clearAll,
-                            ),
-                          ],
-                        ),
+                        onResetDemo: _resetDemo,
+                        onClearAll: _clearAll,
                       ),
                       const SizedBox(height: 18),
                       Center(child: SettingsFooter(tokens: tokens)),
@@ -435,6 +152,24 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
 
   Future<void> _update(UserSettings Function(UserSettings current) transform) =>
       _actions.update(transform);
+
+  Future<void> _toggleSchedule(bool value) async {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final String deniedText = l10n.settingsReminderPermissionDenied;
+    if (!value) {
+      await _update((UserSettings c) => c.copyWith(scheduleEnabled: false));
+      return;
+    }
+    final bool granted = await _actions.requestNotificationPermission();
+    if (!mounted) return;
+    // 权限三分支：只有 granted 才是真的开启；denied / unsupported 都回落
+    // false 并提示，不能静默把开关拨回去（A3-settings-02）。
+    await _update((UserSettings c) => c.copyWith(scheduleEnabled: granted));
+    if (!mounted) return;
+    if (!granted) {
+      _toast(deniedText, destructive: true);
+    }
+  }
 
   Future<void> _setTheme(AppThemeMode theme) async {
     final AppLocalizations l10n = AppLocalizations.of(context);
