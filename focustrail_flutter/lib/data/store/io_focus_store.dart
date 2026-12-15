@@ -1,23 +1,19 @@
-import '../../../core/utils/date_key.dart';
 import '../../../domain/models/active_focus_snapshot.dart';
 import '../../../domain/models/app_state_data.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/focus_session.dart';
 import '../../../domain/models/focus_tag.dart';
-import '../../../domain/models/journal_entry.dart';
 import '../../../domain/models/plan_item.dart';
 import '../../../domain/models/plan_occurrence_override.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/settlement_result.dart';
 import '../../../domain/models/trek.dart';
-import '../../../domain/models/trip_photo.dart';
 import '../../../domain/models/user_settings.dart';
+import '../../../domain/services/focus_settlement.dart';
 import '../../../domain/services/focus_store.dart';
 import '../../../domain/services/focus_tag_naming.dart';
 import '../../../domain/services/occurrence_key.dart';
-import '../../../domain/services/settlement_engine.dart';
-import '../../../domain/services/streak_engine.dart';
 import '../../../domain/services/trek_aggregate_rebuilder.dart';
 import '../../../domain/services/trek_progress_engine.dart';
 import '../database/app_database.dart';
@@ -43,9 +39,7 @@ class IoFocusStore implements FocusStore {
   final AppDatabase _db;
   final Future<TrailCatalog> Function() _catalog;
 
-  static const SettlementEngine _settlement = SettlementEngine();
   static const TrekProgressEngine _progress = TrekProgressEngine();
-  static const StreakEngine _streak = StreakEngine();
 
   TrekRepository get _treks => TrekRepository(_db);
   AppStateRepository get _appState => AppStateRepository(_db);
@@ -182,87 +176,23 @@ class IoFocusStore implements FocusStore {
     SettlementRequest request, {
     DateTime? now,
   }) async {
-    final DateTime localNow = (now ?? DateTime.now()).toLocal();
-    final String nowIso = localNow.toUtc().toIso8601String();
-
     final List<Trek> allTreks = await _treks.getAll();
-    final Trek? targetTrek = _findTargetTrek(allTreks, request.route.id);
-    final double prevWalkedMeters = targetTrek?.walkedMeters ?? 0;
-    final Set<int> prevHits = <int>{
-      ...(targetTrek?.hitMilestoneIndices ?? const <int>[0]),
-    };
-
-    final double effectiveSeconds = _settlement.effectiveSecondsForSettlement(
-      effectiveSeconds: request.effectiveSeconds,
-      abandoned: request.abandoned,
-    );
-
-    final SettlementNumbers numbers = _settlement.compute(
-      route: request.route,
-      effectiveSeconds: effectiveSeconds,
-      sessionMeters: request.sessionMeters,
-      prevWalkedMeters: prevWalkedMeters,
-      prevHitMilestoneIndices: prevHits,
-    );
-
-    final String trekId =
-        targetTrek?.id ?? 'trek-${localNow.microsecondsSinceEpoch}';
-    final FocusSession session = _settlement.buildSession(
-      id: 'sess-${localNow.microsecondsSinceEpoch}',
-      trekId: trekId,
-      routeId: request.route.id,
-      startedAt: request.startedAtIso,
-      endedAt: nowIso,
-      effectiveSeconds: effectiveSeconds,
-      metersEarned: numbers.metersEarned,
-      pauseSeconds: request.pauseSeconds,
-      distractSeconds: request.distractSeconds,
-      distractCount: request.distractCount,
-      tagId: request.config.tagId,
-      planOccurrenceId: request.config.planOccurrenceId,
-      timerMode: request.config.timerMode,
-      plannedSeconds: request.config.plannedSeconds,
-    );
-
-    final Trek updatedTrek = _settlement.buildTrekAfterSettlement(
-      targetTrek: targetTrek,
-      route: request.route,
-      numbers: numbers,
-      session: session,
-      abandoned: request.abandoned,
-      now: localNow,
-    );
-
     final AppStateData appState = await _appState.get();
-    final String today = todayKey(now: localNow);
-    final int nextStreak = _streak.nextStreakDays(
+    final FocusSettlementComputation computation = computeFocusSettlement(
+      request: request,
+      treks: allTreks,
       lastActiveDate: appState.lastActiveDate,
       currentStreakDays: appState.streakDays,
-      today: today,
-      yesterday: yesterdayKey(now: localNow),
+      now: now ?? DateTime.now(),
     );
 
     await SettlementRepository(_db).apply(
-      trek: updatedTrek,
-      session: session,
-      streakDays: nextStreak,
-      lastActiveDate: today,
+      trek: computation.updatedTrek,
+      session: computation.session,
+      streakDays: computation.nextStreakDays,
+      lastActiveDate: computation.today,
     );
-
-    return SettlementResult(
-      session: session,
-      route: request.route,
-      prevWalkedMeters: numbers.prevWalkedMeters,
-      newWalkedMeters: numbers.newWalkedMeters,
-      newlyHitMilestones: _settlement.newlyHitMilestones(
-        route: request.route,
-        numbers: numbers,
-      ),
-      newlyGeneratedJournals: const <JournalEntry>[],
-      newlyCapturedPhotos: const <TripPhoto>[],
-      justFinished: numbers.justFinished,
-      overflowMeters: numbers.overflowMeters,
-    );
+    return computation.result;
   }
 
   /// 维护入口：按 `sessions` 重建全部 trek 聚合列（seed/迁移/测试/人工修复）。
@@ -282,16 +212,6 @@ class IoFocusStore implements FocusStore {
     );
   }
 
-  Trek? _findTargetTrek(List<Trek> treks, String routeId) {
-    Trek? paused;
-    for (final Trek trek in treks) {
-      if (trek.routeId != routeId) continue;
-      if (trek.status == TrekStatus.active) return trek;
-      if (trek.status == TrekStatus.paused) paused ??= trek;
-    }
-    return paused;
-  }
-
   @override
   Stream<Set<String>> watchUnlockedRouteIds() =>
       UnlockRepository(_db).watchRouteIds();
@@ -305,10 +225,7 @@ class IoFocusStore implements FocusStore {
     await _appState.setPro(true);
     // 权益表只存「付费解锁」：免费路线由 RouteAccess 按 priceType 覆盖，不落库。
     final TrailCatalog catalog = await _catalog();
-    final Set<String> paid = <String>{
-      for (final Route route in catalog.routes)
-        if (route.priceType != RoutePriceType.free) route.id,
-    };
+    final Set<String> paid = paidRouteIds(catalog.routes);
     await UnlockRepository(_db).addRouteIds(allRouteIds.where(paid.contains));
   }
 
