@@ -20,6 +20,7 @@ import '../../../core/widgets/app_separator.dart';
 import '../../../core/widgets/app_spinner.dart';
 import '../../../core/widgets/app_switch.dart';
 import '../../../core/widgets/dashed_rounded_box.dart';
+import '../../../core/widgets/view_swap.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/departure_config.dart';
@@ -73,6 +74,7 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
   bool _launching = false;
 
   int _step = 0;
+  int _stepDirection = 0;
   bool _devExpanded = false;
 
   @override
@@ -100,9 +102,21 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
     super.dispose();
   }
 
-  void _goNext() => setState(() => _step = _step < 1 ? _step + 1 : _step);
+  void _goNext() {
+    if (_step >= 1) return;
+    setState(() {
+      _stepDirection = 1;
+      _step += 1;
+    });
+  }
 
-  void _goBack() => setState(() => _step = _step > 0 ? _step - 1 : _step);
+  void _goBack() {
+    if (_step <= 0) return;
+    setState(() {
+      _stepDirection = -1;
+      _step -= 1;
+    });
+  }
 
   UserSettings get _settings =>
       ref.read(settingsProvider).valueOrNull ?? UserSettings.defaults();
@@ -237,106 +251,121 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
     final double screenHeight = MediaQuery.sizeOf(context).height;
     final double panelHeight = (screenHeight * 0.7).clamp(390.0, 720.0);
 
-    return ColoredBox(
-      color: const Color(0x00000000),
-      child: Stack(
-        children: <Widget>[
-          Positioned.fill(
-            child: GestureDetector(
-              onTap: _close,
-              behavior: HitTestBehavior.opaque,
-              child: const ColoredBox(color: Color(0x00000000)),
-            ),
-          ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: kAppMaxWidth),
-              child: Container(
-                height: panelHeight,
-                decoration: BoxDecoration(
-                  color: tokens.bgSurface,
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(26),
-                  ),
-                  boxShadow: const <BoxShadow>[
-                    BoxShadow(
-                      color: Color(0x2E000000),
-                      blurRadius: 40,
-                      offset: Offset(0, -12),
-                    ),
-                  ],
+    // 遮罩由 OverlayStage 统一渲染（不随面板位移），这里只返回面板本体。
+    return Stack(
+      children: <Widget>[
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: kAppMaxWidth),
+            child: Container(
+              height: panelHeight,
+              decoration: BoxDecoration(
+                color: tokens.bgSurface,
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(26),
                 ),
-                child: Column(
-                  children: <Widget>[
-                    Padding(
-                      padding: const EdgeInsets.only(top: 9, bottom: 5),
-                      child: Container(
-                        width: 40,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: tokens.inkMuted.withValues(alpha: 0.45),
-                          borderRadius: BorderRadius.circular(999),
-                        ),
+                boxShadow: const <BoxShadow>[
+                  BoxShadow(
+                    color: Color(0x2E000000),
+                    blurRadius: 40,
+                    offset: Offset(0, -12),
+                  ),
+                ],
+              ),
+              child: Column(
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.only(top: 9, bottom: 5),
+                    child: Container(
+                      width: 40,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: tokens.inkMuted.withValues(alpha: 0.45),
+                        borderRadius: BorderRadius.circular(999),
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 2, 12, 2),
-                      child: Row(
-                        children: <Widget>[
-                          const SizedBox(width: 34),
-                          Expanded(
-                            child: Center(
-                              child: _WizardDots(
-                                tokens: tokens,
-                                count: 2,
-                                index: _step,
-                              ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 2, 12, 2),
+                    child: Row(
+                      children: <Widget>[
+                        const SizedBox(width: 34),
+                        Expanded(
+                          child: Center(
+                            child: _WizardDots(
+                              tokens: tokens,
+                              count: 2,
+                              index: _step,
                             ),
                           ),
-                          AppIconButton(
-                            key: const Key('departure-close'),
-                            icon: LucideIcons.arrowLeft,
-                            label: l10n.focusSessionCloseDeparture,
-                            size: 20,
-                            onPressed: _close,
-                          ),
-                        ],
-                      ),
-                    ),
-                    Expanded(
-                      child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 240),
-                        switchInCurve: Curves.easeOutCubic,
-                        switchOutCurve: Curves.easeInCubic,
-                        transitionBuilder:
-                            (Widget child, Animation<double> animation) {
-                              return FadeTransition(
-                                opacity: animation,
-                                child: SlideTransition(
-                                  position: Tween<Offset>(
-                                    begin: const Offset(0.04, 0),
-                                    end: Offset.zero,
-                                  ).animate(animation),
-                                  child: child,
-                                ),
-                              );
-                            },
-                        child: KeyedSubtree(
-                          key: ValueKey<int>(_step),
-                          child: _step == 0
-                              ? _buildTimerStep(tokens, route)
-                              : _buildTagStep(tokens, tags, selectedTagId),
                         ),
+                        AppIconButton(
+                          key: const Key('departure-close'),
+                          icon: LucideIcons.arrowLeft,
+                          label: l10n.focusSessionCloseDeparture,
+                          size: 20,
+                          onPressed: _close,
+                        ),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: DirectionalViewSwap(
+                      direction: _stepDirection,
+                      child: KeyedSubtree(
+                        key: ValueKey<int>(_step),
+                        child: _step == 0
+                            ? _buildTimerStep(tokens, route)
+                            : _buildTagStep(tokens, tags, selectedTagId),
                       ),
                     ),
-                    SafeArea(
-                      top: false,
-                      child: _WizardBottomBar(
-                        step: _step,
-                        onNext: _goNext,
-                        onBack: _goBack,
-                        onLaunch: _startCountdown,
+                  ),
+                  SafeArea(
+                    top: false,
+                    child: _WizardBottomBar(
+                      step: _step,
+                      onNext: _goNext,
+                      onBack: _goBack,
+                      onLaunch: _startCountdown,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        if (_countdown != null)
+          Positioned.fill(
+            child: ColoredBox(
+              color: const Color(0xEB0A0A0B),
+              child: Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Text(
+                      l10n.focusSessionReady,
+                      style: AppTextStyles.sans(
+                        size: 12,
+                        letterSpacing: 2.4,
+                        color: const Color(0x99FFFFFF),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      '${_countdown ?? 0}',
+                      style: AppTextStyles.mono(
+                        size: 72,
+                        weight: FontWeight.w600,
+                        color: const Color(0xFFFFFFFF),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      route.name,
+                      style: AppTextStyles.editorial(
+                        size: 18,
+                        color: const Color(0xD9FFFFFF),
                       ),
                     ),
                   ],
@@ -344,46 +373,7 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
               ),
             ),
           ),
-          if (_countdown != null)
-            Positioned.fill(
-              child: ColoredBox(
-                color: const Color(0xEB0A0A0B),
-                child: Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      Text(
-                        l10n.focusSessionReady,
-                        style: AppTextStyles.sans(
-                          size: 12,
-                          letterSpacing: 2.4,
-                          color: const Color(0x99FFFFFF),
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      Text(
-                        '${_countdown ?? 0}',
-                        style: AppTextStyles.mono(
-                          size: 72,
-                          weight: FontWeight.w600,
-                          color: const Color(0xFFFFFFFF),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        route.name,
-                        style: AppTextStyles.editorial(
-                          size: 18,
-                          color: const Color(0xD9FFFFFF),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
+      ],
     );
   }
 

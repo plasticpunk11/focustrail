@@ -5,8 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/theme/design_tokens.dart';
+import '../../../core/theme/motion_tokens.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/view_swap.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/journal_models.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -29,6 +31,7 @@ class JournalPage extends ConsumerStatefulWidget {
 
 class _JournalPageState extends ConsumerState<JournalPage> {
   int _section = 0;
+  int _sectionDirection = 0;
   int _initialIndex = 0;
   int _focusVersion = 0;
   String? _pendingFocusPageId;
@@ -78,6 +81,14 @@ class _JournalPageState extends ConsumerState<JournalPage> {
     }
   }
 
+  void _selectSection(int value) {
+    if (value == _section) return;
+    setState(() {
+      _sectionDirection = value - _section;
+      _section = value;
+    });
+  }
+
   Future<void> _useReward(JournalRewardTarget target) async {
     final controller = ref.read(journalStudioControllerProvider.notifier);
     final existing = ref.read(journalStudioControllerProvider);
@@ -96,7 +107,12 @@ class _JournalPageState extends ConsumerState<JournalPage> {
       }
     }
     if (!opened || !mounted) return;
-    setState(() => _section = 0);
+    if (_section != 0) {
+      setState(() {
+        _sectionDirection = -_section;
+        _section = 0;
+      });
+    }
     // 先推入创作台再携带奖励目标，避免 build 阶段同步消费并连续弹出两次。
     final Future<SavedJournalPage?> studio = JournalStudioPage.open(context);
     controller.openReward(target);
@@ -211,8 +227,7 @@ class _JournalPageState extends ConsumerState<JournalPage> {
                         _SectionSwitch(
                           index: _section,
                           pageCount: pages.length,
-                          onChanged: (int value) =>
-                              setState(() => _section = value),
+                          onChanged: _selectSection,
                         ),
                         AppButton(
                           label: draft?.isDirty == true
@@ -236,43 +251,58 @@ class _JournalPageState extends ConsumerState<JournalPage> {
                       padding: const EdgeInsets.all(16),
                       child: Text(l10n.journalLoadFailed),
                     )
-                  else if (_section == 0)
-                    Expanded(
-                      child: Column(
-                        children: <Widget>[
-                          if (corruptedCount > 0)
-                            Padding(
-                              padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
-                              child: Text(
-                                l10n.journalCorruptedPages(corruptedCount),
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  color: tokens.inkSecondary,
-                                ),
-                              ),
-                            ),
-                          Expanded(
-                            child: MasterFlipbookView(
-                              pages: pages,
-                              initialIndex: _initialIndex,
-                              focusVersion: _focusVersion,
-                              hasDraft: draft?.isDirty ?? false,
-                              busy: _exportingCurrent || _exportingBook,
-                              onCreate: () => _createOrContinue(null),
-                              onContinueDraft: () => _createOrContinue(draft),
-                              onEdit: _edit,
-                              onDelete: _delete,
-                              pageBoundaryKey: _pageBoundaryKey,
-                              onExport: _exportCurrent,
-                              onExportBook: () => _exportBook(pages),
-                            ),
-                          ),
-                        ],
-                      ),
-                    )
                   else
                     Expanded(
-                      child: AchievementPassportView(onUseReward: _useReward),
+                      child: DirectionalViewSwap(
+                        direction: _sectionDirection,
+                        child: KeyedSubtree(
+                          key: ValueKey<int>(_section),
+                          child: _section == 0
+                              ? Column(
+                                  children: <Widget>[
+                                    if (corruptedCount > 0)
+                                      Padding(
+                                        padding: const EdgeInsets.fromLTRB(
+                                          16,
+                                          0,
+                                          16,
+                                          6,
+                                        ),
+                                        child: Text(
+                                          l10n.journalCorruptedPages(
+                                            corruptedCount,
+                                          ),
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            color: tokens.inkSecondary,
+                                          ),
+                                        ),
+                                      ),
+                                    Expanded(
+                                      child: MasterFlipbookView(
+                                        pages: pages,
+                                        initialIndex: _initialIndex,
+                                        focusVersion: _focusVersion,
+                                        hasDraft: draft?.isDirty ?? false,
+                                        busy:
+                                            _exportingCurrent || _exportingBook,
+                                        onCreate: () => _createOrContinue(null),
+                                        onContinueDraft: () =>
+                                            _createOrContinue(draft),
+                                        onEdit: _edit,
+                                        onDelete: _delete,
+                                        pageBoundaryKey: _pageBoundaryKey,
+                                        onExport: _exportCurrent,
+                                        onExportBook: () => _exportBook(pages),
+                                      ),
+                                    ),
+                                  ],
+                                )
+                              : AchievementPassportView(
+                                  onUseReward: _useReward,
+                                ),
+                        ),
+                      ),
                     ),
                 ],
               ),
@@ -359,12 +389,18 @@ class _Segment extends StatelessWidget {
       label: label,
       child: GestureDetector(
         onTap: onTap,
-        child: Container(
+        child: AnimatedContainer(
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : MotionTokens.segment,
+          curve: Curves.linear,
           constraints: const BoxConstraints(minHeight: 48),
           padding: const EdgeInsets.symmetric(horizontal: 6),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: selected ? context.tokens.bgSurface : null,
+            color: selected
+                ? context.tokens.bgSurface
+                : const Color(0x00000000),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Text(

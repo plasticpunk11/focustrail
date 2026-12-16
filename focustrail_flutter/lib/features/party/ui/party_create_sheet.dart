@@ -93,202 +93,188 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
     final double screenHeight = MediaQuery.sizeOf(context).height;
     final double panelHeight = (screenHeight * 0.8).clamp(440.0, 900.0);
 
-    return ColoredBox(
-      color: const Color(0x00000000),
-      child: Stack(
-        children: <Widget>[
-          Positioned.fill(
-            child: GestureDetector(
-              onTap: _close,
-              behavior: HitTestBehavior.opaque,
-              child: const ColoredBox(color: Color(0x00000000)),
-            ),
-          ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: kAppMaxWidth),
-              child: Container(
-                height: panelHeight,
-                decoration: BoxDecoration(
-                  color: tokens.bgSurface,
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(26),
-                  ),
-                  boxShadow: const <BoxShadow>[
-                    BoxShadow(
-                      color: Color(0x2E000000),
-                      blurRadius: 40,
-                      offset: Offset(0, -12),
-                    ),
-                  ],
+    // 遮罩由 OverlayStage 统一渲染（不随面板位移），这里只返回面板本体。
+    return Stack(
+      children: <Widget>[
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: kAppMaxWidth),
+            child: Container(
+              height: panelHeight,
+              decoration: BoxDecoration(
+                color: tokens.bgSurface,
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(26),
                 ),
-                child: Column(
-                  children: <Widget>[
-                    Padding(
-                      padding: const EdgeInsets.only(top: 9, bottom: 5),
-                      child: Container(
-                        width: 40,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: tokens.inkMuted.withValues(alpha: 0.45),
-                          borderRadius: BorderRadius.circular(999),
-                        ),
+                boxShadow: const <BoxShadow>[
+                  BoxShadow(
+                    color: Color(0x2E000000),
+                    blurRadius: 40,
+                    offset: Offset(0, -12),
+                  ),
+                ],
+              ),
+              child: Column(
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.only(top: 9, bottom: 5),
+                    child: Container(
+                      width: 40,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: tokens.inkMuted.withValues(alpha: 0.45),
+                        borderRadius: BorderRadius.circular(999),
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(22, 2, 8, 2),
-                      child: Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: <Widget>[
-                                Text(
-                                  'Party Trek',
-                                  style: AppTextStyles.mono(
-                                    size: 9.5,
-                                    letterSpacing: 2,
-                                    color: tokens.inkMuted,
-                                  ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(22, 2, 8, 2),
+                    child: Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Text(
+                                'Party Trek',
+                                style: AppTextStyles.mono(
+                                  size: 9.5,
+                                  letterSpacing: 2,
+                                  color: tokens.inkMuted,
                                 ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  l10n.partyTitle,
-                                  style: AppTextStyles.sans(
-                                    size: 19,
-                                    weight: FontWeight.w800,
-                                    letterSpacing: -0.3,
-                                    color: tokens.inkPrimary,
-                                  ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                l10n.partyTitle,
+                                style: AppTextStyles.sans(
+                                  size: 19,
+                                  weight: FontWeight.w800,
+                                  letterSpacing: -0.3,
+                                  color: tokens.inkPrimary,
                                 ),
-                              ],
-                            ),
-                          ),
-                          AppIconButton(
-                            key: const Key('party-create-close'),
-                            icon: LucideIcons.x,
-                            label: l10n.partyCreateClose,
-                            size: 20,
-                            onPressed: _close,
-                          ),
-                        ],
-                      ),
-                    ),
-                    Expanded(
-                      child: route == null
-                          ? _MissingRoute(onBack: _close)
-                          : ListView(
-                              padding: const EdgeInsets.fromLTRB(22, 8, 22, 20),
-                              children: <Widget>[
-                                _RouteRecap(route: route),
-                                const SizedBox(height: 22),
-                                PartySectionLabel(
-                                  icon: LucideIcons.circleDashed,
-                                  label: l10n.partyCreateGoalSection,
-                                  trailing: Text(
-                                    l10n.partyCreateGoalOptional,
-                                    style: AppTextStyles.sans(
-                                      size: 11,
-                                      color: tokens.inkMuted,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(height: 10),
-                                PartyGoalSegment(
-                                  key: const Key('party-goal-seg'),
-                                  labels: <String>[
-                                    l10n.partyCreateGoalNone,
-                                    l10n.partyCreateGoalDuration,
-                                    l10n.partyCreateGoalDistance,
-                                  ],
-                                  selectedIndex: _goal.index,
-                                  onChanged: (int index) => setState(
-                                    () => _goal = _GoalChoice.values[index],
-                                  ),
-                                ),
-                                if (_goal != _GoalChoice.none) ...<Widget>[
-                                  const SizedBox(height: 12),
-                                  _GoalValue(
-                                    key: const Key('party-goal-value'),
-                                    label: _goal == _GoalChoice.duration
-                                        ? l10n.partyCreateGoalDurationLabel
-                                        : l10n.partyCreateGoalDistanceLabel,
-                                    value: _goal == _GoalChoice.duration
-                                        ? l10n.partyCreateMinutesValue(45)
-                                        : l10n.partyCreateKmValue('5'),
-                                  ),
-                                ],
-                                const SizedBox(height: 9),
-                                Text(
-                                  l10n.partyCreateGoalHint,
-                                  style: AppTextStyles.sans(
-                                    size: 11,
-                                    height: 1.5,
-                                    color: tokens.inkMuted,
-                                  ),
-                                ),
-                                const SizedBox(height: 22),
-                                PartySectionLabel(
-                                  icon: LucideIcons.usersRound,
-                                  label: l10n.partyCreateSizeSection,
-                                ),
-                                const SizedBox(height: 10),
-                                PartySizeSegment(
-                                  key: const Key('party-size-seg'),
-                                  sizes: const <int>[2, 3, 4],
-                                  selected: _size,
-                                  onChanged: (int value) =>
-                                      setState(() => _size = value),
-                                ),
-                                const SizedBox(height: 9),
-                                Text(
-                                  l10n.partyCreateCapacityHint(
-                                    _size,
-                                    _size - 1,
-                                  ),
-                                  style: AppTextStyles.sans(
-                                    size: 11,
-                                    color: tokens.inkMuted,
-                                  ),
-                                ),
-                                const SizedBox(height: 18),
-                                const _PartyNote(),
-                              ],
-                            ),
-                    ),
-                    SafeArea(
-                      top: false,
-                      child: Container(
-                        padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: <Color>[
-                              tokens.bgSurface.withValues(alpha: 0),
-                              tokens.bgSurface,
-                              tokens.bgSurface,
+                              ),
                             ],
                           ),
                         ),
-                        child: AppButton(
-                          key: const Key('party-create-submit'),
-                          label: l10n.partyCreateSubmit,
-                          expand: true,
-                          onPressed: route == null
-                              ? null
-                              : () => _create(route),
+                        AppIconButton(
+                          key: const Key('party-create-close'),
+                          icon: LucideIcons.x,
+                          label: l10n.partyCreateClose,
+                          size: 20,
+                          onPressed: _close,
+                        ),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: route == null
+                        ? _MissingRoute(onBack: _close)
+                        : ListView(
+                            padding: const EdgeInsets.fromLTRB(22, 8, 22, 20),
+                            children: <Widget>[
+                              _RouteRecap(route: route),
+                              const SizedBox(height: 22),
+                              PartySectionLabel(
+                                icon: LucideIcons.circleDashed,
+                                label: l10n.partyCreateGoalSection,
+                                trailing: Text(
+                                  l10n.partyCreateGoalOptional,
+                                  style: AppTextStyles.sans(
+                                    size: 11,
+                                    color: tokens.inkMuted,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              PartyGoalSegment(
+                                key: const Key('party-goal-seg'),
+                                labels: <String>[
+                                  l10n.partyCreateGoalNone,
+                                  l10n.partyCreateGoalDuration,
+                                  l10n.partyCreateGoalDistance,
+                                ],
+                                selectedIndex: _goal.index,
+                                onChanged: (int index) => setState(
+                                  () => _goal = _GoalChoice.values[index],
+                                ),
+                              ),
+                              if (_goal != _GoalChoice.none) ...<Widget>[
+                                const SizedBox(height: 12),
+                                _GoalValue(
+                                  key: const Key('party-goal-value'),
+                                  label: _goal == _GoalChoice.duration
+                                      ? l10n.partyCreateGoalDurationLabel
+                                      : l10n.partyCreateGoalDistanceLabel,
+                                  value: _goal == _GoalChoice.duration
+                                      ? l10n.partyCreateMinutesValue(45)
+                                      : l10n.partyCreateKmValue('5'),
+                                ),
+                              ],
+                              const SizedBox(height: 9),
+                              Text(
+                                l10n.partyCreateGoalHint,
+                                style: AppTextStyles.sans(
+                                  size: 11,
+                                  height: 1.5,
+                                  color: tokens.inkMuted,
+                                ),
+                              ),
+                              const SizedBox(height: 22),
+                              PartySectionLabel(
+                                icon: LucideIcons.usersRound,
+                                label: l10n.partyCreateSizeSection,
+                              ),
+                              const SizedBox(height: 10),
+                              PartySizeSegment(
+                                key: const Key('party-size-seg'),
+                                sizes: const <int>[2, 3, 4],
+                                selected: _size,
+                                onChanged: (int value) =>
+                                    setState(() => _size = value),
+                              ),
+                              const SizedBox(height: 9),
+                              Text(
+                                l10n.partyCreateCapacityHint(_size, _size - 1),
+                                style: AppTextStyles.sans(
+                                  size: 11,
+                                  color: tokens.inkMuted,
+                                ),
+                              ),
+                              const SizedBox(height: 18),
+                              const _PartyNote(),
+                            ],
+                          ),
+                  ),
+                  SafeArea(
+                    top: false,
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: <Color>[
+                            tokens.bgSurface.withValues(alpha: 0),
+                            tokens.bgSurface,
+                            tokens.bgSurface,
+                          ],
                         ),
                       ),
+                      child: AppButton(
+                        key: const Key('party-create-submit'),
+                        label: l10n.partyCreateSubmit,
+                        expand: true,
+                        onPressed: route == null ? null : () => _create(route),
+                      ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
