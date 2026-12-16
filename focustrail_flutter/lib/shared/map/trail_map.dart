@@ -8,6 +8,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 
 import '../../core/theme/design_tokens.dart';
+import '../../core/theme/motion_tokens.dart';
 import '../../core/theme/text_styles.dart';
 import '../../domain/models/enums.dart';
 import '../../domain/models/landmark.dart';

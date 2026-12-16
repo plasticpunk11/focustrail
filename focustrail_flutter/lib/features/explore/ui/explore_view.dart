@@ -7,8 +7,10 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/navigation/app_tab.dart';
 import '../../../core/navigation/app_tab_scope.dart';
+import '../../../core/navigation/overlay_presentation.dart';
 import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/theme/design_tokens.dart';
+import '../../../core/theme/motion_tokens.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_spinner.dart';
 import '../../../data/providers.dart';
@@ -76,11 +78,8 @@ class _ExploreViewState extends ConsumerState<ExploreView> {
       ),
       (_, _) => _bubbleAnchor = null,
     );
-    final bool overlayEmpty = ref.watch(
-      overlayControllerProvider.select(
-        (AppOverlayState value) => value.isEmpty,
-      ),
-    );
+    // 呈现态：退场帧还在舞台上时仍视为「有覆盖层」，地图不抢交互。
+    final bool overlayEmpty = OverlayPresentationScope.isEmptyOf(context);
     final bool tabActive = AppTabScope.of(context) == AppTab.explore.index;
     final bool mapActive = mapInteractionAllowed(
       tabActive: tabActive,
@@ -209,7 +208,9 @@ class _ExploreViewState extends ConsumerState<ExploreView> {
                   ),
 
                 if (state.searchOpen)
-                  const Positioned.fill(child: ExploreSearchPanel()),
+                  const Positioned.fill(
+                    child: _ExploreSearchEntrance(child: ExploreSearchPanel()),
+                  ),
               ],
             );
           },
@@ -408,6 +409,68 @@ class _SearchCapsule extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// 搜索面板入场：从顶部 −8dp 滑下 + 淡入 180ms；减弱动效只做 100ms 淡入。
+class _ExploreSearchEntrance extends StatefulWidget {
+  const _ExploreSearchEntrance({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_ExploreSearchEntrance> createState() => _ExploreSearchEntranceState();
+}
+
+class _ExploreSearchEntranceState extends State<_ExploreSearchEntrance>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  bool _started = false;
+  bool _reduceMotion = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(vsync: this);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    if (!_started) {
+      _started = true;
+      _controller.duration = _reduceMotion
+          ? MotionTokens.viewOut
+          : MotionTokens.searchPanelIn;
+      _controller.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      child: widget.child,
+      builder: (BuildContext context, Widget? child) {
+        final double value = _controller.value.clamp(0.0, 1.0);
+        Widget content = Opacity(opacity: value, child: child);
+        if (!_reduceMotion) {
+          final double eased = MotionTokens.easeOutStrong.transform(value);
+          content = Transform.translate(
+            offset: Offset(0, -8 * (1 - eased)),
+            child: content,
+          );
+        }
+        return content;
+      },
     );
   }
 }

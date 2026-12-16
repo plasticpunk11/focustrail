@@ -60,12 +60,14 @@ class _ControlsShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool reduceMotion =
+        MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     return IgnorePointer(
       ignoring: hidden,
       child: AnimatedOpacity(
         opacity: hidden ? 0 : 1,
-        duration: const Duration(milliseconds: 220),
-        curve: Curves.easeOut,
+        duration: reduceMotion ? MotionTokens.reducedFade : MotionTokens.chrome,
+        curve: Curves.linear,
         child: child,
       ),
     );

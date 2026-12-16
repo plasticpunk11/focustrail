@@ -3,9 +3,11 @@ import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/feedback/toast.dart';
+import '../../../core/navigation/overlay_presentation.dart';
 import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/layout.dart';
+import '../../../core/theme/motion_tokens.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/app_state_data.dart';
 import '../../../domain/models/catalog.dart';
@@ -66,18 +68,22 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet>
   void initState() {
     super.initState();
     _scrollController.addListener(_handleScroll);
+    // 编辑式入场压进容器推入的 320ms 窗口（页面转场规范 §5.2）：
+    // 照片 1.05→1 走 0–320ms，标题揭示 80–240ms；不再有独立 1100ms 入场。
     _entrance = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1100),
+      duration: MotionTokens.pagePush,
     );
-    _photoScale = Tween<double>(
-      begin: 1.05,
-      end: 1,
-    ).animate(CurvedAnimation(parent: _entrance, curve: Curves.easeOut));
-    // 标题块：照片起始 200ms 后，520ms fade-up（规格 §5.1）。
+    _photoScale = Tween<double>(begin: 1.05, end: 1).animate(
+      CurvedAnimation(parent: _entrance, curve: MotionTokens.easeOutStrong),
+    );
     _titleReveal = CurvedAnimation(
       parent: _entrance,
-      curve: const Interval(200 / 1100, 720 / 1100, curve: Curves.easeOut),
+      curve: const Interval(
+        80 / 320,
+        240 / 320,
+        curve: MotionTokens.easeOutStrong,
+      ),
     );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -126,11 +132,9 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet>
     final AppStateData? appState = ref.watch(appStateProvider).valueOrNull;
     final Set<String> unlockedIds =
         ref.watch(unlockedRouteIdsProvider).valueOrNull ?? const <String>{};
-    final bool isTop = ref.watch(
-      overlayControllerProvider.select(
-        (AppOverlayState value) => value.top is RouteDetailOverlay,
-      ),
-    );
+    // 读呈现态：退场第一帧起业务栈顶已变，但视觉上仍在场，资源门禁不能
+    // 随业务值提前翻转。
+    final bool isTop = OverlayFrameScope.isTopOf(context);
     final double topInset = MediaQuery.paddingOf(context).top;
     final double bottomInset = MediaQuery.paddingOf(context).bottom;
     final double heroHeight = _heroHeightFor(context);
