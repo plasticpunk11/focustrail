@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/overlay/overlay_controller.dart';
-
+import '../data/providers.dart';
 import '../features/archive/ui/trek_report_view.dart';
 
 import '../features/explore/ui/route_detail_sheet.dart';
@@ -14,29 +14,61 @@ import '../features/party/ui/party_waiting_view.dart';
 import '../features/settings/ui/settings_view.dart';
 import '../features/settlement/ui/settlement_view.dart';
 import '../features/store/ui/store_view.dart';
+import '../l10n/generated/app_localizations.dart';
+import 'overlay_stage.dart';
 
-/// 覆盖层挂载点：读取 `overlayControllerProvider` 的栈并渲染。
+/// 覆盖层挂载点：读取 `overlayControllerProvider` 的栈并交给 [OverlayStage]。
 ///
-/// Phase 7 起所有覆盖层均为真实页面，仍保持「单一状态源」结构。
+/// 始终构建舞台（不能在逻辑栈为空时返回 `SizedBox.shrink()`）：退场动画
+/// 进行中逻辑栈已为空，舞台必须在场才能播完最后一帧并正常卸载。
 class OverlayHost extends ConsumerWidget {
-  const OverlayHost({super.key});
+  const OverlayHost({super.key, this.drillProgress, this.presentedEmpty});
+
+  /// 下钻进度（供 `AppShell` 的 Tab 壳视差使用）。
+  final ValueNotifier<double>? drillProgress;
+
+  /// 呈现态是否为空（供探索地图交互门禁使用）。
+  final ValueNotifier<bool>? presentedEmpty;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppOverlayState overlay = ref.watch(overlayControllerProvider);
-    if (overlay.isEmpty) {
-      return const SizedBox.shrink();
-    }
-
-    return Stack(
-      children: <Widget>[
-        for (final AppOverlay layer in overlay.layers)
-          Positioned.fill(child: _buildLayer(context, ref, layer)),
-      ],
+    return OverlayStage(
+      layers: overlay.layers,
+      layerBuilder: _buildLayer,
+      drillProgress: drillProgress,
+      presentedEmpty: presentedEmpty,
+      onDismissOverlay: (AppOverlay layer) {
+        ref.read(overlayControllerProvider.notifier).close(layer);
+      },
+      semanticLabelBuilder: (BuildContext context, AppOverlay layer) =>
+          _semanticLabel(ref, context, layer),
     );
   }
 
-  Widget _buildLayer(BuildContext context, WidgetRef ref, AppOverlay layer) {
+  String _semanticLabel(
+    WidgetRef ref,
+    BuildContext context,
+    AppOverlay overlay,
+  ) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return switch (overlay) {
+      RouteDetailOverlay(:final String routeId) =>
+        ref.read(catalogProvider).valueOrNull?.routeById(routeId)?.name ??
+            l10n.motionOverlayRouteDetail,
+      DepartureConfigOverlay() => l10n.motionOverlayDeparture,
+      PartyCreateOverlay() => l10n.partyTitle,
+      FocusSessionOverlay() => l10n.motionOverlayFocusSession,
+      PartyWaitingOverlay() => l10n.motionOverlayPartyWaiting,
+      SettlementOverlay() => l10n.motionOverlaySettlement,
+      PartySettleOverlay() => l10n.motionOverlayPartySettle,
+      TrekReportOverlay() => l10n.archiveReportSubtitle,
+      StoreOverlay() => l10n.storeTitle,
+      SettingsOverlay() => l10n.settingsTitle,
+    };
+  }
+
+  Widget _buildLayer(BuildContext context, AppOverlay layer) {
     switch (layer) {
       case DepartureConfigOverlay(:final String routeId):
         return DepartureConfigSheet(

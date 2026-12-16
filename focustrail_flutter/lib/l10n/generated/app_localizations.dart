@@ -6524,6 +6524,42 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'已生成分享链接'**
   String get partyWaitingShareReady;
+
+  /// No description provided for @motionOverlayRouteDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'路线详情'**
+  String get motionOverlayRouteDetail;
+
+  /// No description provided for @motionOverlayDeparture.
+  ///
+  /// In zh, this message translates to:
+  /// **'出发配置'**
+  String get motionOverlayDeparture;
+
+  /// No description provided for @motionOverlayFocusSession.
+  ///
+  /// In zh, this message translates to:
+  /// **'专注中'**
+  String get motionOverlayFocusSession;
+
+  /// No description provided for @motionOverlayPartyWaiting.
+  ///
+  /// In zh, this message translates to:
+  /// **'等待厅'**
+  String get motionOverlayPartyWaiting;
+
+  /// No description provided for @motionOverlaySettlement.
+  ///
+  /// In zh, this message translates to:
+  /// **'专注结算'**
+  String get motionOverlaySettlement;
+
+  /// No description provided for @motionOverlayPartySettle.
+  ///
+  /// In zh, this message translates to:
+  /// **'结伴合影'**
+  String get motionOverlayPartySettle;
 }
 
 class _AppLocalizationsDelegate

@@ -3732,4 +3732,22 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get partyWaitingShareReady => '共有リンクを作成しました';
+
+  @override
+  String get motionOverlayRouteDetail => 'ルート詳細';
+
+  @override
+  String get motionOverlayDeparture => '出発設定';
+
+  @override
+  String get motionOverlayFocusSession => '集中中';
+
+  @override
+  String get motionOverlayPartyWaiting => '待機ルーム';
+
+  @override
+  String get motionOverlaySettlement => 'セッション結果';
+
+  @override
+  String get motionOverlayPartySettle => 'パーティー結果';
 }

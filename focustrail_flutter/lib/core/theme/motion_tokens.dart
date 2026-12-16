@@ -16,14 +16,11 @@ abstract final class MotionTokens {
   /// 按压反馈：要有回音，但不能拖。
   static const Duration press = Duration(milliseconds: 100);
 
-  /// Tab 旧页淡出：用户已经决定离开，退出不拖住进入。
-  static const Duration tabOut = Duration(milliseconds: 90);
-
-  /// Tab 新页淡入。
-  static const Duration tabIn = Duration(milliseconds: 180);
-
-  /// Tab 转场总时长（每层控制器的基准）。
-  static const Duration tabTotal = Duration(milliseconds: 180);
+  /// Tab 切换：新页立即以不透明底层就位，旧页在上层淡出。
+  ///
+  /// 旧做法两页同时渐隐 / 渐显，中途只合成约 50% 不透明度（会闪画布底色）；
+  /// 只让旧页在已不透明的新页上淡出，合成恒为 1。
+  static const Duration tabOut = Duration(milliseconds: 180);
 
   /// 底栏胶囊 / 槽位宽度。
   static const Duration capsule = Duration(milliseconds: 180);
@@ -39,6 +36,18 @@ abstract final class MotionTokens {
 
   /// 分段切换 / 就地替换的位移（逻辑像素）。
   static const double viewShift = 12;
+
+  /// 方向化同容器切换：旧内容反向退场位移。
+  static const double viewShiftOut = 4;
+
+  /// 探索搜索面板入场（顶部 −8dp + 淡入）。
+  static const Duration searchPanelIn = Duration(milliseconds: 180);
+
+  /// Toast 进入。
+  static const Duration toastIn = Duration(milliseconds: 180);
+
+  /// 轻覆盖（确认框 / Toast）退场。
+  static const Duration lightOut = Duration(milliseconds: 120);
 
   /// 整块底栏让位（拖动地图 / 展开搜索 / 全屏课表）。
   static const Duration chrome = Duration(milliseconds: 200);
@@ -61,6 +70,9 @@ abstract final class MotionTokens {
   /// 遮罩淡入。
   static const Duration scrim = Duration(milliseconds: 200);
 
+  /// 遮罩随面板退场淡出。
+  static const Duration scrimOut = Duration(milliseconds: 180);
+
   /// 详情页推入 / 返回（iOS）。
   static const Duration pagePush = Duration(milliseconds: 320);
   static const Duration pagePop = Duration(milliseconds: 260);
@@ -73,4 +85,28 @@ abstract final class MotionTokens {
 
   /// iOS 抽屉 / 模态曲线。
   static const Curve easeDrawer = Cubic(0.32, 0.72, 0, 1);
+
+  /// 层级下钻（Cupertino 实测曲线；只压时长，不换性格）。
+  static const Curve easePage = Curves.fastEaseInToSlowEaseOut;
+
+  /// 下钻下层视差比例（P1）。
+  static const double drillParallax = 0.30;
+
+  /// Android FadeForwards 下钻（与 SDK 数值对齐，P1）。
+  static const Duration fadeForwards = Duration(milliseconds: 450);
+  static const double fadeForwardsShift = 0.25;
+
+  /// 任务收束：结果层进场 320ms / 升 24dp，退场 180ms / 沉 16dp。
+  static const Duration resultIn = Duration(milliseconds: 320);
+  static const Duration resultOut = Duration(milliseconds: 180);
+  static const double resultRise = 24;
+  static const double resultFall = 16;
+
+  /// 减弱动效：只去位移 / 视差 / 缩放，保留淡入淡出。
+  static const Duration reducedFade = Duration(milliseconds: 120);
+  static const Duration reducedFadeSlow = Duration(milliseconds: 150);
+  static const Duration reducedFadeResult = Duration(milliseconds: 100);
+
+  /// Onboarding 容器淡入淡出。
+  static const Duration onboardingFade = Duration(milliseconds: 240);
 }

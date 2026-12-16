@@ -1097,5 +1097,12 @@
   "partyRobotAlan": "Alan",
   "partyRobotXiaoye": "Xiaoye",
   "partyRobotAche": "Ache",
-  "partyWaitingShareReady": "Share link ready"
+  "partyWaitingShareReady": "Share link ready",
+
+  "motionOverlayRouteDetail": "Route details",
+  "motionOverlayDeparture": "Departure setup",
+  "motionOverlayFocusSession": "Focusing",
+  "motionOverlayPartyWaiting": "Waiting room",
+  "motionOverlaySettlement": "Session summary",
+  "motionOverlayPartySettle": "Party summary"
 }

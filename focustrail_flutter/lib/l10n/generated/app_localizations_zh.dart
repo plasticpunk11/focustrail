@@ -3720,6 +3720,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get partyWaitingShareReady => '已生成分享链接';
+
+  @override
+  String get motionOverlayRouteDetail => '路线详情';
+
+  @override
+  String get motionOverlayDeparture => '出发配置';
+
+  @override
+  String get motionOverlayFocusSession => '专注中';
+
+  @override
+  String get motionOverlayPartyWaiting => '等待厅';
+
+  @override
+  String get motionOverlaySettlement => '专注结算';
+
+  @override
+  String get motionOverlayPartySettle => '结伴合影';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -7438,6 +7456,24 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get partyWaitingShareReady => '已產生分享連結';
+
+  @override
+  String get motionOverlayRouteDetail => '路線詳情';
+
+  @override
+  String get motionOverlayDeparture => '出發設定';
+
+  @override
+  String get motionOverlayFocusSession => '專注中';
+
+  @override
+  String get motionOverlayPartyWaiting => '等待廳';
+
+  @override
+  String get motionOverlaySettlement => '專注結算';
+
+  @override
+  String get motionOverlayPartySettle => '結伴合影';
 }
 
 /// The translations for Chinese (`zh_XA`).
@@ -11169,4 +11205,22 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get partyWaitingShareReady => '⟦已生成分享链接··⟧';
+
+  @override
+  String get motionOverlayRouteDetail => '⟦路线详情·⟧';
+
+  @override
+  String get motionOverlayDeparture => '⟦出发配置·⟧';
+
+  @override
+  String get motionOverlayFocusSession => '⟦专注中·⟧';
+
+  @override
+  String get motionOverlayPartyWaiting => '⟦等待厅·⟧';
+
+  @override
+  String get motionOverlaySettlement => '⟦专注结算·⟧';
+
+  @override
+  String get motionOverlayPartySettle => '⟦结伴合影·⟧';
 }

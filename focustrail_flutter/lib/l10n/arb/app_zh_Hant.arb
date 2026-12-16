@@ -1097,5 +1097,12 @@
   "partyRobotAlan": "阿藍",
   "partyRobotXiaoye": "小野",
   "partyRobotAche": "阿澈",
-  "partyWaitingShareReady": "已產生分享連結"
+  "partyWaitingShareReady": "已產生分享連結",
+
+  "motionOverlayRouteDetail": "路線詳情",
+  "motionOverlayDeparture": "出發設定",
+  "motionOverlayFocusSession": "專注中",
+  "motionOverlayPartyWaiting": "等待廳",
+  "motionOverlaySettlement": "專注結算",
+  "motionOverlayPartySettle": "結伴合影"
 }

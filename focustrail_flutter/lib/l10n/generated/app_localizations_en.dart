@@ -3841,4 +3841,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partyWaitingShareReady => 'Share link ready';
+
+  @override
+  String get motionOverlayRouteDetail => 'Route details';
+
+  @override
+  String get motionOverlayDeparture => 'Departure setup';
+
+  @override
+  String get motionOverlayFocusSession => 'Focusing';
+
+  @override
+  String get motionOverlayPartyWaiting => 'Waiting room';
+
+  @override
+  String get motionOverlaySettlement => 'Session summary';
+
+  @override
+  String get motionOverlayPartySettle => 'Party summary';
 }

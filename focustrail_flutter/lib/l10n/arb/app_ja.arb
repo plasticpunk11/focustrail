@@ -1097,5 +1097,12 @@
   "partyRobotAlan": "アラン",
   "partyRobotXiaoye": "シャオイエ",
   "partyRobotAche": "アチェ",
-  "partyWaitingShareReady": "共有リンクを作成しました"
+  "partyWaitingShareReady": "共有リンクを作成しました",
+
+  "motionOverlayRouteDetail": "ルート詳細",
+  "motionOverlayDeparture": "出発設定",
+  "motionOverlayFocusSession": "集中中",
+  "motionOverlayPartyWaiting": "待機ルーム",
+  "motionOverlaySettlement": "セッション結果",
+  "motionOverlayPartySettle": "パーティー結果"
 }

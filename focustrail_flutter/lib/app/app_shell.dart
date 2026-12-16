@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../core/navigation/app_tab.dart';
 import '../core/navigation/app_tab_scope.dart';
+import '../core/navigation/overlay_motion.dart';
+import '../core/navigation/overlay_presentation.dart';
 import '../core/overlay/overlay_controller.dart';
 import '../core/widgets/bottom_nav.dart';
 import '../data/providers.dart';
@@ -12,6 +14,7 @@ import '../features/explore/controller/explore_controller.dart';
 import '../features/journal/controller/journal_achievements_controller.dart';
 import '../features/onboarding/ui/onboarding_flow.dart';
 import '../features/schedule/controller/schedule_view_controller.dart';
+import 'onboarding_host.dart';
 import 'overlay_host.dart';
 import 'plan_reminder_coordinator.dart';
 import 'scaffolding/app_scaffold.dart';
@@ -19,14 +22,37 @@ import 'scaffolding/app_scaffold.dart';
 /// 5 Tab 的应用外壳。
 ///
 /// 层级（自下而上，与 Web 的 z-index 一致）：
-/// 当前 Tab → BottomNav → 覆盖层 → Onboarding。
-class AppShell extends ConsumerWidget {
+/// 当前 Tab（含底栏，随下钻整体视差）→ 覆盖层 → Onboarding。
+class AppShell extends ConsumerStatefulWidget {
   const AppShell({super.key, required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends ConsumerState<AppShell> {
+  /// 下钻进度（由覆盖层舞台写入，驱动 Tab 壳视差）。
+  final ValueNotifier<double> _drillProgress = ValueNotifier<double>(0);
+
+  /// 呈现态是否为空（含退场帧），驱动探索地图交互门禁。
+  final ValueNotifier<bool> _presentedEmpty = ValueNotifier<bool>(true);
+
+  bool _appStateResolved = false;
+  bool _lastShowOnboarding = false;
+  bool _animateOnboardingIn = false;
+
+  @override
+  void dispose() {
+    _drillProgress.dispose();
+    _presentedEmpty.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final StatefulNavigationShell navigationShell = widget.navigationShell;
     final AppOverlayState overlay = ref.watch(overlayControllerProvider);
     // 常驻 watch 以保持课表提醒协调器存活（数据变化时重排提醒）。
     ref.watch(planReminderCoordinatorProvider);
@@ -36,8 +62,19 @@ class AppShell extends ConsumerWidget {
         (ExploreState state) => state.chromeHidden || state.searchOpen,
       ),
     );
+    final bool resolved = appState.valueOrNull != null;
     final bool showOnboarding =
         appState.valueOrNull?.hasSeenOnboarding == false;
+    if (resolved) {
+      if (!_appStateResolved) {
+        _appStateResolved = true;
+        _animateOnboardingIn = false;
+      } else if (showOnboarding && !_lastShowOnboarding) {
+        // 设置里「重播引导」：回放打开时淡入；首次冷启动不淡入。
+        _animateOnboardingIn = true;
+      }
+      _lastShowOnboarding = showOnboarding;
+    }
     final int journalClaimable = ref.watch(journalClaimableCountProvider);
     final bool scheduleFullscreen = ref.watch(
       scheduleViewProvider.select(
@@ -65,33 +102,80 @@ class AppShell extends ConsumerWidget {
           ref.read(scheduleViewProvider.notifier).setFullscreen(false);
         }
       },
-      child: AppScaffold(
-        body: Stack(
-          children: <Widget>[
-            Positioned.fill(
-              child: AppTabScope(
-                index: navigationShell.currentIndex,
-                child: navigationShell,
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints constraints) {
+          final double shellWidth = constraints.maxWidth;
+          final Widget shell = Stack(
+            children: <Widget>[
+              Positioned.fill(
+                child: AppTabScope(
+                  index: navigationShell.currentIndex,
+                  child: navigationShell,
+                ),
               ),
-            ),
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: BottomNav(
-                currentIndex: navigationShell.currentIndex,
-                onSelect: (int index) => _onSelect(ref, index),
-                hidden:
-                    (navigationShell.currentIndex == AppTab.explore.index &&
-                        exploreChromeHidden) ||
-                    (onSchedule && scheduleFullscreen),
-                journalClaimableCount: journalClaimable,
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: BottomNav(
+                  currentIndex: navigationShell.currentIndex,
+                  onSelect: (int index) => _onSelect(ref, index),
+                  hidden:
+                      (navigationShell.currentIndex == AppTab.explore.index &&
+                          exploreChromeHidden) ||
+                      (onSchedule && scheduleFullscreen),
+                  journalClaimableCount: journalClaimable,
+                ),
               ),
+            ],
+          );
+          return AppScaffold(
+            body: Stack(
+              children: <Widget>[
+                Positioned.fill(
+                  child: AnimatedBuilder(
+                    animation: Listenable.merge(<Listenable>[
+                      _drillProgress,
+                      _presentedEmpty,
+                    ]),
+                    child: RepaintBoundary(child: shell),
+                    builder: (BuildContext context, Widget? child) {
+                      final double progress = _drillProgress.value;
+                      final DrillLowerStyle style = DrillLowerStyle.at(
+                        progress,
+                        fadeForwards: useFadeForwardsDrill,
+                        direction: Directionality.of(context),
+                      );
+                      return OverlayPresentationScope(
+                        isEmpty: _presentedEmpty.value,
+                        child: Transform.translate(
+                          offset: Offset(
+                            style.translationFraction * shellWidth,
+                            0,
+                          ),
+                          child: Opacity(opacity: style.opacity, child: child),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                Positioned.fill(
+                  child: OverlayHost(
+                    drillProgress: _drillProgress,
+                    presentedEmpty: _presentedEmpty,
+                  ),
+                ),
+                Positioned.fill(
+                  child: OnboardingHost(
+                    visible: showOnboarding,
+                    animateIn: _animateOnboardingIn,
+                    child: const OnboardingFlow(),
+                  ),
+                ),
+              ],
             ),
-            const Positioned.fill(child: OverlayHost()),
-            if (showOnboarding) const Positioned.fill(child: OnboardingFlow()),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
@@ -101,9 +185,9 @@ class AppShell extends ConsumerWidget {
     if (index != AppTab.schedule.index) {
       ref.read(scheduleViewProvider.notifier).setFullscreen(false);
     }
-    navigationShell.goBranch(
+    widget.navigationShell.goBranch(
       index,
-      initialLocation: index == navigationShell.currentIndex,
+      initialLocation: index == widget.navigationShell.currentIndex,
     );
   }
 }

@@ -58,6 +58,12 @@ class DesignTokens {
     danger: Color(0xFFE0A198),
   );
 
+  /// 底部面板 / Sheet 的统一遮罩（32% 黑）。
+  ///
+  /// 不放进 [tokenOrder]（保持与 Web `index.css` 的 9 个 CSS 变量 1:1），
+  /// 由 `docs/page-transition-motion-design.md` §5.3 / §10 #13 定值。
+  static const Color scrim = Color(0x52000000);
+
   final Color bgCanvas;
   final Color bgSurface;
   final Color bgElevated;

@@ -90,7 +90,7 @@ double _opacityOf(WidgetTester tester, int index) {
 }
 
 void main() {
-  testWidgets('切 Tab 只做交叉淡入：旧页 90ms 退完，新页 180ms 到位且不位移', (
+  testWidgets('切 Tab 揭示式淡出：新页立即不透明就位，旧页 180ms 上层淡出且不位移', (
     WidgetTester tester,
   ) async {
     final _HarnessState harness = await _pumpHarness(tester);
@@ -99,9 +99,11 @@ void main() {
     harness.select(1);
     await tester.pump();
 
-    // 新页第一帧就在场，旧页也还留在树上。
+    // 新页第一帧就在场且已不透明；旧页作为上层残影仍完全覆盖。
     expect(find.byKey(const ValueKey<String>('page-0')), findsOneWidget);
     expect(find.byKey(const ValueKey<String>('page-1')), findsOneWidget);
+    expect(_opacityOf(tester, 1), 1);
+    expect(_opacityOf(tester, 0), 1);
     final double startDx = tester
         .getTopLeft(find.byKey(const ValueKey<String>('page-1')))
         .dx;
@@ -110,24 +112,23 @@ void main() {
       startDx,
     );
 
-    await tester.pump(const Duration(milliseconds: 45));
-    expect(_opacityOf(tester, 0), inExclusiveRange(0, 1));
-    expect(_opacityOf(tester, 1), inExclusiveRange(0, 1));
+    await tester.pump(const Duration(milliseconds: 90));
+    final double oldOpacity = _opacityOf(tester, 0);
+    expect(oldOpacity, inExclusiveRange(0, 1));
+    expect(_opacityOf(tester, 1), 1);
+    // 合成不透明度恒为 1：新页置底不透明，旧页只在上层淡出。
+    final double composite = 1 - (1 - oldOpacity) * (1 - _opacityOf(tester, 1));
+    expect(composite, 1);
     expect(
       tester.getTopLeft(find.byKey(const ValueKey<String>('page-1'))).dx,
       startDx,
     );
 
-    // 90ms 后旧页退出绘制；新页约在半程。
-    await tester.pump(const Duration(milliseconds: 55));
-    expect(find.byKey(const ValueKey<String>('page-0')), findsNothing);
-    expect(_opacityOf(tester, 1), inInclusiveRange(0.45, 0.62));
-    expect(
-      tester.getTopLeft(find.byKey(const ValueKey<String>('page-1'))).dx,
-      startDx,
-    );
-
+    // 180ms 内旧页残影还在；之后退出绘制。
+    await tester.pump(const Duration(milliseconds: 60));
+    expect(find.byKey(const ValueKey<String>('page-0')), findsOneWidget);
     await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey<String>('page-0')), findsNothing);
     expect(_opacityOf(tester, 1), 1);
     expect(
       tester.getTopLeft(find.byKey(const ValueKey<String>('page-1'))).dx,
@@ -189,7 +190,7 @@ void main() {
     expect(_builds[1], 1);
   });
 
-  testWidgets('减弱动效时立即到位且不位移', (WidgetTester tester) async {
+  testWidgets('减弱动效时 120ms 淡出、新页立即不透明且不位移', (WidgetTester tester) async {
     final _HarnessState harness = await _pumpHarness(
       tester,
       disableAnimations: true,
@@ -198,15 +199,18 @@ void main() {
     harness.select(1);
     await tester.pump();
 
-    expect(find.byKey(const ValueKey<String>('page-0')), findsNothing);
     expect(_opacityOf(tester, 1), 1);
+    expect(find.byKey(const ValueKey<String>('page-0')), findsOneWidget);
     final double left = tester
         .getTopLeft(find.byKey(const ValueKey<String>('page-1')))
         .dx;
-    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pump(const Duration(milliseconds: 120));
+    await tester.pump();
+    expect(find.byKey(const ValueKey<String>('page-0')), findsNothing);
     expect(
       tester.getTopLeft(find.byKey(const ValueKey<String>('page-1'))).dx,
       left,
     );
+    expect(tester.takeException(), isNull);
   });
 }
