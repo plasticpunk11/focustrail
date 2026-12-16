@@ -249,7 +249,7 @@ tools/
 4. UI 只依赖 Provider 与 domain 模型；禁止直接操作 drift（必须经 repository）。
 5. 数据单向：UI → Controller(Notifier) → Engine/Repository → Database。
 6. **导航单一来源**：`router.dart` 只负责 4 个 Tab；所有覆盖层由 `OverlayController` 状态驱动（禁止同时用路由与状态表示同一层）。
-7. 覆盖层转场：默认无转场（对齐 Web 瞬时挂载）；仅 Onboarding 使用页面内动画。
+7. 覆盖层转场：由 `docs/page-transition-motion-design.md` 定义（`OverlayStage` 按页面关系分六类语法）；不再默认无转场。仅 Onboarding 使用页面内动画。
 8. 全屏页宽度约束：`maxWidth 430dp` 居中（平板/折叠屏不拉伸），全屏页用 `fullscreen_page.dart`。
 9. 每个 feature 目录附 `README.md`，写明对应 Web 源文件与本 feature 边界。
 

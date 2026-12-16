@@ -606,7 +606,7 @@ P1-2 已完成（引用扫描：仅 0.53MB 未引用，无可观删除空间）
 | W-2 | 先改根 `.gitignore`：把整目录 `web/` 改为只忽略 `web/node_modules/`、`web/.next/`、`web/out/`、`web/tsconfig.tsbuildinfo` 等构建产物，再提交 `web/` 源码快照（5,556 行目前 `git ls-files web` = 0，无任何版本保护）；保留在仓库，不加 `archive/` | `git ls-files web` 能列出源码；新克隆可构建；可检出、可回滚 |
 | W-3 | **3D 单一真源**：`assets/webview/focus_map.html` 作为移动端与 Flutter web 的唯一 3D 实现——移动端 webview 已用；Flutter web 加 iframe 适配；Next.js 移植时用 iframe 替换 `Focus3DMap.tsx`（335 行，确定可删）。`FocusMap.tsx`（372 行）服务 `/experience` 页面：先评估改造为同一 iframe（可能需扩展协议支持该页交互），或暂时保留，不默认删除 | web 预览能显示真 3D，且与移动端同一份 JS；移植净减 **335 行确定 + 最多 372 行待定**（不是保证 707） |
 | W-4 | 移植闸门：Flutter v1 功能冻结后一次性移植。移植前 `web/` **只跟随数据（`sync-data`）并保持可构建，不新增功能** | 开发期不出现「同一需求写两遍」 |
-| W-5 | 移植后以 `docs/navigation-motion-spec.md` 为唯一动效真源做对拍；3D 因共享 HTML 无需对拍 | README 可查 |
+| W-5 | 移植后以 `docs/page-transition-motion-design.md` 为唯一动效真源做对拍；3D 因共享 HTML 无需对拍 | README 可查 |
 
 **预览保真度（W-3 执行后）**
 

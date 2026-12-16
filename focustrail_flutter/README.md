@@ -15,7 +15,7 @@ FocusTrail 的 Flutter 移动端实现，也是产品的功能真源。工程规
 - 预览一律走 Flutter web（`tool\use-flutter.cmd run -d chrome`），与移动端同一份 Dart、
   同一套动效；3D 地形在 web 上复用 `assets/webview/focus_map.html`（W-3），与真机同源。
 - `web/` 在移植前**只跟随数据（`node web/scripts/sync-data.mjs`）并保持可构建，不新增功能**（W-4），
-  避免同一需求写两遍。移植时以 `../docs/navigation-motion-spec.md` 为唯一动效真源做对拍（W-5）；
+  避免同一需求写两遍。移植时以 `../docs/page-transition-motion-design.md` 为唯一动效真源做对拍（W-5）；
   3D 因共享 HTML 无需对拍。
 - 预览盲区（已知、不影响开发效率）：`providers_web` 为内存态、不持久化，持久化/迁移类改动
   需在真机或集成测试验证。

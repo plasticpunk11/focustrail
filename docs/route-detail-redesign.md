@@ -260,6 +260,8 @@ graph TD
 
 ### 5.1 入场（一次性）
 
+> v1.1（2026-12-16）被 `docs/page-transition-motion-design.md` §5.2 取代：`RouteDetail` 走覆盖层栈的 drill 容器推入（320 / 260ms）时，独立 1100ms 入场删除，照片 1.05→1（0–320ms）与标题揭示（80–240ms）压进容器窗口；`disableAnimations` 时仍全部静止直出。（P1 落地）
+
 - 照片：scale 1.05→1，1100ms，`Curves.easeOut`，仅 transform。
 - 标题块：opacity 0→1 + translateY 12→0，520ms，紧随照片起始 200ms 后。
 - `MediaQuery.disableAnimationsOf(context)` 为 true 时全部静止直出。

@@ -48,7 +48,7 @@ flutter gen-l10n
 ## Web 与 3D
 
 - 开发预览走 Flutter web：`tool\use-flutter.cmd run -d chrome`。
-- 仓库根 `web/`（Next.js）在 Flutter v1 冻结前**只跟随数据并保持可构建，不新增功能**；移植时按 `docs/navigation-motion-spec.md` 对拍。
+- 仓库根 `web/`（Next.js）在 Flutter v1 冻结前**只跟随数据并保持可构建，不新增功能**；移植时按 `docs/page-transition-motion-design.md` 对拍。
 - 3D 单一真源是 `focustrail_flutter/assets/webview/focus_map.html`；移动端 webview 与 Flutter web iframe 共用，不要在 Next.js 另写第三套实现。
 - 预览盲区：`providers_web` 为内存态、不持久化；持久化/迁移类改动需要真机或集成测试验证。
 
