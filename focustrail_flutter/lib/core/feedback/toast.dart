@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
+import '../theme/motion_tokens.dart';
+
 /// 同文案防连击窗口：同一 key 在该真实时间窗口内只显示一次。
 ///
 /// 使用时间窗口而非 Timer，避免给调用方（尤其 widget 测试）留下待清理的
@@ -41,11 +43,57 @@ void showAppToast(
           title: title == null ? null : Text(title),
           description: Text(message),
           duration: duration,
+          animateIn: const [
+            FadeEffect(duration: MotionTokens.toastIn, curve: Curves.linear),
+            SlideEffect(
+              begin: Offset(0, 1),
+              end: Offset.zero,
+              duration: MotionTokens.toastIn,
+              curve: MotionTokens.easeOutStrong,
+            ),
+          ],
+          animateOut: const [
+            FadeEffect(
+              begin: 1,
+              end: 0,
+              duration: MotionTokens.lightOut,
+              curve: Curves.linear,
+            ),
+            SlideEffect(
+              begin: Offset.zero,
+              end: Offset(0, 1),
+              duration: MotionTokens.lightOut,
+              curve: MotionTokens.easeOutStrong,
+            ),
+          ],
         )
       : ShadToast(
           title: title == null ? null : Text(title),
           description: Text(message),
           duration: duration,
+          animateIn: const [
+            FadeEffect(duration: MotionTokens.toastIn, curve: Curves.linear),
+            SlideEffect(
+              begin: Offset(0, 1),
+              end: Offset.zero,
+              duration: MotionTokens.toastIn,
+              curve: MotionTokens.easeOutStrong,
+            ),
+          ],
+          animateOut: const [
+            FadeEffect(
+              begin: 1,
+              end: 0,
+              duration: MotionTokens.lightOut,
+              curve: Curves.linear,
+            ),
+            SlideEffect(
+              begin: Offset.zero,
+              end: Offset(0, 1),
+              duration: MotionTokens.lightOut,
+              curve: MotionTokens.easeOutStrong,
+            ),
+          ],
         );
   sonner.show(toast);
 }

@@ -61,7 +61,7 @@ Future<T?> _showShadSheet<T>(
     context: context,
     useRootNavigator: true,
     backgroundColor: context.tokens.bgSurface,
-    barrierColor: const Color(0xB3000000),
+    barrierColor: DesignTokens.scrim,
     animateIn: const [
       SlideEffect(
         begin: Offset(0, 1),

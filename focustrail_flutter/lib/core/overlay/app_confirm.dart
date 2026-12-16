@@ -3,6 +3,7 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../theme/design_tokens.dart';
+import '../theme/motion_tokens.dart';
 import '../theme/text_styles.dart';
 import '../widgets/app_button.dart';
 
@@ -26,6 +27,29 @@ Future<bool> showAppConfirm({
     context: context,
     variant: ShadDialogVariant.alert,
     barrierDismissible: true,
+    animateIn: const [
+      FadeEffect(duration: MotionTokens.viewIn, curve: Curves.linear),
+      ScaleEffect(
+        begin: Offset(0.96, 0.96),
+        end: Offset(1, 1),
+        duration: MotionTokens.viewIn,
+        curve: MotionTokens.easeOutStrong,
+      ),
+    ],
+    animateOut: const [
+      FadeEffect(
+        begin: 1,
+        end: 0,
+        duration: MotionTokens.lightOut,
+        curve: Curves.linear,
+      ),
+      ScaleEffect(
+        begin: Offset(1, 1),
+        end: Offset(0.98, 0.98),
+        duration: MotionTokens.lightOut,
+        curve: MotionTokens.easeOutStrong,
+      ),
+    ],
     builder: (BuildContext context) => ShadDialog.alert(
       title: Text(
         title,
