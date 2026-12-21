@@ -45,11 +45,11 @@ flutter gen-l10n
 - CI 会校验 `lib/l10n/generated` 与 `app_zh_XA.arb` 是否最新；生成物在 `.gitattributes` 中已标记 `linguist-generated`。
 - `docs/i18n-key-audit.md` 记录了 4 语言重复 key 盘点与合并候选；合并 key 时同步更新所有调用点并跑全量门禁。
 
-## Web 与 3D
+## Web 与地图
 
 - 开发预览走 Flutter web：`tool\use-flutter.cmd run -d chrome`。
 - 仓库根 `web/`（Next.js）在 Flutter v1 冻结前**只跟随数据并保持可构建，不新增功能**；移植时按 `docs/page-transition-motion-design.md` 对拍。
-- 3D 单一真源是 `focustrail_flutter/assets/webview/focus_map.html`；移动端 webview 与 Flutter web iframe 共用，不要在 Next.js 另写第三套实现。
+- 地图统一走原生 `TrailMap`（`focustrail_flutter/lib/shared/map/trail_map.dart`），探索页与专注页共用同一引擎。原「3D 单一真源 `assets/webview/focus_map.html`」约定已作废：WebView 真 3D 栈（`focus_terrain_webview*.dart`、`assets/webview/`、桥接协议）于 2026-12-21 整体下线，不要在 Next.js 另写第三套实现。方案依据见 `docs/focus-session-map-visual-redesign.md`。
 - 预览盲区：`providers_web` 为内存态、不持久化；持久化/迁移类改动需要真机或集成测试验证。
 
 ## 提交卫生

@@ -26,10 +26,6 @@ abstract final class FocusCamera {
   /// 导航俯仰角。伪 3D 无地形网格，过大会压缩远景，取 50°（48–52 区间）。
   static const double tilt = 50;
 
-  /// WebView 真 3D（专注页）的俯仰角。真 3D 有地形网格，可用更大的 55°
-  /// 增强纵深；外部 `focus-terrain-prototype.html` 与 `focus_map.html` 同步此值。
-  static const double webviewPitch = 55;
-
   /// 相机缩放范围（随路线长度取 12.4–14.0）。
   static const double minZoom = 12;
   static const double maxZoom = 14.5;

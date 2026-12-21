@@ -15,7 +15,6 @@ import '../../../domain/models/route.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../../../shared/map/map_runtime.dart';
 import '../../../shared/map/trail_layers.dart';
 import '../../../shared/party/party_controller.dart';
 import '../controller/focus_session_controller.dart';
@@ -32,7 +31,8 @@ import 'widgets/focus_session_scene.dart';
 ///
 /// 各区块已拆到 `ui/widgets/`（TopStatusStrip / SensoryStrip / Sheet /
 /// MixerPopover / Banners / EndConfirmDialog / MoreMenu / PartyStrips）。
-/// Phase 3 地图位置为占位视图；Phase 5 接入 maplibre 专注模式。
+/// 地图统一走 `TrailMap(mode: focus)` 原生实现（2026-12-21 架构收敛，
+/// WebView 真 3D 栈下线，不再有回退路径）。
 class FocusSessionView extends ConsumerStatefulWidget {
   const FocusSessionView({
     super.key,
@@ -58,13 +58,6 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
   bool _showEndConfirm = false;
   bool _showMoreMenu = false;
   double _abandonSlide = 0;
-
-  /// WebView 真 3D 初始化失败后回退到原生伪 3D（保证「一定有山体」）。
-  /// Web 上同样启用：W-3 后 iframe 复用 focus_map.html，与真机同源；
-  /// 加载失败仍由 onUnavailable 回退到 TrailMap。
-  bool _webviewUnavailable = false;
-
-  bool get _useWebView => mapRuntimeSupported && !_webviewUnavailable;
 
   @override
   Widget build(BuildContext context) {
@@ -144,12 +137,10 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
               settings: settings,
               state: state,
               presentation: presentation,
-              useWebView: _useWebView,
               partyTeammates: partyTeammates,
               partyPanel: partyPanel,
               bottomInset: bottomInset,
               tokens: tokens,
-              onWebViewUnavailable: _handleWebViewUnavailable,
               onTogglePause: controller.togglePause,
               onToggleSpeed: () => controller.setSpeedMultiplier(
                 state.speedMultiplier == 1 ? 60 : 1,
@@ -199,15 +190,6 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
       ),
     ),
   );
-
-  void _handleWebViewUnavailable(String reason) {
-    debugPrint(
-      '[focus] WebView 真 3D 不可用，回退原生伪 3D: $reason', // i18n-ignore: 调试日志
-    );
-    if (mounted) {
-      setState(() => _webviewUnavailable = true);
-    }
-  }
 
   void _confirmEnd(
     FocusSessionController controller,

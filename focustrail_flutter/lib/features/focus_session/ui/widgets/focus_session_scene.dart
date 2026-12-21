@@ -5,7 +5,6 @@ import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/route.dart';
 import '../../../../domain/models/user_settings.dart';
 import '../../../../l10n/generated/app_localizations.dart';
-import '../../../../shared/map/focus_terrain_webview.dart';
 import '../../../../shared/map/trail_layers.dart';
 import '../../../../shared/map/trail_map.dart';
 import '../../controller/focus_session_controller.dart';
@@ -14,7 +13,10 @@ import 'focus_session_presentation.dart';
 import 'focus_session_sheet.dart';
 import 'focus_session_top_strip.dart';
 
-/// 专注会话场景层：3D/伪 3D 地图 + 暂停遮罩 + 顶部状态与底部 HUD。
+/// 专注会话场景层：原生 TrailMap 地图 + 暂停遮罩 + 顶部状态与底部 HUD。
+///
+/// 地图统一走 [TrailMap] 的 `focus` 模式（与探索页同引擎），不再有 WebView
+/// 真 3D 与原生两条路径（2026-12-21 架构收敛）。
 class FocusSessionScene extends StatelessWidget {
   const FocusSessionScene({
     super.key,
@@ -23,12 +25,10 @@ class FocusSessionScene extends StatelessWidget {
     required this.settings,
     required this.state,
     required this.presentation,
-    required this.useWebView,
     required this.partyTeammates,
     required this.partyPanel,
     required this.bottomInset,
     required this.tokens,
-    required this.onWebViewUnavailable,
     required this.onTogglePause,
     required this.onToggleSpeed,
     required this.onOpenMixer,
@@ -41,12 +41,10 @@ class FocusSessionScene extends StatelessWidget {
   final UserSettings settings;
   final FocusSessionState state;
   final FocusSessionPresentation presentation;
-  final bool useWebView;
   final List<TrailTeammate> partyTeammates;
   final Widget? partyPanel;
   final double bottomInset;
   final DesignTokens tokens;
-  final ValueChanged<String> onWebViewUnavailable;
   final VoidCallback onTogglePause;
   final VoidCallback onToggleSpeed;
   final VoidCallback onOpenMixer;
@@ -59,28 +57,16 @@ class FocusSessionScene extends StatelessWidget {
     return Stack(
       children: <Widget>[
         Positioned.fill(
-          child: useWebView
-              ? FocusTerrainWebView(
-                  route: route,
-                  walkedMeters: presentation.currentWalkedMeters,
-                  paused: state.isPaused || state.settling,
-                  theme: settings.theme,
-                  quality: settings.animationQuality,
-                  landmarks: catalog.landmarks,
-                  teammates: partyTeammates,
-                  onUnavailable: onWebViewUnavailable,
-                  onTap: onTogglePause,
-                )
-              : TrailMap(
-                  mode: TrailMapMode.focus,
-                  theme: settings.theme,
-                  route: route,
-                  landmarks: catalog.landmarks,
-                  walkedMeters: presentation.currentWalkedMeters,
-                  animationQuality: settings.animationQuality,
-                  cameraFollowPaused: state.isPaused || state.settling,
-                  teammates: partyTeammates,
-                ),
+          child: TrailMap(
+            mode: TrailMapMode.focus,
+            theme: settings.theme,
+            route: route,
+            landmarks: catalog.landmarks,
+            walkedMeters: presentation.currentWalkedMeters,
+            animationQuality: settings.animationQuality,
+            cameraFollowPaused: state.isPaused || state.settling,
+            teammates: partyTeammates,
+          ),
         ),
         if (state.isPaused)
           const Positioned.fill(child: FocusSessionPauseMask()),

@@ -19,5 +19,6 @@
 ## Phase 5 交付说明
 
 - `ui/focus_session_view.dart`：地图替换为 `shared/map/trail_map.dart` 的 `focus` 模式；透传 `settings.mapStyle/theme/animationQuality`，暂停/结算时冻结相机。
-- 3D 参数、DEM/hillshade/color relief、地平线渐变与轨迹配色全部位于 `shared/map/focus_extras.dart`，feature 不直接操作地图控制器。
+- 2026-12-21 架构收敛：WebView 真 3D 栈整体下线，专注页与探索页统一走原生 `TrailMap`，不再有 WebView/原生两条路径与回退状态机。地图视觉方案（中性灰纸 + 墨线）见 `docs/focus-session-map-visual-redesign.md`。
+- 地形/轨迹参数位于 `shared/map/focus_extras.dart`，feature 不直接操作地图控制器。
 - 真实地图在测试环境回退离线示意图；真机并排与帧率验收见迁移计划 Phase 9。
