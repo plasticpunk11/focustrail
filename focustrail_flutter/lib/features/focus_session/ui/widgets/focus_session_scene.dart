@@ -25,6 +25,7 @@ class FocusSessionScene extends StatelessWidget {
     required this.settings,
     required this.state,
     required this.presentation,
+    this.feeling,
     required this.partyTeammates,
     required this.partyPanel,
     required this.bottomInset,
@@ -41,6 +42,9 @@ class FocusSessionScene extends StatelessWidget {
   final UserSettings settings;
   final FocusSessionState state;
   final FocusSessionPresentation presentation;
+
+  /// §3.9 跨段感受文字（跨段时闪现约 4 秒，其余时间为 null）。
+  final String? feeling;
   final List<TrailTeammate> partyTeammates;
   final Widget? partyPanel;
   final double bottomInset;
@@ -81,6 +85,7 @@ class FocusSessionScene extends StatelessWidget {
                       : l10n.focusSessionNextStop(
                           presentation.nextMilestone!.name,
                         ),
+                  feeling: feeling,
                   sublabel: route.name,
                   speedMultiplier: state.speedMultiplier,
                   muted: state.soundMuted || !state.hasAnySound,
@@ -90,17 +95,6 @@ class FocusSessionScene extends StatelessWidget {
                   tokens: tokens,
                 ),
                 const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: FocusSessionSensoryStrip(
-                      elevationM: presentation.position.ele,
-                      weather: presentation.weather,
-                      tokens: tokens,
-                    ),
-                  ),
-                ),
                 FocusSessionSheet(
                   taskLine: presentation.taskLine,
                   timerText: presentation.timerText,

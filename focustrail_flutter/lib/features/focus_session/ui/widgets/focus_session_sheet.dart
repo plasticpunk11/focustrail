@@ -94,10 +94,11 @@ class FocusSessionSheet extends StatelessWidget {
                   timerText,
                   maxLines: 1,
                   style: AppTextStyles.mono(
-                    size: 60,
+                    // L3：60→52px，给地图多留空间；计时器仍是核心承诺。
+                    size: 52,
                     weight: FontWeight.w600,
                     height: 0.95,
-                    letterSpacing: -2.5,
+                    letterSpacing: -2.0,
                     color: tokens.inkPrimary,
                   ),
                 ),

@@ -13,6 +13,7 @@ class FocusSessionTopStatusStrip extends StatelessWidget {
   const FocusSessionTopStatusStrip({
     super.key,
     required this.title,
+    this.feeling,
     required this.sublabel,
     required this.speedMultiplier,
     required this.muted,
@@ -23,6 +24,10 @@ class FocusSessionTopStatusStrip extends StatelessWidget {
   });
 
   final String title;
+
+  /// §3.9 跨段感受（「天气 · 短地名」）：非空时短暂替代主标，
+  /// 轻字重、淡入淡出，不抢导航信息的视觉权重。
+  final String? feeling;
   final String sublabel;
   final int speedMultiplier;
   final bool muted;
@@ -87,15 +92,31 @@ class FocusSessionTopStatusStrip extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 1),
-                            Text(
-                              title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTextStyles.sans(
-                                size: 12.5,
-                                weight: FontWeight.w600,
-                                color: tokens.inkPrimary,
-                              ),
+                            AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 400),
+                              child: feeling != null
+                                  ? Text(
+                                      feeling!,
+                                      key: const ValueKey<String>('feeling'),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: AppTextStyles.sans(
+                                        size: 12.5,
+                                        weight: FontWeight.w400,
+                                        color: tokens.inkSecondary,
+                                      ),
+                                    )
+                                  : Text(
+                                      title,
+                                      key: const ValueKey<String>('title'),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: AppTextStyles.sans(
+                                        size: 12.5,
+                                        weight: FontWeight.w600,
+                                        color: tokens.inkPrimary,
+                                      ),
+                                    ),
                             ),
                           ],
                         ),

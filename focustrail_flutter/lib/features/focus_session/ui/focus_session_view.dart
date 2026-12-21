@@ -18,6 +18,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/map/trail_layers.dart';
 import '../../../shared/party/party_controller.dart';
 import '../controller/focus_session_controller.dart';
+import 'widgets/focus_session_journey.dart';
 import 'widgets/focus_session_overlays.dart';
 import 'widgets/focus_session_party.dart';
 import 'widgets/focus_session_presentation.dart';
@@ -58,6 +59,38 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
   bool _showEndConfirm = false;
   bool _showMoreMenu = false;
   double _abandonSlide = 0;
+
+  /// §3.9 微叙事：跨段感受闪现 + 时间线日志（不碰计时状态机）。
+  JourneyFeelings? _journey;
+  String? _feeling;
+  Timer? _feelingTimer;
+  String? _journeyRouteId;
+  double _journeyBase = 0;
+
+  @override
+  void dispose() {
+    _feelingTimer?.cancel();
+    super.dispose();
+  }
+
+  /// 依里程变化检测跨段：闪现「天气·短地名」约 4 秒后淡回，并记一条日志。
+  void _onProgress(double currentWalkedMeters, double totalMeters) {
+    final JourneyFeelings? journey = _journey;
+    if (journey == null) return;
+    final JourneyEntry? entry = journey.detect(
+      walkedMeters: currentWalkedMeters,
+      totalMeters: totalMeters,
+      now: DateTime.now(),
+    );
+    if (entry == null) return;
+    _feelingTimer?.cancel();
+    if (!mounted) return;
+    setState(() => _feeling = entry.weatherPlace);
+    _feelingTimer = Timer(const Duration(seconds: 4), () {
+      if (!mounted) return;
+      setState(() => _feeling = null);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -103,6 +136,22 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
       isParty: widget.isParty,
       l10n: l10n,
     );
+    // §3.9 微叙事：按路线惰性初始化 JourneyFeelings，seed 当前进度作基线。
+    if (_journeyRouteId != route.id || _journey == null) {
+      _journeyRouteId = route.id;
+      _journey = JourneyFeelings(segments: catalog.narrativesFor(route.id));
+      _journeyBase = presentation.currentWalkedMeters - state.sessionMeters;
+      _journey!.seed(presentation.currentWalkedMeters, route.totalMeters);
+    }
+    ref.listen<double>(
+      focusSessionControllerProvider(
+        args,
+      ).select((FocusSessionState s) => s.sessionMeters),
+      (double? previous, double next) {
+        _onProgress(_journeyBase + next, route.totalMeters);
+      },
+    );
+
     final double bottomInset = MediaQuery.viewPaddingOf(context).bottom;
     final List<TrailTeammate> partyTeammates = _buildPartyTeammates(
       party: party,
@@ -137,6 +186,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
               settings: settings,
               state: state,
               presentation: presentation,
+              feeling: _feeling,
               partyTeammates: partyTeammates,
               partyPanel: partyPanel,
               bottomInset: bottomInset,
@@ -157,6 +207,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
               tokens: tokens,
               showMixer: _showMixer,
               showEndConfirm: _showEndConfirm,
+              journeyEntries: _journey?.entries ?? const <JourneyEntry>[],
               showMoreMenu: _showMoreMenu,
               abandonSlide: _abandonSlide,
               onToggleMute: controller.toggleMute,

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -194,7 +195,14 @@ class FocusSessionController
     _store = ref.read(focusStoreProvider);
     _audio = ref.read(ambientAudioProvider);
     _graceSeconds = ref.read(settingsProvider).valueOrNull?.graceSeconds ?? 0;
+    _autoSoundscape = true;
     _ambientMix = args.config.ambientMix;
+    // §3.8 代入感走感官通道：用户未选音源时默认平稳雨声（频谱均匀，
+    // 大脑归为背景），而非自动导演随里程切换风/溪/鸟制造变化打断专注。
+    if (!_ambientMix.hasAnyChannel) {
+      _ambientMix = const AmbientMixLevels(rain: 0.35);
+      _autoSoundscape = false;
+    }
     _terrainProfile = const TerrainProfileBuilder().build(args.route);
     // 配置页试听 → 会话沿用同一 App 级音频服务；页面切换后仍持续播放。
     _audio.setMix(_soundMuted ? const AmbientMixLevels() : _ambientMix);
@@ -320,6 +328,8 @@ class FocusSessionController
     _toastSubtitle = route.milestones[index].note;
 
     _audio.playMilestoneChime();
+    // §3.8 触觉通道：抵达里程碑一次短震动（事件驱动，不持续打扰）。
+    unawaited(HapticFeedback.mediumImpact());
     _toastTimer?.cancel();
     _toastTimer = Timer(const Duration(milliseconds: 4500), () {
       _toastTitle = null;

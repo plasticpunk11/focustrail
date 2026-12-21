@@ -7,6 +7,7 @@ import '../../../../l10n/generated/app_localizations.dart';
 import '../../controller/focus_session_controller.dart';
 import 'focus_session_banners.dart';
 import 'focus_session_dialogs.dart';
+import 'focus_session_journey.dart';
 import 'focus_session_mixer.dart';
 
 /// 专注会话浮层：混音器、提醒/达标横幅、错误条、结束确认与放弃抽屉。
@@ -18,6 +19,7 @@ class FocusSessionOverlays extends StatelessWidget {
     required this.tokens,
     required this.showMixer,
     required this.showEndConfirm,
+    this.journeyEntries = const <JourneyEntry>[],
     required this.showMoreMenu,
     required this.abandonSlide,
     required this.onToggleMute,
@@ -37,6 +39,7 @@ class FocusSessionOverlays extends StatelessWidget {
   final DesignTokens tokens;
   final bool showMixer;
   final bool showEndConfirm;
+  final List<JourneyEntry> journeyEntries;
   final bool showMoreMenu;
   final double abandonSlide;
   final VoidCallback onToggleMute;
@@ -116,6 +119,7 @@ class FocusSessionOverlays extends StatelessWidget {
             tagName: state.tagName,
             effectiveSeconds: state.effectiveSeconds,
             sessionMeters: state.sessionMeters,
+            journeyEntries: journeyEntries,
             onCancel: onCancelEnd,
             onConfirm: onConfirmEnd,
             tokens: tokens,

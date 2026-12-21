@@ -66,6 +66,18 @@ class AmbientMixLevels {
         crickets: channel == AmbientSoundChannel.crickets ? level : crickets,
       );
 
+  /// 是否有任一音源音量 > 0（用于判断是否采用默认白噪音）。
+  bool get hasAnyChannel =>
+      wind > 0.01 ||
+      stream > 0.01 ||
+      campfire > 0.01 ||
+      rain > 0.01 ||
+      birds > 0.01 ||
+      footsteps > 0.01 ||
+      leaves > 0.01 ||
+      snowwind > 0.01 ||
+      crickets > 0.01;
+
   Map<String, dynamic> toJson() => <String, dynamic>{
     'wind': wind,
     'stream': stream,

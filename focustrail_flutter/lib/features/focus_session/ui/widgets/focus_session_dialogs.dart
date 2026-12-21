@@ -8,6 +8,7 @@ import '../../../../core/utils/format.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_slider.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import 'focus_session_journey.dart';
 
 /// 结束确认对话框：本次摘要 + 继续专注 / 确认扎营。
 class FocusSessionEndConfirmDialog extends StatelessWidget {
@@ -16,6 +17,7 @@ class FocusSessionEndConfirmDialog extends StatelessWidget {
     required this.tagName,
     required this.effectiveSeconds,
     required this.sessionMeters,
+    this.journeyEntries = const <JourneyEntry>[],
     required this.onCancel,
     required this.onConfirm,
     required this.tokens,
@@ -24,6 +26,9 @@ class FocusSessionEndConfirmDialog extends StatelessWidget {
   final String tagName;
   final double effectiveSeconds;
   final double sessionMeters;
+
+  /// §3.9 时间线日志：跨段时记下的真实感受，结束时按时间线回顾。
+  final List<JourneyEntry> journeyEntries;
   final VoidCallback onCancel;
   final VoidCallback onConfirm;
   final DesignTokens tokens;
@@ -74,6 +79,75 @@ class FocusSessionEndConfirmDialog extends StatelessWidget {
                         color: tokens.inkSecondary,
                       ),
                     ),
+                    if (journeyEntries.isNotEmpty) ...<Widget>[
+                      const SizedBox(height: 14),
+                      Text(
+                        l10n.journalToolTrip,
+                        style: AppTextStyles.sans(
+                          size: 11,
+                          weight: FontWeight.w600,
+                          color: tokens.inkMuted,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(maxHeight: 168),
+                        child: SingleChildScrollView(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              for (final JourneyEntry entry in journeyEntries)
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 10),
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      SizedBox(
+                                        width: 38,
+                                        child: Text(
+                                          entry.timeLabel,
+                                          style: AppTextStyles.mono(
+                                            size: 10,
+                                            color: tokens.inkMuted,
+                                          ),
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: <Widget>[
+                                            Text(
+                                              '${entry.weatherPlace} · ${formatDistance(entry.walkedMeters)}',
+                                              style: AppTextStyles.sans(
+                                                size: 11,
+                                                weight: FontWeight.w600,
+                                                color: tokens.inkPrimary,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 2),
+                                            Text(
+                                              entry.feeling,
+                                              maxLines: 2,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: AppTextStyles.sans(
+                                                size: 10.5,
+                                                height: 1.4,
+                                                color: tokens.inkSecondary,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 16),
                     Row(
                       children: <Widget>[
