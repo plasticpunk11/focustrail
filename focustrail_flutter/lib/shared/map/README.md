@@ -20,8 +20,9 @@ Phase 4 起所有地图能力集中于此，feature 只允许组合 `TrailMap`�
   基于 `soft_light.json` 烘焙）。
 - 同一时刻最多一个 `active` 的 `TrailMap`；`active=false` 时不挂载平台视图。
 - 单测环境（`FLUTTER_TEST=true`）一律走离线示意图层。
-- 专注页相机：`tilt 62`、`bearing = 前进方向`、`easeCamera(linear)`；暂停时冻结。
-- `AnimationQuality.low` → `soft_*` + tilt + hillshade；不画 extrusion/光晕/脉冲（附录 A）。
+- 专注页相机（B4 顶视）：`tilt 0`、`bearing 0`、center 锁当前位置；方向由化身箭头表达；`easeCamera(linear)` 平滑跟随，暂停时冻结。总览与探索页同为 2D 顶视。
+- `AnimationQuality.low` → `soft_*` + hillshade；不画 extrusion/光晕/脉冲（附录 A）。
+- 方案 A 视觉见 `docs/focus-session-map-visual-redesign.md`：墨线 + halo + 朝向化身 + 尾迹，地形退成中性灰纸。
 
 ## Phase 5 交付
 

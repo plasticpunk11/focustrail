@@ -69,7 +69,7 @@ class FocusSessionScene extends StatelessWidget {
           ),
         ),
         if (state.isPaused)
-          const Positioned.fill(child: FocusSessionPauseMask()),
+          Positioned.fill(child: FocusSessionPauseMask(tokens: tokens)),
         Positioned.fill(
           child: SafeArea(
             bottom: false,

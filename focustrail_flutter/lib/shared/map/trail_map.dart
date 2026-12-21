@@ -430,14 +430,6 @@ class _TrailMapState extends State<TrailMap>
               onCameraMove: _handleCameraMove,
               onMapClick: _handleMapClick,
             ),
-            if (_isFocus)
-              Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                height: math.max(1, _mapSize.height * 0.38),
-                child: FocusHorizonBand(dark: spec.isDarkSurface),
-              ),
             Positioned.fill(
               child: ValueListenableBuilder<List<_ProjectedMarker>>(
                 valueListenable: _projectedNotifier,
@@ -511,12 +503,8 @@ class _TrailMapState extends State<TrailMap>
 
     final CumulativeTrack? focusTrack = _isFocus ? _track : null;
     if (focusTrack != null) {
-      return FocusCamera.positionFor(
-        track: focusTrack,
-        walkedMeters: widget.walkedMeters,
-        zoom: _debugZoomOverride ?? _focusZoom,
-        tiltOverride: _debugTiltOverride,
-      );
+      // B4：初始与跟随都用顶视（center 锁位置），与探索页视角一致。
+      return _focusCameraPosition(focusTrack);
     }
 
     final ({GeoBounds bounds, double padding, double maxZoom}) fit =

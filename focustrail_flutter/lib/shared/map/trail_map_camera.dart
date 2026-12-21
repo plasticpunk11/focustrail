@@ -2,6 +2,23 @@
 part of 'trail_map.dart';
 
 extension _TrailMapCamera on _TrailMapState {
+  /// 专注页顶视相机位姿：center 锁当前位置，tilt/bearing 恒为 0。
+  ///
+  /// 调试面板的 [tiltOverride] 仅在显式拖动时生效（用于对照实验），
+  /// 默认顶视；`bearing` 始终 0，方向交给化身箭头表达。
+  CameraPosition _focusCameraPosition(CumulativeTrack track) {
+    final TrackPosition position = getPositionAtMeters(
+      track,
+      widget.walkedMeters,
+    );
+    return CameraPosition(
+      target: LatLng(position.lat, position.lng),
+      zoom: _debugZoomOverride ?? _focusZoom,
+      tilt: _debugTiltOverride ?? 0,
+      bearing: 0,
+    );
+  }
+
   void _applyCameraRequests() {
     final MapLibreMapController? controller = _controller;
     if (controller == null || !_styleLoaded) return;
@@ -43,6 +60,11 @@ extension _TrailMapCamera on _TrailMapState {
 
   /// 专注相机跟随：`easeCamera(interpolation: linear)` 保证 60× 不抖动。
   ///
+  /// B4 顶视跟随（方案 A / §3.6）：`tilt=0`、`bearing=0`（正北朝上），
+  /// center 严格锁当前位置。方向由化身箭头承载，地图本身不旋转——
+  /// 既规避 pitch>0 的地面点投影偏移（化身跑出屏幕），又让覆盖层标记走
+  /// 同步 mercator 投影（flatView），静止/跟随时都不闪烁。
+  ///
   /// - [jump] 为 true 时（样式加载完成）立即定位，不做补间；
   /// - 暂停或 `cameraFollowPaused` 时冻结相机，仅保留轨迹更新。
   Future<void> _applyFocusCamera({required bool jump}) async {
@@ -55,12 +77,7 @@ extension _TrailMapCamera on _TrailMapState {
       return;
     }
 
-    final CameraPosition camera = FocusCamera.positionFor(
-      track: track,
-      walkedMeters: widget.walkedMeters,
-      zoom: _debugZoomOverride ?? _focusZoom,
-      tiltOverride: _debugTiltOverride,
-    );
+    final CameraPosition camera = _focusCameraPosition(track);
     _followInFlight = true;
     try {
       if (jump) {
