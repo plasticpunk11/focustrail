@@ -244,7 +244,7 @@ extension _TrailMapLayers on _TrailMapState {
       );
       await controller.setGeoJsonSource(
         TrailLayerIds.routeBaseSource,
-        buildRouteBaseGeoJson(route),
+        buildRouteBaseGeoJson(route, densifiedPoints: track.points),
       );
       await controller.setGeoJsonSource(
         TrailLayerIds.remainingSource,

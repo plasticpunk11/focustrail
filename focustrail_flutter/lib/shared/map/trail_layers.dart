@@ -79,14 +79,22 @@ Map<String, Object?> buildRoutesGeoJson({
 }
 
 /// 单路线底图（未切分的整条轨迹，作为描边）。
-Map<String, Object?> buildRouteBaseGeoJson(Route route) {
-  if (route.coordinates.length < 2) return emptyFeatureCollection();
+///
+/// [densifiedPoints] 可选：专注页传入插值后的点，使描边与已走/未走分段
+/// 共用同一份几何（12 点插值成约 111 点，路线才有蜿蜒形态）。省略时
+/// 用原始坐标（探索/预览/回放等保持原样）。
+Map<String, Object?> buildRouteBaseGeoJson(
+  Route route, {
+  List<LatLngPoint>? densifiedPoints,
+}) {
+  final List<LatLngPoint> points = densifiedPoints ?? route.coordinates;
+  if (points.length < 2) return emptyFeatureCollection();
   return <String, Object?>{
     'type': 'FeatureCollection',
     'features': <Object?>[
       _feature(
         'LineString',
-        route.coordinates.map(_lngLat).toList(growable: false),
+        points.map(_lngLat).toList(growable: false),
         <String, Object?>{'routeId': route.id},
       ),
     ],

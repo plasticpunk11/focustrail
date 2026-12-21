@@ -17,6 +17,59 @@ double haversineMeters(LatLngPoint a, LatLngPoint b) {
   return 2 * earthRadiusMeters * math.asin(math.min(1, math.sqrt(h)));
 }
 
+/// Catmull-Rom 插值：把稀疏路线（如 12 点）加密成有形态的轨迹。
+///
+/// 每对相邻点之间插入 [segmentsPerLeg] 个子段（共插入 `segmentsPerLeg - 1`
+/// 个中间点），`n` 个点变成约 `(n - 1) * segmentsPerLeg + 1` 个点。
+/// - 原始点严格保留（含首尾端点），保证里程碑锚点不漂移；
+/// - 经纬度走 Catmull-Rom，海拔走线性插值（不伪造不存在的地形起伏）；
+/// - 只改变几何形态，**不改变里程语义**：调用方仍用 [buildCumulativeTrack]
+///   按官方 `distanceKm` 归一化。
+///
+/// [segmentsPerLeg] 为 1 或点数不足 2 时原样返回。
+List<LatLngPoint> densifyTrack(
+  List<LatLngPoint> points, {
+  int segmentsPerLeg = 10,
+}) {
+  if (points.length < 2 || segmentsPerLeg <= 1) {
+    return List<LatLngPoint>.unmodifiable(points);
+  }
+
+  // Catmull-Rom 统一参数化：P(t) = 0.5 * ((2P1) + (-P0+P2)t +
+  //   (2P0-5P1+4P2-P3)t² + (-P0+3P1-3P2+P3)t³)
+  double catmullRom(double p0, double p1, double p2, double p3, double t) {
+    final double t2 = t * t;
+    final double t3 = t2 * t;
+    return 0.5 *
+        (2 * p1 +
+            (-p0 + p2) * t +
+            (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 +
+            (-p0 + 3 * p1 - 3 * p2 + p3) * t3);
+  }
+
+  final List<LatLngPoint> result = <LatLngPoint>[];
+  for (int i = 0; i < points.length - 1; i += 1) {
+    final LatLngPoint p1 = points[i];
+    final LatLngPoint p2 = points[i + 1];
+    final LatLngPoint p0 = points[i == 0 ? 0 : i - 1];
+    final LatLngPoint p3 =
+        points[i + 2 >= points.length ? points.length - 1 : i + 2];
+    for (int s = 0; s < segmentsPerLeg; s += 1) {
+      final double t = s / segmentsPerLeg;
+      result.add(
+        LatLngPoint(
+          lat: catmullRom(p0.lat, p1.lat, p2.lat, p3.lat, t),
+          lng: catmullRom(p0.lng, p1.lng, p2.lng, p3.lng, t),
+          ele: p1.ele + (p2.ele - p1.ele) * t,
+        ),
+      );
+    }
+  }
+  // 严格保留末端点（循环只产出各段的 t∈[0,1) 点，不含最后一段终点）。
+  result.add(points.last);
+  return List<LatLngPoint>.unmodifiable(result);
+}
+
 /// 累计里程表（已按官方里程整体缩放）。
 class CumulativeTrack {
   const CumulativeTrack({

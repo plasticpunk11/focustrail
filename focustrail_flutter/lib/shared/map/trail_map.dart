@@ -315,7 +315,11 @@ class _TrailMapState extends State<TrailMap>
 
   CumulativeTrack? _buildTrack(Route? route) {
     if (route == null || route.coordinates.isEmpty) return null;
-    return buildCumulativeTrack(route.coordinates, route.distanceKm);
+    // L0：加密稀疏坐标（12 点 → 约 111 点），让路线有蜿蜒形态；
+    // 里程仍按官方 distanceKm 归一化，里程碑与进度 1:1 对齐（几何形态与
+    // 里程语义解耦）。插值后的点统一供底图线与已走/未走分段共用。
+    final List<LatLngPoint> densified = densifyTrack(route.coordinates);
+    return buildCumulativeTrack(densified, route.distanceKm);
   }
 
   @override
