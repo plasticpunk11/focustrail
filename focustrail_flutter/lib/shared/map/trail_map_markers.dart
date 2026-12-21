@@ -137,9 +137,11 @@ extension _TrailMapMarkers on _TrailMapState {
           ),
         );
       case TrailMarkerKind.landmark:
-        final Color accent =
-            TrailPalette.landmarkAccents[spec.landmarkKind?.wire] ??
-            palette.strokePrimary;
+        // 方案 A：专注页地标去彩色贴纸感，统一用墨色；探索页保留语义色。
+        final Color accent = _isFocus
+            ? palette.strokePrimary
+            : (TrailPalette.landmarkAccents[spec.landmarkKind?.wire] ??
+                  palette.strokePrimary);
         return Positioned(
           left: offset.dx,
           top: offset.dy,
@@ -190,10 +192,15 @@ extension _TrailMapMarkers on _TrailMapState {
           ),
         );
       case TrailMarkerKind.hiker:
+        final double bearing = spec.bearing ?? 0;
         return Positioned(
           left: offset.dx - 14,
           top: offset.dy - 14,
-          child: _HikerMarker(pulse: _pulse, palette: palette),
+          child: _HikerMarker(
+            pulse: _pulse,
+            palette: palette,
+            bearing: bearing,
+          ),
         );
       case TrailMarkerKind.teammate:
         return Positioned(

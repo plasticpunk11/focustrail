@@ -215,6 +215,7 @@ class TrailMarkerSpec {
     this.boundsMinLng,
     this.boundsMaxLat,
     this.boundsMaxLng,
+    this.bearing,
   });
 
   final String id;
@@ -258,6 +259,9 @@ class TrailMarkerSpec {
   final double? boundsMinLng;
   final double? boundsMaxLat;
   final double? boundsMaxLng;
+
+  /// 前进方向方位角（仅 `kind == hiker`，用于朝向箭头旋转）。
+  final double? bearing;
 }
 
 /// 探索 / 足迹：路线起点大圆圈（实心=已完成 / 空心=未探索）。
@@ -596,12 +600,21 @@ List<TrailMarkerSpec> buildLandmarkMarkers(List<TrailLandmark> landmarks) {
 }
 
 /// 徒步者当前位置（脉冲由 Widget 动画实现，对齐 Web 的 `hiker-pulse-ring`）。
-TrailMarkerSpec buildHikerMarker(TrackPosition position) => TrailMarkerSpec(
-  id: 'hiker',
-  point: LatLngPoint(lat: position.lat, lng: position.lng, ele: position.ele),
-  kind: TrailMarkerKind.hiker,
-  zIndex: 500,
-);
+///
+/// [bearing] 为前进方向方位角，驱动化身朝向箭头（方案 A：化身有「身体」，
+/// 不再是无朝向圆点）。
+TrailMarkerSpec buildHikerMarker(TrackPosition position, {double? bearing}) =>
+    TrailMarkerSpec(
+      id: 'hiker',
+      point: LatLngPoint(
+        lat: position.lat,
+        lng: position.lng,
+        ele: position.ele,
+      ),
+      kind: TrailMarkerKind.hiker,
+      zIndex: 500,
+      bearing: bearing,
+    );
 
 /// 结伴徒步地图上的一个成员（自己或队友），位置由【本场】`runWalkedMeters`
 /// 换算，绝不叠加历史 `Trek.walkedMeters`。

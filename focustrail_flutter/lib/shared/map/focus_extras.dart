@@ -90,6 +90,9 @@ Future<FocusExtrasResult> installFocusExtras(
   bool hillshade = false;
   bool relief = false;
 
+  // 避让第一层：专注页不需要底图 POI 文字，让地形退成纸、标签不打架。
+  await suppressBasePoi(controller);
+
   // 专注页用独立的 focus-hillshade（强度更高）；隐藏 gomap 内嵌的
   // hillshade-gomap，避免近景 zoom 提高后双层阴影叠加发脏。
   try {
@@ -144,10 +147,11 @@ Future<FocusExtrasResult> installFocusExtras(
         FocusLayerIds.demSource,
         FocusLayerIds.hillshade,
         HillshadeLayerProperties(
-          hillshadeExaggeration: dark ? 0.60 : 0.55,
-          hillshadeShadowColor: dark ? '#0b121c' : '#8da399',
-          hillshadeHighlightColor: dark ? '#2e4159' : '#ffffff',
-          hillshadeAccentColor: dark ? '#1a2738' : '#b7cbbd',
+          // 方案 A：地形退成中性灰纸，去绿调、降起伏，让墨线成为主角。
+          hillshadeExaggeration: dark ? 0.42 : 0.38,
+          hillshadeShadowColor: dark ? '#0d0d10' : '#d8d8d4',
+          hillshadeHighlightColor: dark ? '#2a2a2e' : '#ffffff',
+          hillshadeAccentColor: dark ? '#1a1a1e' : '#ecece8',
           hillshadeIlluminationAnchor: 'viewport',
           hillshadeMethod: 'multidirectional',
         ),
@@ -181,6 +185,32 @@ Future<FocusExtrasResult> installFocusExtras(
     colorRelief: relief,
     elevationSource: source,
   );
+}
+
+/// 抑制底图文字标注（§3.6 避让第一层）：专注页只关心路线与里程碑，
+/// 底图 POI/地名会和里程碑标签挤成一团。隐藏所有 `symbol` 类型图层，
+/// 保留 `shield`（道路编号盾牌，仍有导航价值）。失败只降级、不影响轨迹。
+Future<void> suppressBasePoi(MapLibreMapController controller) async {
+  try {
+    final List<String> layers = (await controller.getLayerIds())
+        .whereType<String>()
+        .toList(growable: false);
+    for (final String id in layers) {
+      if (id.startsWith('shield')) continue;
+      // 标注 id 规律（Liberty/GoMap）：poi_* / label_* / *_label / *-name*。
+      final bool isSymbolLabel =
+          id.startsWith('poi_') ||
+          id.startsWith('label_') ||
+          id.endsWith('_label') ||
+          id.contains('-name');
+      if (isSymbolLabel) {
+        await controller.setLayerVisibility(id, false);
+      }
+    }
+  } catch (error) {
+    // i18n-ignore: 调试日志
+    debugPrint('[focus-extras] 抑制底图标注失败: $error');
+  }
 }
 
 /// 选择 DEM 图层的插入锚点：建筑层之上、道路/注记之下。
@@ -242,15 +272,15 @@ List<Object?> _reliefColorExpression(bool dark) {
         ]
       : <Object?>[
           0,
-          '#dbe7dc',
+          '#e4e4e0',
           600,
-          '#c8dcc8',
+          '#d8d8d4',
           1200,
-          '#b6cfb6',
+          '#ccccc8',
           2000,
-          '#cfd8c8',
+          '#dcdcd8',
           3000,
-          '#e8e6e0',
+          '#ecece8',
           4200,
           '#f7f7f4',
         ];

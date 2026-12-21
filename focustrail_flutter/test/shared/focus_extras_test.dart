@@ -88,13 +88,18 @@ void main() {
       expect(focusHaloEnabled(AnimationQuality.low), isFalse);
     });
 
-    test('专注配色为蓝色信标且光晕半透明', () {
+    test('专注配色为方案 A 墨线（非蓝色信标）且光晕半透明', () {
       final TrailPalette dark = TrailPalette.forFocus(dark: true);
-      expect(dark.strokePrimary, const Color(0xFF38BDF8));
+      // 方案 A：深色底用浅灰墨线、浅色底用近黑墨线，靠明度而非色相分层。
+      expect(dark.strokePrimary, const Color(0xFFEDEDEB));
+      expect(dark.isDarkSurface, isTrue);
       expect(focusHaloColor(dark).a, closeTo(0.28, 1e-6));
       expect(focusRemainingColor(dark), dark.strokeMuted);
       final TrailPalette light = TrailPalette.forFocus(dark: false);
-      expect(light.strokePrimary, const Color(0xFF0EA5E9));
+      expect(light.strokePrimary, const Color(0xFF141416));
+      expect(light.isDarkSurface, isFalse);
+      // 已是中性灰（R≈G≈B），无旧蓝色残留。
+      expect(light.strokePrimary.r, closeTo(light.strokePrimary.b, 0.02));
     });
 
     test('专注模式保留所选底图，仅叠加专注配色与 3D 图层', () {

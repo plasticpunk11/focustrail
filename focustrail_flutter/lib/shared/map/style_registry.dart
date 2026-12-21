@@ -95,14 +95,18 @@ class TrailPalette {
     );
   }
 
-  /// 专注页配色（对齐 Web `FocusTrailMap25D` 的蓝色信标）。
+  /// 专注页配色 —— 方案 A「中性灰纸 + 墨线」。
+  ///
+  /// 用明度/宽度/形状分层，不靠色相（见 docs/focus-session-map-visual-redesign.md §4）。
+  /// 浅色：近黑墨线 `#141416` + 白色 halo + 中灰未走线 `#9a9a96`；
+  /// 深色：浅灰墨线 + 深色 halo。与 App 的黑白灰 token 一致。
   factory TrailPalette.forFocus({required bool dark}) {
     if (dark) {
       return const TrailPalette(
         isDarkSurface: true,
-        strokePrimary: Color(0xFF38BDF8),
-        strokeCasing: Color(0xE60F172A),
-        strokeMuted: Color(0x59CBD5E1),
+        strokePrimary: Color(0xFFEDEDEB),
+        strokeCasing: Color(0xE60A0A0C),
+        strokeMuted: Color(0x7A9A9A96),
         surface: Color(0xFF131315),
         labelSurface: Color(0xD10F1014),
         labelText: Color(0xFFF5F5F3),
@@ -111,13 +115,13 @@ class TrailPalette {
     }
     return const TrailPalette(
       isDarkSurface: false,
-      strokePrimary: Color(0xFF0EA5E9),
+      strokePrimary: Color(0xFF141416),
       strokeCasing: Color(0xF2FFFFFF),
-      strokeMuted: Color(0x471E293B),
+      strokeMuted: Color(0x729A9A96),
       surface: Color(0xFFFFFFFF),
       labelSurface: Color(0xEBFFFFFF),
-      labelText: Color(0xFF18181B),
-      labelBorder: Color(0x2918181B),
+      labelText: Color(0xFF141416),
+      labelBorder: Color(0x29141416),
     );
   }
 

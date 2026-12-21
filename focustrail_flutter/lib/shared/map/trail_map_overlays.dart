@@ -477,14 +477,27 @@ class _LabelBadge extends StatelessWidget {
   }
 }
 
+/// 行进化身（方案 A）：近黑/浅灰实心圆 + 白色 halo + 朝北箭头 + 地面投影。
+///
+/// 箭头按 [bearing] 旋转（0°=正北，顺时针），让静止时也能读出「朝哪走」。
+/// 脉冲环给余光一个「在流动」的暗示；地面投影圈把化身锚定到地图平面。
 class _HikerMarker extends StatelessWidget {
-  const _HikerMarker({required this.pulse, required this.palette});
+  const _HikerMarker({
+    required this.pulse,
+    required this.palette,
+    required this.bearing,
+  });
 
   final Animation<double> pulse;
   final TrailPalette palette;
+  final double bearing;
 
   @override
   Widget build(BuildContext context) {
+    final Color halo = palette.isDarkSurface
+        ? const Color(0xFF0A0A0B)
+        : const Color(0xFFFFFFFF);
+    final Color body = palette.strokePrimary; // 浅色≈#141416，深色≈#EDEDEB
     return SizedBox(
       width: 28,
       height: 28,
@@ -495,19 +508,29 @@ class _HikerMarker extends StatelessWidget {
           return Stack(
             alignment: Alignment.center,
             children: <Widget>[
+              // 地面投影：贴在路径上的椭圆阴影。
+              Positioned(
+                bottom: 1,
+                child: Container(
+                  width: 18,
+                  height: 6,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF000000).withValues(alpha: 0.22),
+                    borderRadius: BorderRadius.circular(99),
+                  ),
+                ),
+              ),
+              // 流动暗示：脉冲环。
               Transform.scale(
                 scale: 1 + t * 0.85,
                 child: Opacity(
-                  opacity: (1 - t) * 0.72,
+                  opacity: (1 - t) * 0.62,
                   child: Container(
                     width: 26,
                     height: 26,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(
-                        color: palette.strokePrimary,
-                        width: 2,
-                      ),
+                      border: Border.all(color: body, width: 2),
                     ),
                   ),
                 ),
@@ -517,29 +540,54 @@ class _HikerMarker extends StatelessWidget {
           );
         },
         child: Container(
-          width: 14,
-          height: 14,
+          width: 16,
+          height: 16,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: palette.strokePrimary,
-            border: Border.all(
-              color: palette.isDarkSurface
-                  ? const Color(0xFF0A0A0B)
-                  : const Color(0xFFFFFFFF),
-              width: 2.5,
-            ),
+            color: body,
+            border: Border.all(color: halo, width: 2.5),
             boxShadow: <BoxShadow>[
               BoxShadow(
-                color: const Color(0xFF000000).withValues(alpha: 0.45),
-                blurRadius: 8,
+                color: const Color(0xFF000000).withValues(alpha: 0.35),
+                blurRadius: 7,
                 offset: const Offset(0, 2),
               ),
             ],
+          ),
+          // 朝向箭头：底边三角，按 bearing 旋转（CSS demo: rotate(90-bearing)）。
+          child: Center(
+            child: Transform.rotate(
+              angle: (90 - bearing) * math.pi / 180,
+              child: CustomPaint(
+                size: const Size(9, 10),
+                painter: _ArrowPainter(color: halo),
+              ),
+            ),
           ),
         ),
       ),
     );
   }
+}
+
+/// 化身内的朝北箭头（等腰三角形，尖端朝上）。
+class _ArrowPainter extends CustomPainter {
+  const _ArrowPainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Path path = Path()
+      ..moveTo(size.width / 2, 0)
+      ..lineTo(size.width, size.height)
+      ..lineTo(0, size.height)
+      ..close();
+    canvas.drawPath(path, Paint()..color = color);
+  }
+
+  @override
+  bool shouldRepaint(_ArrowPainter oldDelegate) => oldDelegate.color != color;
 }
 
 class _TeammateMarker extends StatelessWidget {

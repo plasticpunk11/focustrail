@@ -113,8 +113,16 @@ extension _TrailMapLabels on _TrailMapState {
               buildTeammateMarkers(teammates: widget.teammates, track: track),
             );
           } else {
+            // 化身朝向取后方 80m / 前方 380m 连线的稳定方位角（拐点不突跳）。
+            final double bearing = computeForwardBearing(
+              track,
+              widget.walkedMeters,
+            );
             specs.add(
-              buildHikerMarker(getPositionAtMeters(track, widget.walkedMeters)),
+              buildHikerMarker(
+                getPositionAtMeters(track, widget.walkedMeters),
+                bearing: bearing,
+              ),
             );
           }
         }
