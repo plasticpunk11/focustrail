@@ -270,12 +270,15 @@ void main() {
   nightDarkCanvas += dayCol * (0.014 * mix(0.20, 1.0, nightLandW) + 0.028 * elev * elev + 0.036 * iceCapHint);
   vec3 cityGroundBounce = uCityLightWarm * pow(smoothstep(0.28, 0.82, cleanLum), 1.9) * 0.055 * landClip * cityVisWeight;
 
-  // A1：极光地面反照限定在磁纬极光椭圆带（≈63–70°）；旧实现以 58–75° 宽带有
-  // 明显绿雾，参考只在该带内可见（A3 会换成 vnoise3 + 帘幕驱动）。
-  float auroraZone = exp(-pow((absPoleY - 0.918) / 0.055, 2.0));
+  // A3：极光地面反照按参考 shaders.ts:298-304 回正——椭圆带 ±0.105、经向行波、
+  // 以及 vnoise3 帘幕闪烁（旧实现只有平滑 sin，整片极盖是一块均匀绿雾）。
+  float auroraZone = exp(-pow((absPoleY - 0.90) / 0.105, 2.0));
   float auroraWave = 0.55 + 0.45 * sin(lon * 3.0 + uTime * 0.32);
+  float auroraFlicker =
+      0.72 + 0.28 * vnoise3(Ngeom * 6.5 + vec3(uTime * 0.22, 0.0, -uTime * 0.16));
   vec3 polarBounceCol = mix(uAuroraLow, uAuroraHigh, smoothstep(0.92, 0.985, absPoleY) * 0.55);
-  vec3 polarGlow = polarBounceCol * auroraZone * auroraWave * 0.26 * uAuroraEnabled * (0.48 + 0.55 * elev + 0.32 * iceCapHint) * nightVis;
+  vec3 polarGlow = polarBounceCol * auroraZone * auroraWave * auroraFlicker * 0.18 *
+      uAuroraEnabled * (0.48 + 0.55 * elev + 0.32 * iceCapHint) * nightVis;
 
   vec3 nightCol = nightDarkCanvas + cityGroundBounce + cityGlow + polarGlow;
   // A2 Bloom 预通道：只输出自发光项（城市灯 + 极光地面反照），供离屏模糊叠加。

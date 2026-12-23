@@ -287,3 +287,286 @@ class AuroraLayerPainter extends CustomPainter {
       oldDelegate.opacity != opacity ||
       oldDelegate.visible != visible;
 }
+
+/// A3 极光渲染器：`aurora_cinematic.frag`（磁坐标 2.5D 体积步进）。
+///
+/// 与 [AuroraLayerPainter]（B2 顶点帘幕，保留为回退）相比：帘幕不再是 192×12
+/// 折面，球缘是逐像素细丝而不是矩形硬条；绘制顺序移到地球之后，按射线-地球
+/// 交点 t 逐像素遮挡，正面帘幕不再被球面整片盖掉。
+class AuroraRenderer {
+  AuroraRenderer._({
+    required this.program,
+    required this.shader,
+    required this.glowShader,
+    required this.floats,
+    required this.glowFloats,
+    required this.vec2s,
+    required this.glowVec2s,
+    required this.vec3s,
+    required this.glowVec3s,
+  });
+
+  final ui.FragmentProgram program;
+  final ui.FragmentShader shader;
+  final ui.FragmentShader glowShader;
+  final Map<String, ui.UniformFloatSlot> floats;
+  final Map<String, ui.UniformFloatSlot> glowFloats;
+  final Map<String, ui.UniformVec2Slot> vec2s;
+  final Map<String, ui.UniformVec2Slot> glowVec2s;
+  final Map<String, ui.UniformVec3Slot> vec3s;
+  final Map<String, ui.UniformVec3Slot> glowVec3s;
+
+  /// 参考 `auroraSpinGroup.rotation.y = elapsed * 0.020`。
+  static const double spinRate = 0.020;
+
+  static double _srgbToLinear(double c) =>
+      c <= 0.04045 ? c / 12.92 : math.pow((c + 0.055) / 1.055, 2.4).toDouble();
+
+  static void _setColor(
+    Map<String, ui.UniformVec3Slot> slots,
+    String name,
+    String hex,
+  ) {
+    final c = CinematicGlobeTokens.hexColor(hex);
+    slots[name]!.set(
+      _srgbToLinear(c.r),
+      _srgbToLinear(c.g),
+      _srgbToLinear(c.b),
+    );
+  }
+
+  static Future<AuroraRenderer> load() async {
+    final ui.FragmentProgram program = await ui.FragmentProgram.fromAsset(
+      'shaders/aurora_cinematic.frag',
+    );
+    final ui.FragmentShader shader = program.fragmentShader();
+    final ui.FragmentShader glowShader = program.fragmentShader();
+
+    const floatNames = <String>[
+      'uRadius',
+      'uDistance',
+      'uTime',
+      'uOpacity',
+      'uTerminatorEnabled',
+      'uNightWeight',
+      'uGlowOnly',
+      'uAuroraSpin',
+    ];
+    const vec2Names = <String>['uCenter'];
+    const vec3Names = <String>[
+      'uCamRight',
+      'uCamUp',
+      'uCamForward',
+      'uSunDir',
+      'uAuroraTilt',
+      'uColorEdge',
+      'uColorLow',
+      'uColorMid',
+      'uColorHigh',
+    ];
+
+    final floats = {for (final n in floatNames) n: shader.getUniformFloat(n)};
+    final vec2s = {for (final n in vec2Names) n: shader.getUniformVec2(n)};
+    final vec3s = {for (final n in vec3Names) n: shader.getUniformVec3(n)};
+    final glowFloats = {
+      for (final n in floatNames) n: glowShader.getUniformFloat(n),
+    };
+    final glowVec2s = {
+      for (final n in vec2Names) n: glowShader.getUniformVec2(n),
+    };
+    final glowVec3s = {
+      for (final n in vec3Names) n: glowShader.getUniformVec3(n),
+    };
+
+    return AuroraRenderer._(
+      program: program,
+      shader: shader,
+      glowShader: glowShader,
+      floats: floats,
+      glowFloats: glowFloats,
+      vec2s: vec2s,
+      glowVec2s: glowVec2s,
+      vec3s: vec3s,
+      glowVec3s: glowVec3s,
+    );
+  }
+
+  ui.FragmentShader buildShader({
+    required Size size,
+    required Offset center,
+    required GlobeCamera camera,
+    required double timeSeconds,
+    GlobeLightingMode lightingMode = GlobeLightingMode.fusion,
+    bool glowOnly = false,
+    bool animated = true,
+  }) {
+    final ui.FragmentShader shader = glowOnly ? glowShader : this.shader;
+    final floats = glowOnly ? glowFloats : this.floats;
+    final vec2s = glowOnly ? glowVec2s : this.vec2s;
+    final vec3s = glowOnly ? glowVec3s : this.vec3s;
+
+    vec2s['uCenter']!.set(center.dx, center.dy);
+    floats['uRadius']!.set(camera.screenRadius(size));
+    floats['uDistance']!.set(math.max(1.001, camera.distance));
+    floats['uTime']!.set(timeSeconds);
+    floats['uOpacity']!.set(CinematicGlobeTokens.moodAuroraOpacity);
+    floats['uTerminatorEnabled']!.set(
+      lightingMode == GlobeLightingMode.day ? 0.0 : 1.0,
+    );
+    floats['uNightWeight']!.set(
+      lightingMode == GlobeLightingMode.night ? 1.0 : 0.0,
+    );
+    floats['uGlowOnly']!.set(glowOnly ? 1.0 : 0.0);
+    // reduced-motion 时冻结自转，帘幕形态保留（计划 §4.3 无障碍要求）。
+    floats['uAuroraSpin']!.set(animated ? timeSeconds * spinRate : 0.0);
+
+    final right = camera.right;
+    final up = camera.up;
+    final forward = camera.forward;
+    final sun = camera.sunDirection;
+    vec3s['uCamRight']!.set(right.x, right.y, right.z);
+    vec3s['uCamUp']!.set(up.x, up.y, up.z);
+    vec3s['uCamForward']!.set(forward.x, forward.y, forward.z);
+    vec3s['uSunDir']!.set(sun.x, sun.y, sun.z);
+    const tilt = CinematicGlobeTokens.auroraTiltRotation;
+    vec3s['uAuroraTilt']!.set(tilt[0], tilt[1], tilt[2]);
+
+    _setColor(vec3s, 'uColorEdge', CinematicGlobeTokens.moodAuroraColorEdge);
+    _setColor(vec3s, 'uColorLow', CinematicGlobeTokens.moodAuroraColorLow);
+    _setColor(vec3s, 'uColorMid', CinematicGlobeTokens.moodAuroraColorMid);
+    _setColor(vec3s, 'uColorHigh', CinematicGlobeTokens.moodAuroraColorHigh);
+    return shader;
+  }
+
+  void dispose() {
+    shader.dispose();
+    glowShader.dispose();
+  }
+}
+
+/// 极光全屏加色层（地球之后绘制，逐像素遮挡）。
+class AuroraShellPainter extends CustomPainter {
+  AuroraShellPainter({
+    required this.renderer,
+    required this.camera,
+    required this.timeSeconds,
+    this.lightingMode = GlobeLightingMode.fusion,
+    this.reducedMotion = false,
+    this.opacity = 1.0,
+    this.visible = true,
+  });
+
+  final AuroraRenderer renderer;
+  final GlobeCamera camera;
+  final double timeSeconds;
+  final GlobeLightingMode lightingMode;
+  final bool reducedMotion;
+  final double opacity;
+  final bool visible;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (!visible || opacity <= 0.01) return;
+    final center = Offset(size.width * 0.5, size.height * 0.5);
+    final shader = renderer.buildShader(
+      size: size,
+      center: center,
+      camera: camera,
+      timeSeconds: timeSeconds,
+      lightingMode: lightingMode,
+      animated: !reducedMotion,
+    );
+    final Rect rect = Offset.zero & size;
+    final bool fade = opacity < 0.999;
+    if (fade) {
+      canvas.saveLayer(rect, Paint()..color = Color.fromRGBO(0, 0, 0, opacity));
+    }
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = shader
+        ..blendMode = BlendMode.plus,
+    );
+    if (fade) canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(AuroraShellPainter oldDelegate) =>
+      oldDelegate.camera != camera ||
+      oldDelegate.timeSeconds != timeSeconds ||
+      oldDelegate.lightingMode != lightingMode ||
+      oldDelegate.reducedMotion != reducedMotion ||
+      oldDelegate.opacity != opacity ||
+      oldDelegate.visible != visible;
+}
+
+/// 极光几何（纯函数）：与 `aurora_cinematic.frag` 同式的正向/逆向变换，
+/// 供单测做「帘幕点 → 世界 → 磁坐标」往返核验。
+class AuroraGeometryMath {
+  const AuroraGeometryMath._();
+
+  static Vec3 _spin(Vec3 v, double angle) {
+    final c = math.cos(angle), s = math.sin(angle);
+    return Vec3(c * v.x + s * v.z, v.y, -s * v.x + c * v.z);
+  }
+
+  static Vec3 _eulerInverse(Vec3 v) {
+    const tilt = CinematicGlobeTokens.auroraTiltRotation;
+    final a = math.cos(tilt[0]), b = math.sin(tilt[0]);
+    final c = math.cos(tilt[1]), d = math.sin(tilt[1]);
+    final e = math.cos(tilt[2]), f = math.sin(tilt[2]);
+    final m00 = c * e, m01 = -c * f, m02 = d;
+    final m10 = a * f + b * e * d, m11 = a * e - b * f * d, m12 = -b * c;
+    final m20 = b * f - a * e * d, m21 = b * e + a * f * d, m22 = a * c;
+    return Vec3(
+      m00 * v.x + m10 * v.y + m20 * v.z,
+      m01 * v.x + m11 * v.y + m21 * v.z,
+      m02 * v.x + m12 * v.y + m22 * v.z,
+    );
+  }
+
+  /// 局部（磁坐标）→ 世界：先绕 Y 自转，再叠加地磁倾角。
+  static Vec3 toWorld(Vec3 local, {double spin = 0.0}) {
+    const tilt = CinematicGlobeTokens.auroraTiltRotation;
+    return Vec3.applyEulerXyz(_spin(local, spin), tilt[0], tilt[1], tilt[2]);
+  }
+
+  /// 世界 → 磁纬度/经度（弧度）。
+  static ({double lat, double lon}) toMagnetic(
+    Vec3 world, {
+    double spin = 0.0,
+  }) {
+    final Vec3 local = _spin(_eulerInverse(world), -spin);
+    final double r = local.length;
+    return (
+      lat: math.asin((local.y / (r == 0 ? 1 : r)).clamp(-1.0, 1.0)),
+      lon: math.atan2(local.z, local.x),
+    );
+  }
+
+  /// 参考 `createAuroraOvalGeometry` 的一条帘幕上 (angle, v) 处的位置。
+  static Vec3 curtainPoint({
+    required double latDeg,
+    required double height,
+    required double wave,
+    required double seed,
+    required double angle,
+    required double v,
+  }) {
+    final double latRad = latDeg * math.pi / 180.0;
+    final double wobble =
+        math.sin(angle * 2.0 + seed) * wave +
+        math.cos(angle * 4.0 - seed * 1.4) * (wave * 0.58) +
+        math.sin(angle * 7.0 + seed * 2.3) * (wave * 0.34) +
+        math.cos(angle * 11.0 - seed * 0.9) * (wave * 0.16);
+    final double effLat = latRad + (latDeg >= 0 ? wobble : -wobble);
+    // 参考 baseRadius = 1.018（cinematic_tokens.json · aurora.baseRadius）。
+    final double rScale = 1.018 + math.pow(v, 1.08) * height;
+    final double rLat = math.cos(effLat);
+    return Vec3(
+      rScale * rLat * math.cos(angle),
+      rScale * math.sin(effLat),
+      rScale * rLat * math.sin(angle),
+    );
+  }
+}

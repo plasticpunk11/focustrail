@@ -76,6 +76,7 @@ flutter:
     - shaders/earth_cinematic.frag
     - shaders/cloud_cinematic.frag
     - shaders/atmosphere_cinematic.frag
+    - shaders/aurora_cinematic.frag
     - shaders/ring_cinematic.frag
 
   # 字体族命名与使用范围（AppFonts，见 lib/core/theme/text_styles.dart）：

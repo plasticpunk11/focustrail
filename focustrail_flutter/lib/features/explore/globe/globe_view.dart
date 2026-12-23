@@ -12,6 +12,7 @@ import 'globe_controller.dart';
 import 'globe_halo_painter.dart';
 import 'globe_renderer.dart';
 import 'ring_belt_painter.dart';
+import 'ring_layer.dart';
 import 'space_background_painter.dart';
 
 /// B1–B3 球体与空间层 POC 视图：同参对拍用，尚未接入探索页（B4 集成 ExploreMapShell）。
@@ -63,6 +64,8 @@ class _GlobePocViewState extends State<GlobePocView>
   GlobeRenderer? _renderer;
   CloudRenderer? _cloudRenderer;
   AtmosphereRenderer? _atmosphereRenderer;
+  AuroraRenderer? _auroraRenderer;
+  RingRenderer? _ringRenderer;
   StarfieldData? _starfield;
   Object? _error;
   Duration _elapsed = Duration.zero;
@@ -91,11 +94,15 @@ class _GlobePocViewState extends State<GlobePocView>
         ),
         AtmosphereRenderer.load(),
         StarfieldData.load(),
+        AuroraRenderer.load(),
+        RingRenderer.load(),
       ]);
       if (!mounted) {
         globe.dispose();
         (results[0] as CloudRenderer).dispose();
         (results[1] as AtmosphereRenderer).dispose();
+        (results[3] as AuroraRenderer).dispose();
+        (results[4] as RingRenderer).dispose();
         return;
       }
       cloud = results[0] as CloudRenderer;
@@ -104,6 +111,8 @@ class _GlobePocViewState extends State<GlobePocView>
         _cloudRenderer = cloud;
         _atmosphereRenderer = results[1] as AtmosphereRenderer;
         _starfield = results[2] as StarfieldData;
+        _auroraRenderer = results[3] as AuroraRenderer;
+        _ringRenderer = results[4] as RingRenderer;
       });
     } catch (e) {
       globe?.dispose();
@@ -126,6 +135,8 @@ class _GlobePocViewState extends State<GlobePocView>
     _renderer?.dispose();
     _cloudRenderer?.dispose();
     _atmosphereRenderer?.dispose();
+    _auroraRenderer?.dispose();
+    _ringRenderer?.dispose();
     super.dispose();
   }
 
@@ -142,6 +153,8 @@ class _GlobePocViewState extends State<GlobePocView>
     final renderer = _renderer;
     final cloudRenderer = _cloudRenderer;
     final atmosphereRenderer = _atmosphereRenderer;
+    final auroraRenderer = _auroraRenderer;
+    final ringRenderer = _ringRenderer;
     final starfield = _starfield;
     final timeSeconds = frozen ?? _elapsed.inMilliseconds / 1000.0;
     return ColoredBox(
@@ -167,28 +180,23 @@ class _GlobePocViewState extends State<GlobePocView>
               child: ListenableBuilder(
                 listenable: _controller,
                 builder: (context, _) => CustomPaint(
-                  painter: RingBeltPainter(
-                    camera: _controller.camera,
-                    timeSeconds: timeSeconds,
-                    reducedMotion: reduceMotion,
-                    half: RingHalf.far,
-                  ),
+                  painter: ringRenderer != null
+                      ? RingShellPainter(
+                          renderer: ringRenderer,
+                          camera: _controller.camera,
+                          timeSeconds: timeSeconds,
+                          half: RingHalf.far,
+                          lightingMode: widget.lightingMode,
+                        )
+                      : RingBeltPainter(
+                          camera: _controller.camera,
+                          timeSeconds: timeSeconds,
+                          reducedMotion: reduceMotion,
+                          half: RingHalf.far,
+                        ),
                 ),
               ),
             ),
-          Positioned.fill(
-            child: ListenableBuilder(
-              listenable: _controller,
-              builder: (context, _) => CustomPaint(
-                painter: AuroraLayerPainter(
-                  camera: _controller.camera,
-                  timeSeconds: timeSeconds,
-                  reducedMotion: reduceMotion,
-                  visible: widget.showAurora,
-                ),
-              ),
-            ),
-          ),
           if (renderer != null)
             Positioned.fill(
               child: ListenableBuilder(
@@ -234,17 +242,48 @@ class _GlobePocViewState extends State<GlobePocView>
                 ),
               ),
             ),
+          // A3：极光移到地球/云/大气之后，按逐像素 t 遮挡绘制（原来是地球之前）。
+          if (widget.showAurora)
+            Positioned.fill(
+              child: ListenableBuilder(
+                listenable: _controller,
+                builder: (context, _) => CustomPaint(
+                  painter: auroraRenderer != null
+                      ? AuroraShellPainter(
+                          renderer: auroraRenderer,
+                          camera: _controller.camera,
+                          timeSeconds: timeSeconds,
+                          lightingMode: widget.lightingMode,
+                          reducedMotion: reduceMotion,
+                        )
+                      : AuroraLayerPainter(
+                          camera: _controller.camera,
+                          timeSeconds: timeSeconds,
+                          reducedMotion: reduceMotion,
+                          visible: widget.showAurora,
+                        ),
+                ),
+              ),
+            ),
           if (widget.showRings)
             Positioned.fill(
               child: ListenableBuilder(
                 listenable: _controller,
                 builder: (context, _) => CustomPaint(
-                  painter: RingBeltPainter(
-                    camera: _controller.camera,
-                    timeSeconds: timeSeconds,
-                    reducedMotion: reduceMotion,
-                    half: RingHalf.near,
-                  ),
+                  painter: ringRenderer != null
+                      ? RingShellPainter(
+                          renderer: ringRenderer,
+                          camera: _controller.camera,
+                          timeSeconds: timeSeconds,
+                          half: RingHalf.near,
+                          lightingMode: widget.lightingMode,
+                        )
+                      : RingBeltPainter(
+                          camera: _controller.camera,
+                          timeSeconds: timeSeconds,
+                          reducedMotion: reduceMotion,
+                          half: RingHalf.near,
+                        ),
                 ),
               ),
             ),
@@ -270,10 +309,12 @@ class _GlobePocViewState extends State<GlobePocView>
                     painter: GlobeBloomPainter(
                       globe: renderer,
                       cloud: cloudRenderer,
+                      aurora: auroraRenderer,
                       camera: _controller.camera,
                       timeSeconds: timeSeconds,
                       auroraEnabled: widget.showAurora,
                       lightingMode: widget.lightingMode,
+                      reducedMotion: reduceMotion,
                       sigma: widget.textureTier == GlobeTextureTier.medium
                           ? 8.0
                           : 12.0,

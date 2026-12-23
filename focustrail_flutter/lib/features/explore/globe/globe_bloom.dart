@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
 
+import 'aurora_layer.dart';
 import 'cloud_layer.dart';
 import 'globe_controller.dart';
 import 'globe_renderer.dart';
@@ -17,18 +18,23 @@ class GlobeBloomPainter extends CustomPainter {
     required this.cloud,
     required this.camera,
     required this.timeSeconds,
+    this.aurora,
     this.auroraEnabled = true,
     this.lightingMode = GlobeLightingMode.fusion,
+    this.reducedMotion = false,
     this.sigma = 12.0,
   });
 
   final GlobeRenderer globe;
   final CloudRenderer cloud;
 
+  /// A3：极光自发光通道（下缘 hot edge 触发 bloom）；为空时跳过。
+  final AuroraRenderer? aurora;
   final GlobeCamera camera;
   final double timeSeconds;
   final bool auroraEnabled;
   final GlobeLightingMode lightingMode;
+  final bool reducedMotion;
   final double sigma;
 
   @override
@@ -66,6 +72,21 @@ class GlobeBloomPainter extends CustomPainter {
     );
     canvas.drawRect(rect, Paint()..shader = cloudGlow);
 
+    // A3：极光下缘 hot edge + 绿色帘幕的辉光（参考 UnrealBloom 阈值 0.90 的近似）
+    final auroraGlow = aurora;
+    if (auroraGlow != null && auroraEnabled) {
+      final shader = auroraGlow.buildShader(
+        size: size,
+        center: center,
+        camera: camera,
+        timeSeconds: timeSeconds,
+        lightingMode: lightingMode,
+        glowOnly: true,
+        animated: !reducedMotion,
+      );
+      canvas.drawRect(rect, Paint()..shader = shader);
+    }
+
     canvas.restore();
   }
 
@@ -73,7 +94,9 @@ class GlobeBloomPainter extends CustomPainter {
   bool shouldRepaint(GlobeBloomPainter oldDelegate) =>
       oldDelegate.camera != camera ||
       oldDelegate.timeSeconds != timeSeconds ||
+      oldDelegate.aurora != aurora ||
       oldDelegate.auroraEnabled != auroraEnabled ||
       oldDelegate.lightingMode != lightingMode ||
+      oldDelegate.reducedMotion != reducedMotion ||
       oldDelegate.sigma != sigma;
 }
