@@ -52,8 +52,10 @@ class RingBeltPainter extends CustomPainter {
     final Color twilight = CinematicGlobeTokens.hexColor(
       CinematicGlobeTokens.moodTwilightWarm,
     );
+    // A3 止血：参考 shaders.ts:1250 的 alpha = opticalDepth * azimuthBreath *
+    // (uOpacity * 0.48)，旧值 0.07 让整条环偏暗约 6.9 倍（ringHorizon 比参考暗 0.03–0.05）。
     final double baseAlpha =
-        CinematicGlobeTokens.moodRingOpacity * 0.07 * opacity;
+        CinematicGlobeTokens.moodRingOpacity * 0.48 * opacity;
 
     final List<Offset> positions = <Offset>[];
     final List<Color> colors = <Color>[];
@@ -140,7 +142,8 @@ class RingBeltPainter extends CustomPainter {
         final Vec3 world = _ringWorld(rT0 + 0.5 / _radialSteps, ang);
         final bool isFar = world.dot(projection.forward) < 0;
         if ((half == RingHalf.far) != isFar) continue;
-        if (projection.occludedByEarth(world)) continue;
+        // A3：按单元中心的 occludedByEarth 剔除会在球缘切出锯齿/断口，
+        // 改由「环平面远半先画、地球后画」+ 近半逐像素 shader 遮挡负责。
         indices
           ..add(a)
           ..add(c)
