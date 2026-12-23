@@ -1,0 +1,61 @@
+{
+  "viewport": "desktop",
+  "state": "nightCities",
+  "distance": 2.22,
+  "ref": {
+    "file": "docs\\globe-baseline\\hw-v2\\nightCities_desktop_1440x900.png",
+    "width": 1440,
+    "height": 900,
+    "center": [
+      720.0,
+      450.0
+    ],
+    "radius": 623.7905545686026,
+    "disc_pixels": 1015900,
+    "mean_rgb": [
+      0.04841632552228124,
+      0.11406917463298909,
+      0.129922993039959
+    ],
+    "mean_luma": 0.10125602460100094,
+    "mean_sat": 0.7782425039834463,
+    "p05_luma": 0.010962352941176468,
+    "p50_luma": 0.05220078431372549,
+    "p95_luma": 0.3334070588235294,
+    "dark_frac_lt_0.08": 0.6372969780490205,
+    "bright_frac_gt_0.9": 0.004154936509498966,
+    "inner_luma_r_le_0.55": 0.07429206539867898,
+    "outer_luma_r_gt_0.55": 0.11668884447823578
+  },
+  "cur": {
+    "file": "docs\\globe-baseline\\a1\\cur\\nightCities_desktop_1440x900.png",
+    "width": 1440,
+    "height": 900,
+    "center": [
+      720.0,
+      450.0
+    ],
+    "radius": 623.7905545686026,
+    "disc_pixels": 1015900,
+    "mean_rgb": [
+      0.06627752847425539,
+      0.10885335711279244,
+      0.1278241952951361
+    ],
+    "mean_luma": 0.10117143046038575,
+    "mean_sat": 0.5159505467182074,
+    "p05_luma": 0.036462745098039206,
+    "p50_luma": 0.09418980392156863,
+    "p95_luma": 0.19366039215686276,
+    "dark_frac_lt_0.08": 0.39968402401811204,
+    "bright_frac_gt_0.9": 0.0,
+    "inner_luma_r_le_0.55": 0.07766382607479345,
+    "outer_luma_r_gt_0.55": 0.11462600593670899
+  },
+  "compare": {
+    "aligned": true,
+    "mean_abs_rgb_diff": 0.06723226322389046,
+    "mean_abs_luma_diff": 0.06516620390226767,
+    "luma_corr": 0.4660779264628941
+  }
+}
