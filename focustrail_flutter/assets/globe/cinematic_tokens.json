@@ -1,0 +1,290 @@
+{
+  "_meta": {
+    "generatedBy": "tools/export_cinematic_globe.mjs",
+    "referenceRoot": "D:\\BaiduNetdiskDownload\\星图地球-·-minimalist-3d-globe",
+    "sources": [
+      "src/globe/styles.ts",
+      "src/App.tsx",
+      "src/components/GlobeViewport.tsx",
+      "src/globe/shaders.ts"
+    ],
+    "lockedState": "cinematic + fusion, NE2 瓦片与 NASA 纹理加载完成态"
+  },
+  "mood": {
+    "id": "cinematic",
+    "label": "电影写实",
+    "subtitle": "航天摄影级大气散射与克制泛光",
+    "spaceBg": "#040811",
+    "nebulaTintA": "#0b182c",
+    "nebulaTintB": "#081222",
+    "milkyWayTint": "#1a2b44",
+    "milkyWayCore": "#3a3028",
+    "starOpacityDay": 0.48,
+    "starOpacityNight": 0.96,
+    "starSpikeBoost": 0.92,
+    "meteorOpacity": 0.72,
+    "sunGlowColor": "#fff1d4",
+    "sunGlowStrength": 0.65,
+    "nightOcean": "#02060e",
+    "nightLand": "#080e1a",
+    "cityLightCore": "#fff3d6",
+    "cityLightWarm": "#f09a40",
+    "cityLightIntensity": 0.98,
+    "twilightWarm": "#f29248",
+    "twilightRose": "#c85b74",
+    "twilightColor": "#2c4c9e",
+    "atmosphereInner": "#63d6ff",
+    "atmosphereOuter": "#2d7cd6",
+    "atmosphereTwilight": "#ea804e",
+    "atmosphereStrength": 0.72,
+    "cloudDayColor": "#ffffff",
+    "cloudShadowColor": "#c9d7e3",
+    "cloudTwilightColor": "#f59c6c",
+    "cloudNightColor": "#0e182a",
+    "auroraColorEdge": "#9e54ff",
+    "auroraColorLow": "#23f0ad",
+    "auroraColorMid": "#2dc8ff",
+    "auroraColorHigh": "#e04878",
+    "auroraOpacity": 1.12,
+    "ringInnerColor": "#9ab0c4",
+    "ringOuterColor": "#768ea6",
+    "ringDustColor": "#c9d7e6",
+    "ringAccentColor": "#e8dcc8",
+    "ringOpacity": 0.22,
+    "ringGuideColor": "#c2d3e2",
+    "ringGuideOpacity": 0.08,
+    "bloomStrengthDay": 0.08,
+    "bloomStrengthFusion": 0.17,
+    "bloomStrengthNight": 0.18,
+    "bloomThresholdDay": 0.96,
+    "bloomThresholdFusion": 0.9,
+    "bloomThresholdNight": 0.88,
+    "vignetteDarkness": 0.18
+  },
+  "style": {
+    "id": "ne2",
+    "label": "自然彩绘",
+    "subtitle": "Natural Earth II · CC0 无字",
+    "isLightTheme": false,
+    "swatchPrimary": "#ebd89f",
+    "swatchSecondary": "#73c46b",
+    "baseMap": "lightPaper",
+    "tileSource": {
+      "urlTemplate": "https://klokantech.github.io/naturalearthtiles/tiles/natural_earth_2_shaded_relief.raster/{z}/{x}/{y}.png",
+      "minZoom": 2,
+      "maxZoom": 6,
+      "zoomBias": 0,
+      "sourceUrl": "https://www.naturalearthdata.com/downloads/10m-raster-data/10m-natural-earth-2/",
+      "attribution": "Natural Earth II (CC0)"
+    },
+    "refOverlayUrl": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+    "roadsOverlayUrl": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",
+    "albedoSaturation": 1.15,
+    "albedoContrast": 1.05,
+    "albedoBrightness": 0.91,
+    "background": "#050b16",
+    "nebulaTintA": "#0d1d33",
+    "nebulaTintB": "#081426",
+    "milkyWayTint": "#1a2f4b",
+    "starOpacity": 0.48,
+    "oceanAbyss": "#5fa8c4",
+    "oceanDeep": "#6ab4cf",
+    "oceanMid": "#7ec4db",
+    "oceanShallow": "#a2d9e6",
+    "oceanShelf": "#eef7f7",
+    "biomeRainforest": "#4fa346",
+    "biomeTemperate": "#7ec05b",
+    "biomeBoreal": "#539949",
+    "biomeSavanna": "#bedb86",
+    "biomeDesert": "#e8dfb4",
+    "biomeCanyon": "#b8a17c",
+    "biomeTundra": "#b5cfa9",
+    "biomeAlpine": "#a99479",
+    "biomeSnow": "#f4f7f7",
+    "biomeIce": "#ebf2f5",
+    "coastFoamAlpha": 0.5,
+    "coastInkColor": "rgba(130, 165, 130, 0.0)",
+    "borderColor": "rgba(255, 255, 255, 0.0)",
+    "graticuleColor": "rgba(255, 255, 255, 0.0)",
+    "vectorBorderColor": "#fffdf4",
+    "vectorBorderOpacity": 0.34,
+    "vectorCoastColor": "#eefafc",
+    "vectorCoastOpacity": 0.24,
+    "nightOcean": "#030812",
+    "nightLand": "#0d1522",
+    "cityLightCore": "#fff6dc",
+    "cityLightWarm": "#ffad47",
+    "cityLightIntensity": 1.85,
+    "alwaysShowCityLights": false,
+    "twilightColor": "#3658a8",
+    "twilightWarm": "#f4a261",
+    "atmosphereInner": "#63d6ff",
+    "atmosphereOuter": "#2d7cd6",
+    "atmosphereTwilight": "#e88b61",
+    "atmosphereStrength": 0.72,
+    "cloudDayColor": "#ffffff",
+    "cloudShadowColor": "#c9d7e3",
+    "cloudTwilightColor": "#f5a97f",
+    "cloudOpacity": 0.25,
+    "auroraColorLow": "#23f0ad",
+    "auroraColorMid": "#2dc8ff",
+    "auroraColorHigh": "#e04878",
+    "auroraOpacity": 1.12,
+    "orbitColor": "#d4e6f2",
+    "orbitAccent": "#f5ebd1",
+    "orbitOpacity": 0.16,
+    "oceanShininess": 0.26,
+    "reliefStrength": 0.52,
+    "sunIntensity": 1.06,
+    "sunColor": "#fffbf0",
+    "ambientCool": "#a8cbe0",
+    "trailPrimary": "#f28b30",
+    "trailGlow": "#ffcf73",
+    "bloomStrength": 0.1,
+    "bloomThreshold": 0.94,
+    "vignetteDarkness": 0.18,
+    "defaultSunAngle": 68,
+    "defaultTerminator": false,
+    "defaultAurora": false
+  },
+  "defaultVisualTuning": {
+    "cityLights": 1,
+    "auroraIntensity": 1,
+    "ringDensity": 1,
+    "cloudDensity": 1,
+    "exposure": 1
+  },
+  "defaultState": {
+    "styleId": "ne2",
+    "moodId": "cinematic",
+    "lightingMode": "fusion",
+    "layers": {
+      "aurora": true,
+      "clouds": true,
+      "orbits": true,
+      "refLabels": true,
+      "roads": false
+    },
+    "labelMode": "smart",
+    "sun": {
+      "angle": 34,
+      "lat": 16,
+      "realtime": false
+    },
+    "autoRotate": true
+  },
+  "camera": {
+    "fov": 40,
+    "lat": 26,
+    "lon": 74,
+    "distance": 3.68,
+    "minDistance": 1.11,
+    "maxDistance": 6.2
+  },
+  "cameraPresets": {
+    "global": {
+      "id": "global",
+      "label": "全球",
+      "shortcut": "1",
+      "lat": 26,
+      "lon": 74,
+      "distance": 3.68,
+      "duration": 1.25
+    },
+    "aurora": {
+      "id": "aurora",
+      "label": "极光",
+      "shortcut": "3",
+      "lat": 68,
+      "lon": 18,
+      "distance": 2.38,
+      "lightingMode": "fusion",
+      "sunAngle": -135,
+      "sunLat": -14,
+      "aurora": true,
+      "clouds": true,
+      "duration": 1.4
+    },
+    "ringHorizon": {
+      "id": "ringHorizon",
+      "label": "星环",
+      "shortcut": "5",
+      "lat": 14,
+      "lon": 58,
+      "distance": 4.35,
+      "lightingMode": "fusion",
+      "sunAngle": -32,
+      "sunLat": 12,
+      "orbits": true,
+      "aurora": true,
+      "duration": 1.45
+    }
+  },
+  "aurora": {
+    "tiltGroupRotation": [
+      0.09,
+      0,
+      0.2
+    ],
+    "baseRadius": 1.018,
+    "segments": 224,
+    "heightSegs": 18,
+    "curtains": [
+      {
+        "lat": 70,
+        "height": 0.165,
+        "wave": 0.048,
+        "seed": 0.4
+      },
+      {
+        "lat": 66.8,
+        "height": 0.135,
+        "wave": 0.056,
+        "seed": 2.3
+      },
+      {
+        "lat": 63.6,
+        "height": 0.105,
+        "wave": 0.042,
+        "seed": 4.1
+      },
+      {
+        "lat": -69.5,
+        "height": 0.155,
+        "wave": 0.046,
+        "seed": 1.7
+      },
+      {
+        "lat": -66,
+        "height": 0.125,
+        "wave": 0.052,
+        "seed": 3.6
+      },
+      {
+        "lat": -63,
+        "height": 0.095,
+        "wave": 0.038,
+        "seed": 5.5
+      }
+    ]
+  },
+  "ring": {
+    "orbitGroupRotation": [
+      0.26,
+      0.14,
+      -0.34
+    ],
+    "innerRadius": 1.24,
+    "outerRadius": 1.62,
+    "dust": {
+      "innerRadius": 1.24,
+      "outerRadius": 1.66,
+      "count": 720,
+      "seed": 419931
+    }
+  },
+  "starfield": {
+    "count": 4200,
+    "seed": 88123
+  }
+}
