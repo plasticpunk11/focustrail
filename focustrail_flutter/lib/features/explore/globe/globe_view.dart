@@ -20,16 +20,22 @@ class GlobePocView extends StatefulWidget {
     super.key,
     this.autoRotate = false,
     this.frozenTime,
+    this.camera,
+    this.lightingMode = GlobeLightingMode.fusion,
     this.showDebug = false,
     this.showSpace = true,
+    this.showClouds = true,
     this.showAurora = true,
     this.showRings = true,
   });
 
   final bool autoRotate;
   final double? frozenTime;
+  final GlobeCamera? camera;
+  final GlobeLightingMode lightingMode;
   final bool showDebug;
   final bool showSpace;
+  final bool showClouds;
   final bool showAurora;
   final bool showRings;
 
@@ -50,7 +56,10 @@ class _GlobePocViewState extends State<GlobePocView>
   @override
   void initState() {
     super.initState();
-    _controller = GlobeController(autoRotate: widget.autoRotate);
+    _controller = GlobeController(
+      camera: widget.camera,
+      autoRotate: widget.autoRotate,
+    );
     _ticker = createTicker(_onTick);
     _load();
   }
@@ -156,6 +165,9 @@ class _GlobePocViewState extends State<GlobePocView>
                     renderer: renderer,
                     camera: _controller.camera,
                     timeSeconds: timeSeconds,
+                    lightingMode: widget.lightingMode,
+                    cloudsEnabled: widget.showClouds,
+                    auroraEnabled: widget.showAurora,
                   ),
                 ),
               ),
@@ -249,11 +261,17 @@ class _GlobePainter extends CustomPainter {
     required this.renderer,
     required this.camera,
     required this.timeSeconds,
+    required this.lightingMode,
+    required this.cloudsEnabled,
+    required this.auroraEnabled,
   });
 
   final GlobeRenderer renderer;
   final GlobeCamera camera;
   final double timeSeconds;
+  final GlobeLightingMode lightingMode;
+  final bool cloudsEnabled;
+  final bool auroraEnabled;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -264,11 +282,18 @@ class _GlobePainter extends CustomPainter {
       center: center,
       camera: camera,
       timeSeconds: timeSeconds,
+      cloudsEnabled: cloudsEnabled,
+      auroraEnabled: auroraEnabled,
+      lightingMode: lightingMode,
     );
     canvas.drawCircle(center, radius, Paint()..shader = shader);
   }
 
   @override
   bool shouldRepaint(_GlobePainter oldDelegate) =>
-      oldDelegate.camera != camera || oldDelegate.timeSeconds != timeSeconds;
+      oldDelegate.camera != camera ||
+      oldDelegate.timeSeconds != timeSeconds ||
+      oldDelegate.lightingMode != lightingMode ||
+      oldDelegate.cloudsEnabled != cloudsEnabled ||
+      oldDelegate.auroraEnabled != auroraEnabled;
 }

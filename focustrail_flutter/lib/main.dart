@@ -5,18 +5,44 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app/app.dart';
+import 'features/explore/globe/cinematic_tokens.dart';
+import 'features/explore/globe/globe_controller.dart';
 import 'features/explore/globe/globe_view.dart';
 import 'features/focus_session/audio/ambient_audio_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // B1a 球体 POC 对拍入口（仅 Web 且显式带 ?globePoc=1，不影响正式 App）
+  // 测试视角参数：lat/lon/dist/sun/sunLat/lighting=day,fusion,night/clouds/aurora/rings
   if (kIsWeb && Uri.base.queryParameters['globePoc'] == '1') {
-    final frozen = Uri.base.queryParameters['frozen'] == '1';
+    final Map<String, String> q = Uri.base.queryParameters;
+    double numArg(String key, double fallback) =>
+        double.tryParse(q[key] ?? '') ?? fallback;
+    bool flagArg(String key) => q[key] != '0' && q[key] != 'false';
+    final GlobeLightingMode lighting = switch (q['lighting']) {
+      'day' => GlobeLightingMode.day,
+      'night' => GlobeLightingMode.night,
+      _ => GlobeLightingMode.fusion,
+    };
+    final GlobeCamera camera = GlobeCamera(
+      lat: numArg('lat', CinematicGlobeTokens.cameraLat),
+      lon: numArg('lon', CinematicGlobeTokens.cameraLon),
+      distance: numArg('dist', CinematicGlobeTokens.cameraDistance),
+      sunLat: numArg('sunLat', CinematicGlobeTokens.sunLat),
+      sunAngle: numArg('sun', CinematicGlobeTokens.sunAngle),
+    );
+    final bool frozen = q['frozen'] == '1';
     runApp(
       MaterialApp(
         debugShowCheckedModeBanner: false,
-        home: GlobePocView(frozenTime: frozen ? 0.0 : null),
+        home: GlobePocView(
+          frozenTime: frozen ? 0.0 : null,
+          camera: camera,
+          lightingMode: lighting,
+          showClouds: flagArg('clouds'),
+          showAurora: flagArg('aurora'),
+          showRings: flagArg('rings'),
+        ),
       ),
     );
     return;

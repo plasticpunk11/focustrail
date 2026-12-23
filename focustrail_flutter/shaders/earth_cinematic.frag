@@ -22,6 +22,8 @@ uniform vec3 uSunDir;
 uniform float uTime;
 uniform float uCloudsEnabled;
 uniform float uAuroraEnabled;
+uniform float uTerminatorEnabled;
+uniform float uNightWeight;
 
 uniform vec3 uNightOcean;
 uniform vec3 uNightLand;
@@ -164,12 +166,17 @@ void main() {
 
   float reliefWrap = clamp((ndlRelief + 0.22) / 1.22, 0.0, 1.0);
   float shadowSide = 1.0 - smoothstep(-0.22, 0.34, ndlRelief);
-  float sunLowWarm = exp(-pow((ndlAlpen - 0.10) * 4.4, 2.0));
+  float sunLowWarm = exp(-pow((ndlAlpen - 0.10) * 4.4, 2.0)) * uTerminatorEnabled;
   vec3 effSunColor = mix(uSunColor, twiWarmCol * 1.18, sunLowWarm * (0.44 + 0.18 * sunsetW));
   vec3 dayDirect = effSunColor * (0.32 + 0.66 * smoothstep(0.0, 1.0, reliefWrap)) * min(uSunIntensity, 1.08);
   vec3 shadowFillTint = mix(uAmbientCool, twiBlueCol * 1.35, sunLowWarm * 0.48);
-  vec3 litDay = dayCol * (dayDirect + shadowFillTint * (0.14 * shadowSide)) * (1.0 - cShadow * smoothstep(-0.10, 0.36, ndlGeom));
-  litDay = litDay / (1.0 + max(litDay - vec3(0.68), vec3(0.0)) * 0.52);
+  vec3 dayFill = shadowFillTint * (0.14 * shadowSide);
+  vec3 litDayTerm = dayCol * (dayDirect + dayFill) * (1.0 - cShadow * smoothstep(-0.10, 0.36, ndlGeom));
+  litDayTerm = litDayTerm / (1.0 + max(litDayTerm - vec3(0.68), vec3(0.0)) * 0.52);
+  // uTerminatorEnabled=0（day 模式）走参考的 litDayClear 分支：无晨昏线、无暖边
+  float reliefShade = mix(1.0, 0.84 + 0.28 * smoothstep(0.0, 1.0, reliefWrap), min(1.0, uReliefStrength * 0.92));
+  vec3 litDayClear = dayCol * mix(vec3(1.0), uSunColor, 0.16) * reliefShade * (1.0 - cShadow * 0.36);
+  vec3 litDay = mix(litDayClear, litDayTerm, uTerminatorEnabled);
 
   // Schlick 海面高光
   float schlick = 0.03 + 0.97 * pow(1.0 - ndv, 4.2);
@@ -180,7 +187,7 @@ void main() {
   float oceanSpec = (pow(max(dot(Nwater, H), 0.0), specPow * 0.45) * 0.34 +
                      pow(max(dot(Nwater, H), 0.0), specPow * 1.45) * 0.92) * (0.45 + 0.55 * schlick) * oceanMaskSpec;
   vec3 glitterColor = mix(effSunColor, twiWarmCol * 1.28, sunLowWarm * 0.72);
-  litDay += glitterColor * oceanSpec * smoothstep(-0.08, 0.32, ndlGeom) * 0.88;
+  litDay += glitterColor * oceanSpec * smoothstep(-0.08, 0.32, ndlGeom) * mix(0.42, 0.88, uTerminatorEnabled);
 
   // NASA Black Marble 城市灯（夜间细密网点）
   vec3 cityPercep = max(cityRaw, vec3(0.0));
@@ -200,8 +207,8 @@ void main() {
   cityColor = mix(cityColor, sodiumAmber * 1.1, limbWarm * 0.42);
   float cloudAtten = 1.0 - smoothstep(0.08, 0.88, cloudOver) * 0.72;
   vec3 cloudCityDiffuse = uCityLightWarm * smoothstep(0.14, 0.78, cleanLum) * cloudOver * 0.18 * landClip;
-  float nightVis = 1.0 - smoothstep(-0.24, 0.10, ndlGeom);
-  float cityVisWeight = nightVis;
+  float nightVis = mix(1.0 - smoothstep(-0.24, 0.10, ndlGeom), 1.0, uNightWeight);
+  float cityVisWeight = mix(0.0, nightVis, uTerminatorEnabled);
   vec3 cityGlow = (cityColor * cityMask * cloudAtten + cloudCityDiffuse) * uCityLightIntensity * 1.35 * cityVisWeight * mix(1.0, 0.48, limbWarm);
 
   vec3 darkBaseRaw = texture(uDarkMap, eqUv).rgb;
@@ -219,21 +226,23 @@ void main() {
 
   vec3 nightCol = nightDarkCanvas + cityGroundBounce + cityGlow + polarGlow;
   float dayFactor = smoothstep(-0.16, 0.14, ndlAlpen);
-  vec3 col = mix(nightCol, litDay, dayFactor);
+  float effDay = mix(mix(1.0, dayFactor, uTerminatorEnabled), 0.0, uNightWeight);
+  vec3 col = mix(nightCol, litDay, effDay);
 
-  float lateDusk = (1.0 - smoothstep(-0.10, 0.02, ndlGeom)) * smoothstep(-0.22, -0.06, ndlGeom);
-  col += cityColor * metroCore * cloudAtten * uCityLightIntensity * lateDusk * 0.28 * dayFactor * mix(1.0, 0.48, limbWarm);
+  float lateDusk = (1.0 - smoothstep(-0.10, 0.02, ndlGeom)) * smoothstep(-0.22, -0.06, ndlGeom) * uTerminatorEnabled * (1.0 - uNightWeight);
+  col += cityColor * metroCore * cloudAtten * uCityLightIntensity * lateDusk * 0.28 * effDay * mix(1.0, 0.48, limbWarm);
 
   // 非对称晨昏三带：金橙 → 玫瑰 → 钴蓝
+  float twiMask = uTerminatorEnabled * (1.0 - uNightWeight);
   float twiGoldWidth = mix(10.5, 12.0, sunriseW);
-  float twiGold = exp(-pow((ndlAlpen - 0.075) * twiGoldWidth, 2.0));
-  float twiRose = exp(-pow((ndlAlpen + 0.012) * mix(11.0, 12.6, sunriseW), 2.0));
-  float twiBlue = exp(-pow((ndlGeom + 0.115) * 8.6, 2.0));
+  float twiGold = exp(-pow((ndlAlpen - 0.075) * twiGoldWidth, 2.0)) * twiMask;
+  float twiRose = exp(-pow((ndlAlpen + 0.012) * mix(11.0, 12.6, sunriseW), 2.0)) * twiMask;
+  float twiBlue = exp(-pow((ndlGeom + 0.115) * 8.6, 2.0)) * twiMask;
   float sunsetRichness = mix(1.22, 0.90, sunriseW);
   vec3 twiScatter = (twiWarmCol * twiGold * 0.30 * sunsetRichness +
                      twiRoseCol * twiRose * 0.14 * sunsetRichness +
                      twiBlueCol * twiBlue * 0.20) * (0.56 + 0.48 * elev + 0.14 * (1.0 - land));
-  float alpineKiss = exp(-pow((ndlAlpen - 0.01) * 11.0, 2.0)) * smoothstep(0.32, 0.85, elev) * land;
+  float alpineKiss = exp(-pow((ndlAlpen - 0.01) * 11.0, 2.0)) * smoothstep(0.32, 0.85, elev) * land * twiMask;
   col += twiScatter + mix(twiWarmCol, twiRoseCol, 0.45) * alpineKiss * 0.22 * sunsetRichness;
 
   // 云层 daytime 覆盖（轻量，避免夜间全白）
@@ -242,11 +251,11 @@ void main() {
 
   // 大气内缘 Fresnel 散射
   float fresnel = pow(1.0 - ndv, 6.2);
-  float rimDay = smoothstep(-0.32, 0.55, ndlGeom);
+  float rimDay = mix(smoothstep(-0.32, 0.55, ndlGeom), 0.16, uNightWeight);
   vec3 rimCol = mix(twiBlueCol * 1.15, uAtmoInner, rimDay);
   rimCol = mix(rimCol, twiWarmCol * 1.12, twiGold * 0.72);
   rimCol = mix(rimCol, twiRoseCol * 1.15, twiRose * 0.52);
-  float rimSunBias = mix(0.85, 0.36 + 0.64 * rimDay, 1.0);
+  float rimSunBias = mix(mix(0.85, 0.36 + 0.64 * rimDay, uTerminatorEnabled), 0.58, uNightWeight);
   col = mix(col, rimCol, fresnel * 0.34 * rimSunBias);
 
   col *= uExposure;

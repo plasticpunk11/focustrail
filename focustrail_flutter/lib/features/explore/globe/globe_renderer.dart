@@ -74,6 +74,8 @@ class GlobeRenderer {
       'uTime',
       'uCloudsEnabled',
       'uAuroraEnabled',
+      'uTerminatorEnabled',
+      'uNightWeight',
       'uCityLightIntensity',
       'uAlbedoSaturation',
       'uAlbedoContrast',
@@ -136,6 +138,7 @@ class GlobeRenderer {
     required double timeSeconds,
     bool cloudsEnabled = true,
     bool auroraEnabled = true,
+    GlobeLightingMode lightingMode = GlobeLightingMode.fusion,
   }) {
     final shader = this.shader;
     final radius = camera.screenRadius(size);
@@ -144,6 +147,12 @@ class GlobeRenderer {
     floats['uTime']!.set(timeSeconds);
     floats['uCloudsEnabled']!.set(cloudsEnabled ? 1.0 : 0.0);
     floats['uAuroraEnabled']!.set(auroraEnabled ? 1.0 : 0.0);
+    floats['uTerminatorEnabled']!.set(
+      lightingMode == GlobeLightingMode.day ? 0.0 : 1.0,
+    );
+    floats['uNightWeight']!.set(
+      lightingMode == GlobeLightingMode.night ? 1.0 : 0.0,
+    );
 
     final right = camera.right;
     final up = camera.up;

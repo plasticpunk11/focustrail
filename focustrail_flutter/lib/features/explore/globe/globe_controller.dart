@@ -43,6 +43,9 @@ class Vec3 {
       Vec3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
 
+/// 参考项目 `lightingMode`：day 无晨昏线、fusion 昼夜融合（默认）、night 全夜。
+enum GlobeLightingMode { day, fusion, night }
+
 /// 相机与球面几何（与参考 textureBuilder.ts:263-277、GlobeViewport.tsx:376 同坐标系）。
 class GlobeCamera {
   const GlobeCamera({
@@ -50,12 +53,16 @@ class GlobeCamera {
     this.lon = CinematicGlobeTokens.cameraLon,
     this.distance = CinematicGlobeTokens.cameraDistance,
     this.fov = CinematicGlobeTokens.cameraFov,
+    this.sunLat = CinematicGlobeTokens.sunLat,
+    this.sunAngle = CinematicGlobeTokens.sunAngle,
   });
 
   final double lat;
   final double lon;
   final double distance;
   final double fov;
+  final double sunLat;
+  final double sunAngle;
 
   static const Vec3 worldUp = Vec3(0, 1, 0);
 
@@ -79,10 +86,7 @@ class GlobeCamera {
   /// 屏幕上方向（北向）。
   Vec3 get up => Vec3.cross(forward, right).normalized();
 
-  Vec3 get sunDirection => latLonToVec3(
-    CinematicGlobeTokens.sunLat,
-    CinematicGlobeTokens.sunAngle,
-  ).normalized();
+  Vec3 get sunDirection => latLonToVec3(sunLat, sunAngle).normalized();
 
   /// 透视投影下的球半径（px）：R = (h/2) * tan(asin(1/d)) / tan(fov/2)。
   double screenRadius(Size size) {
@@ -120,12 +124,16 @@ class GlobeCamera {
     double? lon,
     double? distance,
     double? fov,
+    double? sunLat,
+    double? sunAngle,
   }) {
     return GlobeCamera(
       lat: lat ?? this.lat,
       lon: lon ?? this.lon,
       distance: distance ?? this.distance,
       fov: fov ?? this.fov,
+      sunLat: sunLat ?? this.sunLat,
+      sunAngle: sunAngle ?? this.sunAngle,
     );
   }
 }
