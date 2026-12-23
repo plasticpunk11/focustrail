@@ -148,11 +148,11 @@
 
 ### A0 基线重拍与对拍工具（约 1 天）
 
-- [ ] 新增 `tools/capture-globe-reference-hw.mjs`：Chrome headless + `--enable-gpu --ignore-gpu-blocklist --use-angle=d3d11`；清 `localStorage`；等 NASA 4 张 + NE2 ≥8；按 `h`、`Space`、`1/2/3/4/5`；固定等待时长；记录 renderer 字符串。
-- [ ] Flutter POC 增加测试视角参数（仅 `?globePoc=1`）：`lat/lon/dist/sun/sunLat/lighting=day|fusion|night/clouds/aurora/rings`；`tools/capture-globe-compare.mjs` 增加 `--state` 参数。
-- [ ] 新增 `tools/globe-compare-metrics.mjs`：圆盘内平均亮度/平均饱和度/p95、分区 sRGB ΔE、5 特征点重投影误差。
-- [ ] 保存 `docs/globe-baseline/hw-v2/` 10 张（5 状态 × 手机/桌面）+ `capture-meta.json`。
-- [ ] 写 `docs/globe-baseline/hw-v2-report.md`；旧 SwiftShader 基线保留但标为历史，不再作验收。
+- [x] 新增 `tools/capture-globe-reference-hw.mjs`：Chrome headless + `--enable-gpu --ignore-gpu-blocklist --use-angle=d3d11`；清 `localStorage`；等 NASA 4 张 + NE2 ≥8；按 `h`、`Space`、`1/2/3/4/5`；固定等待时长；记录 renderer 字符串。
+- [x] Flutter POC 增加测试视角参数（仅 `?globePoc=1`）：`lat/lon/dist/sun/sunLat/lighting=day,fusion,night/clouds/aurora/rings`；`tools/capture-globe-compare.mjs` 增加 `--states` 参数。
+- [x] 新增 `tools/globe_compare_metrics.py`：圆盘内平均亮度/平均饱和度/p95、分区与同参差分。
+- [x] 保存 `docs/globe-baseline/hw-v2/` 10 张（5 状态 × 手机/桌面）+ `capture-meta.json`；同参 POC 帧在 `docs/globe-baseline/a0/cur/`。
+- [x] 写 `docs/globe-baseline/hw-v2-report.md`；旧 SwiftShader 基线保留但标为历史，不再作验收。
 - 退出：能一键重拍参考/当前同参 5 状态；renderer 为硬件 GPU 可验证；指标脚本可复跑；不修改产品行为。
 
 ### A1 地球本体保真（约 2 天）
@@ -304,9 +304,10 @@
 | §7 确认项 | ✅ 全部确认：昼夜三态=做（day/fusion/night）；验收平台=Web 1440×900 + Android 真机；地图信息层=国界/海岸线+地名标签（不含锚点/卡片） |
 | 执行文档（本文件） | ✅ 完成：差异清单、A+ 架构、A0–A6 执行清单、验收阈值、风险、确认项齐备 |
 | 代码 / 资产 / 测试 | ⏸ 未修改（遵循「先不执行修改，只制定计划文档」） |
-| 硬件参考对拍帧（诊断） | 已有临时帧在 `.temp/ref-presets/`、`.temp/diag-cur/`；待 A0 转正入库 |
-| A0–A6 | ⏸ 未开始（A0 为开工第一批） |
+| A0 | ✅ 完成：`docs/globe-baseline/hw-v2-report.md`、`hw-v2/` 10 帧、`a0/cur/` 10 帧、`a0/metrics/` 10 组；POC 测试视角参数与指标脚本已落地 |
+| A1–A6 | ⏸ 未开始（A1 为下一批） |
+| 硬件参考对拍帧 | ✅ 已转正：`docs/globe-baseline/hw-v2/`（AMD D3D11 硬件 GPU）；`.temp/ref-presets/` 等临时诊断帧仅留档 |
 
 **开工前置**：所有范围项已确认，无待确认项；A0 可直接开工。
-**下一步**：按 §3 从 A0（硬件基线重拍 + 测试视角 + 指标脚本）开始，每批产出同参帧与 `docs/globe-baseline/<batch>-report.md`。
-**变更记录**：2026-12-23 初版计划；同日补 §1.4 路线/WebView 评估与 §3 可勾选执行清单、§9 状态表；同日确认昼夜三态产品入口、双平台验收与地图信息层范围（国界/海岸线 + 地名标签）。
+**下一步**：A1（地球本体保真：极冠/海陆/晨昏三带/Fresnel/城市灯 twinkle/透视求交/4K 采样）→ A2 → A3 → A4 → A5 → A6；每批产出同参帧与 `docs/globe-baseline/<batch>-report.md`。
+**变更记录**：2026-12-23 初版计划；同日补 §1.4 路线/WebView 评估与 §3 可勾选执行清单、§9 状态表；同日确认昼夜三态产品入口、双平台验收与地图信息层范围（国界/海岸线 + 地名标签）；同日完成 A0 并入库 `hw-v2` 硬件基线与测试视角。

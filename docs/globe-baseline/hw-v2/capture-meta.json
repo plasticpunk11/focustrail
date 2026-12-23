@@ -1,0 +1,200 @@
+{
+  "generatedAt": "2026-12-23T03:15:05.414Z",
+  "url": "http://127.0.0.1:3100/",
+  "outDir": "docs/globe-baseline/hw-v2",
+  "launchArgs": [
+    "--no-sandbox",
+    "--disable-setuid-sandbox",
+    "--disable-dev-shm-usage",
+    "--enable-gpu",
+    "--ignore-gpu-blocklist",
+    "--use-angle=d3d11",
+    "--enable-webgl",
+    "--window-size=1440,900",
+    "--no-proxy-server"
+  ],
+  "presets": [
+    {
+      "key": "1",
+      "name": "global"
+    },
+    {
+      "key": "2",
+      "name": "terminator"
+    },
+    {
+      "key": "3",
+      "name": "aurora"
+    },
+    {
+      "key": "4",
+      "name": "nightCities"
+    },
+    {
+      "key": "5",
+      "name": "ringHorizon"
+    }
+  ],
+  "frames": [
+    {
+      "state": "global",
+      "viewport": "mobile_390x844",
+      "file": "docs/globe-baseline/hw-v2/global_mobile_390x844.png",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "stats": {
+        "nasa": [
+          "earth-dark.jpg",
+          "earth-night.jpg",
+          "earth-topology.png",
+          "earth-water.png"
+        ],
+        "ne2Tiles": 9,
+        "esriTiles": 9
+      }
+    },
+    {
+      "state": "terminator",
+      "viewport": "mobile_390x844",
+      "file": "docs/globe-baseline/hw-v2/terminator_mobile_390x844.png",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "stats": {
+        "nasa": [
+          "earth-dark.jpg",
+          "earth-night.jpg",
+          "earth-topology.png",
+          "earth-water.png"
+        ],
+        "ne2Tiles": 43,
+        "esriTiles": 37
+      }
+    },
+    {
+      "state": "aurora",
+      "viewport": "mobile_390x844",
+      "file": "docs/globe-baseline/hw-v2/aurora_mobile_390x844.png",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "stats": {
+        "nasa": [
+          "earth-dark.jpg",
+          "earth-night.jpg",
+          "earth-topology.png",
+          "earth-water.png"
+        ],
+        "ne2Tiles": 101,
+        "esriTiles": 97
+      }
+    },
+    {
+      "state": "nightCities",
+      "viewport": "mobile_390x844",
+      "file": "docs/globe-baseline/hw-v2/nightCities_mobile_390x844.png",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "stats": {
+        "nasa": [
+          "earth-dark.jpg",
+          "earth-night.jpg",
+          "earth-topology.png",
+          "earth-water.png"
+        ],
+        "ne2Tiles": 101,
+        "esriTiles": 97
+      }
+    },
+    {
+      "state": "ringHorizon",
+      "viewport": "mobile_390x844",
+      "file": "docs/globe-baseline/hw-v2/ringHorizon_mobile_390x844.png",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "stats": {
+        "nasa": [
+          "earth-dark.jpg",
+          "earth-night.jpg",
+          "earth-topology.png",
+          "earth-water.png"
+        ],
+        "ne2Tiles": 101,
+        "esriTiles": 97
+      }
+    },
+    {
+      "state": "global",
+      "viewport": "desktop_1440x900",
+      "file": "docs/globe-baseline/hw-v2/global_desktop_1440x900.png",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "stats": {
+        "nasa": [
+          "earth-night.jpg",
+          "earth-dark.jpg",
+          "earth-topology.png",
+          "earth-water.png"
+        ],
+        "ne2Tiles": 9,
+        "esriTiles": 9
+      }
+    },
+    {
+      "state": "terminator",
+      "viewport": "desktop_1440x900",
+      "file": "docs/globe-baseline/hw-v2/terminator_desktop_1440x900.png",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "stats": {
+        "nasa": [
+          "earth-night.jpg",
+          "earth-dark.jpg",
+          "earth-topology.png",
+          "earth-water.png"
+        ],
+        "ne2Tiles": 43,
+        "esriTiles": 38
+      }
+    },
+    {
+      "state": "aurora",
+      "viewport": "desktop_1440x900",
+      "file": "docs/globe-baseline/hw-v2/aurora_desktop_1440x900.png",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "stats": {
+        "nasa": [
+          "earth-night.jpg",
+          "earth-dark.jpg",
+          "earth-topology.png",
+          "earth-water.png"
+        ],
+        "ne2Tiles": 107,
+        "esriTiles": 92
+      }
+    },
+    {
+      "state": "nightCities",
+      "viewport": "desktop_1440x900",
+      "file": "docs/globe-baseline/hw-v2/nightCities_desktop_1440x900.png",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "stats": {
+        "nasa": [
+          "earth-night.jpg",
+          "earth-dark.jpg",
+          "earth-topology.png",
+          "earth-water.png"
+        ],
+        "ne2Tiles": 107,
+        "esriTiles": 92
+      }
+    },
+    {
+      "state": "ringHorizon",
+      "viewport": "desktop_1440x900",
+      "file": "docs/globe-baseline/hw-v2/ringHorizon_desktop_1440x900.png",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "stats": {
+        "nasa": [
+          "earth-night.jpg",
+          "earth-dark.jpg",
+          "earth-topology.png",
+          "earth-water.png"
+        ],
+        "ne2Tiles": 107,
+        "esriTiles": 92
+      }
+    }
+  ]
+}
