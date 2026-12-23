@@ -25,6 +25,11 @@ const getArg = (name, fallback) => {
 const baseUrl = getArg('url', 'http://127.0.0.1:8080/?globePoc=1&frozen=1');
 const outDir = path.resolve(REPO_ROOT, getArg('out', 'docs/globe-baseline/a0/cur'));
 const chromePath = getArg('chrome', 'C:/Program Files/Google/Chrome/Application/chrome.exe');
+// 诊断覆盖：--extra "aurora=0,clouds=0"（状态参数之后写入，可关闭单层）
+const extraParams = (getArg('extra', '') || '')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
 const stateNames = getArg('states', 'global')
   .split(',')
   .map((s) => s.trim())
@@ -55,6 +60,10 @@ function buildUrl(stateName) {
   u.searchParams.set('frozen', '1');
   for (const [k, v] of Object.entries(STATES[stateName])) {
     u.searchParams.set(k, String(v));
+  }
+  for (const pair of extraParams) {
+    const [k, v] = pair.split('=').map((s) => s.trim());
+    if (k) u.searchParams.set(k, v ?? '0');
   }
   return u.toString();
 }
