@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'app/app.dart';
 import 'features/explore/globe/cinematic_tokens.dart';
 import 'features/explore/globe/globe_controller.dart';
+import 'features/explore/globe/globe_renderer.dart';
 import 'features/explore/globe/globe_view.dart';
 import 'features/focus_session/audio/ambient_audio_service.dart';
 
@@ -23,6 +24,11 @@ Future<void> main() async {
       'day' => GlobeLightingMode.day,
       'night' => GlobeLightingMode.night,
       _ => GlobeLightingMode.fusion,
+    };
+    final GlobeTextureTier? tier = switch (q['tier']) {
+      'high' || '4k' => GlobeTextureTier.high,
+      'mid' || '2k' => GlobeTextureTier.medium,
+      _ => null,
     };
     final GlobeCamera camera = GlobeCamera(
       lat: numArg('lat', CinematicGlobeTokens.cameraLat),
@@ -42,6 +48,8 @@ Future<void> main() async {
           showClouds: flagArg('clouds'),
           showAurora: flagArg('aurora'),
           showRings: flagArg('rings'),
+          showBloom: flagArg('bloom'),
+          textureTier: tier,
         ),
       ),
     );

@@ -3,8 +3,11 @@ import 'dart:async';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
+import 'atmosphere_layer.dart';
 import 'aurora_layer.dart';
 import 'cinematic_tokens.dart';
+import 'cloud_layer.dart';
+import 'globe_bloom.dart';
 import 'globe_controller.dart';
 import 'globe_halo_painter.dart';
 import 'globe_renderer.dart';
@@ -27,6 +30,9 @@ class GlobePocView extends StatefulWidget {
     this.showClouds = true,
     this.showAurora = true,
     this.showRings = true,
+    this.showBloom = true,
+    this.cloudOpacity = 0.90,
+    this.textureTier,
   });
 
   final bool autoRotate;
@@ -39,6 +45,13 @@ class GlobePocView extends StatefulWidget {
   final bool showAurora;
   final bool showRings;
 
+  /// A2 离屏 Bloom（只作用于自发光层）；低配可关。
+  final bool showBloom;
+  final double cloudOpacity;
+
+  /// POC 测试视角可强制纹理档；为空时按设备自动分档（A1）。
+  final GlobeTextureTier? textureTier;
+
   @override
   State<GlobePocView> createState() => _GlobePocViewState();
 }
@@ -48,6 +61,8 @@ class _GlobePocViewState extends State<GlobePocView>
   late final GlobeController _controller;
   late final Ticker _ticker;
   GlobeRenderer? _renderer;
+  CloudRenderer? _cloudRenderer;
+  AtmosphereRenderer? _atmosphereRenderer;
   StarfieldData? _starfield;
   Object? _error;
   Duration _elapsed = Duration.zero;
@@ -65,20 +80,34 @@ class _GlobePocViewState extends State<GlobePocView>
   }
 
   Future<void> _load() async {
+    GlobeRenderer? globe;
+    CloudRenderer? cloud;
     try {
+      globe = await GlobeRenderer.load(tier: widget.textureTier);
       final results = await Future.wait(<Future<Object>>[
-        GlobeRenderer.load(),
+        CloudRenderer.load(
+          nightMap: globe.images['night']!,
+          dataMap: globe.images['data']!,
+        ),
+        AtmosphereRenderer.load(),
         StarfieldData.load(),
       ]);
       if (!mounted) {
-        (results[0] as GlobeRenderer).dispose();
+        globe.dispose();
+        (results[0] as CloudRenderer).dispose();
+        (results[1] as AtmosphereRenderer).dispose();
         return;
       }
+      cloud = results[0] as CloudRenderer;
       setState(() {
-        _renderer = results[0] as GlobeRenderer;
-        _starfield = results[1] as StarfieldData;
+        _renderer = globe;
+        _cloudRenderer = cloud;
+        _atmosphereRenderer = results[1] as AtmosphereRenderer;
+        _starfield = results[2] as StarfieldData;
       });
     } catch (e) {
+      globe?.dispose();
+      cloud?.dispose();
       if (mounted) setState(() => _error = e);
     }
   }
@@ -95,6 +124,8 @@ class _GlobePocViewState extends State<GlobePocView>
     _ticker.dispose();
     _controller.dispose();
     _renderer?.dispose();
+    _cloudRenderer?.dispose();
+    _atmosphereRenderer?.dispose();
     super.dispose();
   }
 
@@ -109,6 +140,8 @@ class _GlobePocViewState extends State<GlobePocView>
     }
 
     final renderer = _renderer;
+    final cloudRenderer = _cloudRenderer;
+    final atmosphereRenderer = _atmosphereRenderer;
     final starfield = _starfield;
     final timeSeconds = frozen ?? _elapsed.inMilliseconds / 1000.0;
     return ColoredBox(
@@ -172,17 +205,35 @@ class _GlobePocViewState extends State<GlobePocView>
                 ),
               ),
             ),
-          Positioned.fill(
-            child: ListenableBuilder(
-              listenable: _controller,
-              builder: (context, _) => CustomPaint(
-                painter: AtmosphereHaloPainter(
-                  camera: _controller.camera,
-                  timeSeconds: timeSeconds,
+          if (cloudRenderer != null && widget.showClouds)
+            Positioned.fill(
+              child: ListenableBuilder(
+                listenable: _controller,
+                builder: (context, _) => CustomPaint(
+                  painter: CloudShellPainter(
+                    renderer: cloudRenderer,
+                    camera: _controller.camera,
+                    timeSeconds: timeSeconds,
+                    auroraEnabled: widget.showAurora,
+                    opacity: widget.cloudOpacity,
+                    lightingMode: widget.lightingMode,
+                  ),
                 ),
               ),
             ),
-          ),
+          if (atmosphereRenderer != null)
+            Positioned.fill(
+              child: ListenableBuilder(
+                listenable: _controller,
+                builder: (context, _) => CustomPaint(
+                  painter: AtmosphereShellPainter(
+                    renderer: atmosphereRenderer,
+                    camera: _controller.camera,
+                    lightingMode: widget.lightingMode,
+                  ),
+                ),
+              ),
+            ),
           if (widget.showRings)
             Positioned.fill(
               child: ListenableBuilder(
@@ -206,6 +257,27 @@ class _GlobePocViewState extends State<GlobePocView>
                     camera: _controller.camera,
                     timeSeconds: timeSeconds,
                     reducedMotion: reduceMotion,
+                  ),
+                ),
+              ),
+            ),
+          if (widget.showBloom && renderer != null && cloudRenderer != null)
+            Positioned.fill(
+              child: IgnorePointer(
+                child: ListenableBuilder(
+                  listenable: _controller,
+                  builder: (context, _) => CustomPaint(
+                    painter: GlobeBloomPainter(
+                      globe: renderer,
+                      cloud: cloudRenderer,
+                      camera: _controller.camera,
+                      timeSeconds: timeSeconds,
+                      auroraEnabled: widget.showAurora,
+                      lightingMode: widget.lightingMode,
+                      sigma: widget.textureTier == GlobeTextureTier.medium
+                          ? 8.0
+                          : 12.0,
+                    ),
                   ),
                 ),
               ),

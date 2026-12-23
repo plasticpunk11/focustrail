@@ -93,7 +93,8 @@ try {
       await page.waitForFunction(
         () => {
           const names = performance.getEntriesByType('resource').map((e) => e.name);
-          const needed = ['earth_day_2k', 'earth_night_2k', 'earth_normal_2k', 'earth_data_2k', 'earth_dark_2k', 'cloud_2k', 'noise_1k'];
+          // A1 起桌面会加载 4K day/night，故用前缀同时覆盖 2K/4K 档。
+          const needed = ['earth_day_', 'earth_night_', 'earth_normal_2k', 'earth_data_2k', 'earth_dark_2k', 'cloud_2k', 'noise_1k'];
           return needed.every((n) => names.some((u) => u.includes(n)));
         },
         { timeout: 90000, polling: 500 }

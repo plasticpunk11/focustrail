@@ -64,6 +64,24 @@ class GlobeProjection {
     return tNear > 1e-4 && tFar < 1.0 - 1e-4;
   }
 
+  /// 透视射线与单位球求交；与 `earth_cinematic.frag` 的 A1 求交完全同式。
+  ///
+  /// 返回射线方向、交点与球面法线（= 单位化交点）。点在球盘外返回 null。
+  ({Vec3 dir, Vec3 point, Vec3 normal})? rayForPixel(Offset pixel) {
+    final double f = focal;
+    final double x = (pixel.dx - center.dx) / f;
+    final double y = -(pixel.dy - center.dy) / f;
+    final Vec3 dir = (right * x + up * y - forward).normalized();
+    final double d = camera.distance;
+    final double cosA = -dir.dot(forward);
+    final double disc = d * d * cosA * cosA - (d * d - 1.0);
+    if (disc < 0) return null;
+    final double t = d * cosA - math.sqrt(disc);
+    if (t <= 0) return null;
+    final Vec3 hit = eye + dir * t;
+    return (dir: dir, point: hit, normal: hit.normalized());
+  }
+
   /// 参考 `computeEarthShadow`：返回 (shadowFactor, penumbraRefraction)。
   static ({double shadow, double refract}) earthShadow(
     Vec3 world,

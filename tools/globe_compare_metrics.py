@@ -27,6 +27,16 @@ def screen_radius(height: int, distance: float = DEFAULT_DIST) -> float:
     )
 
 
+# 各对拍状态的相机距离（与 capture-globe-compare.mjs 的 STATES 一致）。
+STATE_DISTANCE = {
+    "global": 3.68,
+    "terminator": 3.05,
+    "aurora": 2.38,
+    "nightCities": 2.22,
+    "ringHorizon": 4.35,
+}
+
+
 VIEWPORTS = {
     "desktop": (1440, 900),
     "mobile": (390, 844),
@@ -39,12 +49,12 @@ def disc_mask(shape: tuple[int, int], center: tuple[float, float], radius: float
     return ((xx - center[0]) ** 2 + (yy - center[1]) ** 2) <= radius * radius
 
 
-def stats(path: Path, viewport: str) -> dict:
+def stats(path: Path, viewport: str, distance: float = DEFAULT_DIST) -> dict:
     im = np.asarray(Image.open(path).convert("RGB")).astype(np.float64) / 255.0
     h, w, _ = im.shape
     vw, vh = VIEWPORTS[viewport]
     cx, cy = w / 2.0, h / 2.0
-    radius = screen_radius(h)
+    radius = screen_radius(h, distance)
     mask = disc_mask((h, w), (cx, cy), radius)
     if bool((im.shape[1] != vw) or (im.shape[0] != vh)):
         # allow custom size but still use the image's own center/height formula
@@ -82,7 +92,7 @@ def stats(path: Path, viewport: str) -> dict:
     }
 
 
-def compare(ref_path: Path, cur_path: Path, viewport: str) -> dict:
+def compare(ref_path: Path, cur_path: Path, viewport: str, distance: float = DEFAULT_DIST) -> dict:
     a = Image.open(ref_path).convert("RGB")
     b = Image.open(cur_path).convert("RGB")
     if a.size != b.size:
@@ -90,7 +100,7 @@ def compare(ref_path: Path, cur_path: Path, viewport: str) -> dict:
     aa = np.asarray(a).astype(np.float64) / 255.0
     bb = np.asarray(b).astype(np.float64) / 255.0
     h, w, _ = aa.shape
-    mask = disc_mask((h, w), (w / 2.0, h / 2.0), screen_radius(h))
+    mask = disc_mask((h, w), (w / 2.0, h / 2.0), screen_radius(h, distance))
     pa, pb = aa[mask], bb[mask]
     la = pa @ np.array([0.2126, 0.7152, 0.0722])
     lb = pb @ np.array([0.2126, 0.7152, 0.0722])
@@ -107,16 +117,21 @@ def main() -> None:
     ap.add_argument("--ref", required=True)
     ap.add_argument("--cur", required=True)
     ap.add_argument("--viewport", choices=sorted(VIEWPORTS), default="desktop")
+    ap.add_argument("--state", choices=sorted(STATE_DISTANCE), default="global")
+    ap.add_argument("--dist", type=float, help="覆盖相机距离；默认按 --state 取表")
     ap.add_argument("--json-out")
     args = ap.parse_args()
 
     ref_path = Path(args.ref)
     cur_path = Path(args.cur)
+    distance = args.dist if args.dist else STATE_DISTANCE[args.state]
     out = {
         "viewport": args.viewport,
-        "ref": stats(ref_path, args.viewport),
-        "cur": stats(cur_path, args.viewport),
-        "compare": compare(ref_path, cur_path, args.viewport),
+        "state": args.state,
+        "distance": distance,
+        "ref": stats(ref_path, args.viewport, distance),
+        "cur": stats(cur_path, args.viewport, distance),
+        "compare": compare(ref_path, cur_path, args.viewport, distance),
     }
     text = json.dumps(out, ensure_ascii=False, indent=2)
     if args.json_out:

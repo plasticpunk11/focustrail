@@ -98,6 +98,8 @@ class GlobeCamera {
   }
 
   /// 屏幕点 → 球面经纬度（用于 B4 点位命中与 tooltip）。
+  ///
+  /// A1：与片元着色器一致，按透视射线-球求交反算，不再把屏幕 p 当球面法线。
   ({double lat, double lon})? unproject(
     Offset point,
     Size size, {
@@ -106,13 +108,19 @@ class GlobeCamera {
   }) {
     final c = center ?? Offset(size.width * 0.5, size.height * 0.5);
     final r = radius ?? screenRadius(size);
-    final px = (point.dx - c.dx) / r;
-    final py = -(point.dy - c.dy) / r;
-    final r2 = px * px + py * py;
-    if (r2 > 1.0) return null;
-    final n =
-        (right * px + up * py + forward * math.sqrt(math.max(0.0, 1.0 - r2)))
-            .normalized();
+    final d = math.max(1.001, distance);
+    if (r <= 0) return null;
+    // R = focal * tan(asin(1/d)) = focal / sqrt(d²-1)
+    final focal = r * math.sqrt(d * d - 1.0);
+    final x = (point.dx - c.dx) / focal;
+    final y = -(point.dy - c.dy) / focal;
+    final dir = (right * x + up * y - forward).normalized();
+    final cosA = -dir.dot(forward);
+    final disc = d * d * cosA * cosA - (d * d - 1.0);
+    if (disc < 0) return null;
+    final t = d * cosA - math.sqrt(disc);
+    if (t <= 0) return null;
+    final n = (forward * d + dir * t).normalized();
     return (
       lat: math.asin(n.y.clamp(-1.0, 1.0)) * 180.0 / math.pi,
       lon: math.atan2(-n.z, n.x) * 180.0 / math.pi,
