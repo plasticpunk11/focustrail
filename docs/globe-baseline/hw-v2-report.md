@@ -6,7 +6,7 @@
 | 依据 | `docs/explore-globe-route-a-fidelity-plan.md` §3 A0 |
 | 状态 | **A0 完成**；A1 起待执行 |
 | 路线 | 路线 A+（Flutter 原生；不引入 WebView / flutter_scene） |
-| 提交 | 本批改动随后单独提交并推送 |
+| 提交 | `9ad71d6`（测试视角/uniform）、`e00ecb4`（硬件基线/指标证据） |
 
 ## 结论
 
