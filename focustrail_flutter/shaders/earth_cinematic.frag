@@ -238,15 +238,16 @@ void main() {
   float rawCityLum = dot(cityPercep, vec3(0.30, 0.52, 0.18));
   // A2：按 hw-v2 nightCities 复标定——参考城市灯覆盖更密、更亮（日/中 region p95
   // 0.41–0.66 vs 旧实现 0.10），降低基底阈值并提高 cluster/core 权重。
-  float cleanLum = max(rawCityLum - 0.06, 0.0) / 0.94;
+  // A3 收口：0.06 的基底会把沙漠/荒原的夜图噪声也点亮成"熔岩田"，抬到 0.10
+  float cleanLum = max(rawCityLum - 0.10, 0.0) / 0.90;
   float landClip = mix(0.05, 1.0, smoothstep(0.08, 0.46, land));
-  float townWeb = pow(smoothstep(0.02, 0.36, cleanLum), 1.55) * 0.36;
-  float urbanCluster = pow(smoothstep(0.14, 0.64, cleanLum), 1.35) * 0.78;
+  float townWeb = pow(smoothstep(0.10, 0.40, cleanLum), 1.55) * 0.26;
+  float urbanCluster = pow(smoothstep(0.18, 0.66, cleanLum), 1.35) * 0.78;
   float metroCore = pow(smoothstep(0.42, 0.92, cleanLum), 1.65) * 1.55;
   // A1：参考 vnoise3 微观闪点（≈1–3px 城市灯点）+ 缓慢 twinkle，替代烘焙噪声粗糙斑点
   float microField = vnoise3(Ngeom * 240.0 + vec3(0.0, uTime * 0.18, 0.0));
   float microSpark = smoothstep(0.30, 0.78, microField);
-  float carveDetail = mix(mix(0.20, 1.52, microSpark), 1.04, smoothstep(0.44, 0.86, cleanLum));
+  float carveDetail = mix(mix(0.35, 1.15, microSpark), 1.04, smoothstep(0.44, 0.86, cleanLum));
   float cityTwinkle = mix(0.80, 1.20,
       vnoise3(Ngeom * 55.0 + vec3(uTime * 0.05, 0.0, -uTime * 0.04)));
   float cityMask = (townWeb + urbanCluster + metroCore) * carveDetail * landClip;
