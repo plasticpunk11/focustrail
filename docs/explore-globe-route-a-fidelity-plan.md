@@ -180,7 +180,9 @@
 - [x] 极光 2 天 spike：按 §2.1 三候选（① 2.5D 全屏片元 ② 6 壳 raymarch + 噪声 LUT ③ 16 帧循环天图序列）用 `aurora` / `nightCities` / `ringHorizon` 三帧 + 中端帧率选型；记录选型理由到 `a3-report.md`（选 ①；②/③ 理由见报告 §3.1；本机无真机 fps，未做性能结论）。
 - [x] 实现选定极光方案：画在地球之后、逐像素遮挡、`uTime` 驱动 billow/亚暴；接 bloom。
 - 退出：极光预设下极盖有连续绿色帘幕/光幕、球缘是细丝而非矩形条；行星环在默认与 `ringHorizon` 清晰可见、远/近半无断口；alpha/亮度与参考同量级。
-  → 实测：aurora +0.014 / p95 +0.026、ringHorizon −0.020（移动 −0.035）；细丝仍比参考粗 2–4×（P2，见报告 §9）。
+  → 实测（首轮）：aurora +0.014 / p95 +0.026、ringHorizon −0.020（移动 −0.035）；细丝仍比参考粗 2–4×（P2，见报告 §9）。
+  → **回归修复（2026-12-23，报告 §11）**：① 行星带「只显示一半」根因是 `RingRenderer` 的远/近半共用一个 `FragmentShader` 实例，同帧两次写 uniform 后写覆盖前写 → 改双实例，远/近半各自成立（俯视差帧闭合椭圆；盘内 7604 px / 盘外 17596 px 命中）；② 极光由「体积累加」改「单交点表面式 + 3× 宽核光幕 + 细亮前缘」，细齿只做纹理不主导 alpha，`STEPS` 16→32 消折线锯齿，bloom 只取亮核；③ 地球 `polarGlow` 0.26→0.18→0.05→0.18（回正到参考量级）、城市灯收口（`cleanLum` 去底噪，`urbanCluster` 0.62→0.78）。
+  → 修复后实测：aurora −0.025 / −0.022（桌面/移动）、ringHorizon −0.029 / −0.043、global +0.012 / +0.020、terminator +0.001 / +0.006、nightCities −0.020 / −0.028；aurora 平均饱和度 −0.16 仍低于参考（信息层与基座对比度差，P2）。
 
 ### A4 深空 / 星场 / 暗角（约 2 天）
 
@@ -308,10 +310,12 @@
 | A0 | ✅ 完成：`docs/globe-baseline/hw-v2-report.md`、`hw-v2/` 10 帧、`a0/cur/` 10 帧、`a0/metrics/` 10 组；POC 测试视角参数与指标脚本已落地 |
 | A1 | ✅ 完成：`docs/globe-baseline/a1-report.md`、`a1/cur/` 10 帧、`a1/diag/` 4 帧、`a1/metrics/` 10 组；透视求交/公式纠错/城市灯 vnoise3/4K 分档落地 |
 | A2 | ✅ 完成：`docs/globe-baseline/a2-report.md`、`a2/cur/` 10 帧、`a2/diag/` 6 帧、`a2/metrics/` 10 组；云壳/大气壳/自发光 Bloom 落地 |
-| A3 | ✅ 完成：`docs/globe-baseline/a3-report.md`、`a3/cur/` 10 帧、`a3/diag/` 4 帧、`a3/metrics/` 10 组；`ring_cinematic.frag` / `aurora_cinematic.frag` / 极光地面反照回正落地 |
+| A3 | ✅ 完成（含回归修复）：`docs/globe-baseline/a3-report.md`、`a3/cur/` 10 帧（修复后重拍）、`a3/diag/` 4 帧 + `diag/before-fix/`、`a3/metrics/` 10 组（重测）；`ring_cinematic.frag` / `aurora_cinematic.frag` / 极光地面反照回正落地；行星带半环、极光观感两项回归已修 |
 | A4–A6 | ⏸ 未开始（A4 为下一批） |
 | 硬件参考对拍帧 | ✅ 已转正：`docs/globe-baseline/hw-v2/`（AMD D3D11 硬件 GPU）；`.temp/ref-presets/` 等临时诊断帧仅留档 |
 
 **开工前置**：所有范围项已确认，无待确认项；A4 可直接开工。
 **下一步**：A4（深空 / 星场 / 暗角：`space_sky_2k.webp` / `starfield_2k.png`、星场旋转、参考暗角公式）→ A5 → A6；每批产出同参帧与 `docs/globe-baseline/<batch>-report.md`。
 **变更记录**：2026-12-23 初版计划；同日补 §1.4 路线/WebView 评估与 §3 可勾选执行清单、§9 状态表；同日确认昼夜三态产品入口、双平台验收与地图信息层范围（国界/海岸线 + 地名标签）；同日完成 A0 并入库 `hw-v2` 硬件基线与测试视角；同日完成 A1（透视求交、公式回正、城市灯 vnoise3、4K 分档）并出 `a1-report.md`；同日完成 A2（云壳/大气壳/自发光 Bloom、夜色与城市灯复标定）并出 `a2-report.md`；同日完成 A3（行星带全屏片元、极光 2.5D 体积步进选型、极光地面反照回正、极光 Bloom）并出 `a3-report.md`。
+
+**变更记录（续）**：同日回归修复——行星带 `RingRenderer` 远/近半共用一个 `FragmentShader` 实例导致「只显示一半」，改双实例；极光改表面式 + 宽核光幕，重拍 `a3/cur/` 10 帧并重测 `a3/metrics/`。
