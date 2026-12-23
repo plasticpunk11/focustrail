@@ -155,31 +155,32 @@
 - [x] 写 `docs/globe-baseline/hw-v2-report.md`；旧 SwiftShader 基线保留但标为历史，不再作验收。
 - 退出：能一键重拍参考/当前同参 5 状态；renderer 为硬件 GPU 可验证；指标脚本可复跑；不修改产品行为。
 
-### A1 地球本体保真（约 2 天）
+### A1 地球本体保真（约 2 天）✅ 完成（报告：`docs/globe-baseline/a1-report.md`）
 
-- [ ] 修 §1.2 第 6/9/11 项：极冠回到 80–84°（去掉 66–76° 覆盖）、海陆阈值回到 0.22–0.62 / 白底 0.84–0.96 / spread 0.04–0.12、晨昏三带回到 7.2/8.2/6.2 与权重 .25/.23/.29、Fresnel 回到 `pow 4.4 * 0.38 * atmoStrength`；`nightVis` 回到 `1 - smoothstep(-0.19,0.05,ndl)`。
-- [ ] 透视射线-球求交 + 5 特征点重投影核验（误差 >3px 才改；改则地球/云/大气/环共用同一套求交）。
-- [ ] 城市灯 twinkle/micronoise 用参考 `vnoise3` 公式；实现 `day / fusion / night` 三态 uniform（`uTerminatorEnabled / uNightWeight`）并与测试视角绑定（默认 `fusion`）。
-- [ ] 高配 4K day/night、中配 2K；`FilterQuality.high` 或离线预过滤；4K WebP 质量对照。
-- [ ] 同参重拍 `global` + `nightCities`，写 `a1-report.md`。
+- [x] 修 §1.2 第 6/9/11 项：极冠回到 80–84°（去掉 66–76° 覆盖）、海陆阈值回到 0.22–0.62 / 白底 0.84–0.96 / spread 0.04–0.12、晨昏三带回到 7.2/8.2/6.2 与权重 .25/.23/.29、Fresnel 回到 `pow 4.4 * 0.38 * atmoStrength`；`nightVis` 回到 `1 - smoothstep(-0.19,0.05,ndl)`。
+- [x] 透视射线-球求交 + 5 特征点重投影核验（正交在 0.5R/0.9R 偏差 45.1px/28.8px，已改；`GlobeProjection.rayForPixel` 与片元同式，供云/大气/环复用）。
+- [x] 城市灯 twinkle/micronoise 用参考 `vnoise3` 公式；`day / fusion / night` 三态 uniform 与测试视角绑定（默认 `fusion`）。
+- [x] 高配 4K day/night、中配 2K；采样 `FilterQuality.medium`（mipmap 预过滤）；4K WebP q90 = 45.2dB / 490KB，维持 q90。
+- [x] 同参重拍 5 状态 × 2 视口，写 `a1-report.md`（含关云/关极光隔离诊断与残差归因）。
 - 退出：§4.2 阈值收敛；无 66° 蓝色极冠；雪山/湖泊无蓝色误判；夜都视角能看清 1–3px 城市灯点；极光/夜都相机下大陆位置与参考吻合。
 
-### A2 云 + 大气 + 泛光（约 3 天）
+### A2 云 + 大气 + 泛光（约 3 天）✅ 完成（报告：`docs/globe-baseline/a2-report.md`）
 
-- [ ] 新建 `cloud_cinematic.frag`：1.016R 球壳全屏求交、`sampleClouds` + `sampleCirrus`、`puffRelief` 自阴影、晨昏金/玫瑰边、`cityUnderGlow`、`polBounce`、`limb`；地球内 `cShadow` 用 `normalize(dir + L*0.026)` 同一函数。
-- [ ] 新建 `atmosphere_cinematic.frag`：内壳 1.012R + 外壳 1.15R、`sunBias`、Mie、`forwardScatter`；替换 `globe_halo_painter.dart` 的径向渐变。
-- [ ] 0.5 天技术验证：8-bit 中间缓冲 banding / 线性混合 / 可逆编码；确定 bloom 阈值（0.90 fusion / 0.88 night）、strength（0.17/0.18）、radius 0.58、Vignette 0.18、ACES 曝光 1.06 的合成顺序。
-- [ ] 实现离屏 bloom（半分辨率阈值 → 模糊 → `BlendMode.plus`）；低端档可只对发光层 bloom。
-- [ ] 同参重拍 `global` / `terminator` / `aurora`，写 `a2-report.md`。
-- 退出：云有丝絮与金边、无白雾；球缘有薄蓝青内晕与晨昏金弧；夜云有城市底光；bloom 有但不过曝；静态截帧与参考局部取色达标。
+- [x] 新建 `cloud_cinematic.frag`：1.016R 球壳全屏求交、4 阶 3D fbm + 域扭曲 + 卷云、`relief` 自阴影、晨昏金/玫瑰边、城市底光、极光云顶反射、球缘；地球 `cShadow` 改为 `normalize(dir + L*0.026)` 采样并弱化到 0.12。
+- [x] 新建 `atmosphere_cinematic.frag`：内缘 7‰ + 外晕 42‰ 屏幕空间壳、`sunBias`（昼 1.0 / 夜 0.24）、Mie、晨昏暖弧；替换 `globe_halo_painter.dart` 的径向渐变（painter 保留为回退）。
+- [x] 8-bit 中间缓冲验证：Bloom 只走自发光通道，2× 放大未见色带/同心环，不启用可逆编码；合成顺序定为 地球→云→大气→极光→近环→Bloom→暗角（ACES 保留在地表 shader 内，曝光 1.0）。
+- [x] 离屏 bloom：`saveLayer + ImageFilter.blur + BlendMode.plus`，地球城市灯 ×3 自发光通道 + 云底光；sigma 桌面 12 / 手机 8；极光 bloom 留给 A3。
+- [x] 同参重拍 5 状态 × 2 视口，写 `a2-report.md`（含关云/关极光隔离诊断与 2× 放大检查）。
+- 退出：云有丝絮与金边、无白雾；球缘有薄蓝青内晕与晨昏金弧；夜云有城市底光；bloom 有但不过曝；静态截帧与参考局部取色达标。→ 主状态 global +0.012 / terminator +0.002 / aurora −0.002；nightCities −0.021；ringHorizon 留 A3。
 
-### A3 行星带 + 极光（约 5 天，含 2 天 spike）
+### A3 行星带 + 极光（约 5 天，含 2 天 spike）✅ 完成（报告：`docs/globe-baseline/a3-report.md`）
 
-- [ ] 半天止血：修 `ring_belt_painter.dart` alpha 常数（`0.07` → 参考 `0.48` 量级）、移除按单元中心的 `occludedByEarth` 剔除。
-- [ ] 新建 `ring_cinematic.frag`：透视射线 × 环平面（Euler 0.26,0.14,-0.34）、ribbonA/B/C/grain/azimuth/glint、`computeEarthShadow` 解析本影、远/近半按交点 t 比较；发丝轨道/720 尘粒保留但固定预算。
-- [ ] 极光 2 天 spike：按 §2.1 三候选（① 2.5D 全屏片元 ② 6 壳 raymarch + 噪声 LUT ③ 16 帧循环天图序列）用 `aurora` / `nightCities` / `ringHorizon` 三帧 + 中端帧率选型；记录选型理由到 `a3-report.md`。
-- [ ] 实现选定极光方案：画在地球之后、逐像素遮挡、`uTime` 驱动 billow/亚暴；接 bloom。
+- [x] 半天止血：修 `ring_belt_painter.dart` alpha 常数（`0.07` → 参考 `0.48` 量级）、移除按单元中心的 `occludedByEarth` 剔除。
+- [x] 新建 `ring_cinematic.frag`：透视射线 × 环平面（Euler 0.26,0.14,-0.34）、ribbonA/B/C/grain/azimuth/glint、`computeEarthShadow` 解析本影、远/近半按交点 t 比较；发丝轨道/720 尘粒保留但固定预算。
+- [x] 极光 2 天 spike：按 §2.1 三候选（① 2.5D 全屏片元 ② 6 壳 raymarch + 噪声 LUT ③ 16 帧循环天图序列）用 `aurora` / `nightCities` / `ringHorizon` 三帧 + 中端帧率选型；记录选型理由到 `a3-report.md`（选 ①；②/③ 理由见报告 §3.1；本机无真机 fps，未做性能结论）。
+- [x] 实现选定极光方案：画在地球之后、逐像素遮挡、`uTime` 驱动 billow/亚暴；接 bloom。
 - 退出：极光预设下极盖有连续绿色帘幕/光幕、球缘是细丝而非矩形条；行星环在默认与 `ringHorizon` 清晰可见、远/近半无断口；alpha/亮度与参考同量级。
+  → 实测：aurora +0.014 / p95 +0.026、ringHorizon −0.020（移动 −0.035）；细丝仍比参考粗 2–4×（P2，见报告 §9）。
 
 ### A4 深空 / 星场 / 暗角（约 2 天）
 
@@ -248,9 +249,9 @@
 | `focustrail_flutter/shaders/cloud_cinematic.frag` | 新增 |
 | `focustrail_flutter/shaders/atmosphere_cinematic.frag` | 新增 |
 | `focustrail_flutter/shaders/ring_cinematic.frag` | 新增（A3） |
-| `focustrail_flutter/shaders/aurora_cinematic.frag` | A3 选型后定 |
+| `focustrail_flutter/shaders/aurora_cinematic.frag` | 新增（A3 选型 ①：磁坐标 2.5D 体积步进） |
 | `focustrail_flutter/shaders/bloom_composite.frag` | A2 需要时新增 |
-| `focustrail_flutter/lib/features/explore/globe/*.dart` | renderer 多 program、图层顺序、离屏缓冲、测试参数、移除近似 painter（保留回退） |
+| `focustrail_flutter/lib/features/explore/globe/*.dart` | renderer 多 program、图层顺序、离屏缓冲、测试参数、移除近似 painter（保留回退）；A3 新增 `ring_layer.dart`、`aurora_layer.dart` 追加 `AuroraRenderer`/`AuroraShellPainter` |
 | `focustrail_flutter/tools/bake_globe_*.py`、`tools/export_cinematic_globe.mjs` | 增补 sky/starfield、修 4K 质量、分档 |
 | `focustrail_flutter/assets/globe/` | 新增 sky/starfield；资产核对 |
 | `focustrail_flutter/test/features/explore/` | 几何/透视/参数/状态机测试 |
@@ -303,11 +304,14 @@
 | 路线决策 | ✅ 已定：继续路线 A；WebView/Web 评估结论见 §1.4 |
 | §7 确认项 | ✅ 全部确认：昼夜三态=做（day/fusion/night）；验收平台=Web 1440×900 + Android 真机；地图信息层=国界/海岸线+地名标签（不含锚点/卡片） |
 | 执行文档（本文件） | ✅ 完成：差异清单、A+ 架构、A0–A6 执行清单、验收阈值、风险、确认项齐备 |
-| 代码 / 资产 / 测试 | ⏸ 未修改（遵循「先不执行修改，只制定计划文档」） |
+| 代码 / 资产 / 测试 | ✅ A0–A3 已修改：测试视角、透视求交、公式回正、4K 分档、云/大气/极光/环着色器、单测与抓帧工具 |
 | A0 | ✅ 完成：`docs/globe-baseline/hw-v2-report.md`、`hw-v2/` 10 帧、`a0/cur/` 10 帧、`a0/metrics/` 10 组；POC 测试视角参数与指标脚本已落地 |
-| A1–A6 | ⏸ 未开始（A1 为下一批） |
+| A1 | ✅ 完成：`docs/globe-baseline/a1-report.md`、`a1/cur/` 10 帧、`a1/diag/` 4 帧、`a1/metrics/` 10 组；透视求交/公式纠错/城市灯 vnoise3/4K 分档落地 |
+| A2 | ✅ 完成：`docs/globe-baseline/a2-report.md`、`a2/cur/` 10 帧、`a2/diag/` 6 帧、`a2/metrics/` 10 组；云壳/大气壳/自发光 Bloom 落地 |
+| A3 | ✅ 完成：`docs/globe-baseline/a3-report.md`、`a3/cur/` 10 帧、`a3/diag/` 4 帧、`a3/metrics/` 10 组；`ring_cinematic.frag` / `aurora_cinematic.frag` / 极光地面反照回正落地 |
+| A4–A6 | ⏸ 未开始（A4 为下一批） |
 | 硬件参考对拍帧 | ✅ 已转正：`docs/globe-baseline/hw-v2/`（AMD D3D11 硬件 GPU）；`.temp/ref-presets/` 等临时诊断帧仅留档 |
 
-**开工前置**：所有范围项已确认，无待确认项；A0 可直接开工。
-**下一步**：A1（地球本体保真：极冠/海陆/晨昏三带/Fresnel/城市灯 twinkle/透视求交/4K 采样）→ A2 → A3 → A4 → A5 → A6；每批产出同参帧与 `docs/globe-baseline/<batch>-report.md`。
-**变更记录**：2026-12-23 初版计划；同日补 §1.4 路线/WebView 评估与 §3 可勾选执行清单、§9 状态表；同日确认昼夜三态产品入口、双平台验收与地图信息层范围（国界/海岸线 + 地名标签）；同日完成 A0 并入库 `hw-v2` 硬件基线与测试视角。
+**开工前置**：所有范围项已确认，无待确认项；A4 可直接开工。
+**下一步**：A4（深空 / 星场 / 暗角：`space_sky_2k.webp` / `starfield_2k.png`、星场旋转、参考暗角公式）→ A5 → A6；每批产出同参帧与 `docs/globe-baseline/<batch>-report.md`。
+**变更记录**：2026-12-23 初版计划；同日补 §1.4 路线/WebView 评估与 §3 可勾选执行清单、§9 状态表；同日确认昼夜三态产品入口、双平台验收与地图信息层范围（国界/海岸线 + 地名标签）；同日完成 A0 并入库 `hw-v2` 硬件基线与测试视角；同日完成 A1（透视求交、公式回正、城市灯 vnoise3、4K 分档）并出 `a1-report.md`；同日完成 A2（云壳/大气壳/自发光 Bloom、夜色与城市灯复标定）并出 `a2-report.md`；同日完成 A3（行星带全屏片元、极光 2.5D 体积步进选型、极光地面反照回正、极光 Bloom）并出 `a3-report.md`。

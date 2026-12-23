@@ -1,0 +1,61 @@
+{
+  "viewport": "mobile",
+  "state": "ringHorizon",
+  "distance": 4.35,
+  "ref": {
+    "file": "docs\\globe-baseline\\hw-v2\\ringHorizon_mobile_390x844.png",
+    "width": 390,
+    "height": 844,
+    "center": [
+      195.0,
+      422.0
+    ],
+    "radius": 273.87178237955476,
+    "disc_pixels": 193852,
+    "mean_rgb": [
+      0.464276324812943,
+      0.4522221520925389,
+      0.43494244446859326
+    ],
+    "mean_luma": 0.4535372743224768,
+    "mean_sat": 0.4448286580685091,
+    "p05_luma": 0.015465882352941175,
+    "p50_luma": 0.5140862745098038,
+    "p95_luma": 0.8096572549019608,
+    "dark_frac_lt_0.08": 0.15392154839774674,
+    "bright_frac_gt_0.9": 0.016450694344138827,
+    "inner_luma_r_le_0.55": 0.46407156499366914,
+    "outer_luma_r_gt_0.55": 0.44741107176776773
+  },
+  "cur": {
+    "file": "docs\\globe-baseline\\a3\\cur\\ringHorizon_mobile_390x844.png",
+    "width": 390,
+    "height": 844,
+    "center": [
+      195.0,
+      422.0
+    ],
+    "radius": 273.87178237955476,
+    "disc_pixels": 193852,
+    "mean_rgb": [
+      0.43541790320740226,
+      0.4175047428543009,
+      0.37961122958983257
+    ],
+    "mean_luma": 0.4185771690875553,
+    "mean_sat": 0.4042586497651497,
+    "p05_luma": 0.03028705882352941,
+    "p50_luma": 0.4389235294117647,
+    "p95_luma": 0.7916227450980392,
+    "dark_frac_lt_0.08": 0.14409962239234056,
+    "bright_frac_gt_0.9": 0.0012122650269277594,
+    "inner_luma_r_le_0.55": 0.4394539342579809,
+    "outer_luma_r_gt_0.55": 0.40643631441464656
+  },
+  "compare": {
+    "aligned": true,
+    "mean_abs_rgb_diff": 0.08867959236876216,
+    "mean_abs_luma_diff": 0.08139277606162454,
+    "luma_corr": 0.8518490216624477
+  }
+}
