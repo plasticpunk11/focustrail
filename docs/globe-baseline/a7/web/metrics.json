@@ -1,0 +1,965 @@
+{
+  "root": "D:\\Download\\focustrail\\docs\\globe-baseline\\a7\\web",
+  "viewports": [
+    {
+      "viewport": "desktop1440x900",
+      "frames": [
+        {
+          "frame": "01_globe_initial.png",
+          "stage": "globe",
+          "zoom": 1.3909,
+          "mapZoom": 3,
+          "fade": 1,
+          "cornerLum": 0.1,
+          "centerRGB": [
+            179,
+            197,
+            150
+          ],
+          "centerDeltaE_prev": 0.0
+        },
+        {
+          "frame": "02_zoom_in_01.png",
+          "stage": "globe",
+          "zoom": 1.6601,
+          "mapZoom": 3,
+          "fade": 1,
+          "cornerLum": 19.3,
+          "centerRGB": [
+            186,
+            200,
+            150
+          ],
+          "centerDeltaE_prev": 1.71
+        },
+        {
+          "frame": "02_zoom_in_02.png",
+          "stage": "globe",
+          "zoom": 1.939,
+          "mapZoom": 1.8909,
+          "fade": 1,
+          "cornerLum": 43.1,
+          "centerRGB": [
+            198,
+            205,
+            150
+          ],
+          "centerDeltaE_prev": 2.9
+        },
+        {
+          "frame": "02_zoom_in_03.png",
+          "stage": "globe",
+          "zoom": 2.2303,
+          "mapZoom": 2.2009,
+          "fade": 1,
+          "cornerLum": 42.1,
+          "centerRGB": [
+            196,
+            197,
+            148
+          ],
+          "centerDeltaE_prev": 2.72
+        },
+        {
+          "frame": "02_zoom_in_04.png",
+          "stage": "flat",
+          "zoom": 2.5376,
+          "mapZoom": 2.8476,
+          "fade": 0,
+          "cornerLum": 55.5,
+          "centerRGB": [
+            227,
+            222,
+            182
+          ],
+          "centerDeltaE_prev": 7.23
+        },
+        {
+          "frame": "03_flat.png",
+          "stage": "flat",
+          "zoom": 2.5376,
+          "mapZoom": 2.8476,
+          "fade": 0,
+          "cornerLum": 55.6,
+          "centerRGB": [
+            227,
+            222,
+            182
+          ],
+          "centerDeltaE_prev": 0.0
+        },
+        {
+          "frame": "04_back_globe.png",
+          "stage": "globe",
+          "zoom": 1.3909,
+          "mapZoom": 0.8138,
+          "fade": 1,
+          "cornerLum": 0.1,
+          "centerRGB": [
+            181,
+            198,
+            155
+          ],
+          "centerDeltaE_prev": 10.11
+        },
+        {
+          "frame": "05_day.png",
+          "stage": "globe",
+          "zoom": 1.3909,
+          "mapZoom": 0.8138,
+          "fade": 1,
+          "cornerLum": 0.1,
+          "centerRGB": [
+            184,
+            202,
+            167
+          ],
+          "centerDeltaE_prev": 2.56
+        },
+        {
+          "frame": "06_night.png",
+          "stage": "globe",
+          "zoom": 1.3909,
+          "mapZoom": 0.8138,
+          "fade": 1,
+          "cornerLum": 0.0,
+          "centerRGB": [
+            24,
+            27,
+            30
+          ],
+          "centerDeltaE_prev": 67.54
+        },
+        {
+          "frame": "07_globe_lat60.png",
+          "stage": "globe",
+          "zoom": 0.2975,
+          "mapZoom": 0.8138,
+          "fade": 1,
+          "cornerLum": 0.0,
+          "centerRGB": [
+            153,
+            191,
+            153
+          ],
+          "centerDeltaE_prev": 61.2
+        },
+        {
+          "frame": "08_flat_lat60.png",
+          "stage": "flat",
+          "zoom": 0.8259,
+          "mapZoom": 1.1359,
+          "fade": 0,
+          "cornerLum": 51.7,
+          "centerRGB": [
+            126,
+            192,
+            213
+          ],
+          "centerDeltaE_prev": 23.68
+        }
+      ],
+      "handoff": {
+        "from": "02_zoom_in_03.png",
+        "to": "02_zoom_in_04.png",
+        "centerDeltaE": 7.23,
+        "zoom3d": 2.2303,
+        "mapZoom": 2.8476,
+        "source": "probe"
+      },
+      "maxCenterJump": {
+        "deltaE": 67.54,
+        "frame": "06_night.png"
+      },
+      "flatPalette": {
+        "topColors": [
+          {
+            "rgb": [
+              104,
+              192,
+              224
+            ],
+            "share": 0.274,
+            "dE_land": 30.3,
+            "dE_ocean": 0.9,
+            "dE_route": 46.7,
+            "dE_casing": 57.0
+          },
+          {
+            "rgb": [
+              248,
+              224,
+              192
+            ],
+            "share": 0.023,
+            "dE_land": 5.6,
+            "dE_ocean": 33.6,
+            "dE_route": 24.6,
+            "dE_casing": 50.9
+          },
+          {
+            "rgb": [
+              208,
+              224,
+              160
+            ],
+            "share": 0.02,
+            "dE_land": 14.1,
+            "dE_ocean": 36.2,
+            "dE_route": 35.4,
+            "dE_casing": 55.1
+          }
+        ]
+      },
+      "probe": {
+        "available": true,
+        "loadedMs": 1479.0,
+        "frameMs": 177.09,
+        "tier": "high",
+        "dayTextureWidth": 4096,
+        "dpr": 1,
+        "handoffZoom": 2.5376,
+        "mapZoomAtHandoffEvent": 2.2009,
+        "first2dFrameZoomError": -0.337,
+        "cameraConvergeFlatFrames": 2,
+        "postHandoffDriftZoom": 0.337,
+        "handoffs": 2,
+        "screencastError": null
+      },
+      "transition": {
+        "frameCount": 2,
+        "sufficientForPerFrame": false,
+        "spanMs": 2316,
+        "fps": 0.4,
+        "centerDeltaE": {
+          "peak": 0.35,
+          "median": 0.35
+        },
+        "bandDeltaE": {
+          "peak": 0.24
+        },
+        "centerShiftPx": {
+          "peak": 0.0,
+          "median": 0.0
+        },
+        "frames": [
+          {
+            "file": "000_1798156012752.jpg",
+            "t": 1798156012752,
+            "centerRGB": [
+              210,
+              211,
+              159
+            ],
+            "bandRGB": [
+              212,
+              206,
+              153
+            ],
+            "centerDeltaE_prev": null,
+            "bandDeltaE_prev": null,
+            "shift": null,
+            "centerLum": 62.8
+          },
+          {
+            "file": "001_1798156015068.jpg",
+            "t": 1798156015068,
+            "centerRGB": [
+              211,
+              212,
+              161
+            ],
+            "bandRGB": [
+              213,
+              207,
+              154
+            ],
+            "centerDeltaE_prev": 0.35,
+            "bandDeltaE_prev": 0.24,
+            "shift": {
+              "dx": 0.0,
+              "dy": 0.0,
+              "peak": 0.973
+            },
+            "centerLum": 63.5
+          }
+        ]
+      },
+      "fadeWindow": {
+        "samples": 4,
+        "first": 1,
+        "last": 0,
+        "monotoneNonIncreasing": true,
+        "collapsedToOneFrame": true,
+        "windowSpanMs": 2370,
+        "frameGapMs": {
+          "median": 71,
+          "max": 2265
+        },
+        "min": 0,
+        "max": 1
+      },
+      "handoffMetrics": {
+        "zoom3dAtHandoff": 2.5376,
+        "mapZoomAtHandoffEvent": 2.2009,
+        "first2dFrameZoomError": -0.337,
+        "cameraConvergeFrames": 2,
+        "postHandoffDriftZoom": 0.337,
+        "flatFrames": 4
+      },
+      "errors": [
+        "[boot] canvas 60s 未出现，重载一次"
+      ]
+    },
+    {
+      "viewport": "mobile390x844",
+      "frames": [
+        {
+          "frame": "01_globe_initial.png",
+          "stage": "globe",
+          "zoom": 1.2983,
+          "mapZoom": 1.2983,
+          "fade": 1,
+          "cornerLum": 0.6,
+          "centerRGB": [
+            180,
+            198,
+            152
+          ],
+          "centerDeltaE_prev": 0.0
+        },
+        {
+          "frame": "02_zoom_in_01.png",
+          "stage": "globe",
+          "zoom": 1.5674,
+          "mapZoom": 1.6082,
+          "fade": 1,
+          "cornerLum": 9.0,
+          "centerRGB": [
+            81,
+            87,
+            67
+          ],
+          "centerDeltaE_prev": 39.08
+        },
+        {
+          "frame": "02_zoom_in_02.png",
+          "stage": "flat",
+          "zoom": 1.8463,
+          "mapZoom": 2.1563,
+          "fade": 0,
+          "cornerLum": 60.5,
+          "centerRGB": [
+            221,
+            223,
+            182
+          ],
+          "centerDeltaE_prev": 44.76
+        },
+        {
+          "frame": "03_flat.png",
+          "stage": "flat",
+          "zoom": 1.8463,
+          "mapZoom": 2.1563,
+          "fade": 0,
+          "cornerLum": 52.4,
+          "centerRGB": [
+            209,
+            212,
+            181
+          ],
+          "centerDeltaE_prev": 3.71
+        },
+        {
+          "frame": "04_back_globe.png",
+          "stage": "globe",
+          "zoom": 1.2983,
+          "mapZoom": 0.7211,
+          "fade": 1,
+          "cornerLum": 0.6,
+          "centerRGB": [
+            182,
+            199,
+            154
+          ],
+          "centerDeltaE_prev": 7.26
+        },
+        {
+          "frame": "05_day.png",
+          "stage": "globe",
+          "zoom": 1.2983,
+          "mapZoom": 0.7211,
+          "fade": 1,
+          "cornerLum": 0.6,
+          "centerRGB": [
+            185,
+            203,
+            166
+          ],
+          "centerDeltaE_prev": 2.51
+        },
+        {
+          "frame": "06_night.png",
+          "stage": "globe",
+          "zoom": 1.2983,
+          "mapZoom": 0.7211,
+          "fade": 1,
+          "cornerLum": 0.3,
+          "centerRGB": [
+            24,
+            28,
+            31
+          ],
+          "centerDeltaE_prev": 67.88
+        },
+        {
+          "frame": "07_globe_lat60.png",
+          "stage": "globe",
+          "zoom": 0.127,
+          "mapZoom": 0.7211,
+          "fade": 1,
+          "cornerLum": 1.5,
+          "centerRGB": [
+            150,
+            187,
+            159
+          ],
+          "centerDeltaE_prev": 58.82
+        },
+        {
+          "frame": "08_flat_lat60.png",
+          "stage": "flat",
+          "zoom": 0.666,
+          "mapZoom": 1.0311,
+          "fade": 0,
+          "cornerLum": 50.2,
+          "centerRGB": [
+            109,
+            196,
+            223
+          ],
+          "centerDeltaE_prev": 22.62
+        }
+      ],
+      "handoff": {
+        "from": "02_zoom_in_01.png",
+        "to": "02_zoom_in_02.png",
+        "centerDeltaE": 44.76,
+        "zoom3d": 1.5674,
+        "mapZoom": 2.1563,
+        "source": "probe"
+      },
+      "maxCenterJump": {
+        "deltaE": 67.88,
+        "frame": "06_night.png"
+      },
+      "flatPalette": {
+        "topColors": [
+          {
+            "rgb": [
+              104,
+              192,
+              224
+            ],
+            "share": 0.308,
+            "dE_land": 30.3,
+            "dE_ocean": 0.9,
+            "dE_route": 46.7,
+            "dE_casing": 57.0
+          },
+          {
+            "rgb": [
+              248,
+              248,
+              248
+            ],
+            "share": 0.024,
+            "dE_land": 10.6,
+            "dE_ocean": 24.9,
+            "dE_route": 33.9,
+            "dE_casing": 57.4
+          },
+          {
+            "rgb": [
+              96,
+              192,
+              224
+            ],
+            "share": 0.01,
+            "dE_land": 30.7,
+            "dE_ocean": 1.0,
+            "dE_route": 47.1,
+            "dE_casing": 57.2
+          }
+        ]
+      },
+      "probe": {
+        "available": true,
+        "loadedMs": 4672.0,
+        "frameMs": 133.4755,
+        "tier": "low",
+        "dayTextureWidth": 1024,
+        "dpr": 1,
+        "handoffZoom": 1.8463,
+        "mapZoomAtHandoffEvent": 1.6082,
+        "first2dFrameZoomError": -0.238,
+        "cameraConvergeFlatFrames": 2,
+        "postHandoffDriftZoom": 0.31,
+        "handoffs": 2,
+        "screencastError": null
+      },
+      "transition": {
+        "frameCount": 5,
+        "sufficientForPerFrame": false,
+        "spanMs": 4166,
+        "fps": 1.0,
+        "centerDeltaE": {
+          "peak": 15.08,
+          "median": 4.42
+        },
+        "bandDeltaE": {
+          "peak": 16.11
+        },
+        "centerShiftPx": {
+          "peak": 45.79,
+          "median": 6.89
+        },
+        "frames": [
+          {
+            "file": "000_1798157000664.jpg",
+            "t": 1798157000664,
+            "centerRGB": [
+              143,
+              154,
+              118
+            ],
+            "bandRGB": [
+              136,
+              157,
+              116
+            ],
+            "centerDeltaE_prev": null,
+            "bandDeltaE_prev": null,
+            "shift": null,
+            "centerLum": 30.3
+          },
+          {
+            "file": "001_1798157003830.jpg",
+            "t": 1798157003830,
+            "centerRGB": [
+              144,
+              156,
+              120
+            ],
+            "bandRGB": [
+              138,
+              158,
+              118
+            ],
+            "centerDeltaE_prev": 0.68,
+            "bandDeltaE_prev": 0.55,
+            "shift": {
+              "dx": 0.0,
+              "dy": 0.0,
+              "peak": 0.867
+            },
+            "centerLum": 31.1
+          },
+          {
+            "file": "002_1798157003914.jpg",
+            "t": 1798157003914,
+            "centerRGB": [
+              201,
+              208,
+              156
+            ],
+            "bandRGB": [
+              202,
+              210,
+              147
+            ],
+            "centerDeltaE_prev": 15.08,
+            "bandDeltaE_prev": 16.11,
+            "shift": {
+              "dx": 1.0,
+              "dy": -7.0,
+              "peak": 0.09
+            },
+            "centerLum": 59.9
+          },
+          {
+            "file": "003_1798157004547.jpg",
+            "t": 1798157004547,
+            "centerRGB": [
+              209,
+              216,
+              183
+            ],
+            "bandRGB": [
+              222,
+              216,
+              180
+            ],
+            "centerDeltaE_prev": 5.52,
+            "bandDeltaE_prev": 8.21,
+            "shift": {
+              "dx": -24.0,
+              "dy": 39.0,
+              "peak": 0.038
+            },
+            "centerLum": 66.1
+          },
+          {
+            "file": "004_1798157004830.jpg",
+            "t": 1798157004830,
+            "centerRGB": [
+              221,
+              223,
+              182
+            ],
+            "bandRGB": [
+              220,
+              216,
+              188
+            ],
+            "centerDeltaE_prev": 3.32,
+            "bandDeltaE_prev": 2.43,
+            "shift": {
+              "dx": 3.0,
+              "dy": 6.0,
+              "peak": 0.32
+            },
+            "centerLum": 71.5
+          }
+        ]
+      },
+      "fadeWindow": {
+        "samples": 6,
+        "first": 1,
+        "last": 0,
+        "monotoneNonIncreasing": true,
+        "collapsedToOneFrame": true,
+        "windowSpanMs": 3920,
+        "frameGapMs": {
+          "median": 624,
+          "max": 2581
+        },
+        "min": 0,
+        "max": 1
+      },
+      "handoffMetrics": {
+        "zoom3dAtHandoff": 1.8463,
+        "mapZoomAtHandoffEvent": 1.6082,
+        "first2dFrameZoomError": -0.238,
+        "cameraConvergeFrames": 2,
+        "postHandoffDriftZoom": 0.31,
+        "flatFrames": 6
+      },
+      "errors": [
+        "[boot] canvas 60s 未出现，重载一次"
+      ]
+    },
+    {
+      "viewport": "tablet1000x700",
+      "frames": [
+        {
+          "frame": "01_globe_initial.png",
+          "stage": "globe",
+          "zoom": 1.3821,
+          "mapZoom": 1.65,
+          "fade": 1,
+          "cornerLum": 0.0,
+          "centerRGB": [
+            180,
+            197,
+            152
+          ],
+          "centerDeltaE_prev": 0.0
+        },
+        {
+          "frame": "02_zoom_in_01.png",
+          "stage": "globe",
+          "zoom": 1.6646,
+          "mapZoom": 1.96,
+          "fade": 1,
+          "cornerLum": 33.6,
+          "centerRGB": [
+            187,
+            200,
+            152
+          ],
+          "centerDeltaE_prev": 1.74
+        },
+        {
+          "frame": "02_zoom_in_02.png",
+          "stage": "globe",
+          "zoom": 1.9604,
+          "mapZoom": 2.27,
+          "fade": 1,
+          "cornerLum": 14.3,
+          "centerRGB": [
+            150,
+            156,
+            119
+          ],
+          "centerDeltaE_prev": 12.31
+        },
+        {
+          "frame": "02_zoom_in_03.png",
+          "stage": "flat",
+          "zoom": 2.2735,
+          "mapZoom": 2.5835,
+          "fade": 0,
+          "cornerLum": 65.8,
+          "centerRGB": [
+            230,
+            225,
+            183
+          ],
+          "centerDeltaE_prev": 19.17
+        },
+        {
+          "frame": "03_flat.png",
+          "stage": "flat",
+          "zoom": 2.2735,
+          "mapZoom": 2.5835,
+          "fade": 0,
+          "cornerLum": 58.7,
+          "centerRGB": [
+            224,
+            220,
+            183
+          ],
+          "centerDeltaE_prev": 1.73
+        },
+        {
+          "frame": "04_back_globe.png",
+          "stage": "globe",
+          "zoom": 1.0284,
+          "mapZoom": 0.4512,
+          "fade": 1,
+          "cornerLum": 0.0,
+          "centerRGB": [
+            173,
+            195,
+            160
+          ],
+          "centerDeltaE_prev": 11.54
+        },
+        {
+          "frame": "05_day.png",
+          "stage": "globe",
+          "zoom": 1.0284,
+          "mapZoom": 0.4512,
+          "fade": 1,
+          "cornerLum": 0.0,
+          "centerRGB": [
+            174,
+            199,
+            171
+          ],
+          "centerDeltaE_prev": 2.6
+        },
+        {
+          "frame": "06_night.png",
+          "stage": "globe",
+          "zoom": 1.0284,
+          "mapZoom": 0.4512,
+          "fade": 1,
+          "cornerLum": 0.0,
+          "centerRGB": [
+            24,
+            28,
+            32
+          ],
+          "centerDeltaE_prev": 65.27
+        },
+        {
+          "frame": "07_globe_lat60.png",
+          "stage": "globe",
+          "zoom": -0.553,
+          "mapZoom": 0.4512,
+          "fade": 1,
+          "cornerLum": 0.0,
+          "centerRGB": [
+            124,
+            168,
+            160
+          ],
+          "centerDeltaE_prev": 49.87
+        },
+        {
+          "frame": "08_flat_lat60.png",
+          "stage": "flat",
+          "zoom": 0.2265,
+          "mapZoom": 0.7612,
+          "fade": 0,
+          "cornerLum": 52.3,
+          "centerRGB": [
+            110,
+            195,
+            223
+          ],
+          "centerDeltaE_prev": 15.51
+        }
+      ],
+      "handoff": {
+        "from": "02_zoom_in_02.png",
+        "to": "02_zoom_in_03.png",
+        "centerDeltaE": 19.17,
+        "zoom3d": 1.9604,
+        "mapZoom": 2.5835,
+        "source": "probe"
+      },
+      "maxCenterJump": {
+        "deltaE": 65.27,
+        "frame": "06_night.png"
+      },
+      "flatPalette": {
+        "topColors": [
+          {
+            "rgb": [
+              104,
+              192,
+              224
+            ],
+            "share": 0.287,
+            "dE_land": 30.3,
+            "dE_ocean": 0.9,
+            "dE_route": 46.7,
+            "dE_casing": 57.0
+          },
+          {
+            "rgb": [
+              248,
+              224,
+              192
+            ],
+            "share": 0.022,
+            "dE_land": 5.6,
+            "dE_ocean": 33.6,
+            "dE_route": 24.6,
+            "dE_casing": 50.9
+          },
+          {
+            "rgb": [
+              248,
+              248,
+              248
+            ],
+            "share": 0.014,
+            "dE_land": 10.6,
+            "dE_ocean": 24.9,
+            "dE_route": 33.9,
+            "dE_casing": 57.4
+          }
+        ]
+      },
+      "probe": {
+        "available": true,
+        "loadedMs": 3723.0,
+        "frameMs": 164.3124,
+        "tier": "medium",
+        "dayTextureWidth": 2048,
+        "dpr": 1,
+        "handoffZoom": 2.2735,
+        "mapZoomAtHandoffEvent": 2.27,
+        "first2dFrameZoomError": -0.003,
+        "cameraConvergeFlatFrames": 1,
+        "postHandoffDriftZoom": 0.31,
+        "handoffs": 2,
+        "screencastError": null
+      },
+      "transition": {
+        "frameCount": 2,
+        "sufficientForPerFrame": false,
+        "spanMs": 1767,
+        "fps": 0.6,
+        "centerDeltaE": {
+          "peak": 0.25,
+          "median": 0.25
+        },
+        "bandDeltaE": {
+          "peak": 0.25
+        },
+        "centerShiftPx": {
+          "peak": 0.0,
+          "median": 0.0
+        },
+        "frames": [
+          {
+            "file": "000_1798156547841.jpg",
+            "t": 1798156547841,
+            "centerRGB": [
+              194,
+              201,
+              155
+            ],
+            "bandRGB": [
+              206,
+              198,
+              156
+            ],
+            "centerDeltaE_prev": null,
+            "bandDeltaE_prev": null,
+            "shift": null,
+            "centerLum": 55.6
+          },
+          {
+            "file": "001_1798156549608.jpg",
+            "t": 1798156549608,
+            "centerRGB": [
+              195,
+              202,
+              156
+            ],
+            "bandRGB": [
+              207,
+              199,
+              157
+            ],
+            "centerDeltaE_prev": 0.25,
+            "bandDeltaE_prev": 0.25,
+            "shift": {
+              "dx": 0.0,
+              "dy": 0.0,
+              "peak": 0.929
+            },
+            "centerLum": 56.2
+          }
+        ]
+      },
+      "fadeWindow": {
+        "samples": 4,
+        "first": 1,
+        "last": 0,
+        "monotoneNonIncreasing": true,
+        "collapsedToOneFrame": true,
+        "windowSpanMs": 1853,
+        "frameGapMs": {
+          "median": 782,
+          "max": 982
+        },
+        "min": 0,
+        "max": 1
+      },
+      "handoffMetrics": {
+        "zoom3dAtHandoff": 2.2735,
+        "mapZoomAtHandoffEvent": 2.27,
+        "first2dFrameZoomError": -0.003,
+        "cameraConvergeFrames": 1,
+        "postHandoffDriftZoom": 0.31,
+        "flatFrames": 4
+      },
+      "errors": [
+        "[boot] canvas 60s 未出现，重载一次"
+      ]
+    }
+  ],
+  "consoleErrors": [
+    "[desktop1440x900] [boot] canvas 60s 未出现，重载一次",
+    "[tablet1000x700] [boot] canvas 60s 未出现，重载一次",
+    "[mobile390x844] [boot] canvas 60s 未出现，重载一次"
+  ],
+  "generatedAt": "2026-12-25T00:07:59.462Z"
+}

@@ -1,12 +1,18 @@
 # 探索页写实 3D 地球移植执行计划（星图地球 → Flutter）
 
+> **2026-12-24 边界修订**：2D 侧不再「沿用 GoMap」。全 App 2D 已改为参考项目的
+> 亮色 Storybook 样式，交接阈值/溶解/Pin 卡等口径由
+> `docs/explore-2d-storybook-handoff-plan.md` 接管。本文中「沿用 GoMap」「不改
+> `style_registry` / 样式家族」「不需要改 GoMap 样式」等表述（§0 边界②、§3 表格
+> `style_registry` 行、§9 决策 3）**以新计划为准**；3D 地球本体（B0–B6）仍按本文执行。
+
 | 项 | 值 |
 |---|---|
 | 状态 | **执行中**：B0 / B1a / B2 / B3 已完成（B0 的 C 路线 spike 按决策暂缓），B1b、B4、B5 待执行；代码目前只有 Web POC（`?globePoc=1`），尚未接入探索页（进度与偏差见 §11） |
 | 日期 | 2026-12-23 |
 | 参考源 | `D:\BaiduNetdiskDownload\星图地球-·-minimalist-3d-globe`（React 19 + Three.js 0.188，约 8,950 行 TS/GLSL） |
 | 目标 | `focustrail_flutter` 探索页（`lib/features/explore/`） |
-| 已确认边界 | ① 视觉基准 = 参考项目默认态 `cinematic + fusion`；② 放大后沿用现有 GoMap 2D 平面；③ 不沿用过往绘本插画地球规范与原型，重新来；④ 实现路线 = 路线 A（Flutter 原生分层保真，见 §0 补充核实）；⑤ `refLabels` 用 NE 50m 矢量国界替代，不启用 Esri 商业服务；⑥ 默认自动旋转开启，减少动态效果时关闭；⑦ 不做 5 个相机预设，仅保留默认全球态与「回到全球」 |
+| 已确认边界 | ① 视觉基准 = 参考项目默认态 `cinematic + fusion`；② 放大后进入 2D 平面，样式为**亮色 Storybook**（2026-12-24 由「沿用 GoMap」变更，见 `docs/explore-2d-storybook-handoff-plan.md`）；③ 不沿用过往绘本插画地球规范与原型，重新来；④ 实现路线 = 路线 A（Flutter 原生分层保真，见 §0 补充核实）；⑤ `refLabels` 用 NE 50m 矢量国界替代，不启用 Esri 商业服务；⑥ 默认自动旋转开启，减少动态效果时关闭；⑦ 不做 5 个相机预设，仅保留默认全球态与「回到全球」 |
 | 仓库约束 | Flutter 3.47.9 / Dart 3.13.7；`AGENTS.md` 分层边界与 WebView 3D 栈下线约定；`tool/run_gates.mjs` 门禁 |
 | 三端兼容结论 | **Android / iOS / Web 均可兼容，但 Web 需专项适配**（§5.7）；原稿遗漏 Web 端，且原「地球在 MapLibre 之下淡入」的交接方案在三端均不成立，本次已改为「MapLibre 常驻底层 + 地球层在上淡出」 |
 
@@ -149,7 +155,7 @@ camera: lat 26, lon 74, distance 3.68, FOV 40（GlobeViewport.tsx:96-100, 376）
 | `lib/features/explore/ui/explore_view.dart:131-160` | 直接挂 `TrailMap(mode: explore)` + 搜索胶囊 + 筛选 + 气泡 | 外层换成 `ExploreMapShell`：**`TrailMap` 常驻底层**，地球全套层与过渡层叠在其上；保留搜索胶囊、筛选、气泡与拖动让位逻辑 |
 | `lib/shared/map/trail_map.dart:423` | `minMaxZoomPreference: const MinMaxZoomPreference(2.0, 18.0)` | 仅 `TrailMapMode.explore` 放宽下限；其余 4 种模式不动 |
 | `lib/shared/map/trail_map.dart:498-543` | 探索页 `_initialCamera()` fit 全部路线（maxZoom 4.0）；`MapSession.instance.cameraFor(_ownerId)` 记忆相机 | 首次进入改为地球态；区域初始相机由交接写回；**明确重进探索页时 `MapSession` 记忆相机与地球态的优先级**（§5.4.1） |
-| `lib/shared/map/style_registry.dart:46` | `resolve({theme, focusMode})` 只返回 gomap（`vectorAttribution = 'OpenFreeMap © OpenMapTiles · Data from OpenStreetMap'`） | **不改**（2D 沿用 GoMap；因改成「地球在上淡出」，**也不需要改 GoMap 样式或移除其 `background` 层**） |
+| `lib/shared/map/style_registry.dart:46` | `resolve({theme, focusMode})` 只返回 gomap（`vectorAttribution = 'OpenFreeMap © OpenMapTiles · Data from OpenStreetMap'`） | **已改（2026-12-24）**：默认返回亮色 Storybook `storybook_light`（`MAP_STYLE_FAMILY=gomap` 回退）；细节见 `docs/explore-2d-storybook-handoff-plan.md` §4.1 |
 | `lib/shared/map/trail_map_layers.dart` | 自行 resolve 样式取 palette | **不改** |
 | `lib/features/explore/controller/explore_controller.dart` | `resetToGlobal` 走 MapLibre camera | 改为请求模式回 `GlobalGlobe`；`focusTarget` 在球体态可打断交接并飞往 |
 | `pubspec.yaml:60-72` | 资源清单无 `assets/globe/`、无 `shaders:` | 增加 `shaders:` 与 `assets/globe/`（B1a 已落地） |
@@ -174,7 +180,7 @@ camera: lat 26, lon 74, distance 3.68, FOV 40（GlobeViewport.tsx:96-100, 376）
 - 地球：NE2 海陆色、城市灯只在夜半球出现且呈细密网点而非糊块；晨昏线由金橙 → 玫瑰 → 钴蓝过渡；极点无放射状条纹，反经线无 1px 亮线。
 - 极光：南北磁纬椭圆带（6 条帘幕），四色光谱从下缘氮紫红 → 氧绿 → 青 → 氧红，有竖向射线与亚暴起伏，只增强夜半球；减少动态效果时静止但保留形态。
 - 行星带：三条薄丝带 + Cassini 缝，地球本影投在环上，环在球前/球后遮挡正确；720 尘粒与发丝轨道不抢戏。
-- **交接（审查修订，方向反转）**：`z < z_h − 0.35` 纯地球（地球层不透明覆盖在已就位的 MapLibre 之上）；`z_h − 0.35 ~ z_h + 0.35` 地球层按「空间装饰（星场/流星/银河）先退 → 极光/环/尘粒 → 大气外晕与球面随后退 → 光晕最后退」的顺序淡出，露出下方同中心的 GoMap 平面；`z > z_h + 0.35` 纯 GoMap；无 50/50 错位双影，反向缩放不闪烁。**注意**：外晕必须在球面退到 0 之前基本退完，避免蓝色加色光晕残留覆盖在奶油色 GoMap 上；此顺序仅因「地球在上、MapLibre 在下」才成立。
+- **交接（A7 定稿）**：`z < handoffZoom − 0.35` 纯地球（地球层不透明覆盖在已就位的 2D 之上）；`handoffZoom − 0.35 ≤ z < handoffZoom` 为预演带：空间装饰（星场/流星/银河）→ 极光/环/尘粒 → 大气外晕与云 → 球面 → 光晕按 `spaceKeep` 逐层时间平滑退出，同时把晨昏线/夜面/城市灯/方向光压到日面平涂；`z ≥ handoffZoom` 且 2D 就绪 → 同中心同尺度 `jumpTo` 后淡出地球。反向缩回 `handoffZoom − 0.35` 时溶解状态从 0 渐显（不瞬现）。**注意**：外晕在 `spaceKeep < 0.15` 前已基本退完，避免蓝色加色光晕残留覆盖在奶油色 Storybook 上；此顺序仅因「地球在上、平台视图在下」才成立。细节见 §5.4 与 `docs/globe-baseline/a7-report.md`。
 - 减少动态效果：关闭自动旋转、帘幕相位、尘粒、流星、闪烁；保留静态极光与星环。
 - 合规：NE 50m 国界叠层中不出现「台湾国界」，香港/澳门/台湾按中国规范表述（§7）。
 
@@ -238,17 +244,26 @@ ExploreMapShell（统一手势所有权 + 状态机）
 - 遮挡：把环按深度分成远半/近半两段，远半在球体层之前绘制、近半在球体层之后绘制；
 - 720 尘粒用固定种子 419931（`shaders.ts:1297`）生成 `aRadius/aAngle/aHeight/aSize/aPhase/aTint`，每帧按 `omega = 0.032 / r^1.5` 更新角度并投影，尺寸按 `4.6 / -mvPosition.z` 缩放。
 
-### 5.4 地球 ↔ 平面交接状态机（审查修订：MapLibre 常驻底层）
+### 5.4 地球 ↔ 平面交接状态机（A7 定稿：单侧回滞 + 时间平滑溶解）
+
+> **2026-12-25 A7 修订**：原「`z_h ± 0.35` 双侧带 + 按 zoom 直接算透明度」已废弃，
+> 改为**中心地表分辨率公式 + 单侧回滞 + 冻结式时间平滑溶解**。真源见
+> `docs/explore-2d-storybook-handoff-plan.md` §4.2 与 `docs/globe-baseline/a7-report.md`。
 
 | 状态 | 条件 | 渲染与手势 |
 |---|---|---|
-| `GlobalGlobe` | `z < z_h − 0.35` | 地球层不透明度 1.0，覆盖在已就位的 MapLibre 之上；地球层吃手势（单指旋转/双指缩放），MapLibre 相机随地球朝向同步 |
-| `Transition` | `z_h − 0.35 ≤ z ≤ z_h + 0.35` | 只一层吃手势；地球层按 §4.2 顺序淡出，MapLibre 相机同步，可反向打断 |
-| `RegionalMap` | `z > z_h + 0.35` | 地球层不透明度 0.0 且停止绘制；仅 GoMap 平面 + 现有路线气泡；MapLibre 吃手势 |
-| `Paused` | App 后台 / 页面不可见 | 停地球 ticker、停云/帘幕/尘粒/流星；双端调用 `pauseMap()`（Web 为 no-op，依赖浏览器后台节流） |
-| `StaticFallback` | shader / 纹理加载失败 | 静态地球位图 → MapOnly 全球视野（**Web 可进一步用 `setProjection('globe')` + `setSky()` 降级**，仅 Web 有效，§5.7） |
+| `globe`（含 `preHandoff` 预演带） | `z < handoffZoom` | 地球层不透明（`_fade=1`）；`spaceKeep` 目标 = `1 − smoothstep(z, handoff−0.35, handoff)`，逐帧 `1−exp(−k·dt)` 平滑；地球吃单指旋转/双指缩放，MapLibre `gestureRecognizers: {}` |
+| `flat` | `z ≥ handoffZoom` 且 2D 已就绪（样式 + 首帧） | 2D 相机先 `jumpTo` 到球体中心/等效 zoom，再淡出地球（300ms）；MapLibre 吃手势；探索/预览禁用 rotate/tilt |
+| 回 3D | `z ≤ handoffZoom − 0.35` | 按地图中心/zoom 反算球体距离；溶解状态先置 0 再渐显（星空/空间不瞬现） |
+| `paused` | App 后台 / 切 Tab | 停地球 ticker、停云/帘幕/尘粒/流星；2D 相机记忆到 `MapSession` |
+| `failed` | shader / 纹理加载失败或超时 | 不显示调试文字；同尺度切 2D（`TrailMap` 不可用时走离线示意） |
 
-`z_h` 由当前视口、球半径、中心纬度实时计算，不写死阈值。过渡曲线编排见 §4.2。另建议调用 `MapLibreMap.preWarm()`（官方文档称 Android 首图省约 170–480 ms、iOS 45–165 ms、Web 10–50 ms），覆盖地球→平面交接时的地图冷启动延迟，且不影响其余 4 种模式。
+`handoffZoom = clamp(clarityZoom, fitZoom + 0.35, fitZoom + 0.85)`，其中
+`fitZoom` 取首屏距离 `max(3.68, fit)` 的等效 zoom，`clarityZoom` 由 DPR 与 day 贴图
+宽度按 1:1 采样距离反算；`φ` 与球体相机统一夹 ±82。防抖：进入 2D 后 550ms 内不回地球，
+回地球后 750ms 内不再次进入；滚轮需 320ms 窗口累计 70px（或越过 `handoff + 0.25` 兜底）。
+首屏 2D 不挂载，`z ≥ handoff − 0.8` 时按当前球体位姿预热，未就绪时保持地球。
+`MapSession.preWarm()` 保留。
 
 #### 5.4.1 探索页产品交互闭环（审查补充，B4 必须定稿）
 
@@ -397,7 +412,7 @@ focustrail_flutter/
 **已确认（2026-12-23）**
 1. 视觉方向：不沿用过往绘本规范与原型，重新来。
 2. 视觉基准：参考项目默认态 `cinematic + fusion`（`App.tsx:62-78`，对拍锁定加载完成态）。
-3. 2D 平面：沿用现有 GoMap，不改样式家族。
+3. 2D 平面：~~沿用现有 GoMap，不改样式家族~~ → **2026-12-24 变更**：全 App 2D 统一为参考项目的亮色 Storybook（`storybook_light`），GoMap 仅作 `MAP_STYLE_FAMILY=gomap` 回退。
 4. 实现路线：路线 A（Flutter 原生分层保真），不走 WebView，不在主线引入原生 3D 引擎；保留 B0 后 `flutter_scene` 回路 spike。
 5. `refLabels`：用 NE 50m 矢量国界替代，不启用 Esri 商业服务；烘焙前做港澳台合规过滤。
 6. 自动旋转：默认开启，减少动态效果时关闭。
@@ -460,7 +475,7 @@ focustrail_flutter/
 | B1b 真机与 P0 收敛 | ⏳ 待执行 | — | Android/iOS 真机 ≥30 fps、反经线旋转走查、夜侧城市灯取色、锁定相机的同参重截 |
 | B2 极光与行星带 | ✅ 完成 | `docs/globe-baseline/b2b3-report.md`、`aurora_layer.dart`、`ring_belt_painter.dart` | 6 帘幕 + 环远/近半 + 720 尘粒 + 3 发丝弧；P1 近似；极光绘制在地球层之前（高纬残差见 §11.1） |
 | B3 空间背景与近似泛光 | ✅ 完成 | `docs/globe-baseline/b2b3-report.md`、`space_background_painter.dart`、`globe_halo_painter.dart` | 4200 星场（参考同种子重烘）、星云、4 流星、外晕 + 暗角；独立局部光晕层未实现（见 §11.1） |
-| B4 交接与探索页集成 | ⏳ 待执行 | — | `ExploreMapShell`、状态机、放宽 explore min zoom、地球态路线点位 |
+| B4 交接与探索页集成 | ✅ 完成（2026-12-25，A7） | `docs/globe-baseline/a7-report.md`、`explore_map_shell.dart`、`globe_transition.dart`、`globe_dissolve.dart` | 首屏 3D、按需挂载 2D、就绪门槛、550/750ms 防抖、时间平滑溶解、分档修正、autoRotate 暂停、失败回退、Pin 卡（2D+3D） |
 | B5 生产化与验收 | ⏳ 待执行 | — | NE 50m 国界叠层、资产分档/预热、特性开关、状态机 golden、Web 首屏预算 |
 
 **B2/B3 实测结论**：`drawVertices` 必须用 `BlendMode.srcOver` 才能保留顶点色；云层极区需淡出；海岸线必须由 water mask 主导；极光不做逐顶点遮挡剔除，改为整体绘制在地球之前。以上均已回写到代码与报告，后续批次不要重复踩坑。

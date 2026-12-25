@@ -45,7 +45,7 @@ FocusTrail（专注山径）是一款把「专注」变成「徒步旅行」的�
 |---|---|
 | 成就定义 | `assets/data/achievements.json`，6 枚静态目录 |
 | 计算 | `domain/services/achievement_engine.dart`，按 `id` 硬编码 5 种计数 |
-| 展示 | `features/collection/ui/achievement_book_view.dart`，平铺卡片 + 进度条 |
+| 展示 | Flutter：`features/journal/ui/passport/`（7 页贴纸手帐）；旧 Web：`features/collection/ui/achievement_book_view.dart`（平铺卡片，v1 冻结） |
 | 持久化 | 进度纯派生，不落库；**没有解锁时间** |
 | 数据源 | 会话、trek、连续天数、奇遇、纪念品、手记、照片均已有 |
 
@@ -156,3 +156,22 @@ FocusTrail（专注山径）是一款把「专注」变成「徒步旅行」的�
 - 稀有度、隐藏成就、总完成度
 - 解锁纪念卡与分享图
 - 成就与 CozyRoom 装饰、纪念品奖励打通
+
+---
+
+## 9. 展示：贴纸手帐（7 页）
+
+Flutter 的「旅记 → 成就」分段使用独立的贴纸手帐：
+
+| 项 | 说明 |
+|---|---|
+| 结构 | 1 页牛皮纸扉页目录 + 6 页内页；内页按 `kJournalAchievementDefinitions` 顺序每 4 枚一页，2×2 大贴纸 |
+| 入口 | 底部 Tab「旅记」→ 分段「成就」；分段标签带可领取数量角标 |
+| 翻页 | 左右滑动、页码行两端箭头、7 个圆点；初始落在首个可领取页 |
+| 贴纸 | 复用 `assets/journal/stickers/ach-*.png`；锁定去饱和、可领取呼吸+星芒、刚领取弹跳 |
+| 详情 | 点击贴纸打开详情卡：条件、进度、收录日期、奖励样品、领取/去创作台/导出单图 PNG |
+| 封面 | 统计便签（专注时长/徒步/手记/完成百分比）、可揭开提醒、24 枚 6 页目录 |
+| 导出 | 「存此页」导出当前页 PNG；详情「导出单图 PNG」导出单枚透明底贴纸，不计入导出类成就 |
+| 配色 | 成就页始终浅色纸张（不随深色主题变暗），外层顶栏/底栏仍用全局深色 token |
+
+实现与验收细节见 `docs/achievement-passport-redesign-execution-plan.md`。

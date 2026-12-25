@@ -1,0 +1,738 @@
+{
+  "cases": [
+    {
+      "viewport": "440x900",
+      "lat": 26,
+      "dpr": 1,
+      "dayTextureWidth": 4096,
+      "initialDistance": 6.2,
+      "fitZoom": 1.391,
+      "clarityDistance": 2.705,
+      "clarityZoom": 3.0,
+      "clarityHandoffZoom": 2.241,
+      "residualBoundZoom": 2.241,
+      "handoffZoom": 2.241,
+      "handoffDistance": 3.885,
+      "center5ResidualPx": 1.72,
+      "budgetReachable": true,
+      "points": [
+        {
+          "dlat": 5,
+          "dlon": 5,
+          "dx": 1.67,
+          "dy": -0.39,
+          "dist": 1.72
+        },
+        {
+          "dlat": 10,
+          "dlon": 5,
+          "dx": 3.58,
+          "dy": -4.07,
+          "dist": 5.42
+        },
+        {
+          "dlat": 20,
+          "dlon": 5,
+          "dx": 8.22,
+          "dy": -24.02,
+          "dist": 25.39
+        },
+        {
+          "dlat": 30,
+          "dlon": 5,
+          "dx": 13.67,
+          "dy": -70.33,
+          "dist": 71.64
+        },
+        {
+          "dlat": 5,
+          "dlon": 10,
+          "dx": 3.78,
+          "dy": 1.32,
+          "dist": 4.0
+        },
+        {
+          "dlat": 10,
+          "dlon": 10,
+          "dx": 7.56,
+          "dy": -2.57,
+          "dist": 7.99
+        },
+        {
+          "dlat": 20,
+          "dlon": 10,
+          "dx": 16.75,
+          "dy": -22.92,
+          "dist": 28.39
+        },
+        {
+          "dlat": 30,
+          "dlon": 10,
+          "dx": 27.56,
+          "dy": -69.57,
+          "dist": 74.83
+        },
+        {
+          "dlat": 5,
+          "dlon": 20,
+          "dx": 10.97,
+          "dy": 7.99,
+          "dist": 13.57
+        },
+        {
+          "dlat": 10,
+          "dlon": 20,
+          "dx": 18.25,
+          "dy": 3.31,
+          "dist": 18.55
+        },
+        {
+          "dlat": 20,
+          "dlon": 20,
+          "dx": 35.98,
+          "dy": -18.59,
+          "dist": 40.5
+        },
+        {
+          "dlat": 30,
+          "dlon": 20,
+          "dx": 56.91,
+          "dy": -66.62,
+          "dist": 87.62
+        },
+        {
+          "dlat": 5,
+          "dlon": 30,
+          "dx": 24.58,
+          "dy": 18.55,
+          "dist": 30.79
+        },
+        {
+          "dlat": 10,
+          "dlon": 30,
+          "dx": 34.84,
+          "dy": 12.62,
+          "dist": 37.06
+        },
+        {
+          "dlat": 20,
+          "dlon": 30,
+          "dx": 59.91,
+          "dy": -11.7,
+          "dist": 61.04
+        },
+        {
+          "dlat": 30,
+          "dlon": 30,
+          "dx": 89.68,
+          "dy": -61.89,
+          "dist": 108.96
+        }
+      ],
+      "center5Max": 1.72,
+      "outer30": 108.96
+    },
+    {
+      "viewport": "1440x900",
+      "lat": 26,
+      "dpr": 1,
+      "dayTextureWidth": 4096,
+      "initialDistance": 3.68,
+      "fitZoom": 2.347,
+      "clarityDistance": 2.705,
+      "clarityZoom": 3.0,
+      "clarityHandoffZoom": 3.0,
+      "residualBoundZoom": 2.993,
+      "handoffZoom": 2.993,
+      "handoffDistance": 2.713,
+      "center5ResidualPx": 3.0,
+      "budgetReachable": true,
+      "points": [
+        {
+          "dlat": 5,
+          "dlon": 5,
+          "dx": 2.9,
+          "dy": -0.76,
+          "dist": 3.0
+        },
+        {
+          "dlat": 10,
+          "dlon": 5,
+          "dx": 6.25,
+          "dy": -7.38,
+          "dist": 9.67
+        },
+        {
+          "dlat": 20,
+          "dlon": 5,
+          "dx": 14.45,
+          "dy": -43.93,
+          "dist": 46.25
+        },
+        {
+          "dlat": 30,
+          "dlon": 5,
+          "dx": 24.02,
+          "dy": -128.74,
+          "dist": 130.96
+        },
+        {
+          "dlat": 5,
+          "dlon": 10,
+          "dx": 6.75,
+          "dy": 1.97,
+          "dist": 7.04
+        },
+        {
+          "dlat": 10,
+          "dlon": 10,
+          "dx": 13.35,
+          "dy": -5.11,
+          "dist": 14.3
+        },
+        {
+          "dlat": 20,
+          "dlon": 10,
+          "dx": 29.57,
+          "dy": -42.48,
+          "dist": 51.75
+        },
+        {
+          "dlat": 30,
+          "dlon": 10,
+          "dx": 48.49,
+          "dy": -127.91,
+          "dist": 136.79
+        },
+        {
+          "dlat": 5,
+          "dlon": 20,
+          "dx": 20.88,
+          "dy": 12.55,
+          "dist": 24.36
+        },
+        {
+          "dlat": 10,
+          "dlon": 20,
+          "dx": 33.39,
+          "dy": 3.7,
+          "dist": 33.59
+        },
+        {
+          "dlat": 20,
+          "dlon": 20,
+          "dx": 64.24,
+          "dy": -36.84,
+          "dist": 74.05
+        },
+        {
+          "dlat": 30,
+          "dlon": 20,
+          "dx": 100.48,
+          "dy": -124.68,
+          "dist": 160.13
+        },
+        {
+          "dlat": 5,
+          "dlon": 30,
+          "dx": 48.52,
+          "dy": 28.95,
+          "dist": 56.5
+        },
+        {
+          "dlat": 10,
+          "dlon": 30,
+          "dx": 65.71,
+          "dy": 17.4,
+          "dist": 67.98
+        },
+        {
+          "dlat": 20,
+          "dlon": 30,
+          "dx": 108.41,
+          "dy": -27.99,
+          "dist": 111.96
+        },
+        {
+          "dlat": 30,
+          "dlon": 30,
+          "dx": 159.08,
+          "dy": -119.58,
+          "dist": 199.01
+        }
+      ],
+      "center5Max": 3.0,
+      "outer30": 199.01
+    },
+    {
+      "viewport": "390x844",
+      "lat": 26,
+      "dpr": 1,
+      "dayTextureWidth": 2048,
+      "initialDistance": 6.2,
+      "fitZoom": 1.298,
+      "clarityDistance": 4.197,
+      "clarityZoom": 2.0,
+      "clarityHandoffZoom": 2.0,
+      "residualBoundZoom": 2.148,
+      "handoffZoom": 2.0,
+      "handoffDistance": 4.197,
+      "center5ResidualPx": 1.45,
+      "budgetReachable": true,
+      "points": [
+        {
+          "dlat": 5,
+          "dlon": 5,
+          "dx": 1.41,
+          "dy": -0.32,
+          "dist": 1.45
+        },
+        {
+          "dlat": 10,
+          "dlon": 5,
+          "dx": 3.02,
+          "dy": -3.41,
+          "dist": 4.55
+        },
+        {
+          "dlat": 20,
+          "dlon": 5,
+          "dx": 6.91,
+          "dy": -20.07,
+          "dist": 21.23
+        },
+        {
+          "dlat": 30,
+          "dlon": 5,
+          "dx": 11.49,
+          "dy": -58.74,
+          "dist": 59.86
+        },
+        {
+          "dlat": 5,
+          "dlon": 10,
+          "dx": 3.17,
+          "dy": 1.13,
+          "dist": 3.37
+        },
+        {
+          "dlat": 10,
+          "dlon": 10,
+          "dx": 6.36,
+          "dy": -2.11,
+          "dist": 6.7
+        },
+        {
+          "dlat": 20,
+          "dlon": 10,
+          "dx": 14.08,
+          "dy": -19.11,
+          "dist": 23.73
+        },
+        {
+          "dlat": 30,
+          "dlon": 10,
+          "dx": 23.17,
+          "dy": -58.07,
+          "dist": 62.52
+        },
+        {
+          "dlat": 5,
+          "dlon": 20,
+          "dx": 9.11,
+          "dy": 6.83,
+          "dist": 11.38
+        },
+        {
+          "dlat": 10,
+          "dlon": 20,
+          "dx": 15.25,
+          "dy": 2.93,
+          "dist": 15.53
+        },
+        {
+          "dlat": 20,
+          "dlon": 20,
+          "dx": 30.18,
+          "dy": -15.33,
+          "dist": 33.85
+        },
+        {
+          "dlat": 30,
+          "dlon": 20,
+          "dx": 47.81,
+          "dy": -55.44,
+          "dist": 73.21
+        },
+        {
+          "dlat": 5,
+          "dlon": 30,
+          "dx": 20.27,
+          "dy": 15.87,
+          "dist": 25.74
+        },
+        {
+          "dlat": 10,
+          "dlon": 30,
+          "dx": 28.96,
+          "dy": 10.96,
+          "dist": 30.97
+        },
+        {
+          "dlat": 20,
+          "dlon": 30,
+          "dx": 50.13,
+          "dy": -9.29,
+          "dist": 50.99
+        },
+        {
+          "dlat": 30,
+          "dlon": 30,
+          "dx": 75.28,
+          "dy": -51.21,
+          "dist": 91.05
+        }
+      ],
+      "center5Max": 1.45,
+      "outer30": 91.05
+    },
+    {
+      "viewport": "1000x700",
+      "lat": 26,
+      "dpr": 1,
+      "dayTextureWidth": 2048,
+      "initialDistance": 3.68,
+      "fitZoom": 1.985,
+      "clarityDistance": 3.652,
+      "clarityZoom": 2.0,
+      "clarityHandoffZoom": 2.335,
+      "residualBoundZoom": 2.835,
+      "handoffZoom": 2.335,
+      "handoffDistance": 3.103,
+      "center5ResidualPx": 1.87,
+      "budgetReachable": true,
+      "points": [
+        {
+          "dlat": 5,
+          "dlon": 5,
+          "dx": 1.81,
+          "dy": -0.45,
+          "dist": 1.87
+        },
+        {
+          "dlat": 10,
+          "dlon": 5,
+          "dx": 3.9,
+          "dy": -4.53,
+          "dist": 5.97
+        },
+        {
+          "dlat": 20,
+          "dlon": 5,
+          "dx": 8.98,
+          "dy": -26.84,
+          "dist": 28.3
+        },
+        {
+          "dlat": 30,
+          "dlon": 5,
+          "dx": 14.93,
+          "dy": -78.65,
+          "dist": 80.05
+        },
+        {
+          "dlat": 5,
+          "dlon": 10,
+          "dx": 4.17,
+          "dy": 1.32,
+          "dist": 4.37
+        },
+        {
+          "dlat": 10,
+          "dlon": 10,
+          "dx": 8.29,
+          "dy": -3.01,
+          "dist": 8.81
+        },
+        {
+          "dlat": 20,
+          "dlon": 10,
+          "dx": 18.35,
+          "dy": -25.8,
+          "dist": 31.66
+        },
+        {
+          "dlat": 30,
+          "dlon": 10,
+          "dx": 30.13,
+          "dy": -78.0,
+          "dist": 83.62
+        },
+        {
+          "dlat": 5,
+          "dlon": 20,
+          "dx": 12.54,
+          "dy": 8.21,
+          "dist": 14.99
+        },
+        {
+          "dlat": 10,
+          "dlon": 20,
+          "dx": 20.39,
+          "dy": 2.88,
+          "dist": 20.6
+        },
+        {
+          "dlat": 20,
+          "dlon": 20,
+          "dx": 39.66,
+          "dy": -21.76,
+          "dist": 45.24
+        },
+        {
+          "dlat": 30,
+          "dlon": 20,
+          "dx": 62.35,
+          "dy": -75.47,
+          "dist": 97.89
+        },
+        {
+          "dlat": 5,
+          "dlon": 30,
+          "dx": 28.71,
+          "dy": 19.0,
+          "dist": 34.43
+        },
+        {
+          "dlat": 10,
+          "dlon": 30,
+          "dx": 39.63,
+          "dy": 12.12,
+          "dist": 41.45
+        },
+        {
+          "dlat": 20,
+          "dlon": 30,
+          "dx": 66.56,
+          "dy": -15.39,
+          "dist": 68.31
+        },
+        {
+          "dlat": 30,
+          "dlon": 30,
+          "dx": 98.53,
+          "dy": -71.44,
+          "dist": 121.7
+        }
+      ],
+      "center5Max": 1.87,
+      "outer30": 121.7
+    },
+    {
+      "viewport": "440x900",
+      "lat": 60,
+      "dpr": 1,
+      "dayTextureWidth": 4096,
+      "initialDistance": 6.2,
+      "fitZoom": 0.545,
+      "clarityDistance": 1.948,
+      "clarityZoom": 3.0,
+      "clarityHandoffZoom": 1.395,
+      "residualBoundZoom": 0.984,
+      "handoffZoom": 0.984,
+      "handoffDistance": 4.835,
+      "center5ResidualPx": 3.0,
+      "budgetReachable": true,
+      "points": [
+        {
+          "dlat": 5,
+          "dlon": 5,
+          "dx": 2.21,
+          "dy": -2.03,
+          "dist": 3.0
+        },
+        {
+          "dlat": 10,
+          "dlon": 5,
+          "dx": 4.5,
+          "dy": -11.34,
+          "dist": 12.2
+        },
+        {
+          "dlat": 20,
+          "dlon": 5,
+          "dx": 9.26,
+          "dy": -71.69,
+          "dist": 72.29
+        },
+        {
+          "dlat": 30,
+          "dlon": 5,
+          "dx": 14.07,
+          "dy": -138.36,
+          "dist": 139.07
+        },
+        {
+          "dlat": 5,
+          "dlon": 10,
+          "dx": 4.52,
+          "dy": -0.71,
+          "dist": 4.57
+        },
+        {
+          "dlat": 10,
+          "dlon": 10,
+          "dx": 9.07,
+          "dy": -10.28,
+          "dist": 13.72
+        },
+        {
+          "dlat": 20,
+          "dlon": 10,
+          "dx": 18.57,
+          "dy": -71.17,
+          "dist": 73.56
+        },
+        {
+          "dlat": 30,
+          "dlon": 10,
+          "dx": 28.13,
+          "dy": -138.36,
+          "dist": 141.19
+        },
+        {
+          "dlat": 5,
+          "dlon": 20,
+          "dx": 9.87,
+          "dy": 4.52,
+          "dist": 10.85
+        },
+        {
+          "dlat": 10,
+          "dlon": 20,
+          "dx": 18.8,
+          "dy": -6.12,
+          "dist": 19.77
+        },
+        {
+          "dlat": 20,
+          "dlon": 20,
+          "dx": 37.44,
+          "dy": -69.13,
+          "dist": 78.62
+        },
+        {
+          "dlat": 30,
+          "dlon": 20,
+          "dx": 56.26,
+          "dy": -138.36,
+          "dist": 149.36
+        },
+        {
+          "dlat": 5,
+          "dlon": 30,
+          "dx": 16.84,
+          "dy": 13.0,
+          "dist": 21.27
+        },
+        {
+          "dlat": 10,
+          "dlon": 30,
+          "dx": 29.81,
+          "dy": 0.65,
+          "dist": 29.82
+        },
+        {
+          "dlat": 20,
+          "dlon": 30,
+          "dx": 56.92,
+          "dy": -65.81,
+          "dist": 87.01
+        },
+        {
+          "dlat": 30,
+          "dlon": 30,
+          "dx": 84.4,
+          "dy": -138.36,
+          "dist": 162.07
+        }
+      ],
+      "center5Max": 3.0,
+      "outer30": 162.07
+    }
+  ],
+  "latitudeSweep": [
+    {
+      "lat": 0.0,
+      "fitZoom": 1.545,
+      "handoffZoom": 2.395,
+      "handoffDistance": 3.885,
+      "center5ResidualPx": 0.35,
+      "budgetReachable": true
+    },
+    {
+      "lat": 26.0,
+      "fitZoom": 1.391,
+      "handoffZoom": 2.241,
+      "handoffDistance": 3.885,
+      "center5ResidualPx": 1.72,
+      "budgetReachable": true
+    },
+    {
+      "lat": 40.0,
+      "fitZoom": 1.16,
+      "handoffZoom": 2.01,
+      "handoffDistance": 3.885,
+      "center5ResidualPx": 2.45,
+      "budgetReachable": true
+    },
+    {
+      "lat": 50.0,
+      "fitZoom": 0.907,
+      "handoffZoom": 1.724,
+      "handoffDistance": 3.952,
+      "center5ResidualPx": 3.0,
+      "budgetReachable": true
+    },
+    {
+      "lat": 60.0,
+      "fitZoom": 0.545,
+      "handoffZoom": 0.984,
+      "handoffDistance": 4.835,
+      "center5ResidualPx": 3.0,
+      "budgetReachable": true
+    },
+    {
+      "lat": 65.0,
+      "fitZoom": 0.302,
+      "handoffZoom": 0.652,
+      "handoffDistance": 5.08,
+      "center5ResidualPx": 3.36,
+      "budgetReachable": false
+    },
+    {
+      "lat": 70.0,
+      "fitZoom": -0.003,
+      "handoffZoom": 0.347,
+      "handoffDistance": 5.08,
+      "center5ResidualPx": 4.24,
+      "budgetReachable": false
+    },
+    {
+      "lat": 75.0,
+      "fitZoom": -0.405,
+      "handoffZoom": -0.055,
+      "handoffDistance": 5.08,
+      "center5ResidualPx": 5.92,
+      "budgetReachable": false
+    },
+    {
+      "lat": 82.0,
+      "fitZoom": -1.3,
+      "handoffZoom": -0.95,
+      "handoffDistance": 5.08,
+      "center5ResidualPx": 6.56,
+      "budgetReachable": false
+    }
+  ]
+}

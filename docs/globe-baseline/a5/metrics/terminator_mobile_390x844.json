@@ -1,0 +1,61 @@
+{
+  "viewport": "mobile",
+  "state": "terminator",
+  "distance": 3.05,
+  "ref": {
+    "file": "docs\\globe-baseline\\hw-v2\\terminator_mobile_390x844.png",
+    "width": 390,
+    "height": 844,
+    "center": [
+      195.0,
+      422.0
+    ],
+    "radius": 402.3853314993251,
+    "disc_pixels": 301104,
+    "mean_rgb": [
+      0.4697680639819151,
+      0.5366244377554756,
+      0.49237014323230793
+    ],
+    "mean_luma": 0.5192156126265799,
+    "mean_sat": 0.41181475119430494,
+    "p05_luma": 0.2784539607843138,
+    "p50_luma": 0.5241380392156862,
+    "p95_luma": 0.770430666666666,
+    "dark_frac_lt_0.08": 0.0015974547000371965,
+    "bright_frac_gt_0.9": 0.006755141080822573,
+    "inner_luma_r_le_0.55": 0.524865993778672,
+    "outer_luma_r_gt_0.55": 0.5138673877690298
+  },
+  "cur": {
+    "file": "docs\\globe-baseline\\a5\\poc\\terminator_mobile_390x844.png",
+    "width": 390,
+    "height": 844,
+    "center": [
+      195.0,
+      422.0
+    ],
+    "radius": 402.3853314993251,
+    "disc_pixels": 301104,
+    "mean_rgb": [
+      0.5031492603948315,
+      0.55686228925911,
+      0.4975062358757633
+    ],
+    "mean_luma": 0.5411573922683479,
+    "mean_sat": 0.368213878610809,
+    "p05_luma": 0.3028478431372549,
+    "p50_luma": 0.5383,
+    "p95_luma": 0.7999058823529411,
+    "dark_frac_lt_0.08": 0.0003653222806737871,
+    "bright_frac_gt_0.9": 0.0063466443487964295,
+    "inner_luma_r_le_0.55": 0.5461173112817415,
+    "outer_luma_r_gt_0.55": 0.5364627068223854
+  },
+  "compare": {
+    "aligned": true,
+    "mean_abs_rgb_diff": 0.09521835028359255,
+    "mean_abs_luma_diff": 0.08636188614656234,
+    "luma_corr": 0.7185924127611701
+  }
+}

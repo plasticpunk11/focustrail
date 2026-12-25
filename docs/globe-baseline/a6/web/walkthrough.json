@@ -1,0 +1,22 @@
+{
+  "errors": [
+    "[requestfailed] https://s3.amazonaws.com/elevation-tiles-prod/terrarium/3/4/4.png net::ERR_ABORTED",
+    "[requestfailed] https://s3.amazonaws.com/elevation-tiles-prod/terrarium/3/5/4.png net::ERR_ABORTED",
+    "[requestfailed] https://s3.amazonaws.com/elevation-tiles-prod/terrarium/3/3/5.png net::ERR_ABORTED",
+    "[requestfailed] https://s3.amazonaws.com/elevation-tiles-prod/terrarium/3/4/5.png net::ERR_ABORTED",
+    "[requestfailed] https://s3.amazonaws.com/elevation-tiles-prod/terrarium/3/5/5.png net::ERR_ABORTED",
+    "[requestfailed] https://s3.amazonaws.com/elevation-tiles-prod/terrarium/3/4/2.png net::ERR_ABORTED",
+    "[requestfailed] https://s3.amazonaws.com/elevation-tiles-prod/terrarium/3/5/3.png net::ERR_ABORTED",
+    "[requestfailed] https://s3.amazonaws.com/elevation-tiles-prod/terrarium/3/3/2.png net::ERR_ABORTED",
+    "[requestfailed] https://s3.amazonaws.com/elevation-tiles-prod/terrarium/3/5/2.png net::ERR_ABORTED",
+    "[requestfailed] https://s3.amazonaws.com/elevation-tiles-prod/terrarium/3/4/1.png net::ERR_ABORTED",
+    "[requestfailed] https://s3.amazonaws.com/elevation-tiles-prod/terrarium/3/3/1.png net::ERR_ABORTED",
+    "[requestfailed] https://s3.amazonaws.com/elevation-tiles-prod/terrarium/3/5/1.png net::ERR_ABORTED"
+  ],
+  "summary": {
+    "canvases": 1,
+    "maplibre": 1,
+    "webgl": true
+  },
+  "outDir": "D:\\Download\\focustrail\\docs\\globe-baseline\\a6\\web"
+}

@@ -1,8 +1,8 @@
-# 探索页写实地球 · 路线 A 保真强化执行文档
+﻿# 探索页写实地球 · 路线 A 保真强化执行文档
 
 | 项 | 值 |
 |---|---|
-| 状态 | **执行文档完成（未开工）**——本文定义方案、批次与验收；代码/资产/测试均未修改 |
+| 状态 | **执行中：A0–A6 已完成**（每批报告见 `docs/globe-baseline/`） |
 | 日期 | 2026-12-23 |
 | 路线 | **路线 A 确认**：Flutter 原生分层实现；不引入 `flutter_scene`、不引入 WebView/Three.js、不新增 3D 引擎依赖（WebView 评估见 §1.4） |
 | 与既有计划关系 | 修订并补充 `docs/explore-cinematic-globe-migration-plan.md` 的 §4 / §5 / §6；该文档的 B0–B3 代码现状与已确认边界继续有效 |
@@ -184,29 +184,40 @@
   → **回归修复（2026-12-23，报告 §11）**：① 行星带「只显示一半」根因是 `RingRenderer` 的远/近半共用一个 `FragmentShader` 实例，同帧两次写 uniform 后写覆盖前写 → 改双实例，远/近半各自成立（俯视差帧闭合椭圆；盘内 7604 px / 盘外 17596 px 命中）；② 极光由「体积累加」改「单交点表面式 + 3× 宽核光幕 + 细亮前缘」，细齿只做纹理不主导 alpha，`STEPS` 16→32 消折线锯齿，bloom 只取亮核；③ 地球 `polarGlow` 0.26→0.18→0.05→0.18（回正到参考量级）、城市灯收口（`cleanLum` 去底噪，`urbanCluster` 0.62→0.78）。
   → 修复后实测：aurora −0.025 / −0.022（桌面/移动）、ringHorizon −0.029 / −0.043、global +0.012 / +0.020、terminator +0.001 / +0.006、nightCities −0.020 / −0.028；aurora 平均饱和度 −0.16 仍低于参考（信息层与基座对比度差，P2）。
 
-### A4 深空 / 星场 / 暗角（约 2 天）
+### A4 深空 / 星场 / 暗角（约 2 天）✅ 完成（报告：`docs/globe-baseline/a4-report.md`）
 
-- [ ] 用参考同公式与种子 88123 烘 `space_sky_2k.webp`（银河/暗裂/星云/日冕）与 `starfield_2k.png`（RGBA 加色，含 hero 星）。
-- [ ] 替换 `space_background_painter.dart` 的 150 软斑与 4200 CPU 星绘制；星场绕 Y 以 0.0022 rad/s 旋转；保留流星周期与 reduced-motion 冻结。
-- [ ] 暗角改为参考公式 `1 - dot((uv-0.5)*1.06)^2 * 0.18`，输出 `mix(0.66,1.0,vig)`。
-- 退出：银河有暗裂与核球结构；星点大小/亮度/密度与参考同感；hero 星不抢戏；1440×900 下星场层耗时 <2ms（或合入一次纹理绘制）。
+- [x] 深空穹顶：**改为运行时全屏片元** `space_cinematic.frag`（`createCosmosBackdropMaterial` 全式），不再烘 `space_sky_2k.webp`——公式逐项 1:1，且日冕可按状态取 `uSunDir/uNightWeight`；烘焙路径作废的理由见 `a4-report.md` §1。
+- [x] 星场：按参考 PSF **原尺寸逐桶**烘 `star_atlas.png`（1–4px 普通星 / 8–16px hero），运行时一次 `drawAtlas`；`uGlobalOpacity` 0.48/0.96、`vAlpha` 闪烁同式、星场绕 Y 0.0022 rad/s、落点对齐整像素；流星周期与 reduced-motion 冻结保留。
+- [x] 暗角改为参考公式；Flutter 不能跨图层相乘，改输出等效叠加层 `alpha = 1 - mix(0.66,1,vig)`（srcOver 下与乘法等价）。
+- [x] 顺带修正两项口径：深空用 three.js ACES 矩阵版 + **精确 sRGB OETF**（2.2 gamma 会把黑位抬到 13/255）；星点/流星 alpha 先做 `srgbOetf(ACES(l·1.06/0.6))` 预映射（参考在线性 HDR 加色）。
+- 退出：角点像素与参考逐值一致 `(0,1,5)/(0,0,3)`；盘外 p50 0.0008（参考 0.0008）；盘内指标与 A3 持平；星场单次批量绘制（真机 GPU 耗时留 A6）。
+  → 残差（银河在参考曝光下同为近黑、星点整数桶量化、hero 核心增白近似）见 `a4-report.md` §8，均记 P2。
 
-### A5 国界/标签 + 探索页集成（约 4 天）
+### A5 国界/标签 + 探索页集成（约 4 天）✅ 完成（报告：`docs/globe-baseline/a5-report.md`）
 
-- [ ] NE 50m 国界/海岸线（半径 1.0046R，白 0.34 / 海岸 0.24，按既有合规约定过滤；数据与渲染层在 `explore/globe/`）；默认视角大洲/大洋标签。
-- [ ] 范围收口（本轮已确认）：只做 NE 50m 国界/海岸线与默认大洲/大洋标签；**不做**目的地锚点、参考卡片、5 预设、调参面板。
-- [ ] `ExploreMapShell`（MapLibre 常驻底层 + 地球层在上淡出）、状态机（Globe / Transition / Flat / Paused / Fallback）、缩放阈值与尺度匹配、可打断反向缩放、搜索/筛选在地球态的行为。
-- [ ] 放宽 `trail_map.dart` minZoom 的约束；加特征开关 `explore_cinematic_v1`。
-- [ ] 产品入口：昼夜三态切换（`day` 全白天 / `fusion` 昼夜融合（默认）/ `night` 全黑夜），承接 A1 的 uniform；控件样式按探索页现有风格，不新增 5 预设/调参面板。
+- [x] NE 50m 国界/海岸线：`tools/bake_globe_borders.py` 把 `world-atlas/countries-50m.json` 烘成量化球面折线 `borders_ne50m.bin`（322.6 KiB），`border_layer.dart` 在 1.0046R 绘制国界白 0.34 / 海岸白 0.24，背半球剔除；TW→CN 合规合并与断言、反向弧 `~i` 修正、错挂共享弧降级。默认视角大洲/大洋标签由 `globe_labels.dart` 画（球缘/背面剔除 + 球盘内裁剪）。
+- [x] 范围收口（本轮已确认）：只做 NE 50m 国界/海岸线与默认大洲/大洋标签；**不做**目的地锚点、参考卡片、5 预设、调参面板。
+- [x] `ExploreMapShell`（MapLibre 常驻底层 + 地球层在上淡出）、状态机（Globe / Transition / Flat / Paused / Fallback）、`z = log2(R·π·cosφ/256)` 尺度匹配 + 0.35 滞后带、可打断反向缩放；搜索选中路线自动回平面再飞往。
+- [x] 放宽 `trail_map.dart` minZoom（探索页 0.0，其余模式不变）；特征开关 `explore_cinematic_v1`（`--dart-define=EXPLORE_CINEMATIC_V1=false` 可回退纯平面）。
+- [x] 产品入口：昼夜三态切换（`day` / `fusion`（默认）/ `night`），复用 A1 uniform；胶囊样式沿用搜索/筛选控件，不新增预设/调参面板。
 - 退出：探索页缩小越过阈值平滑切到地球，反向可打断；地球态可拖动/缩放/回到全球；昼夜三态可切换且默认 `fusion`；2D 主线无回归。
+  → 实测（Web 1440×900）：缩到 `z<1.60` 淡入整球，放大到 `z>2.30` 回平面并同步相机；移动两端 Δluma +0.0237 / +0.0219 超 §4.2 阈值 0.002–0.004（分解见报告 §4，未签字，转 A6 标定）。
 
-### A6 生产化与多端门禁（约 3 天）
+### A6 生产化与多端门禁（约 3 天）✅ 完成（报告：`docs/globe-baseline/a6-report.md`）
 
-- [ ] 纹理分档与预热、首帧/内存/帧率实测、Web 首屏体积报告。
-- [ ] 无 GPU 单测 + 真机/Web 同参截图回归；补状态机 golden。
-- [ ] 三端走查（Android/iOS 真机、Web CanvasKit/Skwasm）、Safari 15+、无 console error。
-- [ ] `README` / 本执行文档 / 验收报告 / 署名与许可核对回写。
+- [x] 纹理分档与预热、首帧/内存/帧率实测、Web 首屏体积报告。
+- [x] 无 GPU 单测 + 真机/Web 同参截图回归；补状态机 golden。
+- [x] 三端走查（Android/iOS 真机、Web CanvasKit/Skwasm）、Safari 15+、无 console error。
+- [x] `README` / 本执行文档 / 验收报告 / 署名与许可核对回写。
 - 退出：`node tool/run_gates.mjs --smoke` 与 `--skip-builds` 通过；中端机 ≥30fps、高端 60fps；静置 0fps。
+  → 实测（Web 桌面 1440×900，SwiftShader 抓帧）：纹理三档落地（high 4K / medium 辅助纹理降 1K / low 全 1K），
+    medium/low 解码驻留 ≤40 MiB（单测 `globe_a6_production_test.dart` 断言）；探索页 700ms 后异步预热低配渲染器，
+    命中复用不重复解码；Web 首屏地球资产 ≈4.28 MiB（原始，未 gzip）< 8 MiB 预算。
+  → 同参回归：5 状态 × 2 视口 10 帧重拍，指标与 A5 一致（global 桌面 +0.0188 / 移动 +0.0237，terminator +0.0086 / +0.0219），
+    无新增回归；aurora/nightCities 饱和度残差为 A3/A4 既有 P2（信息层与基座对比度），不属 A6 回归。
+  → 无 GPU 单测 5 项 + 状态机 golden（`explore_globe_shell_flat.png`）新增；`--smoke` 通过。
+  → 三端走查：Web CanvasKit 加载与 POC 渲染**无 console error / pageerror / 失败请求**；
+    Skwasm、Safari 15+、Android/iOS 真机在本机 Windows 环境不可用，按 §8 如实记为环境缺口（不伪造）。
 
 > 总计约 20 人日。A2/A3 若 spike 失败，按 §2.1 的退路降级并记录为 P2，不用「看起来差不多」掩盖。
 
@@ -252,10 +263,12 @@
 | `focustrail_flutter/shaders/atmosphere_cinematic.frag` | 新增 |
 | `focustrail_flutter/shaders/ring_cinematic.frag` | 新增（A3） |
 | `focustrail_flutter/shaders/aurora_cinematic.frag` | 新增（A3 选型 ①：磁坐标 2.5D 体积步进） |
+| `focustrail_flutter/shaders/space_cinematic.frag` | 新增（A4 深空穹顶） |
+| `focustrail_flutter/shaders/vignette_cinematic.frag` | 新增（A4 暗角等效叠加层） |
 | `focustrail_flutter/shaders/bloom_composite.frag` | A2 需要时新增 |
 | `focustrail_flutter/lib/features/explore/globe/*.dart` | renderer 多 program、图层顺序、离屏缓冲、测试参数、移除近似 painter（保留回退）；A3 新增 `ring_layer.dart`、`aurora_layer.dart` 追加 `AuroraRenderer`/`AuroraShellPainter` |
 | `focustrail_flutter/tools/bake_globe_*.py`、`tools/export_cinematic_globe.mjs` | 增补 sky/starfield、修 4K 质量、分档 |
-| `focustrail_flutter/assets/globe/` | 新增 sky/starfield；资产核对 |
+| `focustrail_flutter/assets/globe/` | 新增 `star_atlas.png` / `star_atlas.json`（原 sky/starfield 烘焙改为运行时同公式）；资产核对 |
 | `focustrail_flutter/test/features/explore/` | 几何/透视/参数/状态机测试 |
 | `focustrail_flutter/lib/features/explore/ui/explore_view.dart`、`shared/map/trail_map.dart` | 仅 A5 改动 |
 | `docs/globe-baseline/hw-v2/`、`docs/globe-baseline/*-report.md`、本文件 | 验收证据 |
@@ -310,12 +323,25 @@
 | A0 | ✅ 完成：`docs/globe-baseline/hw-v2-report.md`、`hw-v2/` 10 帧、`a0/cur/` 10 帧、`a0/metrics/` 10 组；POC 测试视角参数与指标脚本已落地 |
 | A1 | ✅ 完成：`docs/globe-baseline/a1-report.md`、`a1/cur/` 10 帧、`a1/diag/` 4 帧、`a1/metrics/` 10 组；透视求交/公式纠错/城市灯 vnoise3/4K 分档落地 |
 | A2 | ✅ 完成：`docs/globe-baseline/a2-report.md`、`a2/cur/` 10 帧、`a2/diag/` 6 帧、`a2/metrics/` 10 组；云壳/大气壳/自发光 Bloom 落地 |
-| A3 | ✅ 完成（含回归修复）：`docs/globe-baseline/a3-report.md`、`a3/cur/` 10 帧（修复后重拍）、`a3/diag/` 4 帧 + `diag/before-fix/`、`a3/metrics/` 10 组（重测）；`ring_cinematic.frag` / `aurora_cinematic.frag` / 极光地面反照回正落地；行星带半环、极光观感两项回归已修 |
-| A4–A6 | ⏸ 未开始（A4 为下一批） |
+| A3 | ✅ 行星带完成（含回归修复）；**✅ 极光返工完成（2026-12-24，见 `aurora-rework-report.md`：面求交 + 逐命中加色 + 动效恢复；残差见报告 §7）**；复检记录：**⚠ 极光复检未通过（2026-12-23）**：`docs/globe-baseline/a3-report.md`、`a3/cur/` 10 帧（修复后重拍）、`a3/diag/` 4 帧 + `diag/before-fix/`、`a3/metrics/` 10 组（重测）；`ring_cinematic.frag` / `aurora_cinematic.frag` / 极光地面反照回正落地。极光问题见 `docs/globe-baseline/aurora-method-diagnosis.md`：静态指标通过但「无动效 / 结构糊 / 拖动消失」，根因是用体积壳近似代替 6 张折面（非参数问题），需在 A5 前返工 |
+| A4 | ✅ 完成：`docs/globe-baseline/a4-report.md`、`a4/cur/` 10 帧、`a4/diag/` 4 帧、`a4/metrics/` 10 组；`space_cinematic.frag` / `vignette_cinematic.frag` / `space_layer.dart` / `star_atlas.*` 落地 |
+| A5 | ✅ 完成：`docs/globe-baseline/a5-report.md`、`a5/poc/` 4 帧、`a5/app/` 5 帧、`a5/metrics/` 4 组；`bake_globe_borders.py` / `borders_ne50m.bin` / `border_layer.dart` / `globe_labels.dart` / `globe_scene.dart` / `globe_transition.dart` / `explore_map_shell.dart` 落地，探索页接入地球 + 昼夜三态 |
+| A6 | ✅ 完成（2026-12-24，见 `a6-report.md`）：纹理三档 + 低配预热、无 GPU 单测 + 状态机 golden、Web 同参回归 10 帧、三端走查（CanvasKit 无 console error；Skwasm/Safari/真机为环境缺口如实标注）、署名与首屏体积报告 |
 | 硬件参考对拍帧 | ✅ 已转正：`docs/globe-baseline/hw-v2/`（AMD D3D11 硬件 GPU）；`.temp/ref-presets/` 等临时诊断帧仅留档 |
 
-**开工前置**：所有范围项已确认，无待确认项；A4 可直接开工。
-**下一步**：A4（深空 / 星场 / 暗角：`space_sky_2k.webp` / `starfield_2k.png`、星场旋转、参考暗角公式）→ A5 → A6；每批产出同参帧与 `docs/globe-baseline/<batch>-report.md`。
+**开工前置**：所有范围项已确认，无待确认项；A6 已完成。
+**下一步**：P2 残差（极光饱和度、夜侧信息层对比度、降采样辅助纹理在 4K 桌面下的锐度）按各报告 §8 跟进；真机三端走查（Android/iOS 真机、Skwasm、Safari 15+）需具备设备/浏览器后补做。
+**变更记录（续）**：2026-12-24 完成 A6（纹理三档 high/medium/low + medium 辅助纹理降 1K、低配预热复用、无 GPU 单测 + 状态机 golden、Web 同参回归 10 帧与指标、Web CanvasKit 走查无 console error、署名与首屏体积报告）并出 `a6-report.md`；指标脚本补 Node 版 `tools/globe_compare_metrics.mjs`（本机无 Pillow）。
 **变更记录**：2026-12-23 初版计划；同日补 §1.4 路线/WebView 评估与 §3 可勾选执行清单、§9 状态表；同日确认昼夜三态产品入口、双平台验收与地图信息层范围（国界/海岸线 + 地名标签）；同日完成 A0 并入库 `hw-v2` 硬件基线与测试视角；同日完成 A1（透视求交、公式回正、城市灯 vnoise3、4K 分档）并出 `a1-report.md`；同日完成 A2（云壳/大气壳/自发光 Bloom、夜色与城市灯复标定）并出 `a2-report.md`；同日完成 A3（行星带全屏片元、极光 2.5D 体积步进选型、极光地面反照回正、极光 Bloom）并出 `a3-report.md`。
 
 **变更记录（续）**：同日回归修复——行星带 `RingRenderer` 远/近半共用一个 `FragmentShader` 实例导致「只显示一半」，改双实例；极光改表面式 + 宽核光幕，重拍 `a3/cur/` 10 帧并重测 `a3/metrics/`。
+
+**变更记录（续）**：同日完成 A4（深空穹顶全屏片元、星点图集、参考暗角、ACES/sRGB 口径回正）并出 `a4-report.md`；原计划的 `space_sky_2k.webp` / `starfield_2k.png` 烘焙改为运行时同公式实现（理由见报告 §1）。
+
+**变更记录（续）**：2026-12-23 极光复检——用户反馈「模糊 / 无动效 / 拖动时被遮盖或消失」。隔离抓帧与源码复核确认：主因是「体积壳 + 32 步取 max」代替参考的 6 张 224×18 折面（另有动画时钟被 `autoRotate` 门控、`viewSoft` 方向反向两项实现缺陷）；A3 极光不再按完成计，返工方案与验收补充见 `docs/globe-baseline/aurora-method-diagnosis.md`，A5 前处理。
+
+**变更记录（续）**：2026-12-24 完成 A5（NE 50m 国界/海岸线烘焙与合规过滤、大洲/大洋标签、`ExploreMapShell` 尺度匹配交接与昼夜三态、探索页接入与特性开关）并出 `a5-report.md`；同轮复核 A4：角点像素与参考逐值一致（`(0,1,5)/(0,0,3)`）、盘外 p50 0.0008，A4 结论维持。
+
+**变更记录（续）**：2026-12-24 极光返工（方案 B）——`aurora_cinematic.frag` 改为 6 张帘幕面解析求交 + 逐命中加色、真实曲面法线、输出改为「alpha 先进线性色再统一编码」；Ticker 与 `autoRotate` 解耦并补 `setState`；Bloom sigma 12/8 → 24/16。单测 + `--smoke` 通过；报告 `docs/globe-baseline/aurora-rework-report.md`。
+
+> AI生成

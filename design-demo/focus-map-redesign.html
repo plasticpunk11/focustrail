@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>专注页行进视觉 · 三方案对比</title>
+<link rel="stylesheet" href="assets/maplibre-gl.css">
+<style>
+:root{
+  --bg:#eef0ee; --panel:#ffffff; --ink:#141416; --sub:#5c5c62; --line:#d8dcd8;
+  --paper:#f6f6f4; --hud-bg:rgba(255,255,255,.86); --hud-ink:#141416;
+  --accent:#141416; --accent-ink:#f8f8f6; --muted-surface:#ecece8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+  font-size:13px; line-height:1.5;
+}
+header{
+  padding:18px 28px 14px; border-bottom:1px solid var(--line); background:var(--panel);
+  display:flex; align-items:baseline; gap:16px; flex-wrap:wrap;
+}
+header h1{font-size:17px; font-weight:600; margin:0; letter-spacing:-.3px}
+header p{margin:0; color:var(--sub); font-size:12px}
+.layout{display:grid; grid-template-columns:248px minmax(360px,1fr) 264px; gap:20px; padding:20px 28px 32px; align-items:start}
+@media(max-width:1080px){.layout{grid-template-columns:1fr; justify-items:center}}
+aside{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; width:100%; max-width:280px}
+@media(max-width:1080px){aside{max-width:none}}
+.grp{margin-bottom:18px}
+.grp:last-child{margin-bottom:0}
+.grp h2{font-size:11px; font-weight:600; letter-spacing:.8px; color:var(--sub); margin:0 0 9px; text-transform:uppercase}
+.seg{display:flex; flex-direction:column; gap:6px}
+.seg.row{flex-direction:row}
+button{
+  font:inherit; color:var(--ink); background:transparent; border:.5px solid var(--line);
+  border-radius:9px; padding:9px 11px; cursor:pointer; text-align:left; transition:background .15s,border-color .15s;
+}
+button:hover{background:var(--muted-surface)}
+button.on{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+.seg.row button{flex:1; text-align:center; padding:8px 4px}
+.opt{display:flex; gap:8px; align-items:center; margin:8px 0; color:var(--sub); font-size:12px}
+input[type=range]{width:100%; accent-color:var(--accent)}
+.val{font-variant-numeric:tabular-nums; font-weight:600; color:var(--ink)}
+.switch{display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; color:var(--ink)}
+.switch input{accent-color:var(--accent); width:16px; height:16px}
+.note{font-size:11.5px; color:var(--sub); margin-top:8px; line-height:1.55}
+.stage{display:flex; justify-content:center}
+.phone{
+  width:390px; height:844px; position:relative; border-radius:40px; overflow:hidden;
+  background:var(--paper); box-shadow:0 22px 60px rgba(0,0,0,.18); border:9px solid #1a1a1c;
+  flex:none;
+}
+#map{position:absolute; top:0; left:0; right:0; bottom:250px}
+.fallback{position:absolute; inset:0; display:none; background:
+  repeating-linear-gradient(118deg,#e8eae7 0 22px,#eef0ed 22px 44px); align-items:center; justify-content:center;
+  color:var(--sub); font-size:12px; text-align:center; padding:40px; line-height:1.7}
+.fallback.show{display:flex}
+.hud{position:absolute; inset:0; pointer-events:none; padding:12px 14px; display:flex; flex-direction:column}
+.hud-top{display:flex; gap:8px; align-items:flex-start}
+.route-card{
+  flex:1; min-width:0; background:var(--hud-bg); backdrop-filter:blur(18px); border-radius:16px;
+  padding:9px 12px; display:flex; gap:10px; align-items:center; border:1px solid rgba(128,128,128,.14);
+}
+.route-card svg{flex:none; opacity:.8}
+.route-card .txt{min-width:0}
+.route-card .sub{font-size:9.5px; letter-spacing:.5px; color:var(--sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.route-card .main{font-size:12.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--hud-ink);
+  transition:opacity .45s ease, transform .45s ease; min-height:18px}
+.route-card .main.feeling{color:var(--sub); font-weight:400}
+.route-card .main.flash{opacity:0; transform:translateY(3px)}
+.feeling-dot{position:absolute; right:10px; top:8px; width:5px; height:5px; border-radius:50%; background:var(--accent); opacity:0; transition:opacity .4s}
+.feeling-dot.on{opacity:.5}
+.pill{
+  height:44px; min-width:44px; padding:0 12px; border-radius:999px; background:var(--hud-bg);
+  backdrop-filter:blur(18px); display:flex; align-items:center; justify-content:center; gap:5px;
+  border:1px solid rgba(128,128,128,.14); font-size:12px; font-weight:600; color:var(--hud-ink);
+}
+.pill.icon{width:44px; padding:0}
+.hud-spacer{flex:1}
+.sheet{
+  margin:-14px -14px -12px; background:var(--hud-bg); backdrop-filter:blur(26px);
+  border-radius:30px 30px 0 0; padding:14px 24px 22px; border-top:1px solid rgba(128,128,128,.14);
+  box-shadow:0 -10px 36px rgba(0,0,0,.08);
+}
+.grabber{width:40px;height:4px;border-radius:99px;background:rgba(128,128,128,.28);margin:0 auto 14px}
+.task{text-align:center; color:var(--sub); font-size:12px; margin-bottom:6px}
+.timer{text-align:center; font-size:52px; font-weight:600; letter-spacing:-2px; line-height:1.05; color:var(--hud-ink); font-variant-numeric:tabular-nums}
+.progress{height:7px; border-radius:99px; background:rgba(128,128,128,.16); margin:14px 0 9px; overflow:hidden; position:relative}
+.progress .fill{height:100%; border-radius:99px; background:var(--accent); width:0%}
+.progress .mk{position:absolute; top:-2px; width:2px; height:11px; background:var(--hud-ink); opacity:.45}
+.stat{text-align:center; font-size:11.5px; color:var(--sub); font-variant-numeric:tabular-nums}
+.actions{display:flex; gap:10px; margin-top:14px}
+.actions button{flex:1; border-radius:10px; padding:12px 8px; text-align:center; justify-content:center; display:flex; gap:7px; align-items:center}
+.actions .ghost{background:rgba(128,128,128,.1)}
+.actions .solid{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+.pause-mask{position:absolute; inset:0; display:none; align-items:center; justify-content:center; flex-direction:column;
+  background:rgba(20,20,22,.0); backdrop-filter:saturate(.25); color:var(--hud-ink); z-index:5}
+.pause-mask.show{display:flex}
+.pause-card{background:var(--hud-bg); border-radius:16px; padding:18px 26px; text-align:center; border:1px solid rgba(128,128,128,.18)}
+.pause-card .t{font-size:15px; font-weight:600}
+.pause-card .s{font-size:11px; color:var(--sub); margin-top:4px}
+.toast{position:absolute; left:50%; top:42%; transform:translate(-50%,-50%) scale(.9); opacity:0;
+  background:var(--hud-bg); backdrop-filter:blur(18px); padding:10px 18px; border-radius:999px;
+  font-size:12px; font-weight:600; color:var(--hud-ink); pointer-events:none; transition:opacity .25s,transform .25s; z-index:6;
+  border:1px solid rgba(128,128,128,.18)}
+.toast.show{opacity:1; transform:translate(-50%,-50%) scale(1)}
+.journal{position:absolute; inset:0; z-index:9; background:var(--paper); display:none; flex-direction:column; padding:26px 22px 22px}
+.journal.show{display:flex}
+.jr-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:18px}
+.jr-title{font-size:17px; font-weight:600; color:var(--ink)}
+.jr-close{border:.5px solid var(--line); border-radius:9px; padding:6px 12px; font-size:11.5px; color:var(--sub); cursor:pointer}
+.jr-list{flex:1; overflow-y:auto; border-left:1px solid var(--line); margin-left:5px; padding-left:16px}
+.jr-row{position:relative; padding:0 0 20px 0}
+.jr-row:before{content:""; position:absolute; left:-20px; top:5px; width:7px; height:7px; border-radius:50%; background:var(--accent)}
+.jr-clock,.jr-km{font-size:10px; color:var(--sub); font-variant-numeric:tabular-nums; margin-right:8px}
+.jr-feel{font-size:12.5px; color:var(--ink); line-height:1.5}
+.jr-sub{font-size:11px; color:var(--sub)}
+.jr-empty{font-size:12px; color:var(--sub); padding:20px 0}
+.jr-foot{font-size:10.5px; color:var(--sub); line-height:1.5; border-top:1px solid var(--line); padding-top:12px}
+.mk-label{font-size:10px; font-weight:600; color:var(--label-ink,#141416); background:var(--label-bg,rgba(255,255,255,.9));
+  padding:3px 7px; border-radius:7px; white-space:nowrap; box-shadow:0 1px 5px rgba(0,0,0,.16);
+  transition:opacity .2s, transform .2s; transform:translateY(0)}
+.mk-label.hide{opacity:0; transform:translateY(4px); pointer-events:none}
+.mk-label .km{opacity:.55; font-weight:400; margin-left:3px}
+.mk-pin{display:flex; flex-direction:column; align-items:center; gap:2px}
+.mk-dot{width:9px;height:9px;border-radius:50%;background:var(--label-ink,#141416);border:2px solid var(--label-bg,#fff);box-shadow:0 0 0 3px rgba(128,128,128,.18)}
+.mk-stem{width:1px;height:14px;background:var(--label-ink,#141416);opacity:.6}
+.mk-flag{width:18px;height:18px;border-radius:50%;border:2px solid var(--label-ink,#141416); background:var(--label-bg,#fff);display:flex;align-items:center;justify-content:center}
+.mk-finish{width:20px;height:20px;border-radius:50%;background:var(--label-ink,#141416); color:var(--label-bg,#fff);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700}
+.mk-icon{transition:opacity .2s,transform .2s}
+.mk-icon.dim{opacity:.5; transform:scale(.72)}
+.hiker{width:0;height:0}
+.hiker .body{width:26px;height:26px;border-radius:50%;background:var(--hiker,#141416); border:2.5px solid var(--hiker-halo,#fff);
+  box-shadow:0 0 0 5px rgba(128,128,128,.2),0 2px 8px rgba(0,0,0,.35); display:flex;align-items:center;justify-content:center}
+.hiker .arrow{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:10px solid var(--hiker-halo,#fff);
+  transform-origin:50% 60%; transition:transform .35s ease}
+.hiker .shadow{width:22px;height:7px;border-radius:50%;background:rgba(0,0,0,.22); margin-top:3px; filter:blur(1px)}
+.beacon{width:14px;height:14px;border-radius:50%;background:var(--hiker,#141416); border:2px solid var(--hiker-halo,#fff);
+  box-shadow:0 0 0 6px rgba(128,128,128,.18),0 0 22px 10px var(--glow,rgba(255,255,255,.35))}
+.milestone-pulse{width:14px;height:14px;border-radius:50%;border:2px solid var(--label-ink,#141416);background:var(--label-bg,#fff);transition:transform .3s,box-shadow .3s}
+.milestone-pulse.near{transform:scale(1.6); box-shadow:0 0 0 8px rgba(128,128,128,.16)}
+.scheme-title{font-size:14px; font-weight:600; margin:0 0 4px}
+.scheme-desc{font-size:12px; color:var(--sub); margin:0 0 14px; line-height:1.6}
+.kv{display:grid; grid-template-columns:62px 1fr; gap:6px 10px; font-size:11.5px; margin-bottom:14px}
+.kv .k{color:var(--sub)}
+.kv .v{color:var(--ink)}
+.chk{list-style:none; padding:0; margin:0}
+.chk li{font-size:11.5px; padding:5px 0 5px 18px; position:relative; color:var(--sub)}
+.chk li:before{content:""; position:absolute; left:2px; top:10px; width:6px; height:6px; border-radius:50%; background:var(--accent)}
+.warn{background:var(--muted-surface); border-radius:10px; padding:10px 12px; font-size:11px; color:var(--sub); margin-top:12px; line-height:1.55}
+</style>
+</head>
+<body>
+<header>
+  <h1>专注页行进视觉 · 三方案对比</h1>
+  <p>库拉冈日雪山环线 · 7 点 / 110 km · 真实 3D 地形。注：等高线为示意纹理，GPX 到位后替换数据源。</p>
+</header>
+<div class="layout">
+  <aside>
+    <div class="grp">
+      <h2>视觉方案</h2>
+      <div class="seg">
+        <button data-scheme="A" class="on">A · 中性灰纸 + 墨线</button>
+        <button data-scheme="B">B · 深灰地形 + 信号白</button>
+        <button data-scheme="C">C · 等高线纸地图</button>
+      </div>
+    </div>
+    <div class="grp">
+      <h2>HUD 主题</h2>
+      <div class="seg row">
+        <button data-theme="light" class="on">浅色</button>
+        <button data-theme="dark">深色</button>
+      </div>
+    </div>
+    <div class="grp">
+      <h2>路线数据</h2>
+      <label class="switch"><span>插值 7 → 61 点</span><input type="checkbox" id="densify" checked></label>
+      <div class="note" id="densifyNote">启用：Catmull-Rom 插值，路线有蜿蜒形态。关闭：还原 7 点直线，对比 L0 的必要性。</div>
+    </div>
+    <div class="grp">
+      <h2>相机视角</h2>
+      <div class="seg row">
+        <button data-cam="overview" class="on">总览</button>
+        <button data-cam="follow">跟随</button>
+      </div>
+      <div class="note">总览：3D 俯瞰整条路线，对比三方案符号。跟随：顶视锁定，化身恒在可视区中央——3D 透视下地形抬升会让中心点漂移，顶视是导航跟随的标准解法（Google Maps 跟随同理）。</div>
+    </div>
+    <div class="grp">
+      <h2>会话状态</h2>
+      <div class="seg row">
+        <button data-state="moving" class="on">行进中</button>
+        <button data-state="idle">静止</button>
+        <button data-state="paused">暂停</button>
+      </div>
+      <label class="switch" style="margin-top:10px"><span>自动行进</span><input type="checkbox" id="autoplay"></label>
+    </div>
+    <div class="grp">
+      <h2>里程位置</h2>
+      <input type="range" id="slider" min="0" max="110000" value="30000" step="100">
+      <div class="val" id="sliderVal">30.0 km / 110 km</div>
+      <div class="note">拖过 34 / 68 / 110 km 段界，顶部会短暂闪现该段的感受文字（约 4 秒后淡回距离）。点「结束专注」看时间线日志。</div>
+    </div>
+    <div class="grp">
+      <h2>路途感受（新）</h2>
+      <div class="note">删除了海拔胶囊：数字是认知负载，不是代入感。代入感改走——① 跨段时一行简短感受（真实叙事文案）② 环境白噪音 ③ 里程碑轻触。感受不常驻、不弹窗，结束后统一收拢到时间线。</div>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <div class="phone">
+      <div id="map"></div>
+      <div class="fallback" id="fallback">地图瓦片加载失败（需联网）。<br>三方案符号系统仍可通过下方 HUD 与配色观察。</div>
+      <div class="hud" id="hud">
+        <div class="hud-top">
+          <div class="route-card">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+            <div class="txt"><div class="sub" id="routeName">库拉冈日雪山环线</div><div class="main" id="nextStop">距下一站 33.1 km · 约 12 min</div></div>
+            <span class="feeling-dot" id="feelingDot"></span>
+          </div>
+          <div class="pill icon" title="音量"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 9a4 4 0 0 1 0 6"/></svg></div>
+          <div class="pill" title="倍速"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>1×</div>
+          <div class="pill icon" title="更多"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
+        </div>
+        <div class="hud-spacer"></div>
+        <div class="sheet">
+          <div class="grabber"></div>
+          <div class="task">深度工作 · 目标 45 分钟</div>
+          <div class="timer" id="timer">44:19</div>
+          <div class="progress"><div class="fill" id="fill"></div></div>
+          <div class="stat" id="stat">距下一站 33.1 km · 今日已走 0.9 km</div>
+          <div class="actions">
+            <button class="ghost" id="btnPause"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>暂停</button>
+            <button class="solid">结束专注</button>
+          </div>
+        </div>
+      </div>
+      <div class="pause-mask" id="pauseMask"><div class="pause-card"><div class="t">山路静止 · 计时已停</div><div class="s">地图仍在，随时可以继续</div></div></div>
+      <div class="toast" id="toast">接近白玛林措 · 还有 2 km</div>
+      <div class="journal" id="journal"><div class="jr-head"><div class="jr-title">本次旅途</div><button class="jr-close" id="jrClose">收起</button></div><div class="jr-list" id="journalList"></div><div class="jr-foot">这些感受只在经过新路段时出现，结束后按时间线收拢在这里</div></div>
+    </div>
+  </div>
+
+  <aside>
+    <div class="scheme-title" id="schemeTitle">A · 中性灰纸 + 墨线</div>
+    <p class="scheme-desc" id="schemeDesc">地形退成中性纸，路线与锚点用墨线。靠明度、宽度、形状、动效分层，不靠色相。</p>
+    <div class="kv">
+      <div class="k">地形</div><div class="v" id="kvTerrain">中性浅灰 hillshade</div>
+      <div class="k">已走</div><div class="v" id="kvWalked">近黑实线 + 白 halo + 尾迹渐隐</div>
+      <div class="k">未走</div><div class="v" id="kvRemain">中灰细虚线 + 方向刻度</div>
+      <div class="k">化身</div><div class="v" id="kvHiker">近黑朝北箭头 + 白描边 + 投影</div>
+      <div class="k">终点</div><div class="v" id="kvEnd">白色光柱 + 墨环</div>
+    </div>
+    <h2 style="font-size:11px;letter-spacing:.8px;color:var(--sub);margin:0 0 4px">这一版改了什么</h2>
+    <ul class="chk">
+      <li>三锚点形状区分（刻度环 / 箭头 / 光柱）</li>
+      <li>已走线带 halo，阴影区不糊</li>
+      <li>化身按 bearing 旋转，不再是无朝向圆点</li>
+      <li>里程碑在地图上做刻度 + 接近脉冲</li>
+      <li>顶部与底部说同一件事，不再三数字并置</li>
+      <li>暂停保留地图，只去饱和</li>
+    </ul>
+    <div class="warn" id="warn">验证点：拖到 34 km 附近，看里程碑是否从「贴纸」变成「路上的刻度」。</div>
+  </aside>
+</div>
+
+<script src="assets/maplibre-gl.js"></script>
+<script>
+'use strict';
+const DEM='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
+const STYLE='https://tiles.openfreemap.org/styles/liberty';
+const RAW=[
+  [90.4712,28.2815,3980],[90.5184,28.2542,4450],[90.5625,28.2314,4720],
+  [90.6142,28.2108,5060],[90.6684,28.2412,4890],[90.6215,28.2845,4580],[90.5124,28.2942,4120]
+];
+const MS=[{km:0,name:'措玉村',icon:'start'},{km:34,name:'白玛林措',icon:'camp'},
+          {km:68,name:'过拉卡日垭口',icon:'pass'},{km:110,name:'折公三措终站',icon:'finish'}];
+// 真实叙事段（来自 narrative_segments.json 的 kula-kangri），用于「路途感受」微叙事
+const SEGMENTS=[
+  {from:0,  short:'措玉村',   place:'措玉村藏南晨霜路',   weather:'藏南微霜', feel:'草坡上还挂着薄霜，晨曦染亮远方雪峰'},
+  {from:34, short:'白玛林措', place:'白玛林措蓝绿圣湖',   weather:'圣湖晴朗', feel:'蓝绿的湖面骤然铺满山坳，倒映着雪峰'},
+  {from:68, short:'过拉卡日', place:'过拉卡日 5060m 垭口', weather:'高寒烈风', feel:'岩壁与蓝冰之间，一群岩羊贴着绝壁横穿'},
+  {from:110,short:'折公三措', place:'折公三措星夜圣湖',   weather:'极静星夜', feel:'冰湖平如黑曜石，银河立在头顶'}
+];
+const TOTAL=110000;
+const SCHEMES={
+  A:{name:'A · 中性灰纸 + 墨线',
+    desc:'地形退成中性纸，路线与锚点用墨线。靠明度、宽度、形状、动效分层，不靠色相。',
+    terrain:{shadow:'#d6d6d2',highlight:'#ffffff',accent:'#e8e8e4',exaggeration:.45},
+    walked:'#141416',halo:'#ffffff',ww:6,remaining:'#9a9a96',rw:2.5,
+    labelInk:'#141416',labelBg:'rgba(255,255,255,.92)',glow:'rgba(255,255,255,.42)',
+    kv:['中性浅灰 hillshade','近黑实线 + 白 halo + 尾迹渐隐','中灰细虚线 + 方向刻度','近黑朝北箭头 + 白描边 + 投影','白色光柱 + 墨环']},
+  B:{name:'B · 深灰地形 + 信号白',
+    desc:'地形压成深灰，路线与化身成为画面里唯一的亮部。对比最强，但与 App 浅色基调割裂。',
+    terrain:{shadow:'#3a3a40',highlight:'#8a8a92',accent:'#5a5a62',exaggeration:.5},
+    walked:'#ffffff',halo:'#1a1a1c',ww:6,remaining:'#7a7a82',rw:2.5,
+    labelInk:'#ffffff',labelBg:'rgba(26,26,28,.9)',glow:'rgba(255,255,255,.5)',
+    kv:['中深灰 hillshade','纯白实线 + 深色 halo','中灰细虚线 + 方向刻度','白色朝北箭头 + 深描边','纯白光柱']},
+  C:{name:'C · 等高线纸地图',
+    desc:'纸白底 + 极淡地形 + 墨线 + 衬线锚点。最「静」，但等高线为示意，真实 contour 需另接数据源。',
+    terrain:{shadow:'#efede7',highlight:'#faf9f5',accent:'#f2f0ea',exaggeration:.12},
+    walked:'#2b2b28',halo:'#faf9f5',ww:4.5,remaining:'#aaa89f',rw:1.5,
+    labelInk:'#2b2b28',labelBg:'rgba(250,249,245,.94)',glow:'rgba(255,255,255,.3)',
+    kv:['极淡 hillshade + 示意纸纹','墨线 + 纸白 halo','淡灰点线','墨色箭头 + 纸白描边','墨色印章环']}
+};
+let scheme='A',hudTheme='light',state='moving',densify=true,autoplay=false,cam='overview';
+let walked=30000,map=null,ready=false,raf=null,last=0;
+let pts=[],cum=[],total=1,milestoneMarkers=[],labelMarkers=[],hikerEl=null,hikerArrow=null,hikerMarker=null,beaconMarker=null,startEl=null,endEl=null,pulseEls={},labelEls={},iconEls={};
+let toastTimer=null,lastToastKm=-1;
+let currentSegment=-1,journey=[],feelingTimer=null,sessionStartSec=0;
+
+function catmull(p0,p1,p2,p3,t){const t2=t*t,t3=t2*t;return .5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t2+(-p0+3*p1-3*p2+p3)*t3)}
+function buildPoints(){
+  const src=densify?(()=>{const o=[];for(let i=0;i<RAW.length-1;i++){
+    const p0=RAW[Math.max(0,i-1)],p1=RAW[i],p2=RAW[i+1],p3=RAW[Math.min(RAW.length-1,i+2)];
+    for(let s=0;s<10;s++){const t=s/10;o.push([catmull(p0[0],p1[0],p2[0],p3[0],t),catmull(p0[1],p1[1],p2[1],p3[1],t),catmull(p0[2],p1[2],p2[2],p3[2],t)])}
+  }o.push(RAW[RAW.length-1]);return o})():RAW.map(p=>p.slice());
+  pts=src;cum=[0];
+  for(let i=1;i<pts.length;i++)cum[i]=cum[i-1]+dist(pts[i-1],pts[i]);
+  total=cum[cum.length-1]||1;
+}
+function dist(a,b){const R=6371000,toR=Math.PI/180;
+  const dLat=(b[1]-a[1])*toR,dLon=(b[0]-a[0])*toR,la1=a[1]*toR,la2=b[1]*toR;
+  const h=Math.sin(dLat/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin(dLon/2)**2;
+  return 2*R*Math.asin(Math.sqrt(h))}
+function bearing(a,b){const toR=Math.PI/180,dLon=(b[0]-a[0])*toR,la=(a[1]+b[1])/2*toR;
+  let d=(Math.atan2(dLon*Math.cos(la),(b[1]-a[1])*toR)*180/Math.PI+360)%360;return d}
+function scaledCum(){const k=TOTAL/total;return cum.map(c=>c*k)}
+function pointAt(meters){
+  const sc=scaledCum();let i=1;while(i<pts.length&&sc[i]<meters)i++;if(i>=pts.length)i=pts.length-1;
+  const seg=(sc[i]-sc[i-1])||1,t=Math.min(1,Math.max(0,(meters-sc[i-1])/seg));
+  const a=pts[i-1],b=pts[i];
+  return {pos:[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],bearing:bearing(a,b),idx:i};
+}
+function fc(coords){return{type:'Feature',geometry:{type:'LineString',coordinates:coords},properties:{}}}
+function fitOverview(){
+  if(!ready||!pts.length)return;
+  const b=new maplibregl.LngLatBounds();
+  pts.forEach(p=>b.extend([p[0],p[1]]));
+  map.setPadding({top:0,bottom:0,left:0,right:0});
+  map.fitBounds(b,{padding:{top:130,bottom:40,left:44,right:44},pitch:38,bearing:0,duration:0,maxZoom:12.4});
+}
+function suppressBasePoi(){
+  // 第 1 层：抑制底图所有文字标注（POI/居民点/道路名/水系名），消除“P 停车 / 白沙村”噪声
+  // Liberty 样式里这些层都是 symbol 类型，id 形如 poi_* / label_* / highway-name-* / *_label
+  map.getStyle().layers.forEach(l=>{
+    if(l.type!=='symbol')return;
+    if(/shield|one-way|one_way/i.test(l.id))return; // 保留道路 shields（非文字标注）
+    try{map.setLayoutProperty(l.id,'visibility','none')}catch(e){}
+  });
+}
+function focusFollow(){
+  const p=pointAt(walked);
+  map.setPadding({top:0,bottom:0,left:0,right:0});
+  map.jumpTo({center:p.pos,zoom:11.8,pitch:0,bearing:p.bearing});
+}
+// 第 2/3/4 层：分级显示 + 碰撞避让 + 层级秩序
+function overlaps(a,b){return !(a.right+4<b.left||a.left-4>b.right||a.bottom+4<b.top||a.top-4>b.bottom)}
+function updateLabels(){
+  const sc=walked/1000;
+  const next=MS.find(m=>m.km>sc)||MS[MS.length-1];
+  const phone=document.querySelector('.phone').getBoundingClientRect();
+  const placeRects=[];
+  // 语义优先级：下一站 > 终点 > 起点 > 已过站点
+  const pri=x=>x.m.km===next.km?4:(x.m.icon==='finish'?3:(x.i===0?2:1));
+  const order=MS.map((m,i)=>({m,i})).sort((a,b)=>pri(b)-pri(a));
+  // 每帧先复位所有内层位移，避免上一帧状态污染检测
+  MS.forEach(m=>{const l=labelEls[m.km];if(l)l.style.transform='translateY(0)'});
+  order.forEach(({m,i})=>{
+    const lab=labelEls[m.km],ico=iconEls[m.km];
+    if(!lab)return;
+    // 视角分级：跟随只显示下一站，其余收成小刻度
+    const visible=cam==='overview' || m.km===next.km;
+    if(!visible){lab.classList.add('hide');if(ico)ico.classList.add('dim');return}
+    lab.classList.remove('hide');if(ico)ico.classList.remove('dim');
+    let r=lab.getBoundingClientRect();
+    // 落在手机框外（被 sheet 或顶部遮住）的标签直接隐藏
+    if(r.top<phone.top+50||r.bottom>phone.bottom-250){lab.classList.add('hide');return}
+    let clash=placeRects.some(q=>overlaps(r,q));
+    if(clash){
+      // 上移一档重试（内层 transform，不影响 MapLibre 定位）
+      lab.style.transform='translateY(-20px)';r=lab.getBoundingClientRect();
+      clash=placeRects.some(q=>overlaps(r,q));
+    }
+    if(clash){lab.classList.add('hide');return}
+    placeRects.push(r);
+  });
+}
+function hexAlpha(hex,a){const h=hex.replace('#','');const n=parseInt(h,16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`}
+
+function initMap(){
+  map=new maplibregl.Map({container:'map',style:STYLE,center:[90.55,28.26],zoom:12.6,pitch:55,bearing:0,maxPitch:82,attributionControl:false,dragRotate:false});
+  map.dragPan.disable();map.scrollZoom.disable();map.touchZoomRotate.disable();map.doubleClickZoom.disable();map.keyboard.disable();
+  window.__map=map;
+  map.on('load',()=>{
+    map.addSource('dem',{type:'raster-dem',tiles:[DEM],encoding:'terrarium',tileSize:256,maxzoom:15});
+    applyScheme();
+    map.addSource('remaining',{type:'geojson',data:fc([])});
+    map.addSource('walked',{type:'geojson',data:fc([]),lineMetrics:true});
+    map.addLayer({id:'remaining',type:'line',source:'remaining',layout:{'line-join':'round','line-cap':'round'},
+      paint:{'line-color':SCHEMES[scheme].remaining,'line-width':SCHEMES[scheme].rw,'line-dasharray':[1.6,2.2],'line-opacity':.85}});
+    map.addLayer({id:'walkedHalo',type:'line',source:'walked',layout:{'line-join':'round','line-cap':'round'},
+      paint:{'line-color':SCHEMES[scheme].halo,'line-width':SCHEMES[scheme].ww+5,'line-opacity':.85,'line-blur':.6}});
+    map.addLayer({id:'walked',type:'line',source:'walked',layout:{'line-join':'round','line-cap':'round'},
+      paint:{'line-color':SCHEMES[scheme].walked,'line-width':SCHEMES[scheme].ww,'line-opacity':.95}});
+    try{map.setTerrain({source:'dem',exaggeration:1.2})}catch(e){}
+    suppressBasePoi();
+    ready=true;window.__ready=true;rebuildStatic();render();fitOverview();loop(0);
+  });
+  map.on('error',e=>{if(e&&!e.sourceId){document.getElementById('fallback').classList.add('show')}});
+}
+function applyScheme(){
+  const s=SCHEMES[scheme];
+  let layer=map.getLayer('focus-hillshade');
+  if(!layer){map.addLayer({id:'focus-hillshade',type:'hillshade',source:'dem',paint:{
+    'hillshade-shadow-color':s.terrain.shadow,'hillshade-highlight-color':s.terrain.highlight,
+    'hillshade-accent-color':s.terrain.accent,'hillshade-exaggeration':s.terrain.exaggeration,
+    'hillshade-illumination-anchor':'viewport'}})}
+  else{
+    map.setPaintProperty('focus-hillshade','hillshade-shadow-color',s.terrain.shadow);
+    map.setPaintProperty('focus-hillshade','hillshade-highlight-color',s.terrain.highlight);
+    map.setPaintProperty('focus-hillshade','hillshade-accent-color',s.terrain.accent);
+    map.setPaintProperty('focus-hillshade','hillshade-exaggeration',s.terrain.exaggeration);
+  }
+  if(map.getLayer('remaining')){
+    map.setPaintProperty('remaining','line-color',s.remaining);map.setPaintProperty('remaining','line-width',s.rw);
+    map.setPaintProperty('walkedHalo','line-color',s.halo);map.setPaintProperty('walkedHalo','line-width',s.ww+5);
+    map.setPaintProperty('walked','line-color',s.walked);map.setPaintProperty('walked','line-width',s.ww);
+  }
+  document.documentElement.style.setProperty('--label-ink',s.labelInk);
+  document.documentElement.style.setProperty('--label-bg',s.labelBg);
+}
+function el(cls,html){const d=document.createElement('div');d.className=cls;if(html)d.innerHTML=html;return d}
+function rebuildStatic(){
+  milestoneMarkers.forEach(m=>m.remove());milestoneMarkers=[];
+  labelMarkers.forEach(m=>m.remove());labelMarkers=[];
+  pulseEls={};labelEls={};iconEls={};
+  MS.forEach((m,i)=>{
+    const pos=pointAt(m.km*1000).pos;
+    // 图标：独立 marker，锚点在点位
+    const icon=el('mk-icon');
+    if(i===0){icon.classList.add('mk-flag');icon.innerHTML='<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18M12 4h8l-2 4 2 4h-8"/></svg>'}
+    else if(m.icon==='finish'){icon.classList.add('mk-finish');icon.textContent='终'}
+    else{icon.classList.add('mk-pin');icon.innerHTML='<div class="mk-stem"></div><div class="mk-dot"></div>'}
+    iconEls[m.km]=icon;
+    milestoneMarkers.push(new maplibregl.Marker({element:icon,anchor:'bottom'}).setLngLat(pos).addTo(map));
+    // 接近脉冲：仅中途站点
+    if(i!==0&&m.icon!=='finish'){
+      const pulse=el('milestone-pulse');pulseEls[m.km]=pulse;
+      new maplibregl.Marker({element:pulse,anchor:'center'}).setLngLat(pos).addTo(map);
+    }
+    // 标签：外层 wrap 交给 MapLibre 定位，内层 label 做避让位移（不能改 wrap 的 transform，否则破坏定位）
+    const wrap=el('mk-label-wrap');wrap.style.cssText='will-change:transform';
+    const label=el('mk-label',m.name+'<span class="km">'+m.km+' km</span>');
+    wrap.appendChild(label);
+    labelEls[m.km]=label;
+    labelMarkers.push(new maplibregl.Marker({element:wrap,anchor:'bottom',offset:[0,-26]}).setLngLat(pos).addTo(map));
+  });
+  startEl=milestoneMarkers[0];endEl=milestoneMarkers[MS.length-1];
+  const endPos=pointAt(TOTAL).pos;
+  if(!beaconMarker){
+    const b=el('beacon');b.id='beaconEl';
+    beaconMarker=new maplibregl.Marker({element:b,anchor:'center'}).setLngLat(endPos).addTo(map);
+  }
+  if(!hikerMarker){
+    hikerEl=el('hiker');
+    hikerEl.innerHTML='<div class="shadow"></div><div class="body"><div class="arrow"></div></div>';
+    hikerArrow=hikerEl.querySelector('.arrow');
+    hikerMarker=new maplibregl.Marker({element:hikerEl,anchor:'center'}).setLngLat(pointAt(walked).pos).addTo(map);
+  }
+}
+function render(){
+  if(!ready)return;
+  const s=SCHEMES[scheme],p=pointAt(walked);
+  const w=pts.slice(0,p.idx+1).map(q=>[q[0],q[1]]);w.push(p.pos);
+  const r=[p.pos].concat(pts.slice(p.idx).map(q=>[q[0],q[1]]));
+  map.getSource('walked').setData(w.length>=2?fc(w):fc([]));
+  map.getSource('remaining').setData(r.length>=2?fc(r):fc([]));
+  if(hikerMarker)hikerMarker.setLngLat(p.pos);
+  if(hikerArrow)hikerArrow.style.transform=`rotate(${90-p.bearing}deg)`;
+  // 跟随视角：化身恒定居中——每帧把相机中心锁到当前位置
+  if(cam==='follow')map.jumpTo({center:p.pos,pitch:0,bearing:p.bearing});
+  updateLabels();
+  MS.forEach(m=>{const e=pulseEls[m.km];if(e)e.classList.toggle('near',Math.abs(walked/1000-m.km)<2)});
+  const sc=walked/1000,next=MS.find(m=>m.km>sc)||MS[MS.length-1];
+  const remain=Math.max(0,next.km-sc),mins=Math.round(remain/110*45*60/60);
+  const distText=`距下一站 ${remain.toFixed(1)} km · 约 ${mins} min`;
+  document.getElementById('stat').textContent=`今日已走 ${sc.toFixed(1)} km · 已行 ${(walked/110000*100).toFixed(1)}%`;
+  document.getElementById('fill').style.width=(walked/110000*100).toFixed(2)+'%';
+  // 段切换检测：进入新叙事段时闪现一次感受文字（事件驱动、自动消隐、不占注意力）
+  let idx=0;for(let i=0;i<SEGMENTS.length;i++)if(sc>=SEGMENTS[i].from)idx=i;
+  if(idx!==currentSegment){onSegmentEnter(idx);currentSegment=idx}
+  if(!feelingTimer)document.getElementById('nextStop').textContent=distText;
+  if(next.km-sc<2&&next.km!==lastToastKm){showToast('接近'+next.name+' · 还有 '+remain.toFixed(1)+' km');lastToastKm=next.km}
+  if(sc<next.km-4)lastToastKm=-1;
+}
+function fmtClock(sec){const m=Math.floor(sec/60),s=Math.floor(sec%60);return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`}
+function onSegmentEnter(idx){
+  const seg=SEGMENTS[idx];
+  // 记入时间线日志（真实数据，不编造）
+  journey.push({clock:fmtClock(sessionStartSec+8*60),km:seg.from,place:seg.place,weather:seg.weather,feel:seg.feel});
+  // 顶部主标淡出 → 切感受 → 淡回距离，全程约 4 秒
+  const elm=document.getElementById('nextStop'),dot=document.getElementById('feelingDot');
+  elm.classList.add('flash');dot.classList.add('on');
+  clearTimeout(feelingTimer);
+  feelingTimer=setTimeout(()=>{
+    elm.textContent=`${seg.weather} · ${seg.short}`;elm.classList.add('feeling');elm.classList.remove('flash');
+    feelingTimer=setTimeout(()=>{
+      elm.classList.add('flash');
+      feelingTimer=setTimeout(()=>{
+        const sc=walked/1000,next=MS.find(m=>m.km>sc)||MS[MS.length-1],remain=Math.max(0,next.km-sc);
+        elm.textContent=`距下一站 ${remain.toFixed(1)} km · 约 ${Math.round(remain/110*45)} min`;
+        elm.classList.remove('feeling','flash');dot.classList.remove('on');feelingTimer=null;
+      },450);
+    },3200);
+  },450);
+}
+function showJourney(){
+  const box=document.getElementById('journalList');
+  if(!journey.length){box.innerHTML='<div class="jr-empty">本次还没有走过新的路段</div>'}
+  else{
+    box.innerHTML=journey.map(j=>`<div class="jr-row"><span class="jr-clock">${j.clock}</span><span class="jr-km">${j.km} km</span><span class="jr-feel">${j.weather} · ${j.place}<br><span class="jr-sub">${j.feel}</span></span></div>`).join('');
+  }
+  document.getElementById('journal').classList.add('show');
+}
+function paused(){return state==='paused'}
+function showToast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),2200)}
+function loop(ts){
+  const dt=last?Math.min(.1,(ts-last)/1000):0;last=ts;
+  if(autoplay&&state==='moving'){walked+=110000/45*dt*4;if(walked>=TOTAL)walked=0;
+    document.getElementById('slider').value=Math.round(walked);document.getElementById('sliderVal').textContent=(walked/1000).toFixed(1)+' km / 110 km'}
+  render();raf=requestAnimationFrame(loop);
+}
+function syncTheme(){
+  const dark=hudTheme==='dark',h=document.getElementById('hud');
+  h.style.setProperty('--hud-bg',dark?'rgba(20,20,23,.86)':'rgba(255,255,255,.86)');
+  h.style.setProperty('--hud-ink',dark?'#f5f5f3':'#141416');
+  h.style.setProperty('--accent',dark?'#f5f5f3':'#141416');
+  h.style.setProperty('--accent-ink',dark?'#0a0a0b':'#f8f8f6');
+  h.style.setProperty('--sub',dark?'#a1a1a8':'#5c5c62');
+}
+function syncMask(){
+  document.getElementById('pauseMask').classList.toggle('show',paused());
+  document.getElementById('btnPause').innerHTML=paused()
+    ?'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8L7 4Z"/></svg>继续'
+    :'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>暂停';
+}
+
+document.querySelectorAll('[data-scheme]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-scheme]').forEach(x=>x.classList.toggle('on',x===b));
+  scheme=b.dataset.scheme;const s=SCHEMES[scheme];
+  document.getElementById('schemeTitle').textContent=s.name;
+  document.getElementById('schemeDesc').textContent=s.desc;
+  s.kv.forEach((v,i)=>document.getElementById(['kvTerrain','kvWalked','kvRemain','kvHiker','kvEnd'][i]).textContent=v);
+  document.documentElement.style.setProperty('--paper',scheme==='B'?'#1a1a1c':scheme==='C'?'#f4f2ed':'#f6f6f4');
+  if(ready){applyScheme();rebuildStatic();render()}
+});
+document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-theme]').forEach(x=>x.classList.toggle('on',x===b));
+  hudTheme=b.dataset.theme;syncTheme();
+});
+document.querySelectorAll('[data-state]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-state]').forEach(x=>x.classList.toggle('on',x===b));
+  state=b.dataset.state;syncMask();render();
+});
+document.getElementById('densify').onchange=e=>{
+  densify=e.target.checked;buildPoints();
+  document.getElementById('densifyNote').textContent=densify
+    ?'启用：Catmull-Rom 插值，路线有蜿蜒形态。关闭：还原 7 点直线，对比 L0 的必要性。'
+    :'关闭中：7 点直线。请对比上方路线形态——这就是当前线上的样子。';
+  if(ready){rebuildStatic();render();if(cam==='overview')fitOverview()}
+};
+document.getElementById('autoplay').onchange=e=>autoplay=e.target.checked;
+document.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-cam]').forEach(x=>x.classList.toggle('on',x===b));
+  cam=b.dataset.cam;
+  if(cam==='overview')fitOverview();else focusFollow();
+  render();
+});
+document.getElementById('slider').oninput=e=>{
+  walked=+e.target.value;document.getElementById('sliderVal').textContent=(walked/1000).toFixed(1)+' km / 110 km';render();
+};
+document.getElementById('btnPause').onclick=()=>{
+  state=state==='paused'?'moving':'paused';
+  document.querySelectorAll('[data-state]').forEach(x=>x.classList.toggle('on',x.dataset.state===state));
+  syncMask();render();
+};
+document.querySelector('.actions .solid').onclick=showJourney;
+document.getElementById('jrClose').onclick=()=>document.getElementById('journal').classList.remove('show');
+setInterval(()=>{if(state==='moving')sessionStartSec+=1},1000); // 模拟会话时钟，供日志时间戳用
+syncTheme();syncMask();buildPoints();initMap();
+</script>
+</body>
+</html>

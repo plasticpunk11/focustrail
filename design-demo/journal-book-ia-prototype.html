@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FocusTrail · 旅记两本书与书签 · 交互原型</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --canvas:#F3F1EA;
+  --paper:#FCFBF7;
+  --paper-2:#F7F5F0;
+  --ink:#1F2924;
+  --ink-2:#55544D;
+  --muted:#7A7469;
+  --hair:#D7D1C3;
+  --hair-soft:#E7E1D4;
+  --accent:#C83E37;
+  --sage:#395A4F;
+  --blue:#2B4C65;
+  --ochre:#C79238;
+  --rust:#9E5B24;
+  --kraft:#EFE5D4;
+  --sticky:#F8E27A;
+  --shadow:0 18px 44px rgba(31,41,36,.16);
+  --serif:"Noto Serif SC","Playfair Display",Georgia,"Songti SC",serif;
+  --hand:"Ma Shan Zheng","STKaiti","KaiTi",cursive;
+  --sans:"Plus Jakarta Sans","Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"JetBrains Mono","SF Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(circle at 16% 0%, #FBFAF6 0%, transparent 42%),
+    linear-gradient(180deg,#F3F1EA 0%,#EDEAE1 100%);
+  color:var(--ink);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+button{font-family:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+img{display:block;}
+.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+
+/* ---------- page shell ---------- */
+.pagehead{
+  max-width:1120px;margin:0 auto;padding:34px 28px 10px;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+}
+.pagehead .kicker{
+  margin:0 0 6px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700;
+}
+.pagehead h1{margin:0;font-family:var(--serif);font-size:30px;line-height:1.2;letter-spacing:-.01em;}
+.pagehead p{margin:8px 0 0;color:var(--ink-2);font-size:13.5px;line-height:1.7;max-width:620px;}
+.pagehead .stamp{
+  flex:none;border:1px solid var(--hair);background:rgba(252,251,247,.7);
+  border-radius:999px;padding:7px 12px;font-size:11px;color:var(--ink-2);white-space:nowrap;
+}
+.stage{
+  max-width:1120px;margin:0 auto;padding:22px 28px 56px;
+  display:grid;grid-template-columns:390px minmax(300px,370px);gap:44px;align-items:start;justify-content:center;
+}
+.phone-column{display:flex;flex-direction:column;align-items:center;gap:12px;}
+.phone-caption{font-size:11px;color:var(--muted);letter-spacing:.04em;text-align:center;}
+
+/* ---------- phone ---------- */
+.phone{
+  position:relative;width:390px;height:844px;border-radius:38px;overflow:hidden;
+  background:var(--canvas);
+  box-shadow:0 0 0 1px rgba(31,41,36,.10),0 30px 70px rgba(31,41,36,.22),0 2px 0 rgba(255,255,255,.7) inset;
+  isolation:isolate;
+}
+.statusbar{
+  height:36px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;font-size:11px;font-weight:600;color:var(--ink-2);letter-spacing:.02em;
+}
+.statusbar .dots{display:flex;gap:4px;align-items:center;}
+.statusbar .dots i{display:block;width:4px;height:4px;border-radius:50%;background:var(--ink-2);opacity:.75;}
+.app-top{
+  height:50px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.app-top .brand{display:flex;align-items:baseline;gap:8px;}
+.app-top h2{margin:0;font-family:var(--serif);font-size:19px;letter-spacing:-.01em;}
+.app-top .sub{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;}
+.app-top .demo{
+  font-size:9.5px;color:var(--rust);border:1px dashed rgba(158,91,36,.45);
+  background:rgba(248,226,122,.28);border-radius:999px;padding:4px 8px;white-space:nowrap;
+}
+
+/* ---------- desk & books ---------- */
+.desk{position:absolute;left:0;right:0;top:88px;bottom:80px;perspective:1500px;}
+.book{
+  position:absolute;top:0;bottom:0;left:14px;right:18px;
+  border-radius:16px 20px 20px 16px;
+  background:var(--paper);
+  box-shadow:var(--shadow),0 1px 0 rgba(255,255,255,.85) inset;
+  overflow:hidden;transform-origin:left center;
+  transition:transform .46s cubic-bezier(.22,.8,.24,1),opacity .26s ease;
+  will-change:transform;
+}
+.book.is-active{transform:translateX(0) rotateY(0) scale(1);opacity:1;pointer-events:auto;z-index:2;}
+.book.is-away-left{transform:translateX(-16px) rotateY(-9deg) scale(.985);opacity:0;pointer-events:none;z-index:1;}
+.book.is-away-right{transform:translateX(16px) rotateY(9deg) scale(.985);opacity:0;pointer-events:none;z-index:1;}
+.book::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:13px;z-index:3;
+  background:linear-gradient(90deg,rgba(20,28,24,.20),rgba(20,28,24,.05) 55%,rgba(255,255,255,.10));
+  box-shadow:1px 0 0 rgba(31,41,36,.10) inset;
+}
+.book::after{
+  content:"";position:absolute;right:0;top:8px;bottom:8px;width:7px;z-index:3;
+  background:repeating-linear-gradient(90deg,rgba(215,209,195,.9) 0 1px,rgba(252,251,247,.9) 1px 3px);
+  opacity:.85;border-radius:0 8px 8px 0;
+}
+.book-body{
+  position:absolute;inset:0;padding:16px 18px 12px 26px;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.book-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex:none;}
+.book-head .eyebrow{
+  margin:0 0 3px;font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+}
+.book-head h1{margin:0;font-family:var(--serif);font-size:23px;line-height:1.15;letter-spacing:-.01em;}
+.book-head .count{
+  flex:none;font-size:10px;color:var(--ink-2);background:var(--paper-2);
+  border:1px solid var(--hair);border-radius:999px;padding:5px 9px;white-space:nowrap;
+}
+
+/* bookmarks on the right edge */
+.bookmarks{position:absolute;right:0;top:104px;display:flex;flex-direction:column;gap:9px;z-index:6;}
+.bm{
+  position:relative;width:31px;height:78px;border-radius:4px 7px 7px 4px;
+  writing-mode:vertical-rl;text-orientation:mixed;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;letter-spacing:.14em;
+  box-shadow:0 5px 12px rgba(31,41,36,.16);
+  transition:transform .32s cubic-bezier(.22,.8,.24,1),height .32s,box-shadow .32s,opacity .32s;
+}
+.bm::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px 0 0 4px;background:rgba(255,255,255,.28);}
+.bm-journal{background:#B8463F;color:#FFF8F2;}
+.bm-ach{background:#43675B;color:#F5F8F3;}
+.bm:not(.is-active){height:66px;transform:translateX(-7px);opacity:.82;box-shadow:0 3px 8px rgba(31,41,36,.12);}
+.bm.is-active{transform:translateX(3px);box-shadow:0 8px 18px rgba(31,41,36,.22);}
+.bm.is-active::after{
+  content:"";position:absolute;right:-6px;top:10px;width:6px;height:12px;background:inherit;
+  clip-path:polygon(0 0,100% 50%,0 100%);
+}
+
+/* ---------- journal book ---------- */
+.journal-stage{position:relative;flex:1;min-height:0;display:flex;align-items:stretch;justify-content:center;margin-top:10px;}
+.journal-page{
+  position:relative;width:100%;height:100%;max-height:100%;
+  background:var(--paper);border:1px solid var(--hair-soft);border-radius:6px;
+  box-shadow:0 8px 22px rgba(31,41,36,.08);
+  padding:14px 14px 10px;overflow:auto;scrollbar-width:none;
+}
+.journal-page::-webkit-scrollbar{display:none;}
+.tape{
+  position:absolute;top:-8px;left:34px;width:70px;height:17px;transform:rotate(-3deg);
+  background:rgba(164,203,224,.9);opacity:.9;z-index:2;
+  background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.5) 0 4px,transparent 4px 8px);
+  box-shadow:0 2px 5px rgba(31,41,36,.08);
+}
+.tape.kraft{left:auto;right:24px;transform:rotate(2.4deg);background-color:rgba(173,194,174,.9);
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 2px,transparent 2px 6px);}
+.page-photo{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:16/10;background:#E7E5DF;}
+.page-photo img{width:100%;height:100%;object-fit:cover;}
+.page-photo .date{
+  position:absolute;right:8px;bottom:8px;background:rgba(252,251,247,.92);
+  border-radius:999px;padding:3px 8px;font-size:9.5px;font-weight:600;color:var(--ink-2);
+}
+.page-kicker{margin:10px 0 1px;font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+.page-title{margin:0;font-family:var(--serif);font-size:21px;line-height:1.25;letter-spacing:-.01em;}
+.hand-note{
+  margin:8px 0 0;font-family:var(--hand);font-size:17px;line-height:1.45;color:#6B543E;
+}
+.page-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
+.page-meta span{
+  font-size:9.5px;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--hair-soft);
+  border-radius:999px;padding:3px 7px;
+}
+.page-sketch{margin-top:10px;border-top:1px dashed var(--hair);padding-top:8px;}
+.page-sketch svg{display:block;width:100%;height:44px;}
+.page-sketch .cap{display:flex;justify-content:space-between;font-size:8.5px;color:var(--muted);letter-spacing:.06em;margin-top:1px;}
+.page-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+.page-list span{font-size:9px;color:var(--ink-2);background:#F3EFE3;border-radius:999px;padding:3px 7px;}
+.page-foot{
+  display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:8px;
+  border-top:1px dashed var(--hair);font-size:9.5px;color:var(--muted);letter-spacing:.08em;
+}
+.page-nav{
+  position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;
+  background:rgba(252,251,247,.94);border:1px solid var(--hair);box-shadow:0 3px 8px rgba(31,41,36,.10);
+  display:flex;align-items:center;justify-content:center;z-index:3;
+}
+.page-nav.left{left:-8px;}
+.page-nav.right{right:-8px;}
+.page-nav[disabled]{opacity:.28;pointer-events:none;}
+.page-dots{display:flex;justify-content:center;align-items:center;gap:6px;height:22px;flex:none;margin-top:6px;}
+.dot{width:6px;height:6px;border-radius:999px;background:#C8C4BA;transition:width .2s,background .2s;}
+.dot.is-on{width:16px;background:var(--ink);}
+.dot.has-claim{background:var(--accent);}
+.journal-actions{display:flex;align-items:center;gap:8px;flex:none;padding-top:2px;}
+.write-tab{
+  flex:1;height:50px;border-radius:13px;background:var(--ink);color:#F8F8F6;
+  display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;font-weight:700;
+  box-shadow:0 8px 18px rgba(31,41,36,.22);
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.write-tab:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(31,41,36,.26);}
+.write-tab:active{transform:translateY(0) scale(.99);}
+.icon-btn{
+  width:48px;height:48px;border-radius:12px;border:1px solid var(--hair);background:var(--paper);
+  display:flex;align-items:center;justify-content:center;color:var(--ink-2);
+}
+.icon-btn:hover{background:var(--paper-2);}
+.empty-page{
+  height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;
+  border:1px dashed var(--hair);border-radius:8px;padding:24px;color:var(--ink-2);
+}
+.empty-page h3{margin:0;font-family:var(--serif);font-size:19px;color:var(--ink);}
+.empty-page p{margin:0;font-size:12px;line-height:1.7;color:var(--muted);max-width:230px;}
+</style>
+<style>
+/* ---------- achievement book ---------- */
+.wall-btn{
+  display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:var(--sage);
+  border:1px solid rgba(57,90,79,.35);background:rgba(57,90,79,.06);border-radius:999px;padding:6px 9px;white-space:nowrap;
+}
+.wall-btn:hover{background:rgba(57,90,79,.11);}
+.ach-stage{flex:1;min-height:0;overflow:hidden;margin-top:8px;position:relative;}
+.dash{height:100%;overflow:auto;padding:2px 2px 8px;scrollbar-width:none;}
+.dash::-webkit-scrollbar{display:none;}
+.rank-row{display:flex;align-items:center;gap:13px;padding:4px 0 12px;border-bottom:1px dashed var(--hair);}
+.ring{position:relative;width:76px;height:76px;flex:none;}
+.ring svg{width:76px;height:76px;transform:rotate(-90deg);}
+.ring .track{stroke:#E8E2D4;stroke-width:6;fill:none;}
+.ring .bar{stroke:var(--accent);stroke-width:6;fill:none;stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.22,.8,.24,1);}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:18px;}
+.rank-copy .eyebrow{margin:0 0 2px;font-size:9px;letter-spacing:.18em;font-weight:700;color:var(--muted);}
+.rank-copy h2{margin:0;font-family:var(--serif);font-size:20px;line-height:1.2;}
+.rank-copy p{margin:3px 0 0;font-size:10.5px;line-height:1.55;color:var(--ink-2);}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0 14px;}
+.stat{background:var(--paper-2);border:1px solid var(--hair-soft);border-radius:10px;padding:8px 9px;}
+.stat span{display:block;font-size:9px;color:var(--muted);letter-spacing:.05em;}
+.stat b{display:block;margin-top:1px;font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:-.01em;}
+.stat b small{font-family:var(--sans);font-size:9px;font-weight:600;color:var(--ink-2);margin-left:2px;}
+.section-label{display:flex;align-items:center;justify-content:space-between;margin:0 0 7px;}
+.section-label h3{margin:0;font-family:var(--serif);font-size:13px;letter-spacing:.01em;}
+.section-label span{font-size:9px;color:var(--muted);}
+.domain-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.domain{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:center;}
+.domain .nm{font-size:11px;font-weight:600;}
+.domain .vv{font-size:9.5px;color:var(--muted);font-variant-numeric:tabular-nums;}
+.domain .track{grid-column:1/-1;height:5px;border-radius:999px;background:#E8E2D4;overflow:hidden;}
+.domain .fill{height:100%;border-radius:999px;background:var(--sage);transition:width .5s cubic-bezier(.22,.8,.24,1);}
+.domain:nth-child(2) .fill{background:var(--blue);}
+.domain:nth-child(3) .fill{background:var(--ochre);}
+.domain:nth-child(4) .fill{background:var(--accent);}
+.next-card{background:linear-gradient(180deg,#FFFDF5,#FBF7E8);border:1px solid #E7DDBA;border-radius:12px;padding:10px;margin-bottom:14px;}
+.next-card .head{display:flex;align-items:center;gap:6px;margin-bottom:7px;color:var(--rust);font-size:10px;font-weight:700;letter-spacing:.06em;}
+.next-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px dashed #E4D8B8;}
+.next-row:first-of-type{border-top:0;}
+.next-row img{width:34px;height:34px;object-fit:contain;flex:none;}
+.next-copy{flex:1;min-width:0;}
+.next-copy b{display:block;font-family:var(--serif);font-size:12px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.next-copy span{display:block;font-size:9px;color:var(--muted);}
+.claim-mini{
+  flex:none;height:28px;padding:0 9px;border-radius:8px;background:var(--accent);color:#fff;
+  font-size:10px;font-weight:700;display:flex;align-items:center;
+}
+.recent-list{display:flex;flex-direction:column;gap:0;margin-bottom:12px;}
+.recent-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--hair-soft);}
+.recent-row:last-child{border-bottom:0;}
+.recent-row .dotm{width:5px;height:5px;border-radius:50%;background:var(--sage);flex:none;}
+.recent-row .nm{flex:1;font-size:10.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.recent-row .dt{font-size:9px;color:var(--muted);font-variant-numeric:tabular-nums;}
+.reward-shelf{display:flex;gap:7px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;}
+.reward-shelf::-webkit-scrollbar{display:none;}
+.reward{flex:none;width:58px;text-align:center;}
+.reward .sw{width:44px;height:44px;margin:0 auto 3px;border-radius:6px;border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;background:var(--paper-2);overflow:hidden;}
+.reward .sw img{width:34px;height:34px;object-fit:contain;}
+.reward .sw.paper{background:#EFE2C6;color:#5B4A2E;font-size:8px;font-weight:700;letter-spacing:.08em;}
+.reward .sw.paper.blue{background:#1B3148;color:#F2EFE8;}
+.reward.locked .sw{filter:grayscale(1);opacity:.55;}
+.reward small{display:block;font-size:8px;line-height:1.25;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+.chapter{height:100%;display:flex;flex-direction:column;padding:2px 2px 0;}
+.chapter-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;border-bottom:1px solid var(--hair);padding-bottom:7px;flex:none;}
+.chapter-head .code{font-size:9px;font-weight:700;letter-spacing:.18em;}
+.chapter-head h2{margin:2px 0 0;font-family:var(--serif);font-size:20px;line-height:1.15;}
+.chapter-head .pg{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;}
+.sticker-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;align-content:center;padding:6px 0;}
+.sticker{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;position:relative;padding:4px 2px;border-radius:10px;}
+.sticker:hover{background:rgba(57,90,79,.045);}
+.sticker .art{width:100%;height:118px;display:flex;align-items:center;justify-content:center;position:relative;}
+.sticker img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(31,41,36,.16));transition:transform .2s ease;}
+.sticker:hover img{transform:translateY(-2px) scale(1.02);}
+.sticker.locked img{filter:grayscale(1) opacity(.62) drop-shadow(0 3px 5px rgba(31,41,36,.10));}
+.sticker.claimable img{filter:drop-shadow(0 5px 9px rgba(31,41,36,.20));}
+.sticker.claimable .art::before{
+  content:"";position:absolute;inset:8px 12px;border:1.5px dashed rgba(200,62,55,.45);border-radius:50%;
+  animation:breathe 2.4s ease-in-out infinite;
+}
+.sticker .nm{font-family:var(--serif);font-size:12px;font-weight:600;line-height:1.25;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sticker.claimable .nm{color:var(--accent);}
+.sticker.locked .nm{color:#7E7B73;}
+.sticker .hint{font-size:8.5px;font-weight:600;color:var(--accent);margin-top:1px;}
+.chapter-foot{flex:none;border-top:1px dashed var(--hair);padding-top:7px;display:flex;align-items:center;gap:7px;}
+.chapter-foot .note{flex:1;font-family:var(--hand);font-size:14px;line-height:1.2;color:#6D6A61;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.chapter-foot .cnt{font-size:9px;color:var(--muted);font-variant-numeric:tabular-nums;}
+@keyframes breathe{0%,100%{transform:scale(.97);opacity:.35;}50%{transform:scale(1.03);opacity:.8;}}
+</style>
+<style>
+/* ---------- wall overlay ---------- */
+.wall{
+  position:absolute;inset:0;z-index:30;background:var(--paper-2);
+  display:flex;flex-direction:column;transform:translateY(100%);transition:transform .36s cubic-bezier(.22,.8,.24,1);
+}
+.wall.open{transform:translateY(0);}
+.wall-head{height:58px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:8px 16px 6px;border-bottom:1px solid var(--hair);}
+.wall-head h2{margin:0;font-family:var(--serif);font-size:19px;}
+.wall-head p{margin:1px 0 0;font-size:9.5px;color:var(--muted);}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:10px 16px 8px;flex:none;scrollbar-width:none;}
+.filters::-webkit-scrollbar{display:none;}
+.chip{
+  flex:none;height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--hair);
+  background:var(--paper);font-size:10px;font-weight:600;color:var(--ink-2);display:flex;align-items:center;gap:4px;
+}
+.chip.is-on{background:var(--ink);border-color:var(--ink);color:#F8F8F6;}
+.chip b{font-weight:700;font-variant-numeric:tabular-nums;}
+.wall-grid{
+  flex:1;overflow:auto;padding:4px 14px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px;align-content:start;
+  scrollbar-width:none;
+}
+.wall-grid::-webkit-scrollbar{display:none;}
+.wall-cell{display:flex;flex-direction:column;align-items:center;text-align:center;padding:5px 2px;border-radius:8px;min-width:0;}
+.wall-cell:hover{background:rgba(31,41,36,.045);}
+.wall-cell .art{width:74px;height:64px;display:flex;align-items:center;justify-content:center;}
+.wall-cell img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(31,41,36,.14));}
+.wall-cell.locked img{filter:grayscale(1) opacity(.58);}
+.wall-cell .nm{font-family:var(--serif);font-size:9.5px;line-height:1.25;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.wall-cell .pg{font-size:8px;color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums;}
+.wall-cell.claimable .nm{color:var(--accent);}
+.wall-empty{grid-column:1/-1;text-align:center;padding:40px 10px;color:var(--muted);font-size:12px;line-height:1.8;}
+
+/* ---------- scrim, sheets ---------- */
+.scrim{
+  position:absolute;inset:0;z-index:40;background:rgba(24,27,24,.45);opacity:0;pointer-events:none;
+  transition:opacity .24s ease;backdrop-filter:blur(1.5px);
+}
+.scrim.open{opacity:1;pointer-events:auto;}
+.sheet{
+  position:absolute;left:0;right:0;bottom:0;z-index:41;max-height:84%;
+  background:var(--paper);border-radius:22px 22px 0 0;box-shadow:0 -18px 44px rgba(24,27,24,.24);
+  transform:translateY(103%);transition:transform .38s cubic-bezier(.22,.8,.24,1);
+  display:flex;flex-direction:column;padding:8px 18px 20px;overflow:auto;scrollbar-width:none;
+}
+.sheet::-webkit-scrollbar{display:none;}
+.sheet.open{transform:translateY(0);}
+.grab{width:38px;height:4px;border-radius:999px;background:#D8D1C2;margin:2px auto 8px;flex:none;}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex:none;margin-bottom:4px;}
+.sheet-head h2{margin:0;font-family:var(--serif);font-size:21px;}
+.sheet-head p{margin:2px 0 0;font-size:11px;line-height:1.55;color:var(--muted);}
+.close{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--hair);background:var(--paper);
+  display:flex;align-items:center;justify-content:center;color:var(--ink-2);flex:none;
+}
+.source{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 10px;border-radius:12px;
+  border:1px solid var(--hair-soft);background:var(--paper-2);margin-top:8px;
+}
+.source:hover{background:#F3EFE3;}
+.source .ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;background:rgba(57,90,79,.10);color:var(--sage);}
+.source .tx{flex:1;min-width:0;}
+.source b{display:block;font-size:12.5px;}
+.source small{display:block;font-size:10px;color:var(--muted);line-height:1.45;margin-top:1px;}
+.source .tag{font-size:9px;color:var(--ink-2);background:var(--paper);border:1px solid var(--hair);border-radius:999px;padding:3px 7px;white-space:nowrap;}
+.source-list{margin-top:8px;border-top:1px dashed var(--hair);padding-top:6px;}
+.route-row{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:7px 4px;border-radius:8px;}
+.route-row:hover{background:var(--paper-2);}
+.route-row img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none;}
+.route-row .tx{flex:1;min-width:0;}
+.route-row b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.route-row small{display:block;font-size:9.5px;color:var(--muted);}
+.route-row .go{font-size:10px;font-weight:700;color:var(--sage);}
+.blank-opts{display:flex;gap:8px;margin-top:10px;}
+.paper-opt{flex:1;border:1px solid var(--hair);border-radius:10px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--paper);}
+.paper-opt.is-on{border-color:var(--sage);box-shadow:0 0 0 2px rgba(57,90,79,.12);}
+.paper-opt .sw{width:100%;height:34px;border-radius:5px;border:1px solid rgba(31,41,36,.10);}
+.paper-opt small{font-size:9px;color:var(--ink-2);}
+.field{margin-top:10px;}
+.field label{display:block;font-size:10px;font-weight:600;color:var(--ink-2);margin-bottom:4px;}
+.field input{width:100%;height:40px;border-radius:9px;border:1px solid var(--hair);background:var(--paper);padding:0 10px;font-size:12px;font-family:inherit;}
+.primary-wide{width:100%;height:48px;border-radius:12px;background:var(--ink);color:#F8F8F6;font-size:13px;font-weight:700;margin-top:12px;}
+
+.detail-top{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:2px;}
+.detail-top .art{width:190px;height:170px;display:flex;align-items:center;justify-content:center;}
+.detail-top img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(31,41,36,.18));}
+.detail-top img.locked{filter:grayscale(1) opacity(.62);}
+.detail-top .hint{font-size:10px;color:var(--muted);margin-top:2px;}
+.detail-meta{margin:8px 0 0;font-size:9.5px;font-weight:600;letter-spacing:.10em;color:var(--muted);}
+.detail-title{margin:4px 0 0;font-family:var(--serif);font-size:24px;line-height:1.2;}
+.detail-desc{margin:7px 0 0;font-size:12px;line-height:1.65;color:var(--ink-2);}
+.detail-progress{margin:8px 0 0;font-size:10.5px;font-weight:600;color:#6C6A62;font-variant-numeric:tabular-nums;}
+.detail-bar{height:6px;border-radius:999px;background:#E8E2D4;overflow:hidden;margin:8px auto 0;width:86%;}
+.detail-bar i{display:block;height:100%;background:rgba(57,90,79,.7);border-radius:999px;}
+.reward-card{display:flex;align-items:center;gap:9px;border:1px dashed #D8D0BE;background:rgba(252,251,247,.9);border-radius:11px;padding:9px;margin-top:12px;text-align:left;}
+.reward-card .sw{width:42px;height:42px;border-radius:5px;border:1px solid #E2DDD0;display:flex;align-items:center;justify-content:center;background:var(--paper);flex:none;}
+.reward-card .sw img{width:32px;height:32px;object-fit:contain;}
+.reward-card b{display:block;font-size:11.5px;}
+.reward-card small{display:block;font-size:9.5px;line-height:1.4;color:var(--muted);margin-top:1px;}
+.detail-actions{display:flex;flex-direction:column;gap:7px;margin-top:14px;}
+.btn-main{height:48px;border-radius:12px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;}
+.btn-outline{height:48px;border-radius:12px;border:1px solid var(--hair);background:var(--paper);color:var(--ink-2);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;}
+.btn-done{height:48px;border-radius:12px;border:1px solid rgba(57,90,79,.35);background:rgba(57,90,79,.06);color:var(--sage);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;}
+
+/* ---------- toast ---------- */
+.toast{
+  position:absolute;left:50%;bottom:96px;transform:translate(-50%,8px);z-index:60;
+  background:var(--ink);color:#F8F8F6;font-size:11.5px;font-weight:600;border-radius:999px;
+  padding:9px 14px;white-space:nowrap;box-shadow:0 10px 24px rgba(24,27,24,.28);
+  opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ---------- notes ---------- */
+.notes{
+  position:sticky;top:24px;background:rgba(255,255,255,.72);border:1px solid var(--hair);
+  border-radius:16px;padding:20px 20px 18px;box-shadow:0 12px 30px rgba(31,41,36,.06);
+  backdrop-filter:blur(8px);
+}
+.notes h2{margin:0 0 4px;font-family:var(--serif);font-size:18px;}
+.notes .lead{margin:0 0 14px;font-size:11.5px;line-height:1.65;color:var(--muted);}
+.notes h3{margin:14px 0 5px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+.notes ul{margin:0;padding-left:15px;color:var(--ink-2);font-size:11.5px;line-height:1.7;}
+.notes li{margin:3px 0;}
+.notes .qa{display:flex;gap:8px;padding:8px 0;border-top:1px dashed var(--hair);font-size:11.5px;line-height:1.6;}
+.notes .qa b{flex:none;width:16px;height:16px;border-radius:50%;background:var(--ink);color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;margin-top:2px;}
+.notes .tagrow{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+.notes .tagrow span{font-size:9px;border:1px solid var(--hair);border-radius:999px;padding:3px 7px;color:var(--ink-2);}
+
+@media (max-width:980px){
+  .stage{grid-template-columns:1fr;justify-items:center;gap:26px;}
+  .notes{position:static;max-width:520px;}
+  .pagehead{padding:24px 18px 4px;flex-direction:column;align-items:flex-start;gap:10px;}
+  .stage{padding:16px 14px 40px;}
+}
+@media (max-width:430px){
+  .phone{width:100%;max-width:390px;height:min(844px,calc(100vh - 96px));min-height:620px;border-radius:26px;}
+  .stage{padding:10px 8px 30px;}
+  .pagehead h1{font-size:24px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+}
+</style>
+<style>
+/* ---------- bottom nav ---------- */
+.bottomnav{
+  position:absolute;left:0;right:0;bottom:0;height:72px;z-index:20;
+  background:rgba(252,251,247,.95);border-top:1px solid var(--hair);
+  display:flex;align-items:center;justify-content:space-around;padding:0 12px 8px;
+  backdrop-filter:blur(8px);
+}
+.nav-item{
+  width:66px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:9px;color:var(--muted);border-radius:10px;
+}
+.nav-item.is-on{color:var(--ink);font-weight:700;}
+.nav-item .i{width:19px;height:19px;}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4Z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.6 5 3.4 7.8 9 9-5.6 1.2-8.4 4-9 9-.6-5-3.4-7.8-9-9 5.6-1.2 8.4-4 9-9Z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Z"/><path d="M4 5.5v16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15M15 6v15"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4Z"/><circle cx="12" cy="13" r="3.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-6h6v6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+</svg>
+
+<header class="pagehead">
+  <div>
+    <p class="kicker">FocusTrail · Journal IA</p>
+    <h1>旅记：两本书，两枚书签</h1>
+    <p>把「手账本 / 成就」从顶部工具栏变成桌上的两本实体小书：拉书签换书，写一页只留一个入口，成就册先给总览再翻册页。</p>
+  </div>
+  <span class="stamp">交互原型 · 示例数据</span>
+</header>
+
+<main class="stage">
+  <div class="phone-column">
+    <div class="phone" id="phone">
+      <div class="statusbar"><span>9:41</span><span class="dots"><i></i><i></i><i></i></span></div>
+
+      <div class="app-top">
+        <div class="brand"><h2>拾光旅记</h2><span class="sub">Journal</span></div>
+        <span class="demo">可点击原型</span>
+      </div>
+
+      <div class="desk">
+        <section class="book is-active" id="book-journal" aria-label="手账本">
+          <div class="book-body">
+            <div class="book-head">
+              <div>
+                <p class="eyebrow">FOCUSTRAIL · 手账本</p>
+                <h1>走过的路</h1>
+              </div>
+              <span class="count" id="journalCount">03 页</span>
+            </div>
+            <div class="journal-stage" id="journalStage"></div>
+            <div class="page-dots" id="journalDots"></div>
+            <div class="journal-actions">
+              <button class="write-tab" type="button" data-act="create">
+                <svg class="i"><use href="#i-pen"/></svg>写一页
+              </button>
+              <button class="icon-btn" type="button" data-act="edit" aria-label="编辑当前页" title="编辑当前页">
+                <svg class="i"><use href="#i-edit"/></svg>
+              </button>
+              <button class="icon-btn" type="button" data-act="more" aria-label="更多操作" title="更多操作">
+                <svg class="i"><use href="#i-more"/></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="book is-away-right" id="book-ach" aria-label="成就册" aria-hidden="true">
+          <div class="book-body">
+            <div class="book-head">
+              <div>
+                <p class="eyebrow">FOCUSTRAIL · 成就册</p>
+                <h1>山径贴纸集</h1>
+              </div>
+              <button class="wall-btn" type="button" data-act="wall">
+                <svg class="i" style="width:13px;height:13px"><use href="#i-grid"/></svg>收藏墙
+              </button>
+            </div>
+            <div class="ach-stage" id="achStage"></div>
+            <div class="page-dots" id="achDots"></div>
+          </div>
+        </section>
+
+        <div class="bookmarks" role="tablist" aria-label="切换手账本与成就册">
+          <button class="bm bm-journal is-active" type="button" data-book="journal" role="tab" aria-selected="true">手账</button>
+          <button class="bm bm-ach" type="button" data-book="ach" role="tab" aria-selected="false">成就</button>
+        </div>
+      </div>
+
+      <nav class="bottomnav" aria-label="主导航">
+        <button class="nav-item" type="button"><svg class="i"><use href="#i-home"/></svg>首页</button>
+        <button class="nav-item" type="button"><svg class="i"><use href="#i-compass"/></svg>探索</button>
+        <button class="nav-item is-on" type="button" aria-current="page"><svg class="i"><use href="#i-book"/></svg>旅记</button>
+        <button class="nav-item" type="button"><svg class="i"><use href="#i-user"/></svg>我的</button>
+      </nav>
+
+      <div class="wall" id="wall" aria-hidden="true">
+        <div class="wall-head">
+          <div><h2>收藏墙</h2><p id="wallSub">24 枚贴纸 · 8 已收录</p></div>
+          <button class="close" type="button" data-act="closeWall" aria-label="关闭收藏墙">
+            <svg class="i"><use href="#i-close"/></svg>
+          </button>
+        </div>
+        <div class="filters" id="wallFilters"></div>
+        <div class="wall-grid" id="wallGrid"></div>
+      </div>
+
+      <div class="scrim" id="scrim" data-act="closeAll"></div>
+
+      <section class="sheet" id="createSheet" role="dialog" aria-modal="true" aria-labelledby="createTitle">
+        <div class="grab"></div>
+        <div class="sheet-head">
+          <div>
+            <h2 id="createTitle">写一页</h2>
+            <p>从走过的路、路线库，或一张空白纸开始。</p>
+          </div>
+          <button class="close" type="button" data-act="closeSheet" aria-label="关闭">
+            <svg class="i"><use href="#i-close"/></svg>
+          </button>
+        </div>
+        <button class="source" type="button" data-source="walked">
+          <span class="ic"><svg class="i"><use href="#i-compass"/></svg></span>
+          <span class="tx"><b>从走过的路开始</b><small>带上里程、时长与照片，自动排一页</small></span>
+          <span class="tag">3 条</span>
+        </button>
+        <button class="source" type="button" data-source="library">
+          <span class="ic" style="background:rgba(43,76,101,.10);color:var(--blue)"><svg class="i"><use href="#i-map"/></svg></span>
+          <span class="tx"><b>从路线库选一条</b><small>还没走过的路线，也可以先写一页计划</small></span>
+          <span class="tag">9 条</span>
+        </button>
+        <button class="source" type="button" data-source="blank">
+          <span class="ic" style="background:rgba(200,62,55,.08);color:var(--accent)"><svg class="i"><use href="#i-pen"/></svg></span>
+          <span class="tx"><b>空白页</b><small>先选纸，再慢慢写；不绑定任何路线</small></span>
+          <span class="tag">自由</span>
+        </button>
+        <div id="sourcePanel"></div>
+      </section>
+
+      <section class="sheet" id="detailSheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle"></section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <p class="phone-caption">390 × 844 · 拉右侧书签换书 · 写一页 / 收藏墙 / 贴纸详情均可点</p>
+  </div>
+
+  <aside class="notes">
+    <h2>为什么这样改</h2>
+    <p class="lead">把「旅记」从一条工具栏改回一张书桌：两本实体小书、两枚书签、一个写入口。成就册先回答「我走到哪了」，再翻贴纸。</p>
+
+    <h3>三个动作</h3>
+    <ul>
+      <li><b>书签换书：</b>右侧两枚布书签就是导航。当前书签被拉出，另一枚收进书页；切换是抽换整本书，不再是一条悬浮分段控件。</li>
+      <li><b>只留一个写入口：</b>「写一页」长在书页底边，像一张露出的纸舌；编辑、导出、删除收进右侧「···」。创作来源从「走过的路」扩到「路线库任意路线 / 空白页」。</li>
+      <li><b>成就册加内容：</b>封面先是总览仪表盘（等级、完成环、四项统计、四域进度、下一枚、最近收录、奖励架），再翻 6 页贴纸；右上「收藏墙」一次看全 24 枚，支持可领取/已收录/未解锁筛选。</li>
+    </ul>
+
+    <h3>专家会先看什么</h3>
+    <ul>
+      <li><b>交互：</b>导航要像对象本身，而不是叠在内容上的控件；切换要有方向与连续性，滑动冲突要在手势层解决。</li>
+      <li><b>内容：</b>收藏页先给「进度感」再给「单枚细节」；一屏只承担一个叙事任务，详情用抽屉承接。</li>
+      <li><b>工程：</b>书签切换是一个显式状态机；创作来源抽成统一入口，新增「空白页」不改变保存与导出协议。</li>
+    </ul>
+
+    <h3>待你确认</h3>
+    <div class="qa"><b>1</b><span>创作来源是否就按「走过的路 / 路线库任意路线 / 空白页」三档？还需要「从照片开始」或「一句话生成」吗？</span></div>
+    <div class="qa"><b>2</b><span>成就册的「收藏墙 + 总览仪表盘」是否是你想要的“内容范围”？还是更想要年度回顾 / 时间线？</span></div>
+    <div class="qa"><b>3</b><span>书签切换用「抽换整本书」还是「翻开同一本书的封面」？前者更稳，后者更有翻书感。</span></div>
+
+    <div class="tagrow"><span>示例数据</span><span>真实贴纸资源</span><span>390 × 844</span><span>减少动态效果已适配</span></div>
+  </aside>
+
+  <script>
+(() => {
+  'use strict';
+  const IMG = '../focustrail_flutter/assets/images/';
+  const STK = '../focustrail_flutter/assets/journal/stickers/';
+  const $ = (s, r = document) => r.querySelector(s);
+  const pad = (n) => String(n).padStart(2, '0');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  const DOMAINS = { focus: '专注深度', rhythm: '节律晨昏', route: '路线探索', collection: '收藏与手记' };
+  const CHAPTERS = [
+    { code: 'DOMAIN A · 01', title: '启程与心境', note: '专注本身就是旅行，慢慢走也很好。', accent: '#395A4F' },
+    { code: 'DOMAIN A & B', title: '深林与步履', note: '穿过林间光影，每一步都算数。', accent: '#2B4C65' },
+    { code: 'DOMAIN B · 02', title: '晨昏与节律', note: '保持松弛而持久的节律，不赶时间。', accent: '#C79238' },
+    { code: 'DOMAIN C · 03', title: '山脊与里程', note: '翻过山脊，每一条小径都有回响。', accent: '#C83E37' },
+    { code: 'DOMAIN C & D', title: '远方与奇遇', note: '偶遇山间信件，记下不期而遇的惊喜。', accent: '#2B4C65' },
+    { code: 'DOMAIN D · 04', title: '行囊与拾光', note: '把走过的山径与光影，温柔收进册页。', accent: '#9E5B24' },
+  ];
+
+  const ACH = [
+    ['ach-first-step', 'NO.01', '踏上山路', '完成首次专注，开启属于你的山径之旅', 'focus', 1, 1, '次专注'],
+    ['ach-ten-hours', 'NO.02', '十小时长路', '累计有效专注时长达到 600 分钟', 'focus', 600, 612, '分钟'],
+    ['ach-zero-distract', 'NO.03', '止水心境', '完成 5 次全程零分心专注', 'focus', 5, 5, '次零分心'],
+    ['ach-fifty-minutes', 'NO.04', '一气呵成', '单次有效专注达到 50 分钟', 'focus', 50, 72, '分钟'],
+    ['ach-ninety-zen', 'NO.05', '深林独行', '同一次专注 ≥90 分钟且保持零分心', 'focus', 90, 88, '分钟'],
+    ['ach-day-four-hours', 'NO.06', '山中一日', '单日累计有效专注达到 240 分钟', 'focus', 240, 186, '分钟'],
+    ['ach-fifty-sessions', 'NO.07', '步履不停', '累计完成 50 次专注行程', 'focus', 50, 31, '次专注'],
+    ['ach-three-day-streak', 'NO.08', '三日不息', '历史最长连续 3 个自然日有专注记录', 'rhythm', 3, 4, '天'],
+    ['ach-seven-day-streak', 'NO.09', '七日山行', '历史最长连续 7 个自然日有专注记录', 'rhythm', 7, 5, '天'],
+    ['ach-five-days-week', 'NO.10', '一周五程', '任意连续 7 个自然日内有 5 天专注', 'rhythm', 5, 4, '天'],
+    ['ach-dawn-focus', 'NO.11', '晨光启程', '在清晨 05:00–08:00 完成一次专注', 'rhythm', 1, 1, '次晨行', 'st-daisy'],
+    ['ach-night-focus', 'NO.12', '星夜归途', '在夜晚 22:00–02:00 完成一次专注', 'rhythm', 1, 0, '次夜行', 'cyanotype-star'],
+    ['ach-first-finish', 'NO.13', '初次抵达', '走完第 1 条真实徒步路线', 'route', 1, 1, '条路线', 'st-boarding-pass'],
+    ['ach-three-peaks', 'NO.14', '山脊漫游者', '走完 3 条不同路线，或为 3 条路线保存手账', 'route', 3, 2, '条路线', 'parchment-map'],
+    ['ach-hundred-km', 'NO.15', '百公里丈量', '累计徒步里程达到 100 公里', 'route', 100, 100, '公里', 'st-star-orbit'],
+    ['ach-route-revisit', 'NO.16', '故道重逢', '同一条路线累计走完 5 次', 'route', 5, 2, '次重访'],
+    ['ach-route-single-run', 'NO.17', '一气走完', '单场专注换算里程达到该路线全程', 'route', 1, 0, '次走完'],
+    ['ach-five-routes', 'NO.18', '五径通幽', '走完 5 条不同的徒步路线', 'route', 5, 1, '条路线'],
+    ['ach-thousand-km', 'NO.19', '千里之行', '累计徒步里程达到 1000 公里', 'route', 1000, 342, '公里'],
+    ['ach-ten-encounters', 'NO.20', '落笔成痕', '在创作台累计留下 10 条画笔笔迹', 'collection', 10, 10, '条笔迹', 'st-post-pigeon'],
+    ['ach-five-souvenirs', 'NO.21', '寄出山页', '成功导出 3 次手账图片', 'collection', 3, 3, '次导出'],
+    ['ach-first-journal', 'NO.22', '提笔时刻', '保存第 1 篇手账至总手账本', 'collection', 1, 1, '篇手账', 'st-wax-seal'],
+    ['ach-ten-journals', 'NO.23', '山中日记', '累计保存 10 篇手账', 'collection', 10, 7, '篇手账', 'sakura-letter'],
+    ['ach-ten-photos', 'NO.24', '光影拾遗', '当前手账页中累计收录 10 张照片', 'collection', 10, 6, '张照片'],
+  ].map(([id, code, title, desc, domain, target, current, unit, reward]) => ({ id, code, title, desc, domain, target, current, unit, reward }));
+
+  const ROUTES = [
+    { id: 'wugongshan-classic', name: '武功山经典穿越', region: '江西 · 萍乡', cover: 'route_cover_wugongshan-classic.jpg', km: '24.6', time: '6h 12m', walked: true },
+    { id: 'xiangshan-loop', name: '京郊香八拉轻穿越', region: '北京 · 西山', cover: 'route_cover_xiangshan-loop.jpg', km: '14.2', time: '3h 05m', walked: true },
+    { id: 'kula-kangri', name: '库拉岗日', region: '西藏 · 山南', cover: 'route_cover_kula-kangri.jpg', km: '45.0', time: '9h 40m', walked: true },
+    { id: 'fuji-yoshida', name: '富士吉田线', region: '日本 · 富士山', cover: 'route_cover_fuji-yoshida.jpg', km: '13.0', time: '7h 20m', walked: false },
+    { id: 'tour-du-mont-blanc', name: '环勃朗峰 TMB', region: '法国 · 意 · 瑞士', cover: 'route_cover_tour-du-mont-blanc.jpg', km: '170', time: '11 天', walked: false },
+    { id: 'everest-ebc', name: '珠峰大本营 EBC', region: '尼泊尔 · 昆布', cover: 'route_cover_everest-ebc.jpg', km: '130', time: '12 天', walked: false },
+    { id: 'kailash-kora', name: '冈仁波齐转山', region: '西藏 · 阿里', cover: 'route_cover_kailash-kora.jpg', km: '52.0', time: '3 天', walked: false },
+    { id: 'camino-sarria', name: '圣地亚哥朝圣之路', region: '西班牙 · 加利西亚', cover: 'route_cover_camino-sarria.jpg', km: '115', time: '5 天', walked: false },
+    { id: 'yubeng-trek', name: '雨崩徒步', region: '云南 · 梅里', cover: 'route_cover_yubeng-trek.jpg', km: '30.0', time: '4 天', walked: false },
+  ];
+
+  const state = {
+    book: 'journal', ji: 0, ai: 0, filter: 'all', paper: 'cream',
+    claimed: new Set(['ach-first-step', 'ach-ten-hours', 'ach-fifty-minutes', 'ach-three-day-streak', 'ach-dawn-focus', 'ach-first-finish', 'ach-five-souvenirs', 'ach-first-journal']),
+    pages: [
+      { title: '武功山经典穿越', region: '江西 · 萍乡', date: '2026.12.14', km: '24.6', time: '6h 12m', photos: 3, note: '云海在脚下翻涌，草甸比照片更软。', cover: 'route_cover_wugongshan-classic.jpg' },
+      { title: '京郊香八拉轻穿越', region: '北京 · 西山', date: '2026.12.06', km: '14.2', time: '3h 05m', photos: 1, note: '红叶落了一半，山路刚好安静。', cover: 'route_cover_xiangshan-loop.jpg' },
+      { title: '库拉岗日', region: '西藏 · 山南', date: '2026.11.22', km: '45.0', time: '9h 40m', photos: 5, note: '雪线很低，湖水蓝得不像真的。', cover: 'route_cover_kula-kangri.jpg' },
+    ],
+  };
+
+  const statusOf = (a) => state.claimed.has(a.id) ? 'claimed' : a.current >= a.target ? 'claimable' : 'locked';
+  const claimedCount = () => ACH.filter((a) => state.claimed.has(a.id)).length;
+  const claimableList = () => ACH.filter((a) => statusOf(a) === 'claimable');
+  const byId = (id) => ACH.find((a) => a.id === id);
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function pageHTML(p, i) {
+    if (p.blank) {
+      return `<article class="journal-page"><div class="empty-page">
+        <h3>${esc(p.title || '未命名的一页')}</h3>
+        <p>从一张空白纸开始。写下第一句，或贴一张照片。</p>
+        <div class="page-meta"><span>${esc(p.paperLabel)}</span><span>${esc(p.date)}</span></div>
+      </div><div class="page-foot"><span>NO. ${pad(i + 1)}</span><span>${pad(i + 1)} / ${pad(state.pages.length)}</span></div></article>`;
+    }
+    return `<article class="journal-page">
+      <span class="tape"></span><span class="tape kraft"></span>
+      <div class="page-photo"><img src="${IMG}${p.cover}" alt="${esc(p.title)}"><span class="date">${esc(p.date)}</span></div>
+      <p class="page-kicker">${esc(p.region)}</p>
+      <h2 class="page-title">${esc(p.title)}</h2>
+      <p class="hand-note">“${esc(p.note)}”</p>
+      <div class="page-meta"><span>${esc(p.km)} km</span><span>${esc(p.time)}</span><span>${p.photos} 张照片</span></div>
+      <div class="page-sketch">
+        <svg viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M4 38 C38 36, 52 12, 92 15 S150 42, 186 28 S252 6, 296 13" fill="none" stroke="#395A4F" stroke-width="1.5" stroke-dasharray="3 4"/>
+          <circle cx="4" cy="38" r="2.6" fill="#C83E37"/><circle cx="92" cy="15" r="2.2" fill="#395A4F"/>
+          <circle cx="186" cy="28" r="2.2" fill="#395A4F"/><circle cx="296" cy="13" r="2.6" fill="#C83E37"/>
+        </svg>
+        <div class="cap"><span>路线草图</span><span>起点 · 金顶 · 发云界 · 终点</span></div>
+      </div>
+      <div class="page-list"><span>✓ 金顶日出</span><span>✓ 发云界草甸</span><span>✓ 星空营地</span></div>
+      <div class="page-foot"><span>NO. ${pad(i + 1)}</span><span>${pad(i + 1)} / ${pad(state.pages.length)}</span></div>
+    </article>`;
+  }
+
+  function renderJournal() {
+    const stage = $('#journalStage');
+    $('#journalCount').textContent = `${pad(state.pages.length)} 页`;
+    if (!state.pages.length) {
+      stage.innerHTML = `<div class="empty-page"><h3>第一页还空着</h3><p>从走过的路、路线库，或一张空白纸开始。</p><button class="write-tab" type="button" data-act="create" style="max-width:190px"><svg class="i"><use href="#i-pen"/></svg>写一页</button></div>`;
+      $('#journalDots').innerHTML = '';
+      return;
+    }
+    const i = Math.min(state.ji, state.pages.length - 1);
+    stage.innerHTML = `
+      ${i > 0 ? `<button class="page-nav left" type="button" data-act="jprev" aria-label="上一页"><svg class="i"><use href="#i-chev-l"/></svg></button>` : ''}
+      ${i < state.pages.length - 1 ? `<button class="page-nav right" type="button" data-act="jnext" aria-label="下一页"><svg class="i"><use href="#i-chev-r"/></svg></button>` : ''}
+      ${pageHTML(state.pages[i], i)}`;
+    $('#journalDots').innerHTML = state.pages.map((_, n) => `<button class="dot ${n === i ? 'is-on' : ''}" type="button" data-act="jdot" data-i="${n}" aria-label="第 ${n + 1} 页"></button>`).join('');
+  }
+  function stickerHTML(a) {
+    const st = statusOf(a);
+    return `<button class="sticker ${st}" type="button" data-ach="${a.id}" aria-label="${esc(a.title)}，${st === 'claimed' ? '已收录' : st === 'claimable' ? '可领取' : '未解锁'}">
+      <span class="art"><img src="${STK}${a.id}.png" alt=""></span>
+      <span class="nm">${esc(a.title)}</span>
+      ${st === 'claimable' ? '<span class="hint">点击揭开</span>' : ''}
+    </button>`;
+  }
+
+  function dashboardHTML() {
+    const done = claimedCount();
+    const percent = Math.round((done / ACH.length) * 100);
+    const C = 201;
+    const domains = ['focus', 'rhythm', 'route', 'collection'].map((k) => {
+      const list = ACH.filter((a) => a.domain === k);
+      const c = list.filter((a) => state.claimed.has(a.id)).length;
+      return `<div class="domain"><span class="nm">${DOMAINS[k]}</span><span class="vv">${c} / ${list.length}</span><span class="track"><i class="fill" style="width:${Math.round(c / list.length * 100)}%"></i></span></div>`;
+    }).join('');
+    const next = claimableList().slice(0, 3).map((a) => `<div class="next-row">
+      <img src="${STK}${a.id}.png" alt="">
+      <div class="next-copy"><b>${esc(a.title)}</b><span>${a.current} / ${a.target} ${esc(a.unit)}</span></div>
+      <button class="claim-mini" type="button" data-ach="${a.id}">去揭开</button>
+    </div>`).join('');
+    const recents = [['提笔时刻', '12.16'], ['寄出山页', '12.14'], ['初次抵达', '12.10']].map(([n, d]) => `<div class="recent-row"><span class="dotm"></span><span class="nm">${n}</span><span class="dt">${d}</span></div>`).join('');
+    const rewards = [['st-daisy', '小雏菊'], ['st-boarding-pass', '登机牌'], ['st-wax-seal', '火漆'], ['cyanotype-star', '蓝晒'], ['parchment-map', '羊皮']].map(([id, label]) => {
+      if (id === 'cyanotype-star' || id === 'parchment-map') {
+        return `<div class="reward locked"><div class="sw paper ${id === 'cyanotype-star' ? 'blue' : ''}">画纸</div><small>${label}</small></div>`;
+      }
+      return `<div class="reward"><div class="sw"><img src="${STK}${REWARDS[id][3]}.png" alt=""></div><small>${label}</small></div>`;
+    }).join('');
+    return `<div class="dash">
+      <div class="rank-row">
+        <div class="ring">
+          <svg viewBox="0 0 76 76"><circle class="track" cx="38" cy="38" r="32"/><circle class="bar" cx="38" cy="38" r="32" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - percent / 100)}"/></svg>
+          <b>${percent}%</b>
+        </div>
+        <div class="rank-copy">
+          <p class="eyebrow">FT-VOYAGER-06</p>
+          <h2>远行旅人</h2>
+          <p>已点亮 ${done} / 24 枚 · 再 ${Math.max(0, 12 - done)} 枚升级「山径行者」</p>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><span>有效专注</span><b>126.5<small>h</small></b></div>
+        <div class="stat"><span>徒步里程</span><b>342<small>km</small></b></div>
+        <div class="stat"><span>手账</span><b>${pad(state.pages.length)}<small>篇</small></b></div>
+        <div class="stat"><span>照片</span><b>06<small>张</small></b></div>
+      </div>
+      <div class="section-label"><h3>四个域的进度</h3><span>已收录 / 总数</span></div>
+      <div class="domain-list">${domains}</div>
+      <div class="next-card">
+        <div class="head"><svg class="i" style="width:13px;height:13px"><use href="#i-spark"/></svg>下一枚，已经达标</div>
+        ${next || '<div class="recent-row"><span class="nm">暂无待揭开的贴纸</span></div>'}
+      </div>
+      <div class="section-label"><h3>最近收录</h3><span>本周</span></div>
+      <div class="recent-list">${recents}</div>
+      <div class="section-label"><h3>奖励架</h3><span>创作台可用</span></div>
+      <div class="reward-shelf">${rewards}</div>
+    </div>`;
+  }
+
+  function chapterHTML(index) {
+    const chapter = CHAPTERS[index - 1];
+    const items = ACH.slice((index - 1) * 4, index * 4);
+    const done = items.filter((a) => state.claimed.has(a.id)).length;
+    return `<div class="chapter">
+      <div class="chapter-head">
+        <div><p class="code" style="color:${chapter.accent}">${chapter.code}</p><h2>${chapter.title}</h2></div>
+        <span class="pg">${pad(index + 1)} / 07</span>
+      </div>
+      <div class="sticker-grid">${items.map(stickerHTML).join('')}</div>
+      <div class="chapter-foot">
+        <svg class="i" style="color:${chapter.accent}"><use href="#i-compass"/></svg>
+        <span class="note">${chapter.note}</span>
+        <span class="cnt">${done} / 4</span>
+      </div>
+    </div>`;
+  }
+
+  function renderAch() {
+    $('#achStage').innerHTML = state.ai === 0 ? dashboardHTML() : chapterHTML(state.ai);
+    $('#achDots').innerHTML = Array.from({ length: 7 }, (_, i) => {
+      const claim = i > 0 && ACH.slice((i - 1) * 4, i * 4).some((a) => statusOf(a) === 'claimable');
+      return `<button class="dot ${i === state.ai ? 'is-on' : ''} ${claim && i !== state.ai ? 'has-claim' : ''}" type="button" data-act="adot" data-i="${i}" aria-label="${i === 0 ? '总览' : CHAPTERS[i - 1].title}"></button>`;
+    }).join('');
+  }
+
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  function wallCounts() {
+    return {
+      all: ACH.length,
+      claimable: ACH.filter((a) => statusOf(a) === 'claimable').length,
+      claimed: ACH.filter((a) => statusOf(a) === 'claimed').length,
+      locked: ACH.filter((a) => statusOf(a) === 'locked').length,
+    };
+  }
+
+  function wallCellHTML(a) {
+    const st = statusOf(a);
+    const sub = st === 'claimed' ? '已收录' : st === 'claimable' ? '可揭开' : `${a.current}/${a.target}`;
+    return `<button class="wall-cell ${st}" type="button" data-ach="${a.id}" aria-label="${esc(a.title)}，${sub}">
+      <span class="art"><img src="${STK}${a.id}.png" alt=""></span>
+      <span class="nm">${esc(a.title)}</span>
+      <span class="pg">${sub}</span>
+    </button>`;
+  }
+
+  function renderWall() {
+    const c = wallCounts();
+    $('#wallSub').textContent = `24 枚贴纸 · ${c.claimed} 已收录 · ${c.claimable} 可揭开`;
+    const labels = [['all', '全部'], ['claimable', '可领取'], ['claimed', '已收录'], ['locked', '未解锁']];
+    $('#wallFilters').innerHTML = labels.map(([k, label]) => `<button class="chip ${state.filter === k ? 'is-on' : ''}" type="button" data-filter="${k}" aria-pressed="${state.filter === k}">${label} <b>${c[k]}</b></button>`).join('');
+    const list = ACH.filter((a) => state.filter === 'all' || statusOf(a) === state.filter);
+    $('#wallGrid').innerHTML = list.length
+      ? list.map(wallCellHTML).join('')
+      : `<div class="wall-empty">这一类还没有贴纸。<br><button class="chip" type="button" data-filter="all">看全部 24 枚</button></div>`;
+  }
+
+  const REWARDS = {
+    'st-daisy': ['手绘小雏菊贴纸', '明快暖黄花蕊的小雏菊插画贴纸，可在创作台使用', 'sticker', 'ach-dawn-focus'],
+    'st-boarding-pass': ['登机牌存根贴纸', '经典航班撕角存根，增添旅途叙事感', 'sticker', 'ach-first-finish'],
+    'st-wax-seal': ['火漆蜡封贴纸', '朱红复古火漆印章，可贴在手账边角', 'sticker', 'ach-first-journal'],
+    'st-post-pigeon': ['复古邮戳信鸽贴纸', '衔着航空信封的森林绿线描邮鸽贴纸', 'sticker', 'ach-ten-encounters'],
+    'st-star-orbit': ['金色星轨徽章贴纸', '星环与赤色星点徽章，点亮压轴手账', 'sticker', 'ach-hundred-km'],
+    'cyanotype-star': ['星空蓝晒画纸', '深普鲁士蓝显影星点底纹，配金墨文字', 'paper'],
+    'parchment-map': ['羊皮航海图画纸', '带有经纬网格与羊皮肌理的限定底纸', 'paper'],
+    'sakura-letter': ['樱花粉笺画纸', '温柔横线信笺质感，适合春樱与轻旅记', 'paper'],
+  };
+
+  function openSheet(sel) {
+    $('#scrim').classList.add('open');
+    const sheet = $(sel);
+    sheet.classList.add('open');
+    sheet.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeSheets() {
+    $('#scrim').classList.remove('open');
+    $$('.sheet').forEach((s) => {
+      s.classList.remove('open');
+      s.setAttribute('aria-hidden', 'true');
+    });
+  }
+
+  function openWall() {
+    renderWall();
+    $('#wall').classList.add('open');
+    $('#wall').setAttribute('aria-hidden', 'false');
+  }
+
+  function closeWall() {
+    $('#wall').classList.remove('open');
+    $('#wall').setAttribute('aria-hidden', 'true');
+  }
+
+  function openDetail(id) {
+    const a = byId(id);
+    if (!a) return;
+    const st = statusOf(a);
+    const reward = a.reward ? REWARDS[a.reward] : null;
+    const percent = Math.min(100, Math.round((a.current / a.target) * 100));
+    const rewardHTML = reward ? `<div class="reward-card">
+      <div class="sw">${reward[2] === 'paper' ? '<span style="font-size:8px;font-weight:700;letter-spacing:.06em;color:#5B4A2E">画纸</span>' : `<img src="${STK}${reward[3]}.png" alt="">`}</div>
+      <div><b>附赠：${reward[0]}</b><small>${reward[1]}</small></div>
+    </div>` : '';
+    const actions = st === 'claimable'
+      ? `<button class="btn-main" type="button" data-claim="${a.id}"><svg class="i" style="width:15px;height:15px"><use href="#i-spark"/></svg>揭开贴纸并收录</button>`
+      : st === 'claimed'
+        ? `<button class="btn-done" type="button" data-act="closeSheet"><svg class="i" style="width:15px;height:15px"><use href="#i-check"/></svg>已收录 · 去创作台使用</button>`
+        : `<button class="btn-outline" type="button" data-act="closeSheet"><svg class="i" style="width:15px;height:15px"><use href="#i-lock"/></svg>去记录手账</button>`;
+    $('#detailSheet').innerHTML = `
+      <div class="grab"></div>
+      <div class="sheet-head" style="justify-content:flex-end">
+        <button class="close" type="button" data-act="closeSheet" aria-label="关闭详情"><svg class="i"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="detail-top">
+        <div class="art"><img class="${st === 'locked' ? 'locked' : ''}" src="${STK}${a.id}.png" alt="${esc(a.title)}"></div>
+        <p class="hint">${st === 'locked' ? '达成条件后可揭开彩色贴纸' : '滑动贴纸可体验 3D 视差、闪光与反光'}</p>
+        <p class="detail-meta">${a.code} · ${DOMAINS[a.domain]} · 首月</p>
+        <h2 class="detail-title" id="detailTitle">${esc(a.title)}</h2>
+        <p class="detail-desc">${esc(a.desc)}</p>
+        <p class="detail-progress">当前进度：${a.current} / ${a.target} ${esc(a.unit)}${st === 'claimed' ? ' · 已收录 2026-12-16' : ''}</p>
+        ${st === 'locked' ? `<div class="detail-bar"><i style="width:${percent}%"></i></div>` : ''}
+      </div>
+      ${rewardHTML}
+      <div class="detail-actions">
+        ${actions}
+        <button class="btn-outline" type="button" data-act="closeSheet"><svg class="i" style="width:14px;height:14px"><use href="#i-download"/></svg>导出单图 PNG</button>
+      </div>`;
+    openSheet('#detailSheet');
+  }
+
+  function claim(id) {
+    const a = byId(id);
+    if (!a || state.claimed.has(id)) return;
+    state.claimed.add(id);
+    toast(`已揭开并收录「${a.title}」`);
+    renderAch();
+    renderWall();
+    openDetail(id);
+  }
+
+  function renderSourcePanel(kind) {
+    const panel = $('#sourcePanel');
+    if (!kind) { panel.innerHTML = ''; return; }
+    if (kind === 'blank') {
+      panel.innerHTML = `<div class="blank-opts">
+        <button class="paper-opt ${state.paper === 'cream' ? 'is-on' : ''}" type="button" data-paper="cream"><span class="sw" style="background:#FAF6EE"></span><small>米白点阵</small></button>
+        <button class="paper-opt ${state.paper === 'kraft' ? 'is-on' : ''}" type="button" data-paper="kraft"><span class="sw" style="background:#EFE5D4"></span><small>牛皮纸</small></button>
+        <button class="paper-opt ${state.paper === 'sage' ? 'is-on' : ''}" type="button" data-paper="sage"><span class="sw" style="background:#E6ECE7"></span><small>鼠尾草</small></button>
+      </div>
+      <div class="field"><label for="blankTitle">这一页叫什么</label><input id="blankTitle" value="未命名的一页" maxlength="24"></div>
+      <button class="primary-wide" type="button" data-act="addblank">从空白页开始</button>`;
+      return;
+    }
+    const list = kind === 'walked' ? ROUTES.filter((r) => r.walked) : ROUTES;
+    panel.innerHTML = `<div class="source-list">${list.map((r) => `<button class="route-row" type="button" data-addroute="${r.id}">
+      <img src="${IMG}${r.cover}" alt="">
+      <span class="tx"><b>${r.name}</b><small>${r.region} · ${r.km} km${r.walked ? ' · 已走过' : ' · 未走过'}</small></span>
+      <span class="go">写这页</span>
+    </button>`).join('')}</div>`;
+  }
+
+  function setBook(book) {
+    if (state.book === book) return;
+    state.book = book;
+    const j = $('#book-journal');
+    const a = $('#book-ach');
+    if (book === 'journal') {
+      j.className = 'book is-active'; a.className = 'book is-away-right';
+    } else {
+      j.className = 'book is-away-left'; a.className = 'book is-active';
+    }
+    j.setAttribute('aria-hidden', book !== 'journal');
+    a.setAttribute('aria-hidden', book !== 'ach');
+    $$('.bm').forEach((b) => {
+      const on = b.dataset.book === book;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+  }
+
+  function addPage(route) {
+    state.pages.push({ title: route.name, region: route.region, date: '2026.12.18', km: route.km, time: route.time, photos: 0, note: '还没落笔。先记下出发的理由。', cover: route.cover });
+    state.ji = state.pages.length - 1;
+    closeSheets();
+    setBook('journal');
+    renderJournal(); renderAch(); renderWall();
+    toast(`已新建「${route.name}」手账页`);
+  }
+
+  function addBlank() {
+    const title = ($('#blankTitle') && $('#blankTitle').value.trim()) || '未命名的一页';
+    const label = { cream: '米白点阵', kraft: '牛皮纸', sage: '鼠尾草' }[state.paper];
+    state.pages.push({ blank: true, title, paperLabel: label, date: '2026.12.18' });
+    state.ji = state.pages.length - 1;
+    closeSheets();
+    setBook('journal');
+    renderJournal(); renderAch(); renderWall();
+    toast(`已新建空白页「${title}」`);
+  }
+
+  $('#phone').addEventListener('click', (e) => {
+    const el = e.target.closest('[data-act],[data-book],[data-source],[data-addroute],[data-paper],[data-ach],[data-claim],[data-filter]');
+    if (!el) return;
+    if (el.dataset.claim) { claim(el.dataset.claim); return; }
+    if (el.dataset.ach) { openDetail(el.dataset.ach); return; }
+    if (el.dataset.addroute) { addPage(ROUTES.find((r) => r.id === el.dataset.addroute)); return; }
+    if (el.dataset.paper) {
+      state.paper = el.dataset.paper;
+      $$('.paper-opt').forEach((p) => p.classList.toggle('is-on', p.dataset.paper === state.paper));
+      return;
+    }
+    if (el.dataset.source) { renderSourcePanel(el.dataset.source); return; }
+    if (el.dataset.filter) { state.filter = el.dataset.filter; renderWall(); return; }
+    if (el.dataset.book) { setBook(el.dataset.book); return; }
+    const act = el.dataset.act;
+    if (act === 'create') { renderSourcePanel(null); openSheet('#createSheet'); }
+    else if (act === 'edit') toast('编辑当前页：进入创作台（原型未展开）');
+    else if (act === 'more') toast('更多：导出单页 / 导出整本 / 删除（原型未展开）');
+    else if (act === 'wall') openWall();
+    else if (act === 'closeWall') closeWall();
+    else if (act === 'closeSheet') closeSheets();
+    else if (act === 'closeAll') { closeSheets(); closeWall(); }
+    else if (act === 'jprev') { state.ji = Math.max(0, state.ji - 1); renderJournal(); }
+    else if (act === 'jnext') { state.ji = Math.min(state.pages.length - 1, state.ji + 1); renderJournal(); }
+    else if (act === 'jdot') { state.ji = Number(el.dataset.i); renderJournal(); }
+    else if (act === 'adot') { state.ai = Number(el.dataset.i); renderAch(); }
+    else if (act === 'addblank') addBlank();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeSheets(); closeWall(); }
+  });
+
+  $('#detailSheet').setAttribute('aria-hidden', 'true');
+  $('#createSheet').setAttribute('aria-hidden', 'true');
+  renderJournal();
+  renderAch();
+  renderWall();
+})();
+</script>
+
+
+</main>
+</body>
+</html>
+
