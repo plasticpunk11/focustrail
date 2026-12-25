@@ -38,6 +38,7 @@
 | [explore-map-ia-redesign.md](explore-map-ia-redesign.md) | 探索页信息架构 |
 | [explore-globe-style-spec.md](explore-globe-style-spec.md) | 探索页地球视觉规范 |
 | [explore-map-illustrated-globe-design.md](explore-map-illustrated-globe-design.md) | 插画地球设计 |
+| [globe-assets.md](globe-assets.md) | 地球资产清单（纹理/星场/国界来源、许可、烘焙与校验） |
 | [route-detail-redesign.md](route-detail-redesign.md) | 路线详情改版 |
 | [page-transition-motion-design.md](page-transition-motion-design.md) | 页面转场动效（web 移植对拍真源） |
 | [focus-session-map-visual-redesign.md](focus-session-map-visual-redesign.md) | 专注页地图视觉方案（WebView 下线依据） |
@@ -111,7 +112,7 @@
 | 改 feature UI | `architecture.md` §3 + 对应 feature README + `agent-workflow.md` §3 |
 | 改数据/迁移 | `architecture.md` §6 + `contracts/data-schema.md` + `focustrail_flutter/lib/data/README.md` |
 | 改文案 | `AGENTS.md` i18n 流程 + `i18n-key-audit.md` + ADR-0002 |
-| 改地图/地球 | `focustrail_flutter/lib/features/explore/README.md` + `lib/features/explore/globe/README.md` + `lib/shared/map/README.md` + `contracts/trail-map.md` |
+| 改地图/地球 | `focustrail_flutter/lib/features/explore/README.md` + `lib/features/explore/globe/README.md` + `lib/shared/map/README.md` + `contracts/trail-map.md` + `globe-assets.md` |
 | 改门禁/测试 | `testing.md` + `dev-iteration-speed-plan.md` + `dx-baseline.md` + `architecture.md` §7 |
 | 改 route_proxy/自定义路线 | `contracts/route-proxy-api.md` + `地图选点.md` + `review/route-spike-report.md` + ADR-0007 |
 | 改 web | `architecture.md` §1 + `contracts/web-data-sync.md` + `web/package.json` scripts（冻结期只跟随数据） |
