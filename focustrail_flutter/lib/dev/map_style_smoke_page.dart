@@ -22,6 +22,7 @@ class MapStyleSmokePage extends StatefulWidget {
 
 class _MapStyleSmokePageState extends State<MapStyleSmokePage> {
   static const List<String> _variants = <String>[
+    'storybook_light',
     'soft_dark',
     'soft_light',
     'nav_dark',
@@ -52,7 +53,7 @@ class _MapStyleSmokePageState extends State<MapStyleSmokePage> {
     super.initState();
     final String? requested =
         widget.initialVariant ?? Uri.base.queryParameters['variant'];
-    final int found = _variants.indexOf(requested ?? 'soft_dark');
+    final int found = _variants.indexOf(requested ?? 'storybook_light');
     _index = found < 0 ? 0 : found;
   }
 
@@ -123,12 +124,20 @@ class _MapStyleSmokePageState extends State<MapStyleSmokePage> {
       if (!mounted) {
         return;
       }
-      final bool hasWater = ids.contains('water');
-      final bool hasPark = ids.contains('park');
-      final bool hasRoad = ids.any((String id) => id.startsWith('road_'));
+      // Storybook 用连字符 id（water-fill / park-fill / road-*），
+      // 旧家族用下划线，两类都认。
+      final bool hasWater = ids.contains('water') || ids.contains('water-fill');
+      final bool hasPark = ids.contains('park') || ids.contains('park-fill');
+      final bool hasRoad = ids.any(
+        (String id) => id.startsWith('road_') || id.startsWith('road-'),
+      );
       final bool hasBuilding =
-          ids.contains('building') || ids.contains('building-3d');
-      final bool hasPlace = ids.any((String id) => id.startsWith('label_'));
+          ids.contains('building') ||
+          ids.contains('building-3d') ||
+          ids.contains('building-footprint');
+      final bool hasPlace = ids.any(
+        (String id) => id.startsWith('label_') || id.startsWith('label-'),
+      );
       final bool passed =
           hasWater && hasPark && hasRoad && hasBuilding && hasPlace;
       debugPrint(

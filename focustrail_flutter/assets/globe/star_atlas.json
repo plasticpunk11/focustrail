@@ -1,0 +1,81 @@
+{
+ "generatedBy": "tools/bake_globe_stars.py",
+ "reference": "shaders.ts:1730-1780 createStarfield fragmentShader",
+ "spikeBoost": 0.92,
+ "width": 90,
+ "height": 20,
+ "sprites": [
+  {
+   "kind": "glow",
+   "size": 1,
+   "x": 2,
+   "y": 2,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "glow",
+   "size": 2,
+   "x": 5,
+   "y": 2,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "kind": "glow",
+   "size": 3,
+   "x": 9,
+   "y": 2,
+   "w": 3,
+   "h": 3
+  },
+  {
+   "kind": "glow",
+   "size": 4,
+   "x": 14,
+   "y": 2,
+   "w": 4,
+   "h": 4
+  },
+  {
+   "kind": "spike",
+   "size": 8,
+   "x": 20,
+   "y": 2,
+   "w": 8,
+   "h": 8
+  },
+  {
+   "kind": "spike",
+   "size": 10,
+   "x": 30,
+   "y": 2,
+   "w": 10,
+   "h": 10
+  },
+  {
+   "kind": "spike",
+   "size": 12,
+   "x": 42,
+   "y": 2,
+   "w": 12,
+   "h": 12
+  },
+  {
+   "kind": "spike",
+   "size": 14,
+   "x": 56,
+   "y": 2,
+   "w": 14,
+   "h": 14
+  },
+  {
+   "kind": "spike",
+   "size": 16,
+   "x": 72,
+   "y": 2,
+   "w": 16,
+   "h": 16
+  }
+ ]
+}
