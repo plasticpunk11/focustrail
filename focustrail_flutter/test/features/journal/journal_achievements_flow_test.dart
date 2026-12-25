@@ -13,6 +13,7 @@ import 'package:focustrail_flutter/domain/services/journal_achievement_defs.dart
 import 'package:focustrail_flutter/domain/services/journal_stats_aggregator.dart';
 import 'package:focustrail_flutter/features/journal/controller/journal_achievements_controller.dart';
 import 'package:focustrail_flutter/features/journal/controller/journal_studio_state.dart';
+import 'package:focustrail_flutter/features/journal/ui/journal_page.dart';
 import 'package:focustrail_flutter/features/journal/ui/passport/achievement_passport_view.dart';
 import 'package:focustrail_flutter/features/journal/ui/passport/journal_achievement_l10n.dart';
 import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
@@ -162,16 +163,44 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('护照卡片锁定/可领取/已收录三态与去使用回调', (WidgetTester tester) async {
+  testWidgets('分段「成就」显示可领取角标，领取后消失', (WidgetTester tester) async {
+    final store = MemoryJournalStore();
+    await store.savePage(testJournalEditor());
+    final container = _container(store);
+    await setJournalSurface(tester);
+    await tester.pumpWidget(journalTestApp(container, const JournalPage()));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
+
+    const Key badgeKey = ValueKey<String>('journal-section-claimable-badge');
+    expect(find.byKey(badgeKey), findsOneWidget);
+
+    expect(
+      await container
+          .read(journalAchievementActionsProvider)
+          .claim(_firstJournal),
+      isTrue,
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 120));
+    expect(find.byKey(badgeKey), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('贴纸墙：筛选→详情领取→奖励回调，锁定→去记录手账', (WidgetTester tester) async {
     final store = MemoryJournalStore();
     final container = _container(store);
-    late final List<JournalRewardTarget> usedTargets = <JournalRewardTarget>[];
+    final List<JournalRewardTarget> usedTargets = <JournalRewardTarget>[];
+    int studioCalls = 0;
 
     await setJournalSurface(tester, size: const Size(430, 900));
     await tester.pumpWidget(
       journalTestApp(
         container,
-        AchievementPassportView(onUseReward: usedTargets.add),
+        AchievementPassportView(
+          onUseReward: usedTargets.add,
+          onGoToStudio: () => studioCalls += 1,
+        ),
       ),
     );
     await tester.pump();
@@ -181,44 +210,85 @@ void main() {
       find.byType(AchievementPassportView),
     );
     final l10n = AppLocalizations.of(passportContext);
-    final title = find.text(
-      requireJournalAchievementDefinition(_firstJournal).title(l10n),
-    );
-    final scrollable = find.byType(Scrollable).first;
 
-    await tester.scrollUntilVisible(title, 260, scrollable: scrollable);
-    await tester.pump();
-
-    // 没有任何已保存页面时，该成就锁定，不出现领取按钮。
-    expect(title, findsOneWidget);
-    expect(find.text(l10n.journalAchClaim), findsNothing);
-    expect(find.text(l10n.journalAchClaimed), findsNothing);
-    expect(find.text(l10n.journalAchGoUse), findsNothing);
+    // 初始无已保存页：24 枚全锁定，待揭 0。
+    expect(find.text(l10n.journalPassportFilterAll(24)), findsOneWidget);
+    expect(find.text(l10n.journalPassportFilterClaimable(0)), findsOneWidget);
+    expect(find.text(l10n.journalPassportFilterClaimed(0)), findsOneWidget);
+    expect(find.text(l10n.journalPassportFilterLocked(24)), findsOneWidget);
+    expect(find.text(l10n.journalTravelerRankTrail01), findsOneWidget);
 
     await store.savePage(testJournalEditor());
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 
-    // 保存一页后仅 ach-first-journal 可领，按钮唯一。
-    expect(find.text(l10n.journalAchClaim), findsOneWidget);
-    expect(find.text(l10n.journalAchClaimed), findsNothing);
-    await tester.tap(find.text(l10n.journalAchClaim));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
+    // 保存一页后 ach-first-journal 可领取：待揭计数 +1。
+    expect(container.read(journalClaimableCountProvider), 1);
+    expect(find.text(l10n.journalPassportFilterClaimable(1)), findsOneWidget);
 
-    expect(find.text(l10n.journalAchClaim), findsNothing);
-    expect(find.text(l10n.journalAchClaimed), findsOneWidget);
-    expect(find.text(l10n.journalAchGoUse), findsOneWidget);
+    // 筛选到「待揭」只剩这一枚，且显示「点击揭开」。
+    await tester.tap(find.text(l10n.journalPassportFilterClaimable(1)));
+    await tester.pump();
+    final String firstJournalTitle = requireJournalAchievementDefinition(
+      _firstJournal,
+    ).title(l10n);
+    expect(find.text(firstJournalTitle), findsOneWidget);
+    expect(find.text(l10n.journalPassportTapToReveal), findsOneWidget);
+    expect(
+      find.text(
+        requireJournalAchievementDefinition('ach-ten-journals').title(l10n),
+      ),
+      findsNothing,
+    );
+
+    await tester.tap(find.text(firstJournalTitle));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 260));
+
+    // 详情卡提供「揭开并收录」，不提供任何导出入口。
+    expect(find.text(l10n.journalPassportClaimReveal), findsOneWidget);
+    expect(find.text(l10n.journalPassportExportSticker), findsNothing);
+    await tester.tap(find.text(l10n.journalPassportClaimReveal));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 120));
+    await tester.pump(const Duration(milliseconds: 120));
+
+    expect(find.text(l10n.journalPassportUseReward), findsOneWidget);
     expect(container.read(journalClaimedCountProvider), 1);
+    expect(container.read(journalClaimableCountProvider), 0);
 
-    await tester.tap(find.text(l10n.journalAchGoUse));
+    await tester.tap(find.text(l10n.journalPassportUseReward));
     await tester.pump();
+    await tester.pump(const Duration(milliseconds: 260));
     expect(usedTargets, hasLength(1));
     expect(usedTargets.single.paper, isNull);
     expect(usedTargets.single.doodle, JournalDoodleKind.waxSeal);
+
+    // 「待揭」筛选下已无可显示贴纸：空态 + 显示全部。
+    expect(find.text(l10n.journalPassportEmptyFilter), findsOneWidget);
+    await tester.tap(find.text(l10n.journalPassportShowAll));
+    await tester.pump();
+    expect(find.text(l10n.journalPassportFilterClaimed(1)), findsOneWidget);
+    expect(find.text(l10n.journalPassportCollected), findsOneWidget);
+
+    // 锁定成就详情：只提供「去记录手账」。
+    final String tenJournalsTitle = requireJournalAchievementDefinition(
+      'ach-ten-journals',
+    ).title(l10n);
+    await tester.ensureVisible(find.text(tenJournalsTitle));
+    await tester.pump();
+    await tester.tap(find.text(tenJournalsTitle));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 260));
+    expect(find.text(l10n.journalPassportGoJournal), findsOneWidget);
+    expect(find.text(l10n.journalPassportExportSticker), findsNothing);
+    await tester.tap(find.text(l10n.journalPassportGoJournal));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 260));
+    expect(studioCalls, 1);
     expect(tester.takeException(), isNull);
 
-    // 若 ShadSonner 挂载了成功 Toast，等待其真实动画与展示期结束。
+    // 清掉成功 Toast 的真实定时器。
     await tester.pump(const Duration(seconds: 6));
     await tester.pump(const Duration(milliseconds: 500));
   });

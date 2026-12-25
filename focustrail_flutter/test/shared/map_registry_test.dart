@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
@@ -25,21 +27,83 @@ void main() {
   });
 
   group('样式解析', () {
-    test('底图收敛为 GoMap 家族：随主题深浅切换', () {
+    test('底图统一为亮色 Storybook：不随 App 主题切换', () {
+      for (final AppThemeMode theme in AppThemeMode.values) {
+        final MapStyleSpec spec = MapStyleRegistry.resolve(theme: theme);
+        expect(spec.variant, MapStyleRegistry.storybookLightVariant);
+        expect(spec.styleString, MapStyleRegistry.storybookLightAsset);
+        expect(spec.isStorybook, isTrue);
+        expect(spec.isDarkSurface, isFalse, reason: theme.name);
+        expect(spec.attribution, contains('Natural Earth II (CC0)'));
+      }
+    });
+
+    test('MAP_STYLE_FAMILY=gomap 回退仍随主题深浅切换', () {
+      final MapStyleSpec light = MapStyleRegistry.resolveGomap(
+        AppThemeMode.light,
+      );
+      final MapStyleSpec dark = MapStyleRegistry.resolveGomap(
+        AppThemeMode.dark,
+      );
+      expect(light.variant, MapStyleRegistry.gomapLightVariant);
+      expect(light.styleString, MapStyleRegistry.gomapLightAsset);
+      expect(light.isDarkSurface, isFalse);
+      expect(dark.variant, MapStyleRegistry.gomapDarkVariant);
+      expect(dark.isDarkSurface, isTrue);
+      // 回退时轨迹配色仍按变体推导：深色底图用浅色线。
+      expect(TrailPalette.forSpec(dark).isDarkSurface, isTrue);
+      expect(TrailPalette.forSpec(light), TrailPalette.gomapLight);
+    });
+
+    test('Storybook 样式资产为 43 层且不含 sprite/DEM/hillshade', () async {
+      final String raw = await rootBundle.loadString(
+        MapStyleRegistry.storybookLightAsset,
+      );
+      final Map<String, dynamic> style =
+          jsonDecode(raw) as Map<String, dynamic>;
+      final List<dynamic> layers = style['layers'] as List<dynamic>;
+      expect(layers.length, 43);
+      expect(style['sprite'], isNull);
+      expect(style['terrain'], isNull);
+      final Map<String, dynamic> sources =
+          style['sources'] as Map<String, dynamic>;
+      expect(sources.containsKey('openmaptiles'), isTrue);
+      expect(sources.containsKey('ne2relief'), isTrue);
+      expect(
+        sources.values.any(
+          (dynamic source) =>
+              (source as Map<String, dynamic>)['type'] == 'raster-dem',
+        ),
+        isFalse,
+      );
+      expect((layers.first as Map<String, dynamic>)['id'], 'background');
+      expect(
+        (layers.last as Map<String, dynamic>)['id'],
+        'label-place-country',
+      );
+      expect(
+        (style['metadata'] as Map<String, dynamic>)['focustrail:variant'],
+        'storybook',
+      );
+    });
+
+    test('主题切换不改变解析变体（不重建底图）', () {
       final MapStyleSpec light = MapStyleRegistry.resolve(
         theme: AppThemeMode.light,
       );
       final MapStyleSpec dark = MapStyleRegistry.resolve(
         theme: AppThemeMode.dark,
       );
-      expect(light.variant, MapStyleRegistry.gomapLightVariant);
-      expect(light.styleString, MapStyleRegistry.gomapLightAsset);
-      expect(light.isDarkSurface, isFalse);
-      expect(light.attribution, isNotEmpty);
-      expect(dark.variant, MapStyleRegistry.gomapDarkVariant);
-      expect(dark.styleString, MapStyleRegistry.gomapDarkAsset);
-      expect(dark.isDarkSurface, isTrue);
-      expect(dark.attribution, isNotEmpty);
+      expect(dark.variant, light.variant);
+      expect(dark.styleString, light.styleString);
+      // 表面 token 与底图一致：亮面，不随页面主题变深。
+      expect(MapSurfaceTokens.forSpec(dark), same(MapSurfaceTokens.storybook));
+      expect(
+        MapSurfaceTokens.forSpec(
+          MapStyleRegistry.resolveGomap(AppThemeMode.dark),
+        ),
+        same(MapSurfaceTokens.gomapDark),
+      );
     });
 
     test('专注模式保留同一底图，仅叠加专注配色与 3D 图层', () {

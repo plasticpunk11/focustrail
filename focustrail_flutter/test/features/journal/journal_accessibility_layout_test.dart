@@ -10,7 +10,9 @@ import 'package:focustrail_flutter/features/journal/ui/canvas/journal_canvas.dar
 import 'package:focustrail_flutter/features/journal/ui/journal_page.dart';
 import 'package:focustrail_flutter/features/journal/ui/passport/achievement_passport_view.dart';
 import 'package:focustrail_flutter/features/journal/ui/passport/holo_sticker_card.dart';
+import 'package:focustrail_flutter/features/journal/ui/passport/passport_palette.dart';
 import 'package:focustrail_flutter/features/journal/ui/studio/journal_studio_page.dart';
+import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../data/journal_repository_test.dart' show testJournalEditor;
@@ -97,7 +99,7 @@ void main() {
     });
   }
 
-  testWidgets('390×844 深色护照与减少动态效果可渲染', (WidgetTester tester) async {
+  testWidgets('390×844 深色成就墙保持浅色画布且减少动态效果可渲染', (WidgetTester tester) async {
     final store = MemoryJournalStore();
     await store.savePage(testJournalEditor());
     final container = ProviderContainer(
@@ -120,8 +122,90 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.byType(AchievementPassportView), findsOneWidget);
     expect(find.byType(HoloStickerCard), findsWidgets);
+    // 深色模式下成就页仍是浅色暖纸画布。
+    final ColoredBox canvas = tester.widget<ColoredBox>(
+      find.byKey(const ValueKey<String>('journal-passport-canvas')),
+    );
+    expect(canvas.color, PassportPalette.canvas);
+    expect(canvas.color.computeLuminance(), greaterThan(0.6));
     _expectMinimumButtonHitSizes(tester);
   });
+
+  for (final Locale locale in <Locale>[
+    const Locale('zh'),
+    const Locale('en'),
+    const Locale('ja'),
+    const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
+  ]) {
+    testWidgets('${locale.toLanguageTag()} 320×700 大字号成就墙与详情无溢出', (
+      WidgetTester tester,
+    ) async {
+      final store = MemoryJournalStore();
+      await store.savePage(testJournalEditor());
+      final container = ProviderContainer(
+        overrides: journalProviderOverrides(store),
+      );
+      addTearDown(container.dispose);
+      await setJournalSurface(
+        tester,
+        size: const Size(320, 700),
+        textScaler: const TextScaler.linear(1.3),
+      );
+      await tester.pumpWidget(
+        journalTestApp(container, const JournalPage(), locale: locale),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 250));
+
+      final BuildContext context = tester.element(find.byType(JournalPage));
+      final l10n = AppLocalizations.of(context);
+      await tester.tap(find.text(l10n.journalSectionAchievements).last);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(tester.takeException(), isNull);
+      expect(find.byType(AchievementPassportView), findsOneWidget);
+
+      // 打开第一枚贴纸详情再关闭，检查贴纸墙与弹层在窄屏大字号下可布局。
+      final Finder firstSticker = find.byType(HoloStickerCard).first;
+      await tester.ensureVisible(firstSticker);
+      await tester.pump();
+      await tester.tap(firstSticker);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.byIcon(LucideIcons.x).last);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(tester.takeException(), isNull);
+
+      // 逐个切换 4 个状态筛选，列表与空态都不溢出。
+      for (final String label in <String>[
+        l10n.journalPassportFilterClaimable(1),
+        l10n.journalPassportFilterLocked(23),
+        l10n.journalPassportFilterClaimed(0),
+        l10n.journalPassportFilterAll(24),
+      ]) {
+        await tester.ensureVisible(find.text(label));
+        await tester.tap(find.text(label));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 120));
+        expect(tester.takeException(), isNull);
+      }
+
+      final SemanticsHandle semantics = tester.ensureSemantics();
+      expect(
+        find.byWidgetPredicate(
+          (Widget w) =>
+              w is Semantics &&
+              w.properties.button == true &&
+              w.properties.label?.isNotEmpty == true,
+        ),
+        findsWidgets,
+      );
+      semantics.dispose();
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+  }
 
   testWidgets('390×844 翻页书完整显示固定画布，不裁切右侧或底部', (WidgetTester tester) async {
     final store = MemoryJournalStore();

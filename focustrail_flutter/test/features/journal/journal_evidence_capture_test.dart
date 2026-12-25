@@ -7,12 +7,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/core/theme/text_styles.dart';
 import 'package:focustrail_flutter/domain/models/journal_models.dart';
+import 'package:focustrail_flutter/domain/services/journal_achievement_defs.dart';
 import 'package:focustrail_flutter/domain/services/journal_layout_engine.dart';
 import 'package:focustrail_flutter/features/journal/controller/journal_studio_controller.dart';
 import 'package:focustrail_flutter/features/journal/ui/journal_page.dart';
+import 'package:focustrail_flutter/features/journal/ui/passport/achievement_passport_view.dart';
 import 'package:focustrail_flutter/features/journal/ui/passport/holo_sticker_card.dart';
+import 'package:focustrail_flutter/features/journal/ui/passport/journal_achievement_l10n.dart';
+import 'package:focustrail_flutter/features/journal/ui/passport/passport_sticker_detail.dart';
 import 'package:focustrail_flutter/features/journal/ui/studio/journal_studio_page.dart';
-
+import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../helpers/journal_generation_test_copy.dart';
 import '../../helpers/journal_memory_store.dart';
 import 'journal_canvas_test.dart';
@@ -123,23 +128,35 @@ void main() {
     await _precacheImages(tester);
     await capture('hub-multi-pages', find.byType(JournalPage));
 
-    // ---- 护照三态：已领取(NO.22) / 已解锁未领取(NO.20) / 未解锁 ----
-    await store.claimAchievement('ach-first-journal');
-    await tester.pump();
+    // ---- 成就贴纸墙：全部 / 待揭筛选 / 详情 ----
     await tester.tap(find.text('成就').last);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 220));
     await _precacheImages(tester);
-    await capture('passport-top', find.byType(JournalPage));
+    await capture('passport-wall', find.byType(AchievementPassportView));
 
-    await tester.scrollUntilVisible(
-      find.text('收藏与手记'),
-      220,
-      scrollable: find.byType(Scrollable).last,
+    final BuildContext passportContext = tester.element(
+      find.byType(AchievementPassportView),
     );
+    final l10n = AppLocalizations.of(passportContext);
+    await tester.tap(find.text(l10n.journalPassportFilterClaimable(1)));
     await tester.pump();
+    await tester.pump(const Duration(milliseconds: 220));
     await _precacheImages(tester);
-    await capture('passport-states', find.byType(JournalPage));
+    await capture('passport-filter', find.byType(AchievementPassportView));
+
+    final String firstJournalTitle = requireJournalAchievementDefinition(
+      'ach-first-journal',
+    ).title(l10n);
+    await tester.tap(find.text(firstJournalTitle));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 260));
+    await _precacheImages(tester);
+    await capture('passport-detail', find.byType(PassportStickerDetail));
+
+    await tester.tap(find.byIcon(LucideIcons.x));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 260));
 
     // ---- Holo 贴纸三态细节 ----
     await tester.pumpWidget(
@@ -253,6 +270,17 @@ void main() {
       );
       await _precacheImages(tester);
       await capture('hub-${entry.key}', find.byType(JournalPage));
+      final l10n = AppLocalizations.of(
+        tester.element(find.byType(JournalPage)),
+      );
+      await tester.tap(find.text(l10n.journalSectionAchievements).last);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 220));
+      await _precacheImages(tester);
+      await capture(
+        'passport-${entry.key}',
+        find.byType(AchievementPassportView),
+      );
     }
 
     // ---- 大字号与窄屏 ----
@@ -287,6 +315,8 @@ Future<void> _loadFonts() async {
     'MaShanZheng': <String>['assets/journal/fonts/MaShanZheng.ttf'],
     // P1-1：NotoSerifSC 只用全量版（子集码位被其完全包含）。
     'NotoSerifSC': <String>['assets/journal/fonts/NotoSerifSC.ttf'],
+    'NotoSerifTC': <String>['assets/fonts/NotoSerifTC-Subset.ttf'],
+    'NotoSerifJP': <String>['assets/fonts/NotoSerifJP-Subset.ttf'],
     'ZCOOLKuaiLe': <String>['assets/journal/fonts/ZCOOLKuaiLe.ttf'],
     'ZCOOLXiaoWei': <String>['assets/journal/fonts/ZCOOLXiaoWei.ttf'],
     'NotoSansSC': <String>['assets/fonts/NotoSansSC-Subset.ttf'],

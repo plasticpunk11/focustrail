@@ -172,6 +172,28 @@ void main() {
     });
   });
 
+  testWidgets('单枚贴纸 PNG 导出落盘且不计入导出成就', (WidgetTester tester) async {
+    await tester.runAsync(() async {
+      final store = MemoryJournalStore();
+      final gateway = _FakeExportGateway();
+      final container = _exportContainer(store, gateway, _FakeCapturer());
+
+      await container
+          .read(journalExportServiceProvider)
+          .exportAssetPng(
+            'assets/journal/stickers/ach-first-step.png',
+            name: 'focustrail-sticker-ach-first-step',
+          );
+
+      expect(gateway.saveCalls, 1);
+      expect(gateway.saveNames.single, 'focustrail-sticker-ach-first-step');
+      expect(gateway.savedBytes.single, isNotEmpty);
+      expect(store.exportWrites, 0);
+      expect((await store.getCreativeStats()).exportCount, 0);
+      expect(container.read(journalAchievementStatsProvider).exportCount, 0);
+    });
+  });
+
   testWidgets('导出中 UI busy 阻止单页重复调用和重复计数', (WidgetTester tester) async {
     final store = MemoryJournalStore();
     await store.savePage(testJournalEditor());

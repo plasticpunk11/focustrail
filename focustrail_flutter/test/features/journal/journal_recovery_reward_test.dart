@@ -77,14 +77,14 @@ void main() {
     await tester.tap(find.text('成就').last);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
-    final no22 = find.text('NO.22');
-    for (int i = 0; i < 12 && no22.evaluate().isEmpty; i++) {
-      await tester.drag(find.byType(ListView).first, const Offset(0, -420));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 80));
-    }
-    expect(no22, findsOneWidget);
-    final goUse = find.text('去使用');
+    // 筛选到「已收」，找到已领取的「提笔时刻」贴纸。
+    await tester.tap(find.text('已收 1'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.tap(find.text('提笔时刻'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 260));
+    final goUse = find.text('去创作台使用');
     expect(goUse, findsOneWidget);
     await tester.tap(goUse);
     await tester.pump();

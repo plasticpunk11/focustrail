@@ -157,5 +157,142 @@ void main() {
       expect(foot.length, closeTo(1.018, 1e-6));
       expect(top.length, closeTo(1.018 + 0.165, 1e-6));
     });
+
+    group('A3 返工：极光帘幕面求交（aurora_cinematic 同式核验）', () {
+      const GlobeCamera auroraCam = GlobeCamera(
+        lat: 68,
+        lon: 18,
+        distance: 2.38,
+      );
+      final Vec3 eye = auroraCam.forward * auroraCam.distance;
+      const double spin = 0.7;
+
+      AuroraCurtain curtainOf(List<double> c) =>
+          AuroraCurtain(latDeg: c[0], height: c[1], wave: c[2], seed: c[3]);
+
+      test('帘幕面上的点可被同式射线求交复原（6 条帘幕）', () {
+        for (final List<double> raw in curtains) {
+          final AuroraCurtain c = curtainOf(raw);
+          for (final double angle in <double>[0.0, 1.1, 2.7, 4.6]) {
+            for (final double v in <double>[0.12, 0.45, 0.82]) {
+              for (final double time in <double>[0.0, 3.4, 11.0]) {
+                final Vec3 local = AuroraSurfaceMath.pointLocal(
+                  c,
+                  angle,
+                  v,
+                  time,
+                );
+                final Vec3 world = AuroraGeometryMath.toWorld(
+                  local,
+                  spin: spin,
+                );
+                final Vec3 dir = (world - eye).normalized();
+                final double tPoint = (world - eye).length;
+                final List<double> hits = AuroraSurfaceMath.intersect(
+                  eye: eye,
+                  dir: dir,
+                  c: c,
+                  spin: spin,
+                  time: time,
+                );
+                expect(
+                  hits,
+                  isNotEmpty,
+                  reason: 'lat=${c.latDeg} angle=$angle v=$v t=$time',
+                );
+                // 逐命中自检：命中点必须真的落在面上（|F| 小）且在壳内
+                for (final double t in hits) {
+                  final Vec3 hp = eye + dir * t;
+                  expect(
+                    AuroraSurfaceMath.fAt(hp, c, spin, time).abs(),
+                    lessThan(5e-3),
+                    reason: 'lat=${c.latDeg} angle=$angle v=$v t=$time hit=$t',
+                  );
+                  expect(
+                    hp.length,
+                    inInclusiveRange(1.018, 1.018 + c.height + 1e-6),
+                  );
+                }
+                // 只有「单一横穿」才要求精确复原；掠射/折面窄缝处只要求落在面附近
+                var crossings = 0;
+                double prevF = AuroraSurfaceMath.fAt(
+                  eye + dir * (tPoint - 0.02),
+                  c,
+                  spin,
+                  time,
+                );
+                for (var i = 1; i <= 20; i++) {
+                  final double tt = tPoint - 0.02 + 0.002 * i;
+                  final double fv = AuroraSurfaceMath.fAt(
+                    eye + dir * tt,
+                    c,
+                    spin,
+                    time,
+                  );
+                  if (prevF * fv < 0) crossings++;
+                  prevF = fv;
+                }
+                if (crossings == 1) {
+                  expect(
+                    hits.any(
+                      (double t) => (eye + dir * t - world).length < 3e-3,
+                    ),
+                    isTrue,
+                    reason:
+                        'lat=${c.latDeg} angle=$angle v=$v t=$time '
+                        'hits=$hits tPoint=$tPoint',
+                  );
+                }
+              }
+            }
+          }
+        }
+      });
+
+      test('命中点的半径落在 1.018–(1.018+h)R，且 v 可由半径反解', () {
+        final AuroraCurtain c = curtainOf(CinematicGlobeTokens.auroraCurtain1);
+        final Vec3 world = AuroraGeometryMath.toWorld(
+          AuroraSurfaceMath.pointLocal(c, 1.9, 0.6, 2.0),
+          spin: spin,
+        );
+        final Vec3 dir = (world - eye).normalized();
+        final List<double> hits = AuroraSurfaceMath.intersect(
+          eye: eye,
+          dir: dir,
+          c: c,
+          spin: spin,
+          time: 2.0,
+        );
+        expect(hits, isNotEmpty);
+        for (final double t in hits) {
+          final Vec3 p = eye + dir * t;
+          expect(p.length, inInclusiveRange(1.018, 1.018 + c.height + 1e-6));
+          final double v = AuroraSurfaceMath.vFromRadius(p.length, c.height);
+          expect(v, inInclusiveRange(0.0, 1.0));
+        }
+      });
+
+      test('折面区域存在同一条射线的多次穿越（层次来源）', () {
+        var maxHits = 0;
+        final AuroraCurtain c = curtainOf(CinematicGlobeTokens.auroraCurtain2);
+        for (var i = 0; i < 180; i++) {
+          final double a = i / 180.0 * math.pi * 2.0;
+          final Vec3 target = AuroraGeometryMath.toWorld(
+            AuroraSurfaceMath.pointLocal(c, a, 0.55, 4.0),
+            spin: spin,
+          );
+          final Vec3 d = (target - eye).normalized();
+          final int n = AuroraSurfaceMath.intersect(
+            eye: eye,
+            dir: d,
+            c: c,
+            spin: spin,
+            time: 4.0,
+          ).length;
+          if (n > maxHits) maxHits = n;
+        }
+        expect(maxHits, greaterThanOrEqualTo(2), reason: '折面应有多次穿越');
+      });
+    });
   });
 }

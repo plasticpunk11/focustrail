@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon_button.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
 
@@ -26,10 +27,19 @@ void main() {
     expect(find.text(en.homeByMood), findsOneWidget);
     expect(find.text(en.homeWorldRoutes), findsOneWidget);
 
-    // 今日卡与入口卡。
+    // 今日专注一行条与顶栏结伴入口。
     expect(find.text(en.homeTodayFocus), findsOneWidget);
-    expect(find.text(en.homeViewSchedule), findsOneWidget);
-    expect(find.text(en.homePartyTitle), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('home-today-bar')),
+        matching: find.text(en.tabSchedule),
+      ),
+      findsOneWidget,
+    );
+    final AppIconButton party = tester.widget<AppIconButton>(
+      find.byKey(const Key('home-party-entry')),
+    );
+    expect(party.label, en.homePartySemantics);
     expect(find.text(en.homeEditorsNote), findsOneWidget);
     // 成就三格（演示数据下必然渲染）。
     expect(find.text(en.homeTotalMileage), findsOneWidget);

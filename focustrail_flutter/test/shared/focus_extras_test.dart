@@ -88,18 +88,20 @@ void main() {
       expect(focusHaloEnabled(AnimationQuality.low), isFalse);
     });
 
-    test('专注配色为方案 A 墨线（非蓝色信标）且光晕半透明', () {
+    test('专注配色为 Storybook 暖橙轨迹 + 暖金光晕（gomap 回退保留浅线）', () {
       final TrailPalette dark = TrailPalette.forFocus(dark: true);
-      // 方案 A：深色底用浅灰墨线、浅色底用近黑墨线，靠明度而非色相分层。
-      expect(dark.strokePrimary, const Color(0xFFEDEDEB));
+      expect(dark.strokePrimary, const Color(0xFFF5F5F3));
       expect(dark.isDarkSurface, isTrue);
       expect(focusHaloColor(dark).a, closeTo(0.28, 1e-6));
       expect(focusRemainingColor(dark), dark.strokeMuted);
       final TrailPalette light = TrailPalette.forFocus(dark: false);
-      expect(light.strokePrimary, const Color(0xFF141416));
+      expect(light.strokePrimary, StorybookMapPalette.routePrimary);
+      expect(light.strokeMuted, StorybookMapPalette.routeInactive);
       expect(light.isDarkSurface, isFalse);
-      // 已是中性灰（R≈G≈B），无旧蓝色残留。
-      expect(light.strokePrimary.r, closeTo(light.strokePrimary.b, 0.02));
+      expect(focusHaloColor(light), isNot(equals(light.strokePrimary)));
+      expect(focusHaloColor(light).a, closeTo(0.55, 1e-6));
+      // 亮面底线仍是羊皮纸色（离线示意/占位不闪深色）。
+      expect(light.basemap, StorybookMapPalette.land);
     });
 
     test('专注模式保留所选底图，仅叠加专注配色与 3D 图层', () {

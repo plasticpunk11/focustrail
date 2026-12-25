@@ -11,6 +11,7 @@ import 'package:focustrail_flutter/data/seed/demo_seeder.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/user_settings.dart';
+import 'package:focustrail_flutter/features/archive/controller/archive_mock_controller.dart';
 import 'package:focustrail_flutter/features/schedule/controller/schedule_view_controller.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -50,6 +51,7 @@ Future<AppHarness> pumpSeededApp(
   Size size = const Size(390, 1000),
   DateTime? now,
   AppLocalePref locale = AppLocalePref.system,
+  bool archiveDevTools = false,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -81,6 +83,8 @@ Future<AppHarness> pumpSeededApp(
       ),
       // 课表时刻线自动刷新的常驻定时器在测试中禁用，避免 pumpAndSettle 卡住。
       scheduleNowProvider.overrideWith((ref) => const Stream<DateTime>.empty()),
+      // 视觉基线 / 溢出巡检默认不挂载开发者模拟数据浮层。
+      archiveDevToolsEnabledProvider.overrideWithValue(archiveDevTools),
     ],
   );
   addTearDown(container.dispose);

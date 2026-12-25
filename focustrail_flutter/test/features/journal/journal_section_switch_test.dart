@@ -52,7 +52,9 @@ void main() {
     expect(find.byType(MasterFlipbookView), findsNothing);
     expect(find.byType(AchievementPassportView), findsOneWidget);
 
-    await tester.pumpAndSettle();
+    // 成就页含可领取贴纸的呼吸循环动画，不能 pumpAndSettle；
+    // 等分段动效（160ms）结束后再断言位移归零。
+    await tester.pump(const Duration(milliseconds: 400));
     expect(
       _dxOf(tester, find.byType(AchievementPassportView)),
       closeTo(0, 0.01),

@@ -11,6 +11,7 @@ import 'package:focustrail_flutter/data/seed/demo_seeder.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
+import 'package:focustrail_flutter/features/archive/controller/archive_mock_controller.dart';
 import 'package:focustrail_flutter/features/archive/ui/widgets/archive_heatmap_card.dart';
 import 'package:focustrail_flutter/features/archive/ui/widgets/archive_range_filter.dart';
 import 'package:focustrail_flutter/features/archive/ui/widgets/archive_trend_card.dart';
@@ -68,6 +69,8 @@ Future<ProviderContainer> _pumpArchive(
           (ref) => Stream<List<FocusSession>>.value(sessionsOverride),
         ),
       if (activeTrekNull) activeTrekProvider.overrideWithValue(null),
+      // 本文件只覆盖统计展示口径，不挂开发者模拟数据浮层。
+      archiveDevToolsEnabledProvider.overrideWithValue(false),
     ],
   );
   addTearDown(container.dispose);

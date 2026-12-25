@@ -161,18 +161,18 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('旅程页「结伴徒步」入口卡可打开创建房间', (WidgetTester tester) async {
+  testWidgets('顶栏「结伴徒步」入口可打开创建房间', (WidgetTester tester) async {
     final AppHarness harness = await pumpSeededApp(
       tester,
       size: const Size(390, 1800),
     );
 
-    final Finder banner = find.byKey(const Key('home-party-banner'));
-    expect(banner, findsOneWidget);
+    final Finder entry = find.byKey(const Key('home-party-entry'));
+    expect(entry, findsOneWidget);
 
-    await tester.ensureVisible(banner);
+    await tester.ensureVisible(entry);
     await tester.pumpAndSettle();
-    await tester.tap(banner);
+    await tester.tap(entry);
     await tester.pumpAndSettle();
 
     expect(find.text('创建房间并邀请'), findsOneWidget);
