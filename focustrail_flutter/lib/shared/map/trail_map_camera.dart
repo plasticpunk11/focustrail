@@ -116,6 +116,7 @@ extension _TrailMapCamera on _TrailMapState {
       if (camera != null) {
         _zoom = camera.zoom;
         MapSession.instance.rememberCamera(_ownerId, camera);
+        _emitCamera(camera);
       }
     } catch (error) {
       // i18n-ignore: 调试日志
@@ -125,6 +126,16 @@ extension _TrailMapCamera on _TrailMapState {
       _scheduleVisibleRoutes();
     }
     await _refreshLabels();
+  }
+
+  void _emitCamera(CameraPosition position) {
+    widget.onCameraChanged?.call(
+      MapCameraSnapshot(
+        zoom: position.zoom,
+        lat: position.target.latitude,
+        lng: position.target.longitude,
+      ),
+    );
   }
 
   void _scheduleVisibleRoutes() {
@@ -151,6 +162,7 @@ extension _TrailMapCamera on _TrailMapState {
   /// 让覆盖层标记逐帧跟手；带俯仰/旋转（如专注页 3D）时回退到异步精确投影。
   void _handleCameraMove(CameraPosition position) {
     if (_controller == null || !_styleLoaded) return;
+    _emitCamera(position);
     final bool flatView =
         position.tilt.abs() < 0.5 && position.bearing.abs() < 0.5;
     if (!flatView || _lastInViewSpecs.isEmpty) {

@@ -11,6 +11,10 @@ abstract final class FocusLayerIds {
   static const String demSource = 'focus-dem';
   static const String hillshade = 'focus-hillshade';
   static const String colorRelief = 'focus-color-relief';
+
+  /// Storybook 底图没有 Liberty 的 `building-3d`：专注页按需自建
+  /// 暖色建筑拉伸层（来自 `openmaptiles` 的 `building` 源图层）。
+  static const String buildings = 'focus-buildings';
 }
 
 /// AWS terrarium DEM（附录 D：免费、允许商用，无 SLA）。
@@ -89,6 +93,7 @@ Future<FocusExtrasResult> installFocusExtras(
   bool source = false;
   bool hillshade = false;
   bool relief = false;
+  String? anchor;
 
   // 避让第一层：专注页不需要底图 POI 文字，让地形退成纸、标签不打架。
   await suppressBasePoi(controller);
@@ -119,11 +124,11 @@ Future<FocusExtrasResult> installFocusExtras(
     debugPrint('[focus-extras] DEM 源加载失败，已关闭地形阴影: $error');
   }
 
-  if (source) {
-    // DEM 阴影必须压在底图注记与建筑之下，否则会盖住 POI/地名标签。
-    final String? anchor =
-        await _resolveInsertionLayer(controller) ?? belowLayerId;
+  // DEM 阴影与建筑拉伸都必须压在底图注记与轨迹之下，
+  // 否则会盖住 POI/地名标签。
+  anchor = await _resolveInsertionLayer(controller) ?? belowLayerId;
 
+  if (source) {
     if (detailed) {
       try {
         await controller.addColorReliefLayer(
@@ -147,11 +152,11 @@ Future<FocusExtrasResult> installFocusExtras(
         FocusLayerIds.demSource,
         FocusLayerIds.hillshade,
         HillshadeLayerProperties(
-          // 方案 A：地形退成中性灰纸，去绿调、降起伏，让墨线成为主角。
-          hillshadeExaggeration: dark ? 0.42 : 0.38,
-          hillshadeShadowColor: dark ? '#0d0d10' : '#d8d8d4',
-          hillshadeHighlightColor: dark ? '#2a2a2e' : '#ffffff',
-          hillshadeAccentColor: dark ? '#1a1a1e' : '#ecece8',
+          // Storybook：地形退成暖羊皮纸浮雕，起伏压低，让暖橙轨迹成为主角。
+          hillshadeExaggeration: dark ? 0.42 : 0.34,
+          hillshadeShadowColor: dark ? '#0d0d10' : '#c9b795',
+          hillshadeHighlightColor: dark ? '#2a2a2e' : '#fffaf0',
+          hillshadeAccentColor: dark ? '#1a1a1e' : '#e7dcc6',
           hillshadeIlluminationAnchor: 'viewport',
           hillshadeMethod: 'multidirectional',
         ),
@@ -170,7 +175,8 @@ Future<FocusExtrasResult> installFocusExtras(
         LightProperties(
           anchor: 'viewport',
           intensity: 0.4,
-          color: dark ? '#cfe0ff' : '#ffffff',
+          // 暖白日光，避免在羊皮纸底图上打出冷蓝高光。
+          color: dark ? '#cfe0ff' : '#fff6e8',
         ),
       );
     } catch (error) {
@@ -179,7 +185,11 @@ Future<FocusExtrasResult> installFocusExtras(
     }
   }
 
-  await _applyBuildingExtrusion(controller, visible: detailed);
+  await _applyBuildingExtrusion(
+    controller,
+    visible: detailed,
+    belowLayerId: anchor,
+  );
   return FocusExtrasResult(
     hillshade: hillshade,
     colorRelief: relief,
@@ -197,10 +207,12 @@ Future<void> suppressBasePoi(MapLibreMapController controller) async {
         .toList(growable: false);
     for (final String id in layers) {
       if (id.startsWith('shield')) continue;
-      // 标注 id 规律（Liberty/GoMap）：poi_* / label_* / *_label / *-name*。
+      // 标注 id 规律（Liberty/GoMap/Storybook）：
+      // poi_* / label_* / label-* / *_label / *-name*。
       final bool isSymbolLabel =
           id.startsWith('poi_') ||
           id.startsWith('label_') ||
+          id.startsWith('label-') ||
           id.endsWith('_label') ||
           id.contains('-name');
       if (isSymbolLabel) {
@@ -224,6 +236,7 @@ Future<String?> _resolveInsertionLayer(MapLibreMapController controller) async {
         .toList(growable: false);
     for (final String candidate in const <String>[
       'building-3d',
+      'building-footprint',
       'building',
       'waterway',
     ]) {
@@ -241,16 +254,45 @@ Future<String?> _resolveInsertionLayer(MapLibreMapController controller) async {
 Future<void> _applyBuildingExtrusion(
   MapLibreMapController controller, {
   required bool visible,
+  String? belowLayerId,
 }) async {
   try {
     final List<String> layers = (await controller.getLayerIds())
         .whereType<String>()
         .toList(growable: false);
-    if (!layers.contains('building-3d')) return;
-    await controller.setLayerVisibility('building-3d', visible);
+    for (final String id in const <String>[
+      'building-3d',
+      FocusLayerIds.buildings,
+    ]) {
+      if (layers.contains(id)) {
+        await controller.setLayerVisibility(id, visible);
+        return;
+      }
+    }
+    if (!visible) return;
+    // Storybook：底图只有 `building-footprint`（fill），自建暖色拉伸层。
+    await controller.addFillExtrusionLayer(
+      'openmaptiles',
+      FocusLayerIds.buildings,
+      const FillExtrusionLayerProperties(
+        fillExtrusionColor: '#e2d2b0',
+        fillExtrusionOpacity: 0.72,
+        fillExtrusionHeight: <Object?>[
+          'coalesce',
+          <Object?>['get', 'render_height'],
+          <Object?>['get', 'height'],
+          8,
+        ],
+        fillExtrusionBase: 0,
+        fillExtrusionVerticalGradient: false,
+      ),
+      sourceLayer: 'building',
+      minzoom: 13.0,
+      belowLayerId: belowLayerId,
+    );
   } catch (error) {
     // i18n-ignore: 调试日志
-    debugPrint('[focus-extras] building-3d 可见性切换失败: $error');
+    debugPrint('[focus-extras] 建筑拉伸层切换失败: $error');
   }
 }
 
@@ -272,17 +314,17 @@ List<Object?> _reliefColorExpression(bool dark) {
         ]
       : <Object?>[
           0,
-          '#e4e4e0',
+          '#e7dcc2',
           600,
-          '#d8d8d4',
+          '#e1d3b4',
           1200,
-          '#ccccc8',
+          '#d8c8a6',
           2000,
-          '#dcdcd8',
+          '#e2d2ad',
           3000,
-          '#ecece8',
+          '#eee3ca',
           4200,
-          '#f7f7f4',
+          '#faf5e7',
         ];
   return <Object?>[
     'interpolate',
@@ -337,8 +379,9 @@ class _HorizonBandPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final Rect rect = Offset.zero & size;
-    final Color top = dark ? const Color(0xFF0D1522) : const Color(0xFFCFE6FB);
-    final Color mid = dark ? const Color(0xFF182436) : const Color(0xFFEDF4F0);
+    // 亮色（Storybook）：暖白天光收进浅青地平线，与 2D 海色同族。
+    final Color top = dark ? const Color(0xFF0D1522) : const Color(0xFFD3E9F2);
+    final Color mid = dark ? const Color(0xFF182436) : const Color(0xFFF4ECDB);
     final Paint sky = Paint()
       ..shader = LinearGradient(
         begin: Alignment.topCenter,
@@ -369,9 +412,8 @@ abstract final class FocusTrailMetrics {
 }
 
 /// 专注页轨迹光晕颜色。
-Color focusHaloColor(TrailPalette palette) => palette.strokePrimary.withValues(
-  alpha: palette.isDarkSurface ? 0.28 : 0.26,
-);
+Color focusHaloColor(TrailPalette palette) =>
+    palette.glow.withValues(alpha: palette.haloAlpha);
 
 /// 专注页未走轨迹颜色。
 Color focusRemainingColor(TrailPalette palette) => palette.strokeMuted;

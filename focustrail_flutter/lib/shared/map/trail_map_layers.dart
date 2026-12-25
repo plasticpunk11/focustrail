@@ -17,7 +17,7 @@ extension _TrailMapLayers on _TrailMapState {
         ? TrailPalette.forFocus(dark: spec.isDarkSurface)
         : TrailPalette.forSpec(spec);
     final String primary = maplibreColor(palette.strokePrimary);
-    final String casing = maplibreColor(palette.strokeCasing);
+    final String casing = maplibreColor(palette.routeCasing);
     final String muted = maplibreColor(palette.strokeMuted);
     final String surface = maplibreColor(palette.surface);
     final bool halo =
@@ -119,7 +119,7 @@ extension _TrailMapLayers on _TrailMapState {
           lineWidth: _isFocus ? FocusTrailMetrics.remainingWidth : 3.0,
           lineDasharray: _isFocus
               ? FocusTrailMetrics.remainingDash
-              : const <double>[5, 6],
+              : TrailLineStyle.remainingDash,
           lineCap: 'round',
           lineJoin: 'round',
         ),

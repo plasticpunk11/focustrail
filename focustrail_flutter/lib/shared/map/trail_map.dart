@@ -2,7 +2,8 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' show PathMetric;
 
-import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/foundation.dart' show Factory, kDebugMode, kIsWeb;
+import 'package:flutter/gestures.dart' show OneSequenceGestureRecognizer;
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
@@ -21,6 +22,8 @@ import '../../l10n/generated/app_localizations.dart';
 import '../party/party_avatar.dart';
 import 'debug_camera_panel.dart';
 import 'focus_extras.dart';
+import 'map_pin_card.dart';
+import 'map_pin_layout.dart';
 import 'map_runtime.dart';
 import 'map_session.dart';
 import 'style_registry.dart';
@@ -45,6 +48,36 @@ class MapFocusTarget {
     required this.lng,
     required this.nonce,
     this.zoom = 12,
+  });
+
+  final double lat;
+  final double lng;
+  final double zoom;
+  final int nonce;
+}
+
+/// 相机瞬时位姿（供 ExploreMapShell 计算地球↔平面交接）。
+@immutable
+class MapCameraSnapshot {
+  const MapCameraSnapshot({
+    required this.zoom,
+    required this.lat,
+    required this.lng,
+  });
+
+  final double zoom;
+  final double lat;
+  final double lng;
+}
+
+/// 立即跳转（不做补间）请求：地球交接回平面时先把相机放到目标位姿再淡入。
+@immutable
+class MapJumpTarget {
+  const MapJumpTarget({
+    required this.lat,
+    required this.lng,
+    required this.zoom,
+    required this.nonce,
   });
 
   final double lat;
@@ -91,6 +124,8 @@ class TrailMap extends StatefulWidget {
     this.route,
     this.landmarks = const <TrailLandmark>[],
     this.shortPlaceLabels = const <String, String>{},
+    this.pinLabels = const <String, String>{},
+    this.pinMinZoom,
     this.walkedMeters = 0,
     this.completedRouteIds = const <String>{},
     this.selectedRouteId,
@@ -111,6 +146,12 @@ class TrailMap extends StatefulWidget {
     this.animationQuality = AnimationQuality.high,
     this.cameraFollowPaused = false,
     this.teammates = const <TrailTeammate>[],
+    this.minZoom = 2.0,
+    this.onCameraChanged,
+    this.jumpTarget,
+    this.mapGesturesEnabled = true,
+    this.onMapReady,
+    this.onSelectPin,
   });
 
   final TrailMapMode mode;
@@ -120,6 +161,12 @@ class TrailMap extends StatefulWidget {
   final Route? route;
   final List<TrailLandmark> landmarks;
   final Map<String, String> shortPlaceLabels;
+
+  /// 路线 id → 短地名（Pin 卡短名取第一段；缺省回退路线名前 4 字）。
+  final Map<String, String> pinLabels;
+
+  /// Pin 卡最早出现的 zoom（探索页 = 交接点；null 表示不画 Pin 卡）。
+  final double? pinMinZoom;
   final double walkedMeters;
   final Set<String> completedRouteIds;
   final String? selectedRouteId;
@@ -159,6 +206,24 @@ class TrailMap extends StatefulWidget {
 
   /// 结伴徒步模式：地图上的队友（含自己）头像；非空时以头像代替单人 hiker 点。
   final List<TrailTeammate> teammates;
+
+  /// 最小 zoom：探索页需要缩到全球尺度以交接地球（A5），其余模式保持 2.0。
+  final double minZoom;
+
+  /// 相机位姿回调（缩放 / 拖动，用于 A5 交接判定）。
+  final ValueChanged<MapCameraSnapshot>? onCameraChanged;
+
+  /// 立即跳转请求（nonce 变化触发一次 `moveCamera`，无补间）。
+  final MapJumpTarget? jumpTarget;
+
+  /// 是否把原生手势让给上层 Flutter 图层（地球态为 false）。
+  final bool mapGesturesEnabled;
+
+  /// 样式加载完成且首帧可绘制（探索页交接就绪门槛）。
+  final VoidCallback? onMapReady;
+
+  /// Pin 卡点击（只选中、不飞行；缺省回退 [onSelectRoute]）。
+  final ValueChanged<String>? onSelectPin;
 
   @override
   State<TrailMap> createState() => _TrailMapState();
@@ -201,8 +266,10 @@ class _TrailMapState extends State<TrailMap>
   int _labelGeneration = 0;
   int _appliedFocusTargetNonce = 0;
   int _appliedFocusBoundsNonce = 0;
+  int _appliedJumpTargetNonce = 0;
 
   bool _followInFlight = false;
+  bool _attributionOpen = false;
   bool _followPending = false;
   bool _focusExtrasLogged = false;
   CumulativeTrack? _track;
@@ -253,9 +320,10 @@ class _TrailMapState extends State<TrailMap>
         _pulse.stop();
       }
     }
-    if (oldWidget.theme != widget.theme ||
-        oldWidget.mode != widget.mode ||
-        oldWidget.animationQuality != widget.animationQuality) {
+    // 只有解析出的底图变体真变化才重建运行时。App 主题切换在 Storybook 下
+    // 不改变变体，若按 `theme` 重置会清空 controller 且 key 不变导致
+    // `onMapCreated` 不再触发（9s 后误判样式失败）。
+    if (_resolvedVariant(oldWidget) != _resolvedVariant(widget)) {
       _resetMapRuntime();
     }
     if (oldWidget.animationQuality != widget.animationQuality) {
@@ -304,6 +372,13 @@ class _TrailMapState extends State<TrailMap>
     )) {
       _applyCameraRequests();
     }
+    if (_nonceChanged(
+      oldWidget.jumpTarget,
+      widget.jumpTarget,
+      (MapJumpTarget value) => value.nonce,
+    )) {
+      _applyJumpTarget();
+    }
   }
 
   bool _nonceChanged<T>(T? oldValue, T? newValue, int Function(T) nonceOf) {
@@ -311,6 +386,16 @@ class _TrailMapState extends State<TrailMap>
       return oldValue != newValue;
     }
     return nonceOf(oldValue) != nonceOf(newValue);
+  }
+
+  /// 某份 widget 配置解析出的底图变体（用于判断是否需要重建平台视图）。
+  String _resolvedVariant(TrailMap config) {
+    return MapStyleRegistry.resolve(
+      theme: config.theme,
+      focusMode:
+          config.mode == TrailMapMode.focus &&
+          !focusUsesFlatBasemap(config.animationQuality),
+    ).variant;
   }
 
   CumulativeTrack? _buildTrack(Route? route) {
@@ -370,6 +455,30 @@ class _TrailMapState extends State<TrailMap>
     if (mounted) setState(() {});
   }
 
+  void _applyJumpTarget() {
+    final MapLibreMapController? controller = _controller;
+    final MapJumpTarget? target = widget.jumpTarget;
+    if (controller == null || target == null || !_styleLoaded) return;
+    if (target.nonce == _appliedJumpTargetNonce) return;
+    _appliedJumpTargetNonce = target.nonce;
+    unawaited(
+      controller
+          .moveCamera(
+            CameraUpdate.newCameraPosition(
+              CameraPosition(
+                target: LatLng(target.lat, target.lng),
+                zoom: target.zoom,
+              ),
+            ),
+          )
+          .catchError((Object error) {
+            // i18n-ignore: 调试日志
+            debugPrint('[trail-map] 交接相机跳转失败: $error');
+            return null;
+          }),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
@@ -388,7 +497,8 @@ class _TrailMapState extends State<TrailMap>
         : TrailPalette.forSpec(spec);
 
     if (!widget.active) {
-      return ColoredBox(color: tokens.bgElevated);
+      // 占位色用底图陆地色：切 Tab / 深色主题时不会闪一块深色。
+      return ColoredBox(color: palette.basemap);
     }
 
     if (!mapRuntimeSupported) {
@@ -401,6 +511,15 @@ class _TrailMapState extends State<TrailMap>
           math.max(1, constraints.maxWidth),
           math.max(1, constraints.maxHeight),
         );
+        // 探索/预览/足迹是纯顶视地图：禁用旋转与倾斜，避免回 3D 时
+        // 丢失 bearing/pitch（对齐参考 maxPitch:0 / dragRotate:false）。
+        // 专注页依赖 tilt 做伪 3D，保持现状。
+        final bool lockViewAngle = switch (widget.mode) {
+          TrailMapMode.explore ||
+          TrailMapMode.preview ||
+          TrailMapMode.footprint => true,
+          TrailMapMode.focus || TrailMapMode.replay => false,
+        };
         return Stack(
           children: <Widget>[
             MapLibreMap(
@@ -420,7 +539,12 @@ class _TrailMapState extends State<TrailMap>
                   : widget.mode == TrailMapMode.preview
                   ? const math.Point<int>(10, 10)
                   : null,
-              minMaxZoomPreference: const MinMaxZoomPreference(2.0, 18.0),
+              minMaxZoomPreference: MinMaxZoomPreference(widget.minZoom, 18.0),
+              rotateGesturesEnabled: !lockViewAngle,
+              tiltGesturesEnabled: !lockViewAngle,
+              gestureRecognizers: widget.mapGesturesEnabled
+                  ? null
+                  : const <Factory<OneSequenceGestureRecognizer>>{},
               onMapCreated: (MapLibreMapController controller) {
                 _controller = controller;
                 _mapEverCreated = true;
@@ -463,6 +587,22 @@ class _TrailMapState extends State<TrailMap>
                 child: _Chip(label: _hint!, tokens: tokens),
               ),
             _buildToolbar(tokens),
+            if (kIsWeb &&
+                (widget.mode == TrailMapMode.explore ||
+                    widget.mode == TrailMapMode.preview))
+              Positioned(
+                left: 12,
+                bottom: widget.mode == TrailMapMode.explore
+                    ? math.max(8.0, widget.attributionBottomInset)
+                    : 10,
+                child: _AttributionBadge(
+                  surface: MapSurfaceTokens.forSpec(spec),
+                  text: spec.attribution,
+                  open: _attributionOpen,
+                  onToggle: () =>
+                      setState(() => _attributionOpen = !_attributionOpen),
+                ),
+              ),
             if (_isFocus && kDebugMode)
               Positioned(
                 top: 72,
@@ -585,9 +725,11 @@ class _TrailMapState extends State<TrailMap>
       _styleLoaded = true;
       _styleFailed = false;
     });
+    widget.onMapReady?.call();
     await _installLayers();
     await _syncLayers();
     _applyCameraRequests();
+    _applyJumpTarget();
     if (_isFocus) {
       await _applyFocusCamera(jump: true);
     }

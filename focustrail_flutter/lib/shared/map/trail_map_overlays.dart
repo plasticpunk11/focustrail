@@ -81,12 +81,16 @@ class _CircleToolbarButton extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.onTap,
+    this.surface = MapSurfaceTokens.storybook,
   });
 
   final DesignTokens tokens;
   final IconData icon;
   final String label;
   final VoidCallback onTap;
+
+  /// 地图内控件表面：跟随底图（Storybook 亮面 / gomap 深色回退）。
+  final MapSurfaceTokens surface;
 
   @override
   Widget build(BuildContext context) {
@@ -100,18 +104,18 @@ class _CircleToolbarButton extends StatelessWidget {
           width: 40,
           height: 40,
           decoration: BoxDecoration(
-            color: tokens.bgSurface.withValues(alpha: 0.9),
+            color: surface.surface,
             shape: BoxShape.circle,
-            border: Border.all(color: tokens.hairline),
+            border: Border.all(color: surface.hairline),
             boxShadow: <BoxShadow>[
               BoxShadow(
-                color: const Color(0xFF000000).withValues(alpha: 0.1),
+                color: surface.shadow,
                 blurRadius: 12,
                 offset: const Offset(0, 4),
               ),
             ],
           ),
-          child: Icon(icon, size: 16, color: tokens.inkPrimary),
+          child: Icon(icon, size: 16, color: surface.ink),
         ),
       ),
     );
@@ -737,6 +741,7 @@ class _ZoomControls extends StatelessWidget {
     required this.onZoomOut,
     required this.showGlobe,
     required this.onGlobe,
+    this.surface = MapSurfaceTokens.storybook,
   });
 
   final DesignTokens tokens;
@@ -744,6 +749,9 @@ class _ZoomControls extends StatelessWidget {
   final VoidCallback onZoomOut;
   final bool showGlobe;
   final VoidCallback onGlobe;
+
+  /// 地图内控件表面：跟随底图。
+  final MapSurfaceTokens surface;
 
   @override
   Widget build(BuildContext context) {
@@ -757,27 +765,107 @@ class _ZoomControls extends StatelessWidget {
         child: SizedBox(
           width: 36,
           height: 36,
-          child: Icon(icon, size: 16, color: tokens.inkPrimary),
+          child: Icon(icon, size: 16, color: surface.ink),
         ),
       ),
     );
 
     return Container(
       decoration: BoxDecoration(
-        color: tokens.bgSurface.withValues(alpha: 0.9),
+        color: surface.surface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: tokens.hairline),
+        border: Border.all(color: surface.hairline),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           button(LucideIcons.plus, l10n.mapZoomIn, onZoomIn),
-          Container(height: 1, color: tokens.hairline),
+          Container(height: 1, color: surface.hairline),
           button(LucideIcons.minus, l10n.mapZoomOut, onZoomOut),
           if (showGlobe) ...<Widget>[
-            Container(height: 1, color: tokens.hairline),
+            Container(height: 1, color: surface.hairline),
             button(LucideIcons.globe, l10n.mapGlobalOverview, onGlobe),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Web 端自绘署名 chip（原生 attribution 在 Web 上无法避开底部 Tab 栏）。
+///
+/// 收起时是 24px 圆形 `i`，点开后在 chip 上方展开完整署名文本；
+/// 颜色跟随底图表面 token（Storybook 亮面 / gomap 深色回退）。
+class _AttributionBadge extends StatelessWidget {
+  const _AttributionBadge({
+    required this.surface,
+    required this.text,
+    required this.open,
+    required this.onToggle,
+  });
+
+  final MapSurfaceTokens surface;
+  final String text;
+  final bool open;
+  final VoidCallback onToggle;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: AppLocalizations.of(context).mapAttributionLabel,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          if (open)
+            Container(
+              width: 248,
+              margin: const EdgeInsets.only(bottom: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              decoration: BoxDecoration(
+                color: surface.surface,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: surface.hairline),
+                boxShadow: <BoxShadow>[
+                  BoxShadow(
+                    color: const Color(0xFF1E3040).withValues(alpha: 0.16),
+                    blurRadius: 16,
+                    offset: const Offset(0, 6),
+                  ),
+                ],
+              ),
+              child: Text(
+                text,
+                style: AppTextStyles.sans(
+                  size: 10,
+                  height: 1.45,
+                  color: surface.inkMuted,
+                ),
+              ),
+            ),
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onToggle,
+            child: Container(
+              width: 24,
+              height: 24,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: surface.surface,
+                shape: BoxShape.circle,
+                border: Border.all(color: surface.hairline),
+              ),
+              child: Text(
+                'i',
+                style: AppTextStyles.sans(
+                  size: 11,
+                  weight: FontWeight.w600,
+                  color: surface.inkMuted,
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );

@@ -20,7 +20,9 @@ extension _TrailMapOffline on _TrailMapState {
               selectedRouteId: widget.selectedRouteId,
               teammates: widget.teammates,
               palette: palette,
-              background: palette.surface,
+              // 离线示意背景 = 底图陆地色（Storybook 羊皮纸），
+              // 深色主题下也不会出现深底 + 暖色轨迹的可读性反转。
+              background: palette.basemap,
               grid: palette.labelBorder,
             ),
           ),
@@ -97,7 +99,7 @@ class _OfflineTrailMapPainter extends CustomPainter {
     );
 
     final Paint casingPaint = Paint()
-      ..color = palette.strokeCasing
+      ..color = palette.routeCasing
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round

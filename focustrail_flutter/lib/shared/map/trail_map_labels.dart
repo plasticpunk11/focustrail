@@ -43,6 +43,8 @@ extension _TrailMapLabels on _TrailMapState {
     final List<TrailMarkerSpec> specs = <TrailMarkerSpec>[];
     switch (widget.mode) {
       case TrailMapMode.explore:
+        final bool pinMode =
+            widget.pinMinZoom != null && _zoom >= widget.pinMinZoom!;
         // 地图优先：低缩放只保留聚合点，≥8 才出现地标与路线标签。
         if (_zoom >= 8) {
           final Set<String> visible = visibleRouteIds(
@@ -60,15 +62,27 @@ extension _TrailMapLabels on _TrailMapState {
                   .toList(growable: false),
             ),
           );
+          // Pin 卡自带短名，不再叠加路线标签徽标（避免同屏双名）。
+          if (!pinMode) {
+            specs.addAll(
+              buildRouteLabelMarkers(
+                routes: widget.routes,
+                shortLabels: widget.shortPlaceLabels,
+                selectedRouteId: widget.selectedRouteId,
+              ),
+            );
+          }
+        }
+        if (pinMode) {
+          // Pin 卡出现后隐藏端点圆点/终点旗，避免与卡片重叠。
           specs.addAll(
-            buildRouteLabelMarkers(
+            buildRoutePinMarkers(
               routes: widget.routes,
-              shortLabels: widget.shortPlaceLabels,
+              pinLabels: widget.pinLabels,
               selectedRouteId: widget.selectedRouteId,
             ),
           );
-        }
-        if (_zoom < 5) {
+        } else if (_zoom < 5) {
           specs.addAll(buildRegionCapsuleMarkers(routes: widget.routes));
         } else {
           specs.addAll(
@@ -170,7 +184,7 @@ extension _TrailMapLabels on _TrailMapState {
           _ProjectedMarker(spec: inView[i], offset: Offset(dx, dy)),
         );
       }
-      _applyProjected(_dedupeProjected(projected));
+      _applyProjected(_dedupeProjected(_clusterPinMarkers(projected)));
       widget.onSelectedRouteAnchor?.call(_selectedRouteAnchor(projected));
     } catch (error) {
       // i18n-ignore: 调试日志
@@ -229,8 +243,67 @@ extension _TrailMapLabels on _TrailMapState {
           marker.spec.routeId == selectedId) {
         return marker.offset;
       }
+      if (marker.spec.kind == TrailMarkerKind.pinCard &&
+          marker.spec.routeId == selectedId) {
+        return marker.offset;
+      }
     }
     return null;
+  }
+
+  /// Pin 卡屏幕空间聚类：簇卡显示叠卡 + `N 条`，替代端点圆点。
+  ///
+  /// 只有发生聚合时才替换原 marker（未聚合时保留原生投影结果，减少重建）。
+  List<_ProjectedMarker> _clusterPinMarkers(List<_ProjectedMarker> markers) {
+    final List<_ProjectedMarker> pins = markers
+        .where((_ProjectedMarker m) => m.spec.kind == TrailMarkerKind.pinCard)
+        .toList(growable: false);
+    if (pins.length < 2) return markers;
+    final List<MapPinItem> items = <MapPinItem>[
+      for (final _ProjectedMarker pin in pins)
+        MapPinItem(
+          routeId: pin.spec.routeId ?? pin.spec.id,
+          position: pin.offset,
+          selected: pin.spec.highlighted,
+        ),
+    ];
+    final List<MapPinCluster> clusters = clusterMapPins(
+      items,
+      viewport: _mapSize,
+      maxVisible: kMapPin2DMaxVisible,
+    );
+    if (clusters.length == pins.length) return markers;
+    final List<_ProjectedMarker> result = markers
+        .where((_ProjectedMarker m) => m.spec.kind != TrailMarkerKind.pinCard)
+        .toList();
+    for (final MapPinCluster cluster in clusters) {
+      final _ProjectedMarker lead = pins.firstWhere(
+        (_ProjectedMarker m) => m.spec.routeId == cluster.leadId,
+        orElse: () => pins.first,
+      );
+      if (cluster.count == 1) {
+        result.add(lead);
+        continue;
+      }
+      result.add(
+        _ProjectedMarker(
+          spec: TrailMarkerSpec(
+            id: 'pin-cluster-${cluster.leadId}',
+            point: lead.spec.point,
+            kind: TrailMarkerKind.pinCard,
+            zIndex: cluster.hasSelected ? 950 : 320,
+            label: lead.spec.label,
+            highlighted: cluster.hasSelected,
+            routeId: lead.spec.routeId,
+            imageAsset: lead.spec.imageAsset,
+            distanceKm: lead.spec.distanceKm,
+            clusterCount: cluster.count,
+          ),
+          offset: cluster.position,
+        ),
+      );
+    }
+    return result;
   }
 }
 

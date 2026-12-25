@@ -202,6 +202,35 @@ extension _TrailMapMarkers on _TrailMapState {
             bearing: bearing,
           ),
         );
+      case TrailMarkerKind.pinCard:
+        final int count = spec.clusterCount ?? 1;
+        final String name = spec.label ?? '';
+        // 卡片最宽 104（半宽 52）：贴边时把锚点推进视口，避免卡片被裁掉一半。
+        final double maxX = math.max(54.0, _mapSize.width - 54.0);
+        return Positioned(
+          left: offset.dx.clamp(54.0, maxX),
+          top: offset.dy,
+          child: FractionalTranslation(
+            translation: const Offset(-0.5, -1),
+            child: MapPinCard(
+              label: name,
+              // 簇卡的「N 条」由右上徽标承担，行内 meta 留空，避免重复。
+              meta: count > 1
+                  ? ''
+                  : l10n.mapPinDistance(formatPinKm(spec.distanceKm ?? 0)),
+              countLabel: l10n.mapPinCount(count),
+              count: count,
+              selected: spec.highlighted,
+              imageAsset: spec.imageAsset ?? '',
+              semanticsLabel: l10n.mapPinSemantics(name, count),
+              onTap: spec.routeId == null
+                  ? null
+                  : () => (widget.onSelectPin ?? widget.onSelectRoute)?.call(
+                      spec.routeId!,
+                    ),
+            ),
+          ),
+        );
       case TrailMarkerKind.teammate:
         return Positioned(
           left: offset.dx - 20,
@@ -243,6 +272,10 @@ extension _TrailMapMarkers on _TrailMapState {
   }
 
   Widget _buildToolbar(DesignTokens tokens) {
+    // 地图内控件跟随底图表面（Storybook 亮面 / gomap 深色回退）。
+    final MapSurfaceTokens surface = MapSurfaceTokens.forSpec(
+      MapStyleRegistry.resolve(theme: widget.theme),
+    );
     final bool showGlobe =
         widget.mode == TrailMapMode.explore && widget.onResetGlobal != null;
     if (!widget.showZoomControls && !showGlobe) {
@@ -270,6 +303,7 @@ extension _TrailMapMarkers on _TrailMapState {
               if (showGlobe)
                 _CircleToolbarButton(
                   tokens: tokens,
+                  surface: surface,
                   icon: LucideIcons.globe,
                   label: AppLocalizations.of(context).mapGlobalOverview,
                   onTap: () {
@@ -295,6 +329,7 @@ extension _TrailMapMarkers on _TrailMapState {
             if (widget.showZoomControls) ...<Widget>[
               _ZoomControls(
                 tokens: tokens,
+                surface: surface,
                 onZoomIn: () =>
                     _controller?.animateCamera(CameraUpdate.zoomIn()),
                 onZoomOut: () =>

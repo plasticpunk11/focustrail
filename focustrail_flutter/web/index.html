@@ -31,6 +31,11 @@
 
   <title>focustrail_flutter</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    /* Web 上原生 MapLibre attribution 的 margins 不受支持，会压到底部 Tab 栏；
+       改由 Flutter 自绘可展开的署名 chip（TrailMap._AttributionBadge）。 */
+    .maplibregl-ctrl-attrib { display: none !important; }
+  </style>
 </head>
 <body>
   <!--

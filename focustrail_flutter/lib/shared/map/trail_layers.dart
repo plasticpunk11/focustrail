@@ -6,6 +6,7 @@ import '../../domain/models/milestone.dart';
 import '../../domain/models/party.dart';
 import '../../domain/models/route.dart';
 import '../../domain/services/track_geometry.dart';
+import 'map_pin_layout.dart';
 
 /// 运行期创建的图层 / 数据源 id（附录 C.8：仅允许 `trail-*` / `hiker-*`）。
 abstract final class TrailLayerIds {
@@ -33,6 +34,19 @@ abstract final class TrailLayerIds {
     remainingLine,
     walkedLine,
   ];
+}
+
+/// 轨迹线型：**第二编码通道**（已走实线 / 未走虚线），不依赖颜色。
+///
+/// 色觉模拟结果见 `test/shared/map/style_contrast_test.dart`：
+/// 红绿色盲下「橙实线 vs 棕点线」的亮度对比接近 1.0，线型是唯一可靠的区分，
+/// 因此未走线不得改成实线，改样式时要同时核对 `FocusTrailMetrics.remainingDash`。
+abstract final class TrailLineStyle {
+  /// 未走线（探索/足迹）：虚线。
+  static const List<double> remainingDash = <double>[5, 6];
+
+  /// 已走/选中线：实线（MapLibre 不设 dasharray 即实线）。
+  static const List<double> solid = <double>[];
 }
 
 /// 空 FeatureCollection（清空数据源用）。
@@ -188,6 +202,9 @@ enum TrailMarkerKind {
 
   /// 结伴徒步时地图上的队友（含自己）头像。
   teammate,
+
+  /// 探索页 Polaroid 照片 Pin 卡（2D 与 3D 共用同一版式）。
+  pinCard,
 }
 
 /// 屏幕标签描述：位置由 `toScreenLocation` 换算，样式由 Flutter Widget 渲染。
@@ -216,6 +233,8 @@ class TrailMarkerSpec {
     this.boundsMaxLat,
     this.boundsMaxLng,
     this.bearing,
+    this.imageAsset,
+    this.distanceKm,
   });
 
   final String id;
@@ -262,6 +281,12 @@ class TrailMarkerSpec {
 
   /// 前进方向方位角（仅 `kind == hiker`，用于朝向箭头旋转）。
   final double? bearing;
+
+  /// 封面图资产路径（仅 `kind == pinCard`）。
+  final String? imageAsset;
+
+  /// 路线里程（仅 `kind == pinCard`，UI 按 ARB 格式化单位）。
+  final double? distanceKm;
 }
 
 /// 探索 / 足迹：路线起点大圆圈（实心=已完成 / 空心=未探索）。
@@ -325,6 +350,40 @@ TrailMarkerSpec _endpointFor(
     loop: loop,
     routeId: route.id,
   );
+}
+
+/// 探索：Polaroid 照片 Pin 卡（每路线一张，取坐标中点作为锚点）。
+///
+/// 短名优先用内容层短地名的第一段；封面直接用 `route.coverImage`
+/// （16:9 大图裁切到卡片方框）。2D 与 3D 用同一份短名/里程来源。
+List<TrailMarkerSpec> buildRoutePinMarkers({
+  required List<Route> routes,
+  required Map<String, String> pinLabels,
+  String? selectedRouteId,
+}) {
+  final List<TrailMarkerSpec> result = <TrailMarkerSpec>[];
+  for (final Route route in routes) {
+    if (route.coordinates.isEmpty) continue;
+    final LatLngPoint mid = route.coordinates[route.coordinates.length ~/ 2];
+    final bool selected = route.id == selectedRouteId;
+    result.add(
+      TrailMarkerSpec(
+        id: 'pin-card-${route.id}',
+        point: mid,
+        kind: TrailMarkerKind.pinCard,
+        zIndex: selected ? 900 : 300,
+        label: pinLabelFor(
+          placeLabel: pinLabels[route.id],
+          routeName: route.name,
+        ),
+        highlighted: selected,
+        routeId: route.id,
+        imageAsset: route.coverImage,
+        distanceKm: route.distanceKm,
+      ),
+    );
+  }
+  return result;
 }
 
 /// 环线/近似环线判定：首尾距离 < max(250m, 全长×3%)。
