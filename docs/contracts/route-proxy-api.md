@@ -44,12 +44,13 @@
 | 路线距离 | 500m–80km 直线 | 保持；补测试 |
 | geocode 参数 | `q` 1–120、`limit` 1–8、`lang` 归一 | 保持；补测试 |
 | 上游超时 | 7s，最多 2 次 | 保持 |
-| CORS | `Access-Control-Allow-Origin: *`；GET/POST/OPTIONS；Content-Type | 收敛为白名单（Flutter Web 预览 / 上线域名） |
-| 限流 | 无 | Cloudflare Rate Limiting 或 Worker 令牌桶 |
+| CORS | B10b：白名单（`ALLOWED_ORIGINS`，默认 `https://focustrail-web.pages.dev` + `http://localhost:<port>` / `http://127.0.0.1:<port>` 本地预览）；非白名单不回显 `Access-Control-Allow-Origin`；`Vary: Origin` | 保持白名单；新增域名走 `ALLOWED_ORIGINS` |
+| 限流 | B10b：单 IP 固定窗口（`RATE_LIMIT_PER_MINUTE`，默认 30/分钟，单 isolate 内存态）；超限返回 429 `rate_limited` | 生产级全局限流用 Cloudflare Rate Limiting 规则 |
 | 鉴权/缓存 | 无 | 评估；至少限流 + 配额告警 |
 | 开关 | `wrangler.toml` 已设 `FEATURE_ENABLED = "false"`（B10a 止损，ADR-0007 方案 A）；代码默认开启（`!== "false"`） | 默认关闭；接线前保持 false |
 | 部署/客户端 | 已部署 `route_proxy.example.workers.dev`，secret 已配置；Flutter/web/tools 均无调用；`workers.dev` 大陆不可直连。B10a 已改配置并本地 `wrangler dev` 验证（`/health` → `featureEnabled:false`、`/v1/plan` → 503 `feature_disabled`）；线上重新部署需 Cloudflare 凭据（见 `docs/runbook-release-rollback.md` §1） | 先止损；自定义路线排期后加固 + 自定义域名 + 接线 |
-| 测试/CI | `server-ci.yml` 跑 `npm ci && npx tsc --noEmit`（B2）；B10b 起加 `node --test` 单测 | `providers.ts` / `geo.ts` / `parsePlanRequest` 单测（B10b）+ CI |
+| 测试/CI | `server-ci.yml` 跑 `npm ci && npx tsc --noEmit && npm test`（B10b 起）；`src/*.test.ts` 覆盖 `geo` / `providers` / `cors` / `rate_limit` / `parsePlanRequest` / 端点行为（Node 24 原生 TS 测试） | 保持；新增端点/错误码先补测试 |
+| 自定义域名 | 未配置（`workers.dev` 大陆不可直连，见 `review/route-spike-report.md`） | 接线前绑定 Cloudflare 自定义域名并复测大陆可达性 |
 
 ## 4. 变更规则
 
@@ -64,8 +65,7 @@
 ```bash
 cd server/route_proxy
 npx tsc --noEmit
-# B10b 新增单测后：
-node --test
+npm test   # node --test src/*.test.ts（B10b）
 ```
 
 - 止损验证（部署后）：`curl https://<worker>/health` 返回 `featureEnabled:false`；`curl -X POST https://<worker>/v1/plan` 返回 503 `feature_disabled`。

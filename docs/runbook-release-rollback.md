@@ -30,7 +30,7 @@ npx wrangler dev --port 8787 --ip 127.0.0.1
 
 ### 1.2 恢复服务（自定义路线排期确认后）
 
-1. 先完成 B10b 加固（CORS 白名单、限流、单测、CI、自定义域名），再恢复开关。
+1. B10b 代码加固已完成（CORS 白名单、单 IP 限流、单测、CI）；恢复前还需完成外部项：绑定 Cloudflare 自定义域名并复测大陆可达性（`workers.dev` 大陆不可直连）。
 2. 将 `wrangler.toml` 的 `FEATURE_ENABLED` 改为 `"true"`（或移除该变量，代码默认开启）。
 3. 部署：`cd server/route_proxy && npx wrangler deploy`（需 Cloudflare 登录凭据；`ORS_API_KEY` 走 Worker Secret，不进仓库）。
 4. 验证：`/health` 返回 `featureEnabled:true`；用合法起终点调 `/v1/plan`，检查 `selected_profile`、`geometry`、`warnings`。

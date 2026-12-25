@@ -5,7 +5,7 @@
  * 密钥只从 env 读取，永不进代码与日志。
  */
 
-import { haversineMeters, type LatLon } from './geo';
+import { haversineMeters, type LatLon } from './geo.ts';
 
 const ORS_BASE = 'https://api.heigit.org/openrouteservice/v2/directions';
 const PELIAS_BASE = 'https://api.heigit.org/pelias/v1';
@@ -25,7 +25,7 @@ export class UpstreamError extends Error {
   }
 }
 
-function mapUpstreamStatus(status: number, body: unknown): string {
+export function mapUpstreamStatus(status: number, body: unknown): string {
   const errText = JSON.stringify(body).slice(0, 500);
   // 先识别业务错误码：ORS 的 2010/2004/2009 会携带 404/400 HTTP 状态，不能被状态分支抢先
   if (errText.includes('2010')) return 'no_walkable_network';

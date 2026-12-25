@@ -4,11 +4,13 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "test": "node --test src/*.test.ts"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20251101.0",
     "typescript": "^5.7.0",
-    "wrangler": "^4.0.0"
+    "wrangler": "^4.0.0",
+    "@types/node": "^22.10.0"
   }
 }
