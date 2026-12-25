@@ -1,6 +1,6 @@
 # ADR-0009：覆盖率策略采用 domain ratchet + diff coverage
 
-- 状态：已接受（2026-12-25；初始阈值待 B5b 确认）
+- 状态：已接受并落地（2026-12-25；B5b 完成，domain floor 88.0% + diff coverage 告警）
 - 日期：2026-12-25
 - 决策者：FocusTrail 架构组
 - 相关文档：[testing.md](../testing.md)、[architecture-audit-2026-12.md](../architecture-audit-2026-12.md) §5.1 / §25 / §0.1 #9

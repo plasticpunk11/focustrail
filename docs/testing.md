@@ -47,25 +47,25 @@
 | tools | `node --check tools/*.mjs tools/*.js` | CI（tools-ci） | 语法门禁；route_proxy 单测在 B10b 补 |
 | CI/门禁 | `node tool/run_gates.mjs --skip-builds` | 全量 | 见 §7 |
 
-## 3. 覆盖率基线（2026-12-25 实测）与 ratchet
+## 3. 覆盖率基线（2026-12-25 实测，2026-12-26 B4 后复测）与 ratchet
 
-测量命令：`cd focustrail_flutter && flutter test --coverage --exclude-tags golden`（745 用例全绿，6m21.6s，Windows 冷编译）。
+测量命令：`cd focustrail_flutter && flutter test --coverage --exclude-tags golden,manual`（742 用例全绿，6m19s，Windows 冷编译；B5a 后排除 manual）。
 
 | 口径 | 覆盖率 | 命中/可执行行 | 文件数 | 说明 |
 |---|---|---|---|---|
-| 整体 | **63.2%** | 28,193 / 44,606 | 363 | 含生成物；lcov 只统计被测试 import 的文件（363/381 手写文件），真实整体略低 |
-| 手写（剔除 `l10n/generated`、`*.g.dart`） | **75.5%** | 24,302 / 32,173 | 358 | — |
-| domain | **88.6%** | 4,883 / 5,514 | 65 | 历史 README 的 94.5% 未复现 |
+| 整体 | **63.2%** | 28,193 / 44,609 | 364 | 含生成物；lcov 只统计被测试 import 的文件（364 个），真实整体略低 |
+| 手写（剔除 `l10n/generated`、`*.g.dart`） | **75.5%** | 24,304 / 32,176 | 359 | — |
+| domain | **88.6%** | 4,920 / 5,551 | 67 | 历史 README 的 94.5% 未复现 |
 | app | 92.1% | — | — | 审计 §25 口径 |
-| core | 83.2% | — | — | — |
+| core | 86.4% | — | — | — |
 | features | 75.7% | — | — | — |
-| data（不含 `.g.dart`） | 66.9% | — | — | 含生成物 41.3% |
-| shared | 49.4% | — | — | 地图/绘画/结伴 |
-| l10n 生成物 | 31.1% | — | — | 不纳入 ratchet |
+| data（不含 `.g.dart`） | 66.9% | 1,273 / 1,903 | — | 含生成物 41.3% |
+| shared | 50.3% | — | — | 地图/绘画/结伴 |
+| l10n 生成物 | 31.0% | — | — | 不纳入 ratchet |
 
 - domain 低覆盖文件（审计 §25）：`settlement_result` 3.7%、`trail_moment` 4.3%、`plan_occurrence_override` 24.4%、`plan_item` 31.3%、`plan_occurrence` 55.7%、`recurrence_rule` 62.7%、`journal_stats_aggregator` 71.9%、`focus_timer_engine` 75.9%（多为纯数据模型/构造器）。
-- **ratchet 策略**（ADR-0009）：domain 行覆盖不低于基线；建议初始 floor **88.0%**（留 0.6pp 测量波动），之后只升不降；不设全局 90% 硬阈值。
-- **diff coverage**：优先检查变更行（domain/data/core/shared 新增/修改行），建议目标 ≥80%；初期告警，稳定后对 domain 变更行阻断。实现见 B5b（新增 `tool/check_coverage.mjs`，命令示例 `node tool/check_coverage.mjs --min-domain=88.0`）。
+- **ratchet 策略**（ADR-0009）：domain 行覆盖不低于基线；初始 floor **88.0%**（留 0.6pp 测量波动），之后只升不降；不设全局 90% 硬阈值。B5b 已落地 `tool/check_coverage.mjs`，CI `analyze-and-test` 在测试后运行 `node tool/check_coverage.mjs --min-domain=88.0 --diff-base=origin/master`。
+- **diff coverage**：优先检查变更行（domain/data/core/shared 新增/修改行），目标 ≥80%；默认告警，加 `--diff-fail` 可阻断。命令示例：`node tool/check_coverage.mjs --min-domain=88.0 --diff-base=origin/master`。
 - 不刷数字：不为达标写无断言测试；纯模型/构造器不强制补测；优先服务层与回归高风险路径。
 
 ## 4. 手动测试与 `manual` tag
@@ -111,11 +111,13 @@ dart run tool/fn_scan.dart --max-lines=150 --top=20   # 大函数告警
 flutter test --exclude-tags golden,manual   # 全量非 Golden / 手动
 flutter test --tags golden                  # Golden（Windows 参考）
 flutter test --tags manual --dart-define=JOURNAL_PREVIEW=true  # 手动截图（按需）
+flutter test --coverage --exclude-tags golden,manual  # 生成 coverage/lcov.info
+node tool/check_coverage.mjs --min-domain=88.0 --diff-base=origin/master  # 覆盖率门禁
 ```
 
 - 不要并发跑两个 `flutter test` / `flutter build`（`.dart_tool` 构建锁）。
 - 非 Windows：用 `FOCUSTRAIL_FLUTTER_SDK` 指定 3.47.9 SDK，直接执行 `flutter analyze` / `flutter test`；`run_gates.mjs` 当前 Windows-only（B11b 跨平台化）。
-- CI：`.github/workflows/flutter-ci.yml` 5 job（analyze/test、Windows golden、web 构建、Android debug APK、iOS no-codesign）；`web-ci.yml`（数据契约 + sync diff + typecheck + build）、`server-ci.yml`（route_proxy typecheck）、`tools-ci.yml`（脚本语法）已补（B2）；route_proxy 单测在 B10b。
+- CI：`.github/workflows/flutter-ci.yml` 5 job（analyze/test + 覆盖率 ratchet、Windows golden、web 构建、Android debug APK、iOS no-codesign）；`web-ci.yml`（数据契约 + sync diff + typecheck + build）、`server-ci.yml`（route_proxy typecheck）、`tools-ci.yml`（脚本语法）已补（B2）；route_proxy 单测在 B10b。
 
 ## 8. 未测/无基线
 
