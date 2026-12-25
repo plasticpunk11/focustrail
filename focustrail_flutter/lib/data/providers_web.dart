@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/clock.dart';
 import '../core/l10n/app_locale.dart';
+import '../core/l10n/app_locale_pref.dart';
 import '../domain/models/app_state_data.dart';
 import '../domain/models/catalog.dart';
 import '../domain/models/enums.dart';

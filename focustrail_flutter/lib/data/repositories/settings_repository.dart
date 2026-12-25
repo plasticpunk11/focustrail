@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart';
+import 'package:focustrail_flutter/core/l10n/app_locale_pref.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/user_settings.dart';

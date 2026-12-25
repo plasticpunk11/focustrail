@@ -36,29 +36,6 @@ enum ConvertRate implements WireEnum {
   }
 }
 
-/// 语言偏好（持久化到 `app_settings.locale`）。
-///
-/// `system` 表示跟随系统（DB 存 NULL）。真正的 locale 解析在展示层完成，
-/// 领域层只持有这个不依赖 Flutter 的枚举。
-enum AppLocalePref implements WireEnum {
-  system('system'),
-  zh('zh'),
-  en('en'),
-  ja('ja'),
-  zhHant('zh_Hant');
-
-  const AppLocalePref(this.wire);
-
-  @override
-  final String wire;
-
-  static AppLocalePref fromWire(String value) =>
-      _byWire(values, value, 'AppLocalePref');
-
-  static AppLocalePref? fromWireOrNull(String value) =>
-      _byWireOrNull(values, value);
-}
-
 /// 地图样式（遗留持久化字段）。
 ///
 /// 底图已收敛为 GoMap 家族单一样式（随主题深浅切换，

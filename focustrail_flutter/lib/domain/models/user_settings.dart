@@ -1,3 +1,4 @@
+import '../../core/l10n/app_locale_pref.dart';
 import 'enums.dart';
 import 'equality.dart';
 import 'json_utils.dart';

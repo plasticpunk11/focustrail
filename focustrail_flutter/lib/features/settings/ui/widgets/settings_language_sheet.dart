@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../../core/l10n/app_locale_pref.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
-import '../../../../domain/models/enums.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import 'settings_rows.dart';
 

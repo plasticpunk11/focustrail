@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/feedback/toast.dart';
 import '../../../core/l10n/app_locale.dart';
+import '../../../core/l10n/app_locale_pref.dart';
 import '../../../core/overlay/app_confirm.dart';
 import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/theme/design_tokens.dart';

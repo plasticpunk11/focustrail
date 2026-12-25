@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart' as mui;
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../core/l10n/app_locale.dart';
+import '../core/l10n/app_locale_pref.dart';
 import '../core/theme/design_tokens.dart';
 import '../core/theme/text_styles.dart';
 import '../data/providers.dart';

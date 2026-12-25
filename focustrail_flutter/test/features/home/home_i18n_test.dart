@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:focustrail_flutter/core/l10n/app_locale_pref.dart';
 import 'package:focustrail_flutter/core/widgets/app_icon_button.dart';
-import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
 
 import '../../helpers/app_harness.dart';

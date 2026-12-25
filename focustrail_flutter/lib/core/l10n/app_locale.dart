@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
-import '../../domain/models/enums.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'app_locale_pref.dart';
 
 /// 繁体中文 locale。
 ///
