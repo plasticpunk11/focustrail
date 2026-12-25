@@ -9,6 +9,7 @@
 |---|---|
 | `map_style_smoke_page.dart` | 地图样式冒烟页：验证 `assets/mapstyles/` 样式能被 MapLibre 原生/Web 加载，并用 `getLayerIds` 检查关键图层 |
 | `web_map_smoke_main.dart` | Web 冒烟独立入口（`flutter build web -t lib/dev/web_map_smoke_main.dart`） |
+| `globe_poc_main.dart` | 3D 地球 POC 对拍独立入口（`flutter run -d chrome -t lib/dev/globe_poc_main.dart`；支持 `lat/lon/dist/sun/sunLat/lighting/clouds/aurora/rings/borders/labels/tier/frozen` 查询参数） |
 
 ## 非职责
 
@@ -24,9 +25,11 @@ cd focustrail_flutter
 flutter run -d chrome -t lib/dev/web_map_smoke_main.dart
 # 或构建验证
 flutter build web -t lib/dev/web_map_smoke_main.dart
+# 3D 地球 POC 对拍（独立入口；查询参数与旧 ?globePoc=1 一致）
+flutter run -d chrome -t lib/dev/globe_poc_main.dart
 ```
 
-- 目标（B3 / P1-4）：把 `main.dart` 里的 `?globePoc=1` 对拍入口移到 `lib/dev/globe_poc_main.dart`（或 `globe_poc_page.dart`），使 `main.dart` 只 import `app/`。
+- B3 已把原 `main.dart` 的 `?globePoc=1` 对拍入口移到 `lib/dev/globe_poc_main.dart`，`main.dart` 只 import `app/`（`check_layers` 规则 13）。
 
 ## 依赖与测试
 

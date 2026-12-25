@@ -19,8 +19,8 @@
 
 ```
 lib/
-├── main.dart      入口：ProviderContainer + FocusTrailApp（只应 import app/）
-├── app/           组合根：router、app_shell、overlay_host/stage、theme(shad)、启动协调
+├── main.dart      入口：ProviderContainer + FocusTrailApp（只 import app/，规则 13）
+├── app/           组合根：router、app_shell、overlay_host/stage、theme(shad)、bootstrap、启动协调
 ├── core/          叶子基础设施：theme、widgets、feedback、navigation、clock、纯工具
 ├── domain/        纯 Dart：models + services（零 Flutter 依赖）
 ├── data/          drift(schema v11, 12 表) + repositories + store(io/web) + seed + content + providers
@@ -76,7 +76,7 @@ lib/
 - `shared/map/`：`TrailMap`（探索/专注/预览/足迹/回放 5 种 mode）+ 6 个 part（layers/camera/labels/markers/overlays/offline）+ `map_pin_card` / `style_registry` / `map_runtime`；说明见 [lib/shared/map/README.md](../focustrail_flutter/lib/shared/map/README.md)，参数契约见 [contracts/trail-map.md](contracts/trail-map.md)。
 - `shared/painting/`：海拔剖面、奇遇明信片、结算海报、导出。
 - `shared/party/`：组队数据源与 `PartyController`。
-- `data/`：`providers.dart`（唯一入口，条件导出 io/web + derived）、`database/`（drift）、`repositories/`、`store/`、`seed/`、`content/`（覆盖层合并/校验/搜索索引）；契约见 [contracts/providers.md](contracts/providers.md) / [contracts/data-schema.md](contracts/data-schema.md)。
+- `data/`：`providers.dart`（唯一入口，re-export `providers_platform.dart` + `derived_providers.dart`）、`providers_platform.dart`（条件导出 io/web）、`database/`（drift）、`repositories/`、`store/`、`seed/`、`content/`（覆盖层合并/校验/搜索索引）；契约见 [contracts/providers.md](contracts/providers.md) / [contracts/data-schema.md](contracts/data-schema.md)。
 - `domain/`：`models/`（34 文件）、`services/`（34 文件：结算、计时、进度、叙事、统计、成就、日程展开、提醒、布局引擎等）。
 
 ## 4. 依赖图（当前实测）
@@ -84,8 +84,6 @@ lib/
 ```mermaid
 graph TD
   main[main.dart] --> app[app]
-  main --> explore[features/explore]
-  main --> focus[features/focus_session]
   app --> core[core]
   app --> domain[domain]
   app --> data[data]
@@ -107,21 +105,20 @@ graph TD
 
 已知债务（详见审计报告 §3.2 / §6；排期见 [execution-plan-phase3.md](execution-plan-phase3.md)）：
 - `core ↔ domain` 循环：`core→domain` 8 处（5 个文件在 `tool/core_domain_allowlist.txt`），`domain→core` 6 处（`date_key`/`format`）。目标：`core→domain = 0`，`domain→core ≤ 1`（见 [ADR-0005](decisions/0005-core-domain-layer-migration.md)）。
-- `data/providers.dart ↔ derived_providers.dart` 导出/导入循环。目标：拆 `providers_platform.dart`（见 [ADR-0006](decisions/0006-providers-platform-split.md)）。
-- `main.dart` 直接 import 5 个 feature 内部文件（globe POC 4 + audio warm-up 1）。目标：移 `lib/dev/` + app bootstrap。
+- 已收口（B3）：`data/providers.dart ↔ derived_providers.dart` 循环已通过 `providers_platform.dart` 拆分消除；`main.dart` 只 import `app/`（globe POC 移至 `lib/dev/globe_poc_main.dart`，音频预热移至 `app/bootstrap.dart`）。
 
 ## 5. 启动、主链路与数据流
 
-- **启动**：`main.dart` → `ProviderContainer`（非 Web 预热 `ambientAudioProvider`）→ `FocusTrailApp`（`ShadApp.router`，读 `settingsProvider` 决定主题/语言）→ `routerProvider`（`StatefulShellRoute`，5 Tab）→ `AppShell`（`BottomNav` + 常驻 `OverlayHost/OverlayStage`）。
+- **启动**：`main.dart` → `ProviderContainer` → `warmUpApp(container)`（`app/bootstrap.dart`，非 Web 预热 `ambientAudioProvider`）→ `FocusTrailApp`（`ShadApp.router`，读 `settingsProvider` 决定主题/语言）→ `routerProvider`（`StatefulShellRoute`，5 Tab）→ `AppShell`（`BottomNav` + 常驻 `OverlayHost/OverlayStage`）。
 - **主链路**：引导 → `seedIfEmpty` → 首页 → 探索（3D 地球 → 2D `TrailMap` 交接）→ 路线详情 → 出发配置 → 专注会话 → 结算 → 旅记/导出；日程可到点/预填进入出发配置；足迹读取会话与标签做分析。
-- **数据流**：UI/controller → `data/providers.dart` → `providers_io`（drift + repositories + `IoFocusStore`）或 `providers_web`（内存 store）→ `domain` 纯计算；内容来自 `assets/data/*.json` + `assets/data/l10n/<locale>/` 覆盖层，由 `CatalogRepository` 校验/合并；`web/lib/data/*.json` 由 `web/scripts/sync-data.mjs` 从 Flutter 资产复制。
+- **数据流**：UI/controller → `data/providers.dart` → `providers_platform.dart` → `providers_io`（drift + repositories + `IoFocusStore`）或 `providers_web`（内存 store）→ `domain` 纯计算；内容来自 `assets/data/*.json` + `assets/data/l10n/<locale>/` 覆盖层，由 `CatalogRepository` 校验/合并；`web/lib/data/*.json` 由 `web/scripts/sync-data.mjs` 从 Flutter 资产复制。
 - **覆盖层**：不注册路由；`OverlayController` 持有 `AppOverlay` sealed 栈，`OverlayStage` 管理 entering/active/exiting/covered 四相位；Android 返回键按栈关闭。
 
 ## 6. 关键契约
 
 | 契约 | 位置 | 规则 |
 |---|---|---|
-| 数据入口 | `lib/data/providers.dart` | feature 只能 import 此文件；io/web 条件导出；新增 provider 先加平台实现再导出；详见 [contracts/providers.md](contracts/providers.md) |
+| 数据入口 | `lib/data/providers.dart` | feature 只能 import 此文件；`providers_platform.dart` 条件导出 io/web；新增 provider 先加平台实现再导出；详见 [contracts/providers.md](contracts/providers.md) |
 | 覆盖层 | `lib/core/overlay/overlay_controller.dart` | 新覆盖层加 `AppOverlay` 子类 + `OverlayHost` 分支 + `overlay_motion.dart` 映射；不进路由；详见 [contracts/overlay.md](contracts/overlay.md) |
 | 地图 | `lib/shared/map/trail_map.dart` | 统一 `TrailMap`；不直接使用 `maplibre_gl`；样式来自 `assets/mapstyles/`；详见 [contracts/trail-map.md](contracts/trail-map.md) |
 | 内容数据 | `assets/data/*.json` + `lib/data/content/content_schema.dart` | 基线为中文；其他语言走 `assets/data/l10n/<locale>/` 覆盖层；结构字段不进覆盖层；`CatalogRepository.validateOrThrow()` fail-fast；详见 [contracts/data-schema.md](contracts/data-schema.md) |
@@ -166,7 +163,7 @@ dart run tool/fn_scan.dart --max-lines=150 --top=20   # 大函数告警
 | 项 | 现状 | 目标 | 详见 |
 |---|---|---|---|
 | core↔domain 循环 | 8 + 6 处 import | `core→domain = 0`，`domain→core ≤ 1` | 审计 §6 P1-1；[ADR-0005](decisions/0005-core-domain-layer-migration.md)；B4 |
-| data providers 循环 | 导出/导入循环 | 拆 `providers_platform.dart` | 审计 §6 P1-2；[ADR-0006](decisions/0006-providers-platform-split.md)；B3 |
+| data providers 循环 | 已收口（B3）：`providers_platform.dart` 拆出条件导出，`providers.dart` 只 re-export | 保持 feature 只 import `providers.dart` | 审计 §6 P1-2；[ADR-0006](decisions/0006-providers-platform-split.md)；B3 |
 | 巨型函数/文件 | 30 个 >500 行；76 个 >100 行函数（26 个 >150 行）；`generateJournalLayoutElements` ~1,140 行 | 按 churn×体量拆热点；先拆 1,140 行函数 | 审计 §6 P1-3 / §25；B8 |
 | 测试/CI 覆盖 | 已收口（B2）：web/server/tools CI + `tools/check_web_data.mjs` + 数据同步 | 保持门禁；route_proxy 单测在 B10b | 审计 §6 P0-2 / P1-5 / §18.5；B2 |
 | 覆盖率 | domain 88.6% / 手写 75.5% / 整体 63.2%（2026-12-25 实测） | 设 domain ratchet + diff coverage | 审计 §5.1 / §25；[ADR-0009](decisions/0009-coverage-strategy.md)；B5b |

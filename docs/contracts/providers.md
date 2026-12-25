@@ -1,20 +1,23 @@
 # 契约：数据层 Provider 入口（providers）
 
-> 基线：`1a341fa`（2026-12-25）。源码真源：`focustrail_flutter/lib/data/providers.dart`、`providers_io.dart`、`providers_web.dart`、`derived_providers.dart`、`content/route_search_index.dart`。
+> 基线：`1a341fa`（2026-12-25）。源码真源：`focustrail_flutter/lib/data/providers.dart`、`providers_platform.dart`、`providers_io.dart`、`providers_web.dart`、`derived_providers.dart`、`content/route_search_index.dart`。
 > 相关：[architecture.md](../architecture.md) §6、[ADR-0006](../decisions/0006-providers-platform-split.md)、[data-schema.md](data-schema.md)。
 
 ## 1. 入口与条件导出（当前实测）
 
 ```dart
-// lib/data/providers.dart（当前）
+// lib/data/providers.dart（B3 后）
 export 'derived_providers.dart';
+export 'providers_platform.dart';
+
+// lib/data/providers_platform.dart
 export 'providers_web.dart' if (dart.library.io) 'providers_io.dart';
 ```
 
 - 移动/桌面（`dart:io`）→ `providers_io.dart`（drift + repositories + `IoFocusStore`）。
 - Web → `providers_web.dart`（内存 store，**不持久化**，仅预览/对拍）。
 - feature 只允许 import `lib/data/providers.dart`（`check_layers` 规则 9）；禁止直接 import `providers_io/web/derived` 或 drift/repository。
-- 目标（B3）：拆出 `providers_platform.dart` 承载条件导出，`providers.dart` 只 re-export，`derived_providers.dart` 改 import `providers_platform.dart`。
+- B3 已拆出 `providers_platform.dart` 承载条件导出，`providers.dart` 只 re-export，`derived_providers.dart` 改 import `providers_platform.dart`（消除 `providers ↔ derived` 循环）。
 
 ## 2. 当前实测清单
 

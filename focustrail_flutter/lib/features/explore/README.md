@@ -34,7 +34,7 @@
   屏幕空间聚类/可见性）；2D 通过 `TrailMarkerKind.pinCard` 渲染，3D 由 `explore_map_shell`
   的 `_GlobePinLayer` 用 `GlobeProjection` 投影。单击只选中（`selectRouteOnly`），不飞行。
 - 特性开关：`--dart-define=EXPLORE_CINEMATIC_V1=false` 回退纯平面（`kExploreCinematicV1`）。
-- `?globePoc=1` 仍保留为同参对拍入口（支持 `lat/lon/dist/sun/sunLat/lighting/clouds/aurora/rings/borders/labels`）。
+- 对拍入口已移至 `lib/dev/globe_poc_main.dart`（`flutter run -d chrome -t lib/dev/globe_poc_main.dart`，支持 `lat/lon/dist/sun/sunLat/lighting/clouds/aurora/rings/borders/labels` 同参）。
 - 进度、偏差与后续批次见 `docs/explore-globe-route-a-fidelity-plan.md` / `docs/explore-cinematic-globe-migration-plan.md`；
   对拍基准帧与每批报告在 `docs/globe-baseline/`，A7 交接与 Pin 卡报告见 `docs/globe-baseline/a7-report.md`。
 

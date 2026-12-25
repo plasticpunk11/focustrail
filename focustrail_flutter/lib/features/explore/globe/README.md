@@ -8,7 +8,7 @@
 - 球体渲染：shader 球体、云/大气、极光/行星带/尘粒、星场/星云/流星、外晕/暗角、NE 50m 国界/海岸线 + 大洲大洋标签。
 - 相机与投影：`globe_controller.dart`（`GlobeCamera` / `GlobeLightingMode`）、`globe_projection.dart`、`globe_renderer.dart`（纹理分档）。
 - 3D↔2D 交接：`globe_transition.dart`（`GlobeStage`、`handoffZoom`、回滞）、`globe_dissolve.dart`（预演带）、`explore_map_shell.dart`（产品入口状态机）。
-- 对拍/QA：`globe_view.dart`（`?globePoc=1` POC）、`a7_probe.dart`（`A7_PROBE=true` 时写 `window.__a7`，否则空实现）。
+- 对拍/QA：`globe_view.dart`（POC 视图，独立入口 `lib/dev/globe_poc_main.dart`）、`a7_probe.dart`（`A7_PROBE=true` 时写 `window.__a7`，否则空实现）。
 
 ## 非职责
 
@@ -23,7 +23,7 @@
 - 预热：缩放到 `handoffZoom − 0.8` 或开始手势时挂载 2D（`jumpTo`，被地球盖住）；进入 2D 于 `handoffZoom`，回 3D 于 `handoffZoom − 0.35`（单侧回滞）。
 - `handoffZoom = clamp(clarityZoom, fitZoom+0.35, fitZoom+0.85)`；2D 未就绪保持地球，就绪后自动完成；地球失败同尺度退化 2D。
 - 纹理分档：`GlobeTextureTier.high/medium/low`（审计 §20：约 105 / 33 / 10 MiB）；`resolveTier` 按设备/视口选择。
-- 特性开关：`--dart-define=EXPLORE_CINEMATIC_V1=false` 回退纯 2D；`A7_PROBE=true` 开启探针；`?globePoc=1` 保留同参对拍入口。
+- 特性开关：`--dart-define=EXPLORE_CINEMATIC_V1=false` 回退纯 2D；`A7_PROBE=true` 开启探针；对拍走独立入口 `lib/dev/globe_poc_main.dart`（同参查询）。
 
 ## 依赖与测试
 

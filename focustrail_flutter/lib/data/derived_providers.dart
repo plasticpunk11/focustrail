@@ -4,7 +4,7 @@ import '../domain/models/route.dart';
 import '../domain/models/trek.dart';
 import '../domain/services/route_access.dart';
 import '../domain/services/trek_progress_engine.dart';
-import 'providers.dart';
+import 'providers_platform.dart';
 
 /// 跨 feature 共用的业务派生值（迁移计划附录 C.5 / C.6）。
 ///

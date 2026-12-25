@@ -19,6 +19,7 @@ import 'dart:io';
 ///     docs/i18n-localization-execution-plan.md D1：领域层只产出类型化值）。
 /// 12. `lib/shared/**` 只允许依赖显式清单内的层（core / domain / shared /
 ///     l10n/generated）：shared 依赖 l10n 是历史职责，显式承认而非默认放行。
+/// 13. `lib/main.dart` 只允许 import `lib/app/**`（组合根入口）。
 ///
 /// 基线收缩：搬迁完成后运行 `dart run tool/check_layers.dart --update-baseline`。
 void main(List<String> args) {
@@ -319,6 +320,11 @@ void main(List<String> args) {
       if (match == null) continue;
       final String target = resolveTarget(source, match.group(1)!);
       if (target.isEmpty) continue;
+
+      // 规则 13：main.dart 只允许 import app/（组合根入口）。
+      if (source == 'main.dart' && !target.startsWith('app/')) {
+        violations.add('$source:${i + 1} main.dart 只允许 import app/ → $target');
+      }
 
       if ((sourceIsFeature || sourceIsControlled) &&
           target.startsWith('app/')) {
