@@ -835,7 +835,7 @@ class AppPressable extends StatefulWidget {
 
 ## 3. 批次 A3：features
 
-**范围**：13 个 feature 模块共约 2.1 万行，按 5 个子批并行审查——g1（home + focus_session + settlement）、g2（schedule + party）、g3（archive + cabin + collection）、g4（cozyroom + store）、g5（explore + onboarding + settings）。完整子批报告存于 `docs/review/_work/a3-g*.md`。
+**范围**：13 个 feature 模块共约 2.1 万行，按 5 个子批并行审查——g1（home + focus_session + settlement）、g2（schedule + party）、g3（archive + cabin + collection）、g4（cozyroom + store）、g5（explore + onboarding + settings）。完整子批报告存于 `docs/archive/review/_work/a3-g*.md`。
 
 **方法**：每模块过「页面 + 状态 + 交互」并做 UI → controller/state → provider → store/repository → DB 全链路对账；已知 A1/A2 问题按编号引用不重报；所有发现均经 Read 核实行号后才落笔。
 
@@ -1137,7 +1137,7 @@ class AppPressable extends StatefulWidget {
   5. **「提醒送达」类（v3 新增，v4 扩展）**（A1-04、A2-16、A3-schedule-02、A3-schedule-11、A3-schedule-12、A3-schedule-01）：症状一个根因——重排是「全量取消 + 全量重建」，且建在 inexact 闹钟上、失败全静默。频率问题（A1-04）、正确性问题（A3-schedule-11）、平台能力问题（A2-16）、语义问题（A3-schedule-02）、平台限额/时区（A3-schedule-12）、可观测性（A3-schedule-01）叠在一起，用户看到的就是「提醒偶尔不响」。建议合并为一批，用「差量重排 + 准点决策 + 上限/时区 reconcile + 最小日志」四个动作收口。
   6. **「演示态污染」类（v4 新增）**（A1-24、A3-focus-10）：seed 假历史与 60× 演示会话都写入真实 `sessions`/`treks`，没有 `isDemo` 区分。应作为「发布门禁」单列（§0.6.6-4），而不是逐条修数字。
 - **P2/P3：约 59 条**（76 − 1 P0 − 16 P1），以死代码（archive topTagName、cozy_room_hud、encounterSelectionProvider）、i18n 兜底（单位硬编码、空标签名）、UX 细节（删除无确认、权限拒绝静默、假分享功能）为主，见各小节。
-- 各子批完整报告（含全部「不用改」清单与已否决疑点附录）在 `docs/review/_work/a3-g1..g5.md`。
+- 各子批完整报告（含全部「不用改」清单与已否决疑点附录）在 `docs/archive/review/_work/a3-g1..g5.md`。
 
 ## 4. 批次 A4：app + Flutter 全局架构
 

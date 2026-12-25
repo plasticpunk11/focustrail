@@ -52,13 +52,15 @@
 - [dev-iteration-speed-plan.md](dev-iteration-speed-plan.md)：DX 提速计划（现行口径见 §9/§11，其余为过程）
 - [i18n-localization-execution-plan.md](i18n-localization-execution-plan.md)、[i18n-debt-quality-execution-plan.md](i18n-debt-quality-execution-plan.md)：i18n 计划
 - [explore-cinematic-globe-migration-plan.md](explore-cinematic-globe-migration-plan.md)、[explore-globe-route-a-fidelity-plan.md](explore-globe-route-a-fidelity-plan.md)、[explore-2d-storybook-handoff-plan.md](explore-2d-storybook-handoff-plan.md)：探索页地球迁移/对拍
-- [schedule-plan-flutter-execution-plan.md](schedule-plan-flutter-execution-plan.md)、[schedule-timetable-flutter-execution-plan.md](schedule-timetable-flutter-execution-plan.md)：日程执行计划
-- [party-trek-flutter-execution-plan.md](party-trek-flutter-execution-plan.md)：结伴执行计划
+- [schedule-plan-flutter-execution-plan.md](archive/schedule-plan-flutter-execution-plan.md)、[schedule-timetable-flutter-execution-plan.md](schedule-timetable-flutter-execution-plan.md)：日程执行计划
+- [party-trek-flutter-execution-plan.md](archive/party-trek-flutter-execution-plan.md)：结伴执行计划
 - [achievement-passport-redesign-execution-plan.md](achievement-passport-redesign-execution-plan.md)：成就护照改版
-- [custom-route-execution-plan.md](custom-route-execution-plan.md)、[custom-route-plan-review.md](custom-route-plan-review.md)：自定义路线
+- [custom-route-execution-plan.md](custom-route-execution-plan.md)、[custom-route-plan-review.md](archive/custom-route-plan-review.md)：自定义路线
 - [web-growth-edition-tech-plan.md](web-growth-edition-tech-plan.md)：Web 增长版技术方案（web 冻结前）
-- [cozyroom-base-migration-plan.md](cozyroom-base-migration-plan.md)：已下线的 CozyRoom 基地（仅追溯）
-- [focus-webview-3d-execution-plan.md](focus-webview-3d-execution-plan.md)：已下线的 WebView 3D 栈（仅追溯）
+- [cozyroom-base-migration-plan.md](archive/cozyroom-base-migration-plan.md)：已下线的 CozyRoom 基地（仅追溯）
+- [focus-webview-3d-execution-plan.md](archive/focus-webview-3d-execution-plan.md)：已下线的 WebView 3D 栈（仅追溯）
+- [handoff-phase2-3.md](archive/handoff-phase2-3.md)：阶段二/三交接提示词（已完成，仅追溯）
+- [archive/review/](archive/review/)：历史审查/交接工作文件（review-prompt、i18n-handoff、_audit、_work）
 - [incident-2026-12-11-stale-buffer-recovery.md](incident-2026-12-11-stale-buffer-recovery.md)：事故复盘
 - [启动指令.md](启动指令.md)：本地预览命令
 
@@ -117,7 +119,7 @@
 | 并行开发/改共享文件 | `agent-workflow.md` §1–§2 |
 | 做架构重构/阶段四 | `execution-plan-phase3.md` + `architecture-audit-2026-12.md` §6/§10 + `architecture.md` §9 |
 | 查「为什么这样」 | `decisions/README.md` + `architecture-audit-2026-12.md` §11 |
-| 接手阶段二/三（设计 + 排期） | `handoff-phase2-3.md` + `architecture-audit-2026-12.md` §10/§11 + `execution-plan-phase3.md` |
+| 接手阶段二/三（设计 + 排期） | `archive/handoff-phase2-3.md` + `architecture-audit-2026-12.md` §10/§11 + `execution-plan-phase3.md` |
 
 ## 8. 文档维护规则
 
