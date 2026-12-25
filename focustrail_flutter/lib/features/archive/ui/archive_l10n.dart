@@ -1,10 +1,10 @@
 import 'package:flutter/widgets.dart';
 
-import '../../../core/l10n/focus_tag_label.dart' show builtInTagLabel;
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/focus_tag.dart';
 import '../../../domain/services/archive_analytics.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/l10n/focus_tag_label.dart' show builtInTagLabel;
 
 String archivePeriodName(AppLocalizations l10n, StatsRange range) {
   switch (range) {
