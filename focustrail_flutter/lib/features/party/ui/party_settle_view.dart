@@ -7,7 +7,6 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/feedback/toast.dart';
 import '../../../core/navigation/app_tab.dart';
-import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_button.dart';
@@ -18,6 +17,7 @@ import '../../../domain/models/settlement_result.dart';
 import '../../../domain/services/route_progress.dart';
 import '../../../domain/support/format.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/overlay/overlay_controller.dart';
 import '../../../shared/painting/export.dart';
 import '../../../shared/painting/party_poster_painter.dart';
 import '../../../shared/painting/poster_actions.dart';

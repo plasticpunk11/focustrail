@@ -1,10 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/overlay/overlay_controller.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../../shared/overlay/overlay_controller.dart';
 
 /// 旅程页卡片统一容器装饰（圆角 + 描边 + 柔和投影）。
 BoxDecoration homeCardDecoration(DesignTokens tokens, {double radius = 22}) {

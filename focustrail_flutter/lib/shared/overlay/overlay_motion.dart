@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
-import '../overlay/overlay_controller.dart';
-import '../theme/motion_tokens.dart';
+import '../../core/theme/motion_tokens.dart';
+import 'overlay_controller.dart';
 
 /// 覆盖层按「与下层的关系」归类的运动语法。
 enum OverlayMotion {

@@ -1,11 +1,11 @@
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
-import '../core/navigation/overlay_motion.dart';
-import '../core/navigation/overlay_presentation.dart';
-import '../core/overlay/overlay_controller.dart';
 import '../core/theme/design_tokens.dart';
 import '../core/theme/motion_tokens.dart';
+import '../shared/overlay/overlay_controller.dart';
+import '../shared/overlay/overlay_motion.dart';
+import '../shared/overlay/overlay_presentation.dart';
 
 /// 把一层 [AppOverlay] 构建为宿主 widget（由 `OverlayHost` 注入）。
 typedef OverlayLayerBuilder =

@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/app/app.dart';
 import 'package:focustrail_flutter/core/clock.dart';
-import 'package:focustrail_flutter/core/overlay/overlay_controller.dart';
 import 'package:focustrail_flutter/core/widgets/app_input.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
 import 'package:focustrail_flutter/data/providers_io.dart';
@@ -14,6 +13,7 @@ import 'package:focustrail_flutter/domain/models/departure_config.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/features/focus_session/ui/focus_session_view.dart';
 import 'package:focustrail_flutter/shared/map/trail_map.dart';
+import 'package:focustrail_flutter/shared/overlay/overlay_controller.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../helpers/catalog_fixture.dart';

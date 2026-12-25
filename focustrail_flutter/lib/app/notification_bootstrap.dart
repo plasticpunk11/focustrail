@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/clock.dart';
 import '../core/navigation/app_tab.dart';
-import '../core/overlay/overlay_controller.dart';
 import '../core/services/notification_providers.dart';
 import '../core/services/pending_schedule_departure.dart';
 import '../data/providers.dart';
@@ -16,6 +15,7 @@ import '../domain/models/schedule_date.dart';
 import '../domain/services/occurrence_key.dart';
 import '../domain/services/plan_occurrence_expander.dart';
 import '../domain/services/reminder_payload.dart';
+import '../shared/overlay/overlay_controller.dart';
 import 'router.dart';
 
 /// 应用级通知引导：初始化通道、注册点击回调、处理冷启动点击。

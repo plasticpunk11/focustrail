@@ -1,12 +1,12 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/core/feedback/toast.dart';
-import 'package:focustrail_flutter/core/overlay/overlay_controller.dart';
 import 'package:focustrail_flutter/core/widgets/app_progress.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
 import 'package:focustrail_flutter/domain/models/settlement_result.dart';
 import 'package:focustrail_flutter/features/settlement/ui/settlement_view.dart';
+import 'package:focustrail_flutter/shared/overlay/overlay_controller.dart';
 
 import '../../helpers/app_harness.dart';
 import '../../helpers/sqlite_native.dart';

@@ -1,10 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../core/overlay/overlay_controller.dart';
 import '../data/providers.dart';
 import '../features/archive/ui/trek_report_view.dart';
-
 import '../features/explore/ui/route_detail_sheet.dart';
 import '../features/focus_session/ui/departure_config_sheet.dart';
 import '../features/focus_session/ui/focus_session_view.dart';
@@ -15,6 +13,7 @@ import '../features/settings/ui/settings_view.dart';
 import '../features/settlement/ui/settlement_view.dart';
 import '../features/store/ui/store_view.dart';
 import '../l10n/generated/app_localizations.dart';
+import '../shared/overlay/overlay_controller.dart';
 import 'overlay_stage.dart';
 
 /// 覆盖层挂载点：读取 `overlayControllerProvider` 的栈并交给 [OverlayStage]。

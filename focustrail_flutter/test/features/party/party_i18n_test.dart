@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/core/l10n/app_locale_pref.dart';
-import 'package:focustrail_flutter/core/overlay/overlay_controller.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
 import 'package:focustrail_flutter/domain/models/journal_entry.dart';
@@ -11,6 +10,7 @@ import 'package:focustrail_flutter/domain/models/trip_photo.dart';
 import 'package:focustrail_flutter/features/party/ui/party_settle_view.dart';
 import 'package:focustrail_flutter/features/party/ui/party_waiting_view.dart';
 import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
+import 'package:focustrail_flutter/shared/overlay/overlay_controller.dart';
 import 'package:focustrail_flutter/shared/party/local_party_source.dart';
 import 'package:focustrail_flutter/shared/party/party_controller.dart';
 

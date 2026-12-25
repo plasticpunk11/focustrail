@@ -5,14 +5,12 @@ import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/clock.dart';
-import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/services/notification_providers.dart';
 import '../../../core/services/screen_awake.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/active_focus_snapshot.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/departure_config.dart';
-
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/route.dart';
@@ -23,6 +21,7 @@ import '../../../domain/services/focus_timer_engine.dart';
 import '../../../domain/services/soundscape_director.dart';
 import '../../../domain/services/terrain_profile_builder.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/overlay/overlay_controller.dart';
 import '../audio/ambient_audio_service.dart';
 
 /// 一次专注会话的不可变入参（Route + 目录 + 配置 + 可选快照）。

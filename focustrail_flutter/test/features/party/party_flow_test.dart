@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focustrail_flutter/core/overlay/overlay_controller.dart';
 import 'package:focustrail_flutter/domain/models/party.dart';
+import 'package:focustrail_flutter/shared/overlay/overlay_controller.dart';
 import 'package:focustrail_flutter/shared/party/party_controller.dart';
 
 import '../../helpers/app_harness.dart';

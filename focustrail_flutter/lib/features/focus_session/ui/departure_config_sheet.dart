@@ -5,7 +5,6 @@ import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/services/pending_schedule_departure.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/layout.dart';
@@ -29,6 +28,7 @@ import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/user_settings.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/overlay/overlay_controller.dart';
 
 /// 番茄周期 → 短歇分钟（对齐 design demo：15→3 / 25→5 / 50→10）。
 int _pomoBreakMinutes(int focusMinutes) => switch (focusMinutes) {

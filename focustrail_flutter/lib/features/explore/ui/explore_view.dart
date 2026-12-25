@@ -7,8 +7,6 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/navigation/app_tab.dart';
 import '../../../core/navigation/app_tab_scope.dart';
-import '../../../core/navigation/overlay_presentation.dart';
-import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/motion_tokens.dart';
 import '../../../core/theme/text_styles.dart';
@@ -22,6 +20,8 @@ import '../../../domain/services/route_access.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/map/map_session.dart';
 import '../../../shared/map/trail_map.dart';
+import '../../../shared/overlay/overlay_controller.dart';
+import '../../../shared/overlay/overlay_presentation.dart';
 import '../controller/explore_controller.dart';
 import '../globe/explore_map_shell.dart';
 import 'widgets/explore_filter_sheet.dart';

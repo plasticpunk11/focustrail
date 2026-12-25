@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focustrail_flutter/core/overlay/overlay_controller.dart';
+import 'package:focustrail_flutter/shared/overlay/overlay_controller.dart';
 
 void main() {
   late ProviderContainer container;

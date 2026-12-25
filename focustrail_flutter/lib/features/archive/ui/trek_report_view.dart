@@ -5,7 +5,6 @@ import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_button.dart';
@@ -24,6 +23,7 @@ import '../../../domain/models/user_settings.dart';
 import '../../../domain/support/format.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/map/trail_map.dart';
+import '../../../shared/overlay/overlay_controller.dart';
 import 'archive_l10n.dart';
 
 /// 旅程报告覆盖层（Phase 7：替代 Phase 4 的页级回放入口）。

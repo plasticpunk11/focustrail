@@ -2,8 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/app/overlay_stage.dart';
-import 'package:focustrail_flutter/core/overlay/overlay_controller.dart';
 import 'package:focustrail_flutter/core/theme/design_tokens.dart';
+import 'package:focustrail_flutter/shared/overlay/overlay_controller.dart';
 
 /// 覆盖层舞台的 widget 测试：只验证帧状态机与转场数学，不依赖真实页面。
 class _StageHarness extends StatefulWidget {

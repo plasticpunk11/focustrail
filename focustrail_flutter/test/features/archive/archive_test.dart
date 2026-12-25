@@ -1,10 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:focustrail_flutter/app/app.dart';
 import 'package:focustrail_flutter/core/clock.dart';
-import 'package:focustrail_flutter/core/overlay/overlay_controller.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
 import 'package:focustrail_flutter/data/providers_io.dart';
 import 'package:focustrail_flutter/data/seed/demo_seeder.dart';
@@ -15,6 +13,7 @@ import 'package:focustrail_flutter/features/archive/controller/archive_mock_cont
 import 'package:focustrail_flutter/features/archive/ui/widgets/archive_heatmap_card.dart';
 import 'package:focustrail_flutter/features/archive/ui/widgets/archive_range_filter.dart';
 import 'package:focustrail_flutter/features/archive/ui/widgets/archive_trend_card.dart';
+import 'package:focustrail_flutter/shared/overlay/overlay_controller.dart';
 
 import '../../helpers/catalog_fixture.dart';
 import '../../helpers/sqlite_native.dart';

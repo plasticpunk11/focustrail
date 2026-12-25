@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/l10n/app_locale.dart';
-import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/layout.dart';
 import '../../../core/theme/text_styles.dart';
@@ -17,6 +16,7 @@ import '../../../domain/models/catalog.dart';
 import '../../../domain/models/party.dart';
 import '../../../domain/models/route.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/overlay/overlay_controller.dart';
 import '../../../shared/party/local_party_source.dart';
 import '../../../shared/party/party_controller.dart';
 import 'party_widgets.dart';

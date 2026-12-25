@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/navigation/app_tab.dart';
-import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/widgets/app_page.dart';
 import '../../../core/widgets/app_spinner.dart';
@@ -16,6 +15,7 @@ import '../../../domain/models/trek.dart';
 import '../../../domain/services/archive_analytics.dart';
 import '../../../domain/support/format.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/overlay/overlay_controller.dart';
 import '../controller/archive_controller.dart';
 import '../controller/archive_mock_controller.dart';
 import 'archive_l10n.dart';

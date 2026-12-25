@@ -3,8 +3,6 @@ import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/feedback/toast.dart';
-import '../../../core/navigation/overlay_presentation.dart';
-import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/layout.dart';
 import '../../../core/theme/motion_tokens.dart';
@@ -20,6 +18,8 @@ import '../../../domain/services/track_geometry.dart';
 import '../../../domain/services/trek_progress_engine.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/map/trail_map.dart';
+import '../../../shared/overlay/overlay_controller.dart';
+import '../../../shared/overlay/overlay_presentation.dart';
 import 'widgets/route_detail_back_button.dart';
 import 'widgets/route_detail_bottom_layer.dart';
 import 'widgets/route_detail_collapsed_bar.dart';
