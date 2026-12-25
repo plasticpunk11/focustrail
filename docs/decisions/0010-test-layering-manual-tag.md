@@ -1,6 +1,6 @@
 # ADR-0010：测试分层与手动测试标记（manual tag）
 
-- 状态：已接受（2026-12-25）
+- 状态：已接受并落地（2026-12-25；B5a 完成）
 - 日期：2026-12-25
 - 决策者：FocusTrail 架构组
 - 相关文档：[testing.md](../testing.md)、[architecture-audit-2026-12.md](../architecture-audit-2026-12.md) §5 / §6 P1-5 / §13

@@ -143,7 +143,7 @@ dart run tool/fn_scan.dart --max-lines=150 --top=20   # 大函数告警
 ```
 
 - 测试分层：`test/domain`（纯逻辑）、`test/data`（DB/repository/内容契约）、`test/core`、`test/shared`、`test/features/<name>`（widget/流程）、`test/golden`（视觉基准，Windows 参考环境）；完整分层、测试选择映射、覆盖率基线/ratchet、manual tag、golden 政策与失败产物路径见 [testing.md](testing.md)。
-- Golden：CI 跑 5 个 `@Tags('golden')` 文件（20 张基准）；3 个 `JOURNAL_*` 预览/证据测试是手动截图工具（默认空跑，目标打 `manual` tag 并排除，见 [ADR-0010](decisions/0010-test-layering-manual-tag.md)）；只有确认视觉变更是预期时才 `--update-goldens`；失败产物路径 `test/**/failures/`。
+- Golden：CI 跑 5 个 `@Tags('golden')` 文件（20 张基准）；3 个 `JOURNAL_*` 预览/证据测试是手动截图工具（默认空跑，已打 `manual` tag 并由 CI 排除，见 [ADR-0010](decisions/0010-test-layering-manual-tag.md)）；只有确认视觉变更是预期时才 `--update-goldens`；失败产物路径 `test/**/failures/`。
 - 非 Windows 环境：用 `FOCUSTRAIL_FLUTTER_SDK` 指定 3.47.9 SDK，直接执行 `flutter analyze` / `flutter test`；`run_gates.mjs` 当前 Windows-only（待跨平台化）。
 - CI：`.github/workflows/flutter-ci.yml`（analyze/test、Windows golden、web 构建、Android debug APK、iOS no-codesign）；`web-ci.yml`（数据契约 + sync diff + typecheck + build）、`server-ci.yml`（route_proxy typecheck）、`tools-ci.yml`（脚本语法）已补（B2）。
 

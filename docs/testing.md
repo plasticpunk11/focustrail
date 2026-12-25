@@ -14,7 +14,7 @@
 | Contract | `test/data/` + `tools/check_web_data.mjs` | Flutter 内容契约 + 跨端数据契约（B2）；route_proxy API 契约待补（B10b） | 见 §3 | 不重复造 Flutter 内容契约 |
 | Golden | `test/golden/`（4）+ `test/features/journal/passport_golden_test.dart` | 视觉基准（Windows 参考环境） | `flutter test --tags golden` | CI 5 文件 / 18 用例 / 20 张基准 |
 | Integration | `integration_test/`（当前不存在） | 真机/模拟器冒烟：首启→专注→结算→重启恢复 | `flutter test integration_test/... -d <device>` | pubspec 已有依赖；**未测/无基线** |
-| Manual | `test/features/journal/journal_{visual_preview,screen_preview,evidence_capture}_test.dart` | 截图/证据工具，默认空跑 | `flutter test --tags manual --dart-define=JOURNAL_*=true` | 目标打 `manual` tag，CI 排除 |
+| Manual | `test/features/journal/journal_{visual_preview,screen_preview,evidence_capture}_test.dart` | 截图/证据工具，默认空跑 | `flutter test --tags manual --dart-define=JOURNAL_*=true` | 已打 `manual` tag，CI 排除 |
 
 - 规模（2026-12-25 实测）：128 个 dart 测试文件（含 helpers/support/fixtures）；非 Golden **745 passed**（6m20s 冷，Windows）；Golden **18 passed**（2m51s 冷，Windows）。
 - 静态门禁：`flutter analyze` 0 issue（冷 152.8s）；`dart format --set-exit-if-changed` 518 文件 0 变更（7.0s）；`dart run tool/check_layers.dart` ok；`fn_scan` 26 个函数 >150 行（告警不阻断）。
@@ -70,7 +70,7 @@
 
 ## 4. 手动测试与 `manual` tag
 
-当前 3 个 `JOURNAL_*` 测试默认直接 return（CI 中空跑通过）：
+3 个 `JOURNAL_*` 测试已打 `manual` tag（B5a），默认直接 return；CI 用 `--exclude-tags golden,manual` 排除：
 
 | 文件 | 门控 | 产物目录 |
 |---|---|---|
@@ -78,8 +78,8 @@
 | `test/features/journal/journal_screen_preview_test.dart` | `--dart-define=JOURNAL_SCREEN_PREVIEW=true` | `test/features/journal/journal-screen-preview/` |
 | `test/features/journal/journal_evidence_capture_test.dart` | `--dart-define=JOURNAL_EVIDENCE=true` | `test/features/journal/journal-evidence/` |
 
-目标（B5a，ADR-0010）：
-1. 3 个文件加 `@Tags(<String>['manual'])`；`dart_test.yaml` 声明 `manual` tag（当前只声明 `golden`）。
+已落地（B5a，ADR-0010）：
+1. 3 个文件已加 `@Tags(<String>['manual'])`；`dart_test.yaml` 已声明 `manual` tag。
 2. CI 默认 `flutter test --coverage --exclude-tags golden,manual`；本地按需 `flutter test --tags manual --dart-define=JOURNAL_PREVIEW=true`。
 3. 43 张手动 PNG（约 4.4 MB）保留为验收证据或后续清理；不参与 CI 回归。
 
@@ -95,7 +95,7 @@
 - 参考环境：**Windows**；CI `golden-regression` job 跑 `flutter test --tags golden`（5 个 `@Tags('golden')` 文件：`test/golden/` 4 个 + `test/features/journal/passport_golden_test.dart`；18 用例 / 20 张基准）。
 - 资产：63 张 PNG = 20 张 CI 基准 + 43 张手动预览/证据（`journal-evidence` 2.2 MB、`journal-preview` 1.5 MB、`journal-screen-preview` 0.7 MB）。
 - 更新政策：只有确认视觉变更是预期时才更新基准；命令 `flutter test --update-goldens --tags golden`（Windows 参考环境）；golden 变更与代码同提交，并在 PR 说明原因；**不为了 CI 变绿盲目更新**；不删除 CI golden 来省时间（编译成本在 App 代码，不在 golden 数量）。
-- 失败产物路径：**`test/**/failures/`**（覆盖 `test/golden/failures/` 与 `test/features/journal/failures/` 等所有 golden 测试）。当前 CI 只上传 `focustrail_flutter/test/golden/failures/`，漏掉 `passport_golden_test.dart` 的 `test/features/journal/failures/`；B5a 改为上传 `focustrail_flutter/test/**/failures/`。
+- 失败产物路径：**`test/**/failures/`**（覆盖 `test/golden/failures/` 与 `test/features/journal/failures/` 等所有 golden 测试）。CI 已上传 `focustrail_flutter/test/**/failures/`（B5a）。
 - 手动预览目录（`journal-preview` / `journal-screen-preview` / `journal-evidence` / `passport-golden`）是基准/证据资产，不是失败产物。
 
 ## 7. 门禁命令速查
@@ -108,8 +108,9 @@ node tool/run_gates.mjs --skip-builds  # 提交前全量（测试 + golden，不
 node tool/run_gates.mjs                # 发布前全量（含 Web/APK 构建）
 dart run tool/check_layers.dart        # 分层边界
 dart run tool/fn_scan.dart --max-lines=150 --top=20   # 大函数告警
-flutter test --exclude-tags golden     # 全量非 Golden
-flutter test --tags golden             # Golden（Windows 参考）
+flutter test --exclude-tags golden,manual   # 全量非 Golden / 手动
+flutter test --tags golden                  # Golden（Windows 参考）
+flutter test --tags manual --dart-define=JOURNAL_PREVIEW=true  # 手动截图（按需）
 ```
 
 - 不要并发跑两个 `flutter test` / `flutter build`（`.dart_tool` 构建锁）。

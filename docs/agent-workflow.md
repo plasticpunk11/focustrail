@@ -84,7 +84,7 @@
 
 ### 测试 / 门禁
 - [ ] 不删除/弱化既有测试；新增测试放对应层；测试专用实现放 `test/support/`。
-- [ ] 手动测试打 `manual` tag；CI 默认 `--exclude-tags golden,manual`（B5a 后）。
+- [ ] 手动测试打 `manual` tag；CI 默认 `--exclude-tags golden,manual`（B5a 已落地）。
 - [ ] 改 CI 后本地跑对应命令；golden 失败产物路径 `test/**/failures/`。
 
 ### web / route_proxy / tools

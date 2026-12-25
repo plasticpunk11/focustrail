@@ -4,3 +4,7 @@ tags:
       CustomPainter / 导出图像的视觉基准。基准由 Windows 参考环境生成，
       CI 使用独立 Windows job 运行 `flutter test --tags golden`；
       其他 job 使用 `--exclude-tags golden`。
+  manual:
+    description: >-
+      手动截图/证据工具（JOURNAL_* dart-define 才执行）；CI 默认排除，
+      本地按需 `flutter test --tags manual --dart-define=JOURNAL_*=true`。

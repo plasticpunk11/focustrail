@@ -49,7 +49,7 @@ jobs:
       - name: Layer boundaries
         run: dart run tool/check_layers.dart
       - name: Test
-        run: flutter test --coverage --exclude-tags golden
+        run: flutter test --coverage --exclude-tags golden,manual
 
   golden-regression:
     name: Golden regression (Windows reference)
@@ -75,7 +75,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: golden-failures
-          path: focustrail_flutter/test/golden/failures/
+          path: focustrail_flutter/test/**/failures/
           if-no-files-found: ignore
 
   build-web:
