@@ -2,3 +2,4 @@
 "CFBundleDisplayName" = "FocusTrail";
 "CFBundleName" = "FocusTrail";
 "NSPhotoLibraryAddUsageDescription" = "用于将专注行程海报与奇遇明信片保存到你的相册。";
+"NSMotionUsageDescription" = "用于在成就贴纸页随手机倾斜呈现 3D 视差效果。";

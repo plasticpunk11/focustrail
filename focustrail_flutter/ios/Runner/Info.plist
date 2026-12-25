@@ -35,6 +35,8 @@
 		<true/>
 		<key>NSPhotoLibraryAddUsageDescription</key>
 		<string>用于将专注行程海报与奇遇明信片保存到你的相册。</string>
+		<key>NSMotionUsageDescription</key>
+		<string>用于在成就贴纸页随手机倾斜呈现 3D 视差效果。</string>
 		<key>UIBackgroundModes</key>
 		<array>
 			<string>audio</string>

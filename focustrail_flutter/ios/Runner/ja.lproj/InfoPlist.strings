@@ -2,3 +2,4 @@
 "CFBundleDisplayName" = "FocusTrail";
 "CFBundleName" = "FocusTrail";
 "NSPhotoLibraryAddUsageDescription" = "集中のポスターと出会いのポストカードを写真ライブラリに保存します。";
+"NSMotionUsageDescription" = "端末の傾きに合わせて達成シールを 3D で傾けるために使用します。";
