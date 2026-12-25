@@ -3,12 +3,12 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
-import '../../../../core/utils/format.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../domain/models/enums.dart';
 import '../../../../domain/models/milestone.dart';
 import '../../../../domain/models/route.dart';
 import '../../../../domain/services/track_geometry.dart';
+import '../../../../domain/support/format.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 
 /// 沿途里程碑时间线：轨迹插值海拔前缀 + 已达/下一站状态。

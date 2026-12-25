@@ -4,10 +4,10 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart' hide Route;
 
 import '../../core/theme/text_styles.dart';
-import '../../core/utils/format.dart';
 import '../../domain/models/focus_session.dart';
 import '../../domain/models/journal_entry.dart';
 import '../../domain/models/route.dart';
+import '../../domain/support/format.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 /// 720×960 分享海报（对齐 `SettlementView.tsx` 的 canvas 绘制）。

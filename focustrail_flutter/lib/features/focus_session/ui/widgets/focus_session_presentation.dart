@@ -1,7 +1,5 @@
 import 'dart:math' as math;
 
-import '../../../../core/utils/format.dart';
-
 import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/departure_config.dart';
 import '../../../../domain/models/enums.dart';
@@ -10,6 +8,7 @@ import '../../../../domain/models/route.dart';
 import '../../../../domain/models/trek.dart';
 import '../../../../domain/services/narrative_engine.dart';
 import '../../../../domain/services/track_geometry.dart';
+import '../../../../domain/support/format.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../controller/focus_session_controller.dart';
 

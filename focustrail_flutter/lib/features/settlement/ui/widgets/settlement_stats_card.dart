@@ -2,9 +2,9 @@ import 'package:flutter/widgets.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
-import '../../../../core/utils/format.dart';
 import '../../../../core/widgets/app_progress.dart';
 import '../../../../domain/models/settlement_result.dart';
+import '../../../../domain/support/format.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 
 /// 结算统计卡：有效专注/本次里程 + 累计进度条 + 检查点与溢出提示。

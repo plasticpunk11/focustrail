@@ -10,12 +10,11 @@ import '../../../core/navigation/app_tab.dart';
 import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/text_styles.dart';
-import '../../../core/utils/format.dart';
-
 import '../../../data/providers.dart';
 import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/settlement_result.dart';
 import '../../../domain/services/route_progress.dart';
+import '../../../domain/support/format.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/painting/export.dart';
 import '../../../shared/painting/poster_actions.dart';

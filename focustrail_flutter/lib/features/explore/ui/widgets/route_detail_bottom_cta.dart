@@ -3,11 +3,11 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
-import '../../../../core/utils/format.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../domain/models/enums.dart';
 import '../../../../domain/models/route.dart';
+import '../../../../domain/support/format.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 
 /// 底部固定 CTA：解锁/开始/续走/再走一次 + 暂停上限提示。

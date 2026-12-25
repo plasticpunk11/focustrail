@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/utils/date_key.dart';
 import '../../domain/models/active_focus_snapshot.dart';
 import '../../domain/models/app_state_data.dart';
 import '../../domain/models/enums.dart';
 import '../../domain/models/user_settings.dart';
+import '../../domain/support/date_key.dart';
 
 /// Web 预览用的内存态应用状态（不落库，刷新后回到首启）。
 class WebMemoryAppState extends Notifier<AppStateData> {

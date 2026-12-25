@@ -1,6 +1,5 @@
 import 'package:drift/drift.dart';
 
-import '../../core/utils/date_key.dart';
 import '../../domain/models/app_state_data.dart';
 import '../../domain/models/catalog.dart';
 import '../../domain/models/enums.dart';
@@ -9,6 +8,7 @@ import '../../domain/models/route.dart';
 import '../../domain/models/trek.dart';
 import '../../domain/services/trek_aggregate_rebuilder.dart';
 import '../../domain/services/trek_progress_engine.dart';
+import '../../domain/support/date_key.dart';
 import '../database/app_database.dart';
 import '../repositories/app_state_repository.dart';
 import '../repositories/focus_tag_repository.dart';

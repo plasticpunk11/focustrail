@@ -4,10 +4,10 @@
 /// 层由 ARB 解析，领域层不再持有中文常量（多语言计划 D1/L3）。
 library;
 
-import '../../core/utils/date_key.dart';
+import '../../domain/support/date_key.dart';
 
-// 唯一实现保留在 core/utils/date_key.dart，这里只做转发/导出。
-export '../../core/utils/date_key.dart' show dateKey;
+// 唯一实现保留在 domain/support/date_key.dart，这里只做转发/导出。
+export '../../domain/support/date_key.dart' show dateKey;
 
 /// 解析 yyyy-MM-dd；非法或空值返回 null。
 DateTime? tryParseDateKey(String? value) {

@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import '../../core/utils/date_key.dart';
-import '../../core/utils/format.dart';
+import '../../domain/support/date_key.dart';
+import '../../domain/support/format.dart';
 import '../models/enums.dart';
 import '../models/focus_session.dart';
 import '../models/focus_tag.dart';

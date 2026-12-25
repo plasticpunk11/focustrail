@@ -3,12 +3,12 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
-import '../../../../core/utils/format.dart';
 import '../../../../core/widgets/app_progress.dart';
 import '../../../../domain/models/enums.dart';
 import '../../../../domain/models/milestone.dart';
 import '../../../../domain/models/route.dart';
 import '../../../../domain/models/trek.dart';
+import '../../../../domain/support/format.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 
 /// 已完成态成就卡（规格 §3.2F）：完走日期 + 累计专注大数字。

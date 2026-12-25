@@ -3,8 +3,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart' hide Route;
 
-import '../../core/utils/format.dart';
 import '../../domain/models/route.dart';
+import '../../domain/support/format.dart';
 
 /// 结伴合影海报中的一个成员（用于绘制头像与每人里程）。
 class PartyPosterMember {

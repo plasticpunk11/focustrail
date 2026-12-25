@@ -1,11 +1,11 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
-import 'package:focustrail_flutter/core/utils/date_key.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
 import 'package:focustrail_flutter/domain/models/active_focus_snapshot.dart';
 import 'package:focustrail_flutter/domain/models/app_state_data.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
+import 'package:focustrail_flutter/domain/support/date_key.dart';
 
 /// 单行应用状态仓库（引导、Pro、streak、偏好、专注快照、课表抑制）。
 ///

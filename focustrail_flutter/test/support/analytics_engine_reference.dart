@@ -2,11 +2,11 @@
 // 仅 `test/domain/analytics_summary_test.dart` 与 `golden_parity_test.dart` 引用。
 import 'dart:math' as math;
 
-import 'package:focustrail_flutter/core/utils/date_key.dart';
-import 'package:focustrail_flutter/core/utils/format.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
 import 'package:focustrail_flutter/domain/models/focus_tag.dart';
+import 'package:focustrail_flutter/domain/support/date_key.dart';
+import 'package:focustrail_flutter/domain/support/format.dart';
 
 /// 热力图单元格。
 ///

@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/clock.dart';
 import '../core/l10n/app_locale.dart';
-import '../core/utils/date_key.dart';
 import '../domain/models/app_state_data.dart';
 import '../domain/models/catalog.dart';
 import '../domain/models/enums.dart';
@@ -23,6 +22,7 @@ import '../domain/services/focus_store.dart';
 import '../domain/services/journal_store.dart';
 import '../domain/services/plan_occurrence_store.dart';
 import '../domain/services/trek_progress_engine.dart';
+import '../domain/support/date_key.dart';
 import 'repositories/catalog_repository.dart';
 import 'store/web_focus_store.dart';
 import 'store/web_memory_journal_store.dart';

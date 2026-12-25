@@ -4,8 +4,8 @@ import 'package:flutter/widgets.dart' hide Route;
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
-import '../../../../core/utils/format.dart';
 import '../../../../domain/models/route.dart';
+import '../../../../domain/support/format.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../shared/painting/elevation_profile_painter.dart';
 import 'route_detail_metrics.dart';

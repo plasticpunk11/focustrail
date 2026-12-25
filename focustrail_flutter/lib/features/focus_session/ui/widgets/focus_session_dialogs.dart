@@ -4,9 +4,9 @@ import 'package:flutter/widgets.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
-import '../../../../core/utils/format.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_slider.dart';
+import '../../../../domain/support/format.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import 'focus_session_journey.dart';
 
