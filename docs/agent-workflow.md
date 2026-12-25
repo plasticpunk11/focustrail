@@ -31,7 +31,7 @@
 | `lib/domain/models/*` | 改字段同步 repository、seed、测试、内容 schema（如涉及）；保持 `==`/`hashCode`/`copyWith`；不引入 Flutter |
 | `lib/l10n/arb/*` | 4 份真实 ARB 同改；跑 `dart run tool/i18n.dart pseudo` + `flutter gen-l10n`；不手改生成物；合并 key 先看 `docs/i18n-key-audit.md` |
 | `lib/shared/map/trail_map.dart` + 6 个 part | 改构造参数先改 [contracts/trail-map.md](contracts/trail-map.md)；保持 part 结构；跑地图测试 + golden |
-| `lib/core/overlay/overlay_controller.dart`、`lib/app/overlay_host.dart`、`lib/core/navigation/overlay_motion.dart` | 按 [contracts/overlay.md](contracts/overlay.md) 改 4 处；P1-1 搬迁期间不改 `AppOverlay` 载荷 |
+| `lib/shared/overlay/overlay_controller.dart`、`lib/shared/overlay/overlay_motion.dart`、`lib/shared/overlay/overlay_presentation.dart`、`lib/app/overlay_host.dart` | 按 [contracts/overlay.md](contracts/overlay.md) 改 4 处；不改 `AppOverlay` 载荷 |
 | `lib/app/router.dart`、`lib/app/app_shell.dart` | 改 Tab/外壳需同步 `AppTab`、测试与 `architecture.md` §3；不新增覆盖层路由 |
 | `assets/data/*.json`、`assets/data/l10n/**` | Flutter 侧是唯一真源；改完跑 `dart run tool/i18n.dart check-content`、`test/data/catalog_test.dart`、`content_overlay_test.dart`；同步 web 数据 |
 | `web/lib/data/*` | 生成物，不手工编辑；由 `web/scripts/sync-data.mjs` 从 Flutter 复制 |

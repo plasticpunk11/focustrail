@@ -1,6 +1,6 @@
 # 契约：覆盖层（AppOverlay / OverlayHost / OverlayStage）
 
-> 基线：`1a341fa`（2026-12-25）。源码真源：`focustrail_flutter/lib/core/overlay/overlay_controller.dart`、`lib/app/overlay_host.dart`、`lib/app/overlay_stage.dart`、`lib/core/navigation/overlay_motion.dart`。
+> 基线：`1a341fa`（2026-12-25）。源码真源：`focustrail_flutter/lib/shared/overlay/overlay_controller.dart`、`lib/shared/overlay/overlay_motion.dart`、`lib/shared/overlay/overlay_presentation.dart`、`lib/app/overlay_host.dart`、`lib/app/overlay_stage.dart`。
 > 相关：[architecture.md](../architecture.md) §5–§6、[ADR-0001](../decisions/0001-overlay-not-in-router.md)、[ADR-0005](../decisions/0005-core-domain-layer-migration.md)。
 
 ## 1. 当前实测清单：10 个 `AppOverlay` 类型
@@ -41,14 +41,14 @@
 | `fade` | 仅淡入淡出（Onboarding 容器等，当前无 `AppOverlay` 映射） | — |
 
 - `overlayFrameKey` 是稳定业务匹配键（帧复用/复活只看它，不作为 widget key）；`OverlayHost` 的 widget key 与 frame key 保持一致。
-- 目标（B4.4）：`overlay_controller.dart` + `overlay_motion.dart` 迁 `shared/overlay/`；**不改载荷字段**。
+- B4.4 已把 `overlay_controller.dart` + `overlay_motion.dart` + `overlay_presentation.dart` 迁至 `shared/overlay/`；**不改载荷字段**。
 
 ## 4. 变更规则
 
 1. 新增覆盖层必须同时改：`AppOverlay` 子类、`OverlayHost._buildLayer` 分支与 key、`_semanticLabel`、`overlayMotionOf`、`overlayFrameKey`、本契约、`test/core/overlay_controller_test.dart` / `test/app/overlay_stage_test.dart`（按需）。
 2. 禁止在 feature 内使用 `Scaffold` / `ScaffoldMessenger` / `SnackBar` / `showDialog` / `showModalBottomSheet` / `showShadDialog` / `showShadSheet`；统一走 `OverlayController` + `core/feedback/toast.dart`。
 3. 覆盖层不注册路由；不新增第二套导航源。
-4. 载荷字段变更属于契约变更：先改本文件与 ADR，再改实现与调用点；P1-1 搬迁期间不改载荷。
+4. 载荷字段变更属于契约变更：先改本文件与 ADR，再改实现与调用点；不改载荷字段。
 5. 同类型只保留一个实例；需要多实例时先改 `OverlayController` 语义并更新契约。
 
 ## 5. 验证方式

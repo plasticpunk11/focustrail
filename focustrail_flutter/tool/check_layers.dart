@@ -120,19 +120,7 @@ void main(List<String> args) {
     }
   }
 
-  // ---- 规则 11：core 禁止反向依赖 domain（既有 5 个文件走基线收口） ----
-  // 基线见 `tool/core_domain_allowlist.txt`：只允许历史文件继续依赖，
-  // 新增文件一律失败，`geo.dart` 已按本条迁到 domain/services。
-  final Set<String> coreDomainBaseline = <String>{};
-  final File coreDomainAllowlist = File('tool/core_domain_allowlist.txt');
-  if (coreDomainAllowlist.existsSync()) {
-    for (final String line in coreDomainAllowlist.readAsLinesSync()) {
-      final String trimmed = line.trim();
-      if (trimmed.isEmpty || trimmed.startsWith('#')) continue;
-      coreDomainBaseline.add(trimmed.replaceAll(Platform.pathSeparator, '/'));
-    }
-  }
-
+  // ---- 规则 11：core 禁止反向依赖 domain（无豁免） ----
   final Directory coreDir = Directory('lib/core');
   if (coreDir.existsSync()) {
     for (final File file
@@ -145,11 +133,6 @@ void main(List<String> args) {
         final RegExpMatch? match = importPattern.firstMatch(lines[i]);
         if (match == null) continue;
         if (match.group(1)!.contains('/domain/')) {
-          final String normalized = file.path.replaceAll(
-            Platform.pathSeparator,
-            '/',
-          );
-          if (coreDomainBaseline.contains(normalized)) continue;
           violations.add(
             '${file.path}:${i + 1} core 层禁止依赖 domain → ${match.group(1)}',
           );

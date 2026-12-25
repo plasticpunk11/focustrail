@@ -1,11 +1,11 @@
 # core — 跨 feature 通用能力
 
-> core 是基础设施层：**不得 import `lib/domain/**`**（规则 11；历史文件见
-> `tool/core_domain_allowlist.txt`）。几何/轨迹算法已迁到
-> `lib/domain/services/track_geometry.dart`。
+> core 是基础设施层：**不得 import `lib/domain/**`**（规则 11，无豁免）。几何/轨迹算法已迁到
+> `lib/domain/services/track_geometry.dart`；日期/格式化工具已迁到 `lib/domain/support/`。
 
-- `utils/format.dart`：`formatDistance` / `formatDurationCompact` / `formatTimerMmSs`（≥1h 出 HH:MM:SS）。
-- `utils/date_key.dart`：本地日期 key（`YYYY-MM-DD`）、昨日判定、seed 相对日期生成。
+- `l10n/app_locale.dart`、`l10n/app_locale_pref.dart`：locale 解析与语言偏好枚举。
+- `overlay/app_confirm.dart`：统一确认框（覆盖层状态机在 `shared/overlay/`）。
+- `services/`：通知权限、屏幕常亮、日程出发预填（通知服务在 `shared/notifications/`）。
 - `theme/layout.dart`：画框宽度 `kAppMaxWidth` 与 Sheet 高度比例（`kSheetHeightRatio`
   / `kSheetFrameHeightRatio`），页面骨架与抽屉统一引用。
 - `theme/design_tokens.dart`：9 个颜色 token + success/warning/danger，浅/深两套

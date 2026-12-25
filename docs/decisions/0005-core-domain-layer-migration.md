@@ -1,6 +1,6 @@
 # ADR-0005：core ↔ domain 按层搬迁，不改 AppOverlay 载荷
 
-- 状态：已接受（2026-12-25）
+- 状态：已接受并落地（2026-12-25；B4.1–B4.6 完成，`core→domain = 0`，`domain→core = 1`，allowlist 已删除）
 - 日期：2026-12-25
 - 决策者：FocusTrail 架构组
 - 相关文档：[architecture.md](../architecture.md) §2 / §4 / §9、[architecture-audit-2026-12.md](../architecture-audit-2026-12.md) §3.2 / §6 P1-1 / §11

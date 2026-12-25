@@ -6,5 +6,9 @@
   轨迹三层、专注页 hillshade / extrusion、视野内路线过滤。
 - `painting/`：海拔剖面（源自 Web SVG 算法）、奇遇明信片 720×900、结算海报 720×960、
   `PictureRecorder` 离屏导出。
+- `overlay/`：`overlay_controller.dart`（`AppOverlay` 栈）、`overlay_motion.dart`（运动语法）、
+  `overlay_presentation.dart`（呈现态 scope）。
+- `notifications/`：`notification_service*.dart`（IO/Web 条件导出）与 `notification_providers.dart`。
+- `l10n/`：`focus_tag_label.dart`（内置标签文案适配）。
 
 跨 feature 复用时从这里 import；`features/*` 之间仍然禁止互相 import。
