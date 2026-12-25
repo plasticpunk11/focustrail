@@ -161,6 +161,9 @@ class GlobeController extends ChangeNotifier {
   GlobeCamera get camera => _camera;
   bool get isDragging => _dragging;
 
+  /// 与 2D Mercator 一致：纬度夹 ±82，避免极点附近交接中心跳变。
+  static const double _maxLat = 82.0;
+
   void startDrag(Offset point) {
     _dragging = true;
     _lastPointer = point;
@@ -179,7 +182,7 @@ class GlobeController extends ChangeNotifier {
     _velLon = dLon;
     _velLat = dLat;
     _camera = _camera.copyWith(
-      lat: (_camera.lat + dLat).clamp(-85.0, 85.0),
+      lat: (_camera.lat + dLat).clamp(-_maxLat, _maxLat),
       lon: _wrapLon(_camera.lon + dLon),
     );
     notifyListeners();
@@ -188,6 +191,21 @@ class GlobeController extends ChangeNotifier {
   void endDrag() {
     _dragging = false;
     _lastPointer = null;
+  }
+
+  /// 外部直接设定位姿（交接状态机进入地球态时用），不触发惯性。
+  void setPose({double? lat, double? lon, double? distance}) {
+    _velLat = 0;
+    _velLon = 0;
+    _camera = _camera.copyWith(
+      lat: (lat ?? _camera.lat).clamp(-_maxLat, _maxLat),
+      lon: _wrapLon(lon ?? _camera.lon),
+      distance: (distance ?? _camera.distance).clamp(
+        CinematicGlobeTokens.minCameraDistance,
+        CinematicGlobeTokens.maxCameraDistance,
+      ),
+    );
+    notifyListeners();
   }
 
   void zoom(double factor) {
@@ -205,7 +223,7 @@ class GlobeController extends ChangeNotifier {
     if (_velLon.abs() > 0.01 || _velLat.abs() > 0.01) {
       final decay = math.exp(-4.5 * dt);
       _camera = _camera.copyWith(
-        lat: (_camera.lat + _velLat * dt * 60).clamp(-85.0, 85.0),
+        lat: (_camera.lat + _velLat * dt * 60).clamp(-_maxLat, _maxLat),
         lon: _wrapLon(_camera.lon + _velLon * dt * 60),
       );
       _velLat *= decay;

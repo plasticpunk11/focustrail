@@ -23,6 +23,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/map/map_session.dart';
 import '../../../shared/map/trail_map.dart';
 import '../controller/explore_controller.dart';
+import '../globe/explore_map_shell.dart';
 import 'widgets/explore_filter_sheet.dart';
 import 'widgets/explore_search_panel.dart';
 import 'widgets/route_bubble.dart';
@@ -137,46 +138,15 @@ class _ExploreViewState extends ConsumerState<ExploreView> {
                         _onPointerMove(controller, event),
                     onPointerUp: _onPointerEnd,
                     onPointerCancel: _onPointerEnd,
-                    child: TrailMap(
-                      mode: TrailMapMode.explore,
-                      theme: settings.theme,
-                      routes: filtered,
-                      landmarks: catalog.landmarks,
-                      shortPlaceLabels: catalog.routeShortPlaceLabels,
-                      completedRouteIds: completedIds,
-                      selectedRouteId: state.selectedRouteId,
-                      focusTarget: state.focusTarget == null
-                          ? null
-                          : MapFocusTarget(
-                              lat: state.focusTarget!.lat,
-                              lng: state.focusTarget!.lng,
-                              zoom: state.focusTarget!.zoom,
-                              nonce: state.focusTarget!.nonce,
-                            ),
-                      focusBounds: state.focusBounds == null
-                          ? null
-                          : MapFocusBounds(
-                              bounds: state.focusBounds!.bounds,
-                              maxZoom: state.focusBounds!.maxZoom,
-                              nonce: state.focusBounds!.nonce,
-                            ),
-                      onSelectRoute: (String routeId) {
-                        final Route? route = catalog.routeById(routeId);
-                        if (route != null) controller.selectRoute(route);
-                      },
-                      onVisibleRoutesChange: controller.setVisibleRouteIds,
-                      onSelectedRouteAnchor: _handleAnchor,
-                      onMapBackgroundTap: controller.clearSelection,
-                      compactControls: true,
-                      showZoomControls: false,
-                      controlsHidden: state.chromeHidden,
-                      onResetGlobal: controller.resetToGlobal,
-                      controlsInsets: EdgeInsets.only(
-                        right: 16,
-                        bottom: safeBottom + 84,
-                      ),
-                      attributionBottomInset: safeBottom + 84,
-                      active: mapActive,
+                    child: _buildMap(
+                      catalog: catalog,
+                      state: state,
+                      controller: controller,
+                      filtered: filtered,
+                      completedIds: completedIds,
+                      settings: settings,
+                      safeBottom: safeBottom,
+                      mapActive: mapActive,
                     ),
                   ),
                 ),
@@ -216,6 +186,94 @@ class _ExploreViewState extends ConsumerState<ExploreView> {
           },
         ),
       ),
+    );
+  }
+
+  /// A5：`explore_cinematic_v1` 打开时走 `ExploreMapShell`（平面常驻 + 地球淡入），
+  /// 关闭时保持原 `TrailMap` 行为，便于回退与 2D 主线回归验证。
+  Widget _buildMap({
+    required TrailCatalog catalog,
+    required ExploreState state,
+    required ExploreController controller,
+    required List<Route> filtered,
+    required Set<String> completedIds,
+    required UserSettings settings,
+    required double safeBottom,
+    required bool mapActive,
+  }) {
+    final MapFocusTarget? focusTarget = state.focusTarget == null
+        ? null
+        : MapFocusTarget(
+            lat: state.focusTarget!.lat,
+            lng: state.focusTarget!.lng,
+            zoom: state.focusTarget!.zoom,
+            nonce: state.focusTarget!.nonce,
+          );
+    final MapFocusBounds? focusBounds = state.focusBounds == null
+        ? null
+        : MapFocusBounds(
+            bounds: state.focusBounds!.bounds,
+            maxZoom: state.focusBounds!.maxZoom,
+            nonce: state.focusBounds!.nonce,
+          );
+    void onSelectRoute(String routeId) {
+      final Route? route = catalog.routeById(routeId);
+      if (route != null) controller.selectRoute(route);
+    }
+
+    // Pin 卡单击只选中（不飞行）；再次点气泡/路线标签才飞往。
+    void onSelectPin(String routeId) {
+      final Route? route = catalog.routeById(routeId);
+      if (route != null) controller.selectRouteOnly(route);
+    }
+
+    final EdgeInsets controlsInsets = EdgeInsets.only(
+      right: 16,
+      bottom: safeBottom + 84,
+    );
+    if (!kExploreCinematicV1) {
+      return TrailMap(
+        mode: TrailMapMode.explore,
+        theme: settings.theme,
+        routes: filtered,
+        landmarks: catalog.landmarks,
+        shortPlaceLabels: catalog.routeShortPlaceLabels,
+        completedRouteIds: completedIds,
+        selectedRouteId: state.selectedRouteId,
+        focusTarget: focusTarget,
+        focusBounds: focusBounds,
+        onSelectRoute: onSelectRoute,
+        onVisibleRoutesChange: controller.setVisibleRouteIds,
+        onSelectedRouteAnchor: _handleAnchor,
+        onMapBackgroundTap: controller.clearSelection,
+        compactControls: true,
+        showZoomControls: false,
+        controlsHidden: state.chromeHidden,
+        onResetGlobal: controller.resetToGlobal,
+        controlsInsets: controlsInsets,
+        attributionBottomInset: safeBottom + 84,
+        active: mapActive,
+      );
+    }
+    return ExploreMapShell(
+      theme: settings.theme,
+      routes: filtered,
+      landmarks: catalog.landmarks,
+      shortPlaceLabels: catalog.routeShortPlaceLabels,
+      completedRouteIds: completedIds,
+      selectedRouteId: state.selectedRouteId,
+      focusTarget: focusTarget,
+      focusBounds: focusBounds,
+      onSelectRoute: onSelectRoute,
+      onSelectPin: onSelectPin,
+      onVisibleRoutesChange: controller.setVisibleRouteIds,
+      onSelectedRouteAnchor: _handleAnchor,
+      onMapBackgroundTap: controller.clearSelection,
+      controlsHidden: state.chromeHidden,
+      onResetGlobal: controller.resetToGlobal,
+      controlsInsets: controlsInsets,
+      attributionBottomInset: safeBottom + 84,
+      active: mapActive,
     );
   }
 
@@ -279,7 +337,6 @@ class _ExploreViewState extends ConsumerState<ExploreView> {
       width: width,
       child: RouteBubble(
         route: route,
-        tokens: tokens,
         tailAbove: below,
         onTap: () => _openDetail(route),
       ),

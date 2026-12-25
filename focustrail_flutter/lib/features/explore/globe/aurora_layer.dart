@@ -570,3 +570,182 @@ class AuroraGeometryMath {
     );
   }
 }
+
+/// 一条极光帘幕的参数（与 `cinematic_tokens.dart` 的 `auroraCurtain1..6` 一致）。
+class AuroraCurtain {
+  const AuroraCurtain({
+    required this.latDeg,
+    required this.height,
+    required this.wave,
+    required this.seed,
+  });
+
+  final double latDeg;
+  final double height;
+  final double wave;
+  final double seed;
+
+  double get poleSign => latDeg >= 0 ? 1.0 : -1.0;
+}
+
+/// 极光帘幕「面」的隐式方程与射线求交（方案 B）。
+///
+/// 与 `aurora_cinematic.frag` 同式，只用于单测与文档：片元不依赖这份 Dart，
+/// 两边改动必须同步。参考几何见 `shaders.ts:994-1052`，顶点 billow 见
+/// `shaders.ts:1086-1090`。
+class AuroraSurfaceMath {
+  const AuroraSurfaceMath._();
+
+  static const double baseRadius = 1.018;
+
+  /// 水平位移 → 纬度变化：|Δlat| ≈ sin(lat)/r · Δρ（lat≈66°, r≈1.05）。
+  static const double driftToLat = 0.87;
+
+  static double wobbleAt(double ang, double wave, double seed) =>
+      math.sin(ang * 2.0 + seed) * wave +
+      math.cos(ang * 4.0 - seed * 1.4) * (wave * 0.58) +
+      math.sin(ang * 7.0 + seed * 2.3) * (wave * 0.34) +
+      math.cos(ang * 11.0 - seed * 0.9) * (wave * 0.16);
+
+  static double driftAt(double ang, double seed, double t) =>
+      math.sin(ang * 3.0 + t * 0.45 + seed) * 0.032 +
+      math.sin(ang * 8.0 - t * 0.34 + seed * 1.9) * 0.016 +
+      math.cos(ang * 14.0 + t * 0.24 - seed * 0.7) * 0.007;
+
+  /// 半径 → 高度参数 v（参考 rScale = base + v^1.08 · h 的逆）。
+  static double vFromRadius(double r, double height) {
+    final double t = ((r - baseRadius) / height).clamp(0.0, 1.0);
+    return math.pow(t, 1.0 / 1.08).toDouble();
+  }
+
+  /// 帘幕面上 (angle, v) 的点（磁坐标，未做 tilt/spin）。
+  static Vec3 pointLocal(AuroraCurtain c, double angle, double v, double time) {
+    final double wobble = wobbleAt(angle, c.wave, c.seed);
+    final double drift = driftAt(angle, c.seed, time);
+    final double lat =
+        c.latDeg * math.pi / 180.0 +
+        c.poleSign * (wobble - driftToLat * drift * (0.25 + 1.05 * v));
+    final double r = baseRadius + math.pow(v, 1.08) * c.height;
+    final double cosLat = math.cos(lat);
+    return Vec3(
+      r * cosLat * math.cos(angle),
+      r * math.sin(lat),
+      r * cosLat * math.sin(angle),
+    );
+  }
+
+  /// F(p) = lat(p) − latTarget(θ(p), v(p), t)
+  static double fAt(Vec3 p, AuroraCurtain c, double spin, double time) {
+    final mag = AuroraGeometryMath.toMagnetic(p, spin: spin);
+    final double v = vFromRadius(p.length, c.height);
+    final double target =
+        c.latDeg * math.pi / 180.0 +
+        c.poleSign *
+            (wobbleAt(mag.lon, c.wave, c.seed) -
+                driftToLat *
+                    driftAt(mag.lon, c.seed, time) *
+                    (0.25 + 1.05 * v));
+    return mag.lat - target;
+  }
+
+  /// 射线 × 帘幕面：壳内区间的粗采样 + 二分，返回升序的命中 t。
+  static List<double> intersect({
+    required Vec3 eye,
+    required Vec3 dir,
+    required AuroraCurtain c,
+    required double spin,
+    required double time,
+    double tLimit = double.infinity,
+    int samples = 10,
+    int bisect = 6,
+  }) {
+    final double bq = dir.dot(eye);
+    final double eyeLen2 = eye.dot(eye);
+    final double rTop = baseRadius + c.height;
+    final double dOut = bq * bq - (eyeLen2 - rTop * rTop);
+    if (dOut <= 0) return const <double>[];
+    final double sOut = math.sqrt(dOut);
+    final double lo = math.max(-bq - sOut, 0.0);
+    final double hi = math.min(-bq + sOut, tLimit);
+    if (hi <= lo) return const <double>[];
+    final List<double> hits = <double>[];
+    final double dIn = bq * bq - (eyeLen2 - baseRadius * baseRadius);
+    final double aLo = lo;
+    final double aHi = dIn > 0 ? math.min(-bq - math.sqrt(dIn), hi) : hi;
+    final double bLo = dIn > 0 ? math.max(-bq + math.sqrt(dIn), lo) : hi;
+    final double bHi = hi;
+    if (aHi > aLo) {
+      _march(eye, dir, c, spin, time, aLo, aHi, samples, bisect, hits);
+    }
+    if (bHi > bLo) {
+      _march(eye, dir, c, spin, time, bLo, bHi, samples, bisect, hits);
+    }
+    hits.sort();
+    return hits;
+  }
+
+  static void _march(
+    Vec3 eye,
+    Vec3 dir,
+    AuroraCurtain c,
+    double spin,
+    double time,
+    double ta,
+    double tb,
+    int samples,
+    int bisect,
+    List<double> out,
+  ) {
+    final double dt = (tb - ta) / samples;
+    double prevT = ta;
+    double prevF = fAt(eye + dir * prevT, c, spin, time);
+    double bestT = prevT;
+    double bestAbs = prevF.abs();
+    double crossT = -1;
+    for (var i = 1; i <= samples; i++) {
+      final double tt = ta + (tb - ta) * i / samples;
+      final double fv = fAt(eye + dir * tt, c, spin, time);
+      if (fv.abs() < bestAbs) {
+        bestAbs = fv.abs();
+        bestT = tt;
+      }
+      if (prevF * fv < 0) {
+        double lo = prevT;
+        double hi = tt;
+        double flo = prevF;
+        for (var b = 0; b < bisect; b++) {
+          final double mid = 0.5 * (lo + hi);
+          final double fm = fAt(eye + dir * mid, c, spin, time);
+          if (flo * fm <= 0) {
+            hi = mid;
+          } else {
+            lo = mid;
+            flo = fm;
+          }
+        }
+        crossT = 0.5 * (lo + hi);
+        out.add(crossT);
+      }
+      prevT = tt;
+      prevF = fv;
+    }
+    // 掠射/切线像素只有单点触零：极小值三分细化（与片元同式）
+    final bool separateTangency = crossT < 0 || (bestT - crossT).abs() > 2 * dt;
+    if (bestAbs < 0.0035 && separateTangency) {
+      double lo = math.max(bestT - dt, ta);
+      double hi = math.min(bestT + dt, tb);
+      for (var i = 0; i < 18; i++) {
+        final double m1 = lo + (hi - lo) / 3.0;
+        final double m2 = hi - (hi - lo) / 3.0;
+        final double a1 = fAt(eye + dir * m1, c, spin, time).abs();
+        final double a2 = fAt(eye + dir * m2, c, spin, time).abs();
+        if (a1 < a2) {
+          hi = m2;
+        } else {
+          lo = m1;
+        }
+      }
+      out.add(0.5 * (lo + hi));
+    }
+  }
+}

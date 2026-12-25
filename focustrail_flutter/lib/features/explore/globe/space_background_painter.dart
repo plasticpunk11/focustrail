@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:math' as math;
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
@@ -10,7 +9,7 @@ import 'cinematic_tokens.dart';
 import 'globe_controller.dart';
 import 'globe_projection.dart';
 
-/// 4200 星场数据（B3）：`assets/globe/starfield.json` 与参考 shaders.ts:1650-1799
+/// 4200 星场数据（B3）：`assets/globe/starfield.json` 与参考 shaders.ts:1650-1730
 /// 同种子 88123，含 44% 银道面聚集与 65 颗带 Airy 四芒的 hero 星。
 class StarfieldData {
   const StarfieldData(this.stars, this.heroCount);
@@ -68,15 +67,170 @@ class StarPoint {
   final bool hero;
 }
 
-/// 深空层：银河星云、4200 星场、4 条流星、太阳角辉。
+/// A4 星点图集：参考点精灵 PSF 按**实际像素尺寸**预烘（`tools/bake_globe_stars.py`）。
 ///
-/// 全部在屏幕空间按相机透视投影绘制，随地球朝向同步移动；不修改参考色值。
+/// Flutter 无顶点着色器 / gl_PointSize，且把一张大精灵缩到 1–3px 会被双线性糊成
+/// 方块（A4 首轮实测），因此按 1/2/3/4px 普通星与 8–16px hero 星逐个烘焙、
+/// 运行时 1:1 贴图，只承载参考的逐星 `vAlpha × uGlobalOpacity` 闪烁（颜色 alpha）。
+class StarSpriteDef {
+  const StarSpriteDef({
+    required this.kind,
+    required this.size,
+    required this.rect,
+  });
+
+  final String kind;
+  final int size;
+  final ui.Rect rect;
+}
+
+class StarSprites {
+  StarSprites._(this.atlas, this.glow, this.spike);
+
+  final ui.Image atlas;
+
+  /// 按尺寸升序。
+  final List<StarSpriteDef> glow;
+  final List<StarSpriteDef> spike;
+
+  static Future<ui.Image> _decode(String asset) async {
+    final ByteData data = await rootBundle.load(asset);
+    final ui.Codec codec = await ui.instantiateImageCodec(
+      data.buffer.asUint8List(),
+    );
+    final ui.FrameInfo frame = await codec.getNextFrame();
+    return frame.image;
+  }
+
+  static Future<StarSprites> load() async {
+    final String raw = await rootBundle.loadString(
+      'assets/globe/star_atlas.json',
+    );
+    final Map<String, dynamic> json = jsonDecode(raw) as Map<String, dynamic>;
+    final List<StarSpriteDef> glow = <StarSpriteDef>[];
+    final List<StarSpriteDef> spike = <StarSpriteDef>[];
+    for (final dynamic item in json['sprites'] as List<dynamic>) {
+      final Map<String, dynamic> m = item as Map<String, dynamic>;
+      final def = StarSpriteDef(
+        kind: m['kind'] as String,
+        size: (m['size'] as num).toInt(),
+        rect: ui.Rect.fromLTWH(
+          (m['x'] as num).toDouble(),
+          (m['y'] as num).toDouble(),
+          (m['w'] as num).toDouble(),
+          (m['h'] as num).toDouble(),
+        ),
+      );
+      (def.kind == 'spike' ? spike : glow).add(def);
+    }
+    final ui.Image atlas = await _decode('assets/globe/star_atlas.png');
+    return StarSprites._(atlas, glow, spike);
+  }
+
+  /// 选最接近目标尺寸的预制精灵（超出范围取端点）。
+  static StarSpriteDef pick(List<StarSpriteDef> defs, double size) {
+    var best = defs.first;
+    var bestDelta = (best.size - size).abs();
+    for (final def in defs.skip(1)) {
+      final delta = (def.size - size).abs();
+      if (delta < bestDelta) {
+        best = def;
+        bestDelta = delta;
+      }
+    }
+    return best;
+  }
+
+  StarSpriteDef pickFor(StarPoint star) => star.hero
+      ? pick(spike, GlobeSpaceMath.pointSize(star.size))
+      : pick(glow, GlobeSpaceMath.pointSize(star.size));
+
+  void dispose() {
+    atlas.dispose();
+  }
+}
+
+/// A4 星场/暗角纯函数（参考 `shaders.ts:1730-1780` 与 `VignettePostShader`），
+/// 供 painter 与单测共用同一套常量与公式。
+class GlobeSpaceMath {
+  const GlobeSpaceMath._();
+
+  /// 参考 `starfield.rotation.y = elapsed * 0.0022`。
+  static const double starSpinRadPerSec = 0.0022;
+
+  static double rotationY(double timeSeconds) =>
+      timeSeconds * starSpinRadPerSec;
+
+  /// 参考 `mix(0.65, 1.45, fract(aPhase * 1.37))`。
+  static double twinkleSpeed(double phase) => 0.65 + 0.80 * fract(phase * 1.37);
+
+  /// 参考 `vAlpha = mix(0.36, 0.85, aSpike) + (0.48 - 0.16*aSpike) *
+  /// (0.5 + 0.5*sin(uTime*speed + aPhase))`。
+  static double starAlpha({
+    required double phase,
+    required double timeSeconds,
+    required bool hero,
+  }) {
+    final double spike = hero ? 1.0 : 0.0;
+    return 0.36 +
+        0.49 * spike +
+        (0.48 - 0.16 * spike) *
+            (0.5 + 0.5 * math.sin(timeSeconds * twinkleSpeed(phase) + phase));
+  }
+
+  /// 参考 `starOpacityDay (0.48)` / `starOpacityNight (0.96)`。
+  static double globalStarOpacity(GlobeLightingMode mode) =>
+      mode == GlobeLightingMode.night
+      ? CinematicGlobeTokens.moodStarOpacityNight
+      : CinematicGlobeTokens.moodStarOpacityDay;
+
+  /// 参考 `gl_PointSize = aSize * pixelRatio`（设备像素）；Flutter 逻辑坐标已含 DPR，
+  /// 故此处只保底 1 逻辑像素，避免 sub-pixel 星点被过滤成噪声。
+  static double pointSize(double aSize) => math.max(aSize, 1.0);
+
+  /// 参考把整场景放在**线性 HDR** 里合成，最后由 OutputPass 统一 ACES + sRGB；
+  /// 星点/流星是加色层，其最终 sRGB 亮度等价于 `srgbOetf(ACES(alpha·1.06/0.6))`。
+  /// Flutter 直接在 sRGB 画布上叠加，故先把 alpha 预映射，避免「线性域 0.2 被当成
+  /// sRGB 0.2」导致整片星点偏暗（A4 三轮实测：星点亮度只有参考的 1/3）。
+  static double toneMapAlpha(double linear) {
+    if (linear <= 0) return 0;
+    final double v = linear * 1.06 / 0.6;
+    final double fit =
+        (v * (v + 0.0245786) - 0.000090537) /
+        (v * (0.983729 * v + 0.4329510) + 0.238081);
+    final double c = fit.clamp(0.0, 1.0);
+    return c <= 0.0031308 ? 12.92 * c : 1.055 * math.pow(c, 1.0 / 2.4) - 0.055;
+  }
+
+  /// 参考 `VignettePostShader`：`rgb *= mix(0.66, 1.0, vig)`，
+  /// `vig = clamp(1 - dot(uv, uv) * darkness, 0, 1)`。
+  /// 返回等效的「压暗系数」k（0.66..1.0）；黑色叠加层的 alpha = 1 - k。
+  static double vignetteFactor(
+    double uvX,
+    double uvY, {
+    double offset = 1.06,
+    double darkness = 0.18,
+  }) {
+    final double x = uvX * offset;
+    final double y = uvY * offset;
+    final double vig = (1.0 - (x * x + y * y) * darkness).clamp(0.0, 1.0);
+    return 0.66 + (1.0 - 0.66) * vig;
+  }
+
+  static double fract(double v) => v - v.floorToDouble();
+}
+
+/// 深空层：星场（精灵批量绘制）+ 4 条流星；`space_cinematic.frag` 加载失败时
+/// 回退到 B3 的银河软斑近似（`fallbackSky = true`）。
 class SpaceBackgroundPainter extends CustomPainter {
   SpaceBackgroundPainter({
     required this.camera,
     required this.starfield,
     required this.timeSeconds,
     required this.reducedMotion,
+    this.sprites,
+    this.lightingMode = GlobeLightingMode.fusion,
+    this.fallbackSky = false,
     this.opacity = 1.0,
   });
 
@@ -84,6 +238,11 @@ class SpaceBackgroundPainter extends CustomPainter {
   final StarfieldData starfield;
   final double timeSeconds;
   final bool reducedMotion;
+  final StarSprites? sprites;
+  final GlobeLightingMode lightingMode;
+
+  /// 深空着色器不可用时用旧软斑近似补背景（不可用时才为 true）。
+  final bool fallbackSky;
   final double opacity;
 
   static const List<Color> _starColors = <Color>[
@@ -105,19 +264,138 @@ class SpaceBackgroundPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final projection = GlobeProjection(camera: camera, size: size);
-    canvas.drawColor(
-      CinematicGlobeTokens.hexColor(
-        CinematicGlobeTokens.moodSpaceBg,
-      ).withValues(alpha: opacity),
-      BlendMode.srcOver,
-    );
-    _paintNebula(canvas, size, projection);
-    _paintSun(canvas, size, projection);
+    if (fallbackSky) {
+      canvas.drawColor(
+        CinematicGlobeTokens.hexColor(
+          CinematicGlobeTokens.moodSpaceBg,
+        ).withValues(alpha: opacity),
+        BlendMode.srcOver,
+      );
+      _paintNebulaFallback(canvas, size, projection);
+      _paintSunFallback(canvas, size, projection);
+    }
     _paintStars(canvas, size, projection);
     _paintMeteors(canvas, size, projection);
   }
 
-  void _paintNebula(Canvas canvas, Size size, GlobeProjection projection) {
+  /// 参考 `createStarfield`：星星绕 Y 以 0.0022 rad/s 旋转；逐星尺寸与闪烁同式。
+  ///
+  /// - `gl_PointSize = aSize * pixelRatio`（设备像素）⇒ Flutter 逻辑尺寸即 `aSize`
+  ///   （`pixelRatio` 已由画布 DPR 承担），故不再乘 dpr、也不再用固定 1.7px 笔画。
+  /// - `vAlpha = mix(0.36, 0.85, spike) + (0.48 - 0.16·spike)·(0.5 + 0.5·sin(t·speed+phase))`
+  ///   其中 `speed = mix(0.65, 1.45, fract(phase·1.37))`，`spike` hero 星为 1。
+  /// - 全局透明度 = `starOpacityDay (0.48)` / `starOpacityNight (0.96)`。
+  void _paintStars(Canvas canvas, Size size, GlobeProjection projection) {
+    final sprites = this.sprites;
+    if (sprites == null) return;
+    final double rotY = GlobeSpaceMath.rotationY(timeSeconds);
+    final double cosR = math.cos(rotY);
+    final double sinR = math.sin(rotY);
+    final double globalOpacity =
+        GlobeSpaceMath.globalStarOpacity(lightingMode) * opacity;
+
+    final List<RSTransform> transforms = <RSTransform>[];
+    final List<Rect> rects = <Rect>[];
+    final List<Color> colors = <Color>[];
+
+    for (final StarPoint s in starfield.stars) {
+      final Vec3 rotated = rotY == 0
+          ? s.dir
+          : Vec3(
+              s.dir.x * cosR + s.dir.z * sinR,
+              s.dir.y,
+              -s.dir.x * sinR + s.dir.z * cosR,
+            );
+      final Offset? p = projection.project(rotated * 68);
+      if (p == null) continue;
+      if (p.dx < -24 ||
+          p.dy < -24 ||
+          p.dx > size.width + 24 ||
+          p.dy > size.height + 24) {
+        continue;
+      }
+      final double vAlpha = GlobeSpaceMath.starAlpha(
+        phase: s.phase,
+        timeSeconds: timeSeconds,
+        hero: s.hero,
+      );
+      final double alpha = GlobeSpaceMath.toneMapAlpha(
+        vAlpha * globalOpacity,
+      ).clamp(0.0, 1.0);
+      if (alpha <= 0.004) continue;
+      final StarSpriteDef def = sprites.pickFor(s);
+      final Rect rect = def.rect;
+      // 参考点精灵落在整像素栅格；这里同样对齐像素，避免 1–4px 星点被半像素模糊。
+      transforms.add(
+        RSTransform(
+          1.0,
+          0.0,
+          (p.dx - rect.width * 0.5).roundToDouble(),
+          (p.dy - rect.height * 0.5).roundToDouble(),
+        ),
+      );
+      rects.add(rect);
+      colors.add(_starColors[s.colorIndex].withValues(alpha: alpha));
+    }
+
+    if (transforms.isEmpty) return;
+    canvas.drawAtlas(
+      sprites.atlas,
+      transforms,
+      rects,
+      colors,
+      BlendMode.modulate,
+      null,
+      Paint()
+        ..blendMode = BlendMode.plus
+        ..filterQuality = FilterQuality.low,
+    );
+  }
+
+  void _paintMeteors(Canvas canvas, Size size, GlobeProjection projection) {
+    if (reducedMotion) return;
+    // 参考 meteorSystem.update(elapsed, mood.meteorOpacity * (night ? 1.0 : 0.35))
+    final double opacityBase =
+        CinematicGlobeTokens.moodMeteorOpacity *
+        (lightingMode == GlobeLightingMode.night ? 1.0 : 0.35) *
+        opacity;
+    for (final List<double> m in _meteors) {
+      final double period = m[6];
+      final double offset = m[7];
+      final double speed = m[8];
+      final double phase = (timeSeconds + offset) % period;
+      const double active = 1.15;
+      if (phase > active) continue;
+      final double t = phase / active;
+      final double env = math.sin(t * math.pi);
+      final double a = GlobeSpaceMath.toneMapAlpha(env * env * opacityBase);
+      if (a < 0.01) continue;
+      final Vec3 start = Vec3(m[0], m[1], m[2]);
+      final Vec3 dir = Vec3(m[3], m[4], m[5]).normalized();
+      final Vec3 pos = start + dir * (t * speed);
+      final Offset? p1 = projection.project(pos);
+      final Offset? p2 = projection.project(pos - dir * 2.8);
+      if (p1 == null || p2 == null) continue;
+      final Rect rect = Rect.fromPoints(p1, p2).inflate(6);
+      if (!rect.overlaps(Offset.zero & size)) continue;
+      final Paint paint = Paint()
+        ..blendMode = BlendMode.plus
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = 1.8
+        ..shader = ui.Gradient.linear(p2, p1, <Color>[
+          const Color(0xFF8CCBFF).withValues(alpha: a * 0.15),
+          const Color(0xFFEAF4FF).withValues(alpha: a),
+        ]);
+      canvas.drawLine(p2, p1, paint);
+    }
+  }
+
+  /// B3 回退：150 软斑银河 + 26 暗裂（仅深空着色器不可用时使用）。
+  void _paintNebulaFallback(
+    Canvas canvas,
+    Size size,
+    GlobeProjection projection,
+  ) {
     final Vec3 galN = const Vec3(0.38, 0.80, -0.46).normalized();
     final Vec3 galU = Vec3.cross(const Vec3(1, 0, 0), galN).normalized();
     final Vec3 galV = Vec3.cross(galN, galU).normalized();
@@ -137,8 +415,6 @@ class SpaceBackgroundPainter extends CustomPainter {
       CinematicGlobeTokens.moodSpaceBg,
     );
     final double vh = size.height;
-
-    // 两条低亮星云带（对应参考 band1 / band2 方向）
     _softBlob(
       canvas,
       projection,
@@ -155,8 +431,6 @@ class SpaceBackgroundPainter extends CustomPainter {
       0.12 * opacity,
       radiusPx: vh * 0.60,
     );
-
-    // 银河斜带：沿银道面撒两类软斑 + 暖核 + 暗裂
     final math.Random rnd = math.Random(77123);
     for (var i = 0; i < 150; i++) {
       final double ang = rnd.nextDouble() * math.pi * 2;
@@ -172,7 +446,6 @@ class SpaceBackgroundPainter extends CustomPainter {
           (isCore ? 0.050 : 0.030 + rnd.nextDouble() * 0.050) * opacity;
       _softBlob(canvas, projection, dir * 68, col, a, radiusPx: radius);
     }
-    // 暗裂：用背景色软斑压暗带心，形成 Great Rift
     for (var i = 0; i < 26; i++) {
       final double ang = rnd.nextDouble() * math.pi * 2;
       final Vec3 dir = (galU * math.cos(ang) + galV * math.sin(ang))
@@ -189,33 +462,7 @@ class SpaceBackgroundPainter extends CustomPainter {
     }
   }
 
-  void _softBlob(
-    Canvas canvas,
-    GlobeProjection projection,
-    Vec3 world,
-    Color color,
-    double alpha, {
-    required double radiusPx,
-    BlendMode blend = BlendMode.plus,
-  }) {
-    if (alpha <= 0.001) return;
-    final Offset? p = projection.project(world);
-    if (p == null) return;
-    final double pad = radiusPx * 1.2;
-    final Rect rect = Rect.fromCircle(center: p, radius: pad);
-    if (!rect.overlaps(Offset.zero & projection.size)) return;
-    final Paint paint = Paint()
-      ..blendMode = blend
-      ..shader = ui.Gradient.radial(
-        p,
-        pad,
-        <Color>[color.withValues(alpha: alpha), color.withValues(alpha: 0)],
-        <double>[0.0, 1.0],
-      );
-    canvas.drawCircle(p, pad, paint);
-  }
-
-  void _paintSun(Canvas canvas, Size size, GlobeProjection projection) {
+  void _paintSunFallback(Canvas canvas, Size size, GlobeProjection projection) {
     final Vec3 sun = camera.sunDirection;
     final Offset? p = projection.project(sun * 68);
     if (p == null) return;
@@ -256,118 +503,30 @@ class SpaceBackgroundPainter extends CustomPainter {
     );
   }
 
-  void _paintStars(Canvas canvas, Size size, GlobeProjection projection) {
-    final double rotY = reducedMotion ? 0.0 : timeSeconds * 0.0022;
-    final double cosR = math.cos(rotY);
-    final double sinR = math.sin(rotY);
-    final List<List<double>> byColor = List<List<double>>.generate(
-      _starColors.length,
-      (_) => <double>[],
-    );
-    final List<(Offset, double, Color)> heroes = <(Offset, double, Color)>[];
-    final double starAlpha = CinematicGlobeTokens.moodStarOpacityDay * opacity;
-
-    for (final StarPoint s in starfield.stars) {
-      final Vec3 rotated = rotY == 0
-          ? s.dir
-          : Vec3(
-              s.dir.x * cosR + s.dir.z * sinR,
-              s.dir.y,
-              -s.dir.x * sinR + s.dir.z * cosR,
-            );
-      final Offset? p = projection.project(rotated * 68);
-      if (p == null) continue;
-      if (p.dx < -4 ||
-          p.dy < -4 ||
-          p.dx > size.width + 4 ||
-          p.dy > size.height + 4) {
-        continue;
-      }
-      final Color color = _starColors[s.colorIndex];
-      if (s.hero) {
-        heroes.add((p, s.size, color));
-      } else {
-        byColor[s.colorIndex]
-          ..add(p.dx)
-          ..add(p.dy);
-      }
-    }
-
-    for (var i = 0; i < byColor.length; i++) {
-      final List<double> raw = byColor[i];
-      if (raw.isEmpty) continue;
-      final Paint paint = Paint()
-        ..blendMode = BlendMode.plus
-        ..strokeWidth = 1.7
-        ..strokeCap = StrokeCap.round
-        ..color = _starColors[i].withValues(alpha: 0.62 * starAlpha);
-      canvas.drawRawPoints(
-        ui.PointMode.points,
-        Float32List.fromList(raw),
-        paint,
+  void _softBlob(
+    Canvas canvas,
+    GlobeProjection projection,
+    Vec3 world,
+    Color color,
+    double alpha, {
+    required double radiusPx,
+    BlendMode blend = BlendMode.plus,
+  }) {
+    if (alpha <= 0.001) return;
+    final Offset? p = projection.project(world);
+    if (p == null) return;
+    final double pad = radiusPx * 1.2;
+    final Rect rect = Rect.fromCircle(center: p, radius: pad);
+    if (!rect.overlaps(Offset.zero & projection.size)) return;
+    final Paint paint = Paint()
+      ..blendMode = blend
+      ..shader = ui.Gradient.radial(
+        p,
+        pad,
+        <Color>[color.withValues(alpha: alpha), color.withValues(alpha: 0)],
+        <double>[0.0, 1.0],
       );
-    }
-
-    for (final (Offset p, double sizePx, Color color) in heroes) {
-      final double scale = (sizePx / 12.0).clamp(0.45, 1.6);
-      final double a = 0.85 * starAlpha;
-      final Paint glow = Paint()
-        ..blendMode = BlendMode.plus
-        ..shader = ui.Gradient.radial(
-          p,
-          7.0 * scale,
-          <Color>[
-            color.withValues(alpha: a),
-            color.withValues(alpha: a * 0.25),
-            color.withValues(alpha: 0),
-          ],
-          <double>[0.0, 0.4, 1.0],
-        );
-      canvas.drawCircle(p, 7.0 * scale, glow);
-      final Paint spike = Paint()
-        ..blendMode = BlendMode.plus
-        ..strokeWidth = 0.8
-        ..strokeCap = StrokeCap.round
-        ..color = color.withValues(alpha: a * 0.55);
-      final double len = 9.0 * scale;
-      canvas.drawLine(p + Offset(-len, 0), p + Offset(len, 0), spike);
-      canvas.drawLine(p + Offset(0, -len), p + Offset(0, len), spike);
-    }
-  }
-
-  void _paintMeteors(Canvas canvas, Size size, GlobeProjection projection) {
-    if (reducedMotion) return;
-    final double opacityBase =
-        CinematicGlobeTokens.moodMeteorOpacity * 0.85 * opacity;
-    for (final List<double> m in _meteors) {
-      final double period = m[6];
-      final double offset = m[7];
-      final double speed = m[8];
-      final double phase = (timeSeconds + offset) % period;
-      const double active = 1.15;
-      if (phase > active) continue;
-      final double t = phase / active;
-      final double env = math.sin(t * math.pi);
-      final double a = env * env * opacityBase;
-      if (a < 0.01) continue;
-      final Vec3 start = Vec3(m[0], m[1], m[2]);
-      final Vec3 dir = Vec3(m[3], m[4], m[5]).normalized();
-      final Vec3 pos = start + dir * (t * speed);
-      final Offset? p1 = projection.project(pos);
-      final Offset? p2 = projection.project(pos - dir * 2.8);
-      if (p1 == null || p2 == null) continue;
-      final Rect rect = Rect.fromPoints(p1, p2).inflate(6);
-      if (!rect.overlaps(Offset.zero & size)) continue;
-      final Paint paint = Paint()
-        ..blendMode = BlendMode.plus
-        ..strokeCap = StrokeCap.round
-        ..strokeWidth = 1.8
-        ..shader = ui.Gradient.linear(p2, p1, <Color>[
-          const Color(0xFF8CCBFF).withValues(alpha: a * 0.15),
-          const Color(0xFFEAF4FF).withValues(alpha: a),
-        ]);
-      canvas.drawLine(p2, p1, paint);
-    }
+    canvas.drawCircle(p, pad, paint);
   }
 
   @override
@@ -375,5 +534,8 @@ class SpaceBackgroundPainter extends CustomPainter {
       oldDelegate.camera != camera ||
       oldDelegate.timeSeconds != timeSeconds ||
       oldDelegate.reducedMotion != reducedMotion ||
+      oldDelegate.lightingMode != lightingMode ||
+      oldDelegate.sprites != sprites ||
+      oldDelegate.fallbackSky != fallbackSky ||
       oldDelegate.opacity != opacity;
 }

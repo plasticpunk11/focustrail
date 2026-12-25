@@ -189,6 +189,15 @@ class ExploreController extends Notifier<ExploreState> {
     );
   }
 
+  /// Pin 卡单击：只选中并显示气泡，不移动相机（参考 `selectDest` 不飞行）。
+  void selectRouteOnly(Route route) {
+    state = state.copyWith(
+      selectedRouteId: route.id,
+      searchOpen: false,
+      chromeHidden: false,
+    );
+  }
+
   void clearSelection() {
     state = state.copyWith(clearSelectedRoute: true, clearFocusTarget: true);
   }

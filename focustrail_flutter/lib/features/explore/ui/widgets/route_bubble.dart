@@ -3,9 +3,9 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../domain/models/route.dart';
+import '../../../../shared/map/style_registry.dart';
 
 /// 地图内联气泡：选中路线的最小信息（名称 / 地区·里程·难度），点击进详情。
 ///
@@ -14,19 +14,22 @@ class RouteBubble extends StatelessWidget {
   const RouteBubble({
     super.key,
     required this.route,
-    required this.tokens,
     required this.onTap,
     this.tailAbove = false,
+    this.surface = MapSurfaceTokens.storybook,
   });
 
   final Route route;
-  final DesignTokens tokens;
   final VoidCallback onTap;
   final bool tailAbove;
 
+  /// 气泡所在背景的表面 token：2D 亮色地图与跨交接保持亮面；
+  /// `MAP_STYLE_FAMILY=gomap` 深色回退时可传入深色表面。
+  final MapSurfaceTokens surface;
+
   @override
   Widget build(BuildContext context) {
-    final Color surface = tokens.bgSurface.withValues(alpha: 0.97);
+    final Color paper = surface.surface;
     return Semantics(
       button: true,
       label: route.name,
@@ -40,12 +43,12 @@ class RouteBubble extends StatelessWidget {
             Container(
               padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
               decoration: BoxDecoration(
-                color: surface,
+                color: paper,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: tokens.hairline),
+                border: Border.all(color: surface.hairline),
                 boxShadow: <BoxShadow>[
                   BoxShadow(
-                    color: const Color(0xFF000000).withValues(alpha: 0.18),
+                    color: surface.shadow,
                     blurRadius: 20,
                     offset: const Offset(0, 6),
                   ),
@@ -65,7 +68,7 @@ class RouteBubble extends StatelessWidget {
                           style: AppTextStyles.editorial(
                             size: 13,
                             weight: FontWeight.w600,
-                            color: tokens.inkPrimary,
+                            color: surface.ink,
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -77,7 +80,7 @@ class RouteBubble extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: AppTextStyles.mono(
                             size: 10,
-                            color: tokens.inkMuted,
+                            color: surface.inkMuted,
                           ),
                         ),
                       ],
@@ -87,7 +90,7 @@ class RouteBubble extends StatelessWidget {
                   Icon(
                     LucideIcons.chevronRight,
                     size: 16,
-                    color: tokens.inkMuted,
+                    color: surface.inkMuted,
                   ),
                 ],
               ),
@@ -104,7 +107,7 @@ class RouteBubble extends StatelessWidget {
                     width: 9,
                     height: 9,
                     decoration: BoxDecoration(
-                      color: surface,
+                      color: paper,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),

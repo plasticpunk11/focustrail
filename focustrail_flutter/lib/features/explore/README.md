@@ -16,15 +16,27 @@
   `FocusStore.selectOrResumeRoute` / `restartCompletedRoute` 写 trek。
 - 地图统一使用 `shared/map/trail_map.dart`，不直接使用 `maplibre_gl`。
 
-## 3D 地球（路线 A，POC）
+## 3D 地球（路线 A）
 
-- `globe/` 是探索页写实地球的 Flutter 原生分层实现：B0、B1a、B2、B3 已落地（球体 shader、
-  极光 / 行星带 / 尘粒、星场 / 星云 / 流星、外晕 / 暗角），目前仅通过 Web
-  `?globePoc=1` 对拍入口运行，**尚未接入探索页**（B4）。
-- 进度、偏差与后续批次见 `docs/explore-cinematic-globe-migration-plan.md`；
-  对拍基准帧在 `docs/globe-baseline/`。
-- 接入时由 B4 的 `explore_map_shell.dart` 统一手势与「地球层在上淡出」交接，
-  不要让探索页直接依赖 `globe_view.dart`。
+- `globe/` 是探索页写实地球的 Flutter 原生分层实现：球体 shader、云 / 大气、
+  极光 / 行星带 / 尘粒、星场 / 星云 / 流星、外晕 / 暗角、NE 50m 国界 / 海岸线 + 大洲大洋标签。
+- 产品入口：`explore_map_shell.dart`。A7 起：
+  - **首屏即 3D 全球态**，2D `TrailMap` 不挂载；缩放到 `handoffZoom − 0.8` 或开始手势时
+    才按当前球体位姿预热挂载（`jumpTo`，被地球盖住）。
+  - 交接阈值由 `globe_transition.dart` 按参考中心地表公式 + 实时相机 lat 计算：
+    `handoffZoom = clamp(clarityZoom, fitZoom+0.35, fitZoom+0.85)`；
+    进入 2D 于 `handoffZoom`、回 3D 于 `handoffZoom − 0.35`（单侧回滞）。
+  - 预演带由 `globe_dissolve.dart` 驱动：空间装饰 → 极光/环/尘粒 → 云/大气 → 球面 → bloom
+    按 `spaceKeep` 时间平滑退出，同时把晨昏线/夜面/城市灯压到日面；2D 期冻结，回 3D 从 0 渐显。
+  - 2D 未就绪（样式 + 首帧）时保持地球，就绪后自动完成；地球失败同尺度退化 2D（不显示调试文字）。
+  - 探索模式禁用 2D 旋转/倾斜；自动旋转在拖动/滚轮/选中/预演带内暂停且不自动恢复。
+- Pin 卡：`shared/map/map_pin_card.dart`（Polaroid 版式）+ `map_pin_layout.dart`（2D/3D 共用的
+  屏幕空间聚类/可见性）；2D 通过 `TrailMarkerKind.pinCard` 渲染，3D 由 `explore_map_shell`
+  的 `_GlobePinLayer` 用 `GlobeProjection` 投影。单击只选中（`selectRouteOnly`），不飞行。
+- 特性开关：`--dart-define=EXPLORE_CINEMATIC_V1=false` 回退纯平面（`kExploreCinematicV1`）。
+- `?globePoc=1` 仍保留为同参对拍入口（支持 `lat/lon/dist/sun/sunLat/lighting/clouds/aurora/rings/borders/labels`）。
+- 进度、偏差与后续批次见 `docs/explore-globe-route-a-fidelity-plan.md` / `docs/explore-cinematic-globe-migration-plan.md`；
+  对拍基准帧与每批报告在 `docs/globe-baseline/`，A7 交接与 Pin 卡报告见 `a7-report.md`。
 
 ## 已知偏差
 
