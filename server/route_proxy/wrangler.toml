@@ -1,0 +1,9 @@
+name = "route_proxy"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Phase 0：密钥只进 Worker Secret，不进代码与 wrangler.toml
+#   npx wrangler secret put ORS_API_KEY
+# 开关：关闭后 /v1/* 返回 feature_disabled
+[vars]
+# FEATURE_ENABLED = "true"
