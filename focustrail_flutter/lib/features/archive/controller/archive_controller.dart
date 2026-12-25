@@ -2,11 +2,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/clock.dart';
-import '../../../data/providers.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/focus_session.dart';
 import '../../../domain/models/focus_tag.dart';
 import '../../../domain/services/archive_analytics.dart';
+import 'archive_mock_controller.dart';
 
 @immutable
 class AnalyticsFilter {
@@ -68,6 +68,10 @@ class AnalyticsFilterController extends Notifier<AnalyticsFilter> {
         ? state.copyWith(clearSelectedBarKey: true)
         : state.copyWith(selectedBarKey: barKey);
   }
+
+  void reset() {
+    state = const AnalyticsFilter();
+  }
 }
 
 final NotifierProvider<AnalyticsFilterController, AnalyticsFilter>
@@ -81,9 +85,10 @@ final Provider<ArchiveAnalyticsData> analyticsDataProvider =
       const ArchiveAnalytics engine = ArchiveAnalytics();
       final AnalyticsFilter filter = ref.watch(analyticsFilterProvider);
       final List<FocusSession> sessions =
-          ref.watch(sessionsProvider).valueOrNull ?? const <FocusSession>[];
+          ref.watch(archiveSessionsProvider).valueOrNull ??
+          const <FocusSession>[];
       final List<FocusTag> tags =
-          ref.watch(focusTagsProvider).valueOrNull ?? const <FocusTag>[];
+          ref.watch(archiveTagsProvider).valueOrNull ?? const <FocusTag>[];
       final DateTime now = ref.watch(clockProvider)();
 
       return engine.buildData(

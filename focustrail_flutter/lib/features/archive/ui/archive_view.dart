@@ -18,8 +18,10 @@ import '../../../domain/models/trek.dart';
 import '../../../domain/services/archive_analytics.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../controller/archive_controller.dart';
+import '../controller/archive_mock_controller.dart';
 import 'archive_l10n.dart';
 import 'archive_palette.dart';
+import 'widgets/archive_dev_mock_bar.dart';
 import 'widgets/archive_empty_state.dart';
 import 'widgets/archive_header.dart';
 import 'widgets/archive_heatmap_card.dart';
@@ -40,13 +42,16 @@ class ArchiveView extends ConsumerWidget {
     final DesignTokens tokens = context.tokens;
     final AppLocalizations l10n = AppLocalizations.of(context);
     final AsyncValue<List<FocusSession>> sessionsState = ref.watch(
-      sessionsProvider,
+      archiveSessionsProvider,
     );
-    final AsyncValue<List<FocusTag>> tagsState = ref.watch(focusTagsProvider);
+    final AsyncValue<List<FocusTag>> tagsState = ref.watch(archiveTagsProvider);
     final AnalyticsFilter filter = ref.watch(analyticsFilterProvider);
     final ArchiveAnalyticsData data = ref.watch(analyticsDataProvider);
     final List<FocusTag> tags = tagsState.valueOrNull ?? const <FocusTag>[];
     final Trek? activeTrek = ref.watch(activeTrekProvider);
+    final bool devToolsEnabled = ref.watch(archiveDevToolsEnabledProvider);
+    final bool mockActive = ref.watch(archiveMockEnabledProvider);
+    final int mockSessionCount = ref.watch(archiveMockSessionsProvider).length;
 
     if (sessionsState.isLoading && !sessionsState.hasValue) {
       return ColoredBox(
@@ -171,6 +176,18 @@ class ArchiveView extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
               ArchiveHeader(window: data.window),
+              if (devToolsEnabled) ...<Widget>[
+                const SizedBox(height: 12),
+                ArchiveDevMockBar(
+                  active: mockActive,
+                  sessionCount: mockSessionCount,
+                  onFill: ref.read(archiveMockEnabledProvider.notifier).fill,
+                  onClear: () {
+                    ref.read(archiveMockEnabledProvider.notifier).clear();
+                    ref.read(analyticsFilterProvider.notifier).reset();
+                  },
+                ),
+              ],
               const SizedBox(height: 20),
               ArchiveRangeFilter(
                 range: filter.range,
