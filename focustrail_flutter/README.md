@@ -107,12 +107,29 @@ MapLibre GL JS（无需修改 `web/index.html`）；瓦片与字体来自 OpenFr
 - `assets/images/`：46 张 jpg（路线封面、照片、启动图），由 `../tools/` 下的管线生成。
 - `assets/mapstyles/`：由 `../tools/stylegen.mjs` 从 OpenFreeMap Liberty 派生：
   `soft_dark` / `soft_light`（探索等，扁平圆润）/ `nav_dark` / `nav_light`（专注页 3D 导航）。
-  运行底图为 GoMap 家族 `gomap_light` / `gomap_dark`（唯一样式，随主题深浅切换），
-  由 `node ../tools/bake_gomap_styles.js` 基于 `soft_light.json` 调色烘焙。
+  **运行底图默认是 `storybook_light`**（参考项目 43 层 Storybook 直移植，见
+  `focustrail_flutter/assets/mapstyles/storybook_light.json`，由 `tools/storybook_style.mjs`
+  生成、`tools/check_storybook_style.mjs` 校验）；2D 永远亮色。
+  GoMap 家族 `gomap_light` / `gomap_dark`（由 `bake_gomap_styles.js` 基于 `soft_light.json`
+  烘焙）仅作 `--dart-define=MAP_STYLE_FAMILY=gomap` 回退。
 
 ```bash
 node ../tools/stylegen.mjs --refresh   # 重新拉取 Liberty 并生成 4 份样式
 ```
+
+## 探索页写实地球（路线 A+，2026-12）
+
+- 探索页**首屏即 3D 全球态**；2D `TrailMap` 按需挂载（接近交接阈值时按当前球体位姿预热），
+  越过 `handoffZoom` 且 2D 就绪后同中心同尺度淡出地球，缩回 `handoffZoom − 0.35` 从 0 渐显空间层。
+  昼夜三态（`day` / `fusion` 默认 / `night`）胶囊切换。特性开关 `--dart-define=EXPLORE_CINEMATIC_V1=false`
+  退回纯平面。
+- 纹理三档：桌面横向大视口 4K day（high）；移动默认 medium（辅助纹理降 1K，驻留 ≤40 MiB）；
+  弱机 low（全 1K）。`GlobeRenderer.detectTier()` 按物理短边/长边 + 平台选档，**Web 不再一律当桌面**。
+- Pin 卡：探索页 2D/3D 共用 Polaroid 卡（`lib/shared/map/map_pin_card.dart`），
+  屏幕空间 68px 聚类，单击只选中不飞行。
+- 计划与验收：`docs/explore-globe-route-a-fidelity-plan.md`；逐批报告与同参帧 `docs/globe-baseline/`。
+  A7 交接/Pin 卡报告见 `docs/globe-baseline/a7-report.md`（Web 截图与真机指标仍为缺口）。
+  Web 首屏地球资产 ≈4.3 MiB（原始）；shader 视觉由 Web 同参截图回归覆盖，`flutter test` 无 GPU 不覆盖。
 
 ## 主结构：五个 Tab
 
@@ -166,3 +183,5 @@ node ../tools/stylegen.mjs --refresh   # 重新拉取 Liberty 并生成 4 份样
   （Windows 参考环境；主 CI 用 `--exclude-tags golden`）。
 - 构建：`flutter build web --release` / `flutter build apk --release`；iOS `ipa` 需在 macOS 执行。
   测试或集成测试后请先执行 `flutter pub get` 再构建 release，避免 `--no-pub` 复用测试阶段的 Android 插件注册信息。
+
+> AI生成
