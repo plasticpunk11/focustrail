@@ -21,6 +21,8 @@
 | [地图选点.md](地图选点.md) | 自定义路线/选点方案与 route_proxy 契约 | 改 route_proxy 或自定义路线前 |
 | [review/route-spike-report.md](review/route-spike-report.md) | route_proxy 部署、联调与大陆可达性结论 | 接线/上线 route_proxy 前 |
 | [runbook-release-rollback.md](runbook-release-rollback.md) | 发布与回滚 runbook（route_proxy 止损/恢复、web 部署回滚、移动端构建与数据恢复） | 发布/回滚/止损前 |
+| [configuration.md](configuration.md) | 配置与环境变量清单（`--dart-define`、工具链 env、route_proxy `FEATURE_ENABLED` 默认关、web env、CI Secret） | 配置/部署/排障前 |
+| [../tools/README.md](../tools/README.md) | `tools/` 脚本索引（数据/样式/地球/路线/截图/度量/门禁，标注现行/按需/一次性） | 找脚本/加脚本前 |
 
 ## 2. 设计与功能说明
 
@@ -127,3 +129,14 @@
 6. 大图/基线帧不要直接堆进 `docs/`；确需入库时先压缩，并在本文件说明。
 7. 阶段二/三文档与阶段一文档同处 `docs/`（ADR 在 `docs/decisions/`、契约在 `docs/contracts/`）；模块 README 按约定放在对应 `lib/**/README.md`。
 8. 改文档后跑 `node tools/check_docs_links.mjs` 检查相对链接；本文件 §3/§4 标注的历史文档与已知断链走 allowlist，新文档必须 0 断链。
+
+## 9. 仓库根目录杂项说明
+
+| 路径 | 说明 | 处理 |
+|---|---|---|
+| `design-demo/` | 早期设计原型 HTML（探索/专注/手账/首页等），只读参考，不参与构建 | 保留；预览截图 `design-demo/*.png` 已 gitignore |
+| `*.miora`（根目录 2 个） | 设计画布导出文件（专注页/地球迁移设计稿），只读参考，不参与构建 | 保留；不要当现行规范 |
+| `skills-lock.json` | Agent 技能锁文件（工具生成），不参与构建 | 保留；不手工编辑 |
+| `docs/globe-baseline/` | 地球 A0–A7 对拍基线帧（约 75 MB） | 暂不迁 LFS；后续基线请压缩/归档 |
+| `tools/scene-renderer/` | 占位子项目（无源码/测试） | 见 `tools/scene-renderer/README.md` |
+| `tools/` | 跨子项目脚本 | 索引见 [../tools/README.md](../tools/README.md) |

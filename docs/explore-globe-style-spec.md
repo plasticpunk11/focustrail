@@ -135,7 +135,7 @@
 
 | 步骤 | 具体修改 | 产出 / 说明 |
 |---|---|---|
-| 1. 样式骨架 | 复制烘焙脚本为 `tools/bake_atlas_styles.js`（或参数化 `bake_gomap_styles.js`），新增 `atlas` 调色表 | `assets/mapstyles/atlas_light.json`、`atlas_night.json` |
+| 1. 样式骨架 | 复制烘焙脚本为 `tools/bake_atlas_styles.js`（或参数化 `bake_gomap_styles.js`），新增 `atlas` 调色表（注：`bake_atlas_styles.js` 未落地，现行样式生成见 `tools/README.md` §2） | `assets/mapstyles/atlas_light.json`、`atlas_night.json` |
 | 2. 底与地类 | `background` 用 `paperBg`；`landcover` / `landuse`：wood→森林绿、grass→浅草、sand→暖沙、ice→暖白、residential→暖纸灰 | 奶油底 + 柔和群系；避免写实硬阴影 |
 | 3. 水体与海岸 | `water` 用粉蓝 `ocean`，`waterway` 加深一号；海岸线：schema 提供水边线时加 line 图层，否则靠陆地描边 + 低缩放底图 | 海岸要「看得出是一条勾边」，不能只靠色块交界 |
 | 4. 山体 | `hillshade` 换暖棕阴影 + 奶油高光，降低夸张度 | 保持柔和，不出现冷灰写实地貌 |

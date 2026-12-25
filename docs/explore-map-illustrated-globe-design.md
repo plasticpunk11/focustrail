@@ -373,7 +373,7 @@ GlobeBaseShader（WebGL / Flutter FragmentShader 单 pass）：
 - **新增** `assets/mapstyles/atlas_light.json` 与 `atlas_night.json`，仅探索页（及可选足迹页，后续评审）使用。
 - **保留** `gomap_light/dark.json` 给专注、预览、回放、以及降级路径；专注页 3D 地形与建筑不受影响。
 - `MapStyleRegistry.resolve` 增加样式家族参数（或新增 `resolveForMode(mode, theme)`），修改 `trail_map.dart` 与 `trail_map_layers.dart` 两处解析；`variant` 变更驱动地图重建（沿用现有 key 机制）。
-- 烘焙脚本：在 `tools/bake_gomap_styles.js` 基础上新增 `tools/bake_atlas_styles.js`（或参数化复用），从 `soft_light.json` 骨架输出两份 `atlas_*.json`。
+- 烘焙脚本：在 `tools/bake_gomap_styles.js` 基础上新增 `tools/bake_atlas_styles.js`（或参数化复用），从 `soft_light.json` 骨架输出两份 `atlas_*.json`。（注：`bake_atlas_styles.js` 未落地，现行样式生成见 `tools/README.md` §2。）
 
 ### 6.2 `atlas_light` 调色与图层调整（z6+）
 
@@ -433,7 +433,7 @@ focustrail_flutter/
     map_camera_adapter.dart                 # MapLibre 唯一相机读写入口
   tools/
     bake_atlas_globe_texture.(dart|js|py)   # 球面底图与云层烘焙
-    bake_atlas_styles.js                    # 平面样式烘焙
+    bake_atlas_styles.js                    # 平面样式烘焙（设计稿，未落地；现行见 tools/README.md §2）
     render_atlas_lowzoom_tiles.(js|py)      # 方案 B 低缩放瓦片
 ```
 
