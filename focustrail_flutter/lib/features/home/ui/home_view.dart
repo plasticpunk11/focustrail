@@ -5,7 +5,6 @@ import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/clock.dart';
 import '../../../core/navigation/app_tab.dart';
 import '../../../core/overlay/overlay_controller.dart';
 import '../../../core/theme/design_tokens.dart';
@@ -16,7 +15,6 @@ import '../../../domain/models/app_state_data.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/milestone.dart';
-import '../../../domain/models/plan_item.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
@@ -26,19 +24,19 @@ import 'widgets/home_brand_bar.dart';
 import 'widgets/home_catalog_data.dart';
 import 'widgets/home_discover_sections.dart';
 import 'widgets/home_journey_entry.dart';
-import 'widgets/home_party_entry.dart';
 import 'widgets/home_quote_achieve.dart';
 import 'widgets/home_snapshot_entry.dart';
-import 'widgets/home_today_card.dart';
+import 'widgets/home_today_bar.dart';
 
 /// 旅程 Tab（A 版：编辑精选画册）。
 ///
-/// 自上而下：品牌栏 → 轻量进度条 →（未结算恢复卡）→ 当前旅程条 →
-/// 时令策展横滑 → 编辑精选错落拼贴 → 按心境挑选横滑 → 世界路线大卡横滑 →
-/// 编辑手记（多句轮换）→ 成就三格。
+/// 自上而下：品牌栏（结伴徒步入口 + 设置）→ 今日专注一行条 →
+/// （未结算恢复卡）→（进行中旅程条）→ 时令策展横滑 → 编辑精选错落拼贴 →
+/// 按心境挑选横滑 → 世界路线大卡横滑 → 编辑手记（多句轮换）→ 成就三格。
 ///
-/// 各区块已拆到 `ui/widgets/`（HomeTodayCard / CurrentStrip / PartyBanner /
-/// RouteCards / QuoteBlock / SnapshotCard 等）；配色/字体全部走
+/// 无进行中旅程时不再渲染独立的「开始一段旅程」卡，首屏直接进入线路。
+/// 各区块已拆到 `ui/widgets/`（HomeTodayBar / CurrentStrip / SnapshotCard /
+/// RouteCards / QuoteBlock 等）；配色/字体全部走
 /// [DesignTokens] 与 [AppTextStyles]，与全站主题一致；
 /// 路线点击统一打开 [RouteDetailOverlay]。
 class HomeView extends ConsumerStatefulWidget {
@@ -86,9 +84,6 @@ class _HomeViewState extends ConsumerState<HomeView> {
     final UserSettings settings =
         ref.watch(settingsProvider).valueOrNull ?? UserSettings.defaults();
     final int todayMinutes = ref.watch(todayMinutesProvider);
-    final List<PlanItem> homePlanBlocks =
-        ref.watch(planItemsProvider).valueOrNull ?? const <PlanItem>[];
-    final DateTime homeNow = ref.watch(clockProvider)();
     final _HomeViewData data = _HomeViewData.from(
       catalog: catalog,
       treks: treks,
@@ -119,16 +114,24 @@ class _HomeViewState extends ConsumerState<HomeView> {
                 onOpenSettings: () => ref
                     .read(overlayControllerProvider.notifier)
                     .open(const SettingsOverlay()),
+                partyLabel: data.partyRoute == null
+                    ? null
+                    : l10n.homePartySemantics,
+                onOpenParty: data.partyRoute == null
+                    ? null
+                    : () => ref
+                          .read(overlayControllerProvider.notifier)
+                          .open(
+                            PartyCreateOverlay(routeId: data.partyRoute!.id),
+                          ),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 8),
               _gutter(
-                HomeTodayCard(
+                HomeTodayBar(
                   tokens: tokens,
                   todayMinutes: todayMinutes,
                   dailyGoal: data.dailyGoal,
                   streakDays: data.streakDays,
-                  blocks: homePlanBlocks,
-                  now: homeNow,
                   onOpenSchedule: () => context.go(AppTab.schedule.path),
                 ),
               ),
@@ -153,21 +156,15 @@ class _HomeViewState extends ConsumerState<HomeView> {
                   },
                 ),
               ],
-              const SizedBox(height: 12),
-              HomeJourneyEntry(
-                activeTrek: data.activeTrek,
-                activeRoute: data.activeRoute,
-                nextMilestone: data.nextMilestone,
-                progressPct: data.progressPct,
-                onOpenActive: () => openDetail(data.activeRoute!.id),
-                onExplore: () => context.go(AppTab.explore.path),
-              ),
-              if (data.partyRoute != null) ...<Widget>[
+              if (data.activeTrek != null &&
+                  data.activeRoute != null) ...<Widget>[
                 const SizedBox(height: 12),
-                HomePartyEntry(
-                  onTap: () => ref
-                      .read(overlayControllerProvider.notifier)
-                      .open(PartyCreateOverlay(routeId: data.partyRoute!.id)),
+                HomeJourneyEntry(
+                  activeTrek: data.activeTrek!,
+                  activeRoute: data.activeRoute!,
+                  nextMilestone: data.nextMilestone,
+                  progressPct: data.progressPct,
+                  onOpenActive: () => openDetail(data.activeRoute!.id),
                 ),
               ],
               HomeDiscoverSections(
