@@ -1,5 +1,5 @@
 /* 應用程式名稱（品牌名四語言一致）與原生權限文案。 */
 "CFBundleDisplayName" = "FocusTrail";
 "CFBundleName" = "FocusTrail";
-"NSPhotoLibraryAddUsageDescription" = "用於將專注行程海報與奇遇明信片儲存到你的相簿。";
+"NSPhotoLibraryAddUsageDescription" = "用於將專注海報、手帳圖片與明信片儲存到你的相簿。";
 "NSMotionUsageDescription" = "用於在成就貼紙頁隨手機傾斜呈現 3D 視差效果。";

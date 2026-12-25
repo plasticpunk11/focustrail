@@ -80,6 +80,8 @@
 |---|---|---|
 | `check_docs_links.mjs` | 现行（CI/本地） | 检查现行文档相对链接（历史/已知断链走 allowlist） |
 | `check_web_data.mjs` | 现行（CI） | 见 §1 |
+| `check_licenses.mjs` | 现行（CI） | 校验直接依赖已登记到 `THIRD_PARTY_NOTICES.md`、字体 OFL 文本齐全 |
+| `generate_app_icon.ps1` | 按需 | 生成应用图标（1024 母版 → Android mipmap-* + iOS AppIcon） |
 
 ## 7. 子项目与 Flutter 侧工具
 

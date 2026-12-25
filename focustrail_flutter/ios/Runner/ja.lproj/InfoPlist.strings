@@ -1,5 +1,5 @@
 /* アプリ名（ブランド名は4言語共通）と権限の説明文。 */
 "CFBundleDisplayName" = "FocusTrail";
 "CFBundleName" = "FocusTrail";
-"NSPhotoLibraryAddUsageDescription" = "集中のポスターと出会いのポストカードを写真ライブラリに保存します。";
+"NSPhotoLibraryAddUsageDescription" = "集中のポスター、手帳の画像、ポストカードを写真ライブラリに保存します。";
 "NSMotionUsageDescription" = "端末の傾きに合わせて達成シールを 3D で傾けるために使用します。";

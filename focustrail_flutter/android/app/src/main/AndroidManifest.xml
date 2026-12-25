@@ -6,7 +6,7 @@
     <!-- 课表到点提醒：设备重启后重排已计划的本地通知 -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <application
-        android:label="focustrail_flutter"
+        android:label="FocusTrail"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:enableOnBackInvokedCallback="true">
