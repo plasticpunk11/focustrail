@@ -51,7 +51,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
   /// 避免把译文拷成 `late final` 常量后切语言不刷新。
   late final List<int> _quoteOrder;
   static const int _quoteCount = 12;
-  int _quoteIndex = 0;
+  final ValueNotifier<int> _quoteIndex = ValueNotifier<int>(0);
   Timer? _quoteTimer;
 
   @override
@@ -62,13 +62,14 @@ class _HomeViewState extends ConsumerState<HomeView> {
       ..shuffle(math.Random());
     _quoteTimer = Timer.periodic(const Duration(milliseconds: 3600), (Timer _) {
       if (!mounted) return;
-      setState(() => _quoteIndex = (_quoteIndex + 1) % _quoteOrder.length);
+      _quoteIndex.value = (_quoteIndex.value + 1) % _quoteOrder.length;
     });
   }
 
   @override
   void dispose() {
     _quoteTimer?.cancel();
+    _quoteIndex.dispose();
     super.dispose();
   }
 
@@ -175,7 +176,11 @@ class _HomeViewState extends ConsumerState<HomeView> {
               ),
               const SizedBox(height: 8),
               _gutter(
-                HomeQuoteBlock(quote: quotes[_quoteIndex], index: _quoteIndex),
+                ValueListenableBuilder<int>(
+                  valueListenable: _quoteIndex,
+                  builder: (BuildContext context, int index, Widget? child) =>
+                      HomeQuoteBlock(quote: quotes[index], index: index),
+                ),
               ),
               const SizedBox(height: 22),
               HomeAchievementsRow(
