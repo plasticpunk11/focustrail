@@ -2,12 +2,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/app/notification_bootstrap.dart';
-import 'package:focustrail_flutter/core/services/notification_providers.dart';
-import 'package:focustrail_flutter/core/services/notification_service_base.dart';
 import 'package:focustrail_flutter/data/providers.dart';
 import 'package:focustrail_flutter/domain/models/plan_item.dart';
 import 'package:focustrail_flutter/domain/models/plan_reminder_request.dart';
 import 'package:focustrail_flutter/domain/services/reminder_payload.dart';
+import 'package:focustrail_flutter/shared/notifications/notification_providers.dart';
+import 'package:focustrail_flutter/shared/notifications/notification_service_base.dart';
 
 /// 记录调用的通知服务替身：只关心「冷启动 payload 是否被取走」。
 class _FakeNotificationService implements NotificationService {

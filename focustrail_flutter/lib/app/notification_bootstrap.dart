@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/clock.dart';
 import '../core/navigation/app_tab.dart';
-import '../core/services/notification_providers.dart';
 import '../core/services/pending_schedule_departure.dart';
 import '../data/providers.dart';
 import '../domain/models/plan_item.dart';
@@ -15,6 +14,7 @@ import '../domain/models/schedule_date.dart';
 import '../domain/services/occurrence_key.dart';
 import '../domain/services/plan_occurrence_expander.dart';
 import '../domain/services/reminder_payload.dart';
+import '../shared/notifications/notification_providers.dart';
 import '../shared/overlay/overlay_controller.dart';
 import 'router.dart';
 

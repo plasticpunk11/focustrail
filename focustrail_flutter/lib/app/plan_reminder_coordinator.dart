@@ -3,7 +3,6 @@ import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/clock.dart';
-import '../core/services/notification_providers.dart';
 import '../data/providers.dart';
 import '../domain/models/active_focus_snapshot.dart';
 import '../domain/models/app_state_data.dart';
@@ -17,6 +16,7 @@ import '../domain/models/user_settings.dart';
 import '../domain/services/plan_reminder_planner.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../shared/l10n/focus_tag_label.dart';
+import '../shared/notifications/notification_providers.dart';
 
 /// 监听课表 / 开关 / 会话 / 标签变化，重排课表提醒。
 ///

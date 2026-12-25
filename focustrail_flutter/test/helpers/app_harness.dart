@@ -3,8 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/app/app.dart';
 import 'package:focustrail_flutter/core/clock.dart';
 import 'package:focustrail_flutter/core/l10n/app_locale_pref.dart';
-import 'package:focustrail_flutter/core/services/notification_providers.dart';
-import 'package:focustrail_flutter/core/services/notification_service_base.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
 import 'package:focustrail_flutter/data/providers_io.dart';
 import 'package:focustrail_flutter/data/repositories/settings_repository.dart';
@@ -13,6 +11,8 @@ import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/user_settings.dart';
 import 'package:focustrail_flutter/features/archive/controller/archive_mock_controller.dart';
 import 'package:focustrail_flutter/features/schedule/controller/schedule_view_controller.dart';
+import 'package:focustrail_flutter/shared/notifications/notification_providers.dart';
+import 'package:focustrail_flutter/shared/notifications/notification_service_base.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'catalog_fixture.dart';
