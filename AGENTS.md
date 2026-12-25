@@ -31,7 +31,7 @@ node tool/run_gates.mjs                # 发布前全量门禁（含 Web/APK 构
 - 测试分层、改 X 跑哪些测试、覆盖率基线（domain 88.6% / 手写 75.5% / 整体 63.2%，2026-12-25 实测）与 ratchet 见 `docs/testing.md`。
 - 测试专用实现放 `test/support/`，不要放回 `lib/`。
 - 非 Windows 环境：用 `FOCUSTRAIL_FLUTTER_SDK` 指定 3.47.9 SDK，直接执行 `flutter analyze` / `flutter test`；`tool/run_gates.mjs` 当前仅支持 Windows（跨平台化在待办中）。
-- 其他子项目：`cd web && npm run build`（冻结期只跟随数据）；`cd server/route_proxy && npx tsc --noEmit`；`node --check tools/*.mjs tools/*.js`（`tools/geo.test.mjs` 已失效，引用已删除的 `src/utils/geo.ts`，B2 删除；route_proxy 单测在 B10b 补）。
+- 其他子项目：`cd web && npm ci && npx tsc --noEmit && npm run build`（冻结期只跟随数据）；`cd server/route_proxy && npm ci && npx tsc --noEmit`；`node --check tools/*.mjs tools/*.js`（tools CI 语法门禁；route_proxy 单测在 B10b 补）；`node tools/check_web_data.mjs`（Flutter↔web 数据契约）。
 
 ## 分层约定
 

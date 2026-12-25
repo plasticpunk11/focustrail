@@ -49,7 +49,7 @@
 | 鉴权/缓存 | 无 | 评估；至少限流 + 配额告警 |
 | 开关 | `wrangler.toml` 中 `FEATURE_ENABLED` 被注释，代码默认开启（`!== "false"`） | 默认关闭；止损见 ADR-0007 |
 | 部署/客户端 | 已部署 `route_proxy.example.workers.dev`，secret 已配置；Flutter/web/tools 均无调用；`workers.dev` 大陆不可直连 | 先止损；自定义路线排期后加固 + 自定义域名 + 接线 |
-| 测试/CI | 无测试脚本、无 CI | `providers.ts` / `geo.ts` / `parsePlanRequest` 单测 + `tsc --noEmit` CI |
+| 测试/CI | `server-ci.yml` 跑 `npm ci && npx tsc --noEmit`（B2）；无单测 | `providers.ts` / `geo.ts` / `parsePlanRequest` 单测（B10b）+ CI |
 
 ## 4. 变更规则
 
@@ -70,4 +70,4 @@ node --test
 
 - 止损验证（部署后）：`curl https://<worker>/health` 返回 `featureEnabled:false`；`curl -X POST https://<worker>/v1/plan` 返回 503 `feature_disabled`。
 - 恢复验证：`FEATURE_ENABLED=true` 部署后，用合法 `start/end` 调 `/v1/plan`，检查 `selected_profile`、`geometry`、`warnings`。
-- CI：B2 增加 `server-ci.yml`（`npm ci` + `npx tsc --noEmit`）；B10b 加 `node --test` 单测步骤。
+- CI：`server-ci.yml` 已跑 `npm ci` + `npx tsc --noEmit`（B2）；B10b 加 `node --test` 单测步骤。

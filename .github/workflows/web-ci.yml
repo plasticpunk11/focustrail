@@ -1,0 +1,40 @@
+name: Web CI
+
+on:
+  push:
+    paths:
+      - 'web/**'
+      - 'focustrail_flutter/assets/data/**'
+      - 'tools/check_web_data.mjs'
+      - '.github/workflows/web-ci.yml'
+  pull_request:
+    paths:
+      - 'web/**'
+      - 'focustrail_flutter/assets/data/**'
+      - 'tools/check_web_data.mjs'
+      - '.github/workflows/web-ci.yml'
+
+jobs:
+  web:
+    name: Data contract / typecheck / build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: web/package-lock.json
+      - name: Check Flutter ↔ web data contract
+        run: node tools/check_web_data.mjs
+      - name: Sync data and verify no drift
+        run: node web/scripts/sync-data.mjs && git diff --exit-code -- web/lib/data
+      - name: Install dependencies
+        working-directory: web
+        run: npm ci
+      - name: Typecheck
+        working-directory: web
+        run: npx tsc --noEmit
+      - name: Build
+        working-directory: web
+        run: npm run build

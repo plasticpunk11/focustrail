@@ -116,10 +116,11 @@ node tool/run_gates.mjs
 ```bash
 cd web && npm ci && npx tsc --noEmit && npm run build
 node web/scripts/sync-data.mjs && git diff --exit-code -- web/lib/data
-cd server/route_proxy && npx tsc --noEmit
+cd server/route_proxy && npm ci && npx tsc --noEmit
 node --check tools/*.mjs tools/*.js
 node tools/check_docs_links.mjs
-# tools/geo.test.mjs 已失效（B2 删除）；route_proxy 单测在 B10b 补
+node tools/check_web_data.mjs
+# route_proxy 单测在 B10b 补
 ```
 
 ## 5. 禁止事项

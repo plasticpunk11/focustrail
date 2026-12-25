@@ -146,7 +146,7 @@ dart run tool/fn_scan.dart --max-lines=150 --top=20   # 大函数告警
 - 测试分层：`test/domain`（纯逻辑）、`test/data`（DB/repository/内容契约）、`test/core`、`test/shared`、`test/features/<name>`（widget/流程）、`test/golden`（视觉基准，Windows 参考环境）；完整分层、测试选择映射、覆盖率基线/ratchet、manual tag、golden 政策与失败产物路径见 [testing.md](testing.md)。
 - Golden：CI 跑 5 个 `@Tags('golden')` 文件（20 张基准）；3 个 `JOURNAL_*` 预览/证据测试是手动截图工具（默认空跑，目标打 `manual` tag 并排除，见 [ADR-0010](decisions/0010-test-layering-manual-tag.md)）；只有确认视觉变更是预期时才 `--update-goldens`；失败产物路径 `test/**/failures/`。
 - 非 Windows 环境：用 `FOCUSTRAIL_FLUTTER_SDK` 指定 3.47.9 SDK，直接执行 `flutter analyze` / `flutter test`；`run_gates.mjs` 当前 Windows-only（待跨平台化）。
-- CI：`.github/workflows/flutter-ci.yml`（analyze/test、Windows golden、web 构建、Android debug APK、iOS no-codesign）；web/server/tools 的 CI 待补（B2）。
+- CI：`.github/workflows/flutter-ci.yml`（analyze/test、Windows golden、web 构建、Android debug APK、iOS no-codesign）；`web-ci.yml`（数据契约 + sync diff + typecheck + build）、`server-ci.yml`（route_proxy typecheck）、`tools-ci.yml`（脚本语法）已补（B2）。
 
 ## 8. 改动指南（先读后改）
 
@@ -168,7 +168,7 @@ dart run tool/fn_scan.dart --max-lines=150 --top=20   # 大函数告警
 | core↔domain 循环 | 8 + 6 处 import | `core→domain = 0`，`domain→core ≤ 1` | 审计 §6 P1-1；[ADR-0005](decisions/0005-core-domain-layer-migration.md)；B4 |
 | data providers 循环 | 导出/导入循环 | 拆 `providers_platform.dart` | 审计 §6 P1-2；[ADR-0006](decisions/0006-providers-platform-split.md)；B3 |
 | 巨型函数/文件 | 30 个 >500 行；76 个 >100 行函数（26 个 >150 行）；`generateJournalLayoutElements` ~1,140 行 | 按 churn×体量拆热点；先拆 1,140 行函数 | 审计 §6 P1-3 / §25；B8 |
-| 测试/CI 覆盖 | web/server/tools 无 CI；跨端数据无契约；`routes.json`/`trail_landmarks.json` 已漂移 | 补最小 CI + `check_web_data.mjs` + 修漂移 | 审计 §6 P0-2 / P1-5 / §18.5；B2 |
+| 测试/CI 覆盖 | 已收口（B2）：web/server/tools CI + `tools/check_web_data.mjs` + 数据同步 | 保持门禁；route_proxy 单测在 B10b | 审计 §6 P0-2 / P1-5 / §18.5；B2 |
 | 覆盖率 | domain 88.6% / 手写 75.5% / 整体 63.2%（2026-12-25 实测） | 设 domain ratchet + diff coverage | 审计 §5.1 / §25；[ADR-0009](decisions/0009-coverage-strategy.md)；B5b |
 | 数据一致性 | 快照保存吞错；`updateSettings` 读改写无事务；`deleteFocusTag` 多步无事务 | 事务化 + 失败可见 | 审计 §19 / §26；B6 |
 | 性能热点 | home 3.6s 整页重建；无 Isolate、无性能基准 | 缩小重建范围 + 补基准 | 审计 §20；B7 |

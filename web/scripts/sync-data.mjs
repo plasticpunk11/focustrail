@@ -10,8 +10,6 @@ const outDir = resolve(webRoot, 'lib', 'data');
 const files = [
   'routes.json',
   'trail_landmarks.json',
-  'achievements.json',
-  'encounters.json',
   'narrative_segments.json',
 ];
 
@@ -84,6 +82,20 @@ if (landmarksDoc) {
   for (const p of presets) {
     if (!p.id || !Array.isArray(p.bounds) || p.bounds.length !== 2) {
       throw new Error('[sync] region preset malformed');
+    }
+  }
+  const shortLabels = landmarksDoc.routeShortPlaceLabels;
+  if (shortLabels !== undefined) {
+    if (!shortLabels || typeof shortLabels !== 'object' || Array.isArray(shortLabels)) {
+      throw new Error('[sync] routeShortPlaceLabels must be an object');
+    }
+    for (const [routeId, label] of Object.entries(shortLabels)) {
+      if (typeof label !== 'string' || label.trim() === '') {
+        throw new Error(`[sync] routeShortPlaceLabels.${routeId} must be a non-empty string`);
+      }
+      if (!ids.has(routeId)) {
+        console.warn(`[sync] routeShortPlaceLabels references unknown route ${routeId}`);
+      }
     }
   }
 }

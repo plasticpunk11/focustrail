@@ -11,7 +11,7 @@
 | Unit（data/core/shared） | `test/data/`（10）、`test/core/`（6）、`test/shared/`（10）、`test/theme/`（1） | DB/迁移、repository、store parity、内容契约、overlay controller、地图纯函数、party、poster | `flutter test test/data test/core test/shared test/theme` | 内容契约已有 `catalog_test` / `content_overlay_test` |
 | Widget/流程（features） | `test/features/`（49 + 1 harness） | 局部 widget 与整 App 流程；14 个文件用 `pumpSeededApp`，25 个用局部 `pumpWidget` | `flutter test test/features/<name>` | 整 App 流程是主要耗时来源 |
 | App 壳 | `test/app/`（5） | 路由、shell、overlay stage、locale、notification bootstrap、onboarding host | `flutter test test/app` | — |
-| Contract | `test/data/` + `tools/check_web_data.mjs`（B2 新增） | Flutter 内容契约已有；跨端数据契约、route_proxy API 契约待补 | 见 §3 | 不重复造 Flutter 内容契约 |
+| Contract | `test/data/` + `tools/check_web_data.mjs` | Flutter 内容契约 + 跨端数据契约（B2）；route_proxy API 契约待补（B10b） | 见 §3 | 不重复造 Flutter 内容契约 |
 | Golden | `test/golden/`（4）+ `test/features/journal/passport_golden_test.dart` | 视觉基准（Windows 参考环境） | `flutter test --tags golden` | CI 5 文件 / 18 用例 / 20 张基准 |
 | Integration | `integration_test/`（当前不存在） | 真机/模拟器冒烟：首启→专注→结算→重启恢复 | `flutter test integration_test/... -d <device>` | pubspec 已有依赖；**未测/无基线** |
 | Manual | `test/features/journal/journal_{visual_preview,screen_preview,evidence_capture}_test.dart` | 截图/证据工具，默认空跑 | `flutter test --tags manual --dart-define=JOURNAL_*=true` | 目标打 `manual` tag，CI 排除 |
@@ -42,9 +42,9 @@
 | store | `flutter test test/features/store test/data/focus_store_test.dart` | 全量非 Golden | IAP 为本地 demo |
 | onboarding | `flutter test test/features/onboarding_flow_test.dart test/app/onboarding_host_test.dart test/data/seed_test.dart` | 全量非 Golden | — |
 | app 壳/路由/主题 | `flutter test test/app test/features/navigation_test.dart test/core/widgets/bottom_nav_test.dart test/theme/design_tokens_test.dart` | 全量非 Golden + Golden | `locale_golden_test`、`visual_baseline_test` |
-| web | `cd web && npm ci && npx tsc --noEmit && npm run build`；`node web/scripts/sync-data.mjs && git diff --exit-code -- web/lib/data` | 同上 + CI | 冻结期只跟随数据 |
-| route_proxy | `cd server/route_proxy && npx tsc --noEmit`；`node --test`（B10b 后） | CI | 止损/加固见 B10 |
-| tools | `node --check tools/*.mjs tools/*.js` | CI | 当前 `tools/geo.test.mjs` 引用已删除的 `src/utils/geo.ts`，已失效（B2 删除；route_proxy geo 单测在 B10b 补） |
+| web | `node tools/check_web_data.mjs`；`node web/scripts/sync-data.mjs && git diff --exit-code -- web/lib/data`；`cd web && npm ci && npx tsc --noEmit && npm run build` | 同上 + CI | 冻结期只跟随数据 |
+| route_proxy | `cd server/route_proxy && npm ci && npx tsc --noEmit`；`node --test`（B10b 后） | CI（server-ci） | 止损/加固见 B10 |
+| tools | `node --check tools/*.mjs tools/*.js` | CI（tools-ci） | 语法门禁；route_proxy 单测在 B10b 补 |
 | CI/门禁 | `node tool/run_gates.mjs --skip-builds` | 全量 | 见 §7 |
 
 ## 3. 覆盖率基线（2026-12-25 实测）与 ratchet
@@ -114,7 +114,7 @@ flutter test --tags golden             # Golden（Windows 参考）
 
 - 不要并发跑两个 `flutter test` / `flutter build`（`.dart_tool` 构建锁）。
 - 非 Windows：用 `FOCUSTRAIL_FLUTTER_SDK` 指定 3.47.9 SDK，直接执行 `flutter analyze` / `flutter test`；`run_gates.mjs` 当前 Windows-only（B11b 跨平台化）。
-- CI：`.github/workflows/flutter-ci.yml` 5 job（analyze/test、Windows golden、web 构建、Android debug APK、iOS no-codesign）；web/server/tools CI 待补（B2/B10）。
+- CI：`.github/workflows/flutter-ci.yml` 5 job（analyze/test、Windows golden、web 构建、Android debug APK、iOS no-codesign）；`web-ci.yml`（数据契约 + sync diff + typecheck + build）、`server-ci.yml`（route_proxy typecheck）、`tools-ci.yml`（脚本语法）已补（B2）；route_proxy 单测在 B10b。
 
 ## 8. 未测/无基线
 

@@ -97,7 +97,7 @@
 | [data-schema.md](contracts/data-schema.md) | drift v11 12 表、3 索引、迁移链、备份、内容 JSON、web localStorage 7 key |
 | [trail-map.md](contracts/trail-map.md) | `TrailMap` 33 个构造参数、5 模式、主题/回调/控件、6 个 part |
 | [route-proxy-api.md](contracts/route-proxy-api.md) | 4 端点、12 错误码、请求上限、CORS/限流现状与目标 |
-| [web-data-sync.md](contracts/web-data-sync.md) | Flutter `assets/data` ↔ `web/lib/data` 映射、当前漂移、同步脚本与 CI 方案 |
+| [web-data-sync.md](contracts/web-data-sync.md) | Flutter `assets/data` ↔ `web/lib/data` 映射、同步状态、同步脚本与 CI 校验 |
 
 ## 7. 按任务找文档
 

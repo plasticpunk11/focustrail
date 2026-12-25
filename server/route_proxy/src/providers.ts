@@ -36,7 +36,7 @@ function mapUpstreamStatus(status: number, body: unknown): string {
   return 'provider_unavailable';
 }
 
-async function fetchWithTimeout(url: string, init: RequestInit): Promise<Response> {
+async function fetchWithTimeout(url: string | URL, init: RequestInit): Promise<Response> {
   const res = await fetch(url, {
     ...init,
     signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
