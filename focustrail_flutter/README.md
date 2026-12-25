@@ -13,10 +13,12 @@ FocusTrail 的 Flutter 移动端实现，也是产品的功能真源。工程规
 | `web/`（仓库根，Next.js 16） | **上线网页版**（SEO + 下载转化），Flutter v1 冻结后移植 | 已入库，移植期转正 |
 
 - 预览一律走 Flutter web（`tool\use-flutter.cmd run -d chrome`），与移动端同一份 Dart、
-  同一套动效；3D 地形在 web 上复用 `assets/webview/focus_map.html`（W-3），与真机同源。
+  同一套动效；地图统一走原生 `TrailMap`（`lib/shared/map/trail_map.dart`），探索页首屏 3D 地球为
+  Flutter 原生实现（`lib/features/explore/globe/`）。原 WebView 真 3D 栈（`assets/webview/`）
+  已于 2026-12-21 整体下线，见 `../AGENTS.md`。
 - `web/` 在移植前**只跟随数据（`node web/scripts/sync-data.mjs`）并保持可构建，不新增功能**（W-4），
   避免同一需求写两遍。移植时以 `../docs/page-transition-motion-design.md` 为唯一动效真源做对拍（W-5）；
-  3D 因共享 HTML 无需对拍。
+  3D 地球按 `../docs/explore-globe-route-a-fidelity-plan.md` 对拍。
 - 预览盲区（已知、不影响开发效率）：`providers_web` 为内存态、不持久化，持久化/迁移类改动
   需在真机或集成测试验证。
 - `../src`（旧 React 19 + Vite 版）已删除，历史副本在 `.box-agent-scratch/`，不是当前工程。
@@ -96,7 +98,7 @@ node tool/run_gates.mjs --skip-builds --skip-golden # 全量非 Golden 测试，
 
 Web 预览为验收辅助目标，不列入上架范围。Maplibre 在 Web 上由插件自动加载
 MapLibre GL JS（无需修改 `web/index.html`）；瓦片与字体来自 OpenFreeMap，
-需要联网。专注页 3D 地形走 `assets/webview/focus_map.html`（W-3 单一真源）。
+需要联网。专注页地图走原生 `TrailMap`（`lib/shared/map/trail_map.dart`），不再使用 WebView。
 
 ## 资产
 
@@ -162,9 +164,9 @@ node ../tools/stylegen.mjs --refresh   # 重新拉取 Liberty 并生成 4 份样
 
 - 静态目录：`node ../tools/export_web_data.mjs` 导出 5 份 JSON 到 `assets/data/`，启动时由 `CatalogRepository` 做结构与取值域校验（fail-fast）。
 - 对拍基准：`node ../tools/golden_expectations.mjs` 生成 `test/fixtures/golden_expectations.json`（结算 120 / 叙事 100 / 分析 16 / 成就与 streak，共 252 组）。
-- 数据库：drift schema v3（14 张表；v1→v2 补 `screen_always_on` / `focus_tags.sort_order`，v2→v3 增量新增四张 CozyRoom 表）。生成代码：`dart run build_runner build --delete-conflicting-outputs`。
+- 数据库：drift schema（当前 v11，12 张表；以 `lib/data/database/app_database.dart` 的 `schemaVersion` 与 `@DriftDatabase(tables:)` 为准；升级前自动备份 `focustrail.v{from}.bak`）。生成代码：`dart run build_runner build --delete-conflicting-outputs`。
 - 分层检查：`dart run tool/check_layers.dart`（domain 零 Flutter import、feature 无交叉 import）。
-- 测试基线：`flutter test` 100 项全绿；`flutter test --coverage` 的 domain 行覆盖率 94.5%。
+- 测试基线（历史记录）：Phase 1 时 `flutter test` 100 项全绿；当前基线见 `../docs/architecture-audit-2026-12.md` §9（2026-12-25：745 非 Golden + 18 Golden 全绿）。
 
 ## Phase 8 — 环境音频（2026-11-23）
 

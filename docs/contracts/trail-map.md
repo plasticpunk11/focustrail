@@ -1,0 +1,74 @@
+# 契约：TrailMap 地图组件
+
+> 基线：`1a341fa`（2026-12-25）。源码真源：`focustrail_flutter/lib/shared/map/trail_map.dart`（740 行，含 6 个 part）。
+> 相关：[architecture.md](../architecture.md) §3.2 / §6、[ADR-0004](../decisions/0004-trailmap-native-only.md)、[shared/map/README.md](../../focustrail_flutter/lib/shared/map/README.md)。
+
+## 1. 当前实测清单：构造参数（33 个 + `key`）
+
+| 分组 | 参数 | 类型 / 默认 | 说明 |
+|---|---|---|---|
+| 必填 | `mode` | `TrailMapMode` | `explore` / `preview` / `focus` / `footprint` / `replay` |
+| 必填 | `theme` | `AppThemeMode` | 主题；2D 永远亮色底图，深色主题不换底图 |
+| 数据 | `routes` | `List<Route> = const []` | 全部路线 |
+| 数据 | `route` | `Route?` | 单路线模式（专注/回放等） |
+| 数据 | `landmarks` | `List<TrailLandmark> = const []` | 地标徽标 |
+| 数据 | `shortPlaceLabels` | `Map<String, String> = const {}` | 短地名 |
+| 数据 | `pinLabels` | `Map<String, String> = const {}` | 路线 id → Pin 卡短名 |
+| 数据 | `pinMinZoom` | `double?` | Pin 卡最早出现 zoom；null 不画 |
+| 数据 | `walkedMeters` | `double = 0` | 已走里程 |
+| 数据 | `completedRouteIds` | `Set<String> = const {}` | 已完成路线 |
+| 数据 | `selectedRouteId` | `String?` | 选中路线 |
+| 相机 | `focusTarget` | `MapFocusTarget?` | flyTo 请求（`nonce` 变化触发） |
+| 相机 | `focusBounds` | `MapFocusBounds?` | 区域预设跳转（`nonce` 变化触发） |
+| 相机 | `jumpTarget` | `MapJumpTarget?` | 立即跳转（无补间，`nonce` 变化触发） |
+| 相机 | `minZoom` | `double = 2.0` | 最小 zoom；探索页可缩到全球尺度 |
+| 相机 | `cameraFollowPaused` | `bool = false` | 专注暂停时冻结相机 |
+| 回调 | `onSelectRoute` | `ValueChanged<String>?` | 选中路线 |
+| 回调 | `onVisibleRoutesChange` | `ValueChanged<List<String>>?` | 视野内路线变化 |
+| 回调 | `onSelectedRouteAnchor` | `ValueChanged<Offset?>?` | 选中路线屏幕锚点（气泡跟随） |
+| 回调 | `onMapBackgroundTap` | `VoidCallback?` | 点击空白处 |
+| 回调 | `onCameraChanged` | `ValueChanged<MapCameraSnapshot>?` | 相机位姿变化（地球交接判定） |
+| 回调 | `onMapReady` | `VoidCallback?` | 样式加载完成且首帧可绘制 |
+| 回调 | `onSelectPin` | `ValueChanged<String>?` | Pin 卡点击（只选中不飞行；缺省回退 `onSelectRoute`） |
+| 控件 | `showZoomControls` | `bool = false` | 缩放控件 |
+| 控件 | `compactControls` | `bool = false` | 探索页紧凑控件（图层/全球全览） |
+| 控件 | `controlsHidden` | `bool = false` | 拖动地图时让位 |
+| 控件 | `attributionBottomInset` | `double = 0` | 版权按钮底部内边距 |
+| 控件 | `controlsInsets` | `EdgeInsets = EdgeInsets.only(top: 12, right: 12)` | 控件内边距 |
+| 控件 | `onResetGlobal` | `VoidCallback?` | 全球全览 |
+| 生命周期 | `active` | `bool = true` | `false` 卸载平台视图（单实例） |
+| 生命周期 | `animationQuality` | `AnimationQuality = high` | `low` 回退 `soft_*` 底图，关闭 extrusion/光晕/脉冲 |
+| 生命周期 | `teammates` | `List<TrailTeammate> = const []` | 结伴队友头像（非空时替代单人 hiker） |
+| 生命周期 | `mapGesturesEnabled` | `bool = true` | 是否把原生手势让给上层（地球态为 false） |
+
+辅助类型：`MapFocusTarget(lat, lng, zoom=12, nonce)`、`MapCameraSnapshot(zoom, lat, lng)`、`MapJumpTarget(lat, lng, zoom, nonce)`、`MapFocusBounds(bounds, maxZoom, nonce)`、`globalTrailBounds`。
+
+## 2. 模式、主题与共用
+
+- 5 种模式：`explore`（探索）、`preview`（预览）、`focus`（专注）、`footprint`（足迹）、`replay`（回放）。
+- 探索页与专注页共用同一引擎；探索页另有 `features/explore/globe/` 原生 3D 地球负责交接，专注页用 `focus` 模式顶视相机。
+- 样式来自 `assets/mapstyles/`；`style_registry.dart` 解析默认 `storybook_light`（`MAP_STYLE_FAMILY=gomap` 回退）；2D 永远亮色，深色主题不换底图。
+- 运行期只新增 `trail-*` / `focus-*` / `hiker-*` 图层；样式层调色在构建期完成。
+- 同一时刻最多一个 `active` 的 `TrailMap`；单测环境（`FLUTTER_TEST=true`）走离线示意图层。
+- 6 个 part（`part of 'trail_map.dart'`）：`trail_map_layers`（图层装配）、`trail_map_camera`（相机/跟随）、`trail_map_labels`（投影/标签）、`trail_map_markers`（点击/marker/飞行）、`trail_map_overlays`（自绘覆盖层/控件）、`trail_map_offline`（离线示意回退）。
+
+## 3. 变更规则
+
+1. 新增构造参数必须有默认值（除 `mode`/`theme`），并同步更新本文件与 `shared/map/README.md`；破坏性改名需先改契约与调用点。
+2. feature 不直接使用 `maplibre_gl`；地图能力只通过 `TrailMap` 或 `shared/map/` 暴露。
+3. 保持 `part` 结构；拆分只按变更原因抽 section/extension，不改变外部构造契约。
+4. 样式/图层改动必须跑地图测试 + golden；视觉变更需说明预期并更新基准（见 [testing.md](../testing.md)）。
+5. 不新增第三套地图实现（WebView 3D 栈已下线，见 ADR-0004）。
+
+## 4. 验证方式
+
+```bash
+cd focustrail_flutter
+flutter test test/shared/map test/features/explore test/features/focus_session
+flutter test --tags golden
+dart run tool/check_layers.dart
+grep -rn "maplibre_gl" lib/features
+```
+
+- 最后一条应无输出（feature 不直接依赖 maplibre_gl）。
+- 地图视觉基准：`test/golden/visual_baseline_test.dart`、`test/golden/globe_transition_golden_test.dart`、`test/golden/locale_golden_test.dart`（Windows 参考环境）。

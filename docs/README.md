@@ -1,0 +1,128 @@
+# FocusTrail 文档地图
+
+> 先读 [../AGENTS.md](../AGENTS.md)（仓库规则）与 [architecture.md](architecture.md)（现行架构）。
+> 本文件只做导航：**现行**文档优先；**历史/快照**只用于追溯，不要按它们改代码。
+
+## 1. 现行必读
+
+| 文档 | 用途 | 何时读 |
+|---|---|---|
+| [../AGENTS.md](../AGENTS.md) | 工具链、验证节奏、分层约定、i18n 流程、提交卫生 | 每次任务开始 |
+| [architecture.md](architecture.md) | 现行架构、模块边界、依赖规则、关键契约、改动指南 | 改边界/依赖/公共接口前；改完同步更新 |
+| [testing.md](testing.md) | 测试分层、改 X 跑哪些测试、覆盖率基线/ratchet、manual tag、golden 政策、失败产物路径 | 改测试/门禁/覆盖率/golden 前 |
+| [agent-workflow.md](agent-workflow.md) | 模块 owner/并行边界、共享文件规则、按改动类型自检清单、禁止事项 | 并行开发/改共享文件前 |
+| [execution-plan-phase3.md](execution-plan-phase3.md) | 阶段三批次计划：范围/依赖/验收命令/回滚/工作量/风险/并行性 | 做阶段四/排期/验收前 |
+| [contracts/README.md](contracts/README.md) | 契约索引：providers / overlay / data-schema / trail-map / route-proxy-api / web-data-sync | 改公共接口/数据契约前 |
+| [decisions/README.md](decisions/README.md) | ADR 索引：overlay、i18n、web 冻结、TrailMap、core↔domain、providers、route_proxy、发布合规、覆盖率、测试分层 | 查「为什么这样」/提新决策前 |
+| [../focustrail_flutter/README.md](../focustrail_flutter/README.md) | Flutter 工程说明、目录、运行/构建、资产 | 进入 Flutter 开发前 |
+| [dev-iteration-speed-plan.md](dev-iteration-speed-plan.md) | 开发迭代提速计划、门禁与基线口径 | 改门禁/测试/构建前 |
+| [dx-baseline.md](dx-baseline.md) | 自动测量的 DX 基线（analyze/单测/smoke） | 评估验证耗时 |
+| [i18n-key-audit.md](i18n-key-audit.md) | 4 语言重复 key 盘点与合并候选 | 合并/新增 ARB key 前 |
+| [地图选点.md](地图选点.md) | 自定义路线/选点方案与 route_proxy 契约 | 改 route_proxy 或自定义路线前 |
+| [review/route-spike-report.md](review/route-spike-report.md) | route_proxy 部署、联调与大陆可达性结论 | 接线/上线 route_proxy 前 |
+
+## 2. 设计与功能说明
+
+| 文档 | 主题 |
+|---|---|
+| [PRD-Flutter.md](PRD-Flutter.md) | 产品需求（Flutter 版） |
+| [onboarding-redesign.md](onboarding-redesign.md) | 引导页设计 |
+| [travel-journal-design.md](travel-journal-design.md) | 旅记/手账设计 |
+| [achievement-design.md](achievement-design.md) | 成就体系设计 |
+| [schedule-plan-design.md](schedule-plan-design.md) | 日程设计 |
+| [party-trek-focus-design.md](party-trek-focus-design.md) | 结伴专注设计 |
+| [soundscape-terrain-design.md](soundscape-terrain-design.md) | 地形音景设计 |
+| [explore-map-ia-redesign.md](explore-map-ia-redesign.md) | 探索页信息架构 |
+| [explore-globe-style-spec.md](explore-globe-style-spec.md) | 探索页地球视觉规范 |
+| [explore-map-illustrated-globe-design.md](explore-map-illustrated-globe-design.md) | 插画地球设计 |
+| [route-detail-redesign.md](route-detail-redesign.md) | 路线详情改版 |
+| [page-transition-motion-design.md](page-transition-motion-design.md) | 页面转场动效（web 移植对拍真源） |
+| [focus-session-map-visual-redesign.md](focus-session-map-visual-redesign.md) | 专注页地图视觉方案（WebView 下线依据） |
+| [terrain-3d-optimization-design.md](terrain-3d-optimization-design.md) | 3D 地形优化（历史设计） |
+| [audio-sourcing-checklist.md](audio-sourcing-checklist.md) | 音频素材来源与许可清单 |
+
+## 3. 计划与执行记录（历史/过程）
+
+> 这些文档记录「当时为什么这么做、做到哪一步」，**不是现行规范**；与代码冲突时以代码与 `architecture.md` 为准。
+
+- [flutter-migration-plan.md](flutter-migration-plan.md)：Flutter 迁移总计划（架构与验收依据，部分已过时）
+- [dev-iteration-speed-plan.md](dev-iteration-speed-plan.md)：DX 提速计划（现行口径见 §9/§11，其余为过程）
+- [i18n-localization-execution-plan.md](i18n-localization-execution-plan.md)、[i18n-debt-quality-execution-plan.md](i18n-debt-quality-execution-plan.md)：i18n 计划
+- [explore-cinematic-globe-migration-plan.md](explore-cinematic-globe-migration-plan.md)、[explore-globe-route-a-fidelity-plan.md](explore-globe-route-a-fidelity-plan.md)、[explore-2d-storybook-handoff-plan.md](explore-2d-storybook-handoff-plan.md)：探索页地球迁移/对拍
+- [schedule-plan-flutter-execution-plan.md](schedule-plan-flutter-execution-plan.md)、[schedule-timetable-flutter-execution-plan.md](schedule-timetable-flutter-execution-plan.md)：日程执行计划
+- [party-trek-flutter-execution-plan.md](party-trek-flutter-execution-plan.md)：结伴执行计划
+- [achievement-passport-redesign-execution-plan.md](achievement-passport-redesign-execution-plan.md)：成就护照改版
+- [custom-route-execution-plan.md](custom-route-execution-plan.md)、[custom-route-plan-review.md](custom-route-plan-review.md)：自定义路线
+- [web-growth-edition-tech-plan.md](web-growth-edition-tech-plan.md)：Web 增长版技术方案（web 冻结前）
+- [cozyroom-base-migration-plan.md](cozyroom-base-migration-plan.md)：已下线的 CozyRoom 基地（仅追溯）
+- [focus-webview-3d-execution-plan.md](focus-webview-3d-execution-plan.md)：已下线的 WebView 3D 栈（仅追溯）
+- [incident-2026-12-11-stale-buffer-recovery.md](incident-2026-12-11-stale-buffer-recovery.md)：事故复盘
+- [启动指令.md](启动指令.md)：本地预览命令
+
+## 4. 评审、审计与基线（快照）
+
+| 文档 | 说明 |
+|---|---|
+| [architecture-audit-2026-12.md](architecture-audit-2026-12.md) | **2026-12-25 架构审计（阶段一 · v1.2 完整版）**：实测基线、问题清单、重构计划、执行前后对比；§15–§27 补齐依赖/许可、配置/env、数据模型、API/契约、并发/一致性、性能/缓存、日志/监控、部署/回滚、安全/隐私/权限/IAP、各 feature 流程与量化指标 |
+| [architecture-review-2026-11.md](architecture-review-2026-11.md) | 2026-11-26 架构评审（历史快照；部分数字已过时） |
+| [review/code-review.md](review/code-review.md) | 2026-12-11 代码审查 145 条（历史快照；§10 跟踪表未随修复更新） |
+| [review/i18n-debt-execution-log-2026-12-14.md](review/i18n-debt-execution-log-2026-12-14.md) 等 | i18n 遗留项执行/审计记录 |
+| [globe-baseline/](globe-baseline/) | 地球 A0–A7 对拍帧与报告（75 MB 基线图；后续基线请压缩/归档） |
+
+## 5. 架构决策（ADR）
+
+> 决策记录：背景 / 决策 / 替代方案 / 后果 / 状态；索引见 [decisions/README.md](decisions/README.md)。
+
+| ADR | 主题 | 状态 |
+|---|---|---|
+| [0001](decisions/0001-overlay-not-in-router.md) | 覆盖层不进路由，统一走栈 + OverlayStage | 已接受 |
+| [0002](decisions/0002-i18n-generated-committed.md) | i18n 生成物入库 + CI 新鲜度校验 | 已接受 |
+| [0003](decisions/0003-web-frozen-data-only.md) | web/ 冻结期只跟随数据，不新增功能 | 已接受 |
+| [0004](decisions/0004-trailmap-native-only.md) | 地图统一原生 TrailMap，WebView 3D 栈已下线 | 已接受 |
+| [0005](decisions/0005-core-domain-layer-migration.md) | core ↔ domain 按层搬迁，不改 AppOverlay 载荷 | 已接受 |
+| [0006](decisions/0006-providers-platform-split.md) | data/providers 循环拆出 providers_platform.dart | 已接受 |
+| [0007](decisions/0007-route-proxy-stop-loss.md) | route_proxy 先止损，接线前再加固 | 已接受（止损方式/排期待确认） |
+| [0008](decisions/0008-release-readiness-compliance.md) | 发布就绪度与合规作为上架前置 | 已接受（上架时间表待确认） |
+| [0009](decisions/0009-coverage-strategy.md) | 覆盖率策略：domain ratchet + diff coverage | 已接受（初始阈值待确认） |
+| [0010](decisions/0010-test-layering-manual-tag.md) | 测试分层与手动测试标记（manual tag） | 已接受 |
+
+## 6. 契约文档
+
+> 每份含「当前实测清单 + 变更规则 + 验证方式」；索引见 [contracts/README.md](contracts/README.md)。
+
+| 契约 | 覆盖 |
+|---|---|
+| [providers.md](contracts/providers.md) | 数据层 Provider 入口、条件导出、io/web/derived 清单、feature 只 import `data/providers.dart` |
+| [overlay.md](contracts/overlay.md) | 10 个 `AppOverlay` 类型、载荷、`OverlayHost` 分支、`overlay_motion` 映射、四相位 |
+| [data-schema.md](contracts/data-schema.md) | drift v11 12 表、3 索引、迁移链、备份、内容 JSON、web localStorage 7 key |
+| [trail-map.md](contracts/trail-map.md) | `TrailMap` 33 个构造参数、5 模式、主题/回调/控件、6 个 part |
+| [route-proxy-api.md](contracts/route-proxy-api.md) | 4 端点、12 错误码、请求上限、CORS/限流现状与目标 |
+| [web-data-sync.md](contracts/web-data-sync.md) | Flutter `assets/data` ↔ `web/lib/data` 映射、当前漂移、同步脚本与 CI 方案 |
+
+## 7. 按任务找文档
+
+| 我要做… | 先读 |
+|---|---|
+| 改 feature UI | `architecture.md` §3 + 对应 feature README + `agent-workflow.md` §3 |
+| 改数据/迁移 | `architecture.md` §6 + `contracts/data-schema.md` + `focustrail_flutter/lib/data/README.md` |
+| 改文案 | `AGENTS.md` i18n 流程 + `i18n-key-audit.md` + ADR-0002 |
+| 改地图/地球 | `focustrail_flutter/lib/features/explore/README.md` + `lib/features/explore/globe/README.md` + `lib/shared/map/README.md` + `contracts/trail-map.md` |
+| 改门禁/测试 | `testing.md` + `dev-iteration-speed-plan.md` + `dx-baseline.md` + `architecture.md` §7 |
+| 改 route_proxy/自定义路线 | `contracts/route-proxy-api.md` + `地图选点.md` + `review/route-spike-report.md` + ADR-0007 |
+| 改 web | `architecture.md` §1 + `contracts/web-data-sync.md` + `web/package.json` scripts（冻结期只跟随数据） |
+| 改 provider/覆盖层 | `contracts/providers.md` / `contracts/overlay.md` + `agent-workflow.md` §2 |
+| 并行开发/改共享文件 | `agent-workflow.md` §1–§2 |
+| 做架构重构/阶段四 | `execution-plan-phase3.md` + `architecture-audit-2026-12.md` §6/§10 + `architecture.md` §9 |
+| 查「为什么这样」 | `decisions/README.md` + `architecture-audit-2026-12.md` §11 |
+| 接手阶段二/三（设计 + 排期） | `handoff-phase2-3.md` + `architecture-audit-2026-12.md` §10/§11 + `execution-plan-phase3.md` |
+
+## 8. 文档维护规则
+
+1. 现行文档：`AGENTS.md`、`architecture.md`、`focustrail_flutter/README.md`、`docs/README.md`、`testing.md`、`agent-workflow.md`、`execution-plan-phase3.md`、`contracts/*.md`、`decisions/*.md`、`dx-baseline.md`、`i18n-key-audit.md`。改代码影响这些内容时同步更新。
+2. 历史文档不删除、不覆盖；需要归档时移入 `docs/archive/` 并在本文件登记。
+3. 关键架构决策新增 ADR：`docs/decisions/NNNN-短标题.md`（背景 / 决策 / 替代方案 / 后果 / 状态）；索引同步更新。
+4. 契约变更先改 `docs/contracts/*.md`，再改实现与调用点；破坏性变更先写/更新 ADR。
+5. 不写死可派生数字（表数量、schema 版本、测试数量、路线条数）；写当前基线时注明日期与测量命令。
+6. 大图/基线帧不要直接堆进 `docs/`；确需入库时先压缩，并在本文件说明。
+7. 阶段二/三文档与阶段一文档同处 `docs/`（ADR 在 `docs/decisions/`、契约在 `docs/contracts/`）；模块 README 按约定放在对应 `lib/**/README.md`。
+8. 改文档后跑 `node tools/check_docs_links.mjs` 检查相对链接；本文件 §3/§4 标注的历史文档与已知断链走 allowlist，新文档必须 0 断链。

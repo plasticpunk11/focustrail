@@ -1,0 +1,89 @@
+# 契约：数据模型与持久化（drift v11 / 内容 JSON / web localStorage）
+
+> 基线：`1a341fa`（2026-12-25）。源码真源：`focustrail_flutter/lib/data/database/app_database.dart`、`lib/data/database/tables/*.dart`、`lib/data/content/content_schema.dart`、`web/lib/focus-store.ts`、`web/lib/analytics.ts`。
+> 相关：[architecture.md](../architecture.md) §6、[data/README.md](../../focustrail_flutter/lib/data/README.md)、[architecture-audit-2026-12.md](../architecture-audit-2026-12.md) §17。
+
+## 1. drift schema v11（12 张表）
+
+| 表 | 主键 | 关键列 | 用途 |
+|---|---|---|---|
+| `app_settings` | `id`（单行=1） | theme、mapStyle、convertRate、dailyGoalMinutes、graceSeconds、lockScreenCountsAsDistraction、focusModeSync、scheduleEnabled、animationQuality、nickname、cloudSyncedEmail、lastSyncedAt、screenAlwaysOn、locale | 用户设置 |
+| `app_state` | `id`（单行=1） | hasSeenOnboarding、isPro、streakDays、lastActiveDate、lastTagId、lastTimerMode、activeFocusSnapshot(JSON)、planStartedJson、seededAt | 应用级状态与专注快照 |
+| `focus_sessions` | `id` | trekId、routeId、startedAt、endedAt、effectiveSeconds、metersEarned、pauseSeconds、distractSeconds、distractCount、convertRate、tagId、planOccurrenceId、timerMode、plannedSeconds | 专注会话记录 |
+| `focus_tags` | `id` | name、iconKey、colorKey、isCustom、sortOrder、archivedAt | 专注标签 |
+| `journal_claimed_achievements` | `achievementId` | claimedAtMs | 手账成就领取 |
+| `journal_creative_stats` | `id`（单行） | remixCount、usedTemplateIdsJson、strokeCountTotal、stickerAddCount、frameChangeCount、exportCount | 创作统计 |
+| `journal_draft` | `id` | editingPageId、isDirty、tripId、tripSnapshotJson、templateId、styleVariant、paperStyle、fontStyle、elementsJson、strokesJson、savedAtMs | 手账草稿 |
+| `journal_pages` | `id` | tripId、tripTitle、location、dateLabel、templateId、styleVariant、tripSnapshotJson、paperStyle、fontStyle、elementsJson、strokesJson、savedAtMs、updatedAtMs | 手账成品页 |
+| `plan_items` | `id` | title、notes、tagId、startDate、startMinute、durationMinutes、repeatFrequency、repeatWeekdays、endDate、reminderMinutesBefore、enabled、createdAt | 日程项/重复规则 |
+| `plan_occurrence_overrides` | `itemId + originalDate` | scheduledDate、startMinute、durationMinutes、title、tagId、reminderMinutesBefore、skippedAt、completionOverride、completionChangedAt、deletedAt、updatedAt | 单次覆盖/跳过/完成 |
+| `treks` | `id` | routeId、status、walkedMeters、focusSecondsTotal、distractionCount、abandonCount、startedAt、updatedAt、finishedAt、hitMilestoneIndices | 旅程进度 |
+| `unlocked_routes` | `routeId` | — | 已解锁路线（IAP demo 也写这里） |
+
+- 索引（3 个）：`idx_focus_sessions_ended_at`、`idx_plan_items_tag_id`、`idx_plan_overrides_item_id`。
+- 无 `references()` / 外键；引用完整性由 store/repository 保证。
+- `contentTableNames`（可清空/重建白名单，9 张）：`treks`、`focus_sessions`、`focus_tags`、`plan_items`、`plan_occurrence_overrides`、`journal_pages`、`journal_draft`、`journal_claimed_achievements`、`journal_creative_stats`；刻意排除 `app_state`、`app_settings`、`unlocked_routes`。
+- 单行表由 `ensureSingletonRows()` 幂等保证（显式 `id=1`）。
+
+## 2. 迁移链与备份
+
+- 迁移链：v1→v11；全部走 `_addColumnIfMissing` / `_tableExists` 守卫，可重复执行。
+- v7：丢弃旧课表前把 `plan_blocks` / `plan_occurrence_overrides` 整表留档到 `*_pre_v7_backup`。
+- v10：`app_state.seeded_at` 安装级首启标记；老库升级补写，避免被当成新安装再次铺底；补建 3 个索引。
+- v11：DROP 旧收集品/奇遇/纪念品/山行日记/Cozy 表，新建手账四表；兼容 v11 开发期旧中间版本，幂等补列/补表。
+- 升级前备份：`openConnection()` 打开前若 `focustrail.schema` 标记与当前版本不同，复制 `focustrail.sqlite` 为 `focustrail.v{from}.bak`（未知版本用 `unknown`），只保留最近 2 份；备份失败不阻塞启动。
+- 未做：`PRAGMA quick_check`、DB 加密（见审计 §17 / §26 P2-12）。
+
+## 3. 内容 JSON（`assets/data/`）
+
+| 文件 | 内容 | 说明 |
+|---|---|---|
+| `routes.json` | 36 条路线 | 基线中文；结构字段不进覆盖层 |
+| `trail_landmarks.json` | 21 个地标、6 个区域预设、37 条短地名 | 覆盖层可翻 `routeShortPlaceLabels` 值 |
+| `narrative_segments.json` | 路线叙事段 | 按 routeId 分桶、段按下标对齐 |
+| `narrative_generic.json` | 通用拾光模板 | 无叙事路线占位 |
+| `focus_tags.json` | 内置标签 | 名称仅作 DB 历史兜底 |
+| `dayparts.json` | 时段文案 | — |
+| `route_search_index.json` | 跨语言搜索索引 | 由 `tool/i18n.dart` 生成，不影响 `contentVersion` |
+| `content_meta.json` | `contentVersion` | 缺失时回退快照 |
+| `l10n/<locale>/` | 覆盖层 | `en` / `ja` / `zh_Hant`（另有 `zh_XA` 伪语言）；中文不建目录 |
+
+- 唯一契约：`lib/data/content/content_schema.dart`（可翻译字段路径 + 合并对齐方式）；`CatalogRepository` 启动期 `validateOrThrow()` fail-fast；覆盖层空串/缺失回退基线。
+- 结构字段（`id` / `countryCode` / `terrain` / `themeCodes` / `regionParts` 等）不进覆盖层。
+
+## 4. web localStorage（Next.js 上线网页版，7 个 key）
+
+| key | 位置 | 用途 |
+|---|---|---|
+| `ft.attribution.v1` | `web/lib/analytics.ts` | 归因信息 |
+| `ft.completedRoutes.v1` | `web/lib/client-data.ts`、`web/lib/focus-store.ts` | 已完成路线 |
+| `ft.focusDraft.v1` | `web/lib/focus-store.ts` | 专注草稿 |
+| `ft.focusHistory.v1` | `web/lib/focus-store.ts` | 专注历史 |
+| `ft.focusResult.v1` | `web/lib/focus-store.ts` | 专注结果 |
+| `ft.routeProgress.v1` | `web/lib/focus-store.ts` | 路线进度 |
+| `ft.totalMeters.v1` | `web/lib/focus-store.ts` | 累计里程 |
+
+- 注意：这是根 `web/`（Next.js）的 localStorage；Flutter Web 预览的 `providers_web` 是**内存态、不持久化**，不使用这些 key。
+
+## 5. 变更规则
+
+1. 改 schema：递增 `schemaVersion`，补幂等迁移分支与 `test/data/database_test.dart` 迁移用例；同步更新本文件与 `lib/data/README.md`；不手工编辑 `app_database.g.dart`（跑 build_runner）。
+2. 新增表：默认不在 `contentTableNames`（白名单），除非明确是内容表；权益/设置/已购路线不得进入清空白名单。
+3. 改内容 JSON：同步 `content_schema.dart`、覆盖层（`assets/data/l10n/<locale>/`）、`tool/i18n.dart check-content`、`test/data/catalog_test.dart` / `content_overlay_test.dart`；改完跑 `dart run tool/i18n.dart` 与 `check-content`。
+4. 改 web localStorage key：同步 `web/lib/*`、隐私政策文案、本文件；冻结期只做必要修复。
+5. 迁移失败/备份策略变更需更新本文件与回滚 runbook（B9a）。
+
+## 6. 验证方式
+
+```bash
+cd focustrail_flutter
+flutter test test/data
+flutter test --exclude-tags golden
+dart run tool/i18n.dart check-content
+dart run tool/check_layers.dart
+flutter analyze
+```
+
+- 迁移：`test/data/database_test.dart`（v1→v2、v3→v7、v6→v7、v9→v10、v10→v11 等）。
+- 内容：`test/data/catalog_test.dart`（4 locale 全量 + `validateOrThrow`）、`test/data/content_overlay_test.dart`。
+- Web 数据同步：见 [web-data-sync.md](web-data-sync.md)。

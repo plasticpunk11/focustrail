@@ -1,5 +1,7 @@
 # FocusTrail 代码审查与优化建议
 
+> **状态说明（2026-12-25）**：本文是 2026-12-11 的审查快照；§10 跟踪表未随修复更新，部分 P0（seed 语义、升级备份等）已落地。当前架构、债务与重构计划以 [../architecture-audit-2026-12.md](../architecture-audit-2026-12.md) 与 [../architecture.md](../architecture.md) 为准。
+>
 > 版本：v3（v2 全量 + 一次「对抗性复核」：核实原判、修正修法、补漏判；新增 §0.5）
 > 审查基准：`focustrail_flutter/lib` + `web/`（Next.js 16 / MapLibre / Cloudflare Pages）+ 仓库级 @ 2026-12-11（工作树状态）
 > 说明：**只审查不修改源码**。修复按批次另行执行，每项独立 commit。

@@ -15,6 +15,21 @@ Phase 4 起所有地图能力集中于此，feature 只允许组合 `TrailMap`�
 | `viewport_route_filter.dart` | 视野包围盒、可见路线、`fitBounds` 相机数学 |
 | `map_runtime_io.dart` / `_web.dart` | 平台视图可用性探测（测试/桌面回退） |
 
+## 6 个 part（`trail_map.dart` 的 `part`，保持结构）
+
+`trail_map.dart`（740 行）通过 `part` 拆出 6 个职责文件；它们共享 `_TrailMapState`，不是独立库：
+
+| part | 职责 |
+|---|---|
+| `trail_map_layers.dart` | 图层装配：GeoJSON 轨迹三层与符号层的安装/同步（`_installLayers` 等） |
+| `trail_map_camera.dart` | 相机：flyTo/follow/聚焦相机、可见路线调度、专注顶视相机位姿 |
+| `trail_map_labels.dart` | 投影/标签：墨卡托投影、投影标定、标签定位与刷新 |
+| `trail_map_markers.dart` | 覆盖层装配：点击处理、提示、marker 组装与飞行 |
+| `trail_map_overlays.dart` | 覆盖层 widget：徽标/图钉/徒步者/队友/聚合簇/控件等自绘组件 |
+| `trail_map_offline.dart` | 离线示意：无平台视图时的自绘回退（单测/桌面/样式失败） |
+
+> 拆分原则：按变更原因拆 section/extension，不改变 `TrailMap` 外部构造契约（见 [docs/contracts/trail-map.md](../../../../docs/contracts/trail-map.md)）。
+
 ## 约束
 
 - 运行期只新增 `trail-*` / `focus-*` / `hiker-*` 图层；样式层调色在构建期完成。

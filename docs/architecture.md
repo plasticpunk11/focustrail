@@ -1,0 +1,184 @@
+# FocusTrail 架构说明（现行）
+
+> 这是仓库**唯一现行的架构文档**。改模块边界、依赖方向、公共接口或数据契约前先读本文；改完同步更新本文与对应模块 README。
+> 最后更新：2026-12-25（基线 `1a341fa`）。详细审计数据、问题清单与重构计划见 [architecture-audit-2026-12.md](architecture-audit-2026-12.md)；文档地图见 [README.md](README.md)。
+> 配套文档：契约 [contracts/](contracts/README.md)、决策 [decisions/](decisions/README.md)、测试 [testing.md](testing.md)、Agent 规范 [agent-workflow.md](agent-workflow.md)、阶段三批次 [execution-plan-phase3.md](execution-plan-phase3.md)。
+
+## 1. 仓库地图
+
+| 目录 | 角色 | 说明 |
+|---|---|---|
+| `focustrail_flutter/` | Flutter 移动端，**产品功能真源** | 381 个手写 Dart 文件 / 80,892 行；测试 745 非 Golden + 18 Golden |
+| `web/` | Next.js 16 静态导出（Cloudflare Pages），上线网页版 | Flutter v1 前冻结：只跟随数据、保持可构建，不新增功能 |
+| `server/route_proxy/` | Cloudflare Worker，ORS/Pelias 路线与地理编码代理 | 已部署但未接线；自定义路线排期前先关开关/下线 |
+| `tools/` | 数据导出、样式生成、地球资产烘焙、截图/度量脚本 | 41 个脚本；索引见 `tools/README.md`（待补） |
+| `design-demo/` | 静态 HTML 设计原型 | 参考物，不参与构建 |
+| `docs/` | 架构、契约、ADR、计划、评审、基线 | 索引见 [README.md](README.md)；契约 [contracts/](contracts/README.md)；ADR [decisions/](decisions/README.md) |
+
+## 2. Flutter 分层与依赖规则
+
+```
+lib/
+├── main.dart      入口：ProviderContainer + FocusTrailApp（只应 import app/）
+├── app/           组合根：router、app_shell、overlay_host/stage、theme(shad)、启动协调
+├── core/          叶子基础设施：theme、widgets、feedback、navigation、clock、纯工具
+├── domain/        纯 Dart：models + services（零 Flutter 依赖）
+├── data/          drift(schema v11, 12 表) + repositories + store(io/web) + seed + content + providers
+├── shared/        跨 feature 业务共享：map、painting、party（目标：overlay、notifications、l10n 适配）
+├── features/      11 个功能模块（只允许 ui/ + controller/）
+├── dev/           开发/冒烟入口（不打包进生产）
+└── l10n/          5 份 ARB（各 1,203 key）+ 生成文件（勿手改）
+```
+
+依赖方向（由 `dart run tool/check_layers.dart` 强制）：
+
+| 层 | 允许依赖 | 禁止 |
+|---|---|---|
+| `domain` | 纯 Dart（目标：仅 `AppLocalePref` 向下依赖 `core`） | Flutter、`dart:ui`、`l10n`、`data`、`features` |
+| `core` | `l10n/generated`、纯 Dart | `domain`（规则 11；当前 5 个历史文件在 allowlist，目标清零）、`app`、`features`、`data` |
+| `data` | `domain`、`core` | `app`、`features`、`l10n` |
+| `shared` | `core`、`domain`、`shared`、`l10n/generated` | `app`、`data`、`features` |
+| `features/<a>` | `core`、`domain`、`shared`、`l10n/generated`、`data/providers.dart` | 其他 `features/<b>`、`app`、`data` 其他文件、`dev` |
+| `app` | 全部 | —（组合根） |
+
+- feature 之间**禁止交叉 import**；跨 feature 复用下沉到 `shared/` 或 `core/`。
+- feature 只允许 `ui/` 与 `controller/`，禁止 `data/`、`domain/` 子目录。
+- 禁止 feature 直接使用 `Scaffold` / `ScaffoldMessenger` / `SnackBar` / `showDialog` / `showModalBottomSheet` / `showShadDialog` / `showShadSheet`；统一走 `OverlayController` + `core/feedback/toast.dart`。
+- 非 dev 文件禁止 import `lib/dev/**`。
+
+## 3. 模块清单
+
+### 3.1 features（11 个）
+
+| 模块 | 目录 | 职责 | 入口 | README |
+|---|---|---|---|---|
+| 旅程 | `features/home/` | 今日条、旅程入口、推荐路线、成就 | `ui/home_view.dart` | ✅ |
+| 探索 | `features/explore/` | 3D 地球 + 2D 地图交接、搜索/筛选、路线详情 | `ui/explore_view.dart`、`globe/explore_map_shell.dart` | ✅ |
+| 日程 | `features/schedule/` | 日/三日/周网格、拖拽、重复系列、提醒、撤销 | `ui/schedule_view.dart`、`controller/schedule_actions.dart` | ✅ |
+| 旅记 | `features/journal/` | 手账画布/工作室、护照墙、贴纸、导出 | `ui/journal_page.dart`、`controller/journal_studio_controller.dart` | ✅ |
+| 足迹 | `features/archive/` | 专注分析、热力图、趋势、标签、报告 | `ui/archive_view.dart` | ✅ |
+| 专注会话 | `features/focus_session/` | 计时引擎、地图、音频、里程碑、组队 | `ui/focus_session_view.dart`、`controller/focus_session_controller.dart` | ✅ |
+| 结算 | `features/settlement/` | 统计、明信片、海报、分享 | `ui/settlement_view.dart` | ✅ |
+| 结伴 | `features/party/` | 创建、等待厅、合影结算 | `ui/party_create_sheet.dart`、`ui/party_waiting_view.dart` | ✅ |
+| 引导 | `features/onboarding/` | 7 屏手记式引导 | `ui/onboarding_flow.dart` | ✅ |
+| 设置 | `features/settings/` | 外观、语言、专注、日程、数据、危险操作 | `ui/settings_view.dart`、`controller/settings_controller.dart` | ✅ |
+| 商店 | `features/store/` | 路线解锁、恢复购买 | `ui/store_view.dart`、`controller/store_controller.dart` | ✅ |
+
+### 3.2 共享与基础设施
+
+- `app/`：组合根（router、app_shell、overlay_host/stage、theme、启动协调）；说明见 [lib/app/README.md](../focustrail_flutter/lib/app/README.md)。
+- `dev/`：开发/冒烟入口（不打包进生产）；说明见 [lib/dev/README.md](../focustrail_flutter/lib/dev/README.md)。
+- `features/`：11 个功能模块的边界与测试映射见 [lib/features/README.md](../focustrail_flutter/lib/features/README.md)；探索页 3D 地球见 [lib/features/explore/globe/README.md](../focustrail_flutter/lib/features/explore/globe/README.md)。
+- `core/theme/`：`design_tokens.dart`（9 token + success/warning/danger）、`text_styles.dart`（字体/文字样式）、`motion_tokens.dart`、`layout.dart`。
+- `core/widgets/`：跨 feature 组件；可交互表面统一走 `AppPressable`；Sheet 统一走 `app_sheet.dart`。
+- `core/overlay/`：`app_confirm.dart`（确认框）；覆盖层状态机当前在 `core/overlay/overlay_controller.dart`（目标迁 `shared/overlay/`，见 [ADR-0005](decisions/0005-core-domain-layer-migration.md)）。
+- `core/services/`：通知、屏幕常亮、日程出发预填（通知适配目标迁 `shared/notifications/`）。
+- `shared/map/`：`TrailMap`（探索/专注/预览/足迹/回放 5 种 mode）+ 6 个 part（layers/camera/labels/markers/overlays/offline）+ `map_pin_card` / `style_registry` / `map_runtime`；说明见 [lib/shared/map/README.md](../focustrail_flutter/lib/shared/map/README.md)，参数契约见 [contracts/trail-map.md](contracts/trail-map.md)。
+- `shared/painting/`：海拔剖面、奇遇明信片、结算海报、导出。
+- `shared/party/`：组队数据源与 `PartyController`。
+- `data/`：`providers.dart`（唯一入口，条件导出 io/web + derived）、`database/`（drift）、`repositories/`、`store/`、`seed/`、`content/`（覆盖层合并/校验/搜索索引）；契约见 [contracts/providers.md](contracts/providers.md) / [contracts/data-schema.md](contracts/data-schema.md)。
+- `domain/`：`models/`（34 文件）、`services/`（34 文件：结算、计时、进度、叙事、统计、成就、日程展开、提醒、布局引擎等）。
+
+## 4. 依赖图（当前实测）
+
+```mermaid
+graph TD
+  main[main.dart] --> app[app]
+  main --> explore[features/explore]
+  main --> focus[features/focus_session]
+  app --> core[core]
+  app --> domain[domain]
+  app --> data[data]
+  app --> features[features/*]
+  features --> core
+  features --> domain
+  features --> l10n[l10n/generated]
+  features --> shared[shared]
+  features -->|仅 providers.dart| data
+  data --> domain
+  data --> core
+  shared --> domain
+  shared --> core
+  shared --> l10n
+  domain --> core
+  core --> domain
+  core --> l10n
+```
+
+已知债务（详见审计报告 §3.2 / §6；排期见 [execution-plan-phase3.md](execution-plan-phase3.md)）：
+- `core ↔ domain` 循环：`core→domain` 8 处（5 个文件在 `tool/core_domain_allowlist.txt`），`domain→core` 6 处（`date_key`/`format`）。目标：`core→domain = 0`，`domain→core ≤ 1`（见 [ADR-0005](decisions/0005-core-domain-layer-migration.md)）。
+- `data/providers.dart ↔ derived_providers.dart` 导出/导入循环。目标：拆 `providers_platform.dart`（见 [ADR-0006](decisions/0006-providers-platform-split.md)）。
+- `main.dart` 直接 import 5 个 feature 内部文件（globe POC 4 + audio warm-up 1）。目标：移 `lib/dev/` + app bootstrap。
+
+## 5. 启动、主链路与数据流
+
+- **启动**：`main.dart` → `ProviderContainer`（非 Web 预热 `ambientAudioProvider`）→ `FocusTrailApp`（`ShadApp.router`，读 `settingsProvider` 决定主题/语言）→ `routerProvider`（`StatefulShellRoute`，5 Tab）→ `AppShell`（`BottomNav` + 常驻 `OverlayHost/OverlayStage`）。
+- **主链路**：引导 → `seedIfEmpty` → 首页 → 探索（3D 地球 → 2D `TrailMap` 交接）→ 路线详情 → 出发配置 → 专注会话 → 结算 → 旅记/导出；日程可到点/预填进入出发配置；足迹读取会话与标签做分析。
+- **数据流**：UI/controller → `data/providers.dart` → `providers_io`（drift + repositories + `IoFocusStore`）或 `providers_web`（内存 store）→ `domain` 纯计算；内容来自 `assets/data/*.json` + `assets/data/l10n/<locale>/` 覆盖层，由 `CatalogRepository` 校验/合并；`web/lib/data/*.json` 由 `web/scripts/sync-data.mjs` 从 Flutter 资产复制。
+- **覆盖层**：不注册路由；`OverlayController` 持有 `AppOverlay` sealed 栈，`OverlayStage` 管理 entering/active/exiting/covered 四相位；Android 返回键按栈关闭。
+
+## 6. 关键契约
+
+| 契约 | 位置 | 规则 |
+|---|---|---|
+| 数据入口 | `lib/data/providers.dart` | feature 只能 import 此文件；io/web 条件导出；新增 provider 先加平台实现再导出；详见 [contracts/providers.md](contracts/providers.md) |
+| 覆盖层 | `lib/core/overlay/overlay_controller.dart` | 新覆盖层加 `AppOverlay` 子类 + `OverlayHost` 分支 + `overlay_motion.dart` 映射；不进路由；详见 [contracts/overlay.md](contracts/overlay.md) |
+| 地图 | `lib/shared/map/trail_map.dart` | 统一 `TrailMap`；不直接使用 `maplibre_gl`；样式来自 `assets/mapstyles/`；详见 [contracts/trail-map.md](contracts/trail-map.md) |
+| 内容数据 | `assets/data/*.json` + `lib/data/content/content_schema.dart` | 基线为中文；其他语言走 `assets/data/l10n/<locale>/` 覆盖层；结构字段不进覆盖层；`CatalogRepository.validateOrThrow()` fail-fast；详见 [contracts/data-schema.md](contracts/data-schema.md) |
+| 文案 | `lib/l10n/arb/app_{zh,en,ja,zh_Hant}.arb` | 4 份人工维护；`app_zh_XA.arb` 与 `lib/l10n/generated/**` 由工具生成，勿手改；改完跑 `dart run tool/i18n.dart pseudo` + `flutter gen-l10n`；见 [ADR-0002](decisions/0002-i18n-generated-committed.md) |
+| 数据库 | `lib/data/database/app_database.dart` | 当前 schema v11（12 表）；升级前自动备份 `focustrail.v{from}.bak`；`contentTableNames` 白名单保护权益/设置；新增表默认不被清空；详见 [contracts/data-schema.md](contracts/data-schema.md) |
+| 平台适配 | `*_io.dart` / `*_web.dart` / `*_stub.dart` | 条件导出；业务代码不感知平台；Web 预览为内存态、不持久化 |
+| 跨端数据 | `assets/data/**` ↔ `web/lib/data/**` | Flutter 为唯一真源；`web/scripts/sync-data.mjs` 复制；详见 [contracts/web-data-sync.md](contracts/web-data-sync.md) |
+| route_proxy | `server/route_proxy/src/index.ts` | 4 端点 / 12 错误码；先止损，接线前加固；详见 [contracts/route-proxy-api.md](contracts/route-proxy-api.md) |
+
+## 7. 测试与门禁
+
+在 `focustrail_flutter/` 下：
+
+```bash
+node tool/run_gates.mjs --smoke        # 日常快速验证（3 个文件）
+node tool/run_gates.mjs --skip-builds  # 提交前全量（测试 + golden，不构建）
+node tool/run_gates.mjs                # 发布前全量（含 Web/APK 构建）
+dart run tool/check_layers.dart        # 分层边界
+dart run tool/fn_scan.dart --max-lines=150 --top=20   # 大函数告警
+```
+
+- 测试分层：`test/domain`（纯逻辑）、`test/data`（DB/repository/内容契约）、`test/core`、`test/shared`、`test/features/<name>`（widget/流程）、`test/golden`（视觉基准，Windows 参考环境）；完整分层、测试选择映射、覆盖率基线/ratchet、manual tag、golden 政策与失败产物路径见 [testing.md](testing.md)。
+- Golden：CI 跑 5 个 `@Tags('golden')` 文件（20 张基准）；3 个 `JOURNAL_*` 预览/证据测试是手动截图工具（默认空跑，目标打 `manual` tag 并排除，见 [ADR-0010](decisions/0010-test-layering-manual-tag.md)）；只有确认视觉变更是预期时才 `--update-goldens`；失败产物路径 `test/**/failures/`。
+- 非 Windows 环境：用 `FOCUSTRAIL_FLUTTER_SDK` 指定 3.47.9 SDK，直接执行 `flutter analyze` / `flutter test`；`run_gates.mjs` 当前 Windows-only（待跨平台化）。
+- CI：`.github/workflows/flutter-ci.yml`（analyze/test、Windows golden、web 构建、Android debug APK、iOS no-codesign）；web/server/tools 的 CI 待补（B2）。
+
+## 8. 改动指南（先读后改）
+
+| 改动类型 | 先读 | 改完验证 | 改完更新 |
+|---|---|---|---|
+| 新 feature / 模块边界 | 本文 §2–§3、`tool/check_layers.dart`、[agent-workflow.md](agent-workflow.md) | `check_layers` + `analyze` + 相关测试 | 本文 §3、新 feature README |
+| 改 feature UI | 对应 feature README + 本文 §3 + [agent-workflow.md](agent-workflow.md) §3 | 该 feature 测试 + 相关 golden | feature README（如行为变化） |
+| 改数据/迁移 | `lib/data/README.md`、`app_database.dart`、[contracts/data-schema.md](contracts/data-schema.md) | `test/data/` + 真机/集成验证（Web 预览不持久化） | `lib/data/README.md`、本文 §6、契约 |
+| 改文案 | `AGENTS.md` i18n 流程、`docs/i18n-key-audit.md`、[ADR-0002](decisions/0002-i18n-generated-committed.md) | `i18n.dart` + `gen-l10n` + 相关测试 | ARB 与生成物（同一提交） |
+| 改地图/地球 | `lib/features/explore/README.md`、`lib/features/explore/globe/README.md`、`lib/shared/map/README.md`、[contracts/trail-map.md](contracts/trail-map.md) | 地图/地球测试 + golden | 对应 README/契约 |
+| 改公共接口/契约 | 本文 §6、[contracts/](contracts/README.md) | 全量非 Golden + Golden | 本文 §6 + 契约 + 调用点 |
+| 改测试/门禁 | [testing.md](testing.md)、[agent-workflow.md](agent-workflow.md) §3 | 相关测试 + 全量非 Golden（+ Golden） | `testing.md` / 对应 README |
+| 架构决策 | 本文 + 审计报告 + [decisions/](decisions/README.md) | — | 新增 `docs/decisions/NNNN-*.md`（ADR） |
+
+## 9. 已知债务与目标（摘要）
+
+| 项 | 现状 | 目标 | 详见 |
+|---|---|---|---|
+| core↔domain 循环 | 8 + 6 处 import | `core→domain = 0`，`domain→core ≤ 1` | 审计 §6 P1-1；[ADR-0005](decisions/0005-core-domain-layer-migration.md)；B4 |
+| data providers 循环 | 导出/导入循环 | 拆 `providers_platform.dart` | 审计 §6 P1-2；[ADR-0006](decisions/0006-providers-platform-split.md)；B3 |
+| 巨型函数/文件 | 30 个 >500 行；76 个 >100 行函数（26 个 >150 行）；`generateJournalLayoutElements` ~1,140 行 | 按 churn×体量拆热点；先拆 1,140 行函数 | 审计 §6 P1-3 / §25；B8 |
+| 测试/CI 覆盖 | web/server/tools 无 CI；跨端数据无契约；`routes.json`/`trail_landmarks.json` 已漂移 | 补最小 CI + `check_web_data.mjs` + 修漂移 | 审计 §6 P0-2 / P1-5 / §18.5；B2 |
+| 覆盖率 | domain 88.6% / 手写 75.5% / 整体 63.2%（2026-12-25 实测） | 设 domain ratchet + diff coverage | 审计 §5.1 / §25；[ADR-0009](decisions/0009-coverage-strategy.md)；B5b |
+| 数据一致性 | 快照保存吞错；`updateSettings` 读改写无事务；`deleteFocusTag` 多步无事务 | 事务化 + 失败可见 | 审计 §19 / §26；B6 |
+| 性能热点 | home 3.6s 整页重建；无 Isolate、无性能基准 | 缩小重建范围 + 补基准 | 审计 §20；B7 |
+| 文档 | 阶段二已补索引/ADR/契约/模块 README；剩余过期引用与链接检查待收口 | 本文 + `docs/README.md` + 修正过期引用 + 链接检查 | 审计 §6 P0-1；B1 |
+| 发布就绪度与合规 | 默认图标、debug 签名、无隐私清单、无崩溃上报；IAP 本地 demo；许可声明仅 2 包；journal 字体无 OFL；Android label 不一致 | 上架前清零 | 审计 §6 P1-9 / §15 / §23；[ADR-0008](decisions/0008-release-readiness-compliance.md)；B9 |
+
+## 10. 文档维护规则
+
+1. **改前先读**：涉及模块边界、依赖方向、公共接口、数据契约的改动，先读本文、对应模块 README 与 [contracts/](contracts/README.md)；并行/共享文件规则见 [agent-workflow.md](agent-workflow.md)。
+2. **改后更新**：边界/依赖/契约变化必须同步更新本文；模块行为变化更新对应 feature README；关键决策新增 ADR（`docs/decisions/`）；契约变更先改 `docs/contracts/*.md`。
+3. **不写死可派生数字**：表数量、schema 版本、路线条数、测试数量等以代码/命令输出为准，本文只写当前基线并注明日期。
+4. **历史文档不删**：计划/评审/执行报告移入 `docs/archive/` 或标注「历史快照」，不覆盖现行文档。
+5. **阶段二/三文档与阶段一文档同处 `docs/`**：ADR 在 `docs/decisions/`、契约在 `docs/contracts/`；模块 README 放在对应 `lib/**/README.md`。

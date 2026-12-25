@@ -1,0 +1,124 @@
+# 测试分层与验证方案（现行）
+
+> 基线：`1a341fa`（2026-12-25）。相关：[architecture.md](architecture.md) §7、[ADR-0009](decisions/0009-coverage-strategy.md)、[ADR-0010](decisions/0010-test-layering-manual-tag.md)、[dev-iteration-speed-plan.md](dev-iteration-speed-plan.md)、[dx-baseline.md](dx-baseline.md)。
+> 本文是测试分层、测试选择、覆盖率、golden 与失败产物的现行口径；历史计划只作参考。
+
+## 1. 测试分层
+
+| 层 | 目录 | 范围 | 运行方式 | 备注 |
+|---|---|---|---|---|
+| Unit（domain） | `test/domain/`（32 文件） | 纯 Dart 引擎/模型：结算、计时、进度、叙事、日程展开、统计、成就、布局引擎 | `flutter test test/domain` | 零 Flutter 依赖；最快 |
+| Unit（data/core/shared） | `test/data/`（10）、`test/core/`（6）、`test/shared/`（10）、`test/theme/`（1） | DB/迁移、repository、store parity、内容契约、overlay controller、地图纯函数、party、poster | `flutter test test/data test/core test/shared test/theme` | 内容契约已有 `catalog_test` / `content_overlay_test` |
+| Widget/流程（features） | `test/features/`（49 + 1 harness） | 局部 widget 与整 App 流程；14 个文件用 `pumpSeededApp`，25 个用局部 `pumpWidget` | `flutter test test/features/<name>` | 整 App 流程是主要耗时来源 |
+| App 壳 | `test/app/`（5） | 路由、shell、overlay stage、locale、notification bootstrap、onboarding host | `flutter test test/app` | — |
+| Contract | `test/data/` + `tools/check_web_data.mjs`（B2 新增） | Flutter 内容契约已有；跨端数据契约、route_proxy API 契约待补 | 见 §3 | 不重复造 Flutter 内容契约 |
+| Golden | `test/golden/`（4）+ `test/features/journal/passport_golden_test.dart` | 视觉基准（Windows 参考环境） | `flutter test --tags golden` | CI 5 文件 / 18 用例 / 20 张基准 |
+| Integration | `integration_test/`（当前不存在） | 真机/模拟器冒烟：首启→专注→结算→重启恢复 | `flutter test integration_test/... -d <device>` | pubspec 已有依赖；**未测/无基线** |
+| Manual | `test/features/journal/journal_{visual_preview,screen_preview,evidence_capture}_test.dart` | 截图/证据工具，默认空跑 | `flutter test --tags manual --dart-define=JOURNAL_*=true` | 目标打 `manual` tag，CI 排除 |
+
+- 规模（2026-12-25 实测）：128 个 dart 测试文件（含 helpers/support/fixtures）；非 Golden **745 passed**（6m20s 冷，Windows）；Golden **18 passed**（2m51s 冷，Windows）。
+- 静态门禁：`flutter analyze` 0 issue（冷 152.8s）；`dart format --set-exit-if-changed` 518 文件 0 变更（7.0s）；`dart run tool/check_layers.dart` ok；`fn_scan` 26 个函数 >150 行（告警不阻断）。
+
+## 2. 测试选择映射（改 X 跑哪些测试）
+
+> 不启用启发式 `--changed`（DX 计划已评估不启用）；按改动类型选最小相关集，提交前再跑全量非 Golden。
+
+| 改动类型 | 先跑（相关） | 提交前 | 备注 |
+|---|---|---|---|
+| domain 纯逻辑/模型 | `flutter test test/domain/<相关>_test.dart` | `flutter test --exclude-tags golden` | 改共享模型/引擎跑全量 domain |
+| data schema/迁移 | `flutter test test/data/database_test.dart test/data/focus_store_test.dart test/data/focus_store_parity_test.dart test/data/seed_test.dart` | 全量非 Golden | 迁移用例覆盖 v1→v11 |
+| 内容 JSON/ARB | `dart run tool/i18n.dart`、`dart run tool/i18n.dart check-content`、`flutter gen-l10n`、`dart run tool/i18n.dart pseudo`；`flutter test test/data/catalog_test.dart test/data/content_overlay_test.dart test/features/i18n_overflow_test.dart` | 全量非 Golden + Golden（locale） | 生成物同提交；不手改 |
+| provider/数据入口 | `flutter test test/data test/app` | 全量非 Golden | 跑 `check_layers` |
+| overlay | `flutter test test/core/overlay_controller_test.dart test/app/overlay_stage_test.dart test/features/navigation_test.dart` | 全量非 Golden + Golden | 转场视觉 |
+| map/globe | `flutter test test/shared/map test/features/explore/globe_*_test.dart test/features/explore/explore_flow_test.dart test/features/focus_session/focus_flow_test.dart` | 全量非 Golden + Golden | `globe_transition_golden_test`、`locale_golden_test`、`visual_baseline_test` |
+| home | `flutter test test/features/home test/features/navigation_test.dart` | 全量非 Golden | 3.6s 定时重建见 B7 |
+| explore | `flutter test test/features/explore test/shared/map test/data/catalog_test.dart` | 全量非 Golden + Golden | `locale_golden_test`、`globe_transition_golden_test` |
+| schedule | `flutter test test/domain/recurrence_rule_test.dart test/domain/plan_occurrence_expander_test.dart test/domain/plan_item_split_test.dart test/domain/timeline_layout_test.dart test/domain/occurrence_packing_test.dart test/domain/quick_schedule_parser_test.dart test/domain/plan_reminder_planner_test.dart test/features/schedule test/app/notification_bootstrap_test.dart` | 全量非 Golden + Golden | `schedule_golden_test` |
+| journal | `flutter test test/domain/journal_*_test.dart test/features/journal test/data/journal_repository_test.dart` | 全量非 Golden + Golden | `passport_golden_test`；3 个手动预览见 §4 |
+| party | `flutter test test/features/party test/shared/party_*_test.dart test/domain/party_model_test.dart` | 全量非 Golden | 合影/队友标记 |
+| focus_session | `flutter test test/features/focus_session test/domain/focus_timer_engine_test.dart test/domain/settlement_engine_test.dart test/domain/trek_progress_engine_test.dart test/data/focus_store_test.dart` | 全量非 Golden + Golden | 快照/结算链路 |
+| settlement | `flutter test test/features/settlement test/domain/settlement_engine_test.dart test/shared/poster_actions_test.dart` | 全量非 Golden + Golden | 海报 `visual_baseline_test` |
+| settings | `flutter test test/features/settings test/data/focus_store_test.dart test/data/focus_tag_archive_test.dart test/app/app_locale_test.dart` | 全量非 Golden | 设置读改写见 B6 |
+| store | `flutter test test/features/store test/data/focus_store_test.dart` | 全量非 Golden | IAP 为本地 demo |
+| onboarding | `flutter test test/features/onboarding_flow_test.dart test/app/onboarding_host_test.dart test/data/seed_test.dart` | 全量非 Golden | — |
+| app 壳/路由/主题 | `flutter test test/app test/features/navigation_test.dart test/core/widgets/bottom_nav_test.dart test/theme/design_tokens_test.dart` | 全量非 Golden + Golden | `locale_golden_test`、`visual_baseline_test` |
+| web | `cd web && npm ci && npx tsc --noEmit && npm run build`；`node web/scripts/sync-data.mjs && git diff --exit-code -- web/lib/data` | 同上 + CI | 冻结期只跟随数据 |
+| route_proxy | `cd server/route_proxy && npx tsc --noEmit`；`node --test`（B10b 后） | CI | 止损/加固见 B10 |
+| tools | `node --check tools/*.mjs tools/*.js` | CI | 当前 `tools/geo.test.mjs` 引用已删除的 `src/utils/geo.ts`，已失效（B2 删除；route_proxy geo 单测在 B10b 补） |
+| CI/门禁 | `node tool/run_gates.mjs --skip-builds` | 全量 | 见 §7 |
+
+## 3. 覆盖率基线（2026-12-25 实测）与 ratchet
+
+测量命令：`cd focustrail_flutter && flutter test --coverage --exclude-tags golden`（745 用例全绿，6m21.6s，Windows 冷编译）。
+
+| 口径 | 覆盖率 | 命中/可执行行 | 文件数 | 说明 |
+|---|---|---|---|---|
+| 整体 | **63.2%** | 28,193 / 44,606 | 363 | 含生成物；lcov 只统计被测试 import 的文件（363/381 手写文件），真实整体略低 |
+| 手写（剔除 `l10n/generated`、`*.g.dart`） | **75.5%** | 24,302 / 32,173 | 358 | — |
+| domain | **88.6%** | 4,883 / 5,514 | 65 | 历史 README 的 94.5% 未复现 |
+| app | 92.1% | — | — | 审计 §25 口径 |
+| core | 83.2% | — | — | — |
+| features | 75.7% | — | — | — |
+| data（不含 `.g.dart`） | 66.9% | — | — | 含生成物 41.3% |
+| shared | 49.4% | — | — | 地图/绘画/结伴 |
+| l10n 生成物 | 31.1% | — | — | 不纳入 ratchet |
+
+- domain 低覆盖文件（审计 §25）：`settlement_result` 3.7%、`trail_moment` 4.3%、`plan_occurrence_override` 24.4%、`plan_item` 31.3%、`plan_occurrence` 55.7%、`recurrence_rule` 62.7%、`journal_stats_aggregator` 71.9%、`focus_timer_engine` 75.9%（多为纯数据模型/构造器）。
+- **ratchet 策略**（ADR-0009）：domain 行覆盖不低于基线；建议初始 floor **88.0%**（留 0.6pp 测量波动），之后只升不降；不设全局 90% 硬阈值。
+- **diff coverage**：优先检查变更行（domain/data/core/shared 新增/修改行），建议目标 ≥80%；初期告警，稳定后对 domain 变更行阻断。实现见 B5b（新增 `tool/check_coverage.mjs`，命令示例 `node tool/check_coverage.mjs --min-domain=88.0`）。
+- 不刷数字：不为达标写无断言测试；纯模型/构造器不强制补测；优先服务层与回归高风险路径。
+
+## 4. 手动测试与 `manual` tag
+
+当前 3 个 `JOURNAL_*` 测试默认直接 return（CI 中空跑通过）：
+
+| 文件 | 门控 | 产物目录 |
+|---|---|---|
+| `test/features/journal/journal_visual_preview_test.dart` | `--dart-define=JOURNAL_PREVIEW=true` | `test/features/journal/journal-preview/` |
+| `test/features/journal/journal_screen_preview_test.dart` | `--dart-define=JOURNAL_SCREEN_PREVIEW=true` | `test/features/journal/journal-screen-preview/` |
+| `test/features/journal/journal_evidence_capture_test.dart` | `--dart-define=JOURNAL_EVIDENCE=true` | `test/features/journal/journal-evidence/` |
+
+目标（B5a，ADR-0010）：
+1. 3 个文件加 `@Tags(<String>['manual'])`；`dart_test.yaml` 声明 `manual` tag（当前只声明 `golden`）。
+2. CI 默认 `flutter test --coverage --exclude-tags golden,manual`；本地按需 `flutter test --tags manual --dart-define=JOURNAL_PREVIEW=true`。
+3. 43 张手动 PNG（约 4.4 MB）保留为验收证据或后续清理；不参与 CI 回归。
+
+## 5. Integration 冒烟
+
+- 现状：无 `integration_test/` 目录；`pubspec.yaml` 已有 `integration_test` 依赖；持久化/迁移/真机行为无自动化（Web 预览内存态不持久化）。
+- 目标（B5d）：新增 1 条冒烟 `integration_test/app_smoke_test.dart`：首启（seed）→ 首页 → 探索选路线 → 出发配置 → 专注（短时长）→ 结算 → 保存旅记 → 重启 App → 验证状态恢复。
+- 运行：`flutter test integration_test/app_smoke_test.dart -d <device>`；无设备环境时作为手动/定时任务，不阻塞 PR。
+- 状态：**未测/无基线**（需设备/模拟器）。
+
+## 6. Golden 更新政策与失败产物
+
+- 参考环境：**Windows**；CI `golden-regression` job 跑 `flutter test --tags golden`（5 个 `@Tags('golden')` 文件：`test/golden/` 4 个 + `test/features/journal/passport_golden_test.dart`；18 用例 / 20 张基准）。
+- 资产：63 张 PNG = 20 张 CI 基准 + 43 张手动预览/证据（`journal-evidence` 2.2 MB、`journal-preview` 1.5 MB、`journal-screen-preview` 0.7 MB）。
+- 更新政策：只有确认视觉变更是预期时才更新基准；命令 `flutter test --update-goldens --tags golden`（Windows 参考环境）；golden 变更与代码同提交，并在 PR 说明原因；**不为了 CI 变绿盲目更新**；不删除 CI golden 来省时间（编译成本在 App 代码，不在 golden 数量）。
+- 失败产物路径：**`test/**/failures/`**（覆盖 `test/golden/failures/` 与 `test/features/journal/failures/` 等所有 golden 测试）。当前 CI 只上传 `focustrail_flutter/test/golden/failures/`，漏掉 `passport_golden_test.dart` 的 `test/features/journal/failures/`；B5a 改为上传 `focustrail_flutter/test/**/failures/`。
+- 手动预览目录（`journal-preview` / `journal-screen-preview` / `journal-evidence` / `passport-golden`）是基准/证据资产，不是失败产物。
+
+## 7. 门禁命令速查
+
+在 `focustrail_flutter/` 下：
+
+```bash
+node tool/run_gates.mjs --smoke        # 日常快速验证（3 个文件）
+node tool/run_gates.mjs --skip-builds  # 提交前全量（测试 + golden，不构建）
+node tool/run_gates.mjs                # 发布前全量（含 Web/APK 构建）
+dart run tool/check_layers.dart        # 分层边界
+dart run tool/fn_scan.dart --max-lines=150 --top=20   # 大函数告警
+flutter test --exclude-tags golden     # 全量非 Golden
+flutter test --tags golden             # Golden（Windows 参考）
+```
+
+- 不要并发跑两个 `flutter test` / `flutter build`（`.dart_tool` 构建锁）。
+- 非 Windows：用 `FOCUSTRAIL_FLUTTER_SDK` 指定 3.47.9 SDK，直接执行 `flutter analyze` / `flutter test`；`run_gates.mjs` 当前 Windows-only（B11b 跨平台化）。
+- CI：`.github/workflows/flutter-ci.yml` 5 job（analyze/test、Windows golden、web 构建、Android debug APK、iOS no-codesign）；web/server/tools CI 待补（B2/B10）。
+
+## 8. 未测/无基线
+
+- 构建耗时、包体大小、运行时帧率/内存、冷启动时间。
+- 真机/模拟器 integration 测试、持久化与迁移真机验证。
+- route_proxy 线上配额/日志实测、API 契约测试。
+- AI Agent 任务成功率、回归缺陷数（需建立任务日志）。

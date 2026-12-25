@@ -1,7 +1,6 @@
 # explore（探索）
 
-对应 Web：`src/components/ExploreMapView.tsx`、`src/components/RouteDetailSheet.tsx`、
-`src/components/ElevationProfile.tsx`（Phase 4 交付）。
+对应设计原型：`design-demo/index.html` 的探索页；旧 React 版组件已删除，不是当前工程。
 
 ## 边界
 
@@ -12,12 +11,13 @@
 
 ## 依赖
 
-- 只通过 `app/providers.dart` 读取目录/treks/settings/unlock，通过
+- 只通过 `data/providers.dart` 读取目录/treks/settings/unlock，通过
   `FocusStore.selectOrResumeRoute` / `restartCompletedRoute` 写 trek。
 - 地图统一使用 `shared/map/trail_map.dart`，不直接使用 `maplibre_gl`。
 
 ## 3D 地球（路线 A）
 
+- 子模块说明见 [globe/README.md](globe/README.md)。
 - `globe/` 是探索页写实地球的 Flutter 原生分层实现：球体 shader、云 / 大气、
   极光 / 行星带 / 尘粒、星场 / 星云 / 流星、外晕 / 暗角、NE 50m 国界 / 海岸线 + 大洲大洋标签。
 - 产品入口：`explore_map_shell.dart`。A7 起：
@@ -36,7 +36,7 @@
 - 特性开关：`--dart-define=EXPLORE_CINEMATIC_V1=false` 回退纯平面（`kExploreCinematicV1`）。
 - `?globePoc=1` 仍保留为同参对拍入口（支持 `lat/lon/dist/sun/sunLat/lighting/clouds/aurora/rings/borders/labels`）。
 - 进度、偏差与后续批次见 `docs/explore-globe-route-a-fidelity-plan.md` / `docs/explore-cinematic-globe-migration-plan.md`；
-  对拍基准帧与每批报告在 `docs/globe-baseline/`，A7 交接与 Pin 卡报告见 `a7-report.md`。
+  对拍基准帧与每批报告在 `docs/globe-baseline/`，A7 交接与 Pin 卡报告见 `docs/globe-baseline/a7-report.md`。
 
 ## 已知偏差
 
