@@ -53,6 +53,8 @@ web/.preview.log
 
 # 一次性探针 / 临时产物（不入库；见 i18n 计划的 W0）
 *_probe.dart
+# 例外：lib 内被正式 import 的条件导入实现（如 a7_probe.dart）
+!focustrail_flutter/lib/**/*_probe.dart
 flutter_ver.txt
 analyze_out.txt
 _arb_delete.txt
