@@ -3738,6 +3738,436 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get motionOverlayPartySettle => '结伴合影';
+
+  @override
+  String get exploreGlobeLightingLabel => '昼夜模式';
+
+  @override
+  String get exploreGlobeLightingDay => '日间';
+
+  @override
+  String get exploreGlobeLightingFusion => '融合';
+
+  @override
+  String get exploreGlobeLightingNight => '夜间';
+
+  @override
+  String get exploreGlobeBackToGlobal => '回到全球';
+
+  @override
+  String get exploreGlobeLabelAsia => '亚洲';
+
+  @override
+  String get exploreGlobeLabelEurope => '欧洲';
+
+  @override
+  String get exploreGlobeLabelAfrica => '非洲';
+
+  @override
+  String get exploreGlobeLabelNorthAmerica => '北美洲';
+
+  @override
+  String get exploreGlobeLabelSouthAmerica => '南美洲';
+
+  @override
+  String get exploreGlobeLabelOceania => '大洋洲';
+
+  @override
+  String get exploreGlobeLabelAntarctica => '南极洲';
+
+  @override
+  String get exploreGlobeLabelPacific => '太平洋';
+
+  @override
+  String get exploreGlobeLabelAtlantic => '大西洋';
+
+  @override
+  String get exploreGlobeLabelIndian => '印度洋';
+
+  @override
+  String get archiveDevMockTitle => '模拟数据';
+
+  @override
+  String get archiveDevMockHint => '仅调试可见 · 不写入数据库';
+
+  @override
+  String archiveDevMockActive(int count) {
+    return '已填充 $count 条模拟记录';
+  }
+
+  @override
+  String get archiveDevMockFill => '填充模拟数据';
+
+  @override
+  String get archiveDevMockClear => '一键清除';
+
+  @override
+  String get journalPassportCoverTitle => '专注山径贴纸集';
+
+  @override
+  String journalPassportCoverSubtitle(String rank, int claimed, int total) {
+    return '$rank · 已点亮 $claimed / $total 枚';
+  }
+
+  @override
+  String get journalPassportStatsTitle => '山行足迹记录';
+
+  @override
+  String journalPassportStatsLine(String hours, String km, int journals) {
+    return '专注 ${hours}h · 徒步 $km km · 手记 $journals 篇';
+  }
+
+  @override
+  String journalPassportClaimableReminder(int count) {
+    return '有 $count 枚山径贴纸已达标可揭开';
+  }
+
+  @override
+  String get journalPassportGoReveal => '去揭开';
+
+  @override
+  String journalPassportDirectoryTitle(int total) {
+    return '$total 枚贴纸页码目录';
+  }
+
+  @override
+  String get journalPassportDirectoryHint => '点击行翻至对应内页';
+
+  @override
+  String get journalPassportDirectoryUnlockTag => '· 可解锁';
+
+  @override
+  String get journalPassportFooterMotto => '记录走过的路，而非考核自己';
+
+  @override
+  String get journalPassportCoverLabel => '扉页';
+
+  @override
+  String journalPassportCoverPageCounter(String total, String label) {
+    return '01 / $total · $label';
+  }
+
+  @override
+  String get journalPassportChapter1Code => 'DOMAIN A · 01';
+
+  @override
+  String get journalPassportChapter1Short => '专注深度';
+
+  @override
+  String get journalPassportChapter1Title => '启程与心境';
+
+  @override
+  String get journalPassportChapter1Note => '专注本身就是旅行，慢慢走也很好。';
+
+  @override
+  String get journalPassportChapter2Code => 'DOMAIN A & B';
+
+  @override
+  String get journalPassportChapter2Short => '深林初行';
+
+  @override
+  String get journalPassportChapter2Title => '深林与步履';
+
+  @override
+  String get journalPassportChapter2Note => '穿过林间光影，每一步都算数。';
+
+  @override
+  String get journalPassportChapter3Code => 'DOMAIN B · 02';
+
+  @override
+  String get journalPassportChapter3Short => '节律晨昏';
+
+  @override
+  String get journalPassportChapter3Title => '晨昏与节律';
+
+  @override
+  String get journalPassportChapter3Note => '保持松弛而持久的节律，不赶时间。';
+
+  @override
+  String get journalPassportChapter4Code => 'DOMAIN C · 03';
+
+  @override
+  String get journalPassportChapter4Short => '路线探索';
+
+  @override
+  String get journalPassportChapter4Title => '山脊与里程';
+
+  @override
+  String get journalPassportChapter4Note => '翻过山脊，每一条小径都有回响。';
+
+  @override
+  String get journalPassportChapter5Code => 'DOMAIN C & D';
+
+  @override
+  String get journalPassportChapter5Short => '远行奇遇';
+
+  @override
+  String get journalPassportChapter5Title => '远方与奇遇';
+
+  @override
+  String get journalPassportChapter5Note => '偶遇山间信件，记下不期而遇的惊喜。';
+
+  @override
+  String get journalPassportChapter6Code => 'DOMAIN D · 04';
+
+  @override
+  String get journalPassportChapter6Short => '收藏手记';
+
+  @override
+  String get journalPassportChapter6Title => '行囊与拾光';
+
+  @override
+  String get journalPassportChapter6Note => '把走过的山径与光影，温柔收进册页。';
+
+  @override
+  String get journalPassportTapToUnlock => '点击解锁贴纸';
+
+  @override
+  String journalPassportPageCounter(String page, String total) {
+    return '$page / $total';
+  }
+
+  @override
+  String get journalPassportActionCover => '扉页目录';
+
+  @override
+  String journalPassportActionPending(int count) {
+    return '待解锁 ($count)';
+  }
+
+  @override
+  String get journalPassportActionStudio => '去创作台';
+
+  @override
+  String get journalPassportActionSavePage => '存此页';
+
+  @override
+  String get journalPassportActionSaving => '导出中';
+
+  @override
+  String get journalPassportDetailLockedHint => '达成条件后可揭开彩色贴纸';
+
+  @override
+  String get journalPassportDetailHint => '滑动贴纸可体验 3D 视差、闪光与反光';
+
+  @override
+  String journalPassportDetailProgress(
+    String current,
+    int target,
+    String unit,
+  ) {
+    return '当前进度：$current / $target $unit';
+  }
+
+  @override
+  String journalPassportClaimedOn(String date) {
+    return '已收录 $date';
+  }
+
+  @override
+  String journalPassportRewardTitle(String label) {
+    return '附赠：$label';
+  }
+
+  @override
+  String get journalPassportClaimReveal => '揭开贴纸并收录';
+
+  @override
+  String get journalPassportGoJournal => '去记录手账';
+
+  @override
+  String get journalPassportUseReward => '去创作台使用';
+
+  @override
+  String get journalPassportExportSticker => '导出单图 PNG';
+
+  @override
+  String journalPassportStickerExported(String title) {
+    return '已导出透明底贴纸「$title.png」';
+  }
+
+  @override
+  String get journalPassportCloseDetail => '关闭详情';
+
+  @override
+  String get journalPassportRewardPaper => '画纸';
+
+  @override
+  String get journalPassportRewardSticker => '贴纸';
+
+  @override
+  String journalPassportClaimSuccess(String title) {
+    return '已揭开并收录「$title」';
+  }
+
+  @override
+  String get journalPassportRhythmFirstDay => '首日';
+
+  @override
+  String get journalPassportRhythmFirstWeek => '首周';
+
+  @override
+  String get journalPassportRhythmFirstMonth => '首月';
+
+  @override
+  String get journalPassportRhythmMidTerm => '中期';
+
+  @override
+  String get journalPassportRhythmLongTerm => '长线';
+
+  @override
+  String get journalPassportUnitSessions => '次专注';
+
+  @override
+  String get journalPassportUnitMinutes => '分钟';
+
+  @override
+  String get journalPassportUnitZeroDistractSessions => '次零分心';
+
+  @override
+  String get journalPassportUnitDays => '天';
+
+  @override
+  String get journalPassportUnitDawnSessions => '次晨行';
+
+  @override
+  String get journalPassportUnitNightSessions => '次夜行';
+
+  @override
+  String get journalPassportUnitRoutes => '条路线';
+
+  @override
+  String get journalPassportUnitKilometers => '公里';
+
+  @override
+  String get journalPassportUnitRevisits => '次重访';
+
+  @override
+  String get journalPassportUnitRouteRuns => '次走完';
+
+  @override
+  String get journalPassportUnitStrokes => '条笔迹';
+
+  @override
+  String get journalPassportUnitExports => '次导出';
+
+  @override
+  String get journalPassportUnitJournalPages => '篇手账';
+
+  @override
+  String get journalPassportUnitPhotos => '张照片';
+
+  @override
+  String get journalPassportRewardDaisyLabel => '手绘小雏菊贴纸';
+
+  @override
+  String get journalPassportRewardDaisyDesc => '明快暖黄花蕊的小雏菊插画贴纸，可在创作台使用';
+
+  @override
+  String get journalPassportRewardCyanotypeLabel => '星空蓝晒画纸';
+
+  @override
+  String get journalPassportRewardCyanotypeDesc => '深普鲁士蓝显影星点底纹，配金墨文字';
+
+  @override
+  String get journalPassportRewardBoardingPassLabel => '登机牌存根贴纸';
+
+  @override
+  String get journalPassportRewardBoardingPassDesc => '经典航班撕角存根，增添旅途叙事感';
+
+  @override
+  String get journalPassportRewardParchmentLabel => '羊皮航海图画纸';
+
+  @override
+  String get journalPassportRewardParchmentDesc => '带有经纬网格与羊皮肌理的限定底纸';
+
+  @override
+  String get journalPassportRewardStarOrbitLabel => '金色星轨徽章贴纸';
+
+  @override
+  String get journalPassportRewardStarOrbitDesc => '星环与赤色星点徽章，点亮压轴手账';
+
+  @override
+  String get journalPassportRewardPostPigeonLabel => '复古邮戳信鸽贴纸';
+
+  @override
+  String get journalPassportRewardPostPigeonDesc => '衔着航空信封的森林绿线描邮鸽贴纸';
+
+  @override
+  String get journalPassportRewardWaxSealLabel => '火漆蜡封贴纸';
+
+  @override
+  String get journalPassportRewardWaxSealDesc => '朱红复古火漆印章，可贴在手账边角';
+
+  @override
+  String get journalPassportRewardSakuraLabel => '樱花粉笺画纸';
+
+  @override
+  String get journalPassportRewardSakuraDesc => '温柔横线信笺质感，适合春樱与轻旅记';
+
+  @override
+  String get journalPassportFilterAria => '贴纸状态筛选';
+
+  @override
+  String journalPassportFilterAll(int count) {
+    return '全部 $count';
+  }
+
+  @override
+  String journalPassportFilterClaimable(int count) {
+    return '待揭 $count';
+  }
+
+  @override
+  String journalPassportFilterClaimed(int count) {
+    return '已收 $count';
+  }
+
+  @override
+  String journalPassportFilterLocked(int count) {
+    return '未解 $count';
+  }
+
+  @override
+  String get journalPassportEmptyFilter => '当前分类暂无贴纸';
+
+  @override
+  String get journalPassportShowAll => '显示全部';
+
+  @override
+  String get journalPassportTapToReveal => '点击揭开';
+
+  @override
+  String get journalPassportCollected => '已收录';
+
+  @override
+  String journalPassportStatsCompact(String hours, String km, int journals) {
+    return '${hours}h · ${km}km · $journals篇';
+  }
+
+  @override
+  String get journalPassportPreviousPage => '上一页';
+
+  @override
+  String get journalPassportNextPage => '下一页';
+
+  @override
+  String mapPinCount(int count) {
+    return '$count 条';
+  }
+
+  @override
+  String mapPinDistance(String km) {
+    return '$km km';
+  }
+
+  @override
+  String mapPinSemantics(String name, int count) {
+    return '查看 $name 的 $count 条徒步路线';
+  }
+
+  @override
+  String get mapAttributionLabel => '地图数据来源';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -7474,6 +7904,436 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get motionOverlayPartySettle => '結伴合影';
+
+  @override
+  String get exploreGlobeLightingLabel => '晝夜模式';
+
+  @override
+  String get exploreGlobeLightingDay => '日間';
+
+  @override
+  String get exploreGlobeLightingFusion => '融合';
+
+  @override
+  String get exploreGlobeLightingNight => '夜間';
+
+  @override
+  String get exploreGlobeBackToGlobal => '回到全球';
+
+  @override
+  String get exploreGlobeLabelAsia => '亞洲';
+
+  @override
+  String get exploreGlobeLabelEurope => '歐洲';
+
+  @override
+  String get exploreGlobeLabelAfrica => '非洲';
+
+  @override
+  String get exploreGlobeLabelNorthAmerica => '北美洲';
+
+  @override
+  String get exploreGlobeLabelSouthAmerica => '南美洲';
+
+  @override
+  String get exploreGlobeLabelOceania => '大洋洲';
+
+  @override
+  String get exploreGlobeLabelAntarctica => '南極洲';
+
+  @override
+  String get exploreGlobeLabelPacific => '太平洋';
+
+  @override
+  String get exploreGlobeLabelAtlantic => '大西洋';
+
+  @override
+  String get exploreGlobeLabelIndian => '印度洋';
+
+  @override
+  String get archiveDevMockTitle => '模擬資料';
+
+  @override
+  String get archiveDevMockHint => '僅偵錯可見 · 不寫入資料庫';
+
+  @override
+  String archiveDevMockActive(int count) {
+    return '已填入 $count 筆模擬記錄';
+  }
+
+  @override
+  String get archiveDevMockFill => '填入模擬資料';
+
+  @override
+  String get archiveDevMockClear => '一鍵清除';
+
+  @override
+  String get journalPassportCoverTitle => '專注山徑貼紙集';
+
+  @override
+  String journalPassportCoverSubtitle(String rank, int claimed, int total) {
+    return '$rank · 已點亮 $claimed / $total 枚';
+  }
+
+  @override
+  String get journalPassportStatsTitle => '山行足跡紀錄';
+
+  @override
+  String journalPassportStatsLine(String hours, String km, int journals) {
+    return '專注 ${hours}h · 徒步 $km km · 手記 $journals 篇';
+  }
+
+  @override
+  String journalPassportClaimableReminder(int count) {
+    return '有 $count 枚山徑貼紙已達標可揭開';
+  }
+
+  @override
+  String get journalPassportGoReveal => '去揭開';
+
+  @override
+  String journalPassportDirectoryTitle(int total) {
+    return '$total 枚貼紙頁碼目錄';
+  }
+
+  @override
+  String get journalPassportDirectoryHint => '點按列翻至對應內頁';
+
+  @override
+  String get journalPassportDirectoryUnlockTag => '· 可解鎖';
+
+  @override
+  String get journalPassportFooterMotto => '記錄走過的路，而非考核自己';
+
+  @override
+  String get journalPassportCoverLabel => '扉頁';
+
+  @override
+  String journalPassportCoverPageCounter(String total, String label) {
+    return '01 / $total · $label';
+  }
+
+  @override
+  String get journalPassportChapter1Code => 'DOMAIN A · 01';
+
+  @override
+  String get journalPassportChapter1Short => '專注深度';
+
+  @override
+  String get journalPassportChapter1Title => '啟程與心境';
+
+  @override
+  String get journalPassportChapter1Note => '專注本身就是旅行，慢慢走也很好。';
+
+  @override
+  String get journalPassportChapter2Code => 'DOMAIN A & B';
+
+  @override
+  String get journalPassportChapter2Short => '深林初行';
+
+  @override
+  String get journalPassportChapter2Title => '深林與步履';
+
+  @override
+  String get journalPassportChapter2Note => '穿過林間光影，每一步都算數。';
+
+  @override
+  String get journalPassportChapter3Code => 'DOMAIN B · 02';
+
+  @override
+  String get journalPassportChapter3Short => '節律晨昏';
+
+  @override
+  String get journalPassportChapter3Title => '晨昏與節律';
+
+  @override
+  String get journalPassportChapter3Note => '保持鬆弛而持久的節律，不趕時間。';
+
+  @override
+  String get journalPassportChapter4Code => 'DOMAIN C · 03';
+
+  @override
+  String get journalPassportChapter4Short => '路線探索';
+
+  @override
+  String get journalPassportChapter4Title => '山脊與里程';
+
+  @override
+  String get journalPassportChapter4Note => '翻過山脊，每一條小徑都有迴響。';
+
+  @override
+  String get journalPassportChapter5Code => 'DOMAIN C & D';
+
+  @override
+  String get journalPassportChapter5Short => '遠行奇遇';
+
+  @override
+  String get journalPassportChapter5Title => '遠方與奇遇';
+
+  @override
+  String get journalPassportChapter5Note => '偶遇山間信件，記下不期而遇的驚喜。';
+
+  @override
+  String get journalPassportChapter6Code => 'DOMAIN D · 04';
+
+  @override
+  String get journalPassportChapter6Short => '收藏手記';
+
+  @override
+  String get journalPassportChapter6Title => '行囊與拾光';
+
+  @override
+  String get journalPassportChapter6Note => '把走過的山徑與光影，溫柔收進冊頁。';
+
+  @override
+  String get journalPassportTapToUnlock => '點按解鎖貼紙';
+
+  @override
+  String journalPassportPageCounter(String page, String total) {
+    return '$page / $total';
+  }
+
+  @override
+  String get journalPassportActionCover => '扉頁目錄';
+
+  @override
+  String journalPassportActionPending(int count) {
+    return '待解鎖 ($count)';
+  }
+
+  @override
+  String get journalPassportActionStudio => '去創作台';
+
+  @override
+  String get journalPassportActionSavePage => '儲存此頁';
+
+  @override
+  String get journalPassportActionSaving => '匯出中';
+
+  @override
+  String get journalPassportDetailLockedHint => '達成條件後可揭開彩色貼紙';
+
+  @override
+  String get journalPassportDetailHint => '滑動貼紙可體驗 3D 視差、閃光與反光';
+
+  @override
+  String journalPassportDetailProgress(
+    String current,
+    int target,
+    String unit,
+  ) {
+    return '目前進度：$current / $target $unit';
+  }
+
+  @override
+  String journalPassportClaimedOn(String date) {
+    return '已收錄 $date';
+  }
+
+  @override
+  String journalPassportRewardTitle(String label) {
+    return '附贈：$label';
+  }
+
+  @override
+  String get journalPassportClaimReveal => '揭開貼紙並收錄';
+
+  @override
+  String get journalPassportGoJournal => '去記錄手帳';
+
+  @override
+  String get journalPassportUseReward => '去創作台使用';
+
+  @override
+  String get journalPassportExportSticker => '匯出單圖 PNG';
+
+  @override
+  String journalPassportStickerExported(String title) {
+    return '已匯出透明底貼紙「$title.png」';
+  }
+
+  @override
+  String get journalPassportCloseDetail => '關閉詳情';
+
+  @override
+  String get journalPassportRewardPaper => '畫紙';
+
+  @override
+  String get journalPassportRewardSticker => '貼紙';
+
+  @override
+  String journalPassportClaimSuccess(String title) {
+    return '已揭開並收錄「$title」';
+  }
+
+  @override
+  String get journalPassportRhythmFirstDay => '首日';
+
+  @override
+  String get journalPassportRhythmFirstWeek => '首週';
+
+  @override
+  String get journalPassportRhythmFirstMonth => '首月';
+
+  @override
+  String get journalPassportRhythmMidTerm => '中期';
+
+  @override
+  String get journalPassportRhythmLongTerm => '長線';
+
+  @override
+  String get journalPassportUnitSessions => '次專注';
+
+  @override
+  String get journalPassportUnitMinutes => '分鐘';
+
+  @override
+  String get journalPassportUnitZeroDistractSessions => '次零分心';
+
+  @override
+  String get journalPassportUnitDays => '天';
+
+  @override
+  String get journalPassportUnitDawnSessions => '次晨行';
+
+  @override
+  String get journalPassportUnitNightSessions => '次夜行';
+
+  @override
+  String get journalPassportUnitRoutes => '條路線';
+
+  @override
+  String get journalPassportUnitKilometers => '公里';
+
+  @override
+  String get journalPassportUnitRevisits => '次重訪';
+
+  @override
+  String get journalPassportUnitRouteRuns => '次走完';
+
+  @override
+  String get journalPassportUnitStrokes => '條筆跡';
+
+  @override
+  String get journalPassportUnitExports => '次匯出';
+
+  @override
+  String get journalPassportUnitJournalPages => '篇手帳';
+
+  @override
+  String get journalPassportUnitPhotos => '張照片';
+
+  @override
+  String get journalPassportRewardDaisyLabel => '手繪小雛菊貼紙';
+
+  @override
+  String get journalPassportRewardDaisyDesc => '明快暖黃花蕊的小雛菊插畫貼紙，可在創作台使用';
+
+  @override
+  String get journalPassportRewardCyanotypeLabel => '星空藍曬畫紙';
+
+  @override
+  String get journalPassportRewardCyanotypeDesc => '深普魯士藍顯影星點底紋，配金墨文字';
+
+  @override
+  String get journalPassportRewardBoardingPassLabel => '登機牌存根貼紙';
+
+  @override
+  String get journalPassportRewardBoardingPassDesc => '經典航班撕角存根，增添旅途敘事感';
+
+  @override
+  String get journalPassportRewardParchmentLabel => '羊皮航海圖畫紙';
+
+  @override
+  String get journalPassportRewardParchmentDesc => '帶有經緯網格與羊皮肌理的限定底紙';
+
+  @override
+  String get journalPassportRewardStarOrbitLabel => '金色星軌徽章貼紙';
+
+  @override
+  String get journalPassportRewardStarOrbitDesc => '星環與赤色星點徽章，點亮壓軸手帳';
+
+  @override
+  String get journalPassportRewardPostPigeonLabel => '復古郵戳信鴿貼紙';
+
+  @override
+  String get journalPassportRewardPostPigeonDesc => '銜著航空信封的森林綠線描郵鴿貼紙';
+
+  @override
+  String get journalPassportRewardWaxSealLabel => '火漆蠟封貼紙';
+
+  @override
+  String get journalPassportRewardWaxSealDesc => '朱紅復古火漆印章，可貼在手帳邊角';
+
+  @override
+  String get journalPassportRewardSakuraLabel => '櫻花粉箋畫紙';
+
+  @override
+  String get journalPassportRewardSakuraDesc => '溫柔橫線信箋質感，適合春櫻與輕旅記';
+
+  @override
+  String get journalPassportFilterAria => '貼紙狀態篩選';
+
+  @override
+  String journalPassportFilterAll(int count) {
+    return '全部 $count';
+  }
+
+  @override
+  String journalPassportFilterClaimable(int count) {
+    return '待揭 $count';
+  }
+
+  @override
+  String journalPassportFilterClaimed(int count) {
+    return '已收 $count';
+  }
+
+  @override
+  String journalPassportFilterLocked(int count) {
+    return '未解 $count';
+  }
+
+  @override
+  String get journalPassportEmptyFilter => '目前分類暫無貼紙';
+
+  @override
+  String get journalPassportShowAll => '顯示全部';
+
+  @override
+  String get journalPassportTapToReveal => '點擊揭開';
+
+  @override
+  String get journalPassportCollected => '已收錄';
+
+  @override
+  String journalPassportStatsCompact(String hours, String km, int journals) {
+    return '${hours}h · ${km}km · $journals篇';
+  }
+
+  @override
+  String get journalPassportPreviousPage => '上一頁';
+
+  @override
+  String get journalPassportNextPage => '下一頁';
+
+  @override
+  String mapPinCount(int count) {
+    return '$count 條';
+  }
+
+  @override
+  String mapPinDistance(String km) {
+    return '$km km';
+  }
+
+  @override
+  String mapPinSemantics(String name, int count) {
+    return '查看 $name 的 $count 條徒步路線';
+  }
+
+  @override
+  String get mapAttributionLabel => '地圖資料來源';
 }
 
 /// The translations for Chinese (`zh_XA`).
@@ -11223,4 +12083,436 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get motionOverlayPartySettle => '⟦结伴合影·⟧';
+
+  @override
+  String get exploreGlobeLightingLabel => '⟦昼夜模式·⟧';
+
+  @override
+  String get exploreGlobeLightingDay => '⟦日间·⟧';
+
+  @override
+  String get exploreGlobeLightingFusion => '⟦融合·⟧';
+
+  @override
+  String get exploreGlobeLightingNight => '⟦夜间·⟧';
+
+  @override
+  String get exploreGlobeBackToGlobal => '⟦回到全球·⟧';
+
+  @override
+  String get exploreGlobeLabelAsia => '⟦亚洲·⟧';
+
+  @override
+  String get exploreGlobeLabelEurope => '⟦欧洲·⟧';
+
+  @override
+  String get exploreGlobeLabelAfrica => '⟦非洲·⟧';
+
+  @override
+  String get exploreGlobeLabelNorthAmerica => '⟦北美洲·⟧';
+
+  @override
+  String get exploreGlobeLabelSouthAmerica => '⟦南美洲·⟧';
+
+  @override
+  String get exploreGlobeLabelOceania => '⟦大洋洲·⟧';
+
+  @override
+  String get exploreGlobeLabelAntarctica => '⟦南极洲·⟧';
+
+  @override
+  String get exploreGlobeLabelPacific => '⟦太平洋·⟧';
+
+  @override
+  String get exploreGlobeLabelAtlantic => '⟦大西洋·⟧';
+
+  @override
+  String get exploreGlobeLabelIndian => '⟦印度洋·⟧';
+
+  @override
+  String get archiveDevMockTitle => '⟦模拟数据·⟧';
+
+  @override
+  String get archiveDevMockHint => '⟦仅调试可见 · 不写入数据库·····⟧';
+
+  @override
+  String archiveDevMockActive(int count) {
+    return '⟦已填充 $count 条模拟记录······⟧';
+  }
+
+  @override
+  String get archiveDevMockFill => '⟦填充模拟数据··⟧';
+
+  @override
+  String get archiveDevMockClear => '⟦一键清除·⟧';
+
+  @override
+  String get journalPassportCoverTitle => '⟦专注山径贴纸集··⟧';
+
+  @override
+  String journalPassportCoverSubtitle(String rank, int claimed, int total) {
+    return '⟦$rank · 已点亮 $claimed / $total 枚············⟧';
+  }
+
+  @override
+  String get journalPassportStatsTitle => '⟦山行足迹记录··⟧';
+
+  @override
+  String journalPassportStatsLine(String hours, String km, int journals) {
+    return '⟦专注 ${hours}h · 徒步 $km km · 手记 $journals 篇···············⟧';
+  }
+
+  @override
+  String journalPassportClaimableReminder(int count) {
+    return '⟦有 $count 枚山径贴纸已达标可揭开·······⟧';
+  }
+
+  @override
+  String get journalPassportGoReveal => '⟦去揭开·⟧';
+
+  @override
+  String journalPassportDirectoryTitle(int total) {
+    return '⟦$total 枚贴纸页码目录·····⟧';
+  }
+
+  @override
+  String get journalPassportDirectoryHint => '⟦点击行翻至对应内页···⟧';
+
+  @override
+  String get journalPassportDirectoryUnlockTag => '⟦· 可解锁··⟧';
+
+  @override
+  String get journalPassportFooterMotto => '⟦记录走过的路，而非考核自己·····⟧';
+
+  @override
+  String get journalPassportCoverLabel => '⟦扉页·⟧';
+
+  @override
+  String journalPassportCoverPageCounter(String total, String label) {
+    return '⟦01 / $total · $label········⟧';
+  }
+
+  @override
+  String get journalPassportChapter1Code => '⟦DÓMÁÍÑ Á · 01·····⟧';
+
+  @override
+  String get journalPassportChapter1Short => '⟦专注深度·⟧';
+
+  @override
+  String get journalPassportChapter1Title => '⟦启程与心境··⟧';
+
+  @override
+  String get journalPassportChapter1Note => '⟦专注本身就是旅行，慢慢走也很好。······⟧';
+
+  @override
+  String get journalPassportChapter2Code => '⟦DÓMÁÍÑ Á & B····⟧';
+
+  @override
+  String get journalPassportChapter2Short => '⟦深林初行·⟧';
+
+  @override
+  String get journalPassportChapter2Title => '⟦深林与步履··⟧';
+
+  @override
+  String get journalPassportChapter2Note => '⟦穿过林间光影，每一步都算数。·····⟧';
+
+  @override
+  String get journalPassportChapter3Code => '⟦DÓMÁÍÑ B · 02·····⟧';
+
+  @override
+  String get journalPassportChapter3Short => '⟦节律晨昏·⟧';
+
+  @override
+  String get journalPassportChapter3Title => '⟦晨昏与节律··⟧';
+
+  @override
+  String get journalPassportChapter3Note => '⟦保持松弛而持久的节律，不赶时间。······⟧';
+
+  @override
+  String get journalPassportChapter4Code => '⟦DÓMÁÍÑ Ç · 03·····⟧';
+
+  @override
+  String get journalPassportChapter4Short => '⟦路线探索·⟧';
+
+  @override
+  String get journalPassportChapter4Title => '⟦山脊与里程··⟧';
+
+  @override
+  String get journalPassportChapter4Note => '⟦翻过山脊，每一条小径都有回响。·····⟧';
+
+  @override
+  String get journalPassportChapter5Code => '⟦DÓMÁÍÑ Ç & D····⟧';
+
+  @override
+  String get journalPassportChapter5Short => '⟦远行奇遇·⟧';
+
+  @override
+  String get journalPassportChapter5Title => '⟦远方与奇遇··⟧';
+
+  @override
+  String get journalPassportChapter5Note => '⟦偶遇山间信件，记下不期而遇的惊喜。······⟧';
+
+  @override
+  String get journalPassportChapter6Code => '⟦DÓMÁÍÑ D · 04·····⟧';
+
+  @override
+  String get journalPassportChapter6Short => '⟦收藏手记·⟧';
+
+  @override
+  String get journalPassportChapter6Title => '⟦行囊与拾光··⟧';
+
+  @override
+  String get journalPassportChapter6Note => '⟦把走过的山径与光影，温柔收进册页。······⟧';
+
+  @override
+  String get journalPassportTapToUnlock => '⟦点击解锁贴纸··⟧';
+
+  @override
+  String journalPassportPageCounter(String page, String total) {
+    return '⟦$page / $total······⟧';
+  }
+
+  @override
+  String get journalPassportActionCover => '⟦扉页目录·⟧';
+
+  @override
+  String journalPassportActionPending(int count) {
+    return '⟦待解锁 ($count)·····⟧';
+  }
+
+  @override
+  String get journalPassportActionStudio => '⟦去创作台·⟧';
+
+  @override
+  String get journalPassportActionSavePage => '⟦存此页·⟧';
+
+  @override
+  String get journalPassportActionSaving => '⟦导出中·⟧';
+
+  @override
+  String get journalPassportDetailLockedHint => '⟦达成条件后可揭开彩色贴纸····⟧';
+
+  @override
+  String get journalPassportDetailHint => '⟦滑动贴纸可体验 3D 视差、闪光与反光·······⟧';
+
+  @override
+  String journalPassportDetailProgress(
+    String current,
+    int target,
+    String unit,
+  ) {
+    return '⟦当前进度：$current / $target $unit···········⟧';
+  }
+
+  @override
+  String journalPassportClaimedOn(String date) {
+    return '⟦已收录 $date····⟧';
+  }
+
+  @override
+  String journalPassportRewardTitle(String label) {
+    return '⟦附赠：$label····⟧';
+  }
+
+  @override
+  String get journalPassportClaimReveal => '⟦揭开贴纸并收录··⟧';
+
+  @override
+  String get journalPassportGoJournal => '⟦去记录手账··⟧';
+
+  @override
+  String get journalPassportUseReward => '⟦去创作台使用··⟧';
+
+  @override
+  String get journalPassportExportSticker => '⟦导出单图 PÑG···⟧';
+
+  @override
+  String journalPassportStickerExported(String title) {
+    return '⟦已导出透明底贴纸「$title.pñg」·······⟧';
+  }
+
+  @override
+  String get journalPassportCloseDetail => '⟦关闭详情·⟧';
+
+  @override
+  String get journalPassportRewardPaper => '⟦画纸·⟧';
+
+  @override
+  String get journalPassportRewardSticker => '⟦贴纸·⟧';
+
+  @override
+  String journalPassportClaimSuccess(String title) {
+    return '⟦已揭开并收录「$title」·····⟧';
+  }
+
+  @override
+  String get journalPassportRhythmFirstDay => '⟦首日·⟧';
+
+  @override
+  String get journalPassportRhythmFirstWeek => '⟦首周·⟧';
+
+  @override
+  String get journalPassportRhythmFirstMonth => '⟦首月·⟧';
+
+  @override
+  String get journalPassportRhythmMidTerm => '⟦中期·⟧';
+
+  @override
+  String get journalPassportRhythmLongTerm => '⟦长线·⟧';
+
+  @override
+  String get journalPassportUnitSessions => '⟦次专注·⟧';
+
+  @override
+  String get journalPassportUnitMinutes => '⟦分钟·⟧';
+
+  @override
+  String get journalPassportUnitZeroDistractSessions => '⟦次零分心·⟧';
+
+  @override
+  String get journalPassportUnitDays => '⟦天⟧';
+
+  @override
+  String get journalPassportUnitDawnSessions => '⟦次晨行·⟧';
+
+  @override
+  String get journalPassportUnitNightSessions => '⟦次夜行·⟧';
+
+  @override
+  String get journalPassportUnitRoutes => '⟦条路线·⟧';
+
+  @override
+  String get journalPassportUnitKilometers => '⟦公里·⟧';
+
+  @override
+  String get journalPassportUnitRevisits => '⟦次重访·⟧';
+
+  @override
+  String get journalPassportUnitRouteRuns => '⟦次走完·⟧';
+
+  @override
+  String get journalPassportUnitStrokes => '⟦条笔迹·⟧';
+
+  @override
+  String get journalPassportUnitExports => '⟦次导出·⟧';
+
+  @override
+  String get journalPassportUnitJournalPages => '⟦篇手账·⟧';
+
+  @override
+  String get journalPassportUnitPhotos => '⟦张照片·⟧';
+
+  @override
+  String get journalPassportRewardDaisyLabel => '⟦手绘小雏菊贴纸··⟧';
+
+  @override
+  String get journalPassportRewardDaisyDesc =>
+      '⟦明快暖黄花蕊的小雏菊插画贴纸，可在创作台使用········⟧';
+
+  @override
+  String get journalPassportRewardCyanotypeLabel => '⟦星空蓝晒画纸··⟧';
+
+  @override
+  String get journalPassportRewardCyanotypeDesc => '⟦深普鲁士蓝显影星点底纹，配金墨文字······⟧';
+
+  @override
+  String get journalPassportRewardBoardingPassLabel => '⟦登机牌存根贴纸··⟧';
+
+  @override
+  String get journalPassportRewardBoardingPassDesc =>
+      '⟦经典航班撕角存根，增添旅途叙事感······⟧';
+
+  @override
+  String get journalPassportRewardParchmentLabel => '⟦羊皮航海图画纸··⟧';
+
+  @override
+  String get journalPassportRewardParchmentDesc => '⟦带有经纬网格与羊皮肌理的限定底纸······⟧';
+
+  @override
+  String get journalPassportRewardStarOrbitLabel => '⟦金色星轨徽章贴纸···⟧';
+
+  @override
+  String get journalPassportRewardStarOrbitDesc => '⟦星环与赤色星点徽章，点亮压轴手账······⟧';
+
+  @override
+  String get journalPassportRewardPostPigeonLabel => '⟦复古邮戳信鸽贴纸···⟧';
+
+  @override
+  String get journalPassportRewardPostPigeonDesc => '⟦衔着航空信封的森林绿线描邮鸽贴纸······⟧';
+
+  @override
+  String get journalPassportRewardWaxSealLabel => '⟦火漆蜡封贴纸··⟧';
+
+  @override
+  String get journalPassportRewardWaxSealDesc => '⟦朱红复古火漆印章，可贴在手账边角······⟧';
+
+  @override
+  String get journalPassportRewardSakuraLabel => '⟦樱花粉笺画纸··⟧';
+
+  @override
+  String get journalPassportRewardSakuraDesc => '⟦温柔横线信笺质感，适合春樱与轻旅记······⟧';
+
+  @override
+  String get journalPassportFilterAria => '⟦贴纸状态筛选··⟧';
+
+  @override
+  String journalPassportFilterAll(int count) {
+    return '⟦全部 $count····⟧';
+  }
+
+  @override
+  String journalPassportFilterClaimable(int count) {
+    return '⟦待揭 $count····⟧';
+  }
+
+  @override
+  String journalPassportFilterClaimed(int count) {
+    return '⟦已收 $count····⟧';
+  }
+
+  @override
+  String journalPassportFilterLocked(int count) {
+    return '⟦未解 $count····⟧';
+  }
+
+  @override
+  String get journalPassportEmptyFilter => '⟦当前分类暂无贴纸···⟧';
+
+  @override
+  String get journalPassportShowAll => '⟦显示全部·⟧';
+
+  @override
+  String get journalPassportTapToReveal => '⟦点击揭开·⟧';
+
+  @override
+  String get journalPassportCollected => '⟦已收录·⟧';
+
+  @override
+  String journalPassportStatsCompact(String hours, String km, int journals) {
+    return '⟦${hours}h · ${km}km · $journals篇···········⟧';
+  }
+
+  @override
+  String get journalPassportPreviousPage => '⟦上一页·⟧';
+
+  @override
+  String get journalPassportNextPage => '⟦下一页·⟧';
+
+  @override
+  String mapPinCount(int count) {
+    return '⟦$count 条···⟧';
+  }
+
+  @override
+  String mapPinDistance(String km) {
+    return '⟦$km km··⟧';
+  }
+
+  @override
+  String mapPinSemantics(String name, int count) {
+    return '⟦查看 $name 的 $count 条徒步路线·········⟧';
+  }
+
+  @override
+  String get mapAttributionLabel => '⟦地图数据来源··⟧';
 }

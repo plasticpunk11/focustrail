@@ -3750,4 +3750,434 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get motionOverlayPartySettle => 'パーティー結果';
+
+  @override
+  String get exploreGlobeLightingLabel => '昼夜モード';
+
+  @override
+  String get exploreGlobeLightingDay => '昼';
+
+  @override
+  String get exploreGlobeLightingFusion => '融合';
+
+  @override
+  String get exploreGlobeLightingNight => '夜';
+
+  @override
+  String get exploreGlobeBackToGlobal => '地球に戻る';
+
+  @override
+  String get exploreGlobeLabelAsia => 'アジア';
+
+  @override
+  String get exploreGlobeLabelEurope => 'ヨーロッパ';
+
+  @override
+  String get exploreGlobeLabelAfrica => 'アフリカ';
+
+  @override
+  String get exploreGlobeLabelNorthAmerica => '北アメリカ';
+
+  @override
+  String get exploreGlobeLabelSouthAmerica => '南アメリカ';
+
+  @override
+  String get exploreGlobeLabelOceania => 'オセアニア';
+
+  @override
+  String get exploreGlobeLabelAntarctica => '南極';
+
+  @override
+  String get exploreGlobeLabelPacific => '太平洋';
+
+  @override
+  String get exploreGlobeLabelAtlantic => '大西洋';
+
+  @override
+  String get exploreGlobeLabelIndian => 'インド洋';
+
+  @override
+  String get archiveDevMockTitle => 'モックデータ';
+
+  @override
+  String get archiveDevMockHint => 'デバッグ時のみ表示 · DB には書き込みません';
+
+  @override
+  String archiveDevMockActive(int count) {
+    return '$count 件のモックデータを読み込み済み';
+  }
+
+  @override
+  String get archiveDevMockFill => 'モックデータを入れる';
+
+  @override
+  String get archiveDevMockClear => '一括クリア';
+
+  @override
+  String get journalPassportCoverTitle => '集中山径シールブック';
+
+  @override
+  String journalPassportCoverSubtitle(String rank, int claimed, int total) {
+    return '$rank · $claimed / $total 枚点灯';
+  }
+
+  @override
+  String get journalPassportStatsTitle => '山行の足あと記録';
+
+  @override
+  String journalPassportStatsLine(String hours, String km, int journals) {
+    return '集中 ${hours}h · 徒歩 $km km · 手記 $journals 篇';
+  }
+
+  @override
+  String journalPassportClaimableReminder(int count) {
+    return '$count 枚の山径シールが解放可能になりました';
+  }
+
+  @override
+  String get journalPassportGoReveal => 'はがす';
+
+  @override
+  String journalPassportDirectoryTitle(int total) {
+    return '全 $total 枚シールページ目次';
+  }
+
+  @override
+  String get journalPassportDirectoryHint => '行をタップして該当ページへ';
+
+  @override
+  String get journalPassportDirectoryUnlockTag => '· 解放可能';
+
+  @override
+  String get journalPassportFooterMotto => '歩いた道を記す。自分を採点しない。';
+
+  @override
+  String get journalPassportCoverLabel => '扉';
+
+  @override
+  String journalPassportCoverPageCounter(String total, String label) {
+    return '01 / $total · $label';
+  }
+
+  @override
+  String get journalPassportChapter1Code => 'DOMAIN A · 01';
+
+  @override
+  String get journalPassportChapter1Short => '集中の深さ';
+
+  @override
+  String get journalPassportChapter1Title => '旅立ちと心';
+
+  @override
+  String get journalPassportChapter1Note => '集中そのものが旅。ゆっくり歩けばいい。';
+
+  @override
+  String get journalPassportChapter2Code => 'DOMAIN A & B';
+
+  @override
+  String get journalPassportChapter2Short => '深い森へ';
+
+  @override
+  String get journalPassportChapter2Title => '深い森と足あと';
+
+  @override
+  String get journalPassportChapter2Note => '森の光の中を抜けて。一歩一歩が確かなもの。';
+
+  @override
+  String get journalPassportChapter3Code => 'DOMAIN B · 02';
+
+  @override
+  String get journalPassportChapter3Short => '朝と夕のリズム';
+
+  @override
+  String get journalPassportChapter3Title => '朝昏とリズム';
+
+  @override
+  String get journalPassportChapter3Note => 'ゆるやかで続くリズムを。急がなくていい。';
+
+  @override
+  String get journalPassportChapter4Code => 'DOMAIN C · 03';
+
+  @override
+  String get journalPassportChapter4Short => 'ルート探索';
+
+  @override
+  String get journalPassportChapter4Title => '尾根と距離';
+
+  @override
+  String get journalPassportChapter4Note => '尾根を越えれば、どの小道にも響きがある。';
+
+  @override
+  String get journalPassportChapter5Code => 'DOMAIN C & D';
+
+  @override
+  String get journalPassportChapter5Short => '遠くの出会い';
+
+  @override
+  String get journalPassportChapter5Title => '遠方と出会い';
+
+  @override
+  String get journalPassportChapter5Note => '山で出会った手紙。思いがけない驚きを書き留めよう。';
+
+  @override
+  String get journalPassportChapter6Code => 'DOMAIN D · 04';
+
+  @override
+  String get journalPassportChapter6Short => '手記コレクション';
+
+  @override
+  String get journalPassportChapter6Title => '旅袋と光集め';
+
+  @override
+  String get journalPassportChapter6Note => '歩いた山径と光を、そっとページにしまう。';
+
+  @override
+  String get journalPassportTapToUnlock => 'タップしてはがす';
+
+  @override
+  String journalPassportPageCounter(String page, String total) {
+    return '$page / $total';
+  }
+
+  @override
+  String get journalPassportActionCover => '目次';
+
+  @override
+  String journalPassportActionPending(int count) {
+    return '解放待ち ($count)';
+  }
+
+  @override
+  String get journalPassportActionStudio => '創作台へ';
+
+  @override
+  String get journalPassportActionSavePage => 'このページを保存';
+
+  @override
+  String get journalPassportActionSaving => '書き出し中';
+
+  @override
+  String get journalPassportDetailLockedHint => '条件を達成するとカラーシールが現れます';
+
+  @override
+  String get journalPassportDetailHint => 'シールをなぞると 3D 視差と光沢を楽しめます';
+
+  @override
+  String journalPassportDetailProgress(
+    String current,
+    int target,
+    String unit,
+  ) {
+    return '現在の進捗：$current / $target $unit';
+  }
+
+  @override
+  String journalPassportClaimedOn(String date) {
+    return '$date に収録';
+  }
+
+  @override
+  String journalPassportRewardTitle(String label) {
+    return '特典：$label';
+  }
+
+  @override
+  String get journalPassportClaimReveal => 'シールをはがして収録';
+
+  @override
+  String get journalPassportGoJournal => '手記を書きに行く';
+
+  @override
+  String get journalPassportUseReward => '創作台で使う';
+
+  @override
+  String get journalPassportExportSticker => 'シール PNG を書き出す';
+
+  @override
+  String journalPassportStickerExported(String title) {
+    return '透過背景シール「$title.png」を書き出しました';
+  }
+
+  @override
+  String get journalPassportCloseDetail => '詳細を閉じる';
+
+  @override
+  String get journalPassportRewardPaper => '画紙';
+
+  @override
+  String get journalPassportRewardSticker => 'シール';
+
+  @override
+  String journalPassportClaimSuccess(String title) {
+    return '「$title」をはがして収録しました';
+  }
+
+  @override
+  String get journalPassportRhythmFirstDay => '初日';
+
+  @override
+  String get journalPassportRhythmFirstWeek => '初週';
+
+  @override
+  String get journalPassportRhythmFirstMonth => '初月';
+
+  @override
+  String get journalPassportRhythmMidTerm => '中期';
+
+  @override
+  String get journalPassportRhythmLongTerm => '長期';
+
+  @override
+  String get journalPassportUnitSessions => '回集中';
+
+  @override
+  String get journalPassportUnitMinutes => '分';
+
+  @override
+  String get journalPassportUnitZeroDistractSessions => '回分心ゼロ';
+
+  @override
+  String get journalPassportUnitDays => '日';
+
+  @override
+  String get journalPassportUnitDawnSessions => '回朝の集中';
+
+  @override
+  String get journalPassportUnitNightSessions => '回夜の集中';
+
+  @override
+  String get journalPassportUnitRoutes => 'ルート';
+
+  @override
+  String get journalPassportUnitKilometers => 'km';
+
+  @override
+  String get journalPassportUnitRevisits => '回リピート';
+
+  @override
+  String get journalPassportUnitRouteRuns => '回完走';
+
+  @override
+  String get journalPassportUnitStrokes => '本のストローク';
+
+  @override
+  String get journalPassportUnitExports => '回書き出し';
+
+  @override
+  String get journalPassportUnitJournalPages => '篇の手記';
+
+  @override
+  String get journalPassportUnitPhotos => '枚の写真';
+
+  @override
+  String get journalPassportRewardDaisyLabel => '手描きデイジーシール';
+
+  @override
+  String get journalPassportRewardDaisyDesc => '明るい黄色い花芯のデイジーシール。創作台で使えます';
+
+  @override
+  String get journalPassportRewardCyanotypeLabel => '星空シアノタイプ画紙';
+
+  @override
+  String get journalPassportRewardCyanotypeDesc => '深いプルシアンブルーに星の点描、金インクの文字';
+
+  @override
+  String get journalPassportRewardBoardingPassLabel => '搭乗券半券シール';
+
+  @override
+  String get journalPassportRewardBoardingPassDesc => 'クラシックな搭乗券の半券。旅の物語性を添えます';
+
+  @override
+  String get journalPassportRewardParchmentLabel => '羊皮紙の海図画紙';
+
+  @override
+  String get journalPassportRewardParchmentDesc => '経緯線の格子と羊皮紙の質感を備えた限定画紙';
+
+  @override
+  String get journalPassportRewardStarOrbitLabel => '金色の星軌バッジシール';
+
+  @override
+  String get journalPassportRewardStarOrbitDesc => '星の環と赤い星点のバッジ。手記の主役になります';
+
+  @override
+  String get journalPassportRewardPostPigeonLabel => 'ヴィンテージ消印の鳩シール';
+
+  @override
+  String get journalPassportRewardPostPigeonDesc => '航空便の封筒をくわえた森緑の線画の鳩シール';
+
+  @override
+  String get journalPassportRewardWaxSealLabel => '封蝋シール';
+
+  @override
+  String get journalPassportRewardWaxSealDesc => '朱色のレトロな封蝋印。手記の端に貼れます';
+
+  @override
+  String get journalPassportRewardSakuraLabel => '桜色の便箋画紙';
+
+  @override
+  String get journalPassportRewardSakuraDesc => 'やさしい罫線の便箋。春の桜と軽やかな旅の記録に';
+
+  @override
+  String get journalPassportFilterAria => 'シール状態フィルター';
+
+  @override
+  String journalPassportFilterAll(int count) {
+    return 'すべて $count';
+  }
+
+  @override
+  String journalPassportFilterClaimable(int count) {
+    return '未開封 $count';
+  }
+
+  @override
+  String journalPassportFilterClaimed(int count) {
+    return '収集済み $count';
+  }
+
+  @override
+  String journalPassportFilterLocked(int count) {
+    return '未達成 $count';
+  }
+
+  @override
+  String get journalPassportEmptyFilter => 'この分類にシールはありません';
+
+  @override
+  String get journalPassportShowAll => 'すべて表示';
+
+  @override
+  String get journalPassportTapToReveal => 'タップして開封';
+
+  @override
+  String get journalPassportCollected => '収録済み';
+
+  @override
+  String journalPassportStatsCompact(String hours, String km, int journals) {
+    return '${hours}h · ${km}km · $journals 篇';
+  }
+
+  @override
+  String get journalPassportPreviousPage => '前のページ';
+
+  @override
+  String get journalPassportNextPage => '次のページ';
+
+  @override
+  String mapPinCount(int count) {
+    return '$count 件';
+  }
+
+  @override
+  String mapPinDistance(String km) {
+    return '$km km';
+  }
+
+  @override
+  String mapPinSemantics(String name, int count) {
+    return '$name のハイキングルート $count 件を表示';
+  }
+
+  @override
+  String get mapAttributionLabel => '地図データの出典';
 }

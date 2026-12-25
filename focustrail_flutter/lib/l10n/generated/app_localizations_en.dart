@@ -3859,4 +3859,460 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get motionOverlayPartySettle => 'Party summary';
+
+  @override
+  String get exploreGlobeLightingLabel => 'Day / night mode';
+
+  @override
+  String get exploreGlobeLightingDay => 'Day';
+
+  @override
+  String get exploreGlobeLightingFusion => 'Blend';
+
+  @override
+  String get exploreGlobeLightingNight => 'Night';
+
+  @override
+  String get exploreGlobeBackToGlobal => 'Back to globe';
+
+  @override
+  String get exploreGlobeLabelAsia => 'ASIA';
+
+  @override
+  String get exploreGlobeLabelEurope => 'EUROPE';
+
+  @override
+  String get exploreGlobeLabelAfrica => 'AFRICA';
+
+  @override
+  String get exploreGlobeLabelNorthAmerica => 'NORTH AMERICA';
+
+  @override
+  String get exploreGlobeLabelSouthAmerica => 'SOUTH AMERICA';
+
+  @override
+  String get exploreGlobeLabelOceania => 'OCEANIA';
+
+  @override
+  String get exploreGlobeLabelAntarctica => 'ANTARCTICA';
+
+  @override
+  String get exploreGlobeLabelPacific => 'PACIFIC';
+
+  @override
+  String get exploreGlobeLabelAtlantic => 'ATLANTIC';
+
+  @override
+  String get exploreGlobeLabelIndian => 'INDIAN OCEAN';
+
+  @override
+  String get archiveDevMockTitle => 'Mock data';
+
+  @override
+  String get archiveDevMockHint => 'Debug only · never written to the database';
+
+  @override
+  String archiveDevMockActive(int count) {
+    return '$count mock sessions loaded';
+  }
+
+  @override
+  String get archiveDevMockFill => 'Fill mock data';
+
+  @override
+  String get archiveDevMockClear => 'Clear all';
+
+  @override
+  String get journalPassportCoverTitle => 'Mountain Trail Sticker Book';
+
+  @override
+  String journalPassportCoverSubtitle(String rank, int claimed, int total) {
+    return '$rank · $claimed / $total lit';
+  }
+
+  @override
+  String get journalPassportStatsTitle => 'Trail Footprints';
+
+  @override
+  String journalPassportStatsLine(String hours, String km, int journals) {
+    return 'Focus ${hours}h · Hiked $km km · $journals journal pages';
+  }
+
+  @override
+  String journalPassportClaimableReminder(int count) {
+    return '$count trail stickers are ready to reveal';
+  }
+
+  @override
+  String get journalPassportGoReveal => 'Reveal';
+
+  @override
+  String journalPassportDirectoryTitle(int total) {
+    return '$total-sticker page index';
+  }
+
+  @override
+  String get journalPassportDirectoryHint => 'Tap a row to open its page';
+
+  @override
+  String get journalPassportDirectoryUnlockTag => '· Ready';
+
+  @override
+  String get journalPassportFooterMotto =>
+      'Record the path you walked, not a test of yourself';
+
+  @override
+  String get journalPassportCoverLabel => 'Cover';
+
+  @override
+  String journalPassportCoverPageCounter(String total, String label) {
+    return '01 / $total · $label';
+  }
+
+  @override
+  String get journalPassportChapter1Code => 'DOMAIN A · 01';
+
+  @override
+  String get journalPassportChapter1Short => 'Focus Depth';
+
+  @override
+  String get journalPassportChapter1Title => 'Setting Out';
+
+  @override
+  String get journalPassportChapter1Note =>
+      'Focus itself is the journey — take your time.';
+
+  @override
+  String get journalPassportChapter2Code => 'DOMAIN A & B';
+
+  @override
+  String get journalPassportChapter2Short => 'First Forest Steps';
+
+  @override
+  String get journalPassportChapter2Title => 'Forest & Footsteps';
+
+  @override
+  String get journalPassportChapter2Note =>
+      'Through the forest light, every step counts.';
+
+  @override
+  String get journalPassportChapter3Code => 'DOMAIN B · 02';
+
+  @override
+  String get journalPassportChapter3Short => 'Dawn & Dusk';
+
+  @override
+  String get journalPassportChapter3Title => 'Dawn, Dusk & Rhythm';
+
+  @override
+  String get journalPassportChapter3Note =>
+      'Keep a relaxed, lasting rhythm — there is no rush.';
+
+  @override
+  String get journalPassportChapter4Code => 'DOMAIN C · 03';
+
+  @override
+  String get journalPassportChapter4Short => 'Route Explorer';
+
+  @override
+  String get journalPassportChapter4Title => 'Ridges & Miles';
+
+  @override
+  String get journalPassportChapter4Note =>
+      'Cross the ridge; every path has an echo.';
+
+  @override
+  String get journalPassportChapter5Code => 'DOMAIN C & D';
+
+  @override
+  String get journalPassportChapter5Short => 'Far & Found';
+
+  @override
+  String get journalPassportChapter5Title => 'Faraway Encounters';
+
+  @override
+  String get journalPassportChapter5Note =>
+      'Notes found on the trail — mark each unexpected delight.';
+
+  @override
+  String get journalPassportChapter6Code => 'DOMAIN D · 04';
+
+  @override
+  String get journalPassportChapter6Short => 'Keepsakes';
+
+  @override
+  String get journalPassportChapter6Title => 'Pack & Gatherings';
+
+  @override
+  String get journalPassportChapter6Note =>
+      'Gently tuck the trails and light into these pages.';
+
+  @override
+  String get journalPassportTapToUnlock => 'Tap to reveal';
+
+  @override
+  String journalPassportPageCounter(String page, String total) {
+    return '$page / $total';
+  }
+
+  @override
+  String get journalPassportActionCover => 'Page index';
+
+  @override
+  String journalPassportActionPending(int count) {
+    return 'Ready ($count)';
+  }
+
+  @override
+  String get journalPassportActionStudio => 'Open studio';
+
+  @override
+  String get journalPassportActionSavePage => 'Save page';
+
+  @override
+  String get journalPassportActionSaving => 'Saving';
+
+  @override
+  String get journalPassportDetailLockedHint =>
+      'Reach the goal to reveal the color sticker';
+
+  @override
+  String get journalPassportDetailHint =>
+      'Move over the sticker to feel the 3D parallax and foil shine';
+
+  @override
+  String journalPassportDetailProgress(
+    String current,
+    int target,
+    String unit,
+  ) {
+    return 'Progress: $current / $target $unit';
+  }
+
+  @override
+  String journalPassportClaimedOn(String date) {
+    return 'Claimed on $date';
+  }
+
+  @override
+  String journalPassportRewardTitle(String label) {
+    return 'Bonus: $label';
+  }
+
+  @override
+  String get journalPassportClaimReveal => 'Reveal & collect';
+
+  @override
+  String get journalPassportGoJournal => 'Write a journal page';
+
+  @override
+  String get journalPassportUseReward => 'Use in studio';
+
+  @override
+  String get journalPassportExportSticker => 'Export sticker PNG';
+
+  @override
+  String journalPassportStickerExported(String title) {
+    return 'Exported transparent sticker \"$title.png\"';
+  }
+
+  @override
+  String get journalPassportCloseDetail => 'Close details';
+
+  @override
+  String get journalPassportRewardPaper => 'Paper';
+
+  @override
+  String get journalPassportRewardSticker => 'Sticker';
+
+  @override
+  String journalPassportClaimSuccess(String title) {
+    return 'Revealed and collected \"$title\"';
+  }
+
+  @override
+  String get journalPassportRhythmFirstDay => 'Day 1';
+
+  @override
+  String get journalPassportRhythmFirstWeek => 'Week 1';
+
+  @override
+  String get journalPassportRhythmFirstMonth => 'Month 1';
+
+  @override
+  String get journalPassportRhythmMidTerm => 'Mid-term';
+
+  @override
+  String get journalPassportRhythmLongTerm => 'Long term';
+
+  @override
+  String get journalPassportUnitSessions => 'sessions';
+
+  @override
+  String get journalPassportUnitMinutes => 'min';
+
+  @override
+  String get journalPassportUnitZeroDistractSessions =>
+      'distraction-free sessions';
+
+  @override
+  String get journalPassportUnitDays => 'days';
+
+  @override
+  String get journalPassportUnitDawnSessions => 'dawn sessions';
+
+  @override
+  String get journalPassportUnitNightSessions => 'night sessions';
+
+  @override
+  String get journalPassportUnitRoutes => 'routes';
+
+  @override
+  String get journalPassportUnitKilometers => 'km';
+
+  @override
+  String get journalPassportUnitRevisits => 'repeats';
+
+  @override
+  String get journalPassportUnitRouteRuns => 'runs';
+
+  @override
+  String get journalPassportUnitStrokes => 'strokes';
+
+  @override
+  String get journalPassportUnitExports => 'exports';
+
+  @override
+  String get journalPassportUnitJournalPages => 'pages';
+
+  @override
+  String get journalPassportUnitPhotos => 'photos';
+
+  @override
+  String get journalPassportRewardDaisyLabel => 'Hand-drawn Daisy Sticker';
+
+  @override
+  String get journalPassportRewardDaisyDesc =>
+      'A bright daisy sticker with a warm yellow center, usable in the studio';
+
+  @override
+  String get journalPassportRewardCyanotypeLabel => 'Starry Cyanotype Paper';
+
+  @override
+  String get journalPassportRewardCyanotypeDesc =>
+      'Deep Prussian blue with starlight dots and gold-ink lettering';
+
+  @override
+  String get journalPassportRewardBoardingPassLabel =>
+      'Boarding Pass Stub Sticker';
+
+  @override
+  String get journalPassportRewardBoardingPassDesc =>
+      'A classic torn flight stub that adds a sense of journey';
+
+  @override
+  String get journalPassportRewardParchmentLabel => 'Parchment Chart Paper';
+
+  @override
+  String get journalPassportRewardParchmentDesc =>
+      'Limited paper with a lat-long grid and parchment texture';
+
+  @override
+  String get journalPassportRewardStarOrbitLabel => 'Golden Star Orbit Sticker';
+
+  @override
+  String get journalPassportRewardStarOrbitDesc =>
+      'A starry orbit badge with red star points to finish your pages';
+
+  @override
+  String get journalPassportRewardPostPigeonLabel =>
+      'Vintage Postmark Pigeon Sticker';
+
+  @override
+  String get journalPassportRewardPostPigeonDesc =>
+      'A forest-green line-art pigeon carrying an airmail envelope';
+
+  @override
+  String get journalPassportRewardWaxSealLabel => 'Wax Seal Sticker';
+
+  @override
+  String get journalPassportRewardWaxSealDesc =>
+      'A vermilion vintage wax seal for the corner of your page';
+
+  @override
+  String get journalPassportRewardSakuraLabel => 'Sakura Letter Paper';
+
+  @override
+  String get journalPassportRewardSakuraDesc =>
+      'Soft ruled letter paper for spring sakura and light travel notes';
+
+  @override
+  String get journalPassportFilterAria => 'Sticker status filter';
+
+  @override
+  String journalPassportFilterAll(int count) {
+    return 'All $count';
+  }
+
+  @override
+  String journalPassportFilterClaimable(int count) {
+    return 'To reveal $count';
+  }
+
+  @override
+  String journalPassportFilterClaimed(int count) {
+    return 'Collected $count';
+  }
+
+  @override
+  String journalPassportFilterLocked(int count) {
+    return 'Locked $count';
+  }
+
+  @override
+  String get journalPassportEmptyFilter => 'No stickers in this filter';
+
+  @override
+  String get journalPassportShowAll => 'Show all';
+
+  @override
+  String get journalPassportTapToReveal => 'Tap to reveal';
+
+  @override
+  String get journalPassportCollected => 'Collected';
+
+  @override
+  String journalPassportStatsCompact(String hours, String km, int journals) {
+    return '${hours}h · ${km}km · $journals pages';
+  }
+
+  @override
+  String get journalPassportPreviousPage => 'Previous page';
+
+  @override
+  String get journalPassportNextPage => 'Next page';
+
+  @override
+  String mapPinCount(int count) {
+    return '$count routes';
+  }
+
+  @override
+  String mapPinDistance(String km) {
+    return '$km km';
+  }
+
+  @override
+  String mapPinSemantics(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count routes',
+      one: '1 route',
+    );
+    return 'View $_temp0 in $name';
+  }
+
+  @override
+  String get mapAttributionLabel => 'Map data sources';
 }

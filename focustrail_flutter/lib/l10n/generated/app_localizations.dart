@@ -6560,6 +6560,774 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'结伴合影'**
   String get motionOverlayPartySettle;
+
+  /// No description provided for @exploreGlobeLightingLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'昼夜模式'**
+  String get exploreGlobeLightingLabel;
+
+  /// No description provided for @exploreGlobeLightingDay.
+  ///
+  /// In zh, this message translates to:
+  /// **'日间'**
+  String get exploreGlobeLightingDay;
+
+  /// No description provided for @exploreGlobeLightingFusion.
+  ///
+  /// In zh, this message translates to:
+  /// **'融合'**
+  String get exploreGlobeLightingFusion;
+
+  /// No description provided for @exploreGlobeLightingNight.
+  ///
+  /// In zh, this message translates to:
+  /// **'夜间'**
+  String get exploreGlobeLightingNight;
+
+  /// No description provided for @exploreGlobeBackToGlobal.
+  ///
+  /// In zh, this message translates to:
+  /// **'回到全球'**
+  String get exploreGlobeBackToGlobal;
+
+  /// No description provided for @exploreGlobeLabelAsia.
+  ///
+  /// In zh, this message translates to:
+  /// **'亚洲'**
+  String get exploreGlobeLabelAsia;
+
+  /// No description provided for @exploreGlobeLabelEurope.
+  ///
+  /// In zh, this message translates to:
+  /// **'欧洲'**
+  String get exploreGlobeLabelEurope;
+
+  /// No description provided for @exploreGlobeLabelAfrica.
+  ///
+  /// In zh, this message translates to:
+  /// **'非洲'**
+  String get exploreGlobeLabelAfrica;
+
+  /// No description provided for @exploreGlobeLabelNorthAmerica.
+  ///
+  /// In zh, this message translates to:
+  /// **'北美洲'**
+  String get exploreGlobeLabelNorthAmerica;
+
+  /// No description provided for @exploreGlobeLabelSouthAmerica.
+  ///
+  /// In zh, this message translates to:
+  /// **'南美洲'**
+  String get exploreGlobeLabelSouthAmerica;
+
+  /// No description provided for @exploreGlobeLabelOceania.
+  ///
+  /// In zh, this message translates to:
+  /// **'大洋洲'**
+  String get exploreGlobeLabelOceania;
+
+  /// No description provided for @exploreGlobeLabelAntarctica.
+  ///
+  /// In zh, this message translates to:
+  /// **'南极洲'**
+  String get exploreGlobeLabelAntarctica;
+
+  /// No description provided for @exploreGlobeLabelPacific.
+  ///
+  /// In zh, this message translates to:
+  /// **'太平洋'**
+  String get exploreGlobeLabelPacific;
+
+  /// No description provided for @exploreGlobeLabelAtlantic.
+  ///
+  /// In zh, this message translates to:
+  /// **'大西洋'**
+  String get exploreGlobeLabelAtlantic;
+
+  /// No description provided for @exploreGlobeLabelIndian.
+  ///
+  /// In zh, this message translates to:
+  /// **'印度洋'**
+  String get exploreGlobeLabelIndian;
+
+  /// No description provided for @archiveDevMockTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'模拟数据'**
+  String get archiveDevMockTitle;
+
+  /// No description provided for @archiveDevMockHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'仅调试可见 · 不写入数据库'**
+  String get archiveDevMockHint;
+
+  /// No description provided for @archiveDevMockActive.
+  ///
+  /// In zh, this message translates to:
+  /// **'已填充 {count} 条模拟记录'**
+  String archiveDevMockActive(int count);
+
+  /// No description provided for @archiveDevMockFill.
+  ///
+  /// In zh, this message translates to:
+  /// **'填充模拟数据'**
+  String get archiveDevMockFill;
+
+  /// No description provided for @archiveDevMockClear.
+  ///
+  /// In zh, this message translates to:
+  /// **'一键清除'**
+  String get archiveDevMockClear;
+
+  /// No description provided for @journalPassportCoverTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'专注山径贴纸集'**
+  String get journalPassportCoverTitle;
+
+  /// No description provided for @journalPassportCoverSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'{rank} · 已点亮 {claimed} / {total} 枚'**
+  String journalPassportCoverSubtitle(String rank, int claimed, int total);
+
+  /// No description provided for @journalPassportStatsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'山行足迹记录'**
+  String get journalPassportStatsTitle;
+
+  /// No description provided for @journalPassportStatsLine.
+  ///
+  /// In zh, this message translates to:
+  /// **'专注 {hours}h · 徒步 {km} km · 手记 {journals} 篇'**
+  String journalPassportStatsLine(String hours, String km, int journals);
+
+  /// No description provided for @journalPassportClaimableReminder.
+  ///
+  /// In zh, this message translates to:
+  /// **'有 {count} 枚山径贴纸已达标可揭开'**
+  String journalPassportClaimableReminder(int count);
+
+  /// No description provided for @journalPassportGoReveal.
+  ///
+  /// In zh, this message translates to:
+  /// **'去揭开'**
+  String get journalPassportGoReveal;
+
+  /// No description provided for @journalPassportDirectoryTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'{total} 枚贴纸页码目录'**
+  String journalPassportDirectoryTitle(int total);
+
+  /// No description provided for @journalPassportDirectoryHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'点击行翻至对应内页'**
+  String get journalPassportDirectoryHint;
+
+  /// No description provided for @journalPassportDirectoryUnlockTag.
+  ///
+  /// In zh, this message translates to:
+  /// **'· 可解锁'**
+  String get journalPassportDirectoryUnlockTag;
+
+  /// No description provided for @journalPassportFooterMotto.
+  ///
+  /// In zh, this message translates to:
+  /// **'记录走过的路，而非考核自己'**
+  String get journalPassportFooterMotto;
+
+  /// No description provided for @journalPassportCoverLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'扉页'**
+  String get journalPassportCoverLabel;
+
+  /// No description provided for @journalPassportCoverPageCounter.
+  ///
+  /// In zh, this message translates to:
+  /// **'01 / {total} · {label}'**
+  String journalPassportCoverPageCounter(String total, String label);
+
+  /// No description provided for @journalPassportChapter1Code.
+  ///
+  /// In zh, this message translates to:
+  /// **'DOMAIN A · 01'**
+  String get journalPassportChapter1Code;
+
+  /// No description provided for @journalPassportChapter1Short.
+  ///
+  /// In zh, this message translates to:
+  /// **'专注深度'**
+  String get journalPassportChapter1Short;
+
+  /// No description provided for @journalPassportChapter1Title.
+  ///
+  /// In zh, this message translates to:
+  /// **'启程与心境'**
+  String get journalPassportChapter1Title;
+
+  /// No description provided for @journalPassportChapter1Note.
+  ///
+  /// In zh, this message translates to:
+  /// **'专注本身就是旅行，慢慢走也很好。'**
+  String get journalPassportChapter1Note;
+
+  /// No description provided for @journalPassportChapter2Code.
+  ///
+  /// In zh, this message translates to:
+  /// **'DOMAIN A & B'**
+  String get journalPassportChapter2Code;
+
+  /// No description provided for @journalPassportChapter2Short.
+  ///
+  /// In zh, this message translates to:
+  /// **'深林初行'**
+  String get journalPassportChapter2Short;
+
+  /// No description provided for @journalPassportChapter2Title.
+  ///
+  /// In zh, this message translates to:
+  /// **'深林与步履'**
+  String get journalPassportChapter2Title;
+
+  /// No description provided for @journalPassportChapter2Note.
+  ///
+  /// In zh, this message translates to:
+  /// **'穿过林间光影，每一步都算数。'**
+  String get journalPassportChapter2Note;
+
+  /// No description provided for @journalPassportChapter3Code.
+  ///
+  /// In zh, this message translates to:
+  /// **'DOMAIN B · 02'**
+  String get journalPassportChapter3Code;
+
+  /// No description provided for @journalPassportChapter3Short.
+  ///
+  /// In zh, this message translates to:
+  /// **'节律晨昏'**
+  String get journalPassportChapter3Short;
+
+  /// No description provided for @journalPassportChapter3Title.
+  ///
+  /// In zh, this message translates to:
+  /// **'晨昏与节律'**
+  String get journalPassportChapter3Title;
+
+  /// No description provided for @journalPassportChapter3Note.
+  ///
+  /// In zh, this message translates to:
+  /// **'保持松弛而持久的节律，不赶时间。'**
+  String get journalPassportChapter3Note;
+
+  /// No description provided for @journalPassportChapter4Code.
+  ///
+  /// In zh, this message translates to:
+  /// **'DOMAIN C · 03'**
+  String get journalPassportChapter4Code;
+
+  /// No description provided for @journalPassportChapter4Short.
+  ///
+  /// In zh, this message translates to:
+  /// **'路线探索'**
+  String get journalPassportChapter4Short;
+
+  /// No description provided for @journalPassportChapter4Title.
+  ///
+  /// In zh, this message translates to:
+  /// **'山脊与里程'**
+  String get journalPassportChapter4Title;
+
+  /// No description provided for @journalPassportChapter4Note.
+  ///
+  /// In zh, this message translates to:
+  /// **'翻过山脊，每一条小径都有回响。'**
+  String get journalPassportChapter4Note;
+
+  /// No description provided for @journalPassportChapter5Code.
+  ///
+  /// In zh, this message translates to:
+  /// **'DOMAIN C & D'**
+  String get journalPassportChapter5Code;
+
+  /// No description provided for @journalPassportChapter5Short.
+  ///
+  /// In zh, this message translates to:
+  /// **'远行奇遇'**
+  String get journalPassportChapter5Short;
+
+  /// No description provided for @journalPassportChapter5Title.
+  ///
+  /// In zh, this message translates to:
+  /// **'远方与奇遇'**
+  String get journalPassportChapter5Title;
+
+  /// No description provided for @journalPassportChapter5Note.
+  ///
+  /// In zh, this message translates to:
+  /// **'偶遇山间信件，记下不期而遇的惊喜。'**
+  String get journalPassportChapter5Note;
+
+  /// No description provided for @journalPassportChapter6Code.
+  ///
+  /// In zh, this message translates to:
+  /// **'DOMAIN D · 04'**
+  String get journalPassportChapter6Code;
+
+  /// No description provided for @journalPassportChapter6Short.
+  ///
+  /// In zh, this message translates to:
+  /// **'收藏手记'**
+  String get journalPassportChapter6Short;
+
+  /// No description provided for @journalPassportChapter6Title.
+  ///
+  /// In zh, this message translates to:
+  /// **'行囊与拾光'**
+  String get journalPassportChapter6Title;
+
+  /// No description provided for @journalPassportChapter6Note.
+  ///
+  /// In zh, this message translates to:
+  /// **'把走过的山径与光影，温柔收进册页。'**
+  String get journalPassportChapter6Note;
+
+  /// No description provided for @journalPassportTapToUnlock.
+  ///
+  /// In zh, this message translates to:
+  /// **'点击解锁贴纸'**
+  String get journalPassportTapToUnlock;
+
+  /// No description provided for @journalPassportPageCounter.
+  ///
+  /// In zh, this message translates to:
+  /// **'{page} / {total}'**
+  String journalPassportPageCounter(String page, String total);
+
+  /// No description provided for @journalPassportActionCover.
+  ///
+  /// In zh, this message translates to:
+  /// **'扉页目录'**
+  String get journalPassportActionCover;
+
+  /// No description provided for @journalPassportActionPending.
+  ///
+  /// In zh, this message translates to:
+  /// **'待解锁 ({count})'**
+  String journalPassportActionPending(int count);
+
+  /// No description provided for @journalPassportActionStudio.
+  ///
+  /// In zh, this message translates to:
+  /// **'去创作台'**
+  String get journalPassportActionStudio;
+
+  /// No description provided for @journalPassportActionSavePage.
+  ///
+  /// In zh, this message translates to:
+  /// **'存此页'**
+  String get journalPassportActionSavePage;
+
+  /// No description provided for @journalPassportActionSaving.
+  ///
+  /// In zh, this message translates to:
+  /// **'导出中'**
+  String get journalPassportActionSaving;
+
+  /// No description provided for @journalPassportDetailLockedHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'达成条件后可揭开彩色贴纸'**
+  String get journalPassportDetailLockedHint;
+
+  /// No description provided for @journalPassportDetailHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'滑动贴纸可体验 3D 视差、闪光与反光'**
+  String get journalPassportDetailHint;
+
+  /// No description provided for @journalPassportDetailProgress.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前进度：{current} / {target} {unit}'**
+  String journalPassportDetailProgress(String current, int target, String unit);
+
+  /// No description provided for @journalPassportClaimedOn.
+  ///
+  /// In zh, this message translates to:
+  /// **'已收录 {date}'**
+  String journalPassportClaimedOn(String date);
+
+  /// No description provided for @journalPassportRewardTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'附赠：{label}'**
+  String journalPassportRewardTitle(String label);
+
+  /// No description provided for @journalPassportClaimReveal.
+  ///
+  /// In zh, this message translates to:
+  /// **'揭开贴纸并收录'**
+  String get journalPassportClaimReveal;
+
+  /// No description provided for @journalPassportGoJournal.
+  ///
+  /// In zh, this message translates to:
+  /// **'去记录手账'**
+  String get journalPassportGoJournal;
+
+  /// No description provided for @journalPassportUseReward.
+  ///
+  /// In zh, this message translates to:
+  /// **'去创作台使用'**
+  String get journalPassportUseReward;
+
+  /// No description provided for @journalPassportExportSticker.
+  ///
+  /// In zh, this message translates to:
+  /// **'导出单图 PNG'**
+  String get journalPassportExportSticker;
+
+  /// No description provided for @journalPassportStickerExported.
+  ///
+  /// In zh, this message translates to:
+  /// **'已导出透明底贴纸「{title}.png」'**
+  String journalPassportStickerExported(String title);
+
+  /// No description provided for @journalPassportCloseDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭详情'**
+  String get journalPassportCloseDetail;
+
+  /// No description provided for @journalPassportRewardPaper.
+  ///
+  /// In zh, this message translates to:
+  /// **'画纸'**
+  String get journalPassportRewardPaper;
+
+  /// No description provided for @journalPassportRewardSticker.
+  ///
+  /// In zh, this message translates to:
+  /// **'贴纸'**
+  String get journalPassportRewardSticker;
+
+  /// No description provided for @journalPassportClaimSuccess.
+  ///
+  /// In zh, this message translates to:
+  /// **'已揭开并收录「{title}」'**
+  String journalPassportClaimSuccess(String title);
+
+  /// No description provided for @journalPassportRhythmFirstDay.
+  ///
+  /// In zh, this message translates to:
+  /// **'首日'**
+  String get journalPassportRhythmFirstDay;
+
+  /// No description provided for @journalPassportRhythmFirstWeek.
+  ///
+  /// In zh, this message translates to:
+  /// **'首周'**
+  String get journalPassportRhythmFirstWeek;
+
+  /// No description provided for @journalPassportRhythmFirstMonth.
+  ///
+  /// In zh, this message translates to:
+  /// **'首月'**
+  String get journalPassportRhythmFirstMonth;
+
+  /// No description provided for @journalPassportRhythmMidTerm.
+  ///
+  /// In zh, this message translates to:
+  /// **'中期'**
+  String get journalPassportRhythmMidTerm;
+
+  /// No description provided for @journalPassportRhythmLongTerm.
+  ///
+  /// In zh, this message translates to:
+  /// **'长线'**
+  String get journalPassportRhythmLongTerm;
+
+  /// No description provided for @journalPassportUnitSessions.
+  ///
+  /// In zh, this message translates to:
+  /// **'次专注'**
+  String get journalPassportUnitSessions;
+
+  /// No description provided for @journalPassportUnitMinutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'分钟'**
+  String get journalPassportUnitMinutes;
+
+  /// No description provided for @journalPassportUnitZeroDistractSessions.
+  ///
+  /// In zh, this message translates to:
+  /// **'次零分心'**
+  String get journalPassportUnitZeroDistractSessions;
+
+  /// No description provided for @journalPassportUnitDays.
+  ///
+  /// In zh, this message translates to:
+  /// **'天'**
+  String get journalPassportUnitDays;
+
+  /// No description provided for @journalPassportUnitDawnSessions.
+  ///
+  /// In zh, this message translates to:
+  /// **'次晨行'**
+  String get journalPassportUnitDawnSessions;
+
+  /// No description provided for @journalPassportUnitNightSessions.
+  ///
+  /// In zh, this message translates to:
+  /// **'次夜行'**
+  String get journalPassportUnitNightSessions;
+
+  /// No description provided for @journalPassportUnitRoutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'条路线'**
+  String get journalPassportUnitRoutes;
+
+  /// No description provided for @journalPassportUnitKilometers.
+  ///
+  /// In zh, this message translates to:
+  /// **'公里'**
+  String get journalPassportUnitKilometers;
+
+  /// No description provided for @journalPassportUnitRevisits.
+  ///
+  /// In zh, this message translates to:
+  /// **'次重访'**
+  String get journalPassportUnitRevisits;
+
+  /// No description provided for @journalPassportUnitRouteRuns.
+  ///
+  /// In zh, this message translates to:
+  /// **'次走完'**
+  String get journalPassportUnitRouteRuns;
+
+  /// No description provided for @journalPassportUnitStrokes.
+  ///
+  /// In zh, this message translates to:
+  /// **'条笔迹'**
+  String get journalPassportUnitStrokes;
+
+  /// No description provided for @journalPassportUnitExports.
+  ///
+  /// In zh, this message translates to:
+  /// **'次导出'**
+  String get journalPassportUnitExports;
+
+  /// No description provided for @journalPassportUnitJournalPages.
+  ///
+  /// In zh, this message translates to:
+  /// **'篇手账'**
+  String get journalPassportUnitJournalPages;
+
+  /// No description provided for @journalPassportUnitPhotos.
+  ///
+  /// In zh, this message translates to:
+  /// **'张照片'**
+  String get journalPassportUnitPhotos;
+
+  /// No description provided for @journalPassportRewardDaisyLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'手绘小雏菊贴纸'**
+  String get journalPassportRewardDaisyLabel;
+
+  /// No description provided for @journalPassportRewardDaisyDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'明快暖黄花蕊的小雏菊插画贴纸，可在创作台使用'**
+  String get journalPassportRewardDaisyDesc;
+
+  /// No description provided for @journalPassportRewardCyanotypeLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'星空蓝晒画纸'**
+  String get journalPassportRewardCyanotypeLabel;
+
+  /// No description provided for @journalPassportRewardCyanotypeDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'深普鲁士蓝显影星点底纹，配金墨文字'**
+  String get journalPassportRewardCyanotypeDesc;
+
+  /// No description provided for @journalPassportRewardBoardingPassLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'登机牌存根贴纸'**
+  String get journalPassportRewardBoardingPassLabel;
+
+  /// No description provided for @journalPassportRewardBoardingPassDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'经典航班撕角存根，增添旅途叙事感'**
+  String get journalPassportRewardBoardingPassDesc;
+
+  /// No description provided for @journalPassportRewardParchmentLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'羊皮航海图画纸'**
+  String get journalPassportRewardParchmentLabel;
+
+  /// No description provided for @journalPassportRewardParchmentDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'带有经纬网格与羊皮肌理的限定底纸'**
+  String get journalPassportRewardParchmentDesc;
+
+  /// No description provided for @journalPassportRewardStarOrbitLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'金色星轨徽章贴纸'**
+  String get journalPassportRewardStarOrbitLabel;
+
+  /// No description provided for @journalPassportRewardStarOrbitDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'星环与赤色星点徽章，点亮压轴手账'**
+  String get journalPassportRewardStarOrbitDesc;
+
+  /// No description provided for @journalPassportRewardPostPigeonLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'复古邮戳信鸽贴纸'**
+  String get journalPassportRewardPostPigeonLabel;
+
+  /// No description provided for @journalPassportRewardPostPigeonDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'衔着航空信封的森林绿线描邮鸽贴纸'**
+  String get journalPassportRewardPostPigeonDesc;
+
+  /// No description provided for @journalPassportRewardWaxSealLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'火漆蜡封贴纸'**
+  String get journalPassportRewardWaxSealLabel;
+
+  /// No description provided for @journalPassportRewardWaxSealDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'朱红复古火漆印章，可贴在手账边角'**
+  String get journalPassportRewardWaxSealDesc;
+
+  /// No description provided for @journalPassportRewardSakuraLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'樱花粉笺画纸'**
+  String get journalPassportRewardSakuraLabel;
+
+  /// No description provided for @journalPassportRewardSakuraDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'温柔横线信笺质感，适合春樱与轻旅记'**
+  String get journalPassportRewardSakuraDesc;
+
+  /// No description provided for @journalPassportFilterAria.
+  ///
+  /// In zh, this message translates to:
+  /// **'贴纸状态筛选'**
+  String get journalPassportFilterAria;
+
+  /// No description provided for @journalPassportFilterAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部 {count}'**
+  String journalPassportFilterAll(int count);
+
+  /// No description provided for @journalPassportFilterClaimable.
+  ///
+  /// In zh, this message translates to:
+  /// **'待揭 {count}'**
+  String journalPassportFilterClaimable(int count);
+
+  /// No description provided for @journalPassportFilterClaimed.
+  ///
+  /// In zh, this message translates to:
+  /// **'已收 {count}'**
+  String journalPassportFilterClaimed(int count);
+
+  /// No description provided for @journalPassportFilterLocked.
+  ///
+  /// In zh, this message translates to:
+  /// **'未解 {count}'**
+  String journalPassportFilterLocked(int count);
+
+  /// No description provided for @journalPassportEmptyFilter.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前分类暂无贴纸'**
+  String get journalPassportEmptyFilter;
+
+  /// No description provided for @journalPassportShowAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'显示全部'**
+  String get journalPassportShowAll;
+
+  /// No description provided for @journalPassportTapToReveal.
+  ///
+  /// In zh, this message translates to:
+  /// **'点击揭开'**
+  String get journalPassportTapToReveal;
+
+  /// No description provided for @journalPassportCollected.
+  ///
+  /// In zh, this message translates to:
+  /// **'已收录'**
+  String get journalPassportCollected;
+
+  /// No description provided for @journalPassportStatsCompact.
+  ///
+  /// In zh, this message translates to:
+  /// **'{hours}h · {km}km · {journals}篇'**
+  String journalPassportStatsCompact(String hours, String km, int journals);
+
+  /// No description provided for @journalPassportPreviousPage.
+  ///
+  /// In zh, this message translates to:
+  /// **'上一页'**
+  String get journalPassportPreviousPage;
+
+  /// No description provided for @journalPassportNextPage.
+  ///
+  /// In zh, this message translates to:
+  /// **'下一页'**
+  String get journalPassportNextPage;
+
+  /// No description provided for @mapPinCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 条'**
+  String mapPinCount(int count);
+
+  /// No description provided for @mapPinDistance.
+  ///
+  /// In zh, this message translates to:
+  /// **'{km} km'**
+  String mapPinDistance(String km);
+
+  /// No description provided for @mapPinSemantics.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看 {name} 的 {count} 条徒步路线'**
+  String mapPinSemantics(String name, int count);
+
+  /// No description provided for @mapAttributionLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'地图数据来源'**
+  String get mapAttributionLabel;
 }
 
 class _AppLocalizationsDelegate
