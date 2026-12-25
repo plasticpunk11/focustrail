@@ -20,6 +20,7 @@
 | [i18n-key-audit.md](i18n-key-audit.md) | 4 语言重复 key 盘点与合并候选 | 合并/新增 ARB key 前 |
 | [地图选点.md](地图选点.md) | 自定义路线/选点方案与 route_proxy 契约 | 改 route_proxy 或自定义路线前 |
 | [review/route-spike-report.md](review/route-spike-report.md) | route_proxy 部署、联调与大陆可达性结论 | 接线/上线 route_proxy 前 |
+| [runbook-release-rollback.md](runbook-release-rollback.md) | 发布与回滚 runbook（route_proxy 止损/恢复、web 部署回滚、移动端构建与数据恢复） | 发布/回滚/止损前 |
 
 ## 2. 设计与功能说明
 

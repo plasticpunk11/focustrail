@@ -4,6 +4,6 @@ compatibility_date = "2026-12-01"
 
 # Phase 0：密钥只进 Worker Secret，不进代码与 wrangler.toml
 #   npx wrangler secret put ORS_API_KEY
-# 开关：关闭后 /v1/* 返回 feature_disabled
+# 开关：关闭后 /v1/* 返回 feature_disabled（ADR-0007 止损：默认关闭，接线前保持 false）
 [vars]
-# FEATURE_ENABLED = "true"
+FEATURE_ENABLED = "false"

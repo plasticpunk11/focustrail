@@ -1,6 +1,6 @@
 # ADR-0007：route_proxy 先止损，接线前再加固
 
-- 状态：已接受（2026-12-25；止损方式与自定义路线排期待确认）
+- 状态：已接受并落地（2026-12-25；B10a 采用方案 A：`FEATURE_ENABLED="false"`；自定义路线排期待确认）
 - 日期：2026-12-25
 - 决策者：FocusTrail 架构组
 - 相关文档：[contracts/route-proxy-api.md](../contracts/route-proxy-api.md)、[地图选点.md](../地图选点.md)、[review/route-spike-report.md](../review/route-spike-report.md)、[architecture-audit-2026-12.md](../architecture-audit-2026-12.md) §6 P1-7 / §11

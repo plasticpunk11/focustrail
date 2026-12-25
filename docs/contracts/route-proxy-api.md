@@ -47,9 +47,9 @@
 | CORS | `Access-Control-Allow-Origin: *`；GET/POST/OPTIONS；Content-Type | 收敛为白名单（Flutter Web 预览 / 上线域名） |
 | 限流 | 无 | Cloudflare Rate Limiting 或 Worker 令牌桶 |
 | 鉴权/缓存 | 无 | 评估；至少限流 + 配额告警 |
-| 开关 | `wrangler.toml` 中 `FEATURE_ENABLED` 被注释，代码默认开启（`!== "false"`） | 默认关闭；止损见 ADR-0007 |
-| 部署/客户端 | 已部署 `route_proxy.example.workers.dev`，secret 已配置；Flutter/web/tools 均无调用；`workers.dev` 大陆不可直连 | 先止损；自定义路线排期后加固 + 自定义域名 + 接线 |
-| 测试/CI | `server-ci.yml` 跑 `npm ci && npx tsc --noEmit`（B2）；无单测 | `providers.ts` / `geo.ts` / `parsePlanRequest` 单测（B10b）+ CI |
+| 开关 | `wrangler.toml` 已设 `FEATURE_ENABLED = "false"`（B10a 止损，ADR-0007 方案 A）；代码默认开启（`!== "false"`） | 默认关闭；接线前保持 false |
+| 部署/客户端 | 已部署 `route_proxy.example.workers.dev`，secret 已配置；Flutter/web/tools 均无调用；`workers.dev` 大陆不可直连。B10a 已改配置并本地 `wrangler dev` 验证（`/health` → `featureEnabled:false`、`/v1/plan` → 503 `feature_disabled`）；线上重新部署需 Cloudflare 凭据（见 `docs/runbook-release-rollback.md` §1） | 先止损；自定义路线排期后加固 + 自定义域名 + 接线 |
+| 测试/CI | `server-ci.yml` 跑 `npm ci && npx tsc --noEmit`（B2）；B10b 起加 `node --test` 单测 | `providers.ts` / `geo.ts` / `parsePlanRequest` 单测（B10b）+ CI |
 
 ## 4. 变更规则
 
