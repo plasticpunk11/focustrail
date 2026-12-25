@@ -1,0 +1,81 @@
+name: Release Build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  android-release:
+    name: Build Android AAB (release)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: focustrail_flutter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.9
+          channel: stable
+          cache: true
+      - name: Assert Flutter version
+        run: flutter --version | grep -q 'Flutter 3.47.9' || { echo "Expected Flutter 3.47.9"; exit 1; }
+      - name: Configure release signing (optional)
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/release.keystore
+            cat > android/key.properties <<EOF
+          storeFile=${{ github.workspace }}/focustrail_flutter/android/app/release.keystore
+          storePassword=$ANDROID_KEYSTORE_PASSWORD
+          keyAlias=$ANDROID_KEY_ALIAS
+          keyPassword=$ANDROID_KEY_PASSWORD
+          EOF
+            echo "Release keystore configured from secrets."
+          else
+            echo "::warning::ANDROID_KEYSTORE_BASE64 not set; release build falls back to debug signing."
+          fi
+      - name: Pub get
+        run: flutter pub get
+      - name: Build appbundle
+        run: flutter build appbundle --release
+      - name: Upload AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-release-aab
+          path: focustrail_flutter/build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+
+  ios-release-smoke:
+    name: Build iOS (no codesign smoke)
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: focustrail_flutter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.9
+          channel: stable
+          cache: true
+      - name: Assert Flutter version
+        run: flutter --version | grep -q 'Flutter 3.47.9' || { echo "Expected Flutter 3.47.9"; exit 1; }
+      - name: Pub get
+        run: flutter pub get
+      - name: Build iOS (no codesign)
+        run: flutter build ios --no-codesign

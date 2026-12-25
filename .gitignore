@@ -18,6 +18,7 @@ focustrail_flutter/test/golden/failures/
 focustrail_flutter/.idea/
 focustrail_flutter/*.iml
 focustrail_flutter/android/.gradle/
+focustrail_flutter/android/.kotlin/
 focustrail_flutter/android/local.properties
 focustrail_flutter/ios/Pods/
 focustrail_flutter/ios/.symlinks/

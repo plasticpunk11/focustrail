@@ -49,10 +49,12 @@
 
 | Secret | 用途 | 状态 |
 |---|---|---|
-| `ANDROID_KEYSTORE_BASE64` | Android release keystore（base64） | B9b 配置；未配置时 release 构建回退 debug 签名并告警 |
-| `ANDROID_KEYSTORE_PASSWORD` | keystore 密码 | B9b |
-| `ANDROID_KEY_ALIAS` | key alias | B9b |
-| `ANDROID_KEY_PASSWORD` | key 密码 | B9b |
+| `ANDROID_KEYSTORE_BASE64` | Android release keystore（base64，`release.yml` 解码到 `android/app/release.keystore`） | B9b 已接入；未配置时 release 构建回退 debug 签名并告警 |
+| `ANDROID_KEYSTORE_PASSWORD` | keystore 密码 | B9b 已接入 |
+| `ANDROID_KEY_ALIAS` | key alias | B9b 已接入 |
+| `ANDROID_KEY_PASSWORD` | key 密码 | B9b 已接入 |
+
+> 本地签名也可用 `android/key.properties`（已 gitignore，字段 `storeFile` / `storePassword` / `keyAlias` / `keyPassword`）；iOS 签名在 Xcode 配置，步骤见 [runbook-release-rollback.md](runbook-release-rollback.md) §3.1。
 
 > 密钥只存 GitHub Secrets / Cloudflare Secret，不写进仓库或日志；泄露时轮换（见 [runbook-release-rollback.md](runbook-release-rollback.md)）。
 
