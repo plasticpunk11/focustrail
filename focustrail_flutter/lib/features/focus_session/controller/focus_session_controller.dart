@@ -455,7 +455,14 @@ class FocusSessionController
       routeId: arg.route.id,
       now: _now,
     );
-    unawaited(_store.saveSnapshot(snapshot).catchError((Object _) {}));
+    unawaited(
+      _store.saveSnapshot(snapshot).catchError((
+        Object error,
+        StackTrace stack,
+      ) {
+        debugPrint('[focus] saveSnapshot failed: $error');
+      }),
+    );
   }
 
   Future<void> finish({required bool abandoned}) async {

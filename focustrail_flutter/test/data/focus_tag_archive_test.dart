@@ -1,9 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
+import 'package:focustrail_flutter/data/repositories/app_state_repository.dart';
 import 'package:focustrail_flutter/data/repositories/focus_tag_repository.dart';
 import 'package:focustrail_flutter/data/repositories/plan_item_repository.dart';
 import 'package:focustrail_flutter/data/repositories/session_repository.dart';
 import 'package:focustrail_flutter/data/store/io_focus_store.dart';
+import 'package:focustrail_flutter/domain/models/app_state_data.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
@@ -89,5 +91,18 @@ void main() {
     final FocusTag created = await store.addFocusTag('健身恢复', colorKey: null);
     expect(created.colorKey, isNot(catalog.focusTags[0].colorKey));
     expect(created.colorKey, isNot(catalog.focusTags[1].colorKey));
+  });
+
+  test('删除 lastTagId 指向的标签 → 回退到剩余标签', () async {
+    final AppStateRepository state = AppStateRepository(db);
+    await state.setLastDeparturePrefs(
+      catalog.focusTags[0].id,
+      TimerMode.countdown,
+    );
+
+    await store.deleteFocusTag(catalog.focusTags[0].id);
+
+    final AppStateData data = await state.get();
+    expect(data.lastTagId, catalog.focusTags[1].id);
   });
 }

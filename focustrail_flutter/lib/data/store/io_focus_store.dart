@@ -59,9 +59,11 @@ class IoFocusStore implements FocusStore {
   Future<void> updateSettings(
     UserSettings Function(UserSettings current) transform,
   ) async {
-    final SettingsRepository repository = SettingsRepository(_db);
-    final UserSettings current = await repository.get();
-    await repository.save(transform(current));
+    await _db.transaction(() async {
+      final SettingsRepository repository = SettingsRepository(_db);
+      final UserSettings current = await repository.get();
+      await repository.save(transform(current));
+    });
   }
 
   @override
@@ -87,43 +89,47 @@ class IoFocusStore implements FocusStore {
 
   @override
   Future<void> deleteFocusTag(String id) async {
-    final List<FocusTag> all = await _tags.getAll();
-    FocusTag? target;
-    for (final FocusTag tag in all) {
-      if (tag.id == id) {
-        target = tag;
-        break;
+    await _db.transaction(() async {
+      final List<FocusTag> all = await _tags.getAll();
+      FocusTag? target;
+      for (final FocusTag tag in all) {
+        if (tag.id == id) {
+          target = tag;
+          break;
+        }
       }
-    }
-    if (target == null) return;
+      if (target == null) return;
 
-    final List<FocusTag> remaining = all
-        .where((FocusTag tag) => tag.id != id && !tag.isArchived)
-        .toList(growable: false);
-    final String fallback = remaining.isEmpty ? 'tag-work' : remaining.first.id;
+      final List<FocusTag> remaining = all
+          .where((FocusTag tag) => tag.id != id && !tag.isArchived)
+          .toList(growable: false);
+      final String fallback = remaining.isEmpty
+          ? 'tag-work'
+          : remaining.first.id;
 
-    final bool referencedBySession = (await SessionRepository(
-      _db,
-    ).getAll()).any((FocusSession session) => session.tagId == id);
-    final bool referencedByItem = await PlanItemRepository(
-      _db,
-    ).hasItemsWithTag(id);
-    final bool referencedByOverride = await PlanOccurrenceOverrideRepository(
-      _db,
-    ).hasOverridesWithTag(id);
+      final bool referencedBySession = (await SessionRepository(
+        _db,
+      ).getAll()).any((FocusSession session) => session.tagId == id);
+      final bool referencedByItem = await PlanItemRepository(
+        _db,
+      ).hasItemsWithTag(id);
+      final bool referencedByOverride = await PlanOccurrenceOverrideRepository(
+        _db,
+      ).hasOverridesWithTag(id);
 
-    if (referencedBySession || referencedByItem || referencedByOverride) {
-      await _tags.archive(id, DateTime.now().toUtc().toIso8601String());
-      await PlanItemRepository(_db).reassignTag(id, fallback);
-      await PlanOccurrenceOverrideRepository(_db).reassignTag(id, fallback);
-    } else {
-      await _tags.delete(id);
-    }
+      if (referencedBySession || referencedByItem || referencedByOverride) {
+        await _tags.archive(id, DateTime.now().toUtc().toIso8601String());
+        await PlanItemRepository(_db).reassignTag(id, fallback);
+        await PlanOccurrenceOverrideRepository(_db).reassignTag(id, fallback);
+      } else {
+        await _tags.delete(id);
+      }
 
-    final AppStateData state = await _appState.get();
-    if (state.lastTagId == id) {
-      await _appState.setLastDeparturePrefs(fallback, state.lastTimerMode);
-    }
+      final AppStateData state = await _appState.get();
+      if (state.lastTagId == id) {
+        await _appState.setLastDeparturePrefs(fallback, state.lastTimerMode);
+      }
+    });
   }
 
   @override

@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
 import 'package:focustrail_flutter/data/repositories/app_state_repository.dart';
 import 'package:focustrail_flutter/data/repositories/focus_tag_repository.dart';
+import 'package:focustrail_flutter/data/repositories/settings_repository.dart';
 
 import 'package:focustrail_flutter/data/store/io_focus_store.dart';
 import 'package:focustrail_flutter/domain/models/active_focus_snapshot.dart';
@@ -10,6 +11,7 @@ import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/departure_config.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/route.dart';
+import 'package:focustrail_flutter/domain/models/user_settings.dart';
 import 'package:focustrail_flutter/domain/services/focus_store.dart';
 
 import '../helpers/catalog_fixture.dart';
@@ -173,5 +175,18 @@ void main() {
 
     await store.deleteFocusTag(created.id);
     expect(await db.select(db.focusTags).get(), isEmpty);
+  });
+
+  test('updateSettings 并发读改写串行，不丢更新', () async {
+    await Future.wait(<Future<void>>[
+      store.updateSettings(
+        (UserSettings s) => s.copyWith(dailyGoalMinutes: 30),
+      ),
+      store.updateSettings((UserSettings s) => s.copyWith(graceSeconds: 10)),
+    ]);
+
+    final UserSettings settings = await SettingsRepository(db).get();
+    expect(settings.dailyGoalMinutes, 30);
+    expect(settings.graceSeconds, 10);
   });
 }

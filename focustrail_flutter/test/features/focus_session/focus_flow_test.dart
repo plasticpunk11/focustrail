@@ -7,6 +7,7 @@ import 'package:focustrail_flutter/core/widgets/app_input.dart';
 import 'package:focustrail_flutter/data/database/app_database.dart';
 import 'package:focustrail_flutter/data/providers_io.dart';
 import 'package:focustrail_flutter/data/seed/demo_seeder.dart';
+import 'package:focustrail_flutter/data/store/io_focus_store.dart';
 import 'package:focustrail_flutter/domain/models/active_focus_snapshot.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/departure_config.dart';
@@ -42,6 +43,15 @@ DepartureConfig _countdownConfig() => const DepartureConfig(
   focusModeSync: true,
   demoSpeedMultiplier: 1,
 );
+
+class _FailingSnapshotStore extends IoFocusStore {
+  _FailingSnapshotStore({required super.db, required super.catalog});
+
+  @override
+  Future<void> saveSnapshot(ActiveFocusSnapshot snapshot) async {
+    throw StateError('snapshot write failed');
+  }
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -481,6 +491,74 @@ void main() {
     expect(find.text('已暂停行进'), findsOneWidget);
     expect(find.textContaining('刚刚离开页面 40 秒，已温和暂停'), findsOneWidget);
     expect(find.text('00:15'), findsOneWidget);
+
+    container.read(overlayControllerProvider.notifier).closeAll();
+    await tester.pump();
+    await tester.pumpWidget(const SizedBox.shrink());
+    container.dispose();
+    await tester.pump(const Duration(milliseconds: 10));
+  });
+
+  testWidgets('快照保存失败不阻塞计时', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(390, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    DateTime now = DateTime(2026, 11, 21, 10);
+    final AppDatabase db = AppDatabase.memory();
+    addTearDown(db.close);
+    final TrailCatalog catalog = loadCatalogFromDisk();
+    await DemoSeeder(
+      db: db,
+      catalog: catalog,
+    ).seed(now: now, hasSeenOnboarding: true);
+
+    final ProviderContainer container = ProviderContainer(
+      overrides: <Override>[
+        databaseProvider.overrideWithValue(db),
+        catalogProvider.overrideWith((ref) async => catalog),
+        clockProvider.overrideWithValue(() => now),
+        focusStoreProvider.overrideWithValue(
+          _FailingSnapshotStore(db: db, catalog: () async => catalog),
+        ),
+      ],
+    );
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const FocusTrailApp(),
+      ),
+    );
+    await _pumpUntil(tester, () => find.text('今日专注').evaluate().isNotEmpty);
+
+    container
+        .read(overlayControllerProvider.notifier)
+        .open(const DepartureConfigOverlay(routeId: 'wugongshan-classic'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('正计时'));
+    await tester.pump();
+    await tester.tap(find.text('下一步'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('开发者选项'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('60×'));
+    await tester.tap(find.text('出发'));
+    await tester.pump();
+    for (int i = 0; i < 3; i += 1) {
+      await tester.pump(const Duration(milliseconds: 700));
+    }
+    await _pumpUntil(
+      tester,
+      () => find.byType(FocusSessionView).evaluate().isNotEmpty,
+    );
+
+    for (int i = 0; i < 4; i += 1) {
+      now = now.add(const Duration(milliseconds: 250));
+      await tester.pump(const Duration(milliseconds: 250));
+    }
+    expect(find.text('01:00'), findsOneWidget);
 
     container.read(overlayControllerProvider.notifier).closeAll();
     await tester.pump();
