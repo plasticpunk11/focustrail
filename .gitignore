@@ -22,6 +22,8 @@ focustrail_flutter/android/local.properties
 focustrail_flutter/ios/Pods/
 focustrail_flutter/ios/.symlinks/
 tools/.cache/
+# Wrangler 本地状态与部署产物
+.wrangler/
 .audio-tools/
 # 临时验证产物
 .phase0-tmp/
@@ -55,3 +57,14 @@ flutter_ver.txt
 analyze_out.txt
 _arb_delete.txt
 .trae-html-share-packages/
+
+# 本地截图 / 抓帧 / 临时产物（不入库）
+.screenshots/
+/.temp*
+/focustrail_flutter/.temp*
+/focustrail_flutter/test/features/journal/failures/
+__pycache__/
+nul
+/*.png
+# 根级误置副本（真源在 focustrail_flutter/lib）
+/lib/
