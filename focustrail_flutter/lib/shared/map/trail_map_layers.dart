@@ -24,150 +24,19 @@ extension _TrailMapLayers on _TrailMapState {
         detailedFocus && focusHaloEnabled(widget.animationQuality);
 
     try {
-      for (final String source in <String>[
-        TrailLayerIds.routesSource,
-        TrailLayerIds.routeBaseSource,
-        TrailLayerIds.remainingSource,
-        TrailLayerIds.walkedSource,
-        TrailLayerIds.milestonesSource,
-      ]) {
-        await controller.addGeoJsonSource(source, emptyFeatureCollection());
-      }
-
-      await controller.addLineLayer(
-        TrailLayerIds.routesSource,
-        TrailLayerIds.routeCasing,
-        LineLayerProperties(
-          lineColor: casing,
-          lineOpacity: 0.85,
-          lineWidth: <Object?>[
-            'case',
-            <Object?>['get', 'selected'],
-            7.5,
-            <Object?>['get', 'completed'],
-            6.0,
-            4.5,
-          ],
-          lineCap: 'round',
-          lineJoin: 'round',
-        ),
-        minzoom: widget.mode == TrailMapMode.explore ? 5.0 : null,
+      await _installSources(controller);
+      await _installRouteLayers(
+        controller,
+        primary: primary,
+        casing: casing,
+        muted: muted,
+        halo: halo,
+        palette: palette,
       );
-      await controller.addLineLayer(
-        TrailLayerIds.routesSource,
-        TrailLayerIds.routeRemaining,
-        LineLayerProperties(
-          lineColor: muted,
-          lineWidth: 2.6,
-          lineDasharray: const <double>[0.05, 1.8],
-          lineCap: 'round',
-          lineJoin: 'round',
-        ),
-        filter: <Object?>[
-          'all',
-          <Object?>[
-            '!=',
-            <Object?>['get', 'selected'],
-            true,
-          ],
-          <Object?>[
-            '!=',
-            <Object?>['get', 'completed'],
-            true,
-          ],
-        ],
-        minzoom: widget.mode == TrailMapMode.explore ? 5.0 : null,
-      );
-      await controller.addLineLayer(
-        TrailLayerIds.routesSource,
-        TrailLayerIds.routeProgress,
-        LineLayerProperties(
-          lineColor: primary,
-          lineWidth: <Object?>[
-            'case',
-            <Object?>['get', 'selected'],
-            4.2,
-            3.0,
-          ],
-          lineCap: 'round',
-          lineJoin: 'round',
-        ),
-        filter: <Object?>[
-          'any',
-          <Object?>['get', 'selected'],
-          <Object?>['get', 'completed'],
-        ],
-        minzoom: widget.mode == TrailMapMode.explore ? 5.0 : null,
-      );
-      await controller.addLineLayer(
-        TrailLayerIds.routeBaseSource,
-        TrailLayerIds.baseLine,
-        LineLayerProperties(
-          lineColor: halo ? maplibreColor(focusHaloColor(palette)) : casing,
-          lineWidth: halo ? FocusTrailMetrics.haloWidth : 7.0,
-          lineOpacity: halo ? 1.0 : 0.75,
-          lineBlur: halo ? FocusTrailMetrics.haloBlur : 0,
-          lineCap: 'round',
-          lineJoin: 'round',
-        ),
-      );
-      await controller.addLineLayer(
-        TrailLayerIds.remainingSource,
-        TrailLayerIds.remainingLine,
-        LineLayerProperties(
-          lineColor: muted,
-          lineWidth: _isFocus ? FocusTrailMetrics.remainingWidth : 3.0,
-          lineDasharray: _isFocus
-              ? FocusTrailMetrics.remainingDash
-              : TrailLineStyle.remainingDash,
-          lineCap: 'round',
-          lineJoin: 'round',
-        ),
-      );
-      if (_isFocus) {
-        await controller.addLineLayer(
-          TrailLayerIds.walkedSource,
-          TrailLayerIds.walkedCasing,
-          LineLayerProperties(
-            lineColor: casing,
-            lineWidth: FocusTrailMetrics.walkedCasingWidth,
-            lineOpacity: 0.9,
-            lineCap: 'round',
-            lineJoin: 'round',
-          ),
-        );
-      }
-      await controller.addLineLayer(
-        TrailLayerIds.walkedSource,
-        TrailLayerIds.walkedLine,
-        LineLayerProperties(
-          lineColor: primary,
-          lineWidth: _isFocus ? FocusTrailMetrics.walkedWidth : 4.0,
-          lineCap: 'round',
-          lineJoin: 'round',
-        ),
-      );
-      await controller.addCircleLayer(
-        TrailLayerIds.milestonesSource,
-        TrailLayerIds.milestoneDots,
-        CircleLayerProperties(
-          circleRadius: <Object?>[
-            'case',
-            <Object?>['get', 'reached'],
-            5.0,
-            4.2,
-          ],
-          circleColor: <Object?>[
-            'case',
-            <Object?>['get', 'reached'],
-            primary,
-            surface,
-          ],
-          circleStrokeColor: primary,
-          circleStrokeWidth: 2.0,
-        ),
-        // 探索页：全球视角下途经点过密，放大后才显示小圆圈。
-        minzoom: widget.mode == TrailMapMode.explore ? 6.0 : null,
+      await _installMilestoneLayer(
+        controller,
+        primary: primary,
+        surface: surface,
       );
     } catch (error) {
       // i18n-ignore: 调试日志
@@ -178,18 +47,197 @@ extension _TrailMapLayers on _TrailMapState {
     }
 
     if (_isFocus) {
-      final FocusExtrasResult extras = await installFocusExtras(
+      await _installFocusExtras(
         controller,
-        dark: spec.isDarkSurface,
-        detailed: detailedFocus,
-        belowLayerId: TrailLayerIds.routeCasing,
+        spec: spec,
+        detailedFocus: detailedFocus,
       );
-      if (!extras.any && !_focusExtrasLogged) {
-        // i18n-ignore: 调试日志
-        debugPrint('[trail-map] 专注页 3D 增强不可用，仅保留轨迹与俯仰');
-      }
-      _focusExtrasLogged = true;
     }
+  }
+
+  Future<void> _installSources(MapLibreMapController controller) async {
+    for (final String source in <String>[
+      TrailLayerIds.routesSource,
+      TrailLayerIds.routeBaseSource,
+      TrailLayerIds.remainingSource,
+      TrailLayerIds.walkedSource,
+      TrailLayerIds.milestonesSource,
+    ]) {
+      await controller.addGeoJsonSource(source, emptyFeatureCollection());
+    }
+  }
+
+  Future<void> _installRouteLayers(
+    MapLibreMapController controller, {
+    required String primary,
+    required String casing,
+    required String muted,
+    required bool halo,
+    required TrailPalette palette,
+  }) async {
+    final double? exploreMinZoom = widget.mode == TrailMapMode.explore
+        ? 5.0
+        : null;
+    await controller.addLineLayer(
+      TrailLayerIds.routesSource,
+      TrailLayerIds.routeCasing,
+      LineLayerProperties(
+        lineColor: casing,
+        lineOpacity: 0.85,
+        lineWidth: <Object?>[
+          'case',
+          <Object?>['get', 'selected'],
+          7.5,
+          <Object?>['get', 'completed'],
+          6.0,
+          4.5,
+        ],
+        lineCap: 'round',
+        lineJoin: 'round',
+      ),
+      minzoom: exploreMinZoom,
+    );
+    await controller.addLineLayer(
+      TrailLayerIds.routesSource,
+      TrailLayerIds.routeRemaining,
+      LineLayerProperties(
+        lineColor: muted,
+        lineWidth: 2.6,
+        lineDasharray: const <double>[0.05, 1.8],
+        lineCap: 'round',
+        lineJoin: 'round',
+      ),
+      filter: <Object?>[
+        'all',
+        <Object?>[
+          '!=',
+          <Object?>['get', 'selected'],
+          true,
+        ],
+        <Object?>[
+          '!=',
+          <Object?>['get', 'completed'],
+          true,
+        ],
+      ],
+      minzoom: exploreMinZoom,
+    );
+    await controller.addLineLayer(
+      TrailLayerIds.routesSource,
+      TrailLayerIds.routeProgress,
+      LineLayerProperties(
+        lineColor: primary,
+        lineWidth: <Object?>[
+          'case',
+          <Object?>['get', 'selected'],
+          4.2,
+          3.0,
+        ],
+        lineCap: 'round',
+        lineJoin: 'round',
+      ),
+      filter: <Object?>[
+        'any',
+        <Object?>['get', 'selected'],
+        <Object?>['get', 'completed'],
+      ],
+      minzoom: exploreMinZoom,
+    );
+    await controller.addLineLayer(
+      TrailLayerIds.routeBaseSource,
+      TrailLayerIds.baseLine,
+      LineLayerProperties(
+        lineColor: halo ? maplibreColor(focusHaloColor(palette)) : casing,
+        lineWidth: halo ? FocusTrailMetrics.haloWidth : 7.0,
+        lineOpacity: halo ? 1.0 : 0.75,
+        lineBlur: halo ? FocusTrailMetrics.haloBlur : 0,
+        lineCap: 'round',
+        lineJoin: 'round',
+      ),
+    );
+    await controller.addLineLayer(
+      TrailLayerIds.remainingSource,
+      TrailLayerIds.remainingLine,
+      LineLayerProperties(
+        lineColor: muted,
+        lineWidth: _isFocus ? FocusTrailMetrics.remainingWidth : 3.0,
+        lineDasharray: _isFocus
+            ? FocusTrailMetrics.remainingDash
+            : TrailLineStyle.remainingDash,
+        lineCap: 'round',
+        lineJoin: 'round',
+      ),
+    );
+    if (_isFocus) {
+      await controller.addLineLayer(
+        TrailLayerIds.walkedSource,
+        TrailLayerIds.walkedCasing,
+        LineLayerProperties(
+          lineColor: casing,
+          lineWidth: FocusTrailMetrics.walkedCasingWidth,
+          lineOpacity: 0.9,
+          lineCap: 'round',
+          lineJoin: 'round',
+        ),
+      );
+    }
+    await controller.addLineLayer(
+      TrailLayerIds.walkedSource,
+      TrailLayerIds.walkedLine,
+      LineLayerProperties(
+        lineColor: primary,
+        lineWidth: _isFocus ? FocusTrailMetrics.walkedWidth : 4.0,
+        lineCap: 'round',
+        lineJoin: 'round',
+      ),
+    );
+  }
+
+  Future<void> _installMilestoneLayer(
+    MapLibreMapController controller, {
+    required String primary,
+    required String surface,
+  }) async {
+    await controller.addCircleLayer(
+      TrailLayerIds.milestonesSource,
+      TrailLayerIds.milestoneDots,
+      CircleLayerProperties(
+        circleRadius: <Object?>[
+          'case',
+          <Object?>['get', 'reached'],
+          5.0,
+          4.2,
+        ],
+        circleColor: <Object?>[
+          'case',
+          <Object?>['get', 'reached'],
+          primary,
+          surface,
+        ],
+        circleStrokeColor: primary,
+        circleStrokeWidth: 2.0,
+      ),
+      // 探索页：全球视角下途经点过密，放大后才显示小圆圈。
+      minzoom: widget.mode == TrailMapMode.explore ? 6.0 : null,
+    );
+  }
+
+  Future<void> _installFocusExtras(
+    MapLibreMapController controller, {
+    required MapStyleSpec spec,
+    required bool detailedFocus,
+  }) async {
+    final FocusExtrasResult extras = await installFocusExtras(
+      controller,
+      dark: spec.isDarkSurface,
+      detailed: detailedFocus,
+      belowLayerId: TrailLayerIds.routeCasing,
+    );
+    if (!extras.any && !_focusExtrasLogged) {
+      // i18n-ignore: 调试日志
+      debugPrint('[trail-map] 专注页 3D 增强不可用，仅保留轨迹与俯仰');
+    }
+    _focusExtrasLogged = true;
   }
 
   Future<void> _syncLayers() async {
