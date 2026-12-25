@@ -1,6 +1,6 @@
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -45,6 +45,15 @@ class JournalExportService {
     final bool shared = await _gateway.share(bytes, name: name);
     if (!shared) throw const JournalExportShareCancelled();
     await _recordSuccessOnce();
+  }
+
+  /// 导出单枚贴纸 PNG：只落盘，不计入「导出」类成就（与目标原型一致）。
+  Future<void> exportAssetPng(String assetPath, {required String name}) async {
+    final ByteData data = await rootBundle.load(assetPath);
+    await _gateway.saveToGallery(
+      data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+      name: name,
+    );
   }
 
   Future<void> exportBook(

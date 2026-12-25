@@ -12,6 +12,7 @@ import '../../../core/widgets/view_swap.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/journal_models.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../controller/journal_achievements_controller.dart';
 import '../controller/journal_studio_controller.dart';
 import '../controller/journal_studio_state.dart';
 import 'export/journal_book_export_sheet.dart';
@@ -179,6 +180,7 @@ class _JournalPageState extends ConsumerState<JournalPage> {
       journalPagesProvider,
     );
     final JournalDraft? draft = ref.watch(journalDraftProvider).valueOrNull;
+    final int claimableCount = ref.watch(journalClaimableCountProvider);
     final JournalPageBatch? pageBatch = pagesAsync.valueOrNull;
     final List<SavedJournalPage> pages =
         pageBatch?.pages ?? const <SavedJournalPage>[];
@@ -227,6 +229,7 @@ class _JournalPageState extends ConsumerState<JournalPage> {
                         _SectionSwitch(
                           index: _section,
                           pageCount: pages.length,
+                          claimableCount: claimableCount,
                           onChanged: _selectSection,
                         ),
                         AppButton(
@@ -300,6 +303,7 @@ class _JournalPageState extends ConsumerState<JournalPage> {
                                 )
                               : AchievementPassportView(
                                   onUseReward: _useReward,
+                                  onGoToStudio: () => _createOrContinue(draft),
                                 ),
                         ),
                       ),
@@ -331,11 +335,13 @@ class _SectionSwitch extends StatelessWidget {
   const _SectionSwitch({
     required this.index,
     required this.pageCount,
+    required this.claimableCount,
     required this.onChanged,
   });
 
   final int index;
   final int pageCount;
+  final int claimableCount;
   final ValueChanged<int> onChanged;
 
   @override
@@ -361,6 +367,7 @@ class _SectionSwitch extends StatelessWidget {
             child: _Segment(
               label: l10n.journalSectionAchievements,
               selected: index == 1,
+              badgeCount: claimableCount,
               onTap: () => onChanged(1),
             ),
           ),
@@ -375,11 +382,13 @@ class _Segment extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
+    this.badgeCount = 0,
   });
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
+  final int badgeCount;
 
   @override
   Widget build(BuildContext context) {
@@ -403,15 +412,47 @@ class _Segment extends StatelessWidget {
                 : const Color(0x00000000),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-            ),
+          child: Stack(
+            clipBehavior: Clip.none,
+            alignment: Alignment.center,
+            children: <Widget>[
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+                ),
+              ),
+              if (badgeCount > 0)
+                Positioned(
+                  right: -7,
+                  top: -6,
+                  child: Container(
+                    key: const ValueKey<String>(
+                      'journal-section-claimable-badge',
+                    ),
+                    constraints: const BoxConstraints(minWidth: 14),
+                    padding: const EdgeInsets.symmetric(horizontal: 3),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: context.tokens.danger,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      '$badgeCount',
+                      style: TextStyle(
+                        fontSize: 8.5,
+                        height: 1.3,
+                        fontWeight: FontWeight.w700,
+                        color: context.tokens.bgSurface,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
           ),
         ),
       ),
