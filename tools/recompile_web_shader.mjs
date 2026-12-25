@@ -21,7 +21,15 @@ const OUT_DIR = path.join(REPO_ROOT, 'focustrail_flutter/build/web/assets/shader
 const names = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const targets = names.length
   ? names
-  : ['earth_cinematic', 'cloud_cinematic', 'atmosphere_cinematic', 'aurora_cinematic', 'ring_cinematic'];
+  : [
+      'earth_cinematic',
+      'cloud_cinematic',
+      'atmosphere_cinematic',
+      'aurora_cinematic',
+      'ring_cinematic',
+      'space_cinematic',
+      'vignette_cinematic',
+    ];
 
 if (!fs.existsSync(IMPELLERC)) throw new Error(`impellerc 不存在: ${IMPELLERC}`);
 if (!fs.existsSync(OUT_DIR)) throw new Error(`请先执行一次 flutter build web: ${OUT_DIR}`);
