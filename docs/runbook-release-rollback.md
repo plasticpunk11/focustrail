@@ -60,7 +60,7 @@ cd server/route_proxy && npx wrangler delete
   - 未配置签名时 release 构建回退 debug 签名并打印告警（仅用于冒烟，**不可上架**）。
   - CI：`.github/workflows/release.yml`（`workflow_dispatch` / `v*` tag）解码 `ANDROID_KEYSTORE_BASE64` 并构建 AAB 上传产物。
 - iOS：`flutter build ipa --no-codesign`（冒烟）；正式签名在 Xcode 配置：
-  1. 用 Xcode 打开 `focustrail_flutter/ios/Runner.xcworkspace`，Runner target → Signing & Capabilities 选择 Team，确认 Bundle Identifier（`com.focustrail.focustrailFlutter`，见 B11g 统一说明）与 Provisioning Profile。
+  1. 用 Xcode 打开 `focustrail_flutter/ios/Runner.xcworkspace`，Runner target → Signing & Capabilities 选择 Team，确认 Bundle Identifier（`com.focustrail.app`，B11g 已与 Android `applicationId` 统一）与 Provisioning Profile。
   2. 归档：`flutter build ipa --release`（需本机已登录 Apple 开发者账号与描述文件）；或 `flutter build ipa --export-options-plist=ios/ExportOptions.plist` 指定导出方式。
   3. CI 签名（可选）：在 macOS runner 导入 App Store Connect API Key / 证书与描述文件后执行 `flutter build ipa --release`；证书与密钥只放 GitHub Secrets，不进仓库。
   4. 隐私清单 `ios/Runner/PrivacyInfo.xcprivacy` 已加入 Runner Resources（B9a），提交前在 Xcode 核对已打包。

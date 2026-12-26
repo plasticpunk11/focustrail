@@ -1,4 +1,4 @@
-package com.focustrail.focustrail_flutter
+package com.focustrail.app
 
 import io.flutter.embedding.android.FlutterActivity
 
