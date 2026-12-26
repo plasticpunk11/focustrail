@@ -9,6 +9,7 @@
 |---|---|
 | `app.dart` | `FocusTrailApp`：`ShadApp.router`、主题/语言（读 `settingsProvider`）、`appThemeModeProvider`、`NotificationBootstrap`、`JournalFeedbackHost`、`AppFrame` |
 | `bootstrap.dart` | `warmUpApp(container)`：非 Web 预热 `ambientAudioProvider.warmUp()`（组合根可 import feature） |
+| `error_boundary.dart` | 全局错误边界：`FlutterError.onError` / `PlatformDispatcher.instance.onError` / `runZonedGuarded`，最小结构化日志上报（`focustrail.error`） |
 | `router.dart` | `routerProvider`：`StatefulShellRoute` + 5 个主 Tab（`AppTab`），覆盖层不注册路由 |
 | `app_shell.dart` | 5 Tab 外壳：`BottomNav`、常驻 `OverlayHost/OverlayStage`、`OnboardingHost`、`PlanReminderCoordinator`、Tab 视差 |
 | `overlay_host.dart` | 把 `OverlayController` 栈投影到 `OverlayStage`；10 个 `AppOverlay` 分支与语义标题 |
@@ -30,11 +31,11 @@
 ## 依赖与测试
 
 - 依赖：全部层（组合根）；`main.dart` 只 import `app/`（`check_layers` 规则 13）；globe POC 独立入口在 `lib/dev/globe_poc_main.dart`。
-- 测试：`test/app/`（`app_locale_test`、`notification_bootstrap_test`、`onboarding_host_test`、`overlay_stage_test`、`tab_branch_container_test`）、`test/features/navigation_test.dart`、`test/core/overlay_controller_test.dart`、相关 golden。
+- 测试：`test/app/`（`app_locale_test`、`error_boundary_test`、`notification_bootstrap_test`、`onboarding_host_test`、`overlay_stage_test`、`tab_branch_container_test`）、`test/features/navigation_test.dart`、`test/core/overlay_controller_test.dart`、相关 golden。
 
 ## 常见改动
 
 - 加 Tab：`core/navigation/app_tab.dart` 枚举 + `router.dart` 分支 + `app_shell.dart` 底栏；更新 `docs/architecture.md` §3。
 - 加覆盖层：按 [overlay 契约](../../../docs/contracts/overlay.md) 改 4 处（类型、Host、motion、语义/测试）。
 - 改主题：`theme/app_shad_theme.dart` / `shad_color_scheme.dart`；跑主题/视觉 golden。
-- 改启动：`main.dart` 只保留容器创建、`warmUpApp` 与 `FocusTrailApp`；POC 在 `lib/dev/globe_poc_main.dart`，预热在 `app/bootstrap.dart`。
+- 改启动：`main.dart` 只保留容器创建、`runGuardedApp`（安装错误边界 + `warmUpApp` + `runApp`）与 `FocusTrailApp`；POC 在 `lib/dev/globe_poc_main.dart`，预热在 `app/bootstrap.dart`，错误边界在 `app/error_boundary.dart`。

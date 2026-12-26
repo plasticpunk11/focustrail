@@ -111,7 +111,7 @@ graph TD
 
 ## 5. 启动、主链路与数据流
 
-- **启动**：`main.dart` → `ProviderContainer` → `warmUpApp(container)`（`app/bootstrap.dart`，非 Web 预热 `ambientAudioProvider`）→ `FocusTrailApp`（`ShadApp.router`，读 `settingsProvider` 决定主题/语言）→ `routerProvider`（`StatefulShellRoute`，5 Tab）→ `AppShell`（`BottomNav` + 常驻 `OverlayHost/OverlayStage`）。
+- **启动**：`main.dart` → `ProviderContainer` → `runGuardedApp`（`app/error_boundary.dart` 安装 `FlutterError.onError` / `PlatformDispatcher.onError` 与 Zone 兜底 + `warmUpApp(container)` 非 Web 预热 `ambientAudioProvider`）→ `FocusTrailApp`（`ShadApp.router`，读 `settingsProvider` 决定主题/语言）→ `routerProvider`（`StatefulShellRoute`，5 Tab）→ `AppShell`（`BottomNav` + 常驻 `OverlayHost/OverlayStage`）。
 - **主链路**：引导 → `seedIfEmpty` → 首页 → 探索（3D 地球 → 2D `TrailMap` 交接）→ 路线详情 → 出发配置 → 专注会话 → 结算 → 旅记/导出；日程可到点/预填进入出发配置；足迹读取会话与标签做分析。
 - **数据流**：UI/controller → `data/providers.dart` → `providers_platform.dart` → `providers_io`（drift + repositories + `IoFocusStore`）或 `providers_web`（内存 store）→ `domain` 纯计算；内容来自 `assets/data/*.json` + `assets/data/l10n/<locale>/` 覆盖层，由 `CatalogRepository` 校验/合并；`web/lib/data/*.json` 由 `web/scripts/sync-data.mjs` 从 Flutter 资产复制。
 - **覆盖层**：不注册路由；`OverlayController` 持有 `AppOverlay` sealed 栈，`OverlayStage` 管理 entering/active/exiting/covered 四相位；Android 返回键按栈关闭。
