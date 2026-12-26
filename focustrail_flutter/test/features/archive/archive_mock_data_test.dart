@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:focustrail_flutter/dev/archive_mock_data.dart';
-import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
 import 'package:focustrail_flutter/domain/services/archive_analytics.dart';
 
@@ -31,25 +30,89 @@ void main() {
     }
   });
 
-  test('日 / 周 / 月 / 年均有数据，且今天的标签覆盖全部内置标签', () {
+  test('日 / 周 / 月以及任意过去锚点、自定义区间均有数据', () {
     const ArchiveAnalytics analytics = ArchiveAnalytics();
-    for (final StatsRange range in StatsRange.values) {
+    for (final ArchivePeriod period in <ArchivePeriod>[
+      ArchivePeriod.day,
+      ArchivePeriod.week,
+      ArchivePeriod.month,
+    ]) {
       final ArchiveAnalyticsData data = analytics.buildData(
         sessions: sessions,
         tags: ArchiveMockData.fallbackTags,
-        range: range,
+        period: period,
         tagFilter: ArchiveAnalytics.allTags,
         now: now,
       );
-      expect(data.periodSessions, isNotEmpty, reason: range.name);
-      expect(data.tagItems, isNotEmpty, reason: range.name);
-      expect(data.hasSessionsInRange, isTrue, reason: range.name);
+      expect(data.periodSessions, isNotEmpty, reason: period.name);
+      expect(data.tagItems, isNotEmpty, reason: period.name);
+      expect(data.hasSessionsInRange, isTrue, reason: period.name);
+      expect(data.window.isCurrent, isTrue, reason: period.name);
+    }
+
+    final ArchiveAnalyticsData pastDay = analytics.buildData(
+      sessions: sessions,
+      tags: ArchiveMockData.fallbackTags,
+      period: ArchivePeriod.day,
+      anchorDate: DateTime(2026, 11, 19),
+      tagFilter: ArchiveAnalytics.allTags,
+      now: now,
+    );
+    expect(pastDay.hasSessionsInRange, isTrue);
+    expect(pastDay.window.isCurrent, isFalse);
+    expect(pastDay.window.heatmapAnchorDate, DateTime(2026, 11, 19));
+
+    final ArchiveAnalyticsData pastWeek = analytics.buildData(
+      sessions: sessions,
+      tags: ArchiveMockData.fallbackTags,
+      period: ArchivePeriod.week,
+      anchorDate: DateTime(2026, 10, 15),
+      tagFilter: ArchiveAnalytics.allTags,
+      now: now,
+    );
+    expect(pastWeek.hasSessionsInRange, isTrue);
+
+    for (final ArchiveDateRange range in <ArchiveDateRange>[
+      ArchiveDateRange(
+        start: DateTime(2026, 12, 2),
+        end: DateTime(2026, 12, 16),
+      ),
+      ArchiveDateRange(
+        start: DateTime(2026, 8, 28),
+        end: DateTime(2026, 12, 16),
+      ),
+      ArchiveDateRange(
+        start: DateTime(2025, 12, 16),
+        end: DateTime(2026, 12, 16),
+      ),
+    ]) {
+      final ArchiveAnalyticsData data = analytics.buildData(
+        sessions: sessions,
+        tags: ArchiveMockData.fallbackTags,
+        period: ArchivePeriod.custom,
+        customRange: range,
+        tagFilter: ArchiveAnalytics.allTags,
+        now: now,
+      );
+      expect(data.periodSessions, isNotEmpty, reason: range.toString());
+      expect(data.hasSessionsInRange, isTrue, reason: range.toString());
+      expect(
+        data.window.heatmapAnchorDate,
+        range.end,
+        reason: range.toString(),
+      );
+      expect(data.trendItems.length, greaterThan(0), reason: range.toString());
+      expect(
+        data.trendItems.length,
+        lessThanOrEqualTo(18),
+        reason: range.toString(),
+      );
     }
 
     final ArchiveAnalyticsData day = analytics.buildData(
       sessions: sessions,
       tags: ArchiveMockData.fallbackTags,
-      range: StatsRange.day,
+      period: ArchivePeriod.day,
       tagFilter: ArchiveAnalytics.allTags,
       now: now,
     );
@@ -60,14 +123,20 @@ void main() {
     );
     expect(day.summary.deltaPct, isNotNull);
 
-    final ArchiveAnalyticsData year = analytics.buildData(
+    final ArchiveAnalyticsData customEmpty = analytics.buildData(
       sessions: sessions,
       tags: ArchiveMockData.fallbackTags,
-      range: StatsRange.year,
+      period: ArchivePeriod.custom,
+      customRange: ArchiveDateRange(
+        start: DateTime(2020, 1, 1),
+        end: DateTime(2020, 1, 15),
+      ),
       tagFilter: ArchiveAnalytics.allTags,
       now: now,
     );
-    expect(year.summary.deltaPct, isNotNull);
+    expect(customEmpty.hasAnySessions, isTrue);
+    expect(customEmpty.hasSessionsInRange, isFalse);
+    expect(customEmpty.periodSessions, isEmpty);
   });
 
   test('热力图覆盖 1~4 级强度，且分心次数有零与非零', () {
@@ -75,14 +144,14 @@ void main() {
     final ArchiveAnalyticsData data = analytics.buildData(
       sessions: sessions,
       tags: ArchiveMockData.fallbackTags,
-      range: StatsRange.week,
+      period: ArchivePeriod.week,
       tagFilter: ArchiveAnalytics.allTags,
       now: now,
     );
     final Set<int> levels = <int>{
       for (final List<ArchiveHeatmapCell> column in data.heatmap.columns)
         for (final ArchiveHeatmapCell cell in column)
-          if (!cell.isFuture) cell.level,
+          if (!cell.isDisabled) cell.level,
     };
     expect(levels, containsAll(<int>[0, 1, 2, 3, 4]));
 

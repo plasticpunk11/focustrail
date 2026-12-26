@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/core/l10n/app_locale_pref.dart';
 import 'package:focustrail_flutter/data/providers.dart';
-import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
 import 'package:focustrail_flutter/domain/services/archive_analytics.dart';
 import 'package:focustrail_flutter/features/archive/controller/archive_controller.dart';
@@ -70,8 +69,8 @@ void main() {
     await tester.tap(find.byKey(const ValueKey<String>('archive-range-month')));
     await tester.pumpAndSettle();
     expect(
-      harness.container.read(analyticsFilterProvider).range,
-      StatsRange.month,
+      harness.container.read(analyticsFilterProvider).period,
+      ArchivePeriod.month,
     );
 
     // 一键清除：无确认弹窗，直接关闭覆盖层并重置筛选。
@@ -88,8 +87,8 @@ void main() {
     );
     expect(find.textContaining('已填充'), findsNothing);
     expect(
-      harness.container.read(analyticsFilterProvider).range,
-      StatsRange.week,
+      harness.container.read(analyticsFilterProvider).period,
+      ArchivePeriod.week,
     );
     expect(
       harness.container.read(archiveSessionsProvider).valueOrNull?.length,
