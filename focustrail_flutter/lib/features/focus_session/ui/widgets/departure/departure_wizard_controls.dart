@@ -1,0 +1,139 @@
+import 'package:flutter/widgets.dart';
+
+import '../../../../../core/theme/design_tokens.dart';
+import '../../../../../core/theme/text_styles.dart';
+import '../../../../../core/widgets/app_button.dart';
+import '../../../../../l10n/generated/app_localizations.dart';
+
+class DepartureWizardDots extends StatelessWidget {
+  const DepartureWizardDots({
+    super.key,
+    required this.tokens,
+    required this.count,
+    required this.index,
+  });
+
+  final DesignTokens tokens;
+  final int count;
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        for (int i = 0; i < count; i++)
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOut,
+            margin: const EdgeInsets.symmetric(horizontal: 3),
+            width: i == index ? 18 : 6,
+            height: 6,
+            decoration: BoxDecoration(
+              color: i == index
+                  ? tokens.inkPrimary
+                  : tokens.inkMuted.withValues(alpha: 0.28),
+              borderRadius: BorderRadius.circular(999),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class DepartureWizardBottomBar extends StatelessWidget {
+  const DepartureWizardBottomBar({
+    super.key,
+    required this.step,
+    required this.onNext,
+    required this.onBack,
+    required this.onLaunch,
+  });
+
+  final int step;
+  final VoidCallback onNext;
+  final VoidCallback onBack;
+  final VoidCallback onLaunch;
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: <Color>[
+            tokens.bgSurface.withValues(alpha: 0),
+            tokens.bgSurface,
+            tokens.bgSurface,
+          ],
+        ),
+      ),
+      child: step == 0
+          ? AppButton(
+              key: const Key('departure-next'),
+              label: l10n.commonNext,
+              expand: true,
+              onPressed: onNext,
+            )
+          : Row(
+              children: <Widget>[
+                Expanded(
+                  child: AppButton(
+                    key: const Key('departure-back'),
+                    label: l10n.commonPrevious,
+                    variant: AppButtonVariant.outline,
+                    onPressed: onBack,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  flex: 2,
+                  child: AppButton(
+                    key: const Key('departure-launch'),
+                    label: l10n.focusSessionDepart,
+                    expand: true,
+                    onPressed: onLaunch,
+                  ),
+                ),
+              ],
+            ),
+    );
+  }
+}
+
+class DepartureMissingRoute extends StatelessWidget {
+  const DepartureMissingRoute({super.key, required this.onBack});
+
+  final VoidCallback onBack;
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return ColoredBox(
+      color: tokens.bgCanvas,
+      child: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Text(
+              l10n.focusSessionRouteMissing,
+              style: AppTextStyles.sans(size: 14, color: tokens.inkSecondary),
+            ),
+            const SizedBox(height: 12),
+            AppButton(
+              key: const Key('departure-missing-back'),
+              label: l10n.commonBack,
+              variant: AppButtonVariant.ghost,
+              onPressed: onBack,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

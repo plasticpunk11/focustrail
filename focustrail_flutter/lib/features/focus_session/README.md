@@ -11,7 +11,11 @@
 
 ## Phase 3 交付说明
 
-- `ui/departure_config_sheet.dart`：标签 CRUD、正倒计时、预设/滑杆、3 档换算（即时写设置）、4 通道混音、防分心、1×/60×、3×700ms 出发倒计时。
+- `ui/departure_config_sheet.dart`：出发抽屉两步向导壳、状态/预填/出发倒计时与配置组装；具体区块已拆至 `ui/widgets/departure/`（B8c）：
+  - `departure_timer_step.dart`：路线摘要、结伴邀请、计时模式/时长滑杆、番茄节奏；
+  - `departure_tag_section.dart`：标签 CRUD/折叠展开与第 2 步组合；
+  - `departure_developer_section.dart`：防分心开关与 1×/60× 倍速（开发者选项）；
+  - `departure_shared.dart` / `departure_wizard_controls.dart`：共享面板、区块标题与向导指示点/底栏/缺路线兜底。
 - `controller/focus_session_controller.dart`：`FocusTimerEngine` + 墙钟校准 + 生命周期温和暂停 + 5s 快照 + 里程碑 toast + 目标 prompt + 自动/手动结算；UI 不推导业务数值。
 - `ui/focus_session_view.dart`：顶部状态条、混音 popover、暂停遮罩、结束确认、滑动 ≥96% 放弃；地图在 Phase 5 接入真实 `TrailMap`。
 - `audio/ambient_audio_service.dart`：Phase 8 占位实现（调用点已打通、暂无声音，已登记附录 A）。
