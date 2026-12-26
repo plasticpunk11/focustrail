@@ -30,6 +30,8 @@ import '../schedule_l10n.dart';
 import '../theme/schedule_palette.dart';
 import 'schedule_scope_sheet.dart';
 
+part 'schedule_editor_sections.dart';
+
 enum _ArrangeMode { fixed, flexible }
 
 /// 新建 / 编辑日程：标题、标签、安排方式、日期与重复、时间、时长、备注、
@@ -177,57 +179,13 @@ class _ScheduleEditorSheetState extends ConsumerState<ScheduleEditorSheet> {
 
     return Column(
       children: <Widget>[
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 4, 12, 4),
-          child: Row(
-            children: <Widget>[
-              Expanded(
-                child: Text(
-                  _editing
-                      ? l10n.scheduleEditorTitleEdit
-                      : l10n.scheduleEditorTitleNew,
-                  style: AppTextStyles.editorial(
-                    size: 19,
-                    weight: FontWeight.w600,
-                    color: tokens.inkPrimary,
-                  ),
-                ),
-              ),
-              if (_editing) ...<Widget>[
-                _QuickAction(
-                  label: l10n.scheduleEditorQuickFocus,
-                  onTap: _startFocus,
-                  tokens: tokens,
-                ),
-                const SizedBox(width: 6),
-                _QuickAction(
-                  label: l10n.scheduleDayTomorrow,
-                  onTap: _moveToTomorrow,
-                  tokens: tokens,
-                ),
-                const SizedBox(width: 6),
-                _QuickAction(
-                  label: l10n.scheduleEditorQuickDuplicate,
-                  onTap: _duplicate,
-                  tokens: tokens,
-                ),
-                const SizedBox(width: 4),
-              ],
-              GestureDetector(
-                onTap: () => Navigator.of(context).pop(),
-                behavior: HitTestBehavior.opaque,
-                child: SizedBox(
-                  width: 30,
-                  height: 30,
-                  child: Icon(
-                    LucideIcons.x,
-                    size: 17,
-                    color: tokens.inkSecondary,
-                  ),
-                ),
-              ),
-            ],
-          ),
+        _EditorHeader(
+          editing: _editing,
+          tokens: tokens,
+          onClose: () => Navigator.of(context).pop(),
+          onQuickFocus: _startFocus,
+          onTomorrow: _moveToTomorrow,
+          onDuplicate: _duplicate,
         ),
         Expanded(
           child: SingleChildScrollView(
@@ -240,264 +198,99 @@ class _ScheduleEditorSheetState extends ConsumerState<ScheduleEditorSheet> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Container(
-                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-                  decoration: BoxDecoration(
-                    color: tokens.bgCanvas,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: tokens.hairline, width: 0.8),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      _TitleField(
-                        controller: _title,
-                        tokens: tokens,
-                        dotColor: _tagColor(tags, tokens),
-                        onChanged: (_) => setState(() {}),
-                      ),
-                      ?_buildQuickHint(today),
-                      const SizedBox(height: 10),
-                      _TagRow(
-                        tags: tags,
-                        selectedId: _tagId,
-                        enabled: !singleScope,
-                        tokens: tokens,
-                        onSelect: (String? id) => setState(() => _tagId = id),
-                      ),
-                    ],
-                  ),
-                ),
-                if (singleScope)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 6),
-                    child: Text(
-                      l10n.scheduleEditorSeriesOnlyNotice,
-                      style: AppTextStyles.sans(
-                        size: 10.5,
-                        color: tokens.inkMuted,
-                      ),
-                    ),
-                  ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 16, bottom: 8),
-                  child: Row(
-                    children: <Widget>[
-                      Text(
-                        l10n.scheduleEditorArrangeMode,
-                        style: AppTextStyles.sans(
-                          size: 11,
-                          weight: FontWeight.w600,
-                          color: tokens.inkMuted,
-                        ),
-                      ),
-                      const Spacer(),
-                      Text(
-                        _flexible
-                            ? l10n.scheduleEditorFlexibleHint
-                            : l10n.scheduleEditorFixedHint,
-                        style: AppTextStyles.sans(
-                          size: 10,
-                          color: tokens.inkMuted,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                AppSegmentedControl<_ArrangeMode>(
-                  options: <_ArrangeMode, String>{
-                    _ArrangeMode.fixed: l10n.scheduleEditorArrangeFixed,
-                    _ArrangeMode.flexible: l10n.scheduleEditorArrangeFlexible,
-                  },
-                  value: _flexible ? _ArrangeMode.flexible : _ArrangeMode.fixed,
-                  expand: true,
-                  label: l10n.scheduleEditorArrangeMode,
-                  onChanged: (_ArrangeMode mode) =>
-                      setState(() => _flexible = mode == _ArrangeMode.flexible),
-                ),
-                _SectionLabel(l10n.scheduleEditorDateSection, tokens: tokens),
-                _DateStrip(
-                  dates: <DateTime>[
-                    for (int i = -1; i < 14; i += 1) addDays(today, i),
-                  ],
-                  selected: _date,
+                _BasicsSection(
                   tokens: tokens,
-                  onSelect: (DateTime date) => setState(() => _date = date),
+                  titleController: _title,
+                  dotColor: _tagColor(tags, tokens),
+                  onTitleChanged: (_) => setState(() {}),
+                  quickHint: _buildQuickHint(today),
+                  tags: tags,
+                  tagId: _tagId,
+                  tagEnabled: !singleScope,
+                  onTagSelect: (String? id) => setState(() => _tagId = id),
+                  singleScopeNotice: singleScope
+                      ? l10n.scheduleEditorSeriesOnlyNotice
+                      : null,
                 ),
-                const SizedBox(height: 10),
-                _RecurrencePicker(
+                _ScheduleSection(
+                  tokens: tokens,
+                  today: today,
+                  flexible: _flexible,
+                  date: _date,
                   frequency: _frequency,
                   weekdays: _weekdays,
                   longTerm: _longTerm,
                   endDate: _endDate,
-                  tokens: tokens,
-                  onFrequency: (RecurrenceFrequency value) => setState(() {
-                    _frequency = value;
-                    if (value == RecurrenceFrequency.weekly &&
-                        _weekdays.isEmpty) {
-                      _weekdays = <int>{_date.weekday};
-                    }
-                  }),
-                  onWeekday: (int day) => setState(() {
+                  startMinute: _startMinute,
+                  endMinute: endMinute.clamp(0, kMinutesPerDay),
+                  duration: _duration,
+                  showClock: _showClock,
+                  others: others,
+                  slots: slots,
+                  overlaps: overlaps,
+                  overlapLabel: overlaps.isEmpty
+                      ? ''
+                      : _overlapLabel(l10n, overlaps, tags),
+                  onFlexibleChanged: (bool flexible) =>
+                      setState(() => _flexible = flexible),
+                  onDateSelected: (DateTime date) =>
+                      setState(() => _date = date),
+                  onFrequencyChanged: (RecurrenceFrequency value) =>
+                      setState(() {
+                        _frequency = value;
+                        if (value == RecurrenceFrequency.weekly &&
+                            _weekdays.isEmpty) {
+                          _weekdays = <int>{_date.weekday};
+                        }
+                      }),
+                  onWeekdayToggled: (int day) => setState(() {
                     if (!_weekdays.remove(day)) _weekdays.add(day);
                   }),
-                  onLongTerm: (bool value) => setState(() {
+                  onLongTermChanged: (bool value) => setState(() {
                     _longTerm = value;
                     if (value) _endDate = null;
                   }),
-                  onEndDate: (DateTime date) => setState(() {
+                  onEndDateChanged: (DateTime date) => setState(() {
                     _endDate = dateOnly(date);
                     _longTerm = false;
                   }),
-                  anchor: _date,
+                  onToggleClock: () => setState(() => _showClock = !_showClock),
+                  onStartDelta: (int delta) => setState(() {
+                    _startMinute = (_startMinute + delta).clamp(
+                      0,
+                      kMinutesPerDay - 15,
+                    );
+                  }),
+                  onClockPick: (int minute) => setState(() {
+                    _startMinute = minute.clamp(0, kMinutesPerDay - 15);
+                    _showClock = false;
+                  }),
+                  onSeek: (int minute) => setState(() {
+                    _startMinute = minute.clamp(0, kMinutesPerDay - _duration);
+                  }),
+                  onSlotPick: (int minute) =>
+                      setState(() => _startMinute = minute),
+                  onDurationChanged: (int value) =>
+                      setState(() => _duration = value.clamp(15, 480)),
                 ),
-                if (!_flexible) ...<Widget>[
-                  _SectionLabel(l10n.scheduleEditorTimeSection, tokens: tokens),
-                  _TimeRow(
-                    startMinute: _startMinute,
-                    endMinute: endMinute.clamp(0, kMinutesPerDay),
-                    tokens: tokens,
-                    expanded: _showClock,
-                    onToggleClock: () =>
-                        setState(() => _showClock = !_showClock),
-                    onDelta: (int delta) => setState(() {
-                      _startMinute = (_startMinute + delta).clamp(
-                        0,
-                        kMinutesPerDay - 15,
-                      );
-                    }),
-                  ),
-                  if (_showClock)
-                    _ClockPad(
-                      tokens: tokens,
-                      onPick: (int minute) => setState(() {
-                        _startMinute = minute.clamp(0, kMinutesPerDay - 15);
-                        _showClock = false;
-                      }),
-                    ),
-                  const SizedBox(height: 10),
-                  _DayRuler(
-                    occurrences: others,
-                    startMinute: _startMinute,
-                    durationMinutes: _duration,
-                    tokens: tokens,
-                    onSeek: (int minute) => setState(() {
-                      _startMinute = minute.clamp(
-                        0,
-                        kMinutesPerDay - _duration,
-                      );
-                    }),
-                  ),
-                  if (slots.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: Wrap(
-                        spacing: 6,
-                        runSpacing: 6,
-                        children: <Widget>[
-                          for (final FreeSlot slot in slots)
-                            _Choice(
-                              label:
-                                  '${_hhmm(slot.startMinute)}–'
-                                  '${_hhmm(slot.endMinute)}',
-                              selected: false,
-                              tokens: tokens,
-                              dense: true,
-                              onTap: () => setState(
-                                () => _startMinute = slot.startMinute,
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                  if (overlaps.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: Row(
-                        children: <Widget>[
-                          Icon(
-                            LucideIcons.rows3,
-                            size: 12,
-                            color: tokens.warning,
-                          ),
-                          const SizedBox(width: 5),
-                          Expanded(
-                            child: Text(
-                              l10n.scheduleEditorOverlapNotice(
-                                _overlapLabel(l10n, overlaps, tags),
-                              ),
-                              style: AppTextStyles.sans(
-                                size: 10.5,
-                                color: tokens.warning,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  const SizedBox(height: 12),
-                  _DurationRow(
-                    duration: _duration,
-                    tokens: tokens,
-                    onChanged: (int value) =>
-                        setState(() => _duration = value.clamp(15, 480)),
-                  ),
-                ],
-                _SectionLabel(l10n.scheduleEditorNotesSection, tokens: tokens),
-                AppInput(
-                  controller: _notes,
-                  placeholder: l10n.scheduleEditorNotesPlaceholder,
-                  maxLines: 3,
-                  enabled: !singleScope,
-                  label: l10n.scheduleEditorNotesSection,
-                ),
-                const SizedBox(height: 12),
-                _MoreSection(
-                  expanded: _showMore,
+                _NotesSection(
                   tokens: tokens,
+                  notesController: _notes,
+                  notesEnabled: !singleScope,
+                  showMore: _showMore,
                   reminder: _reminder,
-                  onToggle: () => setState(() => _showMore = !_showMore),
-                  onReminder: (int? value) => setState(() => _reminder = value),
+                  onToggleMore: () => setState(() => _showMore = !_showMore),
+                  onReminderChanged: (int? value) =>
+                      setState(() => _reminder = value),
+                  showResetCompletion:
+                      _editing &&
+                      widget.occurrence!.override?.completionOverride != null,
+                  onResetCompletion: _resetCompletion,
+                  showScope: _editing && widget.occurrence!.item.repeats,
+                  scope: _scope,
+                  onScopeSelect: (ScheduleApplyScope scope) =>
+                      setState(() => _scope = scope),
                 ),
-                if (_editing &&
-                    widget.occurrence!.override?.completionOverride != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: GestureDetector(
-                      onTap: _resetCompletion,
-                      behavior: HitTestBehavior.opaque,
-                      child: Row(
-                        children: <Widget>[
-                          Icon(
-                            LucideIcons.refreshCcw,
-                            size: 13,
-                            color: tokens.inkSecondary,
-                          ),
-                          const SizedBox(width: 6),
-                          Text(
-                            l10n.scheduleEditorResetAuto,
-                            style: AppTextStyles.sans(
-                              size: 11.5,
-                              weight: FontWeight.w600,
-                              color: tokens.inkSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                if (_editing && widget.occurrence!.item.repeats) ...<Widget>[
-                  _SectionLabel(
-                    l10n.scheduleEditorScopeSection,
-                    tokens: tokens,
-                  ),
-                  _ScopePicker(
-                    scope: _scope,
-                    tokens: tokens,
-                    onSelect: (ScheduleApplyScope scope) =>
-                        setState(() => _scope = scope),
-                  ),
-                ],
               ],
             ),
           ),
