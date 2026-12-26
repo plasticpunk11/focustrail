@@ -3312,7 +3312,7 @@ abstract class AppLocalizations {
   /// No description provided for @archivePeriodRecordsSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'{range} · {duration} · {count} 次'**
+  /// **'{range} · {duration} · {count} 段'**
   String archivePeriodRecordsSubtitle(String range, String duration, int count);
 
   /// No description provided for @archiveDayRecordsTitle.
@@ -3324,44 +3324,26 @@ abstract class AppLocalizations {
   /// No description provided for @archiveDayRecordsSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'{duration} · {count} 次专注'**
+  /// **'{duration} · {count} 段专注'**
   String archiveDayRecordsSubtitle(String duration, int count);
 
   /// No description provided for @archiveEmptyStartTitle.
   ///
   /// In zh, this message translates to:
-  /// **'从一段专注开始'**
+  /// **'从第一段专注开始'**
   String get archiveEmptyStartTitle;
 
   /// No description provided for @archiveEmptyStartDescription.
   ///
   /// In zh, this message translates to:
-  /// **'完成专注后，这里会显示时长趋势、坚持日历和专注时段。'**
+  /// **'完成专注后，这里会记录你的时长趋势、节律与长期坚持。'**
   String get archiveEmptyStartDescription;
-
-  /// No description provided for @archiveEmptyRangeTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'这个时间段还没有专注记录'**
-  String get archiveEmptyRangeTitle;
 
   /// No description provided for @archiveEmptyRangeDescription.
   ///
   /// In zh, this message translates to:
-  /// **'换一个时间范围，或从一段专注开始。'**
+  /// **'换个时间范围，或从一段专注开始。'**
   String get archiveEmptyRangeDescription;
-
-  /// No description provided for @archiveEmptyFilteredTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前筛选暂无记录'**
-  String get archiveEmptyFilteredTitle;
-
-  /// No description provided for @archiveEmptyFilteredDescription.
-  ///
-  /// In zh, this message translates to:
-  /// **'清除标签筛选，查看当前范围的全部记录。'**
-  String get archiveEmptyFilteredDescription;
 
   /// No description provided for @archiveStartFocus.
   ///
@@ -3374,18 +3356,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'清除筛选'**
   String get archiveClearTagFilter;
-
-  /// No description provided for @archiveDataLabel.
-  ///
-  /// In zh, this message translates to:
-  /// **'专注数据'**
-  String get archiveDataLabel;
-
-  /// No description provided for @archiveAnalysisTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'专注分析'**
-  String get archiveAnalysisTitle;
 
   /// No description provided for @archiveRangeDay.
   ///
@@ -3405,58 +3375,22 @@ abstract class AppLocalizations {
   /// **'月'**
   String get archiveRangeMonth;
 
-  /// No description provided for @archiveRangeYear.
-  ///
-  /// In zh, this message translates to:
-  /// **'年'**
-  String get archiveRangeYear;
-
-  /// No description provided for @archiveRangeSemantics.
-  ///
-  /// In zh, this message translates to:
-  /// **'统计范围'**
-  String get archiveRangeSemantics;
-
-  /// No description provided for @archiveAllTags.
-  ///
-  /// In zh, this message translates to:
-  /// **'全部标签'**
-  String get archiveAllTags;
-
-  /// No description provided for @archivePeriodToday.
-  ///
-  /// In zh, this message translates to:
-  /// **'今日'**
-  String get archivePeriodToday;
-
-  /// No description provided for @archivePeriodWeek.
-  ///
-  /// In zh, this message translates to:
-  /// **'本周'**
-  String get archivePeriodWeek;
-
-  /// No description provided for @archivePeriodMonth.
-  ///
-  /// In zh, this message translates to:
-  /// **'本月'**
-  String get archivePeriodMonth;
-
-  /// No description provided for @archivePeriodYear.
-  ///
-  /// In zh, this message translates to:
-  /// **'今年'**
-  String get archivePeriodYear;
-
   /// No description provided for @archivePeriodFocus.
   ///
   /// In zh, this message translates to:
   /// **'{period}专注'**
   String archivePeriodFocus(String period);
 
+  /// No description provided for @archiveTodayFocus.
+  ///
+  /// In zh, this message translates to:
+  /// **'今日专注'**
+  String get archiveTodayFocus;
+
   /// No description provided for @archiveActiveDaysSessions.
   ///
   /// In zh, this message translates to:
-  /// **'{days} 个活跃日 · {count} 次专注'**
+  /// **'{days} 个活跃日 · {count} 段专注'**
   String archiveActiveDaysSessions(int days, int count);
 
   /// No description provided for @archiveMinuteUnit.
@@ -3501,22 +3435,10 @@ abstract class AppLocalizations {
   /// **'行进里程'**
   String get archiveDistance;
 
-  /// No description provided for @archiveOverviewCaption.
-  ///
-  /// In zh, this message translates to:
-  /// **'专注投入与行进产出'**
-  String get archiveOverviewCaption;
-
-  /// No description provided for @archiveViewRecords.
-  ///
-  /// In zh, this message translates to:
-  /// **'查看记录'**
-  String get archiveViewRecords;
-
   /// No description provided for @archiveNoPreviousComparison.
   ///
   /// In zh, this message translates to:
-  /// **'暂无上期对比'**
+  /// **'暂无同期对比'**
   String get archiveNoPreviousComparison;
 
   /// No description provided for @archivePuritySemantics.
@@ -3548,48 +3470,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'近 16 周 · 每格代表一天'**
   String get archiveHeatmapSubtitle;
-
-  /// No description provided for @archiveWeekdayMondayShort.
-  ///
-  /// In zh, this message translates to:
-  /// **'一'**
-  String get archiveWeekdayMondayShort;
-
-  /// No description provided for @archiveWeekdayTuesdayShort.
-  ///
-  /// In zh, this message translates to:
-  /// **'二'**
-  String get archiveWeekdayTuesdayShort;
-
-  /// No description provided for @archiveWeekdayWednesdayShort.
-  ///
-  /// In zh, this message translates to:
-  /// **'三'**
-  String get archiveWeekdayWednesdayShort;
-
-  /// No description provided for @archiveWeekdayThursdayShort.
-  ///
-  /// In zh, this message translates to:
-  /// **'四'**
-  String get archiveWeekdayThursdayShort;
-
-  /// No description provided for @archiveWeekdayFridayShort.
-  ///
-  /// In zh, this message translates to:
-  /// **'五'**
-  String get archiveWeekdayFridayShort;
-
-  /// No description provided for @archiveWeekdaySaturdayShort.
-  ///
-  /// In zh, this message translates to:
-  /// **'六'**
-  String get archiveWeekdaySaturdayShort;
-
-  /// No description provided for @archiveWeekdaySundayShort.
-  ///
-  /// In zh, this message translates to:
-  /// **'日'**
-  String get archiveWeekdaySundayShort;
 
   /// No description provided for @archiveLess.
   ///
@@ -3624,8 +3504,8 @@ abstract class AppLocalizations {
   /// No description provided for @archiveHoursSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'一天中的专注分布'**
-  String get archiveHoursSubtitle;
+  /// **'按开始时间统计 · 基于 {count} 段专注，仅作回顾参考'**
+  String archiveHoursSubtitle(int count);
 
   /// No description provided for @archiveHourLabel.
   ///
@@ -3633,59 +3513,11 @@ abstract class AppLocalizations {
   /// **'{hour}时'**
   String archiveHourLabel(int hour);
 
-  /// No description provided for @archivePeakWindow.
-  ///
-  /// In zh, this message translates to:
-  /// **'高效窗口 '**
-  String get archivePeakWindow;
-
-  /// No description provided for @archivePeakHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'完成首次专注后生成时段建议'**
-  String get archivePeakHint;
-
-  /// No description provided for @archiveHourlyPeakEmpty.
-  ///
-  /// In zh, this message translates to:
-  /// **'暂无足够记录'**
-  String get archiveHourlyPeakEmpty;
-
-  /// No description provided for @archiveTrendSelectHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'轻触柱条查看时段明细'**
-  String get archiveTrendSelectHint;
-
-  /// No description provided for @archiveTrendDetail.
-  ///
-  /// In zh, this message translates to:
-  /// **'{label} · {minutes} 分钟 · {count} 次'**
-  String archiveTrendDetail(String label, int minutes, int count);
-
   /// No description provided for @archiveTrendTitle.
   ///
   /// In zh, this message translates to:
-  /// **'专注趋势'**
+  /// **'专注节奏'**
   String get archiveTrendTitle;
-
-  /// No description provided for @archiveTrendSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'{range} · 单位：分钟'**
-  String archiveTrendSubtitle(String range);
-
-  /// No description provided for @archiveTrendBarSemantics.
-  ///
-  /// In zh, this message translates to:
-  /// **'{label} {minutes} 分钟'**
-  String archiveTrendBarSemantics(String label, int minutes);
-
-  /// No description provided for @archiveTrendWeek.
-  ///
-  /// In zh, this message translates to:
-  /// **'第 {week} 周'**
-  String archiveTrendWeek(int week);
 
   /// No description provided for @archiveMonthShort.
   ///
@@ -3708,7 +3540,7 @@ abstract class AppLocalizations {
   /// No description provided for @archiveTagTitle.
   ///
   /// In zh, this message translates to:
-  /// **'专注标签'**
+  /// **'时间去向'**
   String get archiveTagTitle;
 
   /// No description provided for @archiveTagStudy.
@@ -3732,7 +3564,7 @@ abstract class AppLocalizations {
   /// No description provided for @archiveTagSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'时间投入占比'**
+  /// **'点击标签只看这一类'**
   String get archiveTagSubtitle;
 
   /// No description provided for @archiveTagEmpty.
@@ -3764,6 +3596,533 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'{date} · 分心 {count} 次'**
   String archiveRecordDateDistractions(String date, int count);
+
+  /// No description provided for @archiveBackToCurrent.
+  ///
+  /// In zh, this message translates to:
+  /// **'回到{period}'**
+  String archiveBackToCurrent(String period);
+
+  /// No description provided for @archiveBackToThisWeek.
+  ///
+  /// In zh, this message translates to:
+  /// **'回到本周'**
+  String get archiveBackToThisWeek;
+
+  /// No description provided for @archiveCurrentToday.
+  ///
+  /// In zh, this message translates to:
+  /// **'今天'**
+  String get archiveCurrentToday;
+
+  /// No description provided for @archiveCurrentWeek.
+  ///
+  /// In zh, this message translates to:
+  /// **'本周'**
+  String get archiveCurrentWeek;
+
+  /// No description provided for @archiveCurrentMonth.
+  ///
+  /// In zh, this message translates to:
+  /// **'本月'**
+  String get archiveCurrentMonth;
+
+  /// No description provided for @archivePeriodSemantics.
+  ///
+  /// In zh, this message translates to:
+  /// **'浏览粒度'**
+  String get archivePeriodSemantics;
+
+  /// No description provided for @archiveCustomPeriodTab.
+  ///
+  /// In zh, this message translates to:
+  /// **'自定义'**
+  String get archiveCustomPeriodTab;
+
+  /// No description provided for @archivePeriodDot.
+  ///
+  /// In zh, this message translates to:
+  /// **'{period} · {range}'**
+  String archivePeriodDot(String period, String range);
+
+  /// No description provided for @archivePreviousPeriod.
+  ///
+  /// In zh, this message translates to:
+  /// **'上一周期'**
+  String get archivePreviousPeriod;
+
+  /// No description provided for @archiveNextPeriod.
+  ///
+  /// In zh, this message translates to:
+  /// **'下一周期'**
+  String get archiveNextPeriod;
+
+  /// No description provided for @archiveOpenDatePicker.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择日期范围'**
+  String get archiveOpenDatePicker;
+
+  /// No description provided for @archiveWeekdayMondayFull.
+  ///
+  /// In zh, this message translates to:
+  /// **'周一'**
+  String get archiveWeekdayMondayFull;
+
+  /// No description provided for @archiveWeekdayTuesdayFull.
+  ///
+  /// In zh, this message translates to:
+  /// **'周二'**
+  String get archiveWeekdayTuesdayFull;
+
+  /// No description provided for @archiveWeekdayWednesdayFull.
+  ///
+  /// In zh, this message translates to:
+  /// **'周三'**
+  String get archiveWeekdayWednesdayFull;
+
+  /// No description provided for @archiveWeekdayThursdayFull.
+  ///
+  /// In zh, this message translates to:
+  /// **'周四'**
+  String get archiveWeekdayThursdayFull;
+
+  /// No description provided for @archiveWeekdayFridayFull.
+  ///
+  /// In zh, this message translates to:
+  /// **'周五'**
+  String get archiveWeekdayFridayFull;
+
+  /// No description provided for @archiveWeekdaySaturdayFull.
+  ///
+  /// In zh, this message translates to:
+  /// **'周六'**
+  String get archiveWeekdaySaturdayFull;
+
+  /// No description provided for @archiveWeekdaySundayFull.
+  ///
+  /// In zh, this message translates to:
+  /// **'周日'**
+  String get archiveWeekdaySundayFull;
+
+  /// No description provided for @archiveYearMonth.
+  ///
+  /// In zh, this message translates to:
+  /// **'{date}'**
+  String archiveYearMonth(DateTime date);
+
+  /// No description provided for @archiveFullDate.
+  ///
+  /// In zh, this message translates to:
+  /// **'{date}'**
+  String archiveFullDate(DateTime date);
+
+  /// No description provided for @archiveDayOnly.
+  ///
+  /// In zh, this message translates to:
+  /// **'{day}日'**
+  String archiveDayOnly(int day);
+
+  /// No description provided for @archiveDayRange.
+  ///
+  /// In zh, this message translates to:
+  /// **'{start}—{end}'**
+  String archiveDayRange(String start, String end);
+
+  /// No description provided for @archiveShortMonthDay.
+  ///
+  /// In zh, this message translates to:
+  /// **'{month}/{day}'**
+  String archiveShortMonthDay(int month, int day);
+
+  /// No description provided for @archiveCustomRangeDays.
+  ///
+  /// In zh, this message translates to:
+  /// **'共 {count} 天'**
+  String archiveCustomRangeDays(int count);
+
+  /// No description provided for @archivePickerDayTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择日期'**
+  String get archivePickerDayTitle;
+
+  /// No description provided for @archivePickerWeekTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择一周'**
+  String get archivePickerWeekTitle;
+
+  /// No description provided for @archivePickerMonthTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择月份'**
+  String get archivePickerMonthTitle;
+
+  /// No description provided for @archivePickerRangeTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择日期区间'**
+  String get archivePickerRangeTitle;
+
+  /// No description provided for @archivePickerPrevMonth.
+  ///
+  /// In zh, this message translates to:
+  /// **'上个月'**
+  String get archivePickerPrevMonth;
+
+  /// No description provided for @archivePickerNextMonth.
+  ///
+  /// In zh, this message translates to:
+  /// **'下个月'**
+  String get archivePickerNextMonth;
+
+  /// No description provided for @archivePickerPrevYear.
+  ///
+  /// In zh, this message translates to:
+  /// **'上一年'**
+  String get archivePickerPrevYear;
+
+  /// No description provided for @archivePickerNextYear.
+  ///
+  /// In zh, this message translates to:
+  /// **'下一年'**
+  String get archivePickerNextYear;
+
+  /// No description provided for @archivePickerToday.
+  ///
+  /// In zh, this message translates to:
+  /// **'今天'**
+  String get archivePickerToday;
+
+  /// No description provided for @archivePickerThisWeek.
+  ///
+  /// In zh, this message translates to:
+  /// **'本周'**
+  String get archivePickerThisWeek;
+
+  /// No description provided for @archivePickerThisMonth.
+  ///
+  /// In zh, this message translates to:
+  /// **'本月'**
+  String get archivePickerThisMonth;
+
+  /// No description provided for @archivePickerLast7Days.
+  ///
+  /// In zh, this message translates to:
+  /// **'最近 7 天'**
+  String get archivePickerLast7Days;
+
+  /// No description provided for @archivePickerLast30Days.
+  ///
+  /// In zh, this message translates to:
+  /// **'最近 30 天'**
+  String get archivePickerLast30Days;
+
+  /// No description provided for @archivePickerReselect.
+  ///
+  /// In zh, this message translates to:
+  /// **'重选'**
+  String get archivePickerReselect;
+
+  /// No description provided for @archivePickerMaxDaysHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'最多选择 366 天'**
+  String get archivePickerMaxDaysHint;
+
+  /// No description provided for @archivePickerMinDaysHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'只看一天请用「日」'**
+  String get archivePickerMinDaysHint;
+
+  /// No description provided for @archivePickerConfirmDays.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看这 {count} 天'**
+  String archivePickerConfirmDays(int count);
+
+  /// No description provided for @archivePickerDaySemantics.
+  ///
+  /// In zh, this message translates to:
+  /// **'{date} {weekday}'**
+  String archivePickerDaySemantics(String date, String weekday);
+
+  /// No description provided for @archivePickerWeekRangeSemantics.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择 {range} 整周'**
+  String archivePickerWeekRangeSemantics(String range);
+
+  /// No description provided for @archivePickerDisabledSemantics.
+  ///
+  /// In zh, this message translates to:
+  /// **'{date} 不可选择'**
+  String archivePickerDisabledSemantics(String date);
+
+  /// No description provided for @archivePickerSelectedStartSemantics.
+  ///
+  /// In zh, this message translates to:
+  /// **'开始日期 {date}'**
+  String archivePickerSelectedStartSemantics(String date);
+
+  /// No description provided for @archivePickerSelectedEndSemantics.
+  ///
+  /// In zh, this message translates to:
+  /// **'结束日期 {date}'**
+  String archivePickerSelectedEndSemantics(String date);
+
+  /// No description provided for @archivePickerInRangeSemantics.
+  ///
+  /// In zh, this message translates to:
+  /// **'区间内日期 {date}'**
+  String archivePickerInRangeSemantics(String date);
+
+  /// No description provided for @archiveComparePrefix.
+  ///
+  /// In zh, this message translates to:
+  /// **'较{previous}'**
+  String archiveComparePrefix(String previous);
+
+  /// No description provided for @archiveCompareSame.
+  ///
+  /// In zh, this message translates to:
+  /// **'与{previous}持平'**
+  String archiveCompareSame(String previous);
+
+  /// No description provided for @archivePreviousYesterdaySameTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'昨日同时段'**
+  String get archivePreviousYesterdaySameTime;
+
+  /// No description provided for @archivePreviousDay.
+  ///
+  /// In zh, this message translates to:
+  /// **'前一日'**
+  String get archivePreviousDay;
+
+  /// No description provided for @archivePreviousWeekSameTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'上周同期'**
+  String get archivePreviousWeekSameTime;
+
+  /// No description provided for @archivePreviousWeek.
+  ///
+  /// In zh, this message translates to:
+  /// **'前一周'**
+  String get archivePreviousWeek;
+
+  /// No description provided for @archivePreviousMonthSameTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'上月同期'**
+  String get archivePreviousMonthSameTime;
+
+  /// No description provided for @archivePreviousMonth.
+  ///
+  /// In zh, this message translates to:
+  /// **'前一月'**
+  String get archivePreviousMonth;
+
+  /// No description provided for @archivePreviousDays.
+  ///
+  /// In zh, this message translates to:
+  /// **'前 {count} 天'**
+  String archivePreviousDays(int count);
+
+  /// No description provided for @archiveHeroInsight.
+  ///
+  /// In zh, this message translates to:
+  /// **'{label}最投入，常在 {window} 开始专注'**
+  String archiveHeroInsight(String label, String window);
+
+  /// No description provided for @archiveHeroInsightToday.
+  ///
+  /// In zh, this message translates to:
+  /// **'今天 {range} 最投入，常在 {window} 开始专注'**
+  String archiveHeroInsightToday(String range, String window);
+
+  /// No description provided for @archiveHeroInsightNoWindow.
+  ///
+  /// In zh, this message translates to:
+  /// **'{label}最投入'**
+  String archiveHeroInsightNoWindow(String label);
+
+  /// No description provided for @archiveHeroInsightEmptyWindow.
+  ///
+  /// In zh, this message translates to:
+  /// **'常在 {window} 开始专注'**
+  String archiveHeroInsightEmptyWindow(String window);
+
+  /// No description provided for @archiveViewTheseRecords.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看这 {count} 段记录'**
+  String archiveViewTheseRecords(int count);
+
+  /// No description provided for @archiveHeroZeroDistraction.
+  ///
+  /// In zh, this message translates to:
+  /// **'零分心场次'**
+  String get archiveHeroZeroDistraction;
+
+  /// No description provided for @archiveHeroRatio.
+  ///
+  /// In zh, this message translates to:
+  /// **'{clean} / {total} 段'**
+  String archiveHeroRatio(int clean, int total);
+
+  /// No description provided for @archiveTrendMetaPeak.
+  ///
+  /// In zh, this message translates to:
+  /// **'{label}最投入 · {minutes} 分钟'**
+  String archiveTrendMetaPeak(String label, int minutes);
+
+  /// No description provided for @archiveTrendMetaPeakWeek.
+  ///
+  /// In zh, this message translates to:
+  /// **'{label}是本周峰值 · {minutes} 分钟'**
+  String archiveTrendMetaPeakWeek(String label, int minutes);
+
+  /// No description provided for @archiveTrendMetaPeakMonth.
+  ///
+  /// In zh, this message translates to:
+  /// **'{label}是本月峰值 · {minutes} 分钟'**
+  String archiveTrendMetaPeakMonth(String label, int minutes);
+
+  /// No description provided for @archiveTrendMetaSelected.
+  ///
+  /// In zh, this message translates to:
+  /// **'{label} · {minutes} 分钟 · {count} 段专注'**
+  String archiveTrendMetaSelected(String label, int minutes, int count);
+
+  /// No description provided for @archiveTagFilteredSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'已筛选「{tag}」· 再点一次取消'**
+  String archiveTagFilteredSubtitle(String tag);
+
+  /// No description provided for @archiveFilterBanner.
+  ///
+  /// In zh, this message translates to:
+  /// **'只看「{tag}」'**
+  String archiveFilterBanner(String tag);
+
+  /// No description provided for @archiveHoursEnough.
+  ///
+  /// In zh, this message translates to:
+  /// **'常在 {window} 开始专注'**
+  String archiveHoursEnough(String window);
+
+  /// No description provided for @archiveHoursNotEnough.
+  ///
+  /// In zh, this message translates to:
+  /// **'记录还不多，先不急着总结节律'**
+  String get archiveHoursNotEnough;
+
+  /// No description provided for @archiveHeatmapSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'长期坚持'**
+  String get archiveHeatmapSectionTitle;
+
+  /// No description provided for @archiveHeatmapSectionSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'截至所选周期'**
+  String get archiveHeatmapSectionSubtitle;
+
+  /// No description provided for @archiveHeatmapSubtitleUntil.
+  ///
+  /// In zh, this message translates to:
+  /// **'截至 {date} 的近 16 周 · 每格代表一天'**
+  String archiveHeatmapSubtitleUntil(String date);
+
+  /// No description provided for @archiveHeatmapFilteredPrefix.
+  ///
+  /// In zh, this message translates to:
+  /// **'仅看「{tag}」· '**
+  String archiveHeatmapFilteredPrefix(String tag);
+
+  /// No description provided for @archiveHeatmapDetailNoRecords.
+  ///
+  /// In zh, this message translates to:
+  /// **'这一天没有专注记录'**
+  String get archiveHeatmapDetailNoRecords;
+
+  /// No description provided for @archiveHeatmapDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'{date} · {minutes} 分钟 · {count} 段专注'**
+  String archiveHeatmapDetail(String date, int minutes, int count);
+
+  /// No description provided for @archiveHeatmapViewDayRecords.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看记录'**
+  String get archiveHeatmapViewDayRecords;
+
+  /// No description provided for @archiveHeatCellDisabledSemantics.
+  ///
+  /// In zh, this message translates to:
+  /// **'{date} 不可查看'**
+  String archiveHeatCellDisabledSemantics(String date);
+
+  /// No description provided for @archiveFirstRunValue1.
+  ///
+  /// In zh, this message translates to:
+  /// **'看清每段专注花在哪里'**
+  String get archiveFirstRunValue1;
+
+  /// No description provided for @archiveFirstRunValue2.
+  ///
+  /// In zh, this message translates to:
+  /// **'回看任意一天、一周或一月'**
+  String get archiveFirstRunValue2;
+
+  /// No description provided for @archiveFirstRunValue3.
+  ///
+  /// In zh, this message translates to:
+  /// **'用坚持日历记录长期积累'**
+  String get archiveFirstRunValue3;
+
+  /// No description provided for @archiveEmptyRangeTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'{period}还没有专注记录'**
+  String archiveEmptyRangeTitle(String period);
+
+  /// No description provided for @archiveEmptyCustomTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'所选区间还没有专注记录'**
+  String get archiveEmptyCustomTitle;
+
+  /// No description provided for @archiveEmptyFilteredTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个区间没有「{tag}」的记录'**
+  String archiveEmptyFilteredTitle(String tag);
+
+  /// No description provided for @archiveViewLatestRecords.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看最近记录'**
+  String get archiveViewLatestRecords;
+
+  /// No description provided for @archiveRecordDayTotal.
+  ///
+  /// In zh, this message translates to:
+  /// **'{date} {weekday} · {duration} · {count} 段'**
+  String archiveRecordDayTotal(
+    String date,
+    String weekday,
+    String duration,
+    int count,
+  );
 
   /// No description provided for @archiveReportSubtitle.
   ///

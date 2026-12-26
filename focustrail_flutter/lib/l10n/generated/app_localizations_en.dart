@@ -1920,41 +1920,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String archiveDayRecordsSubtitle(String duration, int count) {
-    return '$duration · $count focus sessions';
+    return '$duration · $count sessions';
   }
 
   @override
-  String get archiveEmptyStartTitle => 'Start with a focus session';
+  String get archiveEmptyStartTitle => 'Start with your first session';
 
   @override
   String get archiveEmptyStartDescription =>
-      'After a session, your duration trends, activity calendar, and focus hours will appear here.';
-
-  @override
-  String get archiveEmptyRangeTitle => 'No focus records in this period';
+      'Once you finish a session, your trends, rhythm and consistency appear here.';
 
   @override
   String get archiveEmptyRangeDescription =>
-      'Try another range or start a focus session.';
-
-  @override
-  String get archiveEmptyFilteredTitle => 'No records for this filter';
-
-  @override
-  String get archiveEmptyFilteredDescription =>
-      'Clear the tag filter to see all records in this range.';
+      'Choose another period, or start focusing.';
 
   @override
   String get archiveStartFocus => 'Start focusing';
 
   @override
   String get archiveClearTagFilter => 'Clear filter';
-
-  @override
-  String get archiveDataLabel => 'Focus data';
-
-  @override
-  String get archiveAnalysisTitle => 'Focus insights';
 
   @override
   String get archiveRangeDay => 'Day';
@@ -1966,30 +1950,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get archiveRangeMonth => 'Month';
 
   @override
-  String get archiveRangeYear => 'Year';
-
-  @override
-  String get archiveRangeSemantics => 'Statistics range';
-
-  @override
-  String get archiveAllTags => 'All tags';
-
-  @override
-  String get archivePeriodToday => 'Today';
-
-  @override
-  String get archivePeriodWeek => 'This week';
-
-  @override
-  String get archivePeriodMonth => 'This month';
-
-  @override
-  String get archivePeriodYear => 'This year';
-
-  @override
   String archivePeriodFocus(String period) {
     return '$period focus';
   }
+
+  @override
+  String get archiveTodayFocus => 'Today\'s focus';
 
   @override
   String archiveActiveDaysSessions(int days, int count) {
@@ -2018,13 +1984,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get archiveDistance => 'Distance';
 
   @override
-  String get archiveOverviewCaption => 'Focus time and distance covered';
-
-  @override
-  String get archiveViewRecords => 'View records';
-
-  @override
-  String get archiveNoPreviousComparison => 'No previous period';
+  String get archiveNoPreviousComparison => 'No previous comparison';
 
   @override
   String archivePuritySemantics(String value) {
@@ -2042,27 +2002,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get archiveHeatmapSubtitle => 'Last 16 weeks · Each square is a day';
-
-  @override
-  String get archiveWeekdayMondayShort => 'M';
-
-  @override
-  String get archiveWeekdayTuesdayShort => 'T';
-
-  @override
-  String get archiveWeekdayWednesdayShort => 'W';
-
-  @override
-  String get archiveWeekdayThursdayShort => 'T';
-
-  @override
-  String get archiveWeekdayFridayShort => 'F';
-
-  @override
-  String get archiveWeekdaySaturdayShort => 'S';
-
-  @override
-  String get archiveWeekdaySundayShort => 'S';
 
   @override
   String get archiveLess => 'Less';
@@ -2084,7 +2023,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get archiveHoursTitle => 'Focus hours';
 
   @override
-  String get archiveHoursSubtitle => 'When you focus during the day';
+  String archiveHoursSubtitle(int count) {
+    return 'By start time · Based on $count sessions, for reflection only';
+  }
 
   @override
   String archiveHourLabel(int hour) {
@@ -2092,40 +2033,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get archivePeakWindow => 'Peak window ';
-
-  @override
-  String get archivePeakHint =>
-      'Complete your first session to see time suggestions';
-
-  @override
-  String get archiveHourlyPeakEmpty => 'Not enough records yet';
-
-  @override
-  String get archiveTrendSelectHint => 'Tap a bar for period details';
-
-  @override
-  String archiveTrendDetail(String label, int minutes, int count) {
-    return '$label · $minutes min · $count sessions';
-  }
-
-  @override
-  String get archiveTrendTitle => 'Focus trend';
-
-  @override
-  String archiveTrendSubtitle(String range) {
-    return '$range · Minutes';
-  }
-
-  @override
-  String archiveTrendBarSemantics(String label, int minutes) {
-    return '$label, $minutes minutes';
-  }
-
-  @override
-  String archiveTrendWeek(int week) {
-    return 'Week $week';
-  }
+  String get archiveTrendTitle => 'Focus rhythm';
 
   @override
   String archiveMonthShort(DateTime date) {
@@ -2149,7 +2057,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get archiveTagTitle => 'Focus tags';
+  String get archiveTagTitle => 'Where time went';
 
   @override
   String get archiveTagStudy => 'Study';
@@ -2161,7 +2069,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get archiveTagWrite => 'Writing';
 
   @override
-  String get archiveTagSubtitle => 'Share of time invested';
+  String get archiveTagSubtitle => 'Tap a tag to filter';
 
   @override
   String get archiveTagEmpty => 'No tag records in this range';
@@ -2180,6 +2088,368 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String archiveRecordDateDistractions(String date, int count) {
     return '$date · $count distractions';
+  }
+
+  @override
+  String archiveBackToCurrent(String period) {
+    return 'Back to $period';
+  }
+
+  @override
+  String get archiveBackToThisWeek => 'Back to this week';
+
+  @override
+  String get archiveCurrentToday => 'today';
+
+  @override
+  String get archiveCurrentWeek => 'this week';
+
+  @override
+  String get archiveCurrentMonth => 'this month';
+
+  @override
+  String get archivePeriodSemantics => 'Browsing granularity';
+
+  @override
+  String get archiveCustomPeriodTab => 'Custom';
+
+  @override
+  String archivePeriodDot(String period, String range) {
+    return '$period · $range';
+  }
+
+  @override
+  String get archivePreviousPeriod => 'Previous period';
+
+  @override
+  String get archiveNextPeriod => 'Next period';
+
+  @override
+  String get archiveOpenDatePicker => 'Choose date range';
+
+  @override
+  String get archiveWeekdayMondayFull => 'Mon';
+
+  @override
+  String get archiveWeekdayTuesdayFull => 'Tue';
+
+  @override
+  String get archiveWeekdayWednesdayFull => 'Wed';
+
+  @override
+  String get archiveWeekdayThursdayFull => 'Thu';
+
+  @override
+  String get archiveWeekdayFridayFull => 'Fri';
+
+  @override
+  String get archiveWeekdaySaturdayFull => 'Sat';
+
+  @override
+  String get archiveWeekdaySundayFull => 'Sun';
+
+  @override
+  String archiveYearMonth(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String archiveFullDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String archiveDayOnly(int day) {
+    return '$day';
+  }
+
+  @override
+  String archiveDayRange(String start, String end) {
+    return '$start–$end';
+  }
+
+  @override
+  String archiveShortMonthDay(int month, int day) {
+    return '$month/$day';
+  }
+
+  @override
+  String archiveCustomRangeDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get archivePickerDayTitle => 'Select a date';
+
+  @override
+  String get archivePickerWeekTitle => 'Select a week';
+
+  @override
+  String get archivePickerMonthTitle => 'Select a month';
+
+  @override
+  String get archivePickerRangeTitle => 'Select a date range';
+
+  @override
+  String get archivePickerPrevMonth => 'Previous month';
+
+  @override
+  String get archivePickerNextMonth => 'Next month';
+
+  @override
+  String get archivePickerPrevYear => 'Previous year';
+
+  @override
+  String get archivePickerNextYear => 'Next year';
+
+  @override
+  String get archivePickerToday => 'Today';
+
+  @override
+  String get archivePickerThisWeek => 'This week';
+
+  @override
+  String get archivePickerThisMonth => 'This month';
+
+  @override
+  String get archivePickerLast7Days => 'Last 7 days';
+
+  @override
+  String get archivePickerLast30Days => 'Last 30 days';
+
+  @override
+  String get archivePickerReselect => 'Reset';
+
+  @override
+  String get archivePickerMaxDaysHint => 'Select up to 366 days';
+
+  @override
+  String get archivePickerMinDaysHint => 'For a single day, use the Day view';
+
+  @override
+  String archivePickerConfirmDays(int count) {
+    return 'View $count days';
+  }
+
+  @override
+  String archivePickerDaySemantics(String date, String weekday) {
+    return '$date, $weekday';
+  }
+
+  @override
+  String archivePickerWeekRangeSemantics(String range) {
+    return 'Select the week of $range';
+  }
+
+  @override
+  String archivePickerDisabledSemantics(String date) {
+    return '$date unavailable';
+  }
+
+  @override
+  String archivePickerSelectedStartSemantics(String date) {
+    return 'Start date $date';
+  }
+
+  @override
+  String archivePickerSelectedEndSemantics(String date) {
+    return 'End date $date';
+  }
+
+  @override
+  String archivePickerInRangeSemantics(String date) {
+    return 'Date in range $date';
+  }
+
+  @override
+  String archiveComparePrefix(String previous) {
+    return 'vs. $previous';
+  }
+
+  @override
+  String archiveCompareSame(String previous) {
+    return 'Same as $previous';
+  }
+
+  @override
+  String get archivePreviousYesterdaySameTime => 'yesterday at this time';
+
+  @override
+  String get archivePreviousDay => 'the previous day';
+
+  @override
+  String get archivePreviousWeekSameTime => 'last week at this time';
+
+  @override
+  String get archivePreviousWeek => 'the previous week';
+
+  @override
+  String get archivePreviousMonthSameTime => 'last month at this time';
+
+  @override
+  String get archivePreviousMonth => 'the previous month';
+
+  @override
+  String archivePreviousDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count previous days',
+      one: '1 previous day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String archiveHeroInsight(String label, String window) {
+    return 'Most focused on $label, usually starting between $window';
+  }
+
+  @override
+  String archiveHeroInsightToday(String range, String window) {
+    return 'Today $range was most focused, usually starting between $window';
+  }
+
+  @override
+  String archiveHeroInsightNoWindow(String label) {
+    return 'Most focused on $label';
+  }
+
+  @override
+  String archiveHeroInsightEmptyWindow(String window) {
+    return 'Usually starting between $window';
+  }
+
+  @override
+  String archiveViewTheseRecords(int count) {
+    return 'View $count sessions';
+  }
+
+  @override
+  String get archiveHeroZeroDistraction => 'Distraction-free';
+
+  @override
+  String archiveHeroRatio(int clean, int total) {
+    return '$clean / $total sessions';
+  }
+
+  @override
+  String archiveTrendMetaPeak(String label, int minutes) {
+    return 'Peak: $label · $minutes min';
+  }
+
+  @override
+  String archiveTrendMetaPeakWeek(String label, int minutes) {
+    return '$label is this week\'s peak · $minutes min';
+  }
+
+  @override
+  String archiveTrendMetaPeakMonth(String label, int minutes) {
+    return '$label is this month\'s peak · $minutes min';
+  }
+
+  @override
+  String archiveTrendMetaSelected(String label, int minutes, int count) {
+    return '$label · $minutes min · $count sessions';
+  }
+
+  @override
+  String archiveTagFilteredSubtitle(String tag) {
+    return 'Filtered to “$tag” · Tap again to clear';
+  }
+
+  @override
+  String archiveFilterBanner(String tag) {
+    return 'Only “$tag”';
+  }
+
+  @override
+  String archiveHoursEnough(String window) {
+    return 'Usually starts between $window';
+  }
+
+  @override
+  String get archiveHoursNotEnough =>
+      'Not enough records yet to summarize a rhythm';
+
+  @override
+  String get archiveHeatmapSectionTitle => 'Long-term consistency';
+
+  @override
+  String get archiveHeatmapSectionSubtitle => 'Up to the selected period';
+
+  @override
+  String archiveHeatmapSubtitleUntil(String date) {
+    return '16 weeks up to $date · Each square is a day';
+  }
+
+  @override
+  String archiveHeatmapFilteredPrefix(String tag) {
+    return 'Only “$tag” · ';
+  }
+
+  @override
+  String get archiveHeatmapDetailNoRecords => 'No focus sessions on this day';
+
+  @override
+  String archiveHeatmapDetail(String date, int minutes, int count) {
+    return '$date · $minutes min · $count sessions';
+  }
+
+  @override
+  String get archiveHeatmapViewDayRecords => 'View records';
+
+  @override
+  String archiveHeatCellDisabledSemantics(String date) {
+    return '$date unavailable';
+  }
+
+  @override
+  String get archiveFirstRunValue1 => 'See where your focus time goes';
+
+  @override
+  String get archiveFirstRunValue2 => 'Revisit any day, week or month';
+
+  @override
+  String get archiveFirstRunValue3 => 'Track long-term consistency';
+
+  @override
+  String archiveEmptyRangeTitle(String period) {
+    return 'No focus sessions in $period';
+  }
+
+  @override
+  String get archiveEmptyCustomTitle =>
+      'No focus sessions in the selected range';
+
+  @override
+  String archiveEmptyFilteredTitle(String tag) {
+    return 'No “$tag” sessions in this range';
+  }
+
+  @override
+  String get archiveViewLatestRecords => 'View latest records';
+
+  @override
+  String archiveRecordDayTotal(
+    String date,
+    String weekday,
+    String duration,
+    int count,
+  ) {
+    return '$date ($weekday) · $duration · $count sessions';
   }
 
   @override

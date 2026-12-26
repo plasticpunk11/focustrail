@@ -1858,40 +1858,23 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String archiveDayRecordsSubtitle(String duration, int count) {
-    return '$duration · 集中 $count 回';
+    return '$duration · $count 回';
   }
 
   @override
-  String get archiveEmptyStartTitle => 'まずは集中してみましょう';
+  String get archiveEmptyStartTitle => '最初の集中から始めましょう';
 
   @override
-  String get archiveEmptyStartDescription =>
-      '集中を終えると、時間の推移、継続カレンダー、集中時間帯がここに表示されます。';
+  String get archiveEmptyStartDescription => '集中を終えると、推移・リズム・継続がここに記録されます。';
 
   @override
-  String get archiveEmptyRangeTitle => 'この期間には集中記録がありません';
-
-  @override
-  String get archiveEmptyRangeDescription => '期間を変えるか、新しく集中を始めましょう。';
-
-  @override
-  String get archiveEmptyFilteredTitle => '現在の絞り込みには記録がありません';
-
-  @override
-  String get archiveEmptyFilteredDescription =>
-      'タグの絞り込みを解除すると、この期間のすべての記録を見られます。';
+  String get archiveEmptyRangeDescription => '別の期間を選ぶか、集中を始めましょう。';
 
   @override
   String get archiveStartFocus => '集中を始める';
 
   @override
   String get archiveClearTagFilter => '絞り込みを解除';
-
-  @override
-  String get archiveDataLabel => '集中データ';
-
-  @override
-  String get archiveAnalysisTitle => '集中分析';
 
   @override
   String get archiveRangeDay => '日';
@@ -1903,30 +1886,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get archiveRangeMonth => '月';
 
   @override
-  String get archiveRangeYear => '年';
-
-  @override
-  String get archiveRangeSemantics => '統計期間';
-
-  @override
-  String get archiveAllTags => 'すべてのタグ';
-
-  @override
-  String get archivePeriodToday => '今日';
-
-  @override
-  String get archivePeriodWeek => '今週';
-
-  @override
-  String get archivePeriodMonth => '今月';
-
-  @override
-  String get archivePeriodYear => '今年';
-
-  @override
   String archivePeriodFocus(String period) {
     return '$periodの集中';
   }
+
+  @override
+  String get archiveTodayFocus => '今日の集中';
 
   @override
   String archiveActiveDaysSessions(int days, int count) {
@@ -1955,13 +1920,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get archiveDistance => '移動距離';
 
   @override
-  String get archiveOverviewCaption => '集中時間と進んだ距離';
-
-  @override
-  String get archiveViewRecords => '記録を見る';
-
-  @override
-  String get archiveNoPreviousComparison => '前期間のデータなし';
+  String get archiveNoPreviousComparison => '比較データなし';
 
   @override
   String archivePuritySemantics(String value) {
@@ -1979,27 +1938,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get archiveHeatmapSubtitle => '過去 16 週 · 各マスが 1 日';
-
-  @override
-  String get archiveWeekdayMondayShort => '月';
-
-  @override
-  String get archiveWeekdayTuesdayShort => '火';
-
-  @override
-  String get archiveWeekdayWednesdayShort => '水';
-
-  @override
-  String get archiveWeekdayThursdayShort => '木';
-
-  @override
-  String get archiveWeekdayFridayShort => '金';
-
-  @override
-  String get archiveWeekdaySaturdayShort => '土';
-
-  @override
-  String get archiveWeekdaySundayShort => '日';
 
   @override
   String get archiveLess => '少';
@@ -2021,7 +1959,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get archiveHoursTitle => '集中時間帯';
 
   @override
-  String get archiveHoursSubtitle => '1 日の中の集中分布';
+  String archiveHoursSubtitle(int count) {
+    return '開始時刻別 · $count 回の記録に基づく参考値';
+  }
 
   @override
   String archiveHourLabel(int hour) {
@@ -2029,39 +1969,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get archivePeakWindow => '高効率の時間帯 ';
-
-  @override
-  String get archivePeakHint => '最初の集中を終えると時間帯の提案を表示します';
-
-  @override
-  String get archiveHourlyPeakEmpty => '記録がまだ十分ではありません';
-
-  @override
-  String get archiveTrendSelectHint => '棒をタップして期間の詳細を表示';
-
-  @override
-  String archiveTrendDetail(String label, int minutes, int count) {
-    return '$label · $minutes 分 · $count 回';
-  }
-
-  @override
-  String get archiveTrendTitle => '集中の推移';
-
-  @override
-  String archiveTrendSubtitle(String range) {
-    return '$range · 単位：分';
-  }
-
-  @override
-  String archiveTrendBarSemantics(String label, int minutes) {
-    return '$label 集中 $minutes 分';
-  }
-
-  @override
-  String archiveTrendWeek(int week) {
-    return '第 $week 週';
-  }
+  String get archiveTrendTitle => '集中のリズム';
 
   @override
   String archiveMonthShort(DateTime date) {
@@ -2085,7 +1993,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get archiveTagTitle => '集中タグ';
+  String get archiveTagTitle => '時間の使い道';
 
   @override
   String get archiveTagStudy => '学業・試験';
@@ -2097,7 +2005,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get archiveTagWrite => '文章・創作';
 
   @override
-  String get archiveTagSubtitle => '投入時間の割合';
+  String get archiveTagSubtitle => 'タグをタップして絞り込む';
 
   @override
   String get archiveTagEmpty => 'この期間にタグ記録はありません';
@@ -2111,11 +2019,359 @@ class AppLocalizationsJa extends AppLocalizations {
   String get archiveCloseRecords => '記録を閉じる';
 
   @override
-  String get archiveRecordsEmpty => 'この時間帯には集中記録がありません。';
+  String get archiveRecordsEmpty => 'この期間には集中記録がありません。';
 
   @override
   String archiveRecordDateDistractions(String date, int count) {
     return '$date · 気散り $count 回';
+  }
+
+  @override
+  String archiveBackToCurrent(String period) {
+    return '$periodに戻る';
+  }
+
+  @override
+  String get archiveBackToThisWeek => '今週に戻る';
+
+  @override
+  String get archiveCurrentToday => '今日';
+
+  @override
+  String get archiveCurrentWeek => '今週';
+
+  @override
+  String get archiveCurrentMonth => '今月';
+
+  @override
+  String get archivePeriodSemantics => '表示期間';
+
+  @override
+  String get archiveCustomPeriodTab => 'カスタム';
+
+  @override
+  String archivePeriodDot(String period, String range) {
+    return '$period · $range';
+  }
+
+  @override
+  String get archivePreviousPeriod => '前の期間';
+
+  @override
+  String get archiveNextPeriod => '次の期間';
+
+  @override
+  String get archiveOpenDatePicker => '日付範囲を選択';
+
+  @override
+  String get archiveWeekdayMondayFull => '月曜日';
+
+  @override
+  String get archiveWeekdayTuesdayFull => '火曜日';
+
+  @override
+  String get archiveWeekdayWednesdayFull => '水曜日';
+
+  @override
+  String get archiveWeekdayThursdayFull => '木曜日';
+
+  @override
+  String get archiveWeekdayFridayFull => '金曜日';
+
+  @override
+  String get archiveWeekdaySaturdayFull => '土曜日';
+
+  @override
+  String get archiveWeekdaySundayFull => '日曜日';
+
+  @override
+  String archiveYearMonth(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String archiveFullDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String archiveDayOnly(int day) {
+    return '$day日';
+  }
+
+  @override
+  String archiveDayRange(String start, String end) {
+    return '$start—$end';
+  }
+
+  @override
+  String archiveShortMonthDay(int month, int day) {
+    return '$month/$day';
+  }
+
+  @override
+  String archiveCustomRangeDays(int count) {
+    return '$count 日間';
+  }
+
+  @override
+  String get archivePickerDayTitle => '日付を選択';
+
+  @override
+  String get archivePickerWeekTitle => '週を選択';
+
+  @override
+  String get archivePickerMonthTitle => '月を選択';
+
+  @override
+  String get archivePickerRangeTitle => '期間を選択';
+
+  @override
+  String get archivePickerPrevMonth => '前の月';
+
+  @override
+  String get archivePickerNextMonth => '次の月';
+
+  @override
+  String get archivePickerPrevYear => '前の年';
+
+  @override
+  String get archivePickerNextYear => '次の年';
+
+  @override
+  String get archivePickerToday => '今日';
+
+  @override
+  String get archivePickerThisWeek => '今週';
+
+  @override
+  String get archivePickerThisMonth => '今月';
+
+  @override
+  String get archivePickerLast7Days => '過去 7 日間';
+
+  @override
+  String get archivePickerLast30Days => '過去 30 日間';
+
+  @override
+  String get archivePickerReselect => '選び直す';
+
+  @override
+  String get archivePickerMaxDaysHint => '最大 366 日まで選択できます';
+
+  @override
+  String get archivePickerMinDaysHint => '1 日のみの場合は「日」を選択してください';
+
+  @override
+  String archivePickerConfirmDays(int count) {
+    return 'この $count 日間を見る';
+  }
+
+  @override
+  String archivePickerDaySemantics(String date, String weekday) {
+    return '$date $weekday';
+  }
+
+  @override
+  String archivePickerWeekRangeSemantics(String range) {
+    return '$range の 1 週間を選択';
+  }
+
+  @override
+  String archivePickerDisabledSemantics(String date) {
+    return '$date は選択できません';
+  }
+
+  @override
+  String archivePickerSelectedStartSemantics(String date) {
+    return '開始日 $date';
+  }
+
+  @override
+  String archivePickerSelectedEndSemantics(String date) {
+    return '終了日 $date';
+  }
+
+  @override
+  String archivePickerInRangeSemantics(String date) {
+    return '期間内の日付 $date';
+  }
+
+  @override
+  String archiveComparePrefix(String previous) {
+    return '$previous比';
+  }
+
+  @override
+  String archiveCompareSame(String previous) {
+    return '$previousと同じ';
+  }
+
+  @override
+  String get archivePreviousYesterdaySameTime => '昨日の同時刻';
+
+  @override
+  String get archivePreviousDay => '前日';
+
+  @override
+  String get archivePreviousWeekSameTime => '先週の同時刻';
+
+  @override
+  String get archivePreviousWeek => '前の週';
+
+  @override
+  String get archivePreviousMonthSameTime => '先月の同時刻';
+
+  @override
+  String get archivePreviousMonth => '前の月';
+
+  @override
+  String archivePreviousDays(int count) {
+    return '前 $count 日';
+  }
+
+  @override
+  String archiveHeroInsight(String label, String window) {
+    return '$labelに最も集中、$window に開始することが多い';
+  }
+
+  @override
+  String archiveHeroInsightToday(String range, String window) {
+    return '今日 $range に最も集中、$window に開始することが多い';
+  }
+
+  @override
+  String archiveHeroInsightNoWindow(String label) {
+    return '$labelに最も集中';
+  }
+
+  @override
+  String archiveHeroInsightEmptyWindow(String window) {
+    return 'よく $window に開始';
+  }
+
+  @override
+  String archiveViewTheseRecords(int count) {
+    return 'この $count 件の記録を見る';
+  }
+
+  @override
+  String get archiveHeroZeroDistraction => '気散りなし';
+
+  @override
+  String archiveHeroRatio(int clean, int total) {
+    return '$clean / $total 回';
+  }
+
+  @override
+  String archiveTrendMetaPeak(String label, int minutes) {
+    return 'ピーク：$label · $minutes 分';
+  }
+
+  @override
+  String archiveTrendMetaPeakWeek(String label, int minutes) {
+    return '$labelが今週のピーク · $minutes 分';
+  }
+
+  @override
+  String archiveTrendMetaPeakMonth(String label, int minutes) {
+    return '$labelが今月のピーク · $minutes 分';
+  }
+
+  @override
+  String archiveTrendMetaSelected(String label, int minutes, int count) {
+    return '$label · $minutes 分 · $count 回';
+  }
+
+  @override
+  String archiveTagFilteredSubtitle(String tag) {
+    return '「$tag」で絞り込み中 · もう一度タップで解除';
+  }
+
+  @override
+  String archiveFilterBanner(String tag) {
+    return '「$tag」のみ';
+  }
+
+  @override
+  String archiveHoursEnough(String window) {
+    return 'よく $window に開始します';
+  }
+
+  @override
+  String get archiveHoursNotEnough => '記録がまだ少ないため、リズムのまとめは控えます';
+
+  @override
+  String get archiveHeatmapSectionTitle => '長期的な継続';
+
+  @override
+  String get archiveHeatmapSectionSubtitle => '選択した期間まで';
+
+  @override
+  String archiveHeatmapSubtitleUntil(String date) {
+    return '$date までの 16 週 · 各マスが 1 日';
+  }
+
+  @override
+  String archiveHeatmapFilteredPrefix(String tag) {
+    return '「$tag」のみ · ';
+  }
+
+  @override
+  String get archiveHeatmapDetailNoRecords => 'この日に集中記録はありません';
+
+  @override
+  String archiveHeatmapDetail(String date, int minutes, int count) {
+    return '$date · $minutes 分 · $count 回';
+  }
+
+  @override
+  String get archiveHeatmapViewDayRecords => '記録を見る';
+
+  @override
+  String archiveHeatCellDisabledSemantics(String date) {
+    return '$date は選択できません';
+  }
+
+  @override
+  String get archiveFirstRunValue1 => '集中時間の使い道がわかる';
+
+  @override
+  String get archiveFirstRunValue2 => '任意の日・週・月を振り返れる';
+
+  @override
+  String get archiveFirstRunValue3 => '継続カレンダーで積み重ねを記録';
+
+  @override
+  String archiveEmptyRangeTitle(String period) {
+    return '$periodに集中記録はありません';
+  }
+
+  @override
+  String get archiveEmptyCustomTitle => '選択した期間に集中記録はありません';
+
+  @override
+  String archiveEmptyFilteredTitle(String tag) {
+    return 'この期間に「$tag」の記録はありません';
+  }
+
+  @override
+  String get archiveViewLatestRecords => '最新の記録を見る';
+
+  @override
+  String archiveRecordDayTotal(
+    String date,
+    String weekday,
+    String duration,
+    int count,
+  ) {
+    return '$date（$weekday）· $duration · $count 回';
   }
 
   @override

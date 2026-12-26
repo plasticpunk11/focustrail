@@ -1845,7 +1845,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String duration,
     int count,
   ) {
-    return '$range · $duration · $count 次';
+    return '$range · $duration · $count 段';
   }
 
   @override
@@ -1855,38 +1855,23 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String archiveDayRecordsSubtitle(String duration, int count) {
-    return '$duration · $count 次专注';
+    return '$duration · $count 段专注';
   }
 
   @override
-  String get archiveEmptyStartTitle => '从一段专注开始';
+  String get archiveEmptyStartTitle => '从第一段专注开始';
 
   @override
-  String get archiveEmptyStartDescription => '完成专注后，这里会显示时长趋势、坚持日历和专注时段。';
+  String get archiveEmptyStartDescription => '完成专注后，这里会记录你的时长趋势、节律与长期坚持。';
 
   @override
-  String get archiveEmptyRangeTitle => '这个时间段还没有专注记录';
-
-  @override
-  String get archiveEmptyRangeDescription => '换一个时间范围，或从一段专注开始。';
-
-  @override
-  String get archiveEmptyFilteredTitle => '当前筛选暂无记录';
-
-  @override
-  String get archiveEmptyFilteredDescription => '清除标签筛选，查看当前范围的全部记录。';
+  String get archiveEmptyRangeDescription => '换个时间范围，或从一段专注开始。';
 
   @override
   String get archiveStartFocus => '开始专注';
 
   @override
   String get archiveClearTagFilter => '清除筛选';
-
-  @override
-  String get archiveDataLabel => '专注数据';
-
-  @override
-  String get archiveAnalysisTitle => '专注分析';
 
   @override
   String get archiveRangeDay => '日';
@@ -1898,34 +1883,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get archiveRangeMonth => '月';
 
   @override
-  String get archiveRangeYear => '年';
-
-  @override
-  String get archiveRangeSemantics => '统计范围';
-
-  @override
-  String get archiveAllTags => '全部标签';
-
-  @override
-  String get archivePeriodToday => '今日';
-
-  @override
-  String get archivePeriodWeek => '本周';
-
-  @override
-  String get archivePeriodMonth => '本月';
-
-  @override
-  String get archivePeriodYear => '今年';
-
-  @override
   String archivePeriodFocus(String period) {
     return '$period专注';
   }
 
   @override
+  String get archiveTodayFocus => '今日专注';
+
+  @override
   String archiveActiveDaysSessions(int days, int count) {
-    return '$days 个活跃日 · $count 次专注';
+    return '$days 个活跃日 · $count 段专注';
   }
 
   @override
@@ -1950,13 +1917,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get archiveDistance => '行进里程';
 
   @override
-  String get archiveOverviewCaption => '专注投入与行进产出';
-
-  @override
-  String get archiveViewRecords => '查看记录';
-
-  @override
-  String get archiveNoPreviousComparison => '暂无上期对比';
+  String get archiveNoPreviousComparison => '暂无同期对比';
 
   @override
   String archivePuritySemantics(String value) {
@@ -1974,27 +1935,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get archiveHeatmapSubtitle => '近 16 周 · 每格代表一天';
-
-  @override
-  String get archiveWeekdayMondayShort => '一';
-
-  @override
-  String get archiveWeekdayTuesdayShort => '二';
-
-  @override
-  String get archiveWeekdayWednesdayShort => '三';
-
-  @override
-  String get archiveWeekdayThursdayShort => '四';
-
-  @override
-  String get archiveWeekdayFridayShort => '五';
-
-  @override
-  String get archiveWeekdaySaturdayShort => '六';
-
-  @override
-  String get archiveWeekdaySundayShort => '日';
 
   @override
   String get archiveLess => '少';
@@ -2016,7 +1956,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get archiveHoursTitle => '专注时段';
 
   @override
-  String get archiveHoursSubtitle => '一天中的专注分布';
+  String archiveHoursSubtitle(int count) {
+    return '按开始时间统计 · 基于 $count 段专注，仅作回顾参考';
+  }
 
   @override
   String archiveHourLabel(int hour) {
@@ -2024,39 +1966,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get archivePeakWindow => '高效窗口 ';
-
-  @override
-  String get archivePeakHint => '完成首次专注后生成时段建议';
-
-  @override
-  String get archiveHourlyPeakEmpty => '暂无足够记录';
-
-  @override
-  String get archiveTrendSelectHint => '轻触柱条查看时段明细';
-
-  @override
-  String archiveTrendDetail(String label, int minutes, int count) {
-    return '$label · $minutes 分钟 · $count 次';
-  }
-
-  @override
-  String get archiveTrendTitle => '专注趋势';
-
-  @override
-  String archiveTrendSubtitle(String range) {
-    return '$range · 单位：分钟';
-  }
-
-  @override
-  String archiveTrendBarSemantics(String label, int minutes) {
-    return '$label $minutes 分钟';
-  }
-
-  @override
-  String archiveTrendWeek(int week) {
-    return '第 $week 周';
-  }
+  String get archiveTrendTitle => '专注节奏';
 
   @override
   String archiveMonthShort(DateTime date) {
@@ -2080,7 +1990,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get archiveTagTitle => '专注标签';
+  String get archiveTagTitle => '时间去向';
 
   @override
   String get archiveTagStudy => '学业备考';
@@ -2092,7 +2002,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get archiveTagWrite => '写作创作';
 
   @override
-  String get archiveTagSubtitle => '时间投入占比';
+  String get archiveTagSubtitle => '点击标签只看这一类';
 
   @override
   String get archiveTagEmpty => '当前范围暂无标签记录';
@@ -2111,6 +2021,354 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String archiveRecordDateDistractions(String date, int count) {
     return '$date · 分心 $count 次';
+  }
+
+  @override
+  String archiveBackToCurrent(String period) {
+    return '回到$period';
+  }
+
+  @override
+  String get archiveBackToThisWeek => '回到本周';
+
+  @override
+  String get archiveCurrentToday => '今天';
+
+  @override
+  String get archiveCurrentWeek => '本周';
+
+  @override
+  String get archiveCurrentMonth => '本月';
+
+  @override
+  String get archivePeriodSemantics => '浏览粒度';
+
+  @override
+  String get archiveCustomPeriodTab => '自定义';
+
+  @override
+  String archivePeriodDot(String period, String range) {
+    return '$period · $range';
+  }
+
+  @override
+  String get archivePreviousPeriod => '上一周期';
+
+  @override
+  String get archiveNextPeriod => '下一周期';
+
+  @override
+  String get archiveOpenDatePicker => '选择日期范围';
+
+  @override
+  String get archiveWeekdayMondayFull => '周一';
+
+  @override
+  String get archiveWeekdayTuesdayFull => '周二';
+
+  @override
+  String get archiveWeekdayWednesdayFull => '周三';
+
+  @override
+  String get archiveWeekdayThursdayFull => '周四';
+
+  @override
+  String get archiveWeekdayFridayFull => '周五';
+
+  @override
+  String get archiveWeekdaySaturdayFull => '周六';
+
+  @override
+  String get archiveWeekdaySundayFull => '周日';
+
+  @override
+  String archiveYearMonth(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String archiveFullDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String archiveDayOnly(int day) {
+    return '$day日';
+  }
+
+  @override
+  String archiveDayRange(String start, String end) {
+    return '$start—$end';
+  }
+
+  @override
+  String archiveShortMonthDay(int month, int day) {
+    return '$month/$day';
+  }
+
+  @override
+  String archiveCustomRangeDays(int count) {
+    return '共 $count 天';
+  }
+
+  @override
+  String get archivePickerDayTitle => '选择日期';
+
+  @override
+  String get archivePickerWeekTitle => '选择一周';
+
+  @override
+  String get archivePickerMonthTitle => '选择月份';
+
+  @override
+  String get archivePickerRangeTitle => '选择日期区间';
+
+  @override
+  String get archivePickerPrevMonth => '上个月';
+
+  @override
+  String get archivePickerNextMonth => '下个月';
+
+  @override
+  String get archivePickerPrevYear => '上一年';
+
+  @override
+  String get archivePickerNextYear => '下一年';
+
+  @override
+  String get archivePickerToday => '今天';
+
+  @override
+  String get archivePickerThisWeek => '本周';
+
+  @override
+  String get archivePickerThisMonth => '本月';
+
+  @override
+  String get archivePickerLast7Days => '最近 7 天';
+
+  @override
+  String get archivePickerLast30Days => '最近 30 天';
+
+  @override
+  String get archivePickerReselect => '重选';
+
+  @override
+  String get archivePickerMaxDaysHint => '最多选择 366 天';
+
+  @override
+  String get archivePickerMinDaysHint => '只看一天请用「日」';
+
+  @override
+  String archivePickerConfirmDays(int count) {
+    return '查看这 $count 天';
+  }
+
+  @override
+  String archivePickerDaySemantics(String date, String weekday) {
+    return '$date $weekday';
+  }
+
+  @override
+  String archivePickerWeekRangeSemantics(String range) {
+    return '选择 $range 整周';
+  }
+
+  @override
+  String archivePickerDisabledSemantics(String date) {
+    return '$date 不可选择';
+  }
+
+  @override
+  String archivePickerSelectedStartSemantics(String date) {
+    return '开始日期 $date';
+  }
+
+  @override
+  String archivePickerSelectedEndSemantics(String date) {
+    return '结束日期 $date';
+  }
+
+  @override
+  String archivePickerInRangeSemantics(String date) {
+    return '区间内日期 $date';
+  }
+
+  @override
+  String archiveComparePrefix(String previous) {
+    return '较$previous';
+  }
+
+  @override
+  String archiveCompareSame(String previous) {
+    return '与$previous持平';
+  }
+
+  @override
+  String get archivePreviousYesterdaySameTime => '昨日同时段';
+
+  @override
+  String get archivePreviousDay => '前一日';
+
+  @override
+  String get archivePreviousWeekSameTime => '上周同期';
+
+  @override
+  String get archivePreviousWeek => '前一周';
+
+  @override
+  String get archivePreviousMonthSameTime => '上月同期';
+
+  @override
+  String get archivePreviousMonth => '前一月';
+
+  @override
+  String archivePreviousDays(int count) {
+    return '前 $count 天';
+  }
+
+  @override
+  String archiveHeroInsight(String label, String window) {
+    return '$label最投入，常在 $window 开始专注';
+  }
+
+  @override
+  String archiveHeroInsightToday(String range, String window) {
+    return '今天 $range 最投入，常在 $window 开始专注';
+  }
+
+  @override
+  String archiveHeroInsightNoWindow(String label) {
+    return '$label最投入';
+  }
+
+  @override
+  String archiveHeroInsightEmptyWindow(String window) {
+    return '常在 $window 开始专注';
+  }
+
+  @override
+  String archiveViewTheseRecords(int count) {
+    return '查看这 $count 段记录';
+  }
+
+  @override
+  String get archiveHeroZeroDistraction => '零分心场次';
+
+  @override
+  String archiveHeroRatio(int clean, int total) {
+    return '$clean / $total 段';
+  }
+
+  @override
+  String archiveTrendMetaPeak(String label, int minutes) {
+    return '$label最投入 · $minutes 分钟';
+  }
+
+  @override
+  String archiveTrendMetaPeakWeek(String label, int minutes) {
+    return '$label是本周峰值 · $minutes 分钟';
+  }
+
+  @override
+  String archiveTrendMetaPeakMonth(String label, int minutes) {
+    return '$label是本月峰值 · $minutes 分钟';
+  }
+
+  @override
+  String archiveTrendMetaSelected(String label, int minutes, int count) {
+    return '$label · $minutes 分钟 · $count 段专注';
+  }
+
+  @override
+  String archiveTagFilteredSubtitle(String tag) {
+    return '已筛选「$tag」· 再点一次取消';
+  }
+
+  @override
+  String archiveFilterBanner(String tag) {
+    return '只看「$tag」';
+  }
+
+  @override
+  String archiveHoursEnough(String window) {
+    return '常在 $window 开始专注';
+  }
+
+  @override
+  String get archiveHoursNotEnough => '记录还不多，先不急着总结节律';
+
+  @override
+  String get archiveHeatmapSectionTitle => '长期坚持';
+
+  @override
+  String get archiveHeatmapSectionSubtitle => '截至所选周期';
+
+  @override
+  String archiveHeatmapSubtitleUntil(String date) {
+    return '截至 $date 的近 16 周 · 每格代表一天';
+  }
+
+  @override
+  String archiveHeatmapFilteredPrefix(String tag) {
+    return '仅看「$tag」· ';
+  }
+
+  @override
+  String get archiveHeatmapDetailNoRecords => '这一天没有专注记录';
+
+  @override
+  String archiveHeatmapDetail(String date, int minutes, int count) {
+    return '$date · $minutes 分钟 · $count 段专注';
+  }
+
+  @override
+  String get archiveHeatmapViewDayRecords => '查看记录';
+
+  @override
+  String archiveHeatCellDisabledSemantics(String date) {
+    return '$date 不可查看';
+  }
+
+  @override
+  String get archiveFirstRunValue1 => '看清每段专注花在哪里';
+
+  @override
+  String get archiveFirstRunValue2 => '回看任意一天、一周或一月';
+
+  @override
+  String get archiveFirstRunValue3 => '用坚持日历记录长期积累';
+
+  @override
+  String archiveEmptyRangeTitle(String period) {
+    return '$period还没有专注记录';
+  }
+
+  @override
+  String get archiveEmptyCustomTitle => '所选区间还没有专注记录';
+
+  @override
+  String archiveEmptyFilteredTitle(String tag) {
+    return '这个区间没有「$tag」的记录';
+  }
+
+  @override
+  String get archiveViewLatestRecords => '查看最近记录';
+
+  @override
+  String archiveRecordDayTotal(
+    String date,
+    String weekday,
+    String duration,
+    int count,
+  ) {
+    return '$date $weekday · $duration · $count 段';
   }
 
   @override
@@ -6020,7 +6278,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
     String duration,
     int count,
   ) {
-    return '$range · $duration · $count 次';
+    return '$range · $duration · $count 段';
   }
 
   @override
@@ -6030,38 +6288,23 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String archiveDayRecordsSubtitle(String duration, int count) {
-    return '$duration · $count 次專注';
+    return '$duration · $count 段專注';
   }
 
   @override
-  String get archiveEmptyStartTitle => '從一段專注開始';
+  String get archiveEmptyStartTitle => '從第一段專注開始';
 
   @override
-  String get archiveEmptyStartDescription => '完成專注後，這裡會顯示時長趨勢、堅持日曆和專注時段。';
+  String get archiveEmptyStartDescription => '完成專注後，這裡會記錄你的時長趨勢、節律與長期堅持。';
 
   @override
-  String get archiveEmptyRangeTitle => '這個時段還沒有專注記錄';
-
-  @override
-  String get archiveEmptyRangeDescription => '換一個時間範圍，或從一段專注開始。';
-
-  @override
-  String get archiveEmptyFilteredTitle => '目前篩選尚無記錄';
-
-  @override
-  String get archiveEmptyFilteredDescription => '清除標籤篩選，查看目前範圍的全部記錄。';
+  String get archiveEmptyRangeDescription => '換個時間範圍，或從一段專注開始。';
 
   @override
   String get archiveStartFocus => '開始專注';
 
   @override
   String get archiveClearTagFilter => '清除篩選';
-
-  @override
-  String get archiveDataLabel => '專注資料';
-
-  @override
-  String get archiveAnalysisTitle => '專注分析';
 
   @override
   String get archiveRangeDay => '日';
@@ -6073,34 +6316,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get archiveRangeMonth => '月';
 
   @override
-  String get archiveRangeYear => '年';
-
-  @override
-  String get archiveRangeSemantics => '統計範圍';
-
-  @override
-  String get archiveAllTags => '全部標籤';
-
-  @override
-  String get archivePeriodToday => '今日';
-
-  @override
-  String get archivePeriodWeek => '本週';
-
-  @override
-  String get archivePeriodMonth => '本月';
-
-  @override
-  String get archivePeriodYear => '今年';
-
-  @override
   String archivePeriodFocus(String period) {
     return '$period專注';
   }
 
   @override
+  String get archiveTodayFocus => '今日專注';
+
+  @override
   String archiveActiveDaysSessions(int days, int count) {
-    return '$days 個活躍日 · $count 次專注';
+    return '$days 個活躍日 · $count 段專注';
   }
 
   @override
@@ -6125,13 +6350,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get archiveDistance => '行進里程';
 
   @override
-  String get archiveOverviewCaption => '專注投入與行進產出';
-
-  @override
-  String get archiveViewRecords => '查看記錄';
-
-  @override
-  String get archiveNoPreviousComparison => '尚無上期比較';
+  String get archiveNoPreviousComparison => '尚無同期比較';
 
   @override
   String archivePuritySemantics(String value) {
@@ -6149,27 +6368,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get archiveHeatmapSubtitle => '近 16 週 · 每格代表一天';
-
-  @override
-  String get archiveWeekdayMondayShort => '一';
-
-  @override
-  String get archiveWeekdayTuesdayShort => '二';
-
-  @override
-  String get archiveWeekdayWednesdayShort => '三';
-
-  @override
-  String get archiveWeekdayThursdayShort => '四';
-
-  @override
-  String get archiveWeekdayFridayShort => '五';
-
-  @override
-  String get archiveWeekdaySaturdayShort => '六';
-
-  @override
-  String get archiveWeekdaySundayShort => '日';
 
   @override
   String get archiveLess => '少';
@@ -6191,7 +6389,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get archiveHoursTitle => '專注時段';
 
   @override
-  String get archiveHoursSubtitle => '一天中的專注分布';
+  String archiveHoursSubtitle(int count) {
+    return '按開始時間統計 · 基於 $count 段專注，僅作回顧參考';
+  }
 
   @override
   String archiveHourLabel(int hour) {
@@ -6199,39 +6399,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get archivePeakWindow => '高效時段 ';
-
-  @override
-  String get archivePeakHint => '完成首次專注後生成時段建議';
-
-  @override
-  String get archiveHourlyPeakEmpty => '暫無足夠記錄';
-
-  @override
-  String get archiveTrendSelectHint => '輕觸柱條查看時段明細';
-
-  @override
-  String archiveTrendDetail(String label, int minutes, int count) {
-    return '$label · $minutes 分鐘 · $count 次';
-  }
-
-  @override
-  String get archiveTrendTitle => '專注趨勢';
-
-  @override
-  String archiveTrendSubtitle(String range) {
-    return '$range · 單位：分鐘';
-  }
-
-  @override
-  String archiveTrendBarSemantics(String label, int minutes) {
-    return '$label $minutes 分鐘';
-  }
-
-  @override
-  String archiveTrendWeek(int week) {
-    return '第 $week 週';
-  }
+  String get archiveTrendTitle => '專注節奏';
 
   @override
   String archiveMonthShort(DateTime date) {
@@ -6255,7 +6423,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get archiveTagTitle => '專注標籤';
+  String get archiveTagTitle => '時間去向';
 
   @override
   String get archiveTagStudy => '學業備考';
@@ -6267,7 +6435,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get archiveTagWrite => '寫作創作';
 
   @override
-  String get archiveTagSubtitle => '時間投入佔比';
+  String get archiveTagSubtitle => '點擊標籤只看這一類';
 
   @override
   String get archiveTagEmpty => '目前範圍尚無標籤記錄';
@@ -6286,6 +6454,354 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String archiveRecordDateDistractions(String date, int count) {
     return '$date · 分心 $count 次';
+  }
+
+  @override
+  String archiveBackToCurrent(String period) {
+    return '回到$period';
+  }
+
+  @override
+  String get archiveBackToThisWeek => '回到本週';
+
+  @override
+  String get archiveCurrentToday => '今天';
+
+  @override
+  String get archiveCurrentWeek => '本週';
+
+  @override
+  String get archiveCurrentMonth => '本月';
+
+  @override
+  String get archivePeriodSemantics => '瀏覽粒度';
+
+  @override
+  String get archiveCustomPeriodTab => '自訂';
+
+  @override
+  String archivePeriodDot(String period, String range) {
+    return '$period · $range';
+  }
+
+  @override
+  String get archivePreviousPeriod => '上一週期';
+
+  @override
+  String get archiveNextPeriod => '下一週期';
+
+  @override
+  String get archiveOpenDatePicker => '選擇日期範圍';
+
+  @override
+  String get archiveWeekdayMondayFull => '週一';
+
+  @override
+  String get archiveWeekdayTuesdayFull => '週二';
+
+  @override
+  String get archiveWeekdayWednesdayFull => '週三';
+
+  @override
+  String get archiveWeekdayThursdayFull => '週四';
+
+  @override
+  String get archiveWeekdayFridayFull => '週五';
+
+  @override
+  String get archiveWeekdaySaturdayFull => '週六';
+
+  @override
+  String get archiveWeekdaySundayFull => '週日';
+
+  @override
+  String archiveYearMonth(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String archiveFullDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String archiveDayOnly(int day) {
+    return '$day日';
+  }
+
+  @override
+  String archiveDayRange(String start, String end) {
+    return '$start—$end';
+  }
+
+  @override
+  String archiveShortMonthDay(int month, int day) {
+    return '$month/$day';
+  }
+
+  @override
+  String archiveCustomRangeDays(int count) {
+    return '共 $count 天';
+  }
+
+  @override
+  String get archivePickerDayTitle => '選擇日期';
+
+  @override
+  String get archivePickerWeekTitle => '選擇一週';
+
+  @override
+  String get archivePickerMonthTitle => '選擇月份';
+
+  @override
+  String get archivePickerRangeTitle => '選擇日期區間';
+
+  @override
+  String get archivePickerPrevMonth => '上個月';
+
+  @override
+  String get archivePickerNextMonth => '下個月';
+
+  @override
+  String get archivePickerPrevYear => '上一年';
+
+  @override
+  String get archivePickerNextYear => '下一年';
+
+  @override
+  String get archivePickerToday => '今天';
+
+  @override
+  String get archivePickerThisWeek => '本週';
+
+  @override
+  String get archivePickerThisMonth => '本月';
+
+  @override
+  String get archivePickerLast7Days => '最近 7 天';
+
+  @override
+  String get archivePickerLast30Days => '最近 30 天';
+
+  @override
+  String get archivePickerReselect => '重選';
+
+  @override
+  String get archivePickerMaxDaysHint => '最多選擇 366 天';
+
+  @override
+  String get archivePickerMinDaysHint => '只看一天請用「日」';
+
+  @override
+  String archivePickerConfirmDays(int count) {
+    return '查看這 $count 天';
+  }
+
+  @override
+  String archivePickerDaySemantics(String date, String weekday) {
+    return '$date $weekday';
+  }
+
+  @override
+  String archivePickerWeekRangeSemantics(String range) {
+    return '選擇 $range 整週';
+  }
+
+  @override
+  String archivePickerDisabledSemantics(String date) {
+    return '$date 不可選擇';
+  }
+
+  @override
+  String archivePickerSelectedStartSemantics(String date) {
+    return '開始日期 $date';
+  }
+
+  @override
+  String archivePickerSelectedEndSemantics(String date) {
+    return '結束日期 $date';
+  }
+
+  @override
+  String archivePickerInRangeSemantics(String date) {
+    return '區間內日期 $date';
+  }
+
+  @override
+  String archiveComparePrefix(String previous) {
+    return '較$previous';
+  }
+
+  @override
+  String archiveCompareSame(String previous) {
+    return '與$previous持平';
+  }
+
+  @override
+  String get archivePreviousYesterdaySameTime => '昨日同時段';
+
+  @override
+  String get archivePreviousDay => '前一日';
+
+  @override
+  String get archivePreviousWeekSameTime => '上週同期';
+
+  @override
+  String get archivePreviousWeek => '前一週';
+
+  @override
+  String get archivePreviousMonthSameTime => '上月同期';
+
+  @override
+  String get archivePreviousMonth => '前一月';
+
+  @override
+  String archivePreviousDays(int count) {
+    return '前 $count 天';
+  }
+
+  @override
+  String archiveHeroInsight(String label, String window) {
+    return '$label最投入，常在 $window 開始專注';
+  }
+
+  @override
+  String archiveHeroInsightToday(String range, String window) {
+    return '今天 $range 最投入，常在 $window 開始專注';
+  }
+
+  @override
+  String archiveHeroInsightNoWindow(String label) {
+    return '$label最投入';
+  }
+
+  @override
+  String archiveHeroInsightEmptyWindow(String window) {
+    return '常在 $window 開始專注';
+  }
+
+  @override
+  String archiveViewTheseRecords(int count) {
+    return '查看這 $count 段記錄';
+  }
+
+  @override
+  String get archiveHeroZeroDistraction => '零分心場次';
+
+  @override
+  String archiveHeroRatio(int clean, int total) {
+    return '$clean / $total 段';
+  }
+
+  @override
+  String archiveTrendMetaPeak(String label, int minutes) {
+    return '$label最投入 · $minutes 分鐘';
+  }
+
+  @override
+  String archiveTrendMetaPeakWeek(String label, int minutes) {
+    return '$label是本週峰值 · $minutes 分鐘';
+  }
+
+  @override
+  String archiveTrendMetaPeakMonth(String label, int minutes) {
+    return '$label是本月的峰值 · $minutes 分鐘';
+  }
+
+  @override
+  String archiveTrendMetaSelected(String label, int minutes, int count) {
+    return '$label · $minutes 分鐘 · $count 段專注';
+  }
+
+  @override
+  String archiveTagFilteredSubtitle(String tag) {
+    return '已篩選「$tag」· 再點一次取消';
+  }
+
+  @override
+  String archiveFilterBanner(String tag) {
+    return '只看「$tag」';
+  }
+
+  @override
+  String archiveHoursEnough(String window) {
+    return '常在 $window 開始專注';
+  }
+
+  @override
+  String get archiveHoursNotEnough => '記錄還不多，先不急著總結節律';
+
+  @override
+  String get archiveHeatmapSectionTitle => '長期堅持';
+
+  @override
+  String get archiveHeatmapSectionSubtitle => '截至所選週期';
+
+  @override
+  String archiveHeatmapSubtitleUntil(String date) {
+    return '截至 $date 的近 16 週 · 每格代表一天';
+  }
+
+  @override
+  String archiveHeatmapFilteredPrefix(String tag) {
+    return '僅看「$tag」· ';
+  }
+
+  @override
+  String get archiveHeatmapDetailNoRecords => '這一天沒有專注記錄';
+
+  @override
+  String archiveHeatmapDetail(String date, int minutes, int count) {
+    return '$date · $minutes 分鐘 · $count 段專注';
+  }
+
+  @override
+  String get archiveHeatmapViewDayRecords => '查看記錄';
+
+  @override
+  String archiveHeatCellDisabledSemantics(String date) {
+    return '$date 不可查看';
+  }
+
+  @override
+  String get archiveFirstRunValue1 => '看清每段專注花在哪裡';
+
+  @override
+  String get archiveFirstRunValue2 => '回看任意一天、一週或一月';
+
+  @override
+  String get archiveFirstRunValue3 => '用堅持日曆記錄長期積累';
+
+  @override
+  String archiveEmptyRangeTitle(String period) {
+    return '$period還沒有專注記錄';
+  }
+
+  @override
+  String get archiveEmptyCustomTitle => '所選區間還沒有專注記錄';
+
+  @override
+  String archiveEmptyFilteredTitle(String tag) {
+    return '這個區間沒有「$tag」的記錄';
+  }
+
+  @override
+  String get archiveViewLatestRecords => '查看最近記錄';
+
+  @override
+  String archiveRecordDayTotal(
+    String date,
+    String weekday,
+    String duration,
+    int count,
+  ) {
+    return '$date $weekday · $duration · $count 段';
   }
 
   @override
@@ -10199,7 +10715,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
     String duration,
     int count,
   ) {
-    return '⟦$range · $duration · $count 次···········⟧';
+    return '⟦$range · $duration · $count 段···········⟧';
   }
 
   @override
@@ -10209,39 +10725,24 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String archiveDayRecordsSubtitle(String duration, int count) {
-    return '⟦$duration · $count 次专注········⟧';
+    return '⟦$duration · $count 段专注········⟧';
   }
 
   @override
-  String get archiveEmptyStartTitle => '⟦从一段专注开始··⟧';
+  String get archiveEmptyStartTitle => '⟦从第一段专注开始···⟧';
 
   @override
   String get archiveEmptyStartDescription =>
-      '⟦完成专注后，这里会显示时长趋势、坚持日历和专注时段。·········⟧';
+      '⟦完成专注后，这里会记录你的时长趋势、节律与长期坚持。·········⟧';
 
   @override
-  String get archiveEmptyRangeTitle => '⟦这个时间段还没有专注记录····⟧';
-
-  @override
-  String get archiveEmptyRangeDescription => '⟦换一个时间范围，或从一段专注开始。······⟧';
-
-  @override
-  String get archiveEmptyFilteredTitle => '⟦当前筛选暂无记录···⟧';
-
-  @override
-  String get archiveEmptyFilteredDescription => '⟦清除标签筛选，查看当前范围的全部记录。·······⟧';
+  String get archiveEmptyRangeDescription => '⟦换个时间范围，或从一段专注开始。······⟧';
 
   @override
   String get archiveStartFocus => '⟦开始专注·⟧';
 
   @override
   String get archiveClearTagFilter => '⟦清除筛选·⟧';
-
-  @override
-  String get archiveDataLabel => '⟦专注数据·⟧';
-
-  @override
-  String get archiveAnalysisTitle => '⟦专注分析·⟧';
 
   @override
   String get archiveRangeDay => '⟦日⟧';
@@ -10253,34 +10754,16 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get archiveRangeMonth => '⟦月⟧';
 
   @override
-  String get archiveRangeYear => '⟦年⟧';
-
-  @override
-  String get archiveRangeSemantics => '⟦统计范围·⟧';
-
-  @override
-  String get archiveAllTags => '⟦全部标签·⟧';
-
-  @override
-  String get archivePeriodToday => '⟦今日·⟧';
-
-  @override
-  String get archivePeriodWeek => '⟦本周·⟧';
-
-  @override
-  String get archivePeriodMonth => '⟦本月·⟧';
-
-  @override
-  String get archivePeriodYear => '⟦今年·⟧';
-
-  @override
   String archivePeriodFocus(String period) {
     return '⟦$period专注····⟧';
   }
 
   @override
+  String get archiveTodayFocus => '⟦今日专注·⟧';
+
+  @override
   String archiveActiveDaysSessions(int days, int count) {
-    return '⟦$days 个活跃日 · $count 次专注·········⟧';
+    return '⟦$days 个活跃日 · $count 段专注·········⟧';
   }
 
   @override
@@ -10305,13 +10788,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get archiveDistance => '⟦行进里程·⟧';
 
   @override
-  String get archiveOverviewCaption => '⟦专注投入与行进产出···⟧';
-
-  @override
-  String get archiveViewRecords => '⟦查看记录·⟧';
-
-  @override
-  String get archiveNoPreviousComparison => '⟦暂无上期对比··⟧';
+  String get archiveNoPreviousComparison => '⟦暂无同期对比··⟧';
 
   @override
   String archivePuritySemantics(String value) {
@@ -10329,27 +10806,6 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get archiveHeatmapSubtitle => '⟦近 16 周 · 每格代表一天·····⟧';
-
-  @override
-  String get archiveWeekdayMondayShort => '⟦一⟧';
-
-  @override
-  String get archiveWeekdayTuesdayShort => '⟦二⟧';
-
-  @override
-  String get archiveWeekdayWednesdayShort => '⟦三⟧';
-
-  @override
-  String get archiveWeekdayThursdayShort => '⟦四⟧';
-
-  @override
-  String get archiveWeekdayFridayShort => '⟦五⟧';
-
-  @override
-  String get archiveWeekdaySaturdayShort => '⟦六⟧';
-
-  @override
-  String get archiveWeekdaySundayShort => '⟦日⟧';
 
   @override
   String get archiveLess => '⟦少⟧';
@@ -10371,7 +10827,9 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get archiveHoursTitle => '⟦专注时段·⟧';
 
   @override
-  String get archiveHoursSubtitle => '⟦一天中的专注分布···⟧';
+  String archiveHoursSubtitle(int count) {
+    return '⟦按开始时间统计 · 基于 $count 段专注，仅作回顾参考···········⟧';
+  }
 
   @override
   String archiveHourLabel(int hour) {
@@ -10379,39 +10837,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   }
 
   @override
-  String get archivePeakWindow => '⟦高效窗口 ··⟧';
-
-  @override
-  String get archivePeakHint => '⟦完成首次专注后生成时段建议·····⟧';
-
-  @override
-  String get archiveHourlyPeakEmpty => '⟦暂无足够记录··⟧';
-
-  @override
-  String get archiveTrendSelectHint => '⟦轻触柱条查看时段明细····⟧';
-
-  @override
-  String archiveTrendDetail(String label, int minutes, int count) {
-    return '⟦$label · $minutes 分钟 · $count 次············⟧';
-  }
-
-  @override
-  String get archiveTrendTitle => '⟦专注趋势·⟧';
-
-  @override
-  String archiveTrendSubtitle(String range) {
-    return '⟦$range · 单位：分钟·····⟧';
-  }
-
-  @override
-  String archiveTrendBarSemantics(String label, int minutes) {
-    return '⟦$label $minutes 分钟·······⟧';
-  }
-
-  @override
-  String archiveTrendWeek(int week) {
-    return '⟦第 $week 周····⟧';
-  }
+  String get archiveTrendTitle => '⟦专注节奏·⟧';
 
   @override
   String archiveMonthShort(DateTime date) {
@@ -10435,7 +10861,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   }
 
   @override
-  String get archiveTagTitle => '⟦专注标签·⟧';
+  String get archiveTagTitle => '⟦时间去向·⟧';
 
   @override
   String get archiveTagStudy => '⟦学业备考·⟧';
@@ -10447,7 +10873,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get archiveTagWrite => '⟦写作创作·⟧';
 
   @override
-  String get archiveTagSubtitle => '⟦时间投入占比··⟧';
+  String get archiveTagSubtitle => '⟦点击标签只看这一类···⟧';
 
   @override
   String get archiveTagEmpty => '⟦当前范围暂无标签记录····⟧';
@@ -10466,6 +10892,354 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   @override
   String archiveRecordDateDistractions(String date, int count) {
     return '⟦$date · 分心 $count 次·······⟧';
+  }
+
+  @override
+  String archiveBackToCurrent(String period) {
+    return '⟦回到$period····⟧';
+  }
+
+  @override
+  String get archiveBackToThisWeek => '⟦回到本周·⟧';
+
+  @override
+  String get archiveCurrentToday => '⟦今天·⟧';
+
+  @override
+  String get archiveCurrentWeek => '⟦本周·⟧';
+
+  @override
+  String get archiveCurrentMonth => '⟦本月·⟧';
+
+  @override
+  String get archivePeriodSemantics => '⟦浏览粒度·⟧';
+
+  @override
+  String get archiveCustomPeriodTab => '⟦自定义·⟧';
+
+  @override
+  String archivePeriodDot(String period, String range) {
+    return '⟦$period · $range······⟧';
+  }
+
+  @override
+  String get archivePreviousPeriod => '⟦上一周期·⟧';
+
+  @override
+  String get archiveNextPeriod => '⟦下一周期·⟧';
+
+  @override
+  String get archiveOpenDatePicker => '⟦选择日期范围··⟧';
+
+  @override
+  String get archiveWeekdayMondayFull => '⟦周一·⟧';
+
+  @override
+  String get archiveWeekdayTuesdayFull => '⟦周二·⟧';
+
+  @override
+  String get archiveWeekdayWednesdayFull => '⟦周三·⟧';
+
+  @override
+  String get archiveWeekdayThursdayFull => '⟦周四·⟧';
+
+  @override
+  String get archiveWeekdayFridayFull => '⟦周五·⟧';
+
+  @override
+  String get archiveWeekdaySaturdayFull => '⟦周六·⟧';
+
+  @override
+  String get archiveWeekdaySundayFull => '⟦周日·⟧';
+
+  @override
+  String archiveYearMonth(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMM(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '⟦$dateString··⟧';
+  }
+
+  @override
+  String archiveFullDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '⟦$dateString··⟧';
+  }
+
+  @override
+  String archiveDayOnly(int day) {
+    return '⟦$day日··⟧';
+  }
+
+  @override
+  String archiveDayRange(String start, String end) {
+    return '⟦$start—$end·····⟧';
+  }
+
+  @override
+  String archiveShortMonthDay(int month, int day) {
+    return '⟦$month/$day·····⟧';
+  }
+
+  @override
+  String archiveCustomRangeDays(int count) {
+    return '⟦共 $count 天····⟧';
+  }
+
+  @override
+  String get archivePickerDayTitle => '⟦选择日期·⟧';
+
+  @override
+  String get archivePickerWeekTitle => '⟦选择一周·⟧';
+
+  @override
+  String get archivePickerMonthTitle => '⟦选择月份·⟧';
+
+  @override
+  String get archivePickerRangeTitle => '⟦选择日期区间··⟧';
+
+  @override
+  String get archivePickerPrevMonth => '⟦上个月·⟧';
+
+  @override
+  String get archivePickerNextMonth => '⟦下个月·⟧';
+
+  @override
+  String get archivePickerPrevYear => '⟦上一年·⟧';
+
+  @override
+  String get archivePickerNextYear => '⟦下一年·⟧';
+
+  @override
+  String get archivePickerToday => '⟦今天·⟧';
+
+  @override
+  String get archivePickerThisWeek => '⟦本周·⟧';
+
+  @override
+  String get archivePickerThisMonth => '⟦本月·⟧';
+
+  @override
+  String get archivePickerLast7Days => '⟦最近 7 天··⟧';
+
+  @override
+  String get archivePickerLast30Days => '⟦最近 30 天··⟧';
+
+  @override
+  String get archivePickerReselect => '⟦重选·⟧';
+
+  @override
+  String get archivePickerMaxDaysHint => '⟦最多选择 366 天····⟧';
+
+  @override
+  String get archivePickerMinDaysHint => '⟦只看一天请用「日」···⟧';
+
+  @override
+  String archivePickerConfirmDays(int count) {
+    return '⟦查看这 $count 天·····⟧';
+  }
+
+  @override
+  String archivePickerDaySemantics(String date, String weekday) {
+    return '⟦$date $weekday······⟧';
+  }
+
+  @override
+  String archivePickerWeekRangeSemantics(String range) {
+    return '⟦选择 $range 整周·····⟧';
+  }
+
+  @override
+  String archivePickerDisabledSemantics(String date) {
+    return '⟦$date 不可选择····⟧';
+  }
+
+  @override
+  String archivePickerSelectedStartSemantics(String date) {
+    return '⟦开始日期 $date····⟧';
+  }
+
+  @override
+  String archivePickerSelectedEndSemantics(String date) {
+    return '⟦结束日期 $date····⟧';
+  }
+
+  @override
+  String archivePickerInRangeSemantics(String date) {
+    return '⟦区间内日期 $date····⟧';
+  }
+
+  @override
+  String archiveComparePrefix(String previous) {
+    return '⟦较$previous····⟧';
+  }
+
+  @override
+  String archiveCompareSame(String previous) {
+    return '⟦与$previous持平·····⟧';
+  }
+
+  @override
+  String get archivePreviousYesterdaySameTime => '⟦昨日同时段··⟧';
+
+  @override
+  String get archivePreviousDay => '⟦前一日·⟧';
+
+  @override
+  String get archivePreviousWeekSameTime => '⟦上周同期·⟧';
+
+  @override
+  String get archivePreviousWeek => '⟦前一周·⟧';
+
+  @override
+  String get archivePreviousMonthSameTime => '⟦上月同期·⟧';
+
+  @override
+  String get archivePreviousMonth => '⟦前一月·⟧';
+
+  @override
+  String archivePreviousDays(int count) {
+    return '⟦前 $count 天····⟧';
+  }
+
+  @override
+  String archiveHeroInsight(String label, String window) {
+    return '⟦$label最投入，常在 $window 开始专注·········⟧';
+  }
+
+  @override
+  String archiveHeroInsightToday(String range, String window) {
+    return '⟦今天 $range 最投入，常在 $window 开始专注···········⟧';
+  }
+
+  @override
+  String archiveHeroInsightNoWindow(String label) {
+    return '⟦$label最投入····⟧';
+  }
+
+  @override
+  String archiveHeroInsightEmptyWindow(String window) {
+    return '⟦常在 $window 开始专注······⟧';
+  }
+
+  @override
+  String archiveViewTheseRecords(int count) {
+    return '⟦查看这 $count 段记录·····⟧';
+  }
+
+  @override
+  String get archiveHeroZeroDistraction => '⟦零分心场次··⟧';
+
+  @override
+  String archiveHeroRatio(int clean, int total) {
+    return '⟦$clean / $total 段·······⟧';
+  }
+
+  @override
+  String archiveTrendMetaPeak(String label, int minutes) {
+    return '⟦$label最投入 · $minutes 分钟·········⟧';
+  }
+
+  @override
+  String archiveTrendMetaPeakWeek(String label, int minutes) {
+    return '⟦$label是本周峰值 · $minutes 分钟·········⟧';
+  }
+
+  @override
+  String archiveTrendMetaPeakMonth(String label, int minutes) {
+    return '⟦$label是本月峰值 · $minutes 分钟·········⟧';
+  }
+
+  @override
+  String archiveTrendMetaSelected(String label, int minutes, int count) {
+    return '⟦$label · $minutes 分钟 · $count 段专注·············⟧';
+  }
+
+  @override
+  String archiveTagFilteredSubtitle(String tag) {
+    return '⟦已筛选「$tag」· 再点一次取消······⟧';
+  }
+
+  @override
+  String archiveFilterBanner(String tag) {
+    return '⟦只看「$tag」···⟧';
+  }
+
+  @override
+  String archiveHoursEnough(String window) {
+    return '⟦常在 $window 开始专注······⟧';
+  }
+
+  @override
+  String get archiveHoursNotEnough => '⟦记录还不多，先不急着总结节律·····⟧';
+
+  @override
+  String get archiveHeatmapSectionTitle => '⟦长期坚持·⟧';
+
+  @override
+  String get archiveHeatmapSectionSubtitle => '⟦截至所选周期··⟧';
+
+  @override
+  String archiveHeatmapSubtitleUntil(String date) {
+    return '⟦截至 $date 的近 16 周 · 每格代表一天·········⟧';
+  }
+
+  @override
+  String archiveHeatmapFilteredPrefix(String tag) {
+    return '⟦仅看「$tag」· ····⟧';
+  }
+
+  @override
+  String get archiveHeatmapDetailNoRecords => '⟦这一天没有专注记录···⟧';
+
+  @override
+  String archiveHeatmapDetail(String date, int minutes, int count) {
+    return '⟦$date · $minutes 分钟 · $count 段专注············⟧';
+  }
+
+  @override
+  String get archiveHeatmapViewDayRecords => '⟦查看记录·⟧';
+
+  @override
+  String archiveHeatCellDisabledSemantics(String date) {
+    return '⟦$date 不可查看····⟧';
+  }
+
+  @override
+  String get archiveFirstRunValue1 => '⟦看清每段专注花在哪里····⟧';
+
+  @override
+  String get archiveFirstRunValue2 => '⟦回看任意一天、一周或一月····⟧';
+
+  @override
+  String get archiveFirstRunValue3 => '⟦用坚持日历记录长期积累····⟧';
+
+  @override
+  String archiveEmptyRangeTitle(String period) {
+    return '⟦$period还没有专注记录·····⟧';
+  }
+
+  @override
+  String get archiveEmptyCustomTitle => '⟦所选区间还没有专注记录····⟧';
+
+  @override
+  String archiveEmptyFilteredTitle(String tag) {
+    return '⟦这个区间没有「$tag」的记录······⟧';
+  }
+
+  @override
+  String get archiveViewLatestRecords => '⟦查看最近记录··⟧';
+
+  @override
+  String archiveRecordDayTotal(
+    String date,
+    String weekday,
+    String duration,
+    int count,
+  ) {
+    return '⟦$date $weekday · $duration · $count 段··············⟧';
   }
 
   @override

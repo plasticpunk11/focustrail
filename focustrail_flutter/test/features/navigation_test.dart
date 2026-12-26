@@ -15,6 +15,7 @@ import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
 import 'package:focustrail_flutter/domain/models/settlement_result.dart';
 import 'package:focustrail_flutter/domain/models/user_settings.dart';
+import 'package:focustrail_flutter/features/archive/ui/widgets/archive_header.dart';
 import 'package:focustrail_flutter/features/journal/controller/journal_studio_controller.dart';
 import 'package:focustrail_flutter/features/journal/ui/journal_page.dart';
 import 'package:focustrail_flutter/features/journal/ui/studio/journal_studio_page.dart';
@@ -76,7 +77,13 @@ void main() {
     expect(find.byKey(const Key('explore-search-capsule')), findsOneWidget);
 
     await _tapTab(tester, 'archive');
-    expect(find.textContaining('专注分析'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(ArchiveHeader),
+        matching: find.text('足迹'),
+      ),
+      findsOneWidget,
+    );
 
     await _tapTab(tester, 'journal');
 
