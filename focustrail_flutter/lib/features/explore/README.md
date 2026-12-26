@@ -4,9 +4,13 @@
 
 ## 边界
 
-- `ui/explore_view.dart`：全屏地图 + 搜索胶囊 + 筛选入口 + 区域预设 + 速览卡 + 折叠轮播。
+- `ui/explore_view.dart`：探索页编排壳（目录加载、手势让位 chrome、浮层叠放与入口路由）。
 - `ui/route_detail_sheet.dart`：全屏路线详情（覆盖层由 `OverlayController` 驱动）。
-- `ui/widgets/explore_filter_sheet.dart`：筛选与图例底部抽屉。
+- 已拆 section（B8d，位于 `ui/widgets/`）：
+  - `explore_map_section.dart`：2D `TrailMap` / 3D `ExploreMapShell` 底图装配与相机目标映射；
+  - `explore_search_capsule.dart` + `explore_search_entrance.dart`：搜索/筛选入口胶囊与搜索面板入场动画（搜索面板本体在 `explore_search_panel.dart`）；
+  - `explore_bubble_overlay.dart`：选中路线内联气泡与纯函数位置计算 `resolveExploreBubbleLayout`；
+  - `explore_filter_sheet.dart`：筛选与图例底部抽屉（区域预设与路线结果列表收在搜索面板内）。
 - `controller/explore_controller.dart`：瞬态筛选/选中/视野状态 + 纯函数筛选。
 
 ## 依赖
