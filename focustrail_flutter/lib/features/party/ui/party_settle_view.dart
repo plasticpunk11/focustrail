@@ -1,10 +1,7 @@
 import 'dart:typed_data';
-
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
-
 import '../../../core/feedback/toast.dart';
 import '../../../core/navigation/app_tab.dart';
 import '../../../core/theme/design_tokens.dart';
@@ -12,7 +9,6 @@ import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_spinner.dart';
 import '../../../domain/models/party.dart';
-import '../../../domain/models/route.dart';
 import '../../../domain/models/settlement_result.dart';
 import '../../../domain/services/route_progress.dart';
 import '../../../domain/support/format.dart';
@@ -21,8 +17,12 @@ import '../../../shared/overlay/overlay_controller.dart';
 import '../../../shared/painting/export.dart';
 import '../../../shared/painting/party_poster_painter.dart';
 import '../../../shared/painting/poster_actions.dart';
-import '../../../shared/party/party_avatar.dart';
 import '../../../shared/party/party_controller.dart';
+import 'widgets/party_settle_actions_section.dart';
+import 'widgets/party_settle_hero_section.dart';
+import 'widgets/party_settle_member_section.dart';
+import 'widgets/party_settle_models.dart';
+import 'widgets/party_settle_stats_section.dart';
 
 /// 结伴徒步 · 合影结算（对齐 design-demo `#party-settle`）。
 ///
@@ -96,7 +96,7 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
   PosterActionSpec _posterSpec() {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final PartyState? live = ref.read(partyControllerProvider);
-    final _PartySummary summary = live != null
+    final PartySettleSummary summary = live != null
         ? _summary(l10n, live)
         : (_cachedSummary ?? _summary(l10n, _asParty(l10n)));
     return PosterActionSpec(
@@ -144,10 +144,13 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
     selfMemberId: 'self',
   );
 
-  _PartySummary? _cachedSummary;
+  PartySettleSummary? _cachedSummary;
 
   /// 海报文案快照：painter 不读 Locale，由调用方按当前语言解析后传入。
-  PartyPosterCopy _posterCopy(AppLocalizations l10n, _PartySummary summary) {
+  PartyPosterCopy _posterCopy(
+    AppLocalizations l10n,
+    PartySettleSummary summary,
+  ) {
     final DateTime now = DateTime.now();
     final String dateStr = '${now.year}.${pad2(now.month)}.${pad2(now.day)}';
     return PartyPosterCopy(
@@ -175,7 +178,7 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
     showAppToast(context, message: message, destructive: destructive);
   }
 
-  _PartySummary _summary(AppLocalizations l10n, PartyState party) {
+  PartySettleSummary _summary(AppLocalizations l10n, PartyState party) {
     final Map<String, PartyMember> byId = <String, PartyMember>{
       for (final PartyMember member in party.members) member.memberId: member,
     };
@@ -211,8 +214,8 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
         ),
     ];
 
-    final List<_PartyRowData> rows = <_PartyRowData>[
-      _PartyRowData(
+    final List<PartyMemberRowData> rows = <PartyMemberRowData>[
+      PartyMemberRowData(
         nickname: self?.nickname ?? l10n.settingsDefaultNickname,
         subtitle: l10n.partySettleSelfSubtitle,
         avatarId: self?.avatarId ?? 'dark',
@@ -220,7 +223,7 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
         runMeters: selfRun,
       ),
       for (final TeammateSnapshot t in party.teammates)
-        _PartyRowData(
+        PartyMemberRowData(
           nickname:
               byId[t.memberId]?.nickname ?? l10n.partySettleTeammateFallback,
           subtitle: _statusSubtitle(l10n, t.status),
@@ -242,7 +245,7 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
     }
     final int avgMinutes = (minutesSum / onlineCount).round();
 
-    return _PartySummary(
+    return PartySettleSummary(
       posterMembers: posterMembers,
       rows: rows,
       teamTotalMeters: teamTotal,
@@ -290,7 +293,7 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
       );
     }
 
-    final _PartySummary summary = _summary(l10n, party);
+    final PartySettleSummary summary = _summary(l10n, party);
     _cachedSummary = summary;
     final String startLabel = _result.route.milestones.isEmpty
         ? l10n.partySettleStart
@@ -309,21 +312,24 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
                   children: <Widget>[
-                    _PartyHero(
+                    PartySettleHeroSection(
                       route: _result.route,
                       members: summary.rows,
                       partnerCount: summary.partnerCount,
                       tokens: tokens,
                     ),
                     const SizedBox(height: 14),
-                    _PartyStatsCard(
+                    PartySettleStatsSection(
                       summary: summary,
                       startLabel: startLabel,
                       finishLabel: finishLabel,
                       tokens: tokens,
                     ),
                     const SizedBox(height: 14),
-                    _PartyMemberList(rows: summary.rows, tokens: tokens),
+                    PartySettleMemberSection(
+                      rows: summary.rows,
+                      tokens: tokens,
+                    ),
                     const SizedBox(height: 18),
                     Text(
                       l10n.partySettleTeamWalked(
@@ -338,7 +344,7 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
                   ],
                 ),
               ),
-              _BottomActions(
+              PartySettleBottomActions(
                 busy: _posterBusy,
                 onPoster: _poster.generate,
                 onAgain: () => _again(_result.route.id),
@@ -348,7 +354,7 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
             ],
           ),
           if (_posterBytes != null)
-            _PosterPreview(
+            PartySettlePosterPreview(
               bytes: _posterBytes!,
               busy: _posterBusy,
               onClose: _poster.close,
@@ -364,562 +370,6 @@ class _PartySettleViewState extends ConsumerState<PartySettleView> {
               ),
             ),
         ],
-      ),
-    );
-  }
-}
-
-class _PartySummary {
-  const _PartySummary({
-    required this.posterMembers,
-    required this.rows,
-    required this.teamTotalMeters,
-    required this.partnerCount,
-    required this.progressPct,
-    required this.avgFocusMinutes,
-  });
-
-  final List<PartyPosterMember> posterMembers;
-  final List<_PartyRowData> rows;
-  final double teamTotalMeters;
-  final int partnerCount;
-  final double progressPct;
-  final int avgFocusMinutes;
-}
-
-class _PartyRowData {
-  const _PartyRowData({
-    required this.nickname,
-    required this.subtitle,
-    required this.avatarId,
-    required this.isSelf,
-    required this.runMeters,
-  });
-
-  final String nickname;
-  final String subtitle;
-  final String avatarId;
-  final bool isSelf;
-  final double runMeters;
-}
-
-class _PartyHero extends StatelessWidget {
-  const _PartyHero({
-    required this.route,
-    required this.members,
-    required this.partnerCount,
-    required this.tokens,
-  });
-
-  final Route route;
-  final List<_PartyRowData> members;
-  final int partnerCount;
-  final DesignTokens tokens;
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    final DateTime now = DateTime.now();
-    const double avatarSize = 58;
-    const double overlap = 12;
-    final double rowWidth = members.isEmpty
-        ? 0
-        : avatarSize + (members.length - 1) * (avatarSize - overlap);
-    return Container(
-      padding: const EdgeInsets.fromLTRB(20, 30, 20, 24),
-      decoration: BoxDecoration(
-        // 结伴合影固定深色底（对齐 design-demo `.pfs-hero` 的 --ink），
-        // 白字在明暗两套主题下都可读，避免深色主题 ctaBg 变浅导致白底白字。
-        color: const Color(0xFF111113),
-        borderRadius: BorderRadius.circular(26),
-        boxShadow: const <BoxShadow>[
-          BoxShadow(
-            color: Color(0x2E000000),
-            blurRadius: 32,
-            offset: Offset(0, 14),
-          ),
-        ],
-      ),
-      child: Column(
-        children: <Widget>[
-          Text(
-            l10n.partySettleHeroLabel,
-            style: AppTextStyles.mono(
-              size: 9.5,
-              letterSpacing: 2.6,
-              color: const Color(0x8CFFFFFF),
-            ),
-          ),
-          const SizedBox(height: 16),
-          SizedBox(
-            height: avatarSize,
-            width: rowWidth,
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: <Widget>[
-                for (int i = 0; i < members.length; i++)
-                  Positioned(
-                    left: i * (avatarSize - overlap),
-                    child: _HeroAvatar(
-                      avatarId: members[i].avatarId,
-                      isSelf: members[i].isSelf,
-                      size: avatarSize,
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            l10n.partySettleHeroTitle(route.name),
-            textAlign: TextAlign.center,
-            style: AppTextStyles.sans(
-              size: 22,
-              weight: FontWeight.w800,
-              letterSpacing: -0.4,
-              color: const Color(0xFFFFFFFF),
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            l10n.partySettleHeroMeta(
-              now,
-              partnerCount,
-              route.distanceKm.toStringAsFixed(1),
-            ),
-            style: AppTextStyles.mono(
-              size: 11.5,
-              color: const Color(0xB3FFFFFF),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _HeroAvatar extends StatelessWidget {
-  const _HeroAvatar({
-    required this.avatarId,
-    required this.isSelf,
-    required this.size,
-  });
-
-  final String avatarId;
-  final bool isSelf;
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    final Widget avatar = PartyAvatar(
-      avatarId: isSelf ? 'dark' : avatarId,
-      size: size,
-    );
-    return Container(
-      padding: const EdgeInsets.all(1.5),
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: isSelf ? const Color(0xFFFFFFFF) : const Color(0x33FFFFFF),
-        border: Border.all(
-          color: isSelf ? const Color(0xFFFFFFFF) : const Color(0x66FFFFFF),
-          width: 1.5,
-        ),
-      ),
-      child: avatar,
-    );
-  }
-}
-
-class _PartyStatsCard extends StatelessWidget {
-  const _PartyStatsCard({
-    required this.summary,
-    required this.startLabel,
-    required this.finishLabel,
-    required this.tokens,
-  });
-
-  final _PartySummary summary;
-  final String startLabel;
-  final String finishLabel;
-  final DesignTokens tokens;
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    final String pct = summary.progressPct.toStringAsFixed(1);
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: tokens.bgSurface,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: tokens.hairline),
-      ),
-      child: Column(
-        children: <Widget>[
-          Row(
-            children: <Widget>[
-              _StatItem(
-                value: formatDistance(summary.teamTotalMeters),
-                label: l10n.partySettleTotalDistance,
-                tokens: tokens,
-              ),
-              _StatItem(
-                value: l10n.partySettleAvgMinutes(summary.avgFocusMinutes),
-                label: l10n.partySettleAvgFocus,
-                tokens: tokens,
-              ),
-              _StatItem(
-                value: l10n.partySettlePeopleCount(summary.partnerCount),
-                label: l10n.partySettlePartners,
-                tokens: tokens,
-              ),
-              _StatItem(
-                value: '$pct%',
-                label: l10n.partySettleProgress,
-                tokens: tokens,
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          _ProgressStrip(
-            factor: (summary.progressPct / 100).clamp(0.0, 1.0),
-            leftLabel: l10n.partySettleStartLabel(startLabel),
-            rightLabel: l10n.partySettleProgressLabel(finishLabel, pct),
-            tokens: tokens,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _StatItem extends StatelessWidget {
-  const _StatItem({
-    required this.value,
-    required this.label,
-    required this.tokens,
-  });
-
-  final String value;
-  final String label;
-  final DesignTokens tokens;
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: Column(
-        children: <Widget>[
-          Text(
-            value,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTextStyles.mono(
-              size: 15,
-              weight: FontWeight.w600,
-              color: tokens.inkPrimary,
-            ),
-          ),
-          const SizedBox(height: 3),
-          Text(
-            label,
-            style: AppTextStyles.sans(size: 10, color: tokens.inkMuted),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ProgressStrip extends StatelessWidget {
-  const _ProgressStrip({
-    required this.factor,
-    required this.leftLabel,
-    required this.rightLabel,
-    required this.tokens,
-  });
-
-  final double factor;
-  final String leftLabel;
-  final String rightLabel;
-  final DesignTokens tokens;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        SizedBox(
-          height: 8,
-          child: Stack(
-            children: <Widget>[
-              Positioned.fill(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: tokens.inkPrimary.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(99),
-                  ),
-                ),
-              ),
-              Positioned.fill(
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: FractionallySizedBox(
-                    widthFactor: factor,
-                    heightFactor: 1,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: tokens.inkPrimary,
-                        borderRadius: BorderRadius.circular(99),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 8),
-        Row(
-          children: <Widget>[
-            Text(
-              leftLabel,
-              style: AppTextStyles.sans(size: 10.5, color: tokens.inkMuted),
-            ),
-            const Spacer(),
-            Text(
-              rightLabel,
-              style: AppTextStyles.mono(size: 10.5, color: tokens.inkSecondary),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
-class _PartyMemberList extends StatelessWidget {
-  const _PartyMemberList({required this.rows, required this.tokens});
-
-  final List<_PartyRowData> rows;
-  final DesignTokens tokens;
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    return Container(
-      decoration: BoxDecoration(
-        color: tokens.bgSurface,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: tokens.hairline),
-      ),
-      child: Column(
-        children: <Widget>[
-          for (int i = 0; i < rows.length; i++) ...<Widget>[
-            if (i > 0) Container(height: 1, color: tokens.hairline),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-              child: Row(
-                children: <Widget>[
-                  PartyAvatar(avatarId: rows[i].avatarId, size: 34),
-                  const SizedBox(width: 11),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: <Widget>[
-                        Text(
-                          rows[i].isSelf
-                              ? l10n.partyMemberSelfName(rows[i].nickname)
-                              : rows[i].nickname,
-                          style: AppTextStyles.sans(
-                            size: 12.5,
-                            weight: FontWeight.w600,
-                            color: tokens.inkPrimary,
-                          ),
-                        ),
-                        const SizedBox(height: 1),
-                        Text(
-                          rows[i].subtitle,
-                          style: AppTextStyles.sans(
-                            size: 10.5,
-                            color: tokens.inkMuted,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Text(
-                    '${(rows[i].runMeters / 1000).toStringAsFixed(1)} km',
-                    style: AppTextStyles.mono(
-                      size: 13,
-                      weight: FontWeight.w600,
-                      color: tokens.inkPrimary,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _BottomActions extends StatelessWidget {
-  const _BottomActions({
-    required this.busy,
-    required this.onPoster,
-    required this.onAgain,
-    required this.onHome,
-    required this.tokens,
-  });
-
-  final bool busy;
-  final VoidCallback onPoster;
-  final VoidCallback onAgain;
-  final VoidCallback onHome;
-  final DesignTokens tokens;
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    return Container(
-      padding: EdgeInsets.fromLTRB(
-        16,
-        10,
-        16,
-        12 + MediaQuery.viewPaddingOf(context).bottom,
-      ),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: <Color>[
-            tokens.bgCanvas.withValues(alpha: 0),
-            tokens.bgCanvas,
-            tokens.bgCanvas,
-          ],
-        ),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          AppButton(
-            key: const Key('party-settle-generate'),
-            label: l10n.partySettleGeneratePoster,
-            expand: true,
-            icon: const Icon(LucideIcons.download, size: 16),
-            onPressed: busy ? null : onPoster,
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: AppButton(
-                  key: const Key('party-settle-again'),
-                  label: l10n.partySettleAgain,
-                  variant: AppButtonVariant.ghost,
-                  expand: true,
-                  onPressed: onAgain,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: AppButton(
-                  key: const Key('party-settle-home'),
-                  label: l10n.partySettleGoHome,
-                  variant: AppButtonVariant.ghost,
-                  expand: true,
-                  onPressed: onHome,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _PosterPreview extends StatelessWidget {
-  const _PosterPreview({
-    required this.bytes,
-    required this.busy,
-    required this.onClose,
-    required this.onSave,
-    required this.onShare,
-    required this.tokens,
-  });
-
-  final Uint8List bytes;
-  final bool busy;
-  final VoidCallback onClose;
-  final VoidCallback onSave;
-  final VoidCallback onShare;
-  final DesignTokens tokens;
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    return Positioned.fill(
-      child: GestureDetector(
-        onTap: onClose,
-        child: ColoredBox(
-          color: const Color(0xE6000000),
-          child: SafeArea(
-            child: Center(
-              child: GestureDetector(
-                onTap: () {},
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      Flexible(
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(18),
-                          child: Image.memory(bytes, fit: BoxFit.contain),
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: AppButton(
-                              label: l10n.partySettleSaveToGallery,
-                              variant: AppButtonVariant.outline,
-                              height: 44,
-                              expand: true,
-                              icon: const Icon(LucideIcons.download, size: 15),
-                              onPressed: busy ? null : onSave,
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: AppButton(
-                              label: l10n.commonShare,
-                              height: 44,
-                              expand: true,
-                              icon: const Icon(LucideIcons.share, size: 15),
-                              onPressed: busy ? null : onShare,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      AppButton(
-                        label: l10n.commonClose,
-                        variant: AppButtonVariant.ghost,
-                        onPressed: onClose,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
       ),
     );
   }

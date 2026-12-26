@@ -7,6 +7,8 @@
 
 - 创建房间（半屏抽屉）：路线摘要、共同目标（时长/距离/无）、同行人数、说明。
 - 邀请与等待厅（全屏）：邀请码、成员墙、准备/出发倒计时、复制邀请码。
+  - B8e 已拆 section（`ui/widgets/`）：`party_waiting_invite_section.dart`（邀请码/分享工具）、`party_waiting_member_section.dart`（成员墙/计划卡）、`party_waiting_chrome_section.dart`（顶栏/底栏/倒计时）。
+- 结伴合影结算：`party_settle_view.dart` 保留状态、海报动作与队伍摘要装配；区块拆至 `party_settle_hero_section.dart`、`party_settle_stats_section.dart`、`party_settle_member_section.dart`、`party_settle_actions_section.dart` 与纯模型 `party_settle_models.dart`（B8e）。
 - 结伴专注：通过 `FocusSessionOverlay(isParty: true)` 进入，地图显示队友头像/队伍条，本场里程从 0 起。
 - 合影结算：复用 `SettlementResult`，从 `PartyController` 读取队友里程与队伍汇总，生成多人海报（`shared/painting/party_poster_painter.dart`）。
 - 本地机器人数据源：`shared/party/local_party_source.dart`（当前无真实联机）。
