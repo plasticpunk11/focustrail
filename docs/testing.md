@@ -13,7 +13,7 @@
 | App 壳 | `test/app/`（5） | 路由、shell、overlay stage、locale、notification bootstrap、onboarding host | `flutter test test/app` | — |
 | Contract | `test/data/` + `tools/check_web_data.mjs` | Flutter 内容契约 + 跨端数据契约（B2）；route_proxy API 契约待补（B10b） | 见 §3 | 不重复造 Flutter 内容契约 |
 | Golden | `test/golden/`（4）+ `test/features/journal/passport_golden_test.dart` | 视觉基准（Windows 参考环境） | `flutter test --tags golden` | CI 5 文件 / 18 用例 / 20 张基准 |
-| Integration | `integration_test/`（当前不存在） | 真机/模拟器冒烟：首启→专注→结算→重启恢复 | `flutter test integration_test/... -d <device>` | pubspec 已有依赖；**未测/无基线** |
+| Integration | `integration_test/`（1 文件，B5d） | 首启 seed→首页→探索→出发→专注→结算→保存旅记→重启恢复 | `flutter test integration_test/app_smoke_test.dart -d <device>`；无设备降级 `-d flutter-tester` | 文件 SQLite 跨重启持久化已覆盖；真机待复跑 |
 | Manual | `test/features/journal/journal_{visual_preview,screen_preview,evidence_capture}_test.dart` | 截图/证据工具，默认空跑 | `flutter test --tags manual --dart-define=JOURNAL_*=true` | 已打 `manual` tag，CI 排除 |
 
 - 规模（2026-12-25 实测）：128 个 dart 测试文件（含 helpers/support/fixtures）；非 Golden **745 passed**（6m20s 冷，Windows）；Golden **18 passed**（2m51s 冷，Windows）。
@@ -85,10 +85,10 @@
 
 ## 5. Integration 冒烟
 
-- 现状：无 `integration_test/` 目录；`pubspec.yaml` 已有 `integration_test` 依赖；持久化/迁移/真机行为无自动化（Web 预览内存态不持久化）。
-- 目标（B5d）：新增 1 条冒烟 `integration_test/app_smoke_test.dart`：首启（seed）→ 首页 → 探索选路线 → 出发配置 → 专注（短时长）→ 结算 → 保存旅记 → 重启 App → 验证状态恢复。
-- 运行：`flutter test integration_test/app_smoke_test.dart -d <device>`；无设备环境时作为手动/定时任务，不阻塞 PR。
-- 状态：**未测/无基线**（需设备/模拟器）。
+- 已落地（B5d）：`integration_test/app_smoke_test.dart` 覆盖首启 `seedIfEmpty`（含二次幂等校验）→ 首页 → 探索搜索选路线 → 路线详情 → 出发配置（60× 正计时短时长专注）→ 扎营结算 → 工作室生成并点击「保存」旅记 → 销毁 widget 树/ProviderContainer/DB 连接后从同一文件 SQLite 重启 → 会话、旅记记录与旅记 Tab UI 恢复。
+- 真机/模拟器运行：`flutter test integration_test/app_smoke_test.dart -d <device>`；不阻塞 PR，可手动或定时执行。
+- 无设备降级运行：`flutter test -d flutter-tester integration_test/app_smoke_test.dart`（使用真实文件 SQLite + 同步/后台 drift 连接，不用 `pumpAndSettle`，避免地球动画导致无限等待）。
+- 2026-12-26 实测：本机 `adb devices` 为空且未安装 Android emulator，沙箱拦截 Flutter 默认设备发现依赖的 `reg.exe`，因此以显式 `-d flutter-tester` 降级验证通过（43s 测试体，含跨关闭重开 SQLite 持久化断言）；真机/模拟器上复跑仍为待做项。
 
 ## 6. Golden 更新政策与失败产物
 
@@ -122,6 +122,6 @@ node tool/check_coverage.mjs --min-domain=88.0 --diff-base=origin/master  # 覆�
 ## 8. 未测/无基线
 
 - 构建耗时、包体大小、运行时帧率/内存、冷启动时间。
-- 真机/模拟器 integration 测试、持久化与迁移真机验证。
+- 真机/模拟器 integration 复跑与迁移真机验证（B5d 已在宿主 flutter-tester + 文件 SQLite 降级通过）。
 - route_proxy 线上配额/日志实测、API 契约测试。
 - AI Agent 任务成功率、回归缺陷数（需建立任务日志）。
