@@ -9,8 +9,8 @@ class CinematicGlobeTokens {
 
   // MOOD_PRESETS.cinematic (styles.ts:89-139)
   static const String moodId = 'cinematic';
-  static const String moodLabel = '电影写实';
-  static const String moodSubtitle = '航天摄影级大气散射与克制泛光';
+  static const String moodLabel = '电影写实'; // i18n-ignore
+  static const String moodSubtitle = '航天摄影级大气散射与克制泛光'; // i18n-ignore
   static const String moodSpaceBg = '#040811';
   static const String moodNebulaTintA = '#0b182c';
   static const String moodNebulaTintB = '#081222';

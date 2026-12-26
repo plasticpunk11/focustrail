@@ -175,7 +175,7 @@ class _GlobeSceneState extends State<GlobeScene>
       if (ownsRenderer) globe?.dispose();
       cloud?.dispose();
       // 产品路径不显示调试错误文字：只记录日志并交给壳层做失败回退。
-      debugPrint('[explore-globe] 场景加载失败: $e');
+      debugPrint('[explore-globe] scene load failed: $e');
       widget.onError?.call(e);
     }
   }

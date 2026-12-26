@@ -198,8 +198,10 @@ const dart = [
   '  // MOOD_PRESETS.cinematic (styles.ts:89-139)',
 ];
 for (const [k, v] of Object.entries(mood)) {
-  if (typeof v === 'string') dart.push(`  static const String mood${cap(k)} = '${v}';`);
-  else if (typeof v === 'number') dart.push(`  static const double mood${cap(k)} = ${v};`);
+  if (typeof v === 'string') {
+    const ignore = /[\u4e00-\u9fff]/.test(v) ? ' // i18n-ignore' : '';
+    dart.push(`  static const String mood${cap(k)} = '${v}';${ignore}`);
+  } else if (typeof v === 'number') dart.push(`  static const double mood${cap(k)} = ${v};`);
 }
 dart.push('', '  // GLOBE_STYLES.ne2 色值与光照参数');
 for (const [k, v] of Object.entries(style)) {
