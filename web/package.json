@@ -11,7 +11,8 @@
     "dev": "next dev",
     "build": "next build",
     "preview": "node scripts/preview.mjs",
-    "deploy": "wrangler pages deploy out --project-name focustrail-web"
+    "deploy": "wrangler pages deploy out --project-name focustrail-web",
+    "test": "node --test functions/api/track.test.mjs"
   },
   "dependencies": {
     "maplibre-gl": "6.21.0",

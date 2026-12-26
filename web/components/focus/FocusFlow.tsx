@@ -118,7 +118,8 @@ function ConfigView({
   }
 
   function launch() {
-    track('focus_start', { routeId: meta.id, mode, tag: tagName });
+    // 只上报是否带标签，不上报用户自由输入的标签文本（B11c 埋点脱敏）。
+    track('focus_start', { routeId: meta.id, mode, hasTag: tagName.trim().length > 0 });
     onStart(
       {
         mode,

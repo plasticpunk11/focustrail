@@ -43,8 +43,9 @@
 |---|---|---|
 | `NEXT_PUBLIC_TRACK_ENDPOINT` | `/api/track` | 埋点接收端点 |
 | `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` | 未设置 | Cloudflare Web Analytics token（`web/app/layout.tsx`） |
+| `TRACK_ALLOWED_ORIGINS` | 站点源 + `http://localhost:3000` / `http://localhost:4173` | `/api/track` CORS 白名单（逗号分隔，`web/functions/api/track.js`；B11c 埋点字段白名单、不记原始 UA/自由文本） |
 
-部署：`cd web && npm run deploy`（`wrangler pages deploy out --project-name focustrail-web`，手动）。
+部署：`cd web && npm run deploy`（`wrangler pages deploy out --project-name focustrail-web`，手动）。安全响应头（CSP / HSTS / X-Frame-Options 等）在 `web/public/_headers`，构建时复制到 `out/_headers`；测试：`cd web && npm test`。
 
 ## 5. CI Secret（GitHub Actions）
 
