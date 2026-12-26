@@ -26,9 +26,20 @@ void main() {
 
   testWidgets('贴纸墙：全部 / 待揭筛选 / 详情', (WidgetTester tester) async {
     final store = MemoryJournalStore();
-    await store.savePage(testJournalEditor());
-    await store.savePage(testJournalEditor());
-    await store.savePage(testJournalEditor());
+    // 显式时间戳：WebMemoryJournalStore 用 microsecondsSinceEpoch 生成 page id，
+    // 连续 savePage 若落在同一微秒会互相覆盖，导致页数在 2/3 之间抖动。
+    await store.savePage(
+      testJournalEditor(),
+      now: DateTime.utc(2026, 12, 13, 8, 0, 1),
+    );
+    await store.savePage(
+      testJournalEditor(),
+      now: DateTime.utc(2026, 12, 13, 8, 0, 2),
+    );
+    await store.savePage(
+      testJournalEditor(),
+      now: DateTime.utc(2026, 12, 13, 8, 0, 3),
+    );
     final container = ProviderContainer(
       overrides: journalProviderOverrides(store),
     );
