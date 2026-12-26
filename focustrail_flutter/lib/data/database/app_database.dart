@@ -192,12 +192,15 @@ class AppDatabase extends _$AppDatabase {
       try {
         if (!await quickCheck()) {
           developer.log(
-            'PRAGMA quick_check 未返回 ok（数据库可能损坏）',
+            'PRAGMA quick_check did not return ok (database may be corrupted)',
             name: 'focustrail.db',
           );
         }
       } on Object catch (error) {
-        developer.log('PRAGMA quick_check 执行失败：$error', name: 'focustrail.db');
+        developer.log(
+          'PRAGMA quick_check failed: $error',
+          name: 'focustrail.db',
+        );
       }
     },
   );

@@ -422,8 +422,30 @@ flowchart LR
 
 ## 6. 阶段四首批执行清单（建议）
 
-- [ ] B1：合并阶段二文档；跑 `node tools/check_docs_links.mjs`；确认 `git status` 只有文档类改动。
-- [ ] B2：加 web/server/tools CI；加 `tools/check_web_data.mjs`；修 `routes.json` / `trail_landmarks.json` 漂移；删 `achievements.json` / `encounters.json`；跑 web/server/tools 验收命令。
-- [ ] （可选）B10a：`FEATURE_ENABLED="false"` 部署；验证 `/health` 与 `/v1/plan`。
-- [ ] 记录首批前后指标：测试时间、覆盖率、数据 diff、CI 状态（按审计 §9 口径）。
-- [ ] 进入第二批：B3 + B4（+ B5a）；每批独立 commit/PR，按 §0.3 回滚。
+- [x] B1：合并阶段二文档；跑 `node tools/check_docs_links.mjs`；确认 `git status` 只有文档类改动。
+- [x] B2：加 web/server/tools CI；加 `tools/check_web_data.mjs`；修 `routes.json` / `trail_landmarks.json` 漂移；删 `achievements.json` / `encounters.json`；跑 web/server/tools 验收命令。
+- [x] （可选）B10a：`FEATURE_ENABLED="false"` 部署；验证 `/health` 与 `/v1/plan`。
+- [x] 记录首批前后指标：测试时间、覆盖率、数据 diff、CI 状态（按审计 §9 口径）。
+- [x] 进入第二批：B3 + B4（+ B5a）；每批独立 commit/PR，按 §0.3 回滚。
+
+## 7. 执行状态（2026-12-26）
+
+阶段三 B1–B11 全部批次已落地（每批独立 commit，可单独 revert）：
+
+| 批次 | 状态 | 关键提交 / 说明 |
+|---|---|---|
+| B1–B2、B3、B4.1–B4.6、B5a–B5d、B6、B7、B8a–B8e、B9a–B9b、B10a–B10c | 已完成 | 见 `git log`（`d29e1d7` 起至 `5155c29`） |
+| B8f | 已完成 | `4ebd4eb` 商店页拆 Pro 卡与路线列表 section widget |
+| B8g | 已完成 | `2819361` 底部导航几何纯函数 `bottom_nav_math.dart` + 单测 |
+| B8h | 已完成 | `900aca4` 日程编辑器 build 拆头部/基础/安排/备注 section |
+| B9c | 已完成 | 全局错误边界 `app/error_boundary.dart`（FlutterError / PlatformDispatcher / runZonedGuarded）+ 单测 |
+| B9d | 已完成（免费策略） | 按 ADR-0011：`IAP_ENABLED` 默认关，全部路线免费、隐藏价格/试用/恢复购买入口；商店 demo 与 `unlocked_routes` 保留 |
+| B11a | 已完成 | `2c23894` archive 模拟数据移至 `lib/dev/`，`check_layers` 禁止 feature 内 `dev/` |
+| B11b | 已完成 | `9968293` `run_gates` 跨平台、IDE 搜索排除、dependabot、CI label、根脚本 |
+| B11c | 已完成 | track 字段/CORS 白名单 + `web/public/_headers` CSP + `node --test` 单测 |
+| B11d | 已完成 | schema v12 补 8 索引 + `PRAGMA quick_check` + 加密评估；迁移测试 |
+| B11e | 已完成 | 音频/图片压缩 assets 99.8MB→81.7MB；golden 与 `flutter build web --release` 通过（见 `docs/assets-optimization.md`） |
+| B11f | 已完成 | 引导页 7 页、日程网格 helper、手账元素装饰/工具坞面板、地球壳/场景、专注状态拆为独立文件 |
+| B11g | 已完成 | Android/iOS bundle id 统一为 `com.focustrail.app`；根目录杂项/基线/design-demo 说明沿用 `docs/README.md` §9 |
+
+仍需外部条件（非代码缺口）：B9b 生产 keystore / 商店后台配置；B10b 自定义域名与恢复 `FEATURE_ENABLED=true` 的排期；B9d 若改接真实 `in_app_purchase` 需商品配置与真机沙盒验证。
