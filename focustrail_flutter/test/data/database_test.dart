@@ -42,6 +42,32 @@ void main() {
       expect(state.activeFocusSnapshot, isNull);
     });
 
+    test('索引齐全且 PRAGMA quick_check 返回 ok', () async {
+      final List<QueryRow> rows = await db
+          .customSelect(
+            "SELECT name FROM sqlite_master WHERE type = 'index' "
+            "AND name LIKE 'idx_%'",
+          )
+          .get();
+      final Set<String> names = rows
+          .map((QueryRow row) => row.read<String>('name'))
+          .toSet();
+      expect(
+        names,
+        containsAll(<String>[
+          'idx_focus_sessions_ended_at',
+          'idx_focus_sessions_route_id',
+          'idx_focus_sessions_tag_id',
+          'idx_treks_route_id',
+          'idx_treks_status',
+          'idx_journal_pages_trip_id',
+          'idx_plan_items_tag_id',
+          'idx_plan_overrides_item_id',
+        ]),
+      );
+      expect(await db.quickCheck(), isTrue);
+    });
+
     test('treks CRUD', () async {
       await db
           .into(db.treks)
@@ -512,6 +538,57 @@ void main() {
           .select(migrated.appState)
           .getSingle();
       expect(state.streakDays, 0);
+    });
+
+    test('v11 → v12 迁移补齐查询索引', () async {
+      final Directory temp = await Directory.systemTemp.createTemp(
+        'focustrail_migration_v12',
+      );
+      final String path = p.join(temp.path, 'migrate.sqlite');
+      addTearDown(() => temp.delete(recursive: true));
+
+      // 先用当前 schema 建完整 v12 库，再降级为 v11（删索引 + 回退 user_version），
+      // 验证重开后迁移分支会幂等补回索引且不破坏数据。
+      final AppDatabase seed = AppDatabase(NativeDatabase(File(path)));
+      await seed.customStatement('PRAGMA user_version = 11');
+      await seed.close();
+
+      final sqlite.Database raw = sqlite.sqlite3.open(path);
+      for (final String name in <String>[
+        'idx_focus_sessions_route_id',
+        'idx_focus_sessions_tag_id',
+        'idx_treks_route_id',
+        'idx_treks_status',
+        'idx_journal_pages_trip_id',
+      ]) {
+        raw.execute('DROP INDEX IF EXISTS $name');
+      }
+      raw.execute('PRAGMA user_version = 11');
+      raw.dispose();
+
+      final AppDatabase migrated = AppDatabase(NativeDatabase(File(path)));
+      addTearDown(migrated.close);
+
+      final List<QueryRow> rows = await migrated
+          .customSelect(
+            "SELECT name FROM sqlite_master WHERE type = 'index' "
+            "AND name LIKE 'idx_%'",
+          )
+          .get();
+      final Set<String> names = rows
+          .map((QueryRow row) => row.read<String>('name'))
+          .toSet();
+      expect(
+        names,
+        containsAll(<String>[
+          'idx_focus_sessions_route_id',
+          'idx_focus_sessions_tag_id',
+          'idx_treks_route_id',
+          'idx_treks_status',
+          'idx_journal_pages_trip_id',
+        ]),
+      );
+      expect(await migrated.quickCheck(), isTrue);
     });
   });
 }

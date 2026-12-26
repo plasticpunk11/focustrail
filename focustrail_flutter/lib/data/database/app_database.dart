@@ -1,3 +1,4 @@
+import 'dart:developer' as developer;
 import 'dart:io';
 
 import 'package:drift/drift.dart';
@@ -30,6 +31,8 @@ part 'app_database.g.dart';
 /// schema v10：`app_state.seeded_at`（安装级首启标记）；补齐常用查询索引。
 /// schema v11：旅记手账取代基地 Tab；收集品 / 奇遇 / 纪念品 / 山行日记体系
 /// 整体下线（开发阶段无旧数据兼容：直接 DROP 死表并建手账新表）。
+/// schema v12：补齐查询索引（journal_pages.trip_id、treks.route_id/status、
+/// focus_sessions.route_id/tag_id），并在打开时跑 `PRAGMA quick_check` 记录结果。
 @DriftDatabase(
   tables: <Type>[
     Treks,
@@ -53,7 +56,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.memory() : super(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 11;
+  int get schemaVersion => 12;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -162,6 +165,9 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(journalClaimedAchievements);
         await m.createTable(journalCreativeStats);
       }
+      if (from < 12) {
+        await _createIndexes();
+      }
       if (from < 11 || from == 11) {
         // 兼容 v11 开发期间已经运行过旧中间版本的本地库：幂等补齐快照列与统计表。
         await _addColumnIfMissing(m, journalPages, journalPages.styleVariant);
@@ -183,6 +189,16 @@ class AppDatabase extends _$AppDatabase {
     beforeOpen: (OpeningDetails details) async {
       // 全库没有声明任何 references()：引用完整性由 store/repository 保证。
       // 这里刻意不开启 `PRAGMA foreign_keys`，避免留下「以为有 FK 约束」的错误暗示。
+      try {
+        if (!await quickCheck()) {
+          developer.log(
+            'PRAGMA quick_check 未返回 ok（数据库可能损坏）',
+            name: 'focustrail.db',
+          );
+        }
+      } on Object catch (error) {
+        developer.log('PRAGMA quick_check 执行失败：$error', name: 'focustrail.db');
+      }
     },
   );
 
@@ -217,12 +233,41 @@ class AppDatabase extends _$AppDatabase {
     await customStatement('CREATE TABLE "$backup" AS SELECT * FROM "$source"');
   }
 
+  /// SQLite 完整性快速检查：正常返回 true（`PRAGMA quick_check` 结果为 ok）。
+  Future<bool> quickCheck() async {
+    final List<QueryRow> rows = await customSelect('PRAGMA quick_check').get();
+    if (rows.isEmpty) return false;
+    return rows.first.data.values.first == 'ok';
+  }
+
   /// 常用查询索引（幂等；100 级数据当前无感，但 `focus_sessions` 会单调增长）。
   Future<void> _createIndexes() async {
     if (await _tableExists('focus_sessions')) {
       await customStatement(
         'CREATE INDEX IF NOT EXISTS idx_focus_sessions_ended_at '
         'ON focus_sessions (ended_at)',
+      );
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_focus_sessions_route_id '
+        'ON focus_sessions (route_id)',
+      );
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_focus_sessions_tag_id '
+        'ON focus_sessions (tag_id)',
+      );
+    }
+    if (await _tableExists('treks')) {
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_treks_route_id ON treks (route_id)',
+      );
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_treks_status ON treks (status)',
+      );
+    }
+    if (await _tableExists('journal_pages')) {
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_journal_pages_trip_id '
+        'ON journal_pages (trip_id)',
       );
     }
     if (await _tableExists('plan_items')) {
@@ -295,7 +340,7 @@ class AppDatabase extends _$AppDatabase {
   });
 
   /// 当前 schema 版本（与 [schemaVersion] 保持一致）。
-  static const int _currentSchemaVersion = 11;
+  static const int _currentSchemaVersion = 12;
 
   /// 迁移前自动备份。
   ///

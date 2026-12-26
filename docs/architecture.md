@@ -23,7 +23,7 @@ lib/
 ├── app/           组合根：router、app_shell、overlay_host/stage、theme(shad)、bootstrap、启动协调
 ├── core/          叶子基础设施：theme、widgets、feedback、navigation、clock、l10n 适配
 ├── domain/        纯 Dart：models + services + support（零 Flutter 依赖）
-├── data/          drift(schema v11, 12 表) + repositories + store(io/web) + seed + content + providers
+├── data/          drift(schema v12, 12 表) + repositories + store(io/web) + seed + content + providers
 ├── shared/        跨 feature 业务共享：map、painting、party、overlay、notifications、l10n 适配
 ├── features/      11 个功能模块（只允许 ui/ + controller/）
 ├── dev/           开发/冒烟入口（不打包进生产）
@@ -125,7 +125,7 @@ graph TD
 | 地图 | `lib/shared/map/trail_map.dart` | 统一 `TrailMap`；不直接使用 `maplibre_gl`；样式来自 `assets/mapstyles/`；详见 [contracts/trail-map.md](contracts/trail-map.md) |
 | 内容数据 | `assets/data/*.json` + `lib/data/content/content_schema.dart` | 基线为中文；其他语言走 `assets/data/l10n/<locale>/` 覆盖层；结构字段不进覆盖层；`CatalogRepository.validateOrThrow()` fail-fast；详见 [contracts/data-schema.md](contracts/data-schema.md) |
 | 文案 | `lib/l10n/arb/app_{zh,en,ja,zh_Hant}.arb` | 4 份人工维护；`app_zh_XA.arb` 与 `lib/l10n/generated/**` 由工具生成，勿手改；改完跑 `dart run tool/i18n.dart pseudo` + `flutter gen-l10n`；见 [ADR-0002](decisions/0002-i18n-generated-committed.md) |
-| 数据库 | `lib/data/database/app_database.dart` | 当前 schema v11（12 表）；升级前自动备份 `focustrail.v{from}.bak`；`contentTableNames` 白名单保护权益/设置；新增表默认不被清空；详见 [contracts/data-schema.md](contracts/data-schema.md) |
+| 数据库 | `lib/data/database/app_database.dart` | 当前 schema v12（12 表，8 索引）；升级前自动备份 `focustrail.v{from}.bak`；打开时 `PRAGMA quick_check`；`contentTableNames` 白名单保护权益/设置；新增表默认不被清空；详见 [contracts/data-schema.md](contracts/data-schema.md) |
 | 平台适配 | `*_io.dart` / `*_web.dart` / `*_stub.dart` | 条件导出；业务代码不感知平台；Web 预览为内存态、不持久化 |
 | 跨端数据 | `assets/data/**` ↔ `web/lib/data/**` | Flutter 为唯一真源；`web/scripts/sync-data.mjs` 复制；详见 [contracts/web-data-sync.md](contracts/web-data-sync.md) |
 | route_proxy | `server/route_proxy/src/index.ts` | 4 端点 / 12 错误码；先止损，接线前加固；详见 [contracts/route-proxy-api.md](contracts/route-proxy-api.md) |

@@ -1,9 +1,9 @@
-# 契约：数据模型与持久化（drift v11 / 内容 JSON / web localStorage）
+# 契约：数据模型与持久化（drift v12 / 内容 JSON / web localStorage）
 
 > 基线：`1a341fa`（2026-12-25）。源码真源：`focustrail_flutter/lib/data/database/app_database.dart`、`lib/data/database/tables/*.dart`、`lib/data/content/content_schema.dart`、`web/lib/focus-store.ts`、`web/lib/analytics.ts`。
 > 相关：[architecture.md](../architecture.md) §6、[data/README.md](../../focustrail_flutter/lib/data/README.md)、[architecture-audit-2026-12.md](../architecture-audit-2026-12.md) §17。
 
-## 1. drift schema v11（12 张表）
+## 1. drift schema v12（12 张表）
 
 | 表 | 主键 | 关键列 | 用途 |
 |---|---|---|---|
@@ -20,19 +20,21 @@
 | `treks` | `id` | routeId、status、walkedMeters、focusSecondsTotal、distractionCount、abandonCount、startedAt、updatedAt、finishedAt、hitMilestoneIndices | 旅程进度 |
 | `unlocked_routes` | `routeId` | — | 已解锁路线（IAP demo 也写这里） |
 
-- 索引（3 个）：`idx_focus_sessions_ended_at`、`idx_plan_items_tag_id`、`idx_plan_overrides_item_id`。
+- 索引（8 个）：`idx_focus_sessions_ended_at`、`idx_focus_sessions_route_id`、`idx_focus_sessions_tag_id`、`idx_treks_route_id`、`idx_treks_status`、`idx_journal_pages_trip_id`、`idx_plan_items_tag_id`、`idx_plan_overrides_item_id`。
 - 无 `references()` / 外键；引用完整性由 store/repository 保证。
 - `contentTableNames`（可清空/重建白名单，9 张）：`treks`、`focus_sessions`、`focus_tags`、`plan_items`、`plan_occurrence_overrides`、`journal_pages`、`journal_draft`、`journal_claimed_achievements`、`journal_creative_stats`；刻意排除 `app_state`、`app_settings`、`unlocked_routes`。
 - 单行表由 `ensureSingletonRows()` 幂等保证（显式 `id=1`）。
 
 ## 2. 迁移链与备份
 
-- 迁移链：v1→v11；全部走 `_addColumnIfMissing` / `_tableExists` 守卫，可重复执行。
+- 迁移链：v1→v12；全部走 `_addColumnIfMissing` / `_tableExists` 守卫，可重复执行。
 - v7：丢弃旧课表前把 `plan_blocks` / `plan_occurrence_overrides` 整表留档到 `*_pre_v7_backup`。
 - v10：`app_state.seeded_at` 安装级首启标记；老库升级补写，避免被当成新安装再次铺底；补建 3 个索引。
 - v11：DROP 旧收集品/奇遇/纪念品/山行日记/Cozy 表，新建手账四表；兼容 v11 开发期旧中间版本，幂等补列/补表。
+- v12：补齐查询索引（`journal_pages(trip_id)`、`treks(route_id/status)`、`focus_sessions(route_id/tag_id)`）；`beforeOpen` 执行 `PRAGMA quick_check` 并记录异常（不阻塞启动）。
 - 升级前备份：`openConnection()` 打开前若 `focustrail.schema` 标记与当前版本不同，复制 `focustrail.sqlite` 为 `focustrail.v{from}.bak`（未知版本用 `unknown`），只保留最近 2 份；备份失败不阻塞启动。
-- 未做：`PRAGMA quick_check`、DB 加密（见审计 §17 / §26 P2-12）。
+- `PRAGMA quick_check`：已接入 `beforeOpen`（失败写 `focustrail.db` 日志）并提供 `AppDatabase.quickCheck()` 供测试/诊断。
+- DB 加密评估（P2-12）：未引入 SQLCipher（需替换原生 sqlite 依赖、管理密钥与迁移旧库，收益仅限本地物理访问场景）；当前依赖 OS 应用沙盒 + 升级前备份；若后续需要加密，按「SQLCipher + 平台密钥链 + 一次性迁移」单独立项。
 
 ## 3. 内容 JSON（`assets/data/`）
 
@@ -84,6 +86,6 @@ dart run tool/check_layers.dart
 flutter analyze
 ```
 
-- 迁移：`test/data/database_test.dart`（v1→v2、v3→v7、v6→v7、v9→v10、v10→v11 等）。
+- 迁移：`test/data/database_test.dart`（v1→v2、v3→v7、v6→v7、v9→v10、v10→v11、v11→v12 等）。
 - 内容：`test/data/catalog_test.dart`（4 locale 全量 + `validateOrThrow`）、`test/data/content_overlay_test.dart`。
 - Web 数据同步：见 [web-data-sync.md](web-data-sync.md)。
