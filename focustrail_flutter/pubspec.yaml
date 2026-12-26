@@ -28,7 +28,7 @@ dependencies:
   wakelock_plus: 1.7.0
   share_plus: 13.3.1
   gal: 3.0.1
-  flutter_soloud: 4.1.7
+  flutter_soloud: 5.6.1
   shadcn_ui: 0.61.2
   lucide_icons_flutter: 4.0.3
   # 测试与 app.dart 直接使用 material_ui（shadcn_ui 0.61.2 已依赖，补直接声明消除 depend_on_referenced_packages）
