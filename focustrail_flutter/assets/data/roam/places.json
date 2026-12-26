@@ -1,0 +1,158 @@
+[
+  {
+    "id": "paris",
+    "name": "巴黎",
+    "englishName": "Paris",
+    "country": "法国",
+    "countryCode": "FR",
+    "region": "玛黑区 · 塞纳河左岸",
+    "centerLat": 48.8572,
+    "centerLng": 2.3575,
+    "bbox": {
+      "south": 48.8535,
+      "west": 2.35,
+      "north": 48.861,
+      "east": 2.3655
+    },
+    "radiusM": 900,
+    "blurb": "沿着玛黑区的小巷和塞纳河岸慢慢走，咖啡店、旧书店和桥上的风会自己出现。",
+    "tags": [
+      "咖啡",
+      "书店",
+      "河岸"
+    ],
+    "bestTime": "清晨或傍晚",
+    "coverAsset": "",
+    "featured": true,
+    "graphAsset": "assets/data/roam/graphs/paris.json",
+    "graphVersion": "roam-graph-v1",
+    "startAnchors": [
+      {
+        "id": "paris-place-vosges",
+        "name": "孚日广场",
+        "lat": 48.8556,
+        "lng": 2.3655,
+        "nodeId": 1023
+      },
+      {
+        "id": "paris-pont-marie",
+        "name": "玛丽桥",
+        "lat": 48.8539,
+        "lng": 2.3575,
+        "nodeId": 2087
+      },
+      {
+        "id": "paris-hotel-de-ville",
+        "name": "市政厅",
+        "lat": 48.8566,
+        "lng": 2.3522,
+        "nodeId": 840
+      }
+    ],
+    "curatedRoutes": []
+  },
+  {
+    "id": "kyoto",
+    "name": "京都",
+    "englishName": "Kyoto",
+    "country": "日本",
+    "countryCode": "JP",
+    "region": "祇园 · 东山",
+    "centerLat": 35,
+    "centerLng": 135.779,
+    "bbox": {
+      "south": 34.994,
+      "west": 135.772,
+      "north": 35.006,
+      "east": 135.786
+    },
+    "radiusM": 900,
+    "blurb": "从祇园的石板路拐进东山的巷子，茶屋、寺院和旧书店藏在每一个转角。",
+    "tags": [
+      "古街",
+      "茶屋",
+      "寺院"
+    ],
+    "bestTime": "清晨或黄昏",
+    "coverAsset": "",
+    "featured": true,
+    "graphAsset": "assets/data/roam/graphs/kyoto.json",
+    "graphVersion": "roam-graph-v1",
+    "startAnchors": [
+      {
+        "id": "kyoto-yasaka",
+        "name": "八坂神社",
+        "lat": 35.0037,
+        "lng": 135.7788,
+        "nodeId": 878
+      },
+      {
+        "id": "kyoto-kiyomizu",
+        "name": "清水寺",
+        "lat": 34.9949,
+        "lng": 135.785,
+        "nodeId": 985
+      },
+      {
+        "id": "kyoto-gion-shijo",
+        "name": "祇园四条",
+        "lat": 35.0037,
+        "lng": 135.7727,
+        "nodeId": 267
+      }
+    ],
+    "curatedRoutes": []
+  },
+  {
+    "id": "gulangyu",
+    "name": "鼓浪屿",
+    "englishName": "Gulangyu",
+    "country": "中国",
+    "countryCode": "CN",
+    "region": "厦门 · 鼓浪屿",
+    "centerLat": 24.4465,
+    "centerLng": 118.0675,
+    "bbox": {
+      "south": 24.44,
+      "west": 118.06,
+      "north": 24.453,
+      "east": 118.075
+    },
+    "radiusM": 700,
+    "blurb": "没有汽车的岛上，沿着老别墅和海边的小路走，书店、咖啡馆和琴声会陪你一段。",
+    "tags": [
+      "海岛",
+      "老别墅",
+      "咖啡馆"
+    ],
+    "bestTime": "上午或傍晚",
+    "coverAsset": "",
+    "featured": true,
+    "graphAsset": "assets/data/roam/graphs/gulangyu.json",
+    "graphVersion": "roam-graph-v1",
+    "startAnchors": [
+      {
+        "id": "gulangyu-sanqiutian",
+        "name": "三丘田码头",
+        "lat": 24.4489,
+        "lng": 118.0672,
+        "nodeId": 17
+      },
+      {
+        "id": "gulangyu-sunlight-rock",
+        "name": "日光岩",
+        "lat": 24.4475,
+        "lng": 118.067,
+        "nodeId": 19
+      },
+      {
+        "id": "gulangyu-shuzhuang",
+        "name": "菽庄花园",
+        "lat": 24.4435,
+        "lng": 118.0665,
+        "nodeId": 220
+      }
+    ],
+    "curatedRoutes": []
+  }
+]

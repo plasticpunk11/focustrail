@@ -1,0 +1,180 @@
+{
+  "places": {
+    "paris": {
+      "graphVersion": "roam-graph-v1",
+      "nodes": 2282,
+      "edges": 2906,
+      "pois": 588,
+      "startAnchors": [
+        {
+          "id": "paris-place-vosges",
+          "name": "孚日广场",
+          "lat": 48.8556,
+          "lng": 2.3655,
+          "nodeId": 1023
+        },
+        {
+          "id": "paris-pont-marie",
+          "name": "玛丽桥",
+          "lat": 48.8539,
+          "lng": 2.3575,
+          "nodeId": 2087
+        },
+        {
+          "id": "paris-hotel-de-ville",
+          "name": "市政厅",
+          "lat": 48.8566,
+          "lng": 2.3522,
+          "nodeId": 840
+        }
+      ],
+      "droppedEdges": 223,
+      "buildingIntersections": 0,
+      "waterIntersections": 0,
+      "rawCounts": {
+        "ways": 2381,
+        "pois": 714,
+        "buildings": 1230,
+        "water": 4
+      },
+      "dropped": {
+        "buildingSegments": 199,
+        "waterSegments": 0,
+        "buildingFinalEdges": 24,
+        "waterFinalEdges": 0,
+        "skippedWays": 0
+      },
+      "poiLimit": 900,
+      "limitations": [
+        "buildings/water only use OSM way polygons; relations are skipped",
+        "coastline is not polygonized; water check covers natural=water and waterway=riverbank"
+      ],
+      "graphBytes": 431129,
+      "bbox": {
+        "south": 48.8535,
+        "west": 2.35,
+        "north": 48.861,
+        "east": 2.3655
+      }
+    },
+    "kyoto": {
+      "graphVersion": "roam-graph-v1",
+      "nodes": 1540,
+      "edges": 1875,
+      "pois": 549,
+      "startAnchors": [
+        {
+          "id": "kyoto-yasaka",
+          "name": "八坂神社",
+          "lat": 35.0037,
+          "lng": 135.7788,
+          "nodeId": 878
+        },
+        {
+          "id": "kyoto-kiyomizu",
+          "name": "清水寺",
+          "lat": 34.9949,
+          "lng": 135.785,
+          "nodeId": 985
+        },
+        {
+          "id": "kyoto-gion-shijo",
+          "name": "祇园四条",
+          "lat": 35.0037,
+          "lng": 135.7727,
+          "nodeId": 267
+        }
+      ],
+      "droppedEdges": 295,
+      "buildingIntersections": 0,
+      "waterIntersections": 0,
+      "rawCounts": {
+        "ways": 1633,
+        "pois": 789,
+        "buildings": 5894,
+        "water": 22
+      },
+      "dropped": {
+        "buildingSegments": 283,
+        "waterSegments": 7,
+        "buildingFinalEdges": 5,
+        "waterFinalEdges": 0,
+        "skippedWays": 0
+      },
+      "poiLimit": 900,
+      "limitations": [
+        "buildings/water only use OSM way polygons; relations are skipped",
+        "coastline is not polygonized; water check covers natural=water and waterway=riverbank"
+      ],
+      "graphBytes": 306670,
+      "bbox": {
+        "south": 34.994,
+        "west": 135.772,
+        "north": 35.006,
+        "east": 135.786
+      }
+    },
+    "gulangyu": {
+      "graphVersion": "roam-graph-v1",
+      "nodes": 432,
+      "edges": 558,
+      "pois": 172,
+      "startAnchors": [
+        {
+          "id": "gulangyu-sanqiutian",
+          "name": "三丘田码头",
+          "lat": 24.4489,
+          "lng": 118.0672,
+          "nodeId": 17
+        },
+        {
+          "id": "gulangyu-sunlight-rock",
+          "name": "日光岩",
+          "lat": 24.4475,
+          "lng": 118.067,
+          "nodeId": 19
+        },
+        {
+          "id": "gulangyu-shuzhuang",
+          "name": "菽庄花园",
+          "lat": 24.4435,
+          "lng": 118.0665,
+          "nodeId": 220
+        }
+      ],
+      "droppedEdges": 70,
+      "buildingIntersections": 0,
+      "waterIntersections": 0,
+      "rawCounts": {
+        "ways": 381,
+        "pois": 235,
+        "buildings": 841,
+        "water": 2
+      },
+      "dropped": {
+        "buildingSegments": 68,
+        "waterSegments": 1,
+        "buildingFinalEdges": 1,
+        "waterFinalEdges": 0,
+        "skippedWays": 0
+      },
+      "poiLimit": 900,
+      "limitations": [
+        "buildings/water only use OSM way polygons; relations are skipped",
+        "coastline is not polygonized; water check covers natural=water and waterway=riverbank"
+      ],
+      "graphBytes": 93929,
+      "bbox": {
+        "south": 24.44,
+        "west": 118.06,
+        "north": 24.453,
+        "east": 118.075
+      }
+    }
+  },
+  "generatedAt": "2026-12-26T21:53:48.231Z",
+  "osmSnapshot": "2026-12-26",
+  "source": "OpenStreetMap via Overpass API",
+  "scoringVersion": "roam-scoring-v1",
+  "algorithmVersion": "roam-walk-v1"
+}

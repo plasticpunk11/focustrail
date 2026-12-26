@@ -59,6 +59,8 @@ flutter:
 
   assets:
     - assets/data/
+    - assets/data/roam/
+    - assets/data/roam/graphs/
     # 覆盖层子目录不随 assets/data/ 递归打包，需逐个声明（D4）。
     - assets/data/l10n/en/
     - assets/data/l10n/ja/
