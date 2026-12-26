@@ -4,7 +4,6 @@ import 'package:flutter/widgets.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
-
 import '../../../../core/theme/text_styles.dart';
 import '../../../../domain/services/archive_analytics.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -16,14 +15,14 @@ class ArchiveTrendCard extends StatelessWidget {
     super.key,
     required this.items,
     required this.maxMinutes,
-    required this.rangeLabel,
+    required this.window,
     required this.selectedBarKey,
     required this.onSelectBar,
   });
 
   final List<ArchiveTrendItem> items;
   final int maxMinutes;
-  final String rangeLabel;
+  final ArchiveRangeWindow window;
   final String? selectedBarKey;
   final ValueChanged<String> onSelectBar;
 
@@ -33,13 +32,14 @@ class ArchiveTrendCard extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final Duration motion = _motion(context);
     final ArchiveTrendItem? selected = _selected(items, selectedBarKey);
-    final String detail = selected == null
-        ? l10n.archiveTrendSelectHint
-        : l10n.archiveTrendDetail(
-            archiveTrendLabel(l10n, selected),
-            selected.minutes,
-            selected.sessionsCount,
-          );
+    final ArchiveTrendItem? peak = _peak(items);
+    final String meta = _meta(l10n, selected, peak);
+    final Set<int> axisIndices = _axisIndices(items.length);
+    final bool dense = items.length > 12;
+    final int? peakKey = peak?.minutes != null && peak!.minutes > 0
+        ? items.indexOf(peak)
+        : null;
+    final double radius = dense ? 4 : 6;
 
     return ArchiveCard(
       child: Column(
@@ -47,51 +47,71 @@ class ArchiveTrendCard extends StatelessWidget {
         children: <Widget>[
           ArchiveSectionHead(
             title: l10n.archiveTrendTitle,
-            subtitle: l10n.archiveTrendSubtitle(rangeLabel),
+            subtitle: archiveRangeLabel(context, window),
             trailing: Icon(
               LucideIcons.barChart3,
               size: 17,
               color: tokens.inkPrimary,
             ),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 10),
           Semantics(
             liveRegion: true,
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-              decoration: BoxDecoration(
-                color: tokens.bgElevated,
-                borderRadius: BorderRadius.circular(10),
-              ),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
               child: Text(
-                detail,
+                meta,
+                maxLines: 1,
                 style: AppTextStyles.sans(size: 12, color: tokens.inkSecondary),
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           SizedBox(
-            height: 160,
-            child: Row(
+            height: 168,
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                for (int index = 0; index < items.length; index += 1)
-                  Expanded(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: items.length > 10 ? 1 : 3,
-                      ),
-                      child: _TrendBar(
-                        item: items[index],
-                        maxMinutes: maxMinutes,
-                        selected: items[index].key == selectedBarKey,
-                        tokens: tokens,
-                        motion: motion,
-                        onTap: () => onSelectBar(items[index].key),
-                      ),
-                    ),
+                Expanded(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      for (int index = 0; index < items.length; index += 1)
+                        Expanded(
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: dense ? 1 : 3,
+                            ),
+                            child: _TrendBar(
+                              item: items[index],
+                              maxMinutes: maxMinutes,
+                              highlighted:
+                                  items[index].key == selectedBarKey ||
+                                  index == peakKey,
+                              selected: items[index].key == selectedBarKey,
+                              showValue:
+                                  items[index].key == selectedBarKey ||
+                                  index == peakKey,
+                              axisLabel: axisIndices.contains(index)
+                                  ? archiveTrendAxisLabel(
+                                      l10n,
+                                      items[index],
+                                      window.today,
+                                    )
+                                  : '',
+                              today: window.today,
+                              radius: radius,
+                              tokens: tokens,
+                              motion: motion,
+                              onTap: () => onSelectBar(items[index].key),
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
+                ),
+                Container(height: 1, color: tokens.hairline),
               ],
             ),
           ),
@@ -111,6 +131,49 @@ class ArchiveTrendCard extends StatelessWidget {
     return null;
   }
 
+  static ArchiveTrendItem? _peak(List<ArchiveTrendItem> items) {
+    ArchiveTrendItem? peak;
+    for (final ArchiveTrendItem item in items) {
+      if (item.minutes > (peak?.minutes ?? 0)) peak = item;
+    }
+    return peak != null && peak.minutes > 0 ? peak : null;
+  }
+
+  String _meta(
+    AppLocalizations l10n,
+    ArchiveTrendItem? selected,
+    ArchiveTrendItem? peak,
+  ) {
+    if (selected != null) {
+      return l10n.archiveTrendMetaSelected(
+        archiveFullBucketLabel(l10n, selected, window.today),
+        selected.minutes,
+        selected.sessionsCount,
+      );
+    }
+    if (peak == null) return l10n.archiveNoData;
+    final String label = archiveFullBucketLabel(l10n, peak, window.today);
+    if (window.isCurrent && window.period == ArchivePeriod.week) {
+      return l10n.archiveTrendMetaPeakWeek(label, peak.minutes);
+    }
+    if (window.isCurrent && window.period == ArchivePeriod.month) {
+      return l10n.archiveTrendMetaPeakMonth(label, peak.minutes);
+    }
+    return l10n.archiveTrendMetaPeak(label, peak.minutes);
+  }
+
+  /// 桶数 > 8 时最多 6 个刻度（首尾 + 等距取整），其余只画柱不标轴文。
+  static Set<int> _axisIndices(int count) {
+    if (count == 24) return const <int>{0, 6, 12, 18, 23};
+    if (count <= 8) return <int>{for (int i = 0; i < count; i += 1) i};
+    final Set<int> indices = <int>{0, count - 1};
+    const int maxTicks = 6;
+    for (int tick = 1; tick < maxTicks - 1; tick += 1) {
+      indices.add((tick * (count - 1) / (maxTicks - 1)).round());
+    }
+    return indices;
+  }
+
   static Duration _motion(BuildContext context) {
     final MediaQueryData? media = MediaQuery.maybeOf(context);
     return media != null && media.disableAnimations
@@ -123,7 +186,12 @@ class _TrendBar extends StatelessWidget {
   const _TrendBar({
     required this.item,
     required this.maxMinutes,
+    required this.highlighted,
     required this.selected,
+    required this.showValue,
+    required this.axisLabel,
+    required this.today,
+    required this.radius,
     required this.tokens,
     required this.motion,
     required this.onTap,
@@ -131,22 +199,29 @@ class _TrendBar extends StatelessWidget {
 
   final ArchiveTrendItem item;
   final int maxMinutes;
+  final bool highlighted;
   final bool selected;
+  final bool showValue;
+  final String axisLabel;
+  final DateTime today;
+  final double radius;
   final DesignTokens tokens;
   final Duration motion;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final double pct = item.minutes <= 0
         ? 0.02
         : (item.minutes / maxMinutes).clamp(0.08, 1.0);
     return Semantics(
       button: true,
       selected: selected,
-      label: AppLocalizations.of(context).archiveTrendBarSemantics(
-        archiveTrendLabel(AppLocalizations.of(context), item),
+      label: l10n.archiveTrendMetaSelected(
+        archiveFullBucketLabel(l10n, item, today),
         item.minutes,
+        item.sessionsCount,
       ),
       child: GestureDetector(
         key: ValueKey<String>('archive-trend-${item.key}'),
@@ -154,6 +229,22 @@ class _TrendBar extends StatelessWidget {
         onTap: onTap,
         child: Column(
           children: <Widget>[
+            if (showValue && item.minutes > 0)
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  '${item.minutes}',
+                  maxLines: 1,
+                  style: AppTextStyles.mono(
+                    size: 10,
+                    weight: FontWeight.w600,
+                    color: tokens.inkPrimary,
+                  ),
+                ),
+              )
+            else
+              const SizedBox(height: 13),
+            const SizedBox(height: 3),
             Expanded(
               child: LayoutBuilder(
                 builder: (BuildContext context, BoxConstraints constraints) {
@@ -170,18 +261,16 @@ class _TrendBar extends StatelessWidget {
                         height: height,
                         width: double.infinity,
                         decoration: BoxDecoration(
-                          color: item.minutes <= 0
-                              ? tokens.bgElevated
-                              : (selected
-                                    ? tokens.inkPrimary
-                                    : tokens.inkPrimary.withValues(
-                                        alpha: item.isCurrent ? 0.45 : 0.28,
-                                      )),
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(6),
-                            topRight: Radius.circular(6),
-                            bottomLeft: Radius.circular(3),
-                            bottomRight: Radius.circular(3),
+                          color: highlighted
+                              ? tokens.inkPrimary
+                              : tokens.inkPrimary.withValues(
+                                  alpha: item.isCurrent ? 0.45 : 0.28,
+                                ),
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(radius),
+                            topRight: Radius.circular(radius),
+                            bottomLeft: const Radius.circular(2),
+                            bottomRight: const Radius.circular(2),
                           ),
                         ),
                       ),
@@ -192,20 +281,22 @@ class _TrendBar extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             SizedBox(
-              height: 12,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.center,
-                child: Text(
-                  archiveTrendAxisLabel(AppLocalizations.of(context), item),
-                  maxLines: 1,
-                  style: AppTextStyles.sans(
-                    size: 11,
-                    height: 1,
-                    color: selected ? tokens.inkPrimary : tokens.inkMuted,
-                  ),
-                ),
-              ),
+              height: 14,
+              child: axisLabel.isEmpty
+                  ? const SizedBox.shrink()
+                  : FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.center,
+                      child: Text(
+                        axisLabel,
+                        maxLines: 1,
+                        style: AppTextStyles.sans(
+                          size: 10,
+                          height: 1,
+                          color: selected ? tokens.inkPrimary : tokens.inkMuted,
+                        ),
+                      ),
+                    ),
             ),
           ],
         ),

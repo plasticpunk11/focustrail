@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/widgets.dart';
 
 import '../../../../core/theme/design_tokens.dart';
@@ -15,11 +13,13 @@ class ArchiveTagCard extends StatelessWidget {
     super.key,
     required this.items,
     required this.selectedTag,
+    required this.filteredTagName,
     required this.onSelectTag,
   });
 
   final List<ArchiveTagItem> items;
   final String selectedTag;
+  final String? filteredTagName;
   final ValueChanged<String> onSelectTag;
 
   @override
@@ -32,9 +32,11 @@ class ArchiveTagCard extends StatelessWidget {
         children: <Widget>[
           ArchiveSectionHead(
             title: l10n.archiveTagTitle,
-            subtitle: l10n.archiveTagSubtitle,
+            subtitle: filteredTagName == null
+                ? l10n.archiveTagSubtitle
+                : l10n.archiveTagFilteredSubtitle(filteredTagName!),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           if (items.isEmpty)
             Text(
               l10n.archiveTagEmpty,
@@ -44,25 +46,7 @@ class ArchiveTagCard extends StatelessWidget {
                 color: tokens.inkMuted,
               ),
             )
-          else ...<Widget>[
-            ClipRRect(
-              borderRadius: BorderRadius.circular(999),
-              child: SizedBox(
-                height: 8,
-                child: Row(
-                  children: <Widget>[
-                    for (final ArchiveTagItem item in items)
-                      Expanded(
-                        flex: math.max(1, item.pct),
-                        child: Container(
-                          color: ArchivePalette.colorFor(item.tagId, tokens),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 12),
+          else
             for (int index = 0; index < items.length; index += 1) ...<Widget>[
               if (index > 0) Container(height: 1, color: tokens.hairline),
               _TagRow(
@@ -72,7 +56,6 @@ class ArchiveTagCard extends StatelessWidget {
                 onTap: () => onSelectTag(items[index].tagId),
               ),
             ],
-          ],
         ],
       ),
     );
@@ -98,52 +81,81 @@ class _TagRow extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
+      label: l10n.archiveTagMinutesPercent(item.minutes, item.pct),
       child: GestureDetector(
         key: ValueKey<String>('archive-tag-row-${item.tagId}'),
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+          constraints: const BoxConstraints(minHeight: 44),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
           decoration: BoxDecoration(
             color: selected ? tokens.bgElevated : const Color(0x00000000),
             borderRadius: BorderRadius.circular(10),
           ),
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Container(
-                width: 8,
-                height: 8,
-                decoration: BoxDecoration(
-                  color: ArchivePalette.colorFor(item.tagId, tokens),
-                  shape: BoxShape.circle,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  archiveTagName(l10n, item.tagId, item.name),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.sans(
-                    size: 13,
-                    weight: FontWeight.w500,
-                    color: tokens.inkPrimary,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              // P5-5：标签行宽度有限，放大字号时右侧统计等比缩小而不是溢出。
-              Flexible(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerRight,
-                  child: Text(
-                    l10n.archiveTagMinutesPercent(item.minutes, item.pct),
-                    maxLines: 1,
-                    style: AppTextStyles.mono(
-                      size: 12,
-                      color: tokens.inkSecondary,
+              Row(
+                children: <Widget>[
+                  Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      color: ArchivePalette.colorFor(item.tagId, tokens),
+                      shape: BoxShape.circle,
                     ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      archiveTagName(l10n, item.tagId, item.name),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.sans(
+                        size: 13,
+                        weight: FontWeight.w500,
+                        color: tokens.inkPrimary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerRight,
+                      child: Text(
+                        l10n.archiveTagMinutesPercent(item.minutes, item.pct),
+                        maxLines: 1,
+                        style: AppTextStyles.mono(
+                          size: 12,
+                          color: tokens.inkSecondary,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(999),
+                child: SizedBox(
+                  height: 4,
+                  child: LayoutBuilder(
+                    builder:
+                        (BuildContext context, BoxConstraints constraints) =>
+                            Container(
+                              width: constraints.maxWidth * (item.pct / 100),
+                              decoration: BoxDecoration(
+                                color: selected
+                                    ? tokens.inkPrimary
+                                    : ArchivePalette.colorFor(
+                                        item.tagId,
+                                        tokens,
+                                      ),
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                            ),
                   ),
                 ),
               ),

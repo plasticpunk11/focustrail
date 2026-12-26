@@ -56,6 +56,18 @@ class ArchiveRecordsSheet extends StatelessWidget {
       for (final FocusTag tag in tags) tag.id: tag.name,
     };
 
+    final Map<String, List<FocusSession>> groups =
+        <String, List<FocusSession>>{};
+    for (final FocusSession session in sorted) {
+      final String key = sessionDateKey(
+        endedAt: session.endedAt,
+        startedAt: session.startedAt,
+      );
+      groups.putIfAbsent(key, () => <FocusSession>[]).add(session);
+    }
+    final List<String> dayKeys = groups.keys.toList()
+      ..sort((a, b) => b.compareTo(a));
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,10 +107,11 @@ class ArchiveRecordsSheet extends StatelessWidget {
                 label: l10n.archiveCloseRecords,
                 child: GestureDetector(
                   key: const ValueKey<String>('archive-records-close'),
+                  behavior: HitTestBehavior.opaque,
                   onTap: () => Navigator.of(context).maybePop(),
                   child: Container(
-                    width: 36,
-                    height: 36,
+                    width: 44,
+                    height: 44,
                     decoration: BoxDecoration(
                       color: tokens.bgSurface,
                       shape: BoxShape.circle,
@@ -125,18 +138,14 @@ class ArchiveRecordsSheet extends StatelessWidget {
             ),
           )
         else
-          for (int index = 0; index < sorted.length; index += 1) ...<Widget>[
-            _RecordRow(
-              session: sorted[index],
-              tagName: archiveTagName(
-                l10n,
-                _analytics.sessionTagId(sorted[index]),
-                tagNames[_analytics.sessionTagId(sorted[index])] ?? '',
-              ),
+          for (final String dayKey in dayKeys) ...<Widget>[
+            _DayGroup(
+              key: ValueKey<String>('archive-records-day-$dayKey'),
+              dayKey: dayKey,
+              sessions: groups[dayKey]!,
+              tagNames: tagNames,
               tokens: tokens,
             ),
-            if (index < sorted.length - 1)
-              Container(height: 1, color: tokens.hairline),
           ],
       ],
     );
@@ -145,6 +154,74 @@ class ArchiveRecordsSheet extends StatelessWidget {
   static DateTime _endedAt(FocusSession session) => parseIsoLocal(
     session.endedAt.isNotEmpty ? session.endedAt : session.startedAt,
   );
+}
+
+class _DayGroup extends StatelessWidget {
+  const _DayGroup({
+    super.key,
+    required this.dayKey,
+    required this.sessions,
+    required this.tagNames,
+    required this.tokens,
+  });
+
+  final String dayKey;
+  final List<FocusSession> sessions;
+  final Map<String, String> tagNames;
+  final DesignTokens tokens;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final DateTime date = DateTime.parse(dayKey);
+    final int totalMinutes = sessions.fold<int>(
+      0,
+      (int sum, FocusSession s) =>
+          sum + ArchiveRecordsSheet._analytics.sessionMinutes(s),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Padding(
+          padding: const EdgeInsets.fromLTRB(18, 12, 18, 8),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              l10n.archiveRecordDayTotal(
+                archiveDateMedium(l10n, date),
+                archiveWeekdayFull(l10n, date),
+                formatDurationMinutes(totalMinutes),
+                sessions.length,
+              ),
+              maxLines: 1,
+              style: AppTextStyles.sans(
+                size: 12,
+                weight: FontWeight.w600,
+                color: tokens.inkSecondary,
+              ),
+            ),
+          ),
+        ),
+        for (int index = 0; index < sessions.length; index += 1) ...<Widget>[
+          _RecordRow(
+            session: sessions[index],
+            tagName: archiveTagName(
+              l10n,
+              ArchiveRecordsSheet._analytics.sessionTagId(sessions[index]),
+              tagNames[ArchiveRecordsSheet._analytics.sessionTagId(
+                    sessions[index],
+                  )] ??
+                  '',
+            ),
+            tokens: tokens,
+          ),
+          if (index < sessions.length - 1)
+            Container(height: 1, color: tokens.hairline),
+        ],
+      ],
+    );
+  }
 }
 
 class _RecordRow extends StatelessWidget {
@@ -170,7 +247,7 @@ class _RecordRow extends StatelessWidget {
     final int minutes = ArchiveRecordsSheet._analytics.sessionMinutes(session);
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 14),
+      padding: const EdgeInsets.symmetric(vertical: 12),
       child: Row(
         children: <Widget>[
           Container(
@@ -200,7 +277,7 @@ class _RecordRow extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   l10n.archiveRecordDateDistractions(
-                    archiveMediumDate(l10n, ended),
+                    formatHmRange(started, ended),
                     session.distractCount,
                   ),
                   style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
@@ -219,11 +296,6 @@ class _RecordRow extends StatelessWidget {
                   weight: FontWeight.w600,
                   color: tokens.inkPrimary,
                 ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                formatHmRange(started, ended),
-                style: AppTextStyles.mono(size: 11, color: tokens.inkMuted),
               ),
             ],
           ),

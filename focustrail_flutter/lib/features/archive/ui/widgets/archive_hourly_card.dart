@@ -4,10 +4,10 @@ import 'package:flutter/widgets.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
-
 import '../../../../core/theme/text_styles.dart';
 import '../../../../domain/services/archive_analytics.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../archive_l10n.dart';
 import 'archive_card.dart';
 
 class ArchiveHourlyCard extends StatelessWidget {
@@ -25,7 +25,7 @@ class ArchiveHourlyCard extends StatelessWidget {
     final DesignTokens tokens = context.tokens;
     final AppLocalizations l10n = AppLocalizations.of(context);
     final Duration motion = _motion(context);
-    final int? peakStart = hourly.peakStartHour;
+    final int? peakStart = hourly.hasEnoughData ? hourly.peakStartHour : null;
 
     return ArchiveCard(
       child: Column(
@@ -33,7 +33,7 @@ class ArchiveHourlyCard extends StatelessWidget {
         children: <Widget>[
           ArchiveSectionHead(
             title: l10n.archiveHoursTitle,
-            subtitle: l10n.archiveHoursSubtitle,
+            subtitle: l10n.archiveHoursSubtitle(hourly.sampleCount),
             trailing: Icon(
               LucideIcons.clock,
               size: 17,
@@ -120,34 +120,21 @@ class ArchiveHourlyCard extends StatelessWidget {
                 Icon(LucideIcons.clock, size: 15, color: tokens.inkPrimary),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text.rich(
-                    hourly.hasEnoughData
-                        ? TextSpan(
-                            style: AppTextStyles.sans(
-                              size: 13,
-                              color: tokens.inkPrimary,
-                            ),
-                            children: <InlineSpan>[
-                              TextSpan(text: l10n.archivePeakWindow),
-                              TextSpan(
-                                text: hourly.peakWindowLabel.isEmpty
-                                    ? l10n.archiveHourlyPeakEmpty
-                                    : hourly.peakWindowLabel,
-                                style: AppTextStyles.mono(
-                                  size: 13,
-                                  weight: FontWeight.w600,
-                                  color: tokens.inkPrimary,
-                                ),
-                              ),
-                            ],
-                          )
-                        : TextSpan(
-                            text: l10n.archivePeakHint,
-                            style: AppTextStyles.sans(
-                              size: 13,
-                              color: tokens.inkPrimary,
-                            ),
-                          ),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      hourly.hasEnoughData
+                          ? l10n.archiveHoursEnough(
+                              archiveHourWindowLabel(hourly),
+                            )
+                          : l10n.archiveHoursNotEnough,
+                      maxLines: 1,
+                      style: AppTextStyles.sans(
+                        size: 13,
+                        color: tokens.inkPrimary,
+                      ),
+                    ),
                   ),
                 ),
               ],
