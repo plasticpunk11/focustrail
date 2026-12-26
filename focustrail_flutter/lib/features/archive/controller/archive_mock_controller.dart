@@ -3,10 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/clock.dart';
 import '../../../data/providers.dart';
+import '../../../dev/archive_mock_data.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/focus_session.dart';
 import '../../../domain/models/focus_tag.dart';
-import '../dev/archive_mock_data.dart';
 
 /// 足迹页开发者工具开关：仅 debug 构建可见。
 ///

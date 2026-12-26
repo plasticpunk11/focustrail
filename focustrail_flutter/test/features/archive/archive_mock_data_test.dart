@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:focustrail_flutter/dev/archive_mock_data.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
 import 'package:focustrail_flutter/domain/services/archive_analytics.dart';
-import 'package:focustrail_flutter/features/archive/dev/archive_mock_data.dart';
 
 void main() {
   final DateTime now = DateTime(2026, 12, 16, 10, 30);

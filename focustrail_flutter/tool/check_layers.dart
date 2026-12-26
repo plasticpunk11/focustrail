@@ -34,6 +34,12 @@ void main(List<String> args) {
     'l10n/generated/',
   ];
 
+  // 规则 8 的窄豁免：debug-only 开发者工具可读 lib/dev/ 的模拟数据
+  // （archive 足迹页模拟数据；UI 入口本身由 kDebugMode 门控）。
+  const Set<String> devImportAllowlist = <String>{
+    'features/archive/controller/archive_mock_controller.dart',
+  };
+
   final RegExp importPattern = RegExp(
     r'''^\s*(?:import|export|part)\s+['"]([^'"]+)['"]''',
   );
@@ -150,6 +156,7 @@ void main(List<String> args) {
       for (final Directory forbidden in <Directory>[
         Directory('${feature.path}/data'),
         Directory('${feature.path}/domain'),
+        Directory('${feature.path}/dev'),
       ]) {
         if (forbidden.existsSync()) {
           violations.add('${forbidden.path} 不允许存在（feature 只允许 ui/controller）');
@@ -315,7 +322,9 @@ void main(List<String> args) {
         directionDetails.add('$source:${i + 1} 禁止反向 import app → $target');
       }
 
-      if (!sourceIsDev && target.startsWith('dev/')) {
+      if (!sourceIsDev &&
+          target.startsWith('dev/') &&
+          !devImportAllowlist.contains(source)) {
         violations.add('$source:${i + 1} 生产代码禁止 import dev → $target');
       }
 

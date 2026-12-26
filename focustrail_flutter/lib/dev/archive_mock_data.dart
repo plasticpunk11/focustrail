@@ -1,6 +1,6 @@
-import '../../../domain/models/enums.dart';
-import '../../../domain/models/focus_session.dart';
-import '../../../domain/models/focus_tag.dart';
+import '../domain/models/enums.dart';
+import '../domain/models/focus_session.dart';
+import '../domain/models/focus_tag.dart';
 
 /// 足迹页开发者模拟数据（仅 debug 构建可启用，见 `archive_mock_controller.dart`）。
 ///
