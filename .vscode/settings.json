@@ -12,7 +12,13 @@
     "focustrail_flutter/build": true,
     "focustrail_flutter/.dart_tool": true,
     "focustrail_flutter/gates_log": true,
-    "focustrail_flutter/test/golden/goldens": true
+    "focustrail_flutter/test/golden/goldens": true,
+    "focustrail_flutter/lib/l10n/generated": true,
+    "focustrail_flutter/lib/data/database/*.g.dart": true,
+    "focustrail_flutter/test/features/journal/journal-evidence": true,
+    "focustrail_flutter/test/features/journal/journal-preview": true,
+    "focustrail_flutter/test/features/journal/journal-screen-preview": true,
+    "focustrail_flutter/test/features/journal/passport-golden": true
   },
   "files.watcherExclude": {
     "**/web/node_modules/**": true,
@@ -23,6 +29,8 @@
     "**/.box-agent-scratch/**": true,
     "**/focustrail_flutter/build/**": true,
     "**/focustrail_flutter/.dart_tool/**": true,
-    "**/focustrail_flutter/gates_log/**": true
+    "**/focustrail_flutter/gates_log/**": true,
+    "**/focustrail_flutter/lib/l10n/generated/**": true,
+    "**/focustrail_flutter/test/golden/goldens/**": true
   }
 }

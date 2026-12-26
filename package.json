@@ -1,5 +1,13 @@
 {
   "dependencies": {
     "puppeteer-core": "^26.3.0"
+  },
+  "scripts": {
+    "gates:smoke": "node focustrail_flutter/tool/run_gates.mjs --smoke",
+    "gates:changed": "node focustrail_flutter/tool/run_gates.mjs --changed",
+    "gates:skip-builds": "node focustrail_flutter/tool/run_gates.mjs --skip-builds",
+    "check:docs": "node tools/check_docs_links.mjs",
+    "check:web-data": "node tools/check_web_data.mjs",
+    "check:licenses": "node tools/check_licenses.mjs"
   }
 }

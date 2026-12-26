@@ -47,12 +47,47 @@ const logDir = path.join(flutterRoot, 'gates_log');
 mkdirSync(logDir, { recursive: true });
 
 const EXPECTED_VERSION = '3.47.9';
-// SDK 根目录优先由 FOCUSTRAIL_FLUTTER_SDK 指定（与 use-flutter.ps1 同名，
-// 换机可移植）；未设置才回退到本机默认路径。FLUTTER_BIN / DART_BIN 仍保留
-// 为显式覆盖（走绝对路径的场景），但会被下面的版本预检拦下不匹配的 SDK。
-const sdkRoot = process.env.FOCUSTRAIL_FLUTTER_SDK || 'D:/flutter-3.47.9';
-const FLUTTER = process.env.FLUTTER_BIN || path.join(sdkRoot, 'bin', 'flutter.bat');
-const DART = process.env.DART_BIN || path.join(sdkRoot, 'bin', 'dart.bat');
+const isWindows = process.platform === 'win32';
+
+function findOnPath(names) {
+  const pathEnv = process.env.PATH || process.env.Path || '';
+  for (const dir of pathEnv.split(path.delimiter).filter(Boolean)) {
+    for (const name of names) {
+      const candidate = path.join(dir, name);
+      if (existsSync(candidate)) return candidate;
+    }
+  }
+  return null;
+}
+
+// SDK 解析顺序（跨平台）：
+// 1. FOCUSTRAIL_FLUTTER_SDK 指向 SDK 根目录（与 use-flutter.* 同名）；
+// 2. FLUTTER_BIN / DART_BIN 显式覆盖；
+// 3. PATH 上的 flutter / dart（从 flutter 位置反推 SDK 根目录）。
+// 无论哪种来源都会被下面的版本预检拦下不匹配的 SDK。
+function resolveTools() {
+  const exe = (name) => (isWindows ? `${name}.bat` : name);
+  let flutterBin = process.env.FLUTTER_BIN || '';
+  let dartBin = process.env.DART_BIN || '';
+  const sdkRoot = process.env.FOCUSTRAIL_FLUTTER_SDK;
+  if (sdkRoot) {
+    if (!flutterBin) flutterBin = path.join(sdkRoot, 'bin', exe('flutter'));
+    if (!dartBin) dartBin = path.join(sdkRoot, 'bin', exe('dart'));
+  }
+  if (!flutterBin) {
+    flutterBin = findOnPath([exe('flutter'), 'flutter']) || '';
+  }
+  if (!dartBin && flutterBin) {
+    const sibling = path.join(path.dirname(flutterBin), exe('dart'));
+    if (existsSync(sibling)) dartBin = sibling;
+  }
+  if (!dartBin) {
+    dartBin = findOnPath([exe('dart'), 'dart']) || '';
+  }
+  return { flutterBin, dartBin };
+}
+
+const { flutterBin: FLUTTER, dartBin: DART } = resolveTools();
 
 // ——— SDK 版本预检（P0-1）—————————————————————————————
 // 目的：让"用错 SDK"在 0 步就失败，而不是跑到一半才发现缓存指纹分叉、
@@ -70,19 +105,27 @@ function readFrameworkVersion(flutterBin) {
 
 function preflight() {
   const failures = [];
-  const fv = readFrameworkVersion(FLUTTER);
-  if (!fv) {
+  if (!FLUTTER || !existsSync(FLUTTER)) {
+    failures.push(`未找到 flutter 可执行文件（${FLUTTER || '空'}）。请设置 FOCUSTRAIL_FLUTTER_SDK 指向 ${EXPECTED_VERSION} SDK 根目录，或把 flutter 加入 PATH。`);
+  }
+  if (!DART || !existsSync(DART)) {
+    failures.push(`未找到 dart 可执行文件（${DART || '空'}）。请设置 FOCUSTRAIL_FLUTTER_SDK 指向 ${EXPECTED_VERSION} SDK 根目录，或把 dart 加入 PATH。`);
+  }
+  const fv = FLUTTER && existsSync(FLUTTER) ? readFrameworkVersion(FLUTTER) : null;
+  if (!fv && FLUTTER && existsSync(FLUTTER)) {
     failures.push(`无法读取 SDK 版本文件（${path.join(path.dirname(FLUTTER), 'cache', 'flutter.version.json')}），请确认 FOCUSTRAIL_FLUTTER_SDK 指向完整安装的 3.47.9 SDK。`);
-  } else if (!fv.startsWith(EXPECTED_VERSION)) {
+  } else if (fv && !fv.startsWith(EXPECTED_VERSION)) {
     const hint = process.env.FOCUSTRAIL_FLUTTER_SDK
       ? `FOCUSTRAIL_FLUTTER_SDK 当前指向 ${process.env.FOCUSTRAIL_FLUTTER_SDK}（${fv}），请改为 ${EXPECTED_VERSION} SDK 根目录`
-      : `请设置 FOCUSTRAIL_FLUTTER_SDK 指向 ${EXPECTED_VERSION} SDK 根目录，或用 tool/use-flutter.cmd`;
+      : isWindows
+        ? `请设置 FOCUSTRAIL_FLUTTER_SDK 指向 ${EXPECTED_VERSION} SDK 根目录，或用 tool/use-flutter.cmd`
+        : `请设置 FOCUSTRAIL_FLUTTER_SDK 指向 ${EXPECTED_VERSION} SDK 根目录，或把该 SDK 的 bin 放到 PATH 前面`;
     failures.push(`FLUTTER 解析到 ${fv}，期望 ${EXPECTED_VERSION}。${hint}。`);
   }
-  // dart.bat 必须与 flutter.bat 同属一个 SDK，否则 analyze/format 与 test 用不同工具链。
-  const dartDir = path.dirname(DART).toLowerCase();
-  const flutterDir = path.dirname(FLUTTER).toLowerCase();
-  if (dartDir !== flutterDir) {
+  // dart 必须与 flutter 同属一个 SDK，否则 analyze/format 与 test 用不同工具链。
+  const dartDir = DART ? path.dirname(DART).toLowerCase() : '';
+  const flutterDir = FLUTTER ? path.dirname(FLUTTER).toLowerCase() : '';
+  if (dartDir && flutterDir && dartDir !== flutterDir) {
     failures.push(`DART 与 FLUTTER 来自不同目录（${path.dirname(DART)} vs ${path.dirname(FLUTTER)}），请统一 SDK。`);
   }
   // .dart_tool/version 是上次 pub get / build 写入的 SDK 指纹；不一致即会触发全量重编。
@@ -98,7 +141,7 @@ function preflight() {
     for (const f of failures) console.error('  - ' + f);
     process.exit(2);
   }
-  console.log(`[run_gates] SDK 预检通过：${fv}（${path.dirname(FLUTTER)}）`);
+  console.log(`[run_gates] SDK 预检通过：${fv}（${path.dirname(FLUTTER)}，${process.platform}）`);
 }
 
 preflight();
@@ -236,13 +279,26 @@ function runStep(step) {
   return new Promise((resolve) => {
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
     const logFile = path.join(logDir, `${stamp}-${step.name}.log`);
-    const fullCmd = [step.cmd, ...step.args]
-      .map((part) => (part.includes(' ') ? `"${part}"` : part))
-      .join(' ');
-    const child = spawn('cmd.exe', ['/d', '/s', '/c', fullCmd], {
-      cwd: flutterRoot,
-      env: childEnv,
-    });
+    // Windows 通过 cmd.exe 运行 .bat；类 Unix 直接 spawn 可执行文件并建进程组，
+    // 以便超时时整组杀掉（等价于 taskkill /T /F）。
+    const child = isWindows
+      ? spawn(
+          process.env.ComSpec || 'cmd.exe',
+          [
+            '/d',
+            '/s',
+            '/c',
+            [step.cmd, ...step.args]
+              .map((part) => (part.includes(' ') ? `"${part}"` : part))
+              .join(' '),
+          ],
+          { cwd: flutterRoot, env: childEnv },
+        )
+      : spawn(step.cmd, step.args, {
+          cwd: flutterRoot,
+          env: childEnv,
+          detached: true,
+        });
 
     let output = '';
     const collect = (chunk) => {
@@ -255,7 +311,15 @@ function runStep(step) {
     const timer = setTimeout(() => {
       timedOut = true;
       output += `\n[run_gates] TIMEOUT after ${step.timeoutMs / 1000}s, killing process tree.\n`;
-      spawn('taskkill', ['/pid', String(child.pid), '/T', '/F']);
+      if (isWindows) {
+        spawn('taskkill', ['/pid', String(child.pid), '/T', '/F']);
+      } else {
+        try {
+          process.kill(-child.pid, 'SIGKILL');
+        } catch {
+          child.kill('SIGKILL');
+        }
+      }
     }, step.timeoutMs);
 
     child.on('exit', (code) => {

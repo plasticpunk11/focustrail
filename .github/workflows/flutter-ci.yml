@@ -7,6 +7,7 @@ on:
       - 'tools/**'
       - '.github/workflows/flutter-ci.yml'
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
     paths:
       - 'focustrail_flutter/**'
       - 'tools/**'
@@ -111,7 +112,7 @@ jobs:
     name: Build web
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/master')
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/master') || (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'build'))
     defaults:
       run:
         working-directory: focustrail_flutter
@@ -133,7 +134,7 @@ jobs:
     name: Build Android debug APK
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/master')
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/master') || (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'build'))
     defaults:
       run:
         working-directory: focustrail_flutter
@@ -159,7 +160,7 @@ jobs:
     name: Build iOS (no codesign)
     runs-on: macos-latest
     timeout-minutes: 30
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/master')
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/master') || (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'build'))
     defaults:
       run:
         working-directory: focustrail_flutter

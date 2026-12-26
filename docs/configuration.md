@@ -23,7 +23,7 @@
 
 | 变量 | 默认 | 用途 |
 |---|---|---|
-| `FOCUSTRAIL_FLUTTER_SDK` | `D:/flutter-3.47.9`（Windows 默认） | 固定 Flutter 3.47.9 SDK 根目录（`tool/use-flutter.*`、`tool/run_gates.mjs`） |
+| `FOCUSTRAIL_FLUTTER_SDK` | 未设置时回退 PATH 上的 flutter/dart（Windows 本机脚本默认 `D:/flutter-3.47.9`） | 固定 Flutter 3.47.9 SDK 根目录（`tool/use-flutter.*`、`tool/run_gates.mjs`，跨平台） |
 | `FLUTTER_BIN` / `DART_BIN` | 由 SDK 推导 | 显式覆盖 flutter/dart 可执行文件（仍受版本预检约束） |
 
 ## 3. route_proxy（Cloudflare Worker）
