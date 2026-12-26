@@ -13,7 +13,7 @@
 
 ## 非职责
 
-- 不实现布局引擎/模板算法（在 `domain/services/journal_layout_engine.dart`、`journal_trip_factory.dart`）。
+- 不实现布局引擎/模板算法（入口 `domain/services/journal_layout_engine.dart`，9 模板实现在 `domain/services/journal_templates/`；行程数据在 `journal_trip_factory.dart`）。
 - 不直接访问 drift/repository；不 import 其他 feature；不注册路由（创作台是根 Navigator 覆盖页，不是 `AppOverlay`）。
 - 不手工编辑生成物/ARB 生成文件。
 
@@ -27,11 +27,11 @@
 - Widget/流程：`test/features/journal/`（16 文件：画布、编辑器交互、导出、护照墙、成就、生命周期、无障碍布局等；`journal_test_harness.dart` 为 harness）。
 - 纯领域：`test/domain/journal_*`（布局、成就定义、统计、旅行工厂、资源、composer）。
 - Golden：`test/features/journal/passport_golden_test.dart`（`@Tags('golden')`）。
-- 手动预览/证据（默认空跑，目标打 `manual` tag）：`journal_visual_preview_test.dart`（`JOURNAL_PREVIEW`）、`journal_screen_preview_test.dart`（`JOURNAL_SCREEN_PREVIEW`）、`journal_evidence_capture_test.dart`（`JOURNAL_EVIDENCE`）。
+- 手动预览/证据（默认不执行，已打 `manual` tag）：`journal_visual_preview_test.dart`（`JOURNAL_PREVIEW`）、`journal_screen_preview_test.dart`（`JOURNAL_SCREEN_PREVIEW`）、`journal_evidence_capture_test.dart`（`JOURNAL_EVIDENCE`）。
 
 ## 常见改动
 
-- 改模板/布局：改 `domain/services/journal_layout_engine.dart` + `test/domain/journal_layout_*` + 画布测试 + golden；B8b 将按 9 个模板拆文件（当前单函数约 1,140 行）。
+- 改模板/布局（B8b 已拆）：改对应 `domain/services/journal_templates/<template>.dart`（内容抽取袋在 `journal_content_bag.dart`、几何助手在 `journal_layout_geometry.dart`），分发入口在 `journal_layout_engine.dart`；跑 `test/domain/journal_layout_*` + 画布测试 + golden。
 - 改创作台工具：`ui/studio/journal_tool_dock.dart` / `journal_canvas_stage.dart` + `controller/journal_studio_controller.dart`；跑 `journal_tools_flow_test` / `journal_editor_interaction_test`。
 - 改导出：`ui/export/` + `journal_export_test.dart`；注意失败不计数、busy 防重入。
 - 改成就/护照：`domain/services/journal_achievement_defs.dart` + `ui/passport/` + `journal_passport_wall_test` / `journal_achievements_flow_test`。
