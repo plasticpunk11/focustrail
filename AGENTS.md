@@ -21,11 +21,13 @@
 
 ```bash
 node tool/run_gates.mjs --fast         # 秒级内环：只跑 3 个冒烟测试
-node tool/run_gates.mjs --smoke        # 日常改动：并行纯 Dart 检查 + 冒烟测试（不跑 analyze/golden/构建）
-node tool/run_gates.mjs --changed      # 单 feature 改动：lint + analyze + 按 import 图选测（跨 feature/非 feature 自动回退全量）
+node tool/run_gates.mjs --smoke        # 日常改动：纯 Dart 检查 + 冒烟测试（不跑 analyze/golden/构建）
+node tool/run_gates.mjs --changed      # 确定性增量选测：显式映射并集 ∪ import/part 闭包，40% 文件/35% 用例双封顶回退全量（ADR-0012）；可加 --changed-from <ref> 回放批次 diff
 node tool/run_gates.mjs --skip-builds  # 提交前全量门禁（含 analyze、测试与 golden，不构建）
 node tool/run_gates.mjs                # 发布前全量门禁（含 Web/APK 构建）
 ```
+
+**低内存本机降级路径（本机 6.9 GB RAM / D 盘余量紧张时）**：本地只跑 `node tools/gate_loop.mjs`（`--fast` + 可用内存足够时跑选测单测）或 `node tools/gate_loop.mjs --plan`（纯 Node 查看选中测试，不启 Dart），全量非 Golden、覆盖率 ratchet 与 Windows golden 一律交给 GitHub Actions；推送 `focustrail_flutter/**` 改动即自动触发 `flutter-ci.yml`，也可 `node tools/gate_loop.mjs --ci [--watch]` 手动触发。CI 全量结果以 `gh run list --workflow=flutter-ci.yml` 为准。
 
 - 新 worktree 首次运行会自动 `pub get`（`package_config.json` 缺失或过期时）。
 - `lint` / `analyze` / `golden` 按输入指纹缓存（`gates_log/.stamps.json`）：输入没变时重复跑会跳过，`--no-cache` 可强制重跑；只改 docs 等非代码路径时整套门禁直接跳过。

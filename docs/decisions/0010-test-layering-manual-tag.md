@@ -17,6 +17,7 @@
 4. CI golden 失败产物上传路径改为 `focustrail_flutter/test/**/failures/`，覆盖所有 golden 测试。
 5. 补 1 条 integration 冒烟（首启 → 专注 → 结算 → 重启恢复），覆盖 Web 预览内存态不持久化的盲区；无设备环境时标记为手动/定时任务。
 6. 不引入启发式 `--changed` 测试选择（DX 计划已评估不启用）；用文档化的「改 X 跑哪些测试」映射（见 `docs/testing.md`）。
+   - 适用范围（2026-12-27，[ADR-0012](0012-incremental-gate-strategy.md)）：CI 与总体测试口径继续全量兜底；本地 `--changed` 补充「显式路径映射并集 ∪ import/part 反向依赖闭包 + 文件/用例双封顶」的确定性选测，不属于启发式选测。
 
 ## 替代方案
 

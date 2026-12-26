@@ -7,6 +7,8 @@ import 'package:analyzer/source/line_info.dart';
 import 'package:focustrail_flutter/data/content/content_overlay.dart';
 import 'package:focustrail_flutter/data/content/content_schema.dart';
 
+import 'i18n_pseudo.dart';
+
 /// 多语言静态检查（CI + 本地）。
 ///
 /// 只认**字符串字面量**里的中文，中文注释不算（这是 v1.0 计划里最容易
@@ -19,6 +21,7 @@ import 'package:focustrail_flutter/data/content/content_schema.dart';
 ///   dart run tool/i18n.dart --update-baseline  # 迁移期收缩基线
 ///   dart run tool/i18n.dart pseudo          # 由 app_zh.arb 生成伪语言 app_zh_XA.arb
 ///   dart run tool/i18n.dart scaffold        # 由中文基线生成 3+1 语言覆盖层骨架
+///   dart tool/i18n.dart check-all            # 单次 VM 内同时跑基线与 check-content（低内存环境省一次 JIT）
 ///   dart run tool/i18n.dart check-content   # 覆盖层键集合/数组长度/空值/残留校验
 ///   dart run tool/i18n.dart stamp           # 自动 contentVersion → content_meta.json
 ///   dart run tool/i18n.dart extract         # P6-2 差量清单 → `build/i18n/extract/<locale>.json`
@@ -29,12 +32,17 @@ void main(List<String> args) {
   if (args.isNotEmpty) {
     switch (args.first) {
       case 'pseudo':
-        _generatePseudo();
+        generatePseudo();
         return;
       case 'scaffold':
         _scaffoldOverlays(args.contains('--force'));
         return;
       case 'check-content':
+        _checkContent(strict: args.contains('--strict'));
+        return;
+      case 'check-all':
+        // 低内存 Windows 上分别启动两次 analyzer JIT 易 OOM，合并到单进程。
+        _checkBaseline(args);
         _checkContent(strict: args.contains('--strict'));
         return;
       case 'stamp':
@@ -49,6 +57,10 @@ void main(List<String> args) {
     }
   }
 
+  _checkBaseline(args);
+}
+
+void _checkBaseline(List<String> args) {
   final bool updateBaseline = args.contains('--update-baseline');
   final bool listAll = args.contains('--list');
   final int pathFlag = args.indexOf('--path');
@@ -172,140 +184,7 @@ void main(List<String> args) {
   exitCode = 1;
 }
 
-/// 伪语言：由中文模板生成，用于在翻译落地前压出溢出/截断。
-///
-/// 产物是 `lib/l10n/arb/app_zh_XA.arb`（locale `zh_XA`）：`qps` 这类伪 locale
-/// 会被 gen-l10n 的语言子标签校验拒绝，`XA` 是不存在真实地区的保留区号，
-/// 既满足校验也不会与任何真实语言冲突。
-///
-/// 每个值：拉丁字母换成带音标字符、中日韩字符保留、末尾按 35% 追加填充点
-/// 模拟英/日译文变长，整体用 `⟦ … ⟧` 包裹便于一眼识别。
-/// 开关：`flutter run --dart-define=I18N_PSEUDO=true`。
-void _generatePseudo() {
-  final File template = File('lib/l10n/arb/app_zh.arb');
-  final File target = File('lib/l10n/arb/app_zh_XA.arb');
-  if (!template.existsSync()) {
-    stderr.writeln('[i18n] 缺少模板 ${template.path}');
-    exitCode = 1;
-    return;
-  }
-
-  final Map<String, dynamic> raw =
-      jsonDecode(template.readAsStringSync()) as Map<String, dynamic>;
-  final Map<String, Object?> out = <String, Object?>{'@@locale': 'zh_XA'};
-  for (final MapEntry<String, dynamic> entry in raw.entries) {
-    if (entry.key.startsWith('@')) continue;
-    final dynamic value = entry.value;
-    if (value is! String) continue;
-    out[entry.key] = _pseudoValue(value);
-  }
-  target.writeAsStringSync(
-    '${const JsonEncoder.withIndent('  ').convert(out)}\n',
-  );
-  stdout.writeln('[i18n] 已生成伪语言 ${target.path}（${out.length - 1} 个键）');
-}
-
-String _pseudoValue(String source) {
-  if (source.isEmpty) return source;
-  final int width = source.runes.length;
-  final String body = _pseudoIcu(source);
-  final String padding = '·' * (width * 0.35).round();
-  return '⟦$body$padding⟧';
-}
-
-/// 只改写 ICU 之外的字面文本：`{count}`、`plural/select/其他选择器名` 保持原样。
-String _pseudoIcu(String source) {
-  final StringBuffer out = StringBuffer();
-  int index = 0;
-  while (index < source.length) {
-    final String ch = source[index];
-    if (ch != '{') {
-      out.write(_pseudoText(ch));
-      index++;
-      continue;
-    }
-    final int end = _matchingBrace(source, index);
-    if (end < 0) {
-      out.write(_pseudoText(ch));
-      index++;
-      continue;
-    }
-    final String inner = source.substring(index + 1, end);
-    final int comma = inner.indexOf(',');
-    if (comma < 0) {
-      // 纯占位符 `{count}`：原样保留。
-      out.write('{$inner}');
-    } else {
-      out.write('{${inner.substring(0, comma + 1)}');
-      out.write(_pseudoSelectors(inner.substring(comma + 1)));
-      out.write('}');
-    }
-    index = end + 1;
-  }
-  return out.toString();
-}
-
-/// 处理 `plural, other{…}` 这一段：选择器与标点原样，`{}` 内正文递归改写。
-String _pseudoSelectors(String source) {
-  final StringBuffer out = StringBuffer();
-  int index = 0;
-  while (index < source.length) {
-    final String ch = source[index];
-    if (ch != '{') {
-      out.write(ch);
-      index++;
-      continue;
-    }
-    final int end = _matchingBrace(source, index);
-    if (end < 0) {
-      out.write(ch);
-      index++;
-      continue;
-    }
-    out.write('{${_pseudoIcu(source.substring(index + 1, end))}}');
-    index = end + 1;
-  }
-  return out.toString();
-}
-
-/// 返回与 [open] 处 `{` 配对的 `}` 下标；不配对返回 -1。
-int _matchingBrace(String source, int open) {
-  int depth = 0;
-  for (int i = open; i < source.length; i++) {
-    final String ch = source[i];
-    if (ch == '{') depth++;
-    if (ch == '}') {
-      depth--;
-      if (depth == 0) return i;
-    }
-  }
-  return -1;
-}
-
-const Map<String, String> _pseudoLatin = <String, String>{
-  'a': 'á',
-  'e': 'é',
-  'i': 'í',
-  'o': 'ó',
-  'u': 'ú',
-  'c': 'ç',
-  'n': 'ñ',
-  's': 'š',
-  'y': 'ý',
-  'z': 'ž',
-  'A': 'Á',
-  'E': 'É',
-  'I': 'Í',
-  'O': 'Ó',
-  'U': 'Ú',
-  'C': 'Ç',
-  'N': 'Ñ',
-  'S': 'Š',
-  'Y': 'Ý',
-  'Z': 'Ž',
-};
-
-String _pseudoText(String ch) => _pseudoLatin[ch] ?? ch;
+// 伪语言实现已拆到无 analyzer 依赖的 i18n_pseudo.dart，由本文件 import 复用。
 
 Map<String, int> _readBaseline(File file) {
   final Map<String, int> result = <String, int>{};

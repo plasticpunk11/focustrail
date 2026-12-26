@@ -1,8 +1,13 @@
 #!/bin/sh
-# 轻量提交前检查：只跑 --fast（3 个冒烟测试），完整门禁交给 --smoke / --skip-builds 与 CI。
+# 轻量提交前检查：只跑 --fast（3 个冒烟测试），完整门禁交给 CI（node tools/gate_loop.mjs --ci）。
 # 安装：git config core.hooksPath .githooks
 staged=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '^focustrail_flutter/.*\.dart$' || true)
 if [ -z "$staged" ]; then
+  exit 0
+fi
+# 低内存降级：可用物理内存 <1536 MB 时 Dart VM 易 OOM，跳过本地 --fast，交给 GitHub Actions。
+if node -e "process.exit(require('os').freemem() < 1536 * 1024 * 1024 ? 0 : 1)" 2>/dev/null; then
+  echo "[pre-commit] 可用物理内存 <1536 MB，跳过本地 --fast；推送后由 CI 全量验证（node tools/gate_loop.mjs --ci）。"
   exit 0
 fi
 cd focustrail_flutter || exit 1

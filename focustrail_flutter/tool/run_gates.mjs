@@ -7,8 +7,9 @@
 // - --fast: 3 smoke test files only; fastest inner loop (no lint/analyze/golden/builds).
 // - --smoke: daily check; parallel pure-Dart lint (format/layers/fn-scan/i18n) + smoke tests,
 //   skips analyze/golden/builds. Analyze runs in --skip-builds and CI.
-// - --changed: lint + analyze + tests selected from changed files (only when changes are
-//   confined to one feature; otherwise falls back to the full suite). Skips golden/builds.
+// - --changed: lint + analyze + deterministic incrementally selected tests (ADR-0012);
+//   falls back to the full suite when the dual cap (40% files / 35% cases) is hit.
+//   Optionally accepts --changed-from <git-ref> to replay a batch diff.
 // - --skip-golden: full non-golden suite + lint + analyze, useful when only logic changed.
 // - --skip-builds: full tests + golden + lint + analyze, but no Web/Android build.
 // - --no-cache: force lint/analyze/golden even when their input fingerprint is unchanged.
@@ -18,7 +19,10 @@
 // - Runs flutter steps SEQUENTIALLY. Never run two `flutter test`/`build`
 //   processes at once: concurrent runs contend on the .dart_tool build
 //   lock and can hang a sibling run (observed 2026-11-26, P7).
-//   Pure-Dart checks (format/check-layers/fn-scan/i18n) are read-only and run in parallel.
+// - Pure-Dart checks also run serially by default on low-memory Windows hosts
+//   (ADR-0012 §3): 7GB RAM + build hooks OOM under parallelism. Override with
+//   FOCUSTRAIL_LINT_JOBS. Completion sentinels cut short the known Dart VM
+//   exit hang after output has already been produced.
 // - Every step has its own timeout and writes a full log under
 //   gates_log/. A hung step (e.g. `flutter test` stuck at "loading")
 //   is killed at the timeout; the golden step retries ONCE on timeout.
@@ -33,12 +37,14 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
+  statfsSync,
   statSync,
   writeFileSync,
 } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { getChangedFiles, selectChangedTests } from './changed_tests.mjs';
+import { getChangedFiles, getGoldenReachableTestFiles, selectChangedTests } from './changed_tests.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const flutterRoot = path.resolve(here, '..');
@@ -142,6 +148,22 @@ function preflight() {
     process.exit(2);
   }
   console.log(`[run_gates] SDK 预检通过：${fv}（${path.dirname(FLUTTER)}，${process.platform}）`);
+  // 资源预警（不阻断）：低内存 + 低磁盘余量是本机 Dart 子进程挂起/OOM 的主因。
+  const warnings = [];
+  const freeMb = Math.round(os.freemem() / 1024 / 1024);
+  if (freeMb < 1536) {
+    warnings.push(`可用物理内存 ${freeMb} MB（<1536 MB），Dart 并发易 OOM/退出挂起；建议关闭其他常驻应用`);
+  }
+  try {
+    const fsStat = statfsSync(flutterRoot);
+    const freeGb = (Number(fsStat.bavail) * Number(fsStat.bsize)) / 1024 ** 3;
+    if (freeGb < 10) {
+      warnings.push(`工作区所在盘仅剩 ${freeGb.toFixed(1)} GB（<10 GB），曾触发 ENOSPC；建议先清理 gates_log / build / D:/Temp`);
+    }
+  } catch {
+    // 文件系统不支持 statfs 时跳过。
+  }
+  for (const w of warnings) console.warn(`[run_gates] 资源预警：${w}`);
 }
 
 preflight();
@@ -151,8 +173,12 @@ const fast = process.argv.includes('--fast');
 const smoke = process.argv.includes('--smoke');
 const changed = process.argv.includes('--changed');
 const noCache = process.argv.includes('--no-cache');
+const changedFromArg = process.argv.includes('--changed-from')
+  ? process.argv[process.argv.indexOf('--changed-from') + 1]
+  : null;
 const quick = smoke || fast;
-const skipGolden = process.argv.includes('--skip-golden') || quick || changed;
+// --changed 不再无条件跳过 golden：由 goldenFingerprint 决定是否触发（ARB/UI 改动需要本地 golden）。
+const skipGolden = process.argv.includes('--skip-golden') || quick;
 const smokeTests = [
   'test/core/widgets/bottom_nav_test.dart',
   'test/features/navigation_test.dart',
@@ -242,8 +268,11 @@ const lintFingerprint = fingerprint([
   'analysis_options.yaml',
 ]);
 const analyzeFingerprint = lintFingerprint;
+// golden 指纹：lib/assets/shaders/pubspec 全量保留（零漏判），
+// test/ 只纳入 golden 入口的传递依赖文件，避免普通测试文件改动白跑 53–65s golden。
+const goldenTestFiles = getGoldenReachableTestFiles(flutterRoot, goldenTests);
 const goldenFingerprint = fingerprint(
-  ['lib', 'test', 'assets', 'shaders', 'pubspec.yaml', 'pubspec.lock'],
+  ['lib', 'assets', 'shaders', 'pubspec.yaml', 'pubspec.lock', ...goldenTestFiles],
   { includeBinary: true },
 );
 
@@ -274,6 +303,18 @@ const tempDir =
 if (tempDir) mkdirSync(tempDir, { recursive: true });
 const childEnv = tempDir ? { ...process.env, TEMP: tempDir, TMP: tempDir } : process.env;
 
+function killTree(child) {
+  if (isWindows) {
+    spawn('taskkill', ['/pid', String(child.pid), '/T', '/F']);
+  } else {
+    try {
+      process.kill(-child.pid, 'SIGKILL');
+    } catch {
+      child.kill('SIGKILL');
+    }
+  }
+}
+
 function runStep(step) {
   const stepStartedAt = Date.now();
   return new Promise((resolve) => {
@@ -301,63 +342,137 @@ function runStep(step) {
         });
 
     let output = '';
-    const collect = (chunk) => {
-      output += chunk.toString();
-    };
-    child.stdout.on('data', collect);
-    child.stderr.on('data', collect);
+    let settled = false;
+    let lastOutputAt = Date.now();
+    let sentinelTimer = null;
+    let sentinelCode = 0;
+    const idleTimeoutMs = step.idleTimeoutMs ?? (step.cmd === FLUTTER ? 300_000 : 90_000);
+    const sentinelGraceMs = step.sentinelGraceMs ?? 5_000;
 
-    let timedOut = false;
-    const timer = setTimeout(() => {
-      timedOut = true;
-      output += `\n[run_gates] TIMEOUT after ${step.timeoutMs / 1000}s, killing process tree.\n`;
-      if (isWindows) {
-        spawn('taskkill', ['/pid', String(child.pid), '/T', '/F']);
-      } else {
-        try {
-          process.kill(-child.pid, 'SIGKILL');
-        } catch {
-          child.kill('SIGKILL');
-        }
+    const finish = (code, reason) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(hardTimer);
+      clearInterval(idleTimer);
+      if (sentinelTimer) clearTimeout(sentinelTimer);
+      output += `\n[run_gates] ${reason}${code !== null ? ` exit=${code}` : ''}\n`;
+      if (/Out of memory|3221226505/.test(output)) {
+        output +=
+          '[run_gates] 诊断：Dart VM 内存不足（本机物理内存 7GB，可用 <1GB 时 analyzer JIT 易 OOM）；' +
+          '请关闭其他常驻应用或释放 D 盘页面文件空间后重跑。\n';
       }
-    }, step.timeoutMs);
-
-    child.on('exit', (code) => {
-      clearTimeout(timer);
-      output += `\n[run_gates] exit=${code}\n`;
       writeFileSync(logFile, output);
       const tail = output.split('\n').filter(Boolean).slice(-6).join('\n');
       resolve({
         code,
-        timedOut,
+        timedOut: reason === 'TIMEOUT' || reason === 'IDLE_TIMEOUT',
+        sentinelCompleted: reason === 'SENTINEL',
         tail,
         logFile,
         elapsedMs: Date.now() - stepStartedAt,
       });
-    });
+    };
+
+    const collect = (chunk) => {
+      output += chunk.toString();
+      lastOutputAt = Date.now();
+      if (step.completionSentinel && !sentinelTimer) {
+        const m = step.completionSentinel.exec(output);
+        if (m) {
+          sentinelCode = step.sentinelExitCode
+            ? step.sentinelExitCode(m)
+            : 0;
+          // 已打印完成标记但 Dart VM 在低内存 Windows 上可能不退出；给短宽限期后收树。
+          sentinelTimer = setTimeout(() => {
+            output += `\n[run_gates] 已完成输出但进程未退出（${sentinelGraceMs / 1000}s），按完成标记结束。\n`;
+            killTree(child);
+            finish(sentinelCode, 'SENTINEL');
+          }, sentinelGraceMs);
+        }
+      }
+    };
+    child.stdout.on('data', collect);
+    child.stderr.on('data', collect);
+
+    const hardTimer = setTimeout(() => {
+      output += `\n[run_gates] TIMEOUT after ${step.timeoutMs / 1000}s, killing process tree.\n`;
+      killTree(child);
+      finish(null, 'TIMEOUT');
+    }, step.timeoutMs);
+
+    const idleTimer = setInterval(() => {
+      if (settled || sentinelTimer) return;
+      if (Date.now() - lastOutputAt > idleTimeoutMs) {
+        output += `\n[run_gates] IDLE_TIMEOUT after ${idleTimeoutMs / 1000}s without output, killing process tree.\n`;
+        killTree(child);
+        finish(null, 'IDLE_TIMEOUT');
+      }
+    }, 15_000);
+
+    child.on('exit', (code) => finish(code, 'EXIT'));
   });
 }
 
-// Pure-Dart checks are read-only and independent: run them concurrently.
-function runParallel(name, checks) {
+// 低内存 Windows 上纯 Dart 检查默认串行；可用 FOCUSTRAIL_LINT_JOBS 覆盖。
+const lintJobs = Math.max(1, Number(process.env.FOCUSTRAIL_LINT_JOBS || 1));
+async function runChecks(name, checks) {
   const startedAt = Date.now();
-  return Promise.all(checks.map((check) => runStep(check))).then((results) => {
-    const failed = results.filter((r) => r.code !== 0 || r.timedOut);
-    const ok = failed.length === 0;
-    const elapsedMs = Date.now() - startedAt;
-    for (const [i, r] of results.entries()) {
+  const results = new Array(checks.length);
+  let idx = 0;
+  const worker = async () => {
+    while (idx < checks.length) {
+      const i = idx++;
+      const r = await runStep(checks[i]);
+      results[i] = r;
+      const ok = r.code === 0 && !r.timedOut;
       console.log(
-        `  - ${checks[i].name}: ${r.code === 0 && !r.timedOut ? 'OK' : 'FAIL'} (${(r.elapsedMs / 1000).toFixed(1)}s)`,
+        `  - ${checks[i].name}: ${ok ? 'OK' : 'FAIL'} (${(r.elapsedMs / 1000).toFixed(1)}s${r.sentinelCompleted ? ', 完成哨兵收敛' : ''})`,
       );
     }
-    return {
-      name,
-      ok,
-      elapsedMs,
-      tail: failed.length ? failed.map((r) => r.tail).join('\n---\n') : '',
-      logFile: failed.length ? failed[0].logFile : results[0].logFile,
-    };
+  };
+  await Promise.all(Array.from({ length: Math.min(lintJobs, checks.length) }, worker));
+  const failedIdx = results.flatMap((r, i) => (r.code !== 0 || r.timedOut ? [i] : []));
+  return {
+    name,
+    ok: failedIdx.length === 0,
+    elapsedMs: Date.now() - startedAt,
+    tail: failedIdx.length ? failedIdx.map((i) => results[i].tail).join('\n---\n') : '',
+    logFile: failedIdx.length ? results[failedIdx[0]].logFile : results[0].logFile,
+    failedChecks: failedIdx.map((i) => checks[i]),
+  };
+}
+
+// 本地 i18n 生成物新鲜度检查：重生成后比对内容指纹，避免未提交生成物时 git diff 假红。
+async function runI18nFreshness() {
+  const startedAt = Date.now();
+  const targets = ['lib/l10n/generated', 'lib/l10n/arb/app_zh_XA.arb'];
+  const before = fingerprint(targets, { includeBinary: true });
+  const gen = await runStep({
+    name: 'gen-l10n',
+    cmd: FLUTTER,
+    args: ['gen-l10n'],
+    timeoutMs: 240_000,
+    idleTimeoutMs: 180_000,
   });
+  const pseudo = await runStep({
+    name: 'pseudo-l10n',
+    cmd: DART,
+    // 无 analyzer 依赖的轻量脚本，避免低内存下编译 analyzer 触发 OOM。
+    args: ['tool/i18n_pseudo.dart'],
+    timeoutMs: 90_000,
+    completionSentinel: /\[i18n\] 已生成伪语言/,
+  });
+  const after = fingerprint(targets, { includeBinary: true });
+  const genOk = gen.code === 0 && !gen.timedOut;
+  const pseudoOk = pseudo.code === 0 && !pseudo.timedOut;
+  const fresh = before === after;
+  const ok = genOk && pseudoOk && fresh;
+  const hints = [];
+  if (!genOk) hints.push('flutter gen-l10n 失败');
+  if (!pseudoOk) hints.push('伪语言生成失败');
+  if (!fresh) hints.push('生成物指纹不一致（请重新生成并同提交）');
+  const tail = ok ? '' : `${hints.join('；')}\n${gen.tail}\n${pseudo.tail}`;
+  return { name: 'i18n-freshness', ok, elapsedMs: Date.now() - startedAt, tail, logFile: pseudo.logFile };
 }
 
 const steps = [];
@@ -373,40 +488,41 @@ if (!fast) {
       name: 'format-check',
       cmd: DART,
       args: ['format', '--output=none', '--set-exit-if-changed', 'lib', 'test', 'tool'],
-      timeoutMs: 180_000,
+      timeoutMs: 120_000,
+      completionSentinel: /Formatted \d+ files \((\d+) changed\) in [\d.]+ seconds/,
+      sentinelExitCode: (m) => (Number(m[1]) > 0 ? 1 : 0),
     },
     {
       name: 'check-layers',
       cmd: DART,
       args: ['tool/check_layers.dart'],
-      timeoutMs: 120_000,
+      timeoutMs: 90_000,
+      completionSentinel: /\[check_layers\] ok:/,
     },
     {
       name: 'fn-scan',
       cmd: DART,
       args: ['tool/fn_scan.dart', '--max-lines=200'],
-      timeoutMs: 120_000,
+      timeoutMs: 90_000,
+      completionSentinel: /\[fn_scan\] 单函数/,
     },
     {
-      name: 'i18n',
+      // 直接执行脚本而非 `dart run`：跳过 Dart 3.13 构建钩子；check-all 把基线与
+      // 覆盖层校验合并到单次 VM/JIT，避免低内存 Windows 上两次 analyzer 编译 OOM。
+      name: smoke ? 'i18n' : 'i18n-checks',
       cmd: DART,
-      args: ['run', 'tool/i18n.dart'],
-      timeoutMs: 240_000,
+      args: smoke ? ['tool/i18n.dart'] : ['tool/i18n.dart', 'check-all'],
+      timeoutMs: 180_000,
+      completionSentinel: smoke
+        ? /\[i18n\] ok:/
+        : /\[i18n\] ok:[\s\S]*\[check-content\] ok:/,
     },
   ];
-  if (!smoke) {
-    lintChecks.push({
-      name: 'i18n-content',
-      cmd: DART,
-      args: ['run', 'tool/i18n.dart', 'check-content'],
-      timeoutMs: 240_000,
-    });
-  }
   const stamps = loadStamps();
   if (!noCache && stamps.lint === lintFingerprint) {
     console.log('[run_gates] lint 输入未变化，跳过（--no-cache 可强制重跑）');
   } else {
-    steps.push({ name: 'lint', parallel: lintChecks, stampKey: 'lint', stampValue: lintFingerprint });
+    steps.push({ name: 'lint', checks: lintChecks, stampKey: 'lint', stampValue: lintFingerprint });
   }
   if (!smoke) {
     if (!noCache && stamps.analyze === analyzeFingerprint) {
@@ -425,23 +541,34 @@ if (!fast) {
 }
 
 let selectedTests = null;
+let changedSelection = null;
 if (changed) {
   const changedFiles = process.env.FOCUSTRAIL_CHANGED_FILES
     ? process.env.FOCUSTRAIL_CHANGED_FILES.split(',').map((p) => p.trim()).filter(Boolean)
-    : getChangedFiles(repoRoot);
+    : getChangedFiles(repoRoot, changedFromArg);
   if (changedFiles.length === 0) {
-    console.log('[run_gates] --changed 未发现改动，回退全量测试');
+    changedSelection = { fallback: true, reason: '--changed 未发现改动，回退全量测试' };
   } else {
-    const selection = selectChangedTests(flutterRoot, changedFiles);
-    if (selection.fallback) {
-      console.log(`[run_gates] --changed 回退全量测试：${selection.reason}`);
-    } else {
-      selectedTests = selection.tests;
-      console.log(
-        `[run_gates] --changed 选中 ${selectedTests.length} 个测试（feature=${selection.feature}）：`,
-      );
-      for (const t of selectedTests) console.log(`  - ${t}`);
-    }
+    changedSelection = selectChangedTests(flutterRoot, changedFiles, { goldenTests });
+    if (!changedSelection.fallback) selectedTests = changedSelection.tests;
+  }
+  console.log(
+    `[run_gates] --changed ${changedSelection.fallback ? '回退全量' : '增量选测'}：${changedSelection.reason ?? `选中 ${selectedTests.length} 个测试（feature=${changedSelection.feature}）`}`,
+  );
+  if (changedSelection.stats) {
+    console.log(
+      `[run_gates] 影响面：文件 ${changedSelection.stats.selectedFiles}/${changedSelection.stats.totalFiles} (${(changedSelection.stats.fileRatio * 100).toFixed(1)}%)，` +
+        `用例约 ${changedSelection.stats.selectedCases}/${changedSelection.stats.totalCases} (${(changedSelection.stats.caseRatio * 100).toFixed(1)}%)`,
+    );
+  }
+  if (changedSelection.hits?.length) {
+    console.log('[run_gates] 命中映射：');
+    for (const h of changedSelection.hits.slice(0, 20)) console.log(`  - ${h}`);
+  }
+  if (selectedTests) for (const t of selectedTests) console.log(`  - ${t}`);
+  writeFileSync(path.join(logDir, '.changed-selection.json'), JSON.stringify(changedSelection, null, 2));
+  if (changedSelection.i18nChecks?.length && !quick) {
+    steps.push({ name: 'i18n-freshness', custom: runI18nFreshness });
   }
 }
 
@@ -451,13 +578,13 @@ steps.push({
   args: quick
     ? ['test', '--no-pub', '-j', smokeJobs, ...smokeTests]
     : selectedTests
-      ? ['test', '--no-pub', '-j', smokeJobs, ...selectedTests]
+      ? ['test', '--no-pub', '-j', smokeJobs, '--exclude-tags', 'golden,manual', ...selectedTests]
       : [
           'test',
           '--no-pub',
           ...(testJobs ? ['-j', testJobs] : []),
           '--exclude-tags',
-          'golden',
+          'golden,manual',
         ],
   timeoutMs: 900_000,
 });
@@ -501,7 +628,23 @@ let aborted = false;
 const startedAt = Date.now();
 
 for (const step of steps) {
-  let result = step.parallel ? await runParallel(step.name, step.parallel) : await runStep(step);
+  let result = step.custom
+    ? await step.custom()
+    : step.checks
+      ? await runChecks(step.name, step.checks)
+      : await runStep(step);
+  // 并发 >1 时 lint 失败先串行重试一次，区分环境抖动与真实失败。
+  if (step.checks && !result.ok && lintJobs > 1) {
+    console.log(`[run_gates] ${step.name} 并发失败，串行重试失败项...`);
+    const retry = await runChecks(`${step.name}-serial`, result.failedChecks);
+    result = {
+      ...result,
+      ok: retry.ok,
+      elapsedMs: result.elapsedMs + retry.elapsedMs,
+      tail: retry.ok ? '' : retry.tail,
+      logFile: retry.ok ? result.logFile : retry.logFile,
+    };
+  }
   if (result.timedOut && step.retryOnTimeout) {
     console.log(`[run_gates] ${step.name} timed out; retrying once...`);
     result = await runStep(step);

@@ -21,7 +21,7 @@
 
 ## 2. 测试选择映射（改 X 跑哪些测试）
 
-> 不启用启发式 `--changed`（DX 计划已评估不启用）；按改动类型选最小相关集，提交前再跑全量非 Golden。
+> 不启用启发式 `--changed`；CI 始终全量兜底。本地 `--changed` 采用 [ADR-0012](decisions/0012-incremental-gate-strategy.md) 的确定性选测：`focustrail_flutter/tool/changed_tests.mjs` 内显式「路径 → 下表映射行」规则并集 ∪ import/part 反向依赖闭包（含 `test/helpers` 闭包），排除 golden/manual 标签，按 **40% 文件 / 35% 用例**双封顶回退全量；未命中规则或改动 `pubspec.yaml`/`focustrail_flutter/tool/**` 一律回退全量。选测理由写入 `gates_log/.changed-selection.json`，支持 `--changed-from <git-ref>` 回放批次 diff。提交前按批次纪律跑全量非 Golden（L2）。
 
 | 改动类型 | 先跑（相关） | 提交前 | 备注 |
 |---|---|---|---|
@@ -105,6 +105,9 @@
 
 ```bash
 node tool/run_gates.mjs --smoke        # 日常快速验证（3 个文件）
+node tool/run_gates.mjs --changed      # 确定性增量选测（lint + analyze + 选中测试，ADR-0012）
+node tool/run_gates.mjs --changed --changed-from <git-ref>  # 回放某批 diff 的增量选测
+node --test tool/changed_tests_test.mjs  # 确定性选测单测（part/helper 闭包、golden/manual 隔离、双封顶）
 node tool/run_gates.mjs --skip-builds  # 提交前全量（测试 + golden，不构建）
 node tool/run_gates.mjs                # 发布前全量（含 Web/APK 构建）
 dart run tool/check_layers.dart        # 分层边界
@@ -117,8 +120,22 @@ node tool/check_coverage.mjs --min-domain=88.0 --diff-base=origin/master  # 覆�
 ```
 
 - 不要并发跑两个 `flutter test` / `flutter build`（`.dart_tool` 构建锁）。
+- 纯 Dart 检查默认串行（`FOCUSTRAIL_LINT_JOBS=1`）；`i18n` 系列改直接 `dart tool/i18n.dart check-all` 跳过 `dart run` 构建钩子并合并为单次 analyzer JIT，伪语言生成拆到无 analyzer 依赖的 `dart tool/i18n_pseudo.dart`（低内存 Windows 上可用内存 <1GB 时 analyzer JIT 仍可能 OOM，需先释放内存，`run_gates.mjs` 会给出诊断提示）。Dart VM 可能在打印完成标记后不退出，`run_gates.mjs` 用完成哨兵 + 5s 宽限、分级无输出看门狗（纯 Dart 90s / Flutter 300s）收敛；资源预警（可用内存 <1.5GB 或盘余量 <10GB）不阻断。
 - 非 Windows：用 `FOCUSTRAIL_FLUTTER_SDK` 指定 3.47.9 SDK，直接执行 `flutter analyze` / `flutter test`；`run_gates.mjs` 当前 Windows-only（B11b 跨平台化）。
 - CI：`.github/workflows/flutter-ci.yml` 5 job（analyze/test + 覆盖率 ratchet、Windows golden、web 构建、Android debug APK、iOS no-codesign）；`web-ci.yml`（数据契约 + sync diff + typecheck + build）、`server-ci.yml`（route_proxy typecheck）、`tools-ci.yml`（脚本语法）已补（B2）；route_proxy 单测在 B10b。
+
+### 低内存本机降级路径（CI 全量兜底）
+
+本机物理内存 6.9 GB、D 盘余量紧张时，Dart analyzer JIT 与 `flutter test` 在可用内存 <1.5 GB 会 OOM（`0xC0000409`）。此时不再强跑本地 `--smoke` / `--changed` / `--skip-builds`，改用：
+
+| 场景 | 命令 | 说明 |
+|---|---|---|
+| 本地快循环 | `node tools/gate_loop.mjs` | 只跑 `run_gates.mjs --fast`（3 冒烟）；可用内存 ≥1536 MB 时附带 `node --test tool/changed_tests_test.mjs` |
+| 查看影响面 | `node tools/gate_loop.mjs --plan` | 纯 Node 打印确定性选测结果，不启动任何 Dart 进程 |
+| 触发 CI 全量 | `node tools/gate_loop.mjs --ci [--watch]` | `gh workflow run flutter-ci.yml --ref <当前分支>`；推送 `focustrail_flutter/**` 改动也会自动触发 |
+| 本地快循环 + CI | `node tools/gate_loop.mjs --full [--watch]` | 先本地快循环，再触发 CI |
+
+CI 的 `analyze-and-test`（ubuntu-latest，全量 + 覆盖率 ratchet）与 `golden-regression`（windows-latest，Windows 参考基准）共同承担全量兜底；**云端 Linux 不能替代 Windows golden job**。注意 golden 基准依赖 Windows 字体/渲染，不要在低内存本机 `--update-goldens`。
 
 ## 8. 未测/无基线
 
