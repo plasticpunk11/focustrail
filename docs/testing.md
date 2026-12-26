@@ -35,6 +35,7 @@
 | explore | `flutter test test/features/explore test/shared/map test/data/catalog_test.dart` | 全量非 Golden + Golden | `locale_golden_test`、`globe_transition_golden_test` |
 | schedule | `flutter test test/domain/recurrence_rule_test.dart test/domain/plan_occurrence_expander_test.dart test/domain/plan_item_split_test.dart test/domain/timeline_layout_test.dart test/domain/occurrence_packing_test.dart test/domain/quick_schedule_parser_test.dart test/domain/plan_reminder_planner_test.dart test/features/schedule test/app/notification_bootstrap_test.dart` | 全量非 Golden + Golden | `schedule_golden_test` |
 | journal | `flutter test test/domain/journal_*_test.dart test/features/journal test/data/journal_repository_test.dart` | 全量非 Golden + Golden | `passport_golden_test`；3 个手动预览见 §4 |
+| archive | `flutter test test/domain/archive_analytics_test.dart test/features/archive`；`dart run tool/check_layers.dart` | 全量非 Golden + Golden | 领域口径/widget 交互/模拟数据；`locale_golden_test` 的 archive 基准（四语言 + 2.0× 字号） |
 | party | `flutter test test/features/party test/shared/party_*_test.dart test/domain/party_model_test.dart` | 全量非 Golden | 合影/队友标记 |
 | focus_session | `flutter test test/features/focus_session test/domain/focus_timer_engine_test.dart test/domain/settlement_engine_test.dart test/domain/trek_progress_engine_test.dart test/data/focus_store_test.dart` | 全量非 Golden + Golden | 快照/结算链路 |
 | settlement | `flutter test test/features/settlement test/domain/settlement_engine_test.dart test/shared/poster_actions_test.dart` | 全量非 Golden + Golden | 海报 `visual_baseline_test` |

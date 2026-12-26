@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FocusTrail · 足迹页改版提案</title>
+<style>
+:root{
+  --page-bg:#f0f0ed;
+  --page-ink:#111112;
+  --page-ink2:#55555b;
+  --page-muted:#7d7d84;
+  --page-line:rgba(17,17,18,.09);
+  --sans:"Plus Jakarta Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono","SFMono-Regular",Consolas,ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--sans);
+  color:var(--page-ink);
+  background-color:var(--page-bg);
+  background-image:linear-gradient(rgba(0,0,0,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.022) 1px,transparent 1px);
+  background-size:28px 28px;
+  min-height:100vh;
+}
+button{font-family:inherit;}
+button:focus-visible{outline:2px solid var(--page-ink);outline-offset:2px;}
+
+/* ---------- page chrome ---------- */
+.topbar{
+  position:sticky;top:0;z-index:80;
+  display:flex;align-items:center;gap:14px;
+  padding:15px 30px;
+  background:rgba(240,240,237,.86);
+  backdrop-filter:blur(18px) saturate(1.3);
+  border-bottom:1px solid var(--page-line);
+}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.03em;white-space:nowrap;}
+.brand em{font-style:normal;font-weight:500;font-size:12.5px;color:var(--page-muted);margin-left:10px;letter-spacing:0;}
+.topbar .meta{margin-left:auto;font-size:11.5px;color:var(--page-muted);white-space:nowrap;font-family:var(--mono);}
+.stage{display:flex;align-items:flex-start;gap:44px;max-width:1220px;margin:0 auto;padding:30px 30px 80px;}
+.preview-col{flex:0 0 auto;width:390px;position:sticky;top:82px;display:flex;flex-direction:column;align-items:center;}
+.preview-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;}
+.scenario-group{display:flex;align-items:center;gap:4px;padding:4px;border-radius:12px;background:rgba(17,17,18,.055);flex-wrap:wrap;}
+.scenario-btn{
+  appearance:none;border:0;background:transparent;color:var(--page-ink2);
+  font-size:12px;font-weight:600;height:30px;padding:0 10px;border-radius:9px;cursor:pointer;
+  transition:background .16s ease,color .16s ease,box-shadow .16s ease;white-space:nowrap;
+}
+.scenario-btn:hover{color:var(--page-ink);}
+.scenario-btn.on{background:#fff;color:var(--page-ink);box-shadow:0 1px 4px rgba(0,0,0,.09);}
+.theme-toggle{
+  appearance:none;border:1px solid var(--page-line);background:rgba(255,255,255,.62);
+  color:var(--page-ink);width:38px;height:38px;padding:0;border-radius:11px;cursor:pointer;flex:0 0 auto;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:600;white-space:nowrap;
+  transition:background .16s ease,transform .16s ease;
+}
+.theme-toggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.theme-toggle:hover{background:#fff;transform:translateY(-1px);}
+.theme-toggle svg{width:15px;height:15px;}
+.phone-caption{margin-top:14px;text-align:center;font-size:11.5px;color:var(--page-muted);line-height:1.6;}
+
+/* ---------- phone shell ---------- */
+.phone{
+  --canvas:#F6F6F4;--surface:#FFFFFF;--elev:#ECECE8;--ink:#111112;--ink2:#5C5C62;--muted:#6E6E76;
+  --hair:rgba(17,17,18,.10);--hair2:rgba(17,17,18,.16);--cta:#141416;--cta-ink:#F8F8F6;
+  --track:#ECECE8;--bar-rgb:17,17,18;--nav-bg:rgba(255,255,255,.90);--scrim:rgba(0,0,0,.32);
+  --sheet:#FFFFFF;--card-shadow:0 4px 18px rgba(11,11,12,.03);
+  position:relative;width:390px;height:844px;border-radius:48px;overflow:hidden;isolation:isolate;
+  background:var(--canvas);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.55;
+  box-shadow:0 0 0 1px rgba(0,0,0,.08),0 0 0 9px #fff,0 0 0 10px rgba(0,0,0,.06),0 34px 80px rgba(20,20,22,.20);
+  transition:background .25s ease,color .25s ease;
+}
+.phone[data-theme="dark"]{
+  --canvas:#0A0A0B;--surface:#131315;--elev:#1C1C20;--ink:#F5F5F3;--ink2:#B9B9C0;--muted:#92929B;
+  --hair:rgba(255,255,255,.10);--hair2:rgba(255,255,255,.17);--cta:#F5F5F3;--cta-ink:#0A0A0B;
+  --track:#1C1C20;--bar-rgb:245,245,243;--nav-bg:rgba(19,19,21,.90);--scrim:rgba(0,0,0,.58);
+  --sheet:#151517;--card-shadow:none;
+}
+.phone button{font-family:var(--sans);}
+.phone button:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+
+.statusbar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 25px;position:relative;z-index:30;color:var(--ink);}
+.statusbar .time{font-size:13px;font-weight:650;letter-spacing:.01em;font-variant-numeric:tabular-nums;}
+.status-right{display:flex;align-items:center;gap:6px;}
+.status-right svg{display:block;color:var(--ink);}
+
+.app-scroll{position:absolute;left:0;right:0;top:44px;bottom:0;overflow-y:auto;overscroll-behavior:contain;background:var(--canvas);scrollbar-width:none;-ms-overflow-style:none;}
+.app-scroll::-webkit-scrollbar{display:none;}
+#appContent{min-height:100%;}
+.app-content{padding:12px 18px 120px;}
+.app-content.is-first{display:flex;flex-direction:column;min-height:100%;padding-bottom:108px;}
+
+.nav-fade{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(to top,var(--canvas) 36%,rgba(0,0,0,0));pointer-events:none;z-index:18;}
+.bottomnav{
+  position:absolute;left:16px;right:16px;bottom:14px;height:64px;border-radius:999px;z-index:20;
+  background:var(--nav-bg);backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--hair);
+  box-shadow:0 12px 30px rgba(0,0,0,.10);display:flex;align-items:center;justify-content:space-between;padding:6px 8px;
+}
+.nav-item{
+  appearance:none;border:0;background:none;color:var(--ink2);height:52px;min-width:0;
+  display:flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;cursor:pointer;
+  font-size:12.5px;font-weight:650;padding:0;transition:background .16s ease,color .16s ease;flex:1;
+}
+.nav-item svg{width:20px;height:20px;flex:0 0 auto;}
+.nav-item.active{flex:0 0 auto;padding:0 18px;background:var(--elev);color:var(--ink);}
+.nav-item:not(.active):hover{color:var(--ink);}
+
+.phone-overlay{position:absolute;inset:0;z-index:40;pointer-events:none;}
+.phone-overlay.open{pointer-events:auto;}
+.sheet-backdrop{position:absolute;inset:0;background:var(--scrim);animation:fadeIn .2s ease;}
+.sheet{
+  position:absolute;left:0;right:0;bottom:0;max-height:79%;background:var(--sheet);
+  border-radius:26px 26px 0 0;box-shadow:0 -18px 50px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;overflow:hidden;animation:sheetUp .28s cubic-bezier(.2,.8,.2,1);
+}
+.sheet-handle{width:38px;height:4px;border-radius:99px;background:var(--hair2);margin:9px auto 4px;flex:0 0 auto;}
+.sheet-head{display:flex;align-items:flex-start;gap:12px;padding:10px 18px 14px;flex:0 0 auto;}
+.sheet-head h2{font-size:18px;font-weight:650;margin:0;letter-spacing:-.01em;line-height:1.35;color:var(--ink);}
+.sheet-head p{font-size:12px;color:var(--muted);margin:4px 0 0;line-height:1.5;}
+.sheet-close{width:38px;height:38px;border-radius:50%;border:1px solid var(--hair);background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;flex:0 0 auto;cursor:pointer;margin-left:auto;}
+.sheet-close svg{width:17px;height:17px;}
+.sheet-body{overflow-y:auto;padding:0 18px 28px;border-top:1px solid var(--hair);scrollbar-width:thin;}
+.sheet-group{padding-top:14px;}
+.sheet-group + .sheet-group{margin-top:8px;border-top:1px solid var(--hair);}
+.sheet-day{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:5px;}
+.sheet-day b{font-size:12.5px;font-weight:650;color:var(--ink);}
+.sheet-day span{font-family:var(--mono);font-size:11px;color:var(--muted);}
+.rec{display:flex;align-items:center;gap:11px;padding:9px 0;}
+.rec + .rec{border-top:1px solid var(--hair);}
+.rec-ico{width:36px;height:36px;border-radius:11px;background:var(--elev);display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:var(--ink);}
+.rec-ico svg{width:16px;height:16px;}
+.rec-main{flex:1;min-width:0;}
+.rec-main b{display:block;font-size:13px;font-weight:650;line-height:1.4;color:var(--ink);}
+.rec-main span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45;}
+.rec-dur{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;}
+.sheet-empty{padding:28px 0 18px;text-align:center;font-size:13px;color:var(--muted);line-height:1.7;}
+
+.toast{
+  position:absolute;left:50%;bottom:98px;transform:translate(-50%,10px);
+  background:var(--cta);color:var(--cta-ink);font-size:12.5px;font-weight:550;
+  padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;z-index:60;white-space:nowrap;max-width:calc(100% - 36px);overflow:hidden;text-overflow:ellipsis;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ---------- page header & controls ---------- */
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:4px;border-radius:12px;}
+.page-title{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.03em;color:var(--ink);}
+.page-date{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);white-space:nowrap;padding-bottom:4px;font-variant-numeric:tabular-nums;}
+.page-date svg{width:13px;height:13px;flex:0 0 auto;opacity:.85;}
+
+.seg{display:flex;gap:3px;padding:3px;margin-top:14px;border-radius:14px;background:var(--elev);}
+.seg-btn{
+  appearance:none;border:0;background:transparent;flex:1;height:40px;border-radius:11px;cursor:pointer;
+  font-size:13.5px;font-weight:600;color:var(--ink2);transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+}
+.seg-btn.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 6px rgba(0,0,0,.08);}
+.phone[data-theme="dark"] .seg-btn.on{box-shadow:0 1px 0 rgba(255,255,255,.04);}
+
+/* period navigator & back-to-current */
+.page-head-back{
+  appearance:none;border:0;background:var(--elev);color:var(--ink);height:36px;padding:0 12px;border-radius:10px;
+  font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;flex:0 0 auto;
+}
+.page-head-back:hover{background:rgba(var(--bar-rgb),.09);}
+.period-nav{display:flex;align-items:center;gap:8px;margin-top:10px;}
+.p-nav-btn{
+  appearance:none;border:1px solid var(--hair);background:var(--surface);color:var(--ink);
+  width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;flex:0 0 auto;
+}
+.p-nav-btn svg{width:18px;height:18px;}
+.p-nav-btn:disabled{opacity:.35;cursor:default;}
+.p-nav-center{
+  appearance:none;border:1px solid var(--hair);background:var(--surface);color:var(--ink);
+  flex:1;min-width:0;height:44px;border-radius:12px;padding:0 12px;cursor:pointer;
+  display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;
+}
+.p-nav-center svg{width:15px;height:15px;flex:0 0 auto;color:var(--ink2);}
+.p-nav-center span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;}
+
+/* date / range picker sheet */
+.picker-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 10px;}
+.picker-arrow{
+  appearance:none;border:0;background:transparent;color:var(--ink);width:44px;height:44px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;
+}
+.picker-arrow:disabled{opacity:.3;cursor:default;}
+.picker-arrow svg{width:18px;height:18px;}
+.picker-month{font-size:14px;font-weight:650;color:var(--ink);}
+.picker-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:11px;color:var(--muted);}
+.picker-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:6px;}
+.picker-day{
+  appearance:none;border:1px solid transparent;background:transparent;color:var(--ink);
+  height:42px;border-radius:10px;font-size:13px;font-weight:550;cursor:pointer;font-variant-numeric:tabular-nums;
+}
+.picker-day:hover:not(:disabled){background:var(--elev);}
+.picker-day:disabled{opacity:.28;cursor:default;}
+.picker-day.is-today{border-color:var(--ink);}
+.picker-day.is-on{background:var(--cta);color:var(--cta-ink);border-color:transparent;}
+.picker-day.is-in{background:rgba(var(--bar-rgb),.12);}
+.picker-quick{display:flex;gap:8px;align-items:center;margin-top:14px;}
+.picker-chip{
+  appearance:none;border:0;background:var(--elev);color:var(--ink);height:40px;padding:0 12px;border-radius:10px;
+  font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;
+}
+.picker-chip.ghost{background:transparent;color:var(--ink2);margin-left:auto;}
+.picker-hint{margin-top:10px;font-size:12px;color:var(--ink2);}
+.picker-confirm{
+  appearance:none;border:0;background:var(--cta);color:var(--cta-ink);height:44px;border-radius:12px;
+  margin-top:12px;width:100%;font-size:13.5px;font-weight:650;cursor:pointer;
+}
+.picker-confirm:disabled{background:var(--elev);color:var(--muted);cursor:default;}
+
+.filter-state{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;
+  min-height:42px;padding:0 6px 0 12px;border-radius:12px;background:var(--elev);color:var(--ink);
+}
+.fs-left{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;min-width:0;}
+.fs-left svg{width:14px;height:14px;flex:0 0 auto;}
+.fs-left span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.fs-clear{
+  appearance:none;border:0;background:transparent;color:var(--ink2);cursor:pointer;height:34px;padding:0 8px;
+  border-radius:9px;display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;flex:0 0 auto;
+}
+.fs-clear:hover{background:rgba(var(--bar-rgb),.07);color:var(--ink);}
+.fs-clear svg{width:12px;height:12px;}
+
+/* ---------- hero ---------- */
+.hero{margin-top:20px;border-radius:14px;}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.hero-label{font-size:13px;font-weight:550;color:var(--ink2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.hero-delta{display:inline-flex;align-items:center;gap:3px;font-family:var(--mono);font-size:11.5px;font-weight:500;white-space:nowrap;flex:0 0 auto;}
+.hero-delta svg{width:12px;height:12px;}
+.hero-delta.up{color:var(--ink);}
+.hero-delta.down,.hero-delta.flat{color:var(--muted);}
+.hero-total{display:flex;align-items:baseline;gap:2px;margin-top:9px;color:var(--ink);}
+.hero-total b{font-family:var(--mono);font-size:43px;line-height:1.05;font-weight:600;letter-spacing:-.045em;font-variant-numeric:tabular-nums;}
+.hero-total .unit{font-size:14px;font-weight:550;color:var(--ink2);margin:0 4px 0 2px;}
+.hero-meta{margin-top:7px;font-size:13px;color:var(--ink2);line-height:1.5;}
+.hero-insight{display:flex;align-items:flex-start;gap:7px;margin-top:13px;font-size:13px;line-height:1.65;color:var(--ink);}
+.hero-insight svg{width:15px;height:15px;flex:0 0 auto;margin-top:3px;opacity:.9;}
+.hero-insight b{font-weight:650;}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;padding-top:15px;border-top:1px solid var(--hair);}
+.hero-stat{min-width:0;}
+.hero-stat span{display:block;font-size:11.5px;color:var(--muted);line-height:1.45;white-space:nowrap;}
+.hero-stat b{display:block;margin-top:4px;font-family:var(--mono);font-size:16.5px;font-weight:600;color:var(--ink);line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.hero-stat small{font-family:var(--sans);font-size:10.5px;font-weight:500;color:var(--ink2);margin-left:2px;}
+.records-link{
+  appearance:none;border:0;background:transparent;width:100%;min-height:46px;margin-top:10px;padding:0 2px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--hair);
+  color:var(--ink);font-size:13px;font-weight:650;cursor:pointer;
+}
+.records-link svg{width:15px;height:15px;flex:0 0 auto;transition:transform .16s ease;}
+.records-link:hover svg{transform:translateX(3px);}
+
+/* ---------- cards ---------- */
+.card{margin-top:14px;padding:18px;border-radius:20px;background:var(--surface);border:1px solid var(--hair);box-shadow:var(--card-shadow);}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+.card-title{font-size:16px;font-weight:650;letter-spacing:-.01em;line-height:1.35;color:var(--ink);}
+.card-sub{margin-top:4px;font-size:12px;line-height:1.5;color:var(--muted);}
+
+/* trend */
+.chart-meta{margin-top:12px;min-height:18px;font-size:12px;line-height:1.5;color:var(--ink2);transition:color .16s ease;}
+.chart-meta.is-selected{color:var(--ink);font-weight:550;}
+.trend-chart{height:158px;display:flex;align-items:stretch;gap:2px;margin-top:4px;border-bottom:1px solid var(--hair);}
+.trend-chart.is-dense{gap:1px;}
+.bar-col{appearance:none;border:0;background:transparent;flex:1;min-width:0;height:100%;position:relative;cursor:pointer;padding:0;}
+.bar-track{position:absolute;left:2px;right:2px;top:22px;bottom:0;display:flex;align-items:flex-end;justify-content:center;}
+.is-dense .bar-track{left:1px;right:1px;}
+.bar{
+  width:100%;max-width:26px;min-height:2px;border-radius:7px 7px 3px 3px;
+  background:rgba(var(--bar-rgb),.22);transition:height .26s cubic-bezier(.2,.8,.2,1),background .18s ease;
+}
+.bar-col.is-current .bar{background:rgba(var(--bar-rgb),.38);}
+.bar-col.is-highlight .bar{background:rgb(var(--bar-rgb));}
+.bar-col.is-zero .bar{background:rgba(var(--bar-rgb),.10);}
+.bar-col:hover .bar{background:rgba(var(--bar-rgb),.46);}
+.bar-col.is-highlight:hover .bar{background:rgb(var(--bar-rgb));}
+.bar-val{
+  position:absolute;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:10px;font-weight:600;
+  line-height:1.2;color:var(--ink);background:var(--surface);padding:1px 3px;border-radius:4px;pointer-events:none;white-space:nowrap;
+}
+.bar-col.edge-l .bar-val{left:0;transform:none;}
+.bar-col.edge-r .bar-val{left:auto;right:0;transform:none;}
+.trend-axis{display:flex;gap:2px;margin-top:8px;}
+.trend-axis.is-dense{gap:1px;}
+.trend-axis span{flex:1;text-align:center;font-size:10.5px;line-height:1.4;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.trend-axis span.is-on{color:var(--ink);font-weight:650;}
+.trend-axis.day-axis{position:relative;display:block;height:15px;margin-top:8px;}
+.trend-axis.day-axis span{position:absolute;top:0;left:0;flex:none;transform:translateX(-50%);text-align:left;}
+.trend-axis.day-axis span:first-child{transform:none;}
+.trend-axis.day-axis span:last-child{transform:translateX(-100%);}
+
+/* tag allocation */
+.tag-list{margin-top:8px;display:flex;flex-direction:column;gap:2px;}
+.tag-row{appearance:none;border:0;background:transparent;color:var(--ink);width:100%;display:block;text-align:left;padding:9px 8px 10px;border-radius:12px;cursor:pointer;transition:background .16s ease;}
+.tag-row:hover{background:var(--canvas);}
+.tag-row.is-on{background:var(--elev);}
+.tag-row-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+.tag-name{display:inline-flex;align-items:center;gap:7px;min-width:0;font-size:13.5px;font-weight:650;color:var(--ink);white-space:nowrap;}
+.tag-dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto;background:rgba(var(--bar-rgb),var(--alpha));}
+.tag-row.is-on .tag-dot{background:rgb(var(--bar-rgb));}
+.tag-val{font-family:var(--mono);font-size:11.5px;color:var(--ink2);white-space:nowrap;flex:0 0 auto;font-variant-numeric:tabular-nums;}
+.tag-track{display:block;height:4px;border-radius:99px;background:rgba(var(--bar-rgb),.07);margin-top:8px;overflow:hidden;}
+.tag-fill{display:block;height:100%;border-radius:99px;background:rgba(var(--bar-rgb),var(--alpha));transition:width .3s ease;}
+.tag-row.is-on .tag-fill{background:rgb(var(--bar-rgb));}
+
+/* hourly */
+.hour-chart{height:84px;display:flex;align-items:flex-end;gap:2px;margin-top:16px;}
+.hour-col{flex:1;height:100%;display:flex;align-items:flex-end;padding:0 1px;}
+.hour-bar{width:100%;min-height:3px;border-radius:4px 4px 2px 2px;background:rgba(var(--bar-rgb),.22);transition:height .26s ease,background .18s ease;}
+.hour-col.is-peak .hour-bar{background:rgb(var(--bar-rgb));}
+.hour-col.is-zero .hour-bar{background:rgba(var(--bar-rgb),.09);}
+.hour-axis{position:relative;height:16px;margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--muted);}
+.hour-axis span{position:absolute;top:0;left:0;transform:translateX(-50%);white-space:nowrap;}
+.hour-axis span:first-child{transform:none;}
+.hour-axis span:last-child{transform:translateX(-100%);}
+.hour-note{display:flex;align-items:flex-start;gap:9px;margin-top:14px;padding-top:13px;border-top:1px solid var(--hair);}
+.hour-note svg{width:15px;height:15px;flex:0 0 auto;margin-top:2px;color:var(--ink);}
+.hour-note b{display:block;font-size:13px;font-weight:650;line-height:1.45;color:var(--ink);}
+.hour-note span{display:block;font-size:11.5px;line-height:1.5;color:var(--muted);margin-top:3px;}
+
+/* long-term scope + heatmap */
+.scope-divider{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:24px 2px 0;padding-top:18px;border-top:1px solid var(--hair);border-radius:8px;}
+.scope-kicker{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--ink);white-space:nowrap;}
+.scope-note{font-size:11.5px;color:var(--muted);text-align:right;line-height:1.45;}
+.heat-layout{display:flex;gap:8px;margin-top:15px;}
+.heat-weekdays{width:12px;flex:0 0 auto;padding-top:20px;display:grid;grid-template-rows:repeat(7,1fr);gap:4px;font-size:9.5px;line-height:1;color:var(--muted);text-align:center;}
+.heat-weekdays span{display:flex;align-items:center;justify-content:center;}
+.heat-main{flex:1;min-width:0;}
+.heat-months{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;height:14px;margin-bottom:6px;}
+.heat-months span{font-size:10px;line-height:14px;color:var(--muted);white-space:nowrap;overflow:visible;}
+.heat-grid{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;}
+.heat-cell{appearance:none;border:0;padding:0;width:100%;aspect-ratio:1/1;border-radius:4px;background:rgba(var(--bar-rgb),.07);cursor:pointer;position:relative;transition:transform .12s ease,outline-color .12s ease;}
+.heat-cell.l1{background:rgba(var(--bar-rgb),.20);}
+.heat-cell.l2{background:rgba(var(--bar-rgb),.40);}
+.heat-cell.l3{background:rgba(var(--bar-rgb),.64);}
+.heat-cell.l4{background:rgb(var(--bar-rgb));}
+.heat-cell.future{opacity:.28;cursor:default;pointer-events:none;}
+.heat-cell:hover{transform:scale(1.18);z-index:3;}
+.heat-cell.today::after{content:"";position:absolute;inset:-3px;border:1px solid var(--ink);border-radius:6px;opacity:.32;pointer-events:none;}
+.heat-cell.selected{outline:2px solid var(--ink);outline-offset:1px;z-index:2;}
+.heat-cell.selected::after{display:none;}
+.heat-legend{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:10px;font-size:10.5px;color:var(--muted);}
+.heat-legend i{display:block;width:10px;height:10px;border-radius:3px;background:rgba(var(--bar-rgb),.07);}
+.heat-legend i.l1{background:rgba(var(--bar-rgb),.20);}
+.heat-legend i.l2{background:rgba(var(--bar-rgb),.40);}
+.heat-legend i.l3{background:rgba(var(--bar-rgb),.64);}
+.heat-legend i.l4{background:rgb(var(--bar-rgb));}
+.day-detail{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:9px;border-top:1px solid var(--hair);min-height:54px;}
+.day-detail-text{font-size:12px;line-height:1.55;color:var(--ink2);min-width:0;}
+.day-detail-text b{color:var(--ink);font-weight:650;}
+.day-detail-btn{
+  appearance:none;border:0;background:var(--elev);color:var(--ink);height:40px;padding:0 12px;border-radius:11px;
+  display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:650;cursor:pointer;flex:0 0 auto;white-space:nowrap;
+}
+.day-detail-btn svg{width:13px;height:13px;}
+.day-detail-btn:hover{filter:brightness(.97);}
+
+/* empty states */
+.empty-card{margin-top:14px;padding:28px 22px 24px;border-radius:20px;background:var(--surface);border:1px solid var(--hair);box-shadow:var(--card-shadow);text-align:center;}
+.empty-ico{width:52px;height:52px;border-radius:17px;background:var(--elev);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:var(--ink);}
+.empty-ico svg{width:23px;height:23px;}
+.empty-card h2{font-size:17px;font-weight:650;line-height:1.45;letter-spacing:-.01em;color:var(--ink);margin:0 0 7px;}
+.empty-card p{font-size:13px;line-height:1.7;color:var(--ink2);max-width:272px;margin:0 auto;}
+.empty-actions{display:flex;gap:10px;margin-top:20px;}
+.btn{appearance:none;height:46px;border-radius:13px;border:1px solid transparent;padding:0 14px;flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:650;cursor:pointer;transition:transform .14s ease,opacity .14s ease,background .14s ease;white-space:nowrap;}
+.btn:active{transform:scale(.985);}
+.btn-primary{background:var(--cta);color:var(--cta-ink);}
+.btn-primary:hover{opacity:.92;}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--hair2);}
+.btn-ghost:hover{background:var(--canvas);}
+
+/* first run */
+.first-run-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 4px 22px;text-align:center;border-radius:16px;}
+.fr-art{width:248px;height:148px;color:var(--ink);display:block;margin-bottom:2px;}
+.fr-kicker{font-size:11.5px;font-weight:650;letter-spacing:.16em;color:var(--muted);margin-top:2px;}
+.fr-title{font-size:23px;font-weight:700;letter-spacing:-.02em;line-height:1.35;color:var(--ink);margin:8px 0 8px;}
+.fr-desc{font-size:13.5px;line-height:1.75;color:var(--ink2);max-width:282px;}
+.fr-cta{
+  appearance:none;border:0;margin-top:22px;height:48px;padding:0 26px;border-radius:14px;background:var(--cta);color:var(--cta-ink);
+  display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:650;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.14);
+  transition:transform .15s ease,opacity .15s ease;
+}
+.fr-cta:hover{transform:translateY(-1px);opacity:.94;}
+.fr-cta svg{width:16px;height:16px;}
+.fr-preview{width:100%;max-width:304px;margin-top:28px;padding-top:8px;border-top:1px solid var(--hair);text-align:left;}
+.fr-preview-title{font-size:11.5px;color:var(--muted);padding:4px 2px 2px;line-height:1.5;}
+.fr-row{display:flex;align-items:center;gap:12px;min-height:46px;padding:7px 2px;}
+.fr-row + .fr-row{border-top:1px solid var(--hair);}
+.fr-thumb{width:48px;height:30px;border-radius:9px;background:var(--elev);display:flex;align-items:center;justify-content:center;flex:0 0 auto;padding:0 6px;color:var(--ink);}
+.fr-thumb.bars{align-items:flex-end;gap:2px;padding-top:7px;padding-bottom:6px;}
+.fr-thumb.bars i{display:block;width:3px;border-radius:1px;background:currentColor;}
+.fr-thumb.stack{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;}
+.fr-thumb.stack i{display:block;height:3px;border-radius:2px;background:currentColor;}
+.fr-thumb.dots{display:grid;grid-template-columns:repeat(5,4px);grid-template-rows:repeat(2,4px);gap:3px;align-content:center;justify-content:center;}
+.fr-thumb.dots i{display:block;width:4px;height:4px;border-radius:1px;background:currentColor;}
+.fr-label{font-size:13px;font-weight:600;color:var(--ink);}
+
+/* annotation flash */
+.note-flash{animation:noteFlash 1.25s ease;}
+@keyframes noteFlash{
+  0%{outline:2px solid rgba(var(--bar-rgb),0);outline-offset:2px;}
+  18%{outline:2px solid rgba(var(--bar-rgb),.48);outline-offset:3px;}
+  100%{outline:2px solid rgba(var(--bar-rgb),0);outline-offset:3px;}
+}
+@keyframes sheetUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* ---------- brief panel ---------- */
+.brief{flex:1;min-width:0;max-width:640px;}
+.brief-kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--page-muted);}
+.brief h1{margin-top:10px;font-size:31px;line-height:1.3;font-weight:750;letter-spacing:-.035em;color:var(--page-ink);}
+.brief .lead{margin-top:14px;font-size:14.5px;line-height:1.8;color:var(--page-ink2);max-width:590px;}
+.answer-card{margin-top:22px;padding:18px;border-radius:18px;background:rgba(255,255,255,.72);border:1px solid var(--page-line);box-shadow:0 10px 30px rgba(20,20,22,.04);}
+.answer-card h2,.section-title{font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--page-ink);}
+.answer-card h2{margin-bottom:12px;}
+.answer-row{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;padding:10px 0;}
+.answer-row + .answer-row{border-top:1px solid var(--page-line);}
+.tag-now,.tag-new{font-size:10.5px;font-weight:700;height:22px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;margin-top:1px;letter-spacing:.02em;}
+.tag-now{background:rgba(17,17,18,.06);color:var(--page-muted);}
+.tag-new{background:#141416;color:#fff;}
+.answer-row b{display:block;font-size:13.5px;font-weight:650;line-height:1.55;}
+.answer-row span{display:block;font-size:12.5px;line-height:1.7;color:var(--page-ink2);margin-top:2px;}
+.answer-note{margin-top:10px;padding-top:11px;border-top:1px dashed var(--page-line);font-size:12px;line-height:1.7;color:var(--page-muted);}
+
+.brief-section{margin-top:34px;}
+.brief-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;}
+.brief-section-head span{font-size:11.5px;color:var(--page-muted);white-space:nowrap;}
+.change-list{display:flex;flex-direction:column;gap:4px;}
+.change-item{
+  appearance:none;border:1px solid transparent;background:transparent;width:100%;text-align:left;cursor:pointer;
+  display:grid;grid-template-columns:28px 1fr;gap:11px;align-items:start;padding:11px 10px;border-radius:14px;
+  transition:background .16s ease,border-color .16s ease,transform .16s ease;
+}
+.change-item:hover{background:rgba(255,255,255,.7);border-color:var(--page-line);transform:translateX(2px);}
+.change-num{width:25px;height:25px;border-radius:8px;background:#141416;color:#fff;font-family:var(--mono);font-size:10.5px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.change-item b{display:block;font-size:13.5px;font-weight:650;line-height:1.5;color:var(--page-ink);}
+.change-item span{display:block;font-size:12.5px;line-height:1.7;color:var(--page-ink2);margin-top:3px;}
+.change-item code{font-family:var(--mono);font-size:11.5px;background:rgba(17,17,18,.055);padding:1px 5px;border-radius:5px;color:var(--page-ink);}
+.change-hint{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--page-muted);margin-top:8px;padding-left:12px;}
+.change-hint svg{width:13px;height:13px;}
+
+.lens-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;}
+.lens{padding:13px 0 14px;border-top:1px solid var(--page-line);}
+.lens b{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:650;color:var(--page-ink);}
+.lens b i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--page-ink);flex:0 0 auto;}
+.lens p{margin-top:5px;font-size:12.5px;line-height:1.72;color:var(--page-ink2);}
+
+.plan-list{display:flex;flex-direction:column;gap:10px;}
+.plan-item{display:grid;grid-template-columns:34px 1fr;gap:11px;padding:13px 14px;border-radius:15px;background:rgba(255,255,255,.58);border:1px solid var(--page-line);}
+.plan-badge{width:30px;height:30px;border-radius:9px;background:var(--page-ink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11.5px;font-weight:600;}
+.plan-item b{display:block;font-size:13.5px;font-weight:650;line-height:1.5;}
+.plan-item span{display:block;font-size:12.5px;line-height:1.72;color:var(--page-ink2);margin-top:3px;}
+.plan-item em{font-style:normal;color:var(--page-ink);font-weight:600;}
+
+.questions{margin-top:12px;padding:16px 18px;border-radius:16px;background:#141416;color:#f5f5f3;}
+.questions h3{font-size:13.5px;font-weight:650;margin-bottom:8px;}
+.questions ol{padding-left:18px;display:flex;flex-direction:column;gap:7px;}
+.questions li{font-size:12.5px;line-height:1.72;color:rgba(245,245,243,.82);}
+.questions li b{color:#fff;font-weight:600;}
+.brief-foot{margin-top:16px;font-size:11.5px;line-height:1.7;color:var(--page-muted);}
+
+@media (max-width:1080px){
+  .stage{flex-direction:column;align-items:center;gap:34px;padding:24px 18px 70px;}
+  .preview-col{position:static;width:auto;max-width:100%;}
+  .preview-bar{width:390px;max-width:100%;margin-left:auto;margin-right:auto;}
+  .brief{max-width:720px;width:100%;}
+  .topbar{padding:14px 18px;}
+  .brand em{display:none;}
+}
+@media (max-width:520px){
+  .stage{padding:18px 10px 60px;gap:28px;}
+  .preview-col{width:100%;}
+  .preview-bar{width:100%;flex-wrap:wrap;justify-content:center;}
+  .scenario-group{justify-content:center;}
+  .phone{width:calc(100vw - 34px);height:812px;border-radius:42px;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 0 0 6px #fff,0 0 0 7px rgba(0,0,0,.06),0 26px 60px rgba(20,20,22,.18);}
+  .brief h1{font-size:26px;}
+  .lens-grid{grid-template-columns:1fr;}
+  .brief .lead{font-size:14px;}
+  .topbar .meta{font-size:10.5px;}
+  .hero-total b{font-size:39px;}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">FocusTrail<em>足迹页 · 改版提案</em></div>
+  <div class="meta">交互原型 v1 · 2026.12.26</div>
+</header>
+
+<main class="stage">
+  <section class="preview-col" aria-label="可交互手机预览">
+    <div class="preview-bar">
+      <div class="scenario-group" role="group" aria-label="演示场景">
+        <button type="button" class="scenario-btn" data-scenario="first">首次使用</button>
+        <button type="button" class="scenario-btn on" data-scenario="week">本周有记录</button>
+        <button type="button" class="scenario-btn" data-scenario="todayEmpty">今日无记录</button>
+        <button type="button" class="scenario-btn" data-scenario="filteredEmpty">筛选为空</button>
+      </div>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换到深色预览">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <span id="themeLabel">深色预览</span>
+      </button>
+    </div>
+
+    <div class="phone" id="phone" data-theme="light">
+      <div class="statusbar" aria-hidden="true">
+        <span class="time">9:41</span>
+        <span class="status-right">
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="2.6" height="4" rx=".8"/><rect x="4.2" y="5" width="2.6" height="6" rx=".8"/><rect x="8.4" y="2.6" width="2.6" height="8.4" rx=".8"/><rect x="12.6" y="0" width="2.6" height="11" rx=".8"/></svg>
+          <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1 3.8a9.4 9.4 0 0 1 13 0"/><path d="M3.5 6.4a5.8 5.8 0 0 1 8 0"/><circle cx="7.5" cy="9.2" r="1" fill="currentColor" stroke="none"/></svg>
+          <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x=".7" y=".7" width="20" height="10.6" rx="3.2" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.5" width="15" height="7" rx="1.8" fill="currentColor"/><path d="M22.3 4v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+      </div>
+
+      <div class="app-scroll" id="appScroll">
+        <div id="appContent"></div>
+      </div>
+
+      <div class="nav-fade" aria-hidden="true"></div>
+      <nav class="bottomnav" aria-label="主导航">
+        <button type="button" class="nav-item" data-action="nav" data-tab="home" aria-label="旅程">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5.2-5 1.8 2-5.2 5-1.8Z"/></svg>
+        </button>
+        <button type="button" class="nav-item" data-action="nav" data-tab="explore" aria-label="探索">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        </button>
+        <button type="button" class="nav-item" data-action="nav" data-tab="schedule" aria-label="日程">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14h2M14 14h2M8 17h2"/></svg>
+        </button>
+        <button type="button" class="nav-item" data-action="nav" data-tab="journal" aria-label="旅记">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9.5Z"/><path d="M9.5 21v-6h5v6"/></svg>
+        </button>
+        <button type="button" class="nav-item active" data-action="nav" data-tab="archive" aria-label="足迹" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5 9 11l4 3.5 7.5-8"/><path d="M15 6.5h5.5V12"/></svg>
+          <span>足迹</span>
+        </button>
+      </nav>
+
+      <div class="phone-overlay" id="sheetRoot"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <p class="phone-caption">390 × 844 · 可上下滚动 · 点按筛选 / 柱条 / 日历 / 查看记录</p>
+  </section>
+
+  <aside class="brief">
+    <div class="brief-kicker">REDESIGN PROPOSAL · 足迹页</div>
+    <h1>把数据面板，改成一次<br />看得懂的专注回顾。</h1>
+    <p class="lead">「专注数据」和「专注分析」不是两个模块，只是同一个页面的两个标签。删掉重复的眉题，把大标题收成与底部导航一致的「足迹」；再往下，才是信息层级、空状态和数据口径的问题。</p>
+
+    <section class="answer-card" aria-labelledby="answerTitle">
+      <h2 id="answerTitle">先回答你的问题</h2>
+      <div class="answer-row">
+        <span class="tag-now">现在</span>
+        <div><b>眉题「专注数据」+ 大标题「专注分析」</b><span>底部导航却叫「足迹」。同一页三个名字，空态时还先强调“分析”，但没有任何可分析的内容。</span></div>
+      </div>
+      <div class="answer-row">
+        <span class="tag-new">提案</span>
+        <div><b>删掉「专注数据」，只保留一个标题「足迹」</b><span>不建议两行都裸删：页面会失去锚点。合并成一个标题，与导航同名；日期从描边胶囊改成纯文本，不再伪装成按钮。</span></div>
+      </div>
+      <p class="answer-note">一句话：<b>删掉一个词，而不是删掉标题。</b>如果只想做最小改动，删「专注数据」、把「专注分析」改成「足迹」即可；其余结构问题仍建议一并处理。</p>
+    </section>
+
+    <section class="brief-section" aria-labelledby="changesTitle">
+      <div class="brief-section-head"><h2 class="section-title" id="changesTitle">六个关键改动</h2><span>点任意一条，在左侧定位</span></div>
+      <div class="change-list">
+        <button type="button" class="change-item" data-jump="1">
+          <span class="change-num">01</span>
+          <div><b>一个页面，只叫一个名字</b><span>删眉题「专注数据」，H1 从「专注分析」改为「足迹」。日期改为无描边文本；装饰性图表图标一并移除。</span></div>
+        </button>
+        <button type="button" class="change-item" data-jump="2">
+          <span class="change-num">02</span>
+          <div><b>空态不再摆一排死筛选器</b><span>首次使用没有数据时，隐藏范围与标签筛选、日期和日历；只留一个开始动作，并说明“完成后会得到什么”。有历史但所选区间为空时，给出「查看最近记录」（切到日粒度定位），筛选空给「清除筛选」，而不是只让用户“开始专注”。</span></div>
+        </button>
+        <button type="button" class="change-item" data-jump="3">
+          <span class="change-num">03</span>
+          <div><b>先给结论，再给图表</b><span>去掉卡片外壳和装饰性圆环，用无卡片主总结：总时长、同口径对比、一句“周三最投入”。去掉同一张卡里重复出现的“专注次数”；「零分心」改成明确的「零分心场次 11/13 段」。</span></div>
+        </button>
+        <button type="button" class="change-item" data-jump="4">
+          <span class="change-num">04</span>
+          <div><b>标签筛选只出现一次</b><span>顶部横向胶囊会截断、和下方「专注标签」行做同一件事。删掉胶囊，让「时间去向」的标签行承担筛选；选中后顶部出现可清除状态条，卡片内也有选中反馈。</span></div>
+        </button>
+        <button type="button" class="change-item" data-jump="5">
+          <span class="change-num">05</span>
+          <div><b>分清“本期回顾”和“长期坚持”</b><span>16 周日历锚点跟随所选范围最后一天，注明「截至所选周期」；点格子先选中看摘要，再点按钮开记录，不再用十几像素的格子直接触发弹层。晚于锚点的格子禁用；标签语义按当前语言本地化。</span></div>
+        </button>
+        <button type="button" class="change-item" data-jump="6">
+          <span class="change-num">06</span>
+          <div><b>数据要诚实，图要好读</b><span>对比改成“较上周同期”而不是拿本周 6 天比上周 7 天；「高效窗口」改说「常在几点开始专注」，至少 5 段、跨 3 天才下结论；24 小时图只标 0/6/12/18/23；日视图不再重复两张 24 小时图。</span></div>
+        </button>
+      </div>
+      <div class="change-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        点击条目会在手机预览中定位并高亮对应区域
+      </div>
+    </section>
+
+    <section class="brief-section" aria-labelledby="lensTitle">
+      <div class="brief-section-head"><h2 class="section-title" id="lensTitle">这涉及哪些领域，专业人士会多问什么</h2></div>
+      <div class="lens-grid">
+        <div class="lens"><b><i></i>信息架构</b><p>一个页面一个名字；筛选器只在有内容时出现；把“本期数据”和“长期记录”分组，而不是等权堆卡片。先回答用户来这页要做什么：回顾、找规律、决定下一步。</p></div>
+        <div class="lens"><b><i></i>数据可视化</b><p>先结论后图表；去掉只作装饰的环和重复指标；柱状图给基线、峰值直接标注；24 小时图只留关键刻度。图表不是越多越专业，能读出“所以呢”才有用。</p></div>
+        <div class="lens"><b><i></i>行为科学</b><p>没有“效率”结果数据，就不要叫「高效窗口」，只说“常在几点开始”；小样本明确说“先不急着下结论”；休息日不渲染成失败，对比用中性色，不用红绿评判。</p></div>
+        <div class="lens"><b><i></i>数据分析</b><p>当前日/周/月对「昨日同时段 / 上周同期 / 上月同期」，过去完整周期对完整上一期，自定义区间对紧邻等长前 N 天；日期归属按结束时间、时段按开始小时、活跃日均不是自然日均、标签占比四舍五入后可能不等于 100%。</p></div>
+        <div class="lens"><b><i></i>无障碍与本地化</b><p>筛选胶囊 34px、趋势“查看记录”只有文字热区，都低于 44px；热力格只有约 15px；屏幕阅读器读热力格时用的是未本地化的原始标签名。英文/日文标题更长，删掉眉题反而给本地化留了余量。</p></div>
+        <div class="lens"><b><i></i>增长与留存</b><p>首次空态决定用户会不会完成第一段专注；范围空态要减少死胡同；足迹页移除「年」，改为日/周/月任意锚点 + 2–366 天自定义区间，既能回看上周上月，也能看更长跨度。</p></div>
+      </div>
+    </section>
+
+    <section class="brief-section" aria-labelledby="planTitle">
+      <div class="brief-section-head"><h2 class="section-title" id="planTitle">落地计划：三批，各自可验收、可回滚</h2></div>
+      <div class="plan-list">
+        <div class="plan-item">
+          <span class="plan-badge">A</span>
+          <div><b>结构与空态 <em>· 低风险，先上</em></b><span>改页头（删眉题、标题「足迹」、日期去胶囊）；空态三分类（首次 / 范围空 / 筛选空）；首次隐藏筛选与日期；范围空给下一档出口；日视图隐藏重复的时段卡。</span></div>
+        </div>
+        <div class="plan-item">
+          <span class="plan-badge">B</span>
+          <div><b>主总结与四张卡 <em>· 视觉与交互</em></b><span>无卡片 Hero + 同期对比 + 一句洞察；趋势去掉灰色提示条，改峰值/选中明细；标签筛选收口到「时间去向」；日历移到长期区，改“选中 → 查看记录”。同步拆小 <code>archive_view.dart</code> 的渲染分支。</span></div>
+        </div>
+        <div class="plan-item">
+          <span class="plan-badge">C</span>
+          <div><b>口径、文案与验证 <em>· 需要改引擎与测试</em></b><span>同期窗口（日对昨日同时段、周对上周同期、月对上月同期、自定义对紧邻等长前 N 天）；时段按开始小时、5 段/3 天门槛；24 小时轴刻度；热力格标签本地化。更新四语言 ARB + 伪语言，补 domain/widget 测试与 golden 基准。</span></div>
+        </div>
+      </div>
+      <div class="questions">
+        <h3>已定案的关键细节</h3>
+        <ol>
+          <li><b>标题</b>：用「足迹」统一，删眉题「专注数据」与大标题「专注分析」。</li>
+          <li><b>粒度</b>：日 / 周 / 月 / 自定义四项分段，移除「年」；任意锚点日期 + 2–366 天自定义区间。</li>
+          <li><b>出口</b>：坚持日历锚点跟随所选范围末日；「查看最近记录」切到「日」粒度并定位最近一段符合当前标签的会话。</li>
+        </ol>
+      </div>
+      <p class="brief-foot">说明：本文件是独立 HTML 演示稿，没有改动 Flutter 项目。演示数据为前端生成的确定性示例；「同期对比」「样本门槛」用于展示目标体验，真正落地需要同步改 <code>archive_analytics.dart</code> 与对应测试。</p>
+    </section>
+  </aside>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ---------- constants & date helpers ---------- */
+  const NOW = new Date(2026, 11, 26, 21, 30, 0);
+  const TODAY = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate());
+  const TODAY_KEY = dateKey(TODAY);
+  const HEATMAP_WEEKS = 16;
+  const WEEK_START = startOfWeek(NOW);
+  const HISTORY_START = addDays(WEEK_START, -(HEATMAP_WEEKS - 1) * 7);
+
+  const TAGS = [
+    { id: 'work', name: '深度工作', alpha: 1 },
+    { id: 'study', name: '学业备考', alpha: .72 },
+    { id: 'read', name: '阅读研习', alpha: .55 },
+    { id: 'write', name: '写作创作', alpha: .40 },
+    { id: 'explore', name: '探索复盘', alpha: .30 },
+  ];
+  const TAG_MAP = Object.fromEntries(TAGS.map(t => [t.id, t]));
+  const RANGE_SHORT = { day: '日', week: '周', month: '月', custom: '自定义' };
+  const PERIOD_NAME = { day: '今日', week: '本周', month: '本月', custom: '所选区间' };
+  const COMPARE_NAME = { day: '昨日同时段', week: '上周同期', month: '上月同期' };
+  const WEEKDAY_FULL = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  const WEEKDAY_SHORT = ['日', '一', '二', '三', '四', '五', '六'];
+  const RANGE_ORDER = ['day', 'week', 'month', 'custom'];
+  const MAX_CUSTOM_DAYS = 366;
+  const SCENARIO_DEFAULTS = {
+    first: { range: 'week', tag: 'all' },
+    week: { range: 'week', tag: 'all' },
+    todayEmpty: { range: 'day', tag: 'all' },
+    filteredEmpty: { range: 'day', tag: 'write' },
+  };
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function startOfWeek(d) {
+    const day = startOfDay(d);
+    return addDays(day, -((day.getDay() + 6) % 7));
+  }
+  function dateKey(d) {
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  }
+  function parseKey(key) {
+    const [y, m, d] = key.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  }
+  function fmtMD(d) { return `${d.getMonth() + 1}月${d.getDate()}日`; }
+  function fmtFull(d) { return `${d.getFullYear()}年${fmtMD(d)}`; }
+  function dayDiff(a, b) { return Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 86400000); }
+  function startOfMonth(d) { return new Date(d.getFullYear(), d.getMonth(), 1); }
+  function startOfDayKey(key) { return parseKey(key); }
+  function sum(list, field) { return list.reduce((acc, item) => acc + (item[field] || 0), 0); }
+  function durationText(min) {
+    if (min >= 60) {
+      const h = Math.floor(min / 60), m = min % 60;
+      return m ? `${h} 小时 ${m} 分` : `${h} 小时`;
+    }
+    return `${min} 分钟`;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  /* ---------- inline icons ---------- */
+  const ICON = {
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>',
+    arrowUp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>',
+    arrowDown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg>',
+    arrowRight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c.5 4.6 2.4 6.5 7 7-4.6.5-6.5 2.4-7 7-.5-4.6-2.4-6.5-7-7 4.6-.5 6.5-2.4 7-7Z"/><path d="M19 16.5c.2 1.8.9 2.5 2.7 2.7-1.8.2-2.5.9-2.7 2.7-.2-1.8-.9-2.5-2.7-2.7 1.8-.2 2.5-.9 2.7-2.7Z"/></svg>',
+    filter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V6M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-9"/></svg>',
+  };
+
+  /* ---------- deterministic demo data ---------- */
+  const TAG_CYCLE = ['work', 'study', 'work', 'read', 'study', 'write', 'work', 'read', 'explore', 'study'];
+  const OLD_TARGETS = [165, 75, 0, 110, 140, 0, 95, 0, 60, 150, 0, 80, 125, 0, 45, 105, 145, 0, 70, 130, 0, 90, 0, 120, 55, 0, 100, 155, 0, 75, 0];
+  const MANUAL_WEEK = {
+    0: [['09:10', 50, 'work', 0], ['21:00', 30, 'read', 0]],
+    1: [['08:40', 45, 'study', 0], ['20:10', 45, 'work', 1]],
+    2: [['09:00', 55, 'work', 0], ['14:00', 45, 'write', 0], ['21:15', 30, 'read', 0]],
+    3: [['10:00', 60, 'study', 0], ['20:30', 30, 'work', 1]],
+    4: [['09:20', 45, 'work', 0], ['20:00', 35, 'write', 0]],
+    5: [['09:30', 45, 'work', 0], ['21:00', 15, 'read', 0]],
+  };
+  let sessionSeq = 0;
+
+  function makeSession(date, hhmm, minutes, tagId, distractCount) {
+    const [h, m] = hhmm.split(':').map(Number);
+    const start = new Date(date.getFullYear(), date.getMonth(), date.getDate(), h, m, 0, 0);
+    const end = new Date(start.getTime() + minutes * 60000);
+    return {
+      id: `demo-${++sessionSeq}`,
+      dateKey: dateKey(date),
+      start,
+      end,
+      minutes,
+      tagId,
+      distractCount,
+      meters: minutes * 35,
+    };
+  }
+
+  function buildBaseSessions() {
+    sessionSeq = 0;
+    const list = [];
+    let index = 0;
+    for (let d = new Date(HISTORY_START); dateKey(d) < dateKey(WEEK_START); d = addDays(d, 1), index++) {
+      const target = OLD_TARGETS[(index * 7 + d.getDate()) % OLD_TARGETS.length];
+      if (!target) continue;
+      const first = Math.max(20, Math.round((target * .55) / 5) * 5);
+      const parts = target >= 70 ? [first, target - first] : [target];
+      const slots = ['09:10', '20:10', '14:00', '21:00', '10:20'];
+      parts.forEach((minutes, i) => {
+        if (minutes <= 0) return;
+        const tagId = TAG_CYCLE[(index * 3 + i * 2) % TAG_CYCLE.length];
+        const startHM = slots[(index + i * 2) % slots.length];
+        const distract = (index * 13 + i * 7) % 9 === 0 ? 1 : 0;
+        list.push(makeSession(d, startHM, minutes, tagId, distract));
+      });
+    }
+    Object.entries(MANUAL_WEEK).forEach(([dayIndex, rows]) => {
+      const d = addDays(WEEK_START, Number(dayIndex));
+      rows.forEach(row => list.push(makeSession(d, row[0], row[1], row[2], row[3])));
+    });
+    return list;
+  }
+  const BASE_SESSIONS = buildBaseSessions();
+  const SESSION_CACHE = {};
+  function sessionsForMode(mode) {
+    if (!SESSION_CACHE[mode]) {
+      if (mode === 'empty') SESSION_CACHE[mode] = [];
+      else if (mode === 'withoutToday') SESSION_CACHE[mode] = BASE_SESSIONS.filter(s => dateKey(s.end) !== TODAY_KEY);
+      else SESSION_CACHE[mode] = BASE_SESSIONS;
+    }
+    return SESSION_CACHE[mode];
+  }
+
+  /* ---------- analytics (demo mirrors the shipped rules) ---------- */
+  function startOfPeriod(range, date) {
+    if (range === 'day') return startOfDay(date);
+    if (range === 'week') return startOfWeek(date);
+    return startOfMonth(date);
+  }
+  function normalizeAnchor(range, anchorKey) {
+    if (range === 'custom' || !anchorKey) return null;
+    const anchor = parseKey(anchorKey);
+    if (anchor > TODAY) return null;
+    const start = startOfPeriod(range, anchor);
+    if (start > TODAY || start.getTime() === startOfPeriod(range, TODAY).getTime()) return null;
+    return anchor;
+  }
+  function shiftAnchor(range, anchor, delta) {
+    if (range === 'day') return addDays(anchor, delta);
+    if (range === 'week') return addDays(anchor, delta * 7);
+    const target = new Date(anchor.getFullYear(), anchor.getMonth() + delta, 1);
+    const last = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+    return new Date(target.getFullYear(), target.getMonth(), Math.min(anchor.getDate(), last));
+  }
+  function getWindow(range = state.range) {
+    const anchor = normalizeAnchor(range, state.anchorKey);
+    const isCurrent = anchor === null;
+    if (range === 'custom') {
+      const cr = state.customRange || { startKey: dateKey(addDays(TODAY, -6)), endKey: TODAY_KEY };
+      const start = parseKey(cr.startKey);
+      const end = parseKey(cr.endKey);
+      const days = dayDiff(start, end) + 1;
+      const next = addDays(end, 1);
+      return {
+        range, start, end: next, endDate: end, isCurrent: false, days,
+        prevStart: addDays(start, -days), prevEnd: start,
+        compareName: `前 ${days} 天`,
+        canNext: next.getTime() + days * 86400000 <= addDays(TODAY, 1).getTime(),
+      };
+    }
+    const end = addDays(TODAY, 1);
+    const elapsed = NOW.getTime() - startOfPeriod(range, TODAY).getTime();
+    if (isCurrent) {
+      const start = startOfPeriod(range, TODAY);
+      const prevStart = shiftAnchor(range, start, -1);
+      const prevEnd = range === 'month'
+        ? new Date(Math.min(prevStart.getTime() + elapsed, start.getTime()))
+        : new Date(prevStart.getTime() + elapsed);
+      return {
+        range, start, end, endDate: TODAY, isCurrent: true,
+        prevStart, prevEnd, compareName: COMPARE_NAME[range], canNext: false,
+      };
+    }
+    const start = startOfPeriod(range, anchor);
+    const span = range === 'day' ? 1 : range === 'week' ? 7 : new Date(start.getFullYear(), start.getMonth() + 1, 0).getDate();
+    const periodEnd = addDays(start, span);
+    const prevStart = shiftAnchor(range, start, -1);
+    const prevSpan = range === 'month' ? new Date(prevStart.getFullYear(), prevStart.getMonth() + 1, 0).getDate() : span;
+    const prevEnd = addDays(startOfPeriod(range, prevStart), prevSpan);
+    return {
+      range, start, end: periodEnd, endDate: addDays(periodEnd, -1), isCurrent: false,
+      prevStart: startOfPeriod(range, prevStart), prevEnd,
+      compareName: range === 'day' ? '前一日' : range === 'week' ? '前一周' : '前一月',
+      canNext: true,
+    };
+  }
+
+  function scopedSessions(sessions, start, end, tag) {
+    return sessions.filter(s =>
+      s.end.getTime() >= start.getTime() &&
+      s.end.getTime() < end.getTime() &&
+      (tag === 'all' || s.tagId === tag)
+    );
+  }
+
+  function sessionsOnDate(sessions, key, tag) {
+    return sessions.filter(s => dateKey(s.end) === key && (tag === 'all' || s.tagId === tag));
+  }
+
+  function rangeDate(d, fullEnd = false) {
+    return d.getFullYear() === TODAY.getFullYear() ? fmtMD(d) : fmtFull(d);
+  }
+  function dayRangeLabel(start, end, fullEnd = false) {
+    const a = rangeDate(start);
+    const b = fullEnd || start.getFullYear() !== end.getFullYear()
+      ? rangeDate(end, true)
+      : fmtMD(end);
+    return `${a}—${b}`;
+  }
+  function rangeLabel(w) {
+    if (w.range === 'day') {
+      const date = w.isCurrent ? TODAY : w.start;
+      const text = `${rangeDate(date)} ${WEEKDAY_FULL[date.getDay()]}`;
+      return w.isCurrent ? `今天 · ${text}` : text;
+    }
+    if (w.range === 'week') {
+      const weekEnd = addDays(w.start, 6);
+      const text = dayRangeLabel(w.start, weekEnd, weekEnd.getFullYear() !== w.start.getFullYear());
+      return w.isCurrent ? `本周 · ${text}` : text;
+    }
+    if (w.range === 'month') {
+      const month = `${w.start.getFullYear()}年${w.start.getMonth() + 1}月`;
+      return w.isCurrent ? `本月 · ${w.start.getMonth() + 1}月` : month;
+    }
+    return dayRangeLabel(w.start, w.endDate, true);
+  }
+  function periodDisplayName(w) {
+    return w.isCurrent ? PERIOD_NAME[w.range] : rangeLabel(w);
+  }
+
+  function summarize(scoped, previous) {
+    const total = sum(scoped, 'minutes');
+    const count = scoped.length;
+    const activeDays = new Set(scoped.map(s => dateKey(s.end))).size;
+    const zero = scoped.filter(s => s.distractCount === 0).length;
+    const meters = sum(scoped, 'meters');
+    const prevTotal = sum(previous, 'minutes');
+    const deltaMin = total - prevTotal;
+    const deltaPct = prevTotal ? Math.round((deltaMin / prevTotal) * 100) : null;
+    return {
+      total, count, activeDays,
+      avgDaily: activeDays ? Math.round(total / activeDays) : 0,
+      zero, meters,
+      purityPct: count ? Math.round((zero / count) * 100) : null,
+      prevTotal, deltaMin, deltaPct,
+    };
+  }
+
+  function bucketByDay(scoped, start, end) {
+    const buckets = scoped.filter(s => {
+      const key = dateKey(s.end);
+      return key >= dateKey(start) && key <= dateKey(end);
+    });
+    return { minutes: sum(buckets, 'minutes'), count: buckets.length };
+  }
+  function buildTrend(scoped, w) {
+    const endDay = w.endDate;
+    if (w.range === 'day') {
+      return Array.from({ length: 24 }, (_, h) => {
+        const bucket = scoped.filter(s => s.start.getHours() === h);
+        return {
+          key: `hour-${h}`,
+          minutes: sum(bucket, 'minutes'),
+          count: bucket.length,
+          isCurrent: h === NOW.getHours(),
+          label: `${pad2(h)}:00–${h === 23 ? '24' : pad2(h + 1)}:00`,
+          axis: `${h}时`,
+        };
+      });
+    }
+    if (w.range === 'week') {
+      return Array.from({ length: 7 }, (_, i) => {
+        const d = addDays(w.start, i);
+        const key = dateKey(d);
+        const bucket = scoped.filter(s => dateKey(s.end) === key);
+        return {
+          key,
+          minutes: sum(bucket, 'minutes'),
+          count: bucket.length,
+          isCurrent: key === TODAY_KEY,
+          label: `${fmtMD(d)} ${WEEKDAY_FULL[d.getDay()]}`,
+          axis: WEEKDAY_SHORT[d.getDay()],
+        };
+      });
+    }
+    if (w.range === 'month') {
+      const lastDay = w.isCurrent ? TODAY.getDate() : new Date(w.start.getFullYear(), w.start.getMonth() + 1, 0).getDate();
+      const weeks = Math.ceil(lastDay / 7);
+      return Array.from({ length: weeks }, (_, i) => {
+        const from = 1 + i * 7;
+        const to = Math.min(lastDay, 7 + i * 7);
+        const bucket = scoped.filter(s => {
+          const day = s.end.getDate();
+          return s.end.getFullYear() === w.start.getFullYear()
+            && s.end.getMonth() === w.start.getMonth()
+            && day >= from && day <= to;
+        });
+        return {
+          key: `week-${i}`,
+          minutes: sum(bucket, 'minutes'),
+          count: bucket.length,
+          isCurrent: w.isCurrent && TODAY.getDate() >= from && TODAY.getDate() <= to,
+          label: `${from}日—${to}日`,
+          axis: from === to ? `${from}日` : `${from}–${to}`,
+        };
+      });
+    }
+    /* custom: 2–31 按日、32–120 按 7 天段、121–366 按自然月裁剪 */
+    const days = w.days;
+    if (days <= 31) {
+      return Array.from({ length: days }, (_, i) => {
+        const d = addDays(w.start, i);
+        const info = bucketByDay(scoped, d, d);
+        return {
+          key: `day-${dateKey(d)}`,
+          ...info,
+          isCurrent: dateKey(d) === TODAY_KEY,
+          label: fmtMD(d),
+          axis: `${d.getMonth() + 1}/${d.getDate()}`,
+        };
+      });
+    }
+    if (days <= 120) {
+      const out = [];
+      for (let i = 0, from = w.start; dayDiff(w.start, from) < days; i++) {
+        const to = addDays(from, 6);
+        const clipped = dayDiff(to, endDay) > 0 ? endDay : to;
+        const info = bucketByDay(scoped, from, clipped);
+        out.push({
+          key: `week-${i}`,
+          ...info,
+          isCurrent: dateKey(from) <= TODAY_KEY && TODAY_KEY <= dateKey(clipped),
+          label: dayRangeLabel(from, clipped, true),
+          axis: `${from.getMonth() + 1}/${from.getDate()}`,
+        });
+        from = addDays(clipped, 1);
+      }
+      return out;
+    }
+    const out = [];
+    let cursor = startOfMonth(w.start);
+    while (cursor <= endDay) {
+      const monthEnd = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 0);
+      const from = dayDiff(cursor, w.start) > 0 ? w.start : cursor;
+      const to = dayDiff(monthEnd, endDay) > 0 ? endDay : monthEnd;
+      const info = bucketByDay(scoped, from, to);
+      const fullMonth = from.getTime() === cursor.getTime() && to.getTime() === monthEnd.getTime();
+      const sameYear = cursor.getFullYear() === TODAY.getFullYear();
+      out.push({
+        key: `month-${cursor.getFullYear()}-${cursor.getMonth() + 1}`,
+        ...info,
+        isCurrent: dateKey(from) <= TODAY_KEY && TODAY_KEY <= dateKey(to),
+        label: fullMonth ? `${cursor.getFullYear()}年${cursor.getMonth() + 1}月` : dayRangeLabel(from, to, true),
+        axis: sameYear ? `${cursor.getMonth() + 1}月` : `${String(cursor.getFullYear()).slice(-2)}/${pad2(cursor.getMonth() + 1)}`,
+      });
+      cursor = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1);
+    }
+    return out;
+  }
+
+  function buildTagItems(periodAll) {
+    const total = sum(periodAll, 'minutes');
+    return TAGS.map(tag => {
+      const minutes = sum(periodAll.filter(s => s.tagId === tag.id), 'minutes');
+      return { tag, minutes, pct: total ? Math.round((minutes / total) * 100) : 0, share: total ? (minutes / total) * 100 : 0 };
+    }).filter(item => item.minutes > 0).sort((a, b) => b.minutes - a.minutes);
+  }
+
+  function buildHourly(scoped) {
+    const buckets = Array.from({ length: 24 }, (_, hour) => {
+      const bucket = scoped.filter(s => s.start.getHours() === hour);
+      return { hour, minutes: sum(bucket, 'minutes'), count: bucket.length };
+    });
+    const distinctDays = new Set(scoped.map(s => dateKey(s.start))).size;
+    let hasEnough = scoped.length >= 5 && distinctDays >= 3;
+    let peakStart = null;
+    let peakSum = 0;
+    if (hasEnough) {
+      for (let h = 0; h < 23; h++) {
+        const value = buckets[h].minutes + buckets[h + 1].minutes;
+        const better = value > peakSum || (value === peakSum && peakStart !== null && buckets[h].minutes > buckets[peakStart].minutes);
+        if (better) { peakSum = value; peakStart = h; }
+      }
+      if (peakSum <= 0) { hasEnough = false; peakStart = null; }
+    }
+    return {
+      buckets,
+      hasEnough,
+      peakStart,
+      peakWindow: peakStart !== null ? `${pad2(peakStart)}:00–${pad2(peakStart + 2)}:00` : '',
+    };
+  }
+
+  function buildHeatmap(sessions, tag, anchorDate) {
+    const byDate = new Map();
+    for (const s of sessions) {
+      if (tag !== 'all' && s.tagId !== tag) continue;
+      const key = dateKey(s.end);
+      if (!byDate.has(key)) byDate.set(key, []);
+      byDate.get(key).push(s);
+    }
+    const historyStart = addDays(startOfWeek(anchorDate), -(HEATMAP_WEEKS - 1) * 7);
+    const cols = [];
+    const monthLabels = [];
+    let prevMonth = null;
+    for (let w = 0; w < HEATMAP_WEEKS; w++) {
+      const colStart = addDays(historyStart, w * 7);
+      const month = colStart.getMonth() + 1;
+      monthLabels.push(w === 0 || month !== prevMonth ? `${month}月` : '');
+      prevMonth = month;
+      const col = [];
+      for (let d = 0; d < 7; d++) {
+        const date = addDays(colStart, d);
+        const key = dateKey(date);
+        const disabled = date.getTime() > anchorDate.getTime();
+        const list = byDate.get(key) || [];
+        const minutes = sum(list, 'minutes');
+        const level = minutes >= 120 ? 4 : minutes >= 60 ? 3 : minutes >= 30 ? 2 : minutes > 0 ? 1 : 0;
+        let topTag = null;
+        let topMinutes = -1;
+        for (const t of TAGS) {
+          const m = sum(list.filter(s => s.tagId === t.id), 'minutes');
+          if (m > topMinutes) { topMinutes = m; topTag = t; }
+        }
+        col.push({
+          key, date, minutes, count: list.length, level, disabled,
+          topTagName: minutes > 0 && topTag ? topTag.name : '',
+        });
+      }
+      cols.push(col);
+    }
+    return { cols, monthLabels };
+  }
+
+  /* ---------- state ---------- */
+  const state = {
+    scenario: 'week',
+    range: 'week',
+    anchorKey: null,
+    customRange: null,
+    tag: 'all',
+    selectedBar: null,
+    selectedDay: TODAY_KEY,
+    theme: 'light',
+    sheet: null,
+  };
+
+  const phone = document.getElementById('phone');
+  const appScroll = document.getElementById('appScroll');
+  const appContent = document.getElementById('appContent');
+  const sheetRoot = document.getElementById('sheetRoot');
+  const toastEl = document.getElementById('toast');
+  const themeToggle = document.getElementById('themeToggle');
+  const themeLabel = document.getElementById('themeLabel');
+  let toastTimer = null;
+
+  function currentMode() {
+    if (state.scenario === 'first') return 'empty';
+    if (state.scenario === 'todayEmpty') return 'withoutToday';
+    return 'normal';
+  }
+
+  function showToast(text) {
+    clearTimeout(toastTimer);
+    toastEl.textContent = text;
+    toastEl.classList.add('show');
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2100);
+  }
+
+  /* ---------- render: header & controls ---------- */
+  function renderHeader(w, showBack) {
+    return `<header class="page-head" data-note="1">
+      <h1 class="page-title">足迹</h1>
+      ${showBack && (w && !w.isCurrent || w && w.range === 'custom') ? `<button type="button" class="page-head-back" data-action="back-current">回到${w.range === 'custom' ? '本周' : (PERIOD_NAME[w.range] === '今日' ? '今天' : PERIOD_NAME[w.range])}</button>` : ''}
+    </header>`;
+  }
+
+  function renderRangeTabs() {
+    return `<div class="seg" role="group" aria-label="浏览粒度">
+      ${RANGE_ORDER.map(r => `<button type="button" class="seg-btn ${state.range === r ? 'on' : ''}" data-action="range" data-range="${r}" aria-pressed="${state.range === r}">${RANGE_SHORT[r]}</button>`).join('')}
+    </div>`;
+  }
+
+  function renderPeriodNavigator(w) {
+    return `<div class="period-nav" role="group" aria-label="周期导航">
+      <button type="button" class="p-nav-btn" data-action="nav-prev" aria-label="上一周期"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button type="button" class="p-nav-center" data-action="nav-period">${ICON.calendar}<span>${rangeLabel(w)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button type="button" class="p-nav-btn" data-action="nav-next" aria-label="下一周期" ${w.canNext ? '' : 'disabled'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>`;
+  }
+
+  function renderFilterBanner() {
+    const tag = TAG_MAP[state.tag];
+    if (!tag) return '';
+    return `<div class="filter-state" role="status">
+      <span class="fs-left">${ICON.filter}<span>只看「${esc(tag.name)}」</span></span>
+      <button type="button" class="fs-clear" data-action="clear-tag" aria-label="清除标签筛选">清除${ICON.x}</button>
+    </div>`;
+  }
+
+  /* ---------- render: first run ---------- */
+  function renderFirstRun() {
+    return `<div class="first-run-body" data-note="2">
+      <svg class="fr-art" viewBox="0 0 250 150" fill="none" aria-hidden="true">
+        <path d="M-8 118C36 82 74 132 122 104s78-44 136-16" stroke="currentColor" stroke-width="1" opacity=".07"/>
+        <path d="M-6 92C42 56 84 104 130 76s80-42 132-22" stroke="currentColor" stroke-width="1" opacity=".06"/>
+        <path d="M8 140C56 112 96 142 142 122s68-32 112-44" stroke="currentColor" stroke-width="1" opacity=".07"/>
+        <path d="M28 124C68 120 62 82 108 82s38 34 72 4 24-44 44-48" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.1 8.5" opacity=".55"/>
+        <circle cx="28" cy="124" r="6.5" fill="var(--canvas)" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="28" cy="124" r="2" fill="currentColor"/>
+        <circle cx="108" cy="82" r="6.5" fill="var(--canvas)" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="108" cy="82" r="2" fill="currentColor" opacity=".55"/>
+        <circle cx="224" cy="38" r="9" fill="currentColor"/>
+        <path d="m220 38 3 3 5-6" stroke="var(--canvas)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M224 27V15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M224 15l11 3.5-11 4V15Z" fill="currentColor"/>
+        <path d="M34 40c7-8 16-12 26-12M40 50c5-5 10-8 16-9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".18"/>
+      </svg>
+      <div class="fr-kicker">你的第一串足迹</div>
+      <h2 class="fr-title">从第一段专注开始</h2>
+      <p class="fr-desc">完成一次专注，这里会留下你的专注节奏、时间去向和坚持日历。</p>
+      <button type="button" class="fr-cta" data-action="start">开始第一段专注${ICON.arrowRight}</button>
+      <div class="fr-preview">
+        <div class="fr-preview-title">完成后，你会看到</div>
+        <div class="fr-row">
+          <span class="fr-thumb bars" aria-hidden="true"><i style="height:7px;opacity:.35"></i><i style="height:13px;opacity:.55"></i><i style="height:18px"></i><i style="height:11px;opacity:.7"></i><i style="height:5px;opacity:.3"></i></span>
+          <span class="fr-label">专注节奏</span>
+        </div>
+        <div class="fr-row">
+          <span class="fr-thumb stack" aria-hidden="true"><i style="width:28px;opacity:1"></i><i style="width:17px;opacity:.55"></i><i style="width:10px;opacity:.3"></i></span>
+          <span class="fr-label">时间去向</span>
+        </div>
+        <div class="fr-row">
+          <span class="fr-thumb dots" aria-hidden="true"><i style="opacity:.18"></i><i style="opacity:.4"></i><i style="opacity:.18"></i><i style="opacity:.7"></i><i style="opacity:.18"></i><i style="opacity:.18"></i><i style="opacity:.4"></i><i style="opacity:.18"></i><i style="opacity:1"></i><i style="opacity:.18"></i></span>
+          <span class="fr-label">坚持日历</span>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  /* ---------- render: hero ---------- */
+  function deltaInfo(w, summary) {
+    const same = w.compareName;
+    if (summary.prevTotal === 0) return { text: '暂无同期对比', cls: 'flat', title: `${same}没有记录` };
+    if (summary.deltaPct === 0) return { text: `与${same}持平`, cls: 'flat', title: `${same}持平` };
+    const up = summary.deltaPct > 0;
+    return {
+      text: `较${same} ${up ? '+' : '−'}${Math.abs(summary.deltaPct)}%`,
+      cls: up ? 'up' : 'down',
+      title: `比${same}${up ? '多' : '少'} ${durationText(Math.abs(summary.deltaMin))}`,
+    };
+  }
+
+  function renderTotal(total) {
+    if (total >= 60) {
+      const h = Math.floor(total / 60), m = total % 60;
+      return `<b>${h}</b><span class="unit">小时</span>${m ? `<b>${m}</b><span class="unit">分</span>` : ''}`;
+    }
+    return `<b>${total}</b><span class="unit">分钟</span>`;
+  }
+
+  function renderHero({ summary, w, peakTrend, insight }) {
+    const label = `${periodDisplayName(w)}专注`;
+    const delta = deltaInfo(w, summary);
+    const arrow = '';
+    return `<section class="hero" data-note="3" aria-label="本期总结">
+      <div class="hero-top">
+        <span class="hero-label">${esc(label)}</span>
+        <span class="hero-delta ${delta.cls}" title="${esc(delta.title)}">${arrow}${esc(delta.text)}</span>
+      </div>
+      <div class="hero-total">${renderTotal(summary.total)}</div>
+      <div class="hero-meta">${summary.activeDays} 个活跃日 · ${summary.count} 段专注</div>
+      ${insight ? `<p class="hero-insight">${ICON.spark}<span>${esc(insight)}</span></p>` : ''}
+      <div class="hero-stats">
+        <div class="hero-stat"><span>活跃日均</span><b>${summary.avgDaily}<small>分钟</small></b></div>
+        <div class="hero-stat"><span>零分心场次</span><b>${summary.zero}<small> / ${summary.count} 段</small></b></div>
+        <div class="hero-stat"><span>行进里程</span><b>${(summary.meters / 1000).toFixed(1)}<small>公里</small></b></div>
+      </div>
+      <button type="button" class="records-link" data-action="records">
+        <span>查看这 ${summary.count} 段记录</span>${ICON.arrowRight}
+      </button>
+    </section>`;
+  }
+
+  /* ---------- render: trend ---------- */
+  function renderTrendCard({ trend, peakTrend, w }) {
+    const selected = state.selectedBar ? trend.find(item => item.key === state.selectedBar) : null;
+    const highlightKey = selected ? selected.key : peakTrend.key;
+    const maxMinutes = Math.max(60, ...trend.map(item => item.minutes));
+    const dense = trend.length > 8;
+    let metaText;
+    if (selected) {
+      metaText = selected.count
+        ? `${selected.label} · ${durationText(selected.minutes)} · ${selected.count} 段专注`
+        : `${selected.label} · 没有专注记录`;
+    } else if (peakTrend.minutes > 0) {
+      metaText = `${peakTrend.label}最投入 · ${durationText(peakTrend.minutes)}`;
+    } else {
+      metaText = '暂无趋势数据';
+    }
+    const bars = trend.map((item, index) => {
+      const pct = item.minutes > 0 ? Math.max(8, (item.minutes / maxMinutes) * 100) : 0;
+      const highlight = item.key === highlightKey;
+      const cls = [
+        'bar-col',
+        item.isCurrent ? 'is-current' : '',
+        item.minutes <= 0 ? 'is-zero' : '',
+        highlight ? 'is-highlight' : '',
+        index === 0 ? 'edge-l' : '',
+        index === trend.length - 1 ? 'edge-r' : '',
+      ].filter(Boolean).join(' ');
+      return `<button type="button" class="${cls}" data-action="bar" data-key="${item.key}" aria-pressed="${item.key === state.selectedBar}" aria-label="${esc(item.label)} ${item.minutes} 分钟">
+        <span class="bar-track">
+          ${highlight && item.minutes > 0 ? `<span class="bar-val" style="bottom:calc(${pct}% + 5px)">${item.minutes}</span>` : ''}
+          <span class="bar" style="height:${pct}%"></span>
+        </span>
+      </button>`;
+    }).join('');
+    let axis;
+    if (w.range === 'day') {
+      axis = `<div class="trend-axis day-axis" aria-hidden="true">${[0, 6, 12, 18, 23].map(h => `<span style="left:${(h / 23) * 100}%">${h}时</span>`).join('')}</div>`;
+    } else {
+      const ticks = [];
+      if (trend.length > 8) {
+        for (let i = 0; i < 6; i++) ticks.push(Math.round((i * (trend.length - 1)) / 5));
+      } else {
+        for (let i = 0; i < trend.length; i++) ticks.push(i);
+      }
+      const tickSet = new Set(ticks);
+      axis = `<div class="trend-axis ${dense ? 'is-dense' : ''}" aria-hidden="true">${trend.map((item, i) => `<span class="${item.key === highlightKey ? 'is-on' : ''}">${tickSet.has(i) ? item.axis : ''}</span>`).join('')}</div>`;
+    }
+    const sub = w.range === 'day' ? '今天每小时的专注 · 单位分钟' : w.range === 'week' ? '每天专注了多久 · 单位分钟' : w.range === 'month' ? '每周专注了多久 · 单位分钟' : '所选区间内的专注分布 · 单位分钟';
+    return `<section class="card" ${w.range === 'day' ? 'data-note="6"' : ''} aria-labelledby="trendTitle">
+      <div class="card-head">
+        <div><h2 class="card-title" id="trendTitle">专注节奏</h2><p class="card-sub">${sub}</p></div>
+      </div>
+      <div class="chart-meta ${selected ? 'is-selected' : ''}" aria-live="polite">${esc(metaText)}</div>
+      <div class="trend-chart ${dense ? 'is-dense' : ''}" role="group" aria-label="专注时长趋势">${bars}</div>
+      ${axis}
+    </section>`;
+  }
+
+  /* ---------- render: tag allocation ---------- */
+  function renderTagCard({ tagItems }) {
+    const active = state.tag !== 'all' ? TAG_MAP[state.tag] : null;
+    const sub = active ? `已筛选「${active.name}」· 再点一次取消` : '轻点标签，只看这一类专注';
+    const rows = tagItems.map(item => {
+      const on = state.tag === item.tag.id;
+      return `<button type="button" class="tag-row ${on ? 'is-on' : ''}" data-action="tag" data-tag="${item.tag.id}" aria-pressed="${on}">
+        <span class="tag-row-top">
+          <span class="tag-name"><i class="tag-dot" style="--alpha:${item.tag.alpha}"></i>${esc(item.tag.name)}</span>
+          <span class="tag-val">${durationText(item.minutes)} · ${item.pct}%</span>
+        </span>
+        <span class="tag-track"><span class="tag-fill" style="width:${item.share.toFixed(2)}%;--alpha:${item.tag.alpha}"></span></span>
+      </button>`;
+    }).join('');
+    return `<section class="card" data-note="4" aria-labelledby="tagTitle">
+      <div class="card-head"><div><h2 class="card-title" id="tagTitle">时间去向</h2><p class="card-sub">${esc(sub)}</p></div></div>
+      <div class="tag-list">${rows || '<p class="card-sub" style="margin-top:14px">当前范围还没有标签记录。</p>'}</div>
+    </section>`;
+  }
+
+  /* ---------- render: hourly ---------- */
+  function renderHourlyCard({ hourly, range, summary }) {
+    const maxMinutes = Math.max(15, ...hourly.buckets.map(b => b.minutes));
+    const bars = hourly.buckets.map(bucket => {
+      const peak = hourly.hasEnough && hourly.peakStart !== null && (bucket.hour === hourly.peakStart || bucket.hour === hourly.peakStart + 1);
+      const pct = bucket.minutes > 0 ? Math.max(10, (bucket.minutes / maxMinutes) * 100) : 0;
+      const cls = ['hour-col', peak ? 'is-peak' : '', bucket.minutes <= 0 ? 'is-zero' : ''].filter(Boolean).join(' ');
+      return `<div class="${cls}"><div class="hour-bar" style="height:${bucket.minutes > 0 ? pct + '%' : '3px'}"></div></div>`;
+    }).join('');
+    const noteTitle = hourly.hasEnough ? `常在 ${hourly.peakWindow} 开始专注` : '记录还不多，先不急着总结节律';
+    const noteSub = `按开始时间统计 · 基于 ${summary.count} 段专注，仅作回顾参考`;
+    return `<section class="card" data-note="6" aria-labelledby="hourTitle">
+      <div class="card-head"><div><h2 class="card-title" id="hourTitle">专注时段</h2><p class="card-sub">按开始时间统计 · 基于 ${summary.count} 段专注，仅作回顾参考</p></div></div>
+      <div class="hour-chart" aria-hidden="true">${bars}</div>
+      <div class="hour-axis" aria-hidden="true">${[0, 6, 12, 18, 23].map(h => `<span style="left:${(h / 23) * 100}%">${h}时</span>`).join('')}</div>
+      <div class="hour-note">${ICON.clock}<div><b>${esc(noteTitle)}</b><span>${esc(noteSub)}</span></div></div>
+    </section>`;
+  }
+
+  /* ---------- render: long-term heatmap ---------- */
+  function renderScopeDivider() {
+    return `<div class="scope-divider" data-note="5"><span class="scope-kicker">长期坚持</span><span class="scope-note">截至所选周期</span></div>`;
+  }
+
+  function renderHeatmapCard(sessions, w) {
+    const anchor = w.endDate;
+    const heatmap = buildHeatmap(sessions, state.tag, anchor);
+    const active = state.tag !== 'all' ? TAG_MAP[state.tag] : null;
+    const selectedKey = state.selectedDay <= dateKey(anchor) ? state.selectedDay : dateKey(anchor);
+    let selectedCell = null;
+    for (const col of heatmap.cols) for (const cell of col) if (cell.key === selectedKey) selectedCell = cell;
+    const selectedDate = selectedCell ? selectedCell.date : anchor;
+    const daySessions = selectedCell && !selectedCell.disabled ? sessionsOnDate(sessions, selectedKey, state.tag) : [];
+    const dayTotal = sum(daySessions, 'minutes');
+    const dayLabel = selectedCell && selectedCell.key === TODAY_KEY ? '今天' : fmtMD(selectedDate);
+    let detailText;
+    if (!selectedCell || selectedCell.disabled) detailText = '这一天没有专注记录';
+    else if (daySessions.length === 0) detailText = active ? `<b>${dayLabel}</b> · 这一天没有「${esc(active.name)}」的记录` : `<b>${dayLabel}</b> · 这一天没有专注记录`;
+    else detailText = `<b>${dayLabel}</b> · ${durationText(dayTotal)} · ${daySessions.length} 段专注`;
+    const datePart = w.isCurrent ? '近 16 周 · 每格代表一天' : `截至 ${fmtMD(anchor)} 的近 16 周 · 每格代表一天`;
+    const sub = active ? `仅看「${active.name}」· ${datePart}` : datePart;
+    const weekdays = ['一', '二', '三', '四', '五', '六', '日'];
+    const cells = heatmap.cols.map(col => col.map(cell => {
+      const classes = ['heat-cell', `l${cell.level}`, cell.disabled ? 'future' : '', cell.key === TODAY_KEY ? 'today' : '', cell.key === selectedKey ? 'selected' : ''].filter(Boolean).join(' ');
+      const aria = `${fmtMD(cell.date)}${cell.disabled ? '，不可查看' : `，专注 ${cell.minutes} 分钟`}${cell.topTagName ? `，主要标签 ${cell.topTagName}` : ''}`;
+      return `<button type="button" class="${classes}" data-action="day" data-key="${cell.key}" ${cell.disabled ? 'disabled' : ''} aria-label="${esc(aria)}" aria-pressed="${cell.key === selectedKey}"></button>`;
+    }).join('')).join('');
+    const canOpenDay = selectedCell && !selectedCell.disabled;
+    return `<section class="card" data-note="5" aria-labelledby="heatTitle">
+      <div class="card-head"><div><h2 class="card-title" id="heatTitle">坚持日历</h2><p class="card-sub">${esc(sub)}</p></div></div>
+      <div class="heat-layout">
+        <div class="heat-weekdays" aria-hidden="true">${weekdays.map(d => `<span>${d}</span>`).join('')}</div>
+        <div class="heat-main">
+          <div class="heat-months" aria-hidden="true">${heatmap.monthLabels.map(label => `<span>${label}</span>`).join('')}</div>
+          <div class="heat-grid" role="group" aria-label="近 16 周坚持日历">${cells}</div>
+        </div>
+      </div>
+      <div class="heat-legend" aria-hidden="true"><span>少</span><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>多</span></div>
+      <div class="day-detail">
+        <span class="day-detail-text" aria-live="polite">${detailText}</span>
+        ${canOpenDay ? `<button type="button" class="day-detail-btn" data-action="day-records" data-key="${selectedKey}">查看记录${ICON.arrowRight}</button>` : ''}
+      </div>
+    </section>`;
+  }
+
+  /* ---------- render: empty states ---------- */
+  function findLatestMatching(sessions, tag) {
+    const list = sessions.filter(s => tag === 'all' || s.tagId === tag)
+      .slice().sort((a, b) => b.end - a.end);
+    return list.length ? dateKey(list[0].end) : null;
+  }
+
+  function renderRangeEmpty({ w, sessions }) {
+    const latest = findLatestMatching(sessions, state.tag);
+    const title = w.range === 'custom' ? '所选区间还没有专注记录' : `${periodDisplayName(w)}还没有专注记录`;
+    return `<section class="empty-card" data-note="2" aria-label="本期暂无记录">
+      <div class="empty-ico">${ICON.calendar}</div>
+      <h2>${esc(title)}</h2>
+      <p>换个时间范围，或从一段专注开始。</p>
+      <div class="empty-actions">
+        ${latest ? `<button type="button" class="btn btn-primary" data-action="goto-latest">查看最近记录</button>` : ''}
+        <button type="button" class="btn ${latest ? 'btn-ghost' : 'btn-primary'}" data-action="start">开始专注</button>
+      </div>
+    </section>`;
+  }
+
+  function renderFilteredEmpty({ sessions, periodAllCount }) {
+    const tag = TAG_MAP[state.tag];
+    return `<section class="empty-card" data-note="2" aria-label="筛选暂无记录">
+      <div class="empty-ico">${ICON.filter}</div>
+      <h2>这个区间没有「${esc(tag.name)}」的记录</h2>
+      <p>这段时间有 ${periodAllCount} 段其他类型的专注。清除筛选，即可查看全部。</p>
+      <div class="empty-actions">
+        <button type="button" class="btn btn-primary" data-action="clear-tag">清除筛选</button>
+        <button type="button" class="btn btn-ghost" data-action="start">开始专注</button>
+      </div>
+    </section>`;
+  }
+
+  /* ---------- render: app root ---------- */
+  function renderApp({ resetScroll = false, preserveScroll = false } = {}) {
+    const previousTop = appScroll.scrollTop;
+    const mode = currentMode();
+    phone.dataset.theme = state.theme;
+
+    if (mode === 'empty') {
+      appContent.className = 'app-content is-first';
+      appContent.innerHTML = renderHeader(null, false) + renderFirstRun();
+      if (resetScroll) appScroll.scrollTop = 0;
+      return;
+    }
+
+    const sessions = sessionsForMode(mode);
+    const w = getWindow();
+    const tag = state.tag;
+    const anchorKey = dateKey(w.endDate);
+    if (state.selectedDay > anchorKey) state.selectedDay = anchorKey;
+    const periodAll = scopedSessions(sessions, w.start, w.end, 'all');
+    const periodScoped = scopedSessions(sessions, w.start, w.end, tag);
+    const prevScoped = scopedSessions(sessions, w.prevStart, w.prevEnd, tag);
+
+    let body = '';
+    if (periodAll.length === 0) {
+      body = renderRangeEmpty({ w, sessions });
+      body += renderScopeDivider() + renderHeatmapCard(sessions, w);
+    } else if (periodScoped.length === 0) {
+      body = renderFilteredEmpty({ sessions, periodAllCount: periodAll.length });
+      body += renderScopeDivider() + renderHeatmapCard(sessions, w);
+    } else {
+      const summary = summarize(periodScoped, prevScoped);
+      const trend = buildTrend(periodScoped, w);
+      const peakTrend = trend.reduce((best, item) => item.minutes > best.minutes ? item : best, trend[0]);
+      const hourly = buildHourly(periodScoped);
+      const tagItems = buildTagItems(periodAll);
+      let insight = '';
+      if (peakTrend.minutes > 0) {
+        const bestPhrase = w.isCurrent && w.range === 'day'
+          ? `今天 ${peakTrend.label} 最投入`
+          : `${peakTrend.label}最投入`;
+        insight = hourly.hasEnough ? `${bestPhrase}，常在 ${hourly.peakWindow} 开始专注` : bestPhrase;
+      }
+      body = renderHero({ summary, w, peakTrend, insight });
+      body += renderTrendCard({ trend, peakTrend, w });
+      body += renderTagCard({ tagItems });
+      if (w.range !== 'day' && !(w.range === 'custom' && w.days < 3)) {
+        body += renderHourlyCard({ hourly, range: w.range, summary });
+      }
+      body += renderScopeDivider() + renderHeatmapCard(sessions, w);
+    }
+
+    appContent.className = 'app-content';
+    appContent.innerHTML = renderHeader(w, true) + renderRangeTabs()
+      + (tag !== 'all' ? renderFilterBanner() : '')
+      + renderPeriodNavigator(w) + body;
+
+    if (resetScroll) appScroll.scrollTop = 0;
+    else if (preserveScroll) appScroll.scrollTop = previousTop;
+  }
+
+  /* ---------- sheet ---------- */
+  function groupRecords(list) {
+    const map = new Map();
+    for (const s of list) {
+      const key = dateKey(s.end);
+      if (!map.has(key)) map.set(key, []);
+      map.get(key).push(s);
+    }
+    return Array.from(map.entries())
+      .sort((a, b) => b[0].localeCompare(a[0]))
+      .map(([key, items]) => ({
+        key,
+        total: sum(items, 'minutes'),
+        items: items.slice().sort((a, b) => b.start - a.start),
+      }));
+  }
+
+  function pickerDays(p) {
+    const cursor = p.cursor;
+    const first = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
+    const leading = (first.getDay() + 6) % 7;
+    const days = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 0).getDate();
+    const sel = p.selectedKey ? parseKey(p.selectedKey) : TODAY;
+    const weekStart = p.mode === 'week' ? startOfWeek(sel) : null;
+    const start = p.rangeStart ? parseKey(p.rangeStart) : null;
+    const end = p.rangeEnd ? parseKey(p.rangeEnd) : null;
+    const rangeDays = start && end ? dayDiff(start, end) + 1 : 0;
+    const maxHighlight = rangeDays > MAX_CUSTOM_DAYS ? addDays(start, MAX_CUSTOM_DAYS - 1) : null;
+    const cells = [];
+    for (let i = 0; i < 42; i++) {
+      const index = i - leading;
+      if (index < 0 || index >= days) { cells.push('<span></span>'); continue; }
+      const date = new Date(cursor.getFullYear(), cursor.getMonth(), index + 1);
+      const key = dateKey(date);
+      const disabled = date > TODAY;
+      const isStart = p.mode === 'range' && start && date.getTime() === start.getTime();
+      const isEnd = p.mode === 'range' && end && date.getTime() === end.getTime();
+      const weekOn = weekStart && date >= weekStart && date < addDays(weekStart, 7);
+      const isOn = isStart || isEnd || weekOn
+        || (p.mode === 'day' && key === p.selectedKey)
+        || (p.mode === 'week' && key === p.selectedKey);
+      const inRange = p.mode === 'range' && start && end
+        && (!maxHighlight || date <= maxHighlight) && date >= start && date <= end && !isOn;
+      const cls = ['picker-day', key === TODAY_KEY ? 'is-today' : '', isOn ? 'is-on' : '', inRange ? 'is-in' : ''].filter(Boolean).join(' ');
+      cells.push(`<button type="button" class="${cls}" data-action="picker-day" data-key="${key}" ${disabled ? 'disabled' : ''}>${date.getDate()}</button>`);
+    }
+    return cells.join('');
+  }
+
+  function renderPickerSheet() {
+    const p = state.sheet;
+    const titles = { day: '选择日期', week: '选择一周', month: '选择月份', range: '选择日期区间' };
+    const isRange = p.mode === 'range';
+    const isMonth = p.mode === 'month';
+    const cursor = p.cursor;
+    const canPrev = isMonth ? cursor.getFullYear() > 1 : cursor.getFullYear() > 1 || cursor.getMonth() > 0;
+    const canNext = isMonth ? cursor.getFullYear() < TODAY.getFullYear() : cursor < startOfMonth(TODAY);
+    const label = isMonth ? `${cursor.getFullYear()}年` : `${cursor.getFullYear()}年${cursor.getMonth() + 1}月`;
+    let grid;
+    if (isMonth) {
+      const sel = p.selectedKey ? parseKey(p.selectedKey) : TODAY;
+      grid = `<div class="picker-grid" style="grid-template-columns:repeat(4,1fr)">${Array.from({ length: 12 }, (_, i) => {
+        const month = i + 1;
+        const disabled = new Date(cursor.getFullYear(), month - 1, 1) > startOfMonth(TODAY);
+        const on = sel.getFullYear() === cursor.getFullYear() && sel.getMonth() + 1 === month;
+        return `<button type="button" class="picker-day ${on ? 'is-on' : ''}" data-action="picker-month" data-month="${month}" ${disabled ? 'disabled' : ''}>${month}月</button>`;
+      }).join('')}</div>`;
+    } else {
+      grid = `<div class="picker-weekdays">${['一', '二', '三', '四', '五', '六', '日'].map(d => `<span>${d}</span>`).join('')}</div>
+        <div class="picker-grid">${pickerDays(p)}</div>`;
+    }
+    const start = p.rangeStart ? parseKey(p.rangeStart) : null;
+    const end = p.rangeEnd ? parseKey(p.rangeEnd) : null;
+    const days = start && end ? dayDiff(start, end) + 1 : 0;
+    const canConfirm = isRange && days >= 2 && days <= MAX_CUSTOM_DAYS;
+    const hint = days > MAX_CUSTOM_DAYS ? '最多选择 366 天' : days === 1 ? '只看一天请用「日」' : '';
+    const quick = isRange
+      ? `<button type="button" class="picker-chip" data-action="picker-preset" data-days="7">最近 7 天</button>
+         <button type="button" class="picker-chip" data-action="picker-preset" data-days="30">最近 30 天</button>
+         <button type="button" class="picker-chip ghost" data-action="picker-reselect">重选</button>`
+      : `<button type="button" class="picker-chip" data-action="picker-preset" data-days="0">${p.mode === 'day' ? '今天' : p.mode === 'week' ? '本周' : '本月'}</button>`;
+    return {
+      title: titles[p.mode],
+      body: `<div class="picker-head">
+          <button type="button" class="picker-arrow" data-action="picker-prev" ${canPrev ? '' : 'disabled'} aria-label="上一${isMonth ? '年' : '月'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <span class="picker-month">${label}</span>
+          <button type="button" class="picker-arrow" data-action="picker-next" ${canNext ? '' : 'disabled'} aria-label="下一${isMonth ? '年' : '月'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+        ${grid}
+        ${isRange && start && end ? `<div class="picker-hint">${dayRangeLabel(start, end, true)} · 共 ${days} 天</div>` : ''}
+        ${hint ? `<div class="picker-hint">${hint}</div>` : ''}
+        <div class="picker-quick">${quick}</div>
+        ${isRange ? `<button type="button" class="picker-confirm" data-action="picker-confirm" ${canConfirm ? '' : 'disabled'}>查看这 ${Math.max(1, Math.min(days || 0, MAX_CUSTOM_DAYS))} 天</button>` : ''}`,
+    };
+  }
+
+  function renderSheet() {
+    if (!state.sheet) {
+      sheetRoot.className = 'phone-overlay';
+      sheetRoot.innerHTML = '';
+      return;
+    }
+    if (state.sheet.type === 'picker') {
+      const { title, body } = renderPickerSheet();
+      sheetRoot.className = 'phone-overlay open';
+      sheetRoot.innerHTML = `<div class="sheet-backdrop" data-action="close-sheet"></div>
+        <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-head">
+            <div><h2 id="sheetTitle">${esc(title)}</h2></div>
+            <button type="button" class="sheet-close" data-action="close-sheet" aria-label="关闭">${ICON.x}</button>
+          </div>
+          <div class="sheet-body">${body}</div>
+        </section>`;
+      const closeBtn = sheetRoot.querySelector('.sheet-close');
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+      return;
+    }
+    const { title, subtitle, sessions } = state.sheet;
+    const groups = groupRecords(sessions);
+    const body = groups.length === 0
+      ? '<div class="sheet-empty">这个时段还没有专注记录。</div>'
+      : groups.map(group => {
+          const date = parseKey(group.key);
+          const dayTitle = `${fmtMD(date)} ${WEEKDAY_FULL[date.getDay()]}`;
+          const rows = group.items.map(s => {
+            const tag = TAG_MAP[s.tagId] || { name: '专注' };
+            const time = `${pad2(s.start.getHours())}:${pad2(s.start.getMinutes())}–${pad2(s.end.getHours())}:${pad2(s.end.getMinutes())}`;
+            return `<div class="rec">
+              <span class="rec-ico">${ICON.clock}</span>
+              <div class="rec-main"><b>${esc(tag.name)}</b><span>${time} · 分心 ${s.distractCount} 次</span></div>
+              <span class="rec-dur">${durationText(s.minutes)}</span>
+            </div>`;
+          }).join('');
+          return `<div class="sheet-group"><div class="sheet-day"><b>${dayTitle}</b><span>${durationText(group.total)} · ${group.items.length} 段</span></div>${rows}</div>`;
+        }).join('');
+    sheetRoot.className = 'phone-overlay open';
+    sheetRoot.innerHTML = `<div class="sheet-backdrop" data-action="close-sheet"></div>
+      <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <div><h2 id="sheetTitle">${esc(title)}</h2><p>${esc(subtitle)}</p></div>
+          <button type="button" class="sheet-close" data-action="close-sheet" aria-label="关闭记录">${ICON.x}</button>
+        </div>
+        <div class="sheet-body">${body}</div>
+      </section>`;
+    const closeBtn = sheetRoot.querySelector('.sheet-close');
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  }
+
+  function openPeriodSheet() {
+    const sessions = sessionsForMode(currentMode());
+    const w = getWindow();
+    const list = scopedSessions(sessions, w.start, w.end, state.tag).slice().sort((a, b) => b.end - a.end);
+    const tag = state.tag !== 'all' ? TAG_MAP[state.tag] : null;
+    state.sheet = {
+      title: `${periodDisplayName(w)}专注记录`,
+      subtitle: `${rangeLabel(w)} · ${durationText(sum(list, 'minutes'))} · ${list.length} 段${tag ? ` · 仅${tag.name}` : ''}`,
+      sessions: list,
+    };
+    renderSheet();
+  }
+
+  function openPicker(mode) {
+    const w = getWindow();
+    const anchor = w.isCurrent ? TODAY : w.endDate;
+    const cr = state.customRange || { startKey: dateKey(addDays(TODAY, -6)), endKey: TODAY_KEY };
+    state.sheet = {
+      type: 'picker',
+      mode,
+      cursor: isMonthPicker(mode) ? new Date(anchor.getFullYear(), 0, 1) : startOfMonth(anchor),
+      selectedKey: dateKey(anchor),
+      rangeStart: mode === 'range' ? cr.startKey : null,
+      rangeEnd: mode === 'range' ? cr.endKey : null,
+    };
+    renderSheet();
+  }
+  function isMonthPicker(mode) { return mode === 'month'; }
+
+  function openDaySheet(key) {
+    const sessions = sessionsForMode(currentMode());
+    const list = sessionsOnDate(sessions, key, state.tag).slice().sort((a, b) => b.end - a.end);
+    const tag = state.tag !== 'all' ? TAG_MAP[state.tag] : null;
+    const date = parseKey(key);
+    state.sheet = {
+      title: `${fmtMD(date)}专注记录`,
+      subtitle: `${durationText(sum(list, 'minutes'))} · ${list.length} 段${tag ? ` · 仅${tag.name}` : ''}`,
+      sessions: list,
+    };
+    renderSheet();
+  }
+
+  function closeSheet() {
+    state.sheet = null;
+    renderSheet();
+  }
+
+  /* ---------- scenario & interactions ---------- */
+  function updateScenarioButtons() {
+    document.querySelectorAll('.scenario-btn').forEach(btn => {
+      btn.classList.toggle('on', btn.dataset.scenario === state.scenario);
+    });
+  }
+
+  function setScenario(name) {
+    if (!SCENARIO_DEFAULTS[name]) return;
+    state.scenario = name;
+    state.range = SCENARIO_DEFAULTS[name].range;
+    state.anchorKey = null;
+    state.customRange = null;
+    state.tag = SCENARIO_DEFAULTS[name].tag;
+    state.selectedBar = null;
+    state.selectedDay = TODAY_KEY;
+    state.sheet = null;
+    updateScenarioButtons();
+    renderSheet();
+    renderApp({ resetScroll: true });
+  }
+
+  function selectRange(range) {
+    if (range === 'custom') { openPicker('range'); return; }
+    const prev = state.range === 'custom' && state.customRange
+      ? parseKey(state.customRange.endKey)
+      : (state.anchorKey ? parseKey(state.anchorKey) : null);
+    state.range = range;
+    state.anchorKey = prev ? dateKey(prev) : null;
+    state.selectedBar = null;
+    renderApp({ resetScroll: true });
+  }
+
+  function stepPeriod(delta) {
+    const w = getWindow();
+    if (w.range === 'custom') {
+      const days = w.days;
+      const start = addDays(w.start, delta * days);
+      const end = addDays(w.endDate, delta * days);
+      if (end > TODAY) return;
+      state.customRange = { startKey: dateKey(start), endKey: dateKey(end) };
+    } else {
+      const base = w.isCurrent ? startOfPeriod(w.range, TODAY) : w.start;
+      const anchor = shiftAnchor(w.range, base, delta);
+      state.anchorKey = normalizeAnchor(w.range, dateKey(anchor)) ? dateKey(anchor) : null;
+    }
+    state.selectedBar = null;
+    renderApp({ resetScroll: true });
+  }
+
+  function goToCurrent() {
+    if (state.range === 'custom') {
+      state.range = 'week';
+      state.customRange = null;
+    }
+    state.anchorKey = null;
+    state.selectedBar = null;
+    renderApp({ resetScroll: true });
+  }
+
+  function updateThemeButton() {
+    const dark = state.theme === 'dark';
+    themeToggle.setAttribute('aria-label', dark ? '切换到浅色预览' : '切换到深色预览');
+    themeLabel.textContent = dark ? '浅色预览' : '深色预览';
+    themeToggle.querySelector('svg').innerHTML = dark
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>'
+      : '<path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>';
+  }
+
+  document.querySelectorAll('.scenario-btn').forEach(btn => {
+    btn.addEventListener('click', () => setScenario(btn.dataset.scenario));
+  });
+
+  themeToggle.addEventListener('click', () => {
+    state.theme = state.theme === 'light' ? 'dark' : 'light';
+    phone.dataset.theme = state.theme;
+    updateThemeButton();
+  });
+
+  phone.addEventListener('click', event => {
+    const el = event.target.closest('[data-action]');
+    if (!el || !phone.contains(el)) return;
+    const action = el.dataset.action;
+
+    if (action === 'close-sheet') { closeSheet(); return; }
+    if (action === 'nav') {
+      const tab = el.dataset.tab;
+      if (tab === 'archive') appScroll.scrollTo({ top: 0, behavior: 'smooth' });
+      else showToast('演示稿只包含「足迹」页');
+      return;
+    }
+    if (action === 'start') { showToast('演示稿：这里会进入专注出发页'); return; }
+    if (action === 'records') { openPeriodSheet(); return; }
+    if (action === 'day-records') { openDaySheet(el.dataset.key); return; }
+    if (action === 'back-current') { goToCurrent(); return; }
+    if (action === 'nav-prev') { stepPeriod(-1); return; }
+    if (action === 'nav-next') { stepPeriod(1); return; }
+    if (action === 'nav-period') { openPicker(state.range === 'custom' ? 'range' : state.range); return; }
+    if (action === 'goto-latest') {
+      const latest = findLatestMatching(sessionsForMode(currentMode()), state.tag);
+      if (!latest) return;
+      state.range = 'day';
+      state.anchorKey = latest === TODAY_KEY ? null : latest;
+      state.selectedDay = latest;
+      state.selectedBar = null;
+      renderApp({ resetScroll: true });
+      return;
+    }
+    if (action === 'clear-tag') {
+      const top = appScroll.scrollTop;
+      state.tag = 'all';
+      state.selectedBar = null;
+      renderApp({ preserveScroll: true });
+      appScroll.scrollTop = top;
+      return;
+    }
+    if (action === 'range') { selectRange(el.dataset.range); return; }
+    if (action === 'tag') {
+      const top = appScroll.scrollTop;
+      const id = el.dataset.tag;
+      state.tag = state.tag === id ? 'all' : id;
+      state.selectedBar = null;
+      renderApp({ preserveScroll: true });
+      appScroll.scrollTop = top;
+      return;
+    }
+    if (action === 'bar') {
+      const top = appScroll.scrollTop;
+      const key = el.dataset.key;
+      state.selectedBar = state.selectedBar === key ? null : key;
+      renderApp({ preserveScroll: true });
+      appScroll.scrollTop = top;
+      return;
+    }
+    if (action === 'day') {
+      const top = appScroll.scrollTop;
+      state.selectedDay = el.dataset.key;
+      renderApp({ preserveScroll: true });
+      appScroll.scrollTop = top;
+      return;
+    }
+
+    /* picker sheet */
+    const p = state.sheet && state.sheet.type === 'picker' ? state.sheet : null;
+    if (!p) return;
+    if (action === 'picker-prev' || action === 'picker-next') {
+      const delta = action === 'picker-prev' ? -1 : 1;
+      const target = isMonthPicker(p.mode)
+        ? new Date(p.cursor.getFullYear() + delta, 0, 1)
+        : new Date(p.cursor.getFullYear(), p.cursor.getMonth() + delta, 1);
+      if (target > (isMonthPicker(p.mode) ? new Date(TODAY.getFullYear(), 0, 1) : startOfMonth(TODAY))) return;
+      p.cursor = target;
+      renderSheet();
+      return;
+    }
+    if (action === 'picker-day') {
+      const key = el.dataset.key;
+      if (p.mode === 'range') {
+        const start = p.rangeStart ? parseKey(p.rangeStart) : null;
+        if (!start || p.rangeEnd || key < p.rangeStart) {
+          p.rangeStart = key; p.rangeEnd = null;
+        } else if (key !== p.rangeStart) {
+          p.rangeEnd = key;
+        }
+        renderSheet();
+      } else {
+        state.anchorKey = normalizeAnchor(p.mode, key) ? key : null;
+        state.selectedBar = null;
+        closeSheet();
+        renderApp({ resetScroll: true });
+      }
+      return;
+    }
+    if (action === 'picker-month') {
+      const month = Number(el.dataset.month);
+      const anchor = p.selectedKey ? parseKey(p.selectedKey) : TODAY;
+      const last = new Date(p.cursor.getFullYear(), month, 0).getDate();
+      const date = new Date(p.cursor.getFullYear(), month - 1, Math.min(anchor.getDate(), last));
+      const key = date >= startOfMonth(TODAY) ? TODAY_KEY : dateKey(date);
+      state.anchorKey = normalizeAnchor('month', key) ? key : null;
+      state.selectedBar = null;
+      closeSheet();
+      renderApp({ resetScroll: true });
+      return;
+    }
+    if (action === 'picker-preset') {
+      const days = Number(el.dataset.days);
+      if (!days) {
+        state.anchorKey = null;
+        closeSheet();
+        renderApp({ resetScroll: true });
+      } else {
+        p.rangeStart = dateKey(addDays(TODAY, -(days - 1)));
+        p.rangeEnd = TODAY_KEY;
+        p.cursor = startOfMonth(TODAY);
+        renderSheet();
+      }
+      return;
+    }
+    if (action === 'picker-reselect') {
+      p.rangeStart = null; p.rangeEnd = null;
+      renderSheet();
+      return;
+    }
+    if (action === 'picker-confirm') {
+      if (!p.rangeStart || !p.rangeEnd) return;
+      const days = dayDiff(parseKey(p.rangeStart), parseKey(p.rangeEnd)) + 1;
+      if (days < 2 || days > MAX_CUSTOM_DAYS) return;
+      state.customRange = { startKey: p.rangeStart, endKey: p.rangeEnd };
+      state.range = 'custom';
+      state.anchorKey = null;
+      state.selectedDay = p.rangeEnd;
+      state.selectedBar = null;
+      closeSheet();
+      renderApp({ resetScroll: true });
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && state.sheet) closeSheet();
+  });
+
+  /* ---------- brief panel jump ---------- */
+  function flashNote(n) {
+    let target = document.querySelector(`#appContent [data-note="${n}"]`);
+    if (!target) return;
+    const rect = target.getBoundingClientRect();
+    const scrollRect = appScroll.getBoundingClientRect();
+    const top = appScroll.scrollTop + (rect.top - scrollRect.top) - 52;
+    appScroll.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    target.classList.remove('note-flash');
+    void target.offsetWidth;
+    target.classList.add('note-flash');
+    setTimeout(() => target.classList.remove('note-flash'), 1350);
+  }
+
+  function jumpToNote(n) {
+    if (n === 2) {
+      if (state.scenario !== 'first') {
+        setScenario('first');
+        requestAnimationFrame(() => flashNote(2));
+        return;
+      }
+    } else if (n >= 3) {
+      if (state.scenario === 'first') setScenario('week');
+      if (n === 6 && state.range === 'day') {
+        state.range = 'week';
+        state.selectedBar = null;
+        renderApp({ resetScroll: true });
+      }
+      if (n === 5 && state.scenario === 'todayEmpty') {
+        // 范围空态也有长期区，保留当前场景即可
+      }
+    }
+    requestAnimationFrame(() => flashNote(n));
+  }
+
+  document.querySelectorAll('[data-jump]').forEach(btn => {
+    btn.addEventListener('click', () => jumpToNote(Number(btn.dataset.jump)));
+  });
+
+  /* ---------- boot ---------- */
+  updateThemeButton();
+  updateScenarioButtons();
+  renderApp({ resetScroll: true });
+})();
+</script>
+</body>
+</html>

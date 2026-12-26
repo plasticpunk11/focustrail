@@ -56,7 +56,7 @@ lib/
 | 探索 | `features/explore/` | 3D 地球 + 2D 地图交接、搜索/筛选、路线详情 | `ui/explore_view.dart`、`globe/explore_map_shell.dart` | ✅ |
 | 日程 | `features/schedule/` | 日/三日/周网格、拖拽、重复系列、提醒、撤销 | `ui/schedule_view.dart`、`controller/schedule_actions.dart` | ✅ |
 | 旅记 | `features/journal/` | 手账画布/工作室、护照墙、贴纸、导出 | `ui/journal_page.dart`、`controller/journal_studio_controller.dart` | ✅ |
-| 足迹 | `features/archive/` | 专注分析、热力图、趋势、标签、报告 | `ui/archive_view.dart` | ✅ |
+| 足迹 | `features/archive/` | 足迹回顾：日/周/月/自定义区间、同期对比、趋势/时段/标签/坚持日历、记录 Sheet | `ui/archive_view.dart` | ✅ |
 | 专注会话 | `features/focus_session/` | 计时引擎、地图、音频、里程碑、组队 | `ui/focus_session_view.dart`、`controller/focus_session_controller.dart` | ✅ |
 | 结算 | `features/settlement/` | 统计、明信片、海报、分享 | `ui/settlement_view.dart` | ✅ |
 | 结伴 | `features/party/` | 创建、等待厅、合影结算 | `ui/party_create_sheet.dart`、`ui/party_waiting_view.dart` | ✅ |

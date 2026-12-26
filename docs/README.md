@@ -50,6 +50,7 @@
 
 > 这些文档记录「当时为什么这么做、做到哪一步」，**不是现行规范**；与代码冲突时以代码与 `architecture.md` 为准。
 
+- [footprint-redesign-execution-plan.md](footprint-redesign-execution-plan.md)：足迹页改版执行计划（2026-12-26；已按 A→D 批执行，去「年」+ 任意锚点日期 + 自定义区间 + 同期口径 + 日历锚点；现行实现见 [archive README](../focustrail_flutter/lib/features/archive/README.md)）。
 - [flutter-migration-plan.md](flutter-migration-plan.md)：Flutter 迁移总计划（架构与验收依据，部分已过时）
 - [dev-iteration-speed-plan.md](dev-iteration-speed-plan.md)：DX 提速计划（现行口径见 §9/§11，其余为过程）
 - [iteration-speed-diagnosis-2026-12-25.md](iteration-speed-diagnosis-2026-12-25.md)：小改动慢的第一性原理诊断与改进建议（2026-12-25）
