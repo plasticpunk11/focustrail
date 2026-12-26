@@ -9,6 +9,7 @@ import '../navigation/app_tab.dart';
 import '../theme/design_tokens.dart';
 import '../theme/motion_tokens.dart';
 import '../theme/text_styles.dart';
+import 'bottom_nav_math.dart';
 
 /// 底部导航：白色胶囊玻璃托盘承托五个 Tab。
 ///
@@ -192,9 +193,6 @@ class _NavBar extends StatefulWidget {
 }
 
 class _NavBarState extends State<_NavBar> with SingleTickerProviderStateMixin {
-  /// 选中项相对未选中项的宽度权重（对齐 design-demo `flex-grow:1.4`）。
-  static const double _activeWeight = 1.4;
-
   late final AnimationController _controller;
 
   /// 连续的"选中位置"（Tab 索引的小数值）。用小数而不是整数 from/to，
@@ -247,11 +245,6 @@ class _NavBarState extends State<_NavBar> with SingleTickerProviderStateMixin {
     super.dispose();
   }
 
-  /// 第 [index] 个槽位在位置 [pos] 的"选中存在感"：相邻槽位线性过渡，
-  /// 其余为 0。权重之和恒为常数，槽位总宽不会在切换中呼吸。
-  double _presence(int index, double pos) =>
-      (1 - (pos - index).abs()).clamp(0.0, 1.0);
-
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
@@ -264,39 +257,15 @@ class _NavBarState extends State<_NavBar> with SingleTickerProviderStateMixin {
           builder: (BuildContext context, Widget? _) {
             // 曲线只在这里取一次，槽位宽、胶囊、文字全部读同一个位置。
             final double pos = _posAt(_controller.value);
-            final List<double> weights = <double>[
-              for (int index = 0; index < AppTab.values.length; index++)
-                1 + (_activeWeight - 1) * _presence(index, pos),
-            ];
-            double total = 0;
-            for (final double weight in weights) {
-              total += weight;
-            }
-            final List<double> widths = <double>[
-              for (final double weight in weights) available * weight / total,
-            ];
-            final List<double> lefts = <double>[];
-            double offset = 0;
-            for (final double width in widths) {
-              lefts.add(offset);
-              offset += width;
-            }
-
-            // 胶囊在相邻槽位之间插值：位置和宽度一起走，读起来是一个元素
-            // 在滑动并拉伸，而不是两块底色交替。
-            final int lower = pos.floor().clamp(0, AppTab.values.length - 1);
-            final int upper = pos.ceil().clamp(0, AppTab.values.length - 1);
-            final double fraction = pos - lower;
-            final double pillLeft = ui.lerpDouble(
-              lefts[lower],
-              lefts[upper],
-              fraction,
-            )!;
-            final double pillWidth = ui.lerpDouble(
-              widths[lower],
-              widths[upper],
-              fraction,
-            )!;
+            // 几何计算抽成纯函数（bottom_nav_math.dart），便于单测与复用。
+            final BottomNavMetrics metrics = computeBottomNavMetrics(
+              count: AppTab.values.length,
+              availableWidth: available,
+              pos: pos,
+            );
+            final List<double> widths = metrics.widths;
+            final double pillLeft = metrics.pillLeft;
+            final double pillWidth = metrics.pillWidth;
 
             return Stack(
               clipBehavior: Clip.none,
@@ -324,14 +293,14 @@ class _NavBarState extends State<_NavBar> with SingleTickerProviderStateMixin {
                         height: BottomNav._itemHeight,
                         child: _NavItem(
                           tab: AppTab.values[index],
-                          presence: _presence(index, pos),
+                          presence: metrics.presences[index],
                           active: index == _posTo.round(),
-                          labelMaxWidth:
-                              (widths[index] -
-                                      BottomNav._iconSize -
-                                      BottomNav._itemPaddingH * 2 -
-                                      12)
-                                  .clamp(0, BottomNav._labelMaxWidth),
+                          labelMaxWidth: bottomNavLabelMaxWidth(
+                            widths[index],
+                            iconSize: BottomNav._iconSize,
+                            itemPaddingH: BottomNav._itemPaddingH,
+                            labelMaxWidth: BottomNav._labelMaxWidth,
+                          ),
                           reduceMotion: widget.reduceMotion,
                           badgeCount: AppTab.values[index] == AppTab.journal
                               ? widget.journalClaimableCount
@@ -430,15 +399,11 @@ class _NavItemState extends State<_NavItem> {
     final bool showInteraction = _hovered || _focusNode.hasFocus;
 
     // 文字揭示比胶囊晚 18% 起步，让"胶囊先动、文字跟上"读起来是一次动作。
-    final double reveal = const Interval(
-      0.18,
-      1,
-      curve: MotionTokens.easeOutStrong,
-    ).transform(presence);
-
-    final double restIconOpacity = showInteraction ? 0.85 : 0.64;
-    final double iconOpacity =
-        restIconOpacity + (1 - restIconOpacity) * presence;
+    final double reveal = bottomNavReveal(presence);
+    final double iconOpacity = bottomNavIconOpacity(
+      presence,
+      interacting: showInteraction,
+    );
 
     return Semantics(
       key: ValueKey<String>('nav-tab-${widget.tab.id}'),
@@ -488,7 +453,7 @@ class _NavItemState extends State<_NavItem> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
                       Transform.scale(
-                        scale: 1 + 0.03 * presence,
+                        scale: bottomNavIconScale(presence),
                         child: Opacity(
                           opacity: iconOpacity,
                           child: Stack(
