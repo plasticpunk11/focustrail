@@ -10,6 +10,7 @@ import '../../../../core/widgets/app_sheet.dart';
 import '../../../../data/providers.dart';
 import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/route.dart';
+import '../../../../domain/support/billing_policy.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../controller/explore_controller.dart';
 
@@ -122,31 +123,34 @@ class ExploreFilterSheet extends ConsumerWidget {
               ),
             ],
           ),
-          const SizedBox(height: 14),
-          _FilterGroup(
-            title: l10n.exploreAccess,
-            tokens: tokens,
-            children: <Widget>[
-              _OptionChip(
-                label: l10n.commonAll,
-                selected: state.priceFilter == PriceFilter.all,
-                tokens: tokens,
-                onTap: () => controller.setPriceFilter(PriceFilter.all),
-              ),
-              _OptionChip(
-                label: l10n.explorePriceFree,
-                selected: state.priceFilter == PriceFilter.free,
-                tokens: tokens,
-                onTap: () => controller.setPriceFilter(PriceFilter.free),
-              ),
-              _OptionChip(
-                label: l10n.explorePricePaid,
-                selected: state.priceFilter == PriceFilter.paid,
-                tokens: tokens,
-                onTap: () => controller.setPriceFilter(PriceFilter.paid),
-              ),
-            ],
-          ),
+          // 明确免费策略下全部路线免费开放，不再展示解锁方式筛选（ADR-0011）。
+          if (kIapEnabled) ...<Widget>[
+            const SizedBox(height: 14),
+            _FilterGroup(
+              title: l10n.exploreAccess,
+              tokens: tokens,
+              children: <Widget>[
+                _OptionChip(
+                  label: l10n.commonAll,
+                  selected: state.priceFilter == PriceFilter.all,
+                  tokens: tokens,
+                  onTap: () => controller.setPriceFilter(PriceFilter.all),
+                ),
+                _OptionChip(
+                  label: l10n.explorePriceFree,
+                  selected: state.priceFilter == PriceFilter.free,
+                  tokens: tokens,
+                  onTap: () => controller.setPriceFilter(PriceFilter.free),
+                ),
+                _OptionChip(
+                  label: l10n.explorePricePaid,
+                  selected: state.priceFilter == PriceFilter.paid,
+                  tokens: tokens,
+                  onTap: () => controller.setPriceFilter(PriceFilter.paid),
+                ),
+              ],
+            ),
+          ],
           const SizedBox(height: 16),
           const AppSeparator(),
           const SizedBox(height: 14),

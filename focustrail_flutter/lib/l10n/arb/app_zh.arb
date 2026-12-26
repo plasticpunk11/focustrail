@@ -869,6 +869,9 @@
     "placeholders": {"minutes": {"type": "int"}, "distractions": {"type": "int"}}
   },
   "storeTitle": "山野商店",
+  "storeFreeModeTitle": "全部路线免费开放",
+  "storeFreeModeBody": "当前版本不含内购，全部路线与 Pro 权益免费体验。",
+  "storeFreeModeBadge": "免费版",
   "storeSubtitle": "路线与会员权益",
   "storeRestorePurchases": "恢复购买",
   "storePremiumRoutes": "精品路线买断",

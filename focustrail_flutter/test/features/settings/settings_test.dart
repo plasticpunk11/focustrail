@@ -53,6 +53,8 @@ void main() {
     expect(find.text('切出宽限期'), findsOneWidget);
     expect(find.text('专注时屏幕常亮'), findsOneWidget);
     expect(find.text('连接同步'), findsOneWidget);
+    // 免费策略（ADR-0011）：隐藏恢复购买入口。
+    expect(find.text('恢复购买'), findsNothing);
   });
 
   testWidgets('设置：主题切换持久化', (WidgetTester tester) async {

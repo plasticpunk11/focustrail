@@ -2162,6 +2162,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get storeTitle => '山野商店';
 
   @override
+  String get storeFreeModeTitle => '全部路线免费开放';
+
+  @override
+  String get storeFreeModeBody => '当前版本不含内购，全部路线与 Pro 权益免费体验。';
+
+  @override
+  String get storeFreeModeBadge => '免费版';
+
+  @override
   String get storeSubtitle => '路线与会员权益';
 
   @override
@@ -6326,6 +6335,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get storeTitle => '山野商店';
+
+  @override
+  String get storeFreeModeTitle => '全部路線免費開放';
+
+  @override
+  String get storeFreeModeBody => '目前版本不含內購，全部路線與 Pro 權益免費體驗。';
+
+  @override
+  String get storeFreeModeBadge => '免費版';
 
   @override
   String get storeSubtitle => '路線與會員權益';
@@ -10497,6 +10515,15 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get storeTitle => '⟦山野商店·⟧';
+
+  @override
+  String get storeFreeModeTitle => '⟦全部路线免费开放···⟧';
+
+  @override
+  String get storeFreeModeBody => '⟦当前版本不含内购，全部路线与 Pró 权益免费体验。·········⟧';
+
+  @override
+  String get storeFreeModeBadge => '⟦免费版·⟧';
 
   @override
   String get storeSubtitle => '⟦路线与会员权益··⟧';

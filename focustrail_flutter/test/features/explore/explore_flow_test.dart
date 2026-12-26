@@ -252,8 +252,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // 该路线未解锁 → 按钮为解锁入口（免费版搁置上限只在已解锁路线触发）。
-    expect(find.textContaining('解锁此路线'), findsOneWidget);
+    // 免费策略（ADR-0011）：付费路线也直接可开始，不再出现解锁入口。
+    expect(find.textContaining('解锁此路线'), findsNothing);
+    expect(find.text('开始徒步此路线'), findsOneWidget);
 
     container
         .read(overlayControllerProvider.notifier)
@@ -266,11 +267,11 @@ void main() {
     await _pumpUntil(tester, () => find.text('开始徒步此路线').evaluate().isNotEmpty);
     await tester.pumpAndSettle();
 
-    // camino 无既有 trek，且有 active 路线 + 3 条搁置 → 触发上限文案。
+    // 免费策略（ADR-0011）：3 条搁置上限取消，直接进入出发配置。
     await tester.tap(find.byKey(const Key('route-detail-start')));
     await tester.pumpAndSettle();
-    expect(find.textContaining('免费版最多同时搁置 3 条路线'), findsOneWidget);
-    expect(find.text('升级 Pro'), findsOneWidget);
+    expect(find.textContaining('免费版最多同时搁置 3 条路线'), findsNothing);
+    expect(find.byKey(const Key('departure-close')), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     container.dispose();

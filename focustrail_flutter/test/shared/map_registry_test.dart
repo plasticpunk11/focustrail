@@ -345,6 +345,7 @@ void main() {
           route: iap,
           isPro: false,
           unlockedRouteIds: const <String>{},
+          iapEnabled: true,
         ),
         isFalse,
       );
@@ -353,6 +354,7 @@ void main() {
           route: iap,
           isPro: false,
           unlockedRouteIds: <String>{iap.id},
+          iapEnabled: true,
         ),
         isTrue,
       );
@@ -360,6 +362,24 @@ void main() {
         RouteAccess.isUnlocked(
           route: pro,
           isPro: true,
+          unlockedRouteIds: const <String>{},
+          iapEnabled: true,
+        ),
+        isTrue,
+      );
+      // 默认免费策略（ADR-0011）：全部路线免费开放。
+      expect(
+        RouteAccess.isUnlocked(
+          route: iap,
+          isPro: false,
+          unlockedRouteIds: const <String>{},
+        ),
+        isTrue,
+      );
+      expect(
+        RouteAccess.isUnlocked(
+          route: pro,
+          isPro: false,
           unlockedRouteIds: const <String>{},
         ),
         isTrue,

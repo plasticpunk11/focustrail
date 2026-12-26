@@ -46,16 +46,34 @@ void main() {
       trek(id: 'p3', routeId: 'gedisi-canyon', status: TrekStatus.paused),
     ];
 
-    test('免费版 3 条搁置后拒绝新路线并标记上限', () {
+    test('免费版 3 条搁置后拒绝新路线并标记上限（IAP 开启）', () {
+      final TrekSelectionResult result = engine.selectOrResumeRoute(
+        treks: threePaused,
+        routeId: 'xiangshan-loop',
+        isPro: false,
+        now: now,
+        iapEnabled: true,
+      );
+      expect(result.ok, isFalse);
+      expect(result.pausedLimitReached, isTrue);
+      expect(result.treks, same(threePaused));
+    });
+
+    test('默认免费策略：无 3 条搁置上限', () {
       final TrekSelectionResult result = engine.selectOrResumeRoute(
         treks: threePaused,
         routeId: 'xiangshan-loop',
         isPro: false,
         now: now,
       );
-      expect(result.ok, isFalse);
-      expect(result.pausedLimitReached, isTrue);
-      expect(result.treks, same(threePaused));
+      expect(result.ok, isTrue);
+      expect(result.pausedLimitReached, isFalse);
+      expect(
+        result.treks
+            .firstWhere((Trek t) => t.routeId == 'xiangshan-loop')
+            .status,
+        TrekStatus.active,
+      );
     });
 
     test('Pro 可无限搁置', () {
@@ -183,13 +201,14 @@ void main() {
       expect(engine.pausedTreks(treks), isEmpty);
     });
 
-    test('解锁判定：free / Pro / 已购', () {
+    test('解锁判定（IAP 开启）：free / Pro / 已购', () {
       expect(
         engine.isRouteUnlocked(
           priceType: RoutePriceType.free,
           isPro: false,
           unlockedRouteIds: const <String>{},
           routeId: 'wugongshan-classic',
+          iapEnabled: true,
         ),
         isTrue,
       );
@@ -199,6 +218,7 @@ void main() {
           isPro: false,
           unlockedRouteIds: <String>{'yubeng-trek'},
           routeId: 'yubeng-trek',
+          iapEnabled: true,
         ),
         isTrue,
       );
@@ -206,6 +226,28 @@ void main() {
         engine.isRouteUnlocked(
           priceType: RoutePriceType.pro,
           isPro: true,
+          unlockedRouteIds: const <String>{},
+          routeId: 'kula-kangri',
+          iapEnabled: true,
+        ),
+        isTrue,
+      );
+    });
+
+    test('解锁判定（默认免费策略）：未购买也全部解锁', () {
+      expect(
+        engine.isRouteUnlocked(
+          priceType: RoutePriceType.iap,
+          isPro: false,
+          unlockedRouteIds: const <String>{},
+          routeId: 'yubeng-trek',
+        ),
+        isTrue,
+      );
+      expect(
+        engine.isRouteUnlocked(
+          priceType: RoutePriceType.pro,
+          isPro: false,
           unlockedRouteIds: const <String>{},
           routeId: 'kula-kangri',
         ),

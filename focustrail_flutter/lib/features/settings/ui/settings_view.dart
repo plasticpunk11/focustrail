@@ -14,6 +14,7 @@ import '../../../core/widgets/app_spinner.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/user_settings.dart';
+import '../../../domain/support/billing_policy.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/overlay/overlay_controller.dart';
 import '../../../shared/painting/export.dart';
@@ -116,6 +117,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                         onRestore: _restorePurchases,
                         onReplayOnboarding: _replayOnboarding,
                         onShowPrivacy: _showPrivacy,
+                        showRestore: kIapEnabled,
                       ),
                       SettingsDangerSection(
                         tokens: tokens,

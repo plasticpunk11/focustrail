@@ -2231,6 +2231,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get storeTitle => 'Trail shop';
 
   @override
+  String get storeFreeModeTitle => 'All routes are free';
+
+  @override
+  String get storeFreeModeBody =>
+      'This version has no in-app purchases. All routes and Pro features are free to use.';
+
+  @override
+  String get storeFreeModeBadge => 'FREE';
+
+  @override
   String get storeSubtitle => 'Routes and membership benefits';
 
   @override

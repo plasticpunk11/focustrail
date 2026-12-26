@@ -12,6 +12,7 @@ import '../../../domain/models/app_state_data.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/route.dart';
+import '../../../domain/support/billing_policy.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/overlay/overlay_controller.dart';
 import '../controller/store_controller.dart';
@@ -57,6 +58,26 @@ class _StoreViewState extends ConsumerState<StoreView> {
     final List<Route> freeRoutes = catalog.routes
         .where((Route route) => route.priceType == RoutePriceType.free)
         .toList(growable: false);
+
+    // 明确免费策略（ADR-0011）：不展示价格 / 试用 / 恢复购买，全部路线免费开放。
+    if (!kIapEnabled) {
+      return FullscreenPage(
+        title: l10n.storeTitle,
+        subtitle: l10n.storeSubtitle,
+        onClose: _close,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
+          children: <Widget>[
+            StoreFreeModeCard(tokens: tokens),
+            const SizedBox(height: 24),
+            StoreFreeRoutesSection(
+              routes: catalog.routes,
+              onOpenRoute: _openRoute,
+            ),
+          ],
+        ),
+      );
+    }
 
     return FullscreenPage(
       title: l10n.storeTitle,

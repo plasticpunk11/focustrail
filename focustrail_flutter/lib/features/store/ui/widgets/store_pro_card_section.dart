@@ -195,3 +195,68 @@ class _BillingOption extends StatelessWidget {
     );
   }
 }
+
+/// 免费策略下的商店顶部说明卡（不含价格 / 试用 / 购买入口）。
+class StoreFreeModeCard extends StatelessWidget {
+  const StoreFreeModeCard({super.key, required this.tokens});
+
+  final DesignTokens tokens;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: tokens.bgSurface,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: tokens.inkPrimary.withValues(alpha: 0.35)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: Text(
+                  l10n.storeFreeModeTitle,
+                  style: AppTextStyles.editorial(
+                    size: 20,
+                    weight: FontWeight.w600,
+                    color: tokens.inkPrimary,
+                  ),
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: tokens.bgElevated,
+                  borderRadius: BorderRadius.circular(99),
+                  border: Border.all(color: tokens.hairline),
+                ),
+                child: Text(
+                  l10n.storeFreeModeBadge,
+                  style: AppTextStyles.sans(
+                    size: 10,
+                    weight: FontWeight.w600,
+                    letterSpacing: 0.6,
+                    color: tokens.inkSecondary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            l10n.storeFreeModeBody,
+            style: AppTextStyles.sans(
+              size: 12,
+              height: 1.5,
+              color: tokens.inkSecondary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -17,6 +17,7 @@ class SettingsDataSection extends StatelessWidget {
     required this.onRestore,
     required this.onReplayOnboarding,
     required this.onShowPrivacy,
+    this.showRestore = true,
   });
 
   final DesignTokens tokens;
@@ -26,6 +27,9 @@ class SettingsDataSection extends StatelessWidget {
   final VoidCallback onRestore;
   final VoidCallback onReplayOnboarding;
   final VoidCallback onShowPrivacy;
+
+  /// 免费策略（ADR-0011）下隐藏「恢复购买」入口。
+  final bool showRestore;
 
   @override
   Widget build(BuildContext context) {
@@ -48,17 +52,18 @@ class SettingsDataSection extends StatelessWidget {
             busy: exporting,
             onTap: exporting ? null : onExport,
           ),
-          SettingsActionRow(
-            tokens: tokens,
-            icon: LucideIcons.refreshCw,
-            title: l10n.settingsRestoreTitle,
-            subtitle: l10n.settingsRestoreSubtitle,
-            trailingLabel: restoring
-                ? l10n.settingsRestoreBusy
-                : l10n.settingsRestoreAction,
-            busy: restoring,
-            onTap: restoring ? null : onRestore,
-          ),
+          if (showRestore)
+            SettingsActionRow(
+              tokens: tokens,
+              icon: LucideIcons.refreshCw,
+              title: l10n.settingsRestoreTitle,
+              subtitle: l10n.settingsRestoreSubtitle,
+              trailingLabel: restoring
+                  ? l10n.settingsRestoreBusy
+                  : l10n.settingsRestoreAction,
+              busy: restoring,
+              onTap: restoring ? null : onRestore,
+            ),
           SettingsActionRow(
             tokens: tokens,
             icon: LucideIcons.undo2,

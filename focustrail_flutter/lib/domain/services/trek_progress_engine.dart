@@ -1,9 +1,9 @@
 import '../../domain/support/date_key.dart';
-
 import '../models/enums.dart';
 import '../models/focus_session.dart';
 import '../models/route.dart';
 import '../models/trek.dart';
+import '../support/billing_policy.dart';
 
 /// 路线选择结果（免费版搁置上限）。
 ///
@@ -46,7 +46,10 @@ class TrekProgressEngine {
     required bool isPro,
     required Set<String> unlockedRouteIds,
     required String routeId,
+    bool iapEnabled = kIapEnabled,
   }) {
+    // 明确免费策略（ADR-0011）：未接入真实 IAP 时全部路线免费开放。
+    if (!iapEnabled) return true;
     if (priceType == RoutePriceType.free) return true;
     if (isPro) return true;
     return unlockedRouteIds.contains(routeId);
@@ -106,6 +109,7 @@ class TrekProgressEngine {
     required String routeId,
     required bool isPro,
     required DateTime now,
+    bool iapEnabled = kIapEnabled,
   }) {
     final Trek? existing = _firstWhereOrNull(
       treks,
@@ -118,7 +122,9 @@ class TrekProgressEngine {
       (Trek t) => t.status == TrekStatus.active,
     );
 
-    if (!isPro &&
+    // 明确免费策略（ADR-0011）下取消免费版 3 条搁置上限。
+    if (iapEnabled &&
+        !isPro &&
         currentActive != null &&
         currentActive.routeId != routeId &&
         existing == null &&

@@ -3849,6 +3849,24 @@ abstract class AppLocalizations {
   /// **'山野商店'**
   String get storeTitle;
 
+  /// No description provided for @storeFreeModeTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部路线免费开放'**
+  String get storeFreeModeTitle;
+
+  /// No description provided for @storeFreeModeBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前版本不含内购，全部路线与 Pro 权益免费体验。'**
+  String get storeFreeModeBody;
+
+  /// No description provided for @storeFreeModeBadge.
+  ///
+  /// In zh, this message translates to:
+  /// **'免费版'**
+  String get storeFreeModeBadge;
+
   /// No description provided for @storeSubtitle.
   ///
   /// In zh, this message translates to:

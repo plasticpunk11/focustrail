@@ -2167,6 +2167,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get storeTitle => '山の商店';
 
   @override
+  String get storeFreeModeTitle => '全ルート無料開放';
+
+  @override
+  String get storeFreeModeBody =>
+      'このバージョンにはアプリ内課金はありません。全ルートと Pro 機能を無料でお楽しみいただけます。';
+
+  @override
+  String get storeFreeModeBadge => '無料版';
+
+  @override
   String get storeSubtitle => 'ルートと会員特典';
 
   @override
