@@ -51,6 +51,7 @@
 
 - [flutter-migration-plan.md](flutter-migration-plan.md)：Flutter 迁移总计划（架构与验收依据，部分已过时）
 - [dev-iteration-speed-plan.md](dev-iteration-speed-plan.md)：DX 提速计划（现行口径见 §9/§11，其余为过程）
+- [iteration-speed-diagnosis-2026-12-25.md](iteration-speed-diagnosis-2026-12-25.md)：小改动慢的第一性原理诊断与改进建议（2026-12-25）
 - [i18n-localization-execution-plan.md](i18n-localization-execution-plan.md)、[i18n-debt-quality-execution-plan.md](i18n-debt-quality-execution-plan.md)：i18n 计划
 - [explore-cinematic-globe-migration-plan.md](explore-cinematic-globe-migration-plan.md)、[explore-globe-route-a-fidelity-plan.md](explore-globe-route-a-fidelity-plan.md)、[explore-2d-storybook-handoff-plan.md](explore-2d-storybook-handoff-plan.md)：探索页地球迁移/对拍
 - [schedule-plan-flutter-execution-plan.md](archive/schedule-plan-flutter-execution-plan.md)、[schedule-timetable-flutter-execution-plan.md](schedule-timetable-flutter-execution-plan.md)：日程执行计划

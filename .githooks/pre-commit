@@ -1,0 +1,12 @@
+#!/bin/sh
+# 轻量提交前检查：只跑 --fast（3 个冒烟测试），完整门禁交给 --smoke / --skip-builds 与 CI。
+# 安装：git config core.hooksPath .githooks
+staged=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '^focustrail_flutter/.*\.dart$' || true)
+if [ -z "$staged" ]; then
+  exit 0
+fi
+cd focustrail_flutter || exit 1
+if ! command -v node >/dev/null 2>&1; then
+  exit 0
+fi
+exec node tool/run_gates.mjs --fast

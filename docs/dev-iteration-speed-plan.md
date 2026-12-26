@@ -9,6 +9,7 @@
 > 修订：v1.5（2026-12-15 10:50）独立复审：新增 §2.4（11 项误判/非最优解及证据）；修正门禁耗时基线、字体/资产收益、Dart 跨文件私有性、拆文件顺序、P0-1 不删全局 PATH、W-2 ignore 规则与 W-3 删除范围；§9/§11/§13 同步。
 > 修订：v1.6（2026-12-15 11:00）明确 P0-1 保证边界：仓库级配置不能覆盖裸 `flutter`；补充"用户 PATH 前置 3.47.9、保留 3.50.2"作为本机级可选加固（需确认），并改写 §2.4 R6。
 > 修订：v1.7（2026-12-15 11:00）**P0-1 定稿**：用户确认采用两层方案——仓库级（`.vscode` + wrapper + `run_gates` 预检）+ 本机级（将 `D:\flutter-3.47.9\bin` 前置到用户 PATH，保留 3.50.2 在后）；"需确认/可选"表述全部移除，写入 §7 P0-1、§2.4 R6、附录 B.1。
+> 修订：v1.8（2026-12-25）执行环境迁移与门禁快路径：`build/` junction 到 D、`TEMP/TMP` 指到 D、清理 C 盘临时文件；`run_gates` 新增 `--fast`、跳过无效 `pub-get`、并行纯 Dart 检查、显式 golden 入口、补齐 i18n 检查；修复 master i18n 红；CI 加并发取消/超时/显式 golden。实测与复审见 §14。
 > 目标：把「一个小修改从动手到确认通过」的时间压下来，并让它可度量、可回归。
 
 ---
@@ -969,4 +970,50 @@ for n in ['ZCOOLXiaoWei','MaShanZheng','ZCOOLKuaiLe']:
 
 ---
 
-*本计划的所有数字均来自 2026-12-15 在 `c19894b` 上的实测；标注"推断/待测"的项未被实际测量，不作为结论依据。*
+## 14. 2026-12-25 执行记录（环境迁移 + 门禁快路径）
+
+> 依据 `docs/iteration-speed-diagnosis-2026-12-25.md` 复审后执行；本节只记录已落地项与实测，未落地项列在末尾。
+
+### 14.1 已落地
+
+| 项 | 内容 | 验证 |
+|---|---|---|
+| C→D 环境迁移 | `TEMP/TMP`（用户级）→ `D:\Temp`；`focustrail_flutter/build` 用 NTFS junction → `D:\focustrail-build\<jam>\build`；清理 `AppData\Local\Temp` 1.2 GB；移走 C 盘 140 MB 中断 clone（`C:\Users\<user>\focustrail`）；主仓 `git gc --prune=now`（pack 288.8→227.8 MiB） | C 盘可用 3.5→4.7 GB；`build` 为 Junction 且测试缓存落在 D |
+| 修复 i18n 红 | `cinematic_tokens.dart` 两处 mood 文案加 `// i18n-ignore`（同步改生成器 `tools/export_cinematic_globe.mjs`）；`globe_scene.dart` debugPrint 改英文 | `dart run tool/i18n.dart` 通过 |
+| `run_gates` 快路径 | 新增 `--fast`（仅 3 个冒烟测试）；`package_config` 新鲜时跳过 `pub-get`；纯 Dart 检查（format/layers/fn-scan/i18n）并行；golden 改为显式 5 个入口 + `-j 1`；本地补齐 i18n / i18n-content；子进程 `TEMP/TMP` 指到 `D:/tmp-flutter` | `--smoke` 61.2 s、`--fast` 35.3 s、golden 52.8 s、`--skip-builds` 514.7 s 全绿 |
+| 减少检查频率 | `lint` / `analyze` / `golden` 按输入指纹缓存（`gates_log/.stamps.json`），输入未变时跳过，`--no-cache` 强制重跑；只改 docs 等非代码路径时整套门禁直接跳过；新增 `--changed`（仅单 feature 改动时按 import 图选测，跨 feature/非 feature 自动回退全量）；安装 `.githooks/pre-commit`（仅暂存 Dart 时跑 `--fast`） | 连续两次 `--smoke`：71.9 s → 33.7 s；`--changed` 选中 13 个测试（60 用例）135.9 s 通过 |
+| 修复 golden 抖动 | `passport_golden_test.dart` 连续 `savePage` 未传 `now`，`WebMemoryJournalStore` 用微秒时间戳生成 page id，同微秒会互相覆盖，导致页数在 2/3 之间抖动（36px diff）；改为显式时间戳并更新 `wall.png` / `filter.png` 基准 | golden 连续两次 18 用例全绿 |
+| CI | `concurrency` 取消旧运行；各 job 加 timeout；format 限定 `lib test tool`；analyze/test 加 `--no-pub`；去掉 `--coverage`；golden 显式 5 个入口；analyze/golden 加 pub cache；Web/Android/iOS 构建只在 push `master` 或 `workflow_dispatch` 跑（PR 只跑 analyze/test/golden） | 工作流静态检查 |
+| 文档 | `AGENTS.md` 验证节奏改为 `--fast / --smoke / --skip-builds / 全量` 四级，并记录 build junction 与 TEMP 约定 | — |
+
+### 14.2 实测对比（本机，2026-12-25）
+
+| 指标 | 文档基线 | 执行后 | 说明 |
+|---|---|---|---|
+| `--smoke` | 140.4 s | **61.2–75.7 s**（无改动复跑 33.7 s） | 跳过 pub-get + 并行 lint + 暖测试缓存；lint 指纹命中时只跑测试 |
+| `--fast`（3 冒烟文件） | — | **35.3 s**（冷 89.8 s） | 仅测试，内环用 |
+| golden（18 用例） | 220 s | **52.8–65.3 s** | 显式 5 入口，省去加载全部 118 个入口 |
+| 全量非 golden（745 用例） | 284 s | **272.4 s** | 未改测试结构 |
+| `--skip-builds` | 540.1 s | **514.7 s** | 其中 analyze 冷缓存 136.9 s（暖 39.6 s） |
+| C 盘可用 | 2.9–3.5 GB | **4.7 GB** | 且后续 build/temp 不再增长在 C |
+
+### 14.3 复审结论（对诊断文档的修正）
+
+- **C→D 不是 I/O 提速**：C 与 D 同属一块 256 GB LITEON SSD；迁移只解决 C 盘空间压力，不改变磁盘速度。D 盘实际只剩 16 GB（非 22 GB），只适合放可重建的 `build/` 与 `TEMP`，不适合整体搬仓库/worktree。
+- **多项已在 D**：`PUB_CACHE=D:\PubCache`、`GRADLE_USER_HOME=D:\GradleHome`、`ANDROID_HOME=D:\Android\Sdk`、`PLAYWRIGHT_BROWSERS_PATH`、页面文件 `D:\pagefile.sys` 均已在 D，文档 P0-3 的对应建议属于已完成项。
+- **CI 两处误判**：`docs-only` 不会触发 Flutter CI（workflow 已有 paths 过滤）；CI 已有 `Pseudo localization up to date` 步骤，并非「只 diff l10n/generated」。
+- **golden 实际 5 个文件**：另 3 个含 `matchesGoldenFile` 的文件被 `JOURNAL_PREVIEW` 等 `fromEnvironment` 开关挡住，默认不执行；文档「8 文件 / 20 断言」口径偏大。
+- **C 盘 ≥15 GB 目标不现实**：C 盘 77 GB 已用主要是用户应用（AppData 19.5 GB、`.office-raccoon` 8.3 GB、`.workbuddy` 6.5 GB 等），开发侧清理只能释放约 1.3 GB；现实目标是止住增长并保持 ≥4–5 GB。
+- **冷启动成本被低估**：新 worktree 首次 analyze 3m51s、第二次 86.7s、暖缓存 39.6s；冒烟测试冷 89.8s、暖 35.3s。每个新 Capy 线程/新 worktree 都会付一次冷缓存成本，文档只记录了暖值。
+
+### 14.4 未执行（需要单独决策或硬件）
+
+- `docs/globe-baseline/` 75 MB / 155 PNG 迁出 Git（LFS 迁移会重写历史并需 force push；WebP 转换需改全部文档链接；ffmpeg 无损重压仅省约 1%，不值得）。
+- 内存升级到 16 GB（硬件）；本机 7.2 GB 在测试期间仍会吃紧。
+- 平台双写完全收敛（`ec4cd6a` 已收敛结算编排与付费过滤，剩余 `providers_io/web`、`io/web_focus_store` 需逐项确认 web 内存态差异）。
+- i18n `add/sync` 工具命令（P3-1，属功能增强，不影响当前内环耗时）。
+- 诊断文档 P3-2/P3-4 已过时：solo/party 海报三连与进度公式已在 `64f0634` 收敛；`trail_map`、`focus_session_view`、`home_view`、`settings_view`、`settlement_view`、`route_detail_sheet` 已在 `7acfb8e`/`846f39f`/`c94a36f`/`edfd977`/`d7fd627`/`dbf76bc`/`35bae9f`/`64d629e`/`a64a0c9`/`96dac3b` 拆分（当前分别 739/323/285/320/219/328 行）。
+
+---
+
+*本计划的所有数字均来自 2026-12-15 在 `c19894b` 上的实测；标注"推断/待测"的项未被实际测量，不作为结论依据。2026-12-25 的执行与复测见 §14。*

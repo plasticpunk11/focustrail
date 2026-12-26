@@ -11,11 +11,17 @@ on:
       - 'focustrail_flutter/**'
       - 'tools/**'
       - '.github/workflows/flutter-ci.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: flutter-ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   analyze-and-test:
     name: Analyze / lint / test
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: focustrail_flutter
@@ -28,14 +34,20 @@ jobs:
           flutter-version: 3.47.9
           channel: stable
           cache: true
+      - name: Cache pub packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ hashFiles('focustrail_flutter/pubspec.lock') }}
+          restore-keys: pub-${{ runner.os }}-
       - name: Assert Flutter version
         run: flutter --version | grep -q 'Flutter 3.47.9' || { echo "Expected Flutter 3.47.9"; exit 1; }
       - name: Pub get
         run: flutter pub get
       - name: Format
-        run: dart format --set-exit-if-changed .
+        run: dart format --output=none --set-exit-if-changed lib test tool
       - name: Analyze
-        run: flutter analyze
+        run: flutter analyze --no-pub
       - name: i18n baseline
         run: dart run tool/i18n.dart
       - name: i18n content overlays
@@ -51,13 +63,14 @@ jobs:
       - name: Layer boundaries
         run: dart run tool/check_layers.dart
       - name: Test
-        run: flutter test --coverage --exclude-tags golden,manual
+        run: flutter test --no-pub --coverage --exclude-tags golden,manual
       - name: Coverage ratchet
         run: node tool/check_coverage.mjs --min-domain=88.0 --diff-base=origin/master
 
   golden-regression:
     name: Golden regression (Windows reference)
     runs-on: windows-latest
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: focustrail_flutter
@@ -68,12 +81,24 @@ jobs:
           flutter-version: 3.47.9
           channel: stable
           cache: true
+      - name: Cache pub packages
+        uses: actions/cache@v4
+        with:
+          path: ~/AppData/Local/Pub/Cache
+          key: pub-${{ runner.os }}-${{ hashFiles('focustrail_flutter/pubspec.lock') }}
+          restore-keys: pub-${{ runner.os }}-
       - name: Assert Flutter version
         run: flutter --version | grep -q 'Flutter 3.47.9' || { echo "Expected Flutter 3.47.9"; exit 1; }
       - name: Pub get
         run: flutter pub get
       - name: Golden tests
-        run: flutter test --tags golden
+        run: >-
+          flutter test --no-pub -j 1
+          test/golden/visual_baseline_test.dart
+          test/golden/schedule_golden_test.dart
+          test/golden/locale_golden_test.dart
+          test/golden/globe_transition_golden_test.dart
+          test/features/journal/passport_golden_test.dart
       - name: Upload failure diffs
         if: failure()
         uses: actions/upload-artifact@v4
@@ -85,6 +110,8 @@ jobs:
   build-web:
     name: Build web
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/master')
     defaults:
       run:
         working-directory: focustrail_flutter
@@ -105,6 +132,8 @@ jobs:
   build-android:
     name: Build Android debug APK
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/master')
     defaults:
       run:
         working-directory: focustrail_flutter
@@ -129,6 +158,8 @@ jobs:
   build-ios:
     name: Build iOS (no codesign)
     runs-on: macos-latest
+    timeout-minutes: 30
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/master')
     defaults:
       run:
         working-directory: focustrail_flutter

@@ -20,10 +20,19 @@
 在 `focustrail_flutter/` 下执行：
 
 ```bash
-node tool/run_gates.mjs --smoke        # 日常改动的快速验证
-node tool/run_gates.mjs --skip-builds  # 提交前全量门禁（含测试与 golden，不构建）
+node tool/run_gates.mjs --fast         # 秒级内环：只跑 3 个冒烟测试
+node tool/run_gates.mjs --smoke        # 日常改动：并行纯 Dart 检查 + 冒烟测试（不跑 analyze/golden/构建）
+node tool/run_gates.mjs --changed      # 单 feature 改动：lint + analyze + 按 import 图选测（跨 feature/非 feature 自动回退全量）
+node tool/run_gates.mjs --skip-builds  # 提交前全量门禁（含 analyze、测试与 golden，不构建）
 node tool/run_gates.mjs                # 发布前全量门禁（含 Web/APK 构建）
 ```
+
+- 新 worktree 首次运行会自动 `pub get`（`package_config.json` 缺失或过期时）。
+- `lint` / `analyze` / `golden` 按输入指纹缓存（`gates_log/.stamps.json`）：输入没变时重复跑会跳过，`--no-cache` 可强制重跑；只改 docs 等非代码路径时整套门禁直接跳过。
+- 已安装轻量 pre-commit hook（`git config core.hooksPath .githooks`）：仅当暂存了 `focustrail_flutter/**/*.dart` 时跑 `--fast`。
+- 本机 C 盘空间紧张：`focustrail_flutter/build` 用 junction 指向 `D:\focustrail-build\<jam>\build`，`TEMP/TMP` 指向 `D:\Temp`；`run_gates` 也会把子进程 `TEMP/TMP` 指到 `D:/tmp-flutter`。
+- 改动类型 → 验证矩阵：文案/样式（`--fast` + 受影响 widget/golden）；逻辑（受影响单测 + `--smoke`）；数据层（io/web 双测）；视觉地球（`tool\use-flutter.cmd run -d chrome` 热重载调参，里程碑再 release 走查）；提交前 `--skip-builds`，CI 全量兜底。
+- CI 频率：PR 跑 analyze/test/golden；Web/Android/iOS 构建只在 push 到 `master` 或手动 `workflow_dispatch` 时跑。
 
 - 不要并发跑两个 `flutter test` / `flutter build`；`.dart_tool` 构建锁会互相阻塞。
 - golden 以 Windows 基准为准；只有确认视觉变更是预期时才更新基准；更新政策与失败产物路径（`test/**/failures/`）见 `docs/testing.md`。

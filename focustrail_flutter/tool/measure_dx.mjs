@@ -16,7 +16,7 @@
 // - 每步独立超时；失败的步骤记 FAIL 并继续其余测量，最后汇总。
 
 import { spawn } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -31,6 +31,11 @@ const sdkRoot = process.env.FOCUSTRAIL_FLUTTER_SDK || 'D:/flutter-3.47.9';
 const FLUTTER = process.env.FLUTTER_BIN || path.join(sdkRoot, 'bin', 'flutter.bat');
 const NODE = process.execPath;
 const quick = process.argv.includes('--quick');
+const tempDir =
+  process.env.FOCUSTRAIL_TEMP ||
+  (process.platform === 'win32' && existsSync('D:/') ? 'D:/tmp-flutter' : null);
+if (tempDir) mkdirSync(tempDir, { recursive: true });
+const childEnv = tempDir ? { ...process.env, TEMP: tempDir, TMP: tempDir } : process.env;
 
 // 从 SDK 的 version.json 读版本（毫秒级），用于报告抬头；读不到就标 unknown。
 function sdkVersion() {
@@ -49,7 +54,8 @@ function run(name, cmd, args, timeoutMs) {
   const logFile = path.join(logDir, `${stamp}-measure-${name}.log`);
   return new Promise((resolve) => {
     const full = [cmd, ...args].map((p) => (/\s/.test(p) ? `"${p}"` : p)).join(' ');
-    const child = spawn('cmd.exe', ['/d', '/s', '/c', full], { cwd: flutterRoot });
+    // 用 shell 执行整条命令：node.exe 路径含空格时，手动拼 cmd /c 参数会被转义破坏。
+    const child = spawn(full, { cwd: flutterRoot, shell: true, env: childEnv });
     let out = '';
     const collect = (c) => {
       out += c.toString();
