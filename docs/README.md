@@ -39,6 +39,7 @@
 | [explore-globe-style-spec.md](explore-globe-style-spec.md) | 探索页地球视觉规范 |
 | [explore-map-illustrated-globe-design.md](explore-map-illustrated-globe-design.md) | 插画地球设计 |
 | [globe-assets.md](globe-assets.md) | 地球资产清单（纹理/星场/国界来源、许可、烘焙与校验） |
+| [assets-optimization.md](assets-optimization.md) | 资产体积优化记录（音频/图片压缩前后对比、字体保留理由、Web 产物基线） |
 | [route-detail-redesign.md](route-detail-redesign.md) | 路线详情改版 |
 | [page-transition-motion-design.md](page-transition-motion-design.md) | 页面转场动效（web 移植对拍真源） |
 | [focus-session-map-visual-redesign.md](focus-session-map-visual-redesign.md) | 专注页地图视觉方案（WebView 下线依据） |
