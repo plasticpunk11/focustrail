@@ -4631,4 +4631,107 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get roamPlaceGulangyuBestTime => '午前または夕暮れ';
+
+  @override
+  String roamWalkedKm(String distance) {
+    return 'ローム $distance';
+  }
+
+  @override
+  String get roamPaused => 'ロームを一時停止中';
+
+  @override
+  String get roamPausedHint => 'タイマーと足取りを止めています。再開ボタンで続けましょう。';
+
+  @override
+  String get roamEndConfirmTitle => 'このロームを終了しますか？';
+
+  @override
+  String roamEndConfirmMessage(int minutes, String distance) {
+    return '$minutes 分 · $distance ロームしました。終了すると今回のロームが記録されます。';
+  }
+
+  @override
+  String get roamContinue => 'ロームを続ける';
+
+  @override
+  String get roamEndConfirm => 'ロームを終了';
+
+  @override
+  String roamTargetReached(int minutes) {
+    return '$minutes 分ロームしました';
+  }
+
+  @override
+  String get roamTargetPrompt => '時間になりました。もう少し歩きますか、それとも終了しますか？';
+
+  @override
+  String get roamWeatherFallback => '街角の風がちょうどいい';
+
+  @override
+  String get roamSettleTitle => 'ローム終了';
+
+  @override
+  String roamSettleSubtitle(String place) {
+    return '$place · あてもなく少し歩いた';
+  }
+
+  @override
+  String roamSettleDuration(int minutes) {
+    return '集中 $minutes 分';
+  }
+
+  @override
+  String roamSettleEncounters(int count) {
+    return '$count か所を通過';
+  }
+
+  @override
+  String get roamSettleBackHome => 'ホームに戻る';
+
+  @override
+  String encounterToastTitle(String name) {
+    return '通りがかり · $name';
+  }
+
+  @override
+  String encounterToastSubtitle(String line) {
+    return '$line';
+  }
+
+  @override
+  String get roamShortCafe => 'コーヒーの香りが漂ってくる';
+
+  @override
+  String get roamShortBakery => '焼きたてのパンの香り';
+
+  @override
+  String get roamShortBookshop => 'ショーウィンドウに古い本';
+
+  @override
+  String get roamShortSight => '思わず足を止める景色';
+
+  @override
+  String get roamShortHeritage => '古い建物が街角に静かに立っている';
+
+  @override
+  String get roamShortMuseum => '博物館のポーチは静かだ';
+
+  @override
+  String get roamShortPark => '木漏れ日が差し込む';
+
+  @override
+  String get roamShortFood => '小さな食堂から料理の香り';
+
+  @override
+  String get roamShortBar => '小さな酒場の灯りがともる';
+
+  @override
+  String get roamShortSweets => 'ショーウィンドウの甘いものが誘う';
+
+  @override
+  String get roamShortShop => '小さな店先に並ぶ小物';
+
+  @override
+  String get roamShortCulture => '劇場の入口にポスター';
 }

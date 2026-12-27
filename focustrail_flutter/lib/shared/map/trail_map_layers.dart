@@ -285,11 +285,35 @@ extension _TrailMapLayers on _TrailMapState {
         return;
       }
 
-      final SplitTrack split = splitTrackAtMeters(track, widget.walkedMeters);
       await controller.setGeoJsonSource(
         TrailLayerIds.routesSource,
         emptyFeatureCollection(),
       );
+      if (_isRoam) {
+        // 漫游：只渲染已走轨迹 + 头像，不渲染底图路线 / 剩余虚线 / 里程碑。
+        final RoamLayerPayloads payloads = buildRoamLayerPayloads(
+          track: track,
+          walkedMeters: widget.walkedMeters,
+        );
+        await controller.setGeoJsonSource(
+          TrailLayerIds.routeBaseSource,
+          payloads.routeBase,
+        );
+        await controller.setGeoJsonSource(
+          TrailLayerIds.remainingSource,
+          payloads.remaining,
+        );
+        await controller.setGeoJsonSource(
+          TrailLayerIds.walkedSource,
+          payloads.walked,
+        );
+        await controller.setGeoJsonSource(
+          TrailLayerIds.milestonesSource,
+          payloads.milestones,
+        );
+        return;
+      }
+      final SplitTrack split = splitTrackAtMeters(track, widget.walkedMeters);
       await controller.setGeoJsonSource(
         TrailLayerIds.routeBaseSource,
         buildRouteBaseGeoJson(route, densifiedPoints: track.points),

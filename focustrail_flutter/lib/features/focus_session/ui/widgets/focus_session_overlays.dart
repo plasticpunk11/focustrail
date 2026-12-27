@@ -32,10 +32,14 @@ class FocusSessionOverlays extends StatelessWidget {
     required this.onConfirmEnd,
     required this.onSlide,
     required this.onCloseMore,
+    this.roam = false,
   });
 
   final FocusSessionState state;
   final int durationMinutes;
+
+  /// 漫游模式：到点提示与结束确认使用漫游文案。
+  final bool roam;
   final DesignTokens tokens;
   final bool showMixer;
   final bool showEndConfirm;
@@ -100,6 +104,7 @@ class FocusSessionOverlays extends StatelessWidget {
                     onContinue: onAcceptOvertime,
                     onSettle: onSettle,
                     tokens: tokens,
+                    roam: roam,
                   ),
               ],
             ),
@@ -123,6 +128,7 @@ class FocusSessionOverlays extends StatelessWidget {
             onCancel: onCancelEnd,
             onConfirm: onConfirmEnd,
             tokens: tokens,
+            roam: roam,
           ),
         if (showMoreMenu)
           FocusSessionMoreMenu(

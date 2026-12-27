@@ -2,6 +2,7 @@ import 'equality.dart';
 import 'focus_session.dart';
 import 'journal_entry.dart';
 import 'milestone.dart';
+import 'roam_session.dart';
 import 'route.dart';
 import 'trip_photo.dart';
 
@@ -17,6 +18,7 @@ class SettlementResult {
     required this.newlyCapturedPhotos,
     required this.justFinished,
     required this.overflowMeters,
+    this.roamSession,
   });
 
   final FocusSession session;
@@ -28,6 +30,9 @@ class SettlementResult {
   final List<TripPhoto> newlyCapturedPhotos;
   final bool justFinished;
   final double overflowMeters;
+
+  /// 漫游结算时写入的 `roam_sessions` 记录（M4 结算/手账/统计消费）。
+  final RoamSession? roamSession;
 
   @override
   bool operator ==(Object other) =>
@@ -46,7 +51,8 @@ class SettlementResult {
         newlyCapturedPhotos,
       ) &&
       other.justFinished == justFinished &&
-      other.overflowMeters == overflowMeters;
+      other.overflowMeters == overflowMeters &&
+      other.roamSession == roamSession;
 
   @override
   int get hashCode => deepHash(<Object?>[
@@ -59,5 +65,6 @@ class SettlementResult {
     newlyCapturedPhotos,
     justFinished,
     overflowMeters,
+    roamSession,
   ]);
 }

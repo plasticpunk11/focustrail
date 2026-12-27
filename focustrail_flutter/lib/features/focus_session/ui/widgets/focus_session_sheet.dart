@@ -25,6 +25,7 @@ class FocusSessionSheet extends StatelessWidget {
     required this.bottomInset,
     required this.tokens,
     this.partyPanel,
+    this.roam = false,
   });
 
   final String taskLine;
@@ -38,6 +39,9 @@ class FocusSessionSheet extends StatelessWidget {
   final VoidCallback onEnd;
   final double bottomInset;
   final DesignTokens tokens;
+
+  /// 漫游模式：隐藏进度条与剩余里程，只显示「已漫游 X」。
+  final bool roam;
 
   /// 结伴模式下插入的队伍信息条 + 目标进度（单人模式为 null）。
   final Widget? partyPanel;
@@ -114,49 +118,62 @@ class FocusSessionSheet extends StatelessWidget {
                 ),
               ],
               const SizedBox(height: 16),
-              SizedBox(
-                height: 8,
-                child: Stack(
-                  children: <Widget>[
-                    Positioned.fill(
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: tokens.inkPrimary.withValues(alpha: 0.08),
-                          borderRadius: BorderRadius.circular(99),
+              if (roam)
+                Text(
+                  l10n.roamWalkedKm(formatDistance(sessionMeters)),
+                  key: const Key('roam-walked-distance'),
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.mono(
+                    size: 12.5,
+                    weight: FontWeight.w600,
+                    color: tokens.inkSecondary,
+                  ),
+                )
+              else ...<Widget>[
+                SizedBox(
+                  height: 8,
+                  child: Stack(
+                    children: <Widget>[
+                      Positioned.fill(
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: tokens.inkPrimary.withValues(alpha: 0.08),
+                            borderRadius: BorderRadius.circular(99),
+                          ),
                         ),
                       ),
-                    ),
-                    Positioned.fill(
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: FractionallySizedBox(
-                          widthFactor: factor,
-                          heightFactor: 1,
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: tokens.inkPrimary,
-                              borderRadius: BorderRadius.circular(99),
+                      Positioned.fill(
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: FractionallySizedBox(
+                            widthFactor: factor,
+                            heightFactor: 1,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: tokens.inkPrimary,
+                                borderRadius: BorderRadius.circular(99),
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                l10n.focusSessionProgressStats(
-                  formatDistance(sessionMeters),
-                  progressPct.toStringAsFixed(0),
-                  formatDistance(remainingMeters),
+                const SizedBox(height: 10),
+                Text(
+                  l10n.focusSessionProgressStats(
+                    formatDistance(sessionMeters),
+                    progressPct.toStringAsFixed(0),
+                    formatDistance(remainingMeters),
+                  ),
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.mono(
+                    size: 11.5,
+                    color: tokens.inkSecondary,
+                  ),
                 ),
-                textAlign: TextAlign.center,
-                style: AppTextStyles.mono(
-                  size: 11.5,
-                  color: tokens.inkSecondary,
-                ),
-              ),
+              ],
               const SizedBox(height: 16),
               if (partyPanel != null) ...<Widget>[
                 partyPanel!,

@@ -35,6 +35,10 @@ int roamPlannedMinutes({
   ),
 };
 
+/// 漫游正计时是否到达 90 分钟上限（到点自动结束，不折返、不自动结算路线）。
+bool roamCountupCapReached(double effectiveSeconds) =>
+    effectiveSeconds >= kRoamCountupCapMinutes * 60;
+
 /// 目标里程 = 分钟 × 100 m/min × 1.2 余量。
 double roamTargetMeters({
   required TimerMode mode,

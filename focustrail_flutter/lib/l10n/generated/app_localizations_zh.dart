@@ -4617,6 +4617,109 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get roamPlaceGulangyuBestTime => '上午或傍晚';
+
+  @override
+  String roamWalkedKm(String distance) {
+    return '已漫游 $distance';
+  }
+
+  @override
+  String get roamPaused => '已暂停漫游';
+
+  @override
+  String get roamPausedHint => '计时与脚步已停住，点击继续按钮接着走';
+
+  @override
+  String get roamEndConfirmTitle => '结束这次漫游？';
+
+  @override
+  String roamEndConfirmMessage(int minutes, String distance) {
+    return '已漫游 $minutes 分钟 · $distance，结束后会记录这次漫游。';
+  }
+
+  @override
+  String get roamContinue => '继续漫游';
+
+  @override
+  String get roamEndConfirm => '结束漫游';
+
+  @override
+  String roamTargetReached(int minutes) {
+    return '已漫游 $minutes 分钟';
+  }
+
+  @override
+  String get roamTargetPrompt => '时间到了，想继续走一会儿，还是现在就结束？';
+
+  @override
+  String get roamWeatherFallback => '街角的风正好';
+
+  @override
+  String get roamSettleTitle => '漫游结束';
+
+  @override
+  String roamSettleSubtitle(String place) {
+    return '$place · 漫无目的地走了一会儿';
+  }
+
+  @override
+  String roamSettleDuration(int minutes) {
+    return '专注 $minutes 分钟';
+  }
+
+  @override
+  String roamSettleEncounters(int count) {
+    return '路过 $count 处';
+  }
+
+  @override
+  String get roamSettleBackHome => '返回首页';
+
+  @override
+  String encounterToastTitle(String name) {
+    return '路过 · $name';
+  }
+
+  @override
+  String encounterToastSubtitle(String line) {
+    return '$line';
+  }
+
+  @override
+  String get roamShortCafe => '咖啡香飘了出来';
+
+  @override
+  String get roamShortBakery => '刚出炉的面包香';
+
+  @override
+  String get roamShortBookshop => '橱窗里摆着旧书';
+
+  @override
+  String get roamShortSight => '这里的风景值得停一停';
+
+  @override
+  String get roamShortHeritage => '老建筑在街角静静站着';
+
+  @override
+  String get roamShortMuseum => '博物馆的门廊很安静';
+
+  @override
+  String get roamShortPark => '树影里透下一点光';
+
+  @override
+  String get roamShortFood => '小馆子里飘出饭菜香';
+
+  @override
+  String get roamShortBar => '小酒馆的灯亮着';
+
+  @override
+  String get roamShortSweets => '橱窗里的甜点很诱人';
+
+  @override
+  String get roamShortShop => '小店门口摆着些小物';
+
+  @override
+  String get roamShortCulture => '剧场门口贴着海报';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -9232,6 +9335,109 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get roamPlaceGulangyuBestTime => '上午或傍晚';
+
+  @override
+  String roamWalkedKm(String distance) {
+    return '已漫遊 $distance';
+  }
+
+  @override
+  String get roamPaused => '已暫停漫遊';
+
+  @override
+  String get roamPausedHint => '計時與腳步已停住，點擊繼續按鈕接著走';
+
+  @override
+  String get roamEndConfirmTitle => '結束這次漫遊？';
+
+  @override
+  String roamEndConfirmMessage(int minutes, String distance) {
+    return '已漫遊 $minutes 分鐘 · $distance，結束後會記錄這次漫遊。';
+  }
+
+  @override
+  String get roamContinue => '繼續漫遊';
+
+  @override
+  String get roamEndConfirm => '結束漫遊';
+
+  @override
+  String roamTargetReached(int minutes) {
+    return '已漫遊 $minutes 分鐘';
+  }
+
+  @override
+  String get roamTargetPrompt => '時間到了，想繼續走一會兒，還是現在就結束？';
+
+  @override
+  String get roamWeatherFallback => '街角的風正好';
+
+  @override
+  String get roamSettleTitle => '漫遊結束';
+
+  @override
+  String roamSettleSubtitle(String place) {
+    return '$place · 漫無目的地走了一會兒';
+  }
+
+  @override
+  String roamSettleDuration(int minutes) {
+    return '專注 $minutes 分鐘';
+  }
+
+  @override
+  String roamSettleEncounters(int count) {
+    return '路過 $count 處';
+  }
+
+  @override
+  String get roamSettleBackHome => '返回首頁';
+
+  @override
+  String encounterToastTitle(String name) {
+    return '路過 · $name';
+  }
+
+  @override
+  String encounterToastSubtitle(String line) {
+    return '$line';
+  }
+
+  @override
+  String get roamShortCafe => '咖啡香飄了出來';
+
+  @override
+  String get roamShortBakery => '剛出爐的麵包香';
+
+  @override
+  String get roamShortBookshop => '櫥窗裡擺著舊書';
+
+  @override
+  String get roamShortSight => '這裡的風景值得停一停';
+
+  @override
+  String get roamShortHeritage => '老建築在街角靜靜站著';
+
+  @override
+  String get roamShortMuseum => '博物館的門廊很安靜';
+
+  @override
+  String get roamShortPark => '樹影裡透下一點光';
+
+  @override
+  String get roamShortFood => '小館子裡飄出飯菜香';
+
+  @override
+  String get roamShortBar => '小酒館的燈亮著';
+
+  @override
+  String get roamShortSweets => '櫥窗裡的甜點很誘人';
+
+  @override
+  String get roamShortShop => '小店門口擺著些小物';
+
+  @override
+  String get roamShortCulture => '劇場門口貼著海報';
 }
 
 /// The translations for Chinese (`zh_XA`).
@@ -13865,4 +14071,107 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get roamPlaceGulangyuBestTime => '⟦上午或傍晚··⟧';
+
+  @override
+  String roamWalkedKm(String distance) {
+    return '⟦已漫游 $distance·····⟧';
+  }
+
+  @override
+  String get roamPaused => '⟦已暂停漫游··⟧';
+
+  @override
+  String get roamPausedHint => '⟦计时与脚步已停住，点击继续按钮接着走······⟧';
+
+  @override
+  String get roamEndConfirmTitle => '⟦结束这次漫游？··⟧';
+
+  @override
+  String roamEndConfirmMessage(int minutes, String distance) {
+    return '⟦已漫游 $minutes 分钟 · $distance，结束后会记录这次漫游。··············⟧';
+  }
+
+  @override
+  String get roamContinue => '⟦继续漫游·⟧';
+
+  @override
+  String get roamEndConfirm => '⟦结束漫游·⟧';
+
+  @override
+  String roamTargetReached(int minutes) {
+    return '⟦已漫游 $minutes 分钟······⟧';
+  }
+
+  @override
+  String get roamTargetPrompt => '⟦时间到了，想继续走一会儿，还是现在就结束？·······⟧';
+
+  @override
+  String get roamWeatherFallback => '⟦街角的风正好··⟧';
+
+  @override
+  String get roamSettleTitle => '⟦漫游结束·⟧';
+
+  @override
+  String roamSettleSubtitle(String place) {
+    return '⟦$place · 漫无目的地走了一会儿·······⟧';
+  }
+
+  @override
+  String roamSettleDuration(int minutes) {
+    return '⟦专注 $minutes 分钟·····⟧';
+  }
+
+  @override
+  String roamSettleEncounters(int count) {
+    return '⟦路过 $count 处····⟧';
+  }
+
+  @override
+  String get roamSettleBackHome => '⟦返回首页·⟧';
+
+  @override
+  String encounterToastTitle(String name) {
+    return '⟦路过 · $name····⟧';
+  }
+
+  @override
+  String encounterToastSubtitle(String line) {
+    return '⟦$line··⟧';
+  }
+
+  @override
+  String get roamShortCafe => '⟦咖啡香飘了出来··⟧';
+
+  @override
+  String get roamShortBakery => '⟦刚出炉的面包香··⟧';
+
+  @override
+  String get roamShortBookshop => '⟦橱窗里摆着旧书··⟧';
+
+  @override
+  String get roamShortSight => '⟦这里的风景值得停一停····⟧';
+
+  @override
+  String get roamShortHeritage => '⟦老建筑在街角静静站着····⟧';
+
+  @override
+  String get roamShortMuseum => '⟦博物馆的门廊很安静···⟧';
+
+  @override
+  String get roamShortPark => '⟦树影里透下一点光···⟧';
+
+  @override
+  String get roamShortFood => '⟦小馆子里飘出饭菜香···⟧';
+
+  @override
+  String get roamShortBar => '⟦小酒馆的灯亮着··⟧';
+
+  @override
+  String get roamShortSweets => '⟦橱窗里的甜点很诱人···⟧';
+
+  @override
+  String get roamShortShop => '⟦小店门口摆着些小物···⟧';
+
+  @override
+  String get roamShortCulture => '⟦剧场门口贴着海报···⟧';
 }

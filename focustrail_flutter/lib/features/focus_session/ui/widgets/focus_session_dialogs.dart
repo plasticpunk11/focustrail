@@ -21,11 +21,15 @@ class FocusSessionEndConfirmDialog extends StatelessWidget {
     required this.onCancel,
     required this.onConfirm,
     required this.tokens,
+    this.roam = false,
   });
 
   final String tagName;
   final double effectiveSeconds;
   final double sessionMeters;
+
+  /// 漫游模式：使用「结束漫游 / 继续漫游」文案。
+  final bool roam;
 
   /// §3.9 时间线日志：跨段时记下的真实感受，结束时按时间线回顾。
   final List<JourneyEntry> journeyEntries;
@@ -58,7 +62,9 @@ class FocusSessionEndConfirmDialog extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      l10n.focusSessionEndTitle,
+                      roam
+                          ? l10n.roamEndConfirmTitle
+                          : l10n.focusSessionEndTitle,
                       style: AppTextStyles.editorial(
                         size: 18,
                         weight: FontWeight.w600,
@@ -67,12 +73,17 @@ class FocusSessionEndConfirmDialog extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      l10n.focusSessionEndMessage(
-                        tagName,
-                        minutes,
-                        formatTimerMmSs(effectiveSeconds),
-                        formatDistance(sessionMeters),
-                      ),
+                      roam
+                          ? l10n.roamEndConfirmMessage(
+                              minutes,
+                              formatDistance(sessionMeters),
+                            )
+                          : l10n.focusSessionEndMessage(
+                              tagName,
+                              minutes,
+                              formatTimerMmSs(effectiveSeconds),
+                              formatDistance(sessionMeters),
+                            ),
                       style: AppTextStyles.sans(
                         size: 12,
                         height: 1.6,
@@ -153,7 +164,9 @@ class FocusSessionEndConfirmDialog extends StatelessWidget {
                       children: <Widget>[
                         Expanded(
                           child: AppButton(
-                            label: l10n.focusSessionContinueFocus,
+                            label: roam
+                                ? l10n.roamContinue
+                                : l10n.focusSessionContinueFocus,
                             variant: AppButtonVariant.outline,
                             height: 44,
                             expand: true,
@@ -164,7 +177,9 @@ class FocusSessionEndConfirmDialog extends StatelessWidget {
                         Expanded(
                           child: AppButton(
                             key: const Key('focus-settle-confirm'),
-                            label: l10n.focusSessionConfirmCamp,
+                            label: roam
+                                ? l10n.roamEndConfirm
+                                : l10n.focusSessionConfirmCamp,
                             height: 44,
                             expand: true,
                             onPressed: onConfirm,

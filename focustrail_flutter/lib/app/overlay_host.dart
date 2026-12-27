@@ -9,7 +9,7 @@ import '../features/explore/ui/route_detail_sheet.dart';
 import '../features/focus_session/ui/departure_config_sheet.dart';
 import '../features/focus_session/ui/focus_session_view.dart';
 import '../features/focus_session/ui/roam_departure_config_sheet.dart';
-import '../features/focus_session/ui/roam_session_placeholder_view.dart';
+import '../features/focus_session/ui/roam_settle_placeholder_view.dart';
 import '../features/party/ui/party_create_sheet.dart';
 import '../features/party/ui/party_settle_view.dart';
 import '../features/party/ui/party_waiting_view.dart';
@@ -38,7 +38,8 @@ class OverlayHost extends ConsumerWidget {
     final AppOverlayState overlay = ref.watch(overlayControllerProvider);
     return OverlayStage(
       layers: overlay.layers,
-      layerBuilder: _buildLayer,
+      layerBuilder: (BuildContext context, AppOverlay layer) =>
+          _buildLayer(context, ref, layer),
       drillProgress: drillProgress,
       presentedEmpty: presentedEmpty,
       onDismissOverlay: (AppOverlay layer) {
@@ -62,6 +63,7 @@ class OverlayHost extends ConsumerWidget {
       DepartureConfigOverlay() => l10n.motionOverlayDeparture,
       RoamDepartureConfigOverlay() => l10n.roamDepartureTitle,
       RoamSessionOverlay() => l10n.roamFocusTitle,
+      RoamSettleOverlay() => l10n.roamSettleTitle,
       PartyCreateOverlay() => l10n.partyTitle,
       FocusSessionOverlay() => l10n.motionOverlayFocusSession,
       PartyWaitingOverlay() => l10n.motionOverlayPartyWaiting,
@@ -73,7 +75,7 @@ class OverlayHost extends ConsumerWidget {
     };
   }
 
-  Widget _buildLayer(BuildContext context, AppOverlay layer) {
+  Widget _buildLayer(BuildContext context, WidgetRef ref, AppOverlay layer) {
     switch (layer) {
       case DepartureConfigOverlay(:final String routeId):
         return DepartureConfigSheet(
@@ -94,9 +96,18 @@ class OverlayHost extends ConsumerWidget {
           initialPomoPeriod: initialPomoPeriod,
         );
       case RoamSessionOverlay(:final RoamSessionSpec spec):
-        return RoamSessionPlaceholderView(
+        return FocusSessionView(
           key: ValueKey<String>('roam-session-${spec.routeId}'),
-          spec: spec,
+          routeId: spec.routeId,
+          config: spec.config,
+          roamSpec: spec,
+          roamGraph: ref.watch(roamGraphProvider(spec.placeId)),
+        );
+      case RoamSettleOverlay(:final session, :final String placeId):
+        return RoamSettlePlaceholderView(
+          key: ValueKey<String>('roam-settle-${session.id}'),
+          session: session,
+          placeId: placeId,
         );
       case FocusSessionOverlay(
         :final String routeId,

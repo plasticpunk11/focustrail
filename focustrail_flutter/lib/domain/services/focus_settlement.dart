@@ -2,6 +2,7 @@ import '../../domain/support/date_key.dart';
 import '../models/enums.dart';
 import '../models/focus_session.dart';
 import '../models/journal_entry.dart';
+import '../models/roam_session.dart';
 import '../models/route.dart';
 import '../models/settlement_result.dart';
 import '../models/trek.dart';
@@ -22,6 +23,7 @@ class FocusSettlementComputation {
     required this.result,
     required this.nextStreakDays,
     required this.today,
+    this.roamSession,
   });
 
   final FocusSession session;
@@ -29,6 +31,9 @@ class FocusSettlementComputation {
   final SettlementResult result;
   final int nextStreakDays;
   final String today;
+
+  /// 漫游结算时写入的 `roam_sessions` 记录（非漫游为 null）。
+  final RoamSession? roamSession;
 }
 
 /// 从结算请求 + 当前 treks + appState 快照算出完整结算，不做任何 I/O。
@@ -44,7 +49,12 @@ FocusSettlementComputation computeFocusSettlement({
 
   final DateTime localNow = now.toLocal();
   final String nowIso = localNow.toUtc().toIso8601String();
-  final Trek? targetTrek = findTargetTrek(treks, request.route.id);
+  final RoamSettlementInfo? roam = request.roam;
+  final bool isRoam = roam != null;
+  // 漫游新会话从 0 起（routeId 含 seed；恢复同一 active 会话由快照承载）。
+  final Trek? targetTrek = isRoam
+      ? null
+      : findTargetTrek(treks, request.route.id);
   final double prevWalkedMeters = targetTrek?.walkedMeters ?? 0;
   final Set<int> prevHits = <int>{
     ...(targetTrek?.hitMilestoneIndices ?? const <int>[0]),
@@ -60,6 +70,7 @@ FocusSettlementComputation computeFocusSettlement({
     sessionMeters: request.sessionMeters,
     prevWalkedMeters: prevWalkedMeters,
     prevHitMilestoneIndices: prevHits,
+    roam: isRoam,
   );
 
   final String trekId =
@@ -87,7 +98,30 @@ FocusSettlementComputation computeFocusSettlement({
     session: session,
     abandoned: request.abandoned,
     now: localNow,
+    roam: isRoam,
   );
+
+  RoamSession? roamSession;
+  if (roam != null) {
+    roamSession = RoamSession(
+      id: 'roam-${localNow.microsecondsSinceEpoch}',
+      routeId: request.route.id,
+      placeId: roam.placeId,
+      seed: roam.seed,
+      graphVersion: roam.graphVersion,
+      algorithmVersion: roam.algorithmVersion,
+      startedAt: request.startedAtIso,
+      endedAt: nowIso,
+      distanceM: roam.walkedMeters,
+      effectiveSeconds: effectiveSeconds,
+      durationMinutes: request.config.durationMinutes,
+      timerMode: request.config.timerMode.wire,
+      encounters: roam.encounters,
+      trekId: updatedTrek.id,
+      sessionId: session.id,
+      routeSnapshotJson: roam.routeSnapshotJson,
+    );
+  }
 
   final String today = todayKey(now: localNow);
   final int nextStreak = streak.nextStreakDays(
@@ -102,6 +136,7 @@ FocusSettlementComputation computeFocusSettlement({
     updatedTrek: updatedTrek,
     today: today,
     nextStreakDays: nextStreak,
+    roamSession: roamSession,
     result: SettlementResult(
       session: session,
       route: request.route,
@@ -115,6 +150,7 @@ FocusSettlementComputation computeFocusSettlement({
       newlyCapturedPhotos: const <TripPhoto>[],
       justFinished: numbers.justFinished,
       overflowMeters: numbers.overflowMeters,
+      roamSession: roamSession,
     ),
   );
 }

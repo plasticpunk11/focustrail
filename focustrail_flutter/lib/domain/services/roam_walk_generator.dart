@@ -34,6 +34,7 @@ class RoamWalkGenerator {
     required double targetM,
     String? startNodeId,
     String? currentNodeId,
+    String? previousEdgeId,
     Set<String> visitedEdgeIds = const <String>{},
   }) {
     if (targetM <= 0) {
@@ -91,7 +92,7 @@ class RoamWalkGenerator {
     final List<String> edgeIds = <String>[];
     final List<String> nodeIds = <String>[start];
     String current = start;
-    String? previousEdgeId;
+    String? lastEdgeId = previousEdgeId;
     double distanceM = 0;
     int steps = 0;
 
@@ -99,7 +100,7 @@ class RoamWalkGenerator {
       final List<RoamEdge> incident = adjacency[current] ?? const <RoamEdge>[];
       if (incident.isEmpty) break;
       final List<RoamEdge> forwardCandidates = incident
-          .where((RoamEdge edge) => edge.id != previousEdgeId)
+          .where((RoamEdge edge) => edge.id != lastEdgeId)
           .toList(growable: false);
       // 死路允许原路返回；有其它选择时禁止立即回头。
       final List<RoamEdge> pool = forwardCandidates.isNotEmpty
@@ -145,7 +146,7 @@ class RoamWalkGenerator {
       edgeIds.add(chosen.id);
       nodeIds.add(nextNode);
       visited.add(chosen.id);
-      previousEdgeId = chosen.id;
+      lastEdgeId = chosen.id;
       current = nextNode;
       steps += 1;
     }

@@ -130,6 +130,34 @@ Map<String, Object?> buildSegmentGeoJson(List<List<double>> segment) {
   };
 }
 
+/// 漫游图层载荷：不渲染底图路线 / 剩余虚线 / 里程碑，只保留已走轨迹。
+class RoamLayerPayloads {
+  const RoamLayerPayloads({
+    required this.routeBase,
+    required this.remaining,
+    required this.walked,
+    required this.milestones,
+  });
+
+  final Map<String, Object?> routeBase;
+  final Map<String, Object?> remaining;
+  final Map<String, Object?> walked;
+  final Map<String, Object?> milestones;
+}
+
+RoamLayerPayloads buildRoamLayerPayloads({
+  required CumulativeTrack track,
+  required double walkedMeters,
+}) {
+  final SplitTrack split = splitTrackAtMeters(track, walkedMeters);
+  return RoamLayerPayloads(
+    routeBase: emptyFeatureCollection(),
+    remaining: emptyFeatureCollection(),
+    walked: buildSegmentGeoJson(split.walked),
+    milestones: emptyFeatureCollection(),
+  );
+}
+
 /// 里程碑点（仅渲染圆点；名称通过点击提示展示，避免 CJK 字形依赖）。
 Map<String, Object?> buildMilestonesGeoJson({
   required Route route,

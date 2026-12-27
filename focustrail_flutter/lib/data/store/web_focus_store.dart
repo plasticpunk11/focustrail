@@ -7,6 +7,7 @@ import '../../../domain/models/focus_session.dart';
 import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/plan_item.dart';
 import '../../../domain/models/plan_occurrence_override.dart';
+import '../../../domain/models/roam_session.dart';
 import '../../../domain/models/settlement_result.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
@@ -47,6 +48,7 @@ class WebFocusStore implements FocusStore {
 
   final List<Trek> _treks = <Trek>[];
   final List<FocusSession> _sessions = <FocusSession>[];
+  final List<RoamSession> _roamSessions = <RoamSession>[];
   List<FocusTag> _tags;
   final Set<String> _unlockedRouteIds = <String>{};
 
@@ -54,6 +56,8 @@ class WebFocusStore implements FocusStore {
       StreamController<List<Trek>>.broadcast();
   final StreamController<List<FocusSession>> _sessionsController =
       StreamController<List<FocusSession>>.broadcast();
+  final StreamController<List<RoamSession>> _roamSessionsController =
+      StreamController<List<RoamSession>>.broadcast();
   final StreamController<List<FocusTag>> _tagsController =
       StreamController<List<FocusTag>>.broadcast();
   final StreamController<Set<String>> _routeIdsController =
@@ -69,6 +73,25 @@ class WebFocusStore implements FocusStore {
   Stream<List<FocusSession>> watchSessions() async* {
     yield List<FocusSession>.unmodifiable(_sessions);
     yield* _sessionsController.stream;
+  }
+
+  @override
+  Stream<List<RoamSession>> watchRoamSessions() async* {
+    yield List<RoamSession>.unmodifiable(_roamSessions);
+    yield* _roamSessionsController.stream;
+  }
+
+  @override
+  Future<void> saveRoamSession(RoamSession session) async {
+    final int index = _roamSessions.indexWhere(
+      (RoamSession s) => s.id == session.id,
+    );
+    if (index >= 0) {
+      _roamSessions[index] = session;
+    } else {
+      _roamSessions.insert(0, session);
+    }
+    _roamSessionsController.add(List<RoamSession>.unmodifiable(_roamSessions));
   }
 
   @override
@@ -219,6 +242,10 @@ class WebFocusStore implements FocusStore {
       _treks.insert(0, computation.updatedTrek);
     }
     _sessions.insert(0, computation.session);
+    final RoamSession? roamSession = computation.roamSession;
+    if (roamSession != null) {
+      _roamSessions.insert(0, roamSession);
+    }
 
     _appState.applySettlement(
       streakDays: computation.nextStreakDays,
@@ -226,6 +253,11 @@ class WebFocusStore implements FocusStore {
     );
     _treksController.add(List<Trek>.unmodifiable(_treks));
     _sessionsController.add(List<FocusSession>.unmodifiable(_sessions));
+    if (roamSession != null) {
+      _roamSessionsController.add(
+        List<RoamSession>.unmodifiable(_roamSessions),
+      );
+    }
 
     return computation.result;
   }
@@ -275,10 +307,12 @@ class WebFocusStore implements FocusStore {
   void _clearMemory() {
     _treks.clear();
     _sessions.clear();
+    _roamSessions.clear();
     // 已购路线（权益）不随「清空数据 / 重置演示」消失。
     _planItems.clear();
     _treksController.add(const <Trek>[]);
     _sessionsController.add(const <FocusSession>[]);
+    _roamSessionsController.add(const <RoamSession>[]);
     _planItemsController.add(const <PlanItem>[]);
   }
 

@@ -7,6 +7,8 @@ class FocusSessionArgs {
     required this.config,
     this.restoredSnapshot,
     this.isParty = false,
+    this.roamSpec,
+    this.roamGraph,
   });
 
   final Route route;
@@ -17,6 +19,14 @@ class FocusSessionArgs {
   /// 结伴模式：本场里程从 0 起，不叠加历史 `Trek.walkedMeters`（可重走已完成路线）。
   final bool isParty;
 
+  /// 漫游会话规格（非空即漫游分支：不查 `catalog.routeById`、不 clamp、不自动结算）。
+  final RoamSessionSpec? roamSpec;
+
+  /// 漫游紧凑图（走超路线时延伸用；版本变化/未加载时为 null）。
+  final RoamGraph? roamGraph;
+
+  bool get isRoam => roamSpec != null;
+
   int? get restoredSnapshotSavedAtMs => restoredSnapshot?.savedAtMs;
 
   @override
@@ -25,11 +35,19 @@ class FocusSessionArgs {
       other.route.id == route.id &&
       other.config == config &&
       other.restoredSnapshotSavedAtMs == restoredSnapshotSavedAtMs &&
-      other.isParty == isParty;
+      other.isParty == isParty &&
+      other.roamSpec == roamSpec &&
+      other.roamGraph == roamGraph;
 
   @override
-  int get hashCode =>
-      Object.hash(route.id, config, restoredSnapshotSavedAtMs, isParty);
+  int get hashCode => Object.hash(
+    route.id,
+    config,
+    restoredSnapshotSavedAtMs,
+    isParty,
+    roamSpec,
+    roamGraph,
+  );
 }
 
 /// 专注视图的状态快照（每 500ms 刷新一次）。
@@ -59,6 +77,8 @@ class FocusSessionState {
     this.settling = false,
     this.finished = false,
     this.errorMessage,
+    this.roamRoute,
+    this.roamEncounters = const <RoamEncounter>[],
   });
 
   final double effectiveSeconds;
@@ -85,6 +105,12 @@ class FocusSessionState {
   final bool settling;
   final bool finished;
   final String? errorMessage;
+
+  /// 漫游当前路线（走超延伸后会更新；非漫游为 null）。
+  final RoamRoute? roamRoute;
+
+  /// 已触发的漫游 encounter（按触发顺序；恢复会话时从快照还原）。
+  final List<RoamEncounter> roamEncounters;
 
   bool get targetPromptVisible => targetReached && !overtimeAccepted;
 

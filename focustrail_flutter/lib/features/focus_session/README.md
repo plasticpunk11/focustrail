@@ -27,8 +27,10 @@
 - 地形/轨迹参数位于 `shared/map/focus_extras.dart`，feature 不直接操作地图控制器。
 - 真实地图在测试环境回退离线示意图；真机并排与帧率验收见迁移计划 Phase 9。
 
-## 漫游入口（M2）
+## 漫游入口（M2）与漫游专注页（M3）
 
 - `ui/roam_departure_config_sheet.dart`：漫游出发配置（`RoamDepartureConfigOverlay` 载荷 `placeId` + 初始时长/计时模式/番茄周期）；复用 `DepartureTagStep` / `DepartureWizardBottomBar` / `DepartureMissingRoute` 与 `ui/widgets/departure/roam_departure_timer_step.dart`（5–90 分钟 5 步进、正计时 90 分钟上限、番茄 10–60、目标里程 = 计划分钟 × 100 m/min × 1.2）；出发时生成 seed 并调用 `RoamSessionPlanner().plan`，随后打开 `RoamSessionOverlay(spec: RoamSessionSpec)`。
-- `ui/roam_session_placeholder_view.dart`：M2 漫游会话占位入口（展示地点/路线 id/目标里程/配置，可关闭）；M3 替换为真正的漫游专注页，直接消费 `RoamSessionSpec`（`place`、`roamRoute`、`route`、`config`、`targetMeters`、`routeSnapshotJson`），不再查 `catalog.routeById`。
-- 现有 `DepartureConfigOverlay` / `FocusSessionOverlay` 载荷字段未改（遵守 overlay 契约）。
+- 漫游专注页（M3）：`RoamSessionOverlay` 直接构建 `FocusSessionView(routeId, config, roamSpec: spec, roamGraph: roamGraphProvider(spec.placeId))`，不再查 `catalog.routeById`。`FocusSessionController` 的 roam 分支：不 clamp 里程、不自动结算、跳过里程碑/自动音景；每次 tick 调 `RoamEncounterEngine` 触发 encounter toast（3.5s + 轻触感）；走超预生成路线时经 `RoamRouteExtender` 从当前节点延伸（禁止立即回头、重规划 encounters）；倒计时到点提示可继续/结束；正计时 90 分钟上限；5s 快照写入 roam 字段（`placeId`/`seed`/`graphVersion`/`algorithmVersion`/`roamWalkedMeters`/`currentNodeId`/`visitedEdgeIds`/`encounters`/`routeSnapshotJson`）；结束传 `RoamSettlementInfo` 落库 `roam_sessions` 并打开 `RoamSettleOverlay`。
+- 漫游 UI：`FocusSessionScene` 传 `roamMode: true` + `roamZoomForRadius(place.radiusM)`；顶部状态条 `roamFocusTitle` + 地点名；`FocusSessionSheet` 隐藏进度条/剩余里程，显示 `Key('roam-walked-distance')` 的 `roamWalkedKm(formatDistance(sessionMeters))`；暂停遮罩/结束确认/目标提示走漫游文案；`FocusSessionView` 在 roam 时用 `state.roamRoute` 经 `RoamRouteResolver.buildRoute` 重建路线，跳过 `JourneyFeelings`，并从 `appState.activeFocusSnapshot` 取同 routeId 快照作为 `restoredSnapshot` 供首页恢复。
+- `ui/roam_settle_placeholder_view.dart`：M3 最小占位结算（`RoamSettleOverlay`，展示地点名/已漫游里程/时长/encounter 数，返回首页）；M4 替换为完整漫游结算页。
+- 现有 `DepartureConfigOverlay` / `FocusSessionOverlay` / `RoamSessionOverlay` 载荷字段未改（遵守 overlay 契约）。

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../domain/models/roam_catalog.dart';
 import '../domain/models/roam_graph.dart';
 import '../domain/models/roam_place.dart';
+import '../domain/models/roam_session.dart';
 import '../domain/models/route.dart';
 import '../domain/models/trek.dart';
 import '../domain/services/route_access.dart';
@@ -76,3 +77,9 @@ final ProviderFamily<RoamGraph?, String> roamGraphProvider =
       final RoamCatalog? catalog = ref.watch(roamCatalogProvider).valueOrNull;
       return catalog?.graphFor(placeId);
     });
+
+/// 漫游会话记录（`roam_sessions`；IO 落 drift，Web 内存态）。
+final StreamProvider<List<RoamSession>> roamSessionsProvider =
+    StreamProvider<List<RoamSession>>(
+      (ref) => ref.watch(focusStoreProvider).watchRoamSessions(),
+    );

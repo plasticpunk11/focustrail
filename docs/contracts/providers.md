@@ -1,6 +1,6 @@
 # 契约：数据层 Provider 入口（providers）
 
-> 基线：`1a341fa`（2026-12-25）；2026-12-27 增补漫游仓库（M2）。源码真源：`focustrail_flutter/lib/data/providers.dart`、`providers_platform.dart`、`providers_io.dart`、`providers_web.dart`、`derived_providers.dart`、`content/route_search_index.dart`。
+> 基线：`1a341fa`（2026-12-25）；2026-12-27 增补漫游仓库（M2）与 `roamSessionsProvider`（M3）。源码真源：`focustrail_flutter/lib/data/providers.dart`、`providers_platform.dart`、`providers_io.dart`、`providers_web.dart`、`derived_providers.dart`、`content/route_search_index.dart`。
 > 相关：[architecture.md](../architecture.md) §6、[ADR-0006](../decisions/0006-providers-platform-split.md)、[data-schema.md](data-schema.md)。
 
 ## 1. 入口与条件导出（当前实测）
@@ -21,7 +21,7 @@ export 'providers_web.dart' if (dart.library.io) 'providers_io.dart';
 
 ## 2. 当前实测清单
 
-> 口径：按 `final ...Provider =` 声明逐条清点（2026-12-25，基线 `1a341fa`；2026-12-27 增补漫游仓库）。审计 v1.2 §18.1 记为 51（io 26 / web 21 / derived 4）；按源码清点为 **io 32 / web 25（含 1 个私有）/ derived 8**，另 `route_search_index.dart` 2 个经 `providers.dart` 导出。差异为审计计数口径遗漏，以本清单为准。
+> 口径：按 `final ...Provider =` 声明逐条清点（2026-12-25，基线 `1a341fa`；2026-12-27 增补漫游仓库与 `roamSessionsProvider`）。审计 v1.2 §18.1 记为 51（io 26 / web 21 / derived 4）；按源码清点为 **io 32 / web 25（含 1 个私有）/ derived 9**，另 `route_search_index.dart` 2 个经 `providers.dart` 导出。差异为审计计数口径遗漏，以本清单为准。
 
 ### 2.1 `providers_io.dart`（32）
 
@@ -41,9 +41,9 @@ export 'providers_web.dart' if (dart.library.io) 'providers_io.dart';
 
 另 `providers_web.dart` 额外导出 `store/web_memory_state.dart` 的 `webMemoryAppStateProvider`、`webMemorySettingsProvider`（仅 Web 预览）。
 
-### 2.3 `derived_providers.dart`（8）
+### 2.3 `derived_providers.dart`（9）
 
-`completedTreksProvider`、`totalFocusSecondsProvider`、`totalWalkedMetersProvider`、`isProProvider`、`isRouteUnlockedProvider`（`ProviderFamily<bool, Route>`）、`roamPlacesProvider`（`FutureProvider<List<RoamPlace>>`）、`roamPlaceByIdProvider`（`ProviderFamily<RoamPlace?, String>`）、`roamGraphProvider`（`ProviderFamily<RoamGraph?, String>`）。
+`completedTreksProvider`、`totalFocusSecondsProvider`、`totalWalkedMetersProvider`、`isProProvider`、`isRouteUnlockedProvider`（`ProviderFamily<bool, Route>`）、`roamPlacesProvider`（`FutureProvider<List<RoamPlace>>`）、`roamPlaceByIdProvider`（`ProviderFamily<RoamPlace?, String>`）、`roamGraphProvider`（`ProviderFamily<RoamGraph?, String>`）、`roamSessionsProvider`（`StreamProvider<List<RoamSession>>`，经 `focusStoreProvider.watchRoamSessions()`；IO 落 drift `roam_sessions`，Web 内存态）。
 
 ### 2.4 经 `providers.dart` 导出的搜索索引（2）
 

@@ -2,11 +2,27 @@
 part of 'trail_map.dart';
 
 extension _TrailMapCamera on _TrailMapState {
-  /// 专注页顶视相机位姿：center 锁当前位置，tilt/bearing 恒为 0。
+  /// 专注页相机位姿。
   ///
-  /// 调试面板的 [tiltOverride] 仅在显式拖动时生效（用于对照实验），
-  /// 默认顶视；`bearing` 始终 0，方向交给化身箭头表达。
+  /// - 徒步（默认）：顶视，center 锁当前位置，tilt/bearing 恒为 0；
+  /// - 漫游（`roamMode`）：追尾相机，`target = 角色位置`、`bearing = 前进方向`、
+  ///   `tilt 50`；转弯时用最短角插值平滑旋转（`easeCamera` 260ms）。
   CameraPosition _focusCameraPosition(CumulativeTrack track) {
+    if (_isRoam) {
+      final double targetBearing = computeForwardBearing(
+        track,
+        widget.walkedMeters,
+      );
+      final double bearing = resolveRoamBearing(_roamBearing, targetBearing);
+      _roamBearing = bearing;
+      return FocusCamera.roamPositionFor(
+        track: track,
+        walkedMeters: widget.walkedMeters,
+        zoom: _debugZoomOverride ?? _focusZoom,
+        tiltOverride: _debugTiltOverride,
+        bearingOverride: bearing,
+      );
+    }
     final TrackPosition position = getPositionAtMeters(
       track,
       widget.walkedMeters,

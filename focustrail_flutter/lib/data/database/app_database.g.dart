@@ -7657,6 +7657,1042 @@ class PlanOccurrenceOverridesCompanion
   }
 }
 
+class $RoamSessionsTable extends RoamSessions
+    with TableInfo<$RoamSessionsTable, RoamSessionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RoamSessionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _routeIdMeta = const VerificationMeta(
+    'routeId',
+  );
+  @override
+  late final GeneratedColumn<String> routeId = GeneratedColumn<String>(
+    'route_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _placeIdMeta = const VerificationMeta(
+    'placeId',
+  );
+  @override
+  late final GeneratedColumn<String> placeId = GeneratedColumn<String>(
+    'place_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _seedMeta = const VerificationMeta('seed');
+  @override
+  late final GeneratedColumn<String> seed = GeneratedColumn<String>(
+    'seed',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _graphVersionMeta = const VerificationMeta(
+    'graphVersion',
+  );
+  @override
+  late final GeneratedColumn<String> graphVersion = GeneratedColumn<String>(
+    'graph_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _algorithmVersionMeta = const VerificationMeta(
+    'algorithmVersion',
+  );
+  @override
+  late final GeneratedColumn<String> algorithmVersion = GeneratedColumn<String>(
+    'algorithm_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _startedAtMeta = const VerificationMeta(
+    'startedAt',
+  );
+  @override
+  late final GeneratedColumn<String> startedAt = GeneratedColumn<String>(
+    'started_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _endedAtMeta = const VerificationMeta(
+    'endedAt',
+  );
+  @override
+  late final GeneratedColumn<String> endedAt = GeneratedColumn<String>(
+    'ended_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _distanceMMeta = const VerificationMeta(
+    'distanceM',
+  );
+  @override
+  late final GeneratedColumn<double> distanceM = GeneratedColumn<double>(
+    'distance_m',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _effectiveSecondsMeta = const VerificationMeta(
+    'effectiveSeconds',
+  );
+  @override
+  late final GeneratedColumn<double> effectiveSeconds = GeneratedColumn<double>(
+    'effective_seconds',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _durationMinutesMeta = const VerificationMeta(
+    'durationMinutes',
+  );
+  @override
+  late final GeneratedColumn<int> durationMinutes = GeneratedColumn<int>(
+    'duration_minutes',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _timerModeMeta = const VerificationMeta(
+    'timerMode',
+  );
+  @override
+  late final GeneratedColumn<String> timerMode = GeneratedColumn<String>(
+    'timer_mode',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _encountersJsonMeta = const VerificationMeta(
+    'encountersJson',
+  );
+  @override
+  late final GeneratedColumn<String> encountersJson = GeneratedColumn<String>(
+    'encounters_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  );
+  static const VerificationMeta _journalPageIdMeta = const VerificationMeta(
+    'journalPageId',
+  );
+  @override
+  late final GeneratedColumn<String> journalPageId = GeneratedColumn<String>(
+    'journal_page_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _trekIdMeta = const VerificationMeta('trekId');
+  @override
+  late final GeneratedColumn<String> trekId = GeneratedColumn<String>(
+    'trek_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sessionIdMeta = const VerificationMeta(
+    'sessionId',
+  );
+  @override
+  late final GeneratedColumn<String> sessionId = GeneratedColumn<String>(
+    'session_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _routeSnapshotJsonMeta = const VerificationMeta(
+    'routeSnapshotJson',
+  );
+  @override
+  late final GeneratedColumn<String> routeSnapshotJson =
+      GeneratedColumn<String>(
+        'route_snapshot_json',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<String> createdAt = GeneratedColumn<String>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    routeId,
+    placeId,
+    seed,
+    graphVersion,
+    algorithmVersion,
+    startedAt,
+    endedAt,
+    distanceM,
+    effectiveSeconds,
+    durationMinutes,
+    timerMode,
+    encountersJson,
+    journalPageId,
+    trekId,
+    sessionId,
+    routeSnapshotJson,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'roam_sessions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RoamSessionRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('route_id')) {
+      context.handle(
+        _routeIdMeta,
+        routeId.isAcceptableOrUnknown(data['route_id']!, _routeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_routeIdMeta);
+    }
+    if (data.containsKey('place_id')) {
+      context.handle(
+        _placeIdMeta,
+        placeId.isAcceptableOrUnknown(data['place_id']!, _placeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_placeIdMeta);
+    }
+    if (data.containsKey('seed')) {
+      context.handle(
+        _seedMeta,
+        seed.isAcceptableOrUnknown(data['seed']!, _seedMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_seedMeta);
+    }
+    if (data.containsKey('graph_version')) {
+      context.handle(
+        _graphVersionMeta,
+        graphVersion.isAcceptableOrUnknown(
+          data['graph_version']!,
+          _graphVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('algorithm_version')) {
+      context.handle(
+        _algorithmVersionMeta,
+        algorithmVersion.isAcceptableOrUnknown(
+          data['algorithm_version']!,
+          _algorithmVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('started_at')) {
+      context.handle(
+        _startedAtMeta,
+        startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startedAtMeta);
+    }
+    if (data.containsKey('ended_at')) {
+      context.handle(
+        _endedAtMeta,
+        endedAt.isAcceptableOrUnknown(data['ended_at']!, _endedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_endedAtMeta);
+    }
+    if (data.containsKey('distance_m')) {
+      context.handle(
+        _distanceMMeta,
+        distanceM.isAcceptableOrUnknown(data['distance_m']!, _distanceMMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_distanceMMeta);
+    }
+    if (data.containsKey('effective_seconds')) {
+      context.handle(
+        _effectiveSecondsMeta,
+        effectiveSeconds.isAcceptableOrUnknown(
+          data['effective_seconds']!,
+          _effectiveSecondsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_effectiveSecondsMeta);
+    }
+    if (data.containsKey('duration_minutes')) {
+      context.handle(
+        _durationMinutesMeta,
+        durationMinutes.isAcceptableOrUnknown(
+          data['duration_minutes']!,
+          _durationMinutesMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_durationMinutesMeta);
+    }
+    if (data.containsKey('timer_mode')) {
+      context.handle(
+        _timerModeMeta,
+        timerMode.isAcceptableOrUnknown(data['timer_mode']!, _timerModeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_timerModeMeta);
+    }
+    if (data.containsKey('encounters_json')) {
+      context.handle(
+        _encountersJsonMeta,
+        encountersJson.isAcceptableOrUnknown(
+          data['encounters_json']!,
+          _encountersJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('journal_page_id')) {
+      context.handle(
+        _journalPageIdMeta,
+        journalPageId.isAcceptableOrUnknown(
+          data['journal_page_id']!,
+          _journalPageIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('trek_id')) {
+      context.handle(
+        _trekIdMeta,
+        trekId.isAcceptableOrUnknown(data['trek_id']!, _trekIdMeta),
+      );
+    }
+    if (data.containsKey('session_id')) {
+      context.handle(
+        _sessionIdMeta,
+        sessionId.isAcceptableOrUnknown(data['session_id']!, _sessionIdMeta),
+      );
+    }
+    if (data.containsKey('route_snapshot_json')) {
+      context.handle(
+        _routeSnapshotJsonMeta,
+        routeSnapshotJson.isAcceptableOrUnknown(
+          data['route_snapshot_json']!,
+          _routeSnapshotJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RoamSessionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RoamSessionRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      routeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}route_id'],
+      )!,
+      placeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}place_id'],
+      )!,
+      seed: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}seed'],
+      )!,
+      graphVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}graph_version'],
+      ),
+      algorithmVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}algorithm_version'],
+      ),
+      startedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}started_at'],
+      )!,
+      endedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ended_at'],
+      )!,
+      distanceM: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}distance_m'],
+      )!,
+      effectiveSeconds: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}effective_seconds'],
+      )!,
+      durationMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}duration_minutes'],
+      )!,
+      timerMode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}timer_mode'],
+      )!,
+      encountersJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}encounters_json'],
+      )!,
+      journalPageId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}journal_page_id'],
+      ),
+      trekId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}trek_id'],
+      ),
+      sessionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}session_id'],
+      ),
+      routeSnapshotJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}route_snapshot_json'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $RoamSessionsTable createAlias(String alias) {
+    return $RoamSessionsTable(attachedDatabase, alias);
+  }
+}
+
+class RoamSessionRow extends DataClass implements Insertable<RoamSessionRow> {
+  final String id;
+  final String routeId;
+  final String placeId;
+  final String seed;
+  final String? graphVersion;
+  final String? algorithmVersion;
+  final String startedAt;
+  final String endedAt;
+  final double distanceM;
+  final double effectiveSeconds;
+  final int durationMinutes;
+  final String timerMode;
+  final String encountersJson;
+  final String? journalPageId;
+  final String? trekId;
+  final String? sessionId;
+  final String? routeSnapshotJson;
+  final String createdAt;
+  const RoamSessionRow({
+    required this.id,
+    required this.routeId,
+    required this.placeId,
+    required this.seed,
+    this.graphVersion,
+    this.algorithmVersion,
+    required this.startedAt,
+    required this.endedAt,
+    required this.distanceM,
+    required this.effectiveSeconds,
+    required this.durationMinutes,
+    required this.timerMode,
+    required this.encountersJson,
+    this.journalPageId,
+    this.trekId,
+    this.sessionId,
+    this.routeSnapshotJson,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['route_id'] = Variable<String>(routeId);
+    map['place_id'] = Variable<String>(placeId);
+    map['seed'] = Variable<String>(seed);
+    if (!nullToAbsent || graphVersion != null) {
+      map['graph_version'] = Variable<String>(graphVersion);
+    }
+    if (!nullToAbsent || algorithmVersion != null) {
+      map['algorithm_version'] = Variable<String>(algorithmVersion);
+    }
+    map['started_at'] = Variable<String>(startedAt);
+    map['ended_at'] = Variable<String>(endedAt);
+    map['distance_m'] = Variable<double>(distanceM);
+    map['effective_seconds'] = Variable<double>(effectiveSeconds);
+    map['duration_minutes'] = Variable<int>(durationMinutes);
+    map['timer_mode'] = Variable<String>(timerMode);
+    map['encounters_json'] = Variable<String>(encountersJson);
+    if (!nullToAbsent || journalPageId != null) {
+      map['journal_page_id'] = Variable<String>(journalPageId);
+    }
+    if (!nullToAbsent || trekId != null) {
+      map['trek_id'] = Variable<String>(trekId);
+    }
+    if (!nullToAbsent || sessionId != null) {
+      map['session_id'] = Variable<String>(sessionId);
+    }
+    if (!nullToAbsent || routeSnapshotJson != null) {
+      map['route_snapshot_json'] = Variable<String>(routeSnapshotJson);
+    }
+    map['created_at'] = Variable<String>(createdAt);
+    return map;
+  }
+
+  RoamSessionsCompanion toCompanion(bool nullToAbsent) {
+    return RoamSessionsCompanion(
+      id: Value(id),
+      routeId: Value(routeId),
+      placeId: Value(placeId),
+      seed: Value(seed),
+      graphVersion: graphVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(graphVersion),
+      algorithmVersion: algorithmVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(algorithmVersion),
+      startedAt: Value(startedAt),
+      endedAt: Value(endedAt),
+      distanceM: Value(distanceM),
+      effectiveSeconds: Value(effectiveSeconds),
+      durationMinutes: Value(durationMinutes),
+      timerMode: Value(timerMode),
+      encountersJson: Value(encountersJson),
+      journalPageId: journalPageId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(journalPageId),
+      trekId: trekId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(trekId),
+      sessionId: sessionId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sessionId),
+      routeSnapshotJson: routeSnapshotJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(routeSnapshotJson),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory RoamSessionRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RoamSessionRow(
+      id: serializer.fromJson<String>(json['id']),
+      routeId: serializer.fromJson<String>(json['routeId']),
+      placeId: serializer.fromJson<String>(json['placeId']),
+      seed: serializer.fromJson<String>(json['seed']),
+      graphVersion: serializer.fromJson<String?>(json['graphVersion']),
+      algorithmVersion: serializer.fromJson<String?>(json['algorithmVersion']),
+      startedAt: serializer.fromJson<String>(json['startedAt']),
+      endedAt: serializer.fromJson<String>(json['endedAt']),
+      distanceM: serializer.fromJson<double>(json['distanceM']),
+      effectiveSeconds: serializer.fromJson<double>(json['effectiveSeconds']),
+      durationMinutes: serializer.fromJson<int>(json['durationMinutes']),
+      timerMode: serializer.fromJson<String>(json['timerMode']),
+      encountersJson: serializer.fromJson<String>(json['encountersJson']),
+      journalPageId: serializer.fromJson<String?>(json['journalPageId']),
+      trekId: serializer.fromJson<String?>(json['trekId']),
+      sessionId: serializer.fromJson<String?>(json['sessionId']),
+      routeSnapshotJson: serializer.fromJson<String?>(
+        json['routeSnapshotJson'],
+      ),
+      createdAt: serializer.fromJson<String>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'routeId': serializer.toJson<String>(routeId),
+      'placeId': serializer.toJson<String>(placeId),
+      'seed': serializer.toJson<String>(seed),
+      'graphVersion': serializer.toJson<String?>(graphVersion),
+      'algorithmVersion': serializer.toJson<String?>(algorithmVersion),
+      'startedAt': serializer.toJson<String>(startedAt),
+      'endedAt': serializer.toJson<String>(endedAt),
+      'distanceM': serializer.toJson<double>(distanceM),
+      'effectiveSeconds': serializer.toJson<double>(effectiveSeconds),
+      'durationMinutes': serializer.toJson<int>(durationMinutes),
+      'timerMode': serializer.toJson<String>(timerMode),
+      'encountersJson': serializer.toJson<String>(encountersJson),
+      'journalPageId': serializer.toJson<String?>(journalPageId),
+      'trekId': serializer.toJson<String?>(trekId),
+      'sessionId': serializer.toJson<String?>(sessionId),
+      'routeSnapshotJson': serializer.toJson<String?>(routeSnapshotJson),
+      'createdAt': serializer.toJson<String>(createdAt),
+    };
+  }
+
+  RoamSessionRow copyWith({
+    String? id,
+    String? routeId,
+    String? placeId,
+    String? seed,
+    Value<String?> graphVersion = const Value.absent(),
+    Value<String?> algorithmVersion = const Value.absent(),
+    String? startedAt,
+    String? endedAt,
+    double? distanceM,
+    double? effectiveSeconds,
+    int? durationMinutes,
+    String? timerMode,
+    String? encountersJson,
+    Value<String?> journalPageId = const Value.absent(),
+    Value<String?> trekId = const Value.absent(),
+    Value<String?> sessionId = const Value.absent(),
+    Value<String?> routeSnapshotJson = const Value.absent(),
+    String? createdAt,
+  }) => RoamSessionRow(
+    id: id ?? this.id,
+    routeId: routeId ?? this.routeId,
+    placeId: placeId ?? this.placeId,
+    seed: seed ?? this.seed,
+    graphVersion: graphVersion.present ? graphVersion.value : this.graphVersion,
+    algorithmVersion: algorithmVersion.present
+        ? algorithmVersion.value
+        : this.algorithmVersion,
+    startedAt: startedAt ?? this.startedAt,
+    endedAt: endedAt ?? this.endedAt,
+    distanceM: distanceM ?? this.distanceM,
+    effectiveSeconds: effectiveSeconds ?? this.effectiveSeconds,
+    durationMinutes: durationMinutes ?? this.durationMinutes,
+    timerMode: timerMode ?? this.timerMode,
+    encountersJson: encountersJson ?? this.encountersJson,
+    journalPageId: journalPageId.present
+        ? journalPageId.value
+        : this.journalPageId,
+    trekId: trekId.present ? trekId.value : this.trekId,
+    sessionId: sessionId.present ? sessionId.value : this.sessionId,
+    routeSnapshotJson: routeSnapshotJson.present
+        ? routeSnapshotJson.value
+        : this.routeSnapshotJson,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  RoamSessionRow copyWithCompanion(RoamSessionsCompanion data) {
+    return RoamSessionRow(
+      id: data.id.present ? data.id.value : this.id,
+      routeId: data.routeId.present ? data.routeId.value : this.routeId,
+      placeId: data.placeId.present ? data.placeId.value : this.placeId,
+      seed: data.seed.present ? data.seed.value : this.seed,
+      graphVersion: data.graphVersion.present
+          ? data.graphVersion.value
+          : this.graphVersion,
+      algorithmVersion: data.algorithmVersion.present
+          ? data.algorithmVersion.value
+          : this.algorithmVersion,
+      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
+      endedAt: data.endedAt.present ? data.endedAt.value : this.endedAt,
+      distanceM: data.distanceM.present ? data.distanceM.value : this.distanceM,
+      effectiveSeconds: data.effectiveSeconds.present
+          ? data.effectiveSeconds.value
+          : this.effectiveSeconds,
+      durationMinutes: data.durationMinutes.present
+          ? data.durationMinutes.value
+          : this.durationMinutes,
+      timerMode: data.timerMode.present ? data.timerMode.value : this.timerMode,
+      encountersJson: data.encountersJson.present
+          ? data.encountersJson.value
+          : this.encountersJson,
+      journalPageId: data.journalPageId.present
+          ? data.journalPageId.value
+          : this.journalPageId,
+      trekId: data.trekId.present ? data.trekId.value : this.trekId,
+      sessionId: data.sessionId.present ? data.sessionId.value : this.sessionId,
+      routeSnapshotJson: data.routeSnapshotJson.present
+          ? data.routeSnapshotJson.value
+          : this.routeSnapshotJson,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RoamSessionRow(')
+          ..write('id: $id, ')
+          ..write('routeId: $routeId, ')
+          ..write('placeId: $placeId, ')
+          ..write('seed: $seed, ')
+          ..write('graphVersion: $graphVersion, ')
+          ..write('algorithmVersion: $algorithmVersion, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('endedAt: $endedAt, ')
+          ..write('distanceM: $distanceM, ')
+          ..write('effectiveSeconds: $effectiveSeconds, ')
+          ..write('durationMinutes: $durationMinutes, ')
+          ..write('timerMode: $timerMode, ')
+          ..write('encountersJson: $encountersJson, ')
+          ..write('journalPageId: $journalPageId, ')
+          ..write('trekId: $trekId, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('routeSnapshotJson: $routeSnapshotJson, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    routeId,
+    placeId,
+    seed,
+    graphVersion,
+    algorithmVersion,
+    startedAt,
+    endedAt,
+    distanceM,
+    effectiveSeconds,
+    durationMinutes,
+    timerMode,
+    encountersJson,
+    journalPageId,
+    trekId,
+    sessionId,
+    routeSnapshotJson,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RoamSessionRow &&
+          other.id == this.id &&
+          other.routeId == this.routeId &&
+          other.placeId == this.placeId &&
+          other.seed == this.seed &&
+          other.graphVersion == this.graphVersion &&
+          other.algorithmVersion == this.algorithmVersion &&
+          other.startedAt == this.startedAt &&
+          other.endedAt == this.endedAt &&
+          other.distanceM == this.distanceM &&
+          other.effectiveSeconds == this.effectiveSeconds &&
+          other.durationMinutes == this.durationMinutes &&
+          other.timerMode == this.timerMode &&
+          other.encountersJson == this.encountersJson &&
+          other.journalPageId == this.journalPageId &&
+          other.trekId == this.trekId &&
+          other.sessionId == this.sessionId &&
+          other.routeSnapshotJson == this.routeSnapshotJson &&
+          other.createdAt == this.createdAt);
+}
+
+class RoamSessionsCompanion extends UpdateCompanion<RoamSessionRow> {
+  final Value<String> id;
+  final Value<String> routeId;
+  final Value<String> placeId;
+  final Value<String> seed;
+  final Value<String?> graphVersion;
+  final Value<String?> algorithmVersion;
+  final Value<String> startedAt;
+  final Value<String> endedAt;
+  final Value<double> distanceM;
+  final Value<double> effectiveSeconds;
+  final Value<int> durationMinutes;
+  final Value<String> timerMode;
+  final Value<String> encountersJson;
+  final Value<String?> journalPageId;
+  final Value<String?> trekId;
+  final Value<String?> sessionId;
+  final Value<String?> routeSnapshotJson;
+  final Value<String> createdAt;
+  final Value<int> rowid;
+  const RoamSessionsCompanion({
+    this.id = const Value.absent(),
+    this.routeId = const Value.absent(),
+    this.placeId = const Value.absent(),
+    this.seed = const Value.absent(),
+    this.graphVersion = const Value.absent(),
+    this.algorithmVersion = const Value.absent(),
+    this.startedAt = const Value.absent(),
+    this.endedAt = const Value.absent(),
+    this.distanceM = const Value.absent(),
+    this.effectiveSeconds = const Value.absent(),
+    this.durationMinutes = const Value.absent(),
+    this.timerMode = const Value.absent(),
+    this.encountersJson = const Value.absent(),
+    this.journalPageId = const Value.absent(),
+    this.trekId = const Value.absent(),
+    this.sessionId = const Value.absent(),
+    this.routeSnapshotJson = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RoamSessionsCompanion.insert({
+    required String id,
+    required String routeId,
+    required String placeId,
+    required String seed,
+    this.graphVersion = const Value.absent(),
+    this.algorithmVersion = const Value.absent(),
+    required String startedAt,
+    required String endedAt,
+    required double distanceM,
+    required double effectiveSeconds,
+    required int durationMinutes,
+    required String timerMode,
+    this.encountersJson = const Value.absent(),
+    this.journalPageId = const Value.absent(),
+    this.trekId = const Value.absent(),
+    this.sessionId = const Value.absent(),
+    this.routeSnapshotJson = const Value.absent(),
+    required String createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       routeId = Value(routeId),
+       placeId = Value(placeId),
+       seed = Value(seed),
+       startedAt = Value(startedAt),
+       endedAt = Value(endedAt),
+       distanceM = Value(distanceM),
+       effectiveSeconds = Value(effectiveSeconds),
+       durationMinutes = Value(durationMinutes),
+       timerMode = Value(timerMode),
+       createdAt = Value(createdAt);
+  static Insertable<RoamSessionRow> custom({
+    Expression<String>? id,
+    Expression<String>? routeId,
+    Expression<String>? placeId,
+    Expression<String>? seed,
+    Expression<String>? graphVersion,
+    Expression<String>? algorithmVersion,
+    Expression<String>? startedAt,
+    Expression<String>? endedAt,
+    Expression<double>? distanceM,
+    Expression<double>? effectiveSeconds,
+    Expression<int>? durationMinutes,
+    Expression<String>? timerMode,
+    Expression<String>? encountersJson,
+    Expression<String>? journalPageId,
+    Expression<String>? trekId,
+    Expression<String>? sessionId,
+    Expression<String>? routeSnapshotJson,
+    Expression<String>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (routeId != null) 'route_id': routeId,
+      if (placeId != null) 'place_id': placeId,
+      if (seed != null) 'seed': seed,
+      if (graphVersion != null) 'graph_version': graphVersion,
+      if (algorithmVersion != null) 'algorithm_version': algorithmVersion,
+      if (startedAt != null) 'started_at': startedAt,
+      if (endedAt != null) 'ended_at': endedAt,
+      if (distanceM != null) 'distance_m': distanceM,
+      if (effectiveSeconds != null) 'effective_seconds': effectiveSeconds,
+      if (durationMinutes != null) 'duration_minutes': durationMinutes,
+      if (timerMode != null) 'timer_mode': timerMode,
+      if (encountersJson != null) 'encounters_json': encountersJson,
+      if (journalPageId != null) 'journal_page_id': journalPageId,
+      if (trekId != null) 'trek_id': trekId,
+      if (sessionId != null) 'session_id': sessionId,
+      if (routeSnapshotJson != null) 'route_snapshot_json': routeSnapshotJson,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RoamSessionsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? routeId,
+    Value<String>? placeId,
+    Value<String>? seed,
+    Value<String?>? graphVersion,
+    Value<String?>? algorithmVersion,
+    Value<String>? startedAt,
+    Value<String>? endedAt,
+    Value<double>? distanceM,
+    Value<double>? effectiveSeconds,
+    Value<int>? durationMinutes,
+    Value<String>? timerMode,
+    Value<String>? encountersJson,
+    Value<String?>? journalPageId,
+    Value<String?>? trekId,
+    Value<String?>? sessionId,
+    Value<String?>? routeSnapshotJson,
+    Value<String>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return RoamSessionsCompanion(
+      id: id ?? this.id,
+      routeId: routeId ?? this.routeId,
+      placeId: placeId ?? this.placeId,
+      seed: seed ?? this.seed,
+      graphVersion: graphVersion ?? this.graphVersion,
+      algorithmVersion: algorithmVersion ?? this.algorithmVersion,
+      startedAt: startedAt ?? this.startedAt,
+      endedAt: endedAt ?? this.endedAt,
+      distanceM: distanceM ?? this.distanceM,
+      effectiveSeconds: effectiveSeconds ?? this.effectiveSeconds,
+      durationMinutes: durationMinutes ?? this.durationMinutes,
+      timerMode: timerMode ?? this.timerMode,
+      encountersJson: encountersJson ?? this.encountersJson,
+      journalPageId: journalPageId ?? this.journalPageId,
+      trekId: trekId ?? this.trekId,
+      sessionId: sessionId ?? this.sessionId,
+      routeSnapshotJson: routeSnapshotJson ?? this.routeSnapshotJson,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (routeId.present) {
+      map['route_id'] = Variable<String>(routeId.value);
+    }
+    if (placeId.present) {
+      map['place_id'] = Variable<String>(placeId.value);
+    }
+    if (seed.present) {
+      map['seed'] = Variable<String>(seed.value);
+    }
+    if (graphVersion.present) {
+      map['graph_version'] = Variable<String>(graphVersion.value);
+    }
+    if (algorithmVersion.present) {
+      map['algorithm_version'] = Variable<String>(algorithmVersion.value);
+    }
+    if (startedAt.present) {
+      map['started_at'] = Variable<String>(startedAt.value);
+    }
+    if (endedAt.present) {
+      map['ended_at'] = Variable<String>(endedAt.value);
+    }
+    if (distanceM.present) {
+      map['distance_m'] = Variable<double>(distanceM.value);
+    }
+    if (effectiveSeconds.present) {
+      map['effective_seconds'] = Variable<double>(effectiveSeconds.value);
+    }
+    if (durationMinutes.present) {
+      map['duration_minutes'] = Variable<int>(durationMinutes.value);
+    }
+    if (timerMode.present) {
+      map['timer_mode'] = Variable<String>(timerMode.value);
+    }
+    if (encountersJson.present) {
+      map['encounters_json'] = Variable<String>(encountersJson.value);
+    }
+    if (journalPageId.present) {
+      map['journal_page_id'] = Variable<String>(journalPageId.value);
+    }
+    if (trekId.present) {
+      map['trek_id'] = Variable<String>(trekId.value);
+    }
+    if (sessionId.present) {
+      map['session_id'] = Variable<String>(sessionId.value);
+    }
+    if (routeSnapshotJson.present) {
+      map['route_snapshot_json'] = Variable<String>(routeSnapshotJson.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RoamSessionsCompanion(')
+          ..write('id: $id, ')
+          ..write('routeId: $routeId, ')
+          ..write('placeId: $placeId, ')
+          ..write('seed: $seed, ')
+          ..write('graphVersion: $graphVersion, ')
+          ..write('algorithmVersion: $algorithmVersion, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('endedAt: $endedAt, ')
+          ..write('distanceM: $distanceM, ')
+          ..write('effectiveSeconds: $effectiveSeconds, ')
+          ..write('durationMinutes: $durationMinutes, ')
+          ..write('timerMode: $timerMode, ')
+          ..write('encountersJson: $encountersJson, ')
+          ..write('journalPageId: $journalPageId, ')
+          ..write('trekId: $trekId, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('routeSnapshotJson: $routeSnapshotJson, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -7675,6 +8711,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $PlanItemsTable planItems = $PlanItemsTable(this);
   late final $PlanOccurrenceOverridesTable planOccurrenceOverrides =
       $PlanOccurrenceOverridesTable(this);
+  late final $RoamSessionsTable roamSessions = $RoamSessionsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -7692,6 +8729,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     appState,
     planItems,
     planOccurrenceOverrides,
+    roamSessions,
   ];
 }
 
@@ -11393,6 +12431,467 @@ typedef $$PlanOccurrenceOverridesTableProcessedTableManager =
       PlanOccurrenceOverrideRow,
       PrefetchHooks Function()
     >;
+typedef $$RoamSessionsTableCreateCompanionBuilder =
+    RoamSessionsCompanion Function({
+      required String id,
+      required String routeId,
+      required String placeId,
+      required String seed,
+      Value<String?> graphVersion,
+      Value<String?> algorithmVersion,
+      required String startedAt,
+      required String endedAt,
+      required double distanceM,
+      required double effectiveSeconds,
+      required int durationMinutes,
+      required String timerMode,
+      Value<String> encountersJson,
+      Value<String?> journalPageId,
+      Value<String?> trekId,
+      Value<String?> sessionId,
+      Value<String?> routeSnapshotJson,
+      required String createdAt,
+      Value<int> rowid,
+    });
+typedef $$RoamSessionsTableUpdateCompanionBuilder =
+    RoamSessionsCompanion Function({
+      Value<String> id,
+      Value<String> routeId,
+      Value<String> placeId,
+      Value<String> seed,
+      Value<String?> graphVersion,
+      Value<String?> algorithmVersion,
+      Value<String> startedAt,
+      Value<String> endedAt,
+      Value<double> distanceM,
+      Value<double> effectiveSeconds,
+      Value<int> durationMinutes,
+      Value<String> timerMode,
+      Value<String> encountersJson,
+      Value<String?> journalPageId,
+      Value<String?> trekId,
+      Value<String?> sessionId,
+      Value<String?> routeSnapshotJson,
+      Value<String> createdAt,
+      Value<int> rowid,
+    });
+
+class $$RoamSessionsTableFilterComposer
+    extends Composer<_$AppDatabase, $RoamSessionsTable> {
+  $$RoamSessionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get routeId => $composableBuilder(
+    column: $table.routeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get placeId => $composableBuilder(
+    column: $table.placeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get seed => $composableBuilder(
+    column: $table.seed,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get graphVersion => $composableBuilder(
+    column: $table.graphVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get algorithmVersion => $composableBuilder(
+    column: $table.algorithmVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get endedAt => $composableBuilder(
+    column: $table.endedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get distanceM => $composableBuilder(
+    column: $table.distanceM,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get effectiveSeconds => $composableBuilder(
+    column: $table.effectiveSeconds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get durationMinutes => $composableBuilder(
+    column: $table.durationMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get timerMode => $composableBuilder(
+    column: $table.timerMode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get encountersJson => $composableBuilder(
+    column: $table.encountersJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get journalPageId => $composableBuilder(
+    column: $table.journalPageId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get trekId => $composableBuilder(
+    column: $table.trekId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sessionId => $composableBuilder(
+    column: $table.sessionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get routeSnapshotJson => $composableBuilder(
+    column: $table.routeSnapshotJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RoamSessionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $RoamSessionsTable> {
+  $$RoamSessionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get routeId => $composableBuilder(
+    column: $table.routeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get placeId => $composableBuilder(
+    column: $table.placeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get seed => $composableBuilder(
+    column: $table.seed,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get graphVersion => $composableBuilder(
+    column: $table.graphVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get algorithmVersion => $composableBuilder(
+    column: $table.algorithmVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get endedAt => $composableBuilder(
+    column: $table.endedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get distanceM => $composableBuilder(
+    column: $table.distanceM,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get effectiveSeconds => $composableBuilder(
+    column: $table.effectiveSeconds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get durationMinutes => $composableBuilder(
+    column: $table.durationMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get timerMode => $composableBuilder(
+    column: $table.timerMode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get encountersJson => $composableBuilder(
+    column: $table.encountersJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get journalPageId => $composableBuilder(
+    column: $table.journalPageId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get trekId => $composableBuilder(
+    column: $table.trekId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sessionId => $composableBuilder(
+    column: $table.sessionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get routeSnapshotJson => $composableBuilder(
+    column: $table.routeSnapshotJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RoamSessionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RoamSessionsTable> {
+  $$RoamSessionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get routeId =>
+      $composableBuilder(column: $table.routeId, builder: (column) => column);
+
+  GeneratedColumn<String> get placeId =>
+      $composableBuilder(column: $table.placeId, builder: (column) => column);
+
+  GeneratedColumn<String> get seed =>
+      $composableBuilder(column: $table.seed, builder: (column) => column);
+
+  GeneratedColumn<String> get graphVersion => $composableBuilder(
+    column: $table.graphVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get algorithmVersion => $composableBuilder(
+    column: $table.algorithmVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get endedAt =>
+      $composableBuilder(column: $table.endedAt, builder: (column) => column);
+
+  GeneratedColumn<double> get distanceM =>
+      $composableBuilder(column: $table.distanceM, builder: (column) => column);
+
+  GeneratedColumn<double> get effectiveSeconds => $composableBuilder(
+    column: $table.effectiveSeconds,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get durationMinutes => $composableBuilder(
+    column: $table.durationMinutes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get timerMode =>
+      $composableBuilder(column: $table.timerMode, builder: (column) => column);
+
+  GeneratedColumn<String> get encountersJson => $composableBuilder(
+    column: $table.encountersJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get journalPageId => $composableBuilder(
+    column: $table.journalPageId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get trekId =>
+      $composableBuilder(column: $table.trekId, builder: (column) => column);
+
+  GeneratedColumn<String> get sessionId =>
+      $composableBuilder(column: $table.sessionId, builder: (column) => column);
+
+  GeneratedColumn<String> get routeSnapshotJson => $composableBuilder(
+    column: $table.routeSnapshotJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$RoamSessionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RoamSessionsTable,
+          RoamSessionRow,
+          $$RoamSessionsTableFilterComposer,
+          $$RoamSessionsTableOrderingComposer,
+          $$RoamSessionsTableAnnotationComposer,
+          $$RoamSessionsTableCreateCompanionBuilder,
+          $$RoamSessionsTableUpdateCompanionBuilder,
+          (
+            RoamSessionRow,
+            BaseReferences<_$AppDatabase, $RoamSessionsTable, RoamSessionRow>,
+          ),
+          RoamSessionRow,
+          PrefetchHooks Function()
+        > {
+  $$RoamSessionsTableTableManager(_$AppDatabase db, $RoamSessionsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RoamSessionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RoamSessionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RoamSessionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> routeId = const Value.absent(),
+                Value<String> placeId = const Value.absent(),
+                Value<String> seed = const Value.absent(),
+                Value<String?> graphVersion = const Value.absent(),
+                Value<String?> algorithmVersion = const Value.absent(),
+                Value<String> startedAt = const Value.absent(),
+                Value<String> endedAt = const Value.absent(),
+                Value<double> distanceM = const Value.absent(),
+                Value<double> effectiveSeconds = const Value.absent(),
+                Value<int> durationMinutes = const Value.absent(),
+                Value<String> timerMode = const Value.absent(),
+                Value<String> encountersJson = const Value.absent(),
+                Value<String?> journalPageId = const Value.absent(),
+                Value<String?> trekId = const Value.absent(),
+                Value<String?> sessionId = const Value.absent(),
+                Value<String?> routeSnapshotJson = const Value.absent(),
+                Value<String> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RoamSessionsCompanion(
+                id: id,
+                routeId: routeId,
+                placeId: placeId,
+                seed: seed,
+                graphVersion: graphVersion,
+                algorithmVersion: algorithmVersion,
+                startedAt: startedAt,
+                endedAt: endedAt,
+                distanceM: distanceM,
+                effectiveSeconds: effectiveSeconds,
+                durationMinutes: durationMinutes,
+                timerMode: timerMode,
+                encountersJson: encountersJson,
+                journalPageId: journalPageId,
+                trekId: trekId,
+                sessionId: sessionId,
+                routeSnapshotJson: routeSnapshotJson,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String routeId,
+                required String placeId,
+                required String seed,
+                Value<String?> graphVersion = const Value.absent(),
+                Value<String?> algorithmVersion = const Value.absent(),
+                required String startedAt,
+                required String endedAt,
+                required double distanceM,
+                required double effectiveSeconds,
+                required int durationMinutes,
+                required String timerMode,
+                Value<String> encountersJson = const Value.absent(),
+                Value<String?> journalPageId = const Value.absent(),
+                Value<String?> trekId = const Value.absent(),
+                Value<String?> sessionId = const Value.absent(),
+                Value<String?> routeSnapshotJson = const Value.absent(),
+                required String createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => RoamSessionsCompanion.insert(
+                id: id,
+                routeId: routeId,
+                placeId: placeId,
+                seed: seed,
+                graphVersion: graphVersion,
+                algorithmVersion: algorithmVersion,
+                startedAt: startedAt,
+                endedAt: endedAt,
+                distanceM: distanceM,
+                effectiveSeconds: effectiveSeconds,
+                durationMinutes: durationMinutes,
+                timerMode: timerMode,
+                encountersJson: encountersJson,
+                journalPageId: journalPageId,
+                trekId: trekId,
+                sessionId: sessionId,
+                routeSnapshotJson: routeSnapshotJson,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RoamSessionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RoamSessionsTable,
+      RoamSessionRow,
+      $$RoamSessionsTableFilterComposer,
+      $$RoamSessionsTableOrderingComposer,
+      $$RoamSessionsTableAnnotationComposer,
+      $$RoamSessionsTableCreateCompanionBuilder,
+      $$RoamSessionsTableUpdateCompanionBuilder,
+      (
+        RoamSessionRow,
+        BaseReferences<_$AppDatabase, $RoamSessionsTable, RoamSessionRow>,
+      ),
+      RoamSessionRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -11428,4 +12927,6 @@ class $AppDatabaseManager {
         _db,
         _db.planOccurrenceOverrides,
       );
+  $$RoamSessionsTableTableManager get roamSessions =>
+      $$RoamSessionsTableTableManager(_db, _db.roamSessions);
 }

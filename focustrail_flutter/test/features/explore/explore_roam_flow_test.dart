@@ -104,14 +104,15 @@ void main() {
       tester,
       () => container.read(overlayControllerProvider).top is RoamSessionOverlay,
     );
-    await tester.pumpAndSettle();
+    await tester.pump();
     final RoamSessionOverlay session =
         container.read(overlayControllerProvider).top! as RoamSessionOverlay;
     expect(session.spec.placeId, 'paris');
     expect(session.spec.routeId, startsWith('roam:paris:'));
-    expect(find.text('漫游会话已就绪'), findsOneWidget);
+    expect(find.byKey(const Key('roam-walked-distance')), findsOneWidget);
+    expect(find.text('漫游中'), findsWidgets);
 
-    await tester.tap(find.byKey(const Key('roam-session-done')));
+    container.read(overlayControllerProvider.notifier).closeAll();
     await tester.pumpAndSettle();
     expect(container.read(overlayControllerProvider).isEmpty, isTrue);
 

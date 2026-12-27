@@ -8,12 +8,16 @@ import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_spinner.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/active_focus_snapshot.dart';
+import '../../../domain/models/app_state_data.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/departure_config.dart';
 import '../../../domain/models/party.dart';
+import '../../../domain/models/roam_graph.dart';
+import '../../../domain/models/roam_session_spec.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
+import '../../../domain/services/roam_route_resolver.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/map/trail_layers.dart';
 import '../../../shared/party/party_controller.dart';
@@ -41,6 +45,8 @@ class FocusSessionView extends ConsumerStatefulWidget {
     required this.config,
     this.restoredSnapshot,
     this.isParty = false,
+    this.roamSpec,
+    this.roamGraph,
   });
 
   final String routeId;
@@ -49,6 +55,13 @@ class FocusSessionView extends ConsumerStatefulWidget {
 
   /// 结伴徒步模式：地图显示队友头像、底部加队伍条，本场里程从 0 起。
   final bool isParty;
+
+  /// 漫游会话规格（非空即漫游分支：不查 `catalog.routeById`，复用同一套
+  /// 计时/音频/生命周期，地图走 `TrailMap(roamMode: true)`）。
+  final RoamSessionSpec? roamSpec;
+
+  /// 漫游紧凑图（走超路线时延伸用）。
+  final RoamGraph? roamGraph;
 
   @override
   ConsumerState<FocusSessionView> createState() => _FocusSessionViewState();
@@ -66,6 +79,11 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
   Timer? _feelingTimer;
   String? _journeyRouteId;
   double _journeyBase = 0;
+
+  /// 漫游恢复：`RoamSessionOverlay` 载荷保持不变（只有 spec），进入时从
+  /// `appState.activeFocusSnapshot` 里取同 routeId 的快照恢复计时/里程/encounter。
+  ActiveFocusSnapshot? _roamRestoredSnapshot;
+  bool _roamRestoredResolved = false;
 
   @override
   void dispose() {
@@ -101,17 +119,36 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
     if (catalogState.isLoading) return _loadingView(tokens);
 
     final TrailCatalog? catalog = catalogState.valueOrNull;
-    final Route? route = catalog?.routeById(widget.routeId);
+    final RoamSessionSpec? roamSpec = widget.roamSpec;
+    final bool isRoam = roamSpec != null;
+    final Route? route = isRoam
+        ? roamSpec.route
+        : catalog?.routeById(widget.routeId);
     if (catalog == null || route == null) {
       return _missingView(tokens, l10n);
     }
 
+    if (isRoam && !_roamRestoredResolved) {
+      final AsyncValue<AppStateData> appState = ref.watch(appStateProvider);
+      if (!appState.isLoading) {
+        _roamRestoredResolved = true;
+        final ActiveFocusSnapshot? active =
+            appState.valueOrNull?.activeFocusSnapshot;
+        if (active != null && active.routeId == roamSpec.routeId) {
+          _roamRestoredSnapshot = active;
+        }
+      }
+    }
+    final ActiveFocusSnapshot? restoredSnapshot =
+        widget.restoredSnapshot ?? _roamRestoredSnapshot;
     final FocusSessionArgs args = FocusSessionArgs(
       route: route,
       catalog: catalog,
       config: widget.config,
-      restoredSnapshot: widget.restoredSnapshot,
+      restoredSnapshot: restoredSnapshot,
       isParty: widget.isParty,
+      roamSpec: roamSpec,
+      roamGraph: widget.roamGraph,
     );
     final FocusSessionState state = ref.watch(
       focusSessionControllerProvider(args),
@@ -119,6 +156,13 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
     final FocusSessionController controller = ref.read(
       focusSessionControllerProvider(args).notifier,
     );
+    // 漫游走超路线延伸后，路线坐标/里程随 state.roamRoute 更新。
+    final Route activeRoute = isRoam && state.roamRoute != null
+        ? RoamRouteResolver.buildRoute(
+            place: roamSpec.place,
+            route: state.roamRoute!,
+          )
+        : route;
     // 结伴模式：队友与队伍汇总数据来自独立 PartyController，不碰单人计时状态机。
     final PartyState? party = widget.isParty
         ? ref.watch(partyControllerProvider)
@@ -128,29 +172,38 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
     final UserSettings settings =
         ref.watch(settingsProvider).valueOrNull ?? UserSettings.defaults();
     final FocusSessionPresentation presentation = FocusSessionPresentation.from(
-      route: route,
+      route: activeRoute,
       catalog: catalog,
       state: state,
       treks: treks,
       config: widget.config,
       isParty: widget.isParty,
       l10n: l10n,
+      roamSpec: roamSpec,
     );
     // §3.9 微叙事：按路线惰性初始化 JourneyFeelings，seed 当前进度作基线。
-    if (_journeyRouteId != route.id || _journey == null) {
-      _journeyRouteId = route.id;
-      _journey = JourneyFeelings(segments: catalog.narrativesFor(route.id));
-      _journeyBase = presentation.currentWalkedMeters - state.sessionMeters;
-      _journey!.seed(presentation.currentWalkedMeters, route.totalMeters);
+    // 漫游没有叙事段，跳过微叙事（不显示「下一站/终点」）。
+    if (!isRoam) {
+      if (_journeyRouteId != activeRoute.id || _journey == null) {
+        _journeyRouteId = activeRoute.id;
+        _journey = JourneyFeelings(
+          segments: catalog.narrativesFor(activeRoute.id),
+        );
+        _journeyBase = presentation.currentWalkedMeters - state.sessionMeters;
+        _journey!.seed(
+          presentation.currentWalkedMeters,
+          activeRoute.totalMeters,
+        );
+      }
+      ref.listen<double>(
+        focusSessionControllerProvider(
+          args,
+        ).select((FocusSessionState s) => s.sessionMeters),
+        (double? previous, double next) {
+          _onProgress(_journeyBase + next, activeRoute.totalMeters);
+        },
+      );
     }
-    ref.listen<double>(
-      focusSessionControllerProvider(
-        args,
-      ).select((FocusSessionState s) => s.sessionMeters),
-      (double? previous, double next) {
-        _onProgress(_journeyBase + next, route.totalMeters);
-      },
-    );
 
     final double bottomInset = MediaQuery.viewPaddingOf(context).bottom;
     final List<TrailTeammate> partyTeammates = _buildPartyTeammates(
@@ -181,7 +234,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
         children: <Widget>[
           Positioned.fill(
             child: FocusSessionScene(
-              route: route,
+              route: activeRoute,
               catalog: catalog,
               settings: settings,
               state: state,
@@ -191,6 +244,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
               partyPanel: partyPanel,
               bottomInset: bottomInset,
               tokens: tokens,
+              roamSpec: roamSpec,
               onTogglePause: controller.togglePause,
               onToggleSpeed: () => controller.setSpeedMultiplier(
                 state.speedMultiplier == 1 ? 60 : 1,
@@ -220,6 +274,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
               onConfirmEnd: () => _confirmEnd(controller, state, party),
               onSlide: (double value) => _handleAbandonSlide(value, controller),
               onCloseMore: _closeMoreMenu,
+              roam: isRoam,
             ),
           ),
         ],

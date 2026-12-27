@@ -2,6 +2,7 @@ import 'departure_config.dart';
 import 'equality.dart';
 import 'json_utils.dart';
 import 'pending_moment.dart';
+import 'roam_encounter.dart';
 
 /// 已保存的专注快照（用于杀进程恢复）。
 class ActiveFocusSnapshot {
@@ -22,6 +23,15 @@ class ActiveFocusSnapshot {
     this.pomodoroCycle = 0,
     this.isPaused = false,
     this.overtimeAccepted = false,
+    this.placeId,
+    this.seed,
+    this.graphVersion,
+    this.algorithmVersion,
+    this.roamWalkedMeters,
+    this.currentNodeId,
+    this.visitedEdgeIds = const <String>[],
+    this.encounters = const <RoamEncounter>[],
+    this.routeSnapshotJson,
   });
 
   factory ActiveFocusSnapshot.fromJson(Map<String, dynamic> json) {
@@ -92,6 +102,40 @@ class ActiveFocusSnapshot {
       // 向后兼容：旧快照没有该字段，默认 false（与旧行为一致）。
       isPaused: json['isPaused'] == true,
       overtimeAccepted: json['overtimeAccepted'] == true,
+      placeId: jsonStringOrNull(json['placeId'], 'snapshot.placeId'),
+      seed: jsonStringOrNull(json['seed'], 'snapshot.seed'),
+      graphVersion: jsonStringOrNull(
+        json['graphVersion'],
+        'snapshot.graphVersion',
+      ),
+      algorithmVersion: jsonStringOrNull(
+        json['algorithmVersion'],
+        'snapshot.algorithmVersion',
+      ),
+      roamWalkedMeters: json['roamWalkedMeters'] == null
+          ? null
+          : jsonDouble(json['roamWalkedMeters'], 'snapshot.roamWalkedMeters'),
+      currentNodeId: jsonStringOrNull(
+        json['currentNodeId'],
+        'snapshot.currentNodeId',
+      ),
+      visitedEdgeIds:
+          jsonListOrNull(json['visitedEdgeIds'], 'snapshot.visitedEdgeIds')
+              ?.map((Object? e) => jsonString(e, 'snapshot.visitedEdgeIds[]'))
+              .toList(growable: false) ??
+          const <String>[],
+      encounters:
+          jsonListOrNull(json['encounters'], 'snapshot.encounters')
+              ?.map(
+                (Object? e) =>
+                    RoamEncounter.fromJson(jsonMap(e, 'snapshot.encounters[]')),
+              )
+              .toList(growable: false) ??
+          const <RoamEncounter>[],
+      routeSnapshotJson: jsonStringOrNull(
+        json['routeSnapshotJson'],
+        'snapshot.routeSnapshotJson',
+      ),
     );
   }
 
@@ -120,6 +164,20 @@ class ActiveFocusSnapshot {
   /// 是否已确认「继续超时」：恢复后不再重新弹出达标询问（A3-focus-04）。
   final bool overtimeAccepted;
 
+  /// 漫游会话：地点 id / 种子 / 图与算法版本 / 已走里程 / 当前节点与已走边 /
+  /// 已触发 encounter / 路线快照（版本变化时用存下的坐标兜底）。
+  final String? placeId;
+  final String? seed;
+  final String? graphVersion;
+  final String? algorithmVersion;
+  final double? roamWalkedMeters;
+  final String? currentNodeId;
+  final List<String> visitedEdgeIds;
+  final List<RoamEncounter> encounters;
+  final String? routeSnapshotJson;
+
+  bool get isRoam => placeId != null || routeId.startsWith('roam:');
+
   Map<String, dynamic> toJson() => <String, dynamic>{
     'routeId': routeId,
     'config': config.toJson(),
@@ -145,6 +203,16 @@ class ActiveFocusSnapshot {
     },
     if (isPaused) 'isPaused': true,
     if (overtimeAccepted) 'overtimeAccepted': true,
+    if (placeId != null) 'placeId': placeId,
+    if (seed != null) 'seed': seed,
+    if (graphVersion != null) 'graphVersion': graphVersion,
+    if (algorithmVersion != null) 'algorithmVersion': algorithmVersion,
+    if (roamWalkedMeters != null) 'roamWalkedMeters': roamWalkedMeters,
+    if (currentNodeId != null) 'currentNodeId': currentNodeId,
+    if (visitedEdgeIds.isNotEmpty) 'visitedEdgeIds': visitedEdgeIds,
+    if (encounters.isNotEmpty)
+      'encounters': encounters.map((RoamEncounter e) => e.toJson()).toList(),
+    if (routeSnapshotJson != null) 'routeSnapshotJson': routeSnapshotJson,
   };
 
   ActiveFocusSnapshot copyWith({
@@ -164,6 +232,15 @@ class ActiveFocusSnapshot {
     int? pomodoroCycle,
     bool? isPaused,
     bool? overtimeAccepted,
+    String? placeId,
+    String? seed,
+    String? graphVersion,
+    String? algorithmVersion,
+    double? roamWalkedMeters,
+    String? currentNodeId,
+    List<String>? visitedEdgeIds,
+    List<RoamEncounter>? encounters,
+    String? routeSnapshotJson,
   }) => ActiveFocusSnapshot(
     routeId: routeId ?? this.routeId,
     config: config ?? this.config,
@@ -181,6 +258,15 @@ class ActiveFocusSnapshot {
     pomodoroCycle: pomodoroCycle ?? this.pomodoroCycle,
     isPaused: isPaused ?? this.isPaused,
     overtimeAccepted: overtimeAccepted ?? this.overtimeAccepted,
+    placeId: placeId ?? this.placeId,
+    seed: seed ?? this.seed,
+    graphVersion: graphVersion ?? this.graphVersion,
+    algorithmVersion: algorithmVersion ?? this.algorithmVersion,
+    roamWalkedMeters: roamWalkedMeters ?? this.roamWalkedMeters,
+    currentNodeId: currentNodeId ?? this.currentNodeId,
+    visitedEdgeIds: visitedEdgeIds ?? this.visitedEdgeIds,
+    encounters: encounters ?? this.encounters,
+    routeSnapshotJson: routeSnapshotJson ?? this.routeSnapshotJson,
   );
 
   @override
@@ -201,7 +287,16 @@ class ActiveFocusSnapshot {
       other.pomodoroPhaseSeconds == pomodoroPhaseSeconds &&
       other.pomodoroCycle == pomodoroCycle &&
       other.isPaused == isPaused &&
-      other.overtimeAccepted == overtimeAccepted;
+      other.overtimeAccepted == overtimeAccepted &&
+      other.placeId == placeId &&
+      other.seed == seed &&
+      other.graphVersion == graphVersion &&
+      other.algorithmVersion == algorithmVersion &&
+      other.roamWalkedMeters == roamWalkedMeters &&
+      other.currentNodeId == currentNodeId &&
+      deepListEquals<String>(other.visitedEdgeIds, visitedEdgeIds) &&
+      deepListEquals<RoamEncounter>(other.encounters, encounters) &&
+      other.routeSnapshotJson == routeSnapshotJson;
 
   @override
   int get hashCode => deepHash(<Object?>[
@@ -221,5 +316,14 @@ class ActiveFocusSnapshot {
     pomodoroCycle,
     isPaused,
     overtimeAccepted,
+    placeId,
+    seed,
+    graphVersion,
+    algorithmVersion,
+    roamWalkedMeters,
+    currentNodeId,
+    visitedEdgeIds,
+    encounters,
+    routeSnapshotJson,
   ]);
 }

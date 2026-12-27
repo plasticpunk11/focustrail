@@ -10,12 +10,18 @@ import 'package:focustrail_flutter/domain/models/app_state_data.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/departure_config.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
+import 'package:focustrail_flutter/domain/models/roam_encounter.dart';
+import 'package:focustrail_flutter/domain/models/roam_graph.dart';
+import 'package:focustrail_flutter/domain/models/roam_session.dart';
+import 'package:focustrail_flutter/domain/models/roam_session_spec.dart';
 import 'package:focustrail_flutter/domain/models/route.dart';
 import 'package:focustrail_flutter/domain/models/user_settings.dart';
 import 'package:focustrail_flutter/domain/services/focus_store.dart';
+import 'package:focustrail_flutter/domain/services/roam_session_planner.dart';
 
 import '../helpers/catalog_fixture.dart';
 import '../helpers/sqlite_native.dart';
+import '../support/roam_fixtures.dart';
 
 DepartureConfig _config({TimerMode mode = TimerMode.countdown}) =>
     DepartureConfig(
@@ -161,6 +167,86 @@ void main() {
     expect(treks.single.status, TrekStatus.finished.wire);
     expect(treks.single.finishedAt, isNotNull);
   });
+
+  test('漫游结算：不截断里程、trek 直接 finished、写 roam_sessions', () async {
+    final DateTime now = DateTime(2026, 12, 27, 10, 30);
+    final RoamSessionSpec spec = const RoamSessionPlanner().plan(
+      place: testRoamPlace(),
+      graph: testRoamGraph(),
+      config: _config(),
+      seed: 'store-seed',
+    );
+    expect(spec.route.totalMeters, lessThan(5000));
+    final List<RoamEncounter> encounters = <RoamEncounter>[
+      RoamEncounter(
+        poiId: 'poi-1',
+        name: '测试咖啡',
+        category: RoamPoiCategory.cafe,
+        atM: 50,
+        atSeconds: 30,
+        triggeredAt: now.toUtc(),
+      ),
+    ];
+
+    final result = await store.settle(
+      SettlementRequest(
+        route: spec.route,
+        config: spec.config,
+        effectiveSeconds: 3000,
+        sessionMeters: 5000,
+        pauseSeconds: 0,
+        distractSeconds: 0,
+        distractCount: 0,
+        startedAtIso: now
+            .subtract(const Duration(minutes: 50))
+            .toUtc()
+            .toIso8601String(),
+        roam: RoamSettlementInfo(
+          placeId: spec.placeId,
+          seed: spec.seed,
+          graphVersion: spec.graphVersion,
+          algorithmVersion: spec.algorithmVersion,
+          encounters: encounters,
+          routeSnapshotJson: spec.routeSnapshotJson,
+          walkedMeters: 5000,
+        ),
+      ),
+      now: now,
+    );
+
+    expect(result.justFinished, isFalse);
+    expect(result.overflowMeters, 0);
+    expect(result.newWalkedMeters, 5000);
+    expect(result.roamSession, isNotNull);
+    expect(result.roamSession!.distanceM, 5000);
+    expect(result.roamSession!.placeId, 'test');
+    expect(result.roamSession!.seed, 'store-seed');
+    expect(result.roamSession!.encounters, encounters);
+    expect(result.roamSession!.routeSnapshotJson, spec.routeSnapshotJson);
+    expect(result.roamSession!.trekId, result.session.trekId);
+    expect(result.roamSession!.sessionId, result.session.id);
+
+    final List<TrekRow> treks = await db.select(db.treks).get();
+    expect(treks, hasLength(1));
+    expect(treks.single.routeId, spec.routeId);
+    expect(treks.single.status, TrekStatus.finished.wire);
+    expect(treks.single.walkedMeters, 5000);
+    expect(treks.single.finishedAt, isNotNull);
+
+    final List<RoamSession> stored = await store.watchRoamSessions().first;
+    expect(stored, hasLength(1));
+    expect(stored.single.id, result.roamSession!.id);
+    expect(stored.single.distanceM, 5000);
+    expect(stored.single.encounters, encounters);
+    expect(stored.single.routeSnapshotJson, spec.routeSnapshotJson);
+    expect(stored.single.timerMode, TimerMode.countdown.wire);
+    expect(stored.single.durationMinutes, 25);
+
+    final AppStateData appState = await AppStateRepository(db).get();
+    expect(appState.activeFocusSnapshot, isNull);
+    expect(appState.streakDays, 1);
+  });
+
   test('自定义标签：名称截断 10，未引用标签可硬删除', () async {
     final FocusTagRepository tags = FocusTagRepository(db);
     await tags.insert(catalog.focusTags.first);

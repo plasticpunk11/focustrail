@@ -4782,4 +4782,110 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roamPlaceGulangyuBestTime => 'Morning or dusk';
+
+  @override
+  String roamWalkedKm(String distance) {
+    return 'Walked $distance';
+  }
+
+  @override
+  String get roamPaused => 'Roam paused';
+
+  @override
+  String get roamPausedHint =>
+      'Timer and footsteps are on hold. Tap resume to keep walking.';
+
+  @override
+  String get roamEndConfirmTitle => 'End this roam?';
+
+  @override
+  String roamEndConfirmMessage(int minutes, String distance) {
+    return 'You\'ve roamed $minutes min · $distance. This roam will be saved when you end.';
+  }
+
+  @override
+  String get roamContinue => 'Keep roaming';
+
+  @override
+  String get roamEndConfirm => 'End roam';
+
+  @override
+  String roamTargetReached(int minutes) {
+    return 'Roamed for $minutes min';
+  }
+
+  @override
+  String get roamTargetPrompt =>
+      'Time\'s up. Keep walking a little longer, or end here?';
+
+  @override
+  String get roamWeatherFallback => 'A soft breeze at the corner';
+
+  @override
+  String get roamSettleTitle => 'Roam complete';
+
+  @override
+  String roamSettleSubtitle(String place) {
+    return '$place · A little walk with no destination';
+  }
+
+  @override
+  String roamSettleDuration(int minutes) {
+    return 'Focused $minutes min';
+  }
+
+  @override
+  String roamSettleEncounters(int count) {
+    return 'Passed $count places';
+  }
+
+  @override
+  String get roamSettleBackHome => 'Back to home';
+
+  @override
+  String encounterToastTitle(String name) {
+    return 'Passed by · $name';
+  }
+
+  @override
+  String encounterToastSubtitle(String line) {
+    return '$line';
+  }
+
+  @override
+  String get roamShortCafe => 'The smell of coffee drifts out';
+
+  @override
+  String get roamShortBakery => 'Fresh bread just out of the oven';
+
+  @override
+  String get roamShortBookshop => 'Old books in the window';
+
+  @override
+  String get roamShortSight => 'A view worth pausing for';
+
+  @override
+  String get roamShortHeritage =>
+      'An old building stands quietly at the corner';
+
+  @override
+  String get roamShortMuseum => 'The museum portico is quiet';
+
+  @override
+  String get roamShortPark => 'A little light through the leaves';
+
+  @override
+  String get roamShortFood => 'Home cooking drifts from a small eatery';
+
+  @override
+  String get roamShortBar => 'A small bar\'s lights are on';
+
+  @override
+  String get roamShortSweets => 'Pastries look tempting in the window';
+
+  @override
+  String get roamShortShop => 'Little things outside a small shop';
+
+  @override
+  String get roamShortCulture => 'Posters outside the theatre';
 }
