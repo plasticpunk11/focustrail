@@ -21,7 +21,7 @@ dependencies:
   characters: ^1.4.0
   drift: 2.29.0
   sqlite3_flutter_libs: 0.5.39
-  path_provider: ^2.1.6
+  path_provider: ^2.1.7
   path: ^1.9.1
   permission_handler: 11.4.0
   flutter_local_notifications: 17.2.4
