@@ -119,6 +119,7 @@ function runGit(args) {
     cwd: root,
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
+    maxBuffer: 64 * 1024 * 1024,
   });
 }
 
@@ -236,11 +237,33 @@ for (const layer of layers) {
   );
 }
 
+function uncoveredDomainFiles(limit) {
+  const rows = [];
+  for (const [file, lines] of records) {
+    if (!file.startsWith('lib/domain/')) continue;
+    let total = 0;
+    let hit = 0;
+    for (const hits of lines.values()) {
+      total += 1;
+      if (hits > 0) hit += 1;
+    }
+    if (total > hit) rows.push({ file, total, hit, missed: total - hit });
+  }
+  rows.sort((a, b) => b.missed - a.missed);
+  return rows.slice(0, limit);
+}
+
 let failed = false;
 if (domain.pct < args.minDomain) {
   console.error(
     `[coverage] domain 覆盖率 ${pct(domain.pct)} 低于阈值 ${args.minDomain.toFixed(1)}%`,
   );
+  console.error('[coverage] 未覆盖行最多的 domain 文件：');
+  for (const row of uncoveredDomainFiles(15)) {
+    console.error(
+      `  - ${row.file} 未覆盖 ${row.missed} 行（${row.hit}/${row.total}，${pct((row.hit / row.total) * 100)}）`,
+    );
+  }
   failed = true;
 } else {
   console.log(
