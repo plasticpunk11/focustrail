@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
@@ -11,6 +12,7 @@ import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/view_swap.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/journal_models.dart';
+import '../../../domain/models/roam_session.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../controller/journal_achievements_controller.dart';
 import '../controller/journal_studio_controller.dart';
@@ -57,6 +59,15 @@ class _JournalPageState extends ConsumerState<JournalPage> {
 
   Future<void> _edit(SavedJournalPage page) async {
     ref.read(journalStudioControllerProvider.notifier).restorePage(page);
+    final SavedJournalPage? saved = await JournalStudioPage.open(context);
+    _focusSavedPage(saved);
+  }
+
+  Future<void> _openRoamJournal(RoamSession session) async {
+    ref.read(roamJournalRequestProvider.notifier).state = null;
+    final controller = ref.read(journalStudioControllerProvider.notifier);
+    await controller.startWithRoam(session);
+    if (!mounted || controller.currentState == null) return;
     final SavedJournalPage? saved = await JournalStudioPage.open(context);
     _focusSavedPage(saved);
   }
@@ -176,6 +187,12 @@ class _JournalPageState extends ConsumerState<JournalPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final tokens = context.tokens;
+    ref.listen<RoamSession?>(roamJournalRequestProvider, (
+      RoamSession? previous,
+      RoamSession? next,
+    ) {
+      if (next != null) unawaited(_openRoamJournal(next));
+    });
     final AsyncValue<JournalPageBatch> pagesAsync = ref.watch(
       journalPagesProvider,
     );

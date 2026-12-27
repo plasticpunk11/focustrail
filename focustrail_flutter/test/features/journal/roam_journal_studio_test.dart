@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:focustrail_flutter/app/router.dart';
+import 'package:focustrail_flutter/core/navigation/app_tab.dart';
 import 'package:focustrail_flutter/data/providers.dart';
 import 'package:focustrail_flutter/domain/models/roam_catalog.dart';
 import 'package:focustrail_flutter/domain/models/roam_encounter.dart';
@@ -10,10 +12,13 @@ import 'package:focustrail_flutter/domain/models/roam_place.dart';
 import 'package:focustrail_flutter/domain/models/roam_session.dart';
 import 'package:focustrail_flutter/domain/services/roam_journal_copy.dart';
 import 'package:focustrail_flutter/features/journal/controller/journal_studio_controller.dart';
-import 'package:focustrail_flutter/features/journal/controller/roam_journal_copy_l10n.dart';
+import 'package:focustrail_flutter/features/journal/ui/studio/journal_studio_page.dart';
 import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
+import 'package:focustrail_flutter/shared/l10n/roam_journal_copy_l10n.dart';
 
+import '../../helpers/app_harness.dart';
 import '../../helpers/journal_memory_store.dart';
+import '../../helpers/sqlite_native.dart';
 import '../../support/roam_fixtures.dart';
 import 'journal_test_harness.dart';
 
@@ -43,6 +48,8 @@ RoamSession _roamSession({String placeId = 'test'}) => RoamSession(
 );
 
 void main() {
+  setUpAll(configureTestSqlite);
+
   group('roamJournalCopy', () {
     for (final Locale locale in const <Locale>[
       Locale('zh'),
@@ -132,5 +139,30 @@ void main() {
       await controller.startWithRoam(_roamSession(placeId: 'missing'));
       expect(controller.currentState, isNull);
     });
+  });
+
+  testWidgets('旅记页监听漫游手账请求并打开创作台', (WidgetTester tester) async {
+    final RoamCatalog roamCatalog = RoamCatalog(
+      places: <RoamPlace>[testRoamPlace()],
+      graphs: <String, RoamGraph>{'test': testRoamGraph()},
+    );
+    final AppHarness harness = await pumpSeededApp(
+      tester,
+      overrides: <Override>[
+        roamCatalogProvider.overrideWith((Ref ref) async => roamCatalog),
+      ],
+    );
+    harness.container.read(routerProvider).go(AppTab.journal.path);
+    await tester.pumpAndSettle();
+
+    harness.container.read(roamJournalRequestProvider.notifier).state =
+        _roamSession();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(JournalStudioPage), findsOneWidget);
+    final JournalStudioController controller = harness.container.read(
+      journalStudioControllerProvider.notifier,
+    );
+    expect(controller.currentState?.editor.trip.roam, isNotNull);
   });
 }

@@ -1,6 +1,6 @@
-import '../../../domain/models/roam_graph.dart';
-import '../../../domain/services/roam_journal_copy.dart';
-import '../../../l10n/generated/app_localizations.dart';
+import '../../domain/models/roam_graph.dart';
+import '../../domain/services/roam_journal_copy.dart';
+import '../../l10n/generated/app_localizations.dart';
 
 List<String> _variants(String raw) => raw
     .split('|')

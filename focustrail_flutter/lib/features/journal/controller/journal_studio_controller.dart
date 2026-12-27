@@ -20,10 +20,10 @@ import '../../../domain/services/roam_journal_composer.dart';
 import '../../../domain/services/roam_journal_copy.dart';
 import '../../../domain/services/roam_journal_trip_factory.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/l10n/roam_journal_copy_l10n.dart';
 import '../../../shared/l10n/roam_place_copy.dart';
 import 'journal_generation_copy_l10n.dart';
 import 'journal_studio_state.dart';
-import 'roam_journal_copy_l10n.dart';
 
 final AutoDisposeNotifierProvider<JournalStudioController, JournalStudioState?>
 journalStudioControllerProvider =
