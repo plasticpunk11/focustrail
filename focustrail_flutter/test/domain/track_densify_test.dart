@@ -98,4 +98,37 @@ void main() {
       }
     });
   });
+
+  group('isDenseTrack', () {
+    test('点位不足或存在 >60m 长段时返回 false', () {
+      const List<LatLngPoint> one = <LatLngPoint>[
+        LatLngPoint(lat: 27.1, lng: 114.1, ele: 500),
+      ];
+      expect(isDenseTrack(one, 10), isFalse);
+
+      const List<LatLngPoint> sparse = <LatLngPoint>[
+        LatLngPoint(lat: 27.10, lng: 114.10, ele: 500),
+        LatLngPoint(lat: 27.30, lng: 114.40, ele: 1200),
+      ];
+      expect(isDenseTrack(sparse, 40), isFalse);
+    });
+
+    test('真实重建轨迹（点距 ≤60m）返回 true，不做 Catmull-Rom 加密', () {
+      const double stepDeg = 0.0005; // 约 55m
+      final List<LatLngPoint> dense = List<LatLngPoint>.generate(
+        40,
+        (int i) =>
+            LatLngPoint(lat: 27.0 + i * stepDeg, lng: 114.0, ele: 1000 + i),
+      );
+      expect(isDenseTrack(dense, 2.2), isTrue);
+    });
+
+    test('点数达到 里程×15 预算时亦视为足够密', () {
+      final List<LatLngPoint> pts = List<LatLngPoint>.generate(
+        160,
+        (int i) => LatLngPoint(lat: 27.0 + i * 0.001, lng: 114.0, ele: 1000),
+      );
+      expect(isDenseTrack(pts, 10), isTrue);
+    });
+  });
 }

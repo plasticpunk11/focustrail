@@ -64,34 +64,6 @@
     ]
   },
   {
-    "id": "gedisi-canyon",
-    "name": "Gedisi Canyon Light Hike",
-    "intro": "A quiet river valley hidden behind Zheduo Mountain in western Sichuan. Follow the snowmelt stream deeper in, where a shaft of light occasionally cuts through the fir forest — perfect for an easy, low-pressure afternoon of focus.",
-    "bestSeason": "June–October",
-    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
-    "country": "China",
-    "region": "Sichuan · Garzê",
-    "mountainRange": "Hengduan Mountains",
-    "themes": [
-      "Canyon",
-      "Stream"
-    ],
-    "milestones": [
-      {
-        "name": "Valley-mouth footbridge",
-        "note": "Cross the glacial meltwater stream into the fir forest"
-      },
-      {
-        "name": "Songluo camp",
-        "note": "Babbling water and a hushed, mossy stone flat"
-      },
-      {
-        "name": "Viewpoint cliff",
-        "note": "The canyon opens suddenly, snow peaks faintly appearing"
-      }
-    ]
-  },
-  {
     "id": "yubeng-trek",
     "name": "Yubeng Sacred Falls Route",
     "intro": "A village beyond the world, tucked beneath Kawagarbo of the Meili Snow Mountains. Cross the Ninong gorge or the Nanzheng pass into Upper and Lower Yubeng, walk old-growth spruce hung with lichen, and press your palms together beneath the sacred waterfall of glacial melt.",
@@ -152,38 +124,6 @@
       {
         "name": "The return",
         "note": "Back in Tarchen, the outer circuit closed"
-      }
-    ]
-  },
-  {
-    "id": "kula-kangri",
-    "name": "Kula Kangri Snow Peak Circuit",
-    "intro": "A 110 km high-altitude circuit around the 7,000-metre Kula Kangri range, linking three sacred lakes: Zhegong Tso, Pemaling Tso and Jiejiu Tso.",
-    "bestSeason": "May–June and October",
-    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
-    "country": "China",
-    "region": "Tibet · Shannan",
-    "mountainRange": "Eastern Himalaya",
-    "themes": [
-      "Polar snow peaks",
-      "Sacred alpine lake"
-    ],
-    "milestones": [
-      {
-        "name": "Cuoyu village",
-        "note": "A village on the southern border, thin frost glinting at dawn"
-      },
-      {
-        "name": "Pemaling Tso",
-        "note": "A blue-green glacial lake in the arms of the snow peaks"
-      },
-      {
-        "name": "Golakari pass",
-        "note": "Snow cornices on sheer walls and a glacier panorama"
-      },
-      {
-        "name": "Zhegong Lakes terminus",
-        "note": "A chain of alpine lakes at a glance"
       }
     ]
   },

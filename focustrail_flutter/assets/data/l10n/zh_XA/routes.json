@@ -56,31 +56,6 @@
     ]
   },
   {
-    "id": "gedisi-canyon",
-    "name": "",
-    "intro": "",
-    "bestSeason": "",
-    "disclaimer": "",
-    "country": "",
-    "region": "",
-    "mountainRange": "",
-    "themes": [
-      "",
-      ""
-    ],
-    "milestones": [
-      {
-        "note": ""
-      },
-      {
-        "note": ""
-      },
-      {
-        "note": ""
-      }
-    ]
-  },
-  {
     "id": "yubeng-trek",
     "name": "",
     "intro": "",
@@ -110,34 +85,6 @@
   },
   {
     "id": "kailash-kora",
-    "name": "",
-    "intro": "",
-    "bestSeason": "",
-    "disclaimer": "",
-    "country": "",
-    "region": "",
-    "mountainRange": "",
-    "themes": [
-      "",
-      ""
-    ],
-    "milestones": [
-      {
-        "note": ""
-      },
-      {
-        "note": ""
-      },
-      {
-        "note": ""
-      },
-      {
-        "note": ""
-      }
-    ]
-  },
-  {
-    "id": "kula-kangri",
     "name": "",
     "intro": "",
     "bestSeason": "",

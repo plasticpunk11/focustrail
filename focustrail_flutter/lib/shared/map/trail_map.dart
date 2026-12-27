@@ -444,11 +444,13 @@ class _TrailMapState extends State<TrailMap>
     if (route == null || route.coordinates.isEmpty) return null;
     // 漫游：跳过 Catmull-Rom 加密，直接用 OSM way 原始几何（避免街角被抹圆/切建筑）。
     if (widget.roamMode) return buildRoamTrack(route);
-    // L0：加密稀疏坐标（12 点 → 约 111 点），让路线有蜿蜒形态；
-    // 里程仍按官方 distanceKm 归一化，里程碑与进度 1:1 对齐（几何形态与
-    // 里程语义解耦）。插值后的点统一供底图线与已走/未走分段共用。
-    final List<LatLngPoint> densified = densifyTrack(route.coordinates);
-    return buildCumulativeTrack(densified, route.distanceKm);
+    // 真实轨迹已足够密（maxSegment ≤ 60m 或 点数 ≥ 里程×15）时直接用原始坐标，
+    // 不再加密，避免回头弯被抹圆/过冲；仅遗留稀疏示意线才做 Catmull-Rom。
+    final List<LatLngPoint> trackPoints =
+        isDenseTrack(route.coordinates, route.distanceKm)
+        ? route.coordinates
+        : densifyTrack(route.coordinates);
+    return buildCumulativeTrack(trackPoints, route.distanceKm);
   }
 
   @override

@@ -51,6 +51,7 @@
 
 > 这些文档记录「当时为什么这么做、做到哪一步」，**不是现行规范**；与代码冲突时以代码与 `architecture.md` 为准。
 
+- [new-routes-20-execution-plan.md](new-routes-20-execution-plan.md)：新增 20 条全球徒步路线 · 现状诊断与执行计划（2026-12-28；先修 4 条示意折线 + 9 条跳跃段，再按真值门槛新增 20 条，含门禁与验收）。
 - [footprint-redesign-execution-plan.md](footprint-redesign-execution-plan.md)：足迹页改版执行计划（2026-12-26；已按 A→D 批执行，去「年」+ 任意锚点日期 + 自定义区间 + 同期口径 + 日历锚点；现行实现见 [archive README](../focustrail_flutter/lib/features/archive/README.md)）。
 - [flutter-migration-plan.md](flutter-migration-plan.md)：Flutter 迁移总计划（架构与验收依据，部分已过时）
 - [dev-iteration-speed-plan.md](dev-iteration-speed-plan.md)：DX 提速计划（现行口径见 §9/§11，其余为过程）

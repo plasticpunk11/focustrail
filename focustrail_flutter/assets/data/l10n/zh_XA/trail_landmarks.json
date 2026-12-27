@@ -55,18 +55,6 @@
       "label": ""
     },
     {
-      "id": "lm-gedisi-zheduo",
-      "name": "",
-      "subtitle": "",
-      "label": ""
-    },
-    {
-      "id": "lm-gedisi-stream",
-      "name": "",
-      "subtitle": "",
-      "label": ""
-    },
-    {
       "id": "lm-yubeng-kawagarbo",
       "name": "",
       "subtitle": "",
@@ -110,18 +98,6 @@
     },
     {
       "id": "lm-tmb-chamonix",
-      "name": "",
-      "subtitle": "",
-      "label": ""
-    },
-    {
-      "id": "lm-kula-summit",
-      "name": "",
-      "subtitle": "",
-      "label": ""
-    },
-    {
-      "id": "lm-kula-lake",
       "name": "",
       "subtitle": "",
       "label": ""
@@ -170,11 +146,9 @@
     "xiangshan-loop": "",
     "fuji-yoshida": "",
     "camino-sarria": "",
-    "gedisi-canyon": "",
     "yubeng-trek": "",
     "kailash-kora": "",
     "everest-ebc": "",
-    "tour-du-mont-blanc": "",
-    "kula-kangri": ""
+    "tour-du-mont-blanc": ""
   }
 }

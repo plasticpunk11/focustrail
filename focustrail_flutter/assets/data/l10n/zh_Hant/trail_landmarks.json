@@ -46,16 +46,6 @@
       "subtitle": "世界遺產朝聖終點"
     },
     {
-      "id": "lm-gedisi-zheduo",
-      "name": "折多山雪峰群",
-      "subtitle": "康巴第一關西側水系"
-    },
-    {
-      "id": "lm-gedisi-stream",
-      "name": "折多河冰川融水溪",
-      "subtitle": "冷杉苔蘚峽谷"
-    },
-    {
       "id": "lm-yubeng-kawagarbo",
       "name": "卡瓦格博雪峰",
       "subtitle": "梅里雪山主峰（6740m）"
@@ -94,16 +84,6 @@
       "id": "lm-tmb-chamonix",
       "name": "霞慕尼冰川穀地",
       "subtitle": "法國阿爾卑斯登山中心"
-    },
-    {
-      "id": "lm-kula-summit",
-      "name": "庫拉岡日雪峰群",
-      "subtitle": "洛扎極地冰川主峰"
-    },
-    {
-      "id": "lm-kula-lake",
-      "name": "白瑪林措聖湖",
-      "subtitle": "蓮花生大師魂湖"
     }
   ],
   "regionPresets": [
@@ -137,12 +117,10 @@
     "xiangshan-loop": "香八拉 · 北京西山",
     "fuji-yoshida": "富士山 · 日本山梨",
     "camino-sarria": "聖地亞哥 · 西班牙",
-    "gedisi-canyon": "格底斯峽谷 · 川西",
     "yubeng-trek": "雨崩神瀑 · 梅里雪山",
     "kailash-kora": "岡仁波齊 · 西藏阿里",
     "everest-ebc": "珠峰 EBC · 尼泊爾",
     "tour-du-mont-blanc": "環勃朗峰 · 法意瑞",
-    "kula-kangri": "庫拉岡日 · 西藏山南",
     "kumano-nakahechi": "熊野古道 · 日本和歌山",
     "nakasendo": "中山道 · 日本岐阜長野",
     "tiger-leaping-gorge": "虎跳峽 · 雲南香格里拉",

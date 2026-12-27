@@ -202,7 +202,7 @@ void main() {
         .insert(
           TreksCompanion.insert(
             id: 'trek-limit-1',
-            routeId: 'gedisi-canyon',
+            routeId: 'xiangshan-loop',
             status: TrekStatus.paused.wire,
             walkedMeters: 1000,
             focusSecondsTotal: 600,

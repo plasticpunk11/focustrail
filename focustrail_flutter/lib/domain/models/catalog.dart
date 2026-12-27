@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'dayparts.dart';
 import 'focus_tag.dart';
 import 'json_utils.dart';
@@ -181,8 +183,11 @@ class TrailCatalog {
       if (!routeIds.add(route.id)) {
         errors.add('路线 id 重复: ${route.id}'); // i18n-ignore: 内部异常消息
       }
-      if (route.coordinates.isEmpty) {
-        errors.add('${route.id} 缺少坐标'); // i18n-ignore: 内部异常消息
+      if (route.coordinates.length < 2) {
+        errors.add(
+          // i18n-ignore: 内部异常消息
+          '${route.id} 坐标点不足（${route.coordinates.length}）',
+        );
       }
       for (final LatLngPoint point in route.coordinates) {
         if (point.lat < -90 || point.lat > 90) {
@@ -195,6 +200,36 @@ class TrailCatalog {
           errors.add(
             // i18n-ignore: 内部异常消息
             '${route.id} 坐标 lng 越界: ${point.lng}',
+          );
+        }
+      }
+      if (route.distanceKm <= 0) {
+        errors.add(
+          // i18n-ignore: 内部异常消息
+          '${route.id} distanceKm 必须 > 0',
+        );
+      } else if (route.coordinates.length >= 2) {
+        double geoMeters = 0;
+        double maxSeg = 0;
+        for (int i = 1; i < route.coordinates.length; i += 1) {
+          final double seg = _haversineMeters(
+            route.coordinates[i - 1],
+            route.coordinates[i],
+          );
+          geoMeters += seg;
+          if (seg > maxSeg) maxSeg = seg;
+        }
+        if (maxSeg > 300) {
+          errors.add(
+            // i18n-ignore: 内部异常消息
+            '${route.id} 存在 ${maxSeg.round()}m 长段（> 300m，疑似跳跃/缺段）',
+          );
+        }
+        final double ratio = geoMeters / (route.distanceKm * 1000);
+        if (ratio < 0.97 || ratio > 1.03) {
+          errors.add(
+            // i18n-ignore: 内部异常消息
+            '${route.id} 几何/声明里程比 ${ratio.toStringAsFixed(3)} 超出 0.97–1.03',
           );
         }
       }
@@ -268,4 +303,17 @@ class TrailCatalog {
     final List<String> errors = validate();
     if (errors.isNotEmpty) throw CatalogValidationException(errors);
   }
+}
+
+/// 两点间大圆距离（米），用于目录几何硬校验（maxSegment / 几何里程比）。
+double _haversineMeters(LatLngPoint a, LatLngPoint b) {
+  double toRad(double deg) => deg * math.pi / 180;
+  final double dLat = toRad(b.lat - a.lat);
+  final double dLng = toRad(b.lng - a.lng);
+  final double sinLat = math.sin(dLat / 2);
+  final double sinLng = math.sin(dLng / 2);
+  final double h =
+      sinLat * sinLat +
+      math.cos(toRad(a.lat)) * math.cos(toRad(b.lat)) * sinLng * sinLng;
+  return 2 * 6371000 * math.asin(math.min(1, math.sqrt(h)));
 }

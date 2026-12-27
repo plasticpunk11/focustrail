@@ -1,6 +1,6 @@
 # 契约：数据模型与持久化（drift v13 / 内容 JSON / web localStorage）
 
-> 基线：`1a341fa`（2026-12-25）；2026-12-27 增补 `roam_sessions`（M3，v13）。源码真源：`focustrail_flutter/lib/data/database/app_database.dart`、`lib/data/database/tables/*.dart`、`lib/data/content/content_schema.dart`、`web/lib/focus-store.ts`、`web/lib/analytics.ts`。
+> 基线：`1a341fa`（2026-12-25）；2026-12-27 增补 `roam_sessions`（M3，v13）；2026-12-28 B0 路线几何重建并新增可选 `provenance` / `quality` 字段（34 条）。源码真源：`focustrail_flutter/lib/data/database/app_database.dart`、`lib/data/database/tables/*.dart`、`lib/data/content/content_schema.dart`、`web/lib/focus-store.ts`、`web/lib/analytics.ts`。
 > 相关：[architecture.md](../architecture.md) §6、[data/README.md](../../focustrail_flutter/lib/data/README.md)、[architecture-audit-2026-12.md](../architecture-audit-2026-12.md) §17。
 
 ## 1. drift schema v13（13 张表）
@@ -42,8 +42,8 @@
 
 | 文件 | 内容 | 说明 |
 |---|---|---|
-| `routes.json` | 36 条路线 | 基线中文；结构字段不进覆盖层 |
-| `trail_landmarks.json` | 21 个地标、6 个区域预设、37 条短地名 | 覆盖层可翻 `routeShortPlaceLabels` 值 |
+| `routes.json` | 34 条路线（B0 后） | 基线中文；结构字段不进覆盖层；每条含可选 `provenance`（`coordSystem: WGS84`、`geometrySource`、`sourceUrl`、`sourceLicense`、`sourceDate`、`verifiedAt`、`accuracyClass: A\|B\|C`、`demSource`）与 `quality`（`points`、`maxSegmentM`、`geometryKm`、`gainMethod`），Dart 模型暂不读取、仅工具链与 CI 消费 |
+| `trail_landmarks.json` | 17 个地标、6 个区域预设、35 条短地名（B0 后） | 覆盖层可翻 `routeShortPlaceLabels` 值 |
 | `narrative_segments.json` | 路线叙事段 | 按 routeId 分桶、段按下标对齐 |
 | `narrative_generic.json` | 通用拾光模板 | 无叙事路线占位 |
 | `focus_tags.json` | 内置标签 | 名称仅作 DB 历史兜底 |

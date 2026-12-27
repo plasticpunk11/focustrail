@@ -11,7 +11,10 @@
 | `check_routes.mjs` | 现行 | 路线数据离线自检（坐标/里程碑/几何） |
 | `check_narrative.mjs` | 现行 | 叙事内容数据校验 |
 | `check_web_data.mjs` | 现行（CI） | Flutter `assets/data` ↔ `web/lib/data` 跨端数据契约（`web-ci.yml`） |
-| `route-check.mjs` | 现行 | 路线核对一键入口（L1 结构 + 贴合度） |
+| `route-check.mjs` | 现行 | 路线核对一键入口（L1 几何硬校验 + 贴合度） |
+| `route-quality.mjs` | 现行（CI） | 离线几何质量门禁（段长/跳跃/里程比/高程/里程碑/预算/契约 v2；`tools-ci.yml`） |
+| `route-geo.mjs` | 现行 | 路线几何公共库（距离、拓扑拼接、双约束简化、统计） |
+| `dem-terrarium.mjs` | 现行 | Mapzen Terrarium DEM 瓦片采样与 5m 迟滞爬升 |
 | `verify_routes.mjs` | 按需 | 路线贴合度核查（BRouter 真值对比） |
 | `export_web_data.mjs` | 一次性 | 从旧 Web 源导出静态目录数据到 Flutter `assets/data` |
 | `golden_expectations.mjs` | 一次性 | 生成 Phase 1 对拍基准 `test/fixtures/golden_expectations.json` |

@@ -50,13 +50,6 @@ routeCoverCredits = <String, RouteCoverCredit>{
     sourceUrl:
         'https://commons.wikimedia.org/wiki/File:O_m%C3%A1xico_Cami%C3%B1o_Xacobeo_(18703502189).jpg',
   ),
-  'gedisi-canyon': RouteCoverCredit(
-    author: 'hoyo jo',
-    license: 'Pexels License',
-    source: 'Pexels',
-    sourceUrl:
-        'https://www.pexels.com/photo/scenic-mountain-valley-in-autumn-sunshine-35454379/',
-  ),
   'yubeng-trek': RouteCoverCredit(
     author: 'kimbridges',
     license: 'CC BY-SA 3.0',
@@ -83,13 +76,6 @@ routeCoverCredits = <String, RouteCoverCredit>{
     source: 'Wikimedia Commons',
     sourceUrl:
         'https://commons.wikimedia.org/wiki/File:Mont-Blanc,_Mont_Tondu,_Aiguille_des_Glaciers.jpg',
-  ),
-  'kula-kangri': RouteCoverCredit(
-    author: 'Mars You',
-    license: 'Pexels License',
-    source: 'Pexels',
-    sourceUrl:
-        'https://www.pexels.com/photo/kula-kangri-mountain-in-the-himalayas-14038834/',
   ),
   'alta-via-1': RouteCoverCredit(
     author: 'Jörg Blobelt',

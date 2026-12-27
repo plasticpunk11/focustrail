@@ -17,6 +17,19 @@ double haversineMeters(LatLngPoint a, LatLngPoint b) {
   return 2 * earthRadiusMeters * math.asin(math.min(1, math.sqrt(h)));
 }
 
+/// 轨迹是否已足够密：点数 ≥ 里程×15 或最大段长 ≤ 60m。
+///
+/// 真实轨迹（OSM/BRouter/GPX 重建，段长 ≤ 60m）直接使用原始坐标，
+/// 不再做 Catmull-Rom 加密，避免回头弯被抹圆与过冲；仅遗留稀疏示意线才加密。
+bool isDenseTrack(List<LatLngPoint> points, double distanceKm) {
+  if (points.length < 2) return false;
+  if (distanceKm > 0 && points.length >= distanceKm * 15) return true;
+  for (int i = 1; i < points.length; i += 1) {
+    if (haversineMeters(points[i - 1], points[i]) > 60) return false;
+  }
+  return true;
+}
+
 /// Catmull-Rom 插值：把稀疏路线（如 12 点）加密成有形态的轨迹。
 ///
 /// 每对相邻点之间插入 [segmentsPerLeg] 个子段（共插入 `segmentsPerLeg - 1`

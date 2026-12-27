@@ -195,46 +195,92 @@ function verdictOf(lineP90, lineMax, pointMax) {
 }
 
 /* ----------------------------- L1 结构自检 ----------------------------- */
+function medianOf(arr) {
+  if (!arr.length) return 0;
+  const s = [...arr].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
 function checkStructure(routes) {
   const out = [];
   const ids = new Set();
   for (const route of routes) {
-    const issues = [];
+    const fails = [];
+    const warns = [];
     const pts = route.coordinates ?? [];
-    if (ids.has(route.id)) issues.push('id 重复');
+    if (ids.has(route.id)) fails.push('id 重复');
     ids.add(route.id);
-    if (pts.length < 2) issues.push(`坐标点不足（${pts.length}）`);
+    if (pts.length < 2) fails.push(`坐标点不足（${pts.length}）`);
     for (const p of pts) {
-      if (!(p.lat >= -90 && p.lat <= 90) || !(p.lng >= -180 && p.lng <= 180)) {
-        issues.push('坐标越界');
-        break;
-      }
-      if (!Number.isFinite(p.ele)) {
-        issues.push('海拔非数值');
-        break;
-      }
+      if (!(p.lat >= -90 && p.lat <= 90) || !(p.lng >= -180 && p.lng <= 180)) { fails.push('坐标越界'); break; }
+      if (!Number.isFinite(p.ele)) { fails.push('海拔非数值'); break; }
     }
     let geoM = 0;
-    for (let i = 1; i < pts.length; i++) geoM += haversineMeters(pts[i - 1], pts[i]);
-    const geoKm = +(geoM / 1000).toFixed(1);
+    let maxSeg = 0;
+    let over150 = 0;
+    let over300 = 0;
+    let zeroSegs = 0;
+    let maxSlope = 0;
+    let maxEleJump = 0;
+    const segs = [];
+    for (let i = 1; i < pts.length; i++) {
+      const d = haversineMeters(pts[i - 1], pts[i]);
+      segs.push(d);
+      geoM += d;
+      if (d > maxSeg) maxSeg = d;
+      if (d > 150) over150++;
+      if (d > 300) over300++;
+      if (d < 0.05) zeroSegs++;
+      const de = Math.abs((pts[i].ele ?? 0) - (pts[i - 1].ele ?? 0));
+      if (de > maxEleJump) maxEleJump = de;
+      if (d > 0.5 && de / d > maxSlope) maxSlope = de / d;
+    }
+    for (let i = 0; i < segs.length; i++) {
+      const d = segs[i];
+      if (d > 300) { fails.push(`单段 ${Math.round(d)}m > 300m @#${i + 1}`); continue; }
+      if (d > 150) warns.push(`单段 ${Math.round(d)}m > 150m @#${i + 1}`);
+      if (d > 120) {
+        const near = [];
+        for (let j = Math.max(0, i - 10); j <= Math.min(segs.length - 1, i + 10); j++) if (j !== i) near.push(segs[j]);
+        if (near.length >= 3) {
+          const med = medianOf(near);
+          if (d > Math.max(120, 5 * med)) fails.push(`疑似跳跃段 ${Math.round(d)}m（邻域中位 ${Math.round(med)}m）@#${i + 1}`);
+        }
+      }
+    }
+    for (let i = 1; i < pts.length; i++) {
+      const d = segs[i - 1];
+      const de = Math.abs((pts[i].ele ?? 0) - (pts[i - 1].ele ?? 0));
+      if (d > 0.5 && de / d > 1.2) fails.push(`海拔坡度 ${(de / d).toFixed(2)} > 1.2 @#${i}`);
+      if (de > 250) fails.push(`海拔跳变 ${Math.round(de)}m > 250m @#${i}`);
+    }
+    if (pts.length > 2) {
+      const closeD = haversineMeters(pts[0], pts[pts.length - 1]);
+      const lastSeg = segs[segs.length - 1] ?? 0;
+      if (closeD <= 300 && lastSeg > 300) fails.push(`环线首尾 ${Math.round(closeD)}m 但末段 ${Math.round(lastSeg)}m（未显式闭合）`);
+    }
+    if (zeroSegs > 0) warns.push(`连续重复点 ${zeroSegs} 处`);
+    const geoKm = +(geoM / 1000).toFixed(2);
     const declKm = route.distanceKm;
-    if (!(declKm > 0)) issues.push('distanceKm 必须 > 0');
-    if (!(route.elevationGainM > 0)) issues.push('elevationGainM 必须 > 0');
+    if (!(declKm > 0)) fails.push('distanceKm 必须 > 0');
+    if (!(route.elevationGainM > 0)) fails.push('elevationGainM 必须 > 0');
     const ms = route.milestones ?? [];
-    if (!ms.length) issues.push('缺少里程碑');
+    if (!ms.length) fails.push('缺少里程碑');
     else {
-      if (ms[0].km !== 0) issues.push('首个里程碑 km 非 0');
-      for (let i = 1; i < ms.length; i++) if (!(ms[i].km > ms[i - 1].km)) issues.push(`里程碑 km 非递增 @#${i}`);
+      if (ms[0].km !== 0) fails.push('首个里程碑 km 非 0');
+      for (let i = 1; i < ms.length; i++) {
+        if (!(ms[i].km > ms[i - 1].km)) fails.push(`里程碑 km 非递增 @#${i}`);
+        if (ms[i].km - ms[i - 1].km < 0.5 - 1e-9) fails.push(`里程碑间距 < 0.5km @#${i}`);
+      }
       const last = ms[ms.length - 1];
-      if (!last.isFinish) issues.push('末个里程碑未标记 isFinish');
-      if (Math.abs(last.km - declKm) > 0.15) issues.push(`末里程碑 ${last.km} ≠ distanceKm ${declKm}`);
+      if (!last.isFinish) fails.push('末个里程碑未标记 isFinish');
+      if (Math.abs(last.km - declKm) > 0.1 + 1e-9) fails.push(`末里程碑 ${last.km} ≠ distanceKm ${declKm}`);
     }
     const ratio = declKm > 0 ? geoKm / declKm : 0;
-    const lengthWarn = ratio < 0.85 || ratio > 1.18;
-    if (lengthWarn) issues.push(`几何长度 ${geoKm}km 与声明 ${declKm}km 不符（比 ${ratio.toFixed(2)}）`);
-    const hard = issues.filter((s) => !s.startsWith('几何长度'));
-    const level = hard.length ? 'FAIL' : lengthWarn ? 'WARN' : 'PASS';
-    out.push({ id: route.id, name: route.name, pts: pts.length, geoKm, declKm, ratio: +ratio.toFixed(2), gain: route.elevationGainM, level, issues });
+    if (declKm > 0 && (ratio < 0.98 || ratio > 1.02)) fails.push(`几何长度 ${geoKm}km 与声明 ${declKm}km 不符（比 ${ratio.toFixed(3)}，需 0.98–1.02）`);
+    const issues = [...fails, ...warns];
+    const level = fails.length ? 'FAIL' : warns.length ? 'WARN' : 'PASS';
+    out.push({ id: route.id, name: route.name, pts: pts.length, geoKm, declKm, ratio: +ratio.toFixed(3), gain: route.elevationGainM, maxSegM: Math.round(maxSeg), over150, maxSlope: +maxSlope.toFixed(2), maxEleJump: Math.round(maxEleJump), level, issues, fails, warns });
   }
   return out;
 }
@@ -482,7 +528,7 @@ async function main() {
     l1.map((r) => {
       const b = m2.get(r.id) || {};
       return {
-        id: r.id, pts: r.pts, geoKm: r.geoKm, declKm: r.declKm, ratio: r.ratio, L1: r.level,
+        id: r.id, pts: r.pts, geoKm: r.geoKm, declKm: r.declKm, ratio: r.ratio, maxSegM: r.maxSegM, L1: r.level,
         '真值km': b.ok ? b.brouterKm : b.error ? 'ERR' : '-',
         '公路%': b.ok ? b.roadPct : '-',
         'P90/max': b.ok ? `${b.lineP90}/${b.lineMax}` : '-',
@@ -564,8 +610,12 @@ async function main() {
   const l1Fail = l1.filter((r) => r.level === 'FAIL');
   const l1Warn = l1.filter((r) => r.level === 'WARN');
   if (l1Warn.length) {
-    console.log('\n[L1 WARN] 几何长度与声明里程不符（疑似示意折线，需 L3 人工核）：');
-    for (const r of l1Warn) console.log(`  - ${r.id}: ${r.geoKm}km / ${r.declKm}km（比 ${r.ratio}）`);
+    console.log('\n[L1 WARN] 几何/结构警告：');
+    for (const r of l1Warn) for (const m of r.warns || r.issues) console.log(`  - ${r.id}: ${m}`);
+  }
+  if (l1Fail.length) {
+    console.log('\n[L1 FAIL] 几何/结构失败：');
+    for (const r of l1Fail) for (const m of r.fails || r.issues) console.log(`  - ${r.id}: ${m}`);
   }
   let code = 0;
   if (l1Fail.length) code = 1;

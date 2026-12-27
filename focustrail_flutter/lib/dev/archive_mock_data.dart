@@ -35,7 +35,7 @@ abstract final class ArchiveMockData {
     'wugongshan-classic',
     'fuji-yoshida',
     'xiangshan-loop',
-    'gedisi-canyon',
+    'yubeng-trek',
   ];
 
   /// 31 天循环的每日目标分钟数（0 = 休息日）。

@@ -330,7 +330,11 @@ void main() {
     test('免费 / IAP / Pro 与解锁集合', () {
       final Route free = catalog.requireRoute('wugongshan-classic');
       final Route iap = catalog.requireRoute('yubeng-trek');
-      final Route pro = catalog.requireRoute('kula-kangri');
+      // B0 删除唯一 pro 路线 kula-kangri 后，用合成路由覆盖 Pro 解锁分支。
+      final Route pro = free.copyWith(
+        id: 'pro-fixture',
+        priceType: RoutePriceType.pro,
+      );
 
       expect(
         RouteAccess.isUnlocked(

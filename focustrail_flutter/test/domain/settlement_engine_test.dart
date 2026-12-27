@@ -9,7 +9,7 @@ import '../helpers/catalog_fixture.dart';
 
 void main() {
   const SettlementEngine engine = SettlementEngine();
-  final Route route = loadCatalogFromDisk().requireRoute('gedisi-canyon');
+  final Route route = loadCatalogFromDisk().requireRoute('wugongshan-classic');
   final DateTime now = DateTime(2026, 11, 21, 10);
 
   FocusSession session({

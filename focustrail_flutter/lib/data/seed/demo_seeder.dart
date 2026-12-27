@@ -133,7 +133,7 @@ class DemoSeeder {
       const _SessionSpec(
         'sess-demo-6',
         'trek-gedisi-done',
-        'gedisi-canyon',
+        'xiangshan-loop',
         9,
         9,
         45,
@@ -144,7 +144,7 @@ class DemoSeeder {
       const _SessionSpec(
         'sess-demo-7',
         'trek-gedisi-done',
-        'gedisi-canyon',
+        'xiangshan-loop',
         11,
         14,
         55,
@@ -155,7 +155,7 @@ class DemoSeeder {
       const _SessionSpec(
         'sess-demo-8',
         'trek-gedisi-done',
-        'gedisi-canyon',
+        'xiangshan-loop',
         14,
         10,
         40,
@@ -166,7 +166,7 @@ class DemoSeeder {
       const _SessionSpec(
         'sess-demo-9',
         'trek-gedisi-done',
-        'gedisi-canyon',
+        'xiangshan-loop',
         18,
         20,
         35,
@@ -177,7 +177,7 @@ class DemoSeeder {
       const _SessionSpec(
         'sess-demo-10',
         'trek-gedisi-done',
-        'gedisi-canyon',
+        'xiangshan-loop',
         23,
         9,
         50,
@@ -188,7 +188,7 @@ class DemoSeeder {
       const _SessionSpec(
         'sess-demo-11',
         'trek-gedisi-done',
-        'gedisi-canyon',
+        'xiangshan-loop',
         29,
         16,
         30,
@@ -199,7 +199,7 @@ class DemoSeeder {
       const _SessionSpec(
         'sess-demo-12',
         'trek-gedisi-done',
-        'gedisi-canyon',
+        'xiangshan-loop',
         35,
         10,
         65,
@@ -210,7 +210,7 @@ class DemoSeeder {
       const _SessionSpec(
         'sess-demo-13',
         'trek-gedisi-done',
-        'gedisi-canyon',
+        'xiangshan-loop',
         44,
         21,
         45,
@@ -221,7 +221,7 @@ class DemoSeeder {
       const _SessionSpec(
         'sess-demo-14',
         'trek-gedisi-done',
-        'gedisi-canyon',
+        'xiangshan-loop',
         56,
         9,
         75,
@@ -232,7 +232,7 @@ class DemoSeeder {
       const _SessionSpec(
         'sess-demo-15',
         'trek-gedisi-done',
-        'gedisi-canyon',
+        'xiangshan-loop',
         72,
         11,
         50,
@@ -328,7 +328,7 @@ class DemoSeeder {
       ),
       Trek(
         id: 'trek-gedisi-done',
-        routeId: 'gedisi-canyon',
+        routeId: 'xiangshan-loop',
         status: TrekStatus.finished,
         walkedMeters: 10000,
         focusSecondsTotal: 6000,

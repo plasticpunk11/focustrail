@@ -36,7 +36,7 @@ List<HomeSeasonPick> homeSeasonalPicks(AppLocalizations l10n) =>
         kicker: l10n.homeSeason1Kicker,
         title: l10n.homeSeason1Title,
         desc: l10n.homeSeason1Desc,
-        routeId: 'kula-kangri',
+        routeId: 'everest-ebc',
       ),
       HomeSeasonPick(
         kicker: l10n.homeSeason2Kicker,

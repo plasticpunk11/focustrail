@@ -43,7 +43,7 @@ void main() {
       active,
       trek(id: 'p1', routeId: 'fuji-yoshida', status: TrekStatus.paused),
       trek(id: 'p2', routeId: 'camino-sarria', status: TrekStatus.paused),
-      trek(id: 'p3', routeId: 'gedisi-canyon', status: TrekStatus.paused),
+      trek(id: 'p3', routeId: 'xiangshan-loop', status: TrekStatus.paused),
     ];
 
     test('免费版 3 条搁置后拒绝新路线并标记上限（IAP 开启）', () {
@@ -115,12 +115,12 @@ void main() {
     test('新路线创建 hit=[0] 的 0 里程 trek', () {
       final TrekSelectionResult result = engine.selectOrResumeRoute(
         treks: <Trek>[active],
-        routeId: 'kula-kangri',
+        routeId: 'everest-ebc',
         isPro: true,
         now: now,
       );
       final Trek created = result.treks.first;
-      expect(created.routeId, 'kula-kangri');
+      expect(created.routeId, 'everest-ebc');
       expect(created.status, TrekStatus.active);
       expect(created.walkedMeters, 0);
       expect(created.hitMilestoneIndices, <int>[0]);
@@ -227,7 +227,7 @@ void main() {
           priceType: RoutePriceType.pro,
           isPro: true,
           unlockedRouteIds: const <String>{},
-          routeId: 'kula-kangri',
+          routeId: 'everest-ebc',
           iapEnabled: true,
         ),
         isTrue,
@@ -249,7 +249,7 @@ void main() {
           priceType: RoutePriceType.pro,
           isPro: false,
           unlockedRouteIds: const <String>{},
-          routeId: 'kula-kangri',
+          routeId: 'everest-ebc',
         ),
         isTrue,
       );

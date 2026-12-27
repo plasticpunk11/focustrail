@@ -91,26 +91,6 @@
       "eleM": 260
     },
     {
-      "id": "lm-gedisi-zheduo",
-      "routeId": "gedisi-canyon",
-      "name": "折多山雪峰群",
-      "subtitle": "康巴第一关西侧水系",
-      "kind": "peak",
-      "lat": 30.214,
-      "lng": 101.629,
-      "eleM": 4298
-    },
-    {
-      "id": "lm-gedisi-stream",
-      "routeId": "gedisi-canyon",
-      "name": "折多河冰川融水溪",
-      "subtitle": "冷杉苔藓峡谷",
-      "kind": "water",
-      "lat": 30.193,
-      "lng": 101.653,
-      "eleM": 3300
-    },
-    {
       "id": "lm-yubeng-kawagarbo",
       "routeId": "yubeng-trek",
       "name": "卡瓦格博雪峰",
@@ -189,26 +169,6 @@
       "lat": 45.9237,
       "lng": 6.8694,
       "eleM": 1035
-    },
-    {
-      "id": "lm-kula-summit",
-      "routeId": "kula-kangri",
-      "name": "库拉冈日雪峰群",
-      "subtitle": "洛扎极地冰川主峰",
-      "kind": "peak",
-      "lat": 28.2275,
-      "lng": 90.6164,
-      "eleM": 7538
-    },
-    {
-      "id": "lm-kula-lake",
-      "routeId": "kula-kangri",
-      "name": "白玛林措圣湖",
-      "subtitle": "莲花生大师魂湖",
-      "kind": "water",
-      "lat": 28.255,
-      "lng": 90.518,
-      "eleM": 4450
     }
   ],
   "regionPresets": [
@@ -308,12 +268,10 @@
     "xiangshan-loop": "香八拉 · 北京西山",
     "fuji-yoshida": "富士山 · 日本山梨",
     "camino-sarria": "圣地亚哥 · 西班牙",
-    "gedisi-canyon": "格底斯峡谷 · 川西",
     "yubeng-trek": "雨崩神瀑 · 梅里雪山",
     "kailash-kora": "冈仁波齐 · 西藏阿里",
     "everest-ebc": "珠峰 EBC · 尼泊尔",
     "tour-du-mont-blanc": "环勃朗峰 · 法意瑞",
-    "kula-kangri": "库拉冈日 · 西藏山南",
     "kumano-nakahechi": "熊野古道 · 日本和歌山",
     "nakasendo": "中山道 · 日本岐阜长野",
     "tiger-leaping-gorge": "虎跳峡 · 云南香格里拉",

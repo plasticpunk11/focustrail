@@ -46,16 +46,6 @@
       "subtitle": "UNESCO World Heritage pilgrimage endpoint"
     },
     {
-      "id": "lm-gedisi-zheduo",
-      "name": "Zheduo Pass Snow Peaks",
-      "subtitle": "Headwaters west of Kham's first pass"
-    },
-    {
-      "id": "lm-gedisi-stream",
-      "name": "Zheduo Glacial Meltwater Stream",
-      "subtitle": "Fir and moss gorge"
-    },
-    {
       "id": "lm-yubeng-kawagarbo",
       "name": "Kawagarbo Peak",
       "subtitle": "Main peak of Meili Snow Mountain (6,740 m)"
@@ -94,16 +84,6 @@
       "id": "lm-tmb-chamonix",
       "name": "Chamonix Glacier Valley",
       "subtitle": "Mountaineering capital of the French Alps"
-    },
-    {
-      "id": "lm-kula-summit",
-      "name": "Kula Kangri Snow Peaks",
-      "subtitle": "Main peak of Lhozhag's polar glaciers"
-    },
-    {
-      "id": "lm-kula-lake",
-      "name": "Pemaling Tso Sacred Lake",
-      "subtitle": "Soul lake of Guru Rinpoche"
     }
   ],
   "regionPresets": [
@@ -137,12 +117,10 @@
     "xiangshan-loop": "Xiangbala · West Hills, Beijing",
     "fuji-yoshida": "Mount Fuji · Yamanashi, Japan",
     "camino-sarria": "Santiago · Spain",
-    "gedisi-canyon": "Gedisi Canyon · Western Sichuan",
     "yubeng-trek": "Yubeng Sacred Falls · Meili Snow Mountain",
     "kailash-kora": "Mount Kailash · Ngari, Tibet",
     "everest-ebc": "Everest Base Camp · Nepal",
     "tour-du-mont-blanc": "Tour du Mont Blanc · France / Italy / Switzerland",
-    "kula-kangri": "Kula Kangri · Shannan, Tibet",
     "kumano-nakahechi": "Kumano Kodo · Wakayama, Japan",
     "nakasendo": "Nakasendo · Gifu / Nagano",
     "tiger-leaping-gorge": "Tiger Leaping Gorge · Shangri-La",
