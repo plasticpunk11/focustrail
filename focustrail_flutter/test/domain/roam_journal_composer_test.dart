@@ -102,7 +102,7 @@ RoamRoute _route({String seed = 'seed-a'}) => RoamRoute(
 
 RoamSession _session({
   String seed = 'seed-a',
-  String startedAt = '2026-12-27T02:00:00.000Z',
+  String? startedAt,
   List<RoamEncounter> encounters = const <RoamEncounter>[],
   String? routeSnapshotJson,
 }) => RoamSession(
@@ -112,7 +112,7 @@ RoamSession _session({
   seed: seed,
   graphVersion: kRoamGraphVersion,
   algorithmVersion: kRoamAlgorithmVersion,
-  startedAt: startedAt,
+  startedAt: startedAt ?? DateTime(2026, 12, 27, 9).toUtc().toIso8601String(),
   endedAt: '2026-12-27T02:15:00.000Z',
   distanceM: 1200,
   effectiveSeconds: 900,
@@ -237,6 +237,8 @@ void main() {
     });
 
     test('时段按本地开始时刻推导', () {
+      String localIso(int hour) =>
+          DateTime(2026, 12, 27, hour).toUtc().toIso8601String();
       RoamTimeOfDay timeOf(String iso) => composer
           .compose(
             place: testRoamPlace(),
@@ -244,10 +246,10 @@ void main() {
             copy: copy,
           )
           .timeOfDay;
-      expect(timeOf('2026-12-27T02:00:00.000Z'), RoamTimeOfDay.morning);
-      expect(timeOf('2026-12-27T06:00:00.000Z'), RoamTimeOfDay.afternoon);
-      expect(timeOf('2026-12-27T11:00:00.000Z'), RoamTimeOfDay.evening);
-      expect(timeOf('2026-12-27T16:00:00.000Z'), RoamTimeOfDay.night);
+      expect(timeOf(localIso(8)), RoamTimeOfDay.morning);
+      expect(timeOf(localIso(14)), RoamTimeOfDay.afternoon);
+      expect(timeOf(localIso(19)), RoamTimeOfDay.evening);
+      expect(timeOf(localIso(23)), RoamTimeOfDay.night);
     });
 
     test('composeFromSnapshot 与 compose 结果一致', () {
