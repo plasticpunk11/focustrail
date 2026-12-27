@@ -146,8 +146,8 @@ void main() {
         endWeekday: 7,
         offsetMinutes: 60,
       );
-      expect(sameMonth.offsetMinutesAt(DateTime.utc(2026, 3, 10)), 0);
-      expect(sameMonth.offsetMinutesAt(DateTime.utc(2026, 3, 20)), 60);
+      expect(sameMonth.offsetMinutesAt(DateTime.utc(2026, 3, 7)), 0);
+      expect(sameMonth.offsetMinutesAt(DateTime.utc(2026, 3, 10)), 60);
       expect(sameMonth.offsetMinutesAt(DateTime.utc(2026, 3, 29)), 0);
     });
   });
