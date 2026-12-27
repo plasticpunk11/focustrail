@@ -7,6 +7,17 @@ coverage/
 .env*
 !.env.example
 
+# 密钥 / 签名 / 第三方服务凭据（永不入库；模板请用 *.example）
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+key.properties
+google-services.json
+GoogleService-Info.plist
+
 # Flutter
 focustrail_flutter/.dart_tool/
 focustrail_flutter/.flutter-plugins
@@ -30,6 +41,7 @@ tools/.cache/
 .phase0-tmp/
 .security/
 .workbuddy/
+.workbuddy-ai/
 .tmp-contents.json
 .tmp-page.html
 .ego-nav-check/
@@ -47,6 +59,7 @@ design-demo/shots/
 .box-agent/
 .box-agent-scratch/
 .trae/
+.codeartsdoer/
 # web/（上线网页版 Next.js）源码入库（W-2）；构建产物与依赖由 web/.gitignore 忽略：
 #   node_modules/ .next/ out/ .wrangler/ .shots/ public/maplibre/ *.tsbuildinfo
 # .preview.log 是本地预览日志，不入库
