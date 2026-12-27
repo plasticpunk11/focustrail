@@ -23,11 +23,11 @@ lib/
 ├── app/           组合根：router、app_shell、overlay_host/stage、theme(shad)、bootstrap、启动协调
 ├── core/          叶子基础设施：theme、widgets、feedback、navigation、clock、l10n 适配
 ├── domain/        纯 Dart：models + services + support（零 Flutter 依赖）
-├── data/          drift(schema v13, 13 表) + repositories + store(io/web) + seed + content + providers
+├── data/          drift(schema v14, 16 表) + repositories + store(io/web) + seed + content + providers
 ├── shared/        跨 feature 业务共享：map、painting、party、overlay、notifications、l10n 适配
 ├── features/      11 个功能模块（只允许 ui/ + controller/）
 ├── dev/           开发/冒烟入口（不打包进生产）
-└── l10n/          5 份 ARB（各 1,350 key）+ 生成文件（勿手改）
+└── l10n/          5 份 ARB（各 1,532 key）+ 生成文件（勿手改）
 ```
 
 依赖方向（由 `dart run tool/check_layers.dart` 强制）：
@@ -80,7 +80,7 @@ lib/
 - `shared/notifications/`：`notification_service*.dart`（IO/Web 条件导出）与 `notification_providers.dart`。
 - `shared/l10n/`：`focus_tag_label.dart`（内置标签文案适配）、`roam_place_copy.dart`（漫游地点策展文案按 id 查 ARB，未知回退 JSON 字段）、`roam_encounter_copy.dart`（漫游 encounter 类别 → 短句 ARB）、`roam_journal_copy_l10n.dart`（ARB 漫游手账模板 → 领域 `RoamJournalCopy`，每类 3 句）。
 - `data/`：`providers.dart`（唯一入口，re-export `providers_platform.dart` + `derived_providers.dart` + `roam_journal_request.dart`）、`providers_platform.dart`（条件导出 io/web）、`roam_journal_request.dart`（跨 feature 的「打开漫游手账」请求 `roamJournalRequestProvider`）、`database/`（drift）、`repositories/`（含 `roam_repository.dart`：只读加载 `assets/data/roam/places.json` + 紧凑图，缓存 + fail-fast；`roam_session_repository.dart`：`roam_sessions` 读写/幂等 upsert）、`store/`、`seed/`、`content/`（覆盖层合并/校验/搜索索引）；契约见 [contracts/providers.md](contracts/providers.md) / [contracts/data-schema.md](contracts/data-schema.md)。
-- `domain/`：`models/`（含漫游 `roam_place` / `roam_graph` / `roam_encounter` / `roam_session` / `roam_catalog` / `roam_session_spec` / `roam_journal`）、`services/`（结算、计时、进度、叙事、统计、成就、日程展开、提醒、布局引擎，以及漫游 `roam_walk_generator` / `roam_route_resolver` / `roam_encounter_engine` / `roam_session_planner` / `roam_route_extender` / `roam_session_restorer` / `roam_journal_composer` / `roam_journal_copy` / `roam_journal_trip_factory` 等）、`support/`（`date_key.dart`、`format.dart`、`roam_policy.dart` 纯工具与漫游口径/开关）。
+- `domain/`：`models/`（含漫游 `roam_place` / `roam_graph` / `roam_encounter` / `roam_session` / `roam_catalog` / `roam_session_spec` / `roam_journal`，以及此刻的远方 `world_now` / `aspiration` / `future_letter` / `world_postcard_record` / `journey_whisper`）、`services/`（结算、计时、进度、叙事、统计、成就、日程展开、提醒、布局引擎，漫游 `roam_walk_generator` / `roam_route_resolver` / `roam_encounter_engine` / `roam_session_planner` / `roam_route_extender` / `roam_session_restorer` / `roam_journal_composer` / `roam_journal_copy` / `roam_journal_trip_factory`，以及此刻的远方 `world_now_engine` / `journey_whisper_engine` / `aspiration_engine` / `future_letter_engine` 等）、`support/`（`date_key.dart`、`format.dart`、`roam_policy.dart` 纯工具与漫游口径/开关）。
 
 ## 4. 依赖图（当前实测）
 
@@ -127,7 +127,7 @@ graph TD
 | 内容数据 | `assets/data/*.json` + `lib/data/content/content_schema.dart` | 基线为中文；其他语言走 `assets/data/l10n/<locale>/` 覆盖层；结构字段不进覆盖层；`CatalogRepository.validateOrThrow()` fail-fast；详见 [contracts/data-schema.md](contracts/data-schema.md) |
 | 漫游数据 | `assets/data/roam/places.json` + `assets/data/roam/graphs/<placeId>.json` | 策展地点 + 紧凑步行图；`RoamRepository` 只读加载并缓存，`RoamCatalog.validateOrThrow()` fail-fast（id 唯一、bbox、锚点、图连通性、POI 吸附 ≤35 m、精选路线 `atM`）；首批巴黎/京都/鼓浪屿；开关 `ROAM_MODE_ENABLED`（默认 true）；详见 [roam-mode-execution-plan.md](roam-mode-execution-plan.md) |
 | 文案 | `lib/l10n/arb/app_{zh,en,ja,zh_Hant}.arb` | 4 份人工维护；`app_zh_XA.arb` 与 `lib/l10n/generated/**` 由工具生成，勿手改；改完跑 `dart run tool/i18n.dart pseudo` + `flutter gen-l10n`；见 [ADR-0002](decisions/0002-i18n-generated-committed.md) |
-| 数据库 | `lib/data/database/app_database.dart` | 当前 schema v13（13 表，9 索引）；升级前自动备份 `focustrail.v{from}.bak`；打开时 `PRAGMA quick_check`；`contentTableNames` 白名单保护权益/设置；新增表默认不被清空；详见 [contracts/data-schema.md](contracts/data-schema.md) |
+| 数据库 | `lib/data/database/app_database.dart` | 当前 schema v14（16 表，13 索引）；升级前自动备份 `focustrail.v{from}.bak`；打开时 `PRAGMA quick_check`；`contentTableNames` 白名单保护权益/设置；新增表默认不被清空；详见 [contracts/data-schema.md](contracts/data-schema.md) |
 | 平台适配 | `*_io.dart` / `*_web.dart` / `*_stub.dart` | 条件导出；业务代码不感知平台；Web 预览为内存态、不持久化 |
 | 跨端数据 | `assets/data/**` ↔ `web/lib/data/**` | Flutter 为唯一真源；`web/scripts/sync-data.mjs` 复制；详见 [contracts/web-data-sync.md](contracts/web-data-sync.md) |
 | route_proxy | `server/route_proxy/src/index.ts` | 4 端点 / 12 错误码；先止损，接线前加固；详见 [contracts/route-proxy-api.md](contracts/route-proxy-api.md) |
@@ -170,7 +170,7 @@ dart run tool/fn_scan.dart --max-lines=150 --top=20   # 大函数告警
 | data providers 循环 | 已收口（B3）：`providers_platform.dart` 拆出条件导出，`providers.dart` 只 re-export | 保持 feature 只 import `providers.dart` | 审计 §6 P1-2；[ADR-0006](decisions/0006-providers-platform-split.md)；B3 |
 | 巨型函数/文件 | 30 个 >500 行；76 个 >100 行函数（26 个 >150 行）；`generateJournalLayoutElements` ~1,140 行 | 按 churn×体量拆热点；先拆 1,140 行函数 | 审计 §6 P1-3 / §25；B8 |
 | 测试/CI 覆盖 | 已收口（B2）：web/server/tools CI + `tools/check_web_data.mjs` + 数据同步 | 保持门禁；route_proxy 单测在 B10b | 审计 §6 P0-2 / P1-5 / §18.5；B2 |
-| 覆盖率 | domain 88.6% / 手写 75.5% / 整体 63.2%（2026-12-25 实测） | 已落地（B5b）：domain floor 88.0% + diff coverage 告警 | 审计 §5.1 / §25；[ADR-0009](decisions/0009-coverage-strategy.md)；B5b |
+| 覆盖率 | domain 91.6% / 手写 77.1% / 整体 63.4%（2026-12-28 实测） | 已落地（B5b）：domain floor 88.0% + diff coverage 告警 | 审计 §5.1 / §25；[ADR-0009](decisions/0009-coverage-strategy.md)；B5b |
 | 数据一致性 | 快照保存吞错；`updateSettings` 读改写无事务；`deleteFocusTag` 多步无事务 | 事务化 + 失败可见 | 审计 §19 / §26；B6 |
 | 性能热点 | home 3.6s 整页重建；无 Isolate、无性能基准 | 缩小重建范围 + 补基准 | 审计 §20；B7 |
 | 文档 | 阶段二已补索引/ADR/契约/模块 README；剩余过期引用与链接检查待收口 | 本文 + `docs/README.md` + 修正过期引用 + 链接检查 | 审计 §6 P0-1；B1 |

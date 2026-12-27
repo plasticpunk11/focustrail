@@ -164,7 +164,7 @@ node ../tools/stylegen.mjs --refresh   # 重新拉取 Liberty 并生成 4 份样
 
 - 静态目录：`node ../tools/export_web_data.mjs` 导出 5 份 JSON 到 `assets/data/`，启动时由 `CatalogRepository` 做结构与取值域校验（fail-fast）。
 - 对拍基准：`node ../tools/golden_expectations.mjs` 生成 `test/fixtures/golden_expectations.json`（结算 120 / 叙事 100 / 分析 16 / 成就与 streak，共 252 组）。
-- 数据库：drift schema（当前 v11，12 张表；以 `lib/data/database/app_database.dart` 的 `schemaVersion` 与 `@DriftDatabase(tables:)` 为准；升级前自动备份 `focustrail.v{from}.bak`）。生成代码：`dart run build_runner build --delete-conflicting-outputs`。
+- 数据库：drift schema（当前 v14，16 张表；以 `lib/data/database/app_database.dart` 的 `schemaVersion` 与 `@DriftDatabase(tables:)` 为准；升级前自动备份 `focustrail.v{from}.bak`）。生成代码：`dart run build_runner build --delete-conflicting-outputs`。
 - 分层检查：`dart run tool/check_layers.dart`（domain 零 Flutter import、feature 无交叉 import）。
 - 测试基线（历史记录）：Phase 1 时 `flutter test` 100 项全绿；当前基线见 `../docs/architecture-audit-2026-12.md` §9（2026-12-25：745 非 Golden + 18 Golden 全绿）。
 

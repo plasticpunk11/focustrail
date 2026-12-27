@@ -2,7 +2,7 @@
 
 | 项 | 内容 |
 | --- | --- |
-| 状态 | **执行中**（2026-12-28 起按批次执行；P0 → P1） |
+| 状态 | **已完成**（2026-12-28 落地 P0-1～P0-4、P1-1～P1-3、P1-5、P1-7；P1-4 暂缓，P1-6 / P1-8 顺延 P2） |
 | 日期 | 2026-12-27 |
 | 范围 | `focustrail_flutter/`；`web/` 冻结期只跟随数据，不新增功能 |
 | 依据 | [world-now-inspiration.md](world-now-inspiration.md)、[PRD-Flutter.md](PRD-Flutter.md)、[architecture.md](architecture.md) |
@@ -54,7 +54,7 @@ flowchart LR
   P01[P0-1 内容与引擎] --> P02[P0-2 此刻在路上]
   P01 --> P03[P0-3 世界明信片]
   P01 --> P04[P0-4 探索页远方此刻]
-  P11[P1-1 数据层 v12] --> P12[P1-2 心愿]
+  P11[P1-1 数据层 v14] --> P12[P1-2 心愿]
   P11 --> P13[P1-3 未来信]
   P01 --> P15[P1-5 内容与微细节]
   P11 --> P15
@@ -174,7 +174,7 @@ node tool/run_gates.mjs --changed
 
 ## 5. P1 详细计划
 
-### P1-1 数据层 v12（心愿 / 未来信 / 明信片记录）
+### P1-1 数据层 v14（心愿 / 未来信 / 明信片记录）
 
 **目标**：为「心愿」「未来信」「世界信箱」提供本地持久化。
 
@@ -330,3 +330,29 @@ node tool/run_gates.mjs --changed
 - 第一人称内容量：路线专属每段 2–3 条 + 通用池 30–40 条，首批 10 条路线（已确认）。
 - 收集（已确认）：专注中出现的感受收集到结算「这一路」3–5 条、手账、明信片可选一条。
 - 命名：探索页 =「远方此刻」，专注页 =「此刻在路上」（已确认）。
+
+## 10. 落地情况与遗留（2026-12-28）
+
+**已落地**：
+
+- P0-1：`assets/data/world_now.json`（11 个世界地点 + 38 个路线沿途地点、54 条时令事件、31 个模板、8 条鼓励语）、`narrative_segments.json` 首批 10 条路线 `firstPersonLines`、`dayparts.json` 通用池（9 类 × 4 条）、`world_now` / `journey_whisper` 模型与引擎、覆盖层（en / ja / zh_Hant / zh_XA）、内容校验与覆盖层列表合并修复。
+- P0-2：专注页底部 `whisper` 槽（`FocusSessionPresentation.journeyWhisper`，不规则间隔 37–150 秒，暂停保留，不连续重复，漫游不显示）；更多菜单可看本次「这一路」。
+- P0-3：`world_postcard_painter.dart`（竖版 720×960，横版 960×640）、结算页世界明信片入口、背面寄语 chips / 换一批 / 自定义、保存 / 分享。
+- P0-4：探索页 `ExploreWorldNowCard`（底部悬浮卡、约 7 秒轮换、展开 3–5 条、展开暂停、空态隐藏）。
+- P1-1：schema v13→v14（`aspirations` / `future_letters` / `world_postcards` 三表 + 4 索引）、仓储与 Web 内存存储、迁移测试、契约与模块 README 同步。
+- P1-2：`Aspiration` 模型 / 引擎、`AspirationsOverlay`（地点型 + 事件型、自定义名称、基线增量、自动达成提示）、首页心愿卡。
+- P1-3：`FutureLetter` 模型 / 引擎、心愿创建时写信、出发配置写信、结算页回显、心愿达成回显。
+- P1-5：首页世界时令志卡、旅程回响、引导页三格与 1 分钟 = 100 米 = 0.25°、专注页计时区目的地天空、结算「这一路」、明信片可选路途感受、叙事引擎 `whisper` 支持。
+- P1-7：世界信箱（首页 / 旅记入口、按日期归组、地点 / 季节筛选、首次收到标记、成就行、竖版 / 横版切换、寄语编辑、保存 / 分享 / 删除、持久化）。
+
+**未做 / 顺延**：
+
+- P1-4 地球晨昏线：暂缓，等参考项目对照后再定方案。
+- P1-6 环境音「远方」通道、P1-8 探索页增强 + 首页小卡：顺延 P2。
+- 事件型心愿完成卡视觉、目标日与日程模块打通：按计划顺延。
+- 设置项关闭「远方此刻」/「此刻在路上」：§9 待确认，当前默认常开，未加 schema 列。
+- 地点型心愿达成目前为状态 + toast（`aspirationArrivedToast`），未接世界明信片 / 完整抵达仪式。
+- 「自动手记追加路途感受」引擎层已支持 `whisper` 参数并有单测；生产结算 `newlyGeneratedJournals` 目前为空（master 既有行为），尚未接线。
+- P1-1 备份路径测试未单独补（v13→v14 迁移测试与仓储 io / web 双测已补）。
+
+**验证**：GitHub Actions `Flutter CI`（format / analyze / i18n / layers / 1000 用例 / domain 覆盖率 91.6% ≥ 88.0% / Windows golden）与 `Web CI` 数据契约；本地仅做轻量格式化与 `--fast` 冒烟。
