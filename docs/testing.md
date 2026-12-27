@@ -12,7 +12,7 @@
 | Widget/流程（features） | `test/features/`（49 + 1 harness） | 局部 widget 与整 App 流程；14 个文件用 `pumpSeededApp`，25 个用局部 `pumpWidget` | `flutter test test/features/<name>` | 整 App 流程是主要耗时来源 |
 | App 壳 | `test/app/`（5） | 路由、shell、overlay stage、locale、notification bootstrap、onboarding host | `flutter test test/app` | — |
 | Contract | `test/data/` + `tools/check_web_data.mjs` | Flutter 内容契约 + 跨端数据契约（B2）；route_proxy API 契约待补（B10b） | 见 §3 | 不重复造 Flutter 内容契约 |
-| Golden | `test/golden/`（4）+ `test/features/journal/passport_golden_test.dart` | 视觉基准（Windows 参考环境） | `flutter test --tags golden` | CI 5 文件 / 18 用例 / 20 张基准 |
+| Golden | `test/golden/`（4）+ `test/features/journal/passport_golden_test.dart` | 视觉基准（Windows 参考环境） | `flutter test --tags golden` | CI 5 文件 / 19 用例 / 21 张基准 |
 | Integration | `integration_test/`（1 文件，B5d） | 首启 seed→首页→探索→出发→专注→结算→保存旅记→重启恢复 | `flutter test integration_test/app_smoke_test.dart -d <device>`；无设备降级 `-d flutter-tester` | 文件 SQLite 跨重启持久化已覆盖；真机待复跑 |
 | Manual | `test/features/journal/journal_{visual_preview,screen_preview,evidence_capture}_test.dart` | 截图/证据工具，默认空跑 | `flutter test --tags manual --dart-define=JOURNAL_*=true` | 已打 `manual` tag，CI 排除 |
 
@@ -38,7 +38,8 @@
 | archive | `flutter test test/domain/archive_analytics_test.dart test/features/archive`；`dart run tool/check_layers.dart` | 全量非 Golden + Golden | 领域口径/widget 交互/模拟数据；`locale_golden_test` 的 archive 基准（四语言 + 2.0× 字号） |
 | party | `flutter test test/features/party test/shared/party_*_test.dart test/domain/party_model_test.dart` | 全量非 Golden | 合影/队友标记 |
 | focus_session | `flutter test test/features/focus_session test/domain/focus_timer_engine_test.dart test/domain/settlement_engine_test.dart test/domain/trek_progress_engine_test.dart test/data/focus_store_test.dart` | 全量非 Golden + Golden | 快照/结算链路 |
-| settlement | `flutter test test/features/settlement test/domain/settlement_engine_test.dart test/shared/poster_actions_test.dart` | 全量非 Golden + Golden | 海报 `visual_baseline_test` |
+| settlement | `flutter test test/features/settlement test/domain/settlement_engine_test.dart test/shared/poster_actions_test.dart` | 全量非 Golden + Golden | 海报 `visual_baseline_test`（含漫游海报基准） |
+| roam | `flutter test test/domain/roam_*_test.dart test/features/explore/explore_roam_flow_test.dart test/features/focus_session/roam_*_test.dart test/features/settlement/roam_*_test.dart test/features/archive/roam_trek_report_test.dart test/features/home/roam_home_finished_count_test.dart test/features/journal/roam_journal_studio_test.dart test/shared/painting/roam_poster_test.dart` | 全量非 Golden + Golden | 含离线 5/30/90 分钟生成与手账合成性能用例；`visual_baseline_test` 漫游海报 |
 | settings | `flutter test test/features/settings test/data/focus_store_test.dart test/data/focus_tag_archive_test.dart test/app/app_locale_test.dart` | 全量非 Golden | 设置读改写见 B6 |
 | store | `flutter test test/features/store test/data/focus_store_test.dart` | 全量非 Golden | IAP 为本地 demo |
 | onboarding | `flutter test test/features/onboarding_flow_test.dart test/app/onboarding_host_test.dart test/data/seed_test.dart` | 全量非 Golden | — |
@@ -93,8 +94,8 @@
 
 ## 6. Golden 更新政策与失败产物
 
-- 参考环境：**Windows**；CI `golden-regression` job 跑 `flutter test --tags golden`（5 个 `@Tags('golden')` 文件：`test/golden/` 4 个 + `test/features/journal/passport_golden_test.dart`；18 用例 / 20 张基准）。
-- 资产：63 张 PNG = 20 张 CI 基准 + 43 张手动预览/证据（`journal-evidence` 2.2 MB、`journal-preview` 1.5 MB、`journal-screen-preview` 0.7 MB）。
+- 参考环境：**Windows**；CI `golden-regression` job 跑 `flutter test --tags golden`（5 个 `@Tags('golden')` 文件：`test/golden/` 4 个 + `test/features/journal/passport_golden_test.dart`；19 用例 / 21 张基准）。
+- 资产：64 张 PNG = 21 张 CI 基准 + 43 张手动预览/证据（`journal-evidence` 2.2 MB、`journal-preview` 1.5 MB、`journal-screen-preview` 0.7 MB）。
 - 更新政策：只有确认视觉变更是预期时才更新基准；命令 `flutter test --update-goldens --tags golden`（Windows 参考环境）；golden 变更与代码同提交，并在 PR 说明原因；**不为了 CI 变绿盲目更新**；不删除 CI golden 来省时间（编译成本在 App 代码，不在 golden 数量）。
 - 失败产物路径：**`test/**/failures/`**（覆盖 `test/golden/failures/` 与 `test/features/journal/failures/` 等所有 golden 测试）。CI 已上传 `focustrail_flutter/test/**/failures/`（B5a）。
 - 手动预览目录（`journal-preview` / `journal-screen-preview` / `journal-evidence` / `passport-golden`）是基准/证据资产，不是失败产物。

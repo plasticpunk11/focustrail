@@ -349,4 +349,52 @@ void main() {
     expect(find.byKey(const Key('roam-settle-title')), findsOneWidget);
     expect(find.byType(AppProgress), findsNothing);
   });
+
+  testWidgets('漫游结算页 320dp / 2.0× 字号不溢出', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(320, 700);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+    final RoamCatalog roamCatalog = RoamCatalog(
+      places: <RoamPlace>[testRoamPlace()],
+      graphs: <String, RoamGraph>{'test': testRoamGraph()},
+    );
+    final ProviderContainer container = ProviderContainer(
+      overrides: <Override>[
+        roamCatalogProvider.overrideWith((Ref ref) async => roamCatalog),
+        sessionsProvider.overrideWith(
+          (Ref ref) => Stream<List<FocusSession>>.value(const <FocusSession>[]),
+        ),
+        focusTagsProvider.overrideWith(
+          (Ref ref) => Stream<List<FocusTag>>.value(const <FocusTag>[]),
+        ),
+        appStateProvider.overrideWith(
+          (Ref ref) => Stream<AppStateData>.value(AppStateData.empty()),
+        ),
+        settingsProvider.overrideWith(
+          (Ref ref) => Stream<UserSettings>.value(UserSettings.defaults()),
+        ),
+        todayMinutesProvider.overrideWithValue(0),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    final GoRouter router = GoRouter(
+      initialLocation: '/',
+      routes: <RouteBase>[
+        GoRoute(
+          path: '/',
+          builder: (BuildContext context, GoRouterState state) =>
+              RoamSettlementView(session: _session(), placeId: 'test'),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+
+    await tester.pumpWidget(_app(container: container, router: router));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
 }
