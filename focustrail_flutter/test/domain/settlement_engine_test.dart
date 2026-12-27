@@ -9,7 +9,7 @@ import '../helpers/catalog_fixture.dart';
 
 void main() {
   const SettlementEngine engine = SettlementEngine();
-  final Route route = loadCatalogFromDisk().requireRoute('wugongshan-classic');
+  final Route route = loadCatalogFromDisk().requireRoute('yubeng-trek');
   final DateTime now = DateTime(2026, 11, 21, 10);
 
   FocusSession session({
@@ -84,7 +84,7 @@ void main() {
         id: 'trek-1',
         routeId: route.id,
         status: TrekStatus.paused,
-        walkedMeters: 9000,
+        walkedMeters: 16500,
         focusSecondsTotal: 300,
         distractionCount: 2,
         abandonCount: 1,

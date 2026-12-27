@@ -1330,7 +1330,7 @@
   },
   {
    "caseKey": "gedisi-canyon/new/50",
-   "routeId": "gedisi-canyon",
+   "routeId": "wugongshan-classic",
    "prevWalkedMeters": 0,
    "prevHitMilestoneIndices": [
     0
@@ -1353,7 +1353,7 @@
   },
   {
    "caseKey": "gedisi-canyon/new/100",
-   "routeId": "gedisi-canyon",
+   "routeId": "wugongshan-classic",
    "prevWalkedMeters": 0,
    "prevHitMilestoneIndices": [
     0
@@ -1376,7 +1376,7 @@
   },
   {
    "caseKey": "gedisi-canyon/new/200",
-   "routeId": "gedisi-canyon",
+   "routeId": "wugongshan-classic",
    "prevWalkedMeters": 0,
    "prevHitMilestoneIndices": [
     0
@@ -1399,7 +1399,7 @@
   },
   {
    "caseKey": "gedisi-canyon/quarter/50",
-   "routeId": "gedisi-canyon",
+   "routeId": "wugongshan-classic",
    "prevWalkedMeters": 2500,
    "prevHitMilestoneIndices": [
     0
@@ -1422,7 +1422,7 @@
   },
   {
    "caseKey": "gedisi-canyon/quarter/100",
-   "routeId": "gedisi-canyon",
+   "routeId": "wugongshan-classic",
    "prevWalkedMeters": 2500,
    "prevHitMilestoneIndices": [
     0
@@ -1445,7 +1445,7 @@
   },
   {
    "caseKey": "gedisi-canyon/quarter/200",
-   "routeId": "gedisi-canyon",
+   "routeId": "wugongshan-classic",
    "prevWalkedMeters": 2500,
    "prevHitMilestoneIndices": [
     0
@@ -1468,7 +1468,7 @@
   },
   {
    "caseKey": "gedisi-canyon/near/50",
-   "routeId": "gedisi-canyon",
+   "routeId": "wugongshan-classic",
    "prevWalkedMeters": 9900,
    "prevHitMilestoneIndices": [
     0
@@ -1497,7 +1497,7 @@
   },
   {
    "caseKey": "gedisi-canyon/near/100",
-   "routeId": "gedisi-canyon",
+   "routeId": "wugongshan-classic",
    "prevWalkedMeters": 9900,
    "prevHitMilestoneIndices": [
     0
@@ -1526,7 +1526,7 @@
   },
   {
    "caseKey": "gedisi-canyon/near/200",
-   "routeId": "gedisi-canyon",
+   "routeId": "wugongshan-classic",
    "prevWalkedMeters": 9900,
    "prevHitMilestoneIndices": [
     0
@@ -1555,7 +1555,7 @@
   },
   {
    "caseKey": "gedisi-canyon/almostOverflow/50",
-   "routeId": "gedisi-canyon",
+   "routeId": "wugongshan-classic",
    "prevWalkedMeters": 9999,
    "prevHitMilestoneIndices": [
     0
@@ -1584,7 +1584,7 @@
   },
   {
    "caseKey": "gedisi-canyon/almostOverflow/100",
-   "routeId": "gedisi-canyon",
+   "routeId": "wugongshan-classic",
    "prevWalkedMeters": 9999,
    "prevHitMilestoneIndices": [
     0
@@ -1613,7 +1613,7 @@
   },
   {
    "caseKey": "gedisi-canyon/almostOverflow/200",
-   "routeId": "gedisi-canyon",
+   "routeId": "wugongshan-classic",
    "prevWalkedMeters": 9999,
    "prevHitMilestoneIndices": [
     0
@@ -2950,7 +2950,7 @@
   },
   {
    "caseKey": "kula-kangri/new/50",
-   "routeId": "kula-kangri",
+   "routeId": "everest-ebc",
    "prevWalkedMeters": 0,
    "prevHitMilestoneIndices": [
     0
@@ -2973,7 +2973,7 @@
   },
   {
    "caseKey": "kula-kangri/new/100",
-   "routeId": "kula-kangri",
+   "routeId": "everest-ebc",
    "prevWalkedMeters": 0,
    "prevHitMilestoneIndices": [
     0
@@ -2996,7 +2996,7 @@
   },
   {
    "caseKey": "kula-kangri/new/200",
-   "routeId": "kula-kangri",
+   "routeId": "everest-ebc",
    "prevWalkedMeters": 0,
    "prevHitMilestoneIndices": [
     0
@@ -3019,7 +3019,7 @@
   },
   {
    "caseKey": "kula-kangri/quarter/50",
-   "routeId": "kula-kangri",
+   "routeId": "everest-ebc",
    "prevWalkedMeters": 27500,
    "prevHitMilestoneIndices": [
     0
@@ -3042,7 +3042,7 @@
   },
   {
    "caseKey": "kula-kangri/quarter/100",
-   "routeId": "kula-kangri",
+   "routeId": "everest-ebc",
    "prevWalkedMeters": 27500,
    "prevHitMilestoneIndices": [
     0
@@ -3065,7 +3065,7 @@
   },
   {
    "caseKey": "kula-kangri/quarter/200",
-   "routeId": "kula-kangri",
+   "routeId": "everest-ebc",
    "prevWalkedMeters": 27500,
    "prevHitMilestoneIndices": [
     0
@@ -3088,7 +3088,7 @@
   },
   {
    "caseKey": "kula-kangri/near/50",
-   "routeId": "kula-kangri",
+   "routeId": "everest-ebc",
    "prevWalkedMeters": 109900,
    "prevHitMilestoneIndices": [
     0
@@ -3119,7 +3119,7 @@
   },
   {
    "caseKey": "kula-kangri/near/100",
-   "routeId": "kula-kangri",
+   "routeId": "everest-ebc",
    "prevWalkedMeters": 109900,
    "prevHitMilestoneIndices": [
     0
@@ -3150,7 +3150,7 @@
   },
   {
    "caseKey": "kula-kangri/near/200",
-   "routeId": "kula-kangri",
+   "routeId": "everest-ebc",
    "prevWalkedMeters": 109900,
    "prevHitMilestoneIndices": [
     0
@@ -3181,7 +3181,7 @@
   },
   {
    "caseKey": "kula-kangri/almostOverflow/50",
-   "routeId": "kula-kangri",
+   "routeId": "everest-ebc",
    "prevWalkedMeters": 109999,
    "prevHitMilestoneIndices": [
     0
@@ -3212,7 +3212,7 @@
   },
   {
    "caseKey": "kula-kangri/almostOverflow/100",
-   "routeId": "kula-kangri",
+   "routeId": "everest-ebc",
    "prevWalkedMeters": 109999,
    "prevHitMilestoneIndices": [
     0
@@ -3243,7 +3243,7 @@
   },
   {
    "caseKey": "kula-kangri/almostOverflow/200",
-   "routeId": "kula-kangri",
+   "routeId": "everest-ebc",
    "prevWalkedMeters": 109999,
    "prevHitMilestoneIndices": [
     0
@@ -21691,7 +21691,7 @@
    }
   },
   {
-   "routeId": "gedisi-canyon",
+   "routeId": "wugongshan-classic",
    "walkedMeters": 0,
    "expected": {
     "minEle": 3120,
@@ -21743,7 +21743,7 @@
    }
   },
   {
-   "routeId": "gedisi-canyon",
+   "routeId": "wugongshan-classic",
    "walkedMeters": 3700,
    "expected": {
     "minEle": 3120,
@@ -21795,7 +21795,7 @@
    }
   },
   {
-   "routeId": "gedisi-canyon",
+   "routeId": "wugongshan-classic",
    "walkedMeters": 7200,
    "expected": {
     "minEle": 3120,
@@ -21847,7 +21847,7 @@
    }
   },
   {
-   "routeId": "gedisi-canyon",
+   "routeId": "wugongshan-classic",
    "walkedMeters": 10000,
    "expected": {
     "minEle": 3120,
@@ -63595,7 +63595,7 @@
    }
   },
   {
-   "routeId": "kula-kangri",
+   "routeId": "everest-ebc",
    "walkedMeters": 0,
    "expected": {
     "minEle": 3980,
@@ -63661,7 +63661,7 @@
    }
   },
   {
-   "routeId": "kula-kangri",
+   "routeId": "everest-ebc",
    "walkedMeters": 40700,
    "expected": {
     "minEle": 3980,
@@ -63727,7 +63727,7 @@
    }
   },
   {
-   "routeId": "kula-kangri",
+   "routeId": "everest-ebc",
    "walkedMeters": 79200,
    "expected": {
     "minEle": 3980,
@@ -63793,7 +63793,7 @@
    }
   },
   {
-   "routeId": "kula-kangri",
+   "routeId": "everest-ebc",
    "walkedMeters": 110000,
    "expected": {
     "minEle": 3980,
@@ -64439,7 +64439,7 @@
    },
    {
     "caseKey": "gedisi-canyon/pick/0",
-    "routeId": "gedisi-canyon",
+    "routeId": "wugongshan-classic",
     "effectiveSeconds": 180,
     "currentWalkedMeters": 1000,
     "currentElevationM": 1234.56,
@@ -64463,7 +64463,7 @@
    },
    {
     "caseKey": "gedisi-canyon/pick/1",
-    "routeId": "gedisi-canyon",
+    "routeId": "wugongshan-classic",
     "effectiveSeconds": 480,
     "currentWalkedMeters": 3000,
     "currentElevationM": 1234.56,
@@ -64487,7 +64487,7 @@
    },
    {
     "caseKey": "gedisi-canyon/pick/2",
-    "routeId": "gedisi-canyon",
+    "routeId": "wugongshan-classic",
     "effectiveSeconds": 900,
     "currentWalkedMeters": 4500,
     "currentElevationM": 1234.56,
@@ -64511,7 +64511,7 @@
    },
    {
     "caseKey": "gedisi-canyon/pick/3",
-    "routeId": "gedisi-canyon",
+    "routeId": "wugongshan-classic",
     "effectiveSeconds": 1380,
     "currentWalkedMeters": 6500,
     "currentElevationM": 1234.56,
@@ -64535,7 +64535,7 @@
    },
    {
     "caseKey": "gedisi-canyon/pick/4",
-    "routeId": "gedisi-canyon",
+    "routeId": "wugongshan-classic",
     "effectiveSeconds": 2100,
     "currentWalkedMeters": 8000,
     "currentElevationM": 1234.56,
@@ -64559,7 +64559,7 @@
    },
    {
     "caseKey": "gedisi-canyon/pick/5",
-    "routeId": "gedisi-canyon",
+    "routeId": "wugongshan-classic",
     "effectiveSeconds": 3000,
     "currentWalkedMeters": 9500,
     "currentElevationM": 1234.56,
@@ -65159,7 +65159,7 @@
    },
    {
     "caseKey": "kula-kangri/pick/0",
-    "routeId": "kula-kangri",
+    "routeId": "everest-ebc",
     "effectiveSeconds": 180,
     "currentWalkedMeters": 11000,
     "currentElevationM": 1234.56,
@@ -65183,7 +65183,7 @@
    },
    {
     "caseKey": "kula-kangri/pick/1",
-    "routeId": "kula-kangri",
+    "routeId": "everest-ebc",
     "effectiveSeconds": 480,
     "currentWalkedMeters": 33000,
     "currentElevationM": 1234.56,
@@ -65207,7 +65207,7 @@
    },
    {
     "caseKey": "kula-kangri/pick/2",
-    "routeId": "kula-kangri",
+    "routeId": "everest-ebc",
     "effectiveSeconds": 900,
     "currentWalkedMeters": 49500,
     "currentElevationM": 1234.56,
@@ -65231,7 +65231,7 @@
    },
    {
     "caseKey": "kula-kangri/pick/3",
-    "routeId": "kula-kangri",
+    "routeId": "everest-ebc",
     "effectiveSeconds": 1380,
     "currentWalkedMeters": 71500,
     "currentElevationM": 1234.56,
@@ -65255,7 +65255,7 @@
    },
    {
     "caseKey": "kula-kangri/pick/4",
-    "routeId": "kula-kangri",
+    "routeId": "everest-ebc",
     "effectiveSeconds": 2100,
     "currentWalkedMeters": 88000,
     "currentElevationM": 1234.56,
@@ -65279,7 +65279,7 @@
    },
    {
     "caseKey": "kula-kangri/pick/5",
-    "routeId": "kula-kangri",
+    "routeId": "everest-ebc",
     "effectiveSeconds": 3000,
     "currentWalkedMeters": 104500,
     "currentElevationM": 1234.56,
@@ -66325,7 +66325,7 @@
    },
    {
     "caseKey": "gedisi-canyon/assemble/synthJournal",
-    "routeId": "gedisi-canyon",
+    "routeId": "wugongshan-classic",
     "effectiveSeconds": 600,
     "abandoned": false,
     "focusTagId": "tag-work",
@@ -66334,7 +66334,7 @@
      "journals": [
       {
        "id": "journal-auto-1795226400000-0",
-       "routeId": "gedisi-canyon",
+       "routeId": "wugongshan-classic",
        "title": "踏过冰川融水之上的木桥",
        "content": "木桥底下是折多山融雪汇成的碧蓝溪流，水流撞在圆润灰岩上溅起细碎白沫，把林子里的暑气一扫而空。\n\n在午间投入「深度工作」的这段时间里，几乎忘了去盯时间，回过神时已经翻过了这一段安静的山脊。溪流声是最好的自然白噪音，让人一瞬间就沉进手头的事情里。（海拔约 3120m · 峡谷清凉）",
        "mood": "饱满笃定",
@@ -66351,7 +66351,7 @@
    },
    {
     "caseKey": "gedisi-canyon/assemble/mixedThree",
-    "routeId": "gedisi-canyon",
+    "routeId": "wugongshan-classic",
     "effectiveSeconds": 900,
     "abandoned": false,
     "focusTagId": "tag-write",
@@ -66360,7 +66360,7 @@
       "id": "pending-0",
       "kind": "journal",
       "triggerMeters": 0,
-      "milestoneName": "gedisi-canyon",
+      "milestoneName": "wugongshan-classic",
       "elevationM": 1200,
       "weather": "固定天气",
       "briefHint": "",
@@ -66371,7 +66371,7 @@
       "id": "pending-1",
       "kind": "photo",
       "triggerMeters": 0,
-      "milestoneName": "gedisi-canyon",
+      "milestoneName": "wugongshan-classic",
       "elevationM": 1500,
       "weather": "固定天气",
       "briefHint": "",
@@ -66382,7 +66382,7 @@
       "id": "pending-2",
       "kind": "journal",
       "triggerMeters": 0,
-      "milestoneName": "gedisi-canyon",
+      "milestoneName": "wugongshan-classic",
       "elevationM": 1800,
       "weather": "固定天气",
       "briefHint": "",
@@ -66394,7 +66394,7 @@
      "journals": [
       {
        "id": "journal-auto-1795226400000-0",
-       "routeId": "gedisi-canyon",
+       "routeId": "wugongshan-classic",
        "title": "踏过冰川融水之上的木桥",
        "content": "木桥底下是折多山融雪汇成的碧蓝溪流，水流撞在圆润灰岩上溅起细碎白沫，把林子里的暑气一扫而空。\n\n在「写作创作」的午间时光里，字句和山路一起向前延展，卡住的地方随着风声走过一段坡道也顺畅了许多。溪流声是最好的自然白噪音，让人一瞬间就沉进手头的事情里。（海拔约 1200m · 固定天气）",
        "mood": "饱满笃定",
@@ -66407,7 +66407,7 @@
       },
       {
        "id": "journal-auto-1795226400000-2",
-       "routeId": "gedisi-canyon",
+       "routeId": "wugongshan-classic",
        "title": "沿着水声往海拔更高处去",
        "content": "峡谷逐渐收窄，溪流落差变大，碧绿的水流穿过乱石堆形成一连串小叠瀑，凉爽的水气扑面而来。\n\n在「写作创作」的午间时光里，字句和山路一起向前延展，卡住的地方随着风声走过一段坡道也顺畅了许多。越靠近峡谷深处，心越容易沉下来，杂念仿佛都被水声过滤掉了。（海拔约 1800m · 固定天气）",
        "mood": "饱满笃定",
@@ -66422,7 +66422,7 @@
      "photos": [
       {
        "id": "photo-auto-1795226400000-1",
-       "routeId": "gedisi-canyon",
+       "routeId": "wugongshan-classic",
        "imageUrl": "assets/images/splash_mist_forest_1795256401111.jpg",
        "caption": "幽静的苔藓林下小道，溪雾让整片森林像水墨画一样安静。",
        "locationLabel": "中国 · 松萝营地苔藓石滩",
@@ -66436,7 +66436,7 @@
    },
    {
     "caseKey": "gedisi-canyon/assemble/duplicatePhoto",
-    "routeId": "gedisi-canyon",
+    "routeId": "wugongshan-classic",
     "effectiveSeconds": 720,
     "abandoned": false,
     "focusTagId": "tag-study",
@@ -66445,7 +66445,7 @@
       "id": "pending-0",
       "kind": "photo",
       "triggerMeters": 0,
-      "milestoneName": "gedisi-canyon",
+      "milestoneName": "wugongshan-classic",
       "elevationM": 1000,
       "weather": "固定天气",
       "briefHint": "",
@@ -66456,7 +66456,7 @@
       "id": "pending-1",
       "kind": "photo",
       "triggerMeters": 0,
-      "milestoneName": "gedisi-canyon",
+      "milestoneName": "wugongshan-classic",
       "elevationM": 1100,
       "weather": "固定天气",
       "briefHint": "",
@@ -66467,7 +66467,7 @@
       "id": "pending-2",
       "kind": "journal",
       "triggerMeters": 0,
-      "milestoneName": "gedisi-canyon",
+      "milestoneName": "wugongshan-classic",
       "elevationM": 1200,
       "weather": "固定天气",
       "briefHint": "",
@@ -66479,7 +66479,7 @@
      "journals": [
       {
        "id": "journal-auto-1795226400000-2",
-       "routeId": "gedisi-canyon",
+       "routeId": "wugongshan-classic",
        "title": "踏过冰川融水之上的木桥",
        "content": "木桥底下是折多山融雪汇成的碧蓝溪流，水流撞在圆润灰岩上溅起细碎白沫，把林子里的暑气一扫而空。\n\n把这一整段「学业备考」拆进午间的山野行进里，原本觉得枯燥的知识点，也像路边的路标一样一块块被稳稳踏过。溪流声是最好的自然白噪音，让人一瞬间就沉进手头的事情里。（海拔约 1200m · 固定天气）",
        "mood": "饱满笃定",
@@ -66494,7 +66494,7 @@
      "photos": [
       {
        "id": "photo-auto-1795226400000-0",
-       "routeId": "gedisi-canyon",
+       "routeId": "wugongshan-classic",
        "imageUrl": "assets/images/photo_canyon_stream_1795263782009.jpg",
        "caption": "格底斯谷口的冰川融水溪流与苔藓小径，阳光斜穿过冷杉梢头。",
        "locationLabel": "中国 · 谷口冷杉木桥",
@@ -66505,7 +66505,7 @@
       },
       {
        "id": "photo-auto-1795226400000-1",
-       "routeId": "gedisi-canyon",
+       "routeId": "wugongshan-classic",
        "imageUrl": "assets/images/splash_mist_forest_1795256401111.jpg",
        "caption": "挂满松萝的原始森林步道，水声一直陪伴在侧。",
        "locationLabel": "中国 · 谷口冷杉木桥",
@@ -66519,7 +66519,7 @@
    },
    {
     "caseKey": "gedisi-canyon/assemble/abandonedEarly",
-    "routeId": "gedisi-canyon",
+    "routeId": "wugongshan-classic",
     "effectiveSeconds": 200,
     "abandoned": true,
     "focusTagId": "tag-explore",
@@ -66528,7 +66528,7 @@
       "id": "pending-0",
       "kind": "journal",
       "triggerMeters": 0,
-      "milestoneName": "gedisi-canyon",
+      "milestoneName": "wugongshan-classic",
       "elevationM": 1000,
       "weather": "固定天气",
       "briefHint": "",
@@ -66539,7 +66539,7 @@
       "id": "pending-1",
       "kind": "photo",
       "triggerMeters": 0,
-      "milestoneName": "gedisi-canyon",
+      "milestoneName": "wugongshan-classic",
       "elevationM": 1200,
       "weather": "固定天气",
       "briefHint": "",
@@ -66551,7 +66551,7 @@
      "journals": [
       {
        "id": "journal-auto-1795226400000-0",
-       "routeId": "gedisi-canyon",
+       "routeId": "wugongshan-classic",
        "title": "踏过冰川融水之上的木桥",
        "content": "木桥底下是折多山融雪汇成的碧蓝溪流，水流撞在圆润灰岩上溅起细碎白沫，把林子里的暑气一扫而空。\n\n午间的「静心探索」没有赶时间的压力，只是把注意力安安稳稳放在当下，与这条山路并肩走了一程。溪流声是最好的自然白噪音，让人一瞬间就沉进手头的事情里。（海拔约 1000m · 固定天气）",
        "mood": "饱满笃定",
@@ -66566,7 +66566,7 @@
      "photos": [
       {
        "id": "photo-auto-1795226400000-1",
-       "routeId": "gedisi-canyon",
+       "routeId": "wugongshan-classic",
        "imageUrl": "assets/images/splash_mist_forest_1795256401111.jpg",
        "caption": "幽静的苔藓林下小道，溪雾让整片森林像水墨画一样安静。",
        "locationLabel": "中国 · 松萝营地苔藓石滩",
@@ -67600,7 +67600,7 @@
    },
    {
     "caseKey": "kula-kangri/assemble/synthJournal",
-    "routeId": "kula-kangri",
+    "routeId": "everest-ebc",
     "effectiveSeconds": 600,
     "abandoned": false,
     "focusTagId": "tag-work",
@@ -67609,7 +67609,7 @@
      "journals": [
       {
        "id": "journal-auto-1795226400000-0",
-       "routeId": "kula-kangri",
+       "routeId": "everest-ebc",
        "title": "藏南边界村落的微霜起行",
        "content": "从 3980 米的措玉村起身时草坡上还挂着一层薄霜，晨曦一点点把远方的雪峰顶染成浅金色。\n\n在午间投入「深度工作」的这段时间里，几乎忘了去盯时间，回过神时已经翻过了这一段安静的山脊。越是人迹罕至的高海拔秘境，越能让人听见自己内心真实的思考节奏。（海拔约 3980m · 藏南微霜）",
        "mood": "饱满笃定",
@@ -67626,7 +67626,7 @@
    },
    {
     "caseKey": "kula-kangri/assemble/mixedThree",
-    "routeId": "kula-kangri",
+    "routeId": "everest-ebc",
     "effectiveSeconds": 900,
     "abandoned": false,
     "focusTagId": "tag-write",
@@ -67635,7 +67635,7 @@
       "id": "pending-0",
       "kind": "journal",
       "triggerMeters": 0,
-      "milestoneName": "kula-kangri",
+      "milestoneName": "everest-ebc",
       "elevationM": 1200,
       "weather": "固定天气",
       "briefHint": "",
@@ -67646,7 +67646,7 @@
       "id": "pending-1",
       "kind": "photo",
       "triggerMeters": 0,
-      "milestoneName": "kula-kangri",
+      "milestoneName": "everest-ebc",
       "elevationM": 1500,
       "weather": "固定天气",
       "briefHint": "",
@@ -67657,7 +67657,7 @@
       "id": "pending-2",
       "kind": "journal",
       "triggerMeters": 0,
-      "milestoneName": "kula-kangri",
+      "milestoneName": "everest-ebc",
       "elevationM": 1800,
       "weather": "固定天气",
       "briefHint": "",
@@ -67669,7 +67669,7 @@
      "journals": [
       {
        "id": "journal-auto-1795226400000-0",
-       "routeId": "kula-kangri",
+       "routeId": "everest-ebc",
        "title": "藏南边界村落的微霜起行",
        "content": "从 3980 米的措玉村起身时草坡上还挂着一层薄霜，晨曦一点点把远方的雪峰顶染成浅金色。\n\n在「写作创作」的午间时光里，字句和山路一起向前延展，卡住的地方随着风声走过一段坡道也顺畅了许多。越是人迹罕至的高海拔秘境，越能让人听见自己内心真实的思考节奏。（海拔约 1200m · 固定天气）",
        "mood": "饱满笃定",
@@ -67682,7 +67682,7 @@
       },
       {
        "id": "journal-auto-1795226400000-2",
-       "routeId": "kula-kangri",
+       "routeId": "everest-ebc",
        "title": "贴着绝壁雪檐跨过五千米垭口",
        "content": "攀上 5060 米的过拉卡日垭口，两侧是刀削般的岩壁与垂悬蓝冰，一群岩羊正从容贴着绝壁碎石斜坡横穿过去。\n\n在「写作创作」的午间时光里，字句和山路一起向前延展，卡住的地方随着风声走过一段坡道也顺畅了许多。五千米的定力是在每一步看似缓慢的呼吸里攒出来的，难事面前也是如此。（海拔约 1800m · 固定天气）",
        "mood": "饱满笃定",
@@ -67697,7 +67697,7 @@
      "photos": [
       {
        "id": "photo-auto-1795226400000-1",
-       "routeId": "kula-kangri",
+       "routeId": "everest-ebc",
        "imageUrl": "assets/images/photo_glacier_lake_1795263781697.jpg",
        "caption": "四千四百米圣湖畔的午后光线，湖水清透得像一块翡翠。",
        "locationLabel": "中国 · 白玛林措蓝绿圣湖",
@@ -67711,7 +67711,7 @@
    },
    {
     "caseKey": "kula-kangri/assemble/duplicatePhoto",
-    "routeId": "kula-kangri",
+    "routeId": "everest-ebc",
     "effectiveSeconds": 720,
     "abandoned": false,
     "focusTagId": "tag-study",
@@ -67720,7 +67720,7 @@
       "id": "pending-0",
       "kind": "photo",
       "triggerMeters": 0,
-      "milestoneName": "kula-kangri",
+      "milestoneName": "everest-ebc",
       "elevationM": 1000,
       "weather": "固定天气",
       "briefHint": "",
@@ -67731,7 +67731,7 @@
       "id": "pending-1",
       "kind": "photo",
       "triggerMeters": 0,
-      "milestoneName": "kula-kangri",
+      "milestoneName": "everest-ebc",
       "elevationM": 1100,
       "weather": "固定天气",
       "briefHint": "",
@@ -67742,7 +67742,7 @@
       "id": "pending-2",
       "kind": "journal",
       "triggerMeters": 0,
-      "milestoneName": "kula-kangri",
+      "milestoneName": "everest-ebc",
       "elevationM": 1200,
       "weather": "固定天气",
       "briefHint": "",
@@ -67754,7 +67754,7 @@
      "journals": [
       {
        "id": "journal-auto-1795226400000-2",
-       "routeId": "kula-kangri",
+       "routeId": "everest-ebc",
        "title": "藏南边界村落的微霜起行",
        "content": "从 3980 米的措玉村起身时草坡上还挂着一层薄霜，晨曦一点点把远方的雪峰顶染成浅金色。\n\n把这一整段「学业备考」拆进午间的山野行进里，原本觉得枯燥的知识点，也像路边的路标一样一块块被稳稳踏过。越是人迹罕至的高海拔秘境，越能让人听见自己内心真实的思考节奏。（海拔约 1200m · 固定天气）",
        "mood": "饱满笃定",
@@ -67769,7 +67769,7 @@
      "photos": [
       {
        "id": "photo-auto-1795226400000-0",
-       "routeId": "kula-kangri",
+       "routeId": "everest-ebc",
        "imageUrl": "assets/images/splash_mist_forest_1795256401111.jpg",
        "caption": "措玉村山谷清晨未散的薄雾，远方藏南群峰刚刚苏醒。",
        "locationLabel": "中国 · 措玉村藏南晨霜路",
@@ -67780,7 +67780,7 @@
       },
       {
        "id": "photo-auto-1795226400000-1",
-       "routeId": "kula-kangri",
+       "routeId": "everest-ebc",
        "imageUrl": "assets/images/photo_glacier_lake_1795263781697.jpg",
        "caption": "四千米边缘的林线小径，清晨空气冷冽而清新。",
        "locationLabel": "中国 · 措玉村藏南晨霜路",
@@ -67794,7 +67794,7 @@
    },
    {
     "caseKey": "kula-kangri/assemble/abandonedEarly",
-    "routeId": "kula-kangri",
+    "routeId": "everest-ebc",
     "effectiveSeconds": 200,
     "abandoned": true,
     "focusTagId": "tag-explore",
@@ -67803,7 +67803,7 @@
       "id": "pending-0",
       "kind": "journal",
       "triggerMeters": 0,
-      "milestoneName": "kula-kangri",
+      "milestoneName": "everest-ebc",
       "elevationM": 1000,
       "weather": "固定天气",
       "briefHint": "",
@@ -67814,7 +67814,7 @@
       "id": "pending-1",
       "kind": "photo",
       "triggerMeters": 0,
-      "milestoneName": "kula-kangri",
+      "milestoneName": "everest-ebc",
       "elevationM": 1200,
       "weather": "固定天气",
       "briefHint": "",
@@ -67826,7 +67826,7 @@
      "journals": [
       {
        "id": "journal-auto-1795226400000-0",
-       "routeId": "kula-kangri",
+       "routeId": "everest-ebc",
        "title": "藏南边界村落的微霜起行",
        "content": "从 3980 米的措玉村起身时草坡上还挂着一层薄霜，晨曦一点点把远方的雪峰顶染成浅金色。\n\n午间的「静心探索」没有赶时间的压力，只是把注意力安安稳稳放在当下，与这条山路并肩走了一程。越是人迹罕至的高海拔秘境，越能让人听见自己内心真实的思考节奏。（海拔约 1000m · 固定天气）",
        "mood": "饱满笃定",
@@ -67841,7 +67841,7 @@
      "photos": [
       {
        "id": "photo-auto-1795226400000-1",
-       "routeId": "kula-kangri",
+       "routeId": "everest-ebc",
        "imageUrl": "assets/images/photo_glacier_lake_1795263781697.jpg",
        "caption": "四千四百米圣湖畔的午后光线，湖水清透得像一块翡翠。",
        "locationLabel": "中国 · 白玛林措蓝绿圣湖",
@@ -67955,7 +67955,7 @@
    {
     "id": "sess-demo-6",
     "trekId": "trek-gedisi-done",
-    "routeId": "gedisi-canyon",
+    "routeId": "wugongshan-classic",
     "startedAt": "2026-11-12T01:00:00.000Z",
     "endedAt": "2026-11-12T01:45:00.000Z",
     "effectiveSeconds": 2700,
@@ -67971,7 +67971,7 @@
    {
     "id": "sess-demo-7",
     "trekId": "trek-gedisi-done",
-    "routeId": "gedisi-canyon",
+    "routeId": "wugongshan-classic",
     "startedAt": "2026-11-10T06:00:00.000Z",
     "endedAt": "2026-11-10T06:55:00.000Z",
     "effectiveSeconds": 3300,
@@ -67986,7 +67986,7 @@
    {
     "id": "sess-demo-8",
     "trekId": "trek-gedisi-done",
-    "routeId": "gedisi-canyon",
+    "routeId": "wugongshan-classic",
     "startedAt": "2026-11-07T02:00:00.000Z",
     "endedAt": "2026-11-07T02:40:00.000Z",
     "effectiveSeconds": 2400,
@@ -68002,7 +68002,7 @@
    {
     "id": "sess-demo-9",
     "trekId": "trek-gedisi-done",
-    "routeId": "gedisi-canyon",
+    "routeId": "wugongshan-classic",
     "startedAt": "2026-11-03T12:00:00.000Z",
     "endedAt": "2026-11-03T12:35:00.000Z",
     "effectiveSeconds": 2100,
@@ -68018,7 +68018,7 @@
    {
     "id": "sess-demo-10",
     "trekId": "trek-gedisi-done",
-    "routeId": "gedisi-canyon",
+    "routeId": "wugongshan-classic",
     "startedAt": "2026-10-29T01:00:00.000Z",
     "endedAt": "2026-10-29T01:50:00.000Z",
     "effectiveSeconds": 3000,
@@ -68034,7 +68034,7 @@
    {
     "id": "sess-demo-11",
     "trekId": "trek-gedisi-done",
-    "routeId": "gedisi-canyon",
+    "routeId": "wugongshan-classic",
     "startedAt": "2026-10-23T08:00:00.000Z",
     "endedAt": "2026-10-23T08:30:00.000Z",
     "effectiveSeconds": 1800,
@@ -68049,7 +68049,7 @@
    {
     "id": "sess-demo-12",
     "trekId": "trek-gedisi-done",
-    "routeId": "gedisi-canyon",
+    "routeId": "wugongshan-classic",
     "startedAt": "2026-10-17T02:00:00.000Z",
     "endedAt": "2026-10-17T03:05:00.000Z",
     "effectiveSeconds": 3900,
@@ -68065,7 +68065,7 @@
    {
     "id": "sess-demo-13",
     "trekId": "trek-gedisi-done",
-    "routeId": "gedisi-canyon",
+    "routeId": "wugongshan-classic",
     "startedAt": "2026-10-08T13:00:00.000Z",
     "endedAt": "2026-10-08T13:45:00.000Z",
     "effectiveSeconds": 2700,
@@ -68081,7 +68081,7 @@
    {
     "id": "sess-demo-14",
     "trekId": "trek-gedisi-done",
-    "routeId": "gedisi-canyon",
+    "routeId": "wugongshan-classic",
     "startedAt": "2026-09-26T01:00:00.000Z",
     "endedAt": "2026-09-26T02:15:00.000Z",
     "effectiveSeconds": 4500,
@@ -68097,7 +68097,7 @@
    {
     "id": "sess-demo-15",
     "trekId": "trek-gedisi-done",
-    "routeId": "gedisi-canyon",
+    "routeId": "wugongshan-classic",
     "startedAt": "2026-09-10T03:00:00.000Z",
     "endedAt": "2026-09-10T03:50:00.000Z",
     "effectiveSeconds": 3000,

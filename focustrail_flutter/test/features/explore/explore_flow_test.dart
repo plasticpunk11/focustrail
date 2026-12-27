@@ -8,6 +8,7 @@ import 'package:focustrail_flutter/data/providers_io.dart';
 import 'package:focustrail_flutter/data/seed/demo_seeder.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
+import 'package:focustrail_flutter/domain/support/format.dart';
 import 'package:focustrail_flutter/features/explore/controller/explore_controller.dart';
 import 'package:focustrail_flutter/shared/map/trail_map.dart';
 import 'package:focustrail_flutter/shared/overlay/overlay_controller.dart';
@@ -136,7 +137,14 @@ void main() {
     );
     await tester.pumpAndSettle();
     // P1 重设计：双单位指标 + 机制说明 + 进度卡前置 + 剖面条（free 路线已解锁）。
-    expect(find.text('需专注 4h 6m'), findsOneWidget);
+    final double focusSeconds =
+        catalog.requireRoute('wugongshan-classic').totalMeters /
+        kMetersPerFocusMinute *
+        60;
+    expect(
+      find.text('需专注 ${formatDurationCompact(focusSeconds)}'),
+      findsOneWidget,
+    );
     expect(find.textContaining('专注 1 分钟，前进 100 米'), findsOneWidget);
     expect(find.textContaining('累计爬升'), findsOneWidget);
     expect(find.textContaining('难度'), findsOneWidget);

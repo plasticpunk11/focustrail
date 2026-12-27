@@ -34,7 +34,7 @@ void main() {
       final Route parsed = Route.fromJson(route.toJson());
       expect(parsed, route);
       expect(parsed.hashCode, route.hashCode);
-      expect(parsed.totalMeters, 24600);
+      expect(parsed.totalMeters, route.distanceKm * 1000);
     });
 
     test('FocusSession 可选字段往返', () {
