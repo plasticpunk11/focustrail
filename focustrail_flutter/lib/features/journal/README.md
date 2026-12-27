@@ -32,8 +32,10 @@
 ## 漫游手账（M4）
 
 - 领域层：`domain/services/roam_journal_composer.dart`（`RoamJournalComposer`，确定性选句/选路过/槽位替换）、`roam_journal_copy.dart`（领域文案接口，不 import l10n）、`roam_journal_trip_factory.dart`（`buildRoamJournalTripData` 映射为现有 `TripData`）、`domain/models/roam_journal.dart`（`RoamJournalSnapshot`）。
-- 文案适配：`controller/roam_journal_copy_l10n.dart` 从 ARB 构造 `RoamJournalCopy`（每类 3 句，`|` 分隔；四语言 + 伪语言）。
+- 文案适配：`shared/l10n/roam_journal_copy_l10n.dart` 从 ARB 构造 `RoamJournalCopy`（每类 3 句，`|` 分隔；四语言 + 伪语言）。
 - 创作台：`JournalStudioController.startWithRoam(RoamSession)` 生成漫游手账并写入 `TripData.roam` 快照；`JournalRenderRef.kind = 'roam'` 携带快照，`JournalComposer.rebuildText/localizeEntry/localizePhoto` 走 `RoamJournalComposer` 重建（不查 `TrailCatalog`）。
+- 入口联动：结算页「查看手账」写 `roamJournalRequestProvider` 并跳旅记页；`JournalPage` 监听后调用 `startWithRoam` 并打开创作台，消费后清空请求。
+- 回写：`JournalStudioController.save()` 保存漫游手账后把 `journalPageId` 回写到对应 `roam_sessions` 行（按快照 `sessionId` 匹配，失败不阻塞保存）。
 - 沉浸式虚构：允许第一人称体验句，不标注想象；只使用真实 POI 名称/类别，不编造价格、具体人物身份、营业状态/交易事实；用户可在创作台继续编辑。
 - 手账页仍复用 `journal_pages` 表，`tripSnapshotJson` 随 `TripData.toJson()` 保存 `roam` 快照。
 

@@ -3,7 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/app/router.dart';
 import 'package:focustrail_flutter/core/navigation/app_tab.dart';
-import 'package:focustrail_flutter/data/providers.dart';
+import 'package:focustrail_flutter/data/database/app_database.dart';
+import 'package:focustrail_flutter/data/providers_io.dart';
+import 'package:focustrail_flutter/data/roam_journal_request.dart';
+import 'package:focustrail_flutter/domain/models/journal_models.dart';
 import 'package:focustrail_flutter/domain/models/roam_catalog.dart';
 import 'package:focustrail_flutter/domain/models/roam_encounter.dart';
 import 'package:focustrail_flutter/domain/models/roam_graph.dart';
@@ -164,5 +167,38 @@ void main() {
       journalStudioControllerProvider.notifier,
     );
     expect(controller.currentState?.editor.trip.roam, isNotNull);
+  });
+
+  test('保存漫游手账后回写 roam_sessions.journalPageId', () async {
+    final AppDatabase db = AppDatabase.memory();
+    addTearDown(db.close);
+    final RoamCatalog roamCatalog = RoamCatalog(
+      places: <RoamPlace>[testRoamPlace()],
+      graphs: <String, RoamGraph>{'test': testRoamGraph()},
+    );
+    final ProviderContainer container = ProviderContainer(
+      overrides: <Override>[
+        databaseProvider.overrideWithValue(db),
+        catalogProvider.overrideWith((Ref ref) async => journalTestCatalog()),
+        roamCatalogProvider.overrideWith((Ref ref) async => roamCatalog),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    final RoamSession session = _roamSession();
+    await container.read(focusStoreProvider).saveRoamSession(session);
+    final JournalStudioController controller = container.read(
+      journalStudioControllerProvider.notifier,
+    );
+    await controller.startWithRoam(session);
+    final SavedJournalPage? saved = await controller.save();
+    expect(saved, isNotNull);
+
+    final List<RoamSession> sessions = await container
+        .read(focusStoreProvider)
+        .watchRoamSessions()
+        .first;
+    expect(sessions, hasLength(1));
+    expect(sessions.single.journalPageId, saved!.id);
   });
 }

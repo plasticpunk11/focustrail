@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/app/theme/app_shad_theme.dart';
@@ -12,14 +12,19 @@ import 'package:focustrail_flutter/domain/models/app_state_data.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
 import 'package:focustrail_flutter/domain/models/focus_tag.dart';
+import 'package:focustrail_flutter/domain/models/journal_entry.dart';
+import 'package:focustrail_flutter/domain/models/milestone.dart';
 import 'package:focustrail_flutter/domain/models/roam_catalog.dart';
 import 'package:focustrail_flutter/domain/models/roam_encounter.dart';
 import 'package:focustrail_flutter/domain/models/roam_graph.dart';
 import 'package:focustrail_flutter/domain/models/roam_place.dart';
 import 'package:focustrail_flutter/domain/models/roam_session.dart';
 import 'package:focustrail_flutter/domain/models/route.dart';
+import 'package:focustrail_flutter/domain/models/settlement_result.dart';
+import 'package:focustrail_flutter/domain/models/trip_photo.dart';
 import 'package:focustrail_flutter/domain/models/user_settings.dart';
 import 'package:focustrail_flutter/features/settlement/ui/roam_settlement_view.dart';
+import 'package:focustrail_flutter/features/settlement/ui/settlement_view.dart';
 import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
 import 'package:focustrail_flutter/shared/overlay/overlay_controller.dart';
 import 'package:go_router/go_router.dart';
@@ -66,42 +71,38 @@ RoamSession _session() => RoamSession(
       placeId: 'test',
       seed: 'seed-a',
       targetM: 1800,
-      coordinates: const <LatLngPoint>[
+      coordinates: <LatLngPoint>[
         LatLngPoint(lat: 0, lng: 0, ele: 0),
         LatLngPoint(lat: 0.001, lng: 0.001, ele: 0),
       ],
       distanceM: 1200,
-      edgeIds: const <String>['e0'],
-      nodeIds: const <String>['n0', 'n1'],
-      encounters: const <RoamEncounterSeed>[],
+      edgeIds: <String>['e0'],
+      nodeIds: <String>['n0', 'n1'],
+      encounters: <RoamEncounterSeed>[],
       graphVersion: kRoamGraphVersion,
       algorithmVersion: kRoamAlgorithmVersion,
     ).toJson(),
   ),
 );
 
-Widget _app({
-  required ProviderContainer container,
-  required GoRouter router,
-}) => UncontrolledProviderScope(
-  container: container,
-  child: ShadApp.router(
-    locale: const Locale('zh'),
-    theme: AppShadTheme.light,
-    localizationsDelegates: AppLocalizations.localizationsDelegates,
-    supportedLocales: AppLocalizations.supportedLocales,
-    routerConfig: router,
-    builder: (BuildContext context, Widget? child) => DesignTokensScope(
-      tokens: DesignTokens.light,
-      child: child ?? const SizedBox.shrink(),
-    ),
-  ),
-);
+Widget _app({required ProviderContainer container, required GoRouter router}) =>
+    UncontrolledProviderScope(
+      container: container,
+      child: ShadApp.router(
+        locale: const Locale('zh'),
+        theme: AppShadTheme.light,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        routerConfig: router,
+        builder: (BuildContext context, Widget? child) => DesignTokensScope(
+          tokens: DesignTokens.light,
+          child: child ?? const SizedBox.shrink(),
+        ),
+      ),
+    );
 
 void main() {
-  testWidgets('漫游结算页展示时长/里程/路过/手账预览，无进度条', (
-    WidgetTester tester,
-  ) async {
+  testWidgets('漫游结算页展示时长/里程/路过/手账预览，无进度条', (WidgetTester tester) async {
     final RoamCatalog roamCatalog = RoamCatalog(
       places: <RoamPlace>[testRoamPlace()],
       graphs: <String, RoamGraph>{'test': testRoamGraph()},
@@ -129,11 +130,7 @@ void main() {
         ),
         focusTagsProvider.overrideWith(
           (Ref ref) => Stream<List<FocusTag>>.value(const <FocusTag>[
-            FocusTag(
-              id: 'tag-work',
-              name: '深度工作',
-              iconKey: FocusTagIcon.spark,
-            ),
+            FocusTag(id: 'tag-work', name: '深度工作', iconKey: FocusTagIcon.spark),
           ]),
         ),
         appStateProvider.overrideWith(
@@ -205,9 +202,7 @@ void main() {
     expect(top.initialDurationMinutes, 15);
   });
 
-  testWidgets('查看手账写入请求并跳转旅记页；返回首页关闭覆盖层', (
-    WidgetTester tester,
-  ) async {
+  testWidgets('查看手账写入请求并跳转旅记页；返回首页关闭覆盖层', (WidgetTester tester) async {
     final RoamCatalog roamCatalog = RoamCatalog(
       places: <RoamPlace>[testRoamPlace()],
       graphs: <String, RoamGraph>{'test': testRoamGraph()},
@@ -216,9 +211,7 @@ void main() {
       overrides: <Override>[
         roamCatalogProvider.overrideWith((Ref ref) async => roamCatalog),
         sessionsProvider.overrideWith(
-          (Ref ref) => Stream<List<FocusSession>>.value(
-            const <FocusSession>[],
-          ),
+          (Ref ref) => Stream<List<FocusSession>>.value(const <FocusSession>[]),
         ),
         focusTagsProvider.overrideWith(
           (Ref ref) => Stream<List<FocusTag>>.value(const <FocusTag>[]),
@@ -264,5 +257,96 @@ void main() {
     expect(container.read(roamJournalRequestProvider), isNotNull);
     expect(container.read(roamJournalRequestProvider)!.id, 'roam-sess-1');
     expect(find.text('journal-page'), findsOneWidget);
+  });
+
+  testWidgets('SettlementView 对 roamSession 委托漫游结算页', (
+    WidgetTester tester,
+  ) async {
+    final RoamCatalog roamCatalog = RoamCatalog(
+      places: <RoamPlace>[testRoamPlace()],
+      graphs: <String, RoamGraph>{'test': testRoamGraph()},
+    );
+    final ProviderContainer container = ProviderContainer(
+      overrides: <Override>[
+        roamCatalogProvider.overrideWith((Ref ref) async => roamCatalog),
+        sessionsProvider.overrideWith(
+          (Ref ref) => Stream<List<FocusSession>>.value(const <FocusSession>[]),
+        ),
+        focusTagsProvider.overrideWith(
+          (Ref ref) => Stream<List<FocusTag>>.value(const <FocusTag>[]),
+        ),
+        appStateProvider.overrideWith(
+          (Ref ref) => Stream<AppStateData>.value(AppStateData.empty()),
+        ),
+        settingsProvider.overrideWith(
+          (Ref ref) => Stream<UserSettings>.value(UserSettings.defaults()),
+        ),
+        todayMinutesProvider.overrideWithValue(0),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    const Route route = Route(
+      id: 'roam:test:seed-a',
+      name: '测试 · 漫游',
+      englishName: 'Test · Roam',
+      region: '测试区',
+      country: '中国',
+      mountainRange: '',
+      themes: <String>[],
+      difficulty: 1,
+      distanceKm: 1.2,
+      elevationGainM: 0,
+      daysSuggested: 1,
+      coverImage: '',
+      priceType: RoutePriceType.free,
+      intro: '',
+      bestSeason: '',
+      disclaimer: '',
+      coordinates: <LatLngPoint>[],
+      milestones: <Milestone>[],
+    );
+    final SettlementResult result = SettlementResult(
+      session: const FocusSession(
+        id: 'sess-roam-1',
+        trekId: 'trek-roam-1',
+        routeId: 'roam:test:seed-a',
+        startedAt: '2026-12-27T02:00:00.000Z',
+        endedAt: '2026-12-27T02:15:00.000Z',
+        effectiveSeconds: 900,
+        metersEarned: 1200,
+        pauseSeconds: 0,
+        distractSeconds: 0,
+        distractCount: 0,
+        convertRate: ConvertRate.rate100,
+      ),
+      route: route,
+      prevWalkedMeters: 0,
+      newWalkedMeters: 1200,
+      newlyHitMilestones: const <Milestone>[],
+      newlyGeneratedJournals: const <JournalEntry>[],
+      newlyCapturedPhotos: const <TripPhoto>[],
+      justFinished: false,
+      overflowMeters: 0,
+      roamSession: _session(),
+    );
+    final GoRouter router = GoRouter(
+      initialLocation: '/',
+      routes: <RouteBase>[
+        GoRoute(
+          path: '/',
+          builder: (BuildContext context, GoRouterState state) =>
+              SettlementView(result: result),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+
+    await tester.pumpWidget(_app(container: container, router: router));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(RoamSettlementView), findsOneWidget);
+    expect(find.byKey(const Key('roam-settle-title')), findsOneWidget);
+    expect(find.byType(AppProgress), findsNothing);
   });
 }

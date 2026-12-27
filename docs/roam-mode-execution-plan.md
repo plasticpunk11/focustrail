@@ -1,6 +1,6 @@
 # 漫游模式 · 领域分析、技术方案与执行计划（v2）
 
-> 状态：**方案已按评审意见修订（v2）**；v1 采用“紧凑步行图 + 5–90 分钟自由选时 + 3–5 个策展地点 + 直接 OSM 建图”；先实施 Flutter M1（demo 暂不更新，后续按 v2 同步）。
+> 状态：**方案已按评审意见修订（v2）**；v1 采用“紧凑步行图 + 5–90 分钟自由选时 + 3–5 个策展地点 + 直接 OSM 建图”；Flutter M1–M4 已实现（M1 已合并 master；M2/M3/M4 分别见 PR），M5 测试补齐与 M6 文档同步进行中；demo 暂不更新，后续按 v2 同步。
 > 日期：2026-12-27
 > 范围：FocusTrail Flutter 客户端（功能真源）+ 构建期数据管线（`tools/`）；`web/` 按仓库规则保持冻结，不新增功能。
 > 关联文档：[architecture.md](architecture.md)、[contracts/data-schema.md](contracts/data-schema.md)、[contracts/trail-map.md](contracts/trail-map.md)、[contracts/providers.md](contracts/providers.md)、[contracts/overlay.md](contracts/overlay.md)、[地图选点.md](地图选点.md)、[review/route-spike-report.md](review/route-spike-report.md)。
@@ -598,12 +598,12 @@ focustrail_flutter/assets/data/roam/
 | 批次 | 内容 | 验收 | 可回滚 |
 |---|---|---|---|
 | **M0（暂缓）** | 本计划 v2 已更新；HTML demo 暂不更新（用户确认先不改，后续按 v2 同步） | 计划评审通过 | 仅新增文档 |
-| **M1（当前）** | 紧凑图构建（Overpass + Node）+ domain 模型/`RoamWalkGenerator`/`RoamEncounterEngine`/`RoamRouteResolver` + 校验脚本 + 单测；巴黎、京都、鼓浪屿 | `roam_*` 单测通过；数据校验通过；建筑/水面校验通过；`check_layers` 通过 | 独立提交，可 revert |
-| **M2** | 探索页 2D 高亮 + 地点卡 + 出发配置（5–90 分钟）；3D 地球高亮 M2b 可选 | 探索页可选地点并进入漫游配置；现有探索测试/golden 不回归 | 入口可开关（feature flag） |
-| **M3** | 漫游专注会话（默认倾斜 3D 地图/跳过 densify/HUD/encounter/快照恢复/任意点结束与续走） | 真机/预览可完成一次漫游；恢复一致；无终点/进度条；倾斜 3D 走查通过 | 独立提交 |
-| **M4** | 结算 + 手账 + 统计口径 + 归档/首页解析 + 四语言 | 结算/手账可读；完成路线数不变；四语言 + 伪语言 | 独立提交 |
-| **M5** | 测试补齐（domain/feature/golden）+ 性能/离线走查 | `--skip-builds` 全量通过；golden 更新经确认 | 测试提交 |
-| **M6** | 发布前走查 + 文档同步（architecture/contracts/README） | 全量门禁；文档链接检查 | 发布批次 |
+| **M1（已完成，已合并 master）** | 紧凑图构建（Overpass + Node）+ domain 模型/`RoamWalkGenerator`/`RoamEncounterEngine`/`RoamRouteResolver` + 校验脚本 + 单测；巴黎、京都、鼓浪屿 | `roam_*` 单测通过；数据校验通过；建筑/水面校验通过；`check_layers` 通过 | 独立提交，可 revert |
+| **M2（已完成，PR #9）** | 探索页 2D 高亮 + 地点卡 + 出发配置（5–90 分钟）；3D 地球高亮 M2b 可选 | 探索页可选地点并进入漫游配置；现有探索测试/golden 不回归 | 入口可开关（feature flag） |
+| **M3（已完成，PR 待合并）** | 漫游专注会话（默认倾斜 3D 地图/跳过 densify/HUD/encounter/快照恢复/任意点结束与续走） | 真机/预览可完成一次漫游；恢复一致；无终点/进度条；倾斜 3D 走查通过 | 独立提交 |
+| **M4（已完成，PR 待合并）** | 结算 + 手账 + 统计口径 + 归档/首页解析 + 四语言 | 结算/手账可读；完成路线数不变；四语言 + 伪语言 | 独立提交 |
+| **M5（进行中）** | 测试补齐（domain/feature/golden）+ 性能/离线走查 | `--skip-builds` 全量通过；golden 更新经确认 | 测试提交 |
+| **M6（进行中）** | 发布前走查 + 文档同步（architecture/contracts/README） | 全量门禁；文档链接检查 | 发布批次 |
 | **v1.1（后续）** | 扩展地点（8–12）、3D 地球高亮、精选路线池、离线地图/地形、漫游专属成就 | 覆盖/质量指标达标 | 独立批次 |
 
 > 每批独立验收、独立回滚；不把多个批次混在一个提交里（遵循 `AGENTS.md` 阶段四规则）。共享文件（`TrailMap`、`providers`、`overlay`、ARB、domain models）按 M1→M2→M3→M4 顺序改，避免并行冲突。

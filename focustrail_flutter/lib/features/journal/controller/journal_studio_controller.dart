@@ -9,6 +9,7 @@ import '../../../domain/models/catalog.dart';
 import '../../../domain/models/focus_session.dart';
 import '../../../domain/models/journal_models.dart';
 import '../../../domain/models/roam_catalog.dart';
+import '../../../domain/models/roam_journal.dart';
 import '../../../domain/models/roam_place.dart';
 import '../../../domain/models/roam_session.dart';
 import '../../../domain/models/route.dart';
@@ -642,6 +643,10 @@ class JournalStudioController extends AutoDisposeNotifier<JournalStudioState?> {
       final SavedJournalPage saved = await ref
           .read(journalStoreProvider)
           .savePage(savingEditor, pageId: current.editingPageId);
+      final RoamJournalSnapshot? roam = savingEditor.trip.roam;
+      if (roam != null) {
+        await _linkRoamJournalPage(roam, saved.id);
+      }
       // 等待已经开始的草稿写入结束，避免 clearDraft 后旧请求又写回。
       await _draftWrite;
       JournalStudioState? latest = state;
@@ -676,6 +681,30 @@ class JournalStudioController extends AutoDisposeNotifier<JournalStudioState?> {
         );
       }
       return null;
+    }
+  }
+
+  Future<void> _linkRoamJournalPage(
+    RoamJournalSnapshot roam,
+    String pageId,
+  ) async {
+    try {
+      final store = ref.read(focusStoreProvider);
+      final List<RoamSession> sessions = await store.watchRoamSessions().first;
+      RoamSession? target;
+      for (final RoamSession session in sessions) {
+        final bool matches = roam.sessionId != null
+            ? session.id == roam.sessionId
+            : session.routeId == roam.routeId;
+        if (matches) {
+          target = session;
+          break;
+        }
+      }
+      if (target == null || target.journalPageId == pageId) return;
+      await store.saveRoamSession(target.copyWith(journalPageId: pageId));
+    } on Object {
+      // 回写失败不阻塞手账保存；下次保存会重试。
     }
   }
 
