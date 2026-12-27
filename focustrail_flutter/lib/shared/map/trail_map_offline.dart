@@ -7,33 +7,95 @@ extension _TrailMapOffline on _TrailMapState {
     DesignTokens tokens,
     AppLocalizations l10n,
   ) {
-    return Stack(
-      children: <Widget>[
-        Positioned.fill(
-          child: CustomPaint(
-            painter: _OfflineTrailMapPainter(
-              mode: widget.mode,
-              routes: widget.routes,
-              route: widget.route,
-              walkedMeters: widget.walkedMeters,
-              completedRouteIds: widget.completedRouteIds,
-              selectedRouteId: widget.selectedRouteId,
-              teammates: widget.teammates,
-              palette: palette,
-              // 离线示意背景 = 底图陆地色（Storybook 羊皮纸），
-              // 深色主题下也不会出现深底 + 暖色轨迹的可读性反转。
-              background: palette.basemap,
-              grid: palette.labelBorder,
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final Size size = Size(
+          math.max(1, constraints.maxWidth),
+          math.max(1, constraints.maxHeight),
+        );
+        final MapViewBounds? bounds = _offlineBounds();
+        return Stack(
+          children: <Widget>[
+            Positioned.fill(
+              child: CustomPaint(
+                painter: _OfflineTrailMapPainter(
+                  mode: widget.mode,
+                  routes: widget.routes,
+                  route: widget.route,
+                  walkedMeters: widget.walkedMeters,
+                  completedRouteIds: widget.completedRouteIds,
+                  selectedRouteId: widget.selectedRouteId,
+                  teammates: widget.teammates,
+                  palette: palette,
+                  // 离线示意背景 = 底图陆地色（Storybook 羊皮纸），
+                  // 深色主题下也不会出现深底 + 暖色轨迹的可读性反转。
+                  background: palette.basemap,
+                  grid: palette.labelBorder,
+                  bounds: bounds,
+                ),
+              ),
             ),
-          ),
+            if (bounds != null)
+              for (final RoamPlace place in widget.roamPlaces)
+                _offlineRoamMarker(place, bounds, size),
+            Positioned(
+              left: 10,
+              bottom: 10,
+              child: _Chip(label: l10n.mapOfflineIllustration, tokens: tokens),
+            ),
+            _buildToolbar(tokens),
+          ],
+        );
+      },
+    );
+  }
+
+  MapViewBounds? _offlineBounds() {
+    final bool multiRoute =
+        widget.mode == TrailMapMode.explore ||
+        widget.mode == TrailMapMode.footprint;
+    final List<LatLngPoint> points = <LatLngPoint>[
+      if (multiRoute)
+        for (final Route item in widget.routes) ...item.coordinates
+      else
+        ...?widget.route?.coordinates,
+      for (final RoamPlace place in widget.roamPlaces)
+        LatLngPoint(lat: place.centerLat, lng: place.centerLng, ele: 0),
+    ];
+    if (points.isEmpty) return null;
+    return MapViewBounds.fromPoints(points).inflate(0.08);
+  }
+
+  Widget _offlineRoamMarker(RoamPlace place, MapViewBounds bounds, Size size) {
+    const double padding = 18;
+    final double usableWidth = math.max(1, size.width - padding * 2);
+    final double usableHeight = math.max(1, size.height - padding * 2);
+    final double spanLat = math.max(0.0001, bounds.latSpan);
+    final double spanLng = math.max(0.0001, bounds.lngSpan);
+    final double x =
+        padding + (place.centerLng - bounds.west) / spanLng * usableWidth;
+    final double y =
+        padding + (bounds.north - place.centerLat) / spanLat * usableHeight;
+    final bool selected = widget.selectedRoamPlaceId == place.id;
+    final String label = widget.roamPlaceLabels[place.id] ?? place.name;
+    return Positioned(
+      left: x - 9,
+      top: y - 9,
+      child: GestureDetector(
+        key: Key('roam-marker-${place.id}'),
+        behavior: HitTestBehavior.opaque,
+        onTap: widget.onSelectRoamPlace == null
+            ? null
+            : () => widget.onSelectRoamPlace!(place.id),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            _RoamGlowDot(highlighted: selected),
+            const SizedBox(width: 6),
+            _RoamLabel(label: label, highlighted: selected),
+          ],
         ),
-        Positioned(
-          left: 10,
-          bottom: 10,
-          child: _Chip(label: l10n.mapOfflineIllustration, tokens: tokens),
-        ),
-        _buildToolbar(tokens),
-      ],
+      ),
     );
   }
 }
@@ -51,6 +113,7 @@ class _OfflineTrailMapPainter extends CustomPainter {
     required this.background,
     required this.grid,
     this.teammates = const <TrailTeammate>[],
+    this.bounds,
   });
 
   final TrailMapMode mode;
@@ -63,6 +126,7 @@ class _OfflineTrailMapPainter extends CustomPainter {
   final Color background;
   final Color grid;
   final List<TrailTeammate> teammates;
+  final MapViewBounds? bounds;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -79,15 +143,9 @@ class _OfflineTrailMapPainter extends CustomPainter {
 
     final bool multiRoute =
         mode == TrailMapMode.explore || mode == TrailMapMode.footprint;
-    final List<LatLngPoint> points = <LatLngPoint>[
-      if (multiRoute)
-        for (final Route item in routes) ...item.coordinates
-      else
-        ...?route?.coordinates,
-    ];
-    if (points.isEmpty) return;
+    final MapViewBounds? bounds = this.bounds;
+    if (bounds == null) return;
 
-    final MapViewBounds bounds = MapViewBounds.fromPoints(points).inflate(0.08);
     final double spanLat = math.max(0.0001, bounds.latSpan);
     final double spanLng = math.max(0.0001, bounds.lngSpan);
     const double padding = 18;
@@ -327,5 +385,9 @@ class _OfflineTrailMapPainter extends CustomPainter {
       oldDelegate.selectedRouteId != selectedRouteId ||
       oldDelegate.completedRouteIds != completedRouteIds ||
       oldDelegate.teammates != teammates ||
-      oldDelegate.background != background;
+      oldDelegate.background != background ||
+      oldDelegate.bounds?.south != bounds?.south ||
+      oldDelegate.bounds?.west != bounds?.west ||
+      oldDelegate.bounds?.north != bounds?.north ||
+      oldDelegate.bounds?.east != bounds?.east;
 }

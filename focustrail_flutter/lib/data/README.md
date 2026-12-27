@@ -21,6 +21,7 @@
   - `AppStateRepository` 写路径是**字段级 UPDATE**（意图化 setter），只有 streak 这类
     「读多列→算→写多列」才用事务包住 `update()`。
   - `CatalogRepository` 读取 `assets/data/*.json`，启动期 `validateOrThrow()` fail-fast。
+  - `RoamRepository` 只读加载 `assets/data/roam/places.json` 与各 `graphAsset`（`assets/data/roam/graphs/<placeId>.json`），首次加载后内存缓存；`parse` 静态入口供单测直接喂字符串；`RoamCatalog.validateOrThrow()` fail-fast（id 唯一、bbox、锚点、图连通性、POI 吸附 ≤35 m、精选路线 `atM`）。对应 provider：`roamRepositoryProvider` / `roamCatalogProvider`（io/web 同名同类型，Web 不持久化）与派生 `roamPlacesProvider` / `roamPlaceByIdProvider` / `roamGraphProvider`。
 - `seed/demo_seeder.dart`：
   - `seed(now:)` 只清内容表、重建演示内容；**不动权益与 `app_settings`**；
   - `seedIfEmpty(now:)` 只在 `seeded_at == null` 时铺底（重播引导不会清空真实数据）；

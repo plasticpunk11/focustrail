@@ -10,12 +10,20 @@
   - `explore_map_section.dart`：2D `TrailMap` / 3D `ExploreMapShell` 底图装配与相机目标映射；
   - `explore_search_capsule.dart` + `explore_search_entrance.dart`：搜索/筛选入口胶囊与搜索面板入场动画（搜索面板本体在 `explore_search_panel.dart`）；
   - `explore_bubble_overlay.dart`：选中路线内联气泡与纯函数位置计算 `resolveExploreBubbleLayout`；
-  - `explore_filter_sheet.dart`：筛选与图例底部抽屉（区域预设与路线结果列表收在搜索面板内）。
-- `controller/explore_controller.dart`：瞬态筛选/选中/视野状态 + 纯函数筛选。
+  - `explore_filter_sheet.dart`：筛选与图例底部抽屉（区域预设与路线结果列表收在搜索面板内）；
+  - `roam_places_section.dart`：搜索面板「漫游地点」横向地点卡（`Key('roam-place-card-<id>')`，受 `ROAM_MODE_ENABLED` 门控）；
+  - `roam_place_sheet.dart`：漫游地点卡底部抽屉（简介/标签/最佳时段、时长 5–90 分钟 5 步进、计时模式、目标里程、开始漫游）；开始后关闭抽屉并打开 `RoamDepartureConfigOverlay`。
+- `controller/explore_controller.dart`：瞬态筛选/选中/视野状态 + 纯函数筛选；漫游选中态 `selectedRoamPlaceId` / `roamHighlightVisible`（默认 true），`selectRoamPlace` 清路线选中并飞往地点中心（zoom 12.5），`clearRoamSelection` / `setRoamHighlightVisible`；路线选中/清除/预设跳转同时清漫游选中（互斥）。
+
+## 漫游入口（M2）
+
+- 2D 地图：`ExploreMapSection` / `ExploreMapShell` 把 `roamPlaces`、`roamPlaceLabels`、`selectedRoamPlaceId`、`onSelectRoamPlace` 透传给 `TrailMap`；探索模式在 `kRoamPlaceNameMinZoom` 以上显示琥珀光晕 + 地点名，远缩放按 120px 聚合为胶囊簇；离线示意用 `Key('roam-marker-<id>')` 渲染可点击标记。
+- 3D 地球高亮为 M2b 可选，本批未做；`ExploreView` 在 `kRoamModeEnabled && state.roamHighlightVisible` 时读取 `roamPlacesProvider`。
+- 地点文案走 `shared/l10n/roam_place_copy.dart`（按 id 查 ARB，未知回退 JSON 字段）；开关 `--dart-define=ROAM_MODE_ENABLED=false` 可隐藏入口。
 
 ## 依赖
 
-- 只通过 `data/providers.dart` 读取目录/treks/settings/unlock，通过
+- 只通过 `data/providers.dart` 读取目录/treks/settings/unlock/漫游地点（`roamPlacesProvider`），通过
   `FocusStore.selectOrResumeRoute` / `restartCompletedRoute` 写 trek。
 - 地图统一使用 `shared/map/trail_map.dart`，不直接使用 `maplibre_gl`。
 

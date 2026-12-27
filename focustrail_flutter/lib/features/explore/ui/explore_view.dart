@@ -10,11 +10,14 @@ import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_spinner.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/catalog.dart';
+import '../../../domain/models/roam_place.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
 import '../../../domain/services/route_access.dart';
+import '../../../domain/support/roam_policy.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/l10n/roam_place_copy.dart';
 import '../../../shared/map/map_session.dart';
 import '../../../shared/overlay/overlay_controller.dart';
 import '../../../shared/overlay/overlay_presentation.dart';
@@ -25,6 +28,7 @@ import 'widgets/explore_map_section.dart';
 import 'widgets/explore_search_capsule.dart';
 import 'widgets/explore_search_entrance.dart';
 import 'widgets/explore_search_panel.dart';
+import 'widgets/roam_place_sheet.dart';
 
 /// 探索 Tab（Map-First）：
 ///
@@ -119,6 +123,15 @@ class _ExploreViewState extends ConsumerState<ExploreView> {
     final Route? selectedRoute = state.selectedRouteId == null
         ? null
         : catalog.routeById(state.selectedRouteId!);
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final List<RoamPlace> roamPlaces =
+        kRoamModeEnabled && state.roamHighlightVisible
+        ? (ref.watch(roamPlacesProvider).valueOrNull ?? const <RoamPlace>[])
+        : const <RoamPlace>[];
+    final Map<String, String> roamPlaceLabels = <String, String>{
+      for (final RoamPlace place in roamPlaces)
+        place.id: roamPlaceCopy(l10n, place).name,
+    };
     final double safeBottom = MediaQuery.paddingOf(context).bottom;
 
     return ColoredBox(
@@ -146,6 +159,9 @@ class _ExploreViewState extends ConsumerState<ExploreView> {
                       safeBottom: safeBottom,
                       mapActive: mapActive,
                       onSelectedRouteAnchor: _handleAnchor,
+                      roamPlaces: roamPlaces,
+                      roamPlaceLabels: roamPlaceLabels,
+                      onSelectRoamPlace: _openRoamPlace,
                     ),
                   ),
                 ),
@@ -216,5 +232,20 @@ class _ExploreViewState extends ConsumerState<ExploreView> {
     ref
         .read(overlayControllerProvider.notifier)
         .open(RouteDetailOverlay(routeId: route.id));
+  }
+
+  void _openRoamPlace(String placeId) {
+    final List<RoamPlace> places =
+        ref.read(roamPlacesProvider).valueOrNull ?? const <RoamPlace>[];
+    RoamPlace? place;
+    for (final RoamPlace item in places) {
+      if (item.id == placeId) {
+        place = item;
+        break;
+      }
+    }
+    if (place == null) return;
+    ref.read(exploreControllerProvider.notifier).selectRoamPlace(place);
+    RoamPlaceSheet.show(context, place: place);
   }
 }

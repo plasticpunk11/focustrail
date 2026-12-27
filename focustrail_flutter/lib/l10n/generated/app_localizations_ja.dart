@@ -4446,4 +4446,189 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mapAttributionLabel => '地図データの出典';
+
+  @override
+  String get roamEntryTitle => 'ロームモード';
+
+  @override
+  String get roamPlacesSection => 'ロームスポット';
+
+  @override
+  String roamPlaceCount(int count) {
+    return '$count スポット';
+  }
+
+  @override
+  String get roamStart => 'ロームを始める';
+
+  @override
+  String roamDurationMinutes(int minutes) {
+    return '$minutes 分';
+  }
+
+  @override
+  String get roamNoDestinationHint => '目的地なし · 実際の街を歩く';
+
+  @override
+  String roamPlaceBestTime(String time) {
+    return 'おすすめの時間帯：$time';
+  }
+
+  @override
+  String roamPlaceDurationRange(int min, int max) {
+    return '目安 $min–$max 分';
+  }
+
+  @override
+  String roamTargetDistance(String km) {
+    return '目標距離 約 $km km';
+  }
+
+  @override
+  String get roamTimerHintCountdown => '5〜90 分で設定、時間になったら終了';
+
+  @override
+  String get roamTimerHintCountup => 'カウントアップ、上限 90 分';
+
+  @override
+  String get roamTimerHintPomodoro => '10〜60 分の集中とポモドーロ休憩';
+
+  @override
+  String get roamCountupCap => 'カウントアップ · 上限 90 分';
+
+  @override
+  String get roamDepartureTitle => 'ローム出発設定';
+
+  @override
+  String get roamPlaceSheetClose => 'スポットカードを閉じる';
+
+  @override
+  String get roamPlaceDurationLabel => 'ローム時間';
+
+  @override
+  String get roamPlaceTagsLabel => 'タグ';
+
+  @override
+  String roamPlaceCardSemantics(String name, String region) {
+    return 'ロームスポット $name、$region';
+  }
+
+  @override
+  String get roamReady => 'ロームの準備';
+
+  @override
+  String get roamFocusTitle => 'ローム中';
+
+  @override
+  String get roamSessionPlaceholderTitle => 'ロームセッションの準備完了';
+
+  @override
+  String get roamSessionPlaceholderBody =>
+      'ローム集中画面は次のバッチで追加予定。ルートと立ち寄りスポットは生成済みです。';
+
+  @override
+  String get roamSessionClose => 'ロームセッションを閉じる';
+
+  @override
+  String roamSessionEncounters(int count) {
+    return '立ち寄り予定 $count 件';
+  }
+
+  @override
+  String get roamGraphLoadFailed => 'ロームデータの読み込みに失敗しました';
+
+  @override
+  String get roamRouteMissing => 'ロームスポットが見つかりません';
+
+  @override
+  String get roamPoiCategoryCafe => 'カフェ';
+
+  @override
+  String get roamPoiCategoryBakery => 'パン屋';
+
+  @override
+  String get roamPoiCategoryBookshop => '書店';
+
+  @override
+  String get roamPoiCategorySight => '景観';
+
+  @override
+  String get roamPoiCategoryHeritage => '歴史的建造物';
+
+  @override
+  String get roamPoiCategoryMuseum => '博物館';
+
+  @override
+  String get roamPoiCategoryPark => '公園';
+
+  @override
+  String get roamPoiCategoryFood => '食堂';
+
+  @override
+  String get roamPoiCategoryBar => '居酒屋・バー';
+
+  @override
+  String get roamPoiCategorySweets => 'スイーツ';
+
+  @override
+  String get roamPoiCategoryShop => 'お店';
+
+  @override
+  String get roamPoiCategoryCulture => '劇場';
+
+  @override
+  String get roamPlaceParisName => 'パリ';
+
+  @override
+  String get roamPlaceParisEnglishName => 'Paris';
+
+  @override
+  String get roamPlaceParisRegion => 'マレ地区 · セーヌ左岸';
+
+  @override
+  String get roamPlaceParisBlurb =>
+      'マレ地区の路地とセーヌ川沿いをゆっくり歩けば、カフェや古書店、橋の風が自然と現れます。';
+
+  @override
+  String get roamPlaceParisTags => 'カフェ · 古書店 · 川辺';
+
+  @override
+  String get roamPlaceParisBestTime => '早朝または夕暮れ';
+
+  @override
+  String get roamPlaceKyotoName => '京都';
+
+  @override
+  String get roamPlaceKyotoEnglishName => 'Kyoto';
+
+  @override
+  String get roamPlaceKyotoRegion => '祇園 · 東山';
+
+  @override
+  String get roamPlaceKyotoBlurb => '祇園の石畳から東山の路地へ。茶屋、寺院、古書店が角ごとに隠れています。';
+
+  @override
+  String get roamPlaceKyotoTags => '古い街並み · 茶屋 · 寺院';
+
+  @override
+  String get roamPlaceKyotoBestTime => '早朝または夕暮れ';
+
+  @override
+  String get roamPlaceGulangyuName => '鼓浪嶼';
+
+  @override
+  String get roamPlaceGulangyuEnglishName => 'Gulangyu';
+
+  @override
+  String get roamPlaceGulangyuRegion => '厦門 · 鼓浪嶼';
+
+  @override
+  String get roamPlaceGulangyuBlurb =>
+      '車のない島で、古い別荘と海沿いの小道を歩けば、書店やカフェ、ピアノの音が寄り添ってくれます。';
+
+  @override
+  String get roamPlaceGulangyuTags => '島 · 古い別荘 · カフェ';
+
+  @override
+  String get roamPlaceGulangyuBestTime => '午前または夕暮れ';
 }

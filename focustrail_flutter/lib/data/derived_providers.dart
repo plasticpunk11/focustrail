@@ -1,5 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../domain/models/roam_catalog.dart';
+import '../domain/models/roam_graph.dart';
+import '../domain/models/roam_place.dart';
 import '../domain/models/route.dart';
 import '../domain/models/trek.dart';
 import '../domain/services/route_access.dart';
@@ -47,4 +50,29 @@ final ProviderFamily<bool, Route> isRouteUnlockedProvider =
         unlockedRouteIds:
             ref.watch(unlockedRouteIdsProvider).valueOrNull ?? const <String>{},
       );
+    });
+
+/// 漫游策展地点列表（IO / Web 共用，来自 `roamCatalogProvider`）。
+final FutureProvider<List<RoamPlace>> roamPlacesProvider =
+    FutureProvider<List<RoamPlace>>((ref) async {
+      final RoamCatalog catalog = await ref.watch(roamCatalogProvider.future);
+      return catalog.places;
+    });
+
+/// 按 id 取漫游地点（未加载/不存在返回 null）。
+final ProviderFamily<RoamPlace?, String> roamPlaceByIdProvider =
+    Provider.family<RoamPlace?, String>((ref, String id) {
+      final List<RoamPlace>? places = ref.watch(roamPlacesProvider).valueOrNull;
+      if (places == null) return null;
+      for (final RoamPlace place in places) {
+        if (place.id == id) return place;
+      }
+      return null;
+    });
+
+/// 按地点 id 取紧凑步行图（未加载/不存在返回 null）。
+final ProviderFamily<RoamGraph?, String> roamGraphProvider =
+    Provider.family<RoamGraph?, String>((ref, String placeId) {
+      final RoamCatalog? catalog = ref.watch(roamCatalogProvider).valueOrNull;
+      return catalog?.graphFor(placeId);
     });

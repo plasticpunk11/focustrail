@@ -1,14 +1,16 @@
 # 契约：覆盖层（AppOverlay / OverlayHost / OverlayStage）
 
-> 基线：`1a341fa`（2026-12-25）。源码真源：`focustrail_flutter/lib/shared/overlay/overlay_controller.dart`、`lib/shared/overlay/overlay_motion.dart`、`lib/shared/overlay/overlay_presentation.dart`、`lib/app/overlay_host.dart`、`lib/app/overlay_stage.dart`。
+> 基线：`1a341fa`（2026-12-25）；2026-12-27 增补漫游覆盖层（M2）。源码真源：`focustrail_flutter/lib/shared/overlay/overlay_controller.dart`、`lib/shared/overlay/overlay_motion.dart`、`lib/shared/overlay/overlay_presentation.dart`、`lib/app/overlay_host.dart`、`lib/app/overlay_stage.dart`。
 > 相关：[architecture.md](../architecture.md) §5–§6、[ADR-0001](../decisions/0001-overlay-not-in-router.md)、[ADR-0005](../decisions/0005-core-domain-layer-migration.md)。
 
-## 1. 当前实测清单：10 个 `AppOverlay` 类型
+## 1. 当前实测清单：12 个 `AppOverlay` 类型
 
 | 类型 | 载荷字段 | 运动语法 | `overlayFrameKey` | `OverlayHost` 分支（widget / key） |
 |---|---|---|---|---|
 | `RouteDetailOverlay` | `routeId: String` | `drill` | `detail-$routeId` | `RouteDetailSheet(key: detail-$routeId)` |
 | `DepartureConfigOverlay` | `routeId: String` | `panel` | `departure-$routeId` | `DepartureConfigSheet(key: departure-$routeId)` |
+| `RoamDepartureConfigOverlay` | `placeId: String`、`initialDurationMinutes: int = 15`、`initialTimerMode: TimerMode = countdown`、`initialPomoPeriod: int = 25` | `panel` | `roam-departure-$placeId` | `RoamDepartureConfigSheet(key: roam-departure-$placeId)` |
+| `RoamSessionOverlay` | `spec: RoamSessionSpec` | `task` | `roam-session-${spec.routeId}` | `RoamSessionPlaceholderView(key: roam-session-...)`（M2 占位；M3 替换为漫游专注页，载荷不变） |
 | `PartyCreateOverlay` | `routeId: String` | `panel` | `party-create-$routeId` | `PartyCreateSheet(key: party-create-$routeId)` |
 | `PartyWaitingOverlay` | 无 | `task` | `party-waiting` | `PartyWaitingView()` |
 | `FocusSessionOverlay` | `routeId: String`、`config: DepartureConfig`、`restoredSnapshot: ActiveFocusSnapshot?`、`isParty: bool = false` | `task` | `focus-$routeId-${restoredSnapshot?.savedAtMs ?? 0}` | `FocusSessionView(key: focus-...)` |
@@ -18,7 +20,7 @@
 | `StoreOverlay` | 无 | `drill` | `store` | `StoreView()` |
 | `SettingsOverlay` | 无 | `drill` | `settings` | `SettingsView(key: settings)` |
 
-- `AppOverlay` 是 `sealed class`；`OverlayHost._semanticLabel` 为 10 个类型各提供语义标题（`motionOverlay*` / 页面标题 ARB）。
+- `AppOverlay` 是 `sealed class`；`OverlayHost._semanticLabel` 为 12 个类型各提供语义标题（`motionOverlay*` / 页面标题 ARB；漫游两型用 `roamDepartureTitle` / `roamFocusTitle`）。
 - `OverlayController` 提供 `open`（同 `runtimeType` 只保留一个并置顶）、`close`、`closeTop`、`closeIfContains<T>`、`closeAll`；`AppOverlayState` 暴露 `layers`、`top`、`isEmpty`、`contains<T>`。
 
 ## 2. 状态机与呈现契约
@@ -35,8 +37,8 @@
 | `OverlayMotion` | 类型 | 语法 |
 |---|---|---|
 | `drill` | `RouteDetailOverlay`、`TrekReportOverlay`、`StoreOverlay`、`SettingsOverlay` | 自右推入；下层视差/淡出（`DrillLowerStyle`） |
-| `panel` | `DepartureConfigOverlay`、`PartyCreateOverlay` | 自底升起 |
-| `task` | `FocusSessionOverlay`、`PartyWaitingOverlay` | 自底升起，更重 |
+| `panel` | `DepartureConfigOverlay`、`RoamDepartureConfigOverlay`、`PartyCreateOverlay` | 自底升起 |
+| `task` | `FocusSessionOverlay`、`RoamSessionOverlay`、`PartyWaitingOverlay` | 自底升起，更重 |
 | `result` | `SettlementOverlay`、`PartySettleOverlay` | 覆盖淡入 + 小位移 |
 | `fade` | 仅淡入淡出（Onboarding 容器等，当前无 `AppOverlay` 映射） | — |
 

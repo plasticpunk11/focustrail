@@ -1,7 +1,7 @@
 # FocusTrail 架构说明（现行）
 
 > 这是仓库**唯一现行的架构文档**。改模块边界、依赖方向、公共接口或数据契约前先读本文；改完同步更新本文与对应模块 README。
-> 最后更新：2026-12-25（基线 `1a341fa`）。详细审计数据、问题清单与重构计划见 [architecture-audit-2026-12.md](architecture-audit-2026-12.md)；文档地图见 [README.md](README.md)。
+> 最后更新：2026-12-27（基线 `1a341fa` + 漫游 M1/M2）。详细审计数据、问题清单与重构计划见 [architecture-audit-2026-12.md](architecture-audit-2026-12.md)；文档地图见 [README.md](README.md)。
 > 配套文档：契约 [contracts/](contracts/README.md)、决策 [decisions/](decisions/README.md)、测试 [testing.md](testing.md)、Agent 规范 [agent-workflow.md](agent-workflow.md)、阶段三批次 [execution-plan-phase3.md](execution-plan-phase3.md)。
 
 ## 1. 仓库地图
@@ -53,11 +53,11 @@ lib/
 | 模块 | 目录 | 职责 | 入口 | README |
 |---|---|---|---|---|
 | 旅程 | `features/home/` | 今日条、旅程入口、推荐路线、成就 | `ui/home_view.dart` | ✅ |
-| 探索 | `features/explore/` | 3D 地球 + 2D 地图交接、搜索/筛选、路线详情 | `ui/explore_view.dart`、`globe/explore_map_shell.dart` | ✅ |
+| 探索 | `features/explore/` | 3D 地球 + 2D 地图交接、搜索/筛选、路线详情、漫游地点高亮与地点卡（M2） | `ui/explore_view.dart`、`globe/explore_map_shell.dart` | ✅ |
 | 日程 | `features/schedule/` | 日/三日/周网格、拖拽、重复系列、提醒、撤销 | `ui/schedule_view.dart`、`controller/schedule_actions.dart` | ✅ |
 | 旅记 | `features/journal/` | 手账画布/工作室、护照墙、贴纸、导出 | `ui/journal_page.dart`、`controller/journal_studio_controller.dart` | ✅ |
 | 足迹 | `features/archive/` | 足迹回顾：日/周/月/自定义区间、同期对比、趋势/时段/标签/坚持日历、记录 Sheet | `ui/archive_view.dart` | ✅ |
-| 专注会话 | `features/focus_session/` | 计时引擎、地图、音频、里程碑、组队 | `ui/focus_session_view.dart`、`controller/focus_session_controller.dart` | ✅ |
+| 专注会话 | `features/focus_session/` | 计时引擎、地图、音频、里程碑、组队、漫游出发配置与会话占位入口（M2） | `ui/focus_session_view.dart`、`controller/focus_session_controller.dart` | ✅ |
 | 结算 | `features/settlement/` | 统计、明信片、海报、分享 | `ui/settlement_view.dart` | ✅ |
 | 结伴 | `features/party/` | 创建、等待厅、合影结算 | `ui/party_create_sheet.dart`、`ui/party_waiting_view.dart` | ✅ |
 | 引导 | `features/onboarding/` | 7 屏手记式引导 | `ui/onboarding_flow.dart` | ✅ |
@@ -73,14 +73,14 @@ lib/
 - `core/widgets/`：跨 feature 组件；可交互表面统一走 `AppPressable`；Sheet 统一走 `app_sheet.dart`。
 - `core/overlay/`：`app_confirm.dart`（确认框）；覆盖层状态机已迁 `shared/overlay/`（`overlay_controller.dart`、`overlay_motion.dart`、`overlay_presentation.dart`，见 [ADR-0005](decisions/0005-core-domain-layer-migration.md)）。
 - `core/services/`：通知权限、屏幕常亮、日程出发预填（通知服务已迁 `shared/notifications/`）。
-- `shared/map/`：`TrailMap`（探索/专注/预览/足迹/回放 5 种 mode）+ 6 个 part（layers/camera/labels/markers/overlays/offline）+ `map_pin_card` / `style_registry` / `map_runtime`；说明见 [lib/shared/map/README.md](../focustrail_flutter/lib/shared/map/README.md)，参数契约见 [contracts/trail-map.md](contracts/trail-map.md)。
+- `shared/map/`：`TrailMap`（探索/专注/预览/足迹/回放 5 种 mode）+ 6 个 part（layers/camera/labels/markers/overlays/offline）+ `map_pin_card` / `style_registry` / `map_runtime`；探索模式含漫游地点标记（`roamPlace` / `roamCluster`）；说明见 [lib/shared/map/README.md](../focustrail_flutter/lib/shared/map/README.md)，参数契约见 [contracts/trail-map.md](contracts/trail-map.md)。
 - `shared/painting/`：海拔剖面、奇遇明信片、结算海报、导出。
 - `shared/party/`：组队数据源与 `PartyController`。
 - `shared/overlay/`：`overlay_controller.dart`（`AppOverlay` 栈）、`overlay_motion.dart`（运动语法）、`overlay_presentation.dart`（呈现态 scope）；契约见 [contracts/overlay.md](contracts/overlay.md)。
 - `shared/notifications/`：`notification_service*.dart`（IO/Web 条件导出）与 `notification_providers.dart`。
-- `shared/l10n/`：`focus_tag_label.dart`（内置标签文案适配）。
-- `data/`：`providers.dart`（唯一入口，re-export `providers_platform.dart` + `derived_providers.dart`）、`providers_platform.dart`（条件导出 io/web）、`database/`（drift）、`repositories/`、`store/`、`seed/`、`content/`（覆盖层合并/校验/搜索索引）；契约见 [contracts/providers.md](contracts/providers.md) / [contracts/data-schema.md](contracts/data-schema.md)。
-- `domain/`：`models/`（34 文件）、`services/`（34 文件：结算、计时、进度、叙事、统计、成就、日程展开、提醒、布局引擎等）、`support/`（`date_key.dart`、`format.dart` 纯工具）。
+- `shared/l10n/`：`focus_tag_label.dart`（内置标签文案适配）、`roam_place_copy.dart`（漫游地点策展文案按 id 查 ARB，未知回退 JSON 字段）。
+- `data/`：`providers.dart`（唯一入口，re-export `providers_platform.dart` + `derived_providers.dart`）、`providers_platform.dart`（条件导出 io/web）、`database/`（drift）、`repositories/`（含 `roam_repository.dart`：只读加载 `assets/data/roam/places.json` + 紧凑图，缓存 + fail-fast）、`store/`、`seed/`、`content/`（覆盖层合并/校验/搜索索引）；契约见 [contracts/providers.md](contracts/providers.md) / [contracts/data-schema.md](contracts/data-schema.md)。
+- `domain/`：`models/`（含漫游 `roam_place` / `roam_graph` / `roam_encounter` / `roam_session` / `roam_catalog` / `roam_session_spec`）、`services/`（结算、计时、进度、叙事、统计、成就、日程展开、提醒、布局引擎，以及漫游 `roam_walk_generator` / `roam_route_resolver` / `roam_encounter_engine` / `roam_session_planner` 等）、`support/`（`date_key.dart`、`format.dart`、`roam_policy.dart` 纯工具与漫游口径/开关）。
 
 ## 4. 依赖图（当前实测）
 
@@ -112,7 +112,7 @@ graph TD
 ## 5. 启动、主链路与数据流
 
 - **启动**：`main.dart` → `ProviderContainer` → `runGuardedApp`（`app/error_boundary.dart` 安装 `FlutterError.onError` / `PlatformDispatcher.onError` 与 Zone 兜底 + `warmUpApp(container)` 非 Web 预热 `ambientAudioProvider`）→ `FocusTrailApp`（`ShadApp.router`，读 `settingsProvider` 决定主题/语言）→ `routerProvider`（`StatefulShellRoute`，5 Tab）→ `AppShell`（`BottomNav` + 常驻 `OverlayHost/OverlayStage`）。
-- **主链路**：引导 → `seedIfEmpty` → 首页 → 探索（3D 地球 → 2D `TrailMap` 交接）→ 路线详情 → 出发配置 → 专注会话 → 结算 → 旅记/导出；日程可到点/预填进入出发配置；足迹读取会话与标签做分析。
+- **主链路**：引导 → `seedIfEmpty` → 首页 → 探索（3D 地球 → 2D `TrailMap` 交接）→ 路线详情 → 出发配置 → 专注会话 → 结算 → 旅记/导出；日程可到点/预填进入出发配置；足迹读取会话与标签做分析。漫游（M2）：探索页 2D 漫游地点高亮 / 搜索面板「漫游地点」分区 → `RoamPlaceSheet` → `RoamDepartureConfigOverlay` → `RoamSessionPlanner` 生成 `RoamSessionSpec` → `RoamSessionOverlay`（M2 占位，M3 接真正漫游专注页）。
 - **数据流**：UI/controller → `data/providers.dart` → `providers_platform.dart` → `providers_io`（drift + repositories + `IoFocusStore`）或 `providers_web`（内存 store）→ `domain` 纯计算；内容来自 `assets/data/*.json` + `assets/data/l10n/<locale>/` 覆盖层，由 `CatalogRepository` 校验/合并；`web/lib/data/*.json` 由 `web/scripts/sync-data.mjs` 从 Flutter 资产复制。
 - **覆盖层**：不注册路由；`OverlayController` 持有 `AppOverlay` sealed 栈，`OverlayStage` 管理 entering/active/exiting/covered 四相位；Android 返回键按栈关闭。
 
@@ -124,6 +124,7 @@ graph TD
 | 覆盖层 | `lib/shared/overlay/overlay_controller.dart` | 新覆盖层加 `AppOverlay` 子类 + `OverlayHost` 分支 + `overlay_motion.dart` 映射；不进路由；详见 [contracts/overlay.md](contracts/overlay.md) |
 | 地图 | `lib/shared/map/trail_map.dart` | 统一 `TrailMap`；不直接使用 `maplibre_gl`；样式来自 `assets/mapstyles/`；详见 [contracts/trail-map.md](contracts/trail-map.md) |
 | 内容数据 | `assets/data/*.json` + `lib/data/content/content_schema.dart` | 基线为中文；其他语言走 `assets/data/l10n/<locale>/` 覆盖层；结构字段不进覆盖层；`CatalogRepository.validateOrThrow()` fail-fast；详见 [contracts/data-schema.md](contracts/data-schema.md) |
+| 漫游数据 | `assets/data/roam/places.json` + `assets/data/roam/graphs/<placeId>.json` | 策展地点 + 紧凑步行图；`RoamRepository` 只读加载并缓存，`RoamCatalog.validateOrThrow()` fail-fast（id 唯一、bbox、锚点、图连通性、POI 吸附 ≤35 m、精选路线 `atM`）；首批巴黎/京都/鼓浪屿；开关 `ROAM_MODE_ENABLED`（默认 true）；详见 [roam-mode-execution-plan.md](roam-mode-execution-plan.md) |
 | 文案 | `lib/l10n/arb/app_{zh,en,ja,zh_Hant}.arb` | 4 份人工维护；`app_zh_XA.arb` 与 `lib/l10n/generated/**` 由工具生成，勿手改；改完跑 `dart run tool/i18n.dart pseudo` + `flutter gen-l10n`；见 [ADR-0002](decisions/0002-i18n-generated-committed.md) |
 | 数据库 | `lib/data/database/app_database.dart` | 当前 schema v12（12 表，8 索引）；升级前自动备份 `focustrail.v{from}.bak`；打开时 `PRAGMA quick_check`；`contentTableNames` 白名单保护权益/设置；新增表默认不被清空；详见 [contracts/data-schema.md](contracts/data-schema.md) |
 | 平台适配 | `*_io.dart` / `*_web.dart` / `*_stub.dart` | 条件导出；业务代码不感知平台；Web 预览为内存态、不持久化 |

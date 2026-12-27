@@ -26,3 +26,9 @@
 - 2026-12-21 架构收敛：WebView 真 3D 栈整体下线，专注页与探索页统一走原生 `TrailMap`，不再有 WebView/原生两条路径与回退状态机。地图视觉方案（中性灰纸 + 墨线）见 `docs/focus-session-map-visual-redesign.md`。
 - 地形/轨迹参数位于 `shared/map/focus_extras.dart`，feature 不直接操作地图控制器。
 - 真实地图在测试环境回退离线示意图；真机并排与帧率验收见迁移计划 Phase 9。
+
+## 漫游入口（M2）
+
+- `ui/roam_departure_config_sheet.dart`：漫游出发配置（`RoamDepartureConfigOverlay` 载荷 `placeId` + 初始时长/计时模式/番茄周期）；复用 `DepartureTagStep` / `DepartureWizardBottomBar` / `DepartureMissingRoute` 与 `ui/widgets/departure/roam_departure_timer_step.dart`（5–90 分钟 5 步进、正计时 90 分钟上限、番茄 10–60、目标里程 = 计划分钟 × 100 m/min × 1.2）；出发时生成 seed 并调用 `RoamSessionPlanner().plan`，随后打开 `RoamSessionOverlay(spec: RoamSessionSpec)`。
+- `ui/roam_session_placeholder_view.dart`：M2 漫游会话占位入口（展示地点/路线 id/目标里程/配置，可关闭）；M3 替换为真正的漫游专注页，直接消费 `RoamSessionSpec`（`place`、`roamRoute`、`route`、`config`、`targetMeters`、`routeSnapshotJson`），不再查 `catalog.routeById`。
+- 现有 `DepartureConfigOverlay` / `FocusSessionOverlay` 载荷字段未改（遵守 overlay 契约）。

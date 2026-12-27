@@ -94,6 +94,16 @@ extension _TrailMapLabels on _TrailMapState {
             ),
           );
         }
+        if (widget.roamPlaces.isNotEmpty) {
+          specs.addAll(
+            buildRoamPlaceMarkers(
+              places: widget.roamPlaces,
+              labels: widget.roamPlaceLabels,
+              selectedRoamPlaceId: widget.selectedRoamPlaceId,
+              clustered: _zoom < kRoamPlaceNameMinZoom,
+            ),
+          );
+        }
       case TrailMapMode.footprint:
         specs.addAll(
           buildRouteStartMarkers(
@@ -184,7 +194,9 @@ extension _TrailMapLabels on _TrailMapState {
           _ProjectedMarker(spec: inView[i], offset: Offset(dx, dy)),
         );
       }
-      _applyProjected(_dedupeProjected(_clusterPinMarkers(projected)));
+      _applyProjected(
+        _dedupeProjected(_clusterPinMarkers(_clusterRoamMarkers(projected))),
+      );
       widget.onSelectedRouteAnchor?.call(_selectedRouteAnchor(projected));
     } catch (error) {
       // i18n-ignore: 调试日志
@@ -249,6 +261,84 @@ extension _TrailMapLabels on _TrailMapState {
       }
     }
     return null;
+  }
+
+  /// 漫游地点远缩放聚合：屏幕距离 ≤ 120px 的地点合并为一个“漫游地点”胶囊。
+  List<_ProjectedMarker> _clusterRoamMarkers(List<_ProjectedMarker> markers) {
+    final List<_ProjectedMarker> clusters = markers
+        .where(
+          (_ProjectedMarker m) => m.spec.kind == TrailMarkerKind.roamCluster,
+        )
+        .toList(growable: false);
+    if (clusters.length < 2) return markers;
+    final List<List<_ProjectedMarker>> groups = <List<_ProjectedMarker>>[];
+    for (final _ProjectedMarker marker in clusters) {
+      List<_ProjectedMarker>? target;
+      for (final List<_ProjectedMarker> group in groups) {
+        if (group.any(
+          (_ProjectedMarker other) =>
+              (other.offset - marker.offset).distance <= 120,
+        )) {
+          target = group;
+          break;
+        }
+      }
+      if (target != null) {
+        target.add(marker);
+      } else {
+        groups.add(<_ProjectedMarker>[marker]);
+      }
+    }
+    if (groups.length == clusters.length) return markers;
+    final List<_ProjectedMarker> result = markers
+        .where(
+          (_ProjectedMarker m) => m.spec.kind != TrailMarkerKind.roamCluster,
+        )
+        .toList();
+    for (final List<_ProjectedMarker> group in groups) {
+      if (group.length == 1) {
+        result.add(group.first);
+        continue;
+      }
+      double sumX = 0;
+      double sumY = 0;
+      double minLat = 90;
+      double maxLat = -90;
+      double minLng = 180;
+      double maxLng = -180;
+      bool highlighted = false;
+      for (final _ProjectedMarker marker in group) {
+        sumX += marker.offset.dx;
+        sumY += marker.offset.dy;
+        highlighted = highlighted || marker.spec.highlighted;
+        final TrailMarkerSpec spec = marker.spec;
+        minLat = math.min(minLat, spec.boundsMinLat ?? spec.point.lat);
+        maxLat = math.max(maxLat, spec.boundsMaxLat ?? spec.point.lat);
+        minLng = math.min(minLng, spec.boundsMinLng ?? spec.point.lng);
+        maxLng = math.max(maxLng, spec.boundsMaxLng ?? spec.point.lng);
+      }
+      final _ProjectedMarker lead = group.first;
+      result.add(
+        _ProjectedMarker(
+          spec: TrailMarkerSpec(
+            id: 'roam-cluster-${lead.spec.roamPlaceId ?? lead.spec.id}',
+            point: lead.spec.point,
+            kind: TrailMarkerKind.roamCluster,
+            zIndex: highlighted ? 520 : 350,
+            label: lead.spec.label,
+            highlighted: highlighted,
+            roamPlaceId: lead.spec.roamPlaceId,
+            clusterCount: group.length,
+            boundsMinLat: minLat,
+            boundsMinLng: minLng,
+            boundsMaxLat: maxLat,
+            boundsMaxLng: maxLng,
+          ),
+          offset: Offset(sumX / group.length, sumY / group.length),
+        ),
+      );
+    }
+    return result;
   }
 
   /// Pin 卡屏幕空间聚类：簇卡显示叠卡 + `N 条`，替代端点圆点。

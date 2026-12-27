@@ -16,6 +16,7 @@ import '../domain/models/landmark.dart';
 import '../domain/models/narrative.dart';
 import '../domain/models/plan_item.dart';
 import '../domain/models/plan_occurrence_override.dart';
+import '../domain/models/roam_catalog.dart';
 import '../domain/models/route.dart';
 import '../domain/models/trek.dart';
 import '../domain/models/user_settings.dart';
@@ -25,6 +26,7 @@ import '../domain/services/plan_occurrence_store.dart';
 import '../domain/services/trek_progress_engine.dart';
 import '../domain/support/date_key.dart';
 import 'repositories/catalog_repository.dart';
+import 'repositories/roam_repository.dart';
 import 'store/web_focus_store.dart';
 import 'store/web_memory_journal_store.dart';
 import 'store/web_memory_state.dart';
@@ -41,6 +43,16 @@ export 'store/web_memory_state.dart'
 
 final Provider<CatalogRepository> catalogRepositoryProvider =
     Provider<CatalogRepository>((ref) => CatalogRepository());
+
+/// 漫游资产仓库（Web 预览：只读资产 + 内存缓存，不持久化）。
+final Provider<RoamRepository> roamRepositoryProvider =
+    Provider<RoamRepository>((ref) => RoamRepository());
+
+/// 启动加载一次的只读漫游目录（地点 + 紧凑图，fail-fast 校验）。
+final FutureProvider<RoamCatalog> roamCatalogProvider =
+    FutureProvider<RoamCatalog>(
+      (ref) => ref.watch(roamRepositoryProvider).load(),
+    );
 
 /// 内容目录语言：手选优先；「跟随系统」按系统首选语言解析（与 UI 同一套规则）。
 final Provider<ui.Locale?> catalogLocaleProvider = Provider<ui.Locale?>((ref) {

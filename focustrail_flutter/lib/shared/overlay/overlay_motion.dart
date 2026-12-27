@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../core/theme/motion_tokens.dart';
+import '../../domain/models/roam_session_spec.dart';
 import 'overlay_controller.dart';
 
 /// 覆盖层按「与下层的关系」归类的运动语法。
@@ -27,8 +28,12 @@ OverlayMotion overlayMotionOf(AppOverlay overlay) => switch (overlay) {
   TrekReportOverlay() ||
   StoreOverlay() ||
   SettingsOverlay() => OverlayMotion.drill,
-  DepartureConfigOverlay() || PartyCreateOverlay() => OverlayMotion.panel,
-  FocusSessionOverlay() || PartyWaitingOverlay() => OverlayMotion.task,
+  DepartureConfigOverlay() ||
+  RoamDepartureConfigOverlay() ||
+  PartyCreateOverlay() => OverlayMotion.panel,
+  FocusSessionOverlay() ||
+  RoamSessionOverlay() ||
+  PartyWaitingOverlay() => OverlayMotion.task,
   SettlementOverlay() || PartySettleOverlay() => OverlayMotion.result,
 };
 
@@ -36,6 +41,10 @@ OverlayMotion overlayMotionOf(AppOverlay overlay) => switch (overlay) {
 String overlayFrameKey(AppOverlay overlay) => switch (overlay) {
   RouteDetailOverlay(:final String routeId) => 'detail-$routeId',
   DepartureConfigOverlay(:final String routeId) => 'departure-$routeId',
+  RoamDepartureConfigOverlay(:final String placeId) =>
+    'roam-departure-$placeId',
+  RoamSessionOverlay(:final RoamSessionSpec spec) =>
+    'roam-session-${spec.routeId}',
   PartyCreateOverlay(:final String routeId) => 'party-create-$routeId',
   FocusSessionOverlay(:final String routeId, :final restoredSnapshot) =>
     'focus-$routeId-${restoredSnapshot?.savedAtMs ?? 0}',

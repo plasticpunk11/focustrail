@@ -45,6 +45,7 @@
 | [focus-session-map-visual-redesign.md](focus-session-map-visual-redesign.md) | 专注页地图视觉方案（WebView 下线依据） |
 | [terrain-3d-optimization-design.md](terrain-3d-optimization-design.md) | 3D 地形优化（历史设计） |
 | [audio-sourcing-checklist.md](audio-sourcing-checklist.md) | 音频素材来源与许可清单 |
+| [roam-mode-execution-plan.md](roam-mode-execution-plan.md) | 漫游模式：领域分析、技术方案与执行计划 v2（紧凑图 + 5–90 分钟自由选时 + 3–5 地点） |
 
 ## 3. 计划与执行记录（历史/过程）
 

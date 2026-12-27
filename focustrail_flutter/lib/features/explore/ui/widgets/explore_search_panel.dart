@@ -15,6 +15,7 @@ import '../../../../domain/models/route.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../controller/explore_controller.dart';
 import 'explore_filter_sheet.dart';
+import 'roam_places_section.dart';
 
 /// 探索页搜索面板：区域灵感 chips + 结果计数 / 筛选 + 路线结果行。
 ///
@@ -164,6 +165,9 @@ class _ExploreSearchPanelState extends ConsumerState<ExploreSearchPanel> {
                 ),
               ),
             ],
+
+            // 漫游地点分区（首批策展地点卡；feature flag 关闭时不渲染）。
+            RoamPlacesSection(query: state.searchQuery),
 
             Padding(
               padding: const EdgeInsets.fromLTRB(18, 18, 10, 4),
