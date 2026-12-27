@@ -1,9 +1,9 @@
 # 契约：TrailMap 地图组件
 
-> 基线：`1a341fa`（2026-12-25）。源码真源：`focustrail_flutter/lib/shared/map/trail_map.dart`（740 行，含 6 个 part）。
+> 基线：`1a341fa`（2026-12-25）；2026-12-27 增补漫游地点参数（M2）。源码真源：`focustrail_flutter/lib/shared/map/trail_map.dart`（含 6 个 part）。
 > 相关：[architecture.md](../architecture.md) §3.2 / §6、[ADR-0004](../decisions/0004-trailmap-native-only.md)、[shared/map/README.md](../../focustrail_flutter/lib/shared/map/README.md)。
 
-## 1. 当前实测清单：构造参数（33 个 + `key`）
+## 1. 当前实测清单：构造参数（37 个 + `key`）
 
 | 分组 | 参数 | 类型 / 默认 | 说明 |
 |---|---|---|---|
@@ -18,6 +18,10 @@
 | 数据 | `walkedMeters` | `double = 0` | 已走里程 |
 | 数据 | `completedRouteIds` | `Set<String> = const {}` | 已完成路线 |
 | 数据 | `selectedRouteId` | `String?` | 选中路线 |
+| 漫游 | `roamPlaces` | `List<RoamPlace> = const []` | 漫游策展地点（仅探索模式 2D 地图渲染；3D 地球高亮为 M2b） |
+| 漫游 | `roamPlaceLabels` | `Map<String, String> = const {}` | 漫游地点 id → 本地化展示名（缺省回退 `RoamPlace.name`） |
+| 漫游 | `selectedRoamPlaceId` | `String?` | 选中的漫游地点 id（与 `selectedRouteId` 互斥，由 `ExploreController` 保证） |
+| 漫游 | `onSelectRoamPlace` | `ValueChanged<String>?` | 漫游地点标记点击（放大后的地点名标记） |
 | 相机 | `focusTarget` | `MapFocusTarget?` | flyTo 请求（`nonce` 变化触发） |
 | 相机 | `focusBounds` | `MapFocusBounds?` | 区域预设跳转（`nonce` 变化触发） |
 | 相机 | `jumpTarget` | `MapJumpTarget?` | 立即跳转（无补间，`nonce` 变化触发） |
@@ -51,6 +55,7 @@
 - 运行期只新增 `trail-*` / `focus-*` / `hiker-*` 图层；样式层调色在构建期完成。
 - 同一时刻最多一个 `active` 的 `TrailMap`；单测环境（`FLUTTER_TEST=true`）走离线示意图层。
 - 6 个 part（`part of 'trail_map.dart'`）：`trail_map_layers`（图层装配）、`trail_map_camera`（相机/跟随）、`trail_map_labels`（投影/标签）、`trail_map_markers`（点击/marker/飞行）、`trail_map_overlays`（自绘覆盖层/控件）、`trail_map_offline`（离线示意回退）。
+- 漫游地点标记（M2）：`trail_layers.dart` 的 `TrailMarkerKind.roamPlace` / `roamCluster` 与 `buildRoamPlaceMarkers`；探索模式在 `kRoamPlaceNameMinZoom = 6.0` 以上显示琥珀光晕 + 地点名，远缩放按 120px 屏幕距离聚合为胶囊簇（点击飞往簇中心）；离线示意用 `Key('roam-marker-<id>')` 渲染可点击标记。3D 地球高亮为 M2b。
 
 ## 3. 变更规则
 

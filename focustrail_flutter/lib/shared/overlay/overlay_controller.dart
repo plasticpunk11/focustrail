@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/models/active_focus_snapshot.dart';
 import '../../domain/models/departure_config.dart';
+import '../../domain/models/enums.dart';
+import '../../domain/models/roam_session_spec.dart';
 import '../../domain/models/settlement_result.dart';
 
 /// 覆盖层类型。所有覆盖层都由 `overlayControllerProvider` 驱动，
@@ -20,6 +22,28 @@ final class DepartureConfigOverlay extends AppOverlay {
   const DepartureConfigOverlay({required this.routeId});
 
   final String routeId;
+}
+
+/// 漫游出发配置（复用现有出发配置的计时/标签/防分心，去掉路线进度语义）。
+final class RoamDepartureConfigOverlay extends AppOverlay {
+  const RoamDepartureConfigOverlay({
+    required this.placeId,
+    this.initialDurationMinutes = 15,
+    this.initialTimerMode = TimerMode.countdown,
+    this.initialPomoPeriod = 25,
+  });
+
+  final String placeId;
+  final int initialDurationMinutes;
+  final TimerMode initialTimerMode;
+  final int initialPomoPeriod;
+}
+
+/// 漫游会话入口（M2 占位；M3 替换为真正的漫游专注页）。
+final class RoamSessionOverlay extends AppOverlay {
+  const RoamSessionOverlay({required this.spec});
+
+  final RoamSessionSpec spec;
 }
 
 /// 结伴徒步 · 创建房间（半屏抽屉）。

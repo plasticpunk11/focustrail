@@ -16,6 +16,7 @@ import '../../domain/models/landmark.dart';
 import '../../domain/models/map_region.dart';
 import '../../domain/models/milestone.dart';
 import '../../domain/models/party.dart';
+import '../../domain/models/roam_place.dart';
 import '../../domain/models/route.dart';
 import '../../domain/services/track_geometry.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -152,6 +153,10 @@ class TrailMap extends StatefulWidget {
     this.mapGesturesEnabled = true,
     this.onMapReady,
     this.onSelectPin,
+    this.roamPlaces = const <RoamPlace>[],
+    this.roamPlaceLabels = const <String, String>{},
+    this.selectedRoamPlaceId,
+    this.onSelectRoamPlace,
   });
 
   final TrailMapMode mode;
@@ -224,6 +229,18 @@ class TrailMap extends StatefulWidget {
 
   /// Pin 卡点击（只选中、不飞行；缺省回退 [onSelectRoute]）。
   final ValueChanged<String>? onSelectPin;
+
+  /// 漫游策展地点（仅探索模式 2D 地图渲染；3D 地球高亮为 M2b）。
+  final List<RoamPlace> roamPlaces;
+
+  /// 漫游地点 id → 本地化展示名（缺省回退 `RoamPlace.name`）。
+  final Map<String, String> roamPlaceLabels;
+
+  /// 选中的漫游地点 id（与 [selectedRouteId] 互斥，由 ExploreController 保证）。
+  final String? selectedRoamPlaceId;
+
+  /// 漫游地点标记点击（放大后的地点名标记）。
+  final ValueChanged<String>? onSelectRoamPlace;
 
   @override
   State<TrailMap> createState() => _TrailMapState();
@@ -345,7 +362,10 @@ class _TrailMapState extends State<TrailMap>
         oldWidget.walkedMeters != widget.walkedMeters ||
         oldWidget.selectedRouteId != widget.selectedRouteId ||
         oldWidget.completedRouteIds != widget.completedRouteIds ||
-        oldWidget.teammates != widget.teammates;
+        oldWidget.teammates != widget.teammates ||
+        oldWidget.roamPlaces != widget.roamPlaces ||
+        oldWidget.roamPlaceLabels != widget.roamPlaceLabels ||
+        oldWidget.selectedRoamPlaceId != widget.selectedRoamPlaceId;
     if (layersDirty) {
       unawaited(_syncLayers());
       _scheduleLabelRefresh();

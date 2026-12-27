@@ -4435,6 +4435,188 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mapAttributionLabel => '地图数据来源';
+
+  @override
+  String get roamEntryTitle => '漫游模式';
+
+  @override
+  String get roamPlacesSection => '漫游地点';
+
+  @override
+  String roamPlaceCount(int count) {
+    return '$count 个地点';
+  }
+
+  @override
+  String get roamStart => '开始漫游';
+
+  @override
+  String roamDurationMinutes(int minutes) {
+    return '$minutes 分钟';
+  }
+
+  @override
+  String get roamNoDestinationHint => '无目的地 · 沿真实街道漫游';
+
+  @override
+  String roamPlaceBestTime(String time) {
+    return '最佳时段：$time';
+  }
+
+  @override
+  String roamPlaceDurationRange(int min, int max) {
+    return '预计 $min–$max 分钟';
+  }
+
+  @override
+  String roamTargetDistance(String km) {
+    return '目标里程约 $km km';
+  }
+
+  @override
+  String get roamTimerHintCountdown => '设定 5–90 分钟，到点结束';
+
+  @override
+  String get roamTimerHintCountup => '正计时，上限 90 分钟';
+
+  @override
+  String get roamTimerHintPomodoro => '专注 10–60 分钟，按番茄节奏休息';
+
+  @override
+  String get roamCountupCap => '正计时 · 上限 90 分钟';
+
+  @override
+  String get roamDepartureTitle => '漫游出发配置';
+
+  @override
+  String get roamPlaceSheetClose => '关闭地点卡';
+
+  @override
+  String get roamPlaceDurationLabel => '漫游时长';
+
+  @override
+  String get roamPlaceTagsLabel => '标签';
+
+  @override
+  String roamPlaceCardSemantics(String name, String region) {
+    return '漫游地点 $name，$region';
+  }
+
+  @override
+  String get roamReady => '准备漫游';
+
+  @override
+  String get roamFocusTitle => '漫游中';
+
+  @override
+  String get roamSessionPlaceholderTitle => '漫游会话已就绪';
+
+  @override
+  String get roamSessionPlaceholderBody => '漫游专注页将在下一批次接入；路线与路过点已生成。';
+
+  @override
+  String get roamSessionClose => '关闭漫游会话';
+
+  @override
+  String roamSessionEncounters(int count) {
+    return '沿途路过 $count 处';
+  }
+
+  @override
+  String get roamGraphLoadFailed => '漫游数据加载失败';
+
+  @override
+  String get roamRouteMissing => '未找到漫游地点';
+
+  @override
+  String get roamPoiCategoryCafe => '咖啡';
+
+  @override
+  String get roamPoiCategoryBakery => '面包';
+
+  @override
+  String get roamPoiCategoryBookshop => '书店';
+
+  @override
+  String get roamPoiCategorySight => '风景';
+
+  @override
+  String get roamPoiCategoryHeritage => '老建筑';
+
+  @override
+  String get roamPoiCategoryMuseum => '博物馆';
+
+  @override
+  String get roamPoiCategoryPark => '公园';
+
+  @override
+  String get roamPoiCategoryFood => '小馆子';
+
+  @override
+  String get roamPoiCategoryBar => '小酒馆';
+
+  @override
+  String get roamPoiCategorySweets => '甜品';
+
+  @override
+  String get roamPoiCategoryShop => '小店';
+
+  @override
+  String get roamPoiCategoryCulture => '剧场';
+
+  @override
+  String get roamPlaceParisName => '巴黎';
+
+  @override
+  String get roamPlaceParisEnglishName => 'Paris';
+
+  @override
+  String get roamPlaceParisRegion => '玛黑区 · 塞纳河左岸';
+
+  @override
+  String get roamPlaceParisBlurb => '沿着玛黑区的小巷和塞纳河岸慢慢走，咖啡店、旧书店和桥上的风会自己出现。';
+
+  @override
+  String get roamPlaceParisTags => '咖啡 · 书店 · 河岸';
+
+  @override
+  String get roamPlaceParisBestTime => '清晨或傍晚';
+
+  @override
+  String get roamPlaceKyotoName => '京都';
+
+  @override
+  String get roamPlaceKyotoEnglishName => 'Kyoto';
+
+  @override
+  String get roamPlaceKyotoRegion => '祇园 · 东山';
+
+  @override
+  String get roamPlaceKyotoBlurb => '从祇园的石板路拐进东山的巷子，茶屋、寺院和旧书店藏在每一个转角。';
+
+  @override
+  String get roamPlaceKyotoTags => '古街 · 茶屋 · 寺院';
+
+  @override
+  String get roamPlaceKyotoBestTime => '清晨或黄昏';
+
+  @override
+  String get roamPlaceGulangyuName => '鼓浪屿';
+
+  @override
+  String get roamPlaceGulangyuEnglishName => 'Gulangyu';
+
+  @override
+  String get roamPlaceGulangyuRegion => '厦门 · 鼓浪屿';
+
+  @override
+  String get roamPlaceGulangyuBlurb => '没有汽车的岛上，沿着老别墅和海边的小路走，书店、咖啡馆和琴声会陪你一段。';
+
+  @override
+  String get roamPlaceGulangyuTags => '海岛 · 老别墅 · 咖啡馆';
+
+  @override
+  String get roamPlaceGulangyuBestTime => '上午或傍晚';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -8868,6 +9050,188 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mapAttributionLabel => '地圖資料來源';
+
+  @override
+  String get roamEntryTitle => '漫遊模式';
+
+  @override
+  String get roamPlacesSection => '漫遊地點';
+
+  @override
+  String roamPlaceCount(int count) {
+    return '$count 個地點';
+  }
+
+  @override
+  String get roamStart => '開始漫遊';
+
+  @override
+  String roamDurationMinutes(int minutes) {
+    return '$minutes 分鐘';
+  }
+
+  @override
+  String get roamNoDestinationHint => '無目的地 · 沿真實街道漫遊';
+
+  @override
+  String roamPlaceBestTime(String time) {
+    return '最佳時段：$time';
+  }
+
+  @override
+  String roamPlaceDurationRange(int min, int max) {
+    return '預計 $min–$max 分鐘';
+  }
+
+  @override
+  String roamTargetDistance(String km) {
+    return '目標里程約 $km km';
+  }
+
+  @override
+  String get roamTimerHintCountdown => '設定 5–90 分鐘，到點結束';
+
+  @override
+  String get roamTimerHintCountup => '正計時，上限 90 分鐘';
+
+  @override
+  String get roamTimerHintPomodoro => '專注 10–60 分鐘，按番茄節奏休息';
+
+  @override
+  String get roamCountupCap => '正計時 · 上限 90 分鐘';
+
+  @override
+  String get roamDepartureTitle => '漫遊出發設定';
+
+  @override
+  String get roamPlaceSheetClose => '關閉地點卡';
+
+  @override
+  String get roamPlaceDurationLabel => '漫遊時長';
+
+  @override
+  String get roamPlaceTagsLabel => '標籤';
+
+  @override
+  String roamPlaceCardSemantics(String name, String region) {
+    return '漫遊地點 $name，$region';
+  }
+
+  @override
+  String get roamReady => '準備漫遊';
+
+  @override
+  String get roamFocusTitle => '漫遊中';
+
+  @override
+  String get roamSessionPlaceholderTitle => '漫遊會話已就緒';
+
+  @override
+  String get roamSessionPlaceholderBody => '漫遊專注頁將在下一批次接入；路線與路過點已生成。';
+
+  @override
+  String get roamSessionClose => '關閉漫遊會話';
+
+  @override
+  String roamSessionEncounters(int count) {
+    return '沿途路過 $count 處';
+  }
+
+  @override
+  String get roamGraphLoadFailed => '漫遊資料載入失敗';
+
+  @override
+  String get roamRouteMissing => '找不到漫遊地點';
+
+  @override
+  String get roamPoiCategoryCafe => '咖啡';
+
+  @override
+  String get roamPoiCategoryBakery => '麵包';
+
+  @override
+  String get roamPoiCategoryBookshop => '書店';
+
+  @override
+  String get roamPoiCategorySight => '風景';
+
+  @override
+  String get roamPoiCategoryHeritage => '老建築';
+
+  @override
+  String get roamPoiCategoryMuseum => '博物館';
+
+  @override
+  String get roamPoiCategoryPark => '公園';
+
+  @override
+  String get roamPoiCategoryFood => '小館子';
+
+  @override
+  String get roamPoiCategoryBar => '小酒館';
+
+  @override
+  String get roamPoiCategorySweets => '甜品';
+
+  @override
+  String get roamPoiCategoryShop => '小店';
+
+  @override
+  String get roamPoiCategoryCulture => '劇場';
+
+  @override
+  String get roamPlaceParisName => '巴黎';
+
+  @override
+  String get roamPlaceParisEnglishName => 'Paris';
+
+  @override
+  String get roamPlaceParisRegion => '瑪黑區 · 塞納河左岸';
+
+  @override
+  String get roamPlaceParisBlurb => '沿著瑪黑區的小巷和塞納河岸慢慢走，咖啡店、舊書店和橋上的風會自己出現。';
+
+  @override
+  String get roamPlaceParisTags => '咖啡 · 書店 · 河岸';
+
+  @override
+  String get roamPlaceParisBestTime => '清晨或傍晚';
+
+  @override
+  String get roamPlaceKyotoName => '京都';
+
+  @override
+  String get roamPlaceKyotoEnglishName => 'Kyoto';
+
+  @override
+  String get roamPlaceKyotoRegion => '祇園 · 東山';
+
+  @override
+  String get roamPlaceKyotoBlurb => '從祇園的石板路拐進東山的巷子，茶屋、寺院和舊書店藏在每一個轉角。';
+
+  @override
+  String get roamPlaceKyotoTags => '古街 · 茶屋 · 寺院';
+
+  @override
+  String get roamPlaceKyotoBestTime => '清晨或黃昏';
+
+  @override
+  String get roamPlaceGulangyuName => '鼓浪嶼';
+
+  @override
+  String get roamPlaceGulangyuEnglishName => 'Gulangyu';
+
+  @override
+  String get roamPlaceGulangyuRegion => '廈門 · 鼓浪嶼';
+
+  @override
+  String get roamPlaceGulangyuBlurb => '沒有汽車的島上，沿著老別墅和海邊的小路走，書店、咖啡館和琴聲會陪你一段。';
+
+  @override
+  String get roamPlaceGulangyuTags => '海島 · 老別墅 · 咖啡館';
+
+  @override
+  String get roamPlaceGulangyuBestTime => '上午或傍晚';
 }
 
 /// The translations for Chinese (`zh_XA`).
@@ -13316,4 +13680,189 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get mapAttributionLabel => '⟦地图数据来源··⟧';
+
+  @override
+  String get roamEntryTitle => '⟦漫游模式·⟧';
+
+  @override
+  String get roamPlacesSection => '⟦漫游地点·⟧';
+
+  @override
+  String roamPlaceCount(int count) {
+    return '⟦$count 个地点····⟧';
+  }
+
+  @override
+  String get roamStart => '⟦开始漫游·⟧';
+
+  @override
+  String roamDurationMinutes(int minutes) {
+    return '⟦$minutes 分钟····⟧';
+  }
+
+  @override
+  String get roamNoDestinationHint => '⟦无目的地 · 沿真实街道漫游·····⟧';
+
+  @override
+  String roamPlaceBestTime(String time) {
+    return '⟦最佳时段：$time····⟧';
+  }
+
+  @override
+  String roamPlaceDurationRange(int min, int max) {
+    return '⟦预计 $min–$max 分钟······⟧';
+  }
+
+  @override
+  String roamTargetDistance(String km) {
+    return '⟦目标里程约 $km km·····⟧';
+  }
+
+  @override
+  String get roamTimerHintCountdown => '⟦设定 5–90 分钟，到点结束·····⟧';
+
+  @override
+  String get roamTimerHintCountup => '⟦正计时，上限 90 分钟····⟧';
+
+  @override
+  String get roamTimerHintPomodoro => '⟦专注 10–60 分钟，按番茄节奏休息·······⟧';
+
+  @override
+  String get roamCountupCap => '⟦正计时 · 上限 90 分钟·····⟧';
+
+  @override
+  String get roamDepartureTitle => '⟦漫游出发配置··⟧';
+
+  @override
+  String get roamPlaceSheetClose => '⟦关闭地点卡··⟧';
+
+  @override
+  String get roamPlaceDurationLabel => '⟦漫游时长·⟧';
+
+  @override
+  String get roamPlaceTagsLabel => '⟦标签·⟧';
+
+  @override
+  String roamPlaceCardSemantics(String name, String region) {
+    return '⟦漫游地点 $name，$region·······⟧';
+  }
+
+  @override
+  String get roamReady => '⟦准备漫游·⟧';
+
+  @override
+  String get roamFocusTitle => '⟦漫游中·⟧';
+
+  @override
+  String get roamSessionPlaceholderTitle => '⟦漫游会话已就绪··⟧';
+
+  @override
+  String get roamSessionPlaceholderBody => '⟦漫游专注页将在下一批次接入；路线与路过点已生成。········⟧';
+
+  @override
+  String get roamSessionClose => '⟦关闭漫游会话··⟧';
+
+  @override
+  String roamSessionEncounters(int count) {
+    return '⟦沿途路过 $count 处·····⟧';
+  }
+
+  @override
+  String get roamGraphLoadFailed => '⟦漫游数据加载失败···⟧';
+
+  @override
+  String get roamRouteMissing => '⟦未找到漫游地点··⟧';
+
+  @override
+  String get roamPoiCategoryCafe => '⟦咖啡·⟧';
+
+  @override
+  String get roamPoiCategoryBakery => '⟦面包·⟧';
+
+  @override
+  String get roamPoiCategoryBookshop => '⟦书店·⟧';
+
+  @override
+  String get roamPoiCategorySight => '⟦风景·⟧';
+
+  @override
+  String get roamPoiCategoryHeritage => '⟦老建筑·⟧';
+
+  @override
+  String get roamPoiCategoryMuseum => '⟦博物馆·⟧';
+
+  @override
+  String get roamPoiCategoryPark => '⟦公园·⟧';
+
+  @override
+  String get roamPoiCategoryFood => '⟦小馆子·⟧';
+
+  @override
+  String get roamPoiCategoryBar => '⟦小酒馆·⟧';
+
+  @override
+  String get roamPoiCategorySweets => '⟦甜品·⟧';
+
+  @override
+  String get roamPoiCategoryShop => '⟦小店·⟧';
+
+  @override
+  String get roamPoiCategoryCulture => '⟦剧场·⟧';
+
+  @override
+  String get roamPlaceParisName => '⟦巴黎·⟧';
+
+  @override
+  String get roamPlaceParisEnglishName => '⟦Páríš··⟧';
+
+  @override
+  String get roamPlaceParisRegion => '⟦玛黑区 · 塞纳河左岸····⟧';
+
+  @override
+  String get roamPlaceParisBlurb =>
+      '⟦沿着玛黑区的小巷和塞纳河岸慢慢走，咖啡店、旧书店和桥上的风会自己出现。············⟧';
+
+  @override
+  String get roamPlaceParisTags => '⟦咖啡 · 书店 · 河岸····⟧';
+
+  @override
+  String get roamPlaceParisBestTime => '⟦清晨或傍晚··⟧';
+
+  @override
+  String get roamPlaceKyotoName => '⟦京都·⟧';
+
+  @override
+  String get roamPlaceKyotoEnglishName => '⟦Kýótó··⟧';
+
+  @override
+  String get roamPlaceKyotoRegion => '⟦祇园 · 东山··⟧';
+
+  @override
+  String get roamPlaceKyotoBlurb =>
+      '⟦从祇园的石板路拐进东山的巷子，茶屋、寺院和旧书店藏在每一个转角。···········⟧';
+
+  @override
+  String get roamPlaceKyotoTags => '⟦古街 · 茶屋 · 寺院····⟧';
+
+  @override
+  String get roamPlaceKyotoBestTime => '⟦清晨或黄昏··⟧';
+
+  @override
+  String get roamPlaceGulangyuName => '⟦鼓浪屿·⟧';
+
+  @override
+  String get roamPlaceGulangyuEnglishName => '⟦Gúláñgýú···⟧';
+
+  @override
+  String get roamPlaceGulangyuRegion => '⟦厦门 · 鼓浪屿···⟧';
+
+  @override
+  String get roamPlaceGulangyuBlurb =>
+      '⟦没有汽车的岛上，沿着老别墅和海边的小路走，书店、咖啡馆和琴声会陪你一段。·············⟧';
+
+  @override
+  String get roamPlaceGulangyuTags => '⟦海岛 · 老别墅 · 咖啡馆·····⟧';
+
+  @override
+  String get roamPlaceGulangyuBestTime => '⟦上午或傍晚··⟧';
 }

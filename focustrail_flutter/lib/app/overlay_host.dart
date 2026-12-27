@@ -2,10 +2,14 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/providers.dart';
+import '../domain/models/enums.dart';
+import '../domain/models/roam_session_spec.dart';
 import '../features/archive/ui/trek_report_view.dart';
 import '../features/explore/ui/route_detail_sheet.dart';
 import '../features/focus_session/ui/departure_config_sheet.dart';
 import '../features/focus_session/ui/focus_session_view.dart';
+import '../features/focus_session/ui/roam_departure_config_sheet.dart';
+import '../features/focus_session/ui/roam_session_placeholder_view.dart';
 import '../features/party/ui/party_create_sheet.dart';
 import '../features/party/ui/party_settle_view.dart';
 import '../features/party/ui/party_waiting_view.dart';
@@ -56,6 +60,8 @@ class OverlayHost extends ConsumerWidget {
         ref.read(catalogProvider).valueOrNull?.routeById(routeId)?.name ??
             l10n.motionOverlayRouteDetail,
       DepartureConfigOverlay() => l10n.motionOverlayDeparture,
+      RoamDepartureConfigOverlay() => l10n.roamDepartureTitle,
+      RoamSessionOverlay() => l10n.roamFocusTitle,
       PartyCreateOverlay() => l10n.partyTitle,
       FocusSessionOverlay() => l10n.motionOverlayFocusSession,
       PartyWaitingOverlay() => l10n.motionOverlayPartyWaiting,
@@ -73,6 +79,24 @@ class OverlayHost extends ConsumerWidget {
         return DepartureConfigSheet(
           key: ValueKey<String>('departure-$routeId'),
           routeId: routeId,
+        );
+      case RoamDepartureConfigOverlay(
+        :final String placeId,
+        :final int initialDurationMinutes,
+        :final TimerMode initialTimerMode,
+        :final int initialPomoPeriod,
+      ):
+        return RoamDepartureConfigSheet(
+          key: ValueKey<String>('roam-departure-$placeId'),
+          placeId: placeId,
+          initialDurationMinutes: initialDurationMinutes,
+          initialTimerMode: initialTimerMode,
+          initialPomoPeriod: initialPomoPeriod,
+        );
+      case RoamSessionOverlay(:final RoamSessionSpec spec):
+        return RoamSessionPlaceholderView(
+          key: ValueKey<String>('roam-session-${spec.routeId}'),
+          spec: spec,
         );
       case FocusSessionOverlay(
         :final String routeId,

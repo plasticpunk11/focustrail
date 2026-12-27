@@ -12,6 +12,7 @@ import '../../../core/theme/motion_tokens.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/landmark.dart';
+import '../../../domain/models/roam_place.dart';
 import '../../../domain/models/route.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/map/map_pin_card.dart';
@@ -70,6 +71,10 @@ class ExploreMapShell extends StatefulWidget {
     required this.attributionBottomInset,
     required this.active,
     this.debugStartFlat = false,
+    this.roamPlaces = const <RoamPlace>[],
+    this.roamPlaceLabels = const <String, String>{},
+    this.selectedRoamPlaceId,
+    this.onSelectRoamPlace,
   });
 
   final AppThemeMode theme;
@@ -92,6 +97,12 @@ class ExploreMapShell extends StatefulWidget {
   final EdgeInsets controlsInsets;
   final double attributionBottomInset;
   final bool active;
+
+  /// 漫游地点（仅 2D 平面高亮；3D 地球高亮为 M2b）。
+  final List<RoamPlace> roamPlaces;
+  final Map<String, String> roamPlaceLabels;
+  final String? selectedRoamPlaceId;
+  final ValueChanged<String>? onSelectRoamPlace;
 
   /// 仅测试/golden 使用：直接从 2D 平面态开始（不挂地球），
   /// 让 golden 覆盖 Storybook 平面/离线示意壳层。
@@ -236,8 +247,10 @@ class _ExploreMapShellState extends State<ExploreMapShell>
   @override
   void didUpdateWidget(ExploreMapShell oldWidget) {
     super.didUpdateWidget(oldWidget);
-    // 选中路线即暂停自动旋转（参考：有选中时 autoRotate=false）。
-    if (widget.selectedRouteId != null && _autoRotate) {
+    // 选中路线/漫游地点即暂停自动旋转（参考：有选中时 autoRotate=false）。
+    if ((widget.selectedRouteId != null ||
+            widget.selectedRoamPlaceId != null) &&
+        _autoRotate) {
       _autoRotate = false;
       _globe.autoRotate = false;
     }
@@ -749,6 +762,10 @@ class _ExploreMapShellState extends State<ExploreMapShell>
                       jumpTarget: _jump,
                       mapGesturesEnabled: !_globeOwnsGestures,
                       onMapReady: _handleMapReady,
+                      roamPlaces: widget.roamPlaces,
+                      roamPlaceLabels: widget.roamPlaceLabels,
+                      selectedRoamPlaceId: widget.selectedRoamPlaceId,
+                      onSelectRoamPlace: widget.onSelectRoamPlace,
                     )
                   : ColoredBox(color: palette.basemap),
             ),

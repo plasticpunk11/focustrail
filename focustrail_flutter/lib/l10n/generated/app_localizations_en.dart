@@ -4595,4 +4595,191 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapAttributionLabel => 'Map data sources';
+
+  @override
+  String get roamEntryTitle => 'Roam mode';
+
+  @override
+  String get roamPlacesSection => 'Roam places';
+
+  @override
+  String roamPlaceCount(int count) {
+    return '$count places';
+  }
+
+  @override
+  String get roamStart => 'Start roaming';
+
+  @override
+  String roamDurationMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get roamNoDestinationHint => 'No destination · Wander real streets';
+
+  @override
+  String roamPlaceBestTime(String time) {
+    return 'Best time: $time';
+  }
+
+  @override
+  String roamPlaceDurationRange(int min, int max) {
+    return 'About $min–$max min';
+  }
+
+  @override
+  String roamTargetDistance(String km) {
+    return 'Target distance about $km km';
+  }
+
+  @override
+  String get roamTimerHintCountdown => 'Set 5–90 minutes; ends when time is up';
+
+  @override
+  String get roamTimerHintCountup => 'Counts up, capped at 90 minutes';
+
+  @override
+  String get roamTimerHintPomodoro =>
+      'Focus 10–60 minutes with pomodoro breaks';
+
+  @override
+  String get roamCountupCap => 'Count up · 90 min cap';
+
+  @override
+  String get roamDepartureTitle => 'Roam departure setup';
+
+  @override
+  String get roamPlaceSheetClose => 'Close place card';
+
+  @override
+  String get roamPlaceDurationLabel => 'Roam duration';
+
+  @override
+  String get roamPlaceTagsLabel => 'Tags';
+
+  @override
+  String roamPlaceCardSemantics(String name, String region) {
+    return 'Roam place $name, $region';
+  }
+
+  @override
+  String get roamReady => 'Ready to roam';
+
+  @override
+  String get roamFocusTitle => 'Roaming';
+
+  @override
+  String get roamSessionPlaceholderTitle => 'Roam session ready';
+
+  @override
+  String get roamSessionPlaceholderBody =>
+      'The roam focus screen arrives in the next batch; the route and encounters are ready.';
+
+  @override
+  String get roamSessionClose => 'Close roam session';
+
+  @override
+  String roamSessionEncounters(int count) {
+    return '$count places to pass by';
+  }
+
+  @override
+  String get roamGraphLoadFailed => 'Could not load roam data';
+
+  @override
+  String get roamRouteMissing => 'Roam place not found';
+
+  @override
+  String get roamPoiCategoryCafe => 'Café';
+
+  @override
+  String get roamPoiCategoryBakery => 'Bakery';
+
+  @override
+  String get roamPoiCategoryBookshop => 'Bookshop';
+
+  @override
+  String get roamPoiCategorySight => 'Sight';
+
+  @override
+  String get roamPoiCategoryHeritage => 'Heritage';
+
+  @override
+  String get roamPoiCategoryMuseum => 'Museum';
+
+  @override
+  String get roamPoiCategoryPark => 'Park';
+
+  @override
+  String get roamPoiCategoryFood => 'Eatery';
+
+  @override
+  String get roamPoiCategoryBar => 'Bar';
+
+  @override
+  String get roamPoiCategorySweets => 'Sweets';
+
+  @override
+  String get roamPoiCategoryShop => 'Shop';
+
+  @override
+  String get roamPoiCategoryCulture => 'Theatre';
+
+  @override
+  String get roamPlaceParisName => 'Paris';
+
+  @override
+  String get roamPlaceParisEnglishName => 'Paris';
+
+  @override
+  String get roamPlaceParisRegion => 'Le Marais · Left Bank';
+
+  @override
+  String get roamPlaceParisBlurb =>
+      'Wander the lanes of Le Marais and the banks of the Seine; cafés, old bookshops, and river breezes find you on their own.';
+
+  @override
+  String get roamPlaceParisTags => 'Cafés · Bookshops · Riverbank';
+
+  @override
+  String get roamPlaceParisBestTime => 'Early morning or dusk';
+
+  @override
+  String get roamPlaceKyotoName => 'Kyoto';
+
+  @override
+  String get roamPlaceKyotoEnglishName => 'Kyoto';
+
+  @override
+  String get roamPlaceKyotoRegion => 'Gion · Higashiyama';
+
+  @override
+  String get roamPlaceKyotoBlurb =>
+      'Turn from Gion\'s stone lanes into Higashiyama\'s alleys, where teahouses, temples, and old bookshops hide around every corner.';
+
+  @override
+  String get roamPlaceKyotoTags => 'Old streets · Teahouses · Temples';
+
+  @override
+  String get roamPlaceKyotoBestTime => 'Early morning or dusk';
+
+  @override
+  String get roamPlaceGulangyuName => 'Gulangyu';
+
+  @override
+  String get roamPlaceGulangyuEnglishName => 'Gulangyu';
+
+  @override
+  String get roamPlaceGulangyuRegion => 'Xiamen · Gulangyu';
+
+  @override
+  String get roamPlaceGulangyuBlurb =>
+      'On a car-free island, follow the lanes past old villas and the seafront; bookshops, cafés, and piano notes keep you company.';
+
+  @override
+  String get roamPlaceGulangyuTags => 'Island · Old villas · Cafés';
+
+  @override
+  String get roamPlaceGulangyuBestTime => 'Morning or dusk';
 }

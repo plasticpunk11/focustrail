@@ -1,6 +1,6 @@
 # 契约：数据层 Provider 入口（providers）
 
-> 基线：`1a341fa`（2026-12-25）。源码真源：`focustrail_flutter/lib/data/providers.dart`、`providers_platform.dart`、`providers_io.dart`、`providers_web.dart`、`derived_providers.dart`、`content/route_search_index.dart`。
+> 基线：`1a341fa`（2026-12-25）；2026-12-27 增补漫游仓库（M2）。源码真源：`focustrail_flutter/lib/data/providers.dart`、`providers_platform.dart`、`providers_io.dart`、`providers_web.dart`、`derived_providers.dart`、`content/route_search_index.dart`。
 > 相关：[architecture.md](../architecture.md) §6、[ADR-0006](../decisions/0006-providers-platform-split.md)、[data-schema.md](data-schema.md)。
 
 ## 1. 入口与条件导出（当前实测）
@@ -21,29 +21,29 @@ export 'providers_web.dart' if (dart.library.io) 'providers_io.dart';
 
 ## 2. 当前实测清单
 
-> 口径：按 `final ...Provider =` 声明逐条清点（2026-12-25，基线 `1a341fa`）。审计 v1.2 §18.1 记为 51（io 26 / web 21 / derived 4）；按源码清点为 **io 30 / web 23（含 1 个私有）/ derived 5**，另 `route_search_index.dart` 2 个经 `providers.dart` 导出。差异为审计计数口径遗漏，以本清单为准。
+> 口径：按 `final ...Provider =` 声明逐条清点（2026-12-25，基线 `1a341fa`；2026-12-27 增补漫游仓库）。审计 v1.2 §18.1 记为 51（io 26 / web 21 / derived 4）；按源码清点为 **io 32 / web 25（含 1 个私有）/ derived 8**，另 `route_search_index.dart` 2 个经 `providers.dart` 导出。差异为审计计数口径遗漏，以本清单为准。
 
-### 2.1 `providers_io.dart`（30）
+### 2.1 `providers_io.dart`（32）
 
 | 类型 | 名称 |
 |---|---|
-| `Provider`（15） | `databaseProvider`、`catalogRepositoryProvider`、`catalogLocaleProvider`、`appStateRepositoryProvider`、`settingsRepositoryProvider`、`unlockRepositoryProvider`、`trekRepositoryProvider`、`sessionRepositoryProvider`、`journalStoreProvider`、`focusTagRepositoryProvider`、`planOccurrenceStoreProvider`、`focusStoreProvider`、`selectableFocusTagsProvider`、`activeTrekProvider`、`todayMinutesProvider` |
+| `Provider`（16） | `databaseProvider`、`catalogRepositoryProvider`、`roamRepositoryProvider`、`catalogLocaleProvider`、`appStateRepositoryProvider`、`settingsRepositoryProvider`、`unlockRepositoryProvider`、`trekRepositoryProvider`、`sessionRepositoryProvider`、`journalStoreProvider`、`focusTagRepositoryProvider`、`planOccurrenceStoreProvider`、`focusStoreProvider`、`selectableFocusTagsProvider`、`activeTrekProvider`、`todayMinutesProvider` |
 | `StreamProvider`（12） | `appStateProvider`、`unlockedRouteIdsProvider`、`settingsProvider`、`journalPagesProvider`、`journalDraftProvider`、`journalCreativeStatsProvider`、`journalClaimedAchievementsProvider`、`planOccurrenceOverridesProvider`、`treksProvider`、`sessionsProvider`、`focusTagsProvider`、`planItemsProvider` |
-| `FutureProvider`（3） | `catalogProvider`、`demoSeederProvider`、`onboardingSeedProvider` |
+| `FutureProvider`（4） | `catalogProvider`、`roamCatalogProvider`、`demoSeederProvider`、`onboardingSeedProvider` |
 
-### 2.2 `providers_web.dart`（23：22 公开 + 1 私有）
+### 2.2 `providers_web.dart`（25：24 公开 + 1 私有）
 
 | 类型 | 名称 |
 |---|---|
-| `Provider`（9） | `catalogRepositoryProvider`、`catalogLocaleProvider`、`_webOccurrenceMemoryProvider`（私有）、`focusStoreProvider`、`journalStoreProvider`、`selectableFocusTagsProvider`、`planOccurrenceStoreProvider`、`activeTrekProvider`、`todayMinutesProvider` |
+| `Provider`（10） | `catalogRepositoryProvider`、`roamRepositoryProvider`、`catalogLocaleProvider`、`_webOccurrenceMemoryProvider`（私有）、`focusStoreProvider`、`journalStoreProvider`、`selectableFocusTagsProvider`、`planOccurrenceStoreProvider`、`activeTrekProvider`、`todayMinutesProvider` |
 | `StreamProvider`（12） | `appStateProvider`、`settingsProvider`、`treksProvider`、`unlockedRouteIdsProvider`、`sessionsProvider`、`journalPagesProvider`、`journalDraftProvider`、`journalCreativeStatsProvider`、`journalClaimedAchievementsProvider`、`focusTagsProvider`、`planItemsProvider`、`planOccurrenceOverridesProvider` |
-| `FutureProvider`（2） | `catalogProvider`、`onboardingSeedProvider` |
+| `FutureProvider`（3） | `catalogProvider`、`roamCatalogProvider`、`onboardingSeedProvider` |
 
 另 `providers_web.dart` 额外导出 `store/web_memory_state.dart` 的 `webMemoryAppStateProvider`、`webMemorySettingsProvider`（仅 Web 预览）。
 
-### 2.3 `derived_providers.dart`（5）
+### 2.3 `derived_providers.dart`（8）
 
-`completedTreksProvider`、`totalFocusSecondsProvider`、`totalWalkedMetersProvider`、`isProProvider`、`isRouteUnlockedProvider`（`ProviderFamily<bool, Route>`）。
+`completedTreksProvider`、`totalFocusSecondsProvider`、`totalWalkedMetersProvider`、`isProProvider`、`isRouteUnlockedProvider`（`ProviderFamily<bool, Route>`）、`roamPlacesProvider`（`FutureProvider<List<RoamPlace>>`）、`roamPlaceByIdProvider`（`ProviderFamily<RoamPlace?, String>`）、`roamGraphProvider`（`ProviderFamily<RoamGraph?, String>`）。
 
 ### 2.4 经 `providers.dart` 导出的搜索索引（2）
 
@@ -59,6 +59,7 @@ export 'providers_web.dart' if (dart.library.io) 'providers_io.dart';
 | `appStateProvider` / `settingsProvider` | drift stream | `Stream.value`（内存 notifier） |
 | `unlockedRouteIdsProvider` | store 查询 | 免费路线 + 内存购买合并 |
 | `onboardingSeedProvider` | `DemoSeeder.seedIfEmpty` | 延迟 350ms 标记完成（不落库） |
+| `roamRepositoryProvider` / `roamCatalogProvider` | `RoamRepository`（rootBundle 资产 + 内存缓存，`validateOrThrow` fail-fast） | 同一只读资产仓库 + 内存缓存（不持久化） |
 | `demoSeederProvider` / `databaseProvider` / 各 repository | 仅 IO | 不存在 |
 
 ## 3. 变更规则

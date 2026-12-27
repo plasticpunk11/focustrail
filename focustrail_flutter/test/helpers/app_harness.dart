@@ -52,6 +52,7 @@ Future<AppHarness> pumpSeededApp(
   DateTime? now,
   AppLocalePref locale = AppLocalePref.system,
   bool archiveDevTools = false,
+  List<Override> overrides = const <Override>[],
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -85,6 +86,7 @@ Future<AppHarness> pumpSeededApp(
       scheduleNowProvider.overrideWith((ref) => const Stream<DateTime>.empty()),
       // 视觉基线 / 溢出巡检默认不挂载开发者模拟数据浮层。
       archiveDevToolsEnabledProvider.overrideWithValue(archiveDevTools),
+      ...overrides,
     ],
   );
   addTearDown(container.dispose);

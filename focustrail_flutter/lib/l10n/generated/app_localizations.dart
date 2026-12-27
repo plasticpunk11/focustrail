@@ -7705,6 +7705,342 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'地图数据来源'**
   String get mapAttributionLabel;
+
+  /// No description provided for @roamEntryTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'漫游模式'**
+  String get roamEntryTitle;
+
+  /// No description provided for @roamPlacesSection.
+  ///
+  /// In zh, this message translates to:
+  /// **'漫游地点'**
+  String get roamPlacesSection;
+
+  /// No description provided for @roamPlaceCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 个地点'**
+  String roamPlaceCount(int count);
+
+  /// No description provided for @roamStart.
+  ///
+  /// In zh, this message translates to:
+  /// **'开始漫游'**
+  String get roamStart;
+
+  /// No description provided for @roamDurationMinutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'{minutes} 分钟'**
+  String roamDurationMinutes(int minutes);
+
+  /// No description provided for @roamNoDestinationHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'无目的地 · 沿真实街道漫游'**
+  String get roamNoDestinationHint;
+
+  /// No description provided for @roamPlaceBestTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'最佳时段：{time}'**
+  String roamPlaceBestTime(String time);
+
+  /// No description provided for @roamPlaceDurationRange.
+  ///
+  /// In zh, this message translates to:
+  /// **'预计 {min}–{max} 分钟'**
+  String roamPlaceDurationRange(int min, int max);
+
+  /// No description provided for @roamTargetDistance.
+  ///
+  /// In zh, this message translates to:
+  /// **'目标里程约 {km} km'**
+  String roamTargetDistance(String km);
+
+  /// No description provided for @roamTimerHintCountdown.
+  ///
+  /// In zh, this message translates to:
+  /// **'设定 5–90 分钟，到点结束'**
+  String get roamTimerHintCountdown;
+
+  /// No description provided for @roamTimerHintCountup.
+  ///
+  /// In zh, this message translates to:
+  /// **'正计时，上限 90 分钟'**
+  String get roamTimerHintCountup;
+
+  /// No description provided for @roamTimerHintPomodoro.
+  ///
+  /// In zh, this message translates to:
+  /// **'专注 10–60 分钟，按番茄节奏休息'**
+  String get roamTimerHintPomodoro;
+
+  /// No description provided for @roamCountupCap.
+  ///
+  /// In zh, this message translates to:
+  /// **'正计时 · 上限 90 分钟'**
+  String get roamCountupCap;
+
+  /// No description provided for @roamDepartureTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'漫游出发配置'**
+  String get roamDepartureTitle;
+
+  /// No description provided for @roamPlaceSheetClose.
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭地点卡'**
+  String get roamPlaceSheetClose;
+
+  /// No description provided for @roamPlaceDurationLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'漫游时长'**
+  String get roamPlaceDurationLabel;
+
+  /// No description provided for @roamPlaceTagsLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'标签'**
+  String get roamPlaceTagsLabel;
+
+  /// No description provided for @roamPlaceCardSemantics.
+  ///
+  /// In zh, this message translates to:
+  /// **'漫游地点 {name}，{region}'**
+  String roamPlaceCardSemantics(String name, String region);
+
+  /// No description provided for @roamReady.
+  ///
+  /// In zh, this message translates to:
+  /// **'准备漫游'**
+  String get roamReady;
+
+  /// No description provided for @roamFocusTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'漫游中'**
+  String get roamFocusTitle;
+
+  /// No description provided for @roamSessionPlaceholderTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'漫游会话已就绪'**
+  String get roamSessionPlaceholderTitle;
+
+  /// No description provided for @roamSessionPlaceholderBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'漫游专注页将在下一批次接入；路线与路过点已生成。'**
+  String get roamSessionPlaceholderBody;
+
+  /// No description provided for @roamSessionClose.
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭漫游会话'**
+  String get roamSessionClose;
+
+  /// No description provided for @roamSessionEncounters.
+  ///
+  /// In zh, this message translates to:
+  /// **'沿途路过 {count} 处'**
+  String roamSessionEncounters(int count);
+
+  /// No description provided for @roamGraphLoadFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'漫游数据加载失败'**
+  String get roamGraphLoadFailed;
+
+  /// No description provided for @roamRouteMissing.
+  ///
+  /// In zh, this message translates to:
+  /// **'未找到漫游地点'**
+  String get roamRouteMissing;
+
+  /// No description provided for @roamPoiCategoryCafe.
+  ///
+  /// In zh, this message translates to:
+  /// **'咖啡'**
+  String get roamPoiCategoryCafe;
+
+  /// No description provided for @roamPoiCategoryBakery.
+  ///
+  /// In zh, this message translates to:
+  /// **'面包'**
+  String get roamPoiCategoryBakery;
+
+  /// No description provided for @roamPoiCategoryBookshop.
+  ///
+  /// In zh, this message translates to:
+  /// **'书店'**
+  String get roamPoiCategoryBookshop;
+
+  /// No description provided for @roamPoiCategorySight.
+  ///
+  /// In zh, this message translates to:
+  /// **'风景'**
+  String get roamPoiCategorySight;
+
+  /// No description provided for @roamPoiCategoryHeritage.
+  ///
+  /// In zh, this message translates to:
+  /// **'老建筑'**
+  String get roamPoiCategoryHeritage;
+
+  /// No description provided for @roamPoiCategoryMuseum.
+  ///
+  /// In zh, this message translates to:
+  /// **'博物馆'**
+  String get roamPoiCategoryMuseum;
+
+  /// No description provided for @roamPoiCategoryPark.
+  ///
+  /// In zh, this message translates to:
+  /// **'公园'**
+  String get roamPoiCategoryPark;
+
+  /// No description provided for @roamPoiCategoryFood.
+  ///
+  /// In zh, this message translates to:
+  /// **'小馆子'**
+  String get roamPoiCategoryFood;
+
+  /// No description provided for @roamPoiCategoryBar.
+  ///
+  /// In zh, this message translates to:
+  /// **'小酒馆'**
+  String get roamPoiCategoryBar;
+
+  /// No description provided for @roamPoiCategorySweets.
+  ///
+  /// In zh, this message translates to:
+  /// **'甜品'**
+  String get roamPoiCategorySweets;
+
+  /// No description provided for @roamPoiCategoryShop.
+  ///
+  /// In zh, this message translates to:
+  /// **'小店'**
+  String get roamPoiCategoryShop;
+
+  /// No description provided for @roamPoiCategoryCulture.
+  ///
+  /// In zh, this message translates to:
+  /// **'剧场'**
+  String get roamPoiCategoryCulture;
+
+  /// No description provided for @roamPlaceParisName.
+  ///
+  /// In zh, this message translates to:
+  /// **'巴黎'**
+  String get roamPlaceParisName;
+
+  /// No description provided for @roamPlaceParisEnglishName.
+  ///
+  /// In zh, this message translates to:
+  /// **'Paris'**
+  String get roamPlaceParisEnglishName;
+
+  /// No description provided for @roamPlaceParisRegion.
+  ///
+  /// In zh, this message translates to:
+  /// **'玛黑区 · 塞纳河左岸'**
+  String get roamPlaceParisRegion;
+
+  /// No description provided for @roamPlaceParisBlurb.
+  ///
+  /// In zh, this message translates to:
+  /// **'沿着玛黑区的小巷和塞纳河岸慢慢走，咖啡店、旧书店和桥上的风会自己出现。'**
+  String get roamPlaceParisBlurb;
+
+  /// No description provided for @roamPlaceParisTags.
+  ///
+  /// In zh, this message translates to:
+  /// **'咖啡 · 书店 · 河岸'**
+  String get roamPlaceParisTags;
+
+  /// No description provided for @roamPlaceParisBestTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'清晨或傍晚'**
+  String get roamPlaceParisBestTime;
+
+  /// No description provided for @roamPlaceKyotoName.
+  ///
+  /// In zh, this message translates to:
+  /// **'京都'**
+  String get roamPlaceKyotoName;
+
+  /// No description provided for @roamPlaceKyotoEnglishName.
+  ///
+  /// In zh, this message translates to:
+  /// **'Kyoto'**
+  String get roamPlaceKyotoEnglishName;
+
+  /// No description provided for @roamPlaceKyotoRegion.
+  ///
+  /// In zh, this message translates to:
+  /// **'祇园 · 东山'**
+  String get roamPlaceKyotoRegion;
+
+  /// No description provided for @roamPlaceKyotoBlurb.
+  ///
+  /// In zh, this message translates to:
+  /// **'从祇园的石板路拐进东山的巷子，茶屋、寺院和旧书店藏在每一个转角。'**
+  String get roamPlaceKyotoBlurb;
+
+  /// No description provided for @roamPlaceKyotoTags.
+  ///
+  /// In zh, this message translates to:
+  /// **'古街 · 茶屋 · 寺院'**
+  String get roamPlaceKyotoTags;
+
+  /// No description provided for @roamPlaceKyotoBestTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'清晨或黄昏'**
+  String get roamPlaceKyotoBestTime;
+
+  /// No description provided for @roamPlaceGulangyuName.
+  ///
+  /// In zh, this message translates to:
+  /// **'鼓浪屿'**
+  String get roamPlaceGulangyuName;
+
+  /// No description provided for @roamPlaceGulangyuEnglishName.
+  ///
+  /// In zh, this message translates to:
+  /// **'Gulangyu'**
+  String get roamPlaceGulangyuEnglishName;
+
+  /// No description provided for @roamPlaceGulangyuRegion.
+  ///
+  /// In zh, this message translates to:
+  /// **'厦门 · 鼓浪屿'**
+  String get roamPlaceGulangyuRegion;
+
+  /// No description provided for @roamPlaceGulangyuBlurb.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有汽车的岛上，沿着老别墅和海边的小路走，书店、咖啡馆和琴声会陪你一段。'**
+  String get roamPlaceGulangyuBlurb;
+
+  /// No description provided for @roamPlaceGulangyuTags.
+  ///
+  /// In zh, this message translates to:
+  /// **'海岛 · 老别墅 · 咖啡馆'**
+  String get roamPlaceGulangyuTags;
+
+  /// No description provided for @roamPlaceGulangyuBestTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'上午或傍晚'**
+  String get roamPlaceGulangyuBestTime;
 }
 
 class _AppLocalizationsDelegate

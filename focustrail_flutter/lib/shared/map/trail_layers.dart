@@ -4,6 +4,7 @@ import '../../domain/models/landmark.dart';
 import '../../domain/models/map_region.dart';
 import '../../domain/models/milestone.dart';
 import '../../domain/models/party.dart';
+import '../../domain/models/roam_place.dart';
 import '../../domain/models/route.dart';
 import '../../domain/services/track_geometry.dart';
 import 'map_pin_layout.dart';
@@ -205,6 +206,12 @@ enum TrailMarkerKind {
 
   /// 探索页 Polaroid 照片 Pin 卡（2D 与 3D 共用同一版式）。
   pinCard,
+
+  /// 漫游地点（放大后：琥珀光晕 + 地点名）。
+  roamPlace,
+
+  /// 漫游地点远缩放聚合胶囊（“漫游地点” + 数量）。
+  roamCluster,
 }
 
 /// 屏幕标签描述：位置由 `toScreenLocation` 换算，样式由 Flutter Widget 渲染。
@@ -235,6 +242,7 @@ class TrailMarkerSpec {
     this.bearing,
     this.imageAsset,
     this.distanceKm,
+    this.roamPlaceId,
   });
 
   final String id;
@@ -287,6 +295,47 @@ class TrailMarkerSpec {
 
   /// 路线里程（仅 `kind == pinCard`，UI 按 ARB 格式化单位）。
   final double? distanceKm;
+
+  /// 漫游地点 id（仅 `kind == roamPlace` / `roamCluster`）。
+  final String? roamPlaceId;
+}
+
+/// 漫游地点显示地点名的最小 zoom；低于该值聚合为“漫游地点”胶囊。
+const double kRoamPlaceNameMinZoom = 6.0;
+
+/// 漫游地点标记：远缩放聚合为“漫游地点”胶囊，放大后显示地点名。
+///
+/// [clustered] 为 true 时每个地点先出一个 `roamCluster` 规格，投影后再按屏幕
+/// 距离聚合；为 false 时直接出 `roamPlace`（琥珀光晕 + 地点名）。
+List<TrailMarkerSpec> buildRoamPlaceMarkers({
+  required List<RoamPlace> places,
+  required Map<String, String> labels,
+  String? selectedRoamPlaceId,
+  required bool clustered,
+}) {
+  final List<TrailMarkerSpec> result = <TrailMarkerSpec>[];
+  for (final RoamPlace place in places) {
+    final bool selected = place.id == selectedRoamPlaceId;
+    result.add(
+      TrailMarkerSpec(
+        id: 'roam-${place.id}',
+        point: LatLngPoint(lat: place.centerLat, lng: place.centerLng, ele: 0),
+        kind: clustered
+            ? TrailMarkerKind.roamCluster
+            : TrailMarkerKind.roamPlace,
+        zIndex: selected ? 520 : 350,
+        label: labels[place.id] ?? place.name,
+        highlighted: selected,
+        roamPlaceId: place.id,
+        clusterCount: 1,
+        boundsMinLat: place.south,
+        boundsMinLng: place.west,
+        boundsMaxLat: place.north,
+        boundsMaxLng: place.east,
+      ),
+    );
+  }
+  return result;
 }
 
 /// 探索 / 足迹：路线起点大圆圈（实心=已完成 / 空心=未探索）。

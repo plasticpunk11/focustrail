@@ -237,7 +237,65 @@ extension _TrailMapMarkers on _TrailMapState {
           top: offset.dy - 20,
           child: _TeammateMarker(spec: spec, tokens: tokens),
         );
+      case TrailMarkerKind.roamPlace:
+        return Positioned(
+          left: offset.dx - 9,
+          top: offset.dy - 9,
+          child: GestureDetector(
+            key: Key('roam-marker-${spec.roamPlaceId ?? spec.id}'),
+            behavior: HitTestBehavior.opaque,
+            onTap: spec.roamPlaceId == null
+                ? null
+                : () => widget.onSelectRoamPlace?.call(spec.roamPlaceId!),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                _RoamGlowDot(highlighted: spec.highlighted),
+                const SizedBox(width: 6),
+                _RoamLabel(
+                  label: spec.label ?? '',
+                  highlighted: spec.highlighted,
+                ),
+              ],
+            ),
+          ),
+        );
+      case TrailMarkerKind.roamCluster:
+        return Positioned(
+          left: offset.dx,
+          top: offset.dy,
+          child: FractionalTranslation(
+            translation: const Offset(-0.5, -0.5),
+            child: GestureDetector(
+              key: Key('roam-cluster-${spec.roamPlaceId ?? spec.id}'),
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _flyToRoamCluster(spec),
+              child: _RoamClusterCapsule(
+                label: l10n.roamPlacesSection,
+                count: spec.clusterCount ?? 1,
+                highlighted: spec.highlighted,
+              ),
+            ),
+          ),
+        );
     }
+  }
+
+  void _flyToRoamCluster(TrailMarkerSpec spec) {
+    final MapLibreMapController? controller = _controller;
+    if (controller == null || !_styleLoaded) return;
+    final int count = spec.clusterCount ?? 1;
+    if (count <= 1) {
+      controller.animateCamera(
+        CameraUpdate.newLatLngZoom(
+          LatLng(spec.point.lat, spec.point.lng),
+          12.5,
+        ),
+        duration: const Duration(milliseconds: 700),
+      );
+      return;
+    }
+    _flyToRegion(spec);
   }
 
   void _flyToRegion(TrailMarkerSpec spec) {

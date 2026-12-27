@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart' hide Route;
 
 import '../../../../domain/models/catalog.dart';
+import '../../../../domain/models/roam_place.dart';
 import '../../../../domain/models/route.dart';
 import '../../../../domain/models/user_settings.dart';
 import '../../../../shared/map/trail_map.dart';
@@ -20,6 +21,9 @@ class ExploreMapSection extends StatelessWidget {
     required this.safeBottom,
     required this.mapActive,
     required this.onSelectedRouteAnchor,
+    this.roamPlaces = const <RoamPlace>[],
+    this.roamPlaceLabels = const <String, String>{},
+    this.onSelectRoamPlace,
   });
 
   final TrailCatalog catalog;
@@ -31,6 +35,11 @@ class ExploreMapSection extends StatelessWidget {
   final double safeBottom;
   final bool mapActive;
   final ValueChanged<Offset?> onSelectedRouteAnchor;
+
+  /// 漫游地点（feature flag 关闭或未加载时为空）。
+  final List<RoamPlace> roamPlaces;
+  final Map<String, String> roamPlaceLabels;
+  final ValueChanged<String>? onSelectRoamPlace;
 
   @override
   Widget build(BuildContext context) {
@@ -86,6 +95,10 @@ class ExploreMapSection extends StatelessWidget {
         controlsInsets: controlsInsets,
         attributionBottomInset: safeBottom + 84,
         active: mapActive,
+        roamPlaces: roamPlaces,
+        roamPlaceLabels: roamPlaceLabels,
+        selectedRoamPlaceId: state.selectedRoamPlaceId,
+        onSelectRoamPlace: onSelectRoamPlace,
       );
     }
     return ExploreMapShell(
@@ -107,6 +120,10 @@ class ExploreMapSection extends StatelessWidget {
       controlsInsets: controlsInsets,
       attributionBottomInset: safeBottom + 84,
       active: mapActive,
+      roamPlaces: roamPlaces,
+      roamPlaceLabels: roamPlaceLabels,
+      selectedRoamPlaceId: state.selectedRoamPlaceId,
+      onSelectRoamPlace: onSelectRoamPlace,
     );
   }
 }

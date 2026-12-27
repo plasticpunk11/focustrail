@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/landmark.dart';
+import '../../../domain/models/roam_place.dart';
 import '../../../domain/models/route.dart';
 
 /// 地区筛选。
@@ -53,6 +54,8 @@ class ExploreState {
     this.difficultyFilter = DifficultyFilter.all,
     this.priceFilter = PriceFilter.all,
     this.selectedRouteId,
+    this.selectedRoamPlaceId,
+    this.roamHighlightVisible = true,
     this.visibleRouteIds = const <String>[],
     this.searchOpen = false,
     this.chromeHidden = false,
@@ -67,6 +70,12 @@ class ExploreState {
   final DifficultyFilter difficultyFilter;
   final PriceFilter priceFilter;
   final String? selectedRouteId;
+
+  /// 选中的漫游地点 id（与 [selectedRouteId] 互斥）。
+  final String? selectedRoamPlaceId;
+
+  /// 漫游地点高亮是否可见（入口 feature flag 之外的运行期开关）。
+  final bool roamHighlightVisible;
 
   /// 当前视野内路线（由地图 `onVisibleRoutesChange` 回写）。
   final List<String> visibleRouteIds;
@@ -94,6 +103,9 @@ class ExploreState {
     PriceFilter? priceFilter,
     String? selectedRouteId,
     bool clearSelectedRoute = false,
+    String? selectedRoamPlaceId,
+    bool clearSelectedRoamPlace = false,
+    bool? roamHighlightVisible,
     List<String>? visibleRouteIds,
     bool? searchOpen,
     bool? chromeHidden,
@@ -111,6 +123,10 @@ class ExploreState {
     selectedRouteId: clearSelectedRoute
         ? null
         : (selectedRouteId ?? this.selectedRouteId),
+    selectedRoamPlaceId: clearSelectedRoamPlace
+        ? null
+        : (selectedRoamPlaceId ?? this.selectedRoamPlaceId),
+    roamHighlightVisible: roamHighlightVisible ?? this.roamHighlightVisible,
     visibleRouteIds: visibleRouteIds ?? this.visibleRouteIds,
     searchOpen: searchOpen ?? this.searchOpen,
     chromeHidden: chromeHidden ?? this.chromeHidden,
@@ -170,13 +186,18 @@ class ExploreController extends Notifier<ExploreState> {
   /// 选中路线：同时把地图飞到路线中点（zoom 9，保持区域上下文）。
   void selectRoute(Route route) {
     if (route.coordinates.isEmpty) {
-      state = state.copyWith(selectedRouteId: route.id, searchOpen: false);
+      state = state.copyWith(
+        selectedRouteId: route.id,
+        clearSelectedRoamPlace: true,
+        searchOpen: false,
+      );
       return;
     }
     final LatLngPoint mid = route.coordinates[route.coordinates.length ~/ 2];
     final int nonce = state.focusNonce + 1;
     state = state.copyWith(
       selectedRouteId: route.id,
+      clearSelectedRoamPlace: true,
       searchOpen: false,
       chromeHidden: false,
       focusTarget: MapFocusRequest(
@@ -193,13 +214,51 @@ class ExploreController extends Notifier<ExploreState> {
   void selectRouteOnly(Route route) {
     state = state.copyWith(
       selectedRouteId: route.id,
+      clearSelectedRoamPlace: true,
       searchOpen: false,
       chromeHidden: false,
     );
   }
 
+  /// 选中漫游地点：与路线选中互斥，并把地图飞到地点中心。
+  void selectRoamPlace(RoamPlace place) {
+    final int nonce = state.focusNonce + 1;
+    state = state.copyWith(
+      selectedRoamPlaceId: place.id,
+      clearSelectedRoute: true,
+      roamHighlightVisible: true,
+      searchOpen: false,
+      chromeHidden: false,
+      clearFocusBounds: true,
+      focusTarget: MapFocusRequest(
+        lat: place.centerLat,
+        lng: place.centerLng,
+        zoom: 12.5,
+        nonce: nonce,
+      ),
+      focusNonce: nonce,
+    );
+  }
+
+  void clearRoamSelection() {
+    state = state.copyWith(clearSelectedRoamPlace: true);
+  }
+
+  /// 显示/隐藏漫游地点高亮；隐藏时同时清掉漫游选中态。
+  void setRoamHighlightVisible(bool visible) {
+    if (state.roamHighlightVisible == visible) return;
+    state = state.copyWith(
+      roamHighlightVisible: visible,
+      clearSelectedRoamPlace: !visible,
+    );
+  }
+
   void clearSelection() {
-    state = state.copyWith(clearSelectedRoute: true, clearFocusTarget: true);
+    state = state.copyWith(
+      clearSelectedRoute: true,
+      clearSelectedRoamPlace: true,
+      clearFocusTarget: true,
+    );
   }
 
   /// 全球全览（对齐 Web `onResetGlobal`）。
@@ -207,6 +266,7 @@ class ExploreController extends Notifier<ExploreState> {
     state = state.copyWith(
       activeRegionId: 'global',
       clearSelectedRoute: true,
+      clearSelectedRoamPlace: true,
       clearFocusTarget: true,
       clearFocusBounds: true,
     );
@@ -218,6 +278,7 @@ class ExploreController extends Notifier<ExploreState> {
       activeRegionId: preset.id,
       searchOpen: false,
       clearSelectedRoute: true,
+      clearSelectedRoamPlace: true,
       clearFocusTarget: true,
       focusBounds: MapFocusBoundsRequest(
         bounds: preset.bounds,

@@ -10,6 +10,7 @@
 | `I18N_PSEUDO` | bool | `false` | 伪语言（zh_XA）构建，便于溢出巡检 | `lib/core/l10n/app_locale.dart` |
 | `A7_PROBE` | bool | `false` | 地球 A7 探针 | `lib/features/explore/globe/a7_probe_web.dart` |
 | `EXPLORE_CINEMATIC_V1` | bool | `true` | 探索页电影感 3D 地球；`false` 退回纯 2D 平面 | `lib/features/explore/globe/explore_map_shell.dart` |
+| `ROAM_MODE_ENABLED` | bool | `true` | 漫游模式入口开关；`false` 隐藏探索页 2D 漫游地点高亮与搜索面板「漫游地点」分区 | `lib/domain/support/roam_policy.dart` |
 | `MAP_STYLE_FAMILY` | String | `storybook` | 底图家族；`gomap` 回退 GoMap 家族 | `lib/shared/map/style_registry.dart` |
 | `IAP_ENABLED` | bool | `false` | 付费路径开关；`false` = 明确免费策略（全部路线免费、隐藏购买/恢复入口，ADR-0011）；`true` 恢复商店 demo/付费判定 | `lib/domain/support/billing_policy.dart` |
 | `FLUTTER_BUILD_NAME` | String | `dev` | 设置导出里的 `appVersion`（Flutter 构建自动注入） | `lib/features/settings/controller/settings_controller.dart` |

@@ -51,6 +51,157 @@ class _ClusterMarker extends StatelessWidget {
   }
 }
 
+/// 漫游地点琥珀光晕圆点（与路线黑白 Pin 区分）。
+class _RoamGlowDot extends StatelessWidget {
+  const _RoamGlowDot({required this.highlighted, this.size});
+
+  final bool highlighted;
+  final double? size;
+
+  static const Color _amber = Color(0xFFF59E0B);
+  static const Color _glow = Color(0xFFFFB020);
+
+  @override
+  Widget build(BuildContext context) {
+    final double diameter = size ?? (highlighted ? 20 : 16);
+    return Container(
+      width: diameter,
+      height: diameter,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: _amber,
+        border: Border.all(color: const Color(0xFFFFFFFF), width: 2),
+        boxShadow: <BoxShadow>[
+          BoxShadow(
+            color: _glow.withValues(alpha: highlighted ? 0.7 : 0.45),
+            blurRadius: highlighted ? 16 : 12,
+            spreadRadius: highlighted ? 3 : 1,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 漫游地点名胶囊（放大后显示）。
+class _RoamLabel extends StatelessWidget {
+  const _RoamLabel({required this.label, required this.highlighted});
+
+  final String label;
+  final bool highlighted;
+
+  static const Color _amber = Color(0xFFF59E0B);
+  static const Color _ink = Color(0xFF3B2A0A);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: highlighted ? _amber : const Color(0xFFFFFFFF),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(
+          color: highlighted ? _amber : _amber.withValues(alpha: 0.45),
+        ),
+        boxShadow: <BoxShadow>[
+          BoxShadow(
+            color: const Color(0xFF000000).withValues(alpha: 0.18),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Text(
+        label,
+        maxLines: 1,
+        style: AppTextStyles.sans(
+          size: 11,
+          weight: FontWeight.w600,
+          height: 1.15,
+          color: highlighted ? const Color(0xFFFFFFFF) : _ink,
+        ),
+      ),
+    );
+  }
+}
+
+/// 远缩放“漫游地点”聚合胶囊（琥珀点 + 文案 + 可选数量徽标）。
+class _RoamClusterCapsule extends StatelessWidget {
+  const _RoamClusterCapsule({
+    required this.label,
+    required this.count,
+    required this.highlighted,
+  });
+
+  final String label;
+  final int count;
+  final bool highlighted;
+
+  static const Color _amber = Color(0xFFF59E0B);
+  static const Color _ink = Color(0xFF3B2A0A);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.only(
+        left: 8,
+        right: count > 1 ? 6 : 12,
+        top: 6,
+        bottom: 6,
+      ),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFFFFF),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(
+          color: highlighted ? _amber : _amber.withValues(alpha: 0.55),
+          width: highlighted ? 1.6 : 1,
+        ),
+        boxShadow: <BoxShadow>[
+          BoxShadow(
+            color: _amber.withValues(alpha: 0.28),
+            blurRadius: 12,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          const _RoamGlowDot(highlighted: false, size: 12),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: AppTextStyles.sans(
+              size: 12,
+              weight: FontWeight.w600,
+              height: 1.1,
+              color: _ink,
+            ),
+          ),
+          if (count > 1) ...<Widget>[
+            const SizedBox(width: 6),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+              decoration: BoxDecoration(
+                color: _amber,
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Text(
+                '$count',
+                style: AppTextStyles.mono(
+                  size: 10.5,
+                  height: 1.2,
+                  color: const Color(0xFFFFFFFF),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
 /// 控件让位壳：拖动地图时 220ms 淡出并禁止点击。
 class _ControlsShell extends StatelessWidget {
   const _ControlsShell({required this.hidden, required this.child});
