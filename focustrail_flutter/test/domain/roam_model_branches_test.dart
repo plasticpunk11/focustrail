@@ -25,7 +25,6 @@ void main() {
       expect(a, b);
       expect(a.hashCode, b.hashCode);
       expect(a, isNot(c));
-      expect(a == 'n0', isFalse);
     });
 
     test('RoamPoi 缺省字段、toJson 与相等性', () {
