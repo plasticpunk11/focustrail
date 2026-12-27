@@ -117,8 +117,11 @@ void main() {
       const double stepDeg = 0.0005; // 约 55m
       final List<LatLngPoint> dense = List<LatLngPoint>.generate(
         40,
-        (int i) =>
-            LatLngPoint(lat: 27.0 + i * stepDeg, lng: 114.0, ele: 1000 + i),
+        (int i) => LatLngPoint(
+          lat: 27.0 + i * stepDeg,
+          lng: 114.0,
+          ele: 1000 + i.toDouble(),
+        ),
       );
       expect(isDenseTrack(dense, 2.2), isTrue);
     });
