@@ -205,8 +205,9 @@ void main() {
 
       final Map<String, dynamic> routeRaw =
           (raw['places']! as List<dynamic>).firstWhere(
-            (Object? e) => (e! as Map<String, dynamic>)['scope'] == 'route',
-          ) as Map<String, dynamic>;
+                (Object? e) => (e! as Map<String, dynamic>)['scope'] == 'route',
+              )
+              as Map<String, dynamic>;
       final WorldPlace routePlace = WorldPlace.fromJson(routeRaw);
       expect(WorldPlace.fromJson(routePlace.toJson()), routePlace);
       expect(routePlace.isRoute, isTrue);

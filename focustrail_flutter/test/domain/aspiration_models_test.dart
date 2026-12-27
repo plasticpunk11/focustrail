@@ -195,16 +195,15 @@ void main() {
     });
 
     test('缺省可选字段与 copyWith 清空', () {
-      final WorldPostcardRecord minimal = WorldPostcardRecord.fromJson(
-        <String, dynamic>{
-          'id': 'postcard-2',
-          'routeId': 'r',
-          'trekId': 't',
-          'completionCount': 1,
-          'placeId': 'p',
-          'createdAt': '2026-12-28T08:00:00.000Z',
-        },
-      );
+      final WorldPostcardRecord minimal =
+          WorldPostcardRecord.fromJson(<String, dynamic>{
+            'id': 'postcard-2',
+            'routeId': 'r',
+            'trekId': 't',
+            'completionCount': 1,
+            'placeId': 'p',
+            'createdAt': '2026-12-28T08:00:00.000Z',
+          });
       expect(minimal.eventId, isNull);
       expect(minimal.templateId, isNull);
       expect(minimal.note, isNull);
