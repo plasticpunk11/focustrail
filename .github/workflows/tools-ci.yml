@@ -4,10 +4,12 @@ on:
   push:
     paths:
       - 'tools/**'
+      - 'focustrail_flutter/assets/data/roam/**'
       - '.github/workflows/tools-ci.yml'
   pull_request:
     paths:
       - 'tools/**'
+      - 'focustrail_flutter/assets/data/roam/**'
       - '.github/workflows/tools-ci.yml'
 
 permissions:
@@ -26,3 +28,5 @@ jobs:
         run: node --check tools/*.mjs tools/*.js
       - name: License notices check
         run: node tools/check_licenses.mjs
+      - name: Roam data validation
+        run: node tools/check_roam_data.mjs
