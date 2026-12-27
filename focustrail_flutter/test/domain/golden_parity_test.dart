@@ -267,8 +267,25 @@ void main() {
     test('分析范围/趋势/时段/标签/热力 与 Web 一致', () {
       final Map<String, dynamic> data =
           fixture['analytics'] as Map<String, dynamic>;
+      // fixture 由 Node 侧按 UTC+8 本地时间生成并序列化成 UTC ISO。
+      // 把输入平移到「当前时区解析后等价于 UTC+8」，使对拍不依赖 runner 时区。
+      final Duration zoneShift =
+          const Duration(hours: 8) - anchor.timeZoneOffset;
+      DateTime shifted(DateTime value) => value.add(zoneShift);
+      final DateTime analyticsAnchor = shifted(anchor);
       final List<FocusSession> sessions = (data['sessions'] as List<dynamic>)
-          .map((dynamic e) => FocusSession.fromJson(e as Map<String, dynamic>))
+          .map((dynamic e) {
+            final Map<String, dynamic> json = e! as Map<String, dynamic>;
+            return FocusSession.fromJson(<String, dynamic>{
+              ...json,
+              'startedAt': shifted(
+                DateTime.parse(json['startedAt'] as String),
+              ).toIso8601String(),
+              'endedAt': shifted(
+                DateTime.parse(json['endedAt'] as String),
+              ).toIso8601String(),
+            });
+          })
           .toList();
       final Map<String, int> daily = <String, int>{
         for (final MapEntry<String, dynamic> entry
@@ -296,7 +313,7 @@ void main() {
               sessions,
               range,
               tagFilter,
-              now: anchor,
+              now: analyticsAnchor,
             )
             .map((s) => s.id)
             .toList();
@@ -308,7 +325,7 @@ void main() {
                 dailyMinutesByDate: daily,
                 range: range,
                 tagFilter: tagFilter,
-                now: anchor,
+                now: analyticsAnchor,
               )
               .map((b) => b.toJson())
               .toList(),
@@ -321,7 +338,7 @@ void main() {
                 sessions: sessions,
                 range: range,
                 tagFilter: tagFilter,
-                now: anchor,
+                now: analyticsAnchor,
               )
               .toJson(),
           rangeCase['hourly'],
@@ -341,7 +358,7 @@ void main() {
                 sessions: sessions,
                 focusTags: catalog.focusTags,
                 range: range,
-                now: anchor,
+                now: analyticsAnchor,
               )
               .map((e) => e.toJson())
               .toList(),
@@ -358,7 +375,7 @@ void main() {
           dailyMinutesByDate: daily,
           focusTags: catalog.focusTags,
           tagFilter: caseData['tagFilter'] as String,
-          now: anchor,
+          now: analyticsAnchor,
         );
         expectJson(
           columns
