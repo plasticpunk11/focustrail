@@ -27,7 +27,7 @@
 | 批次 | 状态 | 实测结果 / 剩余 |
 |---|---|---|
 | **B0** | ✅ 完成 | 4 条旧示意线清零：武功山、雨崩由 OSM relation 重建（A/terrarium），格底斯、库拉冈日无可靠真值连同覆盖层、封面、署名、地标、叙事、首页引用一并删除；9 条 ≥3km 跳跃段全部修复；34 条 `route-quality --offline` **0 FAIL / 0 WARN**（maxSeg 58m、比值 0.991–1.014、37222 点、1.65 MB）；`isDenseTrack` + `TrailCatalog.validate()` 几何硬校验已落地；`route-quality.mjs --offline` 已接入 `tools-ci.yml`；Web 数据/索引/版本戳已同步。 |
-| **B1** | ⬜ 未开始 | `tools/route-ingest.mjs`、`tools/import-gpx.mjs`、合成 fixture 单测；25 条 BRouter 单源路线升级为 OSM relation / 官方 GPX + 统一 terrarium DEM；8 条新路线真值预检。 |
+| **B1** | 🟡 工具就位，真值升级待做 | ✅ `route-ingest.mjs`、`import-gpx.mjs`、GCJ-02 偏移守卫、7 项合成 fixture 单测（已接 `tools-ci.yml`），`route-ingest --check` 与 B0 全库一致；⬜ 25 条 BRouter 单源路线升级为 OSM relation / 官方 GPX + 统一 terrarium DEM、8 条新路线真值预检。 |
 | **B2** | ⬜ 未开始 | 前 10 条新路线入库（含至少 1 条 `pro` 恢复三档权益）。 |
 | **B3** | ⬜ 未开始 | 后 10 条新路线入库。 |
 | **B4** | ⬜ 未开始 | 20 条四语言翻译、封面 1080×1350 + credit、搜索索引、contentVersion、首页策划。 |
@@ -316,7 +316,7 @@
   - `node tools/check_web_data.mjs` 通过；`node web/scripts/sync-data.mjs` 后无 diff。
 - 回滚：`git revert`；`routes.json` 从 `tools/.cache/backup/` 恢复。
 
-### B1 管线升级（P1）
+### B1 管线升级（P1）🟡 工具已落地，真值升级待执行
 
 - 范围：`tools/route-ingest.mjs`（拓扑拼接 + GPX 导入 + DEM 采样 + 双约束简化 + provenance/quality 输出）、`tools/route-quality.mjs` 完善、`tools/import-gpx.mjs`；合成 fixture 单测（断点/反向 way/重复 way/环线/GCJ-02 偏移）；`new-route-pipeline.mjs` 标注为历史脚本或收敛到 ingest。
 - 验收：fixture 全通过；对 B0 的 36 条重跑 `route-ingest --check` 输出与现状一致（比值 1.00、maxSeg ≤ 60m）；对 8 条无 relation / 待预检路线完成真值预检（5 条已确认无 OSM relation，需拿官方/授权 GPX；3 条重试 Overpass）并给出结论。

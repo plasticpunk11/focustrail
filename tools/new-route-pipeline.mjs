@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /**
+ * [历史脚本，B1 起由 route-ingest.mjs 取代]
  * 新路线样例流水线：relation 几何优先 → Open-Elevation 补海拔 → 里程/爬升 → 里程碑投影 km。
  * 仅输出草案到 tools/.cache/new-routes/<id>.json，不写 routes.json。
  * 用法：node tools/new-route-pipeline.mjs

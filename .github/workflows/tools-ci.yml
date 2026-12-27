@@ -32,5 +32,7 @@ jobs:
         run: node tools/check_licenses.mjs
       - name: Route geometry quality gate (offline)
         run: node tools/route-quality.mjs --offline
+      - name: Route ingest fixture tests
+        run: node --test tools/route-ingest.test.mjs
       - name: Roam data validation
         run: node tools/check_roam_data.mjs

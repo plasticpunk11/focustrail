@@ -247,7 +247,9 @@ export function roundCoords(points) {
 export function stitchRelation(rel, { connectTol = 5, maxGap = 50, closeTol = 100, excludeRoles = ['approach', 'alternative'], startCoord = null } = {}) {
   const allWays = (rel.members || []).filter((m) => m.type === 'way' && Array.isArray(m.geometry) && m.geometry.length > 1);
   const ways = [];
+  const seenWay = new Set();
   let skippedRole = 0;
+  let skippedDup = 0;
   for (const m of allWays) {
     const role = String(m.role || '').toLowerCase();
     if (excludeRoles.includes(role)) {
@@ -257,6 +259,12 @@ export function stitchRelation(rel, { connectTol = 5, maxGap = 50, closeTol = 10
     let geom = m.geometry.map((q) => ({ lat: q.lat, lng: q.lon ?? q.lng }));
     geom = dedupeConsecutive(geom, 0.01);
     if (geom.length < 2) continue;
+    // 同一几何的重复 way（无论方向）只保留一次
+    const a = `${geom[0].lat.toFixed(5)},${geom[0].lng.toFixed(5)}`;
+    const b = `${geom[geom.length - 1].lat.toFixed(5)},${geom[geom.length - 1].lng.toFixed(5)}`;
+    const sig = a < b ? `${a}|${b}|${geom.length}` : `${b}|${a}|${geom.length}`;
+    if (seenWay.has(sig)) { skippedDup++; continue; }
+    seenWay.add(sig);
     ways.push({ id: m.ref, role, geom, len: pathLengthMeters(geom) });
   }
   const base = { gaps: [], closed: false, usedWays: 0, totalWays: allWays.length, droppedWays: allWays.length, lengthM: 0, points: [] };
@@ -325,7 +333,7 @@ export function stitchRelation(rel, { connectTol = 5, maxGap = 50, closeTol = 10
       cur = best.end === 0 ? best.w.b : best.w.a;
       firstWay = false;
     }
-    return { chain, gaps, used: used.size, lengthM: pathLengthMeters(chain) };
+    return { chain, gaps, used: used.size, usedWays: used, lengthM: pathLengthMeters(chain) };
   }
 
   // 候选起点：奇数度节点（端点/岔口）；若全为偶数度（纯环线）则所有节点
@@ -359,13 +367,25 @@ export function stitchRelation(rel, { connectTol = 5, maxGap = 50, closeTol = 10
     closed = true;
     if (haversine(first, last) > connectTol) chain.push({ lat: first.lat, lng: first.lng });
   }
+  // 断点诊断：未使用且在 chain 端点 500m 内的 way 视为拓扑断链（而非远处支线），
+  // 供 buildFromRelation 拒绝入库；仅记录距离，不自动直线连接。
+  const orphanGaps = [];
+  const ends = [chain[0], chain[chain.length - 1]];
+  for (const w of ways) {
+    if (best.usedWays.has(w)) continue;
+    for (const q of [w.geom[0], w.geom[w.geom.length - 1]]) {
+      const d = Math.min(...ends.map((e) => haversine(e, q)));
+      if (d <= 500) orphanGaps.push({ distM: Math.round(d), from: ends[0], to: q, orphan: true });
+      break;
+    }
+  }
   return {
     points: chain,
-    gaps: best.gaps,
+    gaps: [...best.gaps, ...orphanGaps],
     closed,
     usedWays: best.used,
     totalWays: allWays.length,
-    droppedWays: allWays.length - best.used - skippedRole,
+    droppedWays: allWays.length - best.used - skippedRole - skippedDup,
     lengthM: pathLengthMeters(chain),
   };
 }

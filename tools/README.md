@@ -15,6 +15,9 @@
 | `route-quality.mjs` | 现行（CI） | 离线几何质量门禁（段长/跳跃/里程比/高程/里程碑/预算/契约 v2；`tools-ci.yml`） |
 | `route-geo.mjs` | 现行 | 路线几何公共库（距离、拓扑拼接、双约束简化、统计） |
 | `dem-terrarium.mjs` | 现行 | Mapzen Terrarium DEM 瓦片采样与 5m 迟滞爬升 |
+| `route-ingest.mjs` | 现行（B1） | 入库管线：relation 拓扑拼接 / GPX → 断点拒绝 → 双约束简化 → DEM → provenance/quality；`--check` 复核全库 |
+| `import-gpx.mjs` | 现行（B1） | GPX `trkseg`/`rtept` 解析与段间断点检测 |
+| `route-ingest.test.mjs` | 现行（CI） | 合成 fixture 单测（反向/重复 way、断点、环线、回头弯、GCJ-02 偏移守卫；`tools-ci.yml`） |
 | `verify_routes.mjs` | 按需 | 路线贴合度核查（BRouter 真值对比） |
 | `export_web_data.mjs` | 一次性 | 从旧 Web 源导出静态目录数据到 Flutter `assets/data` |
 | `golden_expectations.mjs` | 一次性 | 生成 Phase 1 对拍基准 `test/fixtures/golden_expectations.json` |
