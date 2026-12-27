@@ -26,7 +26,7 @@ void main() {
   group('RoamEncounterPlanner', () {
     test('按路线边序列吸附 POI，保持 85m 间距与类别多样', () {
       final RoamGraph graph = testRoamGraph();
-      final RoamRoute route = const RoamRoute(
+      const RoamRoute route = RoamRoute(
         id: 'roam:test:plan',
         placeId: 'test',
         seed: 'plan',
@@ -65,7 +65,7 @@ void main() {
 
     test('反向走边时 atM 仍沿路线递增', () {
       final RoamGraph graph = testRoamGraph();
-      final RoamRoute route = const RoamRoute(
+      const RoamRoute route = RoamRoute(
         id: 'roam:test:reverse',
         placeId: 'test',
         seed: 'reverse',
@@ -90,7 +90,7 @@ void main() {
 
     test('没有 POI 的路线返回空列表', () {
       final RoamGraph graph = testRoamGraph();
-      final RoamRoute route = const RoamRoute(
+      const RoamRoute route = RoamRoute(
         id: 'roam:test:empty',
         placeId: 'test',
         seed: 'empty',

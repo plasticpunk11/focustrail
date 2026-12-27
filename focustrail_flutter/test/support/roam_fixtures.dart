@@ -63,17 +63,17 @@ RoamPlace testRoamPlace() => const RoamPlace(
   graphVersion: kRoamGraphVersion,
 );
 
-RoamGraph testRoamGraph() => RoamGraph(
+RoamGraph testRoamGraph() => const RoamGraph(
   placeId: 'test',
   graphVersion: kRoamGraphVersion,
-  nodes: const <RoamNode>[
+  nodes: <RoamNode>[
     RoamNode(id: 'n0', lat: 0, lng: 0),
     RoamNode(id: 'n1', lat: 0, lng: 0.001),
     RoamNode(id: 'n2', lat: 0.001, lng: 0.001),
     RoamNode(id: 'n3', lat: 0.001, lng: 0),
     RoamNode(id: 'n4', lat: 0.002, lng: 0),
   ],
-  edges: const <RoamEdge>[
+  edges: <RoamEdge>[
     RoamEdge(
       id: 'e0',
       fromNodeId: 'n0',
@@ -135,7 +135,7 @@ RoamGraph testRoamGraph() => RoamGraph(
       isDeadEnd: true,
     ),
   ],
-  pois: const <RoamPoi>[
+  pois: <RoamPoi>[
     RoamPoi(
       id: 'p0',
       name: '咖啡店',
@@ -182,5 +182,5 @@ RoamGraph testRoamGraph() => RoamGraph(
       shortLineKey: 'roamShortSight',
     ),
   ],
-  startNodeIds: const <String>['n0', 'n2'],
+  startNodeIds: <String>['n0', 'n2'],
 );

@@ -129,7 +129,7 @@ void main() {
     });
 
     test('RoamEncounterSeed / RoamEncounter / RoamRoute / RoamSession 往返', () {
-      final RoamEncounterSeed seed = const RoamEncounterSeed(
+      const RoamEncounterSeed seed = RoamEncounterSeed(
         poiId: 'p0',
         name: '咖啡店',
         nameEn: 'Cafe',
@@ -159,18 +159,18 @@ void main() {
       );
       expect(encounterRoundTrip, encounter);
 
-      final RoamRoute route = RoamRoute(
+      const RoamRoute route = RoamRoute(
         id: 'roam:test:seed-1',
         placeId: 'test',
         seed: 'seed-1',
         targetM: 500,
-        coordinates: const <LatLngPoint>[
+        coordinates: <LatLngPoint>[
           LatLngPoint(lat: 0, lng: 0, ele: 0),
           LatLngPoint(lat: 0, lng: 0.001, ele: 0),
         ],
         distanceM: 111.2,
-        edgeIds: const <String>['e0'],
-        nodeIds: const <String>['n0', 'n1'],
+        edgeIds: <String>['e0'],
+        nodeIds: <String>['n0', 'n1'],
         encounters: <RoamEncounterSeed>[seed],
         graphVersion: kRoamGraphVersion,
         algorithmVersion: kRoamAlgorithmVersion,
