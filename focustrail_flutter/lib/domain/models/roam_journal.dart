@@ -20,6 +20,7 @@ class RoamJournalSnapshot {
     required this.distanceM,
     required this.durationMinutes,
     required this.timerMode,
+    this.sessionId,
     this.encounters = const <RoamEncounter>[],
     this.routeSnapshotJson,
   });
@@ -40,6 +41,7 @@ class RoamJournalSnapshot {
     distanceM: session.distanceM,
     durationMinutes: session.durationMinutes,
     timerMode: session.timerMode,
+    sessionId: session.id,
     encounters: session.encounters,
     routeSnapshotJson: session.routeSnapshotJson,
   );
@@ -59,6 +61,10 @@ class RoamJournalSnapshot {
           'roamJournal.durationMinutes',
         ),
         timerMode: jsonString(json['timerMode'], 'roamJournal.timerMode'),
+        sessionId: jsonStringOrNull(
+          json['sessionId'],
+          'roamJournal.sessionId',
+        ),
         encounters:
             jsonListOrNull(json['encounters'], 'roamJournal.encounters')
                 ?.map(
@@ -84,6 +90,9 @@ class RoamJournalSnapshot {
   final double distanceM;
   final int durationMinutes;
   final String timerMode;
+
+  /// 对应 `roam_sessions.id`（用于回写 `journalPageId`）。
+  final String? sessionId;
   final List<RoamEncounter> encounters;
   final String? routeSnapshotJson;
 
@@ -98,6 +107,7 @@ class RoamJournalSnapshot {
     'distanceM': distanceM,
     'durationMinutes': durationMinutes,
     'timerMode': timerMode,
+    if (sessionId != null) 'sessionId': sessionId,
     'encounters': encounters.map((RoamEncounter e) => e.toJson()).toList(),
     if (routeSnapshotJson != null) 'routeSnapshotJson': routeSnapshotJson,
   };
@@ -115,6 +125,7 @@ class RoamJournalSnapshot {
       other.distanceM == distanceM &&
       other.durationMinutes == durationMinutes &&
       other.timerMode == timerMode &&
+      other.sessionId == sessionId &&
       deepListEquals(other.encounters, encounters) &&
       other.routeSnapshotJson == routeSnapshotJson;
 
@@ -130,6 +141,7 @@ class RoamJournalSnapshot {
     distanceM,
     durationMinutes,
     timerMode,
+    sessionId,
     encounters,
     routeSnapshotJson,
   ]);

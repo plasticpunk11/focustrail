@@ -74,6 +74,7 @@ class SettlementRoamBottomActions extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: AppButton(
+                    key: const Key('roam-settle-back-home'),
                     label: l10n.roamSettlementBackHome,
                     variant: AppButtonVariant.outline,
                     icon: const Icon(LucideIcons.house, size: 16),

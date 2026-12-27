@@ -40,6 +40,7 @@ class SettlementRoamHeader extends StatelessWidget {
         const SizedBox(height: 10),
         Text(
           l10n.settlementCampHeader(l10n.roamSettlementSubtitle, sessionTag),
+          key: const Key('roam-settle-title'),
           style: AppTextStyles.sans(
             size: 11,
             letterSpacing: 1.2,
@@ -49,6 +50,7 @@ class SettlementRoamHeader extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           placeName,
+          key: const Key('roam-settle-place-name'),
           textAlign: TextAlign.center,
           style: AppTextStyles.editorial(
             size: 24,

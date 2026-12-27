@@ -316,6 +316,16 @@ void main() {
             .cast<String, dynamic>(),
       );
       expect(roundTrip, snapshot);
+      expect(roundTrip.sessionId, 'roam-sess-1');
+    });
+
+    test('RoamSession.copyWith 可回写 journalPageId', () {
+      final RoamSession session = _session();
+      final RoamSession updated = session.copyWith(journalPageId: 'page-1');
+      expect(updated.journalPageId, 'page-1');
+      expect(updated.id, session.id);
+      expect(updated.routeId, session.routeId);
+      expect(updated.encounters, session.encounters);
     });
 
     test('buildRoamJournalTripData 映射路过/轨迹/快照并可 JSON 往返', () {

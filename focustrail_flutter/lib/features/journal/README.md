@@ -29,6 +29,14 @@
 - Golden：`test/features/journal/passport_golden_test.dart`（`@Tags('golden')`）。
 - 手动预览/证据（默认不执行，已打 `manual` tag）：`journal_visual_preview_test.dart`（`JOURNAL_PREVIEW`）、`journal_screen_preview_test.dart`（`JOURNAL_SCREEN_PREVIEW`）、`journal_evidence_capture_test.dart`（`JOURNAL_EVIDENCE`）。
 
+## 漫游手账（M4）
+
+- 领域层：`domain/services/roam_journal_composer.dart`（`RoamJournalComposer`，确定性选句/选路过/槽位替换）、`roam_journal_copy.dart`（领域文案接口，不 import l10n）、`roam_journal_trip_factory.dart`（`buildRoamJournalTripData` 映射为现有 `TripData`）、`domain/models/roam_journal.dart`（`RoamJournalSnapshot`）。
+- 文案适配：`controller/roam_journal_copy_l10n.dart` 从 ARB 构造 `RoamJournalCopy`（每类 3 句，`|` 分隔；四语言 + 伪语言）。
+- 创作台：`JournalStudioController.startWithRoam(RoamSession)` 生成漫游手账并写入 `TripData.roam` 快照；`JournalRenderRef.kind = 'roam'` 携带快照，`JournalComposer.rebuildText/localizeEntry/localizePhoto` 走 `RoamJournalComposer` 重建（不查 `TrailCatalog`）。
+- 沉浸式虚构：允许第一人称体验句，不标注想象；只使用真实 POI 名称/类别，不编造价格、具体人物身份、营业状态/交易事实；用户可在创作台继续编辑。
+- 手账页仍复用 `journal_pages` 表，`tripSnapshotJson` 随 `TripData.toJson()` 保存 `roam` 快照。
+
 ## 常见改动
 
 - 改模板/布局（B8b 已拆）：改对应 `domain/services/journal_templates/<template>.dart`（内容抽取袋在 `journal_content_bag.dart`、几何助手在 `journal_layout_geometry.dart`），分发入口在 `journal_layout_engine.dart`；跑 `test/domain/journal_layout_*` + 画布测试 + golden。
