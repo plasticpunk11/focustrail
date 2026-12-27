@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart' hide Route;
@@ -15,13 +16,21 @@ import '../../../core/widgets/app_spinner.dart';
 import '../../../core/widgets/fullscreen_page.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/catalog.dart';
+import '../../../domain/models/enums.dart';
 import '../../../domain/models/focus_session.dart';
 import '../../../domain/models/focus_tag.dart';
+import '../../../domain/models/roam_graph.dart';
+import '../../../domain/models/roam_place.dart';
+import '../../../domain/models/roam_session.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
+import '../../../domain/services/roam_route_resolver.dart';
+import '../../../domain/services/roam_walk_generator.dart';
 import '../../../domain/support/format.dart';
+import '../../../domain/support/roam_policy.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/l10n/roam_place_copy.dart';
 import '../../../shared/map/trail_map.dart';
 import '../../../shared/overlay/overlay_controller.dart';
 import 'archive_l10n.dart';
@@ -71,7 +80,29 @@ class _TrekReportViewState extends ConsumerState<TrekReportView> {
         break;
       }
     }
-    final Route? route = trek == null ? null : catalog?.routeById(trek.routeId);
+    final RoamRouteRef? roamRef = trek == null
+        ? null
+        : RoamRouteResolver.parse(trek.routeId);
+    final RoamPlace? roamPlace = roamRef == null
+        ? null
+        : ref.watch(roamPlaceByIdProvider(roamRef.placeId));
+    final RoamGraph? roamGraph = roamRef == null
+        ? null
+        : ref.watch(roamGraphProvider(roamRef.placeId));
+    final List<RoamSession> roamSessions = roamRef == null
+        ? const <RoamSession>[]
+        : ref.watch(roamSessionsProvider).valueOrNull ?? const <RoamSession>[];
+    final Route? route = trek == null
+        ? null
+        : roamRef != null
+        ? _resolveRoamRoute(
+            trek: trek,
+            ref: roamRef,
+            place: roamPlace,
+            graph: roamGraph,
+            sessions: roamSessions,
+          )
+        : catalog?.routeById(trek.routeId);
 
     if (catalog == null) {
       return ColoredBox(
@@ -93,8 +124,11 @@ class _TrekReportViewState extends ConsumerState<TrekReportView> {
         .where((FocusSession s) => s.trekId == trek!.id)
         .toList(growable: false);
 
+    final String title = roamPlace == null
+        ? route.name
+        : roamPlaceCopy(l10n, roamPlace).name;
     return FullscreenPage(
-      title: route.name,
+      title: title,
       subtitle: l10n.archiveReportSubtitle,
       onClose: _close,
       child: ListView(
@@ -246,6 +280,59 @@ class _TrekReportViewState extends ConsumerState<TrekReportView> {
         ],
       ),
     );
+  }
+
+  Route? _resolveRoamRoute({
+    required Trek trek,
+    required RoamRouteRef ref,
+    required RoamPlace? place,
+    required RoamGraph? graph,
+    required List<RoamSession> sessions,
+  }) {
+    if (place == null) return null;
+    RoamSession? session;
+    for (final RoamSession item in sessions) {
+      if (item.trekId == trek.id || item.routeId == trek.routeId) {
+        session = item;
+        break;
+      }
+    }
+    RoamRoute? roamRoute;
+    final String? raw = session?.routeSnapshotJson;
+    if (raw != null && raw.isNotEmpty) {
+      try {
+        final Object? decoded = jsonDecode(raw);
+        if (decoded is Map<String, dynamic>) {
+          final RoamRoute parsed = RoamRoute.fromJson(decoded);
+          if (parsed.coordinates.length >= 2) roamRoute = parsed;
+        }
+      } on Object {
+        roamRoute = null;
+      }
+    }
+    if (roamRoute == null && graph != null) {
+      final double targetM = session != null && session.distanceM > 0
+          ? session.distanceM
+          : trek.walkedMeters > 0
+          ? trek.walkedMeters
+          : roamTargetMeters(
+              mode: TimerMode.countdown,
+              durationMinutes: session?.durationMinutes ?? 15,
+              pomoPeriod: session?.durationMinutes ?? 15,
+            );
+      try {
+        roamRoute = const RoamWalkGenerator().generate(
+          place: place,
+          graph: graph,
+          seed: ref.seed,
+          targetM: targetM,
+        );
+      } on Object {
+        roamRoute = null;
+      }
+    }
+    if (roamRoute == null) return null;
+    return RoamRouteResolver.buildRoute(place: place, route: roamRoute);
   }
 
   String _tagName(AppLocalizations l10n, List<FocusTag> tags, String? tagId) {

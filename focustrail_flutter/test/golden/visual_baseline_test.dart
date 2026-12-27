@@ -9,6 +9,7 @@ import 'package:focustrail_flutter/core/theme/design_tokens.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
+import 'package:focustrail_flutter/domain/models/route.dart';
 import 'package:focustrail_flutter/shared/painting/elevation_profile_painter.dart';
 import 'package:focustrail_flutter/shared/painting/share_poster_painter.dart';
 import 'package:material_ui/material_ui.dart';
@@ -133,6 +134,73 @@ void main() {
     await expectLater(
       find.byKey(const ValueKey<String>('poster')),
       matchesGoldenFile('goldens/share_poster_720x960.png'),
+    );
+    image.dispose();
+  });
+
+  testWidgets('漫游分享海报 720×960', (WidgetTester tester) async {
+    final FocusSession session = FocusSession(
+      id: 'sess-roam-golden',
+      trekId: 'trek-roam-golden',
+      routeId: 'roam:paris:seed-golden',
+      startedAt: DateTime(2026, 11, 22, 9).toUtc().toIso8601String(),
+      endedAt: DateTime(2026, 11, 22, 9, 30).toUtc().toIso8601String(),
+      effectiveSeconds: 30 * 60,
+      metersEarned: 3600,
+      pauseSeconds: 0,
+      distractSeconds: 0,
+      distractCount: 0,
+      convertRate: ConvertRate.rate100,
+      tagId: 'tag-work',
+      timerMode: TimerMode.countdown,
+      plannedSeconds: 30 * 60,
+    );
+    final Uint8List bytes = (await tester.runAsync(
+      () => renderSharePosterPng(
+        route: catalog.requireRoute('wugongshan-classic'),
+        session: session,
+        tagName: '漫游',
+        nickname: '漫游者',
+        progressPct: 0,
+        date: DateTime(2026, 11, 22),
+        roam: const RoamPosterData(
+          placeName: '巴黎',
+          placeRegion: '玛黑区 · 塞纳河左岸',
+          walkedMeters: 3600,
+          effectiveSeconds: 1800,
+          encounterCount: 2,
+          encounterLines: <String>[
+            '路过「Café de Flore」，咖啡香从门缝里飘出来，忍不住停下喝了一杯。',
+            '路过「Shakespeare and Company」，在门口翻了几页书。',
+          ],
+          routeCoordinates: <LatLngPoint>[
+            LatLngPoint(lat: 48.8566, lng: 2.3522, ele: 0),
+            LatLngPoint(lat: 48.857, lng: 2.353, ele: 0),
+            LatLngPoint(lat: 48.8575, lng: 2.354, ele: 0),
+          ],
+        ),
+      ),
+    ))!;
+    final ui.Image image = await _decode(tester, bytes);
+    await _setSurface(tester, const Size(720, 960));
+    await tester.pumpWidget(
+      _frame(
+        const Size(720, 960),
+        RepaintBoundary(
+          key: const ValueKey<String>('roam-poster'),
+          child: RawImage(
+            image: image,
+            width: 720,
+            height: 960,
+            fit: BoxFit.fill,
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    await expectLater(
+      find.byKey(const ValueKey<String>('roam-poster')),
+      matchesGoldenFile('goldens/share_poster_roam_720x960.png'),
     );
     image.dispose();
   });

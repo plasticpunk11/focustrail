@@ -13,6 +13,7 @@ import '../../../domain/models/focus_session.dart';
 import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/services/archive_analytics.dart';
+import '../../../domain/services/roam_route_resolver.dart';
 import '../../../domain/support/format.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/overlay/overlay_controller.dart';
@@ -87,9 +88,16 @@ class ArchiveView extends ConsumerWidget {
 
     void openDeparture() {
       if (activeTrek != null) {
-        ref
-            .read(overlayControllerProvider.notifier)
-            .open(DepartureConfigOverlay(routeId: activeTrek.routeId));
+        final RoamRouteRef? roam = RoamRouteResolver.parse(activeTrek.routeId);
+        if (roam != null) {
+          ref
+              .read(overlayControllerProvider.notifier)
+              .open(RoamDepartureConfigOverlay(placeId: roam.placeId));
+        } else {
+          ref
+              .read(overlayControllerProvider.notifier)
+              .open(DepartureConfigOverlay(routeId: activeTrek.routeId));
+        }
       } else {
         context.go(AppTab.explore.path);
       }

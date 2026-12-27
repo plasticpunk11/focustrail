@@ -8,12 +8,21 @@ import '../../../data/providers.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/focus_session.dart';
 import '../../../domain/models/journal_models.dart';
+import '../../../domain/models/roam_catalog.dart';
+import '../../../domain/models/roam_journal.dart';
+import '../../../domain/models/roam_place.dart';
+import '../../../domain/models/roam_session.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/services/journal_generation_copy.dart';
 import '../../../domain/services/journal_layout_engine.dart';
 import '../../../domain/services/journal_store.dart';
 import '../../../domain/services/journal_trip_factory.dart';
+import '../../../domain/services/roam_journal_composer.dart';
+import '../../../domain/services/roam_journal_copy.dart';
+import '../../../domain/services/roam_journal_trip_factory.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/l10n/roam_journal_copy_l10n.dart';
+import '../../../shared/l10n/roam_place_copy.dart';
 import 'journal_generation_copy_l10n.dart';
 import 'journal_studio_state.dart';
 
@@ -123,6 +132,47 @@ class JournalStudioController extends AutoDisposeNotifier<JournalStudioState?> {
     state = JournalStudioState(
       editor: editor,
       // 新建后尚未修改，不应在 Hub 显示“继续草稿”；切换路线则属于编辑。
+      isDirty: mode != JournalStudioMode.create,
+      seed: seed,
+      recentTemplates: <JournalTemplateId>[editor.templateId],
+    );
+    _scheduleDraft();
+  }
+
+  /// 从一次已结算的漫游会话生成漫游手账（独立于官方路线手账叙事）。
+  Future<void> startWithRoam(
+    RoamSession session, {
+    JournalStudioMode mode = JournalStudioMode.create,
+    int? seed,
+  }) async {
+    final RoamCatalog catalog = await ref.read(roamCatalogProvider.future);
+    final RoamPlace? place = catalog.placeById(session.placeId);
+    if (place == null) return;
+    final AppLocalizations l10n = _l10n;
+    final RoamJournalCopy copy = roamJournalCopy(l10n);
+    final RoamPlaceCopy placeCopy = roamPlaceCopy(l10n, place);
+    final RoamJournalDraft draft = const RoamJournalComposer().compose(
+      place: place,
+      session: session,
+      copy: copy,
+      placeName: placeCopy.name,
+    );
+    final TripData trip = buildRoamJournalTripData(
+      place: place,
+      session: session,
+      draft: draft,
+      copy: copy,
+      placeName: placeCopy.name,
+      placeRegion: placeCopy.region,
+    );
+    final JournalEditorSnapshot editor = _generate(
+      trip,
+      JournalTemplateId.routeGuide,
+      0,
+    );
+    _resetHistory();
+    state = JournalStudioState(
+      editor: editor,
       isDirty: mode != JournalStudioMode.create,
       seed: seed,
       recentTemplates: <JournalTemplateId>[editor.templateId],
@@ -593,6 +643,10 @@ class JournalStudioController extends AutoDisposeNotifier<JournalStudioState?> {
       final SavedJournalPage saved = await ref
           .read(journalStoreProvider)
           .savePage(savingEditor, pageId: current.editingPageId);
+      final RoamJournalSnapshot? roam = savingEditor.trip.roam;
+      if (roam != null) {
+        await _linkRoamJournalPage(roam, saved.id);
+      }
       // 等待已经开始的草稿写入结束，避免 clearDraft 后旧请求又写回。
       await _draftWrite;
       JournalStudioState? latest = state;
@@ -627,6 +681,30 @@ class JournalStudioController extends AutoDisposeNotifier<JournalStudioState?> {
         );
       }
       return null;
+    }
+  }
+
+  Future<void> _linkRoamJournalPage(
+    RoamJournalSnapshot roam,
+    String pageId,
+  ) async {
+    try {
+      final store = ref.read(focusStoreProvider);
+      final List<RoamSession> sessions = await store.watchRoamSessions().first;
+      RoamSession? target;
+      for (final RoamSession session in sessions) {
+        final bool matches = roam.sessionId != null
+            ? session.id == roam.sessionId
+            : session.routeId == roam.routeId;
+        if (matches) {
+          target = session;
+          break;
+        }
+      }
+      if (target == null || target.journalPageId == pageId) return;
+      await store.saveRoamSession(target.copyWith(journalPageId: pageId));
+    } on Object {
+      // 回写失败不阻塞手账保存；下次保存会重试。
     }
   }
 

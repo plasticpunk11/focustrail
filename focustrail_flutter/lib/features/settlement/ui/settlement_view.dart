@@ -11,6 +11,7 @@ import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/focus_tag.dart';
+import '../../../domain/models/roam_session.dart';
 import '../../../domain/models/settlement_result.dart';
 import '../../../domain/services/route_progress.dart';
 import '../../../domain/support/format.dart';
@@ -19,6 +20,7 @@ import '../../../shared/overlay/overlay_controller.dart';
 import '../../../shared/painting/export.dart';
 import '../../../shared/painting/poster_actions.dart';
 import '../../../shared/painting/share_poster_painter.dart';
+import 'roam_settlement_view.dart';
 import 'widgets/settlement_bottom_actions.dart';
 import 'widgets/settlement_camp_header.dart';
 import 'widgets/settlement_milestone_card.dart';
@@ -60,6 +62,13 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
     final DesignTokens tokens = context.tokens;
     final AppLocalizations l10n = AppLocalizations.of(context);
     final SettlementResult result = _result;
+    final RoamSession? roamSession = result.roamSession;
+    if (roamSession != null) {
+      return RoamSettlementView(
+        session: roamSession,
+        placeId: roamSession.placeId,
+      );
+    }
     final double progressPct = routeProgressPct(
       metersEarned: result.newWalkedMeters,
       totalMeters: result.route.totalMeters,

@@ -285,7 +285,11 @@ class _HomeViewData {
           treks.fold<double>(0, (double s, Trek t) => s + t.walkedMeters) /
           1000,
       finishedCount: treks
-          .where((Trek t) => t.status == TrekStatus.finished)
+          .where(
+            (Trek t) =>
+                t.status == TrekStatus.finished &&
+                !RoamRouteResolver.isRoamRouteId(t.routeId),
+          )
           .length,
       routeCount: catalog?.routes.length ?? 0,
     );

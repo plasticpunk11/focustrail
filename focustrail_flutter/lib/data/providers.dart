@@ -5,3 +5,4 @@ library;
 
 export 'derived_providers.dart';
 export 'providers_platform.dart';
+export 'roam_journal_request.dart';

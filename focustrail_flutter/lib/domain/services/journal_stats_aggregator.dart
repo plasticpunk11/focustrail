@@ -5,6 +5,7 @@ import '../models/focus_session.dart';
 import '../models/journal_models.dart';
 import '../models/route.dart';
 import '../models/trek.dart';
+import 'roam_route_resolver.dart';
 
 /// Aggregated real activity and persistent creative counters.
 ///
@@ -190,7 +191,8 @@ class JournalStatsAggregator {
       }
 
       final Route? route = routesById[session.routeId];
-      if (route != null &&
+      if (!RoamRouteResolver.isRoamRouteId(session.routeId) &&
+          route != null &&
           _nonNegativeDouble(session.metersEarned) >= route.totalMeters) {
         singleRunRouteDone = true;
       }
@@ -200,7 +202,8 @@ class JournalStatsAggregator {
     double walkedMeters = 0;
     for (final Trek trek in treks) {
       walkedMeters += _nonNegativeDouble(trek.walkedMeters);
-      if (trek.status == TrekStatus.finished) {
+      if (trek.status == TrekStatus.finished &&
+          !RoamRouteResolver.isRoamRouteId(trek.routeId)) {
         finishedPerRoute.update(
           trek.routeId,
           (int count) => count + 1,

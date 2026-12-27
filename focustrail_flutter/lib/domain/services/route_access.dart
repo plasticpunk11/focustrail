@@ -2,6 +2,7 @@ import '../models/enums.dart';
 import '../models/route.dart';
 import '../models/trek.dart';
 import '../support/billing_policy.dart';
+import 'roam_route_resolver.dart';
 import 'trek_progress_engine.dart';
 
 /// 路线可访问性与 trek 查询（多处 UI 共用，避免各自复制 Web 语义）。
@@ -36,8 +37,13 @@ abstract final class RouteAccess {
     return null;
   }
 
+  /// 官方路线完成集合：漫游合成路线（`roam:` 前缀）不计入完成路线数。
   static Set<String> completedRouteIds(List<Trek> treks) => treks
-      .where((Trek trek) => trek.status == TrekStatus.finished)
+      .where(
+        (Trek trek) =>
+            trek.status == TrekStatus.finished &&
+            !RoamRouteResolver.isRoamRouteId(trek.routeId),
+      )
       .map((Trek trek) => trek.routeId)
       .toSet();
 }

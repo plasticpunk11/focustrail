@@ -71,8 +71,13 @@
 - 会话：`sessionsProvider`（经 `archiveSessionsProvider` 读取）
 - 标签：`focusTagsProvider`（经 `archiveTagsProvider` 读取）
 - 当前时间：`clockProvider`
-- 活跃路线：`activeTrekProvider`（空态「开始专注」）
+- 活跃路线：`activeTrekProvider`（空态「开始专注」）；`roam:` 活跃路线打开 `RoamDepartureConfigOverlay(placeId: ...)`，不走 `DepartureConfigOverlay`
 - 地图样式与设置不再参与本页。
+
+## 漫游（M4）
+
+- `TrekReportView` 对 `roam:` 路线通过 `RoamRouteResolver` + `roamSessionsProvider` 重建合成路线（版本变化用 `routeSnapshotJson` 兜底）；归档列表/完成路线统计过滤 `roam:`。
+- 漫游会话计入专注时长/里程/连续天数，不计入完成路线数。
 
 ## 已知偏差
 

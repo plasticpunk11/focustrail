@@ -9,11 +9,11 @@ import '../features/explore/ui/route_detail_sheet.dart';
 import '../features/focus_session/ui/departure_config_sheet.dart';
 import '../features/focus_session/ui/focus_session_view.dart';
 import '../features/focus_session/ui/roam_departure_config_sheet.dart';
-import '../features/focus_session/ui/roam_settle_placeholder_view.dart';
 import '../features/party/ui/party_create_sheet.dart';
 import '../features/party/ui/party_settle_view.dart';
 import '../features/party/ui/party_waiting_view.dart';
 import '../features/settings/ui/settings_view.dart';
+import '../features/settlement/ui/roam_settlement_view.dart';
 import '../features/settlement/ui/settlement_view.dart';
 import '../features/store/ui/store_view.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -104,7 +104,7 @@ class OverlayHost extends ConsumerWidget {
           roamGraph: ref.watch(roamGraphProvider(spec.placeId)),
         );
       case RoamSettleOverlay(:final session, :final String placeId):
-        return RoamSettlePlaceholderView(
+        return RoamSettlementView(
           key: ValueKey<String>('roam-settle-${session.id}'),
           session: session,
           placeId: placeId,

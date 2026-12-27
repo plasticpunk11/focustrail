@@ -4734,4 +4734,193 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get roamShortCulture => '劇場の入口にポスター';
+
+  @override
+  String roamJournalTitle(String place) {
+    return '$place · あてもなく少し歩いた';
+  }
+
+  @override
+  String roamJournalOpening(String timeOfDay, String place) {
+    return '目的地も、急ぐ道もない。$timeOfDay、$placeから路地をゆっくり歩き出す。';
+  }
+
+  @override
+  String roamJournalClosing1(String place) {
+    return '急がないでいると、$placeは小さなディテールを返してくれる。';
+  }
+
+  @override
+  String roamJournalClosing2(String timeOfDay) {
+    return '歩いているうちに、$timeOfDayの風もゆっくりになった。';
+  }
+
+  @override
+  String roamJournalClosing3(String weather) {
+    return '次は$weatherの中をまた歩いてみたい。';
+  }
+
+  @override
+  String get roamJournalClosing4 => '目的地がなければ、角の一つまでやさしく見える。';
+
+  @override
+  String get roamJournalNoEncounters => '今回は特に書き留めることもなく、ただゆっくり歩いた。';
+
+  @override
+  String get roamJournalHighlightsTitle => '通りがかり';
+
+  @override
+  String roamJournalRouteDistance(String km) {
+    return '$km km 歩いた';
+  }
+
+  @override
+  String roamJournalTotalDistance(String km, int count) {
+    return '$km km 歩いた · $count か所を通りがかり';
+  }
+
+  @override
+  String roamJournalTicketTitle(String region) {
+    return '$region · ローム';
+  }
+
+  @override
+  String get roamJournalTimeMorning => '早朝';
+
+  @override
+  String get roamJournalTimeAfternoon => '午後';
+
+  @override
+  String get roamJournalTimeEvening => '夕暮れ';
+
+  @override
+  String get roamJournalTimeNight => '夜';
+
+  @override
+  String get roamJournalWeatherDefault => 'そよ風';
+
+  @override
+  String roamJournalEncounterCafe(String name) {
+    return '「$name」を通りがかり、ドアの隙間からコーヒーの香りが漂ってきて、つい一杯飲んでいった。|「$name」を通りがかり、温かいコーヒーを頼んで窓際でぼんやりした。|「$name」を通りがかり、焙煎豆の香りが路地の先までついてきた。';
+  }
+
+  @override
+  String roamJournalEncounterBakery(String name) {
+    return '「$name」を通りがかり、焼きたてのパンの香りに足が止まった。|「$name」を通りがかり、クロワッサンを一つ買って歩きながら食べた。|「$name」を通りがかり、ショーケースのパンはまだ湯気を立てていた。';
+  }
+
+  @override
+  String roamJournalEncounterBookshop(String name) {
+    return '「$name」を通りがかり、入口で数ページめくって次に来る本をメモした。|「$name」を通りがかり、古い紙の匂いに歩調がゆるんだ。|「$name」を通りがかり、つい中を一回りして、出てきたら光がやわらかくなっていた。';
+  }
+
+  @override
+  String roamJournalEncounterSight(String name) {
+    return '「$name」を通りがかり、しばらく立ち止まって景色を心にしまった。|「$name」を通りがかり、風に裾を揺らされて、つい二度見した。|「$name」を通りがかり、光がちょうどよくて呼吸までゆっくりになった。';
+  }
+
+  @override
+  String roamJournalEncounterHeritage(String name) {
+    return '「$name」を通りがかり、古い建物の軒先を見上げた。|「$name」を通りがかり、壁の光と影に足を止めた。|「$name」を通りがかり、昔ここがどんなだったか想像した。';
+  }
+
+  @override
+  String roamJournalEncounterMuseum(String name) {
+    return '「$name」を通りがかり、入口の展覧会案内を見て次に来る展示をメモした。|「$name」を通りがかり、石段と玄関に静けさが漂っていた。|「$name」を通りがかり、階段に少し座った。';
+  }
+
+  @override
+  String roamJournalEncounterPark(String name) {
+    return '「$name」を通りがかり、木漏れ日が小道に落ちて、足取りが軽くなった。|「$name」を通りがかり、ベンチで少し休んだ。|「$name」を通りがかり、風に草木の匂いが混じっていた。';
+  }
+
+  @override
+  String roamJournalEncounterFood(String name) {
+    return '「$name」を通りがかり、窓から料理の香りが漂ってきた。|「$name」を通りがかり、入口の黒板に今日のメニューが書いてあった。|「$name」を通りがかり、つい歩調をゆるめた。';
+  }
+
+  @override
+  String roamJournalEncounterBar(String name) {
+    return '「$name」を通りがかり、入口の灯りはもう点いていた。|「$name」を通りがかり、中から小さな笑い声が聞こえた。|「$name」を通りがかり、次に来たい時間をメモした。';
+  }
+
+  @override
+  String roamJournalEncounterSweets(String name) {
+    return '「$name」を通りがかり、ショーケースの甘いものが足を止めさせた。|「$name」を通りがかり、小さなケーキを一つ買って、甘さが舌に残った。|「$name」を通りがかり、空気がクリームの香りでいっぱいだった。';
+  }
+
+  @override
+  String roamJournalEncounterShop(String name) {
+    return '「$name」を通りがかり、ショーケースの小さな雑貨をしばらく眺めた。|「$name」を通りがかり、ドアを開けて中をのぞいた。|「$name」を通りがかり、入口の風鈴が鳴った。';
+  }
+
+  @override
+  String roamJournalEncounterCulture(String name) {
+    return '「$name」を通りがかり、入口のポスターに今夜の公演と書いてあった。|「$name」を通りがかり、幕が上がる様子を想像した。|「$name」を通りがかり、階段にしばらく立っていた。';
+  }
+
+  @override
+  String roamSettlementTitle(String place) {
+    return '$place · ローム決算';
+  }
+
+  @override
+  String get roamSettlementSubtitle => 'ローム決算';
+
+  @override
+  String get roamSettlementEncounters => '通りがかり';
+
+  @override
+  String roamSettlementEncounterCount(int count) {
+    return '$count か所を通りがかり';
+  }
+
+  @override
+  String get roamSettlementAgain => 'もう一度ローム';
+
+  @override
+  String get roamSettlementViewJournal => '旅記を見る';
+
+  @override
+  String get roamSettlementBackHome => 'ホームへ戻る';
+
+  @override
+  String get roamSettlementWalked => '歩いた距離';
+
+  @override
+  String get roamSettlementFocus => '集中時間';
+
+  @override
+  String get roamSettlementNoEncounters => '今回は特に書き留めることもなく、ただゆっくり歩いた。';
+
+  @override
+  String get roamSettlementJournalPreviewTitle => 'ローム旅記';
+
+  @override
+  String roamSettlementShareText(String place, int count) {
+    return '$placeをあてもなく少し歩いて、$count か所を通りがかった。';
+  }
+
+  @override
+  String roamSettlementPosterTitle(String place) {
+    return '$placeをローム';
+  }
+
+  @override
+  String get roamSettlementPosterMeta => '目的地なし · 実際の街を歩く';
+
+  @override
+  String roamSettlementPosterWalked(String km) {
+    return '$km km 歩いた';
+  }
+
+  @override
+  String roamSettlementPosterEncounters(int count) {
+    return '$count か所を通りがかり';
+  }
+
+  @override
+  String roamSettlementPosterFocus(int minutes) {
+    return '集中 $minutes 分';
+  }
 }

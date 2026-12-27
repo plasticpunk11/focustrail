@@ -1,6 +1,7 @@
 import 'enums.dart';
 import 'equality.dart';
 import 'json_utils.dart';
+import 'roam_journal.dart';
 
 /// 手账逻辑画布宽高（px），与 wandernote 源一致。
 const double kJournalCanvasWidth = 420;
@@ -458,6 +459,7 @@ class TripData {
     required this.ticketTitle,
     required this.ticketNo,
     required this.photos,
+    this.roam,
   });
 
   factory TripData.fromJson(Map<String, dynamic> json) => TripData(
@@ -514,6 +516,9 @@ class TripData {
           (Object? e) => JournalTripPhoto.fromJson(jsonMap(e, 'trip.photos[]')),
         )
         .toList(growable: false),
+    roam: json['roam'] == null
+        ? null
+        : RoamJournalSnapshot.fromJson(jsonMap(json['roam'], 'trip.roam')),
   );
 
   final String id;
@@ -542,6 +547,9 @@ class TripData {
   final String ticketNo;
   final List<JournalTripPhoto> photos;
 
+  /// 漫游手账快照；普通路线手账为 null。
+  final RoamJournalSnapshot? roam;
+
   @override
   bool operator ==(Object other) =>
       other is TripData &&
@@ -569,7 +577,8 @@ class TripData {
       other.tornNote == tornNote &&
       other.ticketTitle == ticketTitle &&
       other.ticketNo == ticketNo &&
-      deepListEquals<JournalTripPhoto>(other.photos, photos);
+      deepListEquals<JournalTripPhoto>(other.photos, photos) &&
+      other.roam == roam;
 
   @override
   int get hashCode => deepHash(<Object?>[
@@ -598,6 +607,7 @@ class TripData {
     ticketTitle,
     ticketNo,
     photos,
+    roam,
   ]);
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -626,6 +636,7 @@ class TripData {
     'ticketTitle': ticketTitle,
     'ticketNo': ticketNo,
     'photos': photos.map((JournalTripPhoto e) => e.toJson()).toList(),
+    if (roam != null) 'roam': roam!.toJson(),
   };
 }
 

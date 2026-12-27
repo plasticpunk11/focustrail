@@ -4888,4 +4888,196 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roamShortCulture => 'Posters outside the theatre';
+
+  @override
+  String roamJournalTitle(String place) {
+    return '$place · A little aimless wander';
+  }
+
+  @override
+  String roamJournalOpening(String timeOfDay, String place) {
+    return 'No destination, no road to rush. $timeOfDay, set out from $place and follow the lanes at an easy pace.';
+  }
+
+  @override
+  String roamJournalClosing1(String place) {
+    return 'When you stop rushing, $place hands its small details back to you.';
+  }
+
+  @override
+  String roamJournalClosing2(String timeOfDay) {
+    return 'Somewhere along the way, the $timeOfDay breeze slowed down with you.';
+  }
+
+  @override
+  String roamJournalClosing3(String weather) {
+    return 'Next time, I\'d like to walk this way again in the $weather.';
+  }
+
+  @override
+  String get roamJournalClosing4 =>
+      'Without a destination, even the corners feel gentle.';
+
+  @override
+  String get roamJournalNoEncounters =>
+      'Nothing in particular to note this time — just a slow walk.';
+
+  @override
+  String get roamJournalHighlightsTitle => 'Passed by';
+
+  @override
+  String roamJournalRouteDistance(String km) {
+    return 'Wandered $km km';
+  }
+
+  @override
+  String roamJournalTotalDistance(String km, int count) {
+    return 'Wandered $km km · $count places passed';
+  }
+
+  @override
+  String roamJournalTicketTitle(String region) {
+    return '$region · Roam';
+  }
+
+  @override
+  String get roamJournalTimeMorning => 'In the early morning';
+
+  @override
+  String get roamJournalTimeAfternoon => 'In the afternoon';
+
+  @override
+  String get roamJournalTimeEvening => 'At dusk';
+
+  @override
+  String get roamJournalTimeNight => 'At night';
+
+  @override
+  String get roamJournalWeatherDefault => 'a light breeze';
+
+  @override
+  String roamJournalEncounterCafe(String name) {
+    return 'Passed 「$name」, coffee drifting through the doorway — I couldn\'t help stopping for a cup.|Passed 「$name」, stepped in for a hot coffee and watched the street from the window.|Passed 「$name」, the smell of roasted beans followed me down the lane.';
+  }
+
+  @override
+  String roamJournalEncounterBakery(String name) {
+    return 'Passed 「$name」, the scent of fresh bread made me slow down.|Passed 「$name」, bought a croissant and ate it on the way.|Passed 「$name」, the loaves in the window were still warm.';
+  }
+
+  @override
+  String roamJournalEncounterBookshop(String name) {
+    return 'Passed 「$name」, flipped through a few pages at the door and noted a title for next time.|Passed 「$name」, the smell of old paper made me slow my steps.|Passed 「$name」, wandered in for a look and came out into softer light.';
+  }
+
+  @override
+  String roamJournalEncounterSight(String name) {
+    return 'Passed 「$name」, stood for a while and tucked the view away.|Passed 「$name」, the wind lifted my hem and I looked twice.|Passed 「$name」, the light was just right and even my breathing slowed.';
+  }
+
+  @override
+  String roamJournalEncounterHeritage(String name) {
+    return 'Passed 「$name」, looked up at the old eaves.|Passed 「$name」, the light and shadow on the wall made me pause.|Passed 「$name」, wondered what this place looked like long ago.';
+  }
+
+  @override
+  String roamJournalEncounterMuseum(String name) {
+    return 'Passed 「$name」, checked the exhibition board and noted one for next time.|Passed 「$name」, the stone steps and portico felt quiet.|Passed 「$name」, sat on the steps for a moment.';
+  }
+
+  @override
+  String roamJournalEncounterPark(String name) {
+    return 'Passed 「$name」, tree shadows fell across the path and my steps went light.|Passed 「$name」, rested on a bench for a while.|Passed 「$name」, the breeze carried the smell of leaves.';
+  }
+
+  @override
+  String roamJournalEncounterFood(String name) {
+    return 'Passed 「$name」, the smell of cooking drifted out the window.|Passed 「$name」, a chalkboard by the door listed today\'s dishes.|Passed 「$name」, I couldn\'t help slowing down.';
+  }
+
+  @override
+  String roamJournalEncounterBar(String name) {
+    return 'Passed 「$name」, the lights by the door were already on.|Passed 「$name」, heard soft laughter from inside.|Passed 「$name」, noted a time to come back.';
+  }
+
+  @override
+  String roamJournalEncounterSweets(String name) {
+    return 'Passed 「$name」, the pastries in the window made me stop.|Passed 「$name」, bought a small cake and let the sweetness linger.|Passed 「$name」, the air smelled of cream.';
+  }
+
+  @override
+  String roamJournalEncounterShop(String name) {
+    return 'Passed 「$name」, the little things in the window held my gaze.|Passed 「$name」, pushed the door open and browsed a while.|Passed 「$name」, a wind chime rang by the door.';
+  }
+
+  @override
+  String roamJournalEncounterCulture(String name) {
+    return 'Passed 「$name」, a poster by the door announced tonight\'s show.|Passed 「$name」, imagined the curtain going up.|Passed 「$name」, stood on the steps for a moment.';
+  }
+
+  @override
+  String roamSettlementTitle(String place) {
+    return '$place · Roam summary';
+  }
+
+  @override
+  String get roamSettlementSubtitle => 'Roam summary';
+
+  @override
+  String get roamSettlementEncounters => 'Passed by';
+
+  @override
+  String roamSettlementEncounterCount(int count) {
+    return '$count places passed';
+  }
+
+  @override
+  String get roamSettlementAgain => 'Roam again';
+
+  @override
+  String get roamSettlementViewJournal => 'View journal';
+
+  @override
+  String get roamSettlementBackHome => 'Back home';
+
+  @override
+  String get roamSettlementWalked => 'Wandered';
+
+  @override
+  String get roamSettlementFocus => 'Focus time';
+
+  @override
+  String get roamSettlementNoEncounters =>
+      'Nothing in particular to note this time — just a slow walk.';
+
+  @override
+  String get roamSettlementJournalPreviewTitle => 'Roam journal';
+
+  @override
+  String roamSettlementShareText(String place, int count) {
+    return 'I wandered around $place with no destination and passed $count places.';
+  }
+
+  @override
+  String roamSettlementPosterTitle(String place) {
+    return 'Roaming $place';
+  }
+
+  @override
+  String get roamSettlementPosterMeta => 'No destination · Real streets';
+
+  @override
+  String roamSettlementPosterWalked(String km) {
+    return 'Wandered $km km';
+  }
+
+  @override
+  String roamSettlementPosterEncounters(int count) {
+    return '$count places passed';
+  }
+
+  @override
+  String roamSettlementPosterFocus(int minutes) {
+    return '$minutes min focus';
+  }
 }
