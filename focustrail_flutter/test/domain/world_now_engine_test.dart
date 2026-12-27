@@ -375,5 +375,84 @@ void main() {
       );
       expect(engine.postcardFromRecord(record), isNull);
     });
+
+    test('记录缺 eventId / frontText 时回退事件与模板，route 可缺省', () {
+      const WorldPostcardRecord record = WorldPostcardRecord(
+        id: 'p3',
+        routeId: 'wugongshan-classic',
+        trekId: 't3',
+        completionCount: 1,
+        placeId: 'alaska',
+        effectiveSeconds: 1800,
+        createdAt: '2026-01-15T18:00:00.000Z',
+      );
+      final WorldPostcardData? restored = engine.postcardFromRecord(record);
+      expect(restored, isNotNull);
+      expect(restored!.event?.id, 'alaska-cod-run');
+      expect(restored.routeName, 'wugongshan-classic');
+      expect(restored.distanceKm, 0);
+      expect(restored.minutes, 30);
+      expect(restored.frontText, contains('7.5'));
+    });
+
+    test('记录 eventId 未知时回退按当地时段选事件', () {
+      const WorldPostcardRecord record = WorldPostcardRecord(
+        id: 'p4',
+        routeId: 'r',
+        trekId: 't',
+        completionCount: 1,
+        placeId: 'alaska',
+        eventId: 'missing-event',
+        effectiveSeconds: 600,
+        createdAt: '2026-01-15T18:00:00.000Z',
+      );
+      final WorldPostcardData? restored = engine.postcardFromRecord(record);
+      expect(restored?.event?.id, 'alaska-cod-run');
+    });
+
+    test('仅路线沿途地点时按完成次数在沿途地点中轮换', () {
+      final WorldPlace routePlace = catalog.worldNow
+          .routePlacesFor('wugongshan-classic')
+          .first;
+      final WorldNowCatalog routeOnly = WorldNowCatalog(
+        places: <WorldPlace>[routePlace],
+        almanac: <WorldAlmanacEvent>[
+          WorldAlmanacEvent(
+            id: 'route-event',
+            placeId: routePlace.id,
+            months: const <int>[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            dayparts: const <String>['dawn', 'day', 'dusk', 'night'],
+            title: '沿途事件',
+            line: '沿途事件文案',
+            kind: 'vista',
+            sourceNote: '时令',
+          ),
+        ],
+        templates: catalog.worldNow.templates,
+        encouragements: catalog.worldNow.encouragements,
+      );
+      final TrailCatalog routeOnlyCatalog = TrailCatalog(
+        routes: catalog.routes,
+        focusTags: catalog.focusTags,
+        narratives: catalog.narratives,
+        landmarks: catalog.landmarks,
+        regionPresets: catalog.regionPresets,
+        routeShortPlaceLabels: catalog.routeShortPlaceLabels,
+        dayparts: catalog.dayparts,
+        genericSegments: catalog.genericSegments,
+        worldNow: routeOnly,
+      );
+      final WorldNowEngine routeOnlyEngine = WorldNowEngine(
+        catalog: routeOnlyCatalog,
+      );
+      final WorldPostcardData? data = routeOnlyEngine.postcardFor(
+        completedAt: DateTime.utc(2026, 1, 15, 18),
+        effectiveSeconds: 600,
+        route: catalog.requireRoute('wugongshan-classic'),
+        completionCount: 5,
+      );
+      expect(data, isNotNull);
+      expect(data!.place.id, routePlace.id);
+    });
   });
 }
