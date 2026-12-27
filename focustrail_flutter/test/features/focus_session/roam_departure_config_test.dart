@@ -6,6 +6,7 @@ import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/roam_catalog.dart';
 import 'package:focustrail_flutter/domain/models/roam_graph.dart';
 import 'package:focustrail_flutter/domain/models/roam_place.dart';
+import 'package:focustrail_flutter/features/focus_session/ui/focus_session_view.dart';
 import 'package:focustrail_flutter/shared/overlay/overlay_controller.dart';
 
 import '../../helpers/app_harness.dart';
@@ -106,7 +107,8 @@ void main() {
       tester,
       () => container.read(overlayControllerProvider).top is RoamSessionOverlay,
     );
-    await tester.pumpAndSettle();
+    // 等 task 覆盖层入场动画结束（周期计时器在跑，不能用 pumpAndSettle）。
+    await tester.pump(const Duration(milliseconds: 700));
 
     final AppOverlay? top = container.read(overlayControllerProvider).top;
     expect(top, isA<RoamSessionOverlay>());
@@ -120,13 +122,28 @@ void main() {
     expect(overlay.spec.targetMeters, closeTo(3600, 1e-6));
     expect(overlay.spec.encounters, isNotEmpty);
 
-    // 占位视图展示已生成的漫游规格。
-    expect(find.byKey(const Key('roam-session-place-name')), findsOneWidget);
+    // M3 漫游专注页：地点名 + 漫游中 + 已漫游里程；无终点/进度/剩余里程。
+    expect(find.byType(FocusSessionView), findsOneWidget);
     expect(find.text('巴黎'), findsWidgets);
-    expect(find.text('漫游会话已就绪'), findsOneWidget);
-    expect(find.textContaining('roam:paris:'), findsOneWidget);
+    expect(find.text('漫游中'), findsWidgets);
+    expect(find.byKey(const Key('roam-walked-distance')), findsOneWidget);
+    expect(find.textContaining('下一站'), findsNothing);
+    expect(find.textContaining('终点'), findsNothing);
+    expect(find.textContaining('剩余'), findsNothing);
 
-    await tester.tap(find.byKey(const Key('roam-session-done')));
+    await tester.tap(find.byKey(const Key('focus-end')));
+    await tester.pump();
+    expect(find.text('结束这次漫游？'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('focus-settle-confirm')));
+    await _pumpUntil(
+      tester,
+      () => container.read(overlayControllerProvider).top is RoamSettleOverlay,
+    );
+    await tester.pump();
+    expect(find.byKey(const Key('roam-settle-title')), findsOneWidget);
+    expect(find.byKey(const Key('roam-settle-place-name')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('roam-settle-back-home')));
     await tester.pumpAndSettle();
     expect(container.read(overlayControllerProvider).isEmpty, isTrue);
 
@@ -161,7 +178,7 @@ void main() {
       tester,
       () => container.read(overlayControllerProvider).top is RoamSessionOverlay,
     );
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 700));
 
     final RoamSessionOverlay overlay =
         container.read(overlayControllerProvider).top! as RoamSessionOverlay;
@@ -169,8 +186,10 @@ void main() {
     expect(overlay.spec.config.timerMode, TimerMode.countup);
     expect(overlay.spec.config.durationMinutes, 90);
     expect(overlay.spec.targetMeters, closeTo(10800, 1e-6));
+    expect(find.byType(FocusSessionView), findsOneWidget);
+    expect(find.textContaining('正计时 · 上限 90 分钟'), findsWidgets);
 
-    await tester.tap(find.byKey(const Key('roam-session-close')));
+    container.read(overlayControllerProvider.notifier).closeAll();
     await tester.pumpAndSettle();
     expect(container.read(overlayControllerProvider).isEmpty, isTrue);
 

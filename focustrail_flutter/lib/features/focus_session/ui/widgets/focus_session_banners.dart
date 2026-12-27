@@ -119,12 +119,16 @@ class FocusSessionTargetPrompt extends StatelessWidget {
     required this.onContinue,
     required this.onSettle,
     required this.tokens,
+    this.roam = false,
   });
 
   final int minutes;
   final VoidCallback onContinue;
   final VoidCallback onSettle;
   final DesignTokens tokens;
+
+  /// 漫游模式：到点提示可继续/结束，不出现「扎营/结算」语义。
+  final bool roam;
 
   @override
   Widget build(BuildContext context) {
@@ -141,7 +145,9 @@ class FocusSessionTargetPrompt extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Text(
-            l10n.focusSessionTargetReached(minutes),
+            roam
+                ? l10n.roamTargetReached(minutes)
+                : l10n.focusSessionTargetReached(minutes),
             style: AppTextStyles.sans(
               size: 12,
               weight: FontWeight.w600,
@@ -150,7 +156,7 @@ class FocusSessionTargetPrompt extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            l10n.focusSessionTargetPrompt,
+            roam ? l10n.roamTargetPrompt : l10n.focusSessionTargetPrompt,
             style: AppTextStyles.sans(
               size: 11,
               height: 1.5,
@@ -162,7 +168,9 @@ class FocusSessionTargetPrompt extends StatelessWidget {
             children: <Widget>[
               Expanded(
                 child: AppButton(
-                  label: l10n.focusSessionContinueOvertime,
+                  label: roam
+                      ? l10n.roamContinue
+                      : l10n.focusSessionContinueOvertime,
                   variant: AppButtonVariant.outline,
                   height: 36,
                   expand: true,
@@ -173,7 +181,9 @@ class FocusSessionTargetPrompt extends StatelessWidget {
               Expanded(
                 child: AppButton(
                   key: const Key('focus-settle'),
-                  label: l10n.focusSessionCampAndSettle,
+                  label: roam
+                      ? l10n.roamEndConfirm
+                      : l10n.focusSessionCampAndSettle,
                   height: 36,
                   expand: true,
                   onPressed: onSettle,

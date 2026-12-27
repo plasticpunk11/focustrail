@@ -26,6 +26,7 @@ extension _TrailMapOffline on _TrailMapState {
                   completedRouteIds: widget.completedRouteIds,
                   selectedRouteId: widget.selectedRouteId,
                   teammates: widget.teammates,
+                  roamMode: widget.roamMode,
                   palette: palette,
                   // 离线示意背景 = 底图陆地色（Storybook 羊皮纸），
                   // 深色主题下也不会出现深底 + 暖色轨迹的可读性反转。
@@ -114,6 +115,7 @@ class _OfflineTrailMapPainter extends CustomPainter {
     required this.grid,
     this.teammates = const <TrailTeammate>[],
     this.bounds,
+    this.roamMode = false,
   });
 
   final TrailMapMode mode;
@@ -122,6 +124,7 @@ class _OfflineTrailMapPainter extends CustomPainter {
   final double walkedMeters;
   final Set<String> completedRouteIds;
   final String? selectedRouteId;
+  final bool roamMode;
   final TrailPalette palette;
   final Color background;
   final Color grid;
@@ -208,6 +211,26 @@ class _OfflineTrailMapPainter extends CustomPainter {
       single.distanceKm,
     );
     final SplitTrack split = splitTrackAtMeters(track, walkedMeters);
+
+    if (roamMode) {
+      // 漫游：只画已走轨迹（不画底图路线 / 剩余虚线 / 里程碑）。
+      if (split.walked.length >= 2) {
+        final Path walkedPath = _pathOf(
+          split.walked.map(
+            (List<double> pair) =>
+                project(LatLngPoint(lat: pair[0], lng: pair[1], ele: 0)),
+          ),
+        );
+        canvas.drawPath(walkedPath, casingPaint);
+        canvas.drawPath(walkedPath, primaryPaint);
+      }
+      final TrackPosition hiker = getPositionAtMeters(track, walkedMeters);
+      _drawHiker(
+        canvas,
+        project(LatLngPoint(lat: hiker.lat, lng: hiker.lng, ele: 0)),
+      );
+      return;
+    }
 
     canvas.drawPath(_pathOf(single.coordinates.map(project)), casingPaint);
     if (split.remaining.length >= 2) {
@@ -379,6 +402,7 @@ class _OfflineTrailMapPainter extends CustomPainter {
   @override
   bool shouldRepaint(_OfflineTrailMapPainter oldDelegate) =>
       oldDelegate.mode != mode ||
+      oldDelegate.roamMode != roamMode ||
       oldDelegate.routes != routes ||
       oldDelegate.route != route ||
       oldDelegate.walkedMeters != walkedMeters ||

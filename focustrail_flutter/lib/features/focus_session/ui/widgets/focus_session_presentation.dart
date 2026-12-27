@@ -4,12 +4,14 @@ import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/departure_config.dart';
 import '../../../../domain/models/enums.dart';
 import '../../../../domain/models/milestone.dart';
+import '../../../../domain/models/roam_session_spec.dart';
 import '../../../../domain/models/route.dart';
 import '../../../../domain/models/trek.dart';
 import '../../../../domain/services/narrative_engine.dart';
 import '../../../../domain/services/track_geometry.dart';
 import '../../../../domain/support/format.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../../shared/l10n/roam_place_copy.dart';
 import '../../controller/focus_session_controller.dart';
 
 /// 专注会话的一次性展示派生值。
@@ -39,16 +41,20 @@ class FocusSessionPresentation {
     required DepartureConfig config,
     required bool isParty,
     required AppLocalizations l10n,
+    RoamSessionSpec? roamSpec,
   }) {
-    final Trek? baseTrek = _findBaseTrek(treks, route.id);
-    final double baseWalkedMeters = isParty ? 0 : (baseTrek?.walkedMeters ?? 0);
+    final bool isRoam = roamSpec != null;
+    final Trek? baseTrek = isRoam ? null : _findBaseTrek(treks, route.id);
+    final double baseWalkedMeters = isParty || isRoam
+        ? 0
+        : (baseTrek?.walkedMeters ?? 0);
     final double sessionMeters = state.sessionMeters;
     final double totalRouteMeters = route.totalMeters;
-    final double currentWalkedMeters = math.min(
-      totalRouteMeters,
-      baseWalkedMeters + sessionMeters,
-    );
-    final double progressPct = totalRouteMeters <= 0
+    // 漫游无终点：不 clamp 已走里程，不计算进度/剩余里程/下一站。
+    final double currentWalkedMeters = isRoam
+        ? sessionMeters
+        : math.min(totalRouteMeters, baseWalkedMeters + sessionMeters);
+    final double progressPct = isRoam || totalRouteMeters <= 0
         ? 0
         : math.min(100.0, currentWalkedMeters / totalRouteMeters * 100);
     final CumulativeTrack track = buildCumulativeTrack(
@@ -64,11 +70,13 @@ class FocusSessionPresentation {
       currentWalkedMeters,
       totalRouteMeters,
     );
-    final String weather = narrative.weatherForRouteElevation(
-      route.id,
-      position.ele,
-      segmentIndex,
-    );
+    final String weather = isRoam
+        ? l10n.roamWeatherFallback
+        : narrative.weatherForRouteElevation(
+            route.id,
+            position.ele,
+            segmentIndex,
+          );
     final int targetSeconds = config.durationMinutes * 60;
     final bool isOvertime =
         config.timerMode == TimerMode.countdown &&
@@ -86,7 +94,8 @@ class FocusSessionPresentation {
         isOvertime
             ? l10n.focusSessionOvertime
             : l10n.focusSessionTargetMode(config.durationMinutes),
-      TimerMode.countup => l10n.focusSessionCountupMode,
+      TimerMode.countup =>
+        isRoam ? l10n.roamCountupCap : l10n.focusSessionCountupMode,
       TimerMode.pomodoro => l10n.focusSessionPomodoroRound(
         state.pomodoroRound,
         state.pomodoroCycles,
@@ -98,6 +107,11 @@ class FocusSessionPresentation {
     final String timerText = isOvertime
         ? '+${formatTimerMmSs(displaySeconds)}'
         : formatTimerMmSs(displaySeconds);
+    final String taskLine = isRoam
+        ? '${roamPlaceCopy(l10n, roamSpec.place).name} · ${l10n.roamFocusTitle} · $modeCopy'
+        : isParty
+        ? l10n.focusSessionPartyTag(state.tagName)
+        : '${state.tagName} · $modeCopy';
     return FocusSessionPresentation(
       sessionMeters: sessionMeters,
       currentWalkedMeters: currentWalkedMeters,
@@ -106,14 +120,16 @@ class FocusSessionPresentation {
       weather: weather.isEmpty
           ? narrative.weatherForAltitude(position.ele)
           : weather,
-      nextMilestone: _findNextMilestone(route, currentWalkedMeters),
+      nextMilestone: isRoam
+          ? null
+          : _findNextMilestone(route, currentWalkedMeters),
       isOvertime: isOvertime,
       modeCopy: modeCopy,
       timerText: timerText,
-      taskLine: isParty
-          ? l10n.focusSessionPartyTag(state.tagName)
-          : '${state.tagName} · $modeCopy',
-      remainingMeters: math.max(0.0, totalRouteMeters - currentWalkedMeters),
+      taskLine: taskLine,
+      remainingMeters: isRoam
+          ? 0
+          : math.max(0.0, totalRouteMeters - currentWalkedMeters),
     );
   }
 

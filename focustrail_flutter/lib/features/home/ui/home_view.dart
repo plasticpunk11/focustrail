@@ -14,9 +14,12 @@ import '../../../domain/models/app_state_data.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/milestone.dart';
+import '../../../domain/models/roam_session_spec.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
+import '../../../domain/services/roam_route_resolver.dart';
+import '../../../domain/services/roam_session_restorer.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/overlay/overlay_controller.dart';
 import 'widgets/home_achievements_row.dart';
@@ -92,8 +95,29 @@ class _HomeViewState extends ConsumerState<HomeView> {
       settings: settings,
     );
     final ActiveFocusSnapshot? snapshot = appState?.activeFocusSnapshot;
+    // 漫游快照走 RoamRouteResolver + RoamSessionRestorer 重建合成路线；
+    // 普通路线仍查 catalog.routeById。
+    final RoamRouteRef? roamRef = snapshot == null
+        ? null
+        : RoamRouteResolver.parse(snapshot.routeId);
+    final roamPlace = roamRef == null
+        ? null
+        : ref.watch(roamPlaceByIdProvider(roamRef.placeId));
+    final roamGraph = roamRef == null
+        ? null
+        : ref.watch(roamGraphProvider(roamRef.placeId));
+    final RoamSessionSpec? roamSnapshotSpec =
+        snapshot != null && roamPlace != null
+        ? const RoamSessionRestorer().restore(
+            place: roamPlace,
+            graph: roamGraph,
+            snapshot: snapshot,
+          )
+        : null;
     final Route? snapshotRoute = snapshot == null
         ? null
+        : roamRef != null
+        ? roamSnapshotSpec?.route
         : catalog?.routeById(snapshot.routeId);
 
     void openDetail(String routeId) => ref
@@ -145,15 +169,20 @@ class _HomeViewState extends ConsumerState<HomeView> {
                     unawaited(ref.read(focusStoreProvider).clearSnapshot());
                   },
                   onResume: () {
-                    ref
-                        .read(overlayControllerProvider.notifier)
-                        .open(
-                          FocusSessionOverlay(
-                            routeId: snapshot.routeId,
-                            config: snapshot.config,
-                            restoredSnapshot: snapshot,
-                          ),
-                        );
+                    final OverlayController overlay = ref.read(
+                      overlayControllerProvider.notifier,
+                    );
+                    if (roamSnapshotSpec != null) {
+                      overlay.open(RoamSessionOverlay(spec: roamSnapshotSpec));
+                      return;
+                    }
+                    overlay.open(
+                      FocusSessionOverlay(
+                        routeId: snapshot.routeId,
+                        config: snapshot.config,
+                        restoredSnapshot: snapshot,
+                      ),
+                    );
                   },
                 ),
               ],

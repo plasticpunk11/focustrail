@@ -1,9 +1,9 @@
 # 契约：TrailMap 地图组件
 
-> 基线：`1a341fa`（2026-12-25）；2026-12-27 增补漫游地点参数（M2）。源码真源：`focustrail_flutter/lib/shared/map/trail_map.dart`（含 6 个 part）。
+> 基线：`1a341fa`（2026-12-25）；2026-12-27 增补漫游地点参数（M2）与漫游追尾相机参数（M3）。源码真源：`focustrail_flutter/lib/shared/map/trail_map.dart`（含 6 个 part）。
 > 相关：[architecture.md](../architecture.md) §3.2 / §6、[ADR-0004](../decisions/0004-trailmap-native-only.md)、[shared/map/README.md](../../focustrail_flutter/lib/shared/map/README.md)。
 
-## 1. 当前实测清单：构造参数（37 个 + `key`）
+## 1. 当前实测清单：构造参数（39 个 + `key`）
 
 | 分组 | 参数 | 类型 / 默认 | 说明 |
 |---|---|---|---|
@@ -22,6 +22,8 @@
 | 漫游 | `roamPlaceLabels` | `Map<String, String> = const {}` | 漫游地点 id → 本地化展示名（缺省回退 `RoamPlace.name`） |
 | 漫游 | `selectedRoamPlaceId` | `String?` | 选中的漫游地点 id（与 `selectedRouteId` 互斥，由 `ExploreController` 保证） |
 | 漫游 | `onSelectRoamPlace` | `ValueChanged<String>?` | 漫游地点标记点击（放大后的地点名标记） |
+| 漫游 | `roamMode` | `bool = false` | 漫游专注追尾相机：禁用旋转/倾斜、只画已走轨迹、跳过 Catmull-Rom 加密 |
+| 漫游 | `roamZoom` | `double?` | 漫游追尾相机 zoom（缺省 14.5；专注页按 `roamZoomForRadius(place.radiusM)` 传入） |
 | 相机 | `focusTarget` | `MapFocusTarget?` | flyTo 请求（`nonce` 变化触发） |
 | 相机 | `focusBounds` | `MapFocusBounds?` | 区域预设跳转（`nonce` 变化触发） |
 | 相机 | `jumpTarget` | `MapJumpTarget?` | 立即跳转（无补间，`nonce` 变化触发） |
@@ -56,6 +58,7 @@
 - 同一时刻最多一个 `active` 的 `TrailMap`；单测环境（`FLUTTER_TEST=true`）走离线示意图层。
 - 6 个 part（`part of 'trail_map.dart'`）：`trail_map_layers`（图层装配）、`trail_map_camera`（相机/跟随）、`trail_map_labels`（投影/标签）、`trail_map_markers`（点击/marker/飞行）、`trail_map_overlays`（自绘覆盖层/控件）、`trail_map_offline`（离线示意回退）。
 - 漫游地点标记（M2）：`trail_layers.dart` 的 `TrailMarkerKind.roamPlace` / `roamCluster` 与 `buildRoamPlaceMarkers`；探索模式在 `kRoamPlaceNameMinZoom = 6.0` 以上显示琥珀光晕 + 地点名，远缩放按 120px 屏幕距离聚合为胶囊簇（点击飞往簇中心）；离线示意用 `Key('roam-marker-<id>')` 渲染可点击标记。3D 地球高亮为 M2b。
+- 漫游追尾相机（M3，`roamMode: true`，仅 `focus` 模式使用）：`FocusCamera.roamPositionFor` 以角色当前位置为 target、前进方向为 bearing（`resolveRoamBearing` 走最短角）、tilt 50、zoom 取 `roamZoom`；`lockViewAngle` 禁用旋转/倾斜手势；`buildRoamTrack` 跳过 Catmull-Rom 加密（点数与原始坐标一致）；`buildRoamLayerPayloads` 只保留已走轨迹（base/remaining/milestones 为空）；离线示意只画已走轨迹 + hiker。`roamZoomForRadius` 分档：≤350 m→15、≤600 m→14.6、≤900 m→14.3、否则 14。
 
 ## 3. 变更规则
 

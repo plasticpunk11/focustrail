@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../core/theme/motion_tokens.dart';
+import '../../domain/models/roam_session.dart';
 import '../../domain/models/roam_session_spec.dart';
 import 'overlay_controller.dart';
 
@@ -34,7 +35,9 @@ OverlayMotion overlayMotionOf(AppOverlay overlay) => switch (overlay) {
   FocusSessionOverlay() ||
   RoamSessionOverlay() ||
   PartyWaitingOverlay() => OverlayMotion.task,
-  SettlementOverlay() || PartySettleOverlay() => OverlayMotion.result,
+  SettlementOverlay() ||
+  PartySettleOverlay() ||
+  RoamSettleOverlay() => OverlayMotion.result,
 };
 
 /// 稳定的业务匹配键（帧复用 / 复活只看它，不作为 widget key）。
@@ -51,6 +54,7 @@ String overlayFrameKey(AppOverlay overlay) => switch (overlay) {
   PartyWaitingOverlay() => 'party-waiting',
   SettlementOverlay(:final result) => 'settlement-${result.session.id}',
   PartySettleOverlay(:final result) => 'party-settle-${result.session.id}',
+  RoamSettleOverlay(:final RoamSession session) => 'roam-settle-${session.id}',
   TrekReportOverlay(:final String trekId) => 'report-$trekId',
   StoreOverlay() => 'store',
   SettingsOverlay() => 'settings',

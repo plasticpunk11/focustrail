@@ -1,7 +1,9 @@
 import '../../domain/models/focus_session.dart';
+import '../../domain/models/roam_session.dart';
 import '../../domain/models/trek.dart';
 import '../database/app_database.dart';
 import 'app_state_repository.dart';
+import 'roam_session_repository.dart';
 import 'session_repository.dart';
 import 'trek_repository.dart';
 
@@ -18,11 +20,16 @@ class SettlementRepository {
     required FocusSession session,
     required int streakDays,
     required String lastActiveDate,
+    RoamSession? roamSession,
   }) async {
     await _db.transaction(() async {
       await TrekRepository(_db).upsert(trek);
 
       await SessionRepository(_db).insert(session);
+
+      if (roamSession != null) {
+        await RoamSessionRepository(_db).upsert(roamSession);
+      }
 
       // 字段级 UPDATE：不整行覆盖，避免与其他并发写（快照/偏好）互相踩踏。
       await AppStateRepository(_db).setStreak(

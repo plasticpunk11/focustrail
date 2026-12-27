@@ -1,38 +1,46 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../core/navigation/app_tab.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/layout.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_button.dart';
-import '../../../core/widgets/app_icon_button.dart';
-import '../../../domain/models/roam_session_spec.dart';
-import '../../../domain/support/roam_policy.dart';
+import '../../../data/providers.dart';
+import '../../../domain/models/roam_place.dart';
+import '../../../domain/models/roam_session.dart';
+import '../../../domain/support/format.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/l10n/roam_place_copy.dart';
 import '../../../shared/overlay/overlay_controller.dart';
 
-/// 漫游会话入口占位（M2）：展示已生成的 `RoamSessionSpec`（地点、合成路线、
-/// 目标里程、路过点数量），不实现 M3 的 3D 追尾相机 / HUD / encounter toast / 快照。
-///
-/// M3 用真正的漫游专注页替换本视图，`RoamSessionOverlay` 载荷保持不变。
-class RoamSessionPlaceholderView extends ConsumerWidget {
-  const RoamSessionPlaceholderView({super.key, required this.spec});
+/// 漫游结束占位结算（M3 最小返回）：展示时长 / 已漫游里程 / 路过数量，
+/// 返回首页。M4 会替换为完整漫游结算页（路过列表 / 手账预览 / 海报 / 再漫游）。
+class RoamSettlePlaceholderView extends ConsumerWidget {
+  const RoamSettlePlaceholderView({
+    super.key,
+    required this.session,
+    required this.placeId,
+  });
 
-  final RoamSessionSpec spec;
+  final RoamSession session;
+  final String placeId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final DesignTokens tokens = context.tokens;
     final AppLocalizations l10n = AppLocalizations.of(context);
-    final RoamPlaceCopy copy = roamPlaceCopy(l10n, spec.place);
-    final int plannedMinutes = roamPlannedMinutes(
-      mode: spec.config.timerMode,
-      durationMinutes: spec.config.durationMinutes,
-      pomoPeriod: spec.config.pomodoroFocusMinutes,
-    );
-    final String km = (spec.targetMeters / 1000).toStringAsFixed(1);
+    final RoamPlace? place = ref.watch(roamPlaceByIdProvider(placeId));
+    final String placeName = place == null
+        ? placeId
+        : roamPlaceCopy(l10n, place).name;
+    final int minutes = math
+        .max(1, (session.effectiveSeconds / 60).round())
+        .toInt();
 
     return ColoredBox(
       color: tokens.bgCanvas,
@@ -41,32 +49,10 @@ class RoamSessionPlaceholderView extends ConsumerWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: kAppMaxWidth),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  Row(
-                    children: <Widget>[
-                      AppIconButton(
-                        key: const Key('roam-session-close'),
-                        icon: LucideIcons.x,
-                        label: l10n.roamSessionClose,
-                        size: 20,
-                        onPressed: () => ref
-                            .read(overlayControllerProvider.notifier)
-                            .closeIfContains<RoamSessionOverlay>(),
-                      ),
-                      const Spacer(),
-                      Text(
-                        l10n.roamFocusTitle,
-                        style: AppTextStyles.sans(
-                          size: 12,
-                          weight: FontWeight.w600,
-                          color: tokens.inkMuted,
-                        ),
-                      ),
-                    ],
-                  ),
                   const Spacer(),
                   Container(
                     padding: const EdgeInsets.all(20),
@@ -89,8 +75,8 @@ class RoamSessionPlaceholderView extends ConsumerWidget {
                                 boxShadow: <BoxShadow>[
                                   BoxShadow(
                                     color: const Color(
-                                      0xFFFFB020,
-                                    ).withValues(alpha: 0.5),
+                                      0xFFF59E0B,
+                                    ).withValues(alpha: 0.45),
                                     blurRadius: 10,
                                     spreadRadius: 1,
                                   ),
@@ -100,9 +86,11 @@ class RoamSessionPlaceholderView extends ConsumerWidget {
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
-                                '${copy.englishName} · ${copy.region}',
+                                l10n.roamSettleTitle,
+                                key: const Key('roam-settle-title'),
                                 style: AppTextStyles.sans(
-                                  size: 11.5,
+                                  size: 12,
+                                  weight: FontWeight.w600,
                                   color: tokens.inkMuted,
                                 ),
                               ),
@@ -111,8 +99,8 @@ class RoamSessionPlaceholderView extends ConsumerWidget {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          copy.name,
-                          key: const Key('roam-session-place-name'),
+                          placeName,
+                          key: const Key('roam-settle-place-name'),
                           style: AppTextStyles.editorial(
                             size: 28,
                             weight: FontWeight.w600,
@@ -121,7 +109,7 @@ class RoamSessionPlaceholderView extends ConsumerWidget {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          l10n.roamNoDestinationHint,
+                          l10n.roamSettleSubtitle(placeName),
                           style: AppTextStyles.sans(
                             size: 12.5,
                             weight: FontWeight.w500,
@@ -131,46 +119,20 @@ class RoamSessionPlaceholderView extends ConsumerWidget {
                         const SizedBox(height: 16),
                         _StatRow(
                           icon: LucideIcons.timer,
-                          label: l10n.roamDurationMinutes(plannedMinutes),
+                          label: l10n.roamSettleDuration(minutes),
                         ),
                         const SizedBox(height: 8),
                         _StatRow(
                           icon: LucideIcons.footprints,
-                          label: l10n.roamTargetDistance(km),
+                          label: l10n.roamWalkedKm(
+                            formatDistance(session.distanceM),
+                          ),
                         ),
                         const SizedBox(height: 8),
                         _StatRow(
                           icon: LucideIcons.mapPin,
-                          label: l10n.roamSessionEncounters(
-                            spec.encounters.length,
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                        Text(
-                          l10n.roamSessionPlaceholderTitle,
-                          key: const Key('roam-session-placeholder-title'),
-                          style: AppTextStyles.sans(
-                            size: 13,
-                            weight: FontWeight.w600,
-                            color: tokens.inkPrimary,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          l10n.roamSessionPlaceholderBody,
-                          style: AppTextStyles.sans(
-                            size: 11.5,
-                            height: 1.5,
-                            color: tokens.inkMuted,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          spec.routeId,
-                          key: const Key('roam-session-route-id'),
-                          style: AppTextStyles.mono(
-                            size: 10,
-                            color: tokens.inkMuted,
+                          label: l10n.roamSettleEncounters(
+                            session.encounters.length,
                           ),
                         ),
                       ],
@@ -178,13 +140,15 @@ class RoamSessionPlaceholderView extends ConsumerWidget {
                   ),
                   const Spacer(),
                   AppButton(
-                    key: const Key('roam-session-done'),
-                    label: l10n.commonClose,
-                    variant: AppButtonVariant.outline,
+                    key: const Key('roam-settle-back-home'),
+                    label: l10n.roamSettleBackHome,
                     expand: true,
-                    onPressed: () => ref
-                        .read(overlayControllerProvider.notifier)
-                        .closeIfContains<RoamSessionOverlay>(),
+                    onPressed: () {
+                      ref
+                          .read(overlayControllerProvider.notifier)
+                          .closeIfContains<RoamSettleOverlay>();
+                      context.go(AppTab.home.path);
+                    },
                   ),
                 ],
               ),

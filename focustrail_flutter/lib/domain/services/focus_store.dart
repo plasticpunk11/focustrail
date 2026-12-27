@@ -5,11 +5,34 @@ import '../models/focus_session.dart';
 import '../models/focus_tag.dart';
 import '../models/plan_item.dart';
 import '../models/plan_occurrence_override.dart';
+import '../models/roam_encounter.dart';
+import '../models/roam_session.dart';
 import '../models/route.dart';
 import '../models/settlement_result.dart';
 import '../models/trek.dart';
 import '../models/user_settings.dart';
 import 'trek_progress_engine.dart';
+
+/// 漫游结算附加信息：无终点、不截断里程，落一条 `roam_sessions`。
+class RoamSettlementInfo {
+  const RoamSettlementInfo({
+    required this.placeId,
+    required this.seed,
+    this.graphVersion,
+    this.algorithmVersion,
+    required this.encounters,
+    required this.routeSnapshotJson,
+    required this.walkedMeters,
+  });
+
+  final String placeId;
+  final String seed;
+  final String? graphVersion;
+  final String? algorithmVersion;
+  final List<RoamEncounter> encounters;
+  final String routeSnapshotJson;
+  final double walkedMeters;
+}
 
 /// 一次结算请求（UI → Store → Engine/Repository）。
 class SettlementRequest {
@@ -23,6 +46,7 @@ class SettlementRequest {
     required this.distractCount,
     required this.startedAtIso,
     this.abandoned = false,
+    this.roam,
   });
 
   final Route route;
@@ -38,6 +62,9 @@ class SettlementRequest {
   /// 会话开始时刻（ISO-8601，UTC）。
   final String startedAtIso;
   final bool abandoned;
+
+  /// 非空表示本次为漫游会话（不自动完成路线、不截断里程、写 `roam_sessions`）。
+  final RoamSettlementInfo? roam;
 }
 
 /// Phase 3 专注闭环所需的持久化门面。
@@ -48,6 +75,11 @@ abstract interface class FocusStore {
   Stream<List<Trek>> watchTreks();
 
   Stream<List<FocusSession>> watchSessions();
+
+  /// 漫游会话记录（`roam_sessions`；M4 结算/手账/统计消费）。
+  Stream<List<RoamSession>> watchRoamSessions();
+
+  Future<void> saveRoamSession(RoamSession session);
 
   Stream<List<FocusTag>> watchFocusTags();
 

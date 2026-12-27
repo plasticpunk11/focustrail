@@ -11,7 +11,7 @@ Phase 4 起所有地图能力集中于此，feature 只允许组合 `TrailMap`�
 | `map_pin_layout.dart` | Pin 屏幕空间聚类/可见性/短名/里程纯函数（可单测） |
 | `tile_source_config.dart` | 栅格瓦片源抽象（默认 A 档关闭，`FOCUSTRAIL_RASTER_TILES` 开启） |
 | `map_session.dart` | 预热、相机记忆、实例登记（单实例软约束） |
-| `trail_layers.dart` | GeoJSON 构造、里程碑/图钉/标签数据（纯函数，可单测）；漫游地点标记 `TrailMarkerKind.roamPlace` / `roamCluster`、`buildRoamPlaceMarkers`、`kRoamPlaceNameMinZoom = 6.0` |
+| `trail_layers.dart` | GeoJSON 构造、里程碑/图钉/标签数据（纯函数，可单测）；漫游地点标记 `TrailMarkerKind.roamPlace` / `roamCluster`、`buildRoamPlaceMarkers`、`kRoamPlaceNameMinZoom = 6.0`；漫游轨迹 `buildRoamLayerPayloads`（只保留已走段） |
 | `viewport_route_filter.dart` | 视野包围盒、可见路线、`fitBounds` 相机数学 |
 | `map_runtime_io.dart` / `_web.dart` | 平台视图可用性探测（测试/桌面回退） |
 
@@ -44,6 +44,7 @@ Phase 4 起所有地图能力集中于此，feature 只允许组合 `TrailMap`�
 - 单测环境（`FLUTTER_TEST=true`）一律走离线示意图层。
 - 漫游地点标记（M2，仅探索模式 2D）：`TrailMap` 的 `roamPlaces` / `roamPlaceLabels` / `selectedRoamPlaceId` / `onSelectRoamPlace`；放大后琥珀光晕 + 地点名，远缩放按 120px 屏幕距离聚合为胶囊簇（点击飞往簇中心）；离线示意用 `Key('roam-marker-<id>')` 渲染可点击标记。3D 地球高亮为 M2b。
 - 专注页相机（B4 顶视）：`tilt 0`、`bearing 0`、center 锁当前位置；方向由化身箭头表达；`easeCamera(linear)` 平滑跟随，暂停时冻结。总览与探索页同为 2D 顶视。
+- 漫游追尾相机（M3，`roamMode: true` + `roamZoom`）：`FocusCamera.roamPositionFor` 以角色位置为 target、前进方向为 bearing（`resolveRoamBearing` 最短角）、tilt 50；`lockViewAngle` 禁用旋转/倾斜；`buildRoamTrack` 跳过 Catmull-Rom 加密；`buildRoamLayerPayloads` 只画已走轨迹；离线示意只画已走轨迹 + hiker。`roamZoomForRadius`：≤350 m→15、≤600 m→14.6、≤900 m→14.3、否则 14。
 - `AnimationQuality.low` → `soft_*` + hillshade；不画 extrusion/光晕/脉冲（附录 A）。
 - 方案 A 视觉见 `docs/focus-session-map-visual-redesign.md`：墨线 + halo + 朝向化身 + 尾迹，地形退成中性灰纸。
 

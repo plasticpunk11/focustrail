@@ -157,6 +157,8 @@ class TrailMap extends StatefulWidget {
     this.roamPlaceLabels = const <String, String>{},
     this.selectedRoamPlaceId,
     this.onSelectRoamPlace,
+    this.roamMode = false,
+    this.roamZoom,
   });
 
   final TrailMapMode mode;
@@ -242,6 +244,13 @@ class TrailMap extends StatefulWidget {
   /// 漫游地点标记点击（放大后的地点名标记）。
   final ValueChanged<String>? onSelectRoamPlace;
 
+  /// 漫游专注页（配合 `mode: focus`）：跳过 Catmull-Rom 加密、只画已走轨迹 +
+  /// 头像、追尾相机（tilt 50 / bearing 前进方向）、禁用旋转与倾斜手势。
+  final bool roamMode;
+
+  /// 漫游相机缩放（按地点 `radiusM` 取 14–15；null 回退 14.5）。
+  final double? roamZoom;
+
   @override
   State<TrailMap> createState() => _TrailMapState();
 }
@@ -289,6 +298,7 @@ class _TrailMapState extends State<TrailMap>
   bool _attributionOpen = false;
   bool _followPending = false;
   bool _focusExtrasLogged = false;
+  double _roamBearing = 0;
   CumulativeTrack? _track;
 
   /// 同库 part/extension 装配代码用的 setState 包装（setState 是
@@ -296,6 +306,10 @@ class _TrailMapState extends State<TrailMap>
   void updateState(VoidCallback fn) => setState(fn);
 
   bool get _isFocus => widget.mode == TrailMapMode.focus;
+
+  bool get _isRoam => widget.roamMode;
+
+  double get _roamZoom => widget.roamZoom ?? 14.5;
 
   bool get _highQuality => widget.animationQuality == AnimationQuality.high;
 
@@ -308,7 +322,9 @@ class _TrailMapState extends State<TrailMap>
       duration: const Duration(milliseconds: 1900),
     );
     if (widget.route != null) {
-      _focusZoom = FocusCamera.zoomForRoute(widget.route!);
+      _focusZoom = widget.roamMode
+          ? _roamZoom
+          : FocusCamera.zoomForRoute(widget.route!);
     }
     // 仅平台运行时持续脉冲；测试与离线示意图保持静止，避免 pumpAndSettle 无法收敛。
     if (mapRuntimeSupported && widget.active && _highQuality) {
@@ -350,11 +366,16 @@ class _TrailMapState extends State<TrailMap>
         _pulse.stop();
       }
     }
-    if (oldWidget.route != widget.route) {
+    if (oldWidget.route != widget.route ||
+        oldWidget.roamMode != widget.roamMode) {
       _track = _buildTrack(widget.route);
       if (widget.route != null) {
-        _focusZoom = FocusCamera.zoomForRoute(widget.route!);
+        _focusZoom = widget.roamMode
+            ? _roamZoom
+            : FocusCamera.zoomForRoute(widget.route!);
       }
+    } else if (oldWidget.roamZoom != widget.roamZoom && widget.roamMode) {
+      _focusZoom = _roamZoom;
     }
     final bool layersDirty =
         oldWidget.route != widget.route ||
@@ -365,7 +386,8 @@ class _TrailMapState extends State<TrailMap>
         oldWidget.teammates != widget.teammates ||
         oldWidget.roamPlaces != widget.roamPlaces ||
         oldWidget.roamPlaceLabels != widget.roamPlaceLabels ||
-        oldWidget.selectedRoamPlaceId != widget.selectedRoamPlaceId;
+        oldWidget.selectedRoamPlaceId != widget.selectedRoamPlaceId ||
+        oldWidget.roamMode != widget.roamMode;
     if (layersDirty) {
       unawaited(_syncLayers());
       _scheduleLabelRefresh();
@@ -420,6 +442,8 @@ class _TrailMapState extends State<TrailMap>
 
   CumulativeTrack? _buildTrack(Route? route) {
     if (route == null || route.coordinates.isEmpty) return null;
+    // 漫游：跳过 Catmull-Rom 加密，直接用 OSM way 原始几何（避免街角被抹圆/切建筑）。
+    if (widget.roamMode) return buildRoamTrack(route);
     // L0：加密稀疏坐标（12 点 → 约 111 点），让路线有蜿蜒形态；
     // 里程仍按官方 distanceKm 归一化，里程碑与进度 1:1 对齐（几何形态与
     // 里程语义解耦）。插值后的点统一供底图线与已走/未走分段共用。
@@ -534,12 +558,14 @@ class _TrailMapState extends State<TrailMap>
         // 探索/预览/足迹是纯顶视地图：禁用旋转与倾斜，避免回 3D 时
         // 丢失 bearing/pitch（对齐参考 maxPitch:0 / dragRotate:false）。
         // 专注页依赖 tilt 做伪 3D，保持现状。
-        final bool lockViewAngle = switch (widget.mode) {
-          TrailMapMode.explore ||
-          TrailMapMode.preview ||
-          TrailMapMode.footprint => true,
-          TrailMapMode.focus || TrailMapMode.replay => false,
-        };
+        final bool lockViewAngle =
+            widget.roamMode ||
+            switch (widget.mode) {
+              TrailMapMode.explore ||
+              TrailMapMode.preview ||
+              TrailMapMode.footprint => true,
+              TrailMapMode.focus || TrailMapMode.replay => false,
+            };
         return Stack(
           children: <Widget>[
             MapLibreMap(

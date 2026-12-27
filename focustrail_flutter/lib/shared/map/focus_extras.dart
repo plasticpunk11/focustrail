@@ -62,7 +62,44 @@ abstract final class FocusCamera {
       bearing: tilted ? computeForwardBearing(track, walkedMeters) : 0,
     );
   }
+
+  /// 漫游追尾相机：`target = 角色位置`、`bearing = 前进方向`、`tilt 50`。
+  static CameraPosition roamPositionFor({
+    required CumulativeTrack track,
+    required double walkedMeters,
+    required double zoom,
+    double? tiltOverride,
+    double? bearingOverride,
+  }) {
+    final TrackPosition position = getPositionAtMeters(track, walkedMeters);
+    return CameraPosition(
+      target: LatLng(position.lat, position.lng),
+      zoom: zoom,
+      tilt: tiltOverride ?? tilt,
+      bearing: bearingOverride ?? computeForwardBearing(track, walkedMeters),
+    );
+  }
 }
+
+/// 漫游缩放：按地点 `radiusM` 取 14–15（范围越小越近）。
+double roamZoomForRadius(double radiusM) {
+  if (radiusM <= 350) return 15.0;
+  if (radiusM <= 600) return 14.6;
+  if (radiusM <= 900) return 14.3;
+  return 14.0;
+}
+
+/// 最短角插值：把 [target] 归一到离 [current] 最近的等价方位角（±180° 内）。
+double resolveRoamBearing(double current, double target) {
+  double delta = (target - current) % 360;
+  if (delta > 180) delta -= 360;
+  if (delta < -180) delta += 360;
+  return current + delta;
+}
+
+/// 漫游轨迹：跳过 Catmull-Rom 加密，直接使用 OSM way 原始几何（或 ≤1 m 简化）。
+CumulativeTrack buildRoamTrack(Route route) =>
+    buildCumulativeTrack(route.coordinates, route.distanceKm);
 
 /// 专注页 3D 图层装配结果（供阶段自检与日志使用）。
 class FocusExtrasResult {

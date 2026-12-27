@@ -6,6 +6,7 @@ import '../../../domain/models/focus_session.dart';
 import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/plan_item.dart';
 import '../../../domain/models/plan_occurrence_override.dart';
+import '../../../domain/models/roam_session.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/settlement_result.dart';
 import '../../../domain/models/trek.dart';
@@ -21,6 +22,7 @@ import '../repositories/app_state_repository.dart';
 import '../repositories/focus_tag_repository.dart';
 import '../repositories/plan_item_repository.dart';
 import '../repositories/plan_occurrence_override_repository.dart';
+import '../repositories/roam_session_repository.dart';
 import '../repositories/session_repository.dart';
 import '../repositories/settings_repository.dart';
 import '../repositories/settlement_repository.dart';
@@ -51,6 +53,14 @@ class IoFocusStore implements FocusStore {
   @override
   Stream<List<FocusSession>> watchSessions() =>
       SessionRepository(_db).watchAll();
+
+  @override
+  Stream<List<RoamSession>> watchRoamSessions() =>
+      RoamSessionRepository(_db).watchAll();
+
+  @override
+  Future<void> saveRoamSession(RoamSession session) =>
+      RoamSessionRepository(_db).upsert(session);
 
   @override
   Stream<List<FocusTag>> watchFocusTags() => _tags.watchAll();
@@ -197,6 +207,7 @@ class IoFocusStore implements FocusStore {
       session: computation.session,
       streakDays: computation.nextStreakDays,
       lastActiveDate: computation.today,
+      roamSession: computation.roamSession,
     );
     return computation.result;
   }

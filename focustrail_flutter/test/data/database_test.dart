@@ -63,9 +63,72 @@ void main() {
           'idx_journal_pages_trip_id',
           'idx_plan_items_tag_id',
           'idx_plan_overrides_item_id',
+          'idx_roam_sessions_route_id',
         ]),
       );
       expect(await db.quickCheck(), isTrue);
+    });
+
+    test('roam_sessions CRUD 与幂等 upsert', () async {
+      await db
+          .into(db.roamSessions)
+          .insert(
+            RoamSessionsCompanion.insert(
+              id: 'roam-1',
+              routeId: 'roam:test:seed',
+              placeId: 'test',
+              seed: 'seed',
+              startedAt: '2026-12-27T10:00:00.000Z',
+              endedAt: '2026-12-27T10:05:00.000Z',
+              distanceM: 512.5,
+              effectiveSeconds: 300,
+              durationMinutes: 5,
+              timerMode: 'countdown',
+              createdAt: '2026-12-27T10:00:00.000Z',
+              encountersJson: const Value<String>('[{"poiId":"p1"}]'),
+              routeSnapshotJson: const Value<String?>(
+                '{"id":"roam:test:seed"}',
+              ),
+              graphVersion: const Value<String?>('roam-graph-v1'),
+              algorithmVersion: const Value<String?>('roam-walk-v1'),
+              trekId: const Value<String?>('trek-1'),
+              sessionId: const Value<String?>('sess-1'),
+            ),
+          );
+
+      final RoamSessionRow row = await db.select(db.roamSessions).getSingle();
+      expect(row.placeId, 'test');
+      expect(row.distanceM, 512.5);
+      expect(row.encountersJson, '[{"poiId":"p1"}]');
+      expect(row.routeSnapshotJson, '{"id":"roam:test:seed"}');
+      expect(row.journalPageId, isNull);
+
+      await db
+          .into(db.roamSessions)
+          .insertOnConflictUpdate(
+            RoamSessionsCompanion.insert(
+              id: 'roam-1',
+              routeId: 'roam:test:seed',
+              placeId: 'test',
+              seed: 'seed',
+              startedAt: '2026-12-27T10:00:00.000Z',
+              endedAt: '2026-12-27T10:06:00.000Z',
+              distanceM: 600,
+              effectiveSeconds: 360,
+              durationMinutes: 5,
+              timerMode: 'countdown',
+              createdAt: '2026-12-27T10:00:00.000Z',
+              encountersJson: const Value<String>('[]'),
+            ),
+          );
+      final RoamSessionRow updated = await db
+          .select(db.roamSessions)
+          .getSingle();
+      expect(updated.distanceM, 600);
+      expect(updated.endedAt, '2026-12-27T10:06:00.000Z');
+
+      await db.delete(db.roamSessions).go();
+      expect(await db.select(db.roamSessions).get(), isEmpty);
     });
 
     test('treks CRUD', () async {
@@ -217,8 +280,27 @@ void main() {
               updatedAt: '2026-11-20T10:00:00.000Z',
             ),
           );
+      await db
+          .into(db.roamSessions)
+          .insert(
+            RoamSessionsCompanion.insert(
+              id: 'roam-1',
+              routeId: 'roam:test:seed',
+              placeId: 'test',
+              seed: 'seed',
+              startedAt: '2026-12-27T10:00:00.000Z',
+              endedAt: '2026-12-27T10:05:00.000Z',
+              distanceM: 100,
+              effectiveSeconds: 60,
+              durationMinutes: 5,
+              timerMode: 'countdown',
+              createdAt: '2026-12-27T10:00:00.000Z',
+              encountersJson: const Value<String>('[]'),
+            ),
+          );
       await db.clearAllData();
       expect(await db.select(db.treks).get(), isEmpty);
+      expect(await db.select(db.roamSessions).get(), isEmpty);
       expect(await db.select(db.appSettings).get(), hasLength(1));
       expect(await db.select(db.appState).get(), hasLength(1));
     });
@@ -588,6 +670,81 @@ void main() {
           'idx_journal_pages_trip_id',
         ]),
       );
+      expect(await migrated.quickCheck(), isTrue);
+    });
+
+    test('v12 → v13 迁移新建 roam_sessions 表与索引且保留旧数据', () async {
+      final Directory temp = await Directory.systemTemp.createTemp(
+        'focustrail_migration_v13',
+      );
+      final String path = p.join(temp.path, 'migrate.sqlite');
+      addTearDown(() => temp.delete(recursive: true));
+
+      final AppDatabase seed = AppDatabase(NativeDatabase(File(path)));
+      await seed
+          .into(seed.treks)
+          .insert(
+            TreksCompanion.insert(
+              id: 'trek-old',
+              routeId: 'wugongshan-classic',
+              status: 'active',
+              walkedMeters: 1200,
+              focusSecondsTotal: 720,
+              distractionCount: 0,
+              abandonCount: 0,
+              startedAt: '2026-11-20T10:00:00.000Z',
+              updatedAt: '2026-11-20T10:00:00.000Z',
+            ),
+          );
+      await seed.close();
+
+      final sqlite.Database raw = sqlite.sqlite3.open(path);
+      raw.execute('DROP INDEX IF EXISTS idx_roam_sessions_route_id');
+      raw.execute('DROP TABLE IF EXISTS roam_sessions');
+      raw.execute('PRAGMA user_version = 12');
+      raw.dispose();
+
+      final AppDatabase migrated = AppDatabase(NativeDatabase(File(path)));
+      addTearDown(migrated.close);
+
+      final List<QueryRow> tables = await migrated
+          .customSelect(
+            "SELECT name FROM sqlite_master WHERE type = 'table' "
+            "AND name = 'roam_sessions'",
+          )
+          .get();
+      expect(tables, hasLength(1));
+      final List<QueryRow> indexes = await migrated
+          .customSelect(
+            "SELECT name FROM sqlite_master WHERE type = 'index' "
+            "AND name = 'idx_roam_sessions_route_id'",
+          )
+          .get();
+      expect(indexes, hasLength(1));
+
+      final TrekRow trek = await migrated.select(migrated.treks).getSingle();
+      expect(trek.id, 'trek-old');
+      expect(trek.walkedMeters, 1200);
+
+      await migrated
+          .into(migrated.roamSessions)
+          .insert(
+            RoamSessionsCompanion.insert(
+              id: 'roam-after-migrate',
+              routeId: 'roam:test:seed',
+              placeId: 'test',
+              seed: 'seed',
+              startedAt: '2026-12-27T10:00:00.000Z',
+              endedAt: '2026-12-27T10:05:00.000Z',
+              distanceM: 100,
+              effectiveSeconds: 60,
+              durationMinutes: 5,
+              timerMode: 'countdown',
+              createdAt: '2026-12-27T10:00:00.000Z',
+              encountersJson: const Value<String>('[]'),
+            ),
+          );
+      expect(await migrated.select(migrated.roamSessions).get(), hasLength(1));
       expect(await migrated.quickCheck(), isTrue);
     });
   });

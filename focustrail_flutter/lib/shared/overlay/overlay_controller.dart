@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../domain/models/active_focus_snapshot.dart';
 import '../../domain/models/departure_config.dart';
 import '../../domain/models/enums.dart';
+import '../../domain/models/roam_session.dart';
 import '../../domain/models/roam_session_spec.dart';
 import '../../domain/models/settlement_result.dart';
 
@@ -39,11 +40,19 @@ final class RoamDepartureConfigOverlay extends AppOverlay {
   final int initialPomoPeriod;
 }
 
-/// 漫游会话入口（M2 占位；M3 替换为真正的漫游专注页）。
+/// 漫游会话（M3 漫游专注页；载荷字段与 M2 保持一致）。
 final class RoamSessionOverlay extends AppOverlay {
   const RoamSessionOverlay({required this.spec});
 
   final RoamSessionSpec spec;
+}
+
+/// 漫游结束占位结算（M3 最小返回；M4 替换为完整漫游结算页）。
+final class RoamSettleOverlay extends AppOverlay {
+  const RoamSettleOverlay({required this.session, required this.placeId});
+
+  final RoamSession session;
+  final String placeId;
 }
 
 /// 结伴徒步 · 创建房间（半屏抽屉）。

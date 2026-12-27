@@ -8041,6 +8041,180 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'上午或傍晚'**
   String get roamPlaceGulangyuBestTime;
+
+  /// No description provided for @roamWalkedKm.
+  ///
+  /// In zh, this message translates to:
+  /// **'已漫游 {distance}'**
+  String roamWalkedKm(String distance);
+
+  /// No description provided for @roamPaused.
+  ///
+  /// In zh, this message translates to:
+  /// **'已暂停漫游'**
+  String get roamPaused;
+
+  /// No description provided for @roamPausedHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'计时与脚步已停住，点击继续按钮接着走'**
+  String get roamPausedHint;
+
+  /// No description provided for @roamEndConfirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'结束这次漫游？'**
+  String get roamEndConfirmTitle;
+
+  /// No description provided for @roamEndConfirmMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'已漫游 {minutes} 分钟 · {distance}，结束后会记录这次漫游。'**
+  String roamEndConfirmMessage(int minutes, String distance);
+
+  /// No description provided for @roamContinue.
+  ///
+  /// In zh, this message translates to:
+  /// **'继续漫游'**
+  String get roamContinue;
+
+  /// No description provided for @roamEndConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'结束漫游'**
+  String get roamEndConfirm;
+
+  /// No description provided for @roamTargetReached.
+  ///
+  /// In zh, this message translates to:
+  /// **'已漫游 {minutes} 分钟'**
+  String roamTargetReached(int minutes);
+
+  /// No description provided for @roamTargetPrompt.
+  ///
+  /// In zh, this message translates to:
+  /// **'时间到了，想继续走一会儿，还是现在就结束？'**
+  String get roamTargetPrompt;
+
+  /// No description provided for @roamWeatherFallback.
+  ///
+  /// In zh, this message translates to:
+  /// **'街角的风正好'**
+  String get roamWeatherFallback;
+
+  /// No description provided for @roamSettleTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'漫游结束'**
+  String get roamSettleTitle;
+
+  /// No description provided for @roamSettleSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'{place} · 漫无目的地走了一会儿'**
+  String roamSettleSubtitle(String place);
+
+  /// No description provided for @roamSettleDuration.
+  ///
+  /// In zh, this message translates to:
+  /// **'专注 {minutes} 分钟'**
+  String roamSettleDuration(int minutes);
+
+  /// No description provided for @roamSettleEncounters.
+  ///
+  /// In zh, this message translates to:
+  /// **'路过 {count} 处'**
+  String roamSettleEncounters(int count);
+
+  /// No description provided for @roamSettleBackHome.
+  ///
+  /// In zh, this message translates to:
+  /// **'返回首页'**
+  String get roamSettleBackHome;
+
+  /// No description provided for @encounterToastTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'路过 · {name}'**
+  String encounterToastTitle(String name);
+
+  /// No description provided for @encounterToastSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'{line}'**
+  String encounterToastSubtitle(String line);
+
+  /// No description provided for @roamShortCafe.
+  ///
+  /// In zh, this message translates to:
+  /// **'咖啡香飘了出来'**
+  String get roamShortCafe;
+
+  /// No description provided for @roamShortBakery.
+  ///
+  /// In zh, this message translates to:
+  /// **'刚出炉的面包香'**
+  String get roamShortBakery;
+
+  /// No description provided for @roamShortBookshop.
+  ///
+  /// In zh, this message translates to:
+  /// **'橱窗里摆着旧书'**
+  String get roamShortBookshop;
+
+  /// No description provided for @roamShortSight.
+  ///
+  /// In zh, this message translates to:
+  /// **'这里的风景值得停一停'**
+  String get roamShortSight;
+
+  /// No description provided for @roamShortHeritage.
+  ///
+  /// In zh, this message translates to:
+  /// **'老建筑在街角静静站着'**
+  String get roamShortHeritage;
+
+  /// No description provided for @roamShortMuseum.
+  ///
+  /// In zh, this message translates to:
+  /// **'博物馆的门廊很安静'**
+  String get roamShortMuseum;
+
+  /// No description provided for @roamShortPark.
+  ///
+  /// In zh, this message translates to:
+  /// **'树影里透下一点光'**
+  String get roamShortPark;
+
+  /// No description provided for @roamShortFood.
+  ///
+  /// In zh, this message translates to:
+  /// **'小馆子里飘出饭菜香'**
+  String get roamShortFood;
+
+  /// No description provided for @roamShortBar.
+  ///
+  /// In zh, this message translates to:
+  /// **'小酒馆的灯亮着'**
+  String get roamShortBar;
+
+  /// No description provided for @roamShortSweets.
+  ///
+  /// In zh, this message translates to:
+  /// **'橱窗里的甜点很诱人'**
+  String get roamShortSweets;
+
+  /// No description provided for @roamShortShop.
+  ///
+  /// In zh, this message translates to:
+  /// **'小店门口摆着些小物'**
+  String get roamShortShop;
+
+  /// No description provided for @roamShortCulture.
+  ///
+  /// In zh, this message translates to:
+  /// **'剧场门口贴着海报'**
+  String get roamShortCulture;
 }
 
 class _AppLocalizationsDelegate

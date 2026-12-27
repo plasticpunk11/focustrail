@@ -16,6 +16,7 @@ import 'tables/journal_draft.dart';
 import 'tables/journal_pages.dart';
 import 'tables/plan_items.dart';
 import 'tables/plan_occurrence_overrides.dart';
+import 'tables/roam_sessions.dart';
 import 'tables/treks.dart';
 import 'tables/unlocked_routes.dart';
 
@@ -33,6 +34,7 @@ part 'app_database.g.dart';
 /// 整体下线（开发阶段无旧数据兼容：直接 DROP 死表并建手账新表）。
 /// schema v12：补齐查询索引（journal_pages.trip_id、treks.route_id/status、
 /// focus_sessions.route_id/tag_id），并在打开时跑 `PRAGMA quick_check` 记录结果。
+/// schema v13：新增 `roam_sessions`（漫游会话记录；M3 快照/结算，M4 手账/统计）。
 @DriftDatabase(
   tables: <Type>[
     Treks,
@@ -47,6 +49,7 @@ part 'app_database.g.dart';
     AppState,
     PlanItems,
     PlanOccurrenceOverrides,
+    RoamSessions,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -56,7 +59,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.memory() : super(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 12;
+  int get schemaVersion => 13;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -166,6 +169,12 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(journalCreativeStats);
       }
       if (from < 12) {
+        await _createIndexes();
+      }
+      if (from < 13) {
+        if (!await _tableExists(roamSessions.actualTableName)) {
+          await m.createTable(roamSessions);
+        }
         await _createIndexes();
       }
       if (from < 11 || from == 11) {
@@ -285,6 +294,12 @@ class AppDatabase extends _$AppDatabase {
         'ON plan_occurrence_overrides (item_id)',
       );
     }
+    if (await _tableExists('roam_sessions')) {
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_roam_sessions_route_id '
+        'ON roam_sessions (route_id)',
+      );
+    }
   }
 
   /// 保证单行表存在（幂等）。
@@ -319,6 +334,7 @@ class AppDatabase extends _$AppDatabase {
     'journal_draft',
     'journal_claimed_achievements',
     'journal_creative_stats',
+    'roam_sessions',
   };
 
   /// 清空全部「内容」数据并重建单行表；权益与用户设置保留。
@@ -343,7 +359,7 @@ class AppDatabase extends _$AppDatabase {
   });
 
   /// 当前 schema 版本（与 [schemaVersion] 保持一致）。
-  static const int _currentSchemaVersion = 12;
+  static const int _currentSchemaVersion = 13;
 
   /// 迁移前自动备份。
   ///

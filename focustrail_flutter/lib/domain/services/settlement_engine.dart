@@ -56,6 +56,7 @@ class SettlementEngine {
     double? sessionMeters,
     double prevWalkedMeters = 0,
     Set<int> prevHitMilestoneIndices = const <int>{0},
+    bool roam = false,
   }) {
     final double totalRouteMeters = route.totalMeters;
     // 里程换算固定 100 m/min；遗留的 ConvertRate 档位不再参与计算。
@@ -65,12 +66,15 @@ class SettlementEngine {
             ? 0
             : effectiveSeconds / 60 * kMetersPerFocusMinute);
     final double rawNewMeters = prevWalkedMeters + metersEarned;
-    final double overflowMeters = math.max(
-      0.0,
-      rawNewMeters - totalRouteMeters,
-    );
-    final double newWalkedMeters = math.min(totalRouteMeters, rawNewMeters);
+    // 漫游无终点：不截断里程、不判定完成路线。
+    final double overflowMeters = roam
+        ? 0
+        : math.max(0.0, rawNewMeters - totalRouteMeters);
+    final double newWalkedMeters = roam
+        ? rawNewMeters
+        : math.min(totalRouteMeters, rawNewMeters);
     final bool justFinished =
+        !roam &&
         prevWalkedMeters < totalRouteMeters &&
         newWalkedMeters >= totalRouteMeters;
 
@@ -149,21 +153,23 @@ class SettlementEngine {
     required FocusSession session,
     required bool abandoned,
     required DateTime now,
+    bool roam = false,
   }) {
     final String nowIso = now.toUtc().toIso8601String();
+    final bool finished = roam || numbers.justFinished;
     if (targetTrek == null) {
       final Set<int> hits = <int>{0, ...numbers.newlyHitMilestoneIndices};
       return Trek(
         id: session.trekId,
         routeId: route.id,
-        status: numbers.justFinished ? TrekStatus.finished : TrekStatus.active,
+        status: finished ? TrekStatus.finished : TrekStatus.active,
         walkedMeters: numbers.newWalkedMeters,
         focusSecondsTotal: session.effectiveSeconds,
         distractionCount: session.distractCount,
         abandonCount: abandoned ? 1 : 0,
         startedAt: session.startedAt,
         updatedAt: nowIso,
-        finishedAt: numbers.justFinished ? nowIso : null,
+        finishedAt: finished ? nowIso : null,
         hitMilestoneIndices: hits.toList(growable: false),
       );
     }
@@ -173,14 +179,14 @@ class SettlementEngine {
       ...numbers.newlyHitMilestoneIndices,
     };
     return targetTrek.copyWith(
-      status: numbers.justFinished ? TrekStatus.finished : TrekStatus.active,
+      status: finished ? TrekStatus.finished : TrekStatus.active,
       walkedMeters: numbers.newWalkedMeters,
       focusSecondsTotal:
           targetTrek.focusSecondsTotal + session.effectiveSeconds,
       distractionCount: targetTrek.distractionCount + session.distractCount,
       abandonCount: targetTrek.abandonCount + (abandoned ? 1 : 0),
       updatedAt: nowIso,
-      finishedAt: numbers.justFinished ? nowIso : targetTrek.finishedAt,
+      finishedAt: finished ? nowIso : targetTrek.finishedAt,
       hitMilestoneIndices: hits.toList(growable: false),
     );
   }

@@ -10,9 +10,16 @@ import '../../../../l10n/generated/app_localizations.dart';
 /// 暂停态（§5 L2）：地图去饱和而非黑遮罩——空间感保留，只把颜色抽走，
 /// 中央放一张小型状态卡。用户仍能看清「在哪 / 朝哪 / 还差多少」。
 class FocusSessionPauseMask extends StatelessWidget {
-  const FocusSessionPauseMask({super.key, required this.tokens});
+  const FocusSessionPauseMask({
+    super.key,
+    required this.tokens,
+    this.roam = false,
+  });
 
   final DesignTokens tokens;
+
+  /// 漫游模式：使用漫游暂停文案。
+  final bool roam;
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +59,7 @@ class FocusSessionPauseMask extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 Text(
-                  l10n.focusSessionPausedTitle,
+                  roam ? l10n.roamPaused : l10n.focusSessionPausedTitle,
                   style: AppTextStyles.editorial(
                     size: 17,
                     weight: FontWeight.w600,
@@ -61,7 +68,7 @@ class FocusSessionPauseMask extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  l10n.focusSessionPausedHint,
+                  roam ? l10n.roamPausedHint : l10n.focusSessionPausedHint,
                   textAlign: TextAlign.center,
                   style: AppTextStyles.sans(
                     size: 12,

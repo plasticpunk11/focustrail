@@ -2,9 +2,12 @@ import 'package:flutter/widgets.dart' hide Route;
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../domain/models/catalog.dart';
+import '../../../../domain/models/roam_session_spec.dart';
 import '../../../../domain/models/route.dart';
 import '../../../../domain/models/user_settings.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../../shared/l10n/roam_place_copy.dart';
+import '../../../../shared/map/focus_extras.dart';
 import '../../../../shared/map/trail_layers.dart';
 import '../../../../shared/map/trail_map.dart';
 import '../../controller/focus_session_controller.dart';
@@ -35,10 +38,14 @@ class FocusSessionScene extends StatelessWidget {
     required this.onOpenMixer,
     required this.onOpenMore,
     required this.onEnd,
+    this.roamSpec,
   });
 
   final Route route;
   final TrailCatalog catalog;
+
+  /// 漫游会话规格（非空即漫游：3D 追尾相机、只画已走轨迹、无终点/进度条）。
+  final RoamSessionSpec? roamSpec;
   final UserSettings settings;
   final FocusSessionState state;
   final FocusSessionPresentation presentation;
@@ -58,6 +65,10 @@ class FocusSessionScene extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
+    final bool isRoam = roamSpec != null;
+    final String placeName = isRoam
+        ? roamPlaceCopy(l10n, roamSpec!.place).name
+        : route.name;
     return Stack(
       children: <Widget>[
         Positioned.fill(
@@ -70,23 +81,31 @@ class FocusSessionScene extends StatelessWidget {
             animationQuality: settings.animationQuality,
             cameraFollowPaused: state.isPaused || state.settling,
             teammates: partyTeammates,
+            roamMode: isRoam,
+            roamZoom: isRoam
+                ? roamZoomForRadius(roamSpec!.place.radiusM)
+                : null,
           ),
         ),
         if (state.isPaused)
-          Positioned.fill(child: FocusSessionPauseMask(tokens: tokens)),
+          Positioned.fill(
+            child: FocusSessionPauseMask(tokens: tokens, roam: isRoam),
+          ),
         Positioned.fill(
           child: SafeArea(
             bottom: false,
             child: Column(
               children: <Widget>[
                 FocusSessionTopStatusStrip(
-                  title: presentation.nextMilestone == null
+                  title: isRoam
+                      ? l10n.roamFocusTitle
+                      : presentation.nextMilestone == null
                       ? l10n.focusSessionSprintFinish
                       : l10n.focusSessionNextStop(
                           presentation.nextMilestone!.name,
                         ),
-                  feeling: feeling,
-                  sublabel: route.name,
+                  feeling: isRoam ? null : feeling,
+                  sublabel: placeName,
                   speedMultiplier: state.speedMultiplier,
                   muted: state.soundMuted || !state.hasAnySound,
                   onToggleSpeed: onToggleSpeed,
@@ -108,6 +127,7 @@ class FocusSessionScene extends StatelessWidget {
                   bottomInset: bottomInset,
                   tokens: tokens,
                   partyPanel: partyPanel,
+                  roam: isRoam,
                 ),
               ],
             ),
