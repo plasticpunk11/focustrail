@@ -4720,6 +4720,195 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get roamShortCulture => '剧场门口贴着海报';
+
+  @override
+  String roamJournalTitle(String place) {
+    return '$place · 漫无目的地走了一会儿';
+  }
+
+  @override
+  String roamJournalOpening(String timeOfDay, String place) {
+    return '没有目的地，也没有要赶的路。$timeOfDay从$place出发，沿着小巷慢慢走。';
+  }
+
+  @override
+  String roamJournalClosing1(String place) {
+    return '原来不赶路的时候，$place会把细节还给你。';
+  }
+
+  @override
+  String roamJournalClosing2(String timeOfDay) {
+    return '走着走着，$timeOfDay的风就慢了下来。';
+  }
+
+  @override
+  String roamJournalClosing3(String weather) {
+    return '下次还想在$weather里这样走一段。';
+  }
+
+  @override
+  String get roamJournalClosing4 => '不赶路的时候，连转角都变得温柔。';
+
+  @override
+  String get roamJournalNoEncounters => '这次没有特别记下什么，只是慢慢走了一段。';
+
+  @override
+  String get roamJournalHighlightsTitle => '沿途路过';
+
+  @override
+  String roamJournalRouteDistance(String km) {
+    return '已漫游 $km 公里';
+  }
+
+  @override
+  String roamJournalTotalDistance(String km, int count) {
+    return '已漫游 $km 公里 · 路过 $count 处';
+  }
+
+  @override
+  String roamJournalTicketTitle(String region) {
+    return '$region · 漫游';
+  }
+
+  @override
+  String get roamJournalTimeMorning => '清晨';
+
+  @override
+  String get roamJournalTimeAfternoon => '午后';
+
+  @override
+  String get roamJournalTimeEvening => '傍晚';
+
+  @override
+  String get roamJournalTimeNight => '夜里';
+
+  @override
+  String get roamJournalWeatherDefault => '微风';
+
+  @override
+  String roamJournalEncounterCafe(String name) {
+    return '路过「$name」，咖啡香从门缝里飘出来，忍不住停下喝了一杯。|路过「$name」，推门进去点了杯热咖啡，坐在窗边发了会儿呆。|路过「$name」，咖啡豆的香气一路跟着我走了好远。';
+  }
+
+  @override
+  String roamJournalEncounterBakery(String name) {
+    return '路过「$name」，刚出炉的面包香让人挪不动脚。|路过「$name」，买了一只可颂，边走边吃。|路过「$name」，橱窗里的面包还冒着热气。';
+  }
+
+  @override
+  String roamJournalEncounterBookshop(String name) {
+    return '路过「$name」，在门口翻了几页书，记下了下次要来的书名。|路过「$name」，旧书页的味道让人放慢了脚步。|路过「$name」，忍不住进去逛了一圈，出来时天光都软了。';
+  }
+
+  @override
+  String roamJournalEncounterSight(String name) {
+    return '路过「$name」，站了一会儿，把眼前的风景记在心里。|路过「$name」，风把衣角吹起来，忍不住多看了两眼。|路过「$name」，光线正好，连呼吸都慢了下来。';
+  }
+
+  @override
+  String roamJournalEncounterHeritage(String name) {
+    return '路过「$name」，抬头看了看老建筑的窗檐。|路过「$name」，墙上的光影让人停了停。|路过「$name」，想象着这里曾经的样子。';
+  }
+
+  @override
+  String roamJournalEncounterMuseum(String name) {
+    return '路过「$name」，在门口看了看展讯，记下了下次要来的展览。|路过「$name」，石阶和门廊都透着安静。|路过「$name」，在台阶上坐了一会儿。';
+  }
+
+  @override
+  String roamJournalEncounterPark(String name) {
+    return '路过「$name」，树影落在小路上，走得很轻。|路过「$name」，在长椅上歇了歇脚。|路过「$name」，风里带着草木的味道。';
+  }
+
+  @override
+  String roamJournalEncounterFood(String name) {
+    return '路过「$name」，饭菜的香气从窗口飘出来。|路过「$name」，门口的小黑板写着今日菜单。|路过「$name」，忍不住放慢了脚步。';
+  }
+
+  @override
+  String roamJournalEncounterBar(String name) {
+    return '路过「$name」，门口的灯已经亮起来了。|路过「$name」，听见里面传来轻轻的笑声。|路过「$name」，记下了下次想来的时间。';
+  }
+
+  @override
+  String roamJournalEncounterSweets(String name) {
+    return '路过「$name」，橱窗里的甜点让人停下脚步。|路过「$name」，买了一小块蛋糕，甜味留在舌尖。|路过「$name」，空气里都是奶油香。';
+  }
+
+  @override
+  String roamJournalEncounterShop(String name) {
+    return '路过「$name」，橱窗里的小物件让人看了好一会儿。|路过「$name」，推门进去逛了逛。|路过「$name」，门口的风铃响了一声。';
+  }
+
+  @override
+  String roamJournalEncounterCulture(String name) {
+    return '路过「$name」，门口的海报写着今晚的演出。|路过「$name」，想象着幕布拉开的样子。|路过「$name」，在台阶上站了一会儿。';
+  }
+
+  @override
+  String roamSettlementTitle(String place) {
+    return '$place · 漫游结算';
+  }
+
+  @override
+  String get roamSettlementSubtitle => '漫游结算';
+
+  @override
+  String get roamSettlementEncounters => '沿途路过';
+
+  @override
+  String roamSettlementEncounterCount(int count) {
+    return '路过 $count 处';
+  }
+
+  @override
+  String get roamSettlementAgain => '再漫游一次';
+
+  @override
+  String get roamSettlementViewJournal => '查看手账';
+
+  @override
+  String get roamSettlementBackHome => '返回首页';
+
+  @override
+  String get roamSettlementWalked => '已漫游里程';
+
+  @override
+  String get roamSettlementFocus => '专注时长';
+
+  @override
+  String get roamSettlementNoEncounters => '这次没有特别记下什么，只是慢慢走了一段。';
+
+  @override
+  String get roamSettlementJournalPreviewTitle => '漫游手记';
+
+  @override
+  String roamSettlementShareText(String place, int count) {
+    return '我在$place漫无目的地走了一会儿，路过 $count 处风景。';
+  }
+
+  @override
+  String roamSettlementPosterTitle(String place) {
+    return '在 $place 漫游';
+  }
+
+  @override
+  String get roamSettlementPosterMeta => '无目的地 · 沿真实街道漫游';
+
+  @override
+  String roamSettlementPosterWalked(String km) {
+    return '已漫游 $km km';
+  }
+
+  @override
+  String roamSettlementPosterEncounters(int count) {
+    return '路过 $count 处';
+  }
+
+  @override
+  String roamSettlementPosterFocus(int minutes) {
+    return '专注 $minutes 分钟';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -9438,6 +9627,195 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get roamShortCulture => '劇場門口貼著海報';
+
+  @override
+  String roamJournalTitle(String place) {
+    return '$place · 漫無目的地走了一會兒';
+  }
+
+  @override
+  String roamJournalOpening(String timeOfDay, String place) {
+    return '沒有目的地，也沒有要趕的路。$timeOfDay從$place出發，沿著小巷慢慢走。';
+  }
+
+  @override
+  String roamJournalClosing1(String place) {
+    return '原來不趕路的時候，$place會把細節還給你。';
+  }
+
+  @override
+  String roamJournalClosing2(String timeOfDay) {
+    return '走著走著，$timeOfDay的風就慢了下來。';
+  }
+
+  @override
+  String roamJournalClosing3(String weather) {
+    return '下次還想在$weather裡這樣走一段。';
+  }
+
+  @override
+  String get roamJournalClosing4 => '不趕路的時候，連轉角都變得溫柔。';
+
+  @override
+  String get roamJournalNoEncounters => '這次沒有特別記下什麼，只是慢慢走了一段。';
+
+  @override
+  String get roamJournalHighlightsTitle => '沿途路過';
+
+  @override
+  String roamJournalRouteDistance(String km) {
+    return '已漫遊 $km 公里';
+  }
+
+  @override
+  String roamJournalTotalDistance(String km, int count) {
+    return '已漫遊 $km 公里 · 路過 $count 處';
+  }
+
+  @override
+  String roamJournalTicketTitle(String region) {
+    return '$region · 漫遊';
+  }
+
+  @override
+  String get roamJournalTimeMorning => '清晨';
+
+  @override
+  String get roamJournalTimeAfternoon => '午後';
+
+  @override
+  String get roamJournalTimeEvening => '傍晚';
+
+  @override
+  String get roamJournalTimeNight => '夜裡';
+
+  @override
+  String get roamJournalWeatherDefault => '微風';
+
+  @override
+  String roamJournalEncounterCafe(String name) {
+    return '路過「$name」，咖啡香從門縫裡飄出來，忍不住停下喝了一杯。|路過「$name」，推門進去點了杯熱咖啡，坐在窗邊發了會兒呆。|路過「$name」，咖啡豆的香氣一路跟著我走了好遠。';
+  }
+
+  @override
+  String roamJournalEncounterBakery(String name) {
+    return '路過「$name」，剛出爐的麵包香讓人挪不動腳。|路過「$name」，買了一隻可頌，邊走邊吃。|路過「$name」，櫥窗裡的麵包還冒著熱氣。';
+  }
+
+  @override
+  String roamJournalEncounterBookshop(String name) {
+    return '路過「$name」，在門口翻了幾頁書，記下了下次要來的書名。|路過「$name」，舊書頁的味道讓人放慢了腳步。|路過「$name」，忍不住進去逛了一圈，出來時天光都軟了。';
+  }
+
+  @override
+  String roamJournalEncounterSight(String name) {
+    return '路過「$name」，站了一會兒，把眼前的風景記在心裡。|路過「$name」，風把衣角吹起來，忍不住多看了兩眼。|路過「$name」，光線正好，連呼吸都慢了下來。';
+  }
+
+  @override
+  String roamJournalEncounterHeritage(String name) {
+    return '路過「$name」，抬頭看了看老建築的窗簷。|路過「$name」，牆上的光影讓人停了停。|路過「$name」，想像著這裡曾經的樣子。';
+  }
+
+  @override
+  String roamJournalEncounterMuseum(String name) {
+    return '路過「$name」，在門口看了看展訊，記下了下次要來的展覽。|路過「$name」，石階和門廊都透著安靜。|路過「$name」，在台階上坐了一會兒。';
+  }
+
+  @override
+  String roamJournalEncounterPark(String name) {
+    return '路過「$name」，樹影落在小路上，走得很輕。|路過「$name」，在長椅上歇了歇腳。|路過「$name」，風裡帶著草木的味道。';
+  }
+
+  @override
+  String roamJournalEncounterFood(String name) {
+    return '路過「$name」，飯菜的香氣從窗口飄出來。|路過「$name」，門口的小黑板寫著今日菜單。|路過「$name」，忍不住放慢了腳步。';
+  }
+
+  @override
+  String roamJournalEncounterBar(String name) {
+    return '路過「$name」，門口的燈已經亮起來了。|路過「$name」，聽見裡面傳來輕輕的笑聲。|路過「$name」，記下了下次想來的時間。';
+  }
+
+  @override
+  String roamJournalEncounterSweets(String name) {
+    return '路過「$name」，櫥窗裡的甜點讓人停下腳步。|路過「$name」，買了一小塊蛋糕，甜味留在舌尖。|路過「$name」，空氣裡都是奶油香。';
+  }
+
+  @override
+  String roamJournalEncounterShop(String name) {
+    return '路過「$name」，櫥窗裡的小物件讓人看了好一會兒。|路過「$name」，推門進去逛了逛。|路過「$name」，門口的風鈴響了一聲。';
+  }
+
+  @override
+  String roamJournalEncounterCulture(String name) {
+    return '路過「$name」，門口的看板寫著今晚的演出。|路過「$name」，想像著幕布拉開的樣子。|路過「$name」，在台階上站了一會兒。';
+  }
+
+  @override
+  String roamSettlementTitle(String place) {
+    return '$place · 漫遊結算';
+  }
+
+  @override
+  String get roamSettlementSubtitle => '漫遊結算';
+
+  @override
+  String get roamSettlementEncounters => '沿途路過';
+
+  @override
+  String roamSettlementEncounterCount(int count) {
+    return '路過 $count 處';
+  }
+
+  @override
+  String get roamSettlementAgain => '再漫遊一次';
+
+  @override
+  String get roamSettlementViewJournal => '查看手帳';
+
+  @override
+  String get roamSettlementBackHome => '返回首頁';
+
+  @override
+  String get roamSettlementWalked => '已漫遊里程';
+
+  @override
+  String get roamSettlementFocus => '專注時長';
+
+  @override
+  String get roamSettlementNoEncounters => '這次沒有特別記下什麼，只是慢慢走了一段。';
+
+  @override
+  String get roamSettlementJournalPreviewTitle => '漫遊手記';
+
+  @override
+  String roamSettlementShareText(String place, int count) {
+    return '我在$place漫無目的地走了一會兒，路過 $count 處風景。';
+  }
+
+  @override
+  String roamSettlementPosterTitle(String place) {
+    return '在 $place 漫遊';
+  }
+
+  @override
+  String get roamSettlementPosterMeta => '無目的地 · 沿真實街道漫遊';
+
+  @override
+  String roamSettlementPosterWalked(String km) {
+    return '已漫遊 $km km';
+  }
+
+  @override
+  String roamSettlementPosterEncounters(int count) {
+    return '路過 $count 處';
+  }
+
+  @override
+  String roamSettlementPosterFocus(int minutes) {
+    return '專注 $minutes 分鐘';
+  }
 }
 
 /// The translations for Chinese (`zh_XA`).
@@ -14174,4 +14552,193 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get roamShortCulture => '⟦剧场门口贴着海报···⟧';
+
+  @override
+  String roamJournalTitle(String place) {
+    return '⟦$place · 漫无目的地走了一会儿·······⟧';
+  }
+
+  @override
+  String roamJournalOpening(String timeOfDay, String place) {
+    return '⟦没有目的地，也没有要赶的路。$timeOfDay从$place出发，沿着小巷慢慢走。···············⟧';
+  }
+
+  @override
+  String roamJournalClosing1(String place) {
+    return '⟦原来不赶路的时候，$place会把细节还给你。········⟧';
+  }
+
+  @override
+  String roamJournalClosing2(String timeOfDay) {
+    return '⟦走着走着，$timeOfDay的风就慢了下来。········⟧';
+  }
+
+  @override
+  String roamJournalClosing3(String weather) {
+    return '⟦下次还想在$weather里这样走一段。·······⟧';
+  }
+
+  @override
+  String get roamJournalClosing4 => '⟦不赶路的时候，连转角都变得温柔。······⟧';
+
+  @override
+  String get roamJournalNoEncounters => '⟦这次没有特别记下什么，只是慢慢走了一段。·······⟧';
+
+  @override
+  String get roamJournalHighlightsTitle => '⟦沿途路过·⟧';
+
+  @override
+  String roamJournalRouteDistance(String km) {
+    return '⟦已漫游 $km 公里····⟧';
+  }
+
+  @override
+  String roamJournalTotalDistance(String km, int count) {
+    return '⟦已漫游 $km 公里 · 路过 $count 处·········⟧';
+  }
+
+  @override
+  String roamJournalTicketTitle(String region) {
+    return '⟦$region · 漫游·····⟧';
+  }
+
+  @override
+  String get roamJournalTimeMorning => '⟦清晨·⟧';
+
+  @override
+  String get roamJournalTimeAfternoon => '⟦午后·⟧';
+
+  @override
+  String get roamJournalTimeEvening => '⟦傍晚·⟧';
+
+  @override
+  String get roamJournalTimeNight => '⟦夜里·⟧';
+
+  @override
+  String get roamJournalWeatherDefault => '⟦微风·⟧';
+
+  @override
+  String roamJournalEncounterCafe(String name) {
+    return '⟦路过「$name」，咖啡香从门缝里飘出来，忍不住停下喝了一杯。|路过「$name」，推门进去点了杯热咖啡，坐在窗边发了会儿呆。|路过「$name」，咖啡豆的香气一路跟着我走了好远。·································⟧';
+  }
+
+  @override
+  String roamJournalEncounterBakery(String name) {
+    return '⟦路过「$name」，刚出炉的面包香让人挪不动脚。|路过「$name」，买了一只可颂，边走边吃。|路过「$name」，橱窗里的面包还冒着热气。··························⟧';
+  }
+
+  @override
+  String roamJournalEncounterBookshop(String name) {
+    return '⟦路过「$name」，在门口翻了几页书，记下了下次要来的书名。|路过「$name」，旧书页的味道让人放慢了脚步。|路过「$name」，忍不住进去逛了一圈，出来时天光都软了。·······························⟧';
+  }
+
+  @override
+  String roamJournalEncounterSight(String name) {
+    return '⟦路过「$name」，站了一会儿，把眼前的风景记在心里。|路过「$name」，风把衣角吹起来，忍不住多看了两眼。|路过「$name」，光线正好，连呼吸都慢了下来。·····························⟧';
+  }
+
+  @override
+  String roamJournalEncounterHeritage(String name) {
+    return '⟦路过「$name」，抬头看了看老建筑的窗檐。|路过「$name」，墙上的光影让人停了停。|路过「$name」，想象着这里曾经的样子。························⟧';
+  }
+
+  @override
+  String roamJournalEncounterMuseum(String name) {
+    return '⟦路过「$name」，在门口看了看展讯，记下了下次要来的展览。|路过「$name」，石阶和门廊都透着安静。|路过「$name」，在台阶上坐了一会儿。···························⟧';
+  }
+
+  @override
+  String roamJournalEncounterPark(String name) {
+    return '⟦路过「$name」，树影落在小路上，走得很轻。|路过「$name」，在长椅上歇了歇脚。|路过「$name」，风里带着草木的味道。·······················⟧';
+  }
+
+  @override
+  String roamJournalEncounterFood(String name) {
+    return '⟦路过「$name」，饭菜的香气从窗口飘出来。|路过「$name」，门口的小黑板写着今日菜单。|路过「$name」，忍不住放慢了脚步。························⟧';
+  }
+
+  @override
+  String roamJournalEncounterBar(String name) {
+    return '⟦路过「$name」，门口的灯已经亮起来了。|路过「$name」，听见里面传来轻轻的笑声。|路过「$name」，记下了下次想来的时间。························⟧';
+  }
+
+  @override
+  String roamJournalEncounterSweets(String name) {
+    return '⟦路过「$name」，橱窗里的甜点让人停下脚步。|路过「$name」，买了一小块蛋糕，甜味留在舌尖。|路过「$name」，空气里都是奶油香。·························⟧';
+  }
+
+  @override
+  String roamJournalEncounterShop(String name) {
+    return '⟦路过「$name」，橱窗里的小物件让人看了好一会儿。|路过「$name」，推门进去逛了逛。|路过「$name」，门口的风铃响了一声。························⟧';
+  }
+
+  @override
+  String roamJournalEncounterCulture(String name) {
+    return '⟦路过「$name」，门口的海报写着今晚的演出。|路过「$name」，想象着幕布拉开的样子。|路过「$name」，在台阶上站了一会儿。························⟧';
+  }
+
+  @override
+  String roamSettlementTitle(String place) {
+    return '⟦$place · 漫游结算·····⟧';
+  }
+
+  @override
+  String get roamSettlementSubtitle => '⟦漫游结算·⟧';
+
+  @override
+  String get roamSettlementEncounters => '⟦沿途路过·⟧';
+
+  @override
+  String roamSettlementEncounterCount(int count) {
+    return '⟦路过 $count 处····⟧';
+  }
+
+  @override
+  String get roamSettlementAgain => '⟦再漫游一次··⟧';
+
+  @override
+  String get roamSettlementViewJournal => '⟦查看手账·⟧';
+
+  @override
+  String get roamSettlementBackHome => '⟦返回首页·⟧';
+
+  @override
+  String get roamSettlementWalked => '⟦已漫游里程··⟧';
+
+  @override
+  String get roamSettlementFocus => '⟦专注时长·⟧';
+
+  @override
+  String get roamSettlementNoEncounters => '⟦这次没有特别记下什么，只是慢慢走了一段。·······⟧';
+
+  @override
+  String get roamSettlementJournalPreviewTitle => '⟦漫游手记·⟧';
+
+  @override
+  String roamSettlementShareText(String place, int count) {
+    return '⟦我在$place漫无目的地走了一会儿，路过 $count 处风景。············⟧';
+  }
+
+  @override
+  String roamSettlementPosterTitle(String place) {
+    return '⟦在 $place 漫游····⟧';
+  }
+
+  @override
+  String get roamSettlementPosterMeta => '⟦无目的地 · 沿真实街道漫游·····⟧';
+
+  @override
+  String roamSettlementPosterWalked(String km) {
+    return '⟦已漫游 $km km····⟧';
+  }
+
+  @override
+  String roamSettlementPosterEncounters(int count) {
+    return '⟦路过 $count 处····⟧';
+  }
+
+  @override
+  String roamSettlementPosterFocus(int minutes) {
+    return '⟦专注 $minutes 分钟·····⟧';
+  }
 }

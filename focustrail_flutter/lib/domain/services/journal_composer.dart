@@ -5,6 +5,8 @@ import '../models/journal_render_ref.dart';
 import '../models/narrative.dart';
 import '../models/route.dart';
 import '../models/trip_photo.dart';
+import 'roam_journal_composer.dart';
+import 'roam_journal_copy.dart';
 
 /// 一段拾光的文本（写入与重建共用同一套拼装规则，D5）。
 class MomentText {
@@ -134,7 +136,11 @@ class JournalComposer {
     JournalRenderRef ref, {
     required String triggeredAtIso,
     bool forPhoto = false,
+    RoamJournalCopy? roamCopy,
   }) {
+    if (ref.kind == 'roam') {
+      return _rebuildRoamText(ref, forPhoto: forPhoto, roamCopy: roamCopy);
+    }
     if (ref.contentVersion != catalog.contentVersion) return null;
     final Route? route = catalog.routeById(ref.routeId);
     if (route == null) return null;
@@ -167,8 +173,29 @@ class JournalComposer {
     );
   }
 
+  RebuiltMomentText? _rebuildRoamText(
+    JournalRenderRef ref, {
+    required bool forPhoto,
+    required RoamJournalCopy? roamCopy,
+  }) {
+    final snapshot = ref.roam;
+    if (snapshot == null || roamCopy == null) return null;
+    final RoamJournalDraft draft = const RoamJournalComposer()
+        .composeFromSnapshot(snapshot: snapshot, copy: roamCopy);
+    return RebuiltMomentText(
+      title: draft.title,
+      content: draft.fullText,
+      caption: draft.encounterLines.isNotEmpty
+          ? draft.encounterLines.first
+          : draft.opening,
+      locationLabel: forPhoto
+          ? snapshot.placeName
+          : '${snapshot.placeName} · ${snapshot.placeRegion}',
+    );
+  }
+
   /// 读取层：自动生成且版本一致的手记按当前语言重建，其余原样返回。
-  JournalEntry localizeEntry(JournalEntry entry) {
+  JournalEntry localizeEntry(JournalEntry entry, {RoamJournalCopy? roamCopy}) {
     final String? raw = entry.renderRef;
     if (raw == null || raw.isEmpty) return entry;
     final JournalRenderRef? ref = JournalRenderRef.decode(raw);
@@ -176,6 +203,7 @@ class JournalComposer {
     final RebuiltMomentText? text = rebuildText(
       ref,
       triggeredAtIso: entry.createdAt,
+      roamCopy: roamCopy,
     );
     if (text == null) return entry;
     return entry.copyWith(
@@ -186,7 +214,7 @@ class JournalComposer {
   }
 
   /// 读取层：照片说明与位置标签同理（P4-3）。
-  TripPhoto localizePhoto(TripPhoto photo) {
+  TripPhoto localizePhoto(TripPhoto photo, {RoamJournalCopy? roamCopy}) {
     final String? raw = photo.renderRef;
     if (raw == null || raw.isEmpty) return photo;
     final JournalRenderRef? ref = JournalRenderRef.decode(raw);
@@ -195,8 +223,15 @@ class JournalComposer {
       ref,
       triggeredAtIso: photo.takenAt,
       forPhoto: true,
+      roamCopy: roamCopy,
     );
     if (text == null) return photo;
+    if (ref.kind == 'roam') {
+      return photo.copyWith(
+        caption: text.caption,
+        locationLabel: text.locationLabel,
+      );
+    }
     final Route? route = catalog.routeById(ref.routeId);
     if (route == null) return photo;
     return photo.copyWith(

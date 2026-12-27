@@ -8,14 +8,22 @@ import '../../../data/providers.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/focus_session.dart';
 import '../../../domain/models/journal_models.dart';
+import '../../../domain/models/roam_catalog.dart';
+import '../../../domain/models/roam_place.dart';
+import '../../../domain/models/roam_session.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/services/journal_generation_copy.dart';
 import '../../../domain/services/journal_layout_engine.dart';
 import '../../../domain/services/journal_store.dart';
 import '../../../domain/services/journal_trip_factory.dart';
+import '../../../domain/services/roam_journal_composer.dart';
+import '../../../domain/services/roam_journal_copy.dart';
+import '../../../domain/services/roam_journal_trip_factory.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/l10n/roam_place_copy.dart';
 import 'journal_generation_copy_l10n.dart';
 import 'journal_studio_state.dart';
+import 'roam_journal_copy_l10n.dart';
 
 final AutoDisposeNotifierProvider<JournalStudioController, JournalStudioState?>
 journalStudioControllerProvider =
@@ -123,6 +131,47 @@ class JournalStudioController extends AutoDisposeNotifier<JournalStudioState?> {
     state = JournalStudioState(
       editor: editor,
       // 新建后尚未修改，不应在 Hub 显示“继续草稿”；切换路线则属于编辑。
+      isDirty: mode != JournalStudioMode.create,
+      seed: seed,
+      recentTemplates: <JournalTemplateId>[editor.templateId],
+    );
+    _scheduleDraft();
+  }
+
+  /// 从一次已结算的漫游会话生成漫游手账（独立于官方路线手账叙事）。
+  Future<void> startWithRoam(
+    RoamSession session, {
+    JournalStudioMode mode = JournalStudioMode.create,
+    int? seed,
+  }) async {
+    final RoamCatalog catalog = await ref.read(roamCatalogProvider.future);
+    final RoamPlace? place = catalog.placeById(session.placeId);
+    if (place == null) return;
+    final AppLocalizations l10n = _l10n;
+    final RoamJournalCopy copy = roamJournalCopy(l10n);
+    final RoamPlaceCopy placeCopy = roamPlaceCopy(l10n, place);
+    final RoamJournalDraft draft = const RoamJournalComposer().compose(
+      place: place,
+      session: session,
+      copy: copy,
+      placeName: placeCopy.name,
+    );
+    final TripData trip = buildRoamJournalTripData(
+      place: place,
+      session: session,
+      draft: draft,
+      copy: copy,
+      placeName: placeCopy.name,
+      placeRegion: placeCopy.region,
+    );
+    final JournalEditorSnapshot editor = _generate(
+      trip,
+      JournalTemplateId.routeGuide,
+      0,
+    );
+    _resetHistory();
+    state = JournalStudioState(
+      editor: editor,
       isDirty: mode != JournalStudioMode.create,
       seed: seed,
       recentTemplates: <JournalTemplateId>[editor.templateId],

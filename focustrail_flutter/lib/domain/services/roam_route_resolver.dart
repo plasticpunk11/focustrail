@@ -24,6 +24,9 @@ class RoamRouteResolver {
 
   static const String routePrefix = 'roam:';
 
+  static bool isRoamRouteId(String routeId) =>
+      routeId.startsWith(routePrefix);
+
   static String buildRouteId({required String placeId, required String seed}) =>
       '$routePrefix$placeId:$seed';
 

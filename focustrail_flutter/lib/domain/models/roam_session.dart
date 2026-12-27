@@ -313,6 +313,44 @@ class RoamSession {
   final String? sessionId;
   final String? routeSnapshotJson;
 
+  RoamSession copyWith({
+    String? id,
+    String? routeId,
+    String? placeId,
+    String? seed,
+    String? graphVersion,
+    String? algorithmVersion,
+    String? startedAt,
+    String? endedAt,
+    double? distanceM,
+    double? effectiveSeconds,
+    int? durationMinutes,
+    String? timerMode,
+    List<RoamEncounter>? encounters,
+    String? journalPageId,
+    String? trekId,
+    String? sessionId,
+    String? routeSnapshotJson,
+  }) => RoamSession(
+    id: id ?? this.id,
+    routeId: routeId ?? this.routeId,
+    placeId: placeId ?? this.placeId,
+    seed: seed ?? this.seed,
+    graphVersion: graphVersion ?? this.graphVersion,
+    algorithmVersion: algorithmVersion ?? this.algorithmVersion,
+    startedAt: startedAt ?? this.startedAt,
+    endedAt: endedAt ?? this.endedAt,
+    distanceM: distanceM ?? this.distanceM,
+    effectiveSeconds: effectiveSeconds ?? this.effectiveSeconds,
+    durationMinutes: durationMinutes ?? this.durationMinutes,
+    timerMode: timerMode ?? this.timerMode,
+    encounters: encounters ?? this.encounters,
+    journalPageId: journalPageId ?? this.journalPageId,
+    trekId: trekId ?? this.trekId,
+    sessionId: sessionId ?? this.sessionId,
+    routeSnapshotJson: routeSnapshotJson ?? this.routeSnapshotJson,
+  );
+
   Map<String, dynamic> toJson() => <String, dynamic>{
     'id': id,
     'routeId': routeId,

@@ -8215,6 +8215,276 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'剧场门口贴着海报'**
   String get roamShortCulture;
+
+  /// No description provided for @roamJournalTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'{place} · 漫无目的地走了一会儿'**
+  String roamJournalTitle(String place);
+
+  /// No description provided for @roamJournalOpening.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有目的地，也没有要赶的路。{timeOfDay}从{place}出发，沿着小巷慢慢走。'**
+  String roamJournalOpening(String timeOfDay, String place);
+
+  /// No description provided for @roamJournalClosing1.
+  ///
+  /// In zh, this message translates to:
+  /// **'原来不赶路的时候，{place}会把细节还给你。'**
+  String roamJournalClosing1(String place);
+
+  /// No description provided for @roamJournalClosing2.
+  ///
+  /// In zh, this message translates to:
+  /// **'走着走着，{timeOfDay}的风就慢了下来。'**
+  String roamJournalClosing2(String timeOfDay);
+
+  /// No description provided for @roamJournalClosing3.
+  ///
+  /// In zh, this message translates to:
+  /// **'下次还想在{weather}里这样走一段。'**
+  String roamJournalClosing3(String weather);
+
+  /// No description provided for @roamJournalClosing4.
+  ///
+  /// In zh, this message translates to:
+  /// **'不赶路的时候，连转角都变得温柔。'**
+  String get roamJournalClosing4;
+
+  /// No description provided for @roamJournalNoEncounters.
+  ///
+  /// In zh, this message translates to:
+  /// **'这次没有特别记下什么，只是慢慢走了一段。'**
+  String get roamJournalNoEncounters;
+
+  /// No description provided for @roamJournalHighlightsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'沿途路过'**
+  String get roamJournalHighlightsTitle;
+
+  /// No description provided for @roamJournalRouteDistance.
+  ///
+  /// In zh, this message translates to:
+  /// **'已漫游 {km} 公里'**
+  String roamJournalRouteDistance(String km);
+
+  /// No description provided for @roamJournalTotalDistance.
+  ///
+  /// In zh, this message translates to:
+  /// **'已漫游 {km} 公里 · 路过 {count} 处'**
+  String roamJournalTotalDistance(String km, int count);
+
+  /// No description provided for @roamJournalTicketTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'{region} · 漫游'**
+  String roamJournalTicketTitle(String region);
+
+  /// No description provided for @roamJournalTimeMorning.
+  ///
+  /// In zh, this message translates to:
+  /// **'清晨'**
+  String get roamJournalTimeMorning;
+
+  /// No description provided for @roamJournalTimeAfternoon.
+  ///
+  /// In zh, this message translates to:
+  /// **'午后'**
+  String get roamJournalTimeAfternoon;
+
+  /// No description provided for @roamJournalTimeEvening.
+  ///
+  /// In zh, this message translates to:
+  /// **'傍晚'**
+  String get roamJournalTimeEvening;
+
+  /// No description provided for @roamJournalTimeNight.
+  ///
+  /// In zh, this message translates to:
+  /// **'夜里'**
+  String get roamJournalTimeNight;
+
+  /// No description provided for @roamJournalWeatherDefault.
+  ///
+  /// In zh, this message translates to:
+  /// **'微风'**
+  String get roamJournalWeatherDefault;
+
+  /// No description provided for @roamJournalEncounterCafe.
+  ///
+  /// In zh, this message translates to:
+  /// **'路过「{name}」，咖啡香从门缝里飘出来，忍不住停下喝了一杯。|路过「{name}」，推门进去点了杯热咖啡，坐在窗边发了会儿呆。|路过「{name}」，咖啡豆的香气一路跟着我走了好远。'**
+  String roamJournalEncounterCafe(String name);
+
+  /// No description provided for @roamJournalEncounterBakery.
+  ///
+  /// In zh, this message translates to:
+  /// **'路过「{name}」，刚出炉的面包香让人挪不动脚。|路过「{name}」，买了一只可颂，边走边吃。|路过「{name}」，橱窗里的面包还冒着热气。'**
+  String roamJournalEncounterBakery(String name);
+
+  /// No description provided for @roamJournalEncounterBookshop.
+  ///
+  /// In zh, this message translates to:
+  /// **'路过「{name}」，在门口翻了几页书，记下了下次要来的书名。|路过「{name}」，旧书页的味道让人放慢了脚步。|路过「{name}」，忍不住进去逛了一圈，出来时天光都软了。'**
+  String roamJournalEncounterBookshop(String name);
+
+  /// No description provided for @roamJournalEncounterSight.
+  ///
+  /// In zh, this message translates to:
+  /// **'路过「{name}」，站了一会儿，把眼前的风景记在心里。|路过「{name}」，风把衣角吹起来，忍不住多看了两眼。|路过「{name}」，光线正好，连呼吸都慢了下来。'**
+  String roamJournalEncounterSight(String name);
+
+  /// No description provided for @roamJournalEncounterHeritage.
+  ///
+  /// In zh, this message translates to:
+  /// **'路过「{name}」，抬头看了看老建筑的窗檐。|路过「{name}」，墙上的光影让人停了停。|路过「{name}」，想象着这里曾经的样子。'**
+  String roamJournalEncounterHeritage(String name);
+
+  /// No description provided for @roamJournalEncounterMuseum.
+  ///
+  /// In zh, this message translates to:
+  /// **'路过「{name}」，在门口看了看展讯，记下了下次要来的展览。|路过「{name}」，石阶和门廊都透着安静。|路过「{name}」，在台阶上坐了一会儿。'**
+  String roamJournalEncounterMuseum(String name);
+
+  /// No description provided for @roamJournalEncounterPark.
+  ///
+  /// In zh, this message translates to:
+  /// **'路过「{name}」，树影落在小路上，走得很轻。|路过「{name}」，在长椅上歇了歇脚。|路过「{name}」，风里带着草木的味道。'**
+  String roamJournalEncounterPark(String name);
+
+  /// No description provided for @roamJournalEncounterFood.
+  ///
+  /// In zh, this message translates to:
+  /// **'路过「{name}」，饭菜的香气从窗口飘出来。|路过「{name}」，门口的小黑板写着今日菜单。|路过「{name}」，忍不住放慢了脚步。'**
+  String roamJournalEncounterFood(String name);
+
+  /// No description provided for @roamJournalEncounterBar.
+  ///
+  /// In zh, this message translates to:
+  /// **'路过「{name}」，门口的灯已经亮起来了。|路过「{name}」，听见里面传来轻轻的笑声。|路过「{name}」，记下了下次想来的时间。'**
+  String roamJournalEncounterBar(String name);
+
+  /// No description provided for @roamJournalEncounterSweets.
+  ///
+  /// In zh, this message translates to:
+  /// **'路过「{name}」，橱窗里的甜点让人停下脚步。|路过「{name}」，买了一小块蛋糕，甜味留在舌尖。|路过「{name}」，空气里都是奶油香。'**
+  String roamJournalEncounterSweets(String name);
+
+  /// No description provided for @roamJournalEncounterShop.
+  ///
+  /// In zh, this message translates to:
+  /// **'路过「{name}」，橱窗里的小物件让人看了好一会儿。|路过「{name}」，推门进去逛了逛。|路过「{name}」，门口的风铃响了一声。'**
+  String roamJournalEncounterShop(String name);
+
+  /// No description provided for @roamJournalEncounterCulture.
+  ///
+  /// In zh, this message translates to:
+  /// **'路过「{name}」，门口的海报写着今晚的演出。|路过「{name}」，想象着幕布拉开的样子。|路过「{name}」，在台阶上站了一会儿。'**
+  String roamJournalEncounterCulture(String name);
+
+  /// No description provided for @roamSettlementTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'{place} · 漫游结算'**
+  String roamSettlementTitle(String place);
+
+  /// No description provided for @roamSettlementSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'漫游结算'**
+  String get roamSettlementSubtitle;
+
+  /// No description provided for @roamSettlementEncounters.
+  ///
+  /// In zh, this message translates to:
+  /// **'沿途路过'**
+  String get roamSettlementEncounters;
+
+  /// No description provided for @roamSettlementEncounterCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'路过 {count} 处'**
+  String roamSettlementEncounterCount(int count);
+
+  /// No description provided for @roamSettlementAgain.
+  ///
+  /// In zh, this message translates to:
+  /// **'再漫游一次'**
+  String get roamSettlementAgain;
+
+  /// No description provided for @roamSettlementViewJournal.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看手账'**
+  String get roamSettlementViewJournal;
+
+  /// No description provided for @roamSettlementBackHome.
+  ///
+  /// In zh, this message translates to:
+  /// **'返回首页'**
+  String get roamSettlementBackHome;
+
+  /// No description provided for @roamSettlementWalked.
+  ///
+  /// In zh, this message translates to:
+  /// **'已漫游里程'**
+  String get roamSettlementWalked;
+
+  /// No description provided for @roamSettlementFocus.
+  ///
+  /// In zh, this message translates to:
+  /// **'专注时长'**
+  String get roamSettlementFocus;
+
+  /// No description provided for @roamSettlementNoEncounters.
+  ///
+  /// In zh, this message translates to:
+  /// **'这次没有特别记下什么，只是慢慢走了一段。'**
+  String get roamSettlementNoEncounters;
+
+  /// No description provided for @roamSettlementJournalPreviewTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'漫游手记'**
+  String get roamSettlementJournalPreviewTitle;
+
+  /// No description provided for @roamSettlementShareText.
+  ///
+  /// In zh, this message translates to:
+  /// **'我在{place}漫无目的地走了一会儿，路过 {count} 处风景。'**
+  String roamSettlementShareText(String place, int count);
+
+  /// No description provided for @roamSettlementPosterTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'在 {place} 漫游'**
+  String roamSettlementPosterTitle(String place);
+
+  /// No description provided for @roamSettlementPosterMeta.
+  ///
+  /// In zh, this message translates to:
+  /// **'无目的地 · 沿真实街道漫游'**
+  String get roamSettlementPosterMeta;
+
+  /// No description provided for @roamSettlementPosterWalked.
+  ///
+  /// In zh, this message translates to:
+  /// **'已漫游 {km} km'**
+  String roamSettlementPosterWalked(String km);
+
+  /// No description provided for @roamSettlementPosterEncounters.
+  ///
+  /// In zh, this message translates to:
+  /// **'路过 {count} 处'**
+  String roamSettlementPosterEncounters(int count);
+
+  /// No description provided for @roamSettlementPosterFocus.
+  ///
+  /// In zh, this message translates to:
+  /// **'专注 {minutes} 分钟'**
+  String roamSettlementPosterFocus(int minutes);
 }
 
 class _AppLocalizationsDelegate

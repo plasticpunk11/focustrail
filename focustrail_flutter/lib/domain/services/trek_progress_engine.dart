@@ -4,6 +4,7 @@ import '../models/focus_session.dart';
 import '../models/route.dart';
 import '../models/trek.dart';
 import '../support/billing_policy.dart';
+import 'roam_route_resolver.dart';
 
 /// 路线选择结果（免费版搁置上限）。
 ///
@@ -58,9 +59,14 @@ class TrekProgressEngine {
   int pausedCount(List<Trek> treks) =>
       treks.where((Trek t) => t.status == TrekStatus.paused).length;
 
+  /// 已完成官方路线（过滤 `roam:` 合成路线；漫游有独立统计口径）。
   List<Trek> completedTreks(List<Trek> treks) {
     final List<Trek> finished = treks
-        .where((Trek t) => t.status == TrekStatus.finished)
+        .where(
+          (Trek t) =>
+              t.status == TrekStatus.finished &&
+              !RoamRouteResolver.isRoamRouteId(t.routeId),
+        )
         .toList();
     finished.sort((Trek a, Trek b) {
       final String aKey = a.finishedAt ?? a.updatedAt;
