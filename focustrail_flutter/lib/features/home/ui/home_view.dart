@@ -171,27 +171,6 @@ class _HomeViewState extends ConsumerState<HomeView> {
                   onOpenSchedule: () => context.go(AppTab.schedule.path),
                 ),
               ),
-              const SizedBox(height: 12),
-              _gutter(
-                HomeAspirationCard(
-                  aspirations: aspirations,
-                  totalKm: totalWalkedKm,
-                  totalFocusMinutes: totalFocusMinutes,
-                  now: DateTime.now(),
-                  onOpen: () => ref
-                      .read(overlayControllerProvider.notifier)
-                      .open(const AspirationsOverlay()),
-                ),
-              ),
-              if (catalog != null && !catalog.worldNow.isEmpty) ...<Widget>[
-                const SizedBox(height: 12),
-                _gutter(
-                  HomeWorldAlmanacCard(
-                    catalog: catalog.worldNow,
-                    month: DateTime.now().month,
-                  ),
-                ),
-              ],
               if (snapshot != null && snapshotRoute != null) ...<Widget>[
                 const SizedBox(height: 12),
                 HomeSnapshotEntry(
@@ -235,6 +214,27 @@ class _HomeViewState extends ConsumerState<HomeView> {
                 quoteOrder: _quoteOrder,
                 onOpenDetail: openDetail,
               ),
+              const SizedBox(height: 12),
+              _gutter(
+                HomeAspirationCard(
+                  aspirations: aspirations,
+                  totalKm: totalWalkedKm,
+                  totalFocusMinutes: totalFocusMinutes,
+                  now: DateTime.now(),
+                  onOpen: () => ref
+                      .read(overlayControllerProvider.notifier)
+                      .open(const AspirationsOverlay()),
+                ),
+              ),
+              if (catalog != null && !catalog.worldNow.isEmpty) ...<Widget>[
+                const SizedBox(height: 12),
+                _gutter(
+                  HomeWorldAlmanacCard(
+                    catalog: catalog.worldNow,
+                    month: DateTime.now().month,
+                  ),
+                ),
+              ],
               const SizedBox(height: 8),
               _gutter(
                 ValueListenableBuilder<int>(
