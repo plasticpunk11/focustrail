@@ -64,6 +64,8 @@ void main() {
       findsOneWidget,
     );
 
+    await tester.ensureVisible(find.byKey(const Key('home-aspiration-card')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('home-aspiration-card')));
     await tester.pumpAndSettle();
     expect(find.byType(AspirationsView), findsOneWidget);
