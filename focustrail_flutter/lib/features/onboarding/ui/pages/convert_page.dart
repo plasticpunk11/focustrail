@@ -128,6 +128,37 @@ class _ConvertPageState extends OnbPageState<_ConvertPage> {
                           ),
                     ),
                     const SizedBox(height: 14),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        _ThreePanel(
+                          icon: LucideIcons.house,
+                          label: l10n.onboardingThreePanelDesk,
+                          palette: palette,
+                        ),
+                        Icon(
+                          LucideIcons.arrowRight,
+                          size: 12,
+                          color: palette.inkMuted,
+                        ),
+                        _ThreePanel(
+                          icon: LucideIcons.mountain,
+                          label: l10n.onboardingThreePanelWindow,
+                          palette: palette,
+                        ),
+                        Icon(
+                          LucideIcons.arrowRight,
+                          size: 12,
+                          color: palette.inkMuted,
+                        ),
+                        _ThreePanel(
+                          icon: LucideIcons.globe,
+                          label: l10n.onboardingThreePanelEarth,
+                          palette: palette,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
                     OnbFootnote(
                       text: l10n.onboardingConvertNote,
                       progress: _note,
@@ -207,6 +238,46 @@ class _ConvertPageState extends OnbPageState<_ConvertPage> {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _ThreePanel extends StatelessWidget {
+  const _ThreePanel({
+    required this.icon,
+    required this.label,
+    required this.palette,
+  });
+
+  final IconData icon;
+  final String label;
+  final OnbPalette palette;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 78,
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      decoration: BoxDecoration(
+        color: palette.paper,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: palette.hairline),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Icon(icon, size: 18, color: palette.ink),
+          const SizedBox(height: 5),
+          Text(
+            label,
+            style: AppTextStyles.mono(
+              size: 9,
+              letterSpacing: 0.8,
+              color: palette.inkMuted,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

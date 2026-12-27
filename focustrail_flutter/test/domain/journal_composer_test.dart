@@ -138,4 +138,20 @@ void main() {
     final ref = JournalRenderRef.decode(out.journals.first.renderRef);
     expect(ref?.kind, 'generic');
   });
+
+  test('自动手记追加本次第一人称路途感受', () {
+    final MomentOutputs withWhisper = engine.assembleMomentOutputs(
+      route: route,
+      pendingMoments: const <PendingMoment>[],
+      focusTag: null,
+      effectiveSeconds: 1800,
+      sessionId: 'sess-whisper',
+      abandoned: false,
+      now: anchor,
+      whisper: '风从垭口吹过来，我把外套拉紧了一点。',
+    );
+    expect(withWhisper.journals, isNotEmpty);
+    expect(withWhisper.journals.first.content, endsWith('风从垭口吹过来，我把外套拉紧了一点。'));
+    expect(withWhisper.journals.first.content, contains('\n\n'));
+  });
 }

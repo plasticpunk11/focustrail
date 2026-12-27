@@ -1,6 +1,7 @@
 import 'equality.dart';
 import 'focus_session.dart';
 import 'journal_entry.dart';
+import 'journey_whisper.dart';
 import 'milestone.dart';
 import 'roam_session.dart';
 import 'route.dart';
@@ -19,6 +20,7 @@ class SettlementResult {
     required this.justFinished,
     required this.overflowMeters,
     this.roamSession,
+    this.journeyWhispers = const <JourneyWhisper>[],
   });
 
   final FocusSession session;
@@ -33,6 +35,9 @@ class SettlementResult {
 
   /// 漫游结算时写入的 `roam_sessions` 记录（M4 结算/手账/统计消费）。
   final RoamSession? roamSession;
+
+  /// 本次专注出现的「此刻在路上」第一人称感受（结算「这一路」/ 明信片消费）。
+  final List<JourneyWhisper> journeyWhispers;
 
   @override
   bool operator ==(Object other) =>
@@ -52,7 +57,8 @@ class SettlementResult {
       ) &&
       other.justFinished == justFinished &&
       other.overflowMeters == overflowMeters &&
-      other.roamSession == roamSession;
+      other.roamSession == roamSession &&
+      deepListEquals<JourneyWhisper>(other.journeyWhispers, journeyWhispers);
 
   @override
   int get hashCode => deepHash(<Object?>[
@@ -66,5 +72,6 @@ class SettlementResult {
     justFinished,
     overflowMeters,
     roamSession,
+    journeyWhispers,
   ]);
 }

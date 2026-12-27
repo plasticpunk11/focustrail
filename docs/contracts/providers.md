@@ -1,6 +1,6 @@
 # 契约：数据层 Provider 入口（providers）
 
-> 基线：`1a341fa`（2026-12-25）；2026-12-27 增补漫游仓库（M2）、`roamSessionsProvider`（M3）与 `roamJournalRequestProvider`（M4）。源码真源：`focustrail_flutter/lib/data/providers.dart`、`providers_platform.dart`、`providers_io.dart`、`providers_web.dart`、`derived_providers.dart`、`content/route_search_index.dart`。
+> 基线：`1a341fa`（2026-12-25）；2026-12-27 增补漫游仓库（M2）、`roamSessionsProvider`（M3）与 `roamJournalRequestProvider`（M4）；2026-12-28 增补心愿 / 未来信 / 世界明信片存储与派生 provider（此刻的远方 P1）。源码真源：`focustrail_flutter/lib/data/providers.dart`、`providers_platform.dart`、`providers_io.dart`、`providers_web.dart`、`derived_providers.dart`、`content/route_search_index.dart`。
 > 相关：[architecture.md](../architecture.md) §6、[ADR-0006](../decisions/0006-providers-platform-split.md)、[data-schema.md](data-schema.md)。
 
 ## 1. 入口与条件导出（当前实测）
@@ -27,7 +27,7 @@ export 'providers_web.dart' if (dart.library.io) 'providers_io.dart';
 
 | 类型 | 名称 |
 |---|---|
-| `Provider`（16） | `databaseProvider`、`catalogRepositoryProvider`、`roamRepositoryProvider`、`catalogLocaleProvider`、`appStateRepositoryProvider`、`settingsRepositoryProvider`、`unlockRepositoryProvider`、`trekRepositoryProvider`、`sessionRepositoryProvider`、`journalStoreProvider`、`focusTagRepositoryProvider`、`planOccurrenceStoreProvider`、`focusStoreProvider`、`selectableFocusTagsProvider`、`activeTrekProvider`、`todayMinutesProvider` |
+| `Provider`（19） | `databaseProvider`、`catalogRepositoryProvider`、`roamRepositoryProvider`、`catalogLocaleProvider`、`appStateRepositoryProvider`、`settingsRepositoryProvider`、`unlockRepositoryProvider`、`trekRepositoryProvider`、`sessionRepositoryProvider`、`journalStoreProvider`、`focusTagRepositoryProvider`、`planOccurrenceStoreProvider`、`focusStoreProvider`、`selectableFocusTagsProvider`、`activeTrekProvider`、`todayMinutesProvider`、`aspirationStoreProvider`、`futureLetterStoreProvider`、`worldPostcardStoreProvider` |
 | `StreamProvider`（12） | `appStateProvider`、`unlockedRouteIdsProvider`、`settingsProvider`、`journalPagesProvider`、`journalDraftProvider`、`journalCreativeStatsProvider`、`journalClaimedAchievementsProvider`、`planOccurrenceOverridesProvider`、`treksProvider`、`sessionsProvider`、`focusTagsProvider`、`planItemsProvider` |
 | `FutureProvider`（4） | `catalogProvider`、`roamCatalogProvider`、`demoSeederProvider`、`onboardingSeedProvider` |
 
@@ -35,7 +35,7 @@ export 'providers_web.dart' if (dart.library.io) 'providers_io.dart';
 
 | 类型 | 名称 |
 |---|---|
-| `Provider`（10） | `catalogRepositoryProvider`、`roamRepositoryProvider`、`catalogLocaleProvider`、`_webOccurrenceMemoryProvider`（私有）、`focusStoreProvider`、`journalStoreProvider`、`selectableFocusTagsProvider`、`planOccurrenceStoreProvider`、`activeTrekProvider`、`todayMinutesProvider` |
+| `Provider`（13） | `catalogRepositoryProvider`、`roamRepositoryProvider`、`catalogLocaleProvider`、`_webOccurrenceMemoryProvider`（私有）、`focusStoreProvider`、`journalStoreProvider`、`selectableFocusTagsProvider`、`planOccurrenceStoreProvider`、`activeTrekProvider`、`todayMinutesProvider`、`aspirationStoreProvider`、`futureLetterStoreProvider`、`worldPostcardStoreProvider` |
 | `StreamProvider`（12） | `appStateProvider`、`settingsProvider`、`treksProvider`、`unlockedRouteIdsProvider`、`sessionsProvider`、`journalPagesProvider`、`journalDraftProvider`、`journalCreativeStatsProvider`、`journalClaimedAchievementsProvider`、`focusTagsProvider`、`planItemsProvider`、`planOccurrenceOverridesProvider` |
 | `FutureProvider`（3） | `catalogProvider`、`roamCatalogProvider`、`onboardingSeedProvider` |
 
@@ -43,7 +43,7 @@ export 'providers_web.dart' if (dart.library.io) 'providers_io.dart';
 
 ### 2.3 `derived_providers.dart`（9）
 
-`completedTreksProvider`、`totalFocusSecondsProvider`、`totalWalkedMetersProvider`、`isProProvider`、`isRouteUnlockedProvider`（`ProviderFamily<bool, Route>`）、`roamPlacesProvider`（`FutureProvider<List<RoamPlace>>`）、`roamPlaceByIdProvider`（`ProviderFamily<RoamPlace?, String>`）、`roamGraphProvider`（`ProviderFamily<RoamGraph?, String>`）、`roamSessionsProvider`（`StreamProvider<List<RoamSession>>`，经 `focusStoreProvider.watchRoamSessions()`；IO 落 drift `roam_sessions`，Web 内存态）。
+`completedTreksProvider`、`totalFocusSecondsProvider`、`totalWalkedMetersProvider`、`isProProvider`、`isRouteUnlockedProvider`（`ProviderFamily<bool, Route>`）、`roamPlacesProvider`（`FutureProvider<List<RoamPlace>>`）、`roamPlaceByIdProvider`（`ProviderFamily<RoamPlace?, String>`）、`roamGraphProvider`（`ProviderFamily<RoamGraph?, String>`）、`roamSessionsProvider`（`StreamProvider<List<RoamSession>>`，经 `focusStoreProvider.watchRoamSessions()`；IO 落 drift `roam_sessions`，Web 内存态）、`aspirationsProvider` / `futureLettersProvider` / `worldPostcardsProvider`（`StreamProvider`，分别经 `aspirationStoreProvider` / `futureLetterStoreProvider` / `worldPostcardStoreProvider`；IO 落 drift v14 三表，Web 走 `WebMemory*Store` 内存态）。
 
 ### 2.4 经 `providers.dart` 导出的搜索索引（2）
 
@@ -64,6 +64,7 @@ export 'providers_web.dart' if (dart.library.io) 'providers_io.dart';
 | `unlockedRouteIdsProvider` | store 查询 | 免费路线 + 内存购买合并 |
 | `onboardingSeedProvider` | `DemoSeeder.seedIfEmpty` | 延迟 350ms 标记完成（不落库） |
 | `roamRepositoryProvider` / `roamCatalogProvider` | `RoamRepository`（rootBundle 资产 + 内存缓存，`validateOrThrow` fail-fast） | 同一只读资产仓库 + 内存缓存（不持久化） |
+| `aspirationStoreProvider` / `futureLetterStoreProvider` / `worldPostcardStoreProvider` | `AspirationRepository` / `FutureLetterRepository` / `WorldPostcardRepository`（drift v14） | `WebMemoryAspirationStore` / `WebMemoryFutureLetterStore` / `WebMemoryWorldPostcardStore`（内存态，不持久化） |
 | `demoSeederProvider` / `databaseProvider` / 各 repository | 仅 IO | 不存在 |
 
 ## 3. 变更规则

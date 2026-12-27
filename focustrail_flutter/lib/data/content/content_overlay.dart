@@ -132,7 +132,11 @@ Map<String, dynamic> _mergeFields(
     if (parts.length == 1) {
       final String key = _stripListMarker(parts.first);
       final Object? value = overlay[key];
-      if (value is String && value.isNotEmpty) result[key] = value;
+      if (value is String && value.isNotEmpty) {
+        result[key] = value;
+      } else if (value is List<dynamic> && result[key] is List<dynamic>) {
+        result[key] = _mergeStringList(result[key] as List<dynamic>, value);
+      }
       continue;
     }
     // `a[].b`：数组元素内字段（milestones[].name）。
@@ -143,6 +147,15 @@ Map<String, dynamic> _mergeFields(
     if (overlayHead is List<dynamic> && baseHead is List<dynamic>) {
       result[head] = _mergeInnerList(leaf, baseHead, overlayHead);
     }
+  }
+  return result;
+}
+
+List<dynamic> _mergeStringList(List<dynamic> base, List<dynamic> overlay) {
+  final List<dynamic> result = <dynamic>[for (final Object? e in base) e];
+  for (int i = 0; i < overlay.length && i < result.length; i += 1) {
+    final Object? value = overlay[i];
+    if (value is String && value.isNotEmpty) result[i] = value;
   }
   return result;
 }

@@ -25,6 +25,7 @@ import '../../../domain/models/roam_session.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/trek.dart';
 import '../../../domain/models/user_settings.dart';
+import '../../../domain/models/world_now.dart';
 import '../../../domain/services/roam_route_resolver.dart';
 import '../../../domain/services/roam_walk_generator.dart';
 import '../../../domain/support/format.dart';
@@ -45,6 +46,104 @@ class TrekReportView extends ConsumerStatefulWidget {
 
   @override
   ConsumerState<TrekReportView> createState() => _TrekReportViewState();
+}
+
+class _WorldEchoSection extends StatelessWidget {
+  const _WorldEchoSection({
+    required this.catalog,
+    required this.route,
+    required this.trek,
+    required this.tokens,
+  });
+
+  final TrailCatalog catalog;
+  final Route route;
+  final Trek trek;
+  final DesignTokens tokens;
+
+  List<WorldAlmanacEvent> _events() {
+    final WorldNowCatalog worldNow = catalog.worldNow;
+    if (worldNow.isEmpty) return const <WorldAlmanacEvent>[];
+    final DateTime start =
+        DateTime.tryParse(trek.startedAt)?.toLocal() ?? DateTime.now();
+    final DateTime end = trek.finishedAt == null
+        ? DateTime.now()
+        : (DateTime.tryParse(trek.finishedAt!)?.toLocal() ?? DateTime.now());
+    final Set<int> months = <int>{};
+    DateTime cursor = DateTime(start.year, start.month);
+    final DateTime last = DateTime(end.year, end.month);
+    while (!cursor.isAfter(last) && months.length < 12) {
+      months.add(cursor.month);
+      cursor = DateTime(cursor.year, cursor.month + 1);
+    }
+    final Set<String> placeIds = <String>{
+      for (final WorldPlace place in worldNow.routePlacesFor(route.id))
+        place.id,
+      ...worldNow.worldPlaces.map((WorldPlace p) => p.id),
+    };
+    return worldNow.almanac
+        .where(
+          (WorldAlmanacEvent e) =>
+              placeIds.contains(e.placeId) && e.months.any(months.contains),
+        )
+        .take(3)
+        .toList(growable: false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final List<WorldAlmanacEvent> events = _events();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        AppSectionHeader(
+          title: l10n.journeyReportWorldEchoTitle,
+          showDivider: false,
+        ),
+        const SizedBox(height: 8),
+        if (events.isEmpty)
+          Text(
+            l10n.journeyReportWorldEchoEmpty,
+            style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
+          )
+        else
+          Container(
+            padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+            decoration: BoxDecoration(
+              color: tokens.bgSurface,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: tokens.hairline),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                for (final WorldAlmanacEvent event in events) ...<Widget>[
+                  Text(
+                    '${catalog.worldNow.placeById(event.placeId)?.name ?? event.placeId} · ${event.title}',
+                    style: AppTextStyles.sans(
+                      size: 12,
+                      weight: FontWeight.w600,
+                      color: tokens.inkPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    event.line,
+                    style: AppTextStyles.sans(
+                      size: 11.5,
+                      height: 1.4,
+                      color: tokens.inkSecondary,
+                    ),
+                  ),
+                  if (event != events.last) const SizedBox(height: 8),
+                ],
+              ],
+            ),
+          ),
+      ],
+    );
+  }
 }
 
 class _TrekReportViewState extends ConsumerState<TrekReportView> {
@@ -236,6 +335,13 @@ class _TrekReportViewState extends ConsumerState<TrekReportView> {
                 value: l10n.archiveCountTimes(trek.abandonCount),
               ),
             ],
+          ),
+          const SizedBox(height: 20),
+          _WorldEchoSection(
+            catalog: catalog,
+            route: route,
+            trek: trek,
+            tokens: tokens,
           ),
           const SizedBox(height: 20),
           AppSectionHeader(

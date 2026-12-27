@@ -1,0 +1,642 @@
+{
+  "places": [
+    {
+      "id": "alaska",
+      "name": "アラスカ",
+      "shortLabel": "アラスカ"
+    },
+    {
+      "id": "south-pacific",
+      "name": "南太平洋",
+      "shortLabel": "南太平洋"
+    },
+    {
+      "id": "arctic-circle",
+      "name": "北極圏",
+      "shortLabel": "北極圏"
+    },
+    {
+      "id": "iceland",
+      "name": "アイスランド",
+      "shortLabel": "アイスランド"
+    },
+    {
+      "id": "kyoto",
+      "name": "京都",
+      "shortLabel": "京都"
+    },
+    {
+      "id": "kilimanjaro",
+      "name": "キリマンジャロ",
+      "shortLabel": "キリマンジャロ"
+    },
+    {
+      "id": "patagonia",
+      "name": "パタゴニア",
+      "shortLabel": "パタゴニア"
+    },
+    {
+      "id": "great-barrier-reef",
+      "name": "グレートバリアリーフ",
+      "shortLabel": "グレートバリアリーフ"
+    },
+    {
+      "id": "sahara",
+      "name": "サハラ",
+      "shortLabel": "サハラ"
+    },
+    {
+      "id": "new-zealand",
+      "name": "ニュージーランド",
+      "shortLabel": "ニュージーランド"
+    },
+    {
+      "id": "norway-fjord",
+      "name": "ノルウェー峡湾",
+      "shortLabel": "ノルウェー峡湾"
+    },
+    {
+      "id": "route-wugongshan-classic-0",
+      "name": "龍山村",
+      "shortLabel": "龍山村"
+    },
+    {
+      "id": "route-wugongshan-classic-1",
+      "name": "発雲界",
+      "shortLabel": "発雲界"
+    },
+    {
+      "id": "route-wugongshan-classic-2",
+      "name": "絶望坡",
+      "shortLabel": "絶望坡"
+    },
+    {
+      "id": "route-wugongshan-classic-3",
+      "name": "金頂",
+      "shortLabel": "金頂"
+    },
+    {
+      "id": "route-xiangshan-loop-0",
+      "name": "香山郵便局",
+      "shortLabel": "香山郵便局"
+    },
+    {
+      "id": "route-xiangshan-loop-1",
+      "name": "好漢坡",
+      "shortLabel": "好漢坡"
+    },
+    {
+      "id": "route-xiangshan-loop-2",
+      "name": "打鷹洼",
+      "shortLabel": "打鷹洼"
+    },
+    {
+      "id": "route-xiangshan-loop-3",
+      "name": "八大処",
+      "shortLabel": "八大処"
+    },
+    {
+      "id": "route-fuji-yoshida-0",
+      "name": "五合目",
+      "shortLabel": "五合目"
+    },
+    {
+      "id": "route-fuji-yoshida-1",
+      "name": "八合目",
+      "shortLabel": "八合目"
+    },
+    {
+      "id": "route-fuji-yoshida-2",
+      "name": "剣ヶ峰山頂",
+      "shortLabel": "剣ヶ峰山頂"
+    },
+    {
+      "id": "route-gedisi-canyon-0",
+      "name": "谷口の木橋",
+      "shortLabel": "谷口の木橋"
+    },
+    {
+      "id": "route-gedisi-canyon-1",
+      "name": "松蘿キャンプ",
+      "shortLabel": "松蘿キャンプ"
+    },
+    {
+      "id": "route-gedisi-canyon-2",
+      "name": "展望の崖台",
+      "shortLabel": "展望の崖台"
+    },
+    {
+      "id": "route-yubeng-trek-0",
+      "name": "西当温泉",
+      "shortLabel": "西当温泉"
+    },
+    {
+      "id": "route-yubeng-trek-1",
+      "name": "南争峠",
+      "shortLabel": "南争峠"
+    },
+    {
+      "id": "route-yubeng-trek-2",
+      "name": "下雨崩村",
+      "shortLabel": "下雨崩村"
+    },
+    {
+      "id": "route-yubeng-trek-3",
+      "name": "神瀑",
+      "shortLabel": "神瀑"
+    },
+    {
+      "id": "route-kailash-kora-0",
+      "name": "タルチェン",
+      "shortLabel": "タルチェン"
+    },
+    {
+      "id": "route-kailash-kora-1",
+      "name": "止熱寺",
+      "shortLabel": "止熱寺"
+    },
+    {
+      "id": "route-kailash-kora-2",
+      "name": "ドルマ・ラ峠",
+      "shortLabel": "ドルマ・ラ峠"
+    },
+    {
+      "id": "route-kailash-kora-3",
+      "name": "円満なる帰途",
+      "shortLabel": "円満なる帰途"
+    },
+    {
+      "id": "route-everest-ebc-0",
+      "name": "ルクラ",
+      "shortLabel": "ルクラ"
+    },
+    {
+      "id": "route-everest-ebc-1",
+      "name": "ナムチェ・バザール",
+      "shortLabel": "ナムチェ・バザール"
+    },
+    {
+      "id": "route-everest-ebc-2",
+      "name": "テンボチェ寺",
+      "shortLabel": "テンボチェ寺"
+    },
+    {
+      "id": "route-everest-ebc-3",
+      "name": "エベレストBC",
+      "shortLabel": "エベレストBC"
+    },
+    {
+      "id": "route-tour-du-mont-blanc-0",
+      "name": "レ・ウーシュ",
+      "shortLabel": "レ・ウーシュ"
+    },
+    {
+      "id": "route-tour-du-mont-blanc-1",
+      "name": "クールマイヨール",
+      "shortLabel": "クールマイヨール"
+    },
+    {
+      "id": "route-tour-du-mont-blanc-2",
+      "name": "シャンペー湖",
+      "shortLabel": "シャンペー湖"
+    },
+    {
+      "id": "route-tour-du-mont-blanc-3",
+      "name": "シャモニーへ帰着",
+      "shortLabel": "シャモニーへ帰着"
+    },
+    {
+      "id": "route-kula-kangri-0",
+      "name": "措玉村",
+      "shortLabel": "措玉村"
+    },
+    {
+      "id": "route-kula-kangri-1",
+      "name": "ペマリン・ツォ",
+      "shortLabel": "ペマリン・ツォ"
+    },
+    {
+      "id": "route-kula-kangri-2",
+      "name": "過拉卡日峠",
+      "shortLabel": "過拉卡日峠"
+    },
+    {
+      "id": "route-kula-kangri-3",
+      "name": "折公三措の終点",
+      "shortLabel": "折公三措の終点"
+    },
+    {
+      "id": "route-camino-frances-0",
+      "name": "サン・ジャン・ピエ・ド・ポー",
+      "shortLabel": "サン・ジャン・ピエ・ド・ポー"
+    },
+    {
+      "id": "route-camino-frances-1",
+      "name": "パンプローナ",
+      "shortLabel": "パンプローナ"
+    },
+    {
+      "id": "route-camino-frances-2",
+      "name": "ブルゴス",
+      "shortLabel": "ブルゴス"
+    },
+    {
+      "id": "route-camino-frances-3",
+      "name": "サンティアゴ",
+      "shortLabel": "サンティアゴ"
+    }
+  ],
+  "almanac": [
+    {
+      "id": "alaska-cod-run",
+      "title": "タラの回遊",
+      "line": "タラが冷たい海面から跳ねています。",
+      "sourceNote": "季節：タラの回遊"
+    },
+    {
+      "id": "alaska-tundra-green",
+      "title": "ツンドラの芽吹き",
+      "line": "ツンドラに最初の新緑がゆっくり広がっています。",
+      "sourceNote": "季節：ツンドラの芽吹き"
+    },
+    {
+      "id": "alaska-midnight-sun",
+      "title": "真夜中の太陽",
+      "line": "太陽は一晩中海平線の上に留まり、なかなか沈みません。",
+      "sourceNote": "季節：真夜中の太陽"
+    },
+    {
+      "id": "alaska-aurora",
+      "title": "オーロラの訪れ",
+      "line": "緑のオーロラが夜空にゆっくり広がっています。",
+      "sourceNote": "季節：オーロラの訪れ"
+    },
+    {
+      "id": "sp-albatross",
+      "title": "海岸を滑るアホウドリ",
+      "line": "アホウドリが海面すれすれに、翼をほとんど動かさず滑っています。",
+      "sourceNote": "季節：海岸を滑るアホウドリ"
+    },
+    {
+      "id": "sp-coral-spawn",
+      "title": "サンゴの産卵",
+      "line": "サンゴが暖かい海の中で小さな卵を静かに放っています。",
+      "sourceNote": "季節：サンゴの産卵"
+    },
+    {
+      "id": "sp-whale-migration",
+      "title": "南へ向かうクジラ",
+      "line": "ザトウクジラが海岸線に沿ってゆっくり南へ泳いでいます。",
+      "sourceNote": "季節：南へ向かうクジラ"
+    },
+    {
+      "id": "sp-trade-wind",
+      "title": "貿易風と波",
+      "line": "貿易風が長いうねりを礁へ幾重にも押し寄せています。",
+      "sourceNote": "季節：貿易風と波"
+    },
+    {
+      "id": "arctic-polar-night",
+      "title": "極夜とオーロラ",
+      "line": "極夜の空にオーロラが明滅しながら流れています。",
+      "sourceNote": "季節：極夜とオーロラ"
+    },
+    {
+      "id": "arctic-ice-crack",
+      "title": "海氷のひび割れ",
+      "line": "海氷に細長い亀裂が走り、下の深い青い海がのぞいています。",
+      "sourceNote": "季節：海氷のひび割れ"
+    },
+    {
+      "id": "arctic-midnight-sun",
+      "title": "真夜中の太陽",
+      "line": "真夜中の太陽が氷原の果てに低く浮かんでいます。",
+      "sourceNote": "季節：真夜中の太陽"
+    },
+    {
+      "id": "arctic-first-snow",
+      "title": "ツンドラの初雪",
+      "line": "初雪がツンドラを静かな白に染めています。",
+      "sourceNote": "季節：ツンドラの初雪"
+    },
+    {
+      "id": "iceland-aurora",
+      "title": "氷河の上のオーロラ",
+      "line": "オーロラが氷河の上に、静かな光の川のように広がっています。",
+      "sourceNote": "季節：氷河の上のオーロラ"
+    },
+    {
+      "id": "iceland-puffin",
+      "title": "ニシセグロカモメの帰還",
+      "line": "海鳥が小さな魚をくわえて崖の巣へ戻っています。",
+      "sourceNote": "季節：ニシセグロカモメの帰還"
+    },
+    {
+      "id": "iceland-waterfall",
+      "title": "ツンドラと滝",
+      "line": "滝の水しぶきがツンドラの上で小さな虹に散っています。",
+      "sourceNote": "季節：ツンドラと滝"
+    },
+    {
+      "id": "iceland-storm",
+      "title": "嵐と黒砂海岸",
+      "line": "北大西洋の風が波しぶきを黒い砂浜へ押し上げています。",
+      "sourceNote": "季節：嵐と黒砂海岸"
+    },
+    {
+      "id": "kyoto-plum",
+      "title": "梅の開花",
+      "line": "梅の枝のつぼみが次々とほころんでいます。",
+      "sourceNote": "季節：梅の開花"
+    },
+    {
+      "id": "kyoto-sakura",
+      "title": "桜の花びら",
+      "line": "桜の花びらが鴨川の水面をゆっくり流れていきます。",
+      "sourceNote": "季節：桜の花びら"
+    },
+    {
+      "id": "kyoto-firefly",
+      "title": "梅雨とホタル",
+      "line": "雨上がりの竹林のそばで、ホタルが一匹ずつ光り始めています。",
+      "sourceNote": "季節：梅雨とホタル"
+    },
+    {
+      "id": "kyoto-maple",
+      "title": "山寺の紅葉",
+      "line": "山寺のモミジが一枚ずつ深い紅に染まっています。",
+      "sourceNote": "季節：山寺の紅葉"
+    },
+    {
+      "id": "kili-snowcap",
+      "title": "雲海の上の雪冠",
+      "line": "キリマンジャロの雪をかぶった山頂が雲海の上に浮かんでいます。",
+      "sourceNote": "季節：雲海の上の雪冠"
+    },
+    {
+      "id": "kili-long-rains",
+      "title": "長雨の季節",
+      "line": "長雨の雲が山腹を湿った霧で包んでいます。",
+      "sourceNote": "季節：長雨の季節"
+    },
+    {
+      "id": "kili-migration",
+      "title": "ヌーの大移動",
+      "line": "サバンナのヌーの群れが水場へゆっくり向かっています。",
+      "sourceNote": "季節：ヌーの大移動"
+    },
+    {
+      "id": "kili-short-rains",
+      "title": "短雨の季節",
+      "line": "短いスコールのあと、サバンナに薄い霧が立ちのぼります。",
+      "sourceNote": "季節：短雨の季節"
+    },
+    {
+      "id": "patagonia-glacier",
+      "title": "氷河の崩落",
+      "line": "氷河の先端から青く光る氷が落ちています。",
+      "sourceNote": "季節：氷河の崩落"
+    },
+    {
+      "id": "patagonia-wind",
+      "title": "パタゴニアの秋風",
+      "line": "風がパタゴニアの草を低いうねりに伏せています。",
+      "sourceNote": "季節：パタゴニアの秋風"
+    },
+    {
+      "id": "patagonia-whale",
+      "title": "ミナミセミクジラ",
+      "line": "ミナミセミクジラが子連れで湾に浮かび上がっています。",
+      "sourceNote": "季節：ミナミセミクジラ"
+    },
+    {
+      "id": "patagonia-condor",
+      "title": "アンデスコンドル",
+      "line": "アンデスコンドルが山風に乗って旋回しながら上昇しています。",
+      "sourceNote": "季節：アンデスコンドル"
+    },
+    {
+      "id": "gbr-turtle",
+      "title": "ウミガメの産卵",
+      "line": "ウミガメが夜の浜辺に上がり産卵しています。",
+      "sourceNote": "季節：ウミガメの産卵"
+    },
+    {
+      "id": "gbr-coral-spawn",
+      "title": "サンゴの産卵",
+      "line": "サンゴが小さな卵を暖かい海へ放っています。",
+      "sourceNote": "季節：サンゴの産卵"
+    },
+    {
+      "id": "gbr-humpback",
+      "title": "ザトウクジラの回遊",
+      "line": "ザトウクジラが海岸線に沿って北へ回遊しています。",
+      "sourceNote": "季節：ザトウクジラの回遊"
+    },
+    {
+      "id": "gbr-clownfish",
+      "title": "カクレクマノミとイソギンチャク",
+      "line": "カクレクマノミがイソギンチャクの触手の間を行き来しています。",
+      "sourceNote": "季節：カクレクマノミとイソギンチャク"
+    },
+    {
+      "id": "sahara-stars",
+      "title": "砂漠の星空",
+      "line": "サハラの夜空に天の川がくっきりと横たわっています。",
+      "sourceNote": "季節：砂漠の星空"
+    },
+    {
+      "id": "sahara-heat",
+      "title": "熱風と砂丘",
+      "line": "熱風が砂丘の稜線に細長い波紋を描いています。",
+      "sourceNote": "季節：熱風と砂丘"
+    },
+    {
+      "id": "sahara-dates",
+      "title": "オアシスのナツメヤシ",
+      "line": "オアシスのナツメヤシの実が房になって垂れ下がっています。",
+      "sourceNote": "季節：オアシスのナツメヤシ"
+    },
+    {
+      "id": "sahara-cool",
+      "title": "砂漠の涼しさ",
+      "line": "夜が更けると砂丘がゆっくり冷えていきます。",
+      "sourceNote": "季節：砂漠の涼しさ"
+    },
+    {
+      "id": "nz-southern-cross",
+      "title": "南十字星と夏の夜",
+      "line": "南十字星が南島の夜空に低く輝いています。",
+      "sourceNote": "季節：南十字星と夏の夜"
+    },
+    {
+      "id": "nz-autumn",
+      "title": "秋色と初雪",
+      "line": "アロータウンが黄金色に染まり、山頂に初雪が降っています。",
+      "sourceNote": "季節：秋色と初雪"
+    },
+    {
+      "id": "nz-winter",
+      "title": "雪山と星空",
+      "line": "南アルプスの雪線が冷たい白い光を放っています。",
+      "sourceNote": "季節：雪山と星空"
+    },
+    {
+      "id": "nz-lupin",
+      "title": "ルピナスと春の雪",
+      "line": "湖畔のルピナスが房になって咲きはじめています。",
+      "sourceNote": "季節：ルピナスと春の雪"
+    },
+    {
+      "id": "norway-aurora",
+      "title": "フィヨルドのオーロラ",
+      "line": "オーロラがフィヨルドの静かな水面に映っています。",
+      "sourceNote": "季節：フィヨルドのオーロラ"
+    },
+    {
+      "id": "norway-melt",
+      "title": "フィヨルドの雪解け",
+      "line": "雪解け水がフィヨルドの岩壁を伝い、細い滝になっています。",
+      "sourceNote": "季節：フィヨルドの雪解け"
+    },
+    {
+      "id": "norway-midnight-sun",
+      "title": "真夜中の太陽",
+      "line": "真夜中の太陽がフィヨルドの尾根に沿ってゆっくり動いています。",
+      "sourceNote": "季節：真夜中の太陽"
+    },
+    {
+      "id": "norway-autumn",
+      "title": "秋色と初雪",
+      "line": "フィヨルド両岸の白樺が黄金色に染まり、山頂に初雪が降りています。",
+      "sourceNote": "季節：秋色と初雪"
+    },
+    {
+      "id": "route-event-wugongshan-classic",
+      "title": "高山草原の雲海",
+      "line": "尾根の雲海がゆっくり広がり、風が草をやわらかく伏せています。",
+      "sourceNote": "季節：高山草原の雲海"
+    },
+    {
+      "id": "route-event-xiangshan-loop",
+      "title": "西山の朝霧",
+      "line": "西山の麓の朝霧が木々の梢からゆっくり晴れていきます。",
+      "sourceNote": "季節：西山の朝霧"
+    },
+    {
+      "id": "route-event-fuji-yoshida",
+      "title": "富士山の初雪",
+      "line": "富士山頂の初雪が尾根に沿ってゆっくり広がっています。",
+      "sourceNote": "季節：富士山の初雪"
+    },
+    {
+      "id": "route-event-gedisi-canyon",
+      "title": "峡谷の小川",
+      "line": "峡谷の奥の小川が岩の隙間を静かに流れています。",
+      "sourceNote": "季節：峡谷の小川"
+    },
+    {
+      "id": "route-event-yubeng-trek",
+      "title": "神瀑と経幡",
+      "line": "神瀑の水しぶきが崖辺の経幡を濡らしています。",
+      "sourceNote": "季節：神瀑と経幡"
+    },
+    {
+      "id": "route-event-kailash-kora",
+      "title": "巡礼峠の風",
+      "line": "峠の風が一面の経幡を揺らしています。",
+      "sourceNote": "季節：巡礼峠の風"
+    },
+    {
+      "id": "route-event-everest-ebc",
+      "title": "エベレストの旗雲",
+      "line": "エベレスト山頂の旗雲が上空の風に一方向へ流されています。",
+      "sourceNote": "季節：エベレストの旗雲"
+    },
+    {
+      "id": "route-event-tour-du-mont-blanc",
+      "title": "モンブランの氷河",
+      "line": "モンブランの氷河が淡い青い光を帯びています。",
+      "sourceNote": "季節：モンブランの氷河"
+    },
+    {
+      "id": "route-event-kula-kangri",
+      "title": "雪山と氷湖",
+      "line": "クラカンリの雪峰が氷湖に映っています。",
+      "sourceNote": "季節：雪山と氷湖"
+    },
+    {
+      "id": "route-event-camino-frances",
+      "title": "巡礼路の朝の光",
+      "line": "朝の光が巡礼路の石畳に降り注いでいます。",
+      "sourceNote": "季節：巡礼路の朝の光"
+    }
+  ],
+  "templates": {
+    "ambient": "{place} · {time}、{event}",
+    "postcardFront": "あなたが集中した {minutes} 分のあいだに、地球は {degrees}° 回りました。いま {place} は {time}、{event}",
+    "postcardFrontShort": "いま {place} は {time}、{event}",
+    "postcardBackDefault": "自分の道をゆっくり歩いて、いつか辿り着けますように。",
+    "postcardStampValue": "0.25°",
+    "postcardStampAlt": "1 MIN = 100 M",
+    "postcardPostmark": "{place} · {time}",
+    "postcardRouteLine": "{route} · {km} km",
+    "postcardSeasonNote": "季節の便り · リアルタイムではありません",
+    "postcardBackTitle": "辿り着いたあなたへ",
+    "postcardBackHint": "ひとことを選ぶか、自分で書いてみましょう。",
+    "postcardBackPlaceholder": "いまの自分にひとこと…",
+    "postcardBackEmpty": "書かなくても大丈夫",
+    "postcardBackShuffle": "入れ替える",
+    "postcardSave": "ポストカードを保存",
+    "postcardShare": "シェア",
+    "postcardClose": "閉じる",
+    "postcardEntry": "世界のポストカード",
+    "postcardNotYet": "このルートの世界のポストカードは、次の到着で現れます。",
+    "postcardAlready": "今回は新しい世界のポストカードはありません。歩き続ければ、次がやってきます。",
+    "exploreWorldNowTitle": "いまの遠く",
+    "exploreWorldNowExpand": "開く",
+    "exploreWorldNowCollapse": "閉じる",
+    "exploreWorldNowEmpty": "世界は静かに回っています。",
+    "journeyWhisperTitle": "いま道の上で",
+    "journeyWhisperEmpty": "ゆっくり歩けば、道が教えてくれます。",
+    "journeyWhisperSummaryTitle": "この道のり",
+    "journeyWhisperSummaryEmpty": "この道のりでまだ気持ちは集まっていません。",
+    "worldNowSeasonTag": "季節",
+    "worldNowLocalTime": "現地時間",
+    "worldNowSourcePrefix": "出典："
+  },
+  "encouragements": [
+    {
+      "id": "enc-1",
+      "text": "あなたが歩んだ一歩一歩は、ちゃんと意味があります。"
+    },
+    {
+      "id": "enc-2",
+      "text": "ゆっくりでも大丈夫。あなたはずっと道の上にいます。"
+    },
+    {
+      "id": "enc-3",
+      "text": "あなたが自分の時間帯で静かに光れますように。"
+    },
+    {
+      "id": "enc-4",
+      "text": "いまのあなたは、昨日より少しだけ行きたい場所に近づいています。"
+    },
+    {
+      "id": "enc-5",
+      "text": "世界は広い。まずは足元のこの小さな一歩を大切に。"
+    },
+    {
+      "id": "enc-6",
+      "text": "今日という日を、好きな形に歩いていこう。"
+    },
+    {
+      "id": "enc-7",
+      "text": "急いで辿り着かなくても大丈夫。道中の風もいいものです。"
+    },
+    {
+      "id": "enc-8",
+      "text": "真剣に集中しているあなたの姿は、それだけで素敵です。"
+    }
+  ]
+}

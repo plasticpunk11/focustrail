@@ -1,11 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../domain/models/aspiration.dart';
+import '../domain/models/future_letter.dart';
 import '../domain/models/roam_catalog.dart';
 import '../domain/models/roam_graph.dart';
 import '../domain/models/roam_place.dart';
 import '../domain/models/roam_session.dart';
 import '../domain/models/route.dart';
 import '../domain/models/trek.dart';
+import '../domain/models/world_postcard_record.dart';
 import '../domain/services/route_access.dart';
 import '../domain/services/trek_progress_engine.dart';
 import 'providers_platform.dart';
@@ -77,6 +80,24 @@ final ProviderFamily<RoamGraph?, String> roamGraphProvider =
       final RoamCatalog? catalog = ref.watch(roamCatalogProvider).valueOrNull;
       return catalog?.graphFor(placeId);
     });
+
+/// 心愿列表（IO 落 drift，Web 内存态）。
+final StreamProvider<List<Aspiration>> aspirationsProvider =
+    StreamProvider<List<Aspiration>>(
+      (ref) => ref.watch(aspirationStoreProvider).watchAll(),
+    );
+
+/// 未来信列表（IO 落 drift，Web 内存态）。
+final StreamProvider<List<FutureLetter>> futureLettersProvider =
+    StreamProvider<List<FutureLetter>>(
+      (ref) => ref.watch(futureLetterStoreProvider).watchAll(),
+    );
+
+/// 世界明信片记录（IO 落 drift，Web 内存态）。
+final StreamProvider<List<WorldPostcardRecord>> worldPostcardsProvider =
+    StreamProvider<List<WorldPostcardRecord>>(
+      (ref) => ref.watch(worldPostcardStoreProvider).watchAll(),
+    );
 
 /// 漫游会话记录（`roam_sessions`；IO 落 drift，Web 内存态）。
 final StreamProvider<List<RoamSession>> roamSessionsProvider =

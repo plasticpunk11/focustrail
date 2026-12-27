@@ -193,6 +193,7 @@ class NarrativeEngine {
     required String sessionId,
     required bool abandoned,
     required DateTime now,
+    String? whisper,
   }) {
     if (abandoned && effectiveSeconds < 180) {
       return const MomentOutputs(
@@ -284,11 +285,15 @@ class NarrativeEngine {
         momentIndex: variant,
       );
 
+      final String whisperText = whisper?.trim() ?? '';
+      final String content = idx == 0 && whisperText.isNotEmpty
+          ? '${text.content}\n\n$whisperText'
+          : text.content;
       final JournalEntry journal = JournalEntry(
         id: 'journal-auto-${now.millisecondsSinceEpoch}-$idx',
         routeId: route.id,
         title: text.title,
-        content: text.content,
+        content: content,
         mood: tod.moodAdj,
         weather: moment.weather,
         createdAt: moment.triggeredAtIso,

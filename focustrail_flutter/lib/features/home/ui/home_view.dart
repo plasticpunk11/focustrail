@@ -11,6 +11,7 @@ import '../../../core/widgets/app_page.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/active_focus_snapshot.dart';
 import '../../../domain/models/app_state_data.dart';
+import '../../../domain/models/aspiration.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/milestone.dart';
@@ -23,6 +24,7 @@ import '../../../domain/services/roam_session_restorer.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/overlay/overlay_controller.dart';
 import 'widgets/home_achievements_row.dart';
+import 'widgets/home_aspiration_card.dart';
 import 'widgets/home_brand_bar.dart';
 import 'widgets/home_catalog_data.dart';
 import 'widgets/home_discover_sections.dart';
@@ -30,6 +32,7 @@ import 'widgets/home_journey_entry.dart';
 import 'widgets/home_quote_achieve.dart';
 import 'widgets/home_snapshot_entry.dart';
 import 'widgets/home_today_bar.dart';
+import 'widgets/home_world_almanac_card.dart';
 
 /// 旅程 Tab（A 版：编辑精选画册）。
 ///
@@ -88,6 +91,10 @@ class _HomeViewState extends ConsumerState<HomeView> {
     final UserSettings settings =
         ref.watch(settingsProvider).valueOrNull ?? UserSettings.defaults();
     final int todayMinutes = ref.watch(todayMinutesProvider);
+    final List<Aspiration> aspirations =
+        ref.watch(aspirationsProvider).valueOrNull ?? const <Aspiration>[];
+    final double totalWalkedKm = ref.watch(totalWalkedMetersProvider) / 1000;
+    final double totalFocusMinutes = ref.watch(totalFocusSecondsProvider) / 60;
     final _HomeViewData data = _HomeViewData.from(
       catalog: catalog,
       treks: treks,
@@ -149,6 +156,10 @@ class _HomeViewState extends ConsumerState<HomeView> {
                           .open(
                             PartyCreateOverlay(routeId: data.partyRoute!.id),
                           ),
+                mailboxLabel: l10n.worldMailboxEntry,
+                onOpenMailbox: () => ref
+                    .read(overlayControllerProvider.notifier)
+                    .open(const WorldMailboxOverlay()),
               ),
               const SizedBox(height: 8),
               _gutter(
@@ -160,6 +171,27 @@ class _HomeViewState extends ConsumerState<HomeView> {
                   onOpenSchedule: () => context.go(AppTab.schedule.path),
                 ),
               ),
+              const SizedBox(height: 12),
+              _gutter(
+                HomeAspirationCard(
+                  aspirations: aspirations,
+                  totalKm: totalWalkedKm,
+                  totalFocusMinutes: totalFocusMinutes,
+                  now: DateTime.now(),
+                  onOpen: () => ref
+                      .read(overlayControllerProvider.notifier)
+                      .open(const AspirationsOverlay()),
+                ),
+              ),
+              if (catalog != null && !catalog.worldNow.isEmpty) ...<Widget>[
+                const SizedBox(height: 12),
+                _gutter(
+                  HomeWorldAlmanacCard(
+                    catalog: catalog.worldNow,
+                    month: DateTime.now().month,
+                  ),
+                ),
+              ],
               if (snapshot != null && snapshotRoute != null) ...<Widget>[
                 const SizedBox(height: 12),
                 HomeSnapshotEntry(

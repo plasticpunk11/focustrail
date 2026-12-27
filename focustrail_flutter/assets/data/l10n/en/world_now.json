@@ -1,0 +1,642 @@
+{
+  "places": [
+    {
+      "id": "alaska",
+      "name": "Alaska",
+      "shortLabel": "Alaska"
+    },
+    {
+      "id": "south-pacific",
+      "name": "South Pacific",
+      "shortLabel": "South Pacific"
+    },
+    {
+      "id": "arctic-circle",
+      "name": "Arctic Circle",
+      "shortLabel": "Arctic Circle"
+    },
+    {
+      "id": "iceland",
+      "name": "Iceland",
+      "shortLabel": "Iceland"
+    },
+    {
+      "id": "kyoto",
+      "name": "Kyoto",
+      "shortLabel": "Kyoto"
+    },
+    {
+      "id": "kilimanjaro",
+      "name": "Kilimanjaro",
+      "shortLabel": "Kilimanjaro"
+    },
+    {
+      "id": "patagonia",
+      "name": "Patagonia",
+      "shortLabel": "Patagonia"
+    },
+    {
+      "id": "great-barrier-reef",
+      "name": "Great Barrier Reef",
+      "shortLabel": "Great Barrier Reef"
+    },
+    {
+      "id": "sahara",
+      "name": "Sahara",
+      "shortLabel": "Sahara"
+    },
+    {
+      "id": "new-zealand",
+      "name": "New Zealand",
+      "shortLabel": "New Zealand"
+    },
+    {
+      "id": "norway-fjord",
+      "name": "Norwegian Fjords",
+      "shortLabel": "Norwegian Fjords"
+    },
+    {
+      "id": "route-wugongshan-classic-0",
+      "name": "Longshan village",
+      "shortLabel": "Longshan village"
+    },
+    {
+      "id": "route-wugongshan-classic-1",
+      "name": "Fayunjie",
+      "shortLabel": "Fayunjie"
+    },
+    {
+      "id": "route-wugongshan-classic-2",
+      "name": "Despair Slope",
+      "shortLabel": "Despair Slope"
+    },
+    {
+      "id": "route-wugongshan-classic-3",
+      "name": "Summit",
+      "shortLabel": "Summit"
+    },
+    {
+      "id": "route-xiangshan-loop-0",
+      "name": "Xiangshan post office",
+      "shortLabel": "Xiangshan post office"
+    },
+    {
+      "id": "route-xiangshan-loop-1",
+      "name": "Haohan Slope",
+      "shortLabel": "Haohan Slope"
+    },
+    {
+      "id": "route-xiangshan-loop-2",
+      "name": "Dayingwa",
+      "shortLabel": "Dayingwa"
+    },
+    {
+      "id": "route-xiangshan-loop-3",
+      "name": "Badachu",
+      "shortLabel": "Badachu"
+    },
+    {
+      "id": "route-fuji-yoshida-0",
+      "name": "5th Station",
+      "shortLabel": "5th Station"
+    },
+    {
+      "id": "route-fuji-yoshida-1",
+      "name": "8th Station",
+      "shortLabel": "8th Station"
+    },
+    {
+      "id": "route-fuji-yoshida-2",
+      "name": "Kengamine summit",
+      "shortLabel": "Kengamine summit"
+    },
+    {
+      "id": "route-gedisi-canyon-0",
+      "name": "Valley-mouth footbridge",
+      "shortLabel": "Valley-mouth footbridge"
+    },
+    {
+      "id": "route-gedisi-canyon-1",
+      "name": "Songluo camp",
+      "shortLabel": "Songluo camp"
+    },
+    {
+      "id": "route-gedisi-canyon-2",
+      "name": "Viewpoint cliff",
+      "shortLabel": "Viewpoint cliff"
+    },
+    {
+      "id": "route-yubeng-trek-0",
+      "name": "Xidang hot spring",
+      "shortLabel": "Xidang hot spring"
+    },
+    {
+      "id": "route-yubeng-trek-1",
+      "name": "Nanzheng pass",
+      "shortLabel": "Nanzheng pass"
+    },
+    {
+      "id": "route-yubeng-trek-2",
+      "name": "Lower Yubeng",
+      "shortLabel": "Lower Yubeng"
+    },
+    {
+      "id": "route-yubeng-trek-3",
+      "name": "Sacred Falls",
+      "shortLabel": "Sacred Falls"
+    },
+    {
+      "id": "route-kailash-kora-0",
+      "name": "Tarchen",
+      "shortLabel": "Tarchen"
+    },
+    {
+      "id": "route-kailash-kora-1",
+      "name": "Zhire Temple",
+      "shortLabel": "Zhire Temple"
+    },
+    {
+      "id": "route-kailash-kora-2",
+      "name": "Dolma La",
+      "shortLabel": "Dolma La"
+    },
+    {
+      "id": "route-kailash-kora-3",
+      "name": "The return",
+      "shortLabel": "The return"
+    },
+    {
+      "id": "route-everest-ebc-0",
+      "name": "Lukla",
+      "shortLabel": "Lukla"
+    },
+    {
+      "id": "route-everest-ebc-1",
+      "name": "Namche Bazaar",
+      "shortLabel": "Namche Bazaar"
+    },
+    {
+      "id": "route-everest-ebc-2",
+      "name": "Tengboche",
+      "shortLabel": "Tengboche"
+    },
+    {
+      "id": "route-everest-ebc-3",
+      "name": "Everest Base Camp",
+      "shortLabel": "Everest Base Camp"
+    },
+    {
+      "id": "route-tour-du-mont-blanc-0",
+      "name": "Les Houches",
+      "shortLabel": "Les Houches"
+    },
+    {
+      "id": "route-tour-du-mont-blanc-1",
+      "name": "Courmayeur",
+      "shortLabel": "Courmayeur"
+    },
+    {
+      "id": "route-tour-du-mont-blanc-2",
+      "name": "Champex",
+      "shortLabel": "Champex"
+    },
+    {
+      "id": "route-tour-du-mont-blanc-3",
+      "name": "Back to Chamonix",
+      "shortLabel": "Back to Chamonix"
+    },
+    {
+      "id": "route-kula-kangri-0",
+      "name": "Cuoyu village",
+      "shortLabel": "Cuoyu village"
+    },
+    {
+      "id": "route-kula-kangri-1",
+      "name": "Pemaling Tso",
+      "shortLabel": "Pemaling Tso"
+    },
+    {
+      "id": "route-kula-kangri-2",
+      "name": "Golakari pass",
+      "shortLabel": "Golakari pass"
+    },
+    {
+      "id": "route-kula-kangri-3",
+      "name": "Zhegong Lakes terminus",
+      "shortLabel": "Zhegong Lakes terminus"
+    },
+    {
+      "id": "route-camino-frances-0",
+      "name": "Saint-Jean-Pied-de-Port",
+      "shortLabel": "Saint-Jean-Pied-de-Port"
+    },
+    {
+      "id": "route-camino-frances-1",
+      "name": "Pamplona",
+      "shortLabel": "Pamplona"
+    },
+    {
+      "id": "route-camino-frances-2",
+      "name": "Burgos",
+      "shortLabel": "Burgos"
+    },
+    {
+      "id": "route-camino-frances-3",
+      "name": "Santiago",
+      "shortLabel": "Santiago"
+    }
+  ],
+  "almanac": [
+    {
+      "id": "alaska-cod-run",
+      "title": "Cod run",
+      "line": "Cod are leaping out of the cold sea.",
+      "sourceNote": "Seasonal: Cod run"
+    },
+    {
+      "id": "alaska-tundra-green",
+      "title": "Tundra turning green",
+      "line": "The first new green is spreading slowly across the tundra.",
+      "sourceNote": "Seasonal: Tundra turning green"
+    },
+    {
+      "id": "alaska-midnight-sun",
+      "title": "Midnight sun",
+      "line": "The sun hangs over the horizon all night, unwilling to set.",
+      "sourceNote": "Seasonal: Midnight sun"
+    },
+    {
+      "id": "alaska-aurora",
+      "title": "Aurora returns",
+      "line": "Green aurora is unfolding slowly across the night sky.",
+      "sourceNote": "Seasonal: Aurora returns"
+    },
+    {
+      "id": "sp-albatross",
+      "title": "Albatross over the coast",
+      "line": "An albatross glides just above the sea, wings barely moving.",
+      "sourceNote": "Seasonal: Albatross over the coast"
+    },
+    {
+      "id": "sp-coral-spawn",
+      "title": "Coral spawning",
+      "line": "Coral quietly releases tiny eggs into the warm water.",
+      "sourceNote": "Seasonal: Coral spawning"
+    },
+    {
+      "id": "sp-whale-migration",
+      "title": "Whales heading south",
+      "line": "Humpback whales are swimming slowly south along the coast.",
+      "sourceNote": "Seasonal: Whales heading south"
+    },
+    {
+      "id": "sp-trade-wind",
+      "title": "Trade winds and swell",
+      "line": "Trade winds push long swells toward the reef, layer by layer.",
+      "sourceNote": "Seasonal: Trade winds and swell"
+    },
+    {
+      "id": "arctic-polar-night",
+      "title": "Polar night and aurora",
+      "line": "Aurora flows bright and dim across the polar night sky.",
+      "sourceNote": "Seasonal: Polar night and aurora"
+    },
+    {
+      "id": "arctic-ice-crack",
+      "title": "Sea ice begins to crack",
+      "line": "Sea ice splits into long thin lines, revealing deep blue water below.",
+      "sourceNote": "Seasonal: Sea ice begins to crack"
+    },
+    {
+      "id": "arctic-midnight-sun",
+      "title": "Midnight sun",
+      "line": "The midnight sun hangs low at the edge of the ice field.",
+      "sourceNote": "Seasonal: Midnight sun"
+    },
+    {
+      "id": "arctic-first-snow",
+      "title": "First snow on the tundra",
+      "line": "The first snow is turning the tundra a quiet white.",
+      "sourceNote": "Seasonal: First snow on the tundra"
+    },
+    {
+      "id": "iceland-aurora",
+      "title": "Aurora over the glacier",
+      "line": "Aurora spreads above the glacier like a quiet river of light.",
+      "sourceNote": "Seasonal: Aurora over the glacier"
+    },
+    {
+      "id": "iceland-puffin",
+      "title": "Puffins return",
+      "line": "Puffins fly back to their cliff nests with small fish in their beaks.",
+      "sourceNote": "Seasonal: Puffins return"
+    },
+    {
+      "id": "iceland-waterfall",
+      "title": "Tundra and waterfalls",
+      "line": "Mist from the waterfall scatters into a small rainbow over the tundra.",
+      "sourceNote": "Seasonal: Tundra and waterfalls"
+    },
+    {
+      "id": "iceland-storm",
+      "title": "Storms and black sand",
+      "line": "North Atlantic wind pushes spray up onto the black sand beach.",
+      "sourceNote": "Seasonal: Storms and black sand"
+    },
+    {
+      "id": "kyoto-plum",
+      "title": "Plum blossoms open",
+      "line": "Buds on the plum branches are opening one after another.",
+      "sourceNote": "Seasonal: Plum blossoms open"
+    },
+    {
+      "id": "kyoto-sakura",
+      "title": "Sakura drifting",
+      "line": "Sakura petals drift slowly down the Kamo River.",
+      "sourceNote": "Seasonal: Sakura drifting"
+    },
+    {
+      "id": "kyoto-firefly",
+      "title": "Fireflies after the rain",
+      "line": "By the bamboo grove after the rain, fireflies are lighting up one by one.",
+      "sourceNote": "Seasonal: Fireflies after the rain"
+    },
+    {
+      "id": "kyoto-maple",
+      "title": "Maples turning red",
+      "line": "Maple leaves at the mountain temple are deepening to crimson, layer by layer.",
+      "sourceNote": "Seasonal: Maples turning red"
+    },
+    {
+      "id": "kili-snowcap",
+      "title": "Snowcap above the clouds",
+      "line": "Kilimanjaro's snowcap floats above a sea of clouds.",
+      "sourceNote": "Seasonal: Snowcap above the clouds"
+    },
+    {
+      "id": "kili-long-rains",
+      "title": "Long rains",
+      "line": "Long-rain clouds wrap the mountainside in damp mist.",
+      "sourceNote": "Seasonal: Long rains"
+    },
+    {
+      "id": "kili-migration",
+      "title": "Wildebeest migration",
+      "line": "Herds of wildebeest move slowly across the savanna toward water.",
+      "sourceNote": "Seasonal: Wildebeest migration"
+    },
+    {
+      "id": "kili-short-rains",
+      "title": "Short rains",
+      "line": "After the short rains, a thin mist rises over the savanna.",
+      "sourceNote": "Seasonal: Short rains"
+    },
+    {
+      "id": "patagonia-glacier",
+      "title": "Glacier calving",
+      "line": "A block of blue-lit ice is falling from the glacier front.",
+      "sourceNote": "Seasonal: Glacier calving"
+    },
+    {
+      "id": "patagonia-wind",
+      "title": "Patagonian autumn wind",
+      "line": "Wind bends the Patagonian grass into low rolling waves.",
+      "sourceNote": "Seasonal: Patagonian autumn wind"
+    },
+    {
+      "id": "patagonia-whale",
+      "title": "Southern right whales",
+      "line": "A southern right whale surfaces with its calf in the bay.",
+      "sourceNote": "Seasonal: Southern right whales"
+    },
+    {
+      "id": "patagonia-condor",
+      "title": "Andean condor",
+      "line": "An Andean condor circles upward on the mountain wind.",
+      "sourceNote": "Seasonal: Andean condor"
+    },
+    {
+      "id": "gbr-turtle",
+      "title": "Sea turtles nesting",
+      "line": "Sea turtles climb onto the beach at night to lay their eggs.",
+      "sourceNote": "Seasonal: Sea turtles nesting"
+    },
+    {
+      "id": "gbr-coral-spawn",
+      "title": "Coral spawning",
+      "line": "Coral releases tiny eggs into the warm sea.",
+      "sourceNote": "Seasonal: Coral spawning"
+    },
+    {
+      "id": "gbr-humpback",
+      "title": "Humpback migration",
+      "line": "Humpback whales migrate north along the coast.",
+      "sourceNote": "Seasonal: Humpback migration"
+    },
+    {
+      "id": "gbr-clownfish",
+      "title": "Clownfish and anemone",
+      "line": "Clownfish dart in and out among the anemone's tentacles.",
+      "sourceNote": "Seasonal: Clownfish and anemone"
+    },
+    {
+      "id": "sahara-stars",
+      "title": "Desert night sky",
+      "line": "The Milky Way arcs clearly across the Sahara night sky.",
+      "sourceNote": "Seasonal: Desert night sky"
+    },
+    {
+      "id": "sahara-heat",
+      "title": "Hot wind and dunes",
+      "line": "Hot wind combs the dune ridges into long fine ripples.",
+      "sourceNote": "Seasonal: Hot wind and dunes"
+    },
+    {
+      "id": "sahara-dates",
+      "title": "Oasis dates",
+      "line": "Clusters of dates hang down in the oasis.",
+      "sourceNote": "Seasonal: Oasis dates"
+    },
+    {
+      "id": "sahara-cool",
+      "title": "Desert cools",
+      "line": "After nightfall the dunes slowly cool down.",
+      "sourceNote": "Seasonal: Desert cools"
+    },
+    {
+      "id": "nz-southern-cross",
+      "title": "Southern Cross summer night",
+      "line": "The Southern Cross hangs low in the night sky over the South Island.",
+      "sourceNote": "Seasonal: Southern Cross summer night"
+    },
+    {
+      "id": "nz-autumn",
+      "title": "Autumn colour and first snow",
+      "line": "Arrowtown turns gold as the first snow falls on the peaks.",
+      "sourceNote": "Seasonal: Autumn colour and first snow"
+    },
+    {
+      "id": "nz-winter",
+      "title": "Snow peaks and starry sky",
+      "line": "The snow line of the Southern Alps glows a cold white.",
+      "sourceNote": "Seasonal: Snow peaks and starry sky"
+    },
+    {
+      "id": "nz-lupin",
+      "title": "Lupins and spring snow",
+      "line": "Lupins bloom in clusters beside the lake.",
+      "sourceNote": "Seasonal: Lupins and spring snow"
+    },
+    {
+      "id": "norway-aurora",
+      "title": "Aurora over the fjord",
+      "line": "Aurora is reflected on the quiet water of the fjord.",
+      "sourceNote": "Seasonal: Aurora over the fjord"
+    },
+    {
+      "id": "norway-melt",
+      "title": "Fjord snowmelt",
+      "line": "Meltwater runs down the fjord cliffs in thin little waterfalls.",
+      "sourceNote": "Seasonal: Fjord snowmelt"
+    },
+    {
+      "id": "norway-midnight-sun",
+      "title": "Midnight sun",
+      "line": "The midnight sun moves slowly along the fjord ridge.",
+      "sourceNote": "Seasonal: Midnight sun"
+    },
+    {
+      "id": "norway-autumn",
+      "title": "Autumn colour and first snow",
+      "line": "Birches along the fjord turn gold as the first snow falls on the peaks.",
+      "sourceNote": "Seasonal: Autumn colour and first snow"
+    },
+    {
+      "id": "route-event-wugongshan-classic",
+      "title": "Alpine meadow sea of clouds",
+      "line": "A sea of clouds spreads slowly over the ridge as wind bends the grass.",
+      "sourceNote": "Seasonal: Alpine meadow sea of clouds"
+    },
+    {
+      "id": "route-event-xiangshan-loop",
+      "title": "Morning mist in the Western Hills",
+      "line": "Morning mist at the foot of the Western Hills drifts slowly out of the treetops.",
+      "sourceNote": "Seasonal: Morning mist in the Western Hills"
+    },
+    {
+      "id": "route-event-fuji-yoshida",
+      "title": "First snow on Fuji",
+      "line": "The first snow spreads slowly down the ridges of Mount Fuji.",
+      "sourceNote": "Seasonal: First snow on Fuji"
+    },
+    {
+      "id": "route-event-gedisi-canyon",
+      "title": "Canyon stream",
+      "line": "A stream deep in the canyon slips gently along the cracks in the rock.",
+      "sourceNote": "Seasonal: Canyon stream"
+    },
+    {
+      "id": "route-event-yubeng-trek",
+      "title": "Sacred waterfall and prayer flags",
+      "line": "Mist from the sacred waterfall dampens the prayer flags hanging by the cliff.",
+      "sourceNote": "Seasonal: Sacred waterfall and prayer flags"
+    },
+    {
+      "id": "route-event-kailash-kora",
+      "title": "Wind at the kora pass",
+      "line": "Wind at the pass sets whole fields of prayer flags moving.",
+      "sourceNote": "Seasonal: Wind at the kora pass"
+    },
+    {
+      "id": "route-event-everest-ebc",
+      "title": "Everest banner cloud",
+      "line": "The banner cloud above Everest is blown to one side by high-altitude wind.",
+      "sourceNote": "Seasonal: Everest banner cloud"
+    },
+    {
+      "id": "route-event-tour-du-mont-blanc",
+      "title": "Mont Blanc glacier",
+      "line": "The glaciers of Mont Blanc glow with a faint blue light.",
+      "sourceNote": "Seasonal: Mont Blanc glacier"
+    },
+    {
+      "id": "route-event-kula-kangri",
+      "title": "Snow peaks and glacial lake",
+      "line": "The snow peaks of Kula Kangri are reflected in the glacial lake.",
+      "sourceNote": "Seasonal: Snow peaks and glacial lake"
+    },
+    {
+      "id": "route-event-camino-frances",
+      "title": "Morning light on the Camino",
+      "line": "Morning light falls on the stone path of the Camino.",
+      "sourceNote": "Seasonal: Morning light on the Camino"
+    }
+  ],
+  "templates": {
+    "ambient": "{place} · {time}, {event}",
+    "postcardFront": "In the {minutes} minutes you focused, the Earth turned {degrees}°. Right now in {place} it is {time}, and {event}",
+    "postcardFrontShort": "Right now in {place} it is {time}, and {event}",
+    "postcardBackDefault": "May you walk your own road slowly, and arrive all the same.",
+    "postcardStampValue": "0.25°",
+    "postcardStampAlt": "1 MIN = 100 M",
+    "postcardPostmark": "{place} · {time}",
+    "postcardRouteLine": "{route} · {km} km",
+    "postcardSeasonNote": "Seasonal · not live",
+    "postcardBackTitle": "A note to the you who arrives",
+    "postcardBackHint": "Pick a line, or write your own.",
+    "postcardBackPlaceholder": "Write a line to yourself right now…",
+    "postcardBackEmpty": "It is okay to leave it blank",
+    "postcardBackShuffle": "Shuffle",
+    "postcardSave": "Save postcard",
+    "postcardShare": "Share",
+    "postcardClose": "Close",
+    "postcardEntry": "World postcard",
+    "postcardNotYet": "The world postcard for this route will appear on your next arrival.",
+    "postcardAlready": "No new world postcard this time. Keep walking — the next one is on its way.",
+    "exploreWorldNowTitle": "World right now",
+    "exploreWorldNowExpand": "Expand",
+    "exploreWorldNowCollapse": "Collapse",
+    "exploreWorldNowEmpty": "The world is turning quietly.",
+    "journeyWhisperTitle": "On the road",
+    "journeyWhisperEmpty": "Walk slowly; the road will tell you.",
+    "journeyWhisperSummaryTitle": "This stretch",
+    "journeyWhisperSummaryEmpty": "No feelings collected on this stretch yet.",
+    "worldNowSeasonTag": "Seasonal",
+    "worldNowLocalTime": "Local time",
+    "worldNowSourcePrefix": "Source: "
+  },
+  "encouragements": [
+    {
+      "id": "enc-1",
+      "text": "Every step you take counts."
+    },
+    {
+      "id": "enc-2",
+      "text": "It is okay to go slower; you are still on your way."
+    },
+    {
+      "id": "enc-3",
+      "text": "May you shine quietly in your own time zone."
+    },
+    {
+      "id": "enc-4",
+      "text": "Right now, you are already closer to where you want to be than yesterday."
+    },
+    {
+      "id": "enc-5",
+      "text": "The world is wide; take good care of this small stretch under your feet first."
+    },
+    {
+      "id": "enc-6",
+      "text": "Walk today into something you like."
+    },
+    {
+      "id": "enc-7",
+      "text": "No need to rush to arrive; the wind on the way is lovely too."
+    },
+    {
+      "id": "enc-8",
+      "text": "The way you focus with all your heart is moving in itself."
+    }
+  ]
+}

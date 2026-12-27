@@ -29,6 +29,8 @@ class DepartureTimerStep extends StatelessWidget {
     required this.onDurationChanged,
     required this.onPomoPeriodChanged,
     required this.onPartyInvite,
+    this.onWriteFutureLetter,
+    this.futureLetterSealed = false,
   });
 
   final Route route;
@@ -39,6 +41,8 @@ class DepartureTimerStep extends StatelessWidget {
   final ValueChanged<int> onDurationChanged;
   final ValueChanged<int> onPomoPeriodChanged;
   final VoidCallback onPartyInvite;
+  final VoidCallback? onWriteFutureLetter;
+  final bool futureLetterSealed;
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +57,14 @@ class DepartureTimerStep extends StatelessWidget {
           key: const Key('departure-party-invite'),
           onTap: onPartyInvite,
         ),
+        if (onWriteFutureLetter != null) ...<Widget>[
+          const SizedBox(height: 10),
+          _FutureLetterRow(
+            key: const Key('departure-future-letter'),
+            sealed: futureLetterSealed,
+            onTap: onWriteFutureLetter!,
+          ),
+        ],
         const SizedBox(height: 20),
         Row(
           children: <Widget>[
@@ -250,6 +262,91 @@ class _PartyInviteRow extends StatelessWidget {
               size: 13,
               color: tokens.inkSecondary,
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _FutureLetterRow extends StatelessWidget {
+  const _FutureLetterRow({
+    super.key,
+    required this.sealed,
+    required this.onTap,
+  });
+
+  final bool sealed;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: DashedRoundedBox(
+        radius: 14,
+        color: tokens.inkMuted.withValues(alpha: 0.5),
+        fill: tokens.bgElevated.withValues(alpha: 0.35),
+        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
+        child: Row(
+          children: <Widget>[
+            Container(
+              width: 32,
+              height: 32,
+              decoration: BoxDecoration(
+                color: tokens.bgSurface,
+                shape: BoxShape.circle,
+                border: Border.all(color: tokens.hairline),
+              ),
+              child: Icon(
+                sealed ? LucideIcons.mailOpen : LucideIcons.mail,
+                size: 16,
+                color: tokens.inkPrimary,
+              ),
+            ),
+            const SizedBox(width: 11),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Text(
+                    l10n.futureLetterWriteEntry,
+                    style: AppTextStyles.sans(
+                      size: 12.5,
+                      weight: FontWeight.w600,
+                      color: tokens.inkPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 1),
+                  Text(
+                    sealed
+                        ? l10n.aspirationFutureLetterSealed
+                        : l10n.futureLetterWriteEntrySubtitle,
+                    style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+                  ),
+                ],
+              ),
+            ),
+            if (!sealed) ...<Widget>[
+              Text(
+                l10n.futureLetterWriteAction,
+                style: AppTextStyles.sans(
+                  size: 11.5,
+                  weight: FontWeight.w600,
+                  color: tokens.inkSecondary,
+                ),
+              ),
+              const SizedBox(width: 2),
+              Icon(
+                LucideIcons.chevronRight,
+                size: 13,
+                color: tokens.inkSecondary,
+              ),
+            ],
           ],
         ),
       ),

@@ -4,11 +4,13 @@ import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../core/feedback/toast.dart';
 import '../../../core/services/pending_schedule_departure.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/layout.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_icon_button.dart';
+import '../../../core/widgets/app_sheet.dart';
 import '../../../core/widgets/app_spinner.dart';
 import '../../../core/widgets/view_swap.dart';
 import '../../../data/providers.dart';
@@ -16,10 +18,12 @@ import '../../../domain/models/catalog.dart';
 import '../../../domain/models/departure_config.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/focus_tag.dart';
+import '../../../domain/models/future_letter.dart';
 import '../../../domain/models/route.dart';
 import '../../../domain/models/user_settings.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/overlay/overlay_controller.dart';
+import 'widgets/departure/departure_future_letter_sheet.dart';
 import 'widgets/departure/departure_shared.dart';
 import 'widgets/departure/departure_tag_section.dart';
 import 'widgets/departure/departure_timer_step.dart';
@@ -310,6 +314,25 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
                                         routeId: widget.routeId,
                                       ),
                                     ),
+                                onWriteFutureLetter: () => _writeFutureLetter(
+                                  (ref
+                                              .watch(futureLettersProvider)
+                                              .valueOrNull ??
+                                          const <FutureLetter>[])
+                                      .any(
+                                        (FutureLetter l) =>
+                                            l.routeId == widget.routeId,
+                                      ),
+                                ),
+                                futureLetterSealed:
+                                    (ref
+                                                .watch(futureLettersProvider)
+                                                .valueOrNull ??
+                                            const <FutureLetter>[])
+                                        .any(
+                                          (FutureLetter l) =>
+                                              l.routeId == widget.routeId,
+                                        ),
                               )
                             : DepartureTagStep(
                                 tags: tags,
@@ -391,6 +414,30 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
           ),
       ],
     );
+  }
+
+  Future<void> _writeFutureLetter(bool sealed) async {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    if (sealed) {
+      showAppToast(context, message: l10n.aspirationFutureLetterSealed);
+      return;
+    }
+    final String? body = await showAppSheet<String>(
+      context,
+      builder: (BuildContext sheetContext) =>
+          const DepartureFutureLetterSheet(),
+    );
+    if (body == null || !mounted) return;
+    final DateTime now = DateTime.now();
+    final FutureLetter letter = FutureLetter(
+      id: 'letter-route-${widget.routeId}-${now.microsecondsSinceEpoch}',
+      routeId: widget.routeId,
+      body: body,
+      createdAt: now.toUtc().toIso8601String(),
+    );
+    await ref.read(futureLetterStoreProvider).upsert(letter);
+    if (!mounted) return;
+    showAppToast(context, message: l10n.futureLetterWriteSaved);
   }
 
   void _close() {

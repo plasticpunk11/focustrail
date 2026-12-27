@@ -17,15 +17,20 @@ import '../domain/models/plan_occurrence_override.dart';
 import '../domain/models/roam_catalog.dart';
 import '../domain/models/trek.dart';
 import '../domain/models/user_settings.dart';
+import '../domain/services/aspiration_store.dart';
 import '../domain/services/focus_store.dart';
+import '../domain/services/future_letter_store.dart';
 import '../domain/services/journal_store.dart';
 import '../domain/services/plan_occurrence_store.dart';
 import '../domain/services/trek_progress_engine.dart';
+import '../domain/services/world_postcard_store.dart';
 import '../domain/support/date_key.dart';
 import 'database/app_database.dart';
 import 'repositories/app_state_repository.dart';
+import 'repositories/aspiration_repository.dart';
 import 'repositories/catalog_repository.dart';
 import 'repositories/focus_tag_repository.dart';
+import 'repositories/future_letter_repository.dart';
 import 'repositories/journal_repository.dart';
 import 'repositories/plan_occurrence_override_repository.dart';
 import 'repositories/roam_repository.dart';
@@ -33,6 +38,7 @@ import 'repositories/session_repository.dart';
 import 'repositories/settings_repository.dart';
 import 'repositories/trek_repository.dart';
 import 'repositories/unlock_repository.dart';
+import 'repositories/world_postcard_repository.dart';
 import 'seed/demo_seeder.dart';
 import 'store/io_focus_store.dart';
 
@@ -134,6 +140,21 @@ final Provider<TrekRepository> trekRepositoryProvider =
 final Provider<SessionRepository> sessionRepositoryProvider =
     Provider<SessionRepository>(
       (ref) => SessionRepository(ref.watch(databaseProvider)),
+    );
+
+final Provider<AspirationStore> aspirationStoreProvider =
+    Provider<AspirationStore>(
+      (ref) => AspirationRepository(ref.watch(databaseProvider)),
+    );
+
+final Provider<FutureLetterStore> futureLetterStoreProvider =
+    Provider<FutureLetterStore>(
+      (ref) => FutureLetterRepository(ref.watch(databaseProvider)),
+    );
+
+final Provider<WorldPostcardStore> worldPostcardStoreProvider =
+    Provider<WorldPostcardStore>(
+      (ref) => WorldPostcardRepository(ref.watch(databaseProvider)),
     );
 
 final Provider<JournalStore> journalStoreProvider = Provider<JournalStore>(

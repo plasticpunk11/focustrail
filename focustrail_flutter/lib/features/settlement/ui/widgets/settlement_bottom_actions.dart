@@ -15,6 +15,8 @@ class SettlementBottomActions extends StatelessWidget {
     required this.posterBusy,
     required this.onReplay,
     required this.onPoster,
+    this.onWorldPostcard,
+    this.worldPostcardBusy = false,
     required this.onContinue,
     required this.tokens,
   });
@@ -23,6 +25,8 @@ class SettlementBottomActions extends StatelessWidget {
   final bool posterBusy;
   final VoidCallback onReplay;
   final Future<void> Function() onPoster;
+  final Future<void> Function()? onWorldPostcard;
+  final bool worldPostcardBusy;
   final VoidCallback onContinue;
   final DesignTokens tokens;
 
@@ -65,6 +69,18 @@ class SettlementBottomActions extends StatelessWidget {
                 ),
               ],
             ),
+            if (onWorldPostcard != null) ...<Widget>[
+              const SizedBox(height: 10),
+              AppButton(
+                key: const Key('settlement-world-postcard'),
+                label: l10n.postcardEntry,
+                variant: AppButtonVariant.outline,
+                icon: const Icon(LucideIcons.mail, size: 14),
+                isBusy: worldPostcardBusy,
+                expand: true,
+                onPressed: () => unawaited(onWorldPostcard!()),
+              ),
+            ],
             const SizedBox(height: 10),
             AppButton(
               label: continueLabel,

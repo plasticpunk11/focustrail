@@ -24,6 +24,8 @@ class FocusSessionSheet extends StatelessWidget {
     required this.onEnd,
     required this.bottomInset,
     required this.tokens,
+    this.skyTop,
+    this.skyBottom,
     this.partyPanel,
     this.roam = false,
   });
@@ -39,6 +41,10 @@ class FocusSessionSheet extends StatelessWidget {
   final VoidCallback onEnd;
   final double bottomInset;
   final DesignTokens tokens;
+
+  /// 目的地当地时刻的天空色（极淡背景；null 时不渲染）。
+  final Color? skyTop;
+  final Color? skyBottom;
 
   /// 漫游模式：隐藏进度条与剩余里程，只显示「已漫游 X」。
   final bool roam;
@@ -82,41 +88,76 @@ class FocusSessionSheet extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              Text(
-                taskLine,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.sans(
-                  size: 12.5,
-                  color: tokens.inkSecondary,
+              Container(
+                padding: skyTop != null && skyBottom != null
+                    ? const EdgeInsets.fromLTRB(12, 10, 12, 10)
+                    : EdgeInsets.zero,
+                decoration: skyTop != null && skyBottom != null
+                    ? BoxDecoration(
+                        borderRadius: BorderRadius.circular(20),
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: <Color>[
+                            skyTop!.withValues(alpha: 0.16),
+                            skyBottom!.withValues(alpha: 0.05),
+                          ],
+                        ),
+                      )
+                    : null,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Text(
+                      taskLine,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.sans(
+                        size: 12.5,
+                        color: tokens.inkSecondary,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        timerText,
+                        maxLines: 1,
+                        style: AppTextStyles.mono(
+                          // L3：60→52px，给地图多留空间；计时器仍是核心承诺。
+                          size: 52,
+                          weight: FontWeight.w600,
+                          height: 0.95,
+                          letterSpacing: -2.0,
+                          color: tokens.inkPrimary,
+                        ),
+                      ),
+                    ),
+                    if (whisper != null && whisper!.isNotEmpty) ...<Widget>[
+                      const SizedBox(height: 8),
+                      AnimatedSwitcher(
+                        duration: MediaQuery.disableAnimationsOf(context)
+                            ? Duration.zero
+                            : const Duration(milliseconds: 300),
+                        switchInCurve: Curves.easeOut,
+                        switchOutCurve: Curves.easeIn,
+                        child: Text(
+                          whisper!,
+                          key: ValueKey<String>(whisper!),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: AppTextStyles.sans(
+                            size: 11.5,
+                            height: 1.35,
+                            color: tokens.inkSecondary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
-              const SizedBox(height: 8),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  timerText,
-                  maxLines: 1,
-                  style: AppTextStyles.mono(
-                    // L3：60→52px，给地图多留空间；计时器仍是核心承诺。
-                    size: 52,
-                    weight: FontWeight.w600,
-                    height: 0.95,
-                    letterSpacing: -2.0,
-                    color: tokens.inkPrimary,
-                  ),
-                ),
-              ),
-              if (whisper != null && whisper!.isNotEmpty) ...<Widget>[
-                const SizedBox(height: 8),
-                Text(
-                  whisper!,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
-                ),
-              ],
               const SizedBox(height: 16),
               if (roam)
                 Text(

@@ -1,0 +1,642 @@
+{
+  "places": [
+    {
+      "id": "alaska",
+      "name": "阿拉斯加",
+      "shortLabel": "阿拉斯加"
+    },
+    {
+      "id": "south-pacific",
+      "name": "南太平洋",
+      "shortLabel": "南太平洋"
+    },
+    {
+      "id": "arctic-circle",
+      "name": "北極圈",
+      "shortLabel": "北極圈"
+    },
+    {
+      "id": "iceland",
+      "name": "冰島",
+      "shortLabel": "冰島"
+    },
+    {
+      "id": "kyoto",
+      "name": "京都",
+      "shortLabel": "京都"
+    },
+    {
+      "id": "kilimanjaro",
+      "name": "吉力馬札羅",
+      "shortLabel": "吉力馬札羅"
+    },
+    {
+      "id": "patagonia",
+      "name": "巴塔哥尼亞",
+      "shortLabel": "巴塔哥尼亞"
+    },
+    {
+      "id": "great-barrier-reef",
+      "name": "大堡礁",
+      "shortLabel": "大堡礁"
+    },
+    {
+      "id": "sahara",
+      "name": "撒哈拉",
+      "shortLabel": "撒哈拉"
+    },
+    {
+      "id": "new-zealand",
+      "name": "紐西蘭",
+      "shortLabel": "紐西蘭"
+    },
+    {
+      "id": "norway-fjord",
+      "name": "挪威峽灣",
+      "shortLabel": "挪威峽灣"
+    },
+    {
+      "id": "route-wugongshan-classic-0",
+      "name": "龍山村",
+      "shortLabel": "龍山村"
+    },
+    {
+      "id": "route-wugongshan-classic-1",
+      "name": "發雲界",
+      "shortLabel": "發雲界"
+    },
+    {
+      "id": "route-wugongshan-classic-2",
+      "name": "絕望坡",
+      "shortLabel": "絕望坡"
+    },
+    {
+      "id": "route-wugongshan-classic-3",
+      "name": "金頂",
+      "shortLabel": "金頂"
+    },
+    {
+      "id": "route-xiangshan-loop-0",
+      "name": "香山郵局",
+      "shortLabel": "香山郵局"
+    },
+    {
+      "id": "route-xiangshan-loop-1",
+      "name": "好漢坡",
+      "shortLabel": "好漢坡"
+    },
+    {
+      "id": "route-xiangshan-loop-2",
+      "name": "打鷹窪",
+      "shortLabel": "打鷹窪"
+    },
+    {
+      "id": "route-xiangshan-loop-3",
+      "name": "八大處",
+      "shortLabel": "八大處"
+    },
+    {
+      "id": "route-fuji-yoshida-0",
+      "name": "五合目",
+      "shortLabel": "五合目"
+    },
+    {
+      "id": "route-fuji-yoshida-1",
+      "name": "八合目",
+      "shortLabel": "八合目"
+    },
+    {
+      "id": "route-fuji-yoshida-2",
+      "name": "劍峰山頂",
+      "shortLabel": "劍峰山頂"
+    },
+    {
+      "id": "route-gedisi-canyon-0",
+      "name": "谷口木橋",
+      "shortLabel": "谷口木橋"
+    },
+    {
+      "id": "route-gedisi-canyon-1",
+      "name": "松蘿營地",
+      "shortLabel": "松蘿營地"
+    },
+    {
+      "id": "route-gedisi-canyon-2",
+      "name": "觀景崖臺",
+      "shortLabel": "觀景崖臺"
+    },
+    {
+      "id": "route-yubeng-trek-0",
+      "name": "西當溫泉",
+      "shortLabel": "西當溫泉"
+    },
+    {
+      "id": "route-yubeng-trek-1",
+      "name": "南爭埡口",
+      "shortLabel": "南爭埡口"
+    },
+    {
+      "id": "route-yubeng-trek-2",
+      "name": "下雨崩村",
+      "shortLabel": "下雨崩村"
+    },
+    {
+      "id": "route-yubeng-trek-3",
+      "name": "神瀑",
+      "shortLabel": "神瀑"
+    },
+    {
+      "id": "route-kailash-kora-0",
+      "name": "塔爾欽",
+      "shortLabel": "塔爾欽"
+    },
+    {
+      "id": "route-kailash-kora-1",
+      "name": "止熱寺",
+      "shortLabel": "止熱寺"
+    },
+    {
+      "id": "route-kailash-kora-2",
+      "name": "卓瑪拉山口",
+      "shortLabel": "卓瑪拉山口"
+    },
+    {
+      "id": "route-kailash-kora-3",
+      "name": "圓滿歸途",
+      "shortLabel": "圓滿歸途"
+    },
+    {
+      "id": "route-everest-ebc-0",
+      "name": "盧卡拉",
+      "shortLabel": "盧卡拉"
+    },
+    {
+      "id": "route-everest-ebc-1",
+      "name": "南池巴扎",
+      "shortLabel": "南池巴扎"
+    },
+    {
+      "id": "route-everest-ebc-2",
+      "name": "騰波切寺",
+      "shortLabel": "騰波切寺"
+    },
+    {
+      "id": "route-everest-ebc-3",
+      "name": "珠峰大本營",
+      "shortLabel": "珠峰大本營"
+    },
+    {
+      "id": "route-tour-du-mont-blanc-0",
+      "name": "萊蘇什",
+      "shortLabel": "萊蘇什"
+    },
+    {
+      "id": "route-tour-du-mont-blanc-1",
+      "name": "庫爾馬約爾",
+      "shortLabel": "庫爾馬約爾"
+    },
+    {
+      "id": "route-tour-du-mont-blanc-2",
+      "name": "尚佩湖",
+      "shortLabel": "尚佩湖"
+    },
+    {
+      "id": "route-tour-du-mont-blanc-3",
+      "name": "霞慕尼迴歸",
+      "shortLabel": "霞慕尼迴歸"
+    },
+    {
+      "id": "route-kula-kangri-0",
+      "name": "措玉村",
+      "shortLabel": "措玉村"
+    },
+    {
+      "id": "route-kula-kangri-1",
+      "name": "白瑪林措",
+      "shortLabel": "白瑪林措"
+    },
+    {
+      "id": "route-kula-kangri-2",
+      "name": "過拉卡日埡口",
+      "shortLabel": "過拉卡日埡口"
+    },
+    {
+      "id": "route-kula-kangri-3",
+      "name": "折公三措終站",
+      "shortLabel": "折公三措終站"
+    },
+    {
+      "id": "route-camino-frances-0",
+      "name": "聖讓皮耶德波爾",
+      "shortLabel": "聖讓皮耶德波爾"
+    },
+    {
+      "id": "route-camino-frances-1",
+      "name": "潘普洛納",
+      "shortLabel": "潘普洛納"
+    },
+    {
+      "id": "route-camino-frances-2",
+      "name": "布林戈斯",
+      "shortLabel": "布林戈斯"
+    },
+    {
+      "id": "route-camino-frances-3",
+      "name": "聖地亞哥",
+      "shortLabel": "聖地亞哥"
+    }
+  ],
+  "almanac": [
+    {
+      "id": "alaska-cod-run",
+      "title": "鱈魚洄游",
+      "line": "鱈魚正躍出冰冷的海面。",
+      "sourceNote": "時令：鱈魚洄游"
+    },
+    {
+      "id": "alaska-tundra-green",
+      "title": "苔原返青",
+      "line": "苔原上的第一抹新綠正慢慢鋪開。",
+      "sourceNote": "時令：苔原返青"
+    },
+    {
+      "id": "alaska-midnight-sun",
+      "title": "午夜太陽",
+      "line": "太陽整夜懸在海平線上，遲遲不肯落下。",
+      "sourceNote": "時令：午夜太陽"
+    },
+    {
+      "id": "alaska-aurora",
+      "title": "極光初現",
+      "line": "綠色的極光正沿著夜空緩緩鋪開。",
+      "sourceNote": "時令：極光初現"
+    },
+    {
+      "id": "sp-albatross",
+      "title": "信天翁掠過海岸",
+      "line": "信天翁正貼著海面滑翔，翅膀幾乎不扇動。",
+      "sourceNote": "時令：信天翁掠過海岸"
+    },
+    {
+      "id": "sp-coral-spawn",
+      "title": "珊瑚產卵",
+      "line": "珊瑚在溫暖的海水裡悄悄釋放出細小的卵。",
+      "sourceNote": "時令：珊瑚產卵"
+    },
+    {
+      "id": "sp-whale-migration",
+      "title": "鯨群南遷",
+      "line": "座頭鯨正沿著海岸線緩緩向南游去。",
+      "sourceNote": "時令：鯨群南遷"
+    },
+    {
+      "id": "sp-trade-wind",
+      "title": "季風與浪",
+      "line": "信風推著長浪一層層湧向礁盤。",
+      "sourceNote": "時令：季風與浪"
+    },
+    {
+      "id": "arctic-polar-night",
+      "title": "極夜與極光",
+      "line": "極夜裡的天幕上，極光正一明一暗地流動。",
+      "sourceNote": "時令：極夜與極光"
+    },
+    {
+      "id": "arctic-ice-crack",
+      "title": "海冰初裂",
+      "line": "海冰裂開細長的紋路，露出底下深藍的海水。",
+      "sourceNote": "時令：海冰初裂"
+    },
+    {
+      "id": "arctic-midnight-sun",
+      "title": "午夜太陽",
+      "line": "午夜的太陽低低掛在冰原盡頭。",
+      "sourceNote": "時令：午夜太陽"
+    },
+    {
+      "id": "arctic-first-snow",
+      "title": "初雪覆蓋苔原",
+      "line": "第一場雪正把苔原染成安靜的白。",
+      "sourceNote": "時令：初雪覆蓋苔原"
+    },
+    {
+      "id": "iceland-aurora",
+      "title": "極光與冰川",
+      "line": "極光在冰川上方鋪開，像一條安靜的光河。",
+      "sourceNote": "時令：極光與冰川"
+    },
+    {
+      "id": "iceland-puffin",
+      "title": "海鸚歸來",
+      "line": "海鸚正叼著小魚飛回懸崖上的巢穴。",
+      "sourceNote": "時令：海鸚歸來"
+    },
+    {
+      "id": "iceland-waterfall",
+      "title": "苔原與瀑布",
+      "line": "瀑布的水霧在苔原上散成細小的彩虹。",
+      "sourceNote": "時令：苔原與瀑布"
+    },
+    {
+      "id": "iceland-storm",
+      "title": "風暴與黑沙灘",
+      "line": "北大西洋的風把浪花推上黑色的沙灘。",
+      "sourceNote": "時令：風暴與黑沙灘"
+    },
+    {
+      "id": "kyoto-plum",
+      "title": "梅花初綻",
+      "line": "梅枝上的花苞正一朵接一朵地打開。",
+      "sourceNote": "時令：梅花初綻"
+    },
+    {
+      "id": "kyoto-sakura",
+      "title": "櫻花飄落",
+      "line": "櫻花正沿著鴨川的水面慢慢漂遠。",
+      "sourceNote": "時令：櫻花飄落"
+    },
+    {
+      "id": "kyoto-firefly",
+      "title": "螢火蟲與梅雨",
+      "line": "雨後的竹林邊，螢火蟲正一盞盞亮起來。",
+      "sourceNote": "時令：螢火蟲與梅雨"
+    },
+    {
+      "id": "kyoto-maple",
+      "title": "紅葉染山",
+      "line": "山寺的楓葉正一層層染上深紅。",
+      "sourceNote": "時令：紅葉染山"
+    },
+    {
+      "id": "kili-snowcap",
+      "title": "雪頂與雲海",
+      "line": "吉力馬札羅的雪頂正浮在雲海之上。",
+      "sourceNote": "時令：雪頂與雲海"
+    },
+    {
+      "id": "kili-long-rains",
+      "title": "長雨季",
+      "line": "長雨季的雲正把山腰裹進濕潤的霧裡。",
+      "sourceNote": "時令：長雨季"
+    },
+    {
+      "id": "kili-migration",
+      "title": "角馬遷徙",
+      "line": "草原上的角馬群正朝著水源緩緩移動。",
+      "sourceNote": "時令：角馬遷徙"
+    },
+    {
+      "id": "kili-short-rains",
+      "title": "短雨季",
+      "line": "短雨季的陣雨過後，草原升起一層薄霧。",
+      "sourceNote": "時令：短雨季"
+    },
+    {
+      "id": "patagonia-glacier",
+      "title": "冰川崩裂",
+      "line": "冰川前端正落下一塊泛著藍光的冰。",
+      "sourceNote": "時令：冰川崩裂"
+    },
+    {
+      "id": "patagonia-wind",
+      "title": "安地斯秋風",
+      "line": "風把巴塔哥尼亞的草吹成一片低伏的波浪。",
+      "sourceNote": "時令：安地斯秋風"
+    },
+    {
+      "id": "patagonia-whale",
+      "title": "南露脊鯨",
+      "line": "南露脊鯨正帶著幼鯨在灣裡換氣。",
+      "sourceNote": "時令：南露脊鯨"
+    },
+    {
+      "id": "patagonia-condor",
+      "title": "安地斯神鷹",
+      "line": "安地斯神鷹正藉著山風盤旋上升。",
+      "sourceNote": "時令：安地斯神鷹"
+    },
+    {
+      "id": "gbr-turtle",
+      "title": "海龜產卵",
+      "line": "海龜正趁著夜色爬上沙灘產卵。",
+      "sourceNote": "時令：海龜產卵"
+    },
+    {
+      "id": "gbr-coral-spawn",
+      "title": "珊瑚產卵",
+      "line": "珊瑚正把細小的卵釋放進溫暖的海水。",
+      "sourceNote": "時令：珊瑚產卵"
+    },
+    {
+      "id": "gbr-humpback",
+      "title": "座頭鯨洄游",
+      "line": "座頭鯨正沿著海岸線向北洄游。",
+      "sourceNote": "時令：座頭鯨洄游"
+    },
+    {
+      "id": "gbr-clownfish",
+      "title": "小丑魚與海葵",
+      "line": "小丑魚正躲在海葵的觸手間來回穿梭。",
+      "sourceNote": "時令：小丑魚與海葵"
+    },
+    {
+      "id": "sahara-stars",
+      "title": "沙海星空",
+      "line": "撒哈拉的夜空裡，銀河正清晰地橫過天頂。",
+      "sourceNote": "時令：沙海星空"
+    },
+    {
+      "id": "sahara-heat",
+      "title": "熱風與沙丘",
+      "line": "熱風正把沙丘的脊線吹成細長的波紋。",
+      "sourceNote": "時令：熱風與沙丘"
+    },
+    {
+      "id": "sahara-dates",
+      "title": "綠洲椰棗",
+      "line": "綠洲裡的椰棗正一串串垂下來。",
+      "sourceNote": "時令：綠洲椰棗"
+    },
+    {
+      "id": "sahara-cool",
+      "title": "沙漠初涼",
+      "line": "入夜後的沙丘正慢慢涼下來。",
+      "sourceNote": "時令：沙漠初涼"
+    },
+    {
+      "id": "nz-southern-cross",
+      "title": "南十字星與夏夜",
+      "line": "南十字星正低低掛在南島的夜空裡。",
+      "sourceNote": "時令：南十字星與夏夜"
+    },
+    {
+      "id": "nz-autumn",
+      "title": "秋色與初雪",
+      "line": "南島的箭鎮正染上金黃，山頂落下初雪。",
+      "sourceNote": "時令：秋色與初雪"
+    },
+    {
+      "id": "nz-winter",
+      "title": "雪山與星空",
+      "line": "南阿爾卑斯山的雪線正泛著冷白的光。",
+      "sourceNote": "時令：雪山與星空"
+    },
+    {
+      "id": "nz-lupin",
+      "title": "魯冰花與春雪",
+      "line": "湖邊的魯冰花正一簇簇開起來。",
+      "sourceNote": "時令：魯冰花與春雪"
+    },
+    {
+      "id": "norway-aurora",
+      "title": "極光與峽灣",
+      "line": "極光正倒映在峽灣安靜的水面上。",
+      "sourceNote": "時令：極光與峽灣"
+    },
+    {
+      "id": "norway-melt",
+      "title": "峽灣融雪",
+      "line": "融雪正順著峽灣的岩壁匯成細小的瀑布。",
+      "sourceNote": "時令：峽灣融雪"
+    },
+    {
+      "id": "norway-midnight-sun",
+      "title": "午夜太陽",
+      "line": "午夜的太陽正貼著峽灣的山脊慢慢移動。",
+      "sourceNote": "時令：午夜太陽"
+    },
+    {
+      "id": "norway-autumn",
+      "title": "秋色與初雪",
+      "line": "峽灣兩岸的樺樹正染上金黃，山頂落下初雪。",
+      "sourceNote": "時令：秋色與初雪"
+    },
+    {
+      "id": "route-event-wugongshan-classic",
+      "title": "高山草甸雲海",
+      "line": "山脊上的雲海正慢慢鋪開，草坡被風輕輕壓伏。",
+      "sourceNote": "時令：高山草甸雲海"
+    },
+    {
+      "id": "route-event-xiangshan-loop",
+      "title": "西山晨霧",
+      "line": "西山腳下的晨霧正從林梢慢慢散開。",
+      "sourceNote": "時令：西山晨霧"
+    },
+    {
+      "id": "route-event-fuji-yoshida",
+      "title": "富士山初雪",
+      "line": "富士山頂的初雪正沿著山脊慢慢鋪開。",
+      "sourceNote": "時令：富士山初雪"
+    },
+    {
+      "id": "route-event-gedisi-canyon",
+      "title": "峽谷溪流",
+      "line": "峽谷深處的溪水正沿著石縫輕輕流淌。",
+      "sourceNote": "時令：峽谷溪流"
+    },
+    {
+      "id": "route-event-yubeng-trek",
+      "title": "神瀑與經幡",
+      "line": "神瀑的水霧正打濕掛在崖邊的經幡。",
+      "sourceNote": "時令：神瀑與經幡"
+    },
+    {
+      "id": "route-event-kailash-kora",
+      "title": "轉山埡口的風",
+      "line": "埡口的風正吹動成片的經幡。",
+      "sourceNote": "時令：轉山埡口的風"
+    },
+    {
+      "id": "route-event-everest-ebc",
+      "title": "珠峰旗雲",
+      "line": "珠峰頂上的旗雲正被高空風吹向一側。",
+      "sourceNote": "時令：珠峰旗雲"
+    },
+    {
+      "id": "route-event-tour-du-mont-blanc",
+      "title": "白朗峰冰川",
+      "line": "白朗峰的冰川正泛著淡淡的藍光。",
+      "sourceNote": "時令：白朗峰冰川"
+    },
+    {
+      "id": "route-event-kula-kangri",
+      "title": "雪山與冰湖",
+      "line": "庫拉岡日的雪峰正倒映在冰湖裡。",
+      "sourceNote": "時令：雪山與冰湖"
+    },
+    {
+      "id": "route-event-camino-frances",
+      "title": "朝聖之路的晨光",
+      "line": "晨光正落在朝聖之路的石板路上。",
+      "sourceNote": "時令：朝聖之路的晨光"
+    }
+  ],
+  "templates": {
+    "ambient": "{place} · {time}，{event}",
+    "postcardFront": "你專注的 {minutes} 分鐘裡，地球轉過了 {degrees}°。此刻，{place} {time}，{event}。",
+    "postcardFrontShort": "此刻，{place} {time}，{event}。",
+    "postcardBackDefault": "願你在自己的路上，慢慢走，也會抵達。",
+    "postcardStampValue": "0.25°",
+    "postcardStampAlt": "1 MIN = 100 M",
+    "postcardPostmark": "{place} · {time}",
+    "postcardRouteLine": "{route} · {km} km",
+    "postcardSeasonNote": "時令 · 非即時",
+    "postcardBackTitle": "寫給抵達時的自己",
+    "postcardBackHint": "選一句想說的話，也可以自己寫。",
+    "postcardBackPlaceholder": "寫一句給此刻的自己…",
+    "postcardBackEmpty": "不寫也 OK",
+    "postcardBackShuffle": "換一批",
+    "postcardSave": "儲存明信片",
+    "postcardShare": "分享",
+    "postcardClose": "關閉",
+    "postcardEntry": "世界明信片",
+    "postcardNotYet": "這條路線的世界明信片會在下一次抵達時出現。",
+    "postcardAlready": "這次沒有新的世界明信片，繼續走，下一張正在路上。",
+    "exploreWorldNowTitle": "遠方此刻",
+    "exploreWorldNowExpand": "展開",
+    "exploreWorldNowCollapse": "收起",
+    "exploreWorldNowEmpty": "世界正在安靜地運轉。",
+    "journeyWhisperTitle": "此刻在路上",
+    "journeyWhisperEmpty": "慢慢走，路會告訴你。",
+    "journeyWhisperSummaryTitle": "這一路",
+    "journeyWhisperSummaryEmpty": "這一路還沒有留下感受。",
+    "worldNowSeasonTag": "時令",
+    "worldNowLocalTime": "當地時間",
+    "worldNowSourcePrefix": "口徑："
+  },
+  "encouragements": [
+    {
+      "id": "enc-1",
+      "text": "你走過的每一步，都算數。"
+    },
+    {
+      "id": "enc-2",
+      "text": "慢一點也沒關係，你一直在路上。"
+    },
+    {
+      "id": "enc-3",
+      "text": "願你在自己的時區裡，安靜地發光。"
+    },
+    {
+      "id": "enc-4",
+      "text": "此刻的你，已經比昨天更靠近想去的地方。"
+    },
+    {
+      "id": "enc-5",
+      "text": "世界很大，先走好腳下這一小段。"
+    },
+    {
+      "id": "enc-6",
+      "text": "把今天走成你喜歡的樣子。"
+    },
+    {
+      "id": "enc-7",
+      "text": "不必急著抵達，路上的風也很好。"
+    },
+    {
+      "id": "enc-8",
+      "text": "你認真專注的樣子，本身就很動人。"
+    }
+  ]
+}

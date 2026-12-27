@@ -85,6 +85,7 @@ class CatalogRepository {
       landmarksRaw: mergedRaw[ContentSchema.trailLandmarks.file]!,
       daypartsRaw: mergedRaw[ContentSchema.dayparts.file]!,
       genericRaw: mergedRaw[ContentSchema.narrativeGeneric.file]!,
+      worldNowRaw: mergedRaw[ContentSchema.worldNow.file],
       contentVersion: contentVersion,
     );
   }
@@ -107,6 +108,7 @@ class CatalogRepository {
     required String landmarksRaw,
     String? daypartsRaw,
     String? genericRaw,
+    String? worldNowRaw,
     String contentVersion = '',
   }) {
     final TrailCatalog catalog = TrailCatalog.fromJson(
@@ -120,6 +122,9 @@ class CatalogRepository {
       genericJson: genericRaw == null
           ? null
           : jsonDecode(genericRaw) as Map<String, dynamic>,
+      worldNowJson: worldNowRaw == null
+          ? null
+          : jsonDecode(worldNowRaw) as Map<String, dynamic>,
       contentVersion: contentVersion,
     );
     catalog.validateOrThrow();

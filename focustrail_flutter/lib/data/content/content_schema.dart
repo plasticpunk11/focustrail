@@ -88,6 +88,7 @@ class ContentSchema {
           'sensoryDetails[]',
           'reflectionHooks[]',
           'photoCaptions[]',
+          'firstPersonLines[]',
         ],
       ),
     ],
@@ -149,6 +150,34 @@ class ContentSchema {
       TranslatableSection('routeWeatherTiers', fields: <String>['label']),
       TranslatableSection('focusWeatherTiers', fields: <String>['label']),
       TranslatableSection('fallbackJournalTitleTemplate', isScalar: true),
+      TranslatableSection(
+        'firstPersonPools',
+        joinKey: 'id',
+        fields: <String>['lines[]'],
+      ),
+    ],
+  );
+
+  /// 「此刻的远方」：世界地点 / 时令事件 / 文案模板 / 明信片寄语。
+  static const TranslatableDoc worldNow = TranslatableDoc(
+    'world_now.json',
+    <TranslatableSection>[
+      TranslatableSection(
+        'places',
+        joinKey: 'id',
+        fields: <String>['name', 'shortLabel'],
+      ),
+      TranslatableSection(
+        'almanac',
+        joinKey: 'id',
+        fields: <String>['title', 'line', 'sourceNote'],
+      ),
+      TranslatableSection('templates', isMap: true),
+      TranslatableSection(
+        'encouragements',
+        joinKey: 'id',
+        fields: <String>['text'],
+      ),
     ],
   );
 
@@ -160,6 +189,7 @@ class ContentSchema {
     focusTags,
     trailLandmarks,
     dayparts,
+    worldNow,
   ];
 
   static TranslatableDoc docFor(String file) => docs.firstWhere(

@@ -3,6 +3,7 @@ import '../models/departure_config.dart';
 import '../models/enums.dart';
 import '../models/focus_session.dart';
 import '../models/focus_tag.dart';
+import '../models/journey_whisper.dart';
 import '../models/plan_item.dart';
 import '../models/plan_occurrence_override.dart';
 import '../models/roam_encounter.dart';
@@ -47,6 +48,7 @@ class SettlementRequest {
     required this.startedAtIso,
     this.abandoned = false,
     this.roam,
+    this.journeyWhispers = const <JourneyWhisper>[],
   });
 
   final Route route;
@@ -65,6 +67,9 @@ class SettlementRequest {
 
   /// 非空表示本次为漫游会话（不自动完成路线、不截断里程、写 `roam_sessions`）。
   final RoamSettlementInfo? roam;
+
+  /// 本次专注出现的「此刻在路上」第一人称感受。
+  final List<JourneyWhisper> journeyWhispers;
 }
 
 /// Phase 3 专注闭环所需的持久化门面。

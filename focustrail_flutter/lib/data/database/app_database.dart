@@ -8,8 +8,10 @@ import 'package:path_provider/path_provider.dart';
 
 import 'tables/app_settings.dart';
 import 'tables/app_state.dart';
+import 'tables/aspirations.dart';
 import 'tables/focus_sessions.dart';
 import 'tables/focus_tags.dart';
+import 'tables/future_letters.dart';
 import 'tables/journal_claimed_achievements.dart';
 import 'tables/journal_creative_stats.dart';
 import 'tables/journal_draft.dart';
@@ -19,6 +21,7 @@ import 'tables/plan_occurrence_overrides.dart';
 import 'tables/roam_sessions.dart';
 import 'tables/treks.dart';
 import 'tables/unlocked_routes.dart';
+import 'tables/world_postcards.dart';
 
 part 'app_database.g.dart';
 
@@ -35,6 +38,7 @@ part 'app_database.g.dart';
 /// schema v12：补齐查询索引（journal_pages.trip_id、treks.route_id/status、
 /// focus_sessions.route_id/tag_id），并在打开时跑 `PRAGMA quick_check` 记录结果。
 /// schema v13：新增 `roam_sessions`（漫游会话记录；M3 快照/结算，M4 手账/统计）。
+/// schema v14：新增 `aspirations` / `future_letters` / `world_postcards`（此刻的远方 P1）。
 @DriftDatabase(
   tables: <Type>[
     Treks,
@@ -50,6 +54,9 @@ part 'app_database.g.dart';
     PlanItems,
     PlanOccurrenceOverrides,
     RoamSessions,
+    Aspirations,
+    FutureLetters,
+    WorldPostcards,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -59,7 +66,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.memory() : super(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 13;
+  int get schemaVersion => 14;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -174,6 +181,18 @@ class AppDatabase extends _$AppDatabase {
       if (from < 13) {
         if (!await _tableExists(roamSessions.actualTableName)) {
           await m.createTable(roamSessions);
+        }
+        await _createIndexes();
+      }
+      if (from < 14) {
+        if (!await _tableExists(aspirations.actualTableName)) {
+          await m.createTable(aspirations);
+        }
+        if (!await _tableExists(futureLetters.actualTableName)) {
+          await m.createTable(futureLetters);
+        }
+        if (!await _tableExists(worldPostcards.actualTableName)) {
+          await m.createTable(worldPostcards);
         }
         await _createIndexes();
       }
@@ -300,6 +319,28 @@ class AppDatabase extends _$AppDatabase {
         'ON roam_sessions (route_id)',
       );
     }
+    if (await _tableExists('aspirations')) {
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_aspirations_status '
+        'ON aspirations (status)',
+      );
+    }
+    if (await _tableExists('future_letters')) {
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_future_letters_aspiration_id '
+        'ON future_letters (aspiration_id)',
+      );
+    }
+    if (await _tableExists('world_postcards')) {
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_world_postcards_route_id '
+        'ON world_postcards (route_id)',
+      );
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_world_postcards_created_at '
+        'ON world_postcards (created_at)',
+      );
+    }
   }
 
   /// 保证单行表存在（幂等）。
@@ -335,6 +376,9 @@ class AppDatabase extends _$AppDatabase {
     'journal_claimed_achievements',
     'journal_creative_stats',
     'roam_sessions',
+    'aspirations',
+    'future_letters',
+    'world_postcards',
   };
 
   /// 清空全部「内容」数据并重建单行表；权益与用户设置保留。
@@ -359,7 +403,7 @@ class AppDatabase extends _$AppDatabase {
   });
 
   /// 当前 schema 版本（与 [schemaVersion] 保持一致）。
-  static const int _currentSchemaVersion = 13;
+  static const int _currentSchemaVersion = 14;
 
   /// 迁移前自动备份。
   ///

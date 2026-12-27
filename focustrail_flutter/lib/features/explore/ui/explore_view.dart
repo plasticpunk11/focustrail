@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/clock.dart';
 import '../../../core/navigation/app_tab.dart';
 import '../../../core/navigation/app_tab_scope.dart';
 import '../../../core/theme/design_tokens.dart';
@@ -28,6 +29,7 @@ import 'widgets/explore_map_section.dart';
 import 'widgets/explore_search_capsule.dart';
 import 'widgets/explore_search_entrance.dart';
 import 'widgets/explore_search_panel.dart';
+import 'widgets/explore_world_now_card.dart';
 import 'widgets/roam_place_sheet.dart';
 
 /// 探索 Tab（Map-First）：
@@ -177,6 +179,16 @@ class _ExploreViewState extends ConsumerState<ExploreView> {
                     onFilter: () => ExploreFilterSheet.show(context),
                   ),
                 ),
+                if (!state.chromeHidden)
+                  Positioned(
+                    left: 16,
+                    right: 16,
+                    bottom: safeBottom + 84,
+                    child: ExploreWorldNowCard(
+                      catalog: catalog,
+                      clock: ref.read(clockProvider),
+                    ),
+                  ),
                 if (selectedRoute != null)
                   ExploreBubbleOverlay(
                     route: selectedRoute,

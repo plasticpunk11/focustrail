@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/app_spinner.dart';
 import '../../../../domain/models/departure_config.dart';
+import '../../../../domain/models/journey_whisper.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../controller/focus_session_controller.dart';
 import 'focus_session_banners.dart';
@@ -20,6 +21,7 @@ class FocusSessionOverlays extends StatelessWidget {
     required this.showMixer,
     required this.showEndConfirm,
     this.journeyEntries = const <JourneyEntry>[],
+    this.journeyWhispers = const <JourneyWhisper>[],
     required this.showMoreMenu,
     required this.abandonSlide,
     required this.onToggleMute,
@@ -44,6 +46,7 @@ class FocusSessionOverlays extends StatelessWidget {
   final bool showMixer;
   final bool showEndConfirm;
   final List<JourneyEntry> journeyEntries;
+  final List<JourneyWhisper> journeyWhispers;
   final bool showMoreMenu;
   final double abandonSlide;
   final VoidCallback onToggleMute;
@@ -125,6 +128,7 @@ class FocusSessionOverlays extends StatelessWidget {
             effectiveSeconds: state.effectiveSeconds,
             sessionMeters: state.sessionMeters,
             journeyEntries: journeyEntries,
+            journeyWhispers: journeyWhispers,
             onCancel: onCancelEnd,
             onConfirm: onConfirmEnd,
             tokens: tokens,
@@ -132,6 +136,7 @@ class FocusSessionOverlays extends StatelessWidget {
           ),
         if (showMoreMenu)
           FocusSessionMoreMenu(
+            journeyWhispers: journeyWhispers,
             slide: abandonSlide,
             onSlide: onSlide,
             onClose: onCloseMore,

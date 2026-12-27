@@ -15,7 +15,13 @@
   "tabJournal": "Journal",
   "journalHubTitle": "Travelogue",
   "journalSectionPages": "Pages ({count})",
-  "@journalSectionPages": {"placeholders": {"count": {"type": "int"}}},
+  "@journalSectionPages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalSectionAchievements": "Achievements",
   "journalCreate": "Create",
   "journalContinueDraft": "Continue draft",
@@ -37,7 +43,16 @@
   "journalRedo": "Redo",
   "journalNoPages": "No saved pages yet",
   "journalPageCounter": "{current} / {total}",
-  "@journalPageCounter": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "@journalPageCounter": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "journalPreviousPage": "Previous page",
   "journalNextPage": "Next page",
   "journalToolTrip": "Trip",
@@ -51,13 +66,25 @@
   "journalRemix": "Shuffle",
   "journalSameLayoutCycle": "Restyle layout",
   "journalStyleVariantCount": "Style {current}/3",
-  "@journalStyleVariantCount": {"placeholders": {"current": {"type": "int"}}},
+  "@journalStyleVariantCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "journalGenreMapGuide": "Map guide",
   "journalGenreEditorial": "Editorial",
   "journalGenreFilm": "Film",
   "journalGenreScrapbook": "Scrapbook",
   "journalPhotoCountUnit": "{count, plural, =1{1 photo} other{{count} photos}}",
-  "@journalPhotoCountUnit": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPhotoCountUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalHasMapBadge": "Map",
   "journalPaper": "Paper",
   "journalFrame": "Frame",
@@ -84,11 +111,26 @@
   "journalAddPhoto": "Add photo",
   "journalLockedReward": "Unlock by claiming its achievement",
   "journalLockedRewardCondition": "Claim “{title}” to unlock: {condition}",
-  "@journalLockedRewardCondition": {"placeholders": {"title": {"type": "String"}, "condition": {"type": "String"}}},
+  "@journalLockedRewardCondition": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "condition": {
+        "type": "String"
+      }
+    }
+  },
   "journalLoadingRoutes": "Loading routes…",
   "journalLoadFailed": "Could not load journal",
   "journalCorruptedPages": "{count} damaged page(s) were skipped",
-  "@journalCorruptedPages": {"placeholders": {"count": {"type": "int"}}},
+  "@journalCorruptedPages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalAchDomainFocus": "Focus depth",
   "journalAchDomainRhythm": "Rhythm",
   "journalAchDomainRoute": "Routes",
@@ -97,7 +139,16 @@
   "journalAchClaimed": "Claimed",
   "journalAchGoUse": "Use reward",
   "journalAchProgress": "{current} / {target}",
-  "@journalAchProgress": {"placeholders": {"current": {"type": "String"}, "target": {"type": "int"}}},
+  "@journalAchProgress": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
   "journalTravelerRankTrail01": "First Trail Traveler",
   "journalTravelerRankVoyager06": "Mountain Path Wanderer",
   "journalTravelerRankRanger12": "Forest Ranger",
@@ -156,31 +207,109 @@
   "journalExporting": "Exporting…",
   "journalBookExportTitle": "Wandernote Master Book",
   "journalBookExportSubtitle": "{count} travel pages",
-  "@journalBookExportSubtitle": {"placeholders": {"count": {"type": "int"}}},
+  "@journalBookExportSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalGenHighlightsTitle": "Highlights",
   "journalGenHike": "Hike",
   "journalGenSlowNote": "Pack supplies and take it slow~",
   "journalGenWeatherSlowNote": "{weather}, take it slow~",
-  "@journalGenWeatherSlowNote": {"placeholders": {"weather": {"type": "String"}}},
+  "@journalGenWeatherSlowNote": {
+    "placeholders": {
+      "weather": {
+        "type": "String"
+      }
+    }
+  },
   "journalGenRouteDistance": "{km} km · {elevation} m ascent",
-  "@journalGenRouteDistance": {"placeholders": {"km": {"type": "String"}, "elevation": {"type": "int"}}},
+  "@journalGenRouteDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "elevation": {
+        "type": "int"
+      }
+    }
+  },
   "journalGenBestSeason": "Best season: {season}",
-  "@journalGenBestSeason": {"placeholders": {"season": {"type": "String"}}},
+  "@journalGenBestSeason": {
+    "placeholders": {
+      "season": {
+        "type": "String"
+      }
+    }
+  },
   "journalGenTotalDistance": "{km} km total · {elevation} m elevation gain",
-  "@journalGenTotalDistance": {"placeholders": {"km": {"type": "String"}, "elevation": {"type": "int"}}},
+  "@journalGenTotalDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "elevation": {
+        "type": "int"
+      }
+    }
+  },
   "journalGenViaMilestones": "Via {milestones}",
-  "@journalGenViaMilestones": {"placeholders": {"milestones": {"type": "String"}}},
+  "@journalGenViaMilestones": {
+    "placeholders": {
+      "milestones": {
+        "type": "String"
+      }
+    }
+  },
   "journalGenMilestoneSeparator": ", ",
   "journalGenDifficultyCaption": "Difficulty {difficulty}/5 · {km} km · {elevation} m ascent.",
-  "@journalGenDifficultyCaption": {"placeholders": {"difficulty": {"type": "int"}, "km": {"type": "String"}, "elevation": {"type": "int"}}},
+  "@journalGenDifficultyCaption": {
+    "placeholders": {
+      "difficulty": {
+        "type": "int"
+      },
+      "km": {
+        "type": "String"
+      },
+      "elevation": {
+        "type": "int"
+      }
+    }
+  },
   "journalGenFallbackQuote": "{days} days · {theme}, worth taking the slow road.",
-  "@journalGenFallbackQuote": {"placeholders": {"days": {"type": "int"}, "theme": {"type": "String"}}},
+  "@journalGenFallbackQuote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "theme": {
+        "type": "String"
+      }
+    }
+  },
   "journalGenFieldAtlasDay": "Trail route · {distance}",
-  "@journalGenFieldAtlasDay": {"placeholders": {"distance": {"type": "String"}}},
+  "@journalGenFieldAtlasDay": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "journalGenNightEdition": "NIGHT EDITION · Night Issue",
   "journalGenTravelEssay": "TRAVEL ESSAY · Field Notes",
   "journalGenTimelineDay": "Day {day} · {date}",
-  "@journalGenTimelineDay": {"placeholders": {"day": {"type": "String"}, "date": {"type": "String"}}},
+  "@journalGenTimelineDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "journalTplRouteGuide": "Route Guide",
   "journalTplRouteGuideDesc": "Route map + two photos + highlights",
   "journalTplFieldAtlas": "Field Sketchbook",
@@ -344,7 +473,11 @@
   "exploreHikeAgain": "Walk this route again",
   "exploreResumeFromCheckpoint": "Resume · {distance} walked",
   "@exploreResumeFromCheckpoint": {
-    "placeholders": {"distance": {"type": "String"}}
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
   },
   "exploreStartFromHere": "Start this trek",
   "exploreUpgradePro": "Upgrade to Pro",
@@ -602,7 +735,13 @@
   "archiveRecordsEmpty": "No focus records in this period.",
   "archiveRecordDateDistractions": "{date} · {count} distractions",
   "archiveBackToCurrent": "Back to {period}",
-  "@archiveBackToCurrent": {"placeholders": {"period": {"type": "String"}}},
+  "@archiveBackToCurrent": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
   "archiveBackToThisWeek": "Back to this week",
   "archiveCurrentToday": "today",
   "archiveCurrentWeek": "this week",
@@ -610,7 +749,16 @@
   "archivePeriodSemantics": "Browsing granularity",
   "archiveCustomPeriodTab": "Custom",
   "archivePeriodDot": "{period} · {range}",
-  "@archivePeriodDot": {"placeholders": {"period": {"type": "String"}, "range": {"type": "String"}}},
+  "@archivePeriodDot": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
   "archivePreviousPeriod": "Previous period",
   "archiveNextPeriod": "Next period",
   "archiveOpenDatePicker": "Choose date range",
@@ -622,17 +770,61 @@
   "archiveWeekdaySaturdayFull": "Sat",
   "archiveWeekdaySundayFull": "Sun",
   "archiveYearMonth": "{date}",
-  "@archiveYearMonth": {"placeholders": {"date": {"type": "DateTime", "format": "yMMM"}}},
+  "@archiveYearMonth": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMM"
+      }
+    }
+  },
   "archiveFullDate": "{date}",
-  "@archiveFullDate": {"placeholders": {"date": {"type": "DateTime", "format": "yMMMd"}}},
+  "@archiveFullDate": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
   "archiveDayOnly": "{day}",
-  "@archiveDayOnly": {"placeholders": {"day": {"type": "int"}}},
+  "@archiveDayOnly": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "archiveDayRange": "{start}–{end}",
-  "@archiveDayRange": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
+  "@archiveDayRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
   "archiveShortMonthDay": "{month}/{day}",
-  "@archiveShortMonthDay": {"placeholders": {"month": {"type": "int"}, "day": {"type": "int"}}},
+  "@archiveShortMonthDay": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "archiveCustomRangeDays": "{count, plural, =1{1 day} other{{count} days}}",
-  "@archiveCustomRangeDays": {"placeholders": {"count": {"type": "int"}}},
+  "@archiveCustomRangeDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archivePickerDayTitle": "Select a date",
   "archivePickerWeekTitle": "Select a week",
   "archivePickerMonthTitle": "Select a month",
@@ -650,23 +842,80 @@
   "archivePickerMaxDaysHint": "Select up to 366 days",
   "archivePickerMinDaysHint": "For a single day, use the Day view",
   "archivePickerConfirmDays": "View {count} days",
-  "@archivePickerConfirmDays": {"placeholders": {"count": {"type": "int"}}},
+  "@archivePickerConfirmDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archivePickerDaySemantics": "{date}, {weekday}",
-  "@archivePickerDaySemantics": {"placeholders": {"date": {"type": "String"}, "weekday": {"type": "String"}}},
+  "@archivePickerDaySemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
   "archivePickerWeekRangeSemantics": "Select the week of {range}",
-  "@archivePickerWeekRangeSemantics": {"placeholders": {"range": {"type": "String"}}},
+  "@archivePickerWeekRangeSemantics": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
   "archivePickerDisabledSemantics": "{date} unavailable",
-  "@archivePickerDisabledSemantics": {"placeholders": {"date": {"type": "String"}}},
+  "@archivePickerDisabledSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archivePickerSelectedStartSemantics": "Start date {date}",
-  "@archivePickerSelectedStartSemantics": {"placeholders": {"date": {"type": "String"}}},
+  "@archivePickerSelectedStartSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archivePickerSelectedEndSemantics": "End date {date}",
-  "@archivePickerSelectedEndSemantics": {"placeholders": {"date": {"type": "String"}}},
+  "@archivePickerSelectedEndSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archivePickerInRangeSemantics": "Date in range {date}",
-  "@archivePickerInRangeSemantics": {"placeholders": {"date": {"type": "String"}}},
+  "@archivePickerInRangeSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archiveComparePrefix": "vs. {previous}",
-  "@archiveComparePrefix": {"placeholders": {"previous": {"type": "String"}}},
+  "@archiveComparePrefix": {
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
   "archiveCompareSame": "Same as {previous}",
-  "@archiveCompareSame": {"placeholders": {"previous": {"type": "String"}}},
+  "@archiveCompareSame": {
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
   "archivePreviousYesterdaySameTime": "yesterday at this time",
   "archivePreviousDay": "the previous day",
   "archivePreviousWeekSameTime": "last week at this time",
@@ -674,59 +923,230 @@
   "archivePreviousMonthSameTime": "last month at this time",
   "archivePreviousMonth": "the previous month",
   "archivePreviousDays": "{count, plural, =1{1 previous day} other{{count} previous days}}",
-  "@archivePreviousDays": {"placeholders": {"count": {"type": "int"}}},
+  "@archivePreviousDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveHeroInsight": "Most focused on {label}, usually starting between {window}",
-  "@archiveHeroInsight": {"placeholders": {"label": {"type": "String"}, "window": {"type": "String"}}},
+  "@archiveHeroInsight": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHeroInsightToday": "Today {range} was most focused, usually starting between {window}",
-  "@archiveHeroInsightToday": {"placeholders": {"range": {"type": "String"}, "window": {"type": "String"}}},
+  "@archiveHeroInsightToday": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHeroInsightNoWindow": "Most focused on {label}",
-  "@archiveHeroInsightNoWindow": {"placeholders": {"label": {"type": "String"}}},
+  "@archiveHeroInsightNoWindow": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHeroInsightEmptyWindow": "Usually starting between {window}",
-  "@archiveHeroInsightEmptyWindow": {"placeholders": {"window": {"type": "String"}}},
+  "@archiveHeroInsightEmptyWindow": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
   "archiveViewTheseRecords": "View {count} sessions",
-  "@archiveViewTheseRecords": {"placeholders": {"count": {"type": "int"}}},
+  "@archiveViewTheseRecords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveHeroZeroDistraction": "Distraction-free",
   "archiveHeroRatio": "{clean} / {total} sessions",
-  "@archiveHeroRatio": {"placeholders": {"clean": {"type": "int"}, "total": {"type": "int"}}},
+  "@archiveHeroRatio": {
+    "placeholders": {
+      "clean": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "archiveTrendMetaPeak": "Peak: {label} · {minutes} min",
-  "@archiveTrendMetaPeak": {"placeholders": {"label": {"type": "String"}, "minutes": {"type": "int"}}},
+  "@archiveTrendMetaPeak": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "archiveTrendMetaPeakWeek": "{label} is this week's peak · {minutes} min",
-  "@archiveTrendMetaPeakWeek": {"placeholders": {"label": {"type": "String"}, "minutes": {"type": "int"}}},
+  "@archiveTrendMetaPeakWeek": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "archiveTrendMetaPeakMonth": "{label} is this month's peak · {minutes} min",
-  "@archiveTrendMetaPeakMonth": {"placeholders": {"label": {"type": "String"}, "minutes": {"type": "int"}}},
+  "@archiveTrendMetaPeakMonth": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "archiveTrendMetaSelected": "{label} · {minutes} min · {count} sessions",
-  "@archiveTrendMetaSelected": {"placeholders": {"label": {"type": "String"}, "minutes": {"type": "int"}, "count": {"type": "int"}}},
+  "@archiveTrendMetaSelected": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveTagFilteredSubtitle": "Filtered to “{tag}” · Tap again to clear",
-  "@archiveTagFilteredSubtitle": {"placeholders": {"tag": {"type": "String"}}},
+  "@archiveTagFilteredSubtitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "archiveFilterBanner": "Only “{tag}”",
-  "@archiveFilterBanner": {"placeholders": {"tag": {"type": "String"}}},
+  "@archiveFilterBanner": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHoursEnough": "Usually starts between {window}",
-  "@archiveHoursEnough": {"placeholders": {"window": {"type": "String"}}},
+  "@archiveHoursEnough": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHoursNotEnough": "Not enough records yet to summarize a rhythm",
   "archiveHeatmapSectionTitle": "Long-term consistency",
   "archiveHeatmapSectionSubtitle": "Up to the selected period",
   "archiveHeatmapSubtitleUntil": "16 weeks up to {date} · Each square is a day",
-  "@archiveHeatmapSubtitleUntil": {"placeholders": {"date": {"type": "String"}}},
+  "@archiveHeatmapSubtitleUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHeatmapFilteredPrefix": "Only “{tag}” · ",
-  "@archiveHeatmapFilteredPrefix": {"placeholders": {"tag": {"type": "String"}}},
+  "@archiveHeatmapFilteredPrefix": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHeatmapDetailNoRecords": "No focus sessions on this day",
   "archiveHeatmapDetail": "{date} · {minutes} min · {count} sessions",
-  "@archiveHeatmapDetail": {"placeholders": {"date": {"type": "String"}, "minutes": {"type": "int"}, "count": {"type": "int"}}},
+  "@archiveHeatmapDetail": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveHeatmapViewDayRecords": "View records",
   "archiveHeatCellDisabledSemantics": "{date} unavailable",
-  "@archiveHeatCellDisabledSemantics": {"placeholders": {"date": {"type": "String"}}},
+  "@archiveHeatCellDisabledSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archiveFirstRunValue1": "See where your focus time goes",
   "archiveFirstRunValue2": "Revisit any day, week or month",
   "archiveFirstRunValue3": "Track long-term consistency",
   "archiveEmptyRangeTitle": "No focus sessions in {period}",
-  "@archiveEmptyRangeTitle": {"placeholders": {"period": {"type": "String"}}},
+  "@archiveEmptyRangeTitle": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
   "archiveEmptyCustomTitle": "No focus sessions in the selected range",
   "archiveEmptyFilteredTitle": "No “{tag}” sessions in this range",
-  "@archiveEmptyFilteredTitle": {"placeholders": {"tag": {"type": "String"}}},
+  "@archiveEmptyFilteredTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "archiveViewLatestRecords": "View latest records",
   "archiveRecordDayTotal": "{date} ({weekday}) · {duration} · {count} sessions",
-  "@archiveRecordDayTotal": {"placeholders": {"date": {"type": "String"}, "weekday": {"type": "String"}, "duration": {"type": "String"}, "count": {"type": "int"}}},
-  "@archiveHoursSubtitle": {"placeholders": {"count": {"type": "int"}}},
+  "@archiveRecordDayTotal": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@archiveHoursSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveReportSubtitle": "Journey report",
   "archiveReplayProgress": "Replay: {progress} / {total} km",
   "archiveReplaying": "Replaying",
@@ -765,7 +1185,6 @@
   "storeTrialDisclaimer": "7-day free trial. Cancel up to 24 hours before renewal; no automatic charge (local Demo simulation).",
   "storeUnlocked": "Unlocked",
   "storePriceTbd": "Price TBD",
-
   "storeProOnly": "Pro only",
   "settingsTitle": "Settings",
   "settingsHeaderKicker": "Preferences & account",
@@ -861,18 +1280,36 @@
   "onboardingConvertBody": "While you focus, the hiker follows a real route. Twenty-five minutes is 2.50 km.",
   "onboardingConvertClockLabel": "Focus time",
   "onboardingConvertDistanceLabel": "Distance",
-  "onboardingConvertNote": "1 minute = 100 m · driven by focus time",
+  "onboardingConvertNote": "1 minute = 100 m · Earth turns 0.25°",
   "onboardingGraceKicker": "Grace",
   "onboardingGraceTitle": "Step away,\nkeep the progress",
   "onboardingGraceBody": "Switching out within 20 seconds is not a distraction, and stopping midway saves your checkpoint.",
   "onboardingGraceLive": "Focusing",
   "onboardingGraceRoute": "Wugong · Fayunjie",
   "onboardingGraceAway": "Away {seconds}s",
-  "@onboardingGraceAway": {"placeholders": {"seconds": {"type": "int"}}},
+  "@onboardingGraceAway": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "onboardingGraceProgress": "{percent}% done",
-  "@onboardingGraceProgress": {"placeholders": {"percent": {"type": "int"}}},
+  "@onboardingGraceProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "onboardingGraceRemaining": "{distance} km left",
-  "@onboardingGraceRemaining": {"placeholders": {"distance": {"type": "String"}}},
+  "@onboardingGraceRemaining": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "onboardingCollectKicker": "Keepsakes",
   "onboardingCollectTitle": "The road you walk\nstays with you",
   "onboardingCollectBody": "Photos, encounters and keepsakes are filed into this volume for you.",
@@ -897,7 +1334,13 @@
   "onboardingBeginBody": "We have turned to the first page. All that is left is your first step.",
   "onboardingBeginFootnote": "Replay anytime from Settings · Replay intro",
   "onboardingBeginEntry": "Today I walked {distance} km.",
-  "@onboardingBeginEntry": {"placeholders": {"distance": {"type": "String"}}},
+  "@onboardingBeginEntry": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "onboardingBeginSign": "Volume one · Page 1",
   "onboardingBeginStamp": "Volume one",
   "onboardingBeginNotifyTitle": "Remind me when focus ends",
@@ -1104,7 +1547,6 @@
   "partyCreateSubmit": "Create room & invite",
   "partyCreateRouteMeta": "{km} km · Difficulty {difficulty} · Replayable",
   "partyCreateMissingRoute": "This route is no longer available",
-
   "partyWaitingCodeCopied": "Invite code copied",
   "partyWaitingInvalid": "This room has expired",
   "partyWaitingMembersSection": "In the party",
@@ -1189,17 +1631,37 @@
   "posterElevationTitle": "Elevation · {min}m – {max}m",
   "posterElevationGain": "+{gain}m ascent",
   "planReminderTitle": "🌿 Time to head out · {tag}",
-  "@planReminderTitle": {"placeholders": {"tag": {"type": "String"}}},
+  "@planReminderTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "planReminderBody": "{tag} · {minutes} min. Tap to start focusing.",
-  "@planReminderBody": {"placeholders": {"tag": {"type": "String"}, "minutes": {"type": "int"}}},
+  "@planReminderBody": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "focusMomentWhisper": "Paused at {place} · snapped a photo, jotted a few lines (view after the session)",
-  "@focusMomentWhisper": {"placeholders": {"place": {"type": "String"}}},
+  "@focusMomentWhisper": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "galleryPermissionDenied": "Photo library access was not granted",
   "partyRobotAlan": "Alan",
   "partyRobotXiaoye": "Xiaoye",
   "partyRobotAche": "Ache",
   "partyWaitingShareReady": "Share link ready",
-
   "motionOverlayRouteDetail": "Route details",
   "motionOverlayDeparture": "Departure setup",
   "motionOverlayFocusSession": "Focusing",
@@ -1224,26 +1686,77 @@
   "archiveDevMockTitle": "Mock data",
   "archiveDevMockHint": "Debug only · never written to the database",
   "archiveDevMockActive": "{count} mock sessions loaded",
-  "@archiveDevMockActive": {"placeholders": {"count": {"type": "int"}}},
+  "@archiveDevMockActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveDevMockFill": "Fill mock data",
   "archiveDevMockClear": "Clear all",
   "journalPassportCoverTitle": "Mountain Trail Sticker Book",
   "journalPassportCoverSubtitle": "{rank} · {claimed} / {total} lit",
-  "@journalPassportCoverSubtitle": {"placeholders": {"rank": {"type": "String"}, "claimed": {"type": "int"}, "total": {"type": "int"}}},
+  "@journalPassportCoverSubtitle": {
+    "placeholders": {
+      "rank": {
+        "type": "String"
+      },
+      "claimed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportStatsTitle": "Trail Footprints",
   "journalPassportStatsLine": "Focus {hours}h · Hiked {km} km · {journals} journal pages",
-  "@journalPassportStatsLine": {"placeholders": {"hours": {"type": "String"}, "km": {"type": "String"}, "journals": {"type": "int"}}},
+  "@journalPassportStatsLine": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      },
+      "journals": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportClaimableReminder": "{count} trail stickers are ready to reveal",
-  "@journalPassportClaimableReminder": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportClaimableReminder": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportGoReveal": "Reveal",
   "journalPassportDirectoryTitle": "{total}-sticker page index",
-  "@journalPassportDirectoryTitle": {"placeholders": {"total": {"type": "int"}}},
+  "@journalPassportDirectoryTitle": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportDirectoryHint": "Tap a row to open its page",
   "journalPassportDirectoryUnlockTag": "· Ready",
   "journalPassportFooterMotto": "Record the path you walked, not a test of yourself",
   "journalPassportCoverLabel": "Cover",
   "journalPassportCoverPageCounter": "01 / {total} · {label}",
-  "@journalPassportCoverPageCounter": {"placeholders": {"total": {"type": "String"}, "label": {"type": "String"}}},
+  "@journalPassportCoverPageCounter": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportChapter1Code": "DOMAIN A · 01",
   "journalPassportChapter1Short": "Focus Depth",
   "journalPassportChapter1Title": "Setting Out",
@@ -1270,32 +1783,83 @@
   "journalPassportChapter6Note": "Gently tuck the trails and light into these pages.",
   "journalPassportTapToUnlock": "Tap to reveal",
   "journalPassportPageCounter": "{page} / {total}",
-  "@journalPassportPageCounter": {"placeholders": {"page": {"type": "String"}, "total": {"type": "String"}}},
+  "@journalPassportPageCounter": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportActionCover": "Page index",
   "journalPassportActionPending": "Ready ({count})",
-  "@journalPassportActionPending": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportActionPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportActionStudio": "Open studio",
   "journalPassportActionSavePage": "Save page",
   "journalPassportActionSaving": "Saving",
   "journalPassportDetailLockedHint": "Reach the goal to reveal the color sticker",
   "journalPassportDetailHint": "Move over the sticker to feel the 3D parallax and foil shine",
   "journalPassportDetailProgress": "Progress: {current} / {target} {unit}",
-  "@journalPassportDetailProgress": {"placeholders": {"current": {"type": "String"}, "target": {"type": "int"}, "unit": {"type": "String"}}},
+  "@journalPassportDetailProgress": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "target": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportClaimedOn": "Claimed on {date}",
-  "@journalPassportClaimedOn": {"placeholders": {"date": {"type": "String"}}},
+  "@journalPassportClaimedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportRewardTitle": "Bonus: {label}",
-  "@journalPassportRewardTitle": {"placeholders": {"label": {"type": "String"}}},
+  "@journalPassportRewardTitle": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportClaimReveal": "Reveal & collect",
   "journalPassportGoJournal": "Write a journal page",
   "journalPassportUseReward": "Use in studio",
   "journalPassportExportSticker": "Export sticker PNG",
   "journalPassportStickerExported": "Exported transparent sticker \"{title}.png\"",
-  "@journalPassportStickerExported": {"placeholders": {"title": {"type": "String"}}},
+  "@journalPassportStickerExported": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportCloseDetail": "Close details",
   "journalPassportRewardPaper": "Paper",
   "journalPassportRewardSticker": "Sticker",
   "journalPassportClaimSuccess": "Revealed and collected \"{title}\"",
-  "@journalPassportClaimSuccess": {"placeholders": {"title": {"type": "String"}}},
+  "@journalPassportClaimSuccess": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportRhythmFirstDay": "Day 1",
   "journalPassportRhythmFirstWeek": "Week 1",
   "journalPassportRhythmFirstMonth": "Month 1",
@@ -1333,42 +1897,132 @@
   "journalPassportRewardSakuraDesc": "Soft ruled letter paper for spring sakura and light travel notes",
   "journalPassportFilterAria": "Sticker status filter",
   "journalPassportFilterAll": "All {count}",
-  "@journalPassportFilterAll": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportFilterAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportFilterClaimable": "To reveal {count}",
-  "@journalPassportFilterClaimable": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportFilterClaimable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportFilterClaimed": "Collected {count}",
-  "@journalPassportFilterClaimed": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportFilterClaimed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportFilterLocked": "Locked {count}",
-  "@journalPassportFilterLocked": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportFilterLocked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportEmptyFilter": "No stickers in this filter",
   "journalPassportShowAll": "Show all",
   "journalPassportTapToReveal": "Tap to reveal",
   "journalPassportCollected": "Collected",
   "journalPassportStatsCompact": "{hours}h · {km}km · {journals} pages",
-  "@journalPassportStatsCompact": {"placeholders": {"hours": {"type": "String"}, "km": {"type": "String"}, "journals": {"type": "int"}}},
+  "@journalPassportStatsCompact": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      },
+      "journals": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportPreviousPage": "Previous page",
   "journalPassportNextPage": "Next page",
   "mapPinCount": "{count} routes",
-  "@mapPinCount": {"placeholders": {"count": {"type": "int"}}},
+  "@mapPinCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "mapPinDistance": "{km} km",
-  "@mapPinDistance": {"placeholders": {"km": {"type": "String"}}},
+  "@mapPinDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "mapPinSemantics": "View {count, plural, =1{1 route} other{{count} routes}} in {name}",
-  "@mapPinSemantics": {"placeholders": {"name": {"type": "String"}, "count": {"type": "int"}}},
+  "@mapPinSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "mapAttributionLabel": "Map data sources",
   "roamEntryTitle": "Roam mode",
   "roamPlacesSection": "Roam places",
   "roamPlaceCount": "{count} places",
-  "@roamPlaceCount": {"placeholders": {"count": {"type": "int"}}},
+  "@roamPlaceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamStart": "Start roaming",
   "roamDurationMinutes": "{minutes} min",
-  "@roamDurationMinutes": {"placeholders": {"minutes": {"type": "int"}}},
+  "@roamDurationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "roamNoDestinationHint": "No destination · Wander real streets",
   "roamPlaceBestTime": "Best time: {time}",
-  "@roamPlaceBestTime": {"placeholders": {"time": {"type": "String"}}},
+  "@roamPlaceBestTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "roamPlaceDurationRange": "About {min}–{max} min",
-  "@roamPlaceDurationRange": {"placeholders": {"min": {"type": "int"}, "max": {"type": "int"}}},
+  "@roamPlaceDurationRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "roamTargetDistance": "Target distance about {km} km",
-  "@roamTargetDistance": {"placeholders": {"km": {"type": "String"}}},
+  "@roamTargetDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "roamTimerHintCountdown": "Set 5–90 minutes; ends when time is up",
   "roamTimerHintCountup": "Counts up, capped at 90 minutes",
   "roamTimerHintPomodoro": "Focus 10–60 minutes with pomodoro breaks",
@@ -1378,14 +2032,29 @@
   "roamPlaceDurationLabel": "Roam duration",
   "roamPlaceTagsLabel": "Tags",
   "roamPlaceCardSemantics": "Roam place {name}, {region}",
-  "@roamPlaceCardSemantics": {"placeholders": {"name": {"type": "String"}, "region": {"type": "String"}}},
+  "@roamPlaceCardSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "region": {
+        "type": "String"
+      }
+    }
+  },
   "roamReady": "Ready to roam",
   "roamFocusTitle": "Roaming",
   "roamSessionPlaceholderTitle": "Roam session ready",
   "roamSessionPlaceholderBody": "The roam focus screen arrives in the next batch; the route and encounters are ready.",
   "roamSessionClose": "Close roam session",
   "roamSessionEncounters": "{count} places to pass by",
-  "@roamSessionEncounters": {"placeholders": {"count": {"type": "int"}}},
+  "@roamSessionEncounters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamGraphLoadFailed": "Could not load roam data",
   "roamRouteMissing": "Roam place not found",
   "roamPoiCategoryCafe": "Café",
@@ -1419,30 +2088,81 @@
   "roamPlaceGulangyuTags": "Island · Old villas · Cafés",
   "roamPlaceGulangyuBestTime": "Morning or dusk",
   "roamWalkedKm": "Walked {distance}",
-  "@roamWalkedKm": {"placeholders": {"distance": {"type": "String"}}},
+  "@roamWalkedKm": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "roamPaused": "Roam paused",
   "roamPausedHint": "Timer and footsteps are on hold. Tap resume to keep walking.",
   "roamEndConfirmTitle": "End this roam?",
   "roamEndConfirmMessage": "You've roamed {minutes} min · {distance}. This roam will be saved when you end.",
-  "@roamEndConfirmMessage": {"placeholders": {"minutes": {"type": "int"}, "distance": {"type": "String"}}},
+  "@roamEndConfirmMessage": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "roamContinue": "Keep roaming",
   "roamEndConfirm": "End roam",
   "roamTargetReached": "Roamed for {minutes} min",
-  "@roamTargetReached": {"placeholders": {"minutes": {"type": "int"}}},
+  "@roamTargetReached": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "roamTargetPrompt": "Time's up. Keep walking a little longer, or end here?",
   "roamWeatherFallback": "A soft breeze at the corner",
   "roamSettleTitle": "Roam complete",
   "roamSettleSubtitle": "{place} · A little walk with no destination",
-  "@roamSettleSubtitle": {"placeholders": {"place": {"type": "String"}}},
+  "@roamSettleSubtitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamSettleDuration": "Focused {minutes} min",
-  "@roamSettleDuration": {"placeholders": {"minutes": {"type": "int"}}},
+  "@roamSettleDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "roamSettleEncounters": "Passed {count} places",
-  "@roamSettleEncounters": {"placeholders": {"count": {"type": "int"}}},
+  "@roamSettleEncounters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamSettleBackHome": "Back to home",
   "encounterToastTitle": "Passed by · {name}",
-  "@encounterToastTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@encounterToastTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "encounterToastSubtitle": "{line}",
-  "@encounterToastSubtitle": {"placeholders": {"line": {"type": "String"}}},
+  "@encounterToastSubtitle": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
   "roamShortCafe": "The smell of coffee drifts out",
   "roamShortBakery": "Fresh bread just out of the oven",
   "roamShortBookshop": "Old books in the window",
@@ -1456,59 +2176,197 @@
   "roamShortShop": "Little things outside a small shop",
   "roamShortCulture": "Posters outside the theatre",
   "roamJournalTitle": "{place} · A little aimless wander",
-  "@roamJournalTitle": {"placeholders":{"place":{"type":"String"}}},
+  "@roamJournalTitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalOpening": "No destination, no road to rush. {timeOfDay}, set out from {place} and follow the lanes at an easy pace.",
-  "@roamJournalOpening": {"placeholders":{"timeOfDay":{"type":"String"},"place":{"type":"String"}}},
+  "@roamJournalOpening": {
+    "placeholders": {
+      "timeOfDay": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalClosing1": "When you stop rushing, {place} hands its small details back to you.",
-  "@roamJournalClosing1": {"placeholders":{"place":{"type":"String"}}},
+  "@roamJournalClosing1": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalClosing2": "Somewhere along the way, the {timeOfDay} breeze slowed down with you.",
-  "@roamJournalClosing2": {"placeholders":{"timeOfDay":{"type":"String"}}},
+  "@roamJournalClosing2": {
+    "placeholders": {
+      "timeOfDay": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalClosing3": "Next time, I'd like to walk this way again in the {weather}.",
-  "@roamJournalClosing3": {"placeholders":{"weather":{"type":"String"}}},
+  "@roamJournalClosing3": {
+    "placeholders": {
+      "weather": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalClosing4": "Without a destination, even the corners feel gentle.",
   "roamJournalNoEncounters": "Nothing in particular to note this time — just a slow walk.",
   "roamJournalHighlightsTitle": "Passed by",
   "roamJournalRouteDistance": "Wandered {km} km",
-  "@roamJournalRouteDistance": {"placeholders":{"km":{"type":"String"}}},
+  "@roamJournalRouteDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalTotalDistance": "Wandered {km} km · {count} places passed",
-  "@roamJournalTotalDistance": {"placeholders":{"km":{"type":"String"},"count":{"type":"int"}}},
+  "@roamJournalTotalDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamJournalTicketTitle": "{region} · Roam",
-  "@roamJournalTicketTitle": {"placeholders":{"region":{"type":"String"}}},
+  "@roamJournalTicketTitle": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalTimeMorning": "In the early morning",
   "roamJournalTimeAfternoon": "In the afternoon",
   "roamJournalTimeEvening": "At dusk",
   "roamJournalTimeNight": "At night",
   "roamJournalWeatherDefault": "a light breeze",
   "roamJournalEncounterCafe": "Passed 「{name}」, coffee drifting through the doorway — I couldn't help stopping for a cup.|Passed 「{name}」, stepped in for a hot coffee and watched the street from the window.|Passed 「{name}」, the smell of roasted beans followed me down the lane.",
-  "@roamJournalEncounterCafe": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterCafe": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterBakery": "Passed 「{name}」, the scent of fresh bread made me slow down.|Passed 「{name}」, bought a croissant and ate it on the way.|Passed 「{name}」, the loaves in the window were still warm.",
-  "@roamJournalEncounterBakery": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterBakery": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterBookshop": "Passed 「{name}」, flipped through a few pages at the door and noted a title for next time.|Passed 「{name}」, the smell of old paper made me slow my steps.|Passed 「{name}」, wandered in for a look and came out into softer light.",
-  "@roamJournalEncounterBookshop": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterBookshop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterSight": "Passed 「{name}」, stood for a while and tucked the view away.|Passed 「{name}」, the wind lifted my hem and I looked twice.|Passed 「{name}」, the light was just right and even my breathing slowed.",
-  "@roamJournalEncounterSight": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterSight": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterHeritage": "Passed 「{name}」, looked up at the old eaves.|Passed 「{name}」, the light and shadow on the wall made me pause.|Passed 「{name}」, wondered what this place looked like long ago.",
-  "@roamJournalEncounterHeritage": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterHeritage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterMuseum": "Passed 「{name}」, checked the exhibition board and noted one for next time.|Passed 「{name}」, the stone steps and portico felt quiet.|Passed 「{name}」, sat on the steps for a moment.",
-  "@roamJournalEncounterMuseum": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterMuseum": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterPark": "Passed 「{name}」, tree shadows fell across the path and my steps went light.|Passed 「{name}」, rested on a bench for a while.|Passed 「{name}」, the breeze carried the smell of leaves.",
-  "@roamJournalEncounterPark": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterPark": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterFood": "Passed 「{name}」, the smell of cooking drifted out the window.|Passed 「{name}」, a chalkboard by the door listed today's dishes.|Passed 「{name}」, I couldn't help slowing down.",
-  "@roamJournalEncounterFood": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterFood": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterBar": "Passed 「{name}」, the lights by the door were already on.|Passed 「{name}」, heard soft laughter from inside.|Passed 「{name}」, noted a time to come back.",
-  "@roamJournalEncounterBar": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterBar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterSweets": "Passed 「{name}」, the pastries in the window made me stop.|Passed 「{name}」, bought a small cake and let the sweetness linger.|Passed 「{name}」, the air smelled of cream.",
-  "@roamJournalEncounterSweets": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterSweets": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterShop": "Passed 「{name}」, the little things in the window held my gaze.|Passed 「{name}」, pushed the door open and browsed a while.|Passed 「{name}」, a wind chime rang by the door.",
-  "@roamJournalEncounterShop": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterShop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterCulture": "Passed 「{name}」, a poster by the door announced tonight's show.|Passed 「{name}」, imagined the curtain going up.|Passed 「{name}」, stood on the steps for a moment.",
-  "@roamJournalEncounterCulture": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterCulture": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamSettlementTitle": "{place} · Roam summary",
-  "@roamSettlementTitle": {"placeholders":{"place":{"type":"String"}}},
+  "@roamSettlementTitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamSettlementSubtitle": "Roam summary",
   "roamSettlementEncounters": "Passed by",
   "roamSettlementEncounterCount": "{count} places passed",
-  "@roamSettlementEncounterCount": {"placeholders":{"count":{"type":"int"}}},
+  "@roamSettlementEncounterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamSettlementAgain": "Roam again",
   "roamSettlementViewJournal": "View journal",
   "roamSettlementBackHome": "Back home",
@@ -1517,13 +2375,277 @@
   "roamSettlementNoEncounters": "Nothing in particular to note this time — just a slow walk.",
   "roamSettlementJournalPreviewTitle": "Roam journal",
   "roamSettlementShareText": "I wandered around {place} with no destination and passed {count} places.",
-  "@roamSettlementShareText": {"placeholders":{"place":{"type":"String"},"count":{"type":"int"}}},
+  "@roamSettlementShareText": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamSettlementPosterTitle": "Roaming {place}",
-  "@roamSettlementPosterTitle": {"placeholders":{"place":{"type":"String"}}},
+  "@roamSettlementPosterTitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamSettlementPosterMeta": "No destination · Real streets",
   "roamSettlementPosterWalked": "Wandered {km} km",
-  "@roamSettlementPosterWalked": {"placeholders":{"km":{"type":"String"}}},
+  "@roamSettlementPosterWalked": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "roamSettlementPosterEncounters": "{count} places passed",
-  "@roamSettlementPosterEncounters": {"placeholders":{"count":{"type":"int"}}},
+  "@roamSettlementPosterEncounters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamSettlementPosterFocus": "{minutes} min focus",
-  "@roamSettlementPosterFocus": {"placeholders":{"minutes":{"type":"int"}}}}
+  "@roamSettlementPosterFocus": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyWhisperTitle": "On the road",
+  "journeyWhisperSummaryTitle": "This stretch",
+  "journeyWhisperSummaryEmpty": "No feelings collected on this stretch yet.",
+  "exploreWorldNowTitle": "World right now",
+  "exploreWorldNowExpand": "Expand",
+  "exploreWorldNowCollapse": "Collapse",
+  "exploreWorldNowEmpty": "The world is turning quietly.",
+  "worldNowSeasonTag": "Seasonal",
+  "worldNowLocalTime": "Local time",
+  "worldNowSourcePrefix": "Source: ",
+  "postcardEntry": "World postcard",
+  "postcardBackTitle": "A note to the you who arrives",
+  "postcardBackHint": "Pick a line, or write your own.",
+  "postcardBackPlaceholder": "Write a line to yourself right now…",
+  "postcardBackEmpty": "It is okay to leave it blank",
+  "postcardBackShuffle": "Shuffle",
+  "postcardSave": "Save postcard",
+  "postcardShare": "Share",
+  "postcardClose": "Close",
+  "postcardNotYet": "The world postcard for this route will appear on your next arrival.",
+  "postcardAlready": "No new world postcard this time. Keep walking — the next one is on its way.",
+  "postcardSeasonNote": "Seasonal · not live",
+  "postcardStampValue": "0.25°",
+  "postcardStampAlt": "1 MIN = 100 M",
+  "postcardBackLabel": "Note on the back",
+  "postcardWorldNowLabel": "World right now",
+  "postcardSwitchToShare": "Share card",
+  "postcardSwitchToWorld": "World postcard",
+  "aspirationsTitle": "Wishes",
+  "aspirationsSubtitle": "Places to go · things to do",
+  "aspirationsAdd": "Add a wish",
+  "aspirationsEmpty": "No wishes yet. Write down a place you want to go, or something you want to do.",
+  "aspirationKindPlace": "Place to go",
+  "aspirationKindEvent": "Thing to do",
+  "aspirationPlaceLabel": "Place",
+  "aspirationPlaceCustom": "Custom name",
+  "aspirationPlaceCustomHint": "e.g. the old tree by grandma’s house",
+  "aspirationEventTitleLabel": "What do you want to do?",
+  "aspirationEventTitleHint": "e.g. finish a half marathon",
+  "aspirationTargetDateLabel": "Target date (optional)",
+  "aspirationTargetDateHint": "YYYY-MM-DD",
+  "aspirationTargetKmLabel": "Target distance km (optional)",
+  "aspirationTargetFocusLabel": "Target focus minutes (optional)",
+  "aspirationNoteLabel": "Note (optional)",
+  "aspirationNoteHint": "Why this place / this thing",
+  "aspirationSave": "Save wish",
+  "aspirationEdit": "Edit",
+  "aspirationDelete": "Delete",
+  "aspirationDeleteTitle": "Delete this wish?",
+  "aspirationDeleteMessage": "Any future letter attached to it will be deleted too.",
+  "aspirationMarkAchieved": "Done it",
+  "aspirationMarkArrived": "Arrived",
+  "aspirationAchievedPlace": "Arrived · {date}",
+  "@aspirationAchievedPlace": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationAchievedEvent": "Done · {date}",
+  "@aspirationAchievedEvent": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationDaysPlace": "{days} days until you see it · {km} km walked for it",
+  "@aspirationDaysPlace": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationDaysEvent": "{days} days until {title} · {hours} focused for it",
+  "@aspirationDaysEvent": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationNoDateKm": "{km} km walked for it",
+  "@aspirationNoDateKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationNoDateFocus": "{hours} focused for it",
+  "@aspirationNoDateFocus": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationDaysOnly": "{days} days to go",
+  "@aspirationDaysOnly": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "aspirationHomeTitle": "Wishes",
+  "aspirationHomeEmpty": "Write down a place to go, or something to do",
+  "aspirationHomeOpen": "Open wishes",
+  "aspirationFutureLetterLabel": "A note to your future self (optional)",
+  "aspirationFutureLetterHint": "What do you want to tell yourself when you get there?",
+  "aspirationFutureLetterSealed": "Sealed. It opens when you get there.",
+  "aspirationFutureLetterEcho": "This is what you wrote back then",
+  "aspirationFutureLetterOpen": "Open this letter",
+  "aspirationFutureLetterDelete": "Delete this letter",
+  "aspirationFutureLetterDeleteTitle": "Delete this letter?",
+  "aspirationFutureLetterDeleteMessage": "This cannot be undone.",
+  "aspirationFutureLetterSaved": "Letter sealed. Open it when you get there.",
+  "aspirationSaved": "Wish saved",
+  "aspirationAchievedToast": "One more thing done",
+  "aspirationArrivedToast": "You arrived",
+  "futureLettersTitle": "Letters to your future self",
+  "futureLettersEmpty": "No letters to the future yet.",
+  "futureLetterLockedUntil": "Unlocks {date}",
+  "@futureLetterLockedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "futureLetterLocked": "Not time to open yet",
+  "futureLetterOpen": "Open",
+  "futureLetterOpened": "Read",
+  "futureLetterWriteTitle": "A letter to the you who made it",
+  "futureLetterWriteHint": "What do you want to tell yourself when you get there?",
+  "futureLetterWriteSave": "Seal this letter",
+  "futureLetterWriteSaved": "Letter sealed",
+  "futureLetterWriteEntry": "Write a line to your future self",
+  "futureLetterWriteEntrySubtitle": "Sealed letters cannot be edited; open it when you get there",
+  "futureLetterWriteAction": "Write one",
+  "futureLetterRouteLinked": "For the you who finishes this route",
+  "futureLetterDelete": "Delete",
+  "futureLetterDeleteTitle": "Delete this letter?",
+  "futureLetterDeleteMessage": "This cannot be undone.",
+  "futureLetterDeliverAtLabel": "Unlock date (optional)",
+  "futureLetterDeliverAtHint": "YYYY-MM-DD",
+  "futureLetterBodyLabel": "Letter",
+  "futureLetterBodyHint": "Write to the you who made it…",
+  "futureLetterBodyRequired": "Write something before sealing",
+  "futureLetterTooLong": "Up to 200 characters",
+  "futureLetterOpenedToast": "This is what you wrote back then",
+  "worldMailboxTitle": "World Mailbox",
+  "worldMailboxSubtitle": "{count} postcards",
+  "@worldMailboxSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "worldMailboxEmpty": "No world postcards yet. Finish a route and the first one will arrive.",
+  "worldMailboxFirstBadge": "First received",
+  "worldMailboxFilterAll": "All",
+  "worldMailboxFilterPlace": "Place",
+  "worldMailboxFilterSeason": "Season",
+  "worldMailboxSeasonSpring": "Spring",
+  "worldMailboxSeasonSummer": "Summer",
+  "worldMailboxSeasonAutumn": "Autumn",
+  "worldMailboxSeasonWinter": "Winter",
+  "worldMailboxLandscape": "Landscape 3:2",
+  "worldMailboxPortrait": "Portrait 3:4",
+  "worldMailboxDelete": "Delete postcard",
+  "worldMailboxDeleteTitle": "Delete this postcard?",
+  "worldMailboxDeleteMessage": "This cannot be undone.",
+  "worldMailboxSaved": "Postcard saved",
+  "worldMailboxNoteSaved": "Note saved",
+  "worldMailboxBack": "Back to World Mailbox",
+  "worldMailboxDetailTitle": "World postcard",
+  "worldMailboxShareText": "I received a world postcard from {place} on FocusTrail.",
+  "@worldMailboxShareText": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "worldMailboxAchievementFirst": "First world postcard received",
+  "worldMailboxAchievementSeasons": "All four seasons",
+  "worldMailboxAchievementSeasonsProgress": "{count}/4 seasons collected",
+  "@worldMailboxAchievementSeasonsProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "worldMailboxEntry": "World Mailbox",
+  "settlementJourneyWhispersTitle": "This stretch",
+  "settlementJourneyWhispersEmpty": "No feelings collected on this stretch yet.",
+  "settlementFutureLetterTitle": "A letter to the you who made it",
+  "settlementFutureLetterEcho": "This is what you wrote back then",
+  "worldNowMonthlyTitle": "World Almanac",
+  "worldNowMonthlySubtitle": "Month {month} · seasonal",
+  "@worldNowMonthlySubtitle": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      }
+    }
+  },
+  "worldNowMonthlyEmpty": "The world is quiet this month.",
+  "journeyReportWorldEchoTitle": "What happened in the world meanwhile",
+  "journeyReportWorldEchoEmpty": "The world was quiet meanwhile.",
+  "postcardPickWhisper": "Pick a feeling from the road",
+  "postcardWhisperNone": "None",
+  "onboardingThreePanelDesk": "Desk",
+  "onboardingThreePanelWindow": "Window",
+  "onboardingThreePanelEarth": "Earth"
+}

@@ -115,6 +115,16 @@ final class SettingsOverlay extends AppOverlay {
   const SettingsOverlay();
 }
 
+/// 心愿（想去的地方 + 想做的事）覆盖层。
+final class AspirationsOverlay extends AppOverlay {
+  const AspirationsOverlay();
+}
+
+/// 世界信箱（已收到的世界明信片）覆盖层。
+final class WorldMailboxOverlay extends AppOverlay {
+  const WorldMailboxOverlay();
+}
+
 /// 覆盖层栈（后进者在上）。
 ///
 /// Web 端用 9 个独立布尔/ID 表示覆盖层；这里收敛为一个有序栈，

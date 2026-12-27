@@ -15,7 +15,13 @@
   "tabJournal": "旅ノート",
   "journalHubTitle": "旅の記録",
   "journalSectionPages": "ページ ({count})",
-  "@journalSectionPages": {"placeholders": {"count": {"type": "int"}}},
+  "@journalSectionPages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalSectionAchievements": "実績",
   "journalCreate": "作る",
   "journalContinueDraft": "下書きを続ける",
@@ -37,7 +43,16 @@
   "journalRedo": "やり直す",
   "journalNoPages": "保存済みのページはありません",
   "journalPageCounter": "{current} / {total}",
-  "@journalPageCounter": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "@journalPageCounter": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "journalPreviousPage": "前のページ",
   "journalNextPage": "次のページ",
   "journalToolTrip": "旅",
@@ -51,13 +66,25 @@
   "journalRemix": "シャッフル",
   "journalSameLayoutCycle": "同じ版で着せ替え",
   "journalStyleVariantCount": "スタイル {current}/3",
-  "@journalStyleVariantCount": {"placeholders": {"current": {"type": "int"}}},
+  "@journalStyleVariantCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "journalGenreMapGuide": "マップガイド",
   "journalGenreEditorial": "雑誌ミニマル",
   "journalGenreFilm": "フィルム",
   "journalGenreScrapbook": "スクラップ",
   "journalPhotoCountUnit": "{count}枚",
-  "@journalPhotoCountUnit": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPhotoCountUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalHasMapBadge": "マップ",
   "journalPaper": "紙",
   "journalFrame": "額縁",
@@ -84,11 +111,26 @@
   "journalAddPhoto": "写真を追加",
   "journalLockedReward": "実績を受け取ると解放",
   "journalLockedRewardCondition": "「{title}」を受け取ると解放：{condition}",
-  "@journalLockedRewardCondition": {"placeholders": {"title": {"type": "String"}, "condition": {"type": "String"}}},
+  "@journalLockedRewardCondition": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "condition": {
+        "type": "String"
+      }
+    }
+  },
   "journalLoadingRoutes": "ルートを読み込み中…",
   "journalLoadFailed": "旅記を読み込めません",
   "journalCorruptedPages": "破損した {count} ページをスキップしました",
-  "@journalCorruptedPages": {"placeholders": {"count": {"type": "int"}}},
+  "@journalCorruptedPages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalAchDomainFocus": "集中の深さ",
   "journalAchDomainRhythm": "リズム",
   "journalAchDomainRoute": "ルートと探索",
@@ -97,7 +139,16 @@
   "journalAchClaimed": "収録済み",
   "journalAchGoUse": "使う",
   "journalAchProgress": "{current} / {target}",
-  "@journalAchProgress": {"placeholders": {"current": {"type": "String"}, "target": {"type": "int"}}},
+  "@journalAchProgress": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
   "journalTravelerRankTrail01": "山道の旅人",
   "journalTravelerRankVoyager06": "山径の旅人",
   "journalTravelerRankRanger12": "深林の歩き手",
@@ -156,31 +207,109 @@
   "journalExporting": "書き出し中…",
   "journalBookExportTitle": "拾光旅行総手帳",
   "journalBookExportSubtitle": "{count} ページの旅の記録",
-  "@journalBookExportSubtitle": {"placeholders": {"count": {"type": "int"}}},
+  "@journalBookExportSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalGenHighlightsTitle": "見どころ",
   "journalGenHike": "ハイキング",
   "journalGenSlowNote": "補給を忘れず、ゆっくり歩こう〜",
   "journalGenWeatherSlowNote": "{weather}、ゆっくり歩こう〜",
-  "@journalGenWeatherSlowNote": {"placeholders": {"weather": {"type": "String"}}},
+  "@journalGenWeatherSlowNote": {
+    "placeholders": {
+      "weather": {
+        "type": "String"
+      }
+    }
+  },
   "journalGenRouteDistance": "{km} km · 登り {elevation} m",
-  "@journalGenRouteDistance": {"placeholders": {"km": {"type": "String"}, "elevation": {"type": "int"}}},
+  "@journalGenRouteDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "elevation": {
+        "type": "int"
+      }
+    }
+  },
   "journalGenBestSeason": "ベストシーズン：{season}",
-  "@journalGenBestSeason": {"placeholders": {"season": {"type": "String"}}},
+  "@journalGenBestSeason": {
+    "placeholders": {
+      "season": {
+        "type": "String"
+      }
+    }
+  },
   "journalGenTotalDistance": "全長 {km} km、累計登り {elevation} m",
-  "@journalGenTotalDistance": {"placeholders": {"km": {"type": "String"}, "elevation": {"type": "int"}}},
+  "@journalGenTotalDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "elevation": {
+        "type": "int"
+      }
+    }
+  },
   "journalGenViaMilestones": "{milestones}を経由",
-  "@journalGenViaMilestones": {"placeholders": {"milestones": {"type": "String"}}},
+  "@journalGenViaMilestones": {
+    "placeholders": {
+      "milestones": {
+        "type": "String"
+      }
+    }
+  },
   "journalGenMilestoneSeparator": "、",
   "journalGenDifficultyCaption": "難易度 {difficulty}/5 · {km} km · 登り {elevation} m。",
-  "@journalGenDifficultyCaption": {"placeholders": {"difficulty": {"type": "int"}, "km": {"type": "String"}, "elevation": {"type": "int"}}},
+  "@journalGenDifficultyCaption": {
+    "placeholders": {
+      "difficulty": {
+        "type": "int"
+      },
+      "km": {
+        "type": "String"
+      },
+      "elevation": {
+        "type": "int"
+      }
+    }
+  },
   "journalGenFallbackQuote": "{days} 日間 · {theme}、ゆっくり歩く価値あり。",
-  "@journalGenFallbackQuote": {"placeholders": {"days": {"type": "int"}, "theme": {"type": "String"}}},
+  "@journalGenFallbackQuote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "theme": {
+        "type": "String"
+      }
+    }
+  },
   "journalGenFieldAtlasDay": "軌跡ルート · {distance}",
-  "@journalGenFieldAtlasDay": {"placeholders": {"distance": {"type": "String"}}},
+  "@journalGenFieldAtlasDay": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "journalGenNightEdition": "NIGHT EDITION · 夜の特刊",
   "journalGenTravelEssay": "TRAVEL ESSAY · 旅のエッセイ",
   "journalGenTimelineDay": "{day} 日目 · {date}",
-  "@journalGenTimelineDay": {"placeholders": {"day": {"type": "String"}, "date": {"type": "String"}}},
+  "@journalGenTimelineDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "journalTplRouteGuide": "ルートガイド",
   "journalTplRouteGuideDesc": "ルートマップ＋写真2枚＋見どころ",
   "journalTplFieldAtlas": "フィールド手描き図鑑",
@@ -344,7 +473,11 @@
   "exploreHikeAgain": "このルートをもう一度歩く",
   "exploreResumeFromCheckpoint": "続きから歩く · {distance} 済み",
   "@exploreResumeFromCheckpoint": {
-    "placeholders": {"distance": {"type": "String"}}
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
   },
   "exploreStartFromHere": "このトレックを開始",
   "exploreUpgradePro": "Pro にアップグレード",
@@ -602,7 +735,13 @@
   "archiveRecordsEmpty": "この期間には集中記録がありません。",
   "archiveRecordDateDistractions": "{date} · 気散り {count} 回",
   "archiveBackToCurrent": "{period}に戻る",
-  "@archiveBackToCurrent": {"placeholders": {"period": {"type": "String"}}},
+  "@archiveBackToCurrent": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
   "archiveBackToThisWeek": "今週に戻る",
   "archiveCurrentToday": "今日",
   "archiveCurrentWeek": "今週",
@@ -610,7 +749,16 @@
   "archivePeriodSemantics": "表示期間",
   "archiveCustomPeriodTab": "カスタム",
   "archivePeriodDot": "{period} · {range}",
-  "@archivePeriodDot": {"placeholders": {"period": {"type": "String"}, "range": {"type": "String"}}},
+  "@archivePeriodDot": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
   "archivePreviousPeriod": "前の期間",
   "archiveNextPeriod": "次の期間",
   "archiveOpenDatePicker": "日付範囲を選択",
@@ -622,17 +770,61 @@
   "archiveWeekdaySaturdayFull": "土曜日",
   "archiveWeekdaySundayFull": "日曜日",
   "archiveYearMonth": "{date}",
-  "@archiveYearMonth": {"placeholders": {"date": {"type": "DateTime", "format": "yMMM"}}},
+  "@archiveYearMonth": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMM"
+      }
+    }
+  },
   "archiveFullDate": "{date}",
-  "@archiveFullDate": {"placeholders": {"date": {"type": "DateTime", "format": "yMMMd"}}},
+  "@archiveFullDate": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
   "archiveDayOnly": "{day}日",
-  "@archiveDayOnly": {"placeholders": {"day": {"type": "int"}}},
+  "@archiveDayOnly": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "archiveDayRange": "{start}—{end}",
-  "@archiveDayRange": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
+  "@archiveDayRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
   "archiveShortMonthDay": "{month}/{day}",
-  "@archiveShortMonthDay": {"placeholders": {"month": {"type": "int"}, "day": {"type": "int"}}},
+  "@archiveShortMonthDay": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "archiveCustomRangeDays": "{count} 日間",
-  "@archiveCustomRangeDays": {"placeholders": {"count": {"type": "int"}}},
+  "@archiveCustomRangeDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archivePickerDayTitle": "日付を選択",
   "archivePickerWeekTitle": "週を選択",
   "archivePickerMonthTitle": "月を選択",
@@ -650,23 +842,80 @@
   "archivePickerMaxDaysHint": "最大 366 日まで選択できます",
   "archivePickerMinDaysHint": "1 日のみの場合は「日」を選択してください",
   "archivePickerConfirmDays": "この {count} 日間を見る",
-  "@archivePickerConfirmDays": {"placeholders": {"count": {"type": "int"}}},
+  "@archivePickerConfirmDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archivePickerDaySemantics": "{date} {weekday}",
-  "@archivePickerDaySemantics": {"placeholders": {"date": {"type": "String"}, "weekday": {"type": "String"}}},
+  "@archivePickerDaySemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
   "archivePickerWeekRangeSemantics": "{range} の 1 週間を選択",
-  "@archivePickerWeekRangeSemantics": {"placeholders": {"range": {"type": "String"}}},
+  "@archivePickerWeekRangeSemantics": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
   "archivePickerDisabledSemantics": "{date} は選択できません",
-  "@archivePickerDisabledSemantics": {"placeholders": {"date": {"type": "String"}}},
+  "@archivePickerDisabledSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archivePickerSelectedStartSemantics": "開始日 {date}",
-  "@archivePickerSelectedStartSemantics": {"placeholders": {"date": {"type": "String"}}},
+  "@archivePickerSelectedStartSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archivePickerSelectedEndSemantics": "終了日 {date}",
-  "@archivePickerSelectedEndSemantics": {"placeholders": {"date": {"type": "String"}}},
+  "@archivePickerSelectedEndSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archivePickerInRangeSemantics": "期間内の日付 {date}",
-  "@archivePickerInRangeSemantics": {"placeholders": {"date": {"type": "String"}}},
+  "@archivePickerInRangeSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archiveComparePrefix": "{previous}比",
-  "@archiveComparePrefix": {"placeholders": {"previous": {"type": "String"}}},
+  "@archiveComparePrefix": {
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
   "archiveCompareSame": "{previous}と同じ",
-  "@archiveCompareSame": {"placeholders": {"previous": {"type": "String"}}},
+  "@archiveCompareSame": {
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
   "archivePreviousYesterdaySameTime": "昨日の同時刻",
   "archivePreviousDay": "前日",
   "archivePreviousWeekSameTime": "先週の同時刻",
@@ -674,59 +923,230 @@
   "archivePreviousMonthSameTime": "先月の同時刻",
   "archivePreviousMonth": "前の月",
   "archivePreviousDays": "前 {count} 日",
-  "@archivePreviousDays": {"placeholders": {"count": {"type": "int"}}},
+  "@archivePreviousDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveHeroInsight": "{label}に最も集中、{window} に開始することが多い",
-  "@archiveHeroInsight": {"placeholders": {"label": {"type": "String"}, "window": {"type": "String"}}},
+  "@archiveHeroInsight": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHeroInsightToday": "今日 {range} に最も集中、{window} に開始することが多い",
-  "@archiveHeroInsightToday": {"placeholders": {"range": {"type": "String"}, "window": {"type": "String"}}},
+  "@archiveHeroInsightToday": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHeroInsightNoWindow": "{label}に最も集中",
-  "@archiveHeroInsightNoWindow": {"placeholders": {"label": {"type": "String"}}},
+  "@archiveHeroInsightNoWindow": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHeroInsightEmptyWindow": "よく {window} に開始",
-  "@archiveHeroInsightEmptyWindow": {"placeholders": {"window": {"type": "String"}}},
+  "@archiveHeroInsightEmptyWindow": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
   "archiveViewTheseRecords": "この {count} 件の記録を見る",
-  "@archiveViewTheseRecords": {"placeholders": {"count": {"type": "int"}}},
+  "@archiveViewTheseRecords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveHeroZeroDistraction": "気散りなし",
   "archiveHeroRatio": "{clean} / {total} 回",
-  "@archiveHeroRatio": {"placeholders": {"clean": {"type": "int"}, "total": {"type": "int"}}},
+  "@archiveHeroRatio": {
+    "placeholders": {
+      "clean": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "archiveTrendMetaPeak": "ピーク：{label} · {minutes} 分",
-  "@archiveTrendMetaPeak": {"placeholders": {"label": {"type": "String"}, "minutes": {"type": "int"}}},
+  "@archiveTrendMetaPeak": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "archiveTrendMetaPeakWeek": "{label}が今週のピーク · {minutes} 分",
-  "@archiveTrendMetaPeakWeek": {"placeholders": {"label": {"type": "String"}, "minutes": {"type": "int"}}},
+  "@archiveTrendMetaPeakWeek": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "archiveTrendMetaPeakMonth": "{label}が今月のピーク · {minutes} 分",
-  "@archiveTrendMetaPeakMonth": {"placeholders": {"label": {"type": "String"}, "minutes": {"type": "int"}}},
+  "@archiveTrendMetaPeakMonth": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "archiveTrendMetaSelected": "{label} · {minutes} 分 · {count} 回",
-  "@archiveTrendMetaSelected": {"placeholders": {"label": {"type": "String"}, "minutes": {"type": "int"}, "count": {"type": "int"}}},
+  "@archiveTrendMetaSelected": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveTagFilteredSubtitle": "「{tag}」で絞り込み中 · もう一度タップで解除",
-  "@archiveTagFilteredSubtitle": {"placeholders": {"tag": {"type": "String"}}},
+  "@archiveTagFilteredSubtitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "archiveFilterBanner": "「{tag}」のみ",
-  "@archiveFilterBanner": {"placeholders": {"tag": {"type": "String"}}},
+  "@archiveFilterBanner": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHoursEnough": "よく {window} に開始します",
-  "@archiveHoursEnough": {"placeholders": {"window": {"type": "String"}}},
+  "@archiveHoursEnough": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHoursNotEnough": "記録がまだ少ないため、リズムのまとめは控えます",
   "archiveHeatmapSectionTitle": "長期的な継続",
   "archiveHeatmapSectionSubtitle": "選択した期間まで",
   "archiveHeatmapSubtitleUntil": "{date} までの 16 週 · 各マスが 1 日",
-  "@archiveHeatmapSubtitleUntil": {"placeholders": {"date": {"type": "String"}}},
+  "@archiveHeatmapSubtitleUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHeatmapFilteredPrefix": "「{tag}」のみ · ",
-  "@archiveHeatmapFilteredPrefix": {"placeholders": {"tag": {"type": "String"}}},
+  "@archiveHeatmapFilteredPrefix": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHeatmapDetailNoRecords": "この日に集中記録はありません",
   "archiveHeatmapDetail": "{date} · {minutes} 分 · {count} 回",
-  "@archiveHeatmapDetail": {"placeholders": {"date": {"type": "String"}, "minutes": {"type": "int"}, "count": {"type": "int"}}},
+  "@archiveHeatmapDetail": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveHeatmapViewDayRecords": "記録を見る",
   "archiveHeatCellDisabledSemantics": "{date} は選択できません",
-  "@archiveHeatCellDisabledSemantics": {"placeholders": {"date": {"type": "String"}}},
+  "@archiveHeatCellDisabledSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archiveFirstRunValue1": "集中時間の使い道がわかる",
   "archiveFirstRunValue2": "任意の日・週・月を振り返れる",
   "archiveFirstRunValue3": "継続カレンダーで積み重ねを記録",
   "archiveEmptyRangeTitle": "{period}に集中記録はありません",
-  "@archiveEmptyRangeTitle": {"placeholders": {"period": {"type": "String"}}},
+  "@archiveEmptyRangeTitle": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
   "archiveEmptyCustomTitle": "選択した期間に集中記録はありません",
   "archiveEmptyFilteredTitle": "この期間に「{tag}」の記録はありません",
-  "@archiveEmptyFilteredTitle": {"placeholders": {"tag": {"type": "String"}}},
+  "@archiveEmptyFilteredTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "archiveViewLatestRecords": "最新の記録を見る",
   "archiveRecordDayTotal": "{date}（{weekday}）· {duration} · {count} 回",
-  "@archiveRecordDayTotal": {"placeholders": {"date": {"type": "String"}, "weekday": {"type": "String"}, "duration": {"type": "String"}, "count": {"type": "int"}}},
-  "@archiveHoursSubtitle": {"placeholders": {"count": {"type": "int"}}},
+  "@archiveRecordDayTotal": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@archiveHoursSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveReportSubtitle": "旅程レポート",
   "archiveReplayProgress": "再生進捗：{progress} / {total} km",
   "archiveReplaying": "再生中",
@@ -765,7 +1185,6 @@
   "storeTrialDisclaimer": "7 日間無料。更新 24 時間前までに解約でき、自動課金はありません（ローカル Demo シミュレーション）。",
   "storeUnlocked": "解放済み",
   "storePriceTbd": "価格未定",
-
   "storeProOnly": "Pro 限定",
   "settingsTitle": "設定",
   "settingsHeaderKicker": "環境設定とアカウント",
@@ -861,18 +1280,36 @@
   "onboardingConvertBody": "集中しているあいだ、旅人は実在のルートを進みます。25 分で 2.50 km。",
   "onboardingConvertClockLabel": "集中時間",
   "onboardingConvertDistanceLabel": "移動距離",
-  "onboardingConvertNote": "1 分 = 100 m · 集中時間で進む",
+  "onboardingConvertNote": "1 分 = 100 m · 地球は 0.25° 回る",
   "onboardingGraceKicker": "猶予",
   "onboardingGraceTitle": "少し離れても\n進みは残る",
   "onboardingGraceBody": "20 秒以内の切り替えは逸脱になりません。途中で止めてもチェックポイントは保存されます。",
   "onboardingGraceLive": "集中中",
   "onboardingGraceRoute": "武功山 · 発雲界",
   "onboardingGraceAway": "{seconds} 秒離脱",
-  "@onboardingGraceAway": {"placeholders": {"seconds": {"type": "int"}}},
+  "@onboardingGraceAway": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "onboardingGraceProgress": "{percent}% 進行",
-  "@onboardingGraceProgress": {"placeholders": {"percent": {"type": "int"}}},
+  "@onboardingGraceProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "onboardingGraceRemaining": "残り {distance} km",
-  "@onboardingGraceRemaining": {"placeholders": {"distance": {"type": "String"}}},
+  "@onboardingGraceRemaining": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "onboardingCollectKicker": "収録",
   "onboardingCollectTitle": "歩いた道は\n残っていく",
   "onboardingCollectBody": "写真も、出会いも、記念品も。この一巻に自動で収まります。",
@@ -897,7 +1334,13 @@
   "onboardingBeginBody": "最初の頁はもう開いてあります。あとは一歩を踏み出すだけ。",
   "onboardingBeginFootnote": "「設定 · ガイドを再表示」でいつでも見られます",
   "onboardingBeginEntry": "今日は {distance} km 歩きました。",
-  "@onboardingBeginEntry": {"placeholders": {"distance": {"type": "String"}}},
+  "@onboardingBeginEntry": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "onboardingBeginSign": "第一巻 · 第 1 頁",
   "onboardingBeginStamp": "第一巻",
   "onboardingBeginNotifyTitle": "集中終了時に知らせる",
@@ -1104,7 +1547,6 @@
   "partyCreateSubmit": "ルームを作って招待",
   "partyCreateRouteMeta": "{km} km · 難易度 {difficulty} · 何度でも",
   "partyCreateMissingRoute": "このルートは公開が終了しました",
-
   "partyWaitingCodeCopied": "招待コードをコピーしました",
   "partyWaitingInvalid": "このルームは終了しました",
   "partyWaitingMembersSection": "いっしょに歩く人",
@@ -1189,17 +1631,37 @@
   "posterElevationTitle": "標高プロフィール · {min}m – {max}m",
   "posterElevationGain": "累積標高 +{gain}m",
   "planReminderTitle": "🌿 出発時間です · {tag}",
-  "@planReminderTitle": {"placeholders": {"tag": {"type": "String"}}},
+  "@planReminderTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "planReminderBody": "{tag} · {minutes} 分。タップして集中を始めましょう。",
-  "@planReminderBody": {"placeholders": {"tag": {"type": "String"}, "minutes": {"type": "int"}}},
+  "@planReminderBody": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "focusMomentWhisper": "{place}でひと休み · 一枚撮って、数行綴った（セッション後に見られます）",
-  "@focusMomentWhisper": {"placeholders": {"place": {"type": "String"}}},
+  "@focusMomentWhisper": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "galleryPermissionDenied": "写真アルバムへのアクセスが許可されていません",
   "partyRobotAlan": "アラン",
   "partyRobotXiaoye": "シャオイエ",
   "partyRobotAche": "アチェ",
   "partyWaitingShareReady": "共有リンクを作成しました",
-
   "motionOverlayRouteDetail": "ルート詳細",
   "motionOverlayDeparture": "出発設定",
   "motionOverlayFocusSession": "集中中",
@@ -1224,26 +1686,77 @@
   "archiveDevMockTitle": "モックデータ",
   "archiveDevMockHint": "デバッグ時のみ表示 · DB には書き込みません",
   "archiveDevMockActive": "{count} 件のモックデータを読み込み済み",
-  "@archiveDevMockActive": {"placeholders": {"count": {"type": "int"}}},
+  "@archiveDevMockActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveDevMockFill": "モックデータを入れる",
   "archiveDevMockClear": "一括クリア",
   "journalPassportCoverTitle": "集中山径シールブック",
   "journalPassportCoverSubtitle": "{rank} · {claimed} / {total} 枚点灯",
-  "@journalPassportCoverSubtitle": {"placeholders": {"rank": {"type": "String"}, "claimed": {"type": "int"}, "total": {"type": "int"}}},
+  "@journalPassportCoverSubtitle": {
+    "placeholders": {
+      "rank": {
+        "type": "String"
+      },
+      "claimed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportStatsTitle": "山行の足あと記録",
   "journalPassportStatsLine": "集中 {hours}h · 徒歩 {km} km · 手記 {journals} 篇",
-  "@journalPassportStatsLine": {"placeholders": {"hours": {"type": "String"}, "km": {"type": "String"}, "journals": {"type": "int"}}},
+  "@journalPassportStatsLine": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      },
+      "journals": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportClaimableReminder": "{count} 枚の山径シールが解放可能になりました",
-  "@journalPassportClaimableReminder": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportClaimableReminder": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportGoReveal": "はがす",
   "journalPassportDirectoryTitle": "全 {total} 枚シールページ目次",
-  "@journalPassportDirectoryTitle": {"placeholders": {"total": {"type": "int"}}},
+  "@journalPassportDirectoryTitle": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportDirectoryHint": "行をタップして該当ページへ",
   "journalPassportDirectoryUnlockTag": "· 解放可能",
   "journalPassportFooterMotto": "歩いた道を記す。自分を採点しない。",
   "journalPassportCoverLabel": "扉",
   "journalPassportCoverPageCounter": "01 / {total} · {label}",
-  "@journalPassportCoverPageCounter": {"placeholders": {"total": {"type": "String"}, "label": {"type": "String"}}},
+  "@journalPassportCoverPageCounter": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportChapter1Code": "DOMAIN A · 01",
   "journalPassportChapter1Short": "集中の深さ",
   "journalPassportChapter1Title": "旅立ちと心",
@@ -1270,32 +1783,83 @@
   "journalPassportChapter6Note": "歩いた山径と光を、そっとページにしまう。",
   "journalPassportTapToUnlock": "タップしてはがす",
   "journalPassportPageCounter": "{page} / {total}",
-  "@journalPassportPageCounter": {"placeholders": {"page": {"type": "String"}, "total": {"type": "String"}}},
+  "@journalPassportPageCounter": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportActionCover": "目次",
   "journalPassportActionPending": "解放待ち ({count})",
-  "@journalPassportActionPending": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportActionPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportActionStudio": "創作台へ",
   "journalPassportActionSavePage": "このページを保存",
   "journalPassportActionSaving": "書き出し中",
   "journalPassportDetailLockedHint": "条件を達成するとカラーシールが現れます",
   "journalPassportDetailHint": "シールをなぞると 3D 視差と光沢を楽しめます",
   "journalPassportDetailProgress": "現在の進捗：{current} / {target} {unit}",
-  "@journalPassportDetailProgress": {"placeholders": {"current": {"type": "String"}, "target": {"type": "int"}, "unit": {"type": "String"}}},
+  "@journalPassportDetailProgress": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "target": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportClaimedOn": "{date} に収録",
-  "@journalPassportClaimedOn": {"placeholders": {"date": {"type": "String"}}},
+  "@journalPassportClaimedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportRewardTitle": "特典：{label}",
-  "@journalPassportRewardTitle": {"placeholders": {"label": {"type": "String"}}},
+  "@journalPassportRewardTitle": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportClaimReveal": "シールをはがして収録",
   "journalPassportGoJournal": "手記を書きに行く",
   "journalPassportUseReward": "創作台で使う",
   "journalPassportExportSticker": "シール PNG を書き出す",
   "journalPassportStickerExported": "透過背景シール「{title}.png」を書き出しました",
-  "@journalPassportStickerExported": {"placeholders": {"title": {"type": "String"}}},
+  "@journalPassportStickerExported": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportCloseDetail": "詳細を閉じる",
   "journalPassportRewardPaper": "画紙",
   "journalPassportRewardSticker": "シール",
   "journalPassportClaimSuccess": "「{title}」をはがして収録しました",
-  "@journalPassportClaimSuccess": {"placeholders": {"title": {"type": "String"}}},
+  "@journalPassportClaimSuccess": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportRhythmFirstDay": "初日",
   "journalPassportRhythmFirstWeek": "初週",
   "journalPassportRhythmFirstMonth": "初月",
@@ -1333,42 +1897,132 @@
   "journalPassportRewardSakuraDesc": "やさしい罫線の便箋。春の桜と軽やかな旅の記録に",
   "journalPassportFilterAria": "シール状態フィルター",
   "journalPassportFilterAll": "すべて {count}",
-  "@journalPassportFilterAll": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportFilterAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportFilterClaimable": "未開封 {count}",
-  "@journalPassportFilterClaimable": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportFilterClaimable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportFilterClaimed": "収集済み {count}",
-  "@journalPassportFilterClaimed": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportFilterClaimed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportFilterLocked": "未達成 {count}",
-  "@journalPassportFilterLocked": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportFilterLocked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportEmptyFilter": "この分類にシールはありません",
   "journalPassportShowAll": "すべて表示",
   "journalPassportTapToReveal": "タップして開封",
   "journalPassportCollected": "収録済み",
   "journalPassportStatsCompact": "{hours}h · {km}km · {journals} 篇",
-  "@journalPassportStatsCompact": {"placeholders": {"hours": {"type": "String"}, "km": {"type": "String"}, "journals": {"type": "int"}}},
+  "@journalPassportStatsCompact": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      },
+      "journals": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportPreviousPage": "前のページ",
   "journalPassportNextPage": "次のページ",
   "mapPinCount": "{count} 件",
-  "@mapPinCount": {"placeholders": {"count": {"type": "int"}}},
+  "@mapPinCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "mapPinDistance": "{km} km",
-  "@mapPinDistance": {"placeholders": {"km": {"type": "String"}}},
+  "@mapPinDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "mapPinSemantics": "{name} のハイキングルート {count} 件を表示",
-  "@mapPinSemantics": {"placeholders": {"name": {"type": "String"}, "count": {"type": "int"}}},
+  "@mapPinSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "mapAttributionLabel": "地図データの出典",
   "roamEntryTitle": "ロームモード",
   "roamPlacesSection": "ロームスポット",
   "roamPlaceCount": "{count} スポット",
-  "@roamPlaceCount": {"placeholders": {"count": {"type": "int"}}},
+  "@roamPlaceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamStart": "ロームを始める",
   "roamDurationMinutes": "{minutes} 分",
-  "@roamDurationMinutes": {"placeholders": {"minutes": {"type": "int"}}},
+  "@roamDurationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "roamNoDestinationHint": "目的地なし · 実際の街を歩く",
   "roamPlaceBestTime": "おすすめの時間帯：{time}",
-  "@roamPlaceBestTime": {"placeholders": {"time": {"type": "String"}}},
+  "@roamPlaceBestTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "roamPlaceDurationRange": "目安 {min}–{max} 分",
-  "@roamPlaceDurationRange": {"placeholders": {"min": {"type": "int"}, "max": {"type": "int"}}},
+  "@roamPlaceDurationRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "roamTargetDistance": "目標距離 約 {km} km",
-  "@roamTargetDistance": {"placeholders": {"km": {"type": "String"}}},
+  "@roamTargetDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "roamTimerHintCountdown": "5〜90 分で設定、時間になったら終了",
   "roamTimerHintCountup": "カウントアップ、上限 90 分",
   "roamTimerHintPomodoro": "10〜60 分の集中とポモドーロ休憩",
@@ -1378,14 +2032,29 @@
   "roamPlaceDurationLabel": "ローム時間",
   "roamPlaceTagsLabel": "タグ",
   "roamPlaceCardSemantics": "ロームスポット {name}、{region}",
-  "@roamPlaceCardSemantics": {"placeholders": {"name": {"type": "String"}, "region": {"type": "String"}}},
+  "@roamPlaceCardSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "region": {
+        "type": "String"
+      }
+    }
+  },
   "roamReady": "ロームの準備",
   "roamFocusTitle": "ローム中",
   "roamSessionPlaceholderTitle": "ロームセッションの準備完了",
   "roamSessionPlaceholderBody": "ローム集中画面は次のバッチで追加予定。ルートと立ち寄りスポットは生成済みです。",
   "roamSessionClose": "ロームセッションを閉じる",
   "roamSessionEncounters": "立ち寄り予定 {count} 件",
-  "@roamSessionEncounters": {"placeholders": {"count": {"type": "int"}}},
+  "@roamSessionEncounters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamGraphLoadFailed": "ロームデータの読み込みに失敗しました",
   "roamRouteMissing": "ロームスポットが見つかりません",
   "roamPoiCategoryCafe": "カフェ",
@@ -1419,30 +2088,81 @@
   "roamPlaceGulangyuTags": "島 · 古い別荘 · カフェ",
   "roamPlaceGulangyuBestTime": "午前または夕暮れ",
   "roamWalkedKm": "ローム {distance}",
-  "@roamWalkedKm": {"placeholders": {"distance": {"type": "String"}}},
+  "@roamWalkedKm": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "roamPaused": "ロームを一時停止中",
   "roamPausedHint": "タイマーと足取りを止めています。再開ボタンで続けましょう。",
   "roamEndConfirmTitle": "このロームを終了しますか？",
   "roamEndConfirmMessage": "{minutes} 分 · {distance} ロームしました。終了すると今回のロームが記録されます。",
-  "@roamEndConfirmMessage": {"placeholders": {"minutes": {"type": "int"}, "distance": {"type": "String"}}},
+  "@roamEndConfirmMessage": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "roamContinue": "ロームを続ける",
   "roamEndConfirm": "ロームを終了",
   "roamTargetReached": "{minutes} 分ロームしました",
-  "@roamTargetReached": {"placeholders": {"minutes": {"type": "int"}}},
+  "@roamTargetReached": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "roamTargetPrompt": "時間になりました。もう少し歩きますか、それとも終了しますか？",
   "roamWeatherFallback": "街角の風がちょうどいい",
   "roamSettleTitle": "ローム終了",
   "roamSettleSubtitle": "{place} · あてもなく少し歩いた",
-  "@roamSettleSubtitle": {"placeholders": {"place": {"type": "String"}}},
+  "@roamSettleSubtitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamSettleDuration": "集中 {minutes} 分",
-  "@roamSettleDuration": {"placeholders": {"minutes": {"type": "int"}}},
+  "@roamSettleDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "roamSettleEncounters": "{count} か所を通過",
-  "@roamSettleEncounters": {"placeholders": {"count": {"type": "int"}}},
+  "@roamSettleEncounters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamSettleBackHome": "ホームに戻る",
   "encounterToastTitle": "通りがかり · {name}",
-  "@encounterToastTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@encounterToastTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "encounterToastSubtitle": "{line}",
-  "@encounterToastSubtitle": {"placeholders": {"line": {"type": "String"}}},
+  "@encounterToastSubtitle": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
   "roamShortCafe": "コーヒーの香りが漂ってくる",
   "roamShortBakery": "焼きたてのパンの香り",
   "roamShortBookshop": "ショーウィンドウに古い本",
@@ -1456,59 +2176,197 @@
   "roamShortShop": "小さな店先に並ぶ小物",
   "roamShortCulture": "劇場の入口にポスター",
   "roamJournalTitle": "{place} · あてもなく少し歩いた",
-  "@roamJournalTitle": {"placeholders":{"place":{"type":"String"}}},
+  "@roamJournalTitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalOpening": "目的地も、急ぐ道もない。{timeOfDay}、{place}から路地をゆっくり歩き出す。",
-  "@roamJournalOpening": {"placeholders":{"timeOfDay":{"type":"String"},"place":{"type":"String"}}},
+  "@roamJournalOpening": {
+    "placeholders": {
+      "timeOfDay": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalClosing1": "急がないでいると、{place}は小さなディテールを返してくれる。",
-  "@roamJournalClosing1": {"placeholders":{"place":{"type":"String"}}},
+  "@roamJournalClosing1": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalClosing2": "歩いているうちに、{timeOfDay}の風もゆっくりになった。",
-  "@roamJournalClosing2": {"placeholders":{"timeOfDay":{"type":"String"}}},
+  "@roamJournalClosing2": {
+    "placeholders": {
+      "timeOfDay": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalClosing3": "次は{weather}の中をまた歩いてみたい。",
-  "@roamJournalClosing3": {"placeholders":{"weather":{"type":"String"}}},
+  "@roamJournalClosing3": {
+    "placeholders": {
+      "weather": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalClosing4": "目的地がなければ、角の一つまでやさしく見える。",
   "roamJournalNoEncounters": "今回は特に書き留めることもなく、ただゆっくり歩いた。",
   "roamJournalHighlightsTitle": "通りがかり",
   "roamJournalRouteDistance": "{km} km 歩いた",
-  "@roamJournalRouteDistance": {"placeholders":{"km":{"type":"String"}}},
+  "@roamJournalRouteDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalTotalDistance": "{km} km 歩いた · {count} か所を通りがかり",
-  "@roamJournalTotalDistance": {"placeholders":{"km":{"type":"String"},"count":{"type":"int"}}},
+  "@roamJournalTotalDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamJournalTicketTitle": "{region} · ローム",
-  "@roamJournalTicketTitle": {"placeholders":{"region":{"type":"String"}}},
+  "@roamJournalTicketTitle": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalTimeMorning": "早朝",
   "roamJournalTimeAfternoon": "午後",
   "roamJournalTimeEvening": "夕暮れ",
   "roamJournalTimeNight": "夜",
   "roamJournalWeatherDefault": "そよ風",
   "roamJournalEncounterCafe": "「{name}」を通りがかり、ドアの隙間からコーヒーの香りが漂ってきて、つい一杯飲んでいった。|「{name}」を通りがかり、温かいコーヒーを頼んで窓際でぼんやりした。|「{name}」を通りがかり、焙煎豆の香りが路地の先までついてきた。",
-  "@roamJournalEncounterCafe": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterCafe": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterBakery": "「{name}」を通りがかり、焼きたてのパンの香りに足が止まった。|「{name}」を通りがかり、クロワッサンを一つ買って歩きながら食べた。|「{name}」を通りがかり、ショーケースのパンはまだ湯気を立てていた。",
-  "@roamJournalEncounterBakery": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterBakery": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterBookshop": "「{name}」を通りがかり、入口で数ページめくって次に来る本をメモした。|「{name}」を通りがかり、古い紙の匂いに歩調がゆるんだ。|「{name}」を通りがかり、つい中を一回りして、出てきたら光がやわらかくなっていた。",
-  "@roamJournalEncounterBookshop": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterBookshop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterSight": "「{name}」を通りがかり、しばらく立ち止まって景色を心にしまった。|「{name}」を通りがかり、風に裾を揺らされて、つい二度見した。|「{name}」を通りがかり、光がちょうどよくて呼吸までゆっくりになった。",
-  "@roamJournalEncounterSight": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterSight": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterHeritage": "「{name}」を通りがかり、古い建物の軒先を見上げた。|「{name}」を通りがかり、壁の光と影に足を止めた。|「{name}」を通りがかり、昔ここがどんなだったか想像した。",
-  "@roamJournalEncounterHeritage": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterHeritage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterMuseum": "「{name}」を通りがかり、入口の展覧会案内を見て次に来る展示をメモした。|「{name}」を通りがかり、石段と玄関に静けさが漂っていた。|「{name}」を通りがかり、階段に少し座った。",
-  "@roamJournalEncounterMuseum": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterMuseum": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterPark": "「{name}」を通りがかり、木漏れ日が小道に落ちて、足取りが軽くなった。|「{name}」を通りがかり、ベンチで少し休んだ。|「{name}」を通りがかり、風に草木の匂いが混じっていた。",
-  "@roamJournalEncounterPark": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterPark": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterFood": "「{name}」を通りがかり、窓から料理の香りが漂ってきた。|「{name}」を通りがかり、入口の黒板に今日のメニューが書いてあった。|「{name}」を通りがかり、つい歩調をゆるめた。",
-  "@roamJournalEncounterFood": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterFood": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterBar": "「{name}」を通りがかり、入口の灯りはもう点いていた。|「{name}」を通りがかり、中から小さな笑い声が聞こえた。|「{name}」を通りがかり、次に来たい時間をメモした。",
-  "@roamJournalEncounterBar": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterBar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterSweets": "「{name}」を通りがかり、ショーケースの甘いものが足を止めさせた。|「{name}」を通りがかり、小さなケーキを一つ買って、甘さが舌に残った。|「{name}」を通りがかり、空気がクリームの香りでいっぱいだった。",
-  "@roamJournalEncounterSweets": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterSweets": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterShop": "「{name}」を通りがかり、ショーケースの小さな雑貨をしばらく眺めた。|「{name}」を通りがかり、ドアを開けて中をのぞいた。|「{name}」を通りがかり、入口の風鈴が鳴った。",
-  "@roamJournalEncounterShop": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterShop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterCulture": "「{name}」を通りがかり、入口のポスターに今夜の公演と書いてあった。|「{name}」を通りがかり、幕が上がる様子を想像した。|「{name}」を通りがかり、階段にしばらく立っていた。",
-  "@roamJournalEncounterCulture": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterCulture": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamSettlementTitle": "{place} · ローム決算",
-  "@roamSettlementTitle": {"placeholders":{"place":{"type":"String"}}},
+  "@roamSettlementTitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamSettlementSubtitle": "ローム決算",
   "roamSettlementEncounters": "通りがかり",
   "roamSettlementEncounterCount": "{count} か所を通りがかり",
-  "@roamSettlementEncounterCount": {"placeholders":{"count":{"type":"int"}}},
+  "@roamSettlementEncounterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamSettlementAgain": "もう一度ローム",
   "roamSettlementViewJournal": "旅記を見る",
   "roamSettlementBackHome": "ホームへ戻る",
@@ -1517,13 +2375,277 @@
   "roamSettlementNoEncounters": "今回は特に書き留めることもなく、ただゆっくり歩いた。",
   "roamSettlementJournalPreviewTitle": "ローム旅記",
   "roamSettlementShareText": "{place}をあてもなく少し歩いて、{count} か所を通りがかった。",
-  "@roamSettlementShareText": {"placeholders":{"place":{"type":"String"},"count":{"type":"int"}}},
+  "@roamSettlementShareText": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamSettlementPosterTitle": "{place}をローム",
-  "@roamSettlementPosterTitle": {"placeholders":{"place":{"type":"String"}}},
+  "@roamSettlementPosterTitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamSettlementPosterMeta": "目的地なし · 実際の街を歩く",
   "roamSettlementPosterWalked": "{km} km 歩いた",
-  "@roamSettlementPosterWalked": {"placeholders":{"km":{"type":"String"}}},
+  "@roamSettlementPosterWalked": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "roamSettlementPosterEncounters": "{count} か所を通りがかり",
-  "@roamSettlementPosterEncounters": {"placeholders":{"count":{"type":"int"}}},
+  "@roamSettlementPosterEncounters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamSettlementPosterFocus": "集中 {minutes} 分",
-  "@roamSettlementPosterFocus": {"placeholders":{"minutes":{"type":"int"}}}}
+  "@roamSettlementPosterFocus": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyWhisperTitle": "いま道の上で",
+  "journeyWhisperSummaryTitle": "この道のり",
+  "journeyWhisperSummaryEmpty": "この道のりでまだ気持ちは集まっていません。",
+  "exploreWorldNowTitle": "いまの遠く",
+  "exploreWorldNowExpand": "開く",
+  "exploreWorldNowCollapse": "閉じる",
+  "exploreWorldNowEmpty": "世界は静かに回っています。",
+  "worldNowSeasonTag": "季節",
+  "worldNowLocalTime": "現地時間",
+  "worldNowSourcePrefix": "出典：",
+  "postcardEntry": "世界のポストカード",
+  "postcardBackTitle": "辿り着いたあなたへ",
+  "postcardBackHint": "ひとことを選ぶか、自分で書いてみましょう。",
+  "postcardBackPlaceholder": "いまの自分にひとこと…",
+  "postcardBackEmpty": "書かなくても大丈夫",
+  "postcardBackShuffle": "入れ替える",
+  "postcardSave": "ポストカードを保存",
+  "postcardShare": "シェア",
+  "postcardClose": "閉じる",
+  "postcardNotYet": "このルートの世界のポストカードは、次の到着で現れます。",
+  "postcardAlready": "今回は新しい世界のポストカードはありません。歩き続ければ、次がやってきます。",
+  "postcardSeasonNote": "季節の便り · リアルタイムではありません",
+  "postcardStampValue": "0.25°",
+  "postcardStampAlt": "1 MIN = 100 M",
+  "postcardBackLabel": "裏面のひとこと",
+  "postcardWorldNowLabel": "いまの世界",
+  "postcardSwitchToShare": "シェアカード",
+  "postcardSwitchToWorld": "世界のポストカード",
+  "aspirationsTitle": "願いごと",
+  "aspirationsSubtitle": "行きたい場所・やってみたいこと",
+  "aspirationsAdd": "願いを追加",
+  "aspirationsEmpty": "まだ願いごとはありません。行きたい場所や、やってみたいことを書いてみましょう。",
+  "aspirationKindPlace": "行きたい場所",
+  "aspirationKindEvent": "やってみたいこと",
+  "aspirationPlaceLabel": "場所",
+  "aspirationPlaceCustom": "自由入力",
+  "aspirationPlaceCustomHint": "例：祖母の家の古い木",
+  "aspirationEventTitleLabel": "やってみたいこと",
+  "aspirationEventTitleHint": "例：ハーフマラソンを完走する",
+  "aspirationTargetDateLabel": "目標日（任意）",
+  "aspirationTargetDateHint": "YYYY-MM-DD",
+  "aspirationTargetKmLabel": "目標距離 km（任意）",
+  "aspirationTargetFocusLabel": "目標集中時間（分・任意）",
+  "aspirationNoteLabel": "メモ（任意）",
+  "aspirationNoteHint": "なぜ行きたい / やってみたいか",
+  "aspirationSave": "願いを保存",
+  "aspirationEdit": "編集",
+  "aspirationDelete": "削除",
+  "aspirationDeleteTitle": "この願いを削除しますか？",
+  "aspirationDeleteMessage": "添えた未来の手紙も一緒に削除されます。",
+  "aspirationMarkAchieved": "やった",
+  "aspirationMarkArrived": "到着した",
+  "aspirationAchievedPlace": "到着 · {date}",
+  "@aspirationAchievedPlace": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationAchievedEvent": "達成 · {date}",
+  "@aspirationAchievedEvent": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationDaysPlace": "会いに行くまであと {days} 日 · そのために {km} km 歩いた",
+  "@aspirationDaysPlace": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationDaysEvent": "{title} まであと {days} 日 · そのために {hours} 集中した",
+  "@aspirationDaysEvent": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationNoDateKm": "そのために {km} km 歩いた",
+  "@aspirationNoDateKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationNoDateFocus": "そのために {hours} 集中した",
+  "@aspirationNoDateFocus": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationDaysOnly": "あと {days} 日",
+  "@aspirationDaysOnly": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "aspirationHomeTitle": "願いごと",
+  "aspirationHomeEmpty": "行きたい場所や、やってみたいことを書いてみましょう",
+  "aspirationHomeOpen": "願いを見る",
+  "aspirationFutureLetterLabel": "かなえた日の自分へ（任意）",
+  "aspirationFutureLetterHint": "かなえた日、今の自分に何を伝えたい？",
+  "aspirationFutureLetterSealed": "この手紙は封をしました。かなえた日に開きます。",
+  "aspirationFutureLetterEcho": "あのとき書いた言葉",
+  "aspirationFutureLetterOpen": "この手紙を開く",
+  "aspirationFutureLetterDelete": "この手紙を削除",
+  "aspirationFutureLetterDeleteTitle": "この手紙を削除しますか？",
+  "aspirationFutureLetterDeleteMessage": "削除すると元に戻せません。",
+  "aspirationFutureLetterSaved": "手紙を封じました。かなえた日に開きましょう。",
+  "aspirationSaved": "願いを保存しました",
+  "aspirationAchievedToast": "また一つ、やってみたいことをかなえた",
+  "aspirationArrivedToast": "行きたい場所に到着した",
+  "futureLettersTitle": "未来の自分への手紙",
+  "futureLettersEmpty": "未来への手紙はまだありません。",
+  "futureLetterLockedUntil": "{date} に開封",
+  "@futureLetterLockedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "futureLetterLocked": "まだ開くときではありません",
+  "futureLetterOpen": "開く",
+  "futureLetterOpened": "既読",
+  "futureLetterWriteTitle": "かなえた日の自分へ",
+  "futureLetterWriteHint": "かなえた日、今の自分に何を伝えたい？",
+  "futureLetterWriteSave": "手紙を封じる",
+  "futureLetterWriteSaved": "手紙を封じました",
+  "futureLetterWriteEntry": "かなえた日の自分へ一言",
+  "futureLetterWriteEntrySubtitle": "封じたら編集できません。かなえた日に開きます",
+  "futureLetterWriteAction": "書く",
+  "futureLetterRouteLinked": "このルートを歩き切った自分へ",
+  "futureLetterDelete": "削除",
+  "futureLetterDeleteTitle": "この手紙を削除しますか？",
+  "futureLetterDeleteMessage": "削除すると元に戻せません。",
+  "futureLetterDeliverAtLabel": "開封日（任意）",
+  "futureLetterDeliverAtHint": "YYYY-MM-DD",
+  "futureLetterBodyLabel": "手紙の内容",
+  "futureLetterBodyHint": "かなえた日の自分へ…",
+  "futureLetterBodyRequired": "何か書いてから封じましょう",
+  "futureLetterTooLong": "200 文字まで",
+  "futureLetterOpenedToast": "あのとき書いた言葉",
+  "worldMailboxTitle": "世界のポスト",
+  "worldMailboxSubtitle": "ポストカード {count} 枚",
+  "@worldMailboxSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "worldMailboxEmpty": "まだ世界のポストカードはありません。ルートを完了すると最初の一枚が届きます。",
+  "worldMailboxFirstBadge": "初めて届いた",
+  "worldMailboxFilterAll": "すべて",
+  "worldMailboxFilterPlace": "場所",
+  "worldMailboxFilterSeason": "季節",
+  "worldMailboxSeasonSpring": "春",
+  "worldMailboxSeasonSummer": "夏",
+  "worldMailboxSeasonAutumn": "秋",
+  "worldMailboxSeasonWinter": "冬",
+  "worldMailboxLandscape": "横 3:2",
+  "worldMailboxPortrait": "縦 3:4",
+  "worldMailboxDelete": "ポストカードを削除",
+  "worldMailboxDeleteTitle": "このポストカードを削除しますか？",
+  "worldMailboxDeleteMessage": "削除すると元に戻せません。",
+  "worldMailboxSaved": "ポストカードを保存しました",
+  "worldMailboxNoteSaved": "メッセージを保存しました",
+  "worldMailboxBack": "世界のポストへ戻る",
+  "worldMailboxDetailTitle": "世界のポストカード",
+  "worldMailboxShareText": "FocusTrail で{place}からの世界のポストカードを受け取りました。",
+  "@worldMailboxShareText": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "worldMailboxAchievementFirst": "最初の世界のポストカードが届いた",
+  "worldMailboxAchievementSeasons": "四季を集める",
+  "worldMailboxAchievementSeasonsProgress": "季節を {count}/4 集めました",
+  "@worldMailboxAchievementSeasonsProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "worldMailboxEntry": "世界のポスト",
+  "settlementJourneyWhispersTitle": "この道のり",
+  "settlementJourneyWhispersEmpty": "この道のりでまだ気持ちは集まっていません。",
+  "settlementFutureLetterTitle": "かなえた日の自分へ",
+  "settlementFutureLetterEcho": "あのとき書いた言葉",
+  "worldNowMonthlyTitle": "世界の歳時記",
+  "worldNowMonthlySubtitle": "{month} 月 · 歳時",
+  "@worldNowMonthlySubtitle": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      }
+    }
+  },
+  "worldNowMonthlyEmpty": "今月の世界は静かです。",
+  "journeyReportWorldEchoTitle": "そのあいだ世界で起きていたこと",
+  "journeyReportWorldEchoEmpty": "そのあいだ世界は静かでした。",
+  "postcardPickWhisper": "道のりの気持ちをひとつ",
+  "postcardWhisperNone": "選ばない",
+  "onboardingThreePanelDesk": "机",
+  "onboardingThreePanelWindow": "窓の外",
+  "onboardingThreePanelEarth": "地球"
+}

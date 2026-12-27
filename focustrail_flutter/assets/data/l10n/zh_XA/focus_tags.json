@@ -1,0 +1,24 @@
+{
+  "focusTags": [
+    {
+      "id": "tag-work",
+      "name": ""
+    },
+    {
+      "id": "tag-study",
+      "name": ""
+    },
+    {
+      "id": "tag-read",
+      "name": ""
+    },
+    {
+      "id": "tag-write",
+      "name": ""
+    },
+    {
+      "id": "tag-explore",
+      "name": ""
+    }
+  ]
+}

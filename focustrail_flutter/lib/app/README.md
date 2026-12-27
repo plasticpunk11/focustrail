@@ -12,7 +12,7 @@
 | `error_boundary.dart` | 全局错误边界：`FlutterError.onError` / `PlatformDispatcher.instance.onError` / `runZonedGuarded`，最小结构化日志上报（`focustrail.error`） |
 | `router.dart` | `routerProvider`：`StatefulShellRoute` + 5 个主 Tab（`AppTab`），覆盖层不注册路由 |
 | `app_shell.dart` | 5 Tab 外壳：`BottomNav`、常驻 `OverlayHost/OverlayStage`、`OnboardingHost`、`PlanReminderCoordinator`、Tab 视差 |
-| `overlay_host.dart` | 把 `OverlayController` 栈投影到 `OverlayStage`；10 个 `AppOverlay` 分支与语义标题 |
+| `overlay_host.dart` | 把 `OverlayController` 栈投影到 `OverlayStage`；15 个 `AppOverlay` 分支与语义标题 |
 | `overlay_stage.dart` | 覆盖层四相位（entering/active/exiting/covered）与可打断转场帧 |
 | `onboarding_host.dart` | 引导容器级淡入淡出（240ms），内部页面切换由 `OnboardingFlow` 负责 |
 | `notification_bootstrap.dart` | 通知通道初始化、点击回调、冷启动点击 → 预填出发 |

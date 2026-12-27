@@ -48,6 +48,28 @@ class WeatherTier {
   final String label;
 }
 
+/// 通用第一人称路途感受池（`dayparts.json` 的 `firstPersonPools[]`）。
+class FirstPersonPool {
+  const FirstPersonPool({
+    required this.id,
+    required this.kind,
+    required this.lines,
+  });
+
+  factory FirstPersonPool.fromJson(Map<String, dynamic> json) =>
+      FirstPersonPool(
+        id: jsonString(json['id'], 'firstPersonPool.id'),
+        kind: jsonString(json['kind'], 'firstPersonPool.kind'),
+        lines: jsonList(json['lines'], 'firstPersonPool.lines')
+            .map((Object? e) => jsonString(e, 'firstPersonPool.lines[]'))
+            .toList(growable: false),
+      );
+
+  final String id;
+  final String kind;
+  final List<String> lines;
+}
+
 /// 时段 + 天气词池目录（`assets/data/dayparts.json`）。
 ///
 /// 领域层（NarrativeEngine）只消费本类型化目录，产出随 catalog 语言而变，
@@ -58,6 +80,7 @@ class DaypartsCatalog {
     required this.routeWeatherTiers,
     required this.focusWeatherTiers,
     required this.fallbackJournalTitleTemplate,
+    this.firstPersonPools = const <FirstPersonPool>[],
   });
 
   factory DaypartsCatalog.fromJson(Map<String, dynamic> json) =>
@@ -75,6 +98,18 @@ class DaypartsCatalog {
           json['fallbackJournalTitleTemplate'],
           'dayparts.fallbackJournalTitleTemplate',
         ),
+        firstPersonPools:
+            jsonListOrNull(
+                  json['firstPersonPools'],
+                  'dayparts.firstPersonPools',
+                )
+                ?.map(
+                  (Object? e) => FirstPersonPool.fromJson(
+                    jsonMap(e, 'dayparts.firstPersonPools[]'),
+                  ),
+                )
+                .toList(growable: false) ??
+            const <FirstPersonPool>[],
       );
 
   static const DaypartsCatalog empty = DaypartsCatalog(
@@ -82,12 +117,16 @@ class DaypartsCatalog {
     routeWeatherTiers: <WeatherTier>[],
     focusWeatherTiers: <WeatherTier>[],
     fallbackJournalTitleTemplate: '',
+    firstPersonPools: <FirstPersonPool>[],
   );
 
   final List<DaypartLabel> dayparts;
   final List<WeatherTier> routeWeatherTiers;
   final List<WeatherTier> focusWeatherTiers;
   final String fallbackJournalTitleTemplate;
+
+  /// 通用第一人称路途感受池（路线专属不足时兜底）。
+  final List<FirstPersonPool> firstPersonPools;
 
   bool get isEmpty => dayparts.isEmpty && routeWeatherTiers.isEmpty;
 

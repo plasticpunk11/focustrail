@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart' show immutable;
 
+import '../../../../domain/models/journey_whisper.dart';
 import '../../../../domain/models/narrative.dart';
 
 /// 时间线日志中的一条「路途感受」。
@@ -40,8 +41,13 @@ class JourneyFeelings {
 
   int _lastSegment = 0;
   final List<JourneyEntry> _entries = <JourneyEntry>[];
+  final JourneyWhisperLog _whisperLog = JourneyWhisperLog();
 
   List<JourneyEntry> get entries => List<JourneyEntry>.unmodifiable(_entries);
+
+  List<JourneyWhisper> get whispers => _whisperLog.entries;
+
+  void addWhisper(JourneyWhisper whisper) => _whisperLog.add(whisper);
 
   /// 段索引分档（0 / 25% / 55% / 85%），与 NarrativeEngine
   /// .segmentIndexForProgress 保持一致（此处内联以避免依赖 catalog 实例）。

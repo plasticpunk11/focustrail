@@ -2912,7 +2912,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingConvertDistanceLabel => 'Distance';
 
   @override
-  String get onboardingConvertNote => '1 minute = 100 m · driven by focus time';
+  String get onboardingConvertNote => '1 minute = 100 m · Earth turns 0.25°';
 
   @override
   String get onboardingGraceKicker => 'Grace';
@@ -5080,4 +5080,455 @@ class AppLocalizationsEn extends AppLocalizations {
   String roamSettlementPosterFocus(int minutes) {
     return '$minutes min focus';
   }
+
+  @override
+  String get journeyWhisperTitle => 'On the road';
+
+  @override
+  String get journeyWhisperSummaryTitle => 'This stretch';
+
+  @override
+  String get journeyWhisperSummaryEmpty =>
+      'No feelings collected on this stretch yet.';
+
+  @override
+  String get exploreWorldNowTitle => 'World right now';
+
+  @override
+  String get exploreWorldNowExpand => 'Expand';
+
+  @override
+  String get exploreWorldNowCollapse => 'Collapse';
+
+  @override
+  String get exploreWorldNowEmpty => 'The world is turning quietly.';
+
+  @override
+  String get worldNowSeasonTag => 'Seasonal';
+
+  @override
+  String get worldNowLocalTime => 'Local time';
+
+  @override
+  String get worldNowSourcePrefix => 'Source: ';
+
+  @override
+  String get postcardEntry => 'World postcard';
+
+  @override
+  String get postcardBackTitle => 'A note to the you who arrives';
+
+  @override
+  String get postcardBackHint => 'Pick a line, or write your own.';
+
+  @override
+  String get postcardBackPlaceholder => 'Write a line to yourself right now…';
+
+  @override
+  String get postcardBackEmpty => 'It is okay to leave it blank';
+
+  @override
+  String get postcardBackShuffle => 'Shuffle';
+
+  @override
+  String get postcardSave => 'Save postcard';
+
+  @override
+  String get postcardShare => 'Share';
+
+  @override
+  String get postcardClose => 'Close';
+
+  @override
+  String get postcardNotYet =>
+      'The world postcard for this route will appear on your next arrival.';
+
+  @override
+  String get postcardAlready =>
+      'No new world postcard this time. Keep walking — the next one is on its way.';
+
+  @override
+  String get postcardSeasonNote => 'Seasonal · not live';
+
+  @override
+  String get postcardStampValue => '0.25°';
+
+  @override
+  String get postcardStampAlt => '1 MIN = 100 M';
+
+  @override
+  String get postcardBackLabel => 'Note on the back';
+
+  @override
+  String get postcardWorldNowLabel => 'World right now';
+
+  @override
+  String get postcardSwitchToShare => 'Share card';
+
+  @override
+  String get postcardSwitchToWorld => 'World postcard';
+
+  @override
+  String get aspirationsTitle => 'Wishes';
+
+  @override
+  String get aspirationsSubtitle => 'Places to go · things to do';
+
+  @override
+  String get aspirationsAdd => 'Add a wish';
+
+  @override
+  String get aspirationsEmpty =>
+      'No wishes yet. Write down a place you want to go, or something you want to do.';
+
+  @override
+  String get aspirationKindPlace => 'Place to go';
+
+  @override
+  String get aspirationKindEvent => 'Thing to do';
+
+  @override
+  String get aspirationPlaceLabel => 'Place';
+
+  @override
+  String get aspirationPlaceCustom => 'Custom name';
+
+  @override
+  String get aspirationPlaceCustomHint =>
+      'e.g. the old tree by grandma’s house';
+
+  @override
+  String get aspirationEventTitleLabel => 'What do you want to do?';
+
+  @override
+  String get aspirationEventTitleHint => 'e.g. finish a half marathon';
+
+  @override
+  String get aspirationTargetDateLabel => 'Target date (optional)';
+
+  @override
+  String get aspirationTargetDateHint => 'YYYY-MM-DD';
+
+  @override
+  String get aspirationTargetKmLabel => 'Target distance km (optional)';
+
+  @override
+  String get aspirationTargetFocusLabel => 'Target focus minutes (optional)';
+
+  @override
+  String get aspirationNoteLabel => 'Note (optional)';
+
+  @override
+  String get aspirationNoteHint => 'Why this place / this thing';
+
+  @override
+  String get aspirationSave => 'Save wish';
+
+  @override
+  String get aspirationEdit => 'Edit';
+
+  @override
+  String get aspirationDelete => 'Delete';
+
+  @override
+  String get aspirationDeleteTitle => 'Delete this wish?';
+
+  @override
+  String get aspirationDeleteMessage =>
+      'Any future letter attached to it will be deleted too.';
+
+  @override
+  String get aspirationMarkAchieved => 'Done it';
+
+  @override
+  String get aspirationMarkArrived => 'Arrived';
+
+  @override
+  String aspirationAchievedPlace(String date) {
+    return 'Arrived · $date';
+  }
+
+  @override
+  String aspirationAchievedEvent(String date) {
+    return 'Done · $date';
+  }
+
+  @override
+  String aspirationDaysPlace(int days, String km) {
+    return '$days days until you see it · $km km walked for it';
+  }
+
+  @override
+  String aspirationDaysEvent(String title, int days, String hours) {
+    return '$days days until $title · $hours focused for it';
+  }
+
+  @override
+  String aspirationNoDateKm(String km) {
+    return '$km km walked for it';
+  }
+
+  @override
+  String aspirationNoDateFocus(String hours) {
+    return '$hours focused for it';
+  }
+
+  @override
+  String aspirationDaysOnly(int days) {
+    return '$days days to go';
+  }
+
+  @override
+  String get aspirationHomeTitle => 'Wishes';
+
+  @override
+  String get aspirationHomeEmpty =>
+      'Write down a place to go, or something to do';
+
+  @override
+  String get aspirationHomeOpen => 'Open wishes';
+
+  @override
+  String get aspirationFutureLetterLabel =>
+      'A note to your future self (optional)';
+
+  @override
+  String get aspirationFutureLetterHint =>
+      'What do you want to tell yourself when you get there?';
+
+  @override
+  String get aspirationFutureLetterSealed =>
+      'Sealed. It opens when you get there.';
+
+  @override
+  String get aspirationFutureLetterEcho => 'This is what you wrote back then';
+
+  @override
+  String get aspirationFutureLetterOpen => 'Open this letter';
+
+  @override
+  String get aspirationFutureLetterDelete => 'Delete this letter';
+
+  @override
+  String get aspirationFutureLetterDeleteTitle => 'Delete this letter?';
+
+  @override
+  String get aspirationFutureLetterDeleteMessage => 'This cannot be undone.';
+
+  @override
+  String get aspirationFutureLetterSaved =>
+      'Letter sealed. Open it when you get there.';
+
+  @override
+  String get aspirationSaved => 'Wish saved';
+
+  @override
+  String get aspirationAchievedToast => 'One more thing done';
+
+  @override
+  String get aspirationArrivedToast => 'You arrived';
+
+  @override
+  String get futureLettersTitle => 'Letters to your future self';
+
+  @override
+  String get futureLettersEmpty => 'No letters to the future yet.';
+
+  @override
+  String futureLetterLockedUntil(String date) {
+    return 'Unlocks $date';
+  }
+
+  @override
+  String get futureLetterLocked => 'Not time to open yet';
+
+  @override
+  String get futureLetterOpen => 'Open';
+
+  @override
+  String get futureLetterOpened => 'Read';
+
+  @override
+  String get futureLetterWriteTitle => 'A letter to the you who made it';
+
+  @override
+  String get futureLetterWriteHint =>
+      'What do you want to tell yourself when you get there?';
+
+  @override
+  String get futureLetterWriteSave => 'Seal this letter';
+
+  @override
+  String get futureLetterWriteSaved => 'Letter sealed';
+
+  @override
+  String get futureLetterWriteEntry => 'Write a line to your future self';
+
+  @override
+  String get futureLetterWriteEntrySubtitle =>
+      'Sealed letters cannot be edited; open it when you get there';
+
+  @override
+  String get futureLetterWriteAction => 'Write one';
+
+  @override
+  String get futureLetterRouteLinked => 'For the you who finishes this route';
+
+  @override
+  String get futureLetterDelete => 'Delete';
+
+  @override
+  String get futureLetterDeleteTitle => 'Delete this letter?';
+
+  @override
+  String get futureLetterDeleteMessage => 'This cannot be undone.';
+
+  @override
+  String get futureLetterDeliverAtLabel => 'Unlock date (optional)';
+
+  @override
+  String get futureLetterDeliverAtHint => 'YYYY-MM-DD';
+
+  @override
+  String get futureLetterBodyLabel => 'Letter';
+
+  @override
+  String get futureLetterBodyHint => 'Write to the you who made it…';
+
+  @override
+  String get futureLetterBodyRequired => 'Write something before sealing';
+
+  @override
+  String get futureLetterTooLong => 'Up to 200 characters';
+
+  @override
+  String get futureLetterOpenedToast => 'This is what you wrote back then';
+
+  @override
+  String get worldMailboxTitle => 'World Mailbox';
+
+  @override
+  String worldMailboxSubtitle(int count) {
+    return '$count postcards';
+  }
+
+  @override
+  String get worldMailboxEmpty =>
+      'No world postcards yet. Finish a route and the first one will arrive.';
+
+  @override
+  String get worldMailboxFirstBadge => 'First received';
+
+  @override
+  String get worldMailboxFilterAll => 'All';
+
+  @override
+  String get worldMailboxFilterPlace => 'Place';
+
+  @override
+  String get worldMailboxFilterSeason => 'Season';
+
+  @override
+  String get worldMailboxSeasonSpring => 'Spring';
+
+  @override
+  String get worldMailboxSeasonSummer => 'Summer';
+
+  @override
+  String get worldMailboxSeasonAutumn => 'Autumn';
+
+  @override
+  String get worldMailboxSeasonWinter => 'Winter';
+
+  @override
+  String get worldMailboxLandscape => 'Landscape 3:2';
+
+  @override
+  String get worldMailboxPortrait => 'Portrait 3:4';
+
+  @override
+  String get worldMailboxDelete => 'Delete postcard';
+
+  @override
+  String get worldMailboxDeleteTitle => 'Delete this postcard?';
+
+  @override
+  String get worldMailboxDeleteMessage => 'This cannot be undone.';
+
+  @override
+  String get worldMailboxSaved => 'Postcard saved';
+
+  @override
+  String get worldMailboxNoteSaved => 'Note saved';
+
+  @override
+  String get worldMailboxBack => 'Back to World Mailbox';
+
+  @override
+  String get worldMailboxDetailTitle => 'World postcard';
+
+  @override
+  String worldMailboxShareText(String place) {
+    return 'I received a world postcard from $place on FocusTrail.';
+  }
+
+  @override
+  String get worldMailboxAchievementFirst => 'First world postcard received';
+
+  @override
+  String get worldMailboxAchievementSeasons => 'All four seasons';
+
+  @override
+  String worldMailboxAchievementSeasonsProgress(int count) {
+    return '$count/4 seasons collected';
+  }
+
+  @override
+  String get worldMailboxEntry => 'World Mailbox';
+
+  @override
+  String get settlementJourneyWhispersTitle => 'This stretch';
+
+  @override
+  String get settlementJourneyWhispersEmpty =>
+      'No feelings collected on this stretch yet.';
+
+  @override
+  String get settlementFutureLetterTitle => 'A letter to the you who made it';
+
+  @override
+  String get settlementFutureLetterEcho => 'This is what you wrote back then';
+
+  @override
+  String get worldNowMonthlyTitle => 'World Almanac';
+
+  @override
+  String worldNowMonthlySubtitle(int month) {
+    return 'Month $month · seasonal';
+  }
+
+  @override
+  String get worldNowMonthlyEmpty => 'The world is quiet this month.';
+
+  @override
+  String get journeyReportWorldEchoTitle =>
+      'What happened in the world meanwhile';
+
+  @override
+  String get journeyReportWorldEchoEmpty => 'The world was quiet meanwhile.';
+
+  @override
+  String get postcardPickWhisper => 'Pick a feeling from the road';
+
+  @override
+  String get postcardWhisperNone => 'None';
+
+  @override
+  String get onboardingThreePanelDesk => 'Desk';
+
+  @override
+  String get onboardingThreePanelWindow => 'Window';
+
+  @override
+  String get onboardingThreePanelEarth => 'Earth';
 }

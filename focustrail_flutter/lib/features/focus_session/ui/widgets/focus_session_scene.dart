@@ -5,6 +5,8 @@ import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/roam_session_spec.dart';
 import '../../../../domain/models/route.dart';
 import '../../../../domain/models/user_settings.dart';
+import '../../../../domain/models/world_now.dart';
+import '../../../../domain/services/world_now_engine.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../shared/l10n/roam_place_copy.dart';
 import '../../../../shared/map/focus_extras.dart';
@@ -20,6 +22,13 @@ import 'focus_session_top_strip.dart';
 ///
 /// 地图统一走 [TrailMap] 的 `focus` 模式（与探索页同引擎），不再有 WebView
 /// 真 3D 与原生两条路径（2026-12-21 架构收敛）。
+Color? _hexColor(String raw) {
+  final String hex = raw.replaceFirst('#', '');
+  if (hex.length != 6) return null;
+  final int? value = int.tryParse(hex, radix: 16);
+  return value == null ? null : Color(0xFF000000 | value);
+}
+
 class FocusSessionScene extends StatelessWidget {
   const FocusSessionScene({
     super.key,
@@ -69,6 +78,24 @@ class FocusSessionScene extends StatelessWidget {
     final String placeName = isRoam
         ? roamPlaceCopy(l10n, roamSpec!.place).name
         : route.name;
+    Color? skyTop;
+    Color? skyBottom;
+    if (!isRoam && catalog.worldNow.places.isNotEmpty) {
+      final List<WorldPlace> routePlaces = catalog.worldNow.routePlacesFor(
+        route.id,
+      );
+      final WorldPlace place = routePlaces.isNotEmpty
+          ? routePlaces.last
+          : catalog.worldNow.worldPlaces.first;
+      final WorldNowEngine engine = WorldNowEngine(catalog: catalog);
+      final DateTime local = engine.localTimeAt(place, DateTime.now());
+      final String daypart = engine.daypartForHour(local.hour);
+      final WorldPalette? palette = place.palette[daypart];
+      if (palette != null) {
+        skyTop = _hexColor(palette.skyTop);
+        skyBottom = _hexColor(palette.skyBottom);
+      }
+    }
     return Stack(
       children: <Widget>[
         Positioned.fill(
@@ -117,7 +144,7 @@ class FocusSessionScene extends StatelessWidget {
                 FocusSessionSheet(
                   taskLine: presentation.taskLine,
                   timerText: presentation.timerText,
-                  whisper: null,
+                  whisper: presentation.journeyWhisper?.text,
                   progressPct: presentation.progressPct,
                   sessionMeters: presentation.sessionMeters,
                   remainingMeters: presentation.remainingMeters,
@@ -126,6 +153,8 @@ class FocusSessionScene extends StatelessWidget {
                   onEnd: onEnd,
                   bottomInset: bottomInset,
                   tokens: tokens,
+                  skyTop: skyTop,
+                  skyBottom: skyBottom,
                   partyPanel: partyPanel,
                   roam: isRoam,
                 ),

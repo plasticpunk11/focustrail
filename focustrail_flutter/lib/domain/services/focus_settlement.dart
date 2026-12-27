@@ -2,6 +2,7 @@ import '../../domain/support/date_key.dart';
 import '../models/enums.dart';
 import '../models/focus_session.dart';
 import '../models/journal_entry.dart';
+import '../models/journey_whisper.dart';
 import '../models/roam_session.dart';
 import '../models/route.dart';
 import '../models/settlement_result.dart';
@@ -151,6 +152,9 @@ FocusSettlementComputation computeFocusSettlement({
       justFinished: numbers.justFinished,
       overflowMeters: numbers.overflowMeters,
       roamSession: roamSession,
+      journeyWhispers: List<JourneyWhisper>.unmodifiable(
+        request.journeyWhispers,
+      ),
     ),
   );
 }

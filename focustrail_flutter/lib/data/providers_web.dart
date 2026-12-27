@@ -20,16 +20,20 @@ import '../domain/models/roam_catalog.dart';
 import '../domain/models/route.dart';
 import '../domain/models/trek.dart';
 import '../domain/models/user_settings.dart';
+import '../domain/services/aspiration_store.dart';
 import '../domain/services/focus_store.dart';
+import '../domain/services/future_letter_store.dart';
 import '../domain/services/journal_store.dart';
 import '../domain/services/plan_occurrence_store.dart';
 import '../domain/services/trek_progress_engine.dart';
+import '../domain/services/world_postcard_store.dart';
 import '../domain/support/date_key.dart';
 import 'repositories/catalog_repository.dart';
 import 'repositories/roam_repository.dart';
 import 'store/web_focus_store.dart';
 import 'store/web_memory_journal_store.dart';
 import 'store/web_memory_state.dart';
+import 'store/web_memory_world_now_stores.dart';
 import 'store/web_plan_occurrence_store.dart';
 
 export 'content/route_search_index.dart'
@@ -143,6 +147,15 @@ final StreamProvider<List<FocusSession>> sessionsProvider =
     StreamProvider<List<FocusSession>>(
       (ref) => ref.watch(focusStoreProvider).watchSessions(),
     );
+
+final Provider<AspirationStore> aspirationStoreProvider =
+    Provider<AspirationStore>((ref) => WebMemoryAspirationStore());
+
+final Provider<FutureLetterStore> futureLetterStoreProvider =
+    Provider<FutureLetterStore>((ref) => WebMemoryFutureLetterStore());
+
+final Provider<WorldPostcardStore> worldPostcardStoreProvider =
+    Provider<WorldPostcardStore>((ref) => WebMemoryWorldPostcardStore());
 
 final Provider<JournalStore> journalStoreProvider = Provider<JournalStore>(
   (ref) => WebMemoryJournalStore(),

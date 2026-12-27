@@ -8693,6 +8693,2302 @@ class RoamSessionsCompanion extends UpdateCompanion<RoamSessionRow> {
   }
 }
 
+class $AspirationsTable extends Aspirations
+    with TableInfo<$AspirationsTable, AspirationRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AspirationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _placeIdMeta = const VerificationMeta(
+    'placeId',
+  );
+  @override
+  late final GeneratedColumn<String> placeId = GeneratedColumn<String>(
+    'place_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _countryCodeMeta = const VerificationMeta(
+    'countryCode',
+  );
+  @override
+  late final GeneratedColumn<String> countryCode = GeneratedColumn<String>(
+    'country_code',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _latMeta = const VerificationMeta('lat');
+  @override
+  late final GeneratedColumn<double> lat = GeneratedColumn<double>(
+    'lat',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lngMeta = const VerificationMeta('lng');
+  @override
+  late final GeneratedColumn<double> lng = GeneratedColumn<double>(
+    'lng',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _utcOffsetMinutesMeta = const VerificationMeta(
+    'utcOffsetMinutes',
+  );
+  @override
+  late final GeneratedColumn<int> utcOffsetMinutes = GeneratedColumn<int>(
+    'utc_offset_minutes',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _targetDateMeta = const VerificationMeta(
+    'targetDate',
+  );
+  @override
+  late final GeneratedColumn<String> targetDate = GeneratedColumn<String>(
+    'target_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _targetKmMeta = const VerificationMeta(
+    'targetKm',
+  );
+  @override
+  late final GeneratedColumn<double> targetKm = GeneratedColumn<double>(
+    'target_km',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _targetFocusMinutesMeta =
+      const VerificationMeta('targetFocusMinutes');
+  @override
+  late final GeneratedColumn<int> targetFocusMinutes = GeneratedColumn<int>(
+    'target_focus_minutes',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _baselineKmMeta = const VerificationMeta(
+    'baselineKm',
+  );
+  @override
+  late final GeneratedColumn<double> baselineKm = GeneratedColumn<double>(
+    'baseline_km',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _baselineFocusMinutesMeta =
+      const VerificationMeta('baselineFocusMinutes');
+  @override
+  late final GeneratedColumn<double> baselineFocusMinutes =
+      GeneratedColumn<double>(
+        'baseline_focus_minutes',
+        aliasedName,
+        false,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(0),
+      );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('active'),
+  );
+  static const VerificationMeta _achievedAtMeta = const VerificationMeta(
+    'achievedAt',
+  );
+  @override
+  late final GeneratedColumn<String> achievedAt = GeneratedColumn<String>(
+    'achieved_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _photoPathMeta = const VerificationMeta(
+    'photoPath',
+  );
+  @override
+  late final GeneratedColumn<String> photoPath = GeneratedColumn<String>(
+    'photo_path',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<String> createdAt = GeneratedColumn<String>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAt = GeneratedColumn<String>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    kind,
+    title,
+    placeId,
+    countryCode,
+    lat,
+    lng,
+    utcOffsetMinutes,
+    note,
+    targetDate,
+    targetKm,
+    targetFocusMinutes,
+    baselineKm,
+    baselineFocusMinutes,
+    status,
+    achievedAt,
+    photoPath,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'aspirations';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AspirationRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('place_id')) {
+      context.handle(
+        _placeIdMeta,
+        placeId.isAcceptableOrUnknown(data['place_id']!, _placeIdMeta),
+      );
+    }
+    if (data.containsKey('country_code')) {
+      context.handle(
+        _countryCodeMeta,
+        countryCode.isAcceptableOrUnknown(
+          data['country_code']!,
+          _countryCodeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('lat')) {
+      context.handle(
+        _latMeta,
+        lat.isAcceptableOrUnknown(data['lat']!, _latMeta),
+      );
+    }
+    if (data.containsKey('lng')) {
+      context.handle(
+        _lngMeta,
+        lng.isAcceptableOrUnknown(data['lng']!, _lngMeta),
+      );
+    }
+    if (data.containsKey('utc_offset_minutes')) {
+      context.handle(
+        _utcOffsetMinutesMeta,
+        utcOffsetMinutes.isAcceptableOrUnknown(
+          data['utc_offset_minutes']!,
+          _utcOffsetMinutesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('target_date')) {
+      context.handle(
+        _targetDateMeta,
+        targetDate.isAcceptableOrUnknown(data['target_date']!, _targetDateMeta),
+      );
+    }
+    if (data.containsKey('target_km')) {
+      context.handle(
+        _targetKmMeta,
+        targetKm.isAcceptableOrUnknown(data['target_km']!, _targetKmMeta),
+      );
+    }
+    if (data.containsKey('target_focus_minutes')) {
+      context.handle(
+        _targetFocusMinutesMeta,
+        targetFocusMinutes.isAcceptableOrUnknown(
+          data['target_focus_minutes']!,
+          _targetFocusMinutesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('baseline_km')) {
+      context.handle(
+        _baselineKmMeta,
+        baselineKm.isAcceptableOrUnknown(data['baseline_km']!, _baselineKmMeta),
+      );
+    }
+    if (data.containsKey('baseline_focus_minutes')) {
+      context.handle(
+        _baselineFocusMinutesMeta,
+        baselineFocusMinutes.isAcceptableOrUnknown(
+          data['baseline_focus_minutes']!,
+          _baselineFocusMinutesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('achieved_at')) {
+      context.handle(
+        _achievedAtMeta,
+        achievedAt.isAcceptableOrUnknown(data['achieved_at']!, _achievedAtMeta),
+      );
+    }
+    if (data.containsKey('photo_path')) {
+      context.handle(
+        _photoPathMeta,
+        photoPath.isAcceptableOrUnknown(data['photo_path']!, _photoPathMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AspirationRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AspirationRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      placeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}place_id'],
+      ),
+      countryCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}country_code'],
+      ),
+      lat: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}lat'],
+      ),
+      lng: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}lng'],
+      ),
+      utcOffsetMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}utc_offset_minutes'],
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      targetDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target_date'],
+      ),
+      targetKm: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}target_km'],
+      ),
+      targetFocusMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}target_focus_minutes'],
+      ),
+      baselineKm: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}baseline_km'],
+      )!,
+      baselineFocusMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}baseline_focus_minutes'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      achievedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}achieved_at'],
+      ),
+      photoPath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}photo_path'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $AspirationsTable createAlias(String alias) {
+    return $AspirationsTable(attachedDatabase, alias);
+  }
+}
+
+class AspirationRow extends DataClass implements Insertable<AspirationRow> {
+  final String id;
+  final String kind;
+  final String title;
+  final String? placeId;
+  final String? countryCode;
+  final double? lat;
+  final double? lng;
+  final int? utcOffsetMinutes;
+  final String? note;
+  final String? targetDate;
+  final double? targetKm;
+  final int? targetFocusMinutes;
+  final double baselineKm;
+  final double baselineFocusMinutes;
+  final String status;
+  final String? achievedAt;
+  final String? photoPath;
+  final String createdAt;
+  final String updatedAt;
+  const AspirationRow({
+    required this.id,
+    required this.kind,
+    required this.title,
+    this.placeId,
+    this.countryCode,
+    this.lat,
+    this.lng,
+    this.utcOffsetMinutes,
+    this.note,
+    this.targetDate,
+    this.targetKm,
+    this.targetFocusMinutes,
+    required this.baselineKm,
+    required this.baselineFocusMinutes,
+    required this.status,
+    this.achievedAt,
+    this.photoPath,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['kind'] = Variable<String>(kind);
+    map['title'] = Variable<String>(title);
+    if (!nullToAbsent || placeId != null) {
+      map['place_id'] = Variable<String>(placeId);
+    }
+    if (!nullToAbsent || countryCode != null) {
+      map['country_code'] = Variable<String>(countryCode);
+    }
+    if (!nullToAbsent || lat != null) {
+      map['lat'] = Variable<double>(lat);
+    }
+    if (!nullToAbsent || lng != null) {
+      map['lng'] = Variable<double>(lng);
+    }
+    if (!nullToAbsent || utcOffsetMinutes != null) {
+      map['utc_offset_minutes'] = Variable<int>(utcOffsetMinutes);
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    if (!nullToAbsent || targetDate != null) {
+      map['target_date'] = Variable<String>(targetDate);
+    }
+    if (!nullToAbsent || targetKm != null) {
+      map['target_km'] = Variable<double>(targetKm);
+    }
+    if (!nullToAbsent || targetFocusMinutes != null) {
+      map['target_focus_minutes'] = Variable<int>(targetFocusMinutes);
+    }
+    map['baseline_km'] = Variable<double>(baselineKm);
+    map['baseline_focus_minutes'] = Variable<double>(baselineFocusMinutes);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || achievedAt != null) {
+      map['achieved_at'] = Variable<String>(achievedAt);
+    }
+    if (!nullToAbsent || photoPath != null) {
+      map['photo_path'] = Variable<String>(photoPath);
+    }
+    map['created_at'] = Variable<String>(createdAt);
+    map['updated_at'] = Variable<String>(updatedAt);
+    return map;
+  }
+
+  AspirationsCompanion toCompanion(bool nullToAbsent) {
+    return AspirationsCompanion(
+      id: Value(id),
+      kind: Value(kind),
+      title: Value(title),
+      placeId: placeId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(placeId),
+      countryCode: countryCode == null && nullToAbsent
+          ? const Value.absent()
+          : Value(countryCode),
+      lat: lat == null && nullToAbsent ? const Value.absent() : Value(lat),
+      lng: lng == null && nullToAbsent ? const Value.absent() : Value(lng),
+      utcOffsetMinutes: utcOffsetMinutes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(utcOffsetMinutes),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      targetDate: targetDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetDate),
+      targetKm: targetKm == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetKm),
+      targetFocusMinutes: targetFocusMinutes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetFocusMinutes),
+      baselineKm: Value(baselineKm),
+      baselineFocusMinutes: Value(baselineFocusMinutes),
+      status: Value(status),
+      achievedAt: achievedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(achievedAt),
+      photoPath: photoPath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(photoPath),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory AspirationRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AspirationRow(
+      id: serializer.fromJson<String>(json['id']),
+      kind: serializer.fromJson<String>(json['kind']),
+      title: serializer.fromJson<String>(json['title']),
+      placeId: serializer.fromJson<String?>(json['placeId']),
+      countryCode: serializer.fromJson<String?>(json['countryCode']),
+      lat: serializer.fromJson<double?>(json['lat']),
+      lng: serializer.fromJson<double?>(json['lng']),
+      utcOffsetMinutes: serializer.fromJson<int?>(json['utcOffsetMinutes']),
+      note: serializer.fromJson<String?>(json['note']),
+      targetDate: serializer.fromJson<String?>(json['targetDate']),
+      targetKm: serializer.fromJson<double?>(json['targetKm']),
+      targetFocusMinutes: serializer.fromJson<int?>(json['targetFocusMinutes']),
+      baselineKm: serializer.fromJson<double>(json['baselineKm']),
+      baselineFocusMinutes: serializer.fromJson<double>(
+        json['baselineFocusMinutes'],
+      ),
+      status: serializer.fromJson<String>(json['status']),
+      achievedAt: serializer.fromJson<String?>(json['achievedAt']),
+      photoPath: serializer.fromJson<String?>(json['photoPath']),
+      createdAt: serializer.fromJson<String>(json['createdAt']),
+      updatedAt: serializer.fromJson<String>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'kind': serializer.toJson<String>(kind),
+      'title': serializer.toJson<String>(title),
+      'placeId': serializer.toJson<String?>(placeId),
+      'countryCode': serializer.toJson<String?>(countryCode),
+      'lat': serializer.toJson<double?>(lat),
+      'lng': serializer.toJson<double?>(lng),
+      'utcOffsetMinutes': serializer.toJson<int?>(utcOffsetMinutes),
+      'note': serializer.toJson<String?>(note),
+      'targetDate': serializer.toJson<String?>(targetDate),
+      'targetKm': serializer.toJson<double?>(targetKm),
+      'targetFocusMinutes': serializer.toJson<int?>(targetFocusMinutes),
+      'baselineKm': serializer.toJson<double>(baselineKm),
+      'baselineFocusMinutes': serializer.toJson<double>(baselineFocusMinutes),
+      'status': serializer.toJson<String>(status),
+      'achievedAt': serializer.toJson<String?>(achievedAt),
+      'photoPath': serializer.toJson<String?>(photoPath),
+      'createdAt': serializer.toJson<String>(createdAt),
+      'updatedAt': serializer.toJson<String>(updatedAt),
+    };
+  }
+
+  AspirationRow copyWith({
+    String? id,
+    String? kind,
+    String? title,
+    Value<String?> placeId = const Value.absent(),
+    Value<String?> countryCode = const Value.absent(),
+    Value<double?> lat = const Value.absent(),
+    Value<double?> lng = const Value.absent(),
+    Value<int?> utcOffsetMinutes = const Value.absent(),
+    Value<String?> note = const Value.absent(),
+    Value<String?> targetDate = const Value.absent(),
+    Value<double?> targetKm = const Value.absent(),
+    Value<int?> targetFocusMinutes = const Value.absent(),
+    double? baselineKm,
+    double? baselineFocusMinutes,
+    String? status,
+    Value<String?> achievedAt = const Value.absent(),
+    Value<String?> photoPath = const Value.absent(),
+    String? createdAt,
+    String? updatedAt,
+  }) => AspirationRow(
+    id: id ?? this.id,
+    kind: kind ?? this.kind,
+    title: title ?? this.title,
+    placeId: placeId.present ? placeId.value : this.placeId,
+    countryCode: countryCode.present ? countryCode.value : this.countryCode,
+    lat: lat.present ? lat.value : this.lat,
+    lng: lng.present ? lng.value : this.lng,
+    utcOffsetMinutes: utcOffsetMinutes.present
+        ? utcOffsetMinutes.value
+        : this.utcOffsetMinutes,
+    note: note.present ? note.value : this.note,
+    targetDate: targetDate.present ? targetDate.value : this.targetDate,
+    targetKm: targetKm.present ? targetKm.value : this.targetKm,
+    targetFocusMinutes: targetFocusMinutes.present
+        ? targetFocusMinutes.value
+        : this.targetFocusMinutes,
+    baselineKm: baselineKm ?? this.baselineKm,
+    baselineFocusMinutes: baselineFocusMinutes ?? this.baselineFocusMinutes,
+    status: status ?? this.status,
+    achievedAt: achievedAt.present ? achievedAt.value : this.achievedAt,
+    photoPath: photoPath.present ? photoPath.value : this.photoPath,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  AspirationRow copyWithCompanion(AspirationsCompanion data) {
+    return AspirationRow(
+      id: data.id.present ? data.id.value : this.id,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      title: data.title.present ? data.title.value : this.title,
+      placeId: data.placeId.present ? data.placeId.value : this.placeId,
+      countryCode: data.countryCode.present
+          ? data.countryCode.value
+          : this.countryCode,
+      lat: data.lat.present ? data.lat.value : this.lat,
+      lng: data.lng.present ? data.lng.value : this.lng,
+      utcOffsetMinutes: data.utcOffsetMinutes.present
+          ? data.utcOffsetMinutes.value
+          : this.utcOffsetMinutes,
+      note: data.note.present ? data.note.value : this.note,
+      targetDate: data.targetDate.present
+          ? data.targetDate.value
+          : this.targetDate,
+      targetKm: data.targetKm.present ? data.targetKm.value : this.targetKm,
+      targetFocusMinutes: data.targetFocusMinutes.present
+          ? data.targetFocusMinutes.value
+          : this.targetFocusMinutes,
+      baselineKm: data.baselineKm.present
+          ? data.baselineKm.value
+          : this.baselineKm,
+      baselineFocusMinutes: data.baselineFocusMinutes.present
+          ? data.baselineFocusMinutes.value
+          : this.baselineFocusMinutes,
+      status: data.status.present ? data.status.value : this.status,
+      achievedAt: data.achievedAt.present
+          ? data.achievedAt.value
+          : this.achievedAt,
+      photoPath: data.photoPath.present ? data.photoPath.value : this.photoPath,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AspirationRow(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('title: $title, ')
+          ..write('placeId: $placeId, ')
+          ..write('countryCode: $countryCode, ')
+          ..write('lat: $lat, ')
+          ..write('lng: $lng, ')
+          ..write('utcOffsetMinutes: $utcOffsetMinutes, ')
+          ..write('note: $note, ')
+          ..write('targetDate: $targetDate, ')
+          ..write('targetKm: $targetKm, ')
+          ..write('targetFocusMinutes: $targetFocusMinutes, ')
+          ..write('baselineKm: $baselineKm, ')
+          ..write('baselineFocusMinutes: $baselineFocusMinutes, ')
+          ..write('status: $status, ')
+          ..write('achievedAt: $achievedAt, ')
+          ..write('photoPath: $photoPath, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    kind,
+    title,
+    placeId,
+    countryCode,
+    lat,
+    lng,
+    utcOffsetMinutes,
+    note,
+    targetDate,
+    targetKm,
+    targetFocusMinutes,
+    baselineKm,
+    baselineFocusMinutes,
+    status,
+    achievedAt,
+    photoPath,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AspirationRow &&
+          other.id == this.id &&
+          other.kind == this.kind &&
+          other.title == this.title &&
+          other.placeId == this.placeId &&
+          other.countryCode == this.countryCode &&
+          other.lat == this.lat &&
+          other.lng == this.lng &&
+          other.utcOffsetMinutes == this.utcOffsetMinutes &&
+          other.note == this.note &&
+          other.targetDate == this.targetDate &&
+          other.targetKm == this.targetKm &&
+          other.targetFocusMinutes == this.targetFocusMinutes &&
+          other.baselineKm == this.baselineKm &&
+          other.baselineFocusMinutes == this.baselineFocusMinutes &&
+          other.status == this.status &&
+          other.achievedAt == this.achievedAt &&
+          other.photoPath == this.photoPath &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class AspirationsCompanion extends UpdateCompanion<AspirationRow> {
+  final Value<String> id;
+  final Value<String> kind;
+  final Value<String> title;
+  final Value<String?> placeId;
+  final Value<String?> countryCode;
+  final Value<double?> lat;
+  final Value<double?> lng;
+  final Value<int?> utcOffsetMinutes;
+  final Value<String?> note;
+  final Value<String?> targetDate;
+  final Value<double?> targetKm;
+  final Value<int?> targetFocusMinutes;
+  final Value<double> baselineKm;
+  final Value<double> baselineFocusMinutes;
+  final Value<String> status;
+  final Value<String?> achievedAt;
+  final Value<String?> photoPath;
+  final Value<String> createdAt;
+  final Value<String> updatedAt;
+  final Value<int> rowid;
+  const AspirationsCompanion({
+    this.id = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.title = const Value.absent(),
+    this.placeId = const Value.absent(),
+    this.countryCode = const Value.absent(),
+    this.lat = const Value.absent(),
+    this.lng = const Value.absent(),
+    this.utcOffsetMinutes = const Value.absent(),
+    this.note = const Value.absent(),
+    this.targetDate = const Value.absent(),
+    this.targetKm = const Value.absent(),
+    this.targetFocusMinutes = const Value.absent(),
+    this.baselineKm = const Value.absent(),
+    this.baselineFocusMinutes = const Value.absent(),
+    this.status = const Value.absent(),
+    this.achievedAt = const Value.absent(),
+    this.photoPath = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AspirationsCompanion.insert({
+    required String id,
+    required String kind,
+    required String title,
+    this.placeId = const Value.absent(),
+    this.countryCode = const Value.absent(),
+    this.lat = const Value.absent(),
+    this.lng = const Value.absent(),
+    this.utcOffsetMinutes = const Value.absent(),
+    this.note = const Value.absent(),
+    this.targetDate = const Value.absent(),
+    this.targetKm = const Value.absent(),
+    this.targetFocusMinutes = const Value.absent(),
+    this.baselineKm = const Value.absent(),
+    this.baselineFocusMinutes = const Value.absent(),
+    this.status = const Value.absent(),
+    this.achievedAt = const Value.absent(),
+    this.photoPath = const Value.absent(),
+    required String createdAt,
+    required String updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       kind = Value(kind),
+       title = Value(title),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<AspirationRow> custom({
+    Expression<String>? id,
+    Expression<String>? kind,
+    Expression<String>? title,
+    Expression<String>? placeId,
+    Expression<String>? countryCode,
+    Expression<double>? lat,
+    Expression<double>? lng,
+    Expression<int>? utcOffsetMinutes,
+    Expression<String>? note,
+    Expression<String>? targetDate,
+    Expression<double>? targetKm,
+    Expression<int>? targetFocusMinutes,
+    Expression<double>? baselineKm,
+    Expression<double>? baselineFocusMinutes,
+    Expression<String>? status,
+    Expression<String>? achievedAt,
+    Expression<String>? photoPath,
+    Expression<String>? createdAt,
+    Expression<String>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (title != null) 'title': title,
+      if (placeId != null) 'place_id': placeId,
+      if (countryCode != null) 'country_code': countryCode,
+      if (lat != null) 'lat': lat,
+      if (lng != null) 'lng': lng,
+      if (utcOffsetMinutes != null) 'utc_offset_minutes': utcOffsetMinutes,
+      if (note != null) 'note': note,
+      if (targetDate != null) 'target_date': targetDate,
+      if (targetKm != null) 'target_km': targetKm,
+      if (targetFocusMinutes != null)
+        'target_focus_minutes': targetFocusMinutes,
+      if (baselineKm != null) 'baseline_km': baselineKm,
+      if (baselineFocusMinutes != null)
+        'baseline_focus_minutes': baselineFocusMinutes,
+      if (status != null) 'status': status,
+      if (achievedAt != null) 'achieved_at': achievedAt,
+      if (photoPath != null) 'photo_path': photoPath,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AspirationsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? kind,
+    Value<String>? title,
+    Value<String?>? placeId,
+    Value<String?>? countryCode,
+    Value<double?>? lat,
+    Value<double?>? lng,
+    Value<int?>? utcOffsetMinutes,
+    Value<String?>? note,
+    Value<String?>? targetDate,
+    Value<double?>? targetKm,
+    Value<int?>? targetFocusMinutes,
+    Value<double>? baselineKm,
+    Value<double>? baselineFocusMinutes,
+    Value<String>? status,
+    Value<String?>? achievedAt,
+    Value<String?>? photoPath,
+    Value<String>? createdAt,
+    Value<String>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return AspirationsCompanion(
+      id: id ?? this.id,
+      kind: kind ?? this.kind,
+      title: title ?? this.title,
+      placeId: placeId ?? this.placeId,
+      countryCode: countryCode ?? this.countryCode,
+      lat: lat ?? this.lat,
+      lng: lng ?? this.lng,
+      utcOffsetMinutes: utcOffsetMinutes ?? this.utcOffsetMinutes,
+      note: note ?? this.note,
+      targetDate: targetDate ?? this.targetDate,
+      targetKm: targetKm ?? this.targetKm,
+      targetFocusMinutes: targetFocusMinutes ?? this.targetFocusMinutes,
+      baselineKm: baselineKm ?? this.baselineKm,
+      baselineFocusMinutes: baselineFocusMinutes ?? this.baselineFocusMinutes,
+      status: status ?? this.status,
+      achievedAt: achievedAt ?? this.achievedAt,
+      photoPath: photoPath ?? this.photoPath,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (placeId.present) {
+      map['place_id'] = Variable<String>(placeId.value);
+    }
+    if (countryCode.present) {
+      map['country_code'] = Variable<String>(countryCode.value);
+    }
+    if (lat.present) {
+      map['lat'] = Variable<double>(lat.value);
+    }
+    if (lng.present) {
+      map['lng'] = Variable<double>(lng.value);
+    }
+    if (utcOffsetMinutes.present) {
+      map['utc_offset_minutes'] = Variable<int>(utcOffsetMinutes.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (targetDate.present) {
+      map['target_date'] = Variable<String>(targetDate.value);
+    }
+    if (targetKm.present) {
+      map['target_km'] = Variable<double>(targetKm.value);
+    }
+    if (targetFocusMinutes.present) {
+      map['target_focus_minutes'] = Variable<int>(targetFocusMinutes.value);
+    }
+    if (baselineKm.present) {
+      map['baseline_km'] = Variable<double>(baselineKm.value);
+    }
+    if (baselineFocusMinutes.present) {
+      map['baseline_focus_minutes'] = Variable<double>(
+        baselineFocusMinutes.value,
+      );
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (achievedAt.present) {
+      map['achieved_at'] = Variable<String>(achievedAt.value);
+    }
+    if (photoPath.present) {
+      map['photo_path'] = Variable<String>(photoPath.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AspirationsCompanion(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('title: $title, ')
+          ..write('placeId: $placeId, ')
+          ..write('countryCode: $countryCode, ')
+          ..write('lat: $lat, ')
+          ..write('lng: $lng, ')
+          ..write('utcOffsetMinutes: $utcOffsetMinutes, ')
+          ..write('note: $note, ')
+          ..write('targetDate: $targetDate, ')
+          ..write('targetKm: $targetKm, ')
+          ..write('targetFocusMinutes: $targetFocusMinutes, ')
+          ..write('baselineKm: $baselineKm, ')
+          ..write('baselineFocusMinutes: $baselineFocusMinutes, ')
+          ..write('status: $status, ')
+          ..write('achievedAt: $achievedAt, ')
+          ..write('photoPath: $photoPath, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FutureLettersTable extends FutureLetters
+    with TableInfo<$FutureLettersTable, FutureLetterRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FutureLettersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _aspirationIdMeta = const VerificationMeta(
+    'aspirationId',
+  );
+  @override
+  late final GeneratedColumn<String> aspirationId = GeneratedColumn<String>(
+    'aspiration_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _routeIdMeta = const VerificationMeta(
+    'routeId',
+  );
+  @override
+  late final GeneratedColumn<String> routeId = GeneratedColumn<String>(
+    'route_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _bodyMeta = const VerificationMeta('body');
+  @override
+  late final GeneratedColumn<String> body = GeneratedColumn<String>(
+    'body',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<String> createdAt = GeneratedColumn<String>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deliverAtMeta = const VerificationMeta(
+    'deliverAt',
+  );
+  @override
+  late final GeneratedColumn<String> deliverAt = GeneratedColumn<String>(
+    'deliver_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _openedAtMeta = const VerificationMeta(
+    'openedAt',
+  );
+  @override
+  late final GeneratedColumn<String> openedAt = GeneratedColumn<String>(
+    'opened_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    aspirationId,
+    routeId,
+    body,
+    createdAt,
+    deliverAt,
+    openedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'future_letters';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FutureLetterRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('aspiration_id')) {
+      context.handle(
+        _aspirationIdMeta,
+        aspirationId.isAcceptableOrUnknown(
+          data['aspiration_id']!,
+          _aspirationIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('route_id')) {
+      context.handle(
+        _routeIdMeta,
+        routeId.isAcceptableOrUnknown(data['route_id']!, _routeIdMeta),
+      );
+    }
+    if (data.containsKey('body')) {
+      context.handle(
+        _bodyMeta,
+        body.isAcceptableOrUnknown(data['body']!, _bodyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bodyMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('deliver_at')) {
+      context.handle(
+        _deliverAtMeta,
+        deliverAt.isAcceptableOrUnknown(data['deliver_at']!, _deliverAtMeta),
+      );
+    }
+    if (data.containsKey('opened_at')) {
+      context.handle(
+        _openedAtMeta,
+        openedAt.isAcceptableOrUnknown(data['opened_at']!, _openedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  FutureLetterRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FutureLetterRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      aspirationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}aspiration_id'],
+      ),
+      routeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}route_id'],
+      ),
+      body: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}body'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      )!,
+      deliverAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deliver_at'],
+      ),
+      openedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}opened_at'],
+      ),
+    );
+  }
+
+  @override
+  $FutureLettersTable createAlias(String alias) {
+    return $FutureLettersTable(attachedDatabase, alias);
+  }
+}
+
+class FutureLetterRow extends DataClass implements Insertable<FutureLetterRow> {
+  final String id;
+  final String? aspirationId;
+  final String? routeId;
+  final String body;
+  final String createdAt;
+  final String? deliverAt;
+  final String? openedAt;
+  const FutureLetterRow({
+    required this.id,
+    this.aspirationId,
+    this.routeId,
+    required this.body,
+    required this.createdAt,
+    this.deliverAt,
+    this.openedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    if (!nullToAbsent || aspirationId != null) {
+      map['aspiration_id'] = Variable<String>(aspirationId);
+    }
+    if (!nullToAbsent || routeId != null) {
+      map['route_id'] = Variable<String>(routeId);
+    }
+    map['body'] = Variable<String>(body);
+    map['created_at'] = Variable<String>(createdAt);
+    if (!nullToAbsent || deliverAt != null) {
+      map['deliver_at'] = Variable<String>(deliverAt);
+    }
+    if (!nullToAbsent || openedAt != null) {
+      map['opened_at'] = Variable<String>(openedAt);
+    }
+    return map;
+  }
+
+  FutureLettersCompanion toCompanion(bool nullToAbsent) {
+    return FutureLettersCompanion(
+      id: Value(id),
+      aspirationId: aspirationId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(aspirationId),
+      routeId: routeId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(routeId),
+      body: Value(body),
+      createdAt: Value(createdAt),
+      deliverAt: deliverAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deliverAt),
+      openedAt: openedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(openedAt),
+    );
+  }
+
+  factory FutureLetterRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FutureLetterRow(
+      id: serializer.fromJson<String>(json['id']),
+      aspirationId: serializer.fromJson<String?>(json['aspirationId']),
+      routeId: serializer.fromJson<String?>(json['routeId']),
+      body: serializer.fromJson<String>(json['body']),
+      createdAt: serializer.fromJson<String>(json['createdAt']),
+      deliverAt: serializer.fromJson<String?>(json['deliverAt']),
+      openedAt: serializer.fromJson<String?>(json['openedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'aspirationId': serializer.toJson<String?>(aspirationId),
+      'routeId': serializer.toJson<String?>(routeId),
+      'body': serializer.toJson<String>(body),
+      'createdAt': serializer.toJson<String>(createdAt),
+      'deliverAt': serializer.toJson<String?>(deliverAt),
+      'openedAt': serializer.toJson<String?>(openedAt),
+    };
+  }
+
+  FutureLetterRow copyWith({
+    String? id,
+    Value<String?> aspirationId = const Value.absent(),
+    Value<String?> routeId = const Value.absent(),
+    String? body,
+    String? createdAt,
+    Value<String?> deliverAt = const Value.absent(),
+    Value<String?> openedAt = const Value.absent(),
+  }) => FutureLetterRow(
+    id: id ?? this.id,
+    aspirationId: aspirationId.present ? aspirationId.value : this.aspirationId,
+    routeId: routeId.present ? routeId.value : this.routeId,
+    body: body ?? this.body,
+    createdAt: createdAt ?? this.createdAt,
+    deliverAt: deliverAt.present ? deliverAt.value : this.deliverAt,
+    openedAt: openedAt.present ? openedAt.value : this.openedAt,
+  );
+  FutureLetterRow copyWithCompanion(FutureLettersCompanion data) {
+    return FutureLetterRow(
+      id: data.id.present ? data.id.value : this.id,
+      aspirationId: data.aspirationId.present
+          ? data.aspirationId.value
+          : this.aspirationId,
+      routeId: data.routeId.present ? data.routeId.value : this.routeId,
+      body: data.body.present ? data.body.value : this.body,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      deliverAt: data.deliverAt.present ? data.deliverAt.value : this.deliverAt,
+      openedAt: data.openedAt.present ? data.openedAt.value : this.openedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FutureLetterRow(')
+          ..write('id: $id, ')
+          ..write('aspirationId: $aspirationId, ')
+          ..write('routeId: $routeId, ')
+          ..write('body: $body, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('deliverAt: $deliverAt, ')
+          ..write('openedAt: $openedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    aspirationId,
+    routeId,
+    body,
+    createdAt,
+    deliverAt,
+    openedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FutureLetterRow &&
+          other.id == this.id &&
+          other.aspirationId == this.aspirationId &&
+          other.routeId == this.routeId &&
+          other.body == this.body &&
+          other.createdAt == this.createdAt &&
+          other.deliverAt == this.deliverAt &&
+          other.openedAt == this.openedAt);
+}
+
+class FutureLettersCompanion extends UpdateCompanion<FutureLetterRow> {
+  final Value<String> id;
+  final Value<String?> aspirationId;
+  final Value<String?> routeId;
+  final Value<String> body;
+  final Value<String> createdAt;
+  final Value<String?> deliverAt;
+  final Value<String?> openedAt;
+  final Value<int> rowid;
+  const FutureLettersCompanion({
+    this.id = const Value.absent(),
+    this.aspirationId = const Value.absent(),
+    this.routeId = const Value.absent(),
+    this.body = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.deliverAt = const Value.absent(),
+    this.openedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FutureLettersCompanion.insert({
+    required String id,
+    this.aspirationId = const Value.absent(),
+    this.routeId = const Value.absent(),
+    required String body,
+    required String createdAt,
+    this.deliverAt = const Value.absent(),
+    this.openedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       body = Value(body),
+       createdAt = Value(createdAt);
+  static Insertable<FutureLetterRow> custom({
+    Expression<String>? id,
+    Expression<String>? aspirationId,
+    Expression<String>? routeId,
+    Expression<String>? body,
+    Expression<String>? createdAt,
+    Expression<String>? deliverAt,
+    Expression<String>? openedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (aspirationId != null) 'aspiration_id': aspirationId,
+      if (routeId != null) 'route_id': routeId,
+      if (body != null) 'body': body,
+      if (createdAt != null) 'created_at': createdAt,
+      if (deliverAt != null) 'deliver_at': deliverAt,
+      if (openedAt != null) 'opened_at': openedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FutureLettersCompanion copyWith({
+    Value<String>? id,
+    Value<String?>? aspirationId,
+    Value<String?>? routeId,
+    Value<String>? body,
+    Value<String>? createdAt,
+    Value<String?>? deliverAt,
+    Value<String?>? openedAt,
+    Value<int>? rowid,
+  }) {
+    return FutureLettersCompanion(
+      id: id ?? this.id,
+      aspirationId: aspirationId ?? this.aspirationId,
+      routeId: routeId ?? this.routeId,
+      body: body ?? this.body,
+      createdAt: createdAt ?? this.createdAt,
+      deliverAt: deliverAt ?? this.deliverAt,
+      openedAt: openedAt ?? this.openedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (aspirationId.present) {
+      map['aspiration_id'] = Variable<String>(aspirationId.value);
+    }
+    if (routeId.present) {
+      map['route_id'] = Variable<String>(routeId.value);
+    }
+    if (body.present) {
+      map['body'] = Variable<String>(body.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (deliverAt.present) {
+      map['deliver_at'] = Variable<String>(deliverAt.value);
+    }
+    if (openedAt.present) {
+      map['opened_at'] = Variable<String>(openedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FutureLettersCompanion(')
+          ..write('id: $id, ')
+          ..write('aspirationId: $aspirationId, ')
+          ..write('routeId: $routeId, ')
+          ..write('body: $body, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('deliverAt: $deliverAt, ')
+          ..write('openedAt: $openedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $WorldPostcardsTable extends WorldPostcards
+    with TableInfo<$WorldPostcardsTable, WorldPostcardRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WorldPostcardsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _routeIdMeta = const VerificationMeta(
+    'routeId',
+  );
+  @override
+  late final GeneratedColumn<String> routeId = GeneratedColumn<String>(
+    'route_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _trekIdMeta = const VerificationMeta('trekId');
+  @override
+  late final GeneratedColumn<String> trekId = GeneratedColumn<String>(
+    'trek_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _completionCountMeta = const VerificationMeta(
+    'completionCount',
+  );
+  @override
+  late final GeneratedColumn<int> completionCount = GeneratedColumn<int>(
+    'completion_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _placeIdMeta = const VerificationMeta(
+    'placeId',
+  );
+  @override
+  late final GeneratedColumn<String> placeId = GeneratedColumn<String>(
+    'place_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _eventIdMeta = const VerificationMeta(
+    'eventId',
+  );
+  @override
+  late final GeneratedColumn<String> eventId = GeneratedColumn<String>(
+    'event_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _templateIdMeta = const VerificationMeta(
+    'templateId',
+  );
+  @override
+  late final GeneratedColumn<String> templateId = GeneratedColumn<String>(
+    'template_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _phraseIdMeta = const VerificationMeta(
+    'phraseId',
+  );
+  @override
+  late final GeneratedColumn<String> phraseId = GeneratedColumn<String>(
+    'phrase_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _effectiveSecondsMeta = const VerificationMeta(
+    'effectiveSeconds',
+  );
+  @override
+  late final GeneratedColumn<double> effectiveSeconds = GeneratedColumn<double>(
+    'effective_seconds',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _frontTextMeta = const VerificationMeta(
+    'frontText',
+  );
+  @override
+  late final GeneratedColumn<String> frontText = GeneratedColumn<String>(
+    'front_text',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<String> createdAt = GeneratedColumn<String>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _savedAtMeta = const VerificationMeta(
+    'savedAt',
+  );
+  @override
+  late final GeneratedColumn<String> savedAt = GeneratedColumn<String>(
+    'saved_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    routeId,
+    trekId,
+    completionCount,
+    placeId,
+    eventId,
+    templateId,
+    note,
+    phraseId,
+    effectiveSeconds,
+    frontText,
+    createdAt,
+    savedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'world_postcards';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WorldPostcardRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('route_id')) {
+      context.handle(
+        _routeIdMeta,
+        routeId.isAcceptableOrUnknown(data['route_id']!, _routeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_routeIdMeta);
+    }
+    if (data.containsKey('trek_id')) {
+      context.handle(
+        _trekIdMeta,
+        trekId.isAcceptableOrUnknown(data['trek_id']!, _trekIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_trekIdMeta);
+    }
+    if (data.containsKey('completion_count')) {
+      context.handle(
+        _completionCountMeta,
+        completionCount.isAcceptableOrUnknown(
+          data['completion_count']!,
+          _completionCountMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_completionCountMeta);
+    }
+    if (data.containsKey('place_id')) {
+      context.handle(
+        _placeIdMeta,
+        placeId.isAcceptableOrUnknown(data['place_id']!, _placeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_placeIdMeta);
+    }
+    if (data.containsKey('event_id')) {
+      context.handle(
+        _eventIdMeta,
+        eventId.isAcceptableOrUnknown(data['event_id']!, _eventIdMeta),
+      );
+    }
+    if (data.containsKey('template_id')) {
+      context.handle(
+        _templateIdMeta,
+        templateId.isAcceptableOrUnknown(data['template_id']!, _templateIdMeta),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('phrase_id')) {
+      context.handle(
+        _phraseIdMeta,
+        phraseId.isAcceptableOrUnknown(data['phrase_id']!, _phraseIdMeta),
+      );
+    }
+    if (data.containsKey('effective_seconds')) {
+      context.handle(
+        _effectiveSecondsMeta,
+        effectiveSeconds.isAcceptableOrUnknown(
+          data['effective_seconds']!,
+          _effectiveSecondsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('front_text')) {
+      context.handle(
+        _frontTextMeta,
+        frontText.isAcceptableOrUnknown(data['front_text']!, _frontTextMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('saved_at')) {
+      context.handle(
+        _savedAtMeta,
+        savedAt.isAcceptableOrUnknown(data['saved_at']!, _savedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  WorldPostcardRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WorldPostcardRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      routeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}route_id'],
+      )!,
+      trekId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}trek_id'],
+      )!,
+      completionCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}completion_count'],
+      )!,
+      placeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}place_id'],
+      )!,
+      eventId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}event_id'],
+      ),
+      templateId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}template_id'],
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      phraseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}phrase_id'],
+      ),
+      effectiveSeconds: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}effective_seconds'],
+      )!,
+      frontText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}front_text'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      )!,
+      savedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}saved_at'],
+      ),
+    );
+  }
+
+  @override
+  $WorldPostcardsTable createAlias(String alias) {
+    return $WorldPostcardsTable(attachedDatabase, alias);
+  }
+}
+
+class WorldPostcardRow extends DataClass
+    implements Insertable<WorldPostcardRow> {
+  final String id;
+  final String routeId;
+  final String trekId;
+  final int completionCount;
+  final String placeId;
+  final String? eventId;
+  final String? templateId;
+  final String? note;
+  final String? phraseId;
+  final double effectiveSeconds;
+  final String? frontText;
+  final String createdAt;
+  final String? savedAt;
+  const WorldPostcardRow({
+    required this.id,
+    required this.routeId,
+    required this.trekId,
+    required this.completionCount,
+    required this.placeId,
+    this.eventId,
+    this.templateId,
+    this.note,
+    this.phraseId,
+    required this.effectiveSeconds,
+    this.frontText,
+    required this.createdAt,
+    this.savedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['route_id'] = Variable<String>(routeId);
+    map['trek_id'] = Variable<String>(trekId);
+    map['completion_count'] = Variable<int>(completionCount);
+    map['place_id'] = Variable<String>(placeId);
+    if (!nullToAbsent || eventId != null) {
+      map['event_id'] = Variable<String>(eventId);
+    }
+    if (!nullToAbsent || templateId != null) {
+      map['template_id'] = Variable<String>(templateId);
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    if (!nullToAbsent || phraseId != null) {
+      map['phrase_id'] = Variable<String>(phraseId);
+    }
+    map['effective_seconds'] = Variable<double>(effectiveSeconds);
+    if (!nullToAbsent || frontText != null) {
+      map['front_text'] = Variable<String>(frontText);
+    }
+    map['created_at'] = Variable<String>(createdAt);
+    if (!nullToAbsent || savedAt != null) {
+      map['saved_at'] = Variable<String>(savedAt);
+    }
+    return map;
+  }
+
+  WorldPostcardsCompanion toCompanion(bool nullToAbsent) {
+    return WorldPostcardsCompanion(
+      id: Value(id),
+      routeId: Value(routeId),
+      trekId: Value(trekId),
+      completionCount: Value(completionCount),
+      placeId: Value(placeId),
+      eventId: eventId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(eventId),
+      templateId: templateId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(templateId),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      phraseId: phraseId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(phraseId),
+      effectiveSeconds: Value(effectiveSeconds),
+      frontText: frontText == null && nullToAbsent
+          ? const Value.absent()
+          : Value(frontText),
+      createdAt: Value(createdAt),
+      savedAt: savedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(savedAt),
+    );
+  }
+
+  factory WorldPostcardRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WorldPostcardRow(
+      id: serializer.fromJson<String>(json['id']),
+      routeId: serializer.fromJson<String>(json['routeId']),
+      trekId: serializer.fromJson<String>(json['trekId']),
+      completionCount: serializer.fromJson<int>(json['completionCount']),
+      placeId: serializer.fromJson<String>(json['placeId']),
+      eventId: serializer.fromJson<String?>(json['eventId']),
+      templateId: serializer.fromJson<String?>(json['templateId']),
+      note: serializer.fromJson<String?>(json['note']),
+      phraseId: serializer.fromJson<String?>(json['phraseId']),
+      effectiveSeconds: serializer.fromJson<double>(json['effectiveSeconds']),
+      frontText: serializer.fromJson<String?>(json['frontText']),
+      createdAt: serializer.fromJson<String>(json['createdAt']),
+      savedAt: serializer.fromJson<String?>(json['savedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'routeId': serializer.toJson<String>(routeId),
+      'trekId': serializer.toJson<String>(trekId),
+      'completionCount': serializer.toJson<int>(completionCount),
+      'placeId': serializer.toJson<String>(placeId),
+      'eventId': serializer.toJson<String?>(eventId),
+      'templateId': serializer.toJson<String?>(templateId),
+      'note': serializer.toJson<String?>(note),
+      'phraseId': serializer.toJson<String?>(phraseId),
+      'effectiveSeconds': serializer.toJson<double>(effectiveSeconds),
+      'frontText': serializer.toJson<String?>(frontText),
+      'createdAt': serializer.toJson<String>(createdAt),
+      'savedAt': serializer.toJson<String?>(savedAt),
+    };
+  }
+
+  WorldPostcardRow copyWith({
+    String? id,
+    String? routeId,
+    String? trekId,
+    int? completionCount,
+    String? placeId,
+    Value<String?> eventId = const Value.absent(),
+    Value<String?> templateId = const Value.absent(),
+    Value<String?> note = const Value.absent(),
+    Value<String?> phraseId = const Value.absent(),
+    double? effectiveSeconds,
+    Value<String?> frontText = const Value.absent(),
+    String? createdAt,
+    Value<String?> savedAt = const Value.absent(),
+  }) => WorldPostcardRow(
+    id: id ?? this.id,
+    routeId: routeId ?? this.routeId,
+    trekId: trekId ?? this.trekId,
+    completionCount: completionCount ?? this.completionCount,
+    placeId: placeId ?? this.placeId,
+    eventId: eventId.present ? eventId.value : this.eventId,
+    templateId: templateId.present ? templateId.value : this.templateId,
+    note: note.present ? note.value : this.note,
+    phraseId: phraseId.present ? phraseId.value : this.phraseId,
+    effectiveSeconds: effectiveSeconds ?? this.effectiveSeconds,
+    frontText: frontText.present ? frontText.value : this.frontText,
+    createdAt: createdAt ?? this.createdAt,
+    savedAt: savedAt.present ? savedAt.value : this.savedAt,
+  );
+  WorldPostcardRow copyWithCompanion(WorldPostcardsCompanion data) {
+    return WorldPostcardRow(
+      id: data.id.present ? data.id.value : this.id,
+      routeId: data.routeId.present ? data.routeId.value : this.routeId,
+      trekId: data.trekId.present ? data.trekId.value : this.trekId,
+      completionCount: data.completionCount.present
+          ? data.completionCount.value
+          : this.completionCount,
+      placeId: data.placeId.present ? data.placeId.value : this.placeId,
+      eventId: data.eventId.present ? data.eventId.value : this.eventId,
+      templateId: data.templateId.present
+          ? data.templateId.value
+          : this.templateId,
+      note: data.note.present ? data.note.value : this.note,
+      phraseId: data.phraseId.present ? data.phraseId.value : this.phraseId,
+      effectiveSeconds: data.effectiveSeconds.present
+          ? data.effectiveSeconds.value
+          : this.effectiveSeconds,
+      frontText: data.frontText.present ? data.frontText.value : this.frontText,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      savedAt: data.savedAt.present ? data.savedAt.value : this.savedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WorldPostcardRow(')
+          ..write('id: $id, ')
+          ..write('routeId: $routeId, ')
+          ..write('trekId: $trekId, ')
+          ..write('completionCount: $completionCount, ')
+          ..write('placeId: $placeId, ')
+          ..write('eventId: $eventId, ')
+          ..write('templateId: $templateId, ')
+          ..write('note: $note, ')
+          ..write('phraseId: $phraseId, ')
+          ..write('effectiveSeconds: $effectiveSeconds, ')
+          ..write('frontText: $frontText, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('savedAt: $savedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    routeId,
+    trekId,
+    completionCount,
+    placeId,
+    eventId,
+    templateId,
+    note,
+    phraseId,
+    effectiveSeconds,
+    frontText,
+    createdAt,
+    savedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WorldPostcardRow &&
+          other.id == this.id &&
+          other.routeId == this.routeId &&
+          other.trekId == this.trekId &&
+          other.completionCount == this.completionCount &&
+          other.placeId == this.placeId &&
+          other.eventId == this.eventId &&
+          other.templateId == this.templateId &&
+          other.note == this.note &&
+          other.phraseId == this.phraseId &&
+          other.effectiveSeconds == this.effectiveSeconds &&
+          other.frontText == this.frontText &&
+          other.createdAt == this.createdAt &&
+          other.savedAt == this.savedAt);
+}
+
+class WorldPostcardsCompanion extends UpdateCompanion<WorldPostcardRow> {
+  final Value<String> id;
+  final Value<String> routeId;
+  final Value<String> trekId;
+  final Value<int> completionCount;
+  final Value<String> placeId;
+  final Value<String?> eventId;
+  final Value<String?> templateId;
+  final Value<String?> note;
+  final Value<String?> phraseId;
+  final Value<double> effectiveSeconds;
+  final Value<String?> frontText;
+  final Value<String> createdAt;
+  final Value<String?> savedAt;
+  final Value<int> rowid;
+  const WorldPostcardsCompanion({
+    this.id = const Value.absent(),
+    this.routeId = const Value.absent(),
+    this.trekId = const Value.absent(),
+    this.completionCount = const Value.absent(),
+    this.placeId = const Value.absent(),
+    this.eventId = const Value.absent(),
+    this.templateId = const Value.absent(),
+    this.note = const Value.absent(),
+    this.phraseId = const Value.absent(),
+    this.effectiveSeconds = const Value.absent(),
+    this.frontText = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.savedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WorldPostcardsCompanion.insert({
+    required String id,
+    required String routeId,
+    required String trekId,
+    required int completionCount,
+    required String placeId,
+    this.eventId = const Value.absent(),
+    this.templateId = const Value.absent(),
+    this.note = const Value.absent(),
+    this.phraseId = const Value.absent(),
+    this.effectiveSeconds = const Value.absent(),
+    this.frontText = const Value.absent(),
+    required String createdAt,
+    this.savedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       routeId = Value(routeId),
+       trekId = Value(trekId),
+       completionCount = Value(completionCount),
+       placeId = Value(placeId),
+       createdAt = Value(createdAt);
+  static Insertable<WorldPostcardRow> custom({
+    Expression<String>? id,
+    Expression<String>? routeId,
+    Expression<String>? trekId,
+    Expression<int>? completionCount,
+    Expression<String>? placeId,
+    Expression<String>? eventId,
+    Expression<String>? templateId,
+    Expression<String>? note,
+    Expression<String>? phraseId,
+    Expression<double>? effectiveSeconds,
+    Expression<String>? frontText,
+    Expression<String>? createdAt,
+    Expression<String>? savedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (routeId != null) 'route_id': routeId,
+      if (trekId != null) 'trek_id': trekId,
+      if (completionCount != null) 'completion_count': completionCount,
+      if (placeId != null) 'place_id': placeId,
+      if (eventId != null) 'event_id': eventId,
+      if (templateId != null) 'template_id': templateId,
+      if (note != null) 'note': note,
+      if (phraseId != null) 'phrase_id': phraseId,
+      if (effectiveSeconds != null) 'effective_seconds': effectiveSeconds,
+      if (frontText != null) 'front_text': frontText,
+      if (createdAt != null) 'created_at': createdAt,
+      if (savedAt != null) 'saved_at': savedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WorldPostcardsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? routeId,
+    Value<String>? trekId,
+    Value<int>? completionCount,
+    Value<String>? placeId,
+    Value<String?>? eventId,
+    Value<String?>? templateId,
+    Value<String?>? note,
+    Value<String?>? phraseId,
+    Value<double>? effectiveSeconds,
+    Value<String?>? frontText,
+    Value<String>? createdAt,
+    Value<String?>? savedAt,
+    Value<int>? rowid,
+  }) {
+    return WorldPostcardsCompanion(
+      id: id ?? this.id,
+      routeId: routeId ?? this.routeId,
+      trekId: trekId ?? this.trekId,
+      completionCount: completionCount ?? this.completionCount,
+      placeId: placeId ?? this.placeId,
+      eventId: eventId ?? this.eventId,
+      templateId: templateId ?? this.templateId,
+      note: note ?? this.note,
+      phraseId: phraseId ?? this.phraseId,
+      effectiveSeconds: effectiveSeconds ?? this.effectiveSeconds,
+      frontText: frontText ?? this.frontText,
+      createdAt: createdAt ?? this.createdAt,
+      savedAt: savedAt ?? this.savedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (routeId.present) {
+      map['route_id'] = Variable<String>(routeId.value);
+    }
+    if (trekId.present) {
+      map['trek_id'] = Variable<String>(trekId.value);
+    }
+    if (completionCount.present) {
+      map['completion_count'] = Variable<int>(completionCount.value);
+    }
+    if (placeId.present) {
+      map['place_id'] = Variable<String>(placeId.value);
+    }
+    if (eventId.present) {
+      map['event_id'] = Variable<String>(eventId.value);
+    }
+    if (templateId.present) {
+      map['template_id'] = Variable<String>(templateId.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (phraseId.present) {
+      map['phrase_id'] = Variable<String>(phraseId.value);
+    }
+    if (effectiveSeconds.present) {
+      map['effective_seconds'] = Variable<double>(effectiveSeconds.value);
+    }
+    if (frontText.present) {
+      map['front_text'] = Variable<String>(frontText.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (savedAt.present) {
+      map['saved_at'] = Variable<String>(savedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WorldPostcardsCompanion(')
+          ..write('id: $id, ')
+          ..write('routeId: $routeId, ')
+          ..write('trekId: $trekId, ')
+          ..write('completionCount: $completionCount, ')
+          ..write('placeId: $placeId, ')
+          ..write('eventId: $eventId, ')
+          ..write('templateId: $templateId, ')
+          ..write('note: $note, ')
+          ..write('phraseId: $phraseId, ')
+          ..write('effectiveSeconds: $effectiveSeconds, ')
+          ..write('frontText: $frontText, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('savedAt: $savedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -8712,6 +11008,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $PlanOccurrenceOverridesTable planOccurrenceOverrides =
       $PlanOccurrenceOverridesTable(this);
   late final $RoamSessionsTable roamSessions = $RoamSessionsTable(this);
+  late final $AspirationsTable aspirations = $AspirationsTable(this);
+  late final $FutureLettersTable futureLetters = $FutureLettersTable(this);
+  late final $WorldPostcardsTable worldPostcards = $WorldPostcardsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -8730,6 +11029,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     planItems,
     planOccurrenceOverrides,
     roamSessions,
+    aspirations,
+    futureLetters,
+    worldPostcards,
   ];
 }
 
@@ -12892,6 +15194,1090 @@ typedef $$RoamSessionsTableProcessedTableManager =
       RoamSessionRow,
       PrefetchHooks Function()
     >;
+typedef $$AspirationsTableCreateCompanionBuilder =
+    AspirationsCompanion Function({
+      required String id,
+      required String kind,
+      required String title,
+      Value<String?> placeId,
+      Value<String?> countryCode,
+      Value<double?> lat,
+      Value<double?> lng,
+      Value<int?> utcOffsetMinutes,
+      Value<String?> note,
+      Value<String?> targetDate,
+      Value<double?> targetKm,
+      Value<int?> targetFocusMinutes,
+      Value<double> baselineKm,
+      Value<double> baselineFocusMinutes,
+      Value<String> status,
+      Value<String?> achievedAt,
+      Value<String?> photoPath,
+      required String createdAt,
+      required String updatedAt,
+      Value<int> rowid,
+    });
+typedef $$AspirationsTableUpdateCompanionBuilder =
+    AspirationsCompanion Function({
+      Value<String> id,
+      Value<String> kind,
+      Value<String> title,
+      Value<String?> placeId,
+      Value<String?> countryCode,
+      Value<double?> lat,
+      Value<double?> lng,
+      Value<int?> utcOffsetMinutes,
+      Value<String?> note,
+      Value<String?> targetDate,
+      Value<double?> targetKm,
+      Value<int?> targetFocusMinutes,
+      Value<double> baselineKm,
+      Value<double> baselineFocusMinutes,
+      Value<String> status,
+      Value<String?> achievedAt,
+      Value<String?> photoPath,
+      Value<String> createdAt,
+      Value<String> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$AspirationsTableFilterComposer
+    extends Composer<_$AppDatabase, $AspirationsTable> {
+  $$AspirationsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get placeId => $composableBuilder(
+    column: $table.placeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get countryCode => $composableBuilder(
+    column: $table.countryCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get lat => $composableBuilder(
+    column: $table.lat,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get lng => $composableBuilder(
+    column: $table.lng,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get utcOffsetMinutes => $composableBuilder(
+    column: $table.utcOffsetMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get targetDate => $composableBuilder(
+    column: $table.targetDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get targetKm => $composableBuilder(
+    column: $table.targetKm,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get targetFocusMinutes => $composableBuilder(
+    column: $table.targetFocusMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get baselineKm => $composableBuilder(
+    column: $table.baselineKm,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get baselineFocusMinutes => $composableBuilder(
+    column: $table.baselineFocusMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get achievedAt => $composableBuilder(
+    column: $table.achievedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get photoPath => $composableBuilder(
+    column: $table.photoPath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AspirationsTableOrderingComposer
+    extends Composer<_$AppDatabase, $AspirationsTable> {
+  $$AspirationsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get placeId => $composableBuilder(
+    column: $table.placeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get countryCode => $composableBuilder(
+    column: $table.countryCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get lat => $composableBuilder(
+    column: $table.lat,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get lng => $composableBuilder(
+    column: $table.lng,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get utcOffsetMinutes => $composableBuilder(
+    column: $table.utcOffsetMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get targetDate => $composableBuilder(
+    column: $table.targetDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get targetKm => $composableBuilder(
+    column: $table.targetKm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get targetFocusMinutes => $composableBuilder(
+    column: $table.targetFocusMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get baselineKm => $composableBuilder(
+    column: $table.baselineKm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get baselineFocusMinutes => $composableBuilder(
+    column: $table.baselineFocusMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get achievedAt => $composableBuilder(
+    column: $table.achievedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get photoPath => $composableBuilder(
+    column: $table.photoPath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AspirationsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AspirationsTable> {
+  $$AspirationsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get placeId =>
+      $composableBuilder(column: $table.placeId, builder: (column) => column);
+
+  GeneratedColumn<String> get countryCode => $composableBuilder(
+    column: $table.countryCode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get lat =>
+      $composableBuilder(column: $table.lat, builder: (column) => column);
+
+  GeneratedColumn<double> get lng =>
+      $composableBuilder(column: $table.lng, builder: (column) => column);
+
+  GeneratedColumn<int> get utcOffsetMinutes => $composableBuilder(
+    column: $table.utcOffsetMinutes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get targetDate => $composableBuilder(
+    column: $table.targetDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get targetKm =>
+      $composableBuilder(column: $table.targetKm, builder: (column) => column);
+
+  GeneratedColumn<int> get targetFocusMinutes => $composableBuilder(
+    column: $table.targetFocusMinutes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get baselineKm => $composableBuilder(
+    column: $table.baselineKm,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get baselineFocusMinutes => $composableBuilder(
+    column: $table.baselineFocusMinutes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get achievedAt => $composableBuilder(
+    column: $table.achievedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get photoPath =>
+      $composableBuilder(column: $table.photoPath, builder: (column) => column);
+
+  GeneratedColumn<String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$AspirationsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AspirationsTable,
+          AspirationRow,
+          $$AspirationsTableFilterComposer,
+          $$AspirationsTableOrderingComposer,
+          $$AspirationsTableAnnotationComposer,
+          $$AspirationsTableCreateCompanionBuilder,
+          $$AspirationsTableUpdateCompanionBuilder,
+          (
+            AspirationRow,
+            BaseReferences<_$AppDatabase, $AspirationsTable, AspirationRow>,
+          ),
+          AspirationRow,
+          PrefetchHooks Function()
+        > {
+  $$AspirationsTableTableManager(_$AppDatabase db, $AspirationsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AspirationsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AspirationsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AspirationsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String?> placeId = const Value.absent(),
+                Value<String?> countryCode = const Value.absent(),
+                Value<double?> lat = const Value.absent(),
+                Value<double?> lng = const Value.absent(),
+                Value<int?> utcOffsetMinutes = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<String?> targetDate = const Value.absent(),
+                Value<double?> targetKm = const Value.absent(),
+                Value<int?> targetFocusMinutes = const Value.absent(),
+                Value<double> baselineKm = const Value.absent(),
+                Value<double> baselineFocusMinutes = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String?> achievedAt = const Value.absent(),
+                Value<String?> photoPath = const Value.absent(),
+                Value<String> createdAt = const Value.absent(),
+                Value<String> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AspirationsCompanion(
+                id: id,
+                kind: kind,
+                title: title,
+                placeId: placeId,
+                countryCode: countryCode,
+                lat: lat,
+                lng: lng,
+                utcOffsetMinutes: utcOffsetMinutes,
+                note: note,
+                targetDate: targetDate,
+                targetKm: targetKm,
+                targetFocusMinutes: targetFocusMinutes,
+                baselineKm: baselineKm,
+                baselineFocusMinutes: baselineFocusMinutes,
+                status: status,
+                achievedAt: achievedAt,
+                photoPath: photoPath,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String kind,
+                required String title,
+                Value<String?> placeId = const Value.absent(),
+                Value<String?> countryCode = const Value.absent(),
+                Value<double?> lat = const Value.absent(),
+                Value<double?> lng = const Value.absent(),
+                Value<int?> utcOffsetMinutes = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<String?> targetDate = const Value.absent(),
+                Value<double?> targetKm = const Value.absent(),
+                Value<int?> targetFocusMinutes = const Value.absent(),
+                Value<double> baselineKm = const Value.absent(),
+                Value<double> baselineFocusMinutes = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String?> achievedAt = const Value.absent(),
+                Value<String?> photoPath = const Value.absent(),
+                required String createdAt,
+                required String updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => AspirationsCompanion.insert(
+                id: id,
+                kind: kind,
+                title: title,
+                placeId: placeId,
+                countryCode: countryCode,
+                lat: lat,
+                lng: lng,
+                utcOffsetMinutes: utcOffsetMinutes,
+                note: note,
+                targetDate: targetDate,
+                targetKm: targetKm,
+                targetFocusMinutes: targetFocusMinutes,
+                baselineKm: baselineKm,
+                baselineFocusMinutes: baselineFocusMinutes,
+                status: status,
+                achievedAt: achievedAt,
+                photoPath: photoPath,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AspirationsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AspirationsTable,
+      AspirationRow,
+      $$AspirationsTableFilterComposer,
+      $$AspirationsTableOrderingComposer,
+      $$AspirationsTableAnnotationComposer,
+      $$AspirationsTableCreateCompanionBuilder,
+      $$AspirationsTableUpdateCompanionBuilder,
+      (
+        AspirationRow,
+        BaseReferences<_$AppDatabase, $AspirationsTable, AspirationRow>,
+      ),
+      AspirationRow,
+      PrefetchHooks Function()
+    >;
+typedef $$FutureLettersTableCreateCompanionBuilder =
+    FutureLettersCompanion Function({
+      required String id,
+      Value<String?> aspirationId,
+      Value<String?> routeId,
+      required String body,
+      required String createdAt,
+      Value<String?> deliverAt,
+      Value<String?> openedAt,
+      Value<int> rowid,
+    });
+typedef $$FutureLettersTableUpdateCompanionBuilder =
+    FutureLettersCompanion Function({
+      Value<String> id,
+      Value<String?> aspirationId,
+      Value<String?> routeId,
+      Value<String> body,
+      Value<String> createdAt,
+      Value<String?> deliverAt,
+      Value<String?> openedAt,
+      Value<int> rowid,
+    });
+
+class $$FutureLettersTableFilterComposer
+    extends Composer<_$AppDatabase, $FutureLettersTable> {
+  $$FutureLettersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get aspirationId => $composableBuilder(
+    column: $table.aspirationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get routeId => $composableBuilder(
+    column: $table.routeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deliverAt => $composableBuilder(
+    column: $table.deliverAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get openedAt => $composableBuilder(
+    column: $table.openedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FutureLettersTableOrderingComposer
+    extends Composer<_$AppDatabase, $FutureLettersTable> {
+  $$FutureLettersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get aspirationId => $composableBuilder(
+    column: $table.aspirationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get routeId => $composableBuilder(
+    column: $table.routeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deliverAt => $composableBuilder(
+    column: $table.deliverAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get openedAt => $composableBuilder(
+    column: $table.openedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FutureLettersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FutureLettersTable> {
+  $$FutureLettersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get aspirationId => $composableBuilder(
+    column: $table.aspirationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get routeId =>
+      $composableBuilder(column: $table.routeId, builder: (column) => column);
+
+  GeneratedColumn<String> get body =>
+      $composableBuilder(column: $table.body, builder: (column) => column);
+
+  GeneratedColumn<String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get deliverAt =>
+      $composableBuilder(column: $table.deliverAt, builder: (column) => column);
+
+  GeneratedColumn<String> get openedAt =>
+      $composableBuilder(column: $table.openedAt, builder: (column) => column);
+}
+
+class $$FutureLettersTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FutureLettersTable,
+          FutureLetterRow,
+          $$FutureLettersTableFilterComposer,
+          $$FutureLettersTableOrderingComposer,
+          $$FutureLettersTableAnnotationComposer,
+          $$FutureLettersTableCreateCompanionBuilder,
+          $$FutureLettersTableUpdateCompanionBuilder,
+          (
+            FutureLetterRow,
+            BaseReferences<_$AppDatabase, $FutureLettersTable, FutureLetterRow>,
+          ),
+          FutureLetterRow,
+          PrefetchHooks Function()
+        > {
+  $$FutureLettersTableTableManager(_$AppDatabase db, $FutureLettersTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FutureLettersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FutureLettersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FutureLettersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String?> aspirationId = const Value.absent(),
+                Value<String?> routeId = const Value.absent(),
+                Value<String> body = const Value.absent(),
+                Value<String> createdAt = const Value.absent(),
+                Value<String?> deliverAt = const Value.absent(),
+                Value<String?> openedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FutureLettersCompanion(
+                id: id,
+                aspirationId: aspirationId,
+                routeId: routeId,
+                body: body,
+                createdAt: createdAt,
+                deliverAt: deliverAt,
+                openedAt: openedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                Value<String?> aspirationId = const Value.absent(),
+                Value<String?> routeId = const Value.absent(),
+                required String body,
+                required String createdAt,
+                Value<String?> deliverAt = const Value.absent(),
+                Value<String?> openedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FutureLettersCompanion.insert(
+                id: id,
+                aspirationId: aspirationId,
+                routeId: routeId,
+                body: body,
+                createdAt: createdAt,
+                deliverAt: deliverAt,
+                openedAt: openedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FutureLettersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FutureLettersTable,
+      FutureLetterRow,
+      $$FutureLettersTableFilterComposer,
+      $$FutureLettersTableOrderingComposer,
+      $$FutureLettersTableAnnotationComposer,
+      $$FutureLettersTableCreateCompanionBuilder,
+      $$FutureLettersTableUpdateCompanionBuilder,
+      (
+        FutureLetterRow,
+        BaseReferences<_$AppDatabase, $FutureLettersTable, FutureLetterRow>,
+      ),
+      FutureLetterRow,
+      PrefetchHooks Function()
+    >;
+typedef $$WorldPostcardsTableCreateCompanionBuilder =
+    WorldPostcardsCompanion Function({
+      required String id,
+      required String routeId,
+      required String trekId,
+      required int completionCount,
+      required String placeId,
+      Value<String?> eventId,
+      Value<String?> templateId,
+      Value<String?> note,
+      Value<String?> phraseId,
+      Value<double> effectiveSeconds,
+      Value<String?> frontText,
+      required String createdAt,
+      Value<String?> savedAt,
+      Value<int> rowid,
+    });
+typedef $$WorldPostcardsTableUpdateCompanionBuilder =
+    WorldPostcardsCompanion Function({
+      Value<String> id,
+      Value<String> routeId,
+      Value<String> trekId,
+      Value<int> completionCount,
+      Value<String> placeId,
+      Value<String?> eventId,
+      Value<String?> templateId,
+      Value<String?> note,
+      Value<String?> phraseId,
+      Value<double> effectiveSeconds,
+      Value<String?> frontText,
+      Value<String> createdAt,
+      Value<String?> savedAt,
+      Value<int> rowid,
+    });
+
+class $$WorldPostcardsTableFilterComposer
+    extends Composer<_$AppDatabase, $WorldPostcardsTable> {
+  $$WorldPostcardsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get routeId => $composableBuilder(
+    column: $table.routeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get trekId => $composableBuilder(
+    column: $table.trekId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get completionCount => $composableBuilder(
+    column: $table.completionCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get placeId => $composableBuilder(
+    column: $table.placeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get eventId => $composableBuilder(
+    column: $table.eventId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get templateId => $composableBuilder(
+    column: $table.templateId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get phraseId => $composableBuilder(
+    column: $table.phraseId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get effectiveSeconds => $composableBuilder(
+    column: $table.effectiveSeconds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get frontText => $composableBuilder(
+    column: $table.frontText,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get savedAt => $composableBuilder(
+    column: $table.savedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$WorldPostcardsTableOrderingComposer
+    extends Composer<_$AppDatabase, $WorldPostcardsTable> {
+  $$WorldPostcardsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get routeId => $composableBuilder(
+    column: $table.routeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get trekId => $composableBuilder(
+    column: $table.trekId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get completionCount => $composableBuilder(
+    column: $table.completionCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get placeId => $composableBuilder(
+    column: $table.placeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get eventId => $composableBuilder(
+    column: $table.eventId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get templateId => $composableBuilder(
+    column: $table.templateId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get phraseId => $composableBuilder(
+    column: $table.phraseId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get effectiveSeconds => $composableBuilder(
+    column: $table.effectiveSeconds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get frontText => $composableBuilder(
+    column: $table.frontText,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get savedAt => $composableBuilder(
+    column: $table.savedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$WorldPostcardsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WorldPostcardsTable> {
+  $$WorldPostcardsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get routeId =>
+      $composableBuilder(column: $table.routeId, builder: (column) => column);
+
+  GeneratedColumn<String> get trekId =>
+      $composableBuilder(column: $table.trekId, builder: (column) => column);
+
+  GeneratedColumn<int> get completionCount => $composableBuilder(
+    column: $table.completionCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get placeId =>
+      $composableBuilder(column: $table.placeId, builder: (column) => column);
+
+  GeneratedColumn<String> get eventId =>
+      $composableBuilder(column: $table.eventId, builder: (column) => column);
+
+  GeneratedColumn<String> get templateId => $composableBuilder(
+    column: $table.templateId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get phraseId =>
+      $composableBuilder(column: $table.phraseId, builder: (column) => column);
+
+  GeneratedColumn<double> get effectiveSeconds => $composableBuilder(
+    column: $table.effectiveSeconds,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get frontText =>
+      $composableBuilder(column: $table.frontText, builder: (column) => column);
+
+  GeneratedColumn<String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get savedAt =>
+      $composableBuilder(column: $table.savedAt, builder: (column) => column);
+}
+
+class $$WorldPostcardsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WorldPostcardsTable,
+          WorldPostcardRow,
+          $$WorldPostcardsTableFilterComposer,
+          $$WorldPostcardsTableOrderingComposer,
+          $$WorldPostcardsTableAnnotationComposer,
+          $$WorldPostcardsTableCreateCompanionBuilder,
+          $$WorldPostcardsTableUpdateCompanionBuilder,
+          (
+            WorldPostcardRow,
+            BaseReferences<
+              _$AppDatabase,
+              $WorldPostcardsTable,
+              WorldPostcardRow
+            >,
+          ),
+          WorldPostcardRow,
+          PrefetchHooks Function()
+        > {
+  $$WorldPostcardsTableTableManager(
+    _$AppDatabase db,
+    $WorldPostcardsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WorldPostcardsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WorldPostcardsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WorldPostcardsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> routeId = const Value.absent(),
+                Value<String> trekId = const Value.absent(),
+                Value<int> completionCount = const Value.absent(),
+                Value<String> placeId = const Value.absent(),
+                Value<String?> eventId = const Value.absent(),
+                Value<String?> templateId = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<String?> phraseId = const Value.absent(),
+                Value<double> effectiveSeconds = const Value.absent(),
+                Value<String?> frontText = const Value.absent(),
+                Value<String> createdAt = const Value.absent(),
+                Value<String?> savedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WorldPostcardsCompanion(
+                id: id,
+                routeId: routeId,
+                trekId: trekId,
+                completionCount: completionCount,
+                placeId: placeId,
+                eventId: eventId,
+                templateId: templateId,
+                note: note,
+                phraseId: phraseId,
+                effectiveSeconds: effectiveSeconds,
+                frontText: frontText,
+                createdAt: createdAt,
+                savedAt: savedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String routeId,
+                required String trekId,
+                required int completionCount,
+                required String placeId,
+                Value<String?> eventId = const Value.absent(),
+                Value<String?> templateId = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<String?> phraseId = const Value.absent(),
+                Value<double> effectiveSeconds = const Value.absent(),
+                Value<String?> frontText = const Value.absent(),
+                required String createdAt,
+                Value<String?> savedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WorldPostcardsCompanion.insert(
+                id: id,
+                routeId: routeId,
+                trekId: trekId,
+                completionCount: completionCount,
+                placeId: placeId,
+                eventId: eventId,
+                templateId: templateId,
+                note: note,
+                phraseId: phraseId,
+                effectiveSeconds: effectiveSeconds,
+                frontText: frontText,
+                createdAt: createdAt,
+                savedAt: savedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WorldPostcardsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WorldPostcardsTable,
+      WorldPostcardRow,
+      $$WorldPostcardsTableFilterComposer,
+      $$WorldPostcardsTableOrderingComposer,
+      $$WorldPostcardsTableAnnotationComposer,
+      $$WorldPostcardsTableCreateCompanionBuilder,
+      $$WorldPostcardsTableUpdateCompanionBuilder,
+      (
+        WorldPostcardRow,
+        BaseReferences<_$AppDatabase, $WorldPostcardsTable, WorldPostcardRow>,
+      ),
+      WorldPostcardRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -12929,4 +16315,10 @@ class $AppDatabaseManager {
       );
   $$RoamSessionsTableTableManager get roamSessions =>
       $$RoamSessionsTableTableManager(_db, _db.roamSessions);
+  $$AspirationsTableTableManager get aspirations =>
+      $$AspirationsTableTableManager(_db, _db.aspirations);
+  $$FutureLettersTableTableManager get futureLetters =>
+      $$FutureLettersTableTableManager(_db, _db.futureLetters);
+  $$WorldPostcardsTableTableManager get worldPostcards =>
+      $$WorldPostcardsTableTableManager(_db, _db.worldPostcards);
 }

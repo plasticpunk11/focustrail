@@ -2811,7 +2811,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingConvertDistanceLabel => '移動距離';
 
   @override
-  String get onboardingConvertNote => '1 分 = 100 m · 集中時間で進む';
+  String get onboardingConvertNote => '1 分 = 100 m · 地球は 0.25° 回る';
 
   @override
   String get onboardingGraceKicker => '猶予';
@@ -4923,4 +4923,439 @@ class AppLocalizationsJa extends AppLocalizations {
   String roamSettlementPosterFocus(int minutes) {
     return '集中 $minutes 分';
   }
+
+  @override
+  String get journeyWhisperTitle => 'いま道の上で';
+
+  @override
+  String get journeyWhisperSummaryTitle => 'この道のり';
+
+  @override
+  String get journeyWhisperSummaryEmpty => 'この道のりでまだ気持ちは集まっていません。';
+
+  @override
+  String get exploreWorldNowTitle => 'いまの遠く';
+
+  @override
+  String get exploreWorldNowExpand => '開く';
+
+  @override
+  String get exploreWorldNowCollapse => '閉じる';
+
+  @override
+  String get exploreWorldNowEmpty => '世界は静かに回っています。';
+
+  @override
+  String get worldNowSeasonTag => '季節';
+
+  @override
+  String get worldNowLocalTime => '現地時間';
+
+  @override
+  String get worldNowSourcePrefix => '出典：';
+
+  @override
+  String get postcardEntry => '世界のポストカード';
+
+  @override
+  String get postcardBackTitle => '辿り着いたあなたへ';
+
+  @override
+  String get postcardBackHint => 'ひとことを選ぶか、自分で書いてみましょう。';
+
+  @override
+  String get postcardBackPlaceholder => 'いまの自分にひとこと…';
+
+  @override
+  String get postcardBackEmpty => '書かなくても大丈夫';
+
+  @override
+  String get postcardBackShuffle => '入れ替える';
+
+  @override
+  String get postcardSave => 'ポストカードを保存';
+
+  @override
+  String get postcardShare => 'シェア';
+
+  @override
+  String get postcardClose => '閉じる';
+
+  @override
+  String get postcardNotYet => 'このルートの世界のポストカードは、次の到着で現れます。';
+
+  @override
+  String get postcardAlready => '今回は新しい世界のポストカードはありません。歩き続ければ、次がやってきます。';
+
+  @override
+  String get postcardSeasonNote => '季節の便り · リアルタイムではありません';
+
+  @override
+  String get postcardStampValue => '0.25°';
+
+  @override
+  String get postcardStampAlt => '1 MIN = 100 M';
+
+  @override
+  String get postcardBackLabel => '裏面のひとこと';
+
+  @override
+  String get postcardWorldNowLabel => 'いまの世界';
+
+  @override
+  String get postcardSwitchToShare => 'シェアカード';
+
+  @override
+  String get postcardSwitchToWorld => '世界のポストカード';
+
+  @override
+  String get aspirationsTitle => '願いごと';
+
+  @override
+  String get aspirationsSubtitle => '行きたい場所・やってみたいこと';
+
+  @override
+  String get aspirationsAdd => '願いを追加';
+
+  @override
+  String get aspirationsEmpty => 'まだ願いごとはありません。行きたい場所や、やってみたいことを書いてみましょう。';
+
+  @override
+  String get aspirationKindPlace => '行きたい場所';
+
+  @override
+  String get aspirationKindEvent => 'やってみたいこと';
+
+  @override
+  String get aspirationPlaceLabel => '場所';
+
+  @override
+  String get aspirationPlaceCustom => '自由入力';
+
+  @override
+  String get aspirationPlaceCustomHint => '例：祖母の家の古い木';
+
+  @override
+  String get aspirationEventTitleLabel => 'やってみたいこと';
+
+  @override
+  String get aspirationEventTitleHint => '例：ハーフマラソンを完走する';
+
+  @override
+  String get aspirationTargetDateLabel => '目標日（任意）';
+
+  @override
+  String get aspirationTargetDateHint => 'YYYY-MM-DD';
+
+  @override
+  String get aspirationTargetKmLabel => '目標距離 km（任意）';
+
+  @override
+  String get aspirationTargetFocusLabel => '目標集中時間（分・任意）';
+
+  @override
+  String get aspirationNoteLabel => 'メモ（任意）';
+
+  @override
+  String get aspirationNoteHint => 'なぜ行きたい / やってみたいか';
+
+  @override
+  String get aspirationSave => '願いを保存';
+
+  @override
+  String get aspirationEdit => '編集';
+
+  @override
+  String get aspirationDelete => '削除';
+
+  @override
+  String get aspirationDeleteTitle => 'この願いを削除しますか？';
+
+  @override
+  String get aspirationDeleteMessage => '添えた未来の手紙も一緒に削除されます。';
+
+  @override
+  String get aspirationMarkAchieved => 'やった';
+
+  @override
+  String get aspirationMarkArrived => '到着した';
+
+  @override
+  String aspirationAchievedPlace(String date) {
+    return '到着 · $date';
+  }
+
+  @override
+  String aspirationAchievedEvent(String date) {
+    return '達成 · $date';
+  }
+
+  @override
+  String aspirationDaysPlace(int days, String km) {
+    return '会いに行くまであと $days 日 · そのために $km km 歩いた';
+  }
+
+  @override
+  String aspirationDaysEvent(String title, int days, String hours) {
+    return '$title まであと $days 日 · そのために $hours 集中した';
+  }
+
+  @override
+  String aspirationNoDateKm(String km) {
+    return 'そのために $km km 歩いた';
+  }
+
+  @override
+  String aspirationNoDateFocus(String hours) {
+    return 'そのために $hours 集中した';
+  }
+
+  @override
+  String aspirationDaysOnly(int days) {
+    return 'あと $days 日';
+  }
+
+  @override
+  String get aspirationHomeTitle => '願いごと';
+
+  @override
+  String get aspirationHomeEmpty => '行きたい場所や、やってみたいことを書いてみましょう';
+
+  @override
+  String get aspirationHomeOpen => '願いを見る';
+
+  @override
+  String get aspirationFutureLetterLabel => 'かなえた日の自分へ（任意）';
+
+  @override
+  String get aspirationFutureLetterHint => 'かなえた日、今の自分に何を伝えたい？';
+
+  @override
+  String get aspirationFutureLetterSealed => 'この手紙は封をしました。かなえた日に開きます。';
+
+  @override
+  String get aspirationFutureLetterEcho => 'あのとき書いた言葉';
+
+  @override
+  String get aspirationFutureLetterOpen => 'この手紙を開く';
+
+  @override
+  String get aspirationFutureLetterDelete => 'この手紙を削除';
+
+  @override
+  String get aspirationFutureLetterDeleteTitle => 'この手紙を削除しますか？';
+
+  @override
+  String get aspirationFutureLetterDeleteMessage => '削除すると元に戻せません。';
+
+  @override
+  String get aspirationFutureLetterSaved => '手紙を封じました。かなえた日に開きましょう。';
+
+  @override
+  String get aspirationSaved => '願いを保存しました';
+
+  @override
+  String get aspirationAchievedToast => 'また一つ、やってみたいことをかなえた';
+
+  @override
+  String get aspirationArrivedToast => '行きたい場所に到着した';
+
+  @override
+  String get futureLettersTitle => '未来の自分への手紙';
+
+  @override
+  String get futureLettersEmpty => '未来への手紙はまだありません。';
+
+  @override
+  String futureLetterLockedUntil(String date) {
+    return '$date に開封';
+  }
+
+  @override
+  String get futureLetterLocked => 'まだ開くときではありません';
+
+  @override
+  String get futureLetterOpen => '開く';
+
+  @override
+  String get futureLetterOpened => '既読';
+
+  @override
+  String get futureLetterWriteTitle => 'かなえた日の自分へ';
+
+  @override
+  String get futureLetterWriteHint => 'かなえた日、今の自分に何を伝えたい？';
+
+  @override
+  String get futureLetterWriteSave => '手紙を封じる';
+
+  @override
+  String get futureLetterWriteSaved => '手紙を封じました';
+
+  @override
+  String get futureLetterWriteEntry => 'かなえた日の自分へ一言';
+
+  @override
+  String get futureLetterWriteEntrySubtitle => '封じたら編集できません。かなえた日に開きます';
+
+  @override
+  String get futureLetterWriteAction => '書く';
+
+  @override
+  String get futureLetterRouteLinked => 'このルートを歩き切った自分へ';
+
+  @override
+  String get futureLetterDelete => '削除';
+
+  @override
+  String get futureLetterDeleteTitle => 'この手紙を削除しますか？';
+
+  @override
+  String get futureLetterDeleteMessage => '削除すると元に戻せません。';
+
+  @override
+  String get futureLetterDeliverAtLabel => '開封日（任意）';
+
+  @override
+  String get futureLetterDeliverAtHint => 'YYYY-MM-DD';
+
+  @override
+  String get futureLetterBodyLabel => '手紙の内容';
+
+  @override
+  String get futureLetterBodyHint => 'かなえた日の自分へ…';
+
+  @override
+  String get futureLetterBodyRequired => '何か書いてから封じましょう';
+
+  @override
+  String get futureLetterTooLong => '200 文字まで';
+
+  @override
+  String get futureLetterOpenedToast => 'あのとき書いた言葉';
+
+  @override
+  String get worldMailboxTitle => '世界のポスト';
+
+  @override
+  String worldMailboxSubtitle(int count) {
+    return 'ポストカード $count 枚';
+  }
+
+  @override
+  String get worldMailboxEmpty => 'まだ世界のポストカードはありません。ルートを完了すると最初の一枚が届きます。';
+
+  @override
+  String get worldMailboxFirstBadge => '初めて届いた';
+
+  @override
+  String get worldMailboxFilterAll => 'すべて';
+
+  @override
+  String get worldMailboxFilterPlace => '場所';
+
+  @override
+  String get worldMailboxFilterSeason => '季節';
+
+  @override
+  String get worldMailboxSeasonSpring => '春';
+
+  @override
+  String get worldMailboxSeasonSummer => '夏';
+
+  @override
+  String get worldMailboxSeasonAutumn => '秋';
+
+  @override
+  String get worldMailboxSeasonWinter => '冬';
+
+  @override
+  String get worldMailboxLandscape => '横 3:2';
+
+  @override
+  String get worldMailboxPortrait => '縦 3:4';
+
+  @override
+  String get worldMailboxDelete => 'ポストカードを削除';
+
+  @override
+  String get worldMailboxDeleteTitle => 'このポストカードを削除しますか？';
+
+  @override
+  String get worldMailboxDeleteMessage => '削除すると元に戻せません。';
+
+  @override
+  String get worldMailboxSaved => 'ポストカードを保存しました';
+
+  @override
+  String get worldMailboxNoteSaved => 'メッセージを保存しました';
+
+  @override
+  String get worldMailboxBack => '世界のポストへ戻る';
+
+  @override
+  String get worldMailboxDetailTitle => '世界のポストカード';
+
+  @override
+  String worldMailboxShareText(String place) {
+    return 'FocusTrail で$placeからの世界のポストカードを受け取りました。';
+  }
+
+  @override
+  String get worldMailboxAchievementFirst => '最初の世界のポストカードが届いた';
+
+  @override
+  String get worldMailboxAchievementSeasons => '四季を集める';
+
+  @override
+  String worldMailboxAchievementSeasonsProgress(int count) {
+    return '季節を $count/4 集めました';
+  }
+
+  @override
+  String get worldMailboxEntry => '世界のポスト';
+
+  @override
+  String get settlementJourneyWhispersTitle => 'この道のり';
+
+  @override
+  String get settlementJourneyWhispersEmpty => 'この道のりでまだ気持ちは集まっていません。';
+
+  @override
+  String get settlementFutureLetterTitle => 'かなえた日の自分へ';
+
+  @override
+  String get settlementFutureLetterEcho => 'あのとき書いた言葉';
+
+  @override
+  String get worldNowMonthlyTitle => '世界の歳時記';
+
+  @override
+  String worldNowMonthlySubtitle(int month) {
+    return '$month 月 · 歳時';
+  }
+
+  @override
+  String get worldNowMonthlyEmpty => '今月の世界は静かです。';
+
+  @override
+  String get journeyReportWorldEchoTitle => 'そのあいだ世界で起きていたこと';
+
+  @override
+  String get journeyReportWorldEchoEmpty => 'そのあいだ世界は静かでした。';
+
+  @override
+  String get postcardPickWhisper => '道のりの気持ちをひとつ';
+
+  @override
+  String get postcardWhisperNone => '選ばない';
+
+  @override
+  String get onboardingThreePanelDesk => '机';
+
+  @override
+  String get onboardingThreePanelWindow => '窓の外';
+
+  @override
+  String get onboardingThreePanelEarth => '地球';
 }

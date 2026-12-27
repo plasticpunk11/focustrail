@@ -14,6 +14,7 @@ import '../../../data/providers.dart';
 import '../../../domain/models/journal_models.dart';
 import '../../../domain/models/roam_session.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/overlay/overlay_controller.dart';
 import '../controller/journal_achievements_controller.dart';
 import '../controller/journal_studio_controller.dart';
 import '../controller/journal_studio_state.dart';
@@ -248,6 +249,16 @@ class _JournalPageState extends ConsumerState<JournalPage> {
                           pageCount: pages.length,
                           claimableCount: claimableCount,
                           onChanged: _selectSection,
+                        ),
+                        AppButton(
+                          key: const Key('journal-world-mailbox'),
+                          label: l10n.worldMailboxEntry,
+                          icon: const Icon(LucideIcons.mail, size: 15),
+                          variant: AppButtonVariant.outline,
+                          height: 48,
+                          onPressed: () => ref
+                              .read(overlayControllerProvider.notifier)
+                              .open(const WorldMailboxOverlay()),
                         ),
                         AppButton(
                           label: draft?.isDirty == true

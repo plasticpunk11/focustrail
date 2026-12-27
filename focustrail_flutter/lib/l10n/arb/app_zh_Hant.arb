@@ -15,7 +15,13 @@
   "tabJournal": "旅記",
   "journalHubTitle": "拾光旅記",
   "journalSectionPages": "手帳本 ({count})",
-  "@journalSectionPages": {"placeholders": {"count": {"type": "int"}}},
+  "@journalSectionPages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalSectionAchievements": "成就",
   "journalCreate": "創作",
   "journalContinueDraft": "繼續草稿",
@@ -37,7 +43,16 @@
   "journalRedo": "重做",
   "journalNoPages": "還沒有已儲存的手帳頁",
   "journalPageCounter": "{current} / {total}",
-  "@journalPageCounter": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "@journalPageCounter": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "journalPreviousPage": "上一頁",
   "journalNextPage": "下一頁",
   "journalToolTrip": "旅途",
@@ -51,13 +66,25 @@
   "journalRemix": "隨機整理",
   "journalSameLayoutCycle": "同版換風",
   "journalStyleVariantCount": "樣式 {current}/3",
-  "@journalStyleVariantCount": {"placeholders": {"current": {"type": "int"}}},
+  "@journalStyleVariantCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "journalGenreMapGuide": "導覽地圖",
   "journalGenreEditorial": "雜誌極簡",
   "journalGenreFilm": "膠片復古",
   "journalGenreScrapbook": "手帳拼貼",
   "journalPhotoCountUnit": "{count}圖",
-  "@journalPhotoCountUnit": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPhotoCountUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalHasMapBadge": "地圖",
   "journalPaper": "紙張",
   "journalFrame": "相框",
@@ -84,11 +111,26 @@
   "journalAddPhoto": "新增照片",
   "journalLockedReward": "領取對應成就後解鎖",
   "journalLockedRewardCondition": "「{title}」領取後解鎖：{condition}",
-  "@journalLockedRewardCondition": {"placeholders": {"title": {"type": "String"}, "condition": {"type": "String"}}},
+  "@journalLockedRewardCondition": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "condition": {
+        "type": "String"
+      }
+    }
+  },
   "journalLoadingRoutes": "正在載入路線…",
   "journalLoadFailed": "旅記載入失敗",
   "journalCorruptedPages": "有 {count} 頁資料損壞，已暫時跳過",
-  "@journalCorruptedPages": {"placeholders": {"count": {"type": "int"}}},
+  "@journalCorruptedPages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalAchDomainFocus": "專注深度與時長",
   "journalAchDomainRhythm": "節律與連續",
   "journalAchDomainRoute": "路線與探索",
@@ -97,7 +139,16 @@
   "journalAchClaimed": "已收錄",
   "journalAchGoUse": "去使用",
   "journalAchProgress": "{current} / {target}",
-  "@journalAchProgress": {"placeholders": {"current": {"type": "String"}, "target": {"type": "int"}}},
+  "@journalAchProgress": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
   "journalTravelerRankTrail01": "初踏山路旅人",
   "journalTravelerRankVoyager06": "山徑拾光旅人",
   "journalTravelerRankRanger12": "深林漫游行者",
@@ -156,31 +207,109 @@
   "journalExporting": "正在匯出…",
   "journalBookExportTitle": "拾光旅行總手帳本",
   "journalBookExportSubtitle": "共 {count} 篇旅途記錄",
-  "@journalBookExportSubtitle": {"placeholders": {"count": {"type": "int"}}},
+  "@journalBookExportSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalGenHighlightsTitle": "看點",
   "journalGenHike": "健行",
   "journalGenSlowNote": "注意補給，慢慢走～",
   "journalGenWeatherSlowNote": "{weather}，慢慢走～",
-  "@journalGenWeatherSlowNote": {"placeholders": {"weather": {"type": "String"}}},
+  "@journalGenWeatherSlowNote": {
+    "placeholders": {
+      "weather": {
+        "type": "String"
+      }
+    }
+  },
   "journalGenRouteDistance": "{km} 公里 · {elevation} 公尺爬升",
-  "@journalGenRouteDistance": {"placeholders": {"km": {"type": "String"}, "elevation": {"type": "int"}}},
+  "@journalGenRouteDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "elevation": {
+        "type": "int"
+      }
+    }
+  },
   "journalGenBestSeason": "最佳季節：{season}",
-  "@journalGenBestSeason": {"placeholders": {"season": {"type": "String"}}},
+  "@journalGenBestSeason": {
+    "placeholders": {
+      "season": {
+        "type": "String"
+      }
+    }
+  },
   "journalGenTotalDistance": "全程 {km} 公里，累計爬升 {elevation} 公尺",
-  "@journalGenTotalDistance": {"placeholders": {"km": {"type": "String"}, "elevation": {"type": "int"}}},
+  "@journalGenTotalDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "elevation": {
+        "type": "int"
+      }
+    }
+  },
   "journalGenViaMilestones": "途經{milestones}",
-  "@journalGenViaMilestones": {"placeholders": {"milestones": {"type": "String"}}},
+  "@journalGenViaMilestones": {
+    "placeholders": {
+      "milestones": {
+        "type": "String"
+      }
+    }
+  },
   "journalGenMilestoneSeparator": "、",
   "journalGenDifficultyCaption": "難度 {difficulty}/5 · {km} 公里 · 爬升 {elevation} 公尺。",
-  "@journalGenDifficultyCaption": {"placeholders": {"difficulty": {"type": "int"}, "km": {"type": "String"}, "elevation": {"type": "int"}}},
+  "@journalGenDifficultyCaption": {
+    "placeholders": {
+      "difficulty": {
+        "type": "int"
+      },
+      "km": {
+        "type": "String"
+      },
+      "elevation": {
+        "type": "int"
+      }
+    }
+  },
   "journalGenFallbackQuote": "{days} 天 · {theme}，值得慢慢走。",
-  "@journalGenFallbackQuote": {"placeholders": {"days": {"type": "int"}, "theme": {"type": "String"}}},
+  "@journalGenFallbackQuote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "theme": {
+        "type": "String"
+      }
+    }
+  },
   "journalGenFieldAtlasDay": "行跡路線 · {distance}",
-  "@journalGenFieldAtlasDay": {"placeholders": {"distance": {"type": "String"}}},
+  "@journalGenFieldAtlasDay": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "journalGenNightEdition": "NIGHT EDITION · 夜間特刊",
   "journalGenTravelEssay": "TRAVEL ESSAY · 旅途隨筆",
   "journalGenTimelineDay": "第 {day} 天 · {date}",
-  "@journalGenTimelineDay": {"placeholders": {"day": {"type": "String"}, "date": {"type": "String"}}},
+  "@journalGenTimelineDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "journalTplRouteGuide": "路線導覽版",
   "journalTplRouteGuideDesc": "路線圖＋雙圖＋看點提示",
   "journalTplFieldAtlas": "田野手繪誌",
@@ -344,7 +473,11 @@
   "exploreHikeAgain": "重走此路線",
   "exploreResumeFromCheckpoint": "繼續徒步 · 已走 {distance}",
   "@exploreResumeFromCheckpoint": {
-    "placeholders": {"distance": {"type": "String"}}
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
   },
   "exploreStartFromHere": "開始徒步此路線",
   "exploreUpgradePro": "升級 Pro",
@@ -602,7 +735,13 @@
   "archiveRecordsEmpty": "這個時段還沒有專注記錄。",
   "archiveRecordDateDistractions": "{date} · 分心 {count} 次",
   "archiveBackToCurrent": "回到{period}",
-  "@archiveBackToCurrent": {"placeholders": {"period": {"type": "String"}}},
+  "@archiveBackToCurrent": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
   "archiveBackToThisWeek": "回到本週",
   "archiveCurrentToday": "今天",
   "archiveCurrentWeek": "本週",
@@ -610,7 +749,16 @@
   "archivePeriodSemantics": "瀏覽粒度",
   "archiveCustomPeriodTab": "自訂",
   "archivePeriodDot": "{period} · {range}",
-  "@archivePeriodDot": {"placeholders": {"period": {"type": "String"}, "range": {"type": "String"}}},
+  "@archivePeriodDot": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
   "archivePreviousPeriod": "上一週期",
   "archiveNextPeriod": "下一週期",
   "archiveOpenDatePicker": "選擇日期範圍",
@@ -622,17 +770,61 @@
   "archiveWeekdaySaturdayFull": "週六",
   "archiveWeekdaySundayFull": "週日",
   "archiveYearMonth": "{date}",
-  "@archiveYearMonth": {"placeholders": {"date": {"type": "DateTime", "format": "yMMM"}}},
+  "@archiveYearMonth": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMM"
+      }
+    }
+  },
   "archiveFullDate": "{date}",
-  "@archiveFullDate": {"placeholders": {"date": {"type": "DateTime", "format": "yMMMd"}}},
+  "@archiveFullDate": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
   "archiveDayOnly": "{day}日",
-  "@archiveDayOnly": {"placeholders": {"day": {"type": "int"}}},
+  "@archiveDayOnly": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "archiveDayRange": "{start}—{end}",
-  "@archiveDayRange": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
+  "@archiveDayRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
   "archiveShortMonthDay": "{month}/{day}",
-  "@archiveShortMonthDay": {"placeholders": {"month": {"type": "int"}, "day": {"type": "int"}}},
+  "@archiveShortMonthDay": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "archiveCustomRangeDays": "共 {count} 天",
-  "@archiveCustomRangeDays": {"placeholders": {"count": {"type": "int"}}},
+  "@archiveCustomRangeDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archivePickerDayTitle": "選擇日期",
   "archivePickerWeekTitle": "選擇一週",
   "archivePickerMonthTitle": "選擇月份",
@@ -650,23 +842,80 @@
   "archivePickerMaxDaysHint": "最多選擇 366 天",
   "archivePickerMinDaysHint": "只看一天請用「日」",
   "archivePickerConfirmDays": "查看這 {count} 天",
-  "@archivePickerConfirmDays": {"placeholders": {"count": {"type": "int"}}},
+  "@archivePickerConfirmDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archivePickerDaySemantics": "{date} {weekday}",
-  "@archivePickerDaySemantics": {"placeholders": {"date": {"type": "String"}, "weekday": {"type": "String"}}},
+  "@archivePickerDaySemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
   "archivePickerWeekRangeSemantics": "選擇 {range} 整週",
-  "@archivePickerWeekRangeSemantics": {"placeholders": {"range": {"type": "String"}}},
+  "@archivePickerWeekRangeSemantics": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
   "archivePickerDisabledSemantics": "{date} 不可選擇",
-  "@archivePickerDisabledSemantics": {"placeholders": {"date": {"type": "String"}}},
+  "@archivePickerDisabledSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archivePickerSelectedStartSemantics": "開始日期 {date}",
-  "@archivePickerSelectedStartSemantics": {"placeholders": {"date": {"type": "String"}}},
+  "@archivePickerSelectedStartSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archivePickerSelectedEndSemantics": "結束日期 {date}",
-  "@archivePickerSelectedEndSemantics": {"placeholders": {"date": {"type": "String"}}},
+  "@archivePickerSelectedEndSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archivePickerInRangeSemantics": "區間內日期 {date}",
-  "@archivePickerInRangeSemantics": {"placeholders": {"date": {"type": "String"}}},
+  "@archivePickerInRangeSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archiveComparePrefix": "較{previous}",
-  "@archiveComparePrefix": {"placeholders": {"previous": {"type": "String"}}},
+  "@archiveComparePrefix": {
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
   "archiveCompareSame": "與{previous}持平",
-  "@archiveCompareSame": {"placeholders": {"previous": {"type": "String"}}},
+  "@archiveCompareSame": {
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
   "archivePreviousYesterdaySameTime": "昨日同時段",
   "archivePreviousDay": "前一日",
   "archivePreviousWeekSameTime": "上週同期",
@@ -674,59 +923,230 @@
   "archivePreviousMonthSameTime": "上月同期",
   "archivePreviousMonth": "前一月",
   "archivePreviousDays": "前 {count} 天",
-  "@archivePreviousDays": {"placeholders": {"count": {"type": "int"}}},
+  "@archivePreviousDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveHeroInsight": "{label}最投入，常在 {window} 開始專注",
-  "@archiveHeroInsight": {"placeholders": {"label": {"type": "String"}, "window": {"type": "String"}}},
+  "@archiveHeroInsight": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHeroInsightToday": "今天 {range} 最投入，常在 {window} 開始專注",
-  "@archiveHeroInsightToday": {"placeholders": {"range": {"type": "String"}, "window": {"type": "String"}}},
+  "@archiveHeroInsightToday": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHeroInsightNoWindow": "{label}最投入",
-  "@archiveHeroInsightNoWindow": {"placeholders": {"label": {"type": "String"}}},
+  "@archiveHeroInsightNoWindow": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHeroInsightEmptyWindow": "常在 {window} 開始專注",
-  "@archiveHeroInsightEmptyWindow": {"placeholders": {"window": {"type": "String"}}},
+  "@archiveHeroInsightEmptyWindow": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
   "archiveViewTheseRecords": "查看這 {count} 段記錄",
-  "@archiveViewTheseRecords": {"placeholders": {"count": {"type": "int"}}},
+  "@archiveViewTheseRecords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveHeroZeroDistraction": "零分心場次",
   "archiveHeroRatio": "{clean} / {total} 段",
-  "@archiveHeroRatio": {"placeholders": {"clean": {"type": "int"}, "total": {"type": "int"}}},
+  "@archiveHeroRatio": {
+    "placeholders": {
+      "clean": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "archiveTrendMetaPeak": "{label}最投入 · {minutes} 分鐘",
-  "@archiveTrendMetaPeak": {"placeholders": {"label": {"type": "String"}, "minutes": {"type": "int"}}},
+  "@archiveTrendMetaPeak": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "archiveTrendMetaPeakWeek": "{label}是本週峰值 · {minutes} 分鐘",
-  "@archiveTrendMetaPeakWeek": {"placeholders": {"label": {"type": "String"}, "minutes": {"type": "int"}}},
+  "@archiveTrendMetaPeakWeek": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "archiveTrendMetaPeakMonth": "{label}是本月的峰值 · {minutes} 分鐘",
-  "@archiveTrendMetaPeakMonth": {"placeholders": {"label": {"type": "String"}, "minutes": {"type": "int"}}},
+  "@archiveTrendMetaPeakMonth": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "archiveTrendMetaSelected": "{label} · {minutes} 分鐘 · {count} 段專注",
-  "@archiveTrendMetaSelected": {"placeholders": {"label": {"type": "String"}, "minutes": {"type": "int"}, "count": {"type": "int"}}},
+  "@archiveTrendMetaSelected": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveTagFilteredSubtitle": "已篩選「{tag}」· 再點一次取消",
-  "@archiveTagFilteredSubtitle": {"placeholders": {"tag": {"type": "String"}}},
+  "@archiveTagFilteredSubtitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "archiveFilterBanner": "只看「{tag}」",
-  "@archiveFilterBanner": {"placeholders": {"tag": {"type": "String"}}},
+  "@archiveFilterBanner": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHoursEnough": "常在 {window} 開始專注",
-  "@archiveHoursEnough": {"placeholders": {"window": {"type": "String"}}},
+  "@archiveHoursEnough": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHoursNotEnough": "記錄還不多，先不急著總結節律",
   "archiveHeatmapSectionTitle": "長期堅持",
   "archiveHeatmapSectionSubtitle": "截至所選週期",
   "archiveHeatmapSubtitleUntil": "截至 {date} 的近 16 週 · 每格代表一天",
-  "@archiveHeatmapSubtitleUntil": {"placeholders": {"date": {"type": "String"}}},
+  "@archiveHeatmapSubtitleUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHeatmapFilteredPrefix": "僅看「{tag}」· ",
-  "@archiveHeatmapFilteredPrefix": {"placeholders": {"tag": {"type": "String"}}},
+  "@archiveHeatmapFilteredPrefix": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHeatmapDetailNoRecords": "這一天沒有專注記錄",
   "archiveHeatmapDetail": "{date} · {minutes} 分鐘 · {count} 段專注",
-  "@archiveHeatmapDetail": {"placeholders": {"date": {"type": "String"}, "minutes": {"type": "int"}, "count": {"type": "int"}}},
+  "@archiveHeatmapDetail": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveHeatmapViewDayRecords": "查看記錄",
   "archiveHeatCellDisabledSemantics": "{date} 不可查看",
-  "@archiveHeatCellDisabledSemantics": {"placeholders": {"date": {"type": "String"}}},
+  "@archiveHeatCellDisabledSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archiveFirstRunValue1": "看清每段專注花在哪裡",
   "archiveFirstRunValue2": "回看任意一天、一週或一月",
   "archiveFirstRunValue3": "用堅持日曆記錄長期積累",
   "archiveEmptyRangeTitle": "{period}還沒有專注記錄",
-  "@archiveEmptyRangeTitle": {"placeholders": {"period": {"type": "String"}}},
+  "@archiveEmptyRangeTitle": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
   "archiveEmptyCustomTitle": "所選區間還沒有專注記錄",
   "archiveEmptyFilteredTitle": "這個區間沒有「{tag}」的記錄",
-  "@archiveEmptyFilteredTitle": {"placeholders": {"tag": {"type": "String"}}},
+  "@archiveEmptyFilteredTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "archiveViewLatestRecords": "查看最近記錄",
   "archiveRecordDayTotal": "{date} {weekday} · {duration} · {count} 段",
-  "@archiveRecordDayTotal": {"placeholders": {"date": {"type": "String"}, "weekday": {"type": "String"}, "duration": {"type": "String"}, "count": {"type": "int"}}},
-  "@archiveHoursSubtitle": {"placeholders": {"count": {"type": "int"}}},
+  "@archiveRecordDayTotal": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@archiveHoursSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveReportSubtitle": "旅程報告",
   "archiveReplayProgress": "回放進度：{progress} / {total} km",
   "archiveReplaying": "重播中",
@@ -765,7 +1185,6 @@
   "storeTrialDisclaimer": "7 天免費試用，到期前 24 小時可隨時取消，不產生自動扣費（Demo 本機模擬）",
   "storeUnlocked": "已解鎖",
   "storePriceTbd": "價格待定",
-
   "storeProOnly": "Pro 專屬",
   "settingsTitle": "設定",
   "settingsHeaderKicker": "偏好與帳號",
@@ -861,18 +1280,36 @@
   "onboardingConvertBody": "專注時，旅者沿著真實路線前進。25 分鐘，就是 2.50 公里。",
   "onboardingConvertClockLabel": "專注時長",
   "onboardingConvertDistanceLabel": "行進距離",
-  "onboardingConvertNote": "1 分鐘 = 100 公尺 · 由專注時長驅動",
+  "onboardingConvertNote": "1 分鐘 = 100 公尺 · 地球轉過 0.25°",
   "onboardingGraceKicker": "寬限",
   "onboardingGraceTitle": "離開一下\n進度還在",
   "onboardingGraceBody": "20 秒內切出不記分心；中途停下也會儲存斷點，下次從原地繼續。",
   "onboardingGraceLive": "專注中",
   "onboardingGraceRoute": "武功山 · 發雲界",
   "onboardingGraceAway": "已切出 {seconds}s",
-  "@onboardingGraceAway": {"placeholders": {"seconds": {"type": "int"}}},
+  "@onboardingGraceAway": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "onboardingGraceProgress": "已走 {percent}%",
-  "@onboardingGraceProgress": {"placeholders": {"percent": {"type": "int"}}},
+  "@onboardingGraceProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "onboardingGraceRemaining": "距終點 {distance} km",
-  "@onboardingGraceRemaining": {"placeholders": {"distance": {"type": "String"}}},
+  "@onboardingGraceRemaining": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "onboardingCollectKicker": "收錄",
   "onboardingCollectTitle": "走過的路\n會留下來",
   "onboardingCollectBody": "照片、奇遇與紀念品，自動收進這一卷手記。",
@@ -897,7 +1334,13 @@
   "onboardingBeginBody": "我們已經為你翻開第一頁。只差你走出第一步。",
   "onboardingBeginFootnote": "可在「設定 · 重看引導」再次查看",
   "onboardingBeginEntry": "今天，我走了 {distance} 公里。",
-  "@onboardingBeginEntry": {"placeholders": {"distance": {"type": "String"}}},
+  "@onboardingBeginEntry": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "onboardingBeginSign": "第一卷 · 第 1 頁",
   "onboardingBeginStamp": "第一卷",
   "onboardingBeginNotifyTitle": "專注結束時提醒我",
@@ -1104,7 +1547,6 @@
   "partyCreateSubmit": "建立房間並邀請",
   "partyCreateRouteMeta": "{km} km · 難度 {difficulty} · 可重走",
   "partyCreateMissingRoute": "路線不存在或已下架",
-
   "partyWaitingCodeCopied": "邀請碼已複製",
   "partyWaitingInvalid": "房間已失效",
   "partyWaitingMembersSection": "同行的人",
@@ -1189,17 +1631,37 @@
   "posterElevationTitle": "海拔剖面 · {min}m – {max}m",
   "posterElevationGain": "+{gain}m 爬升",
   "planReminderTitle": "🌿 該出發了 · {tag}",
-  "@planReminderTitle": {"placeholders": {"tag": {"type": "String"}}},
+  "@planReminderTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "planReminderBody": "{tag} · {minutes} 分鐘，點按開始專注。",
-  "@planReminderBody": {"placeholders": {"tag": {"type": "String"}, "minutes": {"type": "int"}}},
+  "@planReminderBody": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "focusMomentWhisper": "在{place}停了一會兒 · 拍下一張，記了幾行（結束後可看）",
-  "@focusMomentWhisper": {"placeholders": {"place": {"type": "String"}}},
+  "@focusMomentWhisper": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "galleryPermissionDenied": "未取得相簿儲存權限",
   "partyRobotAlan": "阿藍",
   "partyRobotXiaoye": "小野",
   "partyRobotAche": "阿澈",
   "partyWaitingShareReady": "已產生分享連結",
-
   "motionOverlayRouteDetail": "路線詳情",
   "motionOverlayDeparture": "出發設定",
   "motionOverlayFocusSession": "專注中",
@@ -1224,26 +1686,77 @@
   "archiveDevMockTitle": "模擬資料",
   "archiveDevMockHint": "僅偵錯可見 · 不寫入資料庫",
   "archiveDevMockActive": "已填入 {count} 筆模擬記錄",
-  "@archiveDevMockActive": {"placeholders": {"count": {"type": "int"}}},
+  "@archiveDevMockActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveDevMockFill": "填入模擬資料",
   "archiveDevMockClear": "一鍵清除",
   "journalPassportCoverTitle": "專注山徑貼紙集",
   "journalPassportCoverSubtitle": "{rank} · 已點亮 {claimed} / {total} 枚",
-  "@journalPassportCoverSubtitle": {"placeholders": {"rank": {"type": "String"}, "claimed": {"type": "int"}, "total": {"type": "int"}}},
+  "@journalPassportCoverSubtitle": {
+    "placeholders": {
+      "rank": {
+        "type": "String"
+      },
+      "claimed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportStatsTitle": "山行足跡紀錄",
   "journalPassportStatsLine": "專注 {hours}h · 徒步 {km} km · 手記 {journals} 篇",
-  "@journalPassportStatsLine": {"placeholders": {"hours": {"type": "String"}, "km": {"type": "String"}, "journals": {"type": "int"}}},
+  "@journalPassportStatsLine": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      },
+      "journals": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportClaimableReminder": "有 {count} 枚山徑貼紙已達標可揭開",
-  "@journalPassportClaimableReminder": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportClaimableReminder": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportGoReveal": "去揭開",
   "journalPassportDirectoryTitle": "{total} 枚貼紙頁碼目錄",
-  "@journalPassportDirectoryTitle": {"placeholders": {"total": {"type": "int"}}},
+  "@journalPassportDirectoryTitle": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportDirectoryHint": "點按列翻至對應內頁",
   "journalPassportDirectoryUnlockTag": "· 可解鎖",
   "journalPassportFooterMotto": "記錄走過的路，而非考核自己",
   "journalPassportCoverLabel": "扉頁",
   "journalPassportCoverPageCounter": "01 / {total} · {label}",
-  "@journalPassportCoverPageCounter": {"placeholders": {"total": {"type": "String"}, "label": {"type": "String"}}},
+  "@journalPassportCoverPageCounter": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportChapter1Code": "DOMAIN A · 01",
   "journalPassportChapter1Short": "專注深度",
   "journalPassportChapter1Title": "啟程與心境",
@@ -1270,32 +1783,83 @@
   "journalPassportChapter6Note": "把走過的山徑與光影，溫柔收進冊頁。",
   "journalPassportTapToUnlock": "點按解鎖貼紙",
   "journalPassportPageCounter": "{page} / {total}",
-  "@journalPassportPageCounter": {"placeholders": {"page": {"type": "String"}, "total": {"type": "String"}}},
+  "@journalPassportPageCounter": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportActionCover": "扉頁目錄",
   "journalPassportActionPending": "待解鎖 ({count})",
-  "@journalPassportActionPending": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportActionPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportActionStudio": "去創作台",
   "journalPassportActionSavePage": "儲存此頁",
   "journalPassportActionSaving": "匯出中",
   "journalPassportDetailLockedHint": "達成條件後可揭開彩色貼紙",
   "journalPassportDetailHint": "滑動貼紙可體驗 3D 視差、閃光與反光",
   "journalPassportDetailProgress": "目前進度：{current} / {target} {unit}",
-  "@journalPassportDetailProgress": {"placeholders": {"current": {"type": "String"}, "target": {"type": "int"}, "unit": {"type": "String"}}},
+  "@journalPassportDetailProgress": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "target": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportClaimedOn": "已收錄 {date}",
-  "@journalPassportClaimedOn": {"placeholders": {"date": {"type": "String"}}},
+  "@journalPassportClaimedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportRewardTitle": "附贈：{label}",
-  "@journalPassportRewardTitle": {"placeholders": {"label": {"type": "String"}}},
+  "@journalPassportRewardTitle": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportClaimReveal": "揭開貼紙並收錄",
   "journalPassportGoJournal": "去記錄手帳",
   "journalPassportUseReward": "去創作台使用",
   "journalPassportExportSticker": "匯出單圖 PNG",
   "journalPassportStickerExported": "已匯出透明底貼紙「{title}.png」",
-  "@journalPassportStickerExported": {"placeholders": {"title": {"type": "String"}}},
+  "@journalPassportStickerExported": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportCloseDetail": "關閉詳情",
   "journalPassportRewardPaper": "畫紙",
   "journalPassportRewardSticker": "貼紙",
   "journalPassportClaimSuccess": "已揭開並收錄「{title}」",
-  "@journalPassportClaimSuccess": {"placeholders": {"title": {"type": "String"}}},
+  "@journalPassportClaimSuccess": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportRhythmFirstDay": "首日",
   "journalPassportRhythmFirstWeek": "首週",
   "journalPassportRhythmFirstMonth": "首月",
@@ -1333,42 +1897,132 @@
   "journalPassportRewardSakuraDesc": "溫柔橫線信箋質感，適合春櫻與輕旅記",
   "journalPassportFilterAria": "貼紙狀態篩選",
   "journalPassportFilterAll": "全部 {count}",
-  "@journalPassportFilterAll": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportFilterAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportFilterClaimable": "待揭 {count}",
-  "@journalPassportFilterClaimable": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportFilterClaimable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportFilterClaimed": "已收 {count}",
-  "@journalPassportFilterClaimed": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportFilterClaimed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportFilterLocked": "未解 {count}",
-  "@journalPassportFilterLocked": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportFilterLocked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportEmptyFilter": "目前分類暫無貼紙",
   "journalPassportShowAll": "顯示全部",
   "journalPassportTapToReveal": "點擊揭開",
   "journalPassportCollected": "已收錄",
   "journalPassportStatsCompact": "{hours}h · {km}km · {journals}篇",
-  "@journalPassportStatsCompact": {"placeholders": {"hours": {"type": "String"}, "km": {"type": "String"}, "journals": {"type": "int"}}},
+  "@journalPassportStatsCompact": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      },
+      "journals": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportPreviousPage": "上一頁",
   "journalPassportNextPage": "下一頁",
   "mapPinCount": "{count} 條",
-  "@mapPinCount": {"placeholders": {"count": {"type": "int"}}},
+  "@mapPinCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "mapPinDistance": "{km} km",
-  "@mapPinDistance": {"placeholders": {"km": {"type": "String"}}},
+  "@mapPinDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "mapPinSemantics": "查看 {name} 的 {count} 條徒步路線",
-  "@mapPinSemantics": {"placeholders": {"name": {"type": "String"}, "count": {"type": "int"}}},
+  "@mapPinSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "mapAttributionLabel": "地圖資料來源",
   "roamEntryTitle": "漫遊模式",
   "roamPlacesSection": "漫遊地點",
   "roamPlaceCount": "{count} 個地點",
-  "@roamPlaceCount": {"placeholders": {"count": {"type": "int"}}},
+  "@roamPlaceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamStart": "開始漫遊",
   "roamDurationMinutes": "{minutes} 分鐘",
-  "@roamDurationMinutes": {"placeholders": {"minutes": {"type": "int"}}},
+  "@roamDurationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "roamNoDestinationHint": "無目的地 · 沿真實街道漫遊",
   "roamPlaceBestTime": "最佳時段：{time}",
-  "@roamPlaceBestTime": {"placeholders": {"time": {"type": "String"}}},
+  "@roamPlaceBestTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "roamPlaceDurationRange": "預計 {min}–{max} 分鐘",
-  "@roamPlaceDurationRange": {"placeholders": {"min": {"type": "int"}, "max": {"type": "int"}}},
+  "@roamPlaceDurationRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "roamTargetDistance": "目標里程約 {km} km",
-  "@roamTargetDistance": {"placeholders": {"km": {"type": "String"}}},
+  "@roamTargetDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "roamTimerHintCountdown": "設定 5–90 分鐘，到點結束",
   "roamTimerHintCountup": "正計時，上限 90 分鐘",
   "roamTimerHintPomodoro": "專注 10–60 分鐘，按番茄節奏休息",
@@ -1378,14 +2032,29 @@
   "roamPlaceDurationLabel": "漫遊時長",
   "roamPlaceTagsLabel": "標籤",
   "roamPlaceCardSemantics": "漫遊地點 {name}，{region}",
-  "@roamPlaceCardSemantics": {"placeholders": {"name": {"type": "String"}, "region": {"type": "String"}}},
+  "@roamPlaceCardSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "region": {
+        "type": "String"
+      }
+    }
+  },
   "roamReady": "準備漫遊",
   "roamFocusTitle": "漫遊中",
   "roamSessionPlaceholderTitle": "漫遊會話已就緒",
   "roamSessionPlaceholderBody": "漫遊專注頁將在下一批次接入；路線與路過點已生成。",
   "roamSessionClose": "關閉漫遊會話",
   "roamSessionEncounters": "沿途路過 {count} 處",
-  "@roamSessionEncounters": {"placeholders": {"count": {"type": "int"}}},
+  "@roamSessionEncounters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamGraphLoadFailed": "漫遊資料載入失敗",
   "roamRouteMissing": "找不到漫遊地點",
   "roamPoiCategoryCafe": "咖啡",
@@ -1419,30 +2088,81 @@
   "roamPlaceGulangyuTags": "海島 · 老別墅 · 咖啡館",
   "roamPlaceGulangyuBestTime": "上午或傍晚",
   "roamWalkedKm": "已漫遊 {distance}",
-  "@roamWalkedKm": {"placeholders": {"distance": {"type": "String"}}},
+  "@roamWalkedKm": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "roamPaused": "已暫停漫遊",
   "roamPausedHint": "計時與腳步已停住，點擊繼續按鈕接著走",
   "roamEndConfirmTitle": "結束這次漫遊？",
   "roamEndConfirmMessage": "已漫遊 {minutes} 分鐘 · {distance}，結束後會記錄這次漫遊。",
-  "@roamEndConfirmMessage": {"placeholders": {"minutes": {"type": "int"}, "distance": {"type": "String"}}},
+  "@roamEndConfirmMessage": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "roamContinue": "繼續漫遊",
   "roamEndConfirm": "結束漫遊",
   "roamTargetReached": "已漫遊 {minutes} 分鐘",
-  "@roamTargetReached": {"placeholders": {"minutes": {"type": "int"}}},
+  "@roamTargetReached": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "roamTargetPrompt": "時間到了，想繼續走一會兒，還是現在就結束？",
   "roamWeatherFallback": "街角的風正好",
   "roamSettleTitle": "漫遊結束",
   "roamSettleSubtitle": "{place} · 漫無目的地走了一會兒",
-  "@roamSettleSubtitle": {"placeholders": {"place": {"type": "String"}}},
+  "@roamSettleSubtitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamSettleDuration": "專注 {minutes} 分鐘",
-  "@roamSettleDuration": {"placeholders": {"minutes": {"type": "int"}}},
+  "@roamSettleDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "roamSettleEncounters": "路過 {count} 處",
-  "@roamSettleEncounters": {"placeholders": {"count": {"type": "int"}}},
+  "@roamSettleEncounters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamSettleBackHome": "返回首頁",
   "encounterToastTitle": "路過 · {name}",
-  "@encounterToastTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@encounterToastTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "encounterToastSubtitle": "{line}",
-  "@encounterToastSubtitle": {"placeholders": {"line": {"type": "String"}}},
+  "@encounterToastSubtitle": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
   "roamShortCafe": "咖啡香飄了出來",
   "roamShortBakery": "剛出爐的麵包香",
   "roamShortBookshop": "櫥窗裡擺著舊書",
@@ -1456,59 +2176,197 @@
   "roamShortShop": "小店門口擺著些小物",
   "roamShortCulture": "劇場門口貼著海報",
   "roamJournalTitle": "{place} · 漫無目的地走了一會兒",
-  "@roamJournalTitle": {"placeholders":{"place":{"type":"String"}}},
+  "@roamJournalTitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalOpening": "沒有目的地，也沒有要趕的路。{timeOfDay}從{place}出發，沿著小巷慢慢走。",
-  "@roamJournalOpening": {"placeholders":{"timeOfDay":{"type":"String"},"place":{"type":"String"}}},
+  "@roamJournalOpening": {
+    "placeholders": {
+      "timeOfDay": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalClosing1": "原來不趕路的時候，{place}會把細節還給你。",
-  "@roamJournalClosing1": {"placeholders":{"place":{"type":"String"}}},
+  "@roamJournalClosing1": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalClosing2": "走著走著，{timeOfDay}的風就慢了下來。",
-  "@roamJournalClosing2": {"placeholders":{"timeOfDay":{"type":"String"}}},
+  "@roamJournalClosing2": {
+    "placeholders": {
+      "timeOfDay": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalClosing3": "下次還想在{weather}裡這樣走一段。",
-  "@roamJournalClosing3": {"placeholders":{"weather":{"type":"String"}}},
+  "@roamJournalClosing3": {
+    "placeholders": {
+      "weather": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalClosing4": "不趕路的時候，連轉角都變得溫柔。",
   "roamJournalNoEncounters": "這次沒有特別記下什麼，只是慢慢走了一段。",
   "roamJournalHighlightsTitle": "沿途路過",
   "roamJournalRouteDistance": "已漫遊 {km} 公里",
-  "@roamJournalRouteDistance": {"placeholders":{"km":{"type":"String"}}},
+  "@roamJournalRouteDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalTotalDistance": "已漫遊 {km} 公里 · 路過 {count} 處",
-  "@roamJournalTotalDistance": {"placeholders":{"km":{"type":"String"},"count":{"type":"int"}}},
+  "@roamJournalTotalDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamJournalTicketTitle": "{region} · 漫遊",
-  "@roamJournalTicketTitle": {"placeholders":{"region":{"type":"String"}}},
+  "@roamJournalTicketTitle": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalTimeMorning": "清晨",
   "roamJournalTimeAfternoon": "午後",
   "roamJournalTimeEvening": "傍晚",
   "roamJournalTimeNight": "夜裡",
   "roamJournalWeatherDefault": "微風",
   "roamJournalEncounterCafe": "路過「{name}」，咖啡香從門縫裡飄出來，忍不住停下喝了一杯。|路過「{name}」，推門進去點了杯熱咖啡，坐在窗邊發了會兒呆。|路過「{name}」，咖啡豆的香氣一路跟著我走了好遠。",
-  "@roamJournalEncounterCafe": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterCafe": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterBakery": "路過「{name}」，剛出爐的麵包香讓人挪不動腳。|路過「{name}」，買了一隻可頌，邊走邊吃。|路過「{name}」，櫥窗裡的麵包還冒著熱氣。",
-  "@roamJournalEncounterBakery": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterBakery": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterBookshop": "路過「{name}」，在門口翻了幾頁書，記下了下次要來的書名。|路過「{name}」，舊書頁的味道讓人放慢了腳步。|路過「{name}」，忍不住進去逛了一圈，出來時天光都軟了。",
-  "@roamJournalEncounterBookshop": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterBookshop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterSight": "路過「{name}」，站了一會兒，把眼前的風景記在心裡。|路過「{name}」，風把衣角吹起來，忍不住多看了兩眼。|路過「{name}」，光線正好，連呼吸都慢了下來。",
-  "@roamJournalEncounterSight": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterSight": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterHeritage": "路過「{name}」，抬頭看了看老建築的窗簷。|路過「{name}」，牆上的光影讓人停了停。|路過「{name}」，想像著這裡曾經的樣子。",
-  "@roamJournalEncounterHeritage": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterHeritage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterMuseum": "路過「{name}」，在門口看了看展訊，記下了下次要來的展覽。|路過「{name}」，石階和門廊都透著安靜。|路過「{name}」，在台階上坐了一會兒。",
-  "@roamJournalEncounterMuseum": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterMuseum": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterPark": "路過「{name}」，樹影落在小路上，走得很輕。|路過「{name}」，在長椅上歇了歇腳。|路過「{name}」，風裡帶著草木的味道。",
-  "@roamJournalEncounterPark": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterPark": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterFood": "路過「{name}」，飯菜的香氣從窗口飄出來。|路過「{name}」，門口的小黑板寫著今日菜單。|路過「{name}」，忍不住放慢了腳步。",
-  "@roamJournalEncounterFood": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterFood": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterBar": "路過「{name}」，門口的燈已經亮起來了。|路過「{name}」，聽見裡面傳來輕輕的笑聲。|路過「{name}」，記下了下次想來的時間。",
-  "@roamJournalEncounterBar": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterBar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterSweets": "路過「{name}」，櫥窗裡的甜點讓人停下腳步。|路過「{name}」，買了一小塊蛋糕，甜味留在舌尖。|路過「{name}」，空氣裡都是奶油香。",
-  "@roamJournalEncounterSweets": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterSweets": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterShop": "路過「{name}」，櫥窗裡的小物件讓人看了好一會兒。|路過「{name}」，推門進去逛了逛。|路過「{name}」，門口的風鈴響了一聲。",
-  "@roamJournalEncounterShop": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterShop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterCulture": "路過「{name}」，門口的看板寫著今晚的演出。|路過「{name}」，想像著幕布拉開的樣子。|路過「{name}」，在台階上站了一會兒。",
-  "@roamJournalEncounterCulture": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterCulture": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamSettlementTitle": "{place} · 漫遊結算",
-  "@roamSettlementTitle": {"placeholders":{"place":{"type":"String"}}},
+  "@roamSettlementTitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamSettlementSubtitle": "漫遊結算",
   "roamSettlementEncounters": "沿途路過",
   "roamSettlementEncounterCount": "路過 {count} 處",
-  "@roamSettlementEncounterCount": {"placeholders":{"count":{"type":"int"}}},
+  "@roamSettlementEncounterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamSettlementAgain": "再漫遊一次",
   "roamSettlementViewJournal": "查看手帳",
   "roamSettlementBackHome": "返回首頁",
@@ -1517,13 +2375,277 @@
   "roamSettlementNoEncounters": "這次沒有特別記下什麼，只是慢慢走了一段。",
   "roamSettlementJournalPreviewTitle": "漫遊手記",
   "roamSettlementShareText": "我在{place}漫無目的地走了一會兒，路過 {count} 處風景。",
-  "@roamSettlementShareText": {"placeholders":{"place":{"type":"String"},"count":{"type":"int"}}},
+  "@roamSettlementShareText": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamSettlementPosterTitle": "在 {place} 漫遊",
-  "@roamSettlementPosterTitle": {"placeholders":{"place":{"type":"String"}}},
+  "@roamSettlementPosterTitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamSettlementPosterMeta": "無目的地 · 沿真實街道漫遊",
   "roamSettlementPosterWalked": "已漫遊 {km} km",
-  "@roamSettlementPosterWalked": {"placeholders":{"km":{"type":"String"}}},
+  "@roamSettlementPosterWalked": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "roamSettlementPosterEncounters": "路過 {count} 處",
-  "@roamSettlementPosterEncounters": {"placeholders":{"count":{"type":"int"}}},
+  "@roamSettlementPosterEncounters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamSettlementPosterFocus": "專注 {minutes} 分鐘",
-  "@roamSettlementPosterFocus": {"placeholders":{"minutes":{"type":"int"}}}}
+  "@roamSettlementPosterFocus": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyWhisperTitle": "此刻在路上",
+  "journeyWhisperSummaryTitle": "這一路",
+  "journeyWhisperSummaryEmpty": "這一路還沒有留下感受。",
+  "exploreWorldNowTitle": "遠方此刻",
+  "exploreWorldNowExpand": "展開",
+  "exploreWorldNowCollapse": "收起",
+  "exploreWorldNowEmpty": "世界正在安靜地運轉。",
+  "worldNowSeasonTag": "時令",
+  "worldNowLocalTime": "當地時間",
+  "worldNowSourcePrefix": "口徑：",
+  "postcardEntry": "世界明信片",
+  "postcardBackTitle": "寫給抵達時的自己",
+  "postcardBackHint": "選一句想說的話，也可以自己寫。",
+  "postcardBackPlaceholder": "寫一句給此刻的自己…",
+  "postcardBackEmpty": "不寫也 OK",
+  "postcardBackShuffle": "換一批",
+  "postcardSave": "儲存明信片",
+  "postcardShare": "分享",
+  "postcardClose": "關閉",
+  "postcardNotYet": "這條路線的世界明信片會在下一次抵達時出現。",
+  "postcardAlready": "這次沒有新的世界明信片，繼續走，下一張正在路上。",
+  "postcardSeasonNote": "時令 · 非即時",
+  "postcardStampValue": "0.25°",
+  "postcardStampAlt": "1 MIN = 100 M",
+  "postcardBackLabel": "背面寄語",
+  "postcardWorldNowLabel": "世界此刻",
+  "postcardSwitchToShare": "分享卡",
+  "postcardSwitchToWorld": "世界明信片",
+  "aspirationsTitle": "心願",
+  "aspirationsSubtitle": "想去的地方 · 想做的事",
+  "aspirationsAdd": "新增心願",
+  "aspirationsEmpty": "還沒有心願。寫下一個想去的地方，或一件想做成的事。",
+  "aspirationKindPlace": "想去的地方",
+  "aspirationKindEvent": "想做的事",
+  "aspirationPlaceLabel": "地點",
+  "aspirationPlaceCustom": "自訂名稱",
+  "aspirationPlaceCustomHint": "例如：外婆家的老槐樹",
+  "aspirationEventTitleLabel": "想做成什麼",
+  "aspirationEventTitleHint": "例如：跑完一次半馬",
+  "aspirationTargetDateLabel": "目標日期（可選）",
+  "aspirationTargetDateHint": "YYYY-MM-DD",
+  "aspirationTargetKmLabel": "目標里程 km（可選）",
+  "aspirationTargetFocusLabel": "目標專注分鐘（可選）",
+  "aspirationNoteLabel": "備註（可選）",
+  "aspirationNoteHint": "為什麼想去 / 想做成",
+  "aspirationSave": "儲存心願",
+  "aspirationEdit": "編輯",
+  "aspirationDelete": "刪除",
+  "aspirationDeleteTitle": "刪除這個心願？",
+  "aspirationDeleteMessage": "刪除後，為它記錄的未來信也會一起刪除。",
+  "aspirationMarkAchieved": "做到了",
+  "aspirationMarkArrived": "已抵達",
+  "aspirationAchievedPlace": "已抵達 · {date}",
+  "@aspirationAchievedPlace": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationAchievedEvent": "已做到 · {date}",
+  "@aspirationAchievedEvent": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationDaysPlace": "距離去見你還有 {days} 天 · 已為它走了 {km} km",
+  "@aspirationDaysPlace": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationDaysEvent": "距離 {title} 還有 {days} 天 · 已為它專注了 {hours}",
+  "@aspirationDaysEvent": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationNoDateKm": "已為它走了 {km} km",
+  "@aspirationNoDateKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationNoDateFocus": "已為它專注了 {hours}",
+  "@aspirationNoDateFocus": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationDaysOnly": "還有 {days} 天",
+  "@aspirationDaysOnly": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "aspirationHomeTitle": "心願",
+  "aspirationHomeEmpty": "寫下一個想去的地方，或一件想做成的事",
+  "aspirationHomeOpen": "查看心願",
+  "aspirationFutureLetterLabel": "寫給做到那天的自己（可選）",
+  "aspirationFutureLetterHint": "做到那天，想對現在的自己說什麼？",
+  "aspirationFutureLetterSealed": "這封信已封存，做到那天才會打開。",
+  "aspirationFutureLetterEcho": "這是你當時寫下的",
+  "aspirationFutureLetterOpen": "打開這封信",
+  "aspirationFutureLetterDelete": "刪除這封信",
+  "aspirationFutureLetterDeleteTitle": "刪除這封信？",
+  "aspirationFutureLetterDeleteMessage": "刪除後無法復原。",
+  "aspirationFutureLetterSaved": "信已封存，等做到那天再打開。",
+  "aspirationSaved": "心願已儲存",
+  "aspirationAchievedToast": "又做到了一件想做的事",
+  "aspirationArrivedToast": "抵達了想去的地方",
+  "futureLettersTitle": "寫給未來的自己",
+  "futureLettersEmpty": "還沒有寫給未來的信。",
+  "futureLetterLockedUntil": "{date} 解鎖",
+  "@futureLetterLockedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "futureLetterLocked": "還沒到打開的時候",
+  "futureLetterOpen": "打開",
+  "futureLetterOpened": "已讀",
+  "futureLetterWriteTitle": "寫給做到那天的自己",
+  "futureLetterWriteHint": "做到那天，想對現在的自己說什麼？",
+  "futureLetterWriteSave": "封存這封信",
+  "futureLetterWriteSaved": "信已封存",
+  "futureLetterWriteEntry": "寫一句話給做到那天的自己",
+  "futureLetterWriteEntrySubtitle": "封存後不可修改，做到那天再打開",
+  "futureLetterWriteAction": "寫一封",
+  "futureLetterRouteLinked": "寫給這條路線完成時的自己",
+  "futureLetterDelete": "刪除",
+  "futureLetterDeleteTitle": "刪除這封信？",
+  "futureLetterDeleteMessage": "刪除後無法復原。",
+  "futureLetterDeliverAtLabel": "解鎖日期（可選）",
+  "futureLetterDeliverAtHint": "YYYY-MM-DD",
+  "futureLetterBodyLabel": "信的內容",
+  "futureLetterBodyHint": "寫給做到那天的自己…",
+  "futureLetterBodyRequired": "寫點什麼再封存吧",
+  "futureLetterTooLong": "最多 200 字",
+  "futureLetterOpenedToast": "這是你當時寫下的",
+  "worldMailboxTitle": "世界信箱",
+  "worldMailboxSubtitle": "{count} 張明信片",
+  "@worldMailboxSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "worldMailboxEmpty": "還沒有收到世界明信片。完成一條路線，第一張就會寄到。",
+  "worldMailboxFirstBadge": "首次收到",
+  "worldMailboxFilterAll": "全部",
+  "worldMailboxFilterPlace": "地點",
+  "worldMailboxFilterSeason": "季節",
+  "worldMailboxSeasonSpring": "春",
+  "worldMailboxSeasonSummer": "夏",
+  "worldMailboxSeasonAutumn": "秋",
+  "worldMailboxSeasonWinter": "冬",
+  "worldMailboxLandscape": "橫版 3:2",
+  "worldMailboxPortrait": "直版 3:4",
+  "worldMailboxDelete": "刪除明信片",
+  "worldMailboxDeleteTitle": "刪除這張明信片？",
+  "worldMailboxDeleteMessage": "刪除後無法復原。",
+  "worldMailboxSaved": "明信片已儲存",
+  "worldMailboxNoteSaved": "寄語已儲存",
+  "worldMailboxBack": "返回世界信箱",
+  "worldMailboxDetailTitle": "世界明信片",
+  "worldMailboxShareText": "我在 FocusTrail 收到一張來自{place}的世界明信片。",
+  "@worldMailboxShareText": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "worldMailboxAchievementFirst": "收到第一張世界明信片",
+  "worldMailboxAchievementSeasons": "集齊四季",
+  "worldMailboxAchievementSeasonsProgress": "已收集 {count}/4 個季節",
+  "@worldMailboxAchievementSeasonsProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "worldMailboxEntry": "世界信箱",
+  "settlementJourneyWhispersTitle": "這一路",
+  "settlementJourneyWhispersEmpty": "這一路還沒有留下感受。",
+  "settlementFutureLetterTitle": "寫給做到那天的自己",
+  "settlementFutureLetterEcho": "這是你當時寫下的",
+  "worldNowMonthlyTitle": "世界時令誌",
+  "worldNowMonthlySubtitle": "{month} 月 · 時令",
+  "@worldNowMonthlySubtitle": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      }
+    }
+  },
+  "worldNowMonthlyEmpty": "這個月世界很安靜。",
+  "journeyReportWorldEchoTitle": "這段時間世界發生了什麼",
+  "journeyReportWorldEchoEmpty": "這段時間世界很安靜。",
+  "postcardPickWhisper": "選一條路途感受",
+  "postcardWhisperNone": "不選",
+  "onboardingThreePanelDesk": "書桌",
+  "onboardingThreePanelWindow": "窗外",
+  "onboardingThreePanelEarth": "地球"
+}

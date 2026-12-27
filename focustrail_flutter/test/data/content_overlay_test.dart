@@ -25,6 +25,29 @@ void main() {
       });
     }
 
+    test('列表字段（weatherPool[] / firstPersonLines[]）按索引覆盖', () {
+      final Object base = _read('assets/data/narrative_segments.json');
+      final Object overlay = _read(
+        'assets/data/l10n/en/narrative_segments.json',
+      );
+      final Map<String, dynamic> merged =
+          mergeDoc(ContentSchema.narrativeSegments, base, overlay)!
+              as Map<String, dynamic>;
+      final Map<String, dynamic> narratives =
+          merged['narratives']! as Map<String, dynamic>;
+      final List<dynamic> segs =
+          narratives['wugongshan-classic']! as List<dynamic>;
+      final Map<String, dynamic> first = segs.first as Map<String, dynamic>;
+      expect(first['weatherPool'], <String>[
+        'Damp morning mist',
+        'Bamboo shadow, clean breeze',
+      ]);
+      expect(
+        (first['firstPersonLines']! as List<dynamic>).first,
+        'I see a little squirrel dart past the stone steps.',
+      );
+    });
+
     test('英文覆盖层替换路线名与叙事正文', () {
       final Object base = _read('assets/data/routes.json');
       final Object overlay = _read('assets/data/l10n/en/routes.json');

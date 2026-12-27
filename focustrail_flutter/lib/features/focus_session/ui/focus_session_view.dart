@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/clock.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_spinner.dart';
@@ -11,6 +12,7 @@ import '../../../domain/models/active_focus_snapshot.dart';
 import '../../../domain/models/app_state_data.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/departure_config.dart';
+import '../../../domain/models/journey_whisper.dart';
 import '../../../domain/models/party.dart';
 import '../../../domain/models/roam_graph.dart';
 import '../../../domain/models/roam_session_spec.dart';
@@ -79,6 +81,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
   Timer? _feelingTimer;
   String? _journeyRouteId;
   double _journeyBase = 0;
+  JourneyWhisper? _lastWhisper;
 
   /// 漫游恢复：`RoamSessionOverlay` 载荷保持不变（只有 spec），进入时从
   /// `appState.activeFocusSnapshot` 里取同 routeId 的快照恢复计时/里程/encounter。
@@ -171,6 +174,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
         ref.watch(treksProvider).valueOrNull ?? const <Trek>[];
     final UserSettings settings =
         ref.watch(settingsProvider).valueOrNull ?? UserSettings.defaults();
+    final DateTime now = ref.read(clockProvider)();
     final FocusSessionPresentation presentation = FocusSessionPresentation.from(
       route: activeRoute,
       catalog: catalog,
@@ -180,6 +184,8 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
       isParty: widget.isParty,
       l10n: l10n,
       roamSpec: roamSpec,
+      now: now,
+      previousWhisper: _lastWhisper,
     );
     // §3.9 微叙事：按路线惰性初始化 JourneyFeelings，seed 当前进度作基线。
     // 漫游没有叙事段，跳过微叙事（不显示「下一站/终点」）。
@@ -203,6 +209,16 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
           _onProgress(_journeyBase + next, activeRoute.totalMeters);
         },
       );
+      final JourneyWhisper? whisper = presentation.journeyWhisper;
+      if (!state.isPaused &&
+          whisper != null &&
+          _lastWhisper?.text != whisper.text) {
+        _lastWhisper = whisper;
+        _journey?.addWhisper(whisper);
+        controller.setJourneyWhispers(
+          _journey?.whispers ?? const <JourneyWhisper>[],
+        );
+      }
     }
 
     final double bottomInset = MediaQuery.viewPaddingOf(context).bottom;
@@ -262,6 +278,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
               showMixer: _showMixer,
               showEndConfirm: _showEndConfirm,
               journeyEntries: _journey?.entries ?? const <JourneyEntry>[],
+              journeyWhispers: _journey?.whispers ?? const <JourneyWhisper>[],
               showMoreMenu: _showMoreMenu,
               abandonSlide: _abandonSlide,
               onToggleMute: controller.toggleMute,

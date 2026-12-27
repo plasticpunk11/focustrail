@@ -29,6 +29,8 @@
 | 文档 | 主题 |
 |---|---|
 | [PRD-Flutter.md](PRD-Flutter.md) | 产品需求（Flutter 版） |
+| [world-now-inspiration.md](world-now-inspiration.md) | 「此刻的远方」灵感全集（用户画像、领域视角、功能与细节清单） |
+| [world-now-execution-plan.md](world-now-execution-plan.md) | 「此刻的远方」P0 / P1 执行计划（执行中） |
 | [onboarding-redesign.md](onboarding-redesign.md) | 引导页设计 |
 | [travel-journal-design.md](travel-journal-design.md) | 旅记/手账设计 |
 | [achievement-design.md](achievement-design.md) | 成就体系设计 |

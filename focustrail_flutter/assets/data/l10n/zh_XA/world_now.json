@@ -1,0 +1,995 @@
+{
+  "places": [
+    {
+      "id": "alaska",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "south-pacific",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "arctic-circle",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "iceland",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "kyoto",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "kilimanjaro",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "patagonia",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "great-barrier-reef",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "sahara",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "norway-fjord",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-wugongshan-classic-0",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-wugongshan-classic-1",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-wugongshan-classic-2",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-wugongshan-classic-3",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-xiangshan-loop-0",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-xiangshan-loop-1",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-xiangshan-loop-2",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-xiangshan-loop-3",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-fuji-yoshida-0",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-fuji-yoshida-1",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-fuji-yoshida-2",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-gedisi-canyon-0",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-gedisi-canyon-1",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-gedisi-canyon-2",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-yubeng-trek-0",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-yubeng-trek-1",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-yubeng-trek-2",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-yubeng-trek-3",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-kailash-kora-0",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-kailash-kora-1",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-kailash-kora-2",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-kailash-kora-3",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-everest-ebc-0",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-everest-ebc-1",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-everest-ebc-2",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-everest-ebc-3",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-tour-du-mont-blanc-0",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-tour-du-mont-blanc-1",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-tour-du-mont-blanc-2",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-tour-du-mont-blanc-3",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-kula-kangri-0",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-kula-kangri-1",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-kula-kangri-2",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-kula-kangri-3",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-camino-frances-0",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-camino-frances-1",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-camino-frances-2",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-camino-frances-3",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    }
+  ],
+  "almanac": [
+    {
+      "id": "alaska-cod-run",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "alaska-tundra-green",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "alaska-midnight-sun",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "alaska-aurora",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "sp-albatross",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "sp-coral-spawn",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "sp-whale-migration",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "sp-trade-wind",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "arctic-polar-night",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "arctic-ice-crack",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "arctic-midnight-sun",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "arctic-first-snow",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "iceland-aurora",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "iceland-puffin",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "iceland-waterfall",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "iceland-storm",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "kyoto-plum",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "kyoto-sakura",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "kyoto-firefly",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "kyoto-maple",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "kili-snowcap",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "kili-long-rains",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "kili-migration",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "kili-short-rains",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "patagonia-glacier",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "patagonia-wind",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "patagonia-whale",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "patagonia-condor",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "gbr-turtle",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "gbr-coral-spawn",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "gbr-humpback",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "gbr-clownfish",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "sahara-stars",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "sahara-heat",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "sahara-dates",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "sahara-cool",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "norway-aurora",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "norway-melt",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "norway-midnight-sun",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "norway-autumn",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-event-wugongshan-classic",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-event-xiangshan-loop",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-event-fuji-yoshida",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-event-gedisi-canyon",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-event-yubeng-trek",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-event-kailash-kora",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-event-everest-ebc",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-event-tour-du-mont-blanc",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-event-kula-kangri",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "route-event-camino-frances",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    }
+  ],
+  "templates": {
+    "ambient": "",
+    "postcardFront": "",
+    "postcardFrontShort": "",
+    "postcardBackDefault": "",
+    "postcardStampValue": "",
+    "postcardStampAlt": "",
+    "postcardPostmark": "",
+    "postcardRouteLine": "",
+    "postcardSeasonNote": "",
+    "postcardBackTitle": "",
+    "postcardBackHint": "",
+    "postcardBackPlaceholder": "",
+    "postcardBackEmpty": "",
+    "postcardBackShuffle": "",
+    "postcardSave": "",
+    "postcardShare": "",
+    "postcardClose": "",
+    "postcardEntry": "",
+    "postcardNotYet": "",
+    "postcardAlready": "",
+    "exploreWorldNowTitle": "",
+    "exploreWorldNowExpand": "",
+    "exploreWorldNowCollapse": "",
+    "exploreWorldNowEmpty": "",
+    "journeyWhisperTitle": "",
+    "journeyWhisperEmpty": "",
+    "journeyWhisperSummaryTitle": "",
+    "journeyWhisperSummaryEmpty": "",
+    "worldNowSeasonTag": "",
+    "worldNowLocalTime": "",
+    "worldNowSourcePrefix": ""
+  },
+  "encouragements": [
+    {
+      "id": "enc-1",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "enc-2",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "enc-3",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "enc-4",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "enc-5",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "enc-6",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "enc-7",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    },
+    {
+      "id": "enc-8",
+      "name": "",
+      "shortLabel": "",
+      "title": "",
+      "line": "",
+      "sourceNote": "",
+      "text": ""
+    }
+  ]
+}

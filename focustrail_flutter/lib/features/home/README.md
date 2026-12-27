@@ -14,3 +14,4 @@
 - 快照恢复卡（丢弃 / 恢复计时 → `FocusSessionOverlay`，保留进度与暂停时长）。
 - 当前旅程卡（封面反相、里程/下一里程碑/进度）、快速开始（继续徒步 / 换路线）、今日目标环与 streak。
 - 设置入口当前打开 Phase 7 骨架；路线详情为 Phase 4 骨架。
+- 此刻的远方 P1：首页心愿卡（`ui/widgets/home_aspiration_card.dart`，随地点型 / 事件型 / 已达成 / 空态变化）、心愿覆盖层（`ui/aspirations_overlay.dart`，含未来信封存与达成回显）、世界时令志月度卡（`ui/widgets/home_world_almanac_card.dart`）、世界信箱入口（顶栏 `home-mailbox-entry`）。

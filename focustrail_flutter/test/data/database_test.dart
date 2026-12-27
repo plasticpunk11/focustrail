@@ -747,5 +747,110 @@ void main() {
       expect(await migrated.select(migrated.roamSessions).get(), hasLength(1));
       expect(await migrated.quickCheck(), isTrue);
     });
+
+    test('v13 → v14 迁移新建心愿 / 未来信 / 世界明信片三表与索引且保留旧数据', () async {
+      final Directory temp = await Directory.systemTemp.createTemp(
+        'focustrail_migration_v14',
+      );
+      final String path = p.join(temp.path, 'migrate.sqlite');
+      addTearDown(() => temp.delete(recursive: true));
+
+      final AppDatabase seed = AppDatabase(NativeDatabase(File(path)));
+      await seed
+          .into(seed.treks)
+          .insert(
+            TreksCompanion.insert(
+              id: 'trek-v13',
+              routeId: 'wugongshan-classic',
+              status: 'active',
+              walkedMeters: 2400,
+              focusSecondsTotal: 1440,
+              distractionCount: 0,
+              abandonCount: 0,
+              startedAt: '2026-12-20T10:00:00.000Z',
+              updatedAt: '2026-12-20T10:00:00.000Z',
+            ),
+          );
+      await seed.close();
+
+      final sqlite.Database raw = sqlite.sqlite3.open(path);
+      raw.execute('DROP INDEX IF EXISTS idx_aspirations_status');
+      raw.execute('DROP INDEX IF EXISTS idx_future_letters_aspiration_id');
+      raw.execute('DROP INDEX IF EXISTS idx_world_postcards_route_id');
+      raw.execute('DROP INDEX IF EXISTS idx_world_postcards_created_at');
+      raw.execute('DROP TABLE IF EXISTS aspirations');
+      raw.execute('DROP TABLE IF EXISTS future_letters');
+      raw.execute('DROP TABLE IF EXISTS world_postcards');
+      raw.execute('PRAGMA user_version = 13');
+      raw.dispose();
+
+      final AppDatabase migrated = AppDatabase(NativeDatabase(File(path)));
+      addTearDown(migrated.close);
+
+      final List<QueryRow> tables = await migrated
+          .customSelect(
+            "SELECT name FROM sqlite_master WHERE type = 'table' "
+            "AND name IN ('aspirations', 'future_letters', 'world_postcards')",
+          )
+          .get();
+      expect(
+        tables.map((QueryRow row) => row.read<String>('name')).toSet(),
+        <String>{'aspirations', 'future_letters', 'world_postcards'},
+      );
+      final List<QueryRow> indexes = await migrated
+          .customSelect(
+            "SELECT name FROM sqlite_master WHERE type = 'index' "
+            "AND name IN ('idx_aspirations_status', "
+            "'idx_future_letters_aspiration_id', "
+            "'idx_world_postcards_route_id', "
+            "'idx_world_postcards_created_at')",
+          )
+          .get();
+      expect(indexes, hasLength(4));
+
+      final TrekRow trek = await migrated.select(migrated.treks).getSingle();
+      expect(trek.id, 'trek-v13');
+      expect(trek.walkedMeters, 2400);
+
+      await migrated
+          .into(migrated.aspirations)
+          .insert(
+            AspirationsCompanion.insert(
+              id: 'asp-after-migrate',
+              kind: 'place',
+              title: '京都',
+              createdAt: '2026-12-28T10:00:00.000Z',
+              updatedAt: '2026-12-28T10:00:00.000Z',
+            ),
+          );
+      await migrated
+          .into(migrated.futureLetters)
+          .insert(
+            FutureLettersCompanion.insert(
+              id: 'letter-after-migrate',
+              body: '做到那天，记得抬头看看。',
+              createdAt: '2026-12-28T10:00:00.000Z',
+            ),
+          );
+      await migrated
+          .into(migrated.worldPostcards)
+          .insert(
+            WorldPostcardsCompanion.insert(
+              id: 'postcard-after-migrate',
+              routeId: 'wugongshan-classic',
+              trekId: 'trek-v13',
+              completionCount: 1,
+              placeId: 'wugongshan',
+              createdAt: '2026-12-28T10:00:00.000Z',
+            ),
+          );
+      expect(await migrated.select(migrated.aspirations).get(), hasLength(1));
+      expect(await migrated.select(migrated.futureLetters).get(), hasLength(1));
+      expect(
+        await migrated.select(migrated.worldPostcards).get(),
+        hasLength(1),
+      );
+      expect(await migrated.quickCheck(), isTrue);
+    });
   });
 }

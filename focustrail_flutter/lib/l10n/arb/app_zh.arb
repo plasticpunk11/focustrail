@@ -27,7 +27,11 @@
   "journalHubTitle": "拾光旅记",
   "journalSectionPages": "手账本 ({count})",
   "@journalSectionPages": {
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "journalSectionAchievements": "成就",
   "journalCreate": "创作",
@@ -51,7 +55,14 @@
   "journalNoPages": "还没有已保存的手账页",
   "journalPageCounter": "{current} / {total}",
   "@journalPageCounter": {
-    "placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   },
   "journalPreviousPage": "上一页",
   "journalNextPage": "下一页",
@@ -66,13 +77,25 @@
   "journalRemix": "随机整理",
   "journalSameLayoutCycle": "同版换风",
   "journalStyleVariantCount": "样式 {current}/3",
-  "@journalStyleVariantCount": {"placeholders": {"current": {"type": "int"}}},
+  "@journalStyleVariantCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "journalGenreMapGuide": "导览地图",
   "journalGenreEditorial": "杂志极简",
   "journalGenreFilm": "胶片复古",
   "journalGenreScrapbook": "手账拼贴",
   "journalPhotoCountUnit": "{count}图",
-  "@journalPhotoCountUnit": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPhotoCountUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalHasMapBadge": "地图",
   "journalPaper": "纸张",
   "journalFrame": "相框",
@@ -99,12 +122,25 @@
   "journalAddPhoto": "添加照片",
   "journalLockedReward": "领取对应成就后解锁",
   "journalLockedRewardCondition": "「{title}」领取后解锁：{condition}",
-  "@journalLockedRewardCondition": {"placeholders": {"title": {"type": "String"}, "condition": {"type": "String"}}},
+  "@journalLockedRewardCondition": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "condition": {
+        "type": "String"
+      }
+    }
+  },
   "journalLoadingRoutes": "正在加载路线…",
   "journalLoadFailed": "旅记加载失败",
   "journalCorruptedPages": "有 {count} 页数据损坏，已暂时跳过",
   "@journalCorruptedPages": {
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "journalAchDomainFocus": "专注深度与时长",
   "journalAchDomainRhythm": "节律与连续",
@@ -114,7 +150,16 @@
   "journalAchClaimed": "已收录",
   "journalAchGoUse": "去使用",
   "journalAchProgress": "{current} / {target}",
-  "@journalAchProgress": {"placeholders": {"current": {"type": "String"}, "target": {"type": "int"}}},
+  "@journalAchProgress": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
   "journalTravelerRankTrail01": "初踏山路旅人",
   "journalTravelerRankVoyager06": "山径拾光旅人",
   "journalTravelerRankRanger12": "深林漫游行者",
@@ -173,31 +218,109 @@
   "journalExporting": "正在导出…",
   "journalBookExportTitle": "拾光旅行总手账本",
   "journalBookExportSubtitle": "共 {count} 篇旅途记录",
-  "@journalBookExportSubtitle": {"placeholders": {"count": {"type": "int"}}},
+  "@journalBookExportSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalGenHighlightsTitle": "看点",
   "journalGenHike": "徒步",
   "journalGenSlowNote": "注意补给，慢慢走~",
   "journalGenWeatherSlowNote": "{weather}，慢慢走~",
-  "@journalGenWeatherSlowNote": {"placeholders": {"weather": {"type": "String"}}},
+  "@journalGenWeatherSlowNote": {
+    "placeholders": {
+      "weather": {
+        "type": "String"
+      }
+    }
+  },
   "journalGenRouteDistance": "{km} 公里 · {elevation} 米爬升",
-  "@journalGenRouteDistance": {"placeholders": {"km": {"type": "String"}, "elevation": {"type": "int"}}},
+  "@journalGenRouteDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "elevation": {
+        "type": "int"
+      }
+    }
+  },
   "journalGenBestSeason": "最佳季节：{season}",
-  "@journalGenBestSeason": {"placeholders": {"season": {"type": "String"}}},
+  "@journalGenBestSeason": {
+    "placeholders": {
+      "season": {
+        "type": "String"
+      }
+    }
+  },
   "journalGenTotalDistance": "全程 {km} 公里，累计爬升 {elevation} 米",
-  "@journalGenTotalDistance": {"placeholders": {"km": {"type": "String"}, "elevation": {"type": "int"}}},
+  "@journalGenTotalDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "elevation": {
+        "type": "int"
+      }
+    }
+  },
   "journalGenViaMilestones": "途经{milestones}",
-  "@journalGenViaMilestones": {"placeholders": {"milestones": {"type": "String"}}},
+  "@journalGenViaMilestones": {
+    "placeholders": {
+      "milestones": {
+        "type": "String"
+      }
+    }
+  },
   "journalGenMilestoneSeparator": "、",
   "journalGenDifficultyCaption": "难度 {difficulty}/5 · {km} 公里 · 爬升 {elevation} 米。",
-  "@journalGenDifficultyCaption": {"placeholders": {"difficulty": {"type": "int"}, "km": {"type": "String"}, "elevation": {"type": "int"}}},
+  "@journalGenDifficultyCaption": {
+    "placeholders": {
+      "difficulty": {
+        "type": "int"
+      },
+      "km": {
+        "type": "String"
+      },
+      "elevation": {
+        "type": "int"
+      }
+    }
+  },
   "journalGenFallbackQuote": "{days} 天 · {theme}，值得慢慢走。",
-  "@journalGenFallbackQuote": {"placeholders": {"days": {"type": "int"}, "theme": {"type": "String"}}},
+  "@journalGenFallbackQuote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "theme": {
+        "type": "String"
+      }
+    }
+  },
   "journalGenFieldAtlasDay": "行迹路线 · {distance}",
-  "@journalGenFieldAtlasDay": {"placeholders": {"distance": {"type": "String"}}},
+  "@journalGenFieldAtlasDay": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "journalGenNightEdition": "NIGHT EDITION · 夜间特刊",
   "journalGenTravelEssay": "TRAVEL ESSAY · 旅途随笔",
   "journalGenTimelineDay": "第 {day} 天 · {date}",
-  "@journalGenTimelineDay": {"placeholders": {"day": {"type": "String"}, "date": {"type": "String"}}},
+  "@journalGenTimelineDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "journalTplRouteGuide": "路线导览版",
   "journalTplRouteGuideDesc": "路线图 + 双图 + 看点提示",
   "journalTplFieldAtlas": "田野手绘志",
@@ -308,16 +431,28 @@
   "exploreClearSearch": "清空搜索",
   "exploreSearchResultsCount": "{count, plural, other{找到 {count} 条路线}}",
   "@exploreSearchResultsCount": {
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "exploreSearchAreaCount": "{count, plural, other{此区域 {count} 条路线}}",
   "@exploreSearchAreaCount": {
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "exploreFilter": "筛选",
   "exploreFilterWithCount": "筛选 ({count})",
   "@exploreFilterWithCount": {
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "exploreNoResults": "没有符合条件的路线，试试调整筛选或搜索词。",
   "exploreFilterTitle": "筛选与图例",
@@ -337,28 +472,86 @@
   "exploreLegendStartFinish": "▲ 起点 · ✓ 抵达",
   "exploreViewRoutesCount": "{count, plural, other{查看 {count} 条路线}}",
   "@exploreViewRoutesCount": {
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "exploreRouteNotFound": "未找到路线 {routeId}",
-  "@exploreRouteNotFound": {"placeholders": {"routeId": {"type": "String"}}},
+  "@exploreRouteNotFound": {
+    "placeholders": {
+      "routeId": {
+        "type": "String"
+      }
+    }
+  },
   "explorePaceMain": "专注 1 分钟，前进 {meters} 米",
-  "@explorePaceMain": {"placeholders": {"meters": {"type": "int"}}},
+  "@explorePaceMain": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
   "explorePaceSub": "可分多次完成 · 进度自动保存",
   "exploreBestSeason": "最佳季节：{season}",
-  "@exploreBestSeason": {"placeholders": {"season": {"type": "String"}}},
+  "@exploreBestSeason": {
+    "placeholders": {
+      "season": {
+        "type": "String"
+      }
+    }
+  },
   "exploreTrailPreview": "路线轨迹",
   "exploreMilestonesCount": "沿途里程碑（{count}）",
-  "@exploreMilestonesCount": {"placeholders": {"count": {"type": "int"}}},
+  "@exploreMilestonesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "exploreCoverCredit": "封面照片：{credit}",
-  "@exploreCoverCredit": {"placeholders": {"credit": {"type": "String"}}},
+  "@exploreCoverCredit": {
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      }
+    }
+  },
   "exploreFocusCost": "需专注 {duration}",
-  "@exploreFocusCost": {"placeholders": {"duration": {"type": "String"}}},
+  "@exploreFocusCost": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "exploreGainAndMax": "累计爬升 · 最高 {max} m",
-  "@exploreGainAndMax": {"placeholders": {"max": {"type": "int"}}},
+  "@exploreGainAndMax": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "exploreDifficultySemantics": "难度 {difficulty} / 5",
-  "@exploreDifficultySemantics": {"placeholders": {"difficulty": {"type": "int"}}},
+  "@exploreDifficultySemantics": {
+    "placeholders": {
+      "difficulty": {
+        "type": "int"
+      }
+    }
+  },
   "exploreDifficultyValue": "难度 · {label}",
-  "@exploreDifficultyValue": {"placeholders": {"label": {"type": "String"}}},
+  "@exploreDifficultyValue": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "difficultyEasy1": "轻松",
   "difficultyEasy2": "入门",
   "difficultyModerate": "适中",
@@ -370,36 +563,84 @@
   "exploreProfileSemantics": "海拔剖面，已走 {walked} / 共 {total}，最高 {max} 米",
   "@exploreProfileSemantics": {
     "placeholders": {
-      "walked": {"type": "String"},
-      "total": {"type": "String"},
-      "max": {"type": "int"}
+      "walked": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
     }
   },
   "exploreYourJourney": "你的旅程",
   "exploreNextStopFocus": "下一站 {name} · 还需专注 {duration}",
   "@exploreNextStopFocus": {
-    "placeholders": {"name": {"type": "String"}, "duration": {"type": "String"}}
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
   },
   "exploreFocusRemaining": "还需专注 {duration}",
-  "@exploreFocusRemaining": {"placeholders": {"duration": {"type": "String"}}},
+  "@exploreFocusRemaining": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "exploreFinished": "完走",
   "exploreFinishedOn": "完走 · {date}",
   "@exploreFinishedOn": {
-    "placeholders": {"date": {"type": "DateTime", "format": "MMMd"}}
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
+    }
   },
   "exploreFocusTotalLabel": "累计专注",
   "exploreHikeProgressSemantics": "徒步进度 {percent}%",
-  "@exploreHikeProgressSemantics": {"placeholders": {"percent": {"type": "String"}}},
+  "@exploreHikeProgressSemantics": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "exploreRemainingDistance": "剩余 {distance}",
-  "@exploreRemainingDistance": {"placeholders": {"distance": {"type": "String"}}},
+  "@exploreRemainingDistance": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "exploreTotalDistance": "总长 {km} km",
-  "@exploreTotalDistance": {"placeholders": {"km": {"type": "String"}}},
+  "@exploreTotalDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "exploreSessionStats": "累计专注 {focus} · 分心 {distractions} 次 · 放弃 {abandons} 次",
   "@exploreSessionStats": {
     "placeholders": {
-      "focus": {"type": "String"},
-      "distractions": {"type": "int"},
-      "abandons": {"type": "int"}
+      "focus": {
+        "type": "String"
+      },
+      "distractions": {
+        "type": "int"
+      },
+      "abandons": {
+        "type": "int"
+      }
     }
   },
   "exploreMilestoneStart": "起点",
@@ -407,19 +648,48 @@
   "exploreMilestoneNext": "下一站",
   "exploreMilestoneSemantics": "{name}，{distance}",
   "@exploreMilestoneSemantics": {
-    "placeholders": {"name": {"type": "String"}, "distance": {"type": "String"}}
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
   },
   "explorePreTripNotice": "行前提示：{notice}",
-  "@explorePreTripNotice": {"placeholders": {"notice": {"type": "String"}}},
+  "@explorePreTripNotice": {
+    "placeholders": {
+      "notice": {
+        "type": "String"
+      }
+    }
+  },
   "exploreAltitudeRisk": "最高点 {ele} m，有高原反应风险；真实徒步请预留海拔适应时间。",
-  "@exploreAltitudeRisk": {"placeholders": {"ele": {"type": "int"}}},
+  "@exploreAltitudeRisk": {
+    "placeholders": {
+      "ele": {
+        "type": "int"
+      }
+    }
+  },
   "exploreUnlockPro": "Pro 会员免费解锁",
   "exploreUnlockPrice": "解锁此路线 ¥{price}",
-  "@exploreUnlockPrice": {"placeholders": {"price": {"type": "String"}}},
+  "@exploreUnlockPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "exploreHikeAgain": "重走此路线",
   "exploreResumeFromCheckpoint": "继续徒步 · 已走 {distance}",
   "@exploreResumeFromCheckpoint": {
-    "placeholders": {"distance": {"type": "String"}}
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
   },
   "exploreStartFromHere": "开始徒步此路线",
   "exploreUpgradePro": "升级 Pro",
@@ -437,25 +707,62 @@
   "homeJourneyCountUnit": "条",
   "homeRouteCountUnit": "条",
   "homeDifficultyShort": "难度 {difficulty}",
-  "@homeDifficultyShort": {"placeholders": {"difficulty": {"type": "int"}}},
+  "@homeDifficultyShort": {
+    "placeholders": {
+      "difficulty": {
+        "type": "int"
+      }
+    }
+  },
   "homeGoalDone": "今日目标已达成，剩下的都是额外收获。",
   "homeGoalLeftLate": "还差 {minutes} 分钟，夜深了，明天继续也好。",
-  "@homeGoalLeftLate": {"placeholders": {"minutes": {"type": "int"}}},
+  "@homeGoalLeftLate": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "homeGoalLeftMorning": "还差 {minutes} 分钟，上午正是专注的好时候。",
   "homeGoalLeftAfternoon": "还差 {minutes} 分钟，下午有空就出发。",
   "homeGoalLeftEvening": "还差 {minutes} 分钟，晚上有空随时出发。",
   "homeTodayFocus": "今日专注",
   "homeStreakDays": "连续 {days} 天",
-  "@homeStreakDays": {"placeholders": {"days": {"type": "int"}}},
+  "@homeStreakDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "homeGoalMinutes": "/ {goal} 分",
-  "@homeGoalMinutes": {"placeholders": {"goal": {"type": "int"}}},
+  "@homeGoalMinutes": {
+    "placeholders": {
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
   "homeScheduleSummary": "今日日程 · {count} 项 · 完成 {done}",
   "@homeScheduleSummary": {
-    "placeholders": {"count": {"type": "int"}, "done": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "done": {
+        "type": "int"
+      }
+    }
   },
   "homeViewSchedule": "查看日程 ›",
   "homeCurrentTrek": "正在进行 · {region}",
-  "@homeCurrentTrek": {"placeholders": {"region": {"type": "String"}}},
+  "@homeCurrentTrek": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
   "homeStartJourney": "开始一段旅程",
   "homeStartJourneySubtitle": "挑选一条世界路线，马上出发",
   "homePartySemantics": "结伴徒步，发起组队",
@@ -464,13 +771,32 @@
   "homePartyCreate": "发起",
   "homeRouteMeta": "{km} km · 难度 {difficulty}",
   "@homeRouteMeta": {
-    "placeholders": {"km": {"type": "String"}, "difficulty": {"type": "int"}}
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "difficulty": {
+        "type": "int"
+      }
+    }
   },
   "homeEditorsNote": "—— 编辑手记",
   "homePendingFocusDetected": "检测到未结算专注：{route}",
-  "@homePendingFocusDetected": {"placeholders": {"route": {"type": "String"}}},
+  "@homePendingFocusDetected": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
   "homePendingFocusMinutes": "已记录 {minutes} 分钟",
-  "@homePendingFocusMinutes": {"placeholders": {"minutes": {"type": "int"}}},
+  "@homePendingFocusMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "homeDiscard": "丢弃",
   "homeDiscardPendingSemantics": "丢弃未结算专注",
   "homeResumeTimer": "恢复计时",
@@ -524,7 +850,13 @@
   "commonShare": "分享",
   "commonCollapse": "收起",
   "commonElevationMeters": "海拔 {meters}m",
-  "@commonElevationMeters": {"placeholders": {"meters": {"type": "int"}}},
+  "@commonElevationMeters": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
   "focusSessionTimerHintCountdown": "设定目标时长，走完自动结算",
   "focusSessionTimerHintCountup": "不设目标，自由心流，随时停下结束",
   "focusSessionTimerHintPomodoro": "按固定节奏行军与歇脚，循环推进",
@@ -532,9 +864,21 @@
   "focusSessionReady": "准备踏上山路",
   "focusSessionTimerMode": "计时模式",
   "focusSessionDurationMinutes": "{minutes} 分钟",
-  "@focusSessionDurationMinutes": {"placeholders": {"minutes": {"type": "int"}}},
+  "@focusSessionDurationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "focusSessionPomoPerRound": "{minutes} 分钟 / 轮",
-  "@focusSessionPomoPerRound": {"placeholders": {"minutes": {"type": "int"}}},
+  "@focusSessionPomoPerRound": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "focusSessionTimerCountdown": "倒计时",
   "focusSessionTimerCountup": "正计时",
   "focusSessionTimerPomodoro": "番茄",
@@ -545,32 +889,80 @@
   "focusSessionDeveloperOptions": "开发者选项",
   "focusSessionDistractionMonitor": "专注防分心监测",
   "focusSessionDistractionHint": "切出超过 {seconds} 秒将温和暂停计时",
-  "@focusSessionDistractionHint": {"placeholders": {"seconds": {"type": "int"}}},
+  "@focusSessionDistractionHint": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "focusSessionDistractionOffHint": "切出监测已关闭，不会自动暂停计时",
   "focusSessionRouteMeta": "{distance} km · 难度 {difficulty} · 建议 {days} 天",
   "@focusSessionRouteMeta": {
     "placeholders": {
-      "distance": {"type": "String"},
-      "difficulty": {"type": "int"},
-      "days": {"type": "int"}
+      "distance": {
+        "type": "String"
+      },
+      "difficulty": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
     }
   },
   "focusSessionInviteTitle": "邀请好友一起",
   "focusSessionInviteSubtitle": "选好路线后，拉朋友结伴同行",
   "focusSessionInvite": "邀请",
   "focusSessionPomoFocus": "行军 {minutes} 分",
-  "@focusSessionPomoFocus": {"placeholders": {"minutes": {"type": "int"}}},
+  "@focusSessionPomoFocus": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "focusSessionPomoBreak": "歇脚 {minutes} 分",
-  "@focusSessionPomoBreak": {"placeholders": {"minutes": {"type": "int"}}},
+  "@focusSessionPomoBreak": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "focusSessionPomoRounds": "× {count} 轮",
-  "@focusSessionPomoRounds": {"placeholders": {"count": {"type": "int"}}},
+  "@focusSessionPomoRounds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "focusSessionPomoLongBreak": "长歇 {minutes} 分",
-  "@focusSessionPomoLongBreak": {"placeholders": {"minutes": {"type": "int"}}},
+  "@focusSessionPomoLongBreak": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "focusSessionPomoExplanation": "完成一轮行军自动进入歇脚，歇脚期间计时暂停、不产生行进里程。",
   "focusSessionTagSelected": "{name}，已选中",
-  "@focusSessionTagSelected": {"placeholders": {"name": {"type": "String"}}},
+  "@focusSessionTagSelected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "focusSessionMoreTags": "更多 +{count}",
-  "@focusSessionMoreTags": {"placeholders": {"count": {"type": "int"}}},
+  "@focusSessionMoreTags": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "focusSessionHoursMinutes": "小时:分钟",
   "focusSessionDemoSpeedTitle": "Demo 行进倍速体验",
   "focusSessionDemoSpeedDescription": "开启 60× 后 1 秒等于 1 分钟，便于快速体验里程碑奇遇",
@@ -587,14 +979,26 @@
   "focusSessionRouteMissing": "路线不存在或已下架",
   "focusSessionOvertime": "心流加班中",
   "focusSessionTargetMode": "目标 {minutes} 分钟",
-  "@focusSessionTargetMode": {"placeholders": {"minutes": {"type": "int"}}},
+  "@focusSessionTargetMode": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "focusSessionCountupMode": "自由正计时",
   "focusSessionPomodoroRound": "第 {round}/{cycles} 轮 · {phase}",
   "@focusSessionPomodoroRound": {
     "placeholders": {
-      "round": {"type": "int"},
-      "cycles": {"type": "int"},
-      "phase": {"type": "String"}
+      "round": {
+        "type": "int"
+      },
+      "cycles": {
+        "type": "int"
+      },
+      "phase": {
+        "type": "String"
+      }
     }
   },
   "focusSessionPhaseFocus": "行军",
@@ -602,15 +1006,33 @@
   "focusSessionPhaseLongBreak": "长歇",
   "focusSessionSprintFinish": "冲刺终点",
   "focusSessionNextStop": "下一站 {name}",
-  "@focusSessionNextStop": {"placeholders": {"name": {"type": "String"}}},
+  "@focusSessionNextStop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "focusSessionPartyTag": "{tag} · 结伴同行",
-  "@focusSessionPartyTag": {"placeholders": {"tag": {"type": "String"}}},
+  "@focusSessionPartyTag": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "focusSessionSelf": "我",
   "focusSessionTeammateFallback": "队友",
   "focusSessionMixer": "环境音混音",
   "focusSessionMoreOptions": "更多选项",
   "focusSessionSpeedSemantics": "Demo 倍速 {multiplier}×，点击切换",
-  "@focusSessionSpeedSemantics": {"placeholders": {"multiplier": {"type": "int"}}},
+  "@focusSessionSpeedSemantics": {
+    "placeholders": {
+      "multiplier": {
+        "type": "int"
+      }
+    }
+  },
   "focusSessionPausedTitle": "已暂停行进",
   "focusSessionPausedHint": "旅者正在原地休整，点击继续按钮恢复",
   "focusSessionResume": "继续行进",
@@ -619,18 +1041,36 @@
   "focusSessionProgressStats": "已走 +{walked} · 已行 {percent}% · 剩余 {remaining}",
   "@focusSessionProgressStats": {
     "placeholders": {
-      "walked": {"type": "String"},
-      "percent": {"type": "String"},
-      "remaining": {"type": "String"}
+      "walked": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "remaining": {
+        "type": "String"
+      }
     }
   },
   "focusSessionMixerTitle": "环境音混音台",
   "focusSessionUnmute": "取消静音",
   "focusSessionMuteAll": "全部静音",
   "focusSessionVolumeSemantics": "{label} 音量，百分比",
-  "@focusSessionVolumeSemantics": {"placeholders": {"label": {"type": "String"}}},
+  "@focusSessionVolumeSemantics": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "focusSessionTargetReached": "已达成 {minutes} 分钟目标！",
-  "@focusSessionTargetReached": {"placeholders": {"minutes": {"type": "int"}}},
+  "@focusSessionTargetReached": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "focusSessionTargetPrompt": "旅者仍在山路上等待你的决定：现在扎营结算，或继续心流加班积累更多里程。",
   "focusSessionContinueOvertime": "继续心流前行",
   "focusSessionCampAndSettle": "扎营并结算",
@@ -638,10 +1078,18 @@
   "focusSessionEndMessage": "本次「{tag}」有效专注 {minutes} 分钟（累计 {elapsed}），将为你结算 {distance} 行程并保存断点。",
   "@focusSessionEndMessage": {
     "placeholders": {
-      "tag": {"type": "String"},
-      "minutes": {"type": "int"},
-      "elapsed": {"type": "String"},
-      "distance": {"type": "String"}
+      "tag": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "elapsed": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
     }
   },
   "focusSessionContinueFocus": "继续专注",
@@ -652,67 +1100,203 @@
   "focusSessionCampProgressSemantics": "扎营确认进度，百分比",
   "focusSessionBackToFocus": "返回专注",
   "focusSessionPartyOnline": "队友 {count} 人在线",
-  "@focusSessionPartyOnline": {"placeholders": {"count": {"type": "int"}}},
+  "@focusSessionPartyOnline": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "focusSessionPartyWalked": "队伍已同走 {km} km{goal}",
   "@focusSessionPartyWalked": {
-    "placeholders": {"km": {"type": "String"}, "goal": {"type": "String"}}
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
   },
   "focusSessionPartyGoalRemainingMinutes": " · 目标还差 {remaining} 分钟",
-  "@focusSessionPartyGoalRemainingMinutes": {"placeholders": {"remaining": {"type": "int"}}},
+  "@focusSessionPartyGoalRemainingMinutes": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
   "focusSessionPartyGoalRemainingKm": " · 目标还差 {remaining} km",
-  "@focusSessionPartyGoalRemainingKm": {"placeholders": {"remaining": {"type": "String"}}},
+  "@focusSessionPartyGoalRemainingKm": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
   "focusSessionPartyGoalMinutes": "队伍目标 · {target} 分钟",
-  "@focusSessionPartyGoalMinutes": {"placeholders": {"target": {"type": "int"}}},
+  "@focusSessionPartyGoalMinutes": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
   "focusSessionPartyGoalDoneMinutes": "已完成 {done} 分钟",
-  "@focusSessionPartyGoalDoneMinutes": {"placeholders": {"done": {"type": "int"}}},
+  "@focusSessionPartyGoalDoneMinutes": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      }
+    }
+  },
   "focusSessionPartyGoalKm": "队伍目标 · {target} km",
-  "@focusSessionPartyGoalKm": {"placeholders": {"target": {"type": "String"}}},
+  "@focusSessionPartyGoalKm": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
   "focusSessionPartyGoalDoneKm": "已完成 {done} km",
-  "@focusSessionPartyGoalDoneKm": {"placeholders": {"done": {"type": "String"}}},
+  "@focusSessionPartyGoalDoneKm": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      }
+    }
+  },
   "focusSessionMilestoneReached": "已抵达里程碑「{name}」",
-  "@focusSessionMilestoneReached": {"placeholders": {"name": {"type": "String"}}},
+  "@focusSessionMilestoneReached": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "focusSessionSettleFailed": "结算失败：{error}",
-  "@focusSessionSettleFailed": {"placeholders": {"error": {"type": "String"}}},
+  "@focusSessionSettleFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "focusSessionDefaultTag": "深度工作",
   "focusSessionAwayNotice": "刚刚离开页面 {seconds} 秒，已温和暂停，点击继续前行",
-  "@focusSessionAwayNotice": {"placeholders": {"seconds": {"type": "int"}}},
+  "@focusSessionAwayNotice": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "settlementDefaultTag": "静心探索",
   "settlementTodayStats": "今日累计专注 {minutes} 分钟 · 连续专注 {days} 天",
   "@settlementTodayStats": {
-    "placeholders": {"minutes": {"type": "int"}, "days": {"type": "int"}}
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
   },
   "settlementPosterFailed": "海报生成失败：{error}",
-  "@settlementPosterFailed": {"placeholders": {"error": {"type": "String"}}},
+  "@settlementPosterFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "settlementSaveCard": "保存卡片",
   "settlementSavedToGallery": "已保存到相册",
   "settlementSaveFailed": "保存失败：{error}",
-  "@settlementSaveFailed": {"placeholders": {"error": {"type": "String"}}},
+  "@settlementSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "settlementShareFailed": "分享失败：{error}",
-  "@settlementShareFailed": {"placeholders": {"error": {"type": "String"}}},
+  "@settlementShareFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "settlementShareText": "{route} · 本次行进 +{distance}",
   "@settlementShareText": {
-    "placeholders": {"route": {"type": "String"}, "distance": {"type": "String"}}
+    "placeholders": {
+      "route": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
   },
   "settlementArrived": "抵达路线终点",
   "settlementCampRested": "今日扎营休息",
   "settlementCampHeader": "{status} · {tag}",
   "@settlementCampHeader": {
-    "placeholders": {"status": {"type": "String"}, "tag": {"type": "String"}}
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "tag": {
+        "type": "String"
+      }
+    }
   },
   "settlementEffectiveFocus": "有效专注",
   "settlementSessionDistance": "本次行进",
   "settlementCumulativeProgress": "累计进度",
   "settlementProgressSemantics": "累计进度 {percent}%",
-  "@settlementProgressSemantics": {"placeholders": {"percent": {"type": "String"}}},
+  "@settlementProgressSemantics": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "settlementWalkedKm": "已走 {km} km",
-  "@settlementWalkedKm": {"placeholders": {"km": {"type": "String"}}},
+  "@settlementWalkedKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "settlementTotalKm": "全程 {km} km",
-  "@settlementTotalKm": {"placeholders": {"km": {"type": "String"}}},
+  "@settlementTotalKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "settlementCheckpointSaved": "断点已保存，下次从当前位置继续。",
   "settlementOverflow": "超出终点的 {distance} 已计入你的累计总里程",
-  "@settlementOverflow": {"placeholders": {"distance": {"type": "String"}}},
+  "@settlementOverflow": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "settlementMilestoneUnlocked": "解锁新里程碑：{names}",
-  "@settlementMilestoneUnlocked": {"placeholders": {"names": {"type": "String"}}},
+  "@settlementMilestoneUnlocked": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "settlementContinueSouvenir": "打开旅记看看这趟旅程",
   "settlementBackHome": "回到首页",
   "settlementAgain": "再来一次",
@@ -720,23 +1304,44 @@
   "archiveLoadFailed": "专注记录加载失败",
   "archivePeriodRecordsTitle": "{period}专注记录",
   "@archivePeriodRecordsTitle": {
-    "placeholders": {"period": {"type": "String"}}
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
   },
   "archivePeriodRecordsSubtitle": "{range} · {duration} · {count} 段",
   "@archivePeriodRecordsSubtitle": {
     "placeholders": {
-      "range": {"type": "String"},
-      "duration": {"type": "String"},
-      "count": {"type": "int"}
+      "range": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
     }
   },
   "archiveDayRecordsTitle": "{date}专注记录",
   "@archiveDayRecordsTitle": {
-    "placeholders": {"date": {"type": "String"}}
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "archiveDayRecordsSubtitle": "{duration} · {count} 段专注",
   "@archiveDayRecordsSubtitle": {
-    "placeholders": {"duration": {"type": "String"}, "count": {"type": "int"}}
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "archiveEmptyStartTitle": "从第一段专注开始",
   "archiveEmptyStartDescription": "完成专注后，这里会记录你的时长趋势、节律与长期坚持。",
@@ -748,10 +1353,23 @@
   "archiveRangeMonth": "月",
   "archivePeriodFocus": "{period}专注",
   "archiveTodayFocus": "今日专注",
-  "@archivePeriodFocus": {"placeholders": {"period": {"type": "String"}}},
+  "@archivePeriodFocus": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
   "archiveActiveDaysSessions": "{days} 个活跃日 · {count} 段专注",
   "@archiveActiveDaysSessions": {
-    "placeholders": {"days": {"type": "int"}, "count": {"type": "int"}}
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "archiveMinuteUnit": " 分钟",
   "archiveHourUnit": " 小时",
@@ -763,7 +1381,11 @@
   "archiveNoPreviousComparison": "暂无同期对比",
   "archivePuritySemantics": "零分心纯净率 {value}",
   "@archivePuritySemantics": {
-    "placeholders": {"value": {"type": "String"}}
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
   },
   "archiveNoData": "暂无数据",
   "archiveZeroDistraction": "零分心",
@@ -772,26 +1394,67 @@
   "archiveLess": "少",
   "archiveMore": "多",
   "archiveHeatCellTagSemantics": "{date} 专注 {minutes} 分钟，主要标签「{tag}」",
-  "@archiveHeatCellTagSemantics": {"placeholders": {"date": {"type": "String"}, "minutes": {"type": "int"}, "tag": {"type": "String"}}},
+  "@archiveHeatCellTagSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHeatCellSemantics": "{date} 专注 {minutes} 分钟",
   "@archiveHeatCellSemantics": {
-    "placeholders": {"date": {"type": "String"}, "minutes": {"type": "int"}}
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
   },
   "archiveHoursTitle": "专注时段",
   "archiveHoursSubtitle": "按开始时间统计 · 基于 {count} 段专注，仅作回顾参考",
   "archiveHourLabel": "{hour}时",
-  "@archiveHourLabel": {"placeholders": {"hour": {"type": "int"}}},
+  "@archiveHourLabel": {
+    "placeholders": {
+      "hour": {
+        "type": "int"
+      }
+    }
+  },
   "archiveTrendTitle": "专注节奏",
   "archiveMonthShort": "{date}",
   "@archiveMonthShort": {
-    "placeholders": {"date": {"type": "DateTime", "format": "MMM"}}
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMM"
+      }
+    }
   },
   "archiveDateMedium": "{date}",
   "@archiveDateMedium": {
-    "placeholders": {"date": {"type": "DateTime", "format": "MMMd"}}
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
+    }
   },
   "archiveYearLabel": "{year}年",
-  "@archiveYearLabel": {"placeholders": {"year": {"type": "int"}}},
+  "@archiveYearLabel": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
   "archiveTagTitle": "时间去向",
   "archiveTagStudy": "学业备考",
   "archiveTagRead": "阅读研习",
@@ -800,16 +1463,36 @@
   "archiveTagEmpty": "当前范围暂无标签记录",
   "archiveTagMinutesPercent": "{minutes} 分钟 · {pct}%",
   "@archiveTagMinutesPercent": {
-    "placeholders": {"minutes": {"type": "int"}, "pct": {"type": "int"}}
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "pct": {
+        "type": "int"
+      }
+    }
   },
   "archiveCloseRecords": "关闭记录",
   "archiveRecordsEmpty": "这个时段还没有专注记录。",
   "archiveRecordDateDistractions": "{date} · 分心 {count} 次",
   "@archiveRecordDateDistractions": {
-    "placeholders": {"date": {"type": "String"}, "count": {"type": "int"}}
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "archiveBackToCurrent": "回到{period}",
-  "@archiveBackToCurrent": {"placeholders": {"period": {"type": "String"}}},
+  "@archiveBackToCurrent": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
   "archiveBackToThisWeek": "回到本周",
   "archiveCurrentToday": "今天",
   "archiveCurrentWeek": "本周",
@@ -817,7 +1500,16 @@
   "archivePeriodSemantics": "浏览粒度",
   "archiveCustomPeriodTab": "自定义",
   "archivePeriodDot": "{period} · {range}",
-  "@archivePeriodDot": {"placeholders": {"period": {"type": "String"}, "range": {"type": "String"}}},
+  "@archivePeriodDot": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
   "archivePreviousPeriod": "上一周期",
   "archiveNextPeriod": "下一周期",
   "archiveOpenDatePicker": "选择日期范围",
@@ -829,17 +1521,61 @@
   "archiveWeekdaySaturdayFull": "周六",
   "archiveWeekdaySundayFull": "周日",
   "archiveYearMonth": "{date}",
-  "@archiveYearMonth": {"placeholders": {"date": {"type": "DateTime", "format": "yMMM"}}},
+  "@archiveYearMonth": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMM"
+      }
+    }
+  },
   "archiveFullDate": "{date}",
-  "@archiveFullDate": {"placeholders": {"date": {"type": "DateTime", "format": "yMMMd"}}},
+  "@archiveFullDate": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
   "archiveDayOnly": "{day}日",
-  "@archiveDayOnly": {"placeholders": {"day": {"type": "int"}}},
+  "@archiveDayOnly": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "archiveDayRange": "{start}—{end}",
-  "@archiveDayRange": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
+  "@archiveDayRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
   "archiveShortMonthDay": "{month}/{day}",
-  "@archiveShortMonthDay": {"placeholders": {"month": {"type": "int"}, "day": {"type": "int"}}},
+  "@archiveShortMonthDay": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "archiveCustomRangeDays": "共 {count} 天",
-  "@archiveCustomRangeDays": {"placeholders": {"count": {"type": "int"}}},
+  "@archiveCustomRangeDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archivePickerDayTitle": "选择日期",
   "archivePickerWeekTitle": "选择一周",
   "archivePickerMonthTitle": "选择月份",
@@ -857,23 +1593,80 @@
   "archivePickerMaxDaysHint": "最多选择 366 天",
   "archivePickerMinDaysHint": "只看一天请用「日」",
   "archivePickerConfirmDays": "查看这 {count} 天",
-  "@archivePickerConfirmDays": {"placeholders": {"count": {"type": "int"}}},
+  "@archivePickerConfirmDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archivePickerDaySemantics": "{date} {weekday}",
-  "@archivePickerDaySemantics": {"placeholders": {"date": {"type": "String"}, "weekday": {"type": "String"}}},
+  "@archivePickerDaySemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
   "archivePickerWeekRangeSemantics": "选择 {range} 整周",
-  "@archivePickerWeekRangeSemantics": {"placeholders": {"range": {"type": "String"}}},
+  "@archivePickerWeekRangeSemantics": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
   "archivePickerDisabledSemantics": "{date} 不可选择",
-  "@archivePickerDisabledSemantics": {"placeholders": {"date": {"type": "String"}}},
+  "@archivePickerDisabledSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archivePickerSelectedStartSemantics": "开始日期 {date}",
-  "@archivePickerSelectedStartSemantics": {"placeholders": {"date": {"type": "String"}}},
+  "@archivePickerSelectedStartSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archivePickerSelectedEndSemantics": "结束日期 {date}",
-  "@archivePickerSelectedEndSemantics": {"placeholders": {"date": {"type": "String"}}},
+  "@archivePickerSelectedEndSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archivePickerInRangeSemantics": "区间内日期 {date}",
-  "@archivePickerInRangeSemantics": {"placeholders": {"date": {"type": "String"}}},
+  "@archivePickerInRangeSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archiveComparePrefix": "较{previous}",
-  "@archiveComparePrefix": {"placeholders": {"previous": {"type": "String"}}},
+  "@archiveComparePrefix": {
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
   "archiveCompareSame": "与{previous}持平",
-  "@archiveCompareSame": {"placeholders": {"previous": {"type": "String"}}},
+  "@archiveCompareSame": {
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
   "archivePreviousYesterdaySameTime": "昨日同时段",
   "archivePreviousDay": "前一日",
   "archivePreviousWeekSameTime": "上周同期",
@@ -881,63 +1674,241 @@
   "archivePreviousMonthSameTime": "上月同期",
   "archivePreviousMonth": "前一月",
   "archivePreviousDays": "前 {count} 天",
-  "@archivePreviousDays": {"placeholders": {"count": {"type": "int"}}},
+  "@archivePreviousDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveHeroInsight": "{label}最投入，常在 {window} 开始专注",
-  "@archiveHeroInsight": {"placeholders": {"label": {"type": "String"}, "window": {"type": "String"}}},
+  "@archiveHeroInsight": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHeroInsightToday": "今天 {range} 最投入，常在 {window} 开始专注",
-  "@archiveHeroInsightToday": {"placeholders": {"range": {"type": "String"}, "window": {"type": "String"}}},
+  "@archiveHeroInsightToday": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      },
+      "window": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHeroInsightNoWindow": "{label}最投入",
-  "@archiveHeroInsightNoWindow": {"placeholders": {"label": {"type": "String"}}},
+  "@archiveHeroInsightNoWindow": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHeroInsightEmptyWindow": "常在 {window} 开始专注",
-  "@archiveHeroInsightEmptyWindow": {"placeholders": {"window": {"type": "String"}}},
+  "@archiveHeroInsightEmptyWindow": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
   "archiveViewTheseRecords": "查看这 {count} 段记录",
-  "@archiveViewTheseRecords": {"placeholders": {"count": {"type": "int"}}},
+  "@archiveViewTheseRecords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveHeroZeroDistraction": "零分心场次",
   "archiveHeroRatio": "{clean} / {total} 段",
-  "@archiveHeroRatio": {"placeholders": {"clean": {"type": "int"}, "total": {"type": "int"}}},
+  "@archiveHeroRatio": {
+    "placeholders": {
+      "clean": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "archiveTrendMetaPeak": "{label}最投入 · {minutes} 分钟",
-  "@archiveTrendMetaPeak": {"placeholders": {"label": {"type": "String"}, "minutes": {"type": "int"}}},
+  "@archiveTrendMetaPeak": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "archiveTrendMetaPeakWeek": "{label}是本周峰值 · {minutes} 分钟",
-  "@archiveTrendMetaPeakWeek": {"placeholders": {"label": {"type": "String"}, "minutes": {"type": "int"}}},
+  "@archiveTrendMetaPeakWeek": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "archiveTrendMetaPeakMonth": "{label}是本月峰值 · {minutes} 分钟",
-  "@archiveTrendMetaPeakMonth": {"placeholders": {"label": {"type": "String"}, "minutes": {"type": "int"}}},
+  "@archiveTrendMetaPeakMonth": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "archiveTrendMetaSelected": "{label} · {minutes} 分钟 · {count} 段专注",
-  "@archiveTrendMetaSelected": {"placeholders": {"label": {"type": "String"}, "minutes": {"type": "int"}, "count": {"type": "int"}}},
+  "@archiveTrendMetaSelected": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveTagFilteredSubtitle": "已筛选「{tag}」· 再点一次取消",
-  "@archiveTagFilteredSubtitle": {"placeholders": {"tag": {"type": "String"}}},
+  "@archiveTagFilteredSubtitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "archiveFilterBanner": "只看「{tag}」",
-  "@archiveFilterBanner": {"placeholders": {"tag": {"type": "String"}}},
+  "@archiveFilterBanner": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHoursEnough": "常在 {window} 开始专注",
-  "@archiveHoursEnough": {"placeholders": {"window": {"type": "String"}}},
+  "@archiveHoursEnough": {
+    "placeholders": {
+      "window": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHoursNotEnough": "记录还不多，先不急着总结节律",
   "archiveHeatmapSectionTitle": "长期坚持",
   "archiveHeatmapSectionSubtitle": "截至所选周期",
   "archiveHeatmapSubtitleUntil": "截至 {date} 的近 16 周 · 每格代表一天",
-  "@archiveHeatmapSubtitleUntil": {"placeholders": {"date": {"type": "String"}}},
+  "@archiveHeatmapSubtitleUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHeatmapFilteredPrefix": "仅看「{tag}」· ",
-  "@archiveHeatmapFilteredPrefix": {"placeholders": {"tag": {"type": "String"}}},
+  "@archiveHeatmapFilteredPrefix": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "archiveHeatmapDetailNoRecords": "这一天没有专注记录",
   "archiveHeatmapDetail": "{date} · {minutes} 分钟 · {count} 段专注",
-  "@archiveHeatmapDetail": {"placeholders": {"date": {"type": "String"}, "minutes": {"type": "int"}, "count": {"type": "int"}}},
+  "@archiveHeatmapDetail": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveHeatmapViewDayRecords": "查看记录",
   "archiveHeatCellDisabledSemantics": "{date} 不可查看",
-  "@archiveHeatCellDisabledSemantics": {"placeholders": {"date": {"type": "String"}}},
+  "@archiveHeatCellDisabledSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "archiveFirstRunValue1": "看清每段专注花在哪里",
   "archiveFirstRunValue2": "回看任意一天、一周或一月",
   "archiveFirstRunValue3": "用坚持日历记录长期积累",
   "archiveEmptyRangeTitle": "{period}还没有专注记录",
-  "@archiveEmptyRangeTitle": {"placeholders": {"period": {"type": "String"}}},
+  "@archiveEmptyRangeTitle": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
   "archiveEmptyCustomTitle": "所选区间还没有专注记录",
   "archiveEmptyFilteredTitle": "这个区间没有「{tag}」的记录",
-  "@archiveEmptyFilteredTitle": {"placeholders": {"tag": {"type": "String"}}},
+  "@archiveEmptyFilteredTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "archiveViewLatestRecords": "查看最近记录",
   "archiveRecordDayTotal": "{date} {weekday} · {duration} · {count} 段",
-  "@archiveRecordDayTotal": {"placeholders": {"date": {"type": "String"}, "weekday": {"type": "String"}, "duration": {"type": "String"}, "count": {"type": "int"}}},
-  "@archiveHoursSubtitle": {"placeholders": {"count": {"type": "int"}}},
+  "@archiveRecordDayTotal": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@archiveHoursSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveReportSubtitle": "旅程报告",
   "archiveReplayProgress": "回放进度：{progress} / {total} km",
   "@archiveReplayProgress": {
-    "placeholders": {"progress": {"type": "String"}, "total": {"type": "String"}}
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
   },
   "archiveReplaying": "重播中",
   "archiveReplay": "回放轨迹",
@@ -946,13 +1917,26 @@
   "archiveDistractionCount": "分心次数",
   "archiveAbandonCount": "放弃断点",
   "archiveCountTimes": "{count} 次",
-  "@archiveCountTimes": {"placeholders": {"count": {"type": "int"}}},
+  "@archiveCountTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveSessionSegments": "专注分段记录",
   "archiveNoSegments": "暂无分段明细",
   "archiveReportMissing": "报告已不存在",
   "archiveSessionDetail": "有效 {minutes} 分钟 · 分心 {distractions} 次",
   "@archiveSessionDetail": {
-    "placeholders": {"minutes": {"type": "int"}, "distractions": {"type": "int"}}
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "distractions": {
+        "type": "int"
+      }
+    }
   },
   "storeTitle": "山野商店",
   "storeFreeModeTitle": "全部路线免费开放",
@@ -962,14 +1946,38 @@
   "storeRestorePurchases": "恢复购买",
   "storePremiumRoutes": "精品路线买断",
   "storeFreeRoutes": "免费开放路线 ({count} 条)",
-  "@storeFreeRoutes": {"placeholders": {"count": {"type": "int"}}},
+  "@storeFreeRoutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "storeRouteDistanceFree": "{distance} km · 免费",
-  "@storeRouteDistanceFree": {"placeholders": {"distance": {"type": "String"}}},
+  "@storeRouteDistanceFree": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "storeRouteUnlockedToast": "已解锁「{route}」",
-  "@storeRouteUnlockedToast": {"placeholders": {"route": {"type": "String"}}},
+  "@storeRouteUnlockedToast": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
   "storeProActivatedToast": "已开启 FocusTrail Pro（Demo 演示权限已激活）",
   "storeRestoreToast": "已恢复本地与商店权益（共 {count} 条已解锁路线）",
-  "@storeRestoreToast": {"placeholders": {"count": {"type": "int"}}},
+  "@storeRestoreToast": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "storeProPassTitle": "全境山野通行证",
   "storeProBenefitRoutes": "· 解锁全部精品与 Pro 专属路线",
   "storeProBenefitJourneys": "· 无限搁置同时行进的旅程数（免费版上限 3 条）",
@@ -983,13 +1991,18 @@
   "storeTrialDisclaimer": "7 天免费试用，到期前 24 小时可随时取消，不产生自动扣费（Demo 本地模拟）",
   "storeUnlocked": "已解锁",
   "storePriceTbd": "价格待定",
-
   "storeProOnly": "Pro 专属",
   "settingsTitle": "设置",
   "settingsHeaderKicker": "偏好与账户",
   "settingsLocalFirst": "本地优先",
   "settingsAccountDemoConnected": "演示账号已连接 · 上次同步 {time}",
-  "@settingsAccountDemoConnected": {"placeholders": {"time": {"type": "String"}}},
+  "@settingsAccountDemoConnected": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "settingsAccountJustNow": "刚刚",
   "settingsAccountLocalOnly": "本地模式 · 数据仅保存在此设备",
   "settingsSectionFocus": "专注",
@@ -1000,11 +2013,23 @@
   "settingsDailyGoalTitle": "每日专注目标",
   "settingsDailyGoalSubtitle": "按自己的节奏积累",
   "settingsDailyGoalValue": "{minutes} 分",
-  "@settingsDailyGoalValue": {"placeholders": {"minutes": {"type": "int"}}},
+  "@settingsDailyGoalValue": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "settingsGraceTitle": "切出宽限期",
   "settingsGraceSubtitle": "超过等待时间后记为一次分心",
   "settingsGraceSeconds": "{seconds} 秒",
-  "@settingsGraceSeconds": {"placeholders": {"seconds": {"type": "int"}}},
+  "@settingsGraceSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "settingsGraceOff": "关闭",
   "settingsDistractionTitle": "分心监测",
   "settingsDistractionSubtitle": "切出应用时温和提醒并记录",
@@ -1030,15 +2055,33 @@
   "settingsExportAction": "导出",
   "settingsExportDone": "已导出专注与旅程数据 (JSON)",
   "settingsExportFailed": "导出失败：{error}",
-  "@settingsExportFailed": {"placeholders": {"error": {"type": "String"}}},
+  "@settingsExportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "settingsRestoreTitle": "恢复购买",
   "settingsRestoreSubtitle": "重新验证已解锁的路线权益",
   "settingsRestoreBusy": "验证中",
   "settingsRestoreAction": "同步",
   "settingsRestoreDone": "{count, plural, other{已验证 {count} 条已解锁路线权益}}",
-  "@settingsRestoreDone": {"placeholders": {"count": {"type": "int"}}},
+  "@settingsRestoreDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "settingsRestoreFailed": "恢复购买失败：{error}",
-  "@settingsRestoreFailed": {"placeholders": {"error": {"type": "String"}}},
+  "@settingsRestoreFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "settingsReplayTitle": "重看首次引导",
   "settingsReplaySubtitle": "重新了解专注与旅程的基本用法",
   "settingsViewAction": "查看",
@@ -1085,18 +2128,36 @@
   "onboardingConvertBody": "专注时，旅者沿着真实路线前进。25 分钟，就是 2.50 公里。",
   "onboardingConvertClockLabel": "专注时长",
   "onboardingConvertDistanceLabel": "行进距离",
-  "onboardingConvertNote": "1 分钟 = 100 米 · 由专注时长驱动",
+  "onboardingConvertNote": "1 分钟 = 100 米 · 地球转过 0.25°",
   "onboardingGraceKicker": "宽限",
   "onboardingGraceTitle": "离开一下\n进度还在",
   "onboardingGraceBody": "20 秒内切出不记分心；中途停下也会保存断点，下次从原地继续。",
   "onboardingGraceLive": "专注中",
   "onboardingGraceRoute": "武功山 · 发云界",
   "onboardingGraceAway": "已切出 {seconds}s",
-  "@onboardingGraceAway": {"placeholders": {"seconds": {"type": "int"}}},
+  "@onboardingGraceAway": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "onboardingGraceProgress": "已走 {percent}%",
-  "@onboardingGraceProgress": {"placeholders": {"percent": {"type": "int"}}},
+  "@onboardingGraceProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "onboardingGraceRemaining": "距终点 {distance} km",
-  "@onboardingGraceRemaining": {"placeholders": {"distance": {"type": "String"}}},
+  "@onboardingGraceRemaining": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "onboardingCollectKicker": "收录",
   "onboardingCollectTitle": "走过的路\n会留下来",
   "onboardingCollectBody": "照片、奇遇与纪念品，自动收进这一卷手记。",
@@ -1121,7 +2182,13 @@
   "onboardingBeginBody": "我们已经为你翻开第一页。只差你走出第一步。",
   "onboardingBeginFootnote": "可在「设置 · 重看引导」再次查看",
   "onboardingBeginEntry": "今天，我走了 {distance} 公里。",
-  "@onboardingBeginEntry": {"placeholders": {"distance": {"type": "String"}}},
+  "@onboardingBeginEntry": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "onboardingBeginSign": "第一卷 · 第 1 页",
   "onboardingBeginStamp": "第一卷",
   "onboardingBeginNotifyTitle": "专注结束时提醒我",
@@ -1137,7 +2204,13 @@
   "settingsReplayConfirmTitle": "重看首次引导？",
   "settingsReplayConfirmMessage": "将回到引导页重新走一遍流程，已有数据不受影响。",
   "onboardingPageSemantics": "第 {page} 页",
-  "@onboardingPageSemantics": {"placeholders": {"page": {"type": "int"}}},
+  "@onboardingPageSemantics": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
   "onboardingPreparing": "正在准备…",
   "commonSaveFailed": "保存失败，请重试",
   "commonSave": "保存",
@@ -1152,35 +2225,60 @@
   "scheduleDateMonthDay": "{date}",
   "@scheduleDateMonthDay": {
     "description": "日程模块的月日短格式，禁止在 ARB 里拼「x月x日」",
-    "placeholders": {"date": {"type": "DateTime", "format": "MMMd"}}
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
+    }
   },
   "scheduleHeaderDayTitle": "{range} 周{weekday}",
   "@scheduleHeaderDayTitle": {
     "placeholders": {
-      "range": {"type": "String"},
-      "weekday": {"type": "String"}
+      "range": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      }
     }
   },
   "scheduleDateRangeSameMonth": "{start}–{endDay}日",
   "@scheduleDateRangeSameMonth": {
     "placeholders": {
-      "start": {"type": "DateTime", "format": "MMMd"},
-      "endDay": {"type": "int"}
+      "start": {
+        "type": "DateTime",
+        "format": "MMMd"
+      },
+      "endDay": {
+        "type": "int"
+      }
     }
   },
   "scheduleDateRange": "{start}–{end}",
   "@scheduleDateRange": {
     "placeholders": {
-      "start": {"type": "DateTime", "format": "MMMd"},
-      "end": {"type": "DateTime", "format": "MMMd"}
+      "start": {
+        "type": "DateTime",
+        "format": "MMMd"
+      },
+      "end": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
     }
   },
   "scheduleWeekStripSemantics": "{date} {load}",
   "@scheduleWeekStripSemantics": {
     "description": "无障碍语义：一周日期条单格的日期与已排时长",
     "placeholders": {
-      "date": {"type": "DateTime", "format": "MMMd"},
-      "load": {"type": "String"}
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd"
+      },
+      "load": {
+        "type": "String"
+      }
     }
   },
   "scheduleHeaderMenuSemantics": "视图菜单",
@@ -1190,10 +2288,22 @@
   "scheduleModeThreeDay": "三日",
   "scheduleModeWeek": "周",
   "scheduleModeSemantics": "{label}视图",
-  "@scheduleModeSemantics": {"placeholders": {"label": {"type": "String"}}},
+  "@scheduleModeSemantics": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleMenuDayView": "日视图",
   "scheduleMenuDaysView": "{count} 天视图",
-  "@scheduleMenuDaysView": {"placeholders": {"count": {"type": "int"}}},
+  "@scheduleMenuDaysView": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "scheduleMenuToday": "回到今天",
   "scheduleMenuPrevious": "上一周期",
   "scheduleMenuNext": "下一周期",
@@ -1205,47 +2315,87 @@
   "scheduleGridTimeAxis": "时段",
   "scheduleGridCreate": "新建",
   "scheduleGridNow": "现在 · {time}",
-  "@scheduleGridNow": {"placeholders": {"time": {"type": "String"}}},
+  "@scheduleGridNow": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleGridIdleHours": "空闲 {hours} 小时",
-  "@scheduleGridIdleHours": {"placeholders": {"hours": {"type": "int"}}},
+  "@scheduleGridIdleHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
   "scheduleGridExpand": "展开",
   "scheduleGridFreeSlot": "{range} · 空着 {duration}",
   "@scheduleGridFreeSlot": {
     "placeholders": {
-      "range": {"type": "String"},
-      "duration": {"type": "String"}
+      "range": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
     }
   },
   "scheduleGridFlexibleCount": "弹性 {count}",
-  "@scheduleGridFlexibleCount": {"placeholders": {"count": {"type": "int"}}},
+  "@scheduleGridFlexibleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "scheduleGridCreateHere": "在这里排一件事",
   "scheduleNowSummaryMultiRemain": "{days} 天已排 {total} · 今天剩 {remain} 分钟",
   "@scheduleNowSummaryMultiRemain": {
     "placeholders": {
-      "days": {"type": "int"},
-      "total": {"type": "String"},
-      "remain": {"type": "int"}
+      "days": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      },
+      "remain": {
+        "type": "int"
+      }
     }
   },
   "scheduleNowSummaryMulti": "{days} 天已排 {total}",
   "@scheduleNowSummaryMulti": {
     "placeholders": {
-      "days": {"type": "int"},
-      "total": {"type": "String"}
+      "days": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
     }
   },
   "scheduleNowSummaryOngoing": "{title} · 剩 {remain} 分钟",
   "@scheduleNowSummaryOngoing": {
     "placeholders": {
-      "title": {"type": "String"},
-      "remain": {"type": "int"}
+      "title": {
+        "type": "String"
+      },
+      "remain": {
+        "type": "int"
+      }
     }
   },
   "scheduleNowSummaryNext": "下一件 {time} {title}",
   "@scheduleNowSummaryNext": {
     "placeholders": {
-      "time": {"type": "String"},
-      "title": {"type": "String"}
+      "time": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
     }
   },
   "scheduleNowDayDone": "当天已过完",
@@ -1274,21 +2424,45 @@
     "description": "值开头的空格用于与时间标签拼接"
   },
   "scheduleBlockRemaining": "剩 {minutes}m",
-  "@scheduleBlockRemaining": {"placeholders": {"minutes": {"type": "int"}}},
+  "@scheduleBlockRemaining": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "scheduleOvernightTime": "次日 {time}",
-  "@scheduleOvernightTime": {"placeholders": {"time": {"type": "String"}}},
+  "@scheduleOvernightTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleFlexibleLabel": "弹性",
   "scheduleFlexibleTitle": "弹性待办",
   "scheduleFlexibleSubtitle": "{date} {weekday} · 弹性待办",
   "@scheduleFlexibleSubtitle": {
     "placeholders": {
-      "date": {"type": "DateTime", "format": "MMMd"},
-      "weekday": {"type": "String"}
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd"
+      },
+      "weekday": {
+        "type": "String"
+      }
     }
   },
   "scheduleFlexibleProgress": "已完成 {done} / {total} 项 · 可一键排入当日空档",
   "@scheduleFlexibleProgress": {
-    "placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   },
   "scheduleFlexibleEmpty": "今天没有弹性待办",
   "scheduleFlexibleAdd": "新增弹性任务",
@@ -1296,10 +2470,21 @@
   "scheduleFlexibleScheduleIntoGap": "排入空档",
   "scheduleFlexibleMoveTomorrow": "顺延明天",
   "scheduleOverlapTitle": "同时段 {count} 项安排",
-  "@scheduleOverlapTitle": {"placeholders": {"count": {"type": "int"}}},
+  "@scheduleOverlapTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "scheduleOverlapSubtitle": "{date} · 会并排显示在网格里",
   "@scheduleOverlapSubtitle": {
-    "placeholders": {"date": {"type": "DateTime", "format": "MMMd"}}
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
+    }
   },
   "scheduleOverlapAdd": "同时段再添一项",
   "scheduleScopeTitle": "这是一条重复安排",
@@ -1307,12 +2492,22 @@
   "scheduleScopeOnce": "仅这一次",
   "scheduleScopeOnceHint": "只调整 {date} 的这一条，其他日期不变",
   "@scheduleScopeOnceHint": {
-    "placeholders": {"date": {"type": "DateTime", "format": "MMMd"}}
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
+    }
   },
   "scheduleScopeThisAndFuture": "这次及以后",
   "scheduleScopeThisAndFutureHint": "从 {date} 起拆分，之后的安排一起调整",
   "@scheduleScopeThisAndFutureHint": {
-    "placeholders": {"date": {"type": "DateTime", "format": "MMMd"}}
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
+    }
   },
   "scheduleScopeAll": "整个系列",
   "scheduleScopeAllHint": "所有日期一起调整，单次例外会被清理",
@@ -1336,18 +2531,40 @@
   "scheduleEditorTimeSection": "时间与时长",
   "scheduleEditorOverlapNotice": "与 {names} 重叠，将并排展示",
   "@scheduleEditorOverlapNotice": {
-    "placeholders": {"names": {"type": "String"}}
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
   },
   "scheduleEditorOverlapName": "「{name}」",
-  "@scheduleEditorOverlapName": {"placeholders": {"name": {"type": "String"}}},
+  "@scheduleEditorOverlapName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleEditorOverlapCount": "{count} 项安排",
-  "@scheduleEditorOverlapCount": {"placeholders": {"count": {"type": "int"}}},
+  "@scheduleEditorOverlapCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "scheduleEditorNotesSection": "备注",
   "scheduleEditorNotesPlaceholder": "补充说明（可选）",
   "scheduleEditorResetAuto": "恢复自动判定",
   "scheduleEditorScopeSection": "作用范围",
   "scheduleEditorQuickHint": "识别：{parts}",
-  "@scheduleEditorQuickHint": {"placeholders": {"parts": {"type": "String"}}},
+  "@scheduleEditorQuickHint": {
+    "placeholders": {
+      "parts": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleEditorQuickApply": "应用",
   "scheduleEditorTitlePlaceholder": "要做什么？",
   "scheduleEditorTitleLabel": "标题",
@@ -1366,31 +2583,71 @@
   "scheduleRecurrenceLongTerm": "长期有效",
   "scheduleRecurrenceEnd": "结束 {month}/{day}",
   "@scheduleRecurrenceEnd": {
-    "placeholders": {"month": {"type": "int"}, "day": {"type": "int"}}
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
   },
   "scheduleTimeEarlier15": "提前 15 分钟",
   "scheduleTimeLater15": "推迟 15 分钟",
   "scheduleTimeEndAt": "{time} 结束",
-  "@scheduleTimeEndAt": {"placeholders": {"time": {"type": "String"}}},
+  "@scheduleTimeEndAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleDurationDecrease15": "减少 15 分钟",
   "scheduleDurationIncrease15": "增加 15 分钟",
   "scheduleDurationMinutesShort": "{minutes} 分",
   "@scheduleDurationMinutesShort": {
-    "placeholders": {"minutes": {"type": "int"}}
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
   },
   "scheduleDurationMinutes": "{minutes} 分钟",
-  "@scheduleDurationMinutes": {"placeholders": {"minutes": {"type": "int"}}},
+  "@scheduleDurationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "scheduleDurationHours": "{hours} 小时",
-  "@scheduleDurationHours": {"placeholders": {"hours": {"type": "int"}}},
+  "@scheduleDurationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
   "scheduleDurationHoursMinutes": "{hours} 小时 {minutes} 分",
   "@scheduleDurationHoursMinutes": {
-    "placeholders": {"hours": {"type": "int"}, "minutes": {"type": "int"}}
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
   },
   "scheduleDurationZero": "0 分钟",
   "scheduleReminderAtStart": "开始时",
   "scheduleReminderBefore": "提前 {minutes}",
   "@scheduleReminderBefore": {
-    "placeholders": {"minutes": {"type": "int"}}
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
   },
   "scheduleFilterTitle": "筛选与视图工具",
   "scheduleFilterSearchPlaceholder": "搜索标题或备注",
@@ -1420,23 +2677,51 @@
   "scheduleUndoRestore": "已恢复本次",
   "scheduleUndoResetAuto": "已恢复自动判定",
   "scheduleUndoResized": "时长改为 {minutes} 分钟",
-  "@scheduleUndoResized": {"placeholders": {"minutes": {"type": "int"}}},
+  "@scheduleUndoResized": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "scheduleUndoMovedToDate": "已移到 {date}",
   "@scheduleUndoMovedToDate": {
-    "placeholders": {"date": {"type": "DateTime", "format": "MMMd"}}
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
+    }
   },
   "scheduleUndoRescheduled": "已改期",
   "scheduleUndoChangedTime": "已改到 {time}",
-  "@scheduleUndoChangedTime": {"placeholders": {"time": {"type": "String"}}},
+  "@scheduleUndoChangedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleUndoMovedToDateTime": "已移到 {date} {time}",
   "@scheduleUndoMovedToDateTime": {
     "placeholders": {
-      "date": {"type": "DateTime", "format": "MMMd"},
-      "time": {"type": "String"}
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd"
+      },
+      "time": {
+        "type": "String"
+      }
     }
   },
   "scheduleUndoCreated": "已新建「{title}」",
-  "@scheduleUndoCreated": {"placeholders": {"title": {"type": "String"}}},
+  "@scheduleUndoCreated": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "scheduleUntitled": "专注安排",
   "scheduleUndoSaved": "已保存安排",
   "scheduleUndoSavedThis": "已保存本次安排",
@@ -1446,9 +2731,21 @@
   "scheduleUndoDeletedSeries": "已删除整个系列",
   "partyTitle": "结伴徒步",
   "partyMemberSelfName": "{nickname}（我）",
-  "@partyMemberSelfName": {"placeholders": {"nickname": {"type": "String"}}},
+  "@partyMemberSelfName": {
+    "placeholders": {
+      "nickname": {
+        "type": "String"
+      }
+    }
+  },
   "partySizeOption": "{size} 人",
-  "@partySizeOption": {"placeholders": {"size": {"type": "int"}}},
+  "@partySizeOption": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
   "partyCreateClose": "关闭创建房间",
   "partyCreateGoalSection": "共同目标",
   "partyCreateGoalOptional": "（可选）",
@@ -1458,14 +2755,33 @@
   "partyCreateGoalDurationLabel": "目标专注时长",
   "partyCreateGoalDistanceLabel": "目标同行里程",
   "partyCreateMinutesValue": "{minutes} 分钟",
-  "@partyCreateMinutesValue": {"placeholders": {"minutes": {"type": "int"}}},
+  "@partyCreateMinutesValue": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "partyCreateKmValue": "{km} km",
-  "@partyCreateKmValue": {"placeholders": {"km": {"type": "String"}}},
+  "@partyCreateKmValue": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "partyCreateGoalHint": "有目标时全队共用一个目标；没有目标也能一起走。无论哪种，大家走的都是同一条路线。",
   "partyCreateSizeSection": "同行人数",
   "partyCreateCapacityHint": "最多 {size} 人 · 还差 {remaining} 位好友",
   "@partyCreateCapacityHint": {
-    "placeholders": {"size": {"type": "int"}, "remaining": {"type": "int"}}
+    "placeholders": {
+      "size": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "int"
+      }
+    }
   },
   "partyCreateNoteSameRoute": "所有人走同一条路线",
   "partyCreateNoteJoinLate": "可中途加入，不惩罚掉队",
@@ -1473,16 +2789,29 @@
   "partyCreateSubmit": "创建房间并邀请",
   "partyCreateRouteMeta": "{km} km · 难度 {difficulty} · 可重走",
   "@partyCreateRouteMeta": {
-    "placeholders": {"km": {"type": "String"}, "difficulty": {"type": "int"}}
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "difficulty": {
+        "type": "int"
+      }
+    }
   },
   "partyCreateMissingRoute": "路线不存在或已下架",
-
   "partyWaitingCodeCopied": "邀请码已复制",
   "partyWaitingInvalid": "房间已失效",
   "partyWaitingMembersSection": "同行的人",
   "partyWaitingReadyCount": "{ready} / {total} 已准备",
   "@partyWaitingReadyCount": {
-    "placeholders": {"ready": {"type": "int"}, "total": {"type": "int"}}
+    "placeholders": {
+      "ready": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   },
   "partyWaitingBackToCreate": "返回创建房间",
   "partyWaitingShareInvite": "分享邀请",
@@ -1496,31 +2825,80 @@
   "partyWaitingReady": "已准备",
   "partyWaitingNotReady": "未准备",
   "partyWaitingHostStatus": "队长 · {status}",
-  "@partyWaitingHostStatus": {"placeholders": {"status": {"type": "String"}}},
+  "@partyWaitingHostStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "partyWaitingInviteSemantics": "邀请好友加入",
   "partyWaitingWaitingFriend": "等待好友",
   "partyWaitingTapToInvite": "点此邀请",
   "partyWaitingGoalNone": "一起走同一条路线",
   "partyWaitingGoalMinutes": "一起专注 {minutes} 分钟",
-  "@partyWaitingGoalMinutes": {"placeholders": {"minutes": {"type": "int"}}},
+  "@partyWaitingGoalMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "partyWaitingGoalKm": "一起走 {km} km",
-  "@partyWaitingGoalKm": {"placeholders": {"km": {"type": "String"}}},
+  "@partyWaitingGoalKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "partyWaitingPlanMeta": "{goal} · 可重走 · 允许中途加入",
-  "@partyWaitingPlanMeta": {"placeholders": {"goal": {"type": "String"}}},
+  "@partyWaitingPlanMeta": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
   "partyWaitingStart": "一起出发",
   "partyWaitingInviteMore": "继续邀请好友",
   "partyWaitingCountdownTitle": "队伍即将出发",
   "partySettlePosterFailed": "结伴合影生成失败：{error}",
-  "@partySettlePosterFailed": {"placeholders": {"error": {"type": "String"}}},
+  "@partySettlePosterFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "partySettleSaved": "已保存到相册",
   "partySettleSaveFailed": "保存失败：{error}",
-  "@partySettleSaveFailed": {"placeholders": {"error": {"type": "String"}}},
+  "@partySettleSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "partySettleShareText": "{route} · 今天，我们一起走了 {distance}",
   "@partySettleShareText": {
-    "placeholders": {"route": {"type": "String"}, "distance": {"type": "String"}}
+    "placeholders": {
+      "route": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
   },
   "partySettleShareFailed": "分享失败：{error}",
-  "@partySettleShareFailed": {"placeholders": {"error": {"type": "String"}}},
+  "@partySettleShareFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "partySettleSelfSubtitle": "队长 · 全程在线",
   "partySettleTeammateFallback": "队友",
   "partySettleStatusFocusing": "一路专注",
@@ -1533,10 +2911,22 @@
   "partySettleStart": "起点",
   "partySettleFinish": "终点",
   "partySettleTeamWalked": "今天，你们一起走了 {distance}",
-  "@partySettleTeamWalked": {"placeholders": {"distance": {"type": "String"}}},
+  "@partySettleTeamWalked": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "partySettleHeroLabel": "结伴合影 · PARTY TREK",
   "partySettleHeroTitle": "{route} · 一起走过的路",
-  "@partySettleHeroTitle": {"placeholders": {"route": {"type": "String"}}},
+  "@partySettleHeroTitle": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
   "partySettleHeroMeta": "{date} · {count} 人同行 · {km}km",
   "@partySettleHeroMeta": {
     "placeholders": {
@@ -1545,8 +2935,12 @@
         "format": "y.MM.dd",
         "isCustomDateFormat": "true"
       },
-      "count": {"type": "int"},
-      "km": {"type": "String"}
+      "count": {
+        "type": "int"
+      },
+      "km": {
+        "type": "String"
+      }
     }
   },
   "partySettleTotalDistance": "队伍总里程",
@@ -1554,14 +2948,39 @@
   "partySettlePartners": "同行伙伴",
   "partySettleProgress": "队伍进度",
   "partySettleAvgMinutes": "{minutes} min",
-  "@partySettleAvgMinutes": {"placeholders": {"minutes": {"type": "int"}}},
+  "@partySettleAvgMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "partySettlePeopleCount": "{count} 人",
-  "@partySettlePeopleCount": {"placeholders": {"count": {"type": "int"}}},
+  "@partySettlePeopleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "partySettleStartLabel": "{label} · 起点",
-  "@partySettleStartLabel": {"placeholders": {"label": {"type": "String"}}},
+  "@partySettleStartLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "partySettleProgressLabel": "{label} · 已行 {pct}%",
   "@partySettleProgressLabel": {
-    "placeholders": {"label": {"type": "String"}, "pct": {"type": "String"}}
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
   },
   "partySettleGeneratePoster": "生成结伴合影",
   "partySettleAgain": "再来一次",
@@ -1572,11 +2991,29 @@
   "mapZoomIn": "放大地图",
   "mapZoomOut": "缩小地图",
   "mapTeammateLabelResting": "{name} · 休息",
-  "@mapTeammateLabelResting": {"placeholders": {"name": {"type": "String"}}},
+  "@mapTeammateLabelResting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "mapTeammateLabelOffline": "{name} · 离线",
-  "@mapTeammateLabelOffline": {"placeholders": {"name": {"type": "String"}}},
+  "@mapTeammateLabelOffline": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "mapTeammateLabelJoined": "{name} · 刚加入",
-  "@mapTeammateLabelJoined": {"placeholders": {"name": {"type": "String"}}},
+  "@mapTeammateLabelJoined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "mapRegionChina": "中国",
   "mapRegionJapan": "日本",
   "mapRegionNorthAmerica": "北美",
@@ -1590,40 +3027,105 @@
   "posterPartyMeta": "{date}  ·  {count} 人同行  ·  {km}km",
   "@posterPartyMeta": {
     "placeholders": {
-      "date": {"type": "String"},
-      "count": {"type": "int"},
-      "km": {"type": "String"}
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "km": {
+        "type": "String"
+      }
     }
   },
   "posterPartyProgress": "队伍总里程 · 队伍进度 {pct}%",
-  "@posterPartyProgress": {"placeholders": {"pct": {"type": "String"}}},
+  "@posterPartyProgress": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
   "posterPartyFooter": "今天，你们一起走了 {distance}",
-  "@posterPartyFooter": {"placeholders": {"distance": {"type": "String"}}},
+  "@posterPartyFooter": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "posterDateYmd": "{year}年{month}月{day}日",
   "@posterDateYmd": {
     "placeholders": {
-      "year": {"type": "int"},
-      "month": {"type": "int"},
-      "day": {"type": "int"}
+      "year": {
+        "type": "int"
+      },
+      "month": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
     }
   },
   "posterShareFocus": "有效专注 {minutes} 分钟 · 路线总进度 {pct}%",
   "@posterShareFocus": {
-    "placeholders": {"minutes": {"type": "int"}, "pct": {"type": "String"}}
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
   },
   "posterShareFailed": "海报生成失败",
   "posterElevationTitle": "海拔剖面 · {min}m – {max}m",
   "@posterElevationTitle": {
-    "placeholders": {"min": {"type": "int"}, "max": {"type": "int"}}
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
   },
   "posterElevationGain": "+{gain}m 爬升",
-  "@posterElevationGain": {"placeholders": {"gain": {"type": "int"}}},
+  "@posterElevationGain": {
+    "placeholders": {
+      "gain": {
+        "type": "int"
+      }
+    }
+  },
   "planReminderTitle": "🌿 该出发了 · {tag}",
-  "@planReminderTitle": {"placeholders": {"tag": {"type": "String"}}},
+  "@planReminderTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
   "planReminderBody": "{tag} · {minutes} 分钟，点按开始专注。",
-  "@planReminderBody": {"placeholders": {"tag": {"type": "String"}, "minutes": {"type": "int"}}},
+  "@planReminderBody": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "focusMomentWhisper": "在{place}停了一会儿 · 拍下一张，记了几行（结束后可看）",
-  "@focusMomentWhisper": {"placeholders": {"place": {"type": "String"}}},
+  "@focusMomentWhisper": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "galleryPermissionDenied": "未获得相册保存权限",
   "partyRobotAlan": "阿岚",
   "@partyRobotAlan": {
@@ -1632,7 +3134,6 @@
   "partyRobotXiaoye": "小野",
   "partyRobotAche": "阿澈",
   "partyWaitingShareReady": "已生成分享链接",
-
   "motionOverlayRouteDetail": "路线详情",
   "motionOverlayDeparture": "出发配置",
   "motionOverlayFocusSession": "专注中",
@@ -1657,26 +3158,77 @@
   "archiveDevMockTitle": "模拟数据",
   "archiveDevMockHint": "仅调试可见 · 不写入数据库",
   "archiveDevMockActive": "已填充 {count} 条模拟记录",
-  "@archiveDevMockActive": {"placeholders": {"count": {"type": "int"}}},
+  "@archiveDevMockActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "archiveDevMockFill": "填充模拟数据",
   "archiveDevMockClear": "一键清除",
   "journalPassportCoverTitle": "专注山径贴纸集",
   "journalPassportCoverSubtitle": "{rank} · 已点亮 {claimed} / {total} 枚",
-  "@journalPassportCoverSubtitle": {"placeholders": {"rank": {"type": "String"}, "claimed": {"type": "int"}, "total": {"type": "int"}}},
+  "@journalPassportCoverSubtitle": {
+    "placeholders": {
+      "rank": {
+        "type": "String"
+      },
+      "claimed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportStatsTitle": "山行足迹记录",
   "journalPassportStatsLine": "专注 {hours}h · 徒步 {km} km · 手记 {journals} 篇",
-  "@journalPassportStatsLine": {"placeholders": {"hours": {"type": "String"}, "km": {"type": "String"}, "journals": {"type": "int"}}},
+  "@journalPassportStatsLine": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      },
+      "journals": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportClaimableReminder": "有 {count} 枚山径贴纸已达标可揭开",
-  "@journalPassportClaimableReminder": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportClaimableReminder": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportGoReveal": "去揭开",
   "journalPassportDirectoryTitle": "{total} 枚贴纸页码目录",
-  "@journalPassportDirectoryTitle": {"placeholders": {"total": {"type": "int"}}},
+  "@journalPassportDirectoryTitle": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportDirectoryHint": "点击行翻至对应内页",
   "journalPassportDirectoryUnlockTag": "· 可解锁",
   "journalPassportFooterMotto": "记录走过的路，而非考核自己",
   "journalPassportCoverLabel": "扉页",
   "journalPassportCoverPageCounter": "01 / {total} · {label}",
-  "@journalPassportCoverPageCounter": {"placeholders": {"total": {"type": "String"}, "label": {"type": "String"}}},
+  "@journalPassportCoverPageCounter": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportChapter1Code": "DOMAIN A · 01",
   "journalPassportChapter1Short": "专注深度",
   "journalPassportChapter1Title": "启程与心境",
@@ -1703,32 +3255,83 @@
   "journalPassportChapter6Note": "把走过的山径与光影，温柔收进册页。",
   "journalPassportTapToUnlock": "点击解锁贴纸",
   "journalPassportPageCounter": "{page} / {total}",
-  "@journalPassportPageCounter": {"placeholders": {"page": {"type": "String"}, "total": {"type": "String"}}},
+  "@journalPassportPageCounter": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportActionCover": "扉页目录",
   "journalPassportActionPending": "待解锁 ({count})",
-  "@journalPassportActionPending": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportActionPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportActionStudio": "去创作台",
   "journalPassportActionSavePage": "存此页",
   "journalPassportActionSaving": "导出中",
   "journalPassportDetailLockedHint": "达成条件后可揭开彩色贴纸",
   "journalPassportDetailHint": "滑动贴纸可体验 3D 视差、闪光与反光",
   "journalPassportDetailProgress": "当前进度：{current} / {target} {unit}",
-  "@journalPassportDetailProgress": {"placeholders": {"current": {"type": "String"}, "target": {"type": "int"}, "unit": {"type": "String"}}},
+  "@journalPassportDetailProgress": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "target": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportClaimedOn": "已收录 {date}",
-  "@journalPassportClaimedOn": {"placeholders": {"date": {"type": "String"}}},
+  "@journalPassportClaimedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportRewardTitle": "附赠：{label}",
-  "@journalPassportRewardTitle": {"placeholders": {"label": {"type": "String"}}},
+  "@journalPassportRewardTitle": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportClaimReveal": "揭开贴纸并收录",
   "journalPassportGoJournal": "去记录手账",
   "journalPassportUseReward": "去创作台使用",
   "journalPassportExportSticker": "导出单图 PNG",
   "journalPassportStickerExported": "已导出透明底贴纸「{title}.png」",
-  "@journalPassportStickerExported": {"placeholders": {"title": {"type": "String"}}},
+  "@journalPassportStickerExported": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportCloseDetail": "关闭详情",
   "journalPassportRewardPaper": "画纸",
   "journalPassportRewardSticker": "贴纸",
   "journalPassportClaimSuccess": "已揭开并收录「{title}」",
-  "@journalPassportClaimSuccess": {"placeholders": {"title": {"type": "String"}}},
+  "@journalPassportClaimSuccess": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "journalPassportRhythmFirstDay": "首日",
   "journalPassportRhythmFirstWeek": "首周",
   "journalPassportRhythmFirstMonth": "首月",
@@ -1766,42 +3369,132 @@
   "journalPassportRewardSakuraDesc": "温柔横线信笺质感，适合春樱与轻旅记",
   "journalPassportFilterAria": "贴纸状态筛选",
   "journalPassportFilterAll": "全部 {count}",
-  "@journalPassportFilterAll": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportFilterAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportFilterClaimable": "待揭 {count}",
-  "@journalPassportFilterClaimable": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportFilterClaimable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportFilterClaimed": "已收 {count}",
-  "@journalPassportFilterClaimed": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportFilterClaimed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportFilterLocked": "未解 {count}",
-  "@journalPassportFilterLocked": {"placeholders": {"count": {"type": "int"}}},
+  "@journalPassportFilterLocked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportEmptyFilter": "当前分类暂无贴纸",
   "journalPassportShowAll": "显示全部",
   "journalPassportTapToReveal": "点击揭开",
   "journalPassportCollected": "已收录",
   "journalPassportStatsCompact": "{hours}h · {km}km · {journals}篇",
-  "@journalPassportStatsCompact": {"placeholders": {"hours": {"type": "String"}, "km": {"type": "String"}, "journals": {"type": "int"}}},
+  "@journalPassportStatsCompact": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      },
+      "journals": {
+        "type": "int"
+      }
+    }
+  },
   "journalPassportPreviousPage": "上一页",
   "journalPassportNextPage": "下一页",
   "mapPinCount": "{count} 条",
-  "@mapPinCount": {"placeholders": {"count": {"type": "int"}}},
+  "@mapPinCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "mapPinDistance": "{km} km",
-  "@mapPinDistance": {"placeholders": {"km": {"type": "String"}}},
+  "@mapPinDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "mapPinSemantics": "查看 {name} 的 {count} 条徒步路线",
-  "@mapPinSemantics": {"placeholders": {"name": {"type": "String"}, "count": {"type": "int"}}},
+  "@mapPinSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "mapAttributionLabel": "地图数据来源",
   "roamEntryTitle": "漫游模式",
   "roamPlacesSection": "漫游地点",
   "roamPlaceCount": "{count} 个地点",
-  "@roamPlaceCount": {"placeholders": {"count": {"type": "int"}}},
+  "@roamPlaceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamStart": "开始漫游",
   "roamDurationMinutes": "{minutes} 分钟",
-  "@roamDurationMinutes": {"placeholders": {"minutes": {"type": "int"}}},
+  "@roamDurationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "roamNoDestinationHint": "无目的地 · 沿真实街道漫游",
   "roamPlaceBestTime": "最佳时段：{time}",
-  "@roamPlaceBestTime": {"placeholders": {"time": {"type": "String"}}},
+  "@roamPlaceBestTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "roamPlaceDurationRange": "预计 {min}–{max} 分钟",
-  "@roamPlaceDurationRange": {"placeholders": {"min": {"type": "int"}, "max": {"type": "int"}}},
+  "@roamPlaceDurationRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "roamTargetDistance": "目标里程约 {km} km",
-  "@roamTargetDistance": {"placeholders": {"km": {"type": "String"}}},
+  "@roamTargetDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "roamTimerHintCountdown": "设定 5–90 分钟，到点结束",
   "roamTimerHintCountup": "正计时，上限 90 分钟",
   "roamTimerHintPomodoro": "专注 10–60 分钟，按番茄节奏休息",
@@ -1811,14 +3504,29 @@
   "roamPlaceDurationLabel": "漫游时长",
   "roamPlaceTagsLabel": "标签",
   "roamPlaceCardSemantics": "漫游地点 {name}，{region}",
-  "@roamPlaceCardSemantics": {"placeholders": {"name": {"type": "String"}, "region": {"type": "String"}}},
+  "@roamPlaceCardSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "region": {
+        "type": "String"
+      }
+    }
+  },
   "roamReady": "准备漫游",
   "roamFocusTitle": "漫游中",
   "roamSessionPlaceholderTitle": "漫游会话已就绪",
   "roamSessionPlaceholderBody": "漫游专注页将在下一批次接入；路线与路过点已生成。",
   "roamSessionClose": "关闭漫游会话",
   "roamSessionEncounters": "沿途路过 {count} 处",
-  "@roamSessionEncounters": {"placeholders": {"count": {"type": "int"}}},
+  "@roamSessionEncounters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamGraphLoadFailed": "漫游数据加载失败",
   "roamRouteMissing": "未找到漫游地点",
   "roamPoiCategoryCafe": "咖啡",
@@ -1852,30 +3560,81 @@
   "roamPlaceGulangyuTags": "海岛 · 老别墅 · 咖啡馆",
   "roamPlaceGulangyuBestTime": "上午或傍晚",
   "roamWalkedKm": "已漫游 {distance}",
-  "@roamWalkedKm": {"placeholders": {"distance": {"type": "String"}}},
+  "@roamWalkedKm": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "roamPaused": "已暂停漫游",
   "roamPausedHint": "计时与脚步已停住，点击继续按钮接着走",
   "roamEndConfirmTitle": "结束这次漫游？",
   "roamEndConfirmMessage": "已漫游 {minutes} 分钟 · {distance}，结束后会记录这次漫游。",
-  "@roamEndConfirmMessage": {"placeholders": {"minutes": {"type": "int"}, "distance": {"type": "String"}}},
+  "@roamEndConfirmMessage": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "roamContinue": "继续漫游",
   "roamEndConfirm": "结束漫游",
   "roamTargetReached": "已漫游 {minutes} 分钟",
-  "@roamTargetReached": {"placeholders": {"minutes": {"type": "int"}}},
+  "@roamTargetReached": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "roamTargetPrompt": "时间到了，想继续走一会儿，还是现在就结束？",
   "roamWeatherFallback": "街角的风正好",
   "roamSettleTitle": "漫游结束",
   "roamSettleSubtitle": "{place} · 漫无目的地走了一会儿",
-  "@roamSettleSubtitle": {"placeholders": {"place": {"type": "String"}}},
+  "@roamSettleSubtitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamSettleDuration": "专注 {minutes} 分钟",
-  "@roamSettleDuration": {"placeholders": {"minutes": {"type": "int"}}},
+  "@roamSettleDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "roamSettleEncounters": "路过 {count} 处",
-  "@roamSettleEncounters": {"placeholders": {"count": {"type": "int"}}},
+  "@roamSettleEncounters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamSettleBackHome": "返回首页",
   "encounterToastTitle": "路过 · {name}",
-  "@encounterToastTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@encounterToastTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "encounterToastSubtitle": "{line}",
-  "@encounterToastSubtitle": {"placeholders": {"line": {"type": "String"}}},
+  "@encounterToastSubtitle": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
   "roamShortCafe": "咖啡香飘了出来",
   "roamShortBakery": "刚出炉的面包香",
   "roamShortBookshop": "橱窗里摆着旧书",
@@ -1889,59 +3648,197 @@
   "roamShortShop": "小店门口摆着些小物",
   "roamShortCulture": "剧场门口贴着海报",
   "roamJournalTitle": "{place} · 漫无目的地走了一会儿",
-  "@roamJournalTitle": {"placeholders":{"place":{"type":"String"}}},
+  "@roamJournalTitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalOpening": "没有目的地，也没有要赶的路。{timeOfDay}从{place}出发，沿着小巷慢慢走。",
-  "@roamJournalOpening": {"placeholders":{"timeOfDay":{"type":"String"},"place":{"type":"String"}}},
+  "@roamJournalOpening": {
+    "placeholders": {
+      "timeOfDay": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalClosing1": "原来不赶路的时候，{place}会把细节还给你。",
-  "@roamJournalClosing1": {"placeholders":{"place":{"type":"String"}}},
+  "@roamJournalClosing1": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalClosing2": "走着走着，{timeOfDay}的风就慢了下来。",
-  "@roamJournalClosing2": {"placeholders":{"timeOfDay":{"type":"String"}}},
+  "@roamJournalClosing2": {
+    "placeholders": {
+      "timeOfDay": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalClosing3": "下次还想在{weather}里这样走一段。",
-  "@roamJournalClosing3": {"placeholders":{"weather":{"type":"String"}}},
+  "@roamJournalClosing3": {
+    "placeholders": {
+      "weather": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalClosing4": "不赶路的时候，连转角都变得温柔。",
   "roamJournalNoEncounters": "这次没有特别记下什么，只是慢慢走了一段。",
   "roamJournalHighlightsTitle": "沿途路过",
   "roamJournalRouteDistance": "已漫游 {km} 公里",
-  "@roamJournalRouteDistance": {"placeholders":{"km":{"type":"String"}}},
+  "@roamJournalRouteDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalTotalDistance": "已漫游 {km} 公里 · 路过 {count} 处",
-  "@roamJournalTotalDistance": {"placeholders":{"km":{"type":"String"},"count":{"type":"int"}}},
+  "@roamJournalTotalDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamJournalTicketTitle": "{region} · 漫游",
-  "@roamJournalTicketTitle": {"placeholders":{"region":{"type":"String"}}},
+  "@roamJournalTicketTitle": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalTimeMorning": "清晨",
   "roamJournalTimeAfternoon": "午后",
   "roamJournalTimeEvening": "傍晚",
   "roamJournalTimeNight": "夜里",
   "roamJournalWeatherDefault": "微风",
   "roamJournalEncounterCafe": "路过「{name}」，咖啡香从门缝里飘出来，忍不住停下喝了一杯。|路过「{name}」，推门进去点了杯热咖啡，坐在窗边发了会儿呆。|路过「{name}」，咖啡豆的香气一路跟着我走了好远。",
-  "@roamJournalEncounterCafe": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterCafe": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterBakery": "路过「{name}」，刚出炉的面包香让人挪不动脚。|路过「{name}」，买了一只可颂，边走边吃。|路过「{name}」，橱窗里的面包还冒着热气。",
-  "@roamJournalEncounterBakery": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterBakery": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterBookshop": "路过「{name}」，在门口翻了几页书，记下了下次要来的书名。|路过「{name}」，旧书页的味道让人放慢了脚步。|路过「{name}」，忍不住进去逛了一圈，出来时天光都软了。",
-  "@roamJournalEncounterBookshop": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterBookshop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterSight": "路过「{name}」，站了一会儿，把眼前的风景记在心里。|路过「{name}」，风把衣角吹起来，忍不住多看了两眼。|路过「{name}」，光线正好，连呼吸都慢了下来。",
-  "@roamJournalEncounterSight": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterSight": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterHeritage": "路过「{name}」，抬头看了看老建筑的窗檐。|路过「{name}」，墙上的光影让人停了停。|路过「{name}」，想象着这里曾经的样子。",
-  "@roamJournalEncounterHeritage": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterHeritage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterMuseum": "路过「{name}」，在门口看了看展讯，记下了下次要来的展览。|路过「{name}」，石阶和门廊都透着安静。|路过「{name}」，在台阶上坐了一会儿。",
-  "@roamJournalEncounterMuseum": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterMuseum": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterPark": "路过「{name}」，树影落在小路上，走得很轻。|路过「{name}」，在长椅上歇了歇脚。|路过「{name}」，风里带着草木的味道。",
-  "@roamJournalEncounterPark": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterPark": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterFood": "路过「{name}」，饭菜的香气从窗口飘出来。|路过「{name}」，门口的小黑板写着今日菜单。|路过「{name}」，忍不住放慢了脚步。",
-  "@roamJournalEncounterFood": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterFood": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterBar": "路过「{name}」，门口的灯已经亮起来了。|路过「{name}」，听见里面传来轻轻的笑声。|路过「{name}」，记下了下次想来的时间。",
-  "@roamJournalEncounterBar": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterBar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterSweets": "路过「{name}」，橱窗里的甜点让人停下脚步。|路过「{name}」，买了一小块蛋糕，甜味留在舌尖。|路过「{name}」，空气里都是奶油香。",
-  "@roamJournalEncounterSweets": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterSweets": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterShop": "路过「{name}」，橱窗里的小物件让人看了好一会儿。|路过「{name}」，推门进去逛了逛。|路过「{name}」，门口的风铃响了一声。",
-  "@roamJournalEncounterShop": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterShop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamJournalEncounterCulture": "路过「{name}」，门口的海报写着今晚的演出。|路过「{name}」，想象着幕布拉开的样子。|路过「{name}」，在台阶上站了一会儿。",
-  "@roamJournalEncounterCulture": {"placeholders":{"name":{"type":"String"}}},
+  "@roamJournalEncounterCulture": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "roamSettlementTitle": "{place} · 漫游结算",
-  "@roamSettlementTitle": {"placeholders":{"place":{"type":"String"}}},
+  "@roamSettlementTitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamSettlementSubtitle": "漫游结算",
   "roamSettlementEncounters": "沿途路过",
   "roamSettlementEncounterCount": "路过 {count} 处",
-  "@roamSettlementEncounterCount": {"placeholders":{"count":{"type":"int"}}},
+  "@roamSettlementEncounterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamSettlementAgain": "再漫游一次",
   "roamSettlementViewJournal": "查看手账",
   "roamSettlementBackHome": "返回首页",
@@ -1950,13 +3847,277 @@
   "roamSettlementNoEncounters": "这次没有特别记下什么，只是慢慢走了一段。",
   "roamSettlementJournalPreviewTitle": "漫游手记",
   "roamSettlementShareText": "我在{place}漫无目的地走了一会儿，路过 {count} 处风景。",
-  "@roamSettlementShareText": {"placeholders":{"place":{"type":"String"},"count":{"type":"int"}}},
+  "@roamSettlementShareText": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamSettlementPosterTitle": "在 {place} 漫游",
-  "@roamSettlementPosterTitle": {"placeholders":{"place":{"type":"String"}}},
+  "@roamSettlementPosterTitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "roamSettlementPosterMeta": "无目的地 · 沿真实街道漫游",
   "roamSettlementPosterWalked": "已漫游 {km} km",
-  "@roamSettlementPosterWalked": {"placeholders":{"km":{"type":"String"}}},
+  "@roamSettlementPosterWalked": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "roamSettlementPosterEncounters": "路过 {count} 处",
-  "@roamSettlementPosterEncounters": {"placeholders":{"count":{"type":"int"}}},
+  "@roamSettlementPosterEncounters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "roamSettlementPosterFocus": "专注 {minutes} 分钟",
-  "@roamSettlementPosterFocus": {"placeholders":{"minutes":{"type":"int"}}}}
+  "@roamSettlementPosterFocus": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyWhisperTitle": "此刻在路上",
+  "journeyWhisperSummaryTitle": "这一路",
+  "journeyWhisperSummaryEmpty": "这一路还没有留下感受。",
+  "exploreWorldNowTitle": "远方此刻",
+  "exploreWorldNowExpand": "展开",
+  "exploreWorldNowCollapse": "收起",
+  "exploreWorldNowEmpty": "世界正在安静地运转。",
+  "worldNowSeasonTag": "时令",
+  "worldNowLocalTime": "当地时间",
+  "worldNowSourcePrefix": "口径：",
+  "postcardEntry": "世界明信片",
+  "postcardBackTitle": "写给抵达时的自己",
+  "postcardBackHint": "选一句想说的话，也可以自己写。",
+  "postcardBackPlaceholder": "写一句给此刻的自己…",
+  "postcardBackEmpty": "不写也 OK",
+  "postcardBackShuffle": "换一批",
+  "postcardSave": "保存明信片",
+  "postcardShare": "分享",
+  "postcardClose": "关闭",
+  "postcardNotYet": "这条路线的世界明信片会在下一次抵达时出现。",
+  "postcardAlready": "这次没有新的世界明信片，继续走，下一张正在路上。",
+  "postcardSeasonNote": "时令 · 非实时",
+  "postcardStampValue": "0.25°",
+  "postcardStampAlt": "1 MIN = 100 M",
+  "postcardBackLabel": "背面寄语",
+  "postcardWorldNowLabel": "世界此刻",
+  "postcardSwitchToShare": "分享卡",
+  "postcardSwitchToWorld": "世界明信片",
+  "aspirationsTitle": "心愿",
+  "aspirationsSubtitle": "想去的地方 · 想做的事",
+  "aspirationsAdd": "添加心愿",
+  "aspirationsEmpty": "还没有心愿。写下一个想去的地方，或一件想做成的事。",
+  "aspirationKindPlace": "想去的地方",
+  "aspirationKindEvent": "想做的事",
+  "aspirationPlaceLabel": "地点",
+  "aspirationPlaceCustom": "自定义名称",
+  "aspirationPlaceCustomHint": "比如：外婆家的老槐树",
+  "aspirationEventTitleLabel": "想做成什么",
+  "aspirationEventTitleHint": "比如：跑完一次半马",
+  "aspirationTargetDateLabel": "目标日期（可选）",
+  "aspirationTargetDateHint": "YYYY-MM-DD",
+  "aspirationTargetKmLabel": "目标里程 km（可选）",
+  "aspirationTargetFocusLabel": "目标专注分钟（可选）",
+  "aspirationNoteLabel": "备注（可选）",
+  "aspirationNoteHint": "为什么想去 / 想做成",
+  "aspirationSave": "保存心愿",
+  "aspirationEdit": "编辑",
+  "aspirationDelete": "删除",
+  "aspirationDeleteTitle": "删除这个心愿？",
+  "aspirationDeleteMessage": "删除后，为它记录的未来信也会一起删除。",
+  "aspirationMarkAchieved": "做到了",
+  "aspirationMarkArrived": "已抵达",
+  "aspirationAchievedPlace": "已抵达 · {date}",
+  "@aspirationAchievedPlace": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationAchievedEvent": "已做到 · {date}",
+  "@aspirationAchievedEvent": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationDaysPlace": "距离去见你还有 {days} 天 · 已为它走了 {km} km",
+  "@aspirationDaysPlace": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationDaysEvent": "距离 {title} 还有 {days} 天 · 已为它专注了 {hours}",
+  "@aspirationDaysEvent": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationNoDateKm": "已为它走了 {km} km",
+  "@aspirationNoDateKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationNoDateFocus": "已为它专注了 {hours}",
+  "@aspirationNoDateFocus": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "aspirationDaysOnly": "还有 {days} 天",
+  "@aspirationDaysOnly": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "aspirationHomeTitle": "心愿",
+  "aspirationHomeEmpty": "写下一个想去的地方，或一件想做成的事",
+  "aspirationHomeOpen": "查看心愿",
+  "aspirationFutureLetterLabel": "写给做到那天的自己（可选）",
+  "aspirationFutureLetterHint": "做到那天，想对现在的自己说什么？",
+  "aspirationFutureLetterSealed": "这封信已封存，做到那天才会打开。",
+  "aspirationFutureLetterEcho": "这是你当时写下的",
+  "aspirationFutureLetterOpen": "打开这封信",
+  "aspirationFutureLetterDelete": "删除这封信",
+  "aspirationFutureLetterDeleteTitle": "删除这封信？",
+  "aspirationFutureLetterDeleteMessage": "删除后无法恢复。",
+  "aspirationFutureLetterSaved": "信已封存，等做到那天再打开。",
+  "aspirationSaved": "心愿已保存",
+  "aspirationAchievedToast": "又做到了一件想做的事",
+  "aspirationArrivedToast": "抵达了想去的地方",
+  "futureLettersTitle": "写给未来的自己",
+  "futureLettersEmpty": "还没有写给未来的信。",
+  "futureLetterLockedUntil": "{date} 解锁",
+  "@futureLetterLockedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "futureLetterLocked": "还没到打开的时候",
+  "futureLetterOpen": "打开",
+  "futureLetterOpened": "已读",
+  "futureLetterWriteTitle": "写给做到那天的自己",
+  "futureLetterWriteHint": "做到那天，想对现在的自己说什么？",
+  "futureLetterWriteSave": "封存这封信",
+  "futureLetterWriteSaved": "信已封存",
+  "futureLetterWriteEntry": "写一句话给做到那天的自己",
+  "futureLetterWriteEntrySubtitle": "封存后不可修改，做到那天再打开",
+  "futureLetterWriteAction": "写一封",
+  "futureLetterRouteLinked": "写给这条路线完成时的自己",
+  "futureLetterDelete": "删除",
+  "futureLetterDeleteTitle": "删除这封信？",
+  "futureLetterDeleteMessage": "删除后无法恢复。",
+  "futureLetterDeliverAtLabel": "解锁日期（可选）",
+  "futureLetterDeliverAtHint": "YYYY-MM-DD",
+  "futureLetterBodyLabel": "信的内容",
+  "futureLetterBodyHint": "写给做到那天的自己…",
+  "futureLetterBodyRequired": "写点什么再封存吧",
+  "futureLetterTooLong": "最多 200 字",
+  "futureLetterOpenedToast": "这是你当时写下的",
+  "worldMailboxTitle": "世界信箱",
+  "worldMailboxSubtitle": "{count} 张明信片",
+  "@worldMailboxSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "worldMailboxEmpty": "还没有收到世界明信片。完成一条路线，第一张就会寄到。",
+  "worldMailboxFirstBadge": "首次收到",
+  "worldMailboxFilterAll": "全部",
+  "worldMailboxFilterPlace": "地点",
+  "worldMailboxFilterSeason": "季节",
+  "worldMailboxSeasonSpring": "春",
+  "worldMailboxSeasonSummer": "夏",
+  "worldMailboxSeasonAutumn": "秋",
+  "worldMailboxSeasonWinter": "冬",
+  "worldMailboxLandscape": "横版 3:2",
+  "worldMailboxPortrait": "竖版 3:4",
+  "worldMailboxDelete": "删除明信片",
+  "worldMailboxDeleteTitle": "删除这张明信片？",
+  "worldMailboxDeleteMessage": "删除后无法恢复。",
+  "worldMailboxSaved": "明信片已保存",
+  "worldMailboxNoteSaved": "寄语已保存",
+  "worldMailboxBack": "返回世界信箱",
+  "worldMailboxDetailTitle": "世界明信片",
+  "worldMailboxShareText": "我在 FocusTrail 收到一张来自{place}的世界明信片。",
+  "@worldMailboxShareText": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "worldMailboxAchievementFirst": "收到第一张世界明信片",
+  "worldMailboxAchievementSeasons": "集齐四季",
+  "worldMailboxAchievementSeasonsProgress": "已收集 {count}/4 个季节",
+  "@worldMailboxAchievementSeasonsProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "worldMailboxEntry": "世界信箱",
+  "settlementJourneyWhispersTitle": "这一路",
+  "settlementJourneyWhispersEmpty": "这一路还没有留下感受。",
+  "settlementFutureLetterTitle": "写给做到那天的自己",
+  "settlementFutureLetterEcho": "这是你当时写下的",
+  "worldNowMonthlyTitle": "世界时令志",
+  "worldNowMonthlySubtitle": "{month} 月 · 时令",
+  "@worldNowMonthlySubtitle": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      }
+    }
+  },
+  "worldNowMonthlyEmpty": "这个月世界很安静。",
+  "journeyReportWorldEchoTitle": "这段时间世界发生了什么",
+  "journeyReportWorldEchoEmpty": "这段时间世界很安静。",
+  "postcardPickWhisper": "选一条路途感受",
+  "postcardWhisperNone": "不选",
+  "onboardingThreePanelDesk": "书桌",
+  "onboardingThreePanelWindow": "窗外",
+  "onboardingThreePanelEarth": "地球"
+}

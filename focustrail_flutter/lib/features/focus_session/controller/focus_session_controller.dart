@@ -14,6 +14,7 @@ import '../../../domain/models/catalog.dart';
 import '../../../domain/models/departure_config.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/focus_tag.dart';
+import '../../../domain/models/journey_whisper.dart';
 import '../../../domain/models/roam_encounter.dart';
 import '../../../domain/models/roam_graph.dart';
 import '../../../domain/models/roam_session.dart';
@@ -50,6 +51,7 @@ class FocusSessionController
   RoamGraph? _roamGraph;
   RoamRoute? _roamRoute;
   final List<RoamEncounter> _encounters = <RoamEncounter>[];
+  final List<JourneyWhisper> _journeyWhispers = <JourneyWhisper>[];
   final Set<String> _triggeredPoiIds = <String>{};
   double? _lastEncounterAtM;
   double? _lastEncounterAtS;
@@ -106,6 +108,7 @@ class FocusSessionController
     _roamGraph = args.roamGraph;
     _roamRoute = args.roamSpec?.roamRoute;
     _encounters.clear();
+    _journeyWhispers.clear();
     _triggeredPoiIds.clear();
     _lastEncounterAtM = null;
     _lastEncounterAtS = null;
@@ -527,6 +530,13 @@ class FocusSessionController
     );
   }
 
+  /// 记录本次专注出现的路途感受（结算「这一路」/ 明信片消费）。
+  void setJourneyWhispers(List<JourneyWhisper> whispers) {
+    _journeyWhispers
+      ..clear()
+      ..addAll(whispers);
+  }
+
   Future<void> finish({required bool abandoned}) async {
     if (_finished || _settling) return;
     _settling = true;
@@ -562,6 +572,7 @@ class FocusSessionController
                   walkedMeters: _currentWalkedMeters(),
                 )
               : null,
+          journeyWhispers: List<JourneyWhisper>.unmodifiable(_journeyWhispers),
         ),
         now: _now,
       );

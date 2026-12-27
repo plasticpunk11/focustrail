@@ -16,6 +16,8 @@ class HomeBrandBar extends StatelessWidget {
     required this.onOpenSettings,
     this.partyLabel,
     this.onOpenParty,
+    this.mailboxLabel,
+    this.onOpenMailbox,
   });
 
   final DesignTokens tokens;
@@ -26,9 +28,14 @@ class HomeBrandBar extends StatelessWidget {
   final String? partyLabel;
   final VoidCallback? onOpenParty;
 
+  /// 世界信箱入口的无障碍标签；与 [onOpenMailbox] 同时非空才显示。
+  final String? mailboxLabel;
+  final VoidCallback? onOpenMailbox;
+
   @override
   Widget build(BuildContext context) {
     final bool showParty = partyLabel != null && onOpenParty != null;
+    final bool showMailbox = mailboxLabel != null && onOpenMailbox != null;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Row(
@@ -50,6 +57,17 @@ class HomeBrandBar extends StatelessWidget {
               ),
             ),
           ),
+          if (showMailbox) ...<Widget>[
+            AppIconButton(
+              key: const Key('home-mailbox-entry'),
+              icon: LucideIcons.mail,
+              label: mailboxLabel!,
+              size: 18,
+              variant: AppIconButtonVariant.outline,
+              onPressed: onOpenMailbox,
+            ),
+            const SizedBox(width: 8),
+          ],
           if (showParty) ...<Widget>[
             AppIconButton(
               key: const Key('home-party-entry'),

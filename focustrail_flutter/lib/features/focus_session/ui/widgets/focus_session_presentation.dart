@@ -3,10 +3,12 @@ import 'dart:math' as math;
 import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/departure_config.dart';
 import '../../../../domain/models/enums.dart';
+import '../../../../domain/models/journey_whisper.dart';
 import '../../../../domain/models/milestone.dart';
 import '../../../../domain/models/roam_session_spec.dart';
 import '../../../../domain/models/route.dart';
 import '../../../../domain/models/trek.dart';
+import '../../../../domain/services/journey_whisper_engine.dart';
 import '../../../../domain/services/narrative_engine.dart';
 import '../../../../domain/services/track_geometry.dart';
 import '../../../../domain/support/format.dart';
@@ -31,6 +33,7 @@ class FocusSessionPresentation {
     required this.timerText,
     required this.taskLine,
     required this.remainingMeters,
+    this.journeyWhisper,
   });
 
   factory FocusSessionPresentation.from({
@@ -42,6 +45,8 @@ class FocusSessionPresentation {
     required bool isParty,
     required AppLocalizations l10n,
     RoamSessionSpec? roamSpec,
+    DateTime? now,
+    JourneyWhisper? previousWhisper,
   }) {
     final bool isRoam = roamSpec != null;
     final Trek? baseTrek = isRoam ? null : _findBaseTrek(treks, route.id);
@@ -112,6 +117,24 @@ class FocusSessionPresentation {
         : isParty
         ? l10n.focusSessionPartyTag(state.tagName)
         : '${state.tagName} · $modeCopy';
+    final DateTime whisperNow = now ?? DateTime.now();
+    JourneyWhisper? journeyWhisper;
+    if (!isRoam) {
+      if (state.isPaused && previousWhisper != null) {
+        journeyWhisper = previousWhisper;
+      } else {
+        journeyWhisper = JourneyWhisperEngine(catalog: catalog)
+            .firstPersonLineFor(
+              routeId: route.id,
+              segmentIndex: segmentIndex,
+              effectiveSeconds: state.effectiveSeconds,
+              now: whisperNow,
+              elevationM: position.ele,
+              month: whisperNow.month,
+              previousText: previousWhisper?.text,
+            );
+      }
+    }
     return FocusSessionPresentation(
       sessionMeters: sessionMeters,
       currentWalkedMeters: currentWalkedMeters,
@@ -130,6 +153,7 @@ class FocusSessionPresentation {
       remainingMeters: isRoam
           ? 0
           : math.max(0.0, totalRouteMeters - currentWalkedMeters),
+      journeyWhisper: journeyWhisper,
     );
   }
 
@@ -144,6 +168,9 @@ class FocusSessionPresentation {
   final String timerText;
   final String taskLine;
   final double remainingMeters;
+
+  /// 专注页「此刻在路上」第一人称路途感受（漫游为 null）。
+  final JourneyWhisper? journeyWhisper;
 
   static Trek? _findBaseTrek(List<Trek> treks, String routeId) {
     Trek? paused;

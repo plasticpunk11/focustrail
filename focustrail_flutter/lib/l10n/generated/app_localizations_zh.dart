@@ -2803,7 +2803,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingConvertDistanceLabel => '行进距离';
 
   @override
-  String get onboardingConvertNote => '1 分钟 = 100 米 · 由专注时长驱动';
+  String get onboardingConvertNote => '1 分钟 = 100 米 · 地球转过 0.25°';
 
   @override
   String get onboardingGraceKicker => '宽限';
@@ -4909,6 +4909,441 @@ class AppLocalizationsZh extends AppLocalizations {
   String roamSettlementPosterFocus(int minutes) {
     return '专注 $minutes 分钟';
   }
+
+  @override
+  String get journeyWhisperTitle => '此刻在路上';
+
+  @override
+  String get journeyWhisperSummaryTitle => '这一路';
+
+  @override
+  String get journeyWhisperSummaryEmpty => '这一路还没有留下感受。';
+
+  @override
+  String get exploreWorldNowTitle => '远方此刻';
+
+  @override
+  String get exploreWorldNowExpand => '展开';
+
+  @override
+  String get exploreWorldNowCollapse => '收起';
+
+  @override
+  String get exploreWorldNowEmpty => '世界正在安静地运转。';
+
+  @override
+  String get worldNowSeasonTag => '时令';
+
+  @override
+  String get worldNowLocalTime => '当地时间';
+
+  @override
+  String get worldNowSourcePrefix => '口径：';
+
+  @override
+  String get postcardEntry => '世界明信片';
+
+  @override
+  String get postcardBackTitle => '写给抵达时的自己';
+
+  @override
+  String get postcardBackHint => '选一句想说的话，也可以自己写。';
+
+  @override
+  String get postcardBackPlaceholder => '写一句给此刻的自己…';
+
+  @override
+  String get postcardBackEmpty => '不写也 OK';
+
+  @override
+  String get postcardBackShuffle => '换一批';
+
+  @override
+  String get postcardSave => '保存明信片';
+
+  @override
+  String get postcardShare => '分享';
+
+  @override
+  String get postcardClose => '关闭';
+
+  @override
+  String get postcardNotYet => '这条路线的世界明信片会在下一次抵达时出现。';
+
+  @override
+  String get postcardAlready => '这次没有新的世界明信片，继续走，下一张正在路上。';
+
+  @override
+  String get postcardSeasonNote => '时令 · 非实时';
+
+  @override
+  String get postcardStampValue => '0.25°';
+
+  @override
+  String get postcardStampAlt => '1 MIN = 100 M';
+
+  @override
+  String get postcardBackLabel => '背面寄语';
+
+  @override
+  String get postcardWorldNowLabel => '世界此刻';
+
+  @override
+  String get postcardSwitchToShare => '分享卡';
+
+  @override
+  String get postcardSwitchToWorld => '世界明信片';
+
+  @override
+  String get aspirationsTitle => '心愿';
+
+  @override
+  String get aspirationsSubtitle => '想去的地方 · 想做的事';
+
+  @override
+  String get aspirationsAdd => '添加心愿';
+
+  @override
+  String get aspirationsEmpty => '还没有心愿。写下一个想去的地方，或一件想做成的事。';
+
+  @override
+  String get aspirationKindPlace => '想去的地方';
+
+  @override
+  String get aspirationKindEvent => '想做的事';
+
+  @override
+  String get aspirationPlaceLabel => '地点';
+
+  @override
+  String get aspirationPlaceCustom => '自定义名称';
+
+  @override
+  String get aspirationPlaceCustomHint => '比如：外婆家的老槐树';
+
+  @override
+  String get aspirationEventTitleLabel => '想做成什么';
+
+  @override
+  String get aspirationEventTitleHint => '比如：跑完一次半马';
+
+  @override
+  String get aspirationTargetDateLabel => '目标日期（可选）';
+
+  @override
+  String get aspirationTargetDateHint => 'YYYY-MM-DD';
+
+  @override
+  String get aspirationTargetKmLabel => '目标里程 km（可选）';
+
+  @override
+  String get aspirationTargetFocusLabel => '目标专注分钟（可选）';
+
+  @override
+  String get aspirationNoteLabel => '备注（可选）';
+
+  @override
+  String get aspirationNoteHint => '为什么想去 / 想做成';
+
+  @override
+  String get aspirationSave => '保存心愿';
+
+  @override
+  String get aspirationEdit => '编辑';
+
+  @override
+  String get aspirationDelete => '删除';
+
+  @override
+  String get aspirationDeleteTitle => '删除这个心愿？';
+
+  @override
+  String get aspirationDeleteMessage => '删除后，为它记录的未来信也会一起删除。';
+
+  @override
+  String get aspirationMarkAchieved => '做到了';
+
+  @override
+  String get aspirationMarkArrived => '已抵达';
+
+  @override
+  String aspirationAchievedPlace(String date) {
+    return '已抵达 · $date';
+  }
+
+  @override
+  String aspirationAchievedEvent(String date) {
+    return '已做到 · $date';
+  }
+
+  @override
+  String aspirationDaysPlace(int days, String km) {
+    return '距离去见你还有 $days 天 · 已为它走了 $km km';
+  }
+
+  @override
+  String aspirationDaysEvent(String title, int days, String hours) {
+    return '距离 $title 还有 $days 天 · 已为它专注了 $hours';
+  }
+
+  @override
+  String aspirationNoDateKm(String km) {
+    return '已为它走了 $km km';
+  }
+
+  @override
+  String aspirationNoDateFocus(String hours) {
+    return '已为它专注了 $hours';
+  }
+
+  @override
+  String aspirationDaysOnly(int days) {
+    return '还有 $days 天';
+  }
+
+  @override
+  String get aspirationHomeTitle => '心愿';
+
+  @override
+  String get aspirationHomeEmpty => '写下一个想去的地方，或一件想做成的事';
+
+  @override
+  String get aspirationHomeOpen => '查看心愿';
+
+  @override
+  String get aspirationFutureLetterLabel => '写给做到那天的自己（可选）';
+
+  @override
+  String get aspirationFutureLetterHint => '做到那天，想对现在的自己说什么？';
+
+  @override
+  String get aspirationFutureLetterSealed => '这封信已封存，做到那天才会打开。';
+
+  @override
+  String get aspirationFutureLetterEcho => '这是你当时写下的';
+
+  @override
+  String get aspirationFutureLetterOpen => '打开这封信';
+
+  @override
+  String get aspirationFutureLetterDelete => '删除这封信';
+
+  @override
+  String get aspirationFutureLetterDeleteTitle => '删除这封信？';
+
+  @override
+  String get aspirationFutureLetterDeleteMessage => '删除后无法恢复。';
+
+  @override
+  String get aspirationFutureLetterSaved => '信已封存，等做到那天再打开。';
+
+  @override
+  String get aspirationSaved => '心愿已保存';
+
+  @override
+  String get aspirationAchievedToast => '又做到了一件想做的事';
+
+  @override
+  String get aspirationArrivedToast => '抵达了想去的地方';
+
+  @override
+  String get futureLettersTitle => '写给未来的自己';
+
+  @override
+  String get futureLettersEmpty => '还没有写给未来的信。';
+
+  @override
+  String futureLetterLockedUntil(String date) {
+    return '$date 解锁';
+  }
+
+  @override
+  String get futureLetterLocked => '还没到打开的时候';
+
+  @override
+  String get futureLetterOpen => '打开';
+
+  @override
+  String get futureLetterOpened => '已读';
+
+  @override
+  String get futureLetterWriteTitle => '写给做到那天的自己';
+
+  @override
+  String get futureLetterWriteHint => '做到那天，想对现在的自己说什么？';
+
+  @override
+  String get futureLetterWriteSave => '封存这封信';
+
+  @override
+  String get futureLetterWriteSaved => '信已封存';
+
+  @override
+  String get futureLetterWriteEntry => '写一句话给做到那天的自己';
+
+  @override
+  String get futureLetterWriteEntrySubtitle => '封存后不可修改，做到那天再打开';
+
+  @override
+  String get futureLetterWriteAction => '写一封';
+
+  @override
+  String get futureLetterRouteLinked => '写给这条路线完成时的自己';
+
+  @override
+  String get futureLetterDelete => '删除';
+
+  @override
+  String get futureLetterDeleteTitle => '删除这封信？';
+
+  @override
+  String get futureLetterDeleteMessage => '删除后无法恢复。';
+
+  @override
+  String get futureLetterDeliverAtLabel => '解锁日期（可选）';
+
+  @override
+  String get futureLetterDeliverAtHint => 'YYYY-MM-DD';
+
+  @override
+  String get futureLetterBodyLabel => '信的内容';
+
+  @override
+  String get futureLetterBodyHint => '写给做到那天的自己…';
+
+  @override
+  String get futureLetterBodyRequired => '写点什么再封存吧';
+
+  @override
+  String get futureLetterTooLong => '最多 200 字';
+
+  @override
+  String get futureLetterOpenedToast => '这是你当时写下的';
+
+  @override
+  String get worldMailboxTitle => '世界信箱';
+
+  @override
+  String worldMailboxSubtitle(int count) {
+    return '$count 张明信片';
+  }
+
+  @override
+  String get worldMailboxEmpty => '还没有收到世界明信片。完成一条路线，第一张就会寄到。';
+
+  @override
+  String get worldMailboxFirstBadge => '首次收到';
+
+  @override
+  String get worldMailboxFilterAll => '全部';
+
+  @override
+  String get worldMailboxFilterPlace => '地点';
+
+  @override
+  String get worldMailboxFilterSeason => '季节';
+
+  @override
+  String get worldMailboxSeasonSpring => '春';
+
+  @override
+  String get worldMailboxSeasonSummer => '夏';
+
+  @override
+  String get worldMailboxSeasonAutumn => '秋';
+
+  @override
+  String get worldMailboxSeasonWinter => '冬';
+
+  @override
+  String get worldMailboxLandscape => '横版 3:2';
+
+  @override
+  String get worldMailboxPortrait => '竖版 3:4';
+
+  @override
+  String get worldMailboxDelete => '删除明信片';
+
+  @override
+  String get worldMailboxDeleteTitle => '删除这张明信片？';
+
+  @override
+  String get worldMailboxDeleteMessage => '删除后无法恢复。';
+
+  @override
+  String get worldMailboxSaved => '明信片已保存';
+
+  @override
+  String get worldMailboxNoteSaved => '寄语已保存';
+
+  @override
+  String get worldMailboxBack => '返回世界信箱';
+
+  @override
+  String get worldMailboxDetailTitle => '世界明信片';
+
+  @override
+  String worldMailboxShareText(String place) {
+    return '我在 FocusTrail 收到一张来自$place的世界明信片。';
+  }
+
+  @override
+  String get worldMailboxAchievementFirst => '收到第一张世界明信片';
+
+  @override
+  String get worldMailboxAchievementSeasons => '集齐四季';
+
+  @override
+  String worldMailboxAchievementSeasonsProgress(int count) {
+    return '已收集 $count/4 个季节';
+  }
+
+  @override
+  String get worldMailboxEntry => '世界信箱';
+
+  @override
+  String get settlementJourneyWhispersTitle => '这一路';
+
+  @override
+  String get settlementJourneyWhispersEmpty => '这一路还没有留下感受。';
+
+  @override
+  String get settlementFutureLetterTitle => '写给做到那天的自己';
+
+  @override
+  String get settlementFutureLetterEcho => '这是你当时写下的';
+
+  @override
+  String get worldNowMonthlyTitle => '世界时令志';
+
+  @override
+  String worldNowMonthlySubtitle(int month) {
+    return '$month 月 · 时令';
+  }
+
+  @override
+  String get worldNowMonthlyEmpty => '这个月世界很安静。';
+
+  @override
+  String get journeyReportWorldEchoTitle => '这段时间世界发生了什么';
+
+  @override
+  String get journeyReportWorldEchoEmpty => '这段时间世界很安静。';
+
+  @override
+  String get postcardPickWhisper => '选一条路途感受';
+
+  @override
+  String get postcardWhisperNone => '不选';
+
+  @override
+  String get onboardingThreePanelDesk => '书桌';
+
+  @override
+  String get onboardingThreePanelWindow => '窗外';
+
+  @override
+  String get onboardingThreePanelEarth => '地球';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -7710,7 +8145,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get onboardingConvertDistanceLabel => '行進距離';
 
   @override
-  String get onboardingConvertNote => '1 分鐘 = 100 公尺 · 由專注時長驅動';
+  String get onboardingConvertNote => '1 分鐘 = 100 公尺 · 地球轉過 0.25°';
 
   @override
   String get onboardingGraceKicker => '寬限';
@@ -9816,6 +10251,441 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String roamSettlementPosterFocus(int minutes) {
     return '專注 $minutes 分鐘';
   }
+
+  @override
+  String get journeyWhisperTitle => '此刻在路上';
+
+  @override
+  String get journeyWhisperSummaryTitle => '這一路';
+
+  @override
+  String get journeyWhisperSummaryEmpty => '這一路還沒有留下感受。';
+
+  @override
+  String get exploreWorldNowTitle => '遠方此刻';
+
+  @override
+  String get exploreWorldNowExpand => '展開';
+
+  @override
+  String get exploreWorldNowCollapse => '收起';
+
+  @override
+  String get exploreWorldNowEmpty => '世界正在安靜地運轉。';
+
+  @override
+  String get worldNowSeasonTag => '時令';
+
+  @override
+  String get worldNowLocalTime => '當地時間';
+
+  @override
+  String get worldNowSourcePrefix => '口徑：';
+
+  @override
+  String get postcardEntry => '世界明信片';
+
+  @override
+  String get postcardBackTitle => '寫給抵達時的自己';
+
+  @override
+  String get postcardBackHint => '選一句想說的話，也可以自己寫。';
+
+  @override
+  String get postcardBackPlaceholder => '寫一句給此刻的自己…';
+
+  @override
+  String get postcardBackEmpty => '不寫也 OK';
+
+  @override
+  String get postcardBackShuffle => '換一批';
+
+  @override
+  String get postcardSave => '儲存明信片';
+
+  @override
+  String get postcardShare => '分享';
+
+  @override
+  String get postcardClose => '關閉';
+
+  @override
+  String get postcardNotYet => '這條路線的世界明信片會在下一次抵達時出現。';
+
+  @override
+  String get postcardAlready => '這次沒有新的世界明信片，繼續走，下一張正在路上。';
+
+  @override
+  String get postcardSeasonNote => '時令 · 非即時';
+
+  @override
+  String get postcardStampValue => '0.25°';
+
+  @override
+  String get postcardStampAlt => '1 MIN = 100 M';
+
+  @override
+  String get postcardBackLabel => '背面寄語';
+
+  @override
+  String get postcardWorldNowLabel => '世界此刻';
+
+  @override
+  String get postcardSwitchToShare => '分享卡';
+
+  @override
+  String get postcardSwitchToWorld => '世界明信片';
+
+  @override
+  String get aspirationsTitle => '心願';
+
+  @override
+  String get aspirationsSubtitle => '想去的地方 · 想做的事';
+
+  @override
+  String get aspirationsAdd => '新增心願';
+
+  @override
+  String get aspirationsEmpty => '還沒有心願。寫下一個想去的地方，或一件想做成的事。';
+
+  @override
+  String get aspirationKindPlace => '想去的地方';
+
+  @override
+  String get aspirationKindEvent => '想做的事';
+
+  @override
+  String get aspirationPlaceLabel => '地點';
+
+  @override
+  String get aspirationPlaceCustom => '自訂名稱';
+
+  @override
+  String get aspirationPlaceCustomHint => '例如：外婆家的老槐樹';
+
+  @override
+  String get aspirationEventTitleLabel => '想做成什麼';
+
+  @override
+  String get aspirationEventTitleHint => '例如：跑完一次半馬';
+
+  @override
+  String get aspirationTargetDateLabel => '目標日期（可選）';
+
+  @override
+  String get aspirationTargetDateHint => 'YYYY-MM-DD';
+
+  @override
+  String get aspirationTargetKmLabel => '目標里程 km（可選）';
+
+  @override
+  String get aspirationTargetFocusLabel => '目標專注分鐘（可選）';
+
+  @override
+  String get aspirationNoteLabel => '備註（可選）';
+
+  @override
+  String get aspirationNoteHint => '為什麼想去 / 想做成';
+
+  @override
+  String get aspirationSave => '儲存心願';
+
+  @override
+  String get aspirationEdit => '編輯';
+
+  @override
+  String get aspirationDelete => '刪除';
+
+  @override
+  String get aspirationDeleteTitle => '刪除這個心願？';
+
+  @override
+  String get aspirationDeleteMessage => '刪除後，為它記錄的未來信也會一起刪除。';
+
+  @override
+  String get aspirationMarkAchieved => '做到了';
+
+  @override
+  String get aspirationMarkArrived => '已抵達';
+
+  @override
+  String aspirationAchievedPlace(String date) {
+    return '已抵達 · $date';
+  }
+
+  @override
+  String aspirationAchievedEvent(String date) {
+    return '已做到 · $date';
+  }
+
+  @override
+  String aspirationDaysPlace(int days, String km) {
+    return '距離去見你還有 $days 天 · 已為它走了 $km km';
+  }
+
+  @override
+  String aspirationDaysEvent(String title, int days, String hours) {
+    return '距離 $title 還有 $days 天 · 已為它專注了 $hours';
+  }
+
+  @override
+  String aspirationNoDateKm(String km) {
+    return '已為它走了 $km km';
+  }
+
+  @override
+  String aspirationNoDateFocus(String hours) {
+    return '已為它專注了 $hours';
+  }
+
+  @override
+  String aspirationDaysOnly(int days) {
+    return '還有 $days 天';
+  }
+
+  @override
+  String get aspirationHomeTitle => '心願';
+
+  @override
+  String get aspirationHomeEmpty => '寫下一個想去的地方，或一件想做成的事';
+
+  @override
+  String get aspirationHomeOpen => '查看心願';
+
+  @override
+  String get aspirationFutureLetterLabel => '寫給做到那天的自己（可選）';
+
+  @override
+  String get aspirationFutureLetterHint => '做到那天，想對現在的自己說什麼？';
+
+  @override
+  String get aspirationFutureLetterSealed => '這封信已封存，做到那天才會打開。';
+
+  @override
+  String get aspirationFutureLetterEcho => '這是你當時寫下的';
+
+  @override
+  String get aspirationFutureLetterOpen => '打開這封信';
+
+  @override
+  String get aspirationFutureLetterDelete => '刪除這封信';
+
+  @override
+  String get aspirationFutureLetterDeleteTitle => '刪除這封信？';
+
+  @override
+  String get aspirationFutureLetterDeleteMessage => '刪除後無法復原。';
+
+  @override
+  String get aspirationFutureLetterSaved => '信已封存，等做到那天再打開。';
+
+  @override
+  String get aspirationSaved => '心願已儲存';
+
+  @override
+  String get aspirationAchievedToast => '又做到了一件想做的事';
+
+  @override
+  String get aspirationArrivedToast => '抵達了想去的地方';
+
+  @override
+  String get futureLettersTitle => '寫給未來的自己';
+
+  @override
+  String get futureLettersEmpty => '還沒有寫給未來的信。';
+
+  @override
+  String futureLetterLockedUntil(String date) {
+    return '$date 解鎖';
+  }
+
+  @override
+  String get futureLetterLocked => '還沒到打開的時候';
+
+  @override
+  String get futureLetterOpen => '打開';
+
+  @override
+  String get futureLetterOpened => '已讀';
+
+  @override
+  String get futureLetterWriteTitle => '寫給做到那天的自己';
+
+  @override
+  String get futureLetterWriteHint => '做到那天，想對現在的自己說什麼？';
+
+  @override
+  String get futureLetterWriteSave => '封存這封信';
+
+  @override
+  String get futureLetterWriteSaved => '信已封存';
+
+  @override
+  String get futureLetterWriteEntry => '寫一句話給做到那天的自己';
+
+  @override
+  String get futureLetterWriteEntrySubtitle => '封存後不可修改，做到那天再打開';
+
+  @override
+  String get futureLetterWriteAction => '寫一封';
+
+  @override
+  String get futureLetterRouteLinked => '寫給這條路線完成時的自己';
+
+  @override
+  String get futureLetterDelete => '刪除';
+
+  @override
+  String get futureLetterDeleteTitle => '刪除這封信？';
+
+  @override
+  String get futureLetterDeleteMessage => '刪除後無法復原。';
+
+  @override
+  String get futureLetterDeliverAtLabel => '解鎖日期（可選）';
+
+  @override
+  String get futureLetterDeliverAtHint => 'YYYY-MM-DD';
+
+  @override
+  String get futureLetterBodyLabel => '信的內容';
+
+  @override
+  String get futureLetterBodyHint => '寫給做到那天的自己…';
+
+  @override
+  String get futureLetterBodyRequired => '寫點什麼再封存吧';
+
+  @override
+  String get futureLetterTooLong => '最多 200 字';
+
+  @override
+  String get futureLetterOpenedToast => '這是你當時寫下的';
+
+  @override
+  String get worldMailboxTitle => '世界信箱';
+
+  @override
+  String worldMailboxSubtitle(int count) {
+    return '$count 張明信片';
+  }
+
+  @override
+  String get worldMailboxEmpty => '還沒有收到世界明信片。完成一條路線，第一張就會寄到。';
+
+  @override
+  String get worldMailboxFirstBadge => '首次收到';
+
+  @override
+  String get worldMailboxFilterAll => '全部';
+
+  @override
+  String get worldMailboxFilterPlace => '地點';
+
+  @override
+  String get worldMailboxFilterSeason => '季節';
+
+  @override
+  String get worldMailboxSeasonSpring => '春';
+
+  @override
+  String get worldMailboxSeasonSummer => '夏';
+
+  @override
+  String get worldMailboxSeasonAutumn => '秋';
+
+  @override
+  String get worldMailboxSeasonWinter => '冬';
+
+  @override
+  String get worldMailboxLandscape => '橫版 3:2';
+
+  @override
+  String get worldMailboxPortrait => '直版 3:4';
+
+  @override
+  String get worldMailboxDelete => '刪除明信片';
+
+  @override
+  String get worldMailboxDeleteTitle => '刪除這張明信片？';
+
+  @override
+  String get worldMailboxDeleteMessage => '刪除後無法復原。';
+
+  @override
+  String get worldMailboxSaved => '明信片已儲存';
+
+  @override
+  String get worldMailboxNoteSaved => '寄語已儲存';
+
+  @override
+  String get worldMailboxBack => '返回世界信箱';
+
+  @override
+  String get worldMailboxDetailTitle => '世界明信片';
+
+  @override
+  String worldMailboxShareText(String place) {
+    return '我在 FocusTrail 收到一張來自$place的世界明信片。';
+  }
+
+  @override
+  String get worldMailboxAchievementFirst => '收到第一張世界明信片';
+
+  @override
+  String get worldMailboxAchievementSeasons => '集齊四季';
+
+  @override
+  String worldMailboxAchievementSeasonsProgress(int count) {
+    return '已收集 $count/4 個季節';
+  }
+
+  @override
+  String get worldMailboxEntry => '世界信箱';
+
+  @override
+  String get settlementJourneyWhispersTitle => '這一路';
+
+  @override
+  String get settlementJourneyWhispersEmpty => '這一路還沒有留下感受。';
+
+  @override
+  String get settlementFutureLetterTitle => '寫給做到那天的自己';
+
+  @override
+  String get settlementFutureLetterEcho => '這是你當時寫下的';
+
+  @override
+  String get worldNowMonthlyTitle => '世界時令誌';
+
+  @override
+  String worldNowMonthlySubtitle(int month) {
+    return '$month 月 · 時令';
+  }
+
+  @override
+  String get worldNowMonthlyEmpty => '這個月世界很安靜。';
+
+  @override
+  String get journeyReportWorldEchoTitle => '這段時間世界發生了什麼';
+
+  @override
+  String get journeyReportWorldEchoEmpty => '這段時間世界很安靜。';
+
+  @override
+  String get postcardPickWhisper => '選一條路途感受';
+
+  @override
+  String get postcardWhisperNone => '不選';
+
+  @override
+  String get onboardingThreePanelDesk => '書桌';
+
+  @override
+  String get onboardingThreePanelWindow => '窗外';
+
+  @override
+  String get onboardingThreePanelEarth => '地球';
 }
 
 /// The translations for Chinese (`zh_XA`).
@@ -12626,7 +13496,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get onboardingConvertDistanceLabel => '⟦行进距离·⟧';
 
   @override
-  String get onboardingConvertNote => '⟦1 分钟 = 100 米 · 由专注时长驱动········⟧';
+  String get onboardingConvertNote => '⟦1 分钟 = 100 米 · 地球转过 0.25°·········⟧';
 
   @override
   String get onboardingGraceKicker => '⟦宽限·⟧';
@@ -14741,4 +15611,439 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String roamSettlementPosterFocus(int minutes) {
     return '⟦专注 $minutes 分钟·····⟧';
   }
+
+  @override
+  String get journeyWhisperTitle => '⟦此刻在路上··⟧';
+
+  @override
+  String get journeyWhisperSummaryTitle => '⟦这一路·⟧';
+
+  @override
+  String get journeyWhisperSummaryEmpty => '⟦这一路还没有留下感受。····⟧';
+
+  @override
+  String get exploreWorldNowTitle => '⟦远方此刻·⟧';
+
+  @override
+  String get exploreWorldNowExpand => '⟦展开·⟧';
+
+  @override
+  String get exploreWorldNowCollapse => '⟦收起·⟧';
+
+  @override
+  String get exploreWorldNowEmpty => '⟦世界正在安静地运转。····⟧';
+
+  @override
+  String get worldNowSeasonTag => '⟦时令·⟧';
+
+  @override
+  String get worldNowLocalTime => '⟦当地时间·⟧';
+
+  @override
+  String get worldNowSourcePrefix => '⟦口径：·⟧';
+
+  @override
+  String get postcardEntry => '⟦世界明信片··⟧';
+
+  @override
+  String get postcardBackTitle => '⟦写给抵达时的自己···⟧';
+
+  @override
+  String get postcardBackHint => '⟦选一句想说的话，也可以自己写。·····⟧';
+
+  @override
+  String get postcardBackPlaceholder => '⟦写一句给此刻的自己…····⟧';
+
+  @override
+  String get postcardBackEmpty => '⟦不写也 ÓK··⟧';
+
+  @override
+  String get postcardBackShuffle => '⟦换一批·⟧';
+
+  @override
+  String get postcardSave => '⟦保存明信片··⟧';
+
+  @override
+  String get postcardShare => '⟦分享·⟧';
+
+  @override
+  String get postcardClose => '⟦关闭·⟧';
+
+  @override
+  String get postcardNotYet => '⟦这条路线的世界明信片会在下一次抵达时出现。·······⟧';
+
+  @override
+  String get postcardAlready => '⟦这次没有新的世界明信片，继续走，下一张正在路上。········⟧';
+
+  @override
+  String get postcardSeasonNote => '⟦时令 · 非实时···⟧';
+
+  @override
+  String get postcardStampValue => '⟦0.25°··⟧';
+
+  @override
+  String get postcardStampAlt => '⟦1 MÍÑ = 100 M·····⟧';
+
+  @override
+  String get postcardBackLabel => '⟦背面寄语·⟧';
+
+  @override
+  String get postcardWorldNowLabel => '⟦世界此刻·⟧';
+
+  @override
+  String get postcardSwitchToShare => '⟦分享卡·⟧';
+
+  @override
+  String get postcardSwitchToWorld => '⟦世界明信片··⟧';
+
+  @override
+  String get aspirationsTitle => '⟦心愿·⟧';
+
+  @override
+  String get aspirationsSubtitle => '⟦想去的地方 · 想做的事····⟧';
+
+  @override
+  String get aspirationsAdd => '⟦添加心愿·⟧';
+
+  @override
+  String get aspirationsEmpty => '⟦还没有心愿。写下一个想去的地方，或一件想做成的事。·········⟧';
+
+  @override
+  String get aspirationKindPlace => '⟦想去的地方··⟧';
+
+  @override
+  String get aspirationKindEvent => '⟦想做的事·⟧';
+
+  @override
+  String get aspirationPlaceLabel => '⟦地点·⟧';
+
+  @override
+  String get aspirationPlaceCustom => '⟦自定义名称··⟧';
+
+  @override
+  String get aspirationPlaceCustomHint => '⟦比如：外婆家的老槐树····⟧';
+
+  @override
+  String get aspirationEventTitleLabel => '⟦想做成什么··⟧';
+
+  @override
+  String get aspirationEventTitleHint => '⟦比如：跑完一次半马···⟧';
+
+  @override
+  String get aspirationTargetDateLabel => '⟦目标日期（可选）···⟧';
+
+  @override
+  String get aspirationTargetDateHint => '⟦ÝÝÝÝ-MM-DD····⟧';
+
+  @override
+  String get aspirationTargetKmLabel => '⟦目标里程 km（可选）····⟧';
+
+  @override
+  String get aspirationTargetFocusLabel => '⟦目标专注分钟（可选）····⟧';
+
+  @override
+  String get aspirationNoteLabel => '⟦备注（可选）··⟧';
+
+  @override
+  String get aspirationNoteHint => '⟦为什么想去 / 想做成····⟧';
+
+  @override
+  String get aspirationSave => '⟦保存心愿·⟧';
+
+  @override
+  String get aspirationEdit => '⟦编辑·⟧';
+
+  @override
+  String get aspirationDelete => '⟦删除·⟧';
+
+  @override
+  String get aspirationDeleteTitle => '⟦删除这个心愿？··⟧';
+
+  @override
+  String get aspirationDeleteMessage => '⟦删除后，为它记录的未来信也会一起删除。·······⟧';
+
+  @override
+  String get aspirationMarkAchieved => '⟦做到了·⟧';
+
+  @override
+  String get aspirationMarkArrived => '⟦已抵达·⟧';
+
+  @override
+  String aspirationAchievedPlace(String date) {
+    return '⟦已抵达 · $date····⟧';
+  }
+
+  @override
+  String aspirationAchievedEvent(String date) {
+    return '⟦已做到 · $date····⟧';
+  }
+
+  @override
+  String aspirationDaysPlace(int days, String km) {
+    return '⟦距离去见你还有 $days 天 · 已为它走了 $km km···········⟧';
+  }
+
+  @override
+  String aspirationDaysEvent(String title, int days, String hours) {
+    return '⟦距离 $title 还有 $days 天 · 已为它专注了 $hours··············⟧';
+  }
+
+  @override
+  String aspirationNoDateKm(String km) {
+    return '⟦已为它走了 $km km·····⟧';
+  }
+
+  @override
+  String aspirationNoDateFocus(String hours) {
+    return '⟦已为它专注了 $hours·····⟧';
+  }
+
+  @override
+  String aspirationDaysOnly(int days) {
+    return '⟦还有 $days 天····⟧';
+  }
+
+  @override
+  String get aspirationHomeTitle => '⟦心愿·⟧';
+
+  @override
+  String get aspirationHomeEmpty => '⟦写下一个想去的地方，或一件想做成的事······⟧';
+
+  @override
+  String get aspirationHomeOpen => '⟦查看心愿·⟧';
+
+  @override
+  String get aspirationFutureLetterLabel => '⟦写给做到那天的自己（可选）·····⟧';
+
+  @override
+  String get aspirationFutureLetterHint => '⟦做到那天，想对现在的自己说什么？······⟧';
+
+  @override
+  String get aspirationFutureLetterSealed => '⟦这封信已封存，做到那天才会打开。······⟧';
+
+  @override
+  String get aspirationFutureLetterEcho => '⟦这是你当时写下的···⟧';
+
+  @override
+  String get aspirationFutureLetterOpen => '⟦打开这封信··⟧';
+
+  @override
+  String get aspirationFutureLetterDelete => '⟦删除这封信··⟧';
+
+  @override
+  String get aspirationFutureLetterDeleteTitle => '⟦删除这封信？··⟧';
+
+  @override
+  String get aspirationFutureLetterDeleteMessage => '⟦删除后无法恢复。···⟧';
+
+  @override
+  String get aspirationFutureLetterSaved => '⟦信已封存，等做到那天再打开。·····⟧';
+
+  @override
+  String get aspirationSaved => '⟦心愿已保存··⟧';
+
+  @override
+  String get aspirationAchievedToast => '⟦又做到了一件想做的事····⟧';
+
+  @override
+  String get aspirationArrivedToast => '⟦抵达了想去的地方···⟧';
+
+  @override
+  String get futureLettersTitle => '⟦写给未来的自己··⟧';
+
+  @override
+  String get futureLettersEmpty => '⟦还没有写给未来的信。····⟧';
+
+  @override
+  String futureLetterLockedUntil(String date) {
+    return '⟦$date 解锁···⟧';
+  }
+
+  @override
+  String get futureLetterLocked => '⟦还没到打开的时候···⟧';
+
+  @override
+  String get futureLetterOpen => '⟦打开·⟧';
+
+  @override
+  String get futureLetterOpened => '⟦已读·⟧';
+
+  @override
+  String get futureLetterWriteTitle => '⟦写给做到那天的自己···⟧';
+
+  @override
+  String get futureLetterWriteHint => '⟦做到那天，想对现在的自己说什么？······⟧';
+
+  @override
+  String get futureLetterWriteSave => '⟦封存这封信··⟧';
+
+  @override
+  String get futureLetterWriteSaved => '⟦信已封存·⟧';
+
+  @override
+  String get futureLetterWriteEntry => '⟦写一句话给做到那天的自己····⟧';
+
+  @override
+  String get futureLetterWriteEntrySubtitle => '⟦封存后不可修改，做到那天再打开·····⟧';
+
+  @override
+  String get futureLetterWriteAction => '⟦写一封·⟧';
+
+  @override
+  String get futureLetterRouteLinked => '⟦写给这条路线完成时的自己····⟧';
+
+  @override
+  String get futureLetterDelete => '⟦删除·⟧';
+
+  @override
+  String get futureLetterDeleteTitle => '⟦删除这封信？··⟧';
+
+  @override
+  String get futureLetterDeleteMessage => '⟦删除后无法恢复。···⟧';
+
+  @override
+  String get futureLetterDeliverAtLabel => '⟦解锁日期（可选）···⟧';
+
+  @override
+  String get futureLetterDeliverAtHint => '⟦ÝÝÝÝ-MM-DD····⟧';
+
+  @override
+  String get futureLetterBodyLabel => '⟦信的内容·⟧';
+
+  @override
+  String get futureLetterBodyHint => '⟦写给做到那天的自己…····⟧';
+
+  @override
+  String get futureLetterBodyRequired => '⟦写点什么再封存吧···⟧';
+
+  @override
+  String get futureLetterTooLong => '⟦最多 200 字···⟧';
+
+  @override
+  String get futureLetterOpenedToast => '⟦这是你当时写下的···⟧';
+
+  @override
+  String get worldMailboxTitle => '⟦世界信箱·⟧';
+
+  @override
+  String worldMailboxSubtitle(int count) {
+    return '⟦$count 张明信片····⟧';
+  }
+
+  @override
+  String get worldMailboxEmpty => '⟦还没有收到世界明信片。完成一条路线，第一张就会寄到。·········⟧';
+
+  @override
+  String get worldMailboxFirstBadge => '⟦首次收到·⟧';
+
+  @override
+  String get worldMailboxFilterAll => '⟦全部·⟧';
+
+  @override
+  String get worldMailboxFilterPlace => '⟦地点·⟧';
+
+  @override
+  String get worldMailboxFilterSeason => '⟦季节·⟧';
+
+  @override
+  String get worldMailboxSeasonSpring => '⟦春⟧';
+
+  @override
+  String get worldMailboxSeasonSummer => '⟦夏⟧';
+
+  @override
+  String get worldMailboxSeasonAutumn => '⟦秋⟧';
+
+  @override
+  String get worldMailboxSeasonWinter => '⟦冬⟧';
+
+  @override
+  String get worldMailboxLandscape => '⟦横版 3:2··⟧';
+
+  @override
+  String get worldMailboxPortrait => '⟦竖版 3:4··⟧';
+
+  @override
+  String get worldMailboxDelete => '⟦删除明信片··⟧';
+
+  @override
+  String get worldMailboxDeleteTitle => '⟦删除这张明信片？···⟧';
+
+  @override
+  String get worldMailboxDeleteMessage => '⟦删除后无法恢复。···⟧';
+
+  @override
+  String get worldMailboxSaved => '⟦明信片已保存··⟧';
+
+  @override
+  String get worldMailboxNoteSaved => '⟦寄语已保存··⟧';
+
+  @override
+  String get worldMailboxBack => '⟦返回世界信箱··⟧';
+
+  @override
+  String get worldMailboxDetailTitle => '⟦世界明信片··⟧';
+
+  @override
+  String worldMailboxShareText(String place) {
+    return '⟦我在 FóçúšTráíl 收到一张来自$place的世界明信片。············⟧';
+  }
+
+  @override
+  String get worldMailboxAchievementFirst => '⟦收到第一张世界明信片····⟧';
+
+  @override
+  String get worldMailboxAchievementSeasons => '⟦集齐四季·⟧';
+
+  @override
+  String worldMailboxAchievementSeasonsProgress(int count) {
+    return '⟦已收集 $count/4 个季节······⟧';
+  }
+
+  @override
+  String get worldMailboxEntry => '⟦世界信箱·⟧';
+
+  @override
+  String get settlementJourneyWhispersTitle => '⟦这一路·⟧';
+
+  @override
+  String get settlementJourneyWhispersEmpty => '⟦这一路还没有留下感受。····⟧';
+
+  @override
+  String get settlementFutureLetterTitle => '⟦写给做到那天的自己···⟧';
+
+  @override
+  String get settlementFutureLetterEcho => '⟦这是你当时写下的···⟧';
+
+  @override
+  String get worldNowMonthlyTitle => '⟦世界时令志··⟧';
+
+  @override
+  String worldNowMonthlySubtitle(int month) {
+    return '⟦$month 月 · 时令·····⟧';
+  }
+
+  @override
+  String get worldNowMonthlyEmpty => '⟦这个月世界很安静。···⟧';
+
+  @override
+  String get journeyReportWorldEchoTitle => '⟦这段时间世界发生了什么····⟧';
+
+  @override
+  String get journeyReportWorldEchoEmpty => '⟦这段时间世界很安静。····⟧';
+
+  @override
+  String get postcardPickWhisper => '⟦选一条路途感受··⟧';
+
+  @override
+  String get postcardWhisperNone => '⟦不选·⟧';
+
+  @override
+  String get onboardingThreePanelDesk => '⟦书桌·⟧';
+
+  @override
+  String get onboardingThreePanelWindow => '⟦窗外·⟧';
+
+  @override
+  String get onboardingThreePanelEarth => '⟦地球·⟧';
 }

@@ -4925,7 +4925,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingConvertNote.
   ///
   /// In zh, this message translates to:
-  /// **'1 分钟 = 100 米 · 由专注时长驱动'**
+  /// **'1 分钟 = 100 米 · 地球转过 0.25°'**
   String get onboardingConvertNote;
 
   /// No description provided for @onboardingGraceKicker.
@@ -8485,6 +8485,828 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'专注 {minutes} 分钟'**
   String roamSettlementPosterFocus(int minutes);
+
+  /// No description provided for @journeyWhisperTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'此刻在路上'**
+  String get journeyWhisperTitle;
+
+  /// No description provided for @journeyWhisperSummaryTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'这一路'**
+  String get journeyWhisperSummaryTitle;
+
+  /// No description provided for @journeyWhisperSummaryEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'这一路还没有留下感受。'**
+  String get journeyWhisperSummaryEmpty;
+
+  /// No description provided for @exploreWorldNowTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'远方此刻'**
+  String get exploreWorldNowTitle;
+
+  /// No description provided for @exploreWorldNowExpand.
+  ///
+  /// In zh, this message translates to:
+  /// **'展开'**
+  String get exploreWorldNowExpand;
+
+  /// No description provided for @exploreWorldNowCollapse.
+  ///
+  /// In zh, this message translates to:
+  /// **'收起'**
+  String get exploreWorldNowCollapse;
+
+  /// No description provided for @exploreWorldNowEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'世界正在安静地运转。'**
+  String get exploreWorldNowEmpty;
+
+  /// No description provided for @worldNowSeasonTag.
+  ///
+  /// In zh, this message translates to:
+  /// **'时令'**
+  String get worldNowSeasonTag;
+
+  /// No description provided for @worldNowLocalTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'当地时间'**
+  String get worldNowLocalTime;
+
+  /// No description provided for @worldNowSourcePrefix.
+  ///
+  /// In zh, this message translates to:
+  /// **'口径：'**
+  String get worldNowSourcePrefix;
+
+  /// No description provided for @postcardEntry.
+  ///
+  /// In zh, this message translates to:
+  /// **'世界明信片'**
+  String get postcardEntry;
+
+  /// No description provided for @postcardBackTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'写给抵达时的自己'**
+  String get postcardBackTitle;
+
+  /// No description provided for @postcardBackHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'选一句想说的话，也可以自己写。'**
+  String get postcardBackHint;
+
+  /// No description provided for @postcardBackPlaceholder.
+  ///
+  /// In zh, this message translates to:
+  /// **'写一句给此刻的自己…'**
+  String get postcardBackPlaceholder;
+
+  /// No description provided for @postcardBackEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'不写也 OK'**
+  String get postcardBackEmpty;
+
+  /// No description provided for @postcardBackShuffle.
+  ///
+  /// In zh, this message translates to:
+  /// **'换一批'**
+  String get postcardBackShuffle;
+
+  /// No description provided for @postcardSave.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存明信片'**
+  String get postcardSave;
+
+  /// No description provided for @postcardShare.
+  ///
+  /// In zh, this message translates to:
+  /// **'分享'**
+  String get postcardShare;
+
+  /// No description provided for @postcardClose.
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭'**
+  String get postcardClose;
+
+  /// No description provided for @postcardNotYet.
+  ///
+  /// In zh, this message translates to:
+  /// **'这条路线的世界明信片会在下一次抵达时出现。'**
+  String get postcardNotYet;
+
+  /// No description provided for @postcardAlready.
+  ///
+  /// In zh, this message translates to:
+  /// **'这次没有新的世界明信片，继续走，下一张正在路上。'**
+  String get postcardAlready;
+
+  /// No description provided for @postcardSeasonNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'时令 · 非实时'**
+  String get postcardSeasonNote;
+
+  /// No description provided for @postcardStampValue.
+  ///
+  /// In zh, this message translates to:
+  /// **'0.25°'**
+  String get postcardStampValue;
+
+  /// No description provided for @postcardStampAlt.
+  ///
+  /// In zh, this message translates to:
+  /// **'1 MIN = 100 M'**
+  String get postcardStampAlt;
+
+  /// No description provided for @postcardBackLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'背面寄语'**
+  String get postcardBackLabel;
+
+  /// No description provided for @postcardWorldNowLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'世界此刻'**
+  String get postcardWorldNowLabel;
+
+  /// No description provided for @postcardSwitchToShare.
+  ///
+  /// In zh, this message translates to:
+  /// **'分享卡'**
+  String get postcardSwitchToShare;
+
+  /// No description provided for @postcardSwitchToWorld.
+  ///
+  /// In zh, this message translates to:
+  /// **'世界明信片'**
+  String get postcardSwitchToWorld;
+
+  /// No description provided for @aspirationsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'心愿'**
+  String get aspirationsTitle;
+
+  /// No description provided for @aspirationsSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'想去的地方 · 想做的事'**
+  String get aspirationsSubtitle;
+
+  /// No description provided for @aspirationsAdd.
+  ///
+  /// In zh, this message translates to:
+  /// **'添加心愿'**
+  String get aspirationsAdd;
+
+  /// No description provided for @aspirationsEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有心愿。写下一个想去的地方，或一件想做成的事。'**
+  String get aspirationsEmpty;
+
+  /// No description provided for @aspirationKindPlace.
+  ///
+  /// In zh, this message translates to:
+  /// **'想去的地方'**
+  String get aspirationKindPlace;
+
+  /// No description provided for @aspirationKindEvent.
+  ///
+  /// In zh, this message translates to:
+  /// **'想做的事'**
+  String get aspirationKindEvent;
+
+  /// No description provided for @aspirationPlaceLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'地点'**
+  String get aspirationPlaceLabel;
+
+  /// No description provided for @aspirationPlaceCustom.
+  ///
+  /// In zh, this message translates to:
+  /// **'自定义名称'**
+  String get aspirationPlaceCustom;
+
+  /// No description provided for @aspirationPlaceCustomHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'比如：外婆家的老槐树'**
+  String get aspirationPlaceCustomHint;
+
+  /// No description provided for @aspirationEventTitleLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'想做成什么'**
+  String get aspirationEventTitleLabel;
+
+  /// No description provided for @aspirationEventTitleHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'比如：跑完一次半马'**
+  String get aspirationEventTitleHint;
+
+  /// No description provided for @aspirationTargetDateLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'目标日期（可选）'**
+  String get aspirationTargetDateLabel;
+
+  /// No description provided for @aspirationTargetDateHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'YYYY-MM-DD'**
+  String get aspirationTargetDateHint;
+
+  /// No description provided for @aspirationTargetKmLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'目标里程 km（可选）'**
+  String get aspirationTargetKmLabel;
+
+  /// No description provided for @aspirationTargetFocusLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'目标专注分钟（可选）'**
+  String get aspirationTargetFocusLabel;
+
+  /// No description provided for @aspirationNoteLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'备注（可选）'**
+  String get aspirationNoteLabel;
+
+  /// No description provided for @aspirationNoteHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'为什么想去 / 想做成'**
+  String get aspirationNoteHint;
+
+  /// No description provided for @aspirationSave.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存心愿'**
+  String get aspirationSave;
+
+  /// No description provided for @aspirationEdit.
+  ///
+  /// In zh, this message translates to:
+  /// **'编辑'**
+  String get aspirationEdit;
+
+  /// No description provided for @aspirationDelete.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除'**
+  String get aspirationDelete;
+
+  /// No description provided for @aspirationDeleteTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除这个心愿？'**
+  String get aspirationDeleteTitle;
+
+  /// No description provided for @aspirationDeleteMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除后，为它记录的未来信也会一起删除。'**
+  String get aspirationDeleteMessage;
+
+  /// No description provided for @aspirationMarkAchieved.
+  ///
+  /// In zh, this message translates to:
+  /// **'做到了'**
+  String get aspirationMarkAchieved;
+
+  /// No description provided for @aspirationMarkArrived.
+  ///
+  /// In zh, this message translates to:
+  /// **'已抵达'**
+  String get aspirationMarkArrived;
+
+  /// No description provided for @aspirationAchievedPlace.
+  ///
+  /// In zh, this message translates to:
+  /// **'已抵达 · {date}'**
+  String aspirationAchievedPlace(String date);
+
+  /// No description provided for @aspirationAchievedEvent.
+  ///
+  /// In zh, this message translates to:
+  /// **'已做到 · {date}'**
+  String aspirationAchievedEvent(String date);
+
+  /// No description provided for @aspirationDaysPlace.
+  ///
+  /// In zh, this message translates to:
+  /// **'距离去见你还有 {days} 天 · 已为它走了 {km} km'**
+  String aspirationDaysPlace(int days, String km);
+
+  /// No description provided for @aspirationDaysEvent.
+  ///
+  /// In zh, this message translates to:
+  /// **'距离 {title} 还有 {days} 天 · 已为它专注了 {hours}'**
+  String aspirationDaysEvent(String title, int days, String hours);
+
+  /// No description provided for @aspirationNoDateKm.
+  ///
+  /// In zh, this message translates to:
+  /// **'已为它走了 {km} km'**
+  String aspirationNoDateKm(String km);
+
+  /// No description provided for @aspirationNoDateFocus.
+  ///
+  /// In zh, this message translates to:
+  /// **'已为它专注了 {hours}'**
+  String aspirationNoDateFocus(String hours);
+
+  /// No description provided for @aspirationDaysOnly.
+  ///
+  /// In zh, this message translates to:
+  /// **'还有 {days} 天'**
+  String aspirationDaysOnly(int days);
+
+  /// No description provided for @aspirationHomeTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'心愿'**
+  String get aspirationHomeTitle;
+
+  /// No description provided for @aspirationHomeEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'写下一个想去的地方，或一件想做成的事'**
+  String get aspirationHomeEmpty;
+
+  /// No description provided for @aspirationHomeOpen.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看心愿'**
+  String get aspirationHomeOpen;
+
+  /// No description provided for @aspirationFutureLetterLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'写给做到那天的自己（可选）'**
+  String get aspirationFutureLetterLabel;
+
+  /// No description provided for @aspirationFutureLetterHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'做到那天，想对现在的自己说什么？'**
+  String get aspirationFutureLetterHint;
+
+  /// No description provided for @aspirationFutureLetterSealed.
+  ///
+  /// In zh, this message translates to:
+  /// **'这封信已封存，做到那天才会打开。'**
+  String get aspirationFutureLetterSealed;
+
+  /// No description provided for @aspirationFutureLetterEcho.
+  ///
+  /// In zh, this message translates to:
+  /// **'这是你当时写下的'**
+  String get aspirationFutureLetterEcho;
+
+  /// No description provided for @aspirationFutureLetterOpen.
+  ///
+  /// In zh, this message translates to:
+  /// **'打开这封信'**
+  String get aspirationFutureLetterOpen;
+
+  /// No description provided for @aspirationFutureLetterDelete.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除这封信'**
+  String get aspirationFutureLetterDelete;
+
+  /// No description provided for @aspirationFutureLetterDeleteTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除这封信？'**
+  String get aspirationFutureLetterDeleteTitle;
+
+  /// No description provided for @aspirationFutureLetterDeleteMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除后无法恢复。'**
+  String get aspirationFutureLetterDeleteMessage;
+
+  /// No description provided for @aspirationFutureLetterSaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'信已封存，等做到那天再打开。'**
+  String get aspirationFutureLetterSaved;
+
+  /// No description provided for @aspirationSaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'心愿已保存'**
+  String get aspirationSaved;
+
+  /// No description provided for @aspirationAchievedToast.
+  ///
+  /// In zh, this message translates to:
+  /// **'又做到了一件想做的事'**
+  String get aspirationAchievedToast;
+
+  /// No description provided for @aspirationArrivedToast.
+  ///
+  /// In zh, this message translates to:
+  /// **'抵达了想去的地方'**
+  String get aspirationArrivedToast;
+
+  /// No description provided for @futureLettersTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'写给未来的自己'**
+  String get futureLettersTitle;
+
+  /// No description provided for @futureLettersEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有写给未来的信。'**
+  String get futureLettersEmpty;
+
+  /// No description provided for @futureLetterLockedUntil.
+  ///
+  /// In zh, this message translates to:
+  /// **'{date} 解锁'**
+  String futureLetterLockedUntil(String date);
+
+  /// No description provided for @futureLetterLocked.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没到打开的时候'**
+  String get futureLetterLocked;
+
+  /// No description provided for @futureLetterOpen.
+  ///
+  /// In zh, this message translates to:
+  /// **'打开'**
+  String get futureLetterOpen;
+
+  /// No description provided for @futureLetterOpened.
+  ///
+  /// In zh, this message translates to:
+  /// **'已读'**
+  String get futureLetterOpened;
+
+  /// No description provided for @futureLetterWriteTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'写给做到那天的自己'**
+  String get futureLetterWriteTitle;
+
+  /// No description provided for @futureLetterWriteHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'做到那天，想对现在的自己说什么？'**
+  String get futureLetterWriteHint;
+
+  /// No description provided for @futureLetterWriteSave.
+  ///
+  /// In zh, this message translates to:
+  /// **'封存这封信'**
+  String get futureLetterWriteSave;
+
+  /// No description provided for @futureLetterWriteSaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'信已封存'**
+  String get futureLetterWriteSaved;
+
+  /// No description provided for @futureLetterWriteEntry.
+  ///
+  /// In zh, this message translates to:
+  /// **'写一句话给做到那天的自己'**
+  String get futureLetterWriteEntry;
+
+  /// No description provided for @futureLetterWriteEntrySubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'封存后不可修改，做到那天再打开'**
+  String get futureLetterWriteEntrySubtitle;
+
+  /// No description provided for @futureLetterWriteAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'写一封'**
+  String get futureLetterWriteAction;
+
+  /// No description provided for @futureLetterRouteLinked.
+  ///
+  /// In zh, this message translates to:
+  /// **'写给这条路线完成时的自己'**
+  String get futureLetterRouteLinked;
+
+  /// No description provided for @futureLetterDelete.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除'**
+  String get futureLetterDelete;
+
+  /// No description provided for @futureLetterDeleteTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除这封信？'**
+  String get futureLetterDeleteTitle;
+
+  /// No description provided for @futureLetterDeleteMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除后无法恢复。'**
+  String get futureLetterDeleteMessage;
+
+  /// No description provided for @futureLetterDeliverAtLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'解锁日期（可选）'**
+  String get futureLetterDeliverAtLabel;
+
+  /// No description provided for @futureLetterDeliverAtHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'YYYY-MM-DD'**
+  String get futureLetterDeliverAtHint;
+
+  /// No description provided for @futureLetterBodyLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'信的内容'**
+  String get futureLetterBodyLabel;
+
+  /// No description provided for @futureLetterBodyHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'写给做到那天的自己…'**
+  String get futureLetterBodyHint;
+
+  /// No description provided for @futureLetterBodyRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'写点什么再封存吧'**
+  String get futureLetterBodyRequired;
+
+  /// No description provided for @futureLetterTooLong.
+  ///
+  /// In zh, this message translates to:
+  /// **'最多 200 字'**
+  String get futureLetterTooLong;
+
+  /// No description provided for @futureLetterOpenedToast.
+  ///
+  /// In zh, this message translates to:
+  /// **'这是你当时写下的'**
+  String get futureLetterOpenedToast;
+
+  /// No description provided for @worldMailboxTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'世界信箱'**
+  String get worldMailboxTitle;
+
+  /// No description provided for @worldMailboxSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 张明信片'**
+  String worldMailboxSubtitle(int count);
+
+  /// No description provided for @worldMailboxEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有收到世界明信片。完成一条路线，第一张就会寄到。'**
+  String get worldMailboxEmpty;
+
+  /// No description provided for @worldMailboxFirstBadge.
+  ///
+  /// In zh, this message translates to:
+  /// **'首次收到'**
+  String get worldMailboxFirstBadge;
+
+  /// No description provided for @worldMailboxFilterAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部'**
+  String get worldMailboxFilterAll;
+
+  /// No description provided for @worldMailboxFilterPlace.
+  ///
+  /// In zh, this message translates to:
+  /// **'地点'**
+  String get worldMailboxFilterPlace;
+
+  /// No description provided for @worldMailboxFilterSeason.
+  ///
+  /// In zh, this message translates to:
+  /// **'季节'**
+  String get worldMailboxFilterSeason;
+
+  /// No description provided for @worldMailboxSeasonSpring.
+  ///
+  /// In zh, this message translates to:
+  /// **'春'**
+  String get worldMailboxSeasonSpring;
+
+  /// No description provided for @worldMailboxSeasonSummer.
+  ///
+  /// In zh, this message translates to:
+  /// **'夏'**
+  String get worldMailboxSeasonSummer;
+
+  /// No description provided for @worldMailboxSeasonAutumn.
+  ///
+  /// In zh, this message translates to:
+  /// **'秋'**
+  String get worldMailboxSeasonAutumn;
+
+  /// No description provided for @worldMailboxSeasonWinter.
+  ///
+  /// In zh, this message translates to:
+  /// **'冬'**
+  String get worldMailboxSeasonWinter;
+
+  /// No description provided for @worldMailboxLandscape.
+  ///
+  /// In zh, this message translates to:
+  /// **'横版 3:2'**
+  String get worldMailboxLandscape;
+
+  /// No description provided for @worldMailboxPortrait.
+  ///
+  /// In zh, this message translates to:
+  /// **'竖版 3:4'**
+  String get worldMailboxPortrait;
+
+  /// No description provided for @worldMailboxDelete.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除明信片'**
+  String get worldMailboxDelete;
+
+  /// No description provided for @worldMailboxDeleteTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除这张明信片？'**
+  String get worldMailboxDeleteTitle;
+
+  /// No description provided for @worldMailboxDeleteMessage.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除后无法恢复。'**
+  String get worldMailboxDeleteMessage;
+
+  /// No description provided for @worldMailboxSaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'明信片已保存'**
+  String get worldMailboxSaved;
+
+  /// No description provided for @worldMailboxNoteSaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'寄语已保存'**
+  String get worldMailboxNoteSaved;
+
+  /// No description provided for @worldMailboxBack.
+  ///
+  /// In zh, this message translates to:
+  /// **'返回世界信箱'**
+  String get worldMailboxBack;
+
+  /// No description provided for @worldMailboxDetailTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'世界明信片'**
+  String get worldMailboxDetailTitle;
+
+  /// No description provided for @worldMailboxShareText.
+  ///
+  /// In zh, this message translates to:
+  /// **'我在 FocusTrail 收到一张来自{place}的世界明信片。'**
+  String worldMailboxShareText(String place);
+
+  /// No description provided for @worldMailboxAchievementFirst.
+  ///
+  /// In zh, this message translates to:
+  /// **'收到第一张世界明信片'**
+  String get worldMailboxAchievementFirst;
+
+  /// No description provided for @worldMailboxAchievementSeasons.
+  ///
+  /// In zh, this message translates to:
+  /// **'集齐四季'**
+  String get worldMailboxAchievementSeasons;
+
+  /// No description provided for @worldMailboxAchievementSeasonsProgress.
+  ///
+  /// In zh, this message translates to:
+  /// **'已收集 {count}/4 个季节'**
+  String worldMailboxAchievementSeasonsProgress(int count);
+
+  /// No description provided for @worldMailboxEntry.
+  ///
+  /// In zh, this message translates to:
+  /// **'世界信箱'**
+  String get worldMailboxEntry;
+
+  /// No description provided for @settlementJourneyWhispersTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'这一路'**
+  String get settlementJourneyWhispersTitle;
+
+  /// No description provided for @settlementJourneyWhispersEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'这一路还没有留下感受。'**
+  String get settlementJourneyWhispersEmpty;
+
+  /// No description provided for @settlementFutureLetterTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'写给做到那天的自己'**
+  String get settlementFutureLetterTitle;
+
+  /// No description provided for @settlementFutureLetterEcho.
+  ///
+  /// In zh, this message translates to:
+  /// **'这是你当时写下的'**
+  String get settlementFutureLetterEcho;
+
+  /// No description provided for @worldNowMonthlyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'世界时令志'**
+  String get worldNowMonthlyTitle;
+
+  /// No description provided for @worldNowMonthlySubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'{month} 月 · 时令'**
+  String worldNowMonthlySubtitle(int month);
+
+  /// No description provided for @worldNowMonthlyEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个月世界很安静。'**
+  String get worldNowMonthlyEmpty;
+
+  /// No description provided for @journeyReportWorldEchoTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'这段时间世界发生了什么'**
+  String get journeyReportWorldEchoTitle;
+
+  /// No description provided for @journeyReportWorldEchoEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'这段时间世界很安静。'**
+  String get journeyReportWorldEchoEmpty;
+
+  /// No description provided for @postcardPickWhisper.
+  ///
+  /// In zh, this message translates to:
+  /// **'选一条路途感受'**
+  String get postcardPickWhisper;
+
+  /// No description provided for @postcardWhisperNone.
+  ///
+  /// In zh, this message translates to:
+  /// **'不选'**
+  String get postcardWhisperNone;
+
+  /// No description provided for @onboardingThreePanelDesk.
+  ///
+  /// In zh, this message translates to:
+  /// **'书桌'**
+  String get onboardingThreePanelDesk;
+
+  /// No description provided for @onboardingThreePanelWindow.
+  ///
+  /// In zh, this message translates to:
+  /// **'窗外'**
+  String get onboardingThreePanelWindow;
+
+  /// No description provided for @onboardingThreePanelEarth.
+  ///
+  /// In zh, this message translates to:
+  /// **'地球'**
+  String get onboardingThreePanelEarth;
 }
 
 class _AppLocalizationsDelegate

@@ -1,0 +1,3373 @@
+{
+  "places": [
+    {
+      "id": "alaska",
+      "name": "阿拉斯加",
+      "shortLabel": "阿拉斯加",
+      "countryCode": "US",
+      "lat": 61.2181,
+      "lng": -149.9003,
+      "utcOffsetMinutes": -540,
+      "dstRule": {
+        "startMonth": 3,
+        "startWeek": 2,
+        "startWeekday": 7,
+        "startHourUtc": 7,
+        "endMonth": 11,
+        "endWeek": 1,
+        "endWeekday": 7,
+        "endHourUtc": 7,
+        "offsetMinutes": 60
+      },
+      "region": "北美洲 · 阿拉斯加",
+      "scope": "world",
+      "motifKey": "cod",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1B2F4A",
+          "skyBottom": "#F0B48A",
+          "ink": "#F7F2EA",
+          "accent": "#F2C39B"
+        },
+        "day": {
+          "skyTop": "#4E8FB5",
+          "skyBottom": "#D8ECF4",
+          "ink": "#1B2A33",
+          "accent": "#2F6F8F"
+        },
+        "dusk": {
+          "skyTop": "#2B2F4F",
+          "skyBottom": "#E08E6D",
+          "ink": "#F7EFE7",
+          "accent": "#E8A47E"
+        },
+        "night": {
+          "skyTop": "#0B1524",
+          "skyBottom": "#1E334A",
+          "ink": "#E7F0F8",
+          "accent": "#7FA9C9"
+        }
+      }
+    },
+    {
+      "id": "south-pacific",
+      "name": "南太平洋",
+      "shortLabel": "南太平洋",
+      "countryCode": "FJ",
+      "lat": -18.1416,
+      "lng": 178.4419,
+      "utcOffsetMinutes": 720,
+      "region": "大洋洲 · 南太平洋",
+      "scope": "world",
+      "motifKey": "albatross",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1B2F4A",
+          "skyBottom": "#F0B48A",
+          "ink": "#F7F2EA",
+          "accent": "#F2C39B"
+        },
+        "day": {
+          "skyTop": "#4E8FB5",
+          "skyBottom": "#D8ECF4",
+          "ink": "#1B2A33",
+          "accent": "#2F6F8F"
+        },
+        "dusk": {
+          "skyTop": "#2B2F4F",
+          "skyBottom": "#E08E6D",
+          "ink": "#F7EFE7",
+          "accent": "#E8A47E"
+        },
+        "night": {
+          "skyTop": "#0B1524",
+          "skyBottom": "#1E334A",
+          "ink": "#E7F0F8",
+          "accent": "#7FA9C9"
+        }
+      }
+    },
+    {
+      "id": "arctic-circle",
+      "name": "北极圈",
+      "shortLabel": "北极圈",
+      "countryCode": "NO",
+      "lat": 69.6492,
+      "lng": 18.9553,
+      "utcOffsetMinutes": 60,
+      "dstRule": {
+        "startMonth": 3,
+        "startWeek": 5,
+        "startWeekday": 7,
+        "startHourUtc": 1,
+        "endMonth": 10,
+        "endWeek": 5,
+        "endWeekday": 7,
+        "endHourUtc": 1,
+        "offsetMinutes": 60
+      },
+      "region": "欧洲 · 北极圈",
+      "scope": "world",
+      "motifKey": "aurora",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "iceland",
+      "name": "冰岛",
+      "shortLabel": "冰岛",
+      "countryCode": "IS",
+      "lat": 64.1466,
+      "lng": -21.9426,
+      "utcOffsetMinutes": 0,
+      "region": "欧洲 · 冰岛",
+      "scope": "world",
+      "motifKey": "glacier",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "kyoto",
+      "name": "京都",
+      "shortLabel": "京都",
+      "countryCode": "JP",
+      "lat": 35.0116,
+      "lng": 135.7681,
+      "utcOffsetMinutes": 540,
+      "region": "亚洲 · 日本 · 京都",
+      "scope": "world",
+      "motifKey": "sakura",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1F3328",
+          "skyBottom": "#D8C48E",
+          "ink": "#F5F0E3",
+          "accent": "#C9B37A"
+        },
+        "day": {
+          "skyTop": "#6E9B7A",
+          "skyBottom": "#DDE8D6",
+          "ink": "#1E2B22",
+          "accent": "#3F6B4F"
+        },
+        "dusk": {
+          "skyTop": "#2E3B32",
+          "skyBottom": "#C98F6B",
+          "ink": "#F4EEE2",
+          "accent": "#D6A47C"
+        },
+        "night": {
+          "skyTop": "#0F1A16",
+          "skyBottom": "#22352C",
+          "ink": "#E6EFE8",
+          "accent": "#7FA890"
+        }
+      }
+    },
+    {
+      "id": "kilimanjaro",
+      "name": "乞力马扎罗",
+      "shortLabel": "乞力马扎罗",
+      "countryCode": "TZ",
+      "lat": -3.0674,
+      "lng": 37.3556,
+      "utcOffsetMinutes": 180,
+      "region": "非洲 · 坦桑尼亚",
+      "scope": "world",
+      "motifKey": "savanna",
+      "palette": {
+        "dawn": {
+          "skyTop": "#3A2A3F",
+          "skyBottom": "#E8A56F",
+          "ink": "#F8F0E4",
+          "accent": "#E9B07C"
+        },
+        "day": {
+          "skyTop": "#7FA3C2",
+          "skyBottom": "#F1DFC2",
+          "ink": "#2B241C",
+          "accent": "#B07A45"
+        },
+        "dusk": {
+          "skyTop": "#4A2E3A",
+          "skyBottom": "#D97F5A",
+          "ink": "#F8EEE2",
+          "accent": "#E39A6E"
+        },
+        "night": {
+          "skyTop": "#0D1322",
+          "skyBottom": "#2A2B3F",
+          "ink": "#EEF0F7",
+          "accent": "#9A9CC4"
+        }
+      }
+    },
+    {
+      "id": "patagonia",
+      "name": "巴塔哥尼亚",
+      "shortLabel": "巴塔哥尼亚",
+      "countryCode": "AR",
+      "lat": -50.3379,
+      "lng": -72.2648,
+      "utcOffsetMinutes": -180,
+      "region": "南美洲 · 巴塔哥尼亚",
+      "scope": "world",
+      "motifKey": "condor",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "great-barrier-reef",
+      "name": "大堡礁",
+      "shortLabel": "大堡礁",
+      "countryCode": "AU",
+      "lat": -18.2871,
+      "lng": 147.6992,
+      "utcOffsetMinutes": 600,
+      "region": "大洋洲 · 澳大利亚",
+      "scope": "world",
+      "motifKey": "coral",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1B2F4A",
+          "skyBottom": "#F0B48A",
+          "ink": "#F7F2EA",
+          "accent": "#F2C39B"
+        },
+        "day": {
+          "skyTop": "#4E8FB5",
+          "skyBottom": "#D8ECF4",
+          "ink": "#1B2A33",
+          "accent": "#2F6F8F"
+        },
+        "dusk": {
+          "skyTop": "#2B2F4F",
+          "skyBottom": "#E08E6D",
+          "ink": "#F7EFE7",
+          "accent": "#E8A47E"
+        },
+        "night": {
+          "skyTop": "#0B1524",
+          "skyBottom": "#1E334A",
+          "ink": "#E7F0F8",
+          "accent": "#7FA9C9"
+        }
+      }
+    },
+    {
+      "id": "sahara",
+      "name": "撒哈拉",
+      "shortLabel": "撒哈拉",
+      "countryCode": "MA",
+      "lat": 23.4162,
+      "lng": 25.6628,
+      "utcOffsetMinutes": 60,
+      "region": "非洲 · 撒哈拉",
+      "scope": "world",
+      "motifKey": "dune",
+      "palette": {
+        "dawn": {
+          "skyTop": "#3A2A3F",
+          "skyBottom": "#E8A56F",
+          "ink": "#F8F0E4",
+          "accent": "#E9B07C"
+        },
+        "day": {
+          "skyTop": "#7FA3C2",
+          "skyBottom": "#F1DFC2",
+          "ink": "#2B241C",
+          "accent": "#B07A45"
+        },
+        "dusk": {
+          "skyTop": "#4A2E3A",
+          "skyBottom": "#D97F5A",
+          "ink": "#F8EEE2",
+          "accent": "#E39A6E"
+        },
+        "night": {
+          "skyTop": "#0D1322",
+          "skyBottom": "#2A2B3F",
+          "ink": "#EEF0F7",
+          "accent": "#9A9CC4"
+        }
+      }
+    },
+    {
+      "id": "new-zealand",
+      "name": "新西兰南岛",
+      "shortLabel": "新西兰",
+      "countryCode": "NZ",
+      "lat": -43.5321,
+      "lng": 172.6362,
+      "utcOffsetMinutes": 720,
+      "dstRule": {
+        "startMonth": 9,
+        "startWeek": 5,
+        "startWeekday": 7,
+        "startHourUtc": 2,
+        "endMonth": 4,
+        "endWeek": 1,
+        "endWeekday": 7,
+        "endHourUtc": 3,
+        "offsetMinutes": 60
+      },
+      "region": "大洋洲 · 新西兰南岛",
+      "scope": "world",
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "norway-fjord",
+      "name": "挪威峡湾",
+      "shortLabel": "挪威峡湾",
+      "countryCode": "NO",
+      "lat": 62.0945,
+      "lng": 7.2064,
+      "utcOffsetMinutes": 60,
+      "dstRule": {
+        "startMonth": 3,
+        "startWeek": 5,
+        "startWeekday": 7,
+        "startHourUtc": 1,
+        "endMonth": 10,
+        "endWeek": 5,
+        "endWeekday": 7,
+        "endHourUtc": 1,
+        "offsetMinutes": 60
+      },
+      "region": "欧洲 · 挪威",
+      "scope": "world",
+      "motifKey": "fjord",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1B2F4A",
+          "skyBottom": "#F0B48A",
+          "ink": "#F7F2EA",
+          "accent": "#F2C39B"
+        },
+        "day": {
+          "skyTop": "#4E8FB5",
+          "skyBottom": "#D8ECF4",
+          "ink": "#1B2A33",
+          "accent": "#2F6F8F"
+        },
+        "dusk": {
+          "skyTop": "#2B2F4F",
+          "skyBottom": "#E08E6D",
+          "ink": "#F7EFE7",
+          "accent": "#E8A47E"
+        },
+        "night": {
+          "skyTop": "#0B1524",
+          "skyBottom": "#1E334A",
+          "ink": "#E7F0F8",
+          "accent": "#7FA9C9"
+        }
+      }
+    },
+    {
+      "id": "route-wugongshan-classic-0",
+      "name": "龙山村",
+      "shortLabel": "龙山村",
+      "countryCode": "CN",
+      "lat": 27.4312,
+      "lng": 114.2368,
+      "utcOffsetMinutes": 480,
+      "region": "中国·江西·萍乡",
+      "scope": "route",
+      "routeIds": [
+        "wugongshan-classic"
+      ],
+      "milestoneIndex": 0,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-wugongshan-classic-1",
+      "name": "发云界",
+      "shortLabel": "发云界",
+      "countryCode": "CN",
+      "lat": 27.4559,
+      "lng": 114.1923,
+      "utcOffsetMinutes": 480,
+      "region": "中国·江西·萍乡",
+      "scope": "route",
+      "routeIds": [
+        "wugongshan-classic"
+      ],
+      "milestoneIndex": 1,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-wugongshan-classic-2",
+      "name": "绝望坡",
+      "shortLabel": "绝望坡",
+      "countryCode": "CN",
+      "lat": 27.4621,
+      "lng": 114.1673,
+      "utcOffsetMinutes": 480,
+      "region": "中国·江西·萍乡",
+      "scope": "route",
+      "routeIds": [
+        "wugongshan-classic"
+      ],
+      "milestoneIndex": 2,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-wugongshan-classic-3",
+      "name": "金顶",
+      "shortLabel": "金顶",
+      "countryCode": "CN",
+      "lat": 27.4648,
+      "lng": 114.1476,
+      "utcOffsetMinutes": 480,
+      "region": "中国·江西·萍乡",
+      "scope": "route",
+      "routeIds": [
+        "wugongshan-classic"
+      ],
+      "milestoneIndex": 3,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-xiangshan-loop-0",
+      "name": "香山邮局",
+      "shortLabel": "香山邮局",
+      "countryCode": "CN",
+      "lat": 39.9918,
+      "lng": 116.1914,
+      "utcOffsetMinutes": 480,
+      "region": "中国·北京·西山",
+      "scope": "route",
+      "routeIds": [
+        "xiangshan-loop"
+      ],
+      "milestoneIndex": 0,
+      "motifKey": "forest",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1F3328",
+          "skyBottom": "#D8C48E",
+          "ink": "#F5F0E3",
+          "accent": "#C9B37A"
+        },
+        "day": {
+          "skyTop": "#6E9B7A",
+          "skyBottom": "#DDE8D6",
+          "ink": "#1E2B22",
+          "accent": "#3F6B4F"
+        },
+        "dusk": {
+          "skyTop": "#2E3B32",
+          "skyBottom": "#C98F6B",
+          "ink": "#F4EEE2",
+          "accent": "#D6A47C"
+        },
+        "night": {
+          "skyTop": "#0F1A16",
+          "skyBottom": "#22352C",
+          "ink": "#E6EFE8",
+          "accent": "#7FA890"
+        }
+      }
+    },
+    {
+      "id": "route-xiangshan-loop-1",
+      "name": "好汉坡",
+      "shortLabel": "好汉坡",
+      "countryCode": "CN",
+      "lat": 39.9837,
+      "lng": 116.1795,
+      "utcOffsetMinutes": 480,
+      "region": "中国·北京·西山",
+      "scope": "route",
+      "routeIds": [
+        "xiangshan-loop"
+      ],
+      "milestoneIndex": 1,
+      "motifKey": "forest",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1F3328",
+          "skyBottom": "#D8C48E",
+          "ink": "#F5F0E3",
+          "accent": "#C9B37A"
+        },
+        "day": {
+          "skyTop": "#6E9B7A",
+          "skyBottom": "#DDE8D6",
+          "ink": "#1E2B22",
+          "accent": "#3F6B4F"
+        },
+        "dusk": {
+          "skyTop": "#2E3B32",
+          "skyBottom": "#C98F6B",
+          "ink": "#F4EEE2",
+          "accent": "#D6A47C"
+        },
+        "night": {
+          "skyTop": "#0F1A16",
+          "skyBottom": "#22352C",
+          "ink": "#E6EFE8",
+          "accent": "#7FA890"
+        }
+      }
+    },
+    {
+      "id": "route-xiangshan-loop-2",
+      "name": "打鹰洼",
+      "shortLabel": "打鹰洼",
+      "countryCode": "CN",
+      "lat": 39.9693,
+      "lng": 116.167,
+      "utcOffsetMinutes": 480,
+      "region": "中国·北京·西山",
+      "scope": "route",
+      "routeIds": [
+        "xiangshan-loop"
+      ],
+      "milestoneIndex": 2,
+      "motifKey": "forest",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1F3328",
+          "skyBottom": "#D8C48E",
+          "ink": "#F5F0E3",
+          "accent": "#C9B37A"
+        },
+        "day": {
+          "skyTop": "#6E9B7A",
+          "skyBottom": "#DDE8D6",
+          "ink": "#1E2B22",
+          "accent": "#3F6B4F"
+        },
+        "dusk": {
+          "skyTop": "#2E3B32",
+          "skyBottom": "#C98F6B",
+          "ink": "#F4EEE2",
+          "accent": "#D6A47C"
+        },
+        "night": {
+          "skyTop": "#0F1A16",
+          "skyBottom": "#22352C",
+          "ink": "#E6EFE8",
+          "accent": "#7FA890"
+        }
+      }
+    },
+    {
+      "id": "route-xiangshan-loop-3",
+      "name": "八大处",
+      "shortLabel": "八大处",
+      "countryCode": "CN",
+      "lat": 39.9487,
+      "lng": 116.1833,
+      "utcOffsetMinutes": 480,
+      "region": "中国·北京·西山",
+      "scope": "route",
+      "routeIds": [
+        "xiangshan-loop"
+      ],
+      "milestoneIndex": 3,
+      "motifKey": "forest",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1F3328",
+          "skyBottom": "#D8C48E",
+          "ink": "#F5F0E3",
+          "accent": "#C9B37A"
+        },
+        "day": {
+          "skyTop": "#6E9B7A",
+          "skyBottom": "#DDE8D6",
+          "ink": "#1E2B22",
+          "accent": "#3F6B4F"
+        },
+        "dusk": {
+          "skyTop": "#2E3B32",
+          "skyBottom": "#C98F6B",
+          "ink": "#F4EEE2",
+          "accent": "#D6A47C"
+        },
+        "night": {
+          "skyTop": "#0F1A16",
+          "skyBottom": "#22352C",
+          "ink": "#E6EFE8",
+          "accent": "#7FA890"
+        }
+      }
+    },
+    {
+      "id": "route-fuji-yoshida-0",
+      "name": "五合目",
+      "shortLabel": "五合目",
+      "countryCode": "JP",
+      "lat": 35.3943,
+      "lng": 138.7326,
+      "utcOffsetMinutes": 540,
+      "region": "日本·山梨县",
+      "scope": "route",
+      "routeIds": [
+        "fuji-yoshida"
+      ],
+      "milestoneIndex": 0,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-fuji-yoshida-1",
+      "name": "八合目",
+      "shortLabel": "八合目",
+      "countryCode": "JP",
+      "lat": 35.3727,
+      "lng": 138.7403,
+      "utcOffsetMinutes": 540,
+      "region": "日本·山梨县",
+      "scope": "route",
+      "routeIds": [
+        "fuji-yoshida"
+      ],
+      "milestoneIndex": 1,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-fuji-yoshida-2",
+      "name": "剑峰山顶",
+      "shortLabel": "剑峰山顶",
+      "countryCode": "JP",
+      "lat": 35.3638,
+      "lng": 138.7288,
+      "utcOffsetMinutes": 540,
+      "region": "日本·山梨县",
+      "scope": "route",
+      "routeIds": [
+        "fuji-yoshida"
+      ],
+      "milestoneIndex": 2,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-gedisi-canyon-0",
+      "name": "谷口木桥",
+      "shortLabel": "谷口木桥",
+      "countryCode": "CN",
+      "lat": 30.1812,
+      "lng": 101.6621,
+      "utcOffsetMinutes": 480,
+      "region": "中国·四川·甘孜",
+      "scope": "route",
+      "routeIds": [
+        "gedisi-canyon"
+      ],
+      "milestoneIndex": 0,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-gedisi-canyon-1",
+      "name": "松萝营地",
+      "shortLabel": "松萝营地",
+      "countryCode": "CN",
+      "lat": 30.1939,
+      "lng": 101.6503,
+      "utcOffsetMinutes": 480,
+      "region": "中国·四川·甘孜",
+      "scope": "route",
+      "routeIds": [
+        "gedisi-canyon"
+      ],
+      "milestoneIndex": 1,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-gedisi-canyon-2",
+      "name": "观景崖台",
+      "shortLabel": "观景崖台",
+      "countryCode": "CN",
+      "lat": 30.2089,
+      "lng": 101.6375,
+      "utcOffsetMinutes": 480,
+      "region": "中国·四川·甘孜",
+      "scope": "route",
+      "routeIds": [
+        "gedisi-canyon"
+      ],
+      "milestoneIndex": 2,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-yubeng-trek-0",
+      "name": "西当温泉",
+      "shortLabel": "西当温泉",
+      "countryCode": "CN",
+      "lat": 28.4215,
+      "lng": 98.8124,
+      "utcOffsetMinutes": 480,
+      "region": "中国·云南·迪庆",
+      "scope": "route",
+      "routeIds": [
+        "yubeng-trek"
+      ],
+      "milestoneIndex": 0,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-yubeng-trek-1",
+      "name": "南争垭口",
+      "shortLabel": "南争垭口",
+      "countryCode": "CN",
+      "lat": 28.4046,
+      "lng": 98.7889,
+      "utcOffsetMinutes": 480,
+      "region": "中国·云南·迪庆",
+      "scope": "route",
+      "routeIds": [
+        "yubeng-trek"
+      ],
+      "milestoneIndex": 1,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-yubeng-trek-2",
+      "name": "下雨崩村",
+      "shortLabel": "下雨崩村",
+      "countryCode": "CN",
+      "lat": 28.3912,
+      "lng": 98.7738,
+      "utcOffsetMinutes": 480,
+      "region": "中国·云南·迪庆",
+      "scope": "route",
+      "routeIds": [
+        "yubeng-trek"
+      ],
+      "milestoneIndex": 2,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-yubeng-trek-3",
+      "name": "神瀑",
+      "shortLabel": "神瀑",
+      "countryCode": "CN",
+      "lat": 28.3792,
+      "lng": 98.7584,
+      "utcOffsetMinutes": 480,
+      "region": "中国·云南·迪庆",
+      "scope": "route",
+      "routeIds": [
+        "yubeng-trek"
+      ],
+      "milestoneIndex": 3,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-kailash-kora-0",
+      "name": "塔尔钦",
+      "shortLabel": "塔尔钦",
+      "countryCode": "CN",
+      "lat": 30.9747,
+      "lng": 81.2813,
+      "utcOffsetMinutes": 480,
+      "region": "中国·西藏·阿里",
+      "scope": "route",
+      "routeIds": [
+        "kailash-kora"
+      ],
+      "milestoneIndex": 0,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-kailash-kora-1",
+      "name": "止热寺",
+      "shortLabel": "止热寺",
+      "countryCode": "CN",
+      "lat": 31.1044,
+      "lng": 81.3287,
+      "utcOffsetMinutes": 480,
+      "region": "中国·西藏·阿里",
+      "scope": "route",
+      "routeIds": [
+        "kailash-kora"
+      ],
+      "milestoneIndex": 1,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-kailash-kora-2",
+      "name": "卓玛拉山口",
+      "shortLabel": "卓玛拉山口",
+      "countryCode": "CN",
+      "lat": 31.0761,
+      "lng": 81.351,
+      "utcOffsetMinutes": 480,
+      "region": "中国·西藏·阿里",
+      "scope": "route",
+      "routeIds": [
+        "kailash-kora"
+      ],
+      "milestoneIndex": 2,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-kailash-kora-3",
+      "name": "圆满归途",
+      "shortLabel": "圆满归途",
+      "countryCode": "CN",
+      "lat": 30.9747,
+      "lng": 81.2851,
+      "utcOffsetMinutes": 480,
+      "region": "中国·西藏·阿里",
+      "scope": "route",
+      "routeIds": [
+        "kailash-kora"
+      ],
+      "milestoneIndex": 3,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-everest-ebc-0",
+      "name": "卢卡拉",
+      "shortLabel": "卢卡拉",
+      "countryCode": "NP",
+      "lat": 27.6873,
+      "lng": 86.731,
+      "utcOffsetMinutes": 345,
+      "region": "尼泊尔·昆布地区",
+      "scope": "route",
+      "routeIds": [
+        "everest-ebc"
+      ],
+      "milestoneIndex": 0,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-everest-ebc-1",
+      "name": "南池巴扎",
+      "shortLabel": "南池巴扎",
+      "countryCode": "NP",
+      "lat": 27.7917,
+      "lng": 86.7171,
+      "utcOffsetMinutes": 345,
+      "region": "尼泊尔·昆布地区",
+      "scope": "route",
+      "routeIds": [
+        "everest-ebc"
+      ],
+      "milestoneIndex": 1,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-everest-ebc-2",
+      "name": "腾波切寺",
+      "shortLabel": "腾波切寺",
+      "countryCode": "NP",
+      "lat": 27.8257,
+      "lng": 86.7327,
+      "utcOffsetMinutes": 345,
+      "region": "尼泊尔·昆布地区",
+      "scope": "route",
+      "routeIds": [
+        "everest-ebc"
+      ],
+      "milestoneIndex": 2,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-everest-ebc-3",
+      "name": "珠峰大本营",
+      "shortLabel": "珠峰大本营",
+      "countryCode": "NP",
+      "lat": 27.9992,
+      "lng": 86.8496,
+      "utcOffsetMinutes": 345,
+      "region": "尼泊尔·昆布地区",
+      "scope": "route",
+      "routeIds": [
+        "everest-ebc"
+      ],
+      "milestoneIndex": 3,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-tour-du-mont-blanc-0",
+      "name": "莱苏什",
+      "shortLabel": "莱苏什",
+      "countryCode": "FR",
+      "lat": 45.9611,
+      "lng": 6.8869,
+      "utcOffsetMinutes": 60,
+      "dstRule": {
+        "startMonth": 3,
+        "startWeek": 5,
+        "startWeekday": 7,
+        "startHourUtc": 1,
+        "endMonth": 10,
+        "endWeek": 5,
+        "endWeekday": 7,
+        "endHourUtc": 1,
+        "offsetMinutes": 60
+      },
+      "region": "法国/意大利/瑞士",
+      "scope": "route",
+      "routeIds": [
+        "tour-du-mont-blanc"
+      ],
+      "milestoneIndex": 0,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-tour-du-mont-blanc-1",
+      "name": "库尔马约尔",
+      "shortLabel": "库尔马约尔",
+      "countryCode": "FR",
+      "lat": 45.7568,
+      "lng": 6.7096,
+      "utcOffsetMinutes": 60,
+      "dstRule": {
+        "startMonth": 3,
+        "startWeek": 5,
+        "startWeekday": 7,
+        "startHourUtc": 1,
+        "endMonth": 10,
+        "endWeek": 5,
+        "endWeekday": 7,
+        "endHourUtc": 1,
+        "offsetMinutes": 60
+      },
+      "region": "法国/意大利/瑞士",
+      "scope": "route",
+      "routeIds": [
+        "tour-du-mont-blanc"
+      ],
+      "milestoneIndex": 1,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-tour-du-mont-blanc-2",
+      "name": "尚佩湖",
+      "shortLabel": "尚佩湖",
+      "countryCode": "FR",
+      "lat": 45.81,
+      "lng": 6.98,
+      "utcOffsetMinutes": 60,
+      "dstRule": {
+        "startMonth": 3,
+        "startWeek": 5,
+        "startWeekday": 7,
+        "startHourUtc": 1,
+        "endMonth": 10,
+        "endWeek": 5,
+        "endWeekday": 7,
+        "endHourUtc": 1,
+        "offsetMinutes": 60
+      },
+      "region": "法国/意大利/瑞士",
+      "scope": "route",
+      "routeIds": [
+        "tour-du-mont-blanc"
+      ],
+      "milestoneIndex": 2,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-tour-du-mont-blanc-3",
+      "name": "霞慕尼回归",
+      "shortLabel": "霞慕尼回归",
+      "countryCode": "FR",
+      "lat": 45.8017,
+      "lng": 6.9841,
+      "utcOffsetMinutes": 60,
+      "dstRule": {
+        "startMonth": 3,
+        "startWeek": 5,
+        "startWeekday": 7,
+        "startHourUtc": 1,
+        "endMonth": 10,
+        "endWeek": 5,
+        "endWeekday": 7,
+        "endHourUtc": 1,
+        "offsetMinutes": 60
+      },
+      "region": "法国/意大利/瑞士",
+      "scope": "route",
+      "routeIds": [
+        "tour-du-mont-blanc"
+      ],
+      "milestoneIndex": 3,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-kula-kangri-0",
+      "name": "措玉村",
+      "shortLabel": "措玉村",
+      "countryCode": "CN",
+      "lat": 28.2815,
+      "lng": 90.4712,
+      "utcOffsetMinutes": 480,
+      "region": "中国·西藏·山南",
+      "scope": "route",
+      "routeIds": [
+        "kula-kangri"
+      ],
+      "milestoneIndex": 0,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-kula-kangri-1",
+      "name": "白玛林措",
+      "shortLabel": "白玛林措",
+      "countryCode": "CN",
+      "lat": 28.2347,
+      "lng": 90.5561,
+      "utcOffsetMinutes": 480,
+      "region": "中国·西藏·山南",
+      "scope": "route",
+      "routeIds": [
+        "kula-kangri"
+      ],
+      "milestoneIndex": 1,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-kula-kangri-2",
+      "name": "过拉卡日垭口",
+      "shortLabel": "过拉卡日垭口",
+      "countryCode": "CN",
+      "lat": 28.2324,
+      "lng": 90.6526,
+      "utcOffsetMinutes": 480,
+      "region": "中国·西藏·山南",
+      "scope": "route",
+      "routeIds": [
+        "kula-kangri"
+      ],
+      "milestoneIndex": 2,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-kula-kangri-3",
+      "name": "折公三措终站",
+      "shortLabel": "折公三措终站",
+      "countryCode": "CN",
+      "lat": 28.2942,
+      "lng": 90.5124,
+      "utcOffsetMinutes": 480,
+      "region": "中国·西藏·山南",
+      "scope": "route",
+      "routeIds": [
+        "kula-kangri"
+      ],
+      "milestoneIndex": 3,
+      "motifKey": "mountain",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1E2A44",
+          "skyBottom": "#E7A977",
+          "ink": "#F7F1E7",
+          "accent": "#F2B880"
+        },
+        "day": {
+          "skyTop": "#5B8DB8",
+          "skyBottom": "#D9E8F2",
+          "ink": "#1F2A33",
+          "accent": "#3E6B8A"
+        },
+        "dusk": {
+          "skyTop": "#3B2B4A",
+          "skyBottom": "#D98C6A",
+          "ink": "#F7EFE6",
+          "accent": "#E0A070"
+        },
+        "night": {
+          "skyTop": "#0E1626",
+          "skyBottom": "#24344F",
+          "ink": "#E8EEF7",
+          "accent": "#8FB3D9"
+        }
+      }
+    },
+    {
+      "id": "route-camino-frances-0",
+      "name": "圣让皮耶德波尔",
+      "shortLabel": "圣让皮耶德波尔",
+      "countryCode": "ES",
+      "lat": 42.3433,
+      "lng": -3.7009,
+      "utcOffsetMinutes": 60,
+      "dstRule": {
+        "startMonth": 3,
+        "startWeek": 5,
+        "startWeekday": 7,
+        "startHourUtc": 1,
+        "endMonth": 10,
+        "endWeek": 5,
+        "endWeekday": 7,
+        "endHourUtc": 1,
+        "offsetMinutes": 60
+      },
+      "region": "法国/西班牙",
+      "scope": "route",
+      "routeIds": [
+        "camino-frances"
+      ],
+      "milestoneIndex": 0,
+      "motifKey": "forest",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1F3328",
+          "skyBottom": "#D8C48E",
+          "ink": "#F5F0E3",
+          "accent": "#C9B37A"
+        },
+        "day": {
+          "skyTop": "#6E9B7A",
+          "skyBottom": "#DDE8D6",
+          "ink": "#1E2B22",
+          "accent": "#3F6B4F"
+        },
+        "dusk": {
+          "skyTop": "#2E3B32",
+          "skyBottom": "#C98F6B",
+          "ink": "#F4EEE2",
+          "accent": "#D6A47C"
+        },
+        "night": {
+          "skyTop": "#0F1A16",
+          "skyBottom": "#22352C",
+          "ink": "#E6EFE8",
+          "accent": "#7FA890"
+        }
+      }
+    },
+    {
+      "id": "route-camino-frances-1",
+      "name": "潘普洛纳",
+      "shortLabel": "潘普洛纳",
+      "countryCode": "ES",
+      "lat": 42.304,
+      "lng": -4.0876,
+      "utcOffsetMinutes": 60,
+      "dstRule": {
+        "startMonth": 3,
+        "startWeek": 5,
+        "startWeekday": 7,
+        "startHourUtc": 1,
+        "endMonth": 10,
+        "endWeek": 5,
+        "endWeekday": 7,
+        "endHourUtc": 1,
+        "offsetMinutes": 60
+      },
+      "region": "法国/西班牙",
+      "scope": "route",
+      "routeIds": [
+        "camino-frances"
+      ],
+      "milestoneIndex": 1,
+      "motifKey": "forest",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1F3328",
+          "skyBottom": "#D8C48E",
+          "ink": "#F5F0E3",
+          "accent": "#C9B37A"
+        },
+        "day": {
+          "skyTop": "#6E9B7A",
+          "skyBottom": "#DDE8D6",
+          "ink": "#1E2B22",
+          "accent": "#3F6B4F"
+        },
+        "dusk": {
+          "skyTop": "#2E3B32",
+          "skyBottom": "#C98F6B",
+          "ink": "#F4EEE2",
+          "accent": "#D6A47C"
+        },
+        "night": {
+          "skyTop": "#0F1A16",
+          "skyBottom": "#22352C",
+          "ink": "#E6EFE8",
+          "accent": "#7FA890"
+        }
+      }
+    },
+    {
+      "id": "route-camino-frances-2",
+      "name": "布尔戈斯",
+      "shortLabel": "布尔戈斯",
+      "countryCode": "ES",
+      "lat": 42.3438,
+      "lng": -4.6709,
+      "utcOffsetMinutes": 60,
+      "dstRule": {
+        "startMonth": 3,
+        "startWeek": 5,
+        "startWeekday": 7,
+        "startHourUtc": 1,
+        "endMonth": 10,
+        "endWeek": 5,
+        "endWeekday": 7,
+        "endHourUtc": 1,
+        "offsetMinutes": 60
+      },
+      "region": "法国/西班牙",
+      "scope": "route",
+      "routeIds": [
+        "camino-frances"
+      ],
+      "milestoneIndex": 2,
+      "motifKey": "forest",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1F3328",
+          "skyBottom": "#D8C48E",
+          "ink": "#F5F0E3",
+          "accent": "#C9B37A"
+        },
+        "day": {
+          "skyTop": "#6E9B7A",
+          "skyBottom": "#DDE8D6",
+          "ink": "#1E2B22",
+          "accent": "#3F6B4F"
+        },
+        "dusk": {
+          "skyTop": "#2E3B32",
+          "skyBottom": "#C98F6B",
+          "ink": "#F4EEE2",
+          "accent": "#D6A47C"
+        },
+        "night": {
+          "skyTop": "#0F1A16",
+          "skyBottom": "#22352C",
+          "ink": "#E6EFE8",
+          "accent": "#7FA890"
+        }
+      }
+    },
+    {
+      "id": "route-camino-frances-3",
+      "name": "圣地亚哥",
+      "shortLabel": "圣地亚哥",
+      "countryCode": "ES",
+      "lat": 42.5782,
+      "lng": -5.5468,
+      "utcOffsetMinutes": 60,
+      "dstRule": {
+        "startMonth": 3,
+        "startWeek": 5,
+        "startWeekday": 7,
+        "startHourUtc": 1,
+        "endMonth": 10,
+        "endWeek": 5,
+        "endWeekday": 7,
+        "endHourUtc": 1,
+        "offsetMinutes": 60
+      },
+      "region": "法国/西班牙",
+      "scope": "route",
+      "routeIds": [
+        "camino-frances"
+      ],
+      "milestoneIndex": 3,
+      "motifKey": "forest",
+      "palette": {
+        "dawn": {
+          "skyTop": "#1F3328",
+          "skyBottom": "#D8C48E",
+          "ink": "#F5F0E3",
+          "accent": "#C9B37A"
+        },
+        "day": {
+          "skyTop": "#6E9B7A",
+          "skyBottom": "#DDE8D6",
+          "ink": "#1E2B22",
+          "accent": "#3F6B4F"
+        },
+        "dusk": {
+          "skyTop": "#2E3B32",
+          "skyBottom": "#C98F6B",
+          "ink": "#F4EEE2",
+          "accent": "#D6A47C"
+        },
+        "night": {
+          "skyTop": "#0F1A16",
+          "skyBottom": "#22352C",
+          "ink": "#E6EFE8",
+          "accent": "#7FA890"
+        }
+      }
+    }
+  ],
+  "almanac": [
+    {
+      "id": "alaska-cod-run",
+      "placeId": "alaska",
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "鳕鱼洄游",
+      "line": "鳕鱼正跃出冰冷的海面。",
+      "kind": "wildlife",
+      "sourceNote": "时令：北太平洋鳕鱼冬季洄游"
+    },
+    {
+      "id": "alaska-tundra-green",
+      "placeId": "alaska",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "苔原返青",
+      "line": "苔原上的第一抹新绿正慢慢铺开。",
+      "kind": "vista",
+      "sourceNote": "时令：阿拉斯加春季融雪与苔原返青"
+    },
+    {
+      "id": "alaska-midnight-sun",
+      "placeId": "alaska",
+      "months": [
+        7,
+        8
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "午夜太阳",
+      "line": "太阳整夜悬在海平线上，迟迟不肯落下。",
+      "kind": "phenomenon",
+      "sourceNote": "时令：北极圈夏季极昼"
+    },
+    {
+      "id": "alaska-aurora",
+      "placeId": "alaska",
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "极光初现",
+      "line": "绿色的极光正沿着夜空缓缓铺开。",
+      "kind": "phenomenon",
+      "sourceNote": "时令：阿拉斯加极光季（秋季至初春）"
+    },
+    {
+      "id": "sp-albatross",
+      "placeId": "south-pacific",
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "信天翁掠过海岸",
+      "line": "信天翁正贴着海面滑翔，翅膀几乎不扇动。",
+      "kind": "wildlife",
+      "sourceNote": "时令：南太平洋信天翁繁殖季"
+    },
+    {
+      "id": "sp-coral-spawn",
+      "placeId": "south-pacific",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "珊瑚产卵",
+      "line": "珊瑚在温暖的海水里悄悄释放出细小的卵。",
+      "kind": "phenomenon",
+      "sourceNote": "时令：南太平洋珊瑚产卵季"
+    },
+    {
+      "id": "sp-whale-migration",
+      "placeId": "south-pacific",
+      "months": [
+        7,
+        8,
+        9
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "鲸群南迁",
+      "line": "座头鲸正沿着海岸线缓缓向南游去。",
+      "kind": "wildlife",
+      "sourceNote": "时令：南半球冬季鲸群迁徙"
+    },
+    {
+      "id": "sp-trade-wind",
+      "placeId": "south-pacific",
+      "months": [
+        10,
+        11,
+        12
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "季风与浪",
+      "line": "信风推着长浪一层层涌向礁盘。",
+      "kind": "vista",
+      "sourceNote": "时令：南太平洋信风季"
+    },
+    {
+      "id": "arctic-polar-night",
+      "placeId": "arctic-circle",
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "极夜与极光",
+      "line": "极夜里的天幕上，极光正一明一暗地流动。",
+      "kind": "phenomenon",
+      "sourceNote": "时令：北极圈极夜与极光季"
+    },
+    {
+      "id": "arctic-ice-crack",
+      "placeId": "arctic-circle",
+      "months": [
+        4,
+        5
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "海冰初裂",
+      "line": "海冰裂开细长的纹路，露出底下深蓝的海水。",
+      "kind": "vista",
+      "sourceNote": "时令：北极圈春季融冰"
+    },
+    {
+      "id": "arctic-midnight-sun",
+      "placeId": "arctic-circle",
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "午夜太阳",
+      "line": "午夜的太阳低低挂在冰原尽头。",
+      "kind": "phenomenon",
+      "sourceNote": "时令：北极圈极昼"
+    },
+    {
+      "id": "arctic-first-snow",
+      "placeId": "arctic-circle",
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "初雪覆盖苔原",
+      "line": "第一场雪正把苔原染成安静的白。",
+      "kind": "vista",
+      "sourceNote": "时令：北极圈秋季初雪"
+    },
+    {
+      "id": "iceland-aurora",
+      "placeId": "iceland",
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "极光与冰川",
+      "line": "极光在冰川上方铺开，像一条安静的光河。",
+      "kind": "phenomenon",
+      "sourceNote": "时令：冰岛极光季"
+    },
+    {
+      "id": "iceland-puffin",
+      "placeId": "iceland",
+      "months": [
+        4,
+        5
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "海鹦归来",
+      "line": "海鹦正叼着小鱼飞回悬崖上的巢穴。",
+      "kind": "wildlife",
+      "sourceNote": "时令：冰岛海鹦繁殖季"
+    },
+    {
+      "id": "iceland-waterfall",
+      "placeId": "iceland",
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "苔原与瀑布",
+      "line": "瀑布的水雾在苔原上散成细小的彩虹。",
+      "kind": "vista",
+      "sourceNote": "时令：冰岛夏季苔原与瀑布"
+    },
+    {
+      "id": "iceland-storm",
+      "placeId": "iceland",
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "风暴与黑沙滩",
+      "line": "北大西洋的风把浪花推上黑色的沙滩。",
+      "kind": "vista",
+      "sourceNote": "时令：冰岛秋冬风暴季"
+    },
+    {
+      "id": "kyoto-plum",
+      "placeId": "kyoto",
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "梅花初绽",
+      "line": "梅枝上的花苞正一朵接一朵地打开。",
+      "kind": "vista",
+      "sourceNote": "时令：京都梅花季"
+    },
+    {
+      "id": "kyoto-sakura",
+      "placeId": "kyoto",
+      "months": [
+        4,
+        5
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "樱花飘落",
+      "line": "樱花正沿着鸭川的水面慢慢漂远。",
+      "kind": "vista",
+      "sourceNote": "时令：京都樱花季"
+    },
+    {
+      "id": "kyoto-firefly",
+      "placeId": "kyoto",
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "萤火虫与梅雨",
+      "line": "雨后的竹林边，萤火虫正一盏盏亮起来。",
+      "kind": "wildlife",
+      "sourceNote": "时令：京都梅雨与萤火虫季"
+    },
+    {
+      "id": "kyoto-maple",
+      "placeId": "kyoto",
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "红叶染山",
+      "line": "山寺的枫叶正一层层染上深红。",
+      "kind": "vista",
+      "sourceNote": "时令：京都红叶季"
+    },
+    {
+      "id": "kili-snowcap",
+      "placeId": "kilimanjaro",
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "雪顶与云海",
+      "line": "乞力马扎罗的雪顶正浮在云海之上。",
+      "kind": "vista",
+      "sourceNote": "时令：东非旱季云海"
+    },
+    {
+      "id": "kili-long-rains",
+      "placeId": "kilimanjaro",
+      "months": [
+        4,
+        5
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "长雨季",
+      "line": "长雨季的云正把山腰裹进湿润的雾里。",
+      "kind": "phenomenon",
+      "sourceNote": "时令：东非长雨季"
+    },
+    {
+      "id": "kili-migration",
+      "placeId": "kilimanjaro",
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "角马迁徙",
+      "line": "草原上的角马群正朝着水源缓缓移动。",
+      "kind": "wildlife",
+      "sourceNote": "时令：东非动物大迁徙"
+    },
+    {
+      "id": "kili-short-rains",
+      "placeId": "kilimanjaro",
+      "months": [
+        10,
+        11,
+        12
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "短雨季",
+      "line": "短雨季的阵雨过后，草原升起一层薄雾。",
+      "kind": "phenomenon",
+      "sourceNote": "时令：东非短雨季"
+    },
+    {
+      "id": "patagonia-glacier",
+      "placeId": "patagonia",
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "冰川崩裂",
+      "line": "冰川前端正落下一块泛着蓝光的冰。",
+      "kind": "phenomenon",
+      "sourceNote": "时令：巴塔哥尼亚夏季冰川崩解"
+    },
+    {
+      "id": "patagonia-wind",
+      "placeId": "patagonia",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "安第斯秋风",
+      "line": "风把巴塔哥尼亚的草吹成一片低伏的波浪。",
+      "kind": "vista",
+      "sourceNote": "时令：巴塔哥尼亚秋季"
+    },
+    {
+      "id": "patagonia-whale",
+      "placeId": "patagonia",
+      "months": [
+        7,
+        8,
+        9
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "南露脊鲸",
+      "line": "南露脊鲸正带着幼鲸在湾里换气。",
+      "kind": "wildlife",
+      "sourceNote": "时令：巴塔哥尼亚观鲸季"
+    },
+    {
+      "id": "patagonia-condor",
+      "placeId": "patagonia",
+      "months": [
+        10,
+        11,
+        12
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "安第斯神鹰",
+      "line": "安第斯神鹰正借着山风盘旋上升。",
+      "kind": "wildlife",
+      "sourceNote": "时令：巴塔哥尼亚春季"
+    },
+    {
+      "id": "gbr-turtle",
+      "placeId": "great-barrier-reef",
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "海龟产卵",
+      "line": "海龟正趁着夜色爬上沙滩产卵。",
+      "kind": "wildlife",
+      "sourceNote": "时令：大堡礁海龟产卵季"
+    },
+    {
+      "id": "gbr-coral-spawn",
+      "placeId": "great-barrier-reef",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "珊瑚产卵",
+      "line": "珊瑚正把细小的卵释放进温暖的海水。",
+      "kind": "phenomenon",
+      "sourceNote": "时令：大堡礁珊瑚产卵季"
+    },
+    {
+      "id": "gbr-humpback",
+      "placeId": "great-barrier-reef",
+      "months": [
+        7,
+        8,
+        9
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "座头鲸洄游",
+      "line": "座头鲸正沿着海岸线向北洄游。",
+      "kind": "wildlife",
+      "sourceNote": "时令：大堡礁观鲸季"
+    },
+    {
+      "id": "gbr-clownfish",
+      "placeId": "great-barrier-reef",
+      "months": [
+        10,
+        11,
+        12
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "小丑鱼与海葵",
+      "line": "小丑鱼正躲在海葵的触手间来回穿梭。",
+      "kind": "wildlife",
+      "sourceNote": "时令：大堡礁珊瑚礁生态"
+    },
+    {
+      "id": "sahara-stars",
+      "placeId": "sahara",
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "沙海星空",
+      "line": "撒哈拉的夜空里，银河正清晰地横过天顶。",
+      "kind": "phenomenon",
+      "sourceNote": "时令：撒哈拉冬季星空"
+    },
+    {
+      "id": "sahara-heat",
+      "placeId": "sahara",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "热风与沙丘",
+      "line": "热风正把沙丘的脊线吹成细长的波纹。",
+      "kind": "vista",
+      "sourceNote": "时令：撒哈拉干热季"
+    },
+    {
+      "id": "sahara-dates",
+      "placeId": "sahara",
+      "months": [
+        7,
+        8,
+        9
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "绿洲椰枣",
+      "line": "绿洲里的椰枣正一串串垂下来。",
+      "kind": "vista",
+      "sourceNote": "时令：撒哈拉绿洲椰枣季"
+    },
+    {
+      "id": "sahara-cool",
+      "placeId": "sahara",
+      "months": [
+        10,
+        11,
+        12
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "沙漠初凉",
+      "line": "入夜后的沙丘正慢慢凉下来。",
+      "kind": "vista",
+      "sourceNote": "时令：撒哈拉秋季"
+    },
+    {
+      "id": "nz-southern-cross",
+      "placeId": "new-zealand",
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "南十字星与夏夜",
+      "line": "南十字星正低低挂在南岛的夜空里。",
+      "kind": "phenomenon",
+      "sourceNote": "时令：新西兰南岛夏季星空"
+    },
+    {
+      "id": "nz-autumn",
+      "placeId": "new-zealand",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "秋色与初雪",
+      "line": "南岛的箭镇正染上金黄，山顶落下初雪。",
+      "kind": "vista",
+      "sourceNote": "时令：新西兰南岛秋季"
+    },
+    {
+      "id": "nz-winter",
+      "placeId": "new-zealand",
+      "months": [
+        7,
+        8,
+        9
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "雪山与星空",
+      "line": "南阿尔卑斯山的雪线正泛着冷白的光。",
+      "kind": "vista",
+      "sourceNote": "时令：新西兰南岛冬季"
+    },
+    {
+      "id": "nz-lupin",
+      "placeId": "new-zealand",
+      "months": [
+        10,
+        11,
+        12
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "鲁冰花与春雪",
+      "line": "湖边的鲁冰花正一簇簇开起来。",
+      "kind": "vista",
+      "sourceNote": "时令：新西兰南岛春季"
+    },
+    {
+      "id": "norway-aurora",
+      "placeId": "norway-fjord",
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "极光与峡湾",
+      "line": "极光正倒映在峡湾安静的水面上。",
+      "kind": "phenomenon",
+      "sourceNote": "时令：挪威峡湾极光季"
+    },
+    {
+      "id": "norway-melt",
+      "placeId": "norway-fjord",
+      "months": [
+        4,
+        5
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "峡湾融雪",
+      "line": "融雪正顺着峡湾的岩壁汇成细小的瀑布。",
+      "kind": "vista",
+      "sourceNote": "时令：挪威峡湾春季融雪"
+    },
+    {
+      "id": "norway-midnight-sun",
+      "placeId": "norway-fjord",
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "午夜太阳",
+      "line": "午夜的太阳正贴着峡湾的山脊慢慢移动。",
+      "kind": "phenomenon",
+      "sourceNote": "时令：挪威峡湾极昼"
+    },
+    {
+      "id": "norway-autumn",
+      "placeId": "norway-fjord",
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "秋色与初雪",
+      "line": "峡湾两岸的桦树正染上金黄，山顶落下初雪。",
+      "kind": "vista",
+      "sourceNote": "时令：挪威峡湾秋季"
+    },
+    {
+      "id": "route-event-wugongshan-classic",
+      "placeId": "route-wugongshan-classic-3",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "高山草甸云海",
+      "line": "山脊上的云海正慢慢铺开，草坡被风轻轻压伏。",
+      "kind": "vista",
+      "sourceNote": "时令：武功山云海季（5–10 月）",
+      "routeIds": [
+        "wugongshan-classic"
+      ]
+    },
+    {
+      "id": "route-event-xiangshan-loop",
+      "placeId": "route-xiangshan-loop-3",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "西山晨雾",
+      "line": "西山脚下的晨雾正从林梢慢慢散开。",
+      "kind": "vista",
+      "sourceNote": "时令：北京西山晨雾",
+      "routeIds": [
+        "xiangshan-loop"
+      ]
+    },
+    {
+      "id": "route-event-fuji-yoshida",
+      "placeId": "route-fuji-yoshida-2",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "富士山初雪",
+      "line": "富士山顶的初雪正沿着山脊慢慢铺开。",
+      "kind": "vista",
+      "sourceNote": "时令：富士山初雪季（秋季至初冬）",
+      "routeIds": [
+        "fuji-yoshida"
+      ]
+    },
+    {
+      "id": "route-event-gedisi-canyon",
+      "placeId": "route-gedisi-canyon-2",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "峡谷溪流",
+      "line": "峡谷深处的溪水正沿着石缝轻轻流淌。",
+      "kind": "vista",
+      "sourceNote": "时令：格底斯峡谷溪流",
+      "routeIds": [
+        "gedisi-canyon"
+      ]
+    },
+    {
+      "id": "route-event-yubeng-trek",
+      "placeId": "route-yubeng-trek-3",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "神瀑与经幡",
+      "line": "神瀑的水雾正打湿挂在崖边的经幡。",
+      "kind": "vista",
+      "sourceNote": "时令：雨崩神瀑季",
+      "routeIds": [
+        "yubeng-trek"
+      ]
+    },
+    {
+      "id": "route-event-kailash-kora",
+      "placeId": "route-kailash-kora-3",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "转山垭口的风",
+      "line": "垭口的风正吹动成片的经幡。",
+      "kind": "vista",
+      "sourceNote": "时令：冈仁波齐转山季（5–10 月）",
+      "routeIds": [
+        "kailash-kora"
+      ]
+    },
+    {
+      "id": "route-event-everest-ebc",
+      "placeId": "route-everest-ebc-3",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "珠峰旗云",
+      "line": "珠峰顶上的旗云正被高空风吹向一侧。",
+      "kind": "phenomenon",
+      "sourceNote": "时令：珠峰旗云（春季与秋季）",
+      "routeIds": [
+        "everest-ebc"
+      ]
+    },
+    {
+      "id": "route-event-tour-du-mont-blanc",
+      "placeId": "route-tour-du-mont-blanc-3",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "勃朗峰冰川",
+      "line": "勃朗峰的冰川正泛着淡淡的蓝光。",
+      "kind": "vista",
+      "sourceNote": "时令：环勃朗峰徒步季（6–9 月）",
+      "routeIds": [
+        "tour-du-mont-blanc"
+      ]
+    },
+    {
+      "id": "route-event-kula-kangri",
+      "placeId": "route-kula-kangri-3",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "雪山与冰湖",
+      "line": "库拉冈日的雪峰正倒映在冰湖里。",
+      "kind": "vista",
+      "sourceNote": "时令：库拉冈日徒步季（5–10 月）",
+      "routeIds": [
+        "kula-kangri"
+      ]
+    },
+    {
+      "id": "route-event-camino-frances",
+      "placeId": "route-camino-frances-3",
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "dayparts": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "title": "朝圣之路的晨光",
+      "line": "晨光正落在朝圣之路的石板路上。",
+      "kind": "vista",
+      "sourceNote": "时令：法国之路徒步季（4–10 月）",
+      "routeIds": [
+        "camino-frances"
+      ]
+    }
+  ],
+  "templates": {
+    "ambient": "{place} · {time}，{event}",
+    "postcardFront": "你专注的 {minutes} 分钟里，地球转过了 {degrees}°。此刻，{place} {time}，{event}。",
+    "postcardFrontShort": "此刻，{place} {time}，{event}。",
+    "postcardBackDefault": "愿你在自己的路上，慢慢走，也会抵达。",
+    "postcardStampValue": "0.25°",
+    "postcardStampAlt": "1 MIN = 100 M",
+    "postcardPostmark": "{place} · {time}",
+    "postcardRouteLine": "{route} · {km} km",
+    "postcardSeasonNote": "时令 · 非实时",
+    "postcardBackTitle": "写给抵达时的自己",
+    "postcardBackHint": "选一句想说的话，也可以自己写。",
+    "postcardBackPlaceholder": "写一句给此刻的自己…",
+    "postcardBackEmpty": "不写也 OK",
+    "postcardBackShuffle": "换一批",
+    "postcardSave": "保存明信片",
+    "postcardShare": "分享",
+    "postcardClose": "关闭",
+    "postcardEntry": "世界明信片",
+    "postcardNotYet": "这条路线的世界明信片会在下一次抵达时出现。",
+    "postcardAlready": "这次没有新的世界明信片，继续走，下一张正在路上。",
+    "exploreWorldNowTitle": "远方此刻",
+    "exploreWorldNowExpand": "展开",
+    "exploreWorldNowCollapse": "收起",
+    "exploreWorldNowEmpty": "世界正在安静地运转。",
+    "journeyWhisperTitle": "此刻在路上",
+    "journeyWhisperEmpty": "慢慢走，路会告诉你。",
+    "journeyWhisperSummaryTitle": "这一路",
+    "journeyWhisperSummaryEmpty": "这一路还没有留下感受。",
+    "worldNowSeasonTag": "时令",
+    "worldNowLocalTime": "当地时间",
+    "worldNowSourcePrefix": "口径："
+  },
+  "encouragements": [
+    {
+      "id": "enc-1",
+      "text": "你走过的每一步，都算数。",
+      "tone": "self"
+    },
+    {
+      "id": "enc-2",
+      "text": "慢一点也没关系，你一直在路上。",
+      "tone": "gentle"
+    },
+    {
+      "id": "enc-3",
+      "text": "愿你在自己的时区里，安静地发光。",
+      "tone": "poetic"
+    },
+    {
+      "id": "enc-4",
+      "text": "此刻的你，已经比昨天更靠近想去的地方。",
+      "tone": "self"
+    },
+    {
+      "id": "enc-5",
+      "text": "世界很大，先走好脚下这一小段。",
+      "tone": "gentle"
+    },
+    {
+      "id": "enc-6",
+      "text": "把今天走成你喜欢的样子。",
+      "tone": "poetic"
+    },
+    {
+      "id": "enc-7",
+      "text": "不必急着抵达，路上的风也很好。",
+      "tone": "gentle"
+    },
+    {
+      "id": "enc-8",
+      "text": "你认真专注的样子，本身就很动人。",
+      "tone": "self"
+    }
+  ]
+}

@@ -10,6 +10,7 @@
 - 成就护照：贴纸墙、筛选、详情领取、奖励回调（`ui/passport/`、`controller/journal_achievements_controller.dart`）。
 - 导出：单页/整本 PNG、相册保存、系统分享（`ui/export/`、`ui/journal_export_coordinator.dart`）。
 - 草稿/成品页/创作统计/成就领取的读写经 `data/providers.dart`（`journalStoreProvider` 等）。
+- 世界信箱：`ui/world_mailbox_overlay.dart`（`WorldMailboxView`，由 `WorldMailboxOverlay` 打开；列表 / 详情 / 横版 3:2 / 寄语编辑 / 保存分享删除；数据经 `worldPostcardsProvider` 与 `worldPostcardStoreProvider`）。
 
 ## 非职责
 

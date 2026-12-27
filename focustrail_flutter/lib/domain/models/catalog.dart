@@ -4,6 +4,7 @@ import 'json_utils.dart';
 import 'landmark.dart';
 import 'narrative.dart';
 import 'route.dart';
+import 'world_now.dart';
 
 /// 目录校验失败（fail-fast）。
 class CatalogValidationException implements Exception {
@@ -28,6 +29,7 @@ class TrailCatalog {
     required this.routeShortPlaceLabels,
     this.dayparts = DaypartsCatalog.empty,
     this.genericSegments = const <NarrativeSegment>[],
+    this.worldNow = WorldNowCatalog.empty,
     this.contentVersion = '',
   });
 
@@ -39,6 +41,7 @@ class TrailCatalog {
     required Map<String, dynamic> landmarksJson,
     Map<String, dynamic>? daypartsJson,
     Map<String, dynamic>? genericJson,
+    Map<String, dynamic>? worldNowJson,
     String contentVersion = '',
   }) {
     final List<Route> routes = routesJson
@@ -110,6 +113,9 @@ class TrailCatalog {
       routeShortPlaceLabels: shortLabels,
       dayparts: dayparts,
       genericSegments: generic,
+      worldNow: worldNowJson == null
+          ? WorldNowCatalog.empty
+          : WorldNowCatalog.fromJson(worldNowJson),
       contentVersion: contentVersion,
     );
   }
@@ -128,6 +134,9 @@ class TrailCatalog {
 
   /// 通用拾光模板段（无叙事路线占位，4 段，D8）。
   final List<NarrativeSegment> genericSegments;
+
+  /// 「此刻的远方」世界地点 / 时令事件 / 明信片模板（默认空目录）。
+  final WorldNowCatalog worldNow;
 
   /// 内容版本指纹（`tool/i18n.dart stamp` 写入 content_meta.json，
   /// D4/D5）：拾光 renderRef 携带它，切语言重建时判定是否一致。
@@ -174,6 +183,9 @@ class TrailCatalog {
 
     if (routes.isEmpty) {
       errors.add('routes 为空'); // i18n-ignore: 内部异常消息
+    }
+    if (!worldNow.isEmpty) {
+      errors.addAll(worldNow.validate());
     }
 
     final Set<String> routeIds = <String>{};

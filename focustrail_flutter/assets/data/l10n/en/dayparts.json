@@ -57,5 +57,97 @@
       "label": "Sunny valley breeze"
     }
   ],
-  "fallbackJournalTitleTemplate": "{place} · {daypart} notes"
+  "fallbackJournalTitleTemplate": "{place} · {daypart} notes",
+  "firstPersonPools": [
+    {
+      "id": "snow",
+      "kind": "snow",
+      "lines": [
+        "Snow begins to fall in soft flurries, settling on the brim of my hat.",
+        "I breathe out a puff of white and watch it fade in the cold air.",
+        "The snow creaks softly under my feet.",
+        "The far ridge is gently covered by snow mist."
+      ]
+    },
+    {
+      "id": "rain",
+      "kind": "rain",
+      "lines": [
+        "Raindrops tap on the leaves with a fine rustle.",
+        "There is a damp smell of earth in the air.",
+        "I pull my brim down a little and keep walking.",
+        "The path glistens faintly after the rain."
+      ]
+    },
+    {
+      "id": "wind",
+      "kind": "wind",
+      "lines": [
+        "Wind rises from the valley and lifts the hem of my coat.",
+        "I hear the wind moving through the treetops.",
+        "There is a touch of distant coolness in the wind.",
+        "I face the wind and steady my steps."
+      ]
+    },
+    {
+      "id": "forest",
+      "kind": "forest",
+      "lines": [
+        "I see a little squirrel dart past the stone steps.",
+        "The air is fresh, mixed with bamboo leaves and damp earth.",
+        "Sunlight slips through the leaves and lands by my feet.",
+        "The woods are quiet; I only hear my own breathing."
+      ]
+    },
+    {
+      "id": "ridge",
+      "kind": "ridge",
+      "lines": [
+        "The grass on the ridge bends into low waves under the wind.",
+        "I look back and see the path I came by, now very small.",
+        "Cloud moves slowly in the valley below.",
+        "The wind is strong; I pull my jacket closer."
+      ]
+    },
+    {
+      "id": "stream",
+      "kind": "stream",
+      "lines": [
+        "The stream runs past the stones with a soft sound.",
+        "I crouch to wash my hands; the water is just cool enough.",
+        "A few leaves float on the surface and drift away.",
+        "I hear the stream echoing deep in the canyon."
+      ]
+    },
+    {
+      "id": "morning",
+      "kind": "morning",
+      "lines": [
+        "The morning light is pale, tinting the ridge a light gold.",
+        "There is still a little night coolness in the air.",
+        "I take a deep breath and feel my mind clear.",
+        "A bird calls once in the distance, then falls quiet."
+      ]
+    },
+    {
+      "id": "night",
+      "kind": "night",
+      "lines": [
+        "Night falls and the stars come out one by one.",
+        "I hear the wind passing softly in the distance.",
+        "Moonlight turns the mountain path into a faint white line.",
+        "The night is quiet; only my footsteps sound."
+      ]
+    },
+    {
+      "id": "animal",
+      "kind": "animal",
+      "lines": [
+        "A little squirrel darts past the stone steps, tail held high.",
+        "A tit calls twice on the branch, then flies away.",
+        "I see a blue sheep walking slowly along the slope.",
+        "A butterfly lifts from a grass tip and lands ahead."
+      ]
+    }
+  ]
 }

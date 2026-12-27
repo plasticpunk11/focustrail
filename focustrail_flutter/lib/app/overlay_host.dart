@@ -9,6 +9,8 @@ import '../features/explore/ui/route_detail_sheet.dart';
 import '../features/focus_session/ui/departure_config_sheet.dart';
 import '../features/focus_session/ui/focus_session_view.dart';
 import '../features/focus_session/ui/roam_departure_config_sheet.dart';
+import '../features/home/ui/aspirations_overlay.dart';
+import '../features/journal/ui/world_mailbox_overlay.dart';
 import '../features/party/ui/party_create_sheet.dart';
 import '../features/party/ui/party_settle_view.dart';
 import '../features/party/ui/party_waiting_view.dart';
@@ -72,6 +74,8 @@ class OverlayHost extends ConsumerWidget {
       TrekReportOverlay() => l10n.archiveReportSubtitle,
       StoreOverlay() => l10n.storeTitle,
       SettingsOverlay() => l10n.settingsTitle,
+      AspirationsOverlay() => l10n.aspirationsTitle,
+      WorldMailboxOverlay() => l10n.worldMailboxTitle,
     };
   }
 
@@ -155,6 +159,10 @@ class OverlayHost extends ConsumerWidget {
         return const StoreView();
       case SettingsOverlay():
         return const SettingsView(key: ValueKey<String>('settings'));
+      case AspirationsOverlay():
+        return const AspirationsView(key: ValueKey<String>('aspirations'));
+      case WorldMailboxOverlay():
+        return const WorldMailboxView(key: ValueKey<String>('world-mailbox'));
     }
   }
 }

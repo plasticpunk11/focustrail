@@ -33,3 +33,37 @@ class CatalogRepositoryParser {
     return catalog;
   }
 }
+
+/// 单测辅助：加载完整目录（含 dayparts / 通用模板 / world_now）。
+TrailCatalog loadFullCatalogFromDisk() {
+  final TrailCatalog catalog = TrailCatalog.fromJson(
+    routesJson:
+        (jsonDecode(File('assets/data/routes.json').readAsStringSync())
+                as List<dynamic>)
+            .cast<Object?>(),
+    encountersJson:
+        jsonDecode(File('assets/data/focus_tags.json').readAsStringSync())
+            as Map<String, dynamic>,
+    narrativesJson:
+        jsonDecode(
+              File('assets/data/narrative_segments.json').readAsStringSync(),
+            )
+            as Map<String, dynamic>,
+    landmarksJson:
+        jsonDecode(File('assets/data/trail_landmarks.json').readAsStringSync())
+            as Map<String, dynamic>,
+    daypartsJson:
+        jsonDecode(File('assets/data/dayparts.json').readAsStringSync())
+            as Map<String, dynamic>,
+    genericJson:
+        jsonDecode(
+              File('assets/data/narrative_generic.json').readAsStringSync(),
+            )
+            as Map<String, dynamic>,
+    worldNowJson:
+        jsonDecode(File('assets/data/world_now.json').readAsStringSync())
+            as Map<String, dynamic>,
+  );
+  catalog.validateOrThrow();
+  return catalog;
+}

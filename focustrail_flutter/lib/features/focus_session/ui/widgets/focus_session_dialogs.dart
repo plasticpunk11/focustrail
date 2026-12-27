@@ -6,6 +6,7 @@ import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_slider.dart';
+import '../../../../domain/models/journey_whisper.dart';
 import '../../../../domain/support/format.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import 'focus_session_journey.dart';
@@ -18,6 +19,7 @@ class FocusSessionEndConfirmDialog extends StatelessWidget {
     required this.effectiveSeconds,
     required this.sessionMeters,
     this.journeyEntries = const <JourneyEntry>[],
+    this.journeyWhispers = const <JourneyWhisper>[],
     required this.onCancel,
     required this.onConfirm,
     required this.tokens,
@@ -33,6 +35,7 @@ class FocusSessionEndConfirmDialog extends StatelessWidget {
 
   /// §3.9 时间线日志：跨段时记下的真实感受，结束时按时间线回顾。
   final List<JourneyEntry> journeyEntries;
+  final List<JourneyWhisper> journeyWhispers;
   final VoidCallback onCancel;
   final VoidCallback onConfirm;
   final DesignTokens tokens;
@@ -90,6 +93,31 @@ class FocusSessionEndConfirmDialog extends StatelessWidget {
                         color: tokens.inkSecondary,
                       ),
                     ),
+                    if (journeyWhispers.isNotEmpty) ...<Widget>[
+                      const SizedBox(height: 14),
+                      Text(
+                        l10n.journeyWhisperTitle,
+                        style: AppTextStyles.sans(
+                          size: 11,
+                          weight: FontWeight.w600,
+                          color: tokens.inkMuted,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      for (final JourneyWhisper whisper
+                          in journeyWhispers.reversed.take(5).toList().reversed)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 6),
+                          child: Text(
+                            whisper.text,
+                            style: AppTextStyles.sans(
+                              size: 11,
+                              height: 1.45,
+                              color: tokens.inkSecondary,
+                            ),
+                          ),
+                        ),
+                    ],
                     if (journeyEntries.isNotEmpty) ...<Widget>[
                       const SizedBox(height: 14),
                       Text(
@@ -202,12 +230,14 @@ class FocusSessionEndConfirmDialog extends StatelessWidget {
 class FocusSessionMoreMenu extends StatelessWidget {
   const FocusSessionMoreMenu({
     super.key,
+    this.journeyWhispers = const <JourneyWhisper>[],
     required this.slide,
     required this.onSlide,
     required this.onClose,
     required this.tokens,
   });
 
+  final List<JourneyWhisper> journeyWhispers;
   final double slide;
   final ValueChanged<double> onSlide;
   final VoidCallback onClose;
@@ -271,6 +301,33 @@ class FocusSessionMoreMenu extends StatelessWidget {
                         color: tokens.inkMuted,
                       ),
                     ),
+                    if (journeyWhispers.isNotEmpty) ...<Widget>[
+                      const SizedBox(height: 14),
+                      Text(
+                        l10n.journeyWhisperTitle,
+                        style: AppTextStyles.sans(
+                          size: 11,
+                          weight: FontWeight.w600,
+                          color: tokens.inkMuted,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      for (final JourneyWhisper whisper
+                          in journeyWhispers.reversed.take(3).toList().reversed)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 4),
+                          child: Text(
+                            whisper.text,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.sans(
+                              size: 11,
+                              height: 1.4,
+                              color: tokens.inkSecondary,
+                            ),
+                          ),
+                        ),
+                    ],
                     const SizedBox(height: 16),
                     Row(
                       children: <Widget>[
