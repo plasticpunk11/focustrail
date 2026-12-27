@@ -310,14 +310,10 @@ void _drawRoamRouteThumbnail(
   final double scale = spanLat <= 1e-9 && spanLng <= 1e-9
       ? 0
       : (rect.width - 48) / (spanLng <= 1e-9 ? 1 : spanLng);
-  final double scaleY = spanLat <= 1e-9
-      ? scale
-      : (rect.height - 48) / spanLat;
+  final double scaleY = spanLat <= 1e-9 ? scale : (rect.height - 48) / spanLat;
   final double s = scale == 0 ? 0 : (scale < scaleY ? scale : scaleY);
-  final double offsetX =
-      rect.left + (rect.width - spanLng * s) / 2;
-  final double offsetY =
-      rect.top + (rect.height - spanLat * s) / 2;
+  final double offsetX = rect.left + (rect.width - spanLng * s) / 2;
+  final double offsetY = rect.top + (rect.height - spanLat * s) / 2;
 
   Offset project(LatLngPoint point) => Offset(
     offsetX + (point.lng - minLng) * s,
@@ -341,9 +337,5 @@ void _drawRoamRouteThumbnail(
       ..color = const Color(0xFFF5F5F3),
   );
   canvas.drawCircle(start, 7, Paint()..color = const Color(0xFFF5F5F3));
-  canvas.drawCircle(
-    start,
-    3,
-    Paint()..color = const Color(0xFF0B0B0C),
-  );
+  canvas.drawCircle(start, 3, Paint()..color = const Color(0xFF0B0B0C));
 }

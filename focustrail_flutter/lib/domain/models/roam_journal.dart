@@ -61,10 +61,7 @@ class RoamJournalSnapshot {
           'roamJournal.durationMinutes',
         ),
         timerMode: jsonString(json['timerMode'], 'roamJournal.timerMode'),
-        sessionId: jsonStringOrNull(
-          json['sessionId'],
-          'roamJournal.sessionId',
-        ),
+        sessionId: jsonStringOrNull(json['sessionId'], 'roamJournal.sessionId'),
         encounters:
             jsonListOrNull(json['encounters'], 'roamJournal.encounters')
                 ?.map(

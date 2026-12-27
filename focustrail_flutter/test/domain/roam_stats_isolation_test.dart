@@ -46,7 +46,9 @@ FocusSession _session({
   id: id,
   trekId: 'trek-$id',
   routeId: routeId,
-  startedAt: _iso(endedAt.subtract(Duration(seconds: effectiveSeconds.round()))),
+  startedAt: _iso(
+    endedAt.subtract(Duration(seconds: effectiveSeconds.round())),
+  ),
   endedAt: _iso(endedAt),
   effectiveSeconds: effectiveSeconds,
   metersEarned: metersEarned,
@@ -187,7 +189,11 @@ void main() {
 
     test('TrekProgressEngine 总里程/总专注/每日分钟包含漫游', () {
       final List<Trek> treks = <Trek>[
-        _trek(id: 'official', routeId: 'wugongshan-classic', walkedMeters: 2000),
+        _trek(
+          id: 'official',
+          routeId: 'wugongshan-classic',
+          walkedMeters: 2000,
+        ),
         _trek(
           id: 'roam',
           routeId: 'roam:paris:seed-a',

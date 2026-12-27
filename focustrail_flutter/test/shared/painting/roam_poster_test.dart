@@ -11,9 +11,7 @@ import '../../helpers/catalog_fixture.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('漫游分享海报可生成 PNG（无进度条，含路线缩略图）', (
-    WidgetTester tester,
-  ) async {
+  testWidgets('漫游分享海报可生成 PNG（无进度条，含路线缩略图）', (WidgetTester tester) async {
     final catalog = loadCatalogFromDisk();
     final Route route = catalog.requireRoute('wugongshan-classic');
     const FocusSession session = FocusSession(

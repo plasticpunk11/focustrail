@@ -201,8 +201,7 @@ class _RoamSettlementViewState extends ConsumerState<RoamSettlementView> {
         placeId: widget.placeId,
         initialDurationMinutes: _session.durationMinutes,
         initialTimerMode:
-            TimerMode.fromWireOrNull(_session.timerMode) ??
-            TimerMode.countdown,
+            TimerMode.fromWireOrNull(_session.timerMode) ?? TimerMode.countdown,
         initialPomoPeriod: _session.durationMinutes,
       ),
     );
@@ -224,9 +223,7 @@ class _RoamSettlementViewState extends ConsumerState<RoamSettlementView> {
 
   PosterActionSpec _posterSpec() {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    final RoamPlace? place = ref.read(
-      roamPlaceByIdProvider(widget.placeId),
-    );
+    final RoamPlace? place = ref.read(roamPlaceByIdProvider(widget.placeId));
     final RoamPlaceCopy placeCopy = place == null
         ? RoamPlaceCopy(
             name: widget.placeId,

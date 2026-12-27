@@ -55,11 +55,7 @@ RoamJournalDraft _draft() => RoamJournalDraft(
     LatLngPoint(lat: 48.857, lng: 2.353, ele: 0),
   ],
   encounters: <RoamEncounter>[
-    _encounter(
-      name: 'Café de Flore',
-      category: RoamPoiCategory.cafe,
-      atM: 200,
-    ),
+    _encounter(name: 'Café de Flore', category: RoamPoiCategory.cafe, atM: 200),
     _encounter(
       name: 'Shakespeare and Company',
       category: RoamPoiCategory.bookshop,

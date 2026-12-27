@@ -44,9 +44,7 @@ RoamJournalCopy _copy() => const RoamJournalCopy(
       '路过「{name}」，抬头看了看老建筑的窗檐。',
       '路过「{name}」，墙上的光影让人停了停。',
     ],
-    RoamPoiCategory.park: <String>[
-      '路过「{name}」，树影落在小路上，走得很轻。',
-    ],
+    RoamPoiCategory.park: <String>['路过「{name}」，树影落在小路上，走得很轻。'],
   },
   timeOfDayLabels: <RoamTimeOfDay, String>{
     RoamTimeOfDay.morning: '清晨',
@@ -402,10 +400,7 @@ void main() {
         seg: 0,
         moment: 0,
         contentVersion: catalog.contentVersion,
-        roam: RoamJournalSnapshot.fromSession(
-          session,
-          place: testRoamPlace(),
-        ),
+        roam: RoamJournalSnapshot.fromSession(session, place: testRoamPlace()),
       );
     }
 

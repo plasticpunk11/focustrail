@@ -40,7 +40,8 @@ class RoamJournalDraft {
   final RoamTimeOfDay timeOfDay;
 
   /// 手账正文：开篇 + 路过段落 + 收尾。
-  String get fullText => <String>[opening, ...encounterLines, closing].join('\n');
+  String get fullText =>
+      <String>[opening, ...encounterLines, closing].join('\n');
 }
 
 /// 漫游手账 composer（纯 Dart，确定性：同 seed 同文案）。
@@ -174,18 +175,17 @@ class RoamJournalComposer {
       ..sort((RoamEncounter a, RoamEncounter b) => a.atM.compareTo(b.atM));
     if (chronological.length <= maxEncounters) return chronological;
 
-    final List<RoamEncounter> prioritized = List<RoamEncounter>.of(
-      chronological,
-    )..sort((RoamEncounter a, RoamEncounter b) {
-      final int pa = _priorityOf(a.category);
-      final int pb = _priorityOf(b.category);
-      if (pa != pb) return pa.compareTo(pb);
-      return a.atM.compareTo(b.atM);
-    });
-    final List<RoamEncounter> picked = prioritized
-        .take(maxEncounters)
-        .toList(growable: false)
-      ..sort((RoamEncounter a, RoamEncounter b) => a.atM.compareTo(b.atM));
+    final List<RoamEncounter> prioritized =
+        List<RoamEncounter>.of(chronological)
+          ..sort((RoamEncounter a, RoamEncounter b) {
+            final int pa = _priorityOf(a.category);
+            final int pb = _priorityOf(b.category);
+            if (pa != pb) return pa.compareTo(pb);
+            return a.atM.compareTo(b.atM);
+          });
+    final List<RoamEncounter> picked =
+        prioritized.take(maxEncounters).toList(growable: false)
+          ..sort((RoamEncounter a, RoamEncounter b) => a.atM.compareTo(b.atM));
     return picked;
   }
 

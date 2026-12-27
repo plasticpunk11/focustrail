@@ -88,9 +88,7 @@ class ArchiveView extends ConsumerWidget {
 
     void openDeparture() {
       if (activeTrek != null) {
-        final RoamRouteRef? roam = RoamRouteResolver.parse(
-          activeTrek.routeId,
-        );
+        final RoamRouteRef? roam = RoamRouteResolver.parse(activeTrek.routeId);
         if (roam != null) {
           ref
               .read(overlayControllerProvider.notifier)
