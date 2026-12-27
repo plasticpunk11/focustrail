@@ -1387,5 +1387,19 @@
   "journalPostcardStampTrip": "Trip",
   "journalPostcardStampPassBy": "Pass-by",
   "journalPostcardToLabel": "To",
-  "journalPostcardToSelf": "Future me"
+  "journalPostcardToSelf": "Future me",
+  "exploreSceneryButton": "See it live",
+  "exploreScenerySheetTitle": "See it live",
+  "exploreScenerySheetSubtitle": "Pick a platform to see {name} in real life",
+  "exploreScenerySearchHint": "Search “{keyword}”",
+  "exploreSceneryHashtagHint": "Hashtag #{tag}",
+  "exploreSceneryCopyAction": "Copy keyword",
+  "exploreSceneryKeywordCopied": "Keyword copied",
+  "exploreSceneryLaunchFailed": "Keyword copied — paste it into the app to search",
+  "socialPlatformXiaohongshu": "Xiaohongshu",
+  "socialPlatformDouyin": "Douyin",
+  "socialPlatformBilibili": "Bilibili",
+  "socialPlatformInstagram": "Instagram",
+  "socialPlatformTiktok": "TikTok",
+  "socialPlatformYoutube": "YouTube"
 }

@@ -33,6 +33,17 @@
 		<string>$(FLUTTER_BUILD_NUMBER)</string>
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
+		<key>LSApplicationQueriesSchemes</key>
+		<array>
+			<string>snssdk1128</string>
+			<string>snssdk1233</string>
+			<string>xhsdiscover</string>
+			<string>bilibili</string>
+			<string>instagram</string>
+			<string>tiktok</string>
+			<string>vnd.youtube</string>
+			<string>youtube</string>
+		</array>
 		<key>NSPhotoLibraryAddUsageDescription</key>
 		<string>用于将专注海报、手账图片与明信片保存到你的相册。</string>
 		<key>NSMotionUsageDescription</key>

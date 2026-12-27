@@ -46,6 +46,7 @@
 | [terrain-3d-optimization-design.md](terrain-3d-optimization-design.md) | 3D 地形优化（历史设计） |
 | [audio-sourcing-checklist.md](audio-sourcing-checklist.md) | 音频素材来源与许可清单 |
 | [roam-mode-execution-plan.md](roam-mode-execution-plan.md) | 漫游模式：领域分析、技术方案与执行计划 v2（紧凑图 + 5–90 分钟自由选时 + 3–5 地点） |
+| [social-scenery-jump-execution-plan.md](social-scenery-jump-execution-plan.md) | 社交平台实景跳转执行计划（路线详情 / 漫游城市一键跳转 Instagram、TikTok、YouTube、抖音、小红书、哔哩哔哩） |
 
 ## 3. 计划与执行记录（历史/过程）
 
@@ -101,6 +102,9 @@
 | [0009](decisions/0009-coverage-strategy.md) | 覆盖率策略：domain ratchet + diff coverage | 已接受（初始阈值待确认） |
 | [0010](decisions/0010-test-layering-manual-tag.md) | 测试分层与手动测试标记（manual tag） | 已接受 |
 | [0011](decisions/0011-free-strategy-iap.md) | 上架前明确免费策略，`IAP_ENABLED` 默认关 | 已接受 |
+| [0012](decisions/0012-incremental-gate-strategy.md) | 分层门禁与确定性增量选测（本地快循环，CI 仍全量） | 已接受 |
+| [0013](decisions/0013-kubai-icons-migration.md) | 图标库迁移至 Kubai Icons，Line 控件 + Two-tone 对象按语义分层 | 已接受 |
+| [0014](decisions/0014-social-scenery-deeplink.md) | 社交平台实景跳转采用 url_launcher + 自建薄封装 | 已接受 |
 
 ## 6. 契约文档
 

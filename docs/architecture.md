@@ -24,7 +24,7 @@ lib/
 ├── core/          叶子基础设施：theme、widgets、feedback、navigation、clock、l10n 适配
 ├── domain/        纯 Dart：models + services + support（零 Flutter 依赖）
 ├── data/          drift(schema v13, 13 表) + repositories + store(io/web) + seed + content + providers
-├── shared/        跨 feature 业务共享：map、painting、party、overlay、notifications、l10n 适配
+├── shared/        跨 feature 业务共享：map、painting、party、overlay、notifications、social、l10n 适配
 ├── features/      11 个功能模块（只允许 ui/ + controller/）
 ├── dev/           开发/冒烟入口（不打包进生产）
 └── l10n/          5 份 ARB（各 1,350 key）+ 生成文件（勿手改）
@@ -53,7 +53,7 @@ lib/
 | 模块 | 目录 | 职责 | 入口 | README |
 |---|---|---|---|---|
 | 旅程 | `features/home/` | 今日条、旅程入口、推荐路线、成就 | `ui/home_view.dart` | ✅ |
-| 探索 | `features/explore/` | 3D 地球 + 2D 地图交接、搜索/筛选、路线详情、漫游地点高亮与地点卡（M2） | `ui/explore_view.dart`、`globe/explore_map_shell.dart` | ✅ |
+| 探索 | `features/explore/` | 3D 地球 + 2D 地图交接、搜索/筛选、路线详情、漫游地点高亮与地点卡（M2）、社交平台实景跳转 | `ui/explore_view.dart`、`globe/explore_map_shell.dart` | ✅ |
 | 日程 | `features/schedule/` | 日/三日/周网格、拖拽、重复系列、提醒、撤销 | `ui/schedule_view.dart`、`controller/schedule_actions.dart` | ✅ |
 | 旅记 | `features/journal/` | 日记本（时间流 / 日历 / 纸页内页）、成就护照、明信片画廊与翻面 | `ui/journal_page.dart`、`controller/diary_providers.dart` | ✅ |
 | 足迹 | `features/archive/` | 足迹回顾：日/周/月/自定义区间、同期对比、趋势/时段/标签/坚持日历、记录 Sheet | `ui/archive_view.dart` | ✅ |
@@ -79,9 +79,9 @@ lib/
 - `shared/overlay/`：`overlay_controller.dart`（`AppOverlay` 栈，含 `DiaryDetailOverlay` / `PostcardDetailOverlay`）、`overlay_motion.dart`（运动语法）、`overlay_presentation.dart`（呈现态 scope）；契约见 [contracts/overlay.md](contracts/overlay.md)。
 - `shared/notifications/`：`notification_service*.dart`（IO/Web 条件导出）与 `notification_providers.dart`。
 - `shared/l10n/`：`focus_tag_label.dart`（内置标签文案适配）、`roam_place_copy.dart`（漫游地点策展文案按 id 查 ARB，未知回退 JSON 字段）、`roam_encounter_copy.dart`（漫游 encounter 类别 → 短句 ARB）、`roam_journal_copy_l10n.dart`（ARB 漫游手账模板 → 领域 `RoamJournalCopy`，每类 3 句）。
+- `shared/social/`：`social_launcher.dart`（`url_launcher` 薄封装：按平台策略执行 App/Universal Link → Web 兜底，可注入 mock）、`social_keywords_loader.dart`（加载 Flutter 专用 `assets/data/social_keywords.json`，失败回退空表）；关键词选择与 URI 构造在 `domain/services/social_link_builder.dart`，平台元数据在 `domain/models/social_platform.dart`；决策见 [ADR-0014](decisions/0014-social-scenery-deeplink.md)。
 - `data/`：`providers.dart`（唯一入口，re-export `providers_platform.dart` + `derived_providers.dart` + `roam_journal_request.dart`）、`providers_platform.dart`（条件导出 io/web）、`roam_journal_request.dart`（跨 feature 的「查看漫游日记」请求 `roamJournalRequestProvider`）、`database/`（drift）、`repositories/`（含 `roam_repository.dart`：只读加载 `assets/data/roam/places.json` + 紧凑图，缓存 + fail-fast；`roam_session_repository.dart`：`roam_sessions` 读写/幂等 upsert；`journal_repository.dart` 保留供成就数据源）、`store/`、`seed/`、`content/`（覆盖层合并/校验/搜索索引）；契约见 [contracts/providers.md](contracts/providers.md) / [contracts/data-schema.md](contracts/data-schema.md)。
-- `domain/`：`models/`（含 `diary.dart`、漫游 `roam_place` / `roam_graph` / `roam_encounter` / `roam_session` / `roam_catalog` / `roam_session_spec` / `roam_journal`；`journal_models.dart` 保留供旧 `JournalStore` 与成就数据源）、`services/`（结算、计时、进度、叙事、统计、成就、日程展开、提醒、日记派生 `diary_composer` / `diary_postcard_composer`，以及漫游 `roam_walk_generator` / `roam_route_resolver` / `roam_encounter_engine` / `roam_session_planner` / `roam_route_extender` / `roam_session_restorer` / `roam_journal_composer` / `roam_journal_copy` 等）、`support/`（`date_key.dart`、`format.dart`、`roam_policy.dart` 纯工具与漫游口径/开关）。
-
+- `domain/`：`models/`（含 `diary.dart`、漫游 `roam_place` / `roam_graph` / `roam_encounter` / `roam_session` / `roam_catalog` / `roam_session_spec` / `roam_journal`；`journal_models.dart` 保留供旧 `JournalStore` 与成就数据源；社交外跳 `social_platform` / `social_keywords`）、`services/`（结算、计时、进度、叙事、统计、成就、日程展开、提醒、日记派生 `diary_composer` / `diary_postcard_composer`，以及漫游 `roam_walk_generator` / `roam_route_resolver` / `roam_encounter_engine` / `roam_session_planner` / `roam_route_extender` / `roam_session_restorer` / `roam_journal_composer` / `roam_journal_copy` 等；社交外跳 `social_link_builder`）、`support/`（`date_key.dart`、`format.dart`、`roam_policy.dart` 纯工具与漫游口径/开关）。
 ## 4. 依赖图（当前实测）
 
 ```mermaid

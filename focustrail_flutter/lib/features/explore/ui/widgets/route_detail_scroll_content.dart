@@ -7,6 +7,7 @@ import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/milestone.dart';
 import '../../../../domain/models/route.dart';
 import '../../../../domain/models/user_settings.dart';
+import '../../../../domain/services/social_link_builder.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../shared/map/trail_map.dart';
 import 'route_detail_data.dart';
@@ -17,6 +18,7 @@ import 'route_detail_milestones.dart';
 import 'route_detail_profile_strip.dart';
 import 'route_detail_progress_cards.dart';
 import 'route_detail_title.dart';
+import 'social_scenery_button.dart';
 
 /// 路线详情滚动内容：标题、指标、个人进度、地图、里程碑与行前提示。
 ///
@@ -63,6 +65,11 @@ class RouteDetailScrollContent extends StatelessWidget {
             route: route,
             tokens: tokens,
             reveal: titleReveal,
+          ),
+          const SizedBox(height: 14),
+          SocialSceneryButton(
+            key: const Key('route-detail-scenery'),
+            target: SocialTarget.fromRoute(route),
           ),
           const SizedBox(height: 20),
           RouteDetailMetricsRow(

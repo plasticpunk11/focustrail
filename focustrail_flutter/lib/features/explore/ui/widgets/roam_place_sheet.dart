@@ -12,10 +12,12 @@ import '../../../../core/widgets/app_separator.dart';
 import '../../../../core/widgets/app_sheet.dart';
 import '../../../../domain/models/enums.dart';
 import '../../../../domain/models/roam_place.dart';
+import '../../../../domain/services/social_link_builder.dart';
 import '../../../../domain/support/roam_policy.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../shared/l10n/roam_place_copy.dart';
 import '../../../../shared/overlay/overlay_controller.dart';
+import 'social_scenery_button.dart';
 
 /// 漫游地点卡（底部抽屉）：简介、标签、时长选择（5–90 分钟 / 5 分钟步进）、
 /// 计时模式（倒计时 / 正计时 90 分钟上限 / 番茄 10–60 分钟）与开始漫游。
@@ -319,6 +321,11 @@ class _RoamPlaceSheetState extends ConsumerState<RoamPlaceSheet> {
           ],
         ),
         const SizedBox(height: 16),
+        SocialSceneryButton(
+          key: const Key('roam-place-scenery'),
+          target: SocialTarget.fromPlace(widget.place),
+        ),
+        const SizedBox(height: 10),
         AppButton(
           key: const Key('roam-place-start'),
           label: l10n.roamStart,

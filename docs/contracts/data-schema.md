@@ -54,6 +54,7 @@
 | `roam/places.json` | 漫游策展地点（首批巴黎/京都/鼓浪屿） | 只读资产，不进 `content_schema` 覆盖层；`RoamRepository` 加载并校验 |
 | `roam/graphs/<placeId>.json` | 每个地点的紧凑步行图（节点/边/POI/起点锚点） | 与 `places.json` 的 `graphAsset` 一一对应；`RoamCatalog.validateOrThrow()` fail-fast |
 | `roam/build_manifest.json` | 烘焙清单 | 构建期产物，运行期不读取 |
+| `social_keywords.json` | 路线/漫游地点的社交平台搜索关键词（`zh` / `en` / 可选 `ja` / `hashtag`） | Flutter 专用只读资产；不进 `content_schema` 覆盖层、不同步 web；`SocialKeywordsLoader` 加载，缺失回退名称 |
 
 - 唯一契约：`lib/data/content/content_schema.dart`（可翻译字段路径 + 合并对齐方式）；`CatalogRepository` 启动期 `validateOrThrow()` fail-fast；覆盖层空串/缺失回退基线。
 - 结构字段（`id` / `countryCode` / `terrain` / `themeCodes` / `regionParts` 等）不进覆盖层。

@@ -12,8 +12,10 @@
   - `explore_bubble_overlay.dart`：选中路线内联气泡与纯函数位置计算 `resolveExploreBubbleLayout`；
   - `explore_filter_sheet.dart`：筛选与图例底部抽屉（区域预设与路线结果列表收在搜索面板内）；
   - `roam_places_section.dart`：搜索面板「漫游地点」横向地点卡（`Key('roam-place-card-<id>')`，受 `ROAM_MODE_ENABLED` 门控）；
-  - `roam_place_sheet.dart`：漫游地点卡底部抽屉（简介/标签/最佳时段、时长 5–90 分钟 5 步进、计时模式、目标里程、开始漫游）；开始后关闭抽屉并打开 `RoamDepartureConfigOverlay`。
+  - `roam_place_sheet.dart`：漫游地点卡底部抽屉（简介/标签/最佳时段、时长 5–90 分钟 5 步进、计时模式、目标里程、看实景、开始漫游）；开始后关闭抽屉并打开 `RoamDepartureConfigOverlay`。
+  - `social_scenery_button.dart` + `social_scenery_sheet.dart`：路线详情（标题块下方）与漫游地点卡（开始漫游上方）的「看实景」入口与平台面板；平台按 `countryCode` 排序（国内：小红书/抖音/哔哩哔哩/Instagram/TikTok/YouTube；海外相反），点击按平台策略走 App/Universal Link → Web 兜底，失败复制关键词并 toast，面板底部常驻「复制关键词」。
 - `controller/explore_controller.dart`：瞬态筛选/选中/视野状态 + 纯函数筛选；漫游选中态 `selectedRoamPlaceId` / `roamHighlightVisible`（默认 true），`selectRoamPlace` 清路线选中并飞往地点中心（zoom 12.5），`clearRoamSelection` / `setRoamHighlightVisible`；路线选中/清除/预设跳转同时清漫游选中（互斥）。
+- `controller/social_keywords_provider.dart`：加载 `assets/data/social_keywords.json`（`SocialKeywordsLoader`），供「看实景」入口解析关键词；加载失败回退名称。
 
 ## 漫游入口（M2）
 
@@ -26,6 +28,7 @@
 - 只通过 `data/providers.dart` 读取目录/treks/settings/unlock/漫游地点（`roamPlacesProvider`），通过
   `FocusStore.selectOrResumeRoute` / `restartCompletedRoute` 写 trek。
 - 地图统一使用 `shared/map/trail_map.dart`，不直接使用 `maplibre_gl`。
+- 社交平台外跳统一走 `shared/social/social_launcher.dart`（`url_launcher`），不直接调用 `launchUrl`；关键词与 URI 构造在 `domain/services/social_link_builder.dart`。
 
 ## 3D 地球（路线 A）
 

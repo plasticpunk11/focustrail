@@ -4574,4 +4574,52 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get journalPostcardToSelf => '未来の自分';
+
+  @override
+  String get exploreSceneryButton => '実景を見る';
+
+  @override
+  String get exploreScenerySheetTitle => '現地の実景を見る';
+
+  @override
+  String exploreScenerySheetSubtitle(String name) {
+    return 'プラットフォームを選んで「$name」の現地の景色を見る';
+  }
+
+  @override
+  String exploreScenerySearchHint(String keyword) {
+    return '「$keyword」で検索';
+  }
+
+  @override
+  String exploreSceneryHashtagHint(String tag) {
+    return 'ハッシュタグ #$tag';
+  }
+
+  @override
+  String get exploreSceneryCopyAction => 'キーワードをコピー';
+
+  @override
+  String get exploreSceneryKeywordCopied => 'キーワードをコピーしました';
+
+  @override
+  String get exploreSceneryLaunchFailed => 'キーワードをコピーしました。アプリに貼り付けて検索できます';
+
+  @override
+  String get socialPlatformXiaohongshu => '小紅書';
+
+  @override
+  String get socialPlatformDouyin => '抖音';
+
+  @override
+  String get socialPlatformBilibili => 'ビリビリ';
+
+  @override
+  String get socialPlatformInstagram => 'Instagram';
+
+  @override
+  String get socialPlatformTiktok => 'TikTok';
+
+  @override
+  String get socialPlatformYoutube => 'YouTube';
 }

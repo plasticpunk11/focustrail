@@ -4741,4 +4741,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journalPostcardToSelf => 'Future me';
+
+  @override
+  String get exploreSceneryButton => 'See it live';
+
+  @override
+  String get exploreScenerySheetTitle => 'See it live';
+
+  @override
+  String exploreScenerySheetSubtitle(String name) {
+    return 'Pick a platform to see $name in real life';
+  }
+
+  @override
+  String exploreScenerySearchHint(String keyword) {
+    return 'Search “$keyword”';
+  }
+
+  @override
+  String exploreSceneryHashtagHint(String tag) {
+    return 'Hashtag #$tag';
+  }
+
+  @override
+  String get exploreSceneryCopyAction => 'Copy keyword';
+
+  @override
+  String get exploreSceneryKeywordCopied => 'Keyword copied';
+
+  @override
+  String get exploreSceneryLaunchFailed =>
+      'Keyword copied — paste it into the app to search';
+
+  @override
+  String get socialPlatformXiaohongshu => 'Xiaohongshu';
+
+  @override
+  String get socialPlatformDouyin => 'Douyin';
+
+  @override
+  String get socialPlatformBilibili => 'Bilibili';
+
+  @override
+  String get socialPlatformInstagram => 'Instagram';
+
+  @override
+  String get socialPlatformTiktok => 'TikTok';
+
+  @override
+  String get socialPlatformYoutube => 'YouTube';
 }
