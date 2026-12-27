@@ -184,3 +184,32 @@ RoamGraph testRoamGraph() => const RoamGraph(
   ],
   startNodeIds: <String>['n0', 'n2'],
 );
+
+String encodeRoamPolylineForTest(
+  List<LatLngPoint> points, {
+  double factor = 1e6,
+}) {
+  String encodeSigned(int value) {
+    int v = value < 0 ? ~(value << 1) : value << 1;
+    final StringBuffer out = StringBuffer();
+    while (v >= 0x20) {
+      out.writeCharCode((0x20 | (v & 0x1f)) + 63);
+      v >>= 5;
+    }
+    out.writeCharCode(v + 63);
+    return out.toString();
+  }
+
+  int lastLat = 0;
+  int lastLng = 0;
+  final StringBuffer out = StringBuffer();
+  for (final LatLngPoint point in points) {
+    final int lat = (point.lat * factor).round();
+    final int lng = (point.lng * factor).round();
+    out.write(encodeSigned(lat - lastLat));
+    out.write(encodeSigned(lng - lastLng));
+    lastLat = lat;
+    lastLng = lng;
+  }
+  return out.toString();
+}
