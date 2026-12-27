@@ -14,6 +14,9 @@ on:
       - 'tools/check_web_data.mjs'
       - '.github/workflows/web-ci.yml'
 
+permissions:
+  contents: read
+
 jobs:
   web:
     name: Data contract / typecheck / build
