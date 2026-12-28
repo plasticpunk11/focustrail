@@ -32,14 +32,14 @@
         "name": "孚日广场",
         "lat": 48.8556,
         "lng": 2.3655,
-        "nodeId": 1023
+        "nodeId": 1027
       },
       {
         "id": "paris-pont-marie",
         "name": "玛丽桥",
         "lat": 48.8539,
         "lng": 2.3575,
-        "nodeId": 2087
+        "nodeId": 2117
       },
       {
         "id": "paris-hotel-de-ville",
@@ -84,21 +84,21 @@
         "name": "八坂神社",
         "lat": 35.0037,
         "lng": 135.7788,
-        "nodeId": 878
+        "nodeId": 931
       },
       {
         "id": "kyoto-kiyomizu",
         "name": "清水寺",
         "lat": 34.9949,
         "lng": 135.785,
-        "nodeId": 985
+        "nodeId": 1044
       },
       {
         "id": "kyoto-gion-shijo",
         "name": "祇园四条",
         "lat": 35.0037,
         "lng": 135.7727,
-        "nodeId": 267
+        "nodeId": 281
       }
     ],
     "curatedRoutes": []
@@ -150,7 +150,527 @@
         "name": "菽庄花园",
         "lat": 24.4435,
         "lng": 118.0665,
-        "nodeId": 220
+        "nodeId": 228
+      }
+    ],
+    "curatedRoutes": []
+  },
+  {
+    "id": "matera",
+    "name": "马泰拉",
+    "englishName": "Matera",
+    "country": "意大利",
+    "countryCode": "IT",
+    "region": "巴西利卡塔 · 萨西石窟老城",
+    "centerLat": 40.666,
+    "centerLng": 16.605,
+    "bbox": {
+      "south": 40.66,
+      "west": 16.598,
+      "north": 40.672,
+      "east": 16.612
+    },
+    "radiusM": 900,
+    "blurb": "沿着石窟老城的石巷慢慢走，窑洞屋檐、石阶和晾晒的亚麻布会自己出现。",
+    "tags": [
+      "石窟老城",
+      "石巷",
+      "世界遗产"
+    ],
+    "bestTime": "清晨或黄昏",
+    "coverAsset": "",
+    "featured": true,
+    "graphAsset": "assets/data/roam/graphs/matera.json",
+    "graphVersion": "roam-graph-v1",
+    "startAnchors": [
+      {
+        "id": "matera-sasso-barisano",
+        "name": "萨西巴里萨诺",
+        "lat": 40.6658,
+        "lng": 16.6053,
+        "nodeId": 242
+      },
+      {
+        "id": "matera-sasso-caveoso",
+        "name": "萨西卡韦奥索",
+        "lat": 40.6645,
+        "lng": 16.6075,
+        "nodeId": 534
+      },
+      {
+        "id": "matera-piazza-vittorio-veneto",
+        "name": "维托里奥·维内托广场",
+        "lat": 40.6664,
+        "lng": 16.606,
+        "nodeId": 600
+      }
+    ],
+    "curatedRoutes": []
+  },
+  {
+    "id": "cesky-krumlov",
+    "name": "克鲁姆洛夫",
+    "englishName": "Český Krumlov",
+    "country": "捷克",
+    "countryCode": "CZ",
+    "region": "南波希米亚 · 伏尔塔瓦河谷老城",
+    "centerLat": 48.8115,
+    "centerLng": 14.3165,
+    "bbox": {
+      "south": 48.805,
+      "west": 14.308,
+      "north": 48.818,
+      "east": 14.325
+    },
+    "radiusM": 900,
+    "blurb": "沿着伏尔塔瓦河拐进红屋顶下的石板巷，城堡的影子、河湾和面包房的香气一路跟着你。",
+    "tags": [
+      "河谷老城",
+      "红屋顶",
+      "石板巷"
+    ],
+    "bestTime": "清晨或傍晚",
+    "coverAsset": "",
+    "featured": true,
+    "graphAsset": "assets/data/roam/graphs/cesky-krumlov.json",
+    "graphVersion": "roam-graph-v1",
+    "startAnchors": [
+      {
+        "id": "cesky-krumlov-latran",
+        "name": "拉特兰街",
+        "lat": 48.8135,
+        "lng": 14.3165,
+        "nodeId": 801
+      },
+      {
+        "id": "cesky-krumlov-old-town-square",
+        "name": "老城广场",
+        "lat": 48.811,
+        "lng": 14.3155,
+        "nodeId": 185
+      },
+      {
+        "id": "cesky-krumlov-castle",
+        "name": "克鲁姆洛夫城堡",
+        "lat": 48.8127,
+        "lng": 14.3155,
+        "nodeId": 579
+      }
+    ],
+    "curatedRoutes": []
+  },
+  {
+    "id": "tbilisi",
+    "name": "第比利斯",
+    "englishName": "Tbilisi",
+    "country": "格鲁吉亚",
+    "countryCode": "GE",
+    "region": "老城 · 阿巴诺图巴尼与索洛拉基",
+    "centerLat": 41.693,
+    "centerLng": 44.806,
+    "bbox": {
+      "south": 41.688,
+      "west": 44.8,
+      "north": 41.698,
+      "east": 44.812
+    },
+    "radiusM": 900,
+    "blurb": "从硫磺浴池的圆顶拐进老城木阳台之间，教堂钟声、葡萄藤和山城的炊烟会陪你走一段。",
+    "tags": [
+      "老城",
+      "木阳台",
+      "硫磺浴池"
+    ],
+    "bestTime": "清晨或黄昏",
+    "coverAsset": "",
+    "featured": true,
+    "graphAsset": "assets/data/roam/graphs/tbilisi.json",
+    "graphVersion": "roam-graph-v1",
+    "startAnchors": [
+      {
+        "id": "tbilisi-freedom-square",
+        "name": "自由广场",
+        "lat": 41.6934,
+        "lng": 44.8015,
+        "nodeId": 533
+      },
+      {
+        "id": "tbilisi-sioni-cathedral",
+        "name": "锡奥尼大教堂",
+        "lat": 41.6915,
+        "lng": 44.8065,
+        "nodeId": 665
+      },
+      {
+        "id": "tbilisi-anchiskhati",
+        "name": "安奇斯哈蒂教堂",
+        "lat": 41.6955,
+        "lng": 44.8065,
+        "nodeId": 146
+      }
+    ],
+    "curatedRoutes": []
+  },
+  {
+    "id": "hoi-an",
+    "name": "会安",
+    "englishName": "Hội An",
+    "country": "越南",
+    "countryCode": "VN",
+    "region": "广南 · 会安古镇",
+    "centerLat": 15.878,
+    "centerLng": 108.328,
+    "bbox": {
+      "south": 15.872,
+      "west": 108.32,
+      "north": 15.884,
+      "east": 108.336
+    },
+    "radiusM": 900,
+    "blurb": "沿着秋盆河边的黄墙老屋慢慢走，灯笼、裁缝铺和日本廊桥的木头香气会自己出现。",
+    "tags": [
+      "古镇",
+      "灯笼",
+      "河岸"
+    ],
+    "bestTime": "傍晚或清晨",
+    "coverAsset": "",
+    "featured": true,
+    "graphAsset": "assets/data/roam/graphs/hoi-an.json",
+    "graphVersion": "roam-graph-v1",
+    "startAnchors": [
+      {
+        "id": "hoi-an-japanese-bridge",
+        "name": "日本廊桥",
+        "lat": 15.8771,
+        "lng": 108.326,
+        "nodeId": 357
+      },
+      {
+        "id": "hoi-an-market",
+        "name": "会安市场",
+        "lat": 15.8775,
+        "lng": 108.329,
+        "nodeId": 241
+      },
+      {
+        "id": "hoi-an-tan-ky-house",
+        "name": "进记古宅",
+        "lat": 15.8775,
+        "lng": 108.3275,
+        "nodeId": 89
+      }
+    ],
+    "curatedRoutes": []
+  },
+  {
+    "id": "old-havana",
+    "name": "哈瓦那老城",
+    "englishName": "Old Havana",
+    "country": "古巴",
+    "countryCode": "CU",
+    "region": "哈瓦那 · 殖民老城",
+    "centerLat": 23.137,
+    "centerLng": -82.357,
+    "bbox": {
+      "south": 23.13,
+      "west": -82.366,
+      "north": 23.144,
+      "east": -82.348
+    },
+    "radiusM": 900,
+    "blurb": "穿过彩色骑楼和老爷车经过的广场，雪茄店、旧书店和阳台上的音乐声会一路跟着你。",
+    "tags": [
+      "殖民老城",
+      "广场",
+      "音乐"
+    ],
+    "bestTime": "清晨或傍晚",
+    "coverAsset": "",
+    "featured": true,
+    "graphAsset": "assets/data/roam/graphs/old-havana.json",
+    "graphVersion": "roam-graph-v1",
+    "startAnchors": [
+      {
+        "id": "old-havana-plaza-de-armas",
+        "name": "武器广场",
+        "lat": 23.1405,
+        "lng": -82.35,
+        "nodeId": 290
+      },
+      {
+        "id": "old-havana-plaza-vieja",
+        "name": "老广场",
+        "lat": 23.136,
+        "lng": -82.35,
+        "nodeId": 268
+      },
+      {
+        "id": "old-havana-capitolio",
+        "name": "国会大厦",
+        "lat": 23.135,
+        "lng": -82.3595,
+        "nodeId": 750
+      }
+    ],
+    "curatedRoutes": []
+  },
+  {
+    "id": "chefchaouen",
+    "name": "舍夫沙万",
+    "englishName": "Chefchaouen",
+    "country": "摩洛哥",
+    "countryCode": "MA",
+    "region": "蓝色麦地那 · 山城老巷",
+    "centerLat": 35.1685,
+    "centerLng": -5.268,
+    "bbox": {
+      "south": 35.161,
+      "west": -5.276,
+      "north": 35.176,
+      "east": -5.26
+    },
+    "radiusM": 900,
+    "blurb": "在蓝色墙面的小巷里转个弯，染坊、香料摊和山间的风会把你带到下一个台阶。",
+    "tags": [
+      "蓝色山城",
+      "老巷",
+      "手工艺"
+    ],
+    "bestTime": "上午或黄昏",
+    "coverAsset": "",
+    "featured": true,
+    "graphAsset": "assets/data/roam/graphs/chefchaouen.json",
+    "graphVersion": "roam-graph-v1",
+    "startAnchors": [
+      {
+        "id": "chefchaouen-plaza-uta-el-hammam",
+        "name": "乌塔·哈曼广场",
+        "lat": 35.1687,
+        "lng": -5.2635,
+        "nodeId": 157
+      },
+      {
+        "id": "chefchaouen-kasbah",
+        "name": "卡斯巴",
+        "lat": 35.1685,
+        "lng": -5.263,
+        "nodeId": 492
+      },
+      {
+        "id": "chefchaouen-spanish-mosque",
+        "name": "西班牙清真寺",
+        "lat": 35.1675,
+        "lng": -5.2605,
+        "nodeId": 481
+      }
+    ],
+    "curatedRoutes": []
+  },
+  {
+    "id": "bo-kaap",
+    "name": "波卡普",
+    "englishName": "Bo-Kaap",
+    "country": "南非",
+    "countryCode": "ZA",
+    "region": "开普敦 · 马来区彩色街屋",
+    "centerLat": -33.919,
+    "centerLng": 18.415,
+    "bbox": {
+      "south": -33.924,
+      "west": 18.408,
+      "north": -33.914,
+      "east": 18.422
+    },
+    "radiusM": 900,
+    "blurb": "沿着山坡上明黄、粉蓝和薄荷绿的街屋慢慢走，清真寺的宣礼声、香料店和桌山的风会陪你一段。",
+    "tags": [
+      "彩色街屋",
+      "山坡",
+      "马来区"
+    ],
+    "bestTime": "上午或傍晚",
+    "coverAsset": "",
+    "featured": true,
+    "graphAsset": "assets/data/roam/graphs/bo-kaap.json",
+    "graphVersion": "roam-graph-v1",
+    "startAnchors": [
+      {
+        "id": "bo-kaap-museum",
+        "name": "波卡普博物馆",
+        "lat": -33.9205,
+        "lng": 18.4145,
+        "nodeId": 201
+      },
+      {
+        "id": "bo-kaap-auwal-mosque",
+        "name": "奥瓦尔清真寺",
+        "lat": -33.921,
+        "lng": 18.415,
+        "nodeId": 119
+      },
+      {
+        "id": "bo-kaap-bree-street",
+        "name": "布里街",
+        "lat": -33.9185,
+        "lng": 18.4165,
+        "nodeId": 40
+      }
+    ],
+    "curatedRoutes": []
+  },
+  {
+    "id": "kanazawa",
+    "name": "金泽",
+    "englishName": "Kanazawa",
+    "country": "日本",
+    "countryCode": "JP",
+    "region": "东茶屋街 · 浅野川周边",
+    "centerLat": 36.572,
+    "centerLng": 136.668,
+    "bbox": {
+      "south": 36.566,
+      "west": 136.66,
+      "north": 36.578,
+      "east": 136.676
+    },
+    "radiusM": 900,
+    "blurb": "从东茶屋街的木格窗拐进浅野川边的石板路，金箔铺、和果子店和茶屋的灯火会自己出现。",
+    "tags": [
+      "茶屋街",
+      "浅野川",
+      "金箔"
+    ],
+    "bestTime": "清晨或傍晚",
+    "coverAsset": "",
+    "featured": true,
+    "graphAsset": "assets/data/roam/graphs/kanazawa.json",
+    "graphVersion": "roam-graph-v1",
+    "startAnchors": [
+      {
+        "id": "kanazawa-higashi-chaya",
+        "name": "东茶屋街",
+        "lat": 36.572,
+        "lng": 136.6665,
+        "nodeId": 82
+      },
+      {
+        "id": "kanazawa-kazuemachi",
+        "name": "主计町茶屋街",
+        "lat": 36.5705,
+        "lng": 136.665,
+        "nodeId": 85
+      },
+      {
+        "id": "kanazawa-omicho-market",
+        "name": "近江町市场",
+        "lat": 36.5715,
+        "lng": 136.6605,
+        "nodeId": 11
+      }
+    ],
+    "curatedRoutes": []
+  },
+  {
+    "id": "luang-prabang",
+    "name": "琅勃拉邦",
+    "englishName": "Luang Prabang",
+    "country": "老挝",
+    "countryCode": "LA",
+    "region": "湄公河与南康河之间的老城半岛",
+    "centerLat": 19.8875,
+    "centerLng": 102.137,
+    "bbox": {
+      "south": 19.88,
+      "west": 102.128,
+      "north": 19.895,
+      "east": 102.146
+    },
+    "radiusM": 900,
+    "blurb": "在两条河之间的老城半岛慢慢走，清晨的布施、寺庙屋檐和咖啡香会陪你转过每一个街角。",
+    "tags": [
+      "老城半岛",
+      "寺庙",
+      "河岸"
+    ],
+    "bestTime": "清晨或黄昏",
+    "coverAsset": "",
+    "featured": true,
+    "graphAsset": "assets/data/roam/graphs/luang-prabang.json",
+    "graphVersion": "roam-graph-v1",
+    "startAnchors": [
+      {
+        "id": "luang-prabang-mount-phousi",
+        "name": "普西山",
+        "lat": 19.8895,
+        "lng": 102.137,
+        "nodeId": 60
+      },
+      {
+        "id": "luang-prabang-royal-palace",
+        "name": "皇宫博物馆",
+        "lat": 19.8925,
+        "lng": 102.136,
+        "nodeId": 30
+      },
+      {
+        "id": "luang-prabang-wat-visoun",
+        "name": "维逊寺",
+        "lat": 19.886,
+        "lng": 102.1355,
+        "nodeId": 81
+      }
+    ],
+    "curatedRoutes": []
+  },
+  {
+    "id": "valparaiso",
+    "name": "瓦尔帕莱索",
+    "englishName": "Valparaíso",
+    "country": "智利",
+    "countryCode": "CL",
+    "region": "阿莱格雷山 · 彩色山坡巷道",
+    "centerLat": -33.046,
+    "centerLng": -71.614,
+    "bbox": {
+      "south": -33.054,
+      "west": -71.624,
+      "north": -33.038,
+      "east": -71.604
+    },
+    "radiusM": 900,
+    "blurb": "沿着山坡上的彩色铁皮屋和阶梯慢慢走，缆车、涂鸦墙和海风会把你带到下一个观景台。",
+    "tags": [
+      "彩色山坡",
+      "涂鸦",
+      "海风"
+    ],
+    "bestTime": "上午或黄昏",
+    "coverAsset": "",
+    "featured": true,
+    "graphAsset": "assets/data/roam/graphs/valparaiso.json",
+    "graphVersion": "roam-graph-v1",
+    "startAnchors": [
+      {
+        "id": "valparaiso-paseo-yugoslavo",
+        "name": "南斯拉夫步道",
+        "lat": -33.0445,
+        "lng": -71.6225,
+        "nodeId": 624
+      },
+      {
+        "id": "valparaiso-cerro-concepcion",
+        "name": "康塞普西翁山",
+        "lat": -33.046,
+        "lng": -71.621,
+        "nodeId": 265
+      },
+      {
+        "id": "valparaiso-la-sebastiana",
+        "name": "拉塞巴斯蒂亚纳",
+        "lat": -33.045,
+        "lng": -71.615,
+        "nodeId": 551
       }
     ],
     "curatedRoutes": []

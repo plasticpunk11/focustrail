@@ -16,17 +16,37 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('RoamRepository 运行时加载', () {
-    test('rootBundle 加载 places.json 与三张紧凑图并通过校验', () async {
+    test('rootBundle 加载 places.json 与十三张紧凑图并通过校验', () async {
       final RoamCatalog catalog = await RoamRepository().load();
       expect(catalog.places.map((RoamPlace p) => p.id).toList(), <String>[
         'paris',
         'kyoto',
         'gulangyu',
+        'matera',
+        'cesky-krumlov',
+        'tbilisi',
+        'hoi-an',
+        'old-havana',
+        'chefchaouen',
+        'bo-kaap',
+        'kanazawa',
+        'luang-prabang',
+        'valparaiso',
       ]);
       expect(catalog.graphs.keys.toSet(), <String>{
         'paris',
         'kyoto',
         'gulangyu',
+        'matera',
+        'cesky-krumlov',
+        'tbilisi',
+        'hoi-an',
+        'old-havana',
+        'chefchaouen',
+        'bo-kaap',
+        'kanazawa',
+        'luang-prabang',
+        'valparaiso',
       });
       expect(catalog.validate(), isEmpty);
       expect(catalog.placeById('paris')?.name, '巴黎');
@@ -65,8 +85,8 @@ void main() {
         placesRaw: placesRaw,
         graphsRaw: graphsRaw,
       );
-      expect(catalog.places, hasLength(3));
-      expect(catalog.graphs, hasLength(3));
+      expect(catalog.places, hasLength(13));
+      expect(catalog.graphs, hasLength(13));
     });
 
     test('缺少紧凑图直接失败', () {
@@ -136,7 +156,7 @@ void main() {
       );
     });
 
-    test('POI 距吸附边超过 35m 直接失败', () {
+    test('POI 距吸附边超过 50m 直接失败', () {
       final Map<String, dynamic> graph = _readJson(
         'assets/data/roam/graphs/paris.json',
       );
@@ -163,7 +183,7 @@ void main() {
           isA<RoamCatalogValidationException>().having(
             (RoamCatalogValidationException e) => e.errors.join('\n'),
             'errors',
-            contains('超过 35m'),
+            contains('超过 50m'),
           ),
         ),
       );
@@ -173,12 +193,20 @@ void main() {
       final Map<String, dynamic> graph = _readJson(
         'assets/data/roam/graphs/gulangyu.json',
       );
+      final List<dynamic> places = jsonDecode(placesRaw) as List<dynamic>;
+      final Map<String, dynamic> gulangyu = places
+          .cast<Map<String, dynamic>>()
+          .firstWhere((Map<String, dynamic> p) => p['id'] == 'gulangyu');
+      final List<dynamic> anchors = gulangyu['startAnchors'] as List<dynamic>;
+      final int anchorNodeId =
+          (anchors.first as Map<String, dynamic>)['nodeId'] as int;
       final List<dynamic> edges = graph['edges'] as List<dynamic>;
-      // 只保留一条与锚点 17 相连的边：其余节点全部孤立。
+      // 只保留一条与锚点相连的边：其余节点全部孤立。
       final Map<String, dynamic> firstEdge = edges
           .cast<Map<String, dynamic>>()
           .firstWhere(
-            (Map<String, dynamic> e) => e['from'] == 17 || e['to'] == 17,
+            (Map<String, dynamic> e) =>
+                e['from'] == anchorNodeId || e['to'] == anchorNodeId,
           );
       graph['edges'] = <dynamic>[firstEdge];
       final Set<int> keepNodes = <int>{
@@ -196,11 +224,6 @@ void main() {
           )
           .toList();
       graph['startNodeIds'] = keepNodes.toList();
-      final List<dynamic> places = jsonDecode(placesRaw) as List<dynamic>;
-      final Map<String, dynamic> gulangyu = places
-          .cast<Map<String, dynamic>>()
-          .firstWhere((Map<String, dynamic> p) => p['id'] == 'gulangyu');
-      final List<dynamic> anchors = gulangyu['startAnchors'] as List<dynamic>;
       gulangyu['startAnchors'] = <dynamic>[
         for (final dynamic a in anchors)
           if (keepNodes.contains((a as Map<String, dynamic>)['nodeId'])) a,
