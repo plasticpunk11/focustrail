@@ -150,7 +150,7 @@ void main() {
         engine.newlyHitMilestoneIndices(
           route: route,
           prevHitIndices: const <int>{0},
-          newWalkedMeters: 11199,
+          newWalkedMeters: route.milestones[1].km * 1000 - 1,
         ),
         <int>[1],
       );
@@ -158,7 +158,7 @@ void main() {
         engine.newlyHitMilestoneIndices(
           route: route,
           prevHitIndices: const <int>{0, 1},
-          newWalkedMeters: 18398,
+          newWalkedMeters: route.milestones[2].km * 1000 - 2,
         ),
         isEmpty,
       );
@@ -166,7 +166,7 @@ void main() {
         engine.newlyHitMilestoneIndices(
           route: route,
           prevHitIndices: const <int>{0, 1},
-          newWalkedMeters: 18399,
+          newWalkedMeters: route.milestones[2].km * 1000 - 1,
         ),
         <int>[2],
       );

@@ -26,7 +26,7 @@
 
 | 批次 | 状态 | 实测结果 / 剩余 |
 |---|---|---|
-| **B0** | ✅ 完成 | 4 条旧示意线清零：武功山、雨崩由 OSM relation 重建（A/terrarium），格底斯、库拉冈日无可靠真值连同覆盖层、封面、署名、地标、叙事、首页引用一并删除；9 条 ≥3km 跳跃段全部修复；34 条 `route-quality --offline` **0 FAIL / 0 WARN**（maxSeg 58m、比值 0.991–1.014、37222 点、1.65 MB）；`isDenseTrack` + `TrailCatalog.validate()` 几何硬校验已落地；`route-quality.mjs --offline` 已接入 `tools-ci.yml`；Web 数据/索引/版本戳已同步。 |
+| **B0** | ✅ 完成 | 4 条旧示意线清零：武功山、雨崩由 OSM relation 重建（A/terrarium），格底斯、库拉冈日无可靠真值连同覆盖层、封面、署名、地标、叙事、首页引用一并删除；9 条 ≥3km 跳跃段全部修复；34 条 `route-quality --offline` **0 FAIL / 0 WARN**（maxSeg 58m、比值 0.991–1.014、37222 点、1.65 MB）；`isDenseTrack` + `TrailCatalog.validate()` 几何硬校验已落地；`route-quality.mjs --offline` 已接入 `tools-ci.yml`；Web 数据/索引/版本戳已同步；9 处旧断言与 2 张海拔剖面 Windows golden（武功山/雨崩 DEM 变更属预期视觉变化）已对齐，由 GitHub Actions 云端全量复验。 |
 | **B1** | 🟡 工具就位，真值升级待做 | ✅ `route-ingest.mjs`、`import-gpx.mjs`、GCJ-02 偏移守卫、7 项合成 fixture 单测（已接 `tools-ci.yml`），`route-ingest --check` 与 B0 全库一致；⬜ 25 条 BRouter 单源路线升级为 OSM relation / 官方 GPX + 统一 terrarium DEM、8 条新路线真值预检。 |
 | **B2** | ⬜ 未开始 | 前 10 条新路线入库（含至少 1 条 `pro` 恢复三档权益）。 |
 | **B3** | ⬜ 未开始 | 后 10 条新路线入库。 |
