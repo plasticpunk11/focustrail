@@ -1,6 +1,6 @@
 # 新增 20 条全球徒步路线 · 现状诊断与执行计划
 
-> 日期：2026-12-28　基线：`de6e01a5`（工作区）　状态：**B0–B4 已执行并收口（54 条）；B1 旧路线升 A 与 B5 发布前验收待执行**（2026-12-28 更新）
+> 日期：2026-12-28　基线：`f2831e3`（已合并 `master`）　状态：**B0–B4 已执行并收口（54 条，已合并 master）；B1 旧路线升 A 与 B5 发布前验收待执行**（2026-12-29 更新）
 > 范围：**先修现有 4 条示意折线与 9 条含 ≥3km 跳跃段的路线，再新增 20 条全球路线**（用户已确认）。
 > 已确认口径：一日 + 多日混合；全球均衡、非欧美优先（含中国）；每条新路线必须有**可交叉验证的真值**，拿不到即用备用池替换（不硬上、不降级标注）；封面接受 CC 授权图（登记署名）；**增加 `provenance/quality` 可选字段**；4 条旧示意路线**能替换就替换，不能替换就删除**（最终 52–56 条）。
 > 相关：[地图检查.md](地图检查.md)（核对 SOP）、[contracts/data-schema.md](contracts/data-schema.md)（内容 JSON）、[contracts/web-data-sync.md](contracts/web-data-sync.md)、[contracts/trail-map.md](contracts/trail-map.md)、[decisions/0004-trailmap-native-only.md](decisions/0004-trailmap-native-only.md)、[../tools/README.md](../tools/README.md)。

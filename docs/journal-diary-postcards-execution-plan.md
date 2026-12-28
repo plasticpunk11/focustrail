@@ -1,6 +1,6 @@
 # 旅记 · 日记本 / 明信片 / 三分区切换 · 执行计划
 
-> 状态：**已评审定稿，按 B0–B7 执行中（2026-12-28）**
+> 状态：**B0–B7 已实施并合并 `master`（2026-12-29）**；后续成就改版与人工走查见 [§10](#10-风险与待确认) / [§12](#12-文档同步清单)
 > 日期：2026-12-28
 > 视觉原型：[`design-demo/journal-notebook-demo.html`](../design-demo/journal-notebook-demo.html)（JOURNAL 05）
 > 评审依据：[`docs/review/journal-notebook-demo-review-2026-12-28.md`](review/journal-notebook-demo-review-2026-12-28.md)

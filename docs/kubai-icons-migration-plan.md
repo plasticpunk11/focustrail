@@ -1,6 +1,6 @@
 # FocusTrail 图标库全面迁移至 Kubai Icons · 第一性原理分析与执行计划
 
-> 创建日期：2026-12-28。状态：**B0–B4 代码与文档已实施**；golden 基准更新、Chrome 热重载走查与 CI 全量构建按仓库轻量本地策略另行收口。决策见 [ADR-0013](decisions/0013-kubai-icons-migration.md)。
+> 创建日期：2026-12-28。状态：**B0–B4 代码、文档与 16 张 Windows golden 基准已实施并合并 `master`**；Chrome 热重载点击动效人工走查待完成。决策见 [ADR-0013](decisions/0013-kubai-icons-migration.md)。（2026-12-29 更新）
 > 适用对象：`focustrail_flutter/`（产品功能真源）；`web/` 在 Flutter v1 冻结期只跟随数据，不纳入本计划。
 > 决策依据：官网 https://icons.kubai.design/、Flutter 包文档 https://icons.kubai.design/docs/flutter/、官方 skill https://icons.kubai.design/skill/，以及本仓库 `DesignTokens` / `MotionTokens` / `travel-journal-design.md`。
 
