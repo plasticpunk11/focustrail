@@ -10,5 +10,6 @@
   `overlay_presentation.dart`（呈现态 scope）。
 - `notifications/`：`notification_service*.dart`（IO/Web 条件导出）与 `notification_providers.dart`。
 - `l10n/`：`focus_tag_label.dart`（内置标签文案适配）。
+- `social/`：`social_launcher.dart`（社交平台外跳：App/Universal Link → Web 兜底）、`social_keywords_loader.dart`（加载 `assets/data/social_keywords.json`）。
 
 跨 feature 复用时从这里 import；`features/*` 之间仍然禁止互相 import。

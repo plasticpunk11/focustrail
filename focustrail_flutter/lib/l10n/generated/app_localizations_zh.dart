@@ -4554,6 +4554,54 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get journalPostcardToSelf => '未来的自己';
+
+  @override
+  String get exploreSceneryButton => '看实景';
+
+  @override
+  String get exploreScenerySheetTitle => '看看当地实景';
+
+  @override
+  String exploreScenerySheetSubtitle(String name) {
+    return '选择平台，看看「$name」的当地景色';
+  }
+
+  @override
+  String exploreScenerySearchHint(String keyword) {
+    return '搜索“$keyword”';
+  }
+
+  @override
+  String exploreSceneryHashtagHint(String tag) {
+    return '话题 #$tag';
+  }
+
+  @override
+  String get exploreSceneryCopyAction => '复制关键词';
+
+  @override
+  String get exploreSceneryKeywordCopied => '已复制关键词';
+
+  @override
+  String get exploreSceneryLaunchFailed => '已复制关键词，可粘贴到 App 搜索';
+
+  @override
+  String get socialPlatformXiaohongshu => '小红书';
+
+  @override
+  String get socialPlatformDouyin => '抖音';
+
+  @override
+  String get socialPlatformBilibili => '哔哩哔哩';
+
+  @override
+  String get socialPlatformInstagram => 'Instagram';
+
+  @override
+  String get socialPlatformTiktok => 'TikTok';
+
+  @override
+  String get socialPlatformYoutube => 'YouTube';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -9106,6 +9154,54 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get journalPostcardToSelf => '未來的自己';
+
+  @override
+  String get exploreSceneryButton => '看實景';
+
+  @override
+  String get exploreScenerySheetTitle => '看看當地實景';
+
+  @override
+  String exploreScenerySheetSubtitle(String name) {
+    return '選擇平台，看看「$name」的當地景色';
+  }
+
+  @override
+  String exploreScenerySearchHint(String keyword) {
+    return '搜尋「$keyword」';
+  }
+
+  @override
+  String exploreSceneryHashtagHint(String tag) {
+    return '話題 #$tag';
+  }
+
+  @override
+  String get exploreSceneryCopyAction => '複製關鍵詞';
+
+  @override
+  String get exploreSceneryKeywordCopied => '已複製關鍵詞';
+
+  @override
+  String get exploreSceneryLaunchFailed => '已複製關鍵詞，可貼上到 App 搜尋';
+
+  @override
+  String get socialPlatformXiaohongshu => '小紅書';
+
+  @override
+  String get socialPlatformDouyin => '抖音';
+
+  @override
+  String get socialPlatformBilibili => '嗶哩嗶哩';
+
+  @override
+  String get socialPlatformInstagram => 'Instagram';
+
+  @override
+  String get socialPlatformTiktok => 'TikTok';
+
+  @override
+  String get socialPlatformYoutube => 'YouTube';
 }
 
 /// The translations for Chinese (`zh_XA`).
@@ -13680,4 +13776,52 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get journalPostcardToSelf => '⟦未来的自己··⟧';
+
+  @override
+  String get exploreSceneryButton => '⟦看实景·⟧';
+
+  @override
+  String get exploreScenerySheetTitle => '⟦看看当地实景··⟧';
+
+  @override
+  String exploreScenerySheetSubtitle(String name) {
+    return '⟦选择平台，看看「$name」的当地景色·······⟧';
+  }
+
+  @override
+  String exploreScenerySearchHint(String keyword) {
+    return '⟦搜索“$keyword”·····⟧';
+  }
+
+  @override
+  String exploreSceneryHashtagHint(String tag) {
+    return '⟦话题 #$tag···⟧';
+  }
+
+  @override
+  String get exploreSceneryCopyAction => '⟦复制关键词··⟧';
+
+  @override
+  String get exploreSceneryKeywordCopied => '⟦已复制关键词··⟧';
+
+  @override
+  String get exploreSceneryLaunchFailed => '⟦已复制关键词，可粘贴到 Ápp 搜索······⟧';
+
+  @override
+  String get socialPlatformXiaohongshu => '⟦小红书·⟧';
+
+  @override
+  String get socialPlatformDouyin => '⟦抖音·⟧';
+
+  @override
+  String get socialPlatformBilibili => '⟦哔哩哔哩·⟧';
+
+  @override
+  String get socialPlatformInstagram => '⟦Íñštágrám···⟧';
+
+  @override
+  String get socialPlatformTiktok => '⟦TíkTók··⟧';
+
+  @override
+  String get socialPlatformYoutube => '⟦ÝóúTúbé··⟧';
 }

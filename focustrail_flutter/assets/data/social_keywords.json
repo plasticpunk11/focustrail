@@ -1,0 +1,296 @@
+{
+  "version": 1,
+  "routes": {
+    "wugongshan-classic": {
+      "zh": "武功山 徒步",
+      "en": "Wugongshan hiking",
+      "hashtag": "wugongshan"
+    },
+    "xiangshan-loop": {
+      "zh": "香八拉 徒步",
+      "en": "Xiangshan Badachu hike",
+      "hashtag": "xiangshan"
+    },
+    "yubeng-trek": {
+      "zh": "雨崩 徒步",
+      "en": "Yubeng trek",
+      "hashtag": "yubeng"
+    },
+    "kailash-kora": {
+      "zh": "冈仁波齐 转山",
+      "en": "Mount Kailash kora",
+      "hashtag": "kailash"
+    },
+    "kumano-nakahechi": {
+      "zh": "熊野古道 中边路",
+      "en": "Kumano Kodo Nakahechi",
+      "ja": "熊野古道 中辺路",
+      "hashtag": "kumanokodo"
+    },
+    "nakasendo": {
+      "zh": "中山道 马笼宿 妻笼宿",
+      "en": "Nakasendo Magome Tsumago",
+      "ja": "中山道 馬籠宿 妻籠宿",
+      "hashtag": "nakasendo"
+    },
+    "fuji-yoshida": {
+      "zh": "富士山 吉田线",
+      "en": "Mount Fuji Yoshida Trail",
+      "ja": "富士山 吉田ルート",
+      "hashtag": "mountfuji"
+    },
+    "tiger-leaping-gorge": {
+      "zh": "虎跳峡 高路 徒步",
+      "en": "Tiger Leaping Gorge trek",
+      "hashtag": "tigerleapinggorge"
+    },
+    "everest-ebc": {
+      "zh": "珠峰大本营 徒步",
+      "en": "Everest Base Camp trek",
+      "hashtag": "everestbasecamp"
+    },
+    "huangshan": {
+      "zh": "黄山 徒步",
+      "en": "Huangshan hiking",
+      "hashtag": "huangshan"
+    },
+    "laugavegur": {
+      "zh": "冰岛 劳加维格 徒步",
+      "en": "Laugavegur trail Iceland",
+      "hashtag": "laugavegur"
+    },
+    "tour-du-mont-blanc": {
+      "zh": "环勃朗峰 TMB 徒步",
+      "en": "Tour du Mont Blanc",
+      "hashtag": "tourdumontblanc"
+    },
+    "alta-via-1": {
+      "zh": "多洛米蒂 高路一号",
+      "en": "Alta Via 1 Dolomites",
+      "hashtag": "altavia1"
+    },
+    "west-highland-way": {
+      "zh": "苏格兰 西高地之路",
+      "en": "West Highland Way Scotland",
+      "hashtag": "westhighlandway"
+    },
+    "camino-frances": {
+      "zh": "法国之路 朝圣",
+      "en": "Camino Frances",
+      "hashtag": "caminofrances"
+    },
+    "tre-cime": {
+      "zh": "三峰山 多洛米蒂",
+      "en": "Tre Cime di Lavaredo",
+      "hashtag": "trecime"
+    },
+    "cinque-terre": {
+      "zh": "五渔村 徒步",
+      "en": "Cinque Terre hiking",
+      "hashtag": "cinqueterre"
+    },
+    "mist-trail": {
+      "zh": "优胜美地 迷雾瀑布",
+      "en": "Yosemite Mist Trail",
+      "hashtag": "yosemite"
+    },
+    "south-kaibab": {
+      "zh": "大峡谷 南凯巴布",
+      "en": "Grand Canyon South Kaibab",
+      "hashtag": "grandcanyon"
+    },
+    "zion-narrows": {
+      "zh": "锡安 河床峡谷",
+      "en": "Zion Narrows hike",
+      "hashtag": "zionnationalpark"
+    },
+    "kalalau-trail": {
+      "zh": "纳帕利海岸 步道",
+      "en": "Kalalau Trail Kauai",
+      "hashtag": "kalalautrail"
+    },
+    "bryce-queens-garden": {
+      "zh": "布莱斯峡谷 女王花园",
+      "en": "Bryce Canyon Queens Garden",
+      "hashtag": "brycecanyon"
+    },
+    "inca-trail": {
+      "zh": "印加古道 马丘比丘",
+      "en": "Inca Trail Machu Picchu",
+      "hashtag": "incatrail"
+    },
+    "w-trek": {
+      "zh": "百内国家公园 W线",
+      "en": "Torres del Paine W Trek",
+      "hashtag": "torresdelpaine"
+    },
+    "fitz-roy": {
+      "zh": "菲茨罗伊峰 三湖",
+      "en": "Fitz Roy Laguna de los Tres",
+      "hashtag": "fitzroy"
+    },
+    "santa-cruz-trek": {
+      "zh": "圣克鲁斯 徒步 秘鲁",
+      "en": "Santa Cruz Trek Peru",
+      "hashtag": "santacruztrek"
+    },
+    "kilimanjaro-machame": {
+      "zh": "乞力马扎罗 马查梅线",
+      "en": "Kilimanjaro Machame Route",
+      "hashtag": "kilimanjaro"
+    },
+    "table-mountain": {
+      "zh": "桌山 普拉特克利普峡谷",
+      "en": "Table Mountain Platteklip Gorge",
+      "hashtag": "tablemountain"
+    },
+    "mount-toubkal": {
+      "zh": "图卜卡勒山 登顶",
+      "en": "Mount Toubkal Morocco",
+      "hashtag": "toubkal"
+    },
+    "milford-track": {
+      "zh": "米尔福德步道 新西兰",
+      "en": "Milford Track New Zealand",
+      "hashtag": "milfordtrack"
+    },
+    "overland-track": {
+      "zh": "塔斯马尼亚 跨陆步道",
+      "en": "Overland Track Tasmania",
+      "hashtag": "overlandtrack"
+    },
+    "tongariro-crossing": {
+      "zh": "汤加里罗 高山穿越",
+      "en": "Tongariro Alpine Crossing",
+      "hashtag": "tongariro"
+    },
+    "larapinta-trail": {
+      "zh": "拉拉平塔步道",
+      "en": "Larapinta Trail",
+      "hashtag": "larapinta"
+    },
+    "great-ocean-walk": {
+      "zh": "大洋路步道",
+      "en": "Great Ocean Walk",
+      "hashtag": "greatoceanwalk"
+    },
+    "maclehose-sec2": {
+      "zh": "麦理浩径 第二段 徒步",
+      "en": "MacLehose Trail Section 2",
+      "hashtag": "maclehosetrail"
+    },
+    "yushan-main-peak": {
+      "zh": "玉山主峰 步道",
+      "en": "Yushan Main Peak Trail",
+      "hashtag": "yushan"
+    },
+    "jeju-olle-7": {
+      "zh": "济州偶来小路 第7段",
+      "en": "Jeju Olle Trail Route 7",
+      "hashtag": "jejuolle"
+    },
+    "rinjani-sembalun": {
+      "zh": "林贾尼火山 Sembalun",
+      "en": "Mount Rinjani Sembalun",
+      "hashtag": "rinjani"
+    },
+    "huayhuash-circuit": {
+      "zh": "胡瓦伊胡阿什 环线",
+      "en": "Huayhuash Circuit",
+      "hashtag": "huayhuash"
+    },
+    "routeburn-track": {
+      "zh": "罗特本步道 新西兰",
+      "en": "Routeburn Track New Zealand",
+      "hashtag": "routeburn"
+    },
+    "madeira-pr1": {
+      "zh": "马德拉 PR1 峰顶步道",
+      "en": "Madeira PR1 Pico do Areeiro",
+      "hashtag": "madeira"
+    },
+    "samaria-gorge": {
+      "zh": "萨马利亚峡谷 克里特",
+      "en": "Samaria Gorge Crete",
+      "hashtag": "samariagorge"
+    },
+    "fimmvorduhals": {
+      "zh": "菲姆沃罗豪尔斯 徒步",
+      "en": "Fimmvorduhals Trail Iceland",
+      "hashtag": "fimmvorduhals"
+    },
+    "drakensberg-traverse": {
+      "zh": "德拉肯斯堡 高原穿越",
+      "en": "Drakensberg Traverse",
+      "hashtag": "drakensberg"
+    },
+    "kepler-track": {
+      "zh": "开普勒步道 新西兰",
+      "en": "Kepler Track New Zealand",
+      "hashtag": "keplertrack"
+    },
+    "rockwall-trail": {
+      "zh": "岩石墙步道 加拿大",
+      "en": "Rockwall Trail Canada",
+      "hashtag": "rockwalltrail"
+    },
+    "west-coast-trail": {
+      "zh": "西海岸步道 加拿大",
+      "en": "West Coast Trail Canada",
+      "hashtag": "westcoasttrail"
+    },
+    "skyline-jasper": {
+      "zh": "贾斯珀 天际线步道",
+      "en": "Skyline Trail Jasper",
+      "hashtag": "jasper"
+    },
+    "cascade-pass": {
+      "zh": "瀑布关步道 华盛顿",
+      "en": "Cascade Pass Trail Washington",
+      "hashtag": "cascadepass"
+    },
+    "angels-landing": {
+      "zh": "天使降临峰 锡安",
+      "en": "Angels Landing Zion",
+      "hashtag": "angelslanding"
+    },
+    "sentiero-dei": {
+      "zh": "众神之路 阿马尔菲",
+      "en": "Sentiero degli Dei",
+      "hashtag": "sentierodeidei"
+    },
+    "quiraing": {
+      "zh": "奎拉因环线 天空岛",
+      "en": "Quiraing Loop Isle of Skye",
+      "hashtag": "quiraing"
+    },
+    "hadrians-wall": {
+      "zh": "哈德良长城步道",
+      "en": "Hadrians Wall Path",
+      "hashtag": "hadrianswalls"
+    },
+    "kings-canyon": {
+      "zh": "帝王谷环线 澳大利亚",
+      "en": "Kings Canyon Rim Walk",
+      "hashtag": "kingscanyon"
+    }
+  },
+  "places": {
+    "paris": {
+      "zh": "巴黎 街景 漫步",
+      "en": "Paris walking tour",
+      "hashtag": "paris"
+    },
+    "kyoto": {
+      "zh": "京都 祇园 东山 漫步",
+      "en": "Kyoto Gion Higashiyama walk",
+      "ja": "京都 祇園 東山 散歩",
+      "hashtag": "kyoto"
+    },
+    "gulangyu": {
+      "zh": "鼓浪屿 漫步",
+      "en": "Gulangyu Island Xiamen",
+      "hashtag": "gulangyu"
+    }
+  }
+}

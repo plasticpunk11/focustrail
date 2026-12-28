@@ -1387,5 +1387,19 @@
   "journalPostcardStampTrip": "行程",
   "journalPostcardStampPassBy": "通過",
   "journalPostcardToLabel": "To",
-  "journalPostcardToSelf": "未来の自分"
+  "journalPostcardToSelf": "未来の自分",
+  "exploreSceneryButton": "実景を見る",
+  "exploreScenerySheetTitle": "現地の実景を見る",
+  "exploreScenerySheetSubtitle": "プラットフォームを選んで「{name}」の現地の景色を見る",
+  "exploreScenerySearchHint": "「{keyword}」で検索",
+  "exploreSceneryHashtagHint": "ハッシュタグ #{tag}",
+  "exploreSceneryCopyAction": "キーワードをコピー",
+  "exploreSceneryKeywordCopied": "キーワードをコピーしました",
+  "exploreSceneryLaunchFailed": "キーワードをコピーしました。アプリに貼り付けて検索できます",
+  "socialPlatformXiaohongshu": "小紅書",
+  "socialPlatformDouyin": "抖音",
+  "socialPlatformBilibili": "ビリビリ",
+  "socialPlatformInstagram": "Instagram",
+  "socialPlatformTiktok": "TikTok",
+  "socialPlatformYoutube": "YouTube"
 }

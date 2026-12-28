@@ -1835,5 +1835,22 @@
   "journalPostcardStampTrip": "行程",
   "journalPostcardStampPassBy": "路过",
   "journalPostcardToLabel": "To",
-  "journalPostcardToSelf": "未来的自己"
+  "journalPostcardToSelf": "未来的自己",
+  "exploreSceneryButton": "看实景",
+  "exploreScenerySheetTitle": "看看当地实景",
+  "exploreScenerySheetSubtitle": "选择平台，看看「{name}」的当地景色",
+  "@exploreScenerySheetSubtitle": {"placeholders":{"name":{"type":"String"}}},
+  "exploreScenerySearchHint": "搜索“{keyword}”",
+  "@exploreScenerySearchHint": {"placeholders":{"keyword":{"type":"String"}}},
+  "exploreSceneryHashtagHint": "话题 #{tag}",
+  "@exploreSceneryHashtagHint": {"placeholders":{"tag":{"type":"String"}}},
+  "exploreSceneryCopyAction": "复制关键词",
+  "exploreSceneryKeywordCopied": "已复制关键词",
+  "exploreSceneryLaunchFailed": "已复制关键词，可粘贴到 App 搜索",
+  "socialPlatformXiaohongshu": "小红书",
+  "socialPlatformDouyin": "抖音",
+  "socialPlatformBilibili": "哔哩哔哩",
+  "socialPlatformInstagram": "Instagram",
+  "socialPlatformTiktok": "TikTok",
+  "socialPlatformYoutube": "YouTube"
 }

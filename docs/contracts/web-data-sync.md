@@ -13,7 +13,7 @@
 | （无同名文件） | `achievements.json` | — | 已删除（B2；无代码引用） |
 | （无同名文件） | `encounters.json` | — | 已删除（B2；无代码引用） |
 | （无同名文件） | `planet-tiles.json` | 不在同步列表 | web-only；仍被 `web/lib/map-style.ts`、`gen-assets.mjs`、`gen-explore-prototype.mjs` 引用，**保留并纳入契约** |
-| `content_meta.json`、`dayparts.json`、`focus_tags.json`、`narrative_generic.json`、`route_search_index.json`、`l10n/<locale>/` | — | 不同步 | Flutter 专用 |
+| `content_meta.json`、`dayparts.json`、`focus_tags.json`、`narrative_generic.json`、`route_search_index.json`、`social_keywords.json`、`l10n/<locale>/` | — | 不同步 | Flutter 专用 |
 
 - 同步脚本：`web/scripts/sync-data.mjs` 复制 3 个文件（`routes`、`trail_landmarks`、`narrative_segments`），并校验 routes 非空/id 唯一/坐标/里程碑升序/终点匹配/封面，landmarks 引用路线/坐标/预设结构/`routeShortPlaceLabels` 值。
 - 触发：`web/package.json` 的 `prebuild` 依次跑 `sync-data`、`gen-assets`、`gen-fonts`、`gen-og`、`copy-worker`、`copy-audio`；CI 由 `web-ci.yml` 校验。

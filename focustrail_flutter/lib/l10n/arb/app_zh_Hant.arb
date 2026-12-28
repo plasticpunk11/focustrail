@@ -1387,5 +1387,19 @@
   "journalPostcardStampTrip": "行程",
   "journalPostcardStampPassBy": "路過",
   "journalPostcardToLabel": "To",
-  "journalPostcardToSelf": "未來的自己"
+  "journalPostcardToSelf": "未來的自己",
+  "exploreSceneryButton": "看實景",
+  "exploreScenerySheetTitle": "看看當地實景",
+  "exploreScenerySheetSubtitle": "選擇平台，看看「{name}」的當地景色",
+  "exploreScenerySearchHint": "搜尋「{keyword}」",
+  "exploreSceneryHashtagHint": "話題 #{tag}",
+  "exploreSceneryCopyAction": "複製關鍵詞",
+  "exploreSceneryKeywordCopied": "已複製關鍵詞",
+  "exploreSceneryLaunchFailed": "已複製關鍵詞，可貼上到 App 搜尋",
+  "socialPlatformXiaohongshu": "小紅書",
+  "socialPlatformDouyin": "抖音",
+  "socialPlatformBilibili": "嗶哩嗶哩",
+  "socialPlatformInstagram": "Instagram",
+  "socialPlatformTiktok": "TikTok",
+  "socialPlatformYoutube": "YouTube"
 }

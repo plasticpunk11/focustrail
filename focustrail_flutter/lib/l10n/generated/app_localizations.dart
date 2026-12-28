@@ -7759,6 +7759,90 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'未来的自己'**
   String get journalPostcardToSelf;
+
+  /// No description provided for @exploreSceneryButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'看实景'**
+  String get exploreSceneryButton;
+
+  /// No description provided for @exploreScenerySheetTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'看看当地实景'**
+  String get exploreScenerySheetTitle;
+
+  /// No description provided for @exploreScenerySheetSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择平台，看看「{name}」的当地景色'**
+  String exploreScenerySheetSubtitle(String name);
+
+  /// No description provided for @exploreScenerySearchHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'搜索“{keyword}”'**
+  String exploreScenerySearchHint(String keyword);
+
+  /// No description provided for @exploreSceneryHashtagHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'话题 #{tag}'**
+  String exploreSceneryHashtagHint(String tag);
+
+  /// No description provided for @exploreSceneryCopyAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'复制关键词'**
+  String get exploreSceneryCopyAction;
+
+  /// No description provided for @exploreSceneryKeywordCopied.
+  ///
+  /// In zh, this message translates to:
+  /// **'已复制关键词'**
+  String get exploreSceneryKeywordCopied;
+
+  /// No description provided for @exploreSceneryLaunchFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'已复制关键词，可粘贴到 App 搜索'**
+  String get exploreSceneryLaunchFailed;
+
+  /// No description provided for @socialPlatformXiaohongshu.
+  ///
+  /// In zh, this message translates to:
+  /// **'小红书'**
+  String get socialPlatformXiaohongshu;
+
+  /// No description provided for @socialPlatformDouyin.
+  ///
+  /// In zh, this message translates to:
+  /// **'抖音'**
+  String get socialPlatformDouyin;
+
+  /// No description provided for @socialPlatformBilibili.
+  ///
+  /// In zh, this message translates to:
+  /// **'哔哩哔哩'**
+  String get socialPlatformBilibili;
+
+  /// No description provided for @socialPlatformInstagram.
+  ///
+  /// In zh, this message translates to:
+  /// **'Instagram'**
+  String get socialPlatformInstagram;
+
+  /// No description provided for @socialPlatformTiktok.
+  ///
+  /// In zh, this message translates to:
+  /// **'TikTok'**
+  String get socialPlatformTiktok;
+
+  /// No description provided for @socialPlatformYoutube.
+  ///
+  /// In zh, this message translates to:
+  /// **'YouTube'**
+  String get socialPlatformYoutube;
 }
 
 class _AppLocalizationsDelegate
