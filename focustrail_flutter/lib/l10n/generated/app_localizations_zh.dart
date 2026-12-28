@@ -4040,6 +4040,192 @@ class AppLocalizationsZh extends AppLocalizations {
   String get roamPlaceGulangyuBestTime => '上午或傍晚';
 
   @override
+  String get roamPlaceMateraName => '马泰拉';
+
+  @override
+  String get roamPlaceMateraEnglishName => 'Matera';
+
+  @override
+  String get roamPlaceMateraRegion => '巴西利卡塔 · 萨西石窟老城';
+
+  @override
+  String get roamPlaceMateraBlurb => '沿着石窟老城的石巷慢慢走，窑洞屋檐、石阶和晾晒的亚麻布会自己出现。';
+
+  @override
+  String get roamPlaceMateraTags => '石窟老城 · 石巷 · 世界遗产';
+
+  @override
+  String get roamPlaceMateraBestTime => '清晨或黄昏';
+
+  @override
+  String get roamPlaceCeskyKrumlovName => '克鲁姆洛夫';
+
+  @override
+  String get roamPlaceCeskyKrumlovEnglishName => 'Český Krumlov';
+
+  @override
+  String get roamPlaceCeskyKrumlovRegion => '南波希米亚 · 伏尔塔瓦河谷老城';
+
+  @override
+  String get roamPlaceCeskyKrumlovBlurb =>
+      '沿着伏尔塔瓦河拐进红屋顶下的石板巷，城堡的影子、河湾和面包房的香气一路跟着你。';
+
+  @override
+  String get roamPlaceCeskyKrumlovTags => '河谷老城 · 红屋顶 · 石板巷';
+
+  @override
+  String get roamPlaceCeskyKrumlovBestTime => '清晨或傍晚';
+
+  @override
+  String get roamPlaceTbilisiName => '第比利斯';
+
+  @override
+  String get roamPlaceTbilisiEnglishName => 'Tbilisi';
+
+  @override
+  String get roamPlaceTbilisiRegion => '老城 · 阿巴诺图巴尼与索洛拉基';
+
+  @override
+  String get roamPlaceTbilisiBlurb => '从硫磺浴池的圆顶拐进老城木阳台之间，教堂钟声、葡萄藤和山城的炊烟会陪你走一段。';
+
+  @override
+  String get roamPlaceTbilisiTags => '老城 · 木阳台 · 硫磺浴池';
+
+  @override
+  String get roamPlaceTbilisiBestTime => '清晨或黄昏';
+
+  @override
+  String get roamPlaceHoiAnName => '会安';
+
+  @override
+  String get roamPlaceHoiAnEnglishName => 'Hội An';
+
+  @override
+  String get roamPlaceHoiAnRegion => '广南 · 会安古镇';
+
+  @override
+  String get roamPlaceHoiAnBlurb => '沿着秋盆河边的黄墙老屋慢慢走，灯笼、裁缝铺和日本廊桥的木头香气会自己出现。';
+
+  @override
+  String get roamPlaceHoiAnTags => '古镇 · 灯笼 · 河岸';
+
+  @override
+  String get roamPlaceHoiAnBestTime => '傍晚或清晨';
+
+  @override
+  String get roamPlaceOldHavanaName => '哈瓦那老城';
+
+  @override
+  String get roamPlaceOldHavanaEnglishName => 'Old Havana';
+
+  @override
+  String get roamPlaceOldHavanaRegion => '哈瓦那 · 殖民老城';
+
+  @override
+  String get roamPlaceOldHavanaBlurb =>
+      '穿过彩色骑楼和老爷车经过的广场，雪茄店、旧书店和阳台上的音乐声会一路跟着你。';
+
+  @override
+  String get roamPlaceOldHavanaTags => '殖民老城 · 广场 · 音乐';
+
+  @override
+  String get roamPlaceOldHavanaBestTime => '清晨或傍晚';
+
+  @override
+  String get roamPlaceChefchaouenName => '舍夫沙万';
+
+  @override
+  String get roamPlaceChefchaouenEnglishName => 'Chefchaouen';
+
+  @override
+  String get roamPlaceChefchaouenRegion => '蓝色麦地那 · 山城老巷';
+
+  @override
+  String get roamPlaceChefchaouenBlurb => '在蓝色墙面的小巷里转个弯，染坊、香料摊和山间的风会把你带到下一个台阶。';
+
+  @override
+  String get roamPlaceChefchaouenTags => '蓝色山城 · 老巷 · 手工艺';
+
+  @override
+  String get roamPlaceChefchaouenBestTime => '上午或黄昏';
+
+  @override
+  String get roamPlaceBoKaapName => '波卡普';
+
+  @override
+  String get roamPlaceBoKaapEnglishName => 'Bo-Kaap';
+
+  @override
+  String get roamPlaceBoKaapRegion => '开普敦 · 马来区彩色街屋';
+
+  @override
+  String get roamPlaceBoKaapBlurb =>
+      '沿着山坡上明黄、粉蓝和薄荷绿的街屋慢慢走，清真寺的宣礼声、香料店和桌山的风会陪你一段。';
+
+  @override
+  String get roamPlaceBoKaapTags => '彩色街屋 · 山坡 · 马来区';
+
+  @override
+  String get roamPlaceBoKaapBestTime => '上午或傍晚';
+
+  @override
+  String get roamPlaceKanazawaName => '金泽';
+
+  @override
+  String get roamPlaceKanazawaEnglishName => 'Kanazawa';
+
+  @override
+  String get roamPlaceKanazawaRegion => '东茶屋街 · 浅野川周边';
+
+  @override
+  String get roamPlaceKanazawaBlurb =>
+      '从东茶屋街的木格窗拐进浅野川边的石板路，金箔铺、和果子店和茶屋的灯火会自己出现。';
+
+  @override
+  String get roamPlaceKanazawaTags => '茶屋街 · 浅野川 · 金箔';
+
+  @override
+  String get roamPlaceKanazawaBestTime => '清晨或傍晚';
+
+  @override
+  String get roamPlaceLuangPrabangName => '琅勃拉邦';
+
+  @override
+  String get roamPlaceLuangPrabangEnglishName => 'Luang Prabang';
+
+  @override
+  String get roamPlaceLuangPrabangRegion => '湄公河与南康河之间的老城半岛';
+
+  @override
+  String get roamPlaceLuangPrabangBlurb =>
+      '在两条河之间的老城半岛慢慢走，清晨的布施、寺庙屋檐和咖啡香会陪你转过每一个街角。';
+
+  @override
+  String get roamPlaceLuangPrabangTags => '老城半岛 · 寺庙 · 河岸';
+
+  @override
+  String get roamPlaceLuangPrabangBestTime => '清晨或黄昏';
+
+  @override
+  String get roamPlaceValparaisoName => '瓦尔帕莱索';
+
+  @override
+  String get roamPlaceValparaisoEnglishName => 'Valparaíso';
+
+  @override
+  String get roamPlaceValparaisoRegion => '阿莱格雷山 · 彩色山坡巷道';
+
+  @override
+  String get roamPlaceValparaisoBlurb =>
+      '沿着山坡上的彩色铁皮屋和阶梯慢慢走，缆车、涂鸦墙和海风会把你带到下一个观景台。';
+
+  @override
+  String get roamPlaceValparaisoTags => '彩色山坡 · 涂鸦 · 海风';
+
+  @override
+  String get roamPlaceValparaisoBestTime => '上午或黄昏';
+
+  @override
   String roamWalkedKm(String distance) {
     return '已漫游 $distance';
   }
@@ -8590,6 +8776,192 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get roamPlaceGulangyuBestTime => '上午或傍晚';
+
+  @override
+  String get roamPlaceMateraName => '馬泰拉';
+
+  @override
+  String get roamPlaceMateraEnglishName => 'Matera';
+
+  @override
+  String get roamPlaceMateraRegion => '巴西利卡塔 · 薩西石窟老城';
+
+  @override
+  String get roamPlaceMateraBlurb => '沿著石窟老城的石巷慢慢走，窯洞屋簷、石階和晾曬的亞麻布會自己出現。';
+
+  @override
+  String get roamPlaceMateraTags => '石窟老城 · 石巷 · 世界遺產';
+
+  @override
+  String get roamPlaceMateraBestTime => '清晨或黃昏';
+
+  @override
+  String get roamPlaceCeskyKrumlovName => '克魯姆洛夫';
+
+  @override
+  String get roamPlaceCeskyKrumlovEnglishName => 'Český Krumlov';
+
+  @override
+  String get roamPlaceCeskyKrumlovRegion => '南波希米亞 · 伏爾塔瓦河谷老城';
+
+  @override
+  String get roamPlaceCeskyKrumlovBlurb =>
+      '沿著伏爾塔瓦河拐進紅屋頂下的石板巷，城堡的影子、河灣和麵包房的香氣一路跟著你。';
+
+  @override
+  String get roamPlaceCeskyKrumlovTags => '河谷老城 · 紅屋頂 · 石板巷';
+
+  @override
+  String get roamPlaceCeskyKrumlovBestTime => '清晨或黃昏';
+
+  @override
+  String get roamPlaceTbilisiName => '第比利斯';
+
+  @override
+  String get roamPlaceTbilisiEnglishName => 'Tbilisi';
+
+  @override
+  String get roamPlaceTbilisiRegion => '老城 · 阿巴諾圖巴尼與索洛拉基';
+
+  @override
+  String get roamPlaceTbilisiBlurb => '從硫磺浴池的圓頂拐進老城木陽台之間，教堂鐘聲、葡萄藤和山城的炊煙會陪你走一段。';
+
+  @override
+  String get roamPlaceTbilisiTags => '老城 · 木陽台 · 硫磺浴池';
+
+  @override
+  String get roamPlaceTbilisiBestTime => '清晨或黃昏';
+
+  @override
+  String get roamPlaceHoiAnName => '會安';
+
+  @override
+  String get roamPlaceHoiAnEnglishName => 'Hội An';
+
+  @override
+  String get roamPlaceHoiAnRegion => '廣南 · 會安古鎮';
+
+  @override
+  String get roamPlaceHoiAnBlurb => '沿著秋盆河邊的黃牆老屋慢慢走，燈籠、裁縫鋪和日本廊橋的木頭香氣會自己出現。';
+
+  @override
+  String get roamPlaceHoiAnTags => '古鎮 · 燈籠 · 河岸';
+
+  @override
+  String get roamPlaceHoiAnBestTime => '傍晚或清晨';
+
+  @override
+  String get roamPlaceOldHavanaName => '哈瓦那老城';
+
+  @override
+  String get roamPlaceOldHavanaEnglishName => 'Old Havana';
+
+  @override
+  String get roamPlaceOldHavanaRegion => '哈瓦那 · 殖民老城';
+
+  @override
+  String get roamPlaceOldHavanaBlurb =>
+      '穿過彩色騎樓和老爺車經過的廣場，雪茄店、舊書店和陽台上的音樂聲會一路跟著你。';
+
+  @override
+  String get roamPlaceOldHavanaTags => '殖民老城 · 廣場 · 音樂';
+
+  @override
+  String get roamPlaceOldHavanaBestTime => '清晨或黃昏';
+
+  @override
+  String get roamPlaceChefchaouenName => '舍夫沙萬';
+
+  @override
+  String get roamPlaceChefchaouenEnglishName => 'Chefchaouen';
+
+  @override
+  String get roamPlaceChefchaouenRegion => '藍色麥地那 · 山城老巷';
+
+  @override
+  String get roamPlaceChefchaouenBlurb => '在藍色牆面的小巷裡轉個彎，染坊、香料攤和山間的風會把你帶到下一個台階。';
+
+  @override
+  String get roamPlaceChefchaouenTags => '藍色山城 · 老巷 · 手工藝';
+
+  @override
+  String get roamPlaceChefchaouenBestTime => '上午或黃昏';
+
+  @override
+  String get roamPlaceBoKaapName => '波卡普';
+
+  @override
+  String get roamPlaceBoKaapEnglishName => 'Bo-Kaap';
+
+  @override
+  String get roamPlaceBoKaapRegion => '開普敦 · 馬來區彩色街屋';
+
+  @override
+  String get roamPlaceBoKaapBlurb =>
+      '沿著山坡上明黃、粉藍和薄荷綠的街屋慢慢走，清真寺的宣禮聲、香料店和桌山的風會陪你一段。';
+
+  @override
+  String get roamPlaceBoKaapTags => '彩色街屋 · 山坡 · 馬來區';
+
+  @override
+  String get roamPlaceBoKaapBestTime => '上午或傍晚';
+
+  @override
+  String get roamPlaceKanazawaName => '金澤';
+
+  @override
+  String get roamPlaceKanazawaEnglishName => 'Kanazawa';
+
+  @override
+  String get roamPlaceKanazawaRegion => '東茶屋街 · 淺野川周邊';
+
+  @override
+  String get roamPlaceKanazawaBlurb =>
+      '從東茶屋街的木格窗拐進淺野川邊的石板路，金箔鋪、和菓子店和茶屋的燈火會自己出現。';
+
+  @override
+  String get roamPlaceKanazawaTags => '茶屋街 · 淺野川 · 金箔';
+
+  @override
+  String get roamPlaceKanazawaBestTime => '清晨或黃昏';
+
+  @override
+  String get roamPlaceLuangPrabangName => '琅勃拉邦';
+
+  @override
+  String get roamPlaceLuangPrabangEnglishName => 'Luang Prabang';
+
+  @override
+  String get roamPlaceLuangPrabangRegion => '湄公河與南康河之間的老城半島';
+
+  @override
+  String get roamPlaceLuangPrabangBlurb =>
+      '在兩條河之間的老城半島慢慢走，清晨的布施、寺廟屋簷和咖啡香會陪你轉過每一個街角。';
+
+  @override
+  String get roamPlaceLuangPrabangTags => '老城半島 · 寺廟 · 河岸';
+
+  @override
+  String get roamPlaceLuangPrabangBestTime => '清晨或黃昏';
+
+  @override
+  String get roamPlaceValparaisoName => '瓦爾帕萊索';
+
+  @override
+  String get roamPlaceValparaisoEnglishName => 'Valparaíso';
+
+  @override
+  String get roamPlaceValparaisoRegion => '阿萊格雷山 · 彩色山坡巷道';
+
+  @override
+  String get roamPlaceValparaisoBlurb =>
+      '沿著山坡上的彩色鐵皮屋和階梯慢慢走，纜車、塗鴉牆和海風會把你帶到下一個觀景台。';
+
+  @override
+  String get roamPlaceValparaisoTags => '彩色山坡 · 塗鴉 · 海風';
+
+  @override
+  String get roamPlaceValparaisoBestTime => '上午或黃昏';
 
   @override
   String roamWalkedKm(String distance) {
@@ -13159,6 +13531,196 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get roamPlaceGulangyuBestTime => '⟦上午或傍晚··⟧';
+
+  @override
+  String get roamPlaceMateraName => '⟦马泰拉·⟧';
+
+  @override
+  String get roamPlaceMateraEnglishName => '⟦Mátérá··⟧';
+
+  @override
+  String get roamPlaceMateraRegion => '⟦巴西利卡塔 · 萨西石窟老城·····⟧';
+
+  @override
+  String get roamPlaceMateraBlurb =>
+      '⟦沿着石窟老城的石巷慢慢走，窑洞屋檐、石阶和晾晒的亚麻布会自己出现。············⟧';
+
+  @override
+  String get roamPlaceMateraTags => '⟦石窟老城 · 石巷 · 世界遗产······⟧';
+
+  @override
+  String get roamPlaceMateraBestTime => '⟦清晨或黄昏··⟧';
+
+  @override
+  String get roamPlaceCeskyKrumlovName => '⟦克鲁姆洛夫··⟧';
+
+  @override
+  String get roamPlaceCeskyKrumlovEnglishName => '⟦Čéšký Krúmlóv·····⟧';
+
+  @override
+  String get roamPlaceCeskyKrumlovRegion => '⟦南波希米亚 · 伏尔塔瓦河谷老城······⟧';
+
+  @override
+  String get roamPlaceCeskyKrumlovBlurb =>
+      '⟦沿着伏尔塔瓦河拐进红屋顶下的石板巷，城堡的影子、河湾和面包房的香气一路跟着你。··············⟧';
+
+  @override
+  String get roamPlaceCeskyKrumlovTags => '⟦河谷老城 · 红屋顶 · 石板巷······⟧';
+
+  @override
+  String get roamPlaceCeskyKrumlovBestTime => '⟦清晨或傍晚··⟧';
+
+  @override
+  String get roamPlaceTbilisiName => '⟦第比利斯·⟧';
+
+  @override
+  String get roamPlaceTbilisiEnglishName => '⟦Tbílíší··⟧';
+
+  @override
+  String get roamPlaceTbilisiRegion => '⟦老城 · 阿巴诺图巴尼与索洛拉基······⟧';
+
+  @override
+  String get roamPlaceTbilisiBlurb =>
+      '⟦从硫磺浴池的圆顶拐进老城木阳台之间，教堂钟声、葡萄藤和山城的炊烟会陪你走一段。··············⟧';
+
+  @override
+  String get roamPlaceTbilisiTags => '⟦老城 · 木阳台 · 硫磺浴池·····⟧';
+
+  @override
+  String get roamPlaceTbilisiBestTime => '⟦清晨或黄昏··⟧';
+
+  @override
+  String get roamPlaceHoiAnName => '⟦会安·⟧';
+
+  @override
+  String get roamPlaceHoiAnEnglishName => '⟦Hộí Áñ··⟧';
+
+  @override
+  String get roamPlaceHoiAnRegion => '⟦广南 · 会安古镇···⟧';
+
+  @override
+  String get roamPlaceHoiAnBlurb =>
+      '⟦沿着秋盆河边的黄墙老屋慢慢走，灯笼、裁缝铺和日本廊桥的木头香气会自己出现。·············⟧';
+
+  @override
+  String get roamPlaceHoiAnTags => '⟦古镇 · 灯笼 · 河岸····⟧';
+
+  @override
+  String get roamPlaceHoiAnBestTime => '⟦傍晚或清晨··⟧';
+
+  @override
+  String get roamPlaceOldHavanaName => '⟦哈瓦那老城··⟧';
+
+  @override
+  String get roamPlaceOldHavanaEnglishName => '⟦Óld Háváñá····⟧';
+
+  @override
+  String get roamPlaceOldHavanaRegion => '⟦哈瓦那 · 殖民老城····⟧';
+
+  @override
+  String get roamPlaceOldHavanaBlurb =>
+      '⟦穿过彩色骑楼和老爷车经过的广场，雪茄店、旧书店和阳台上的音乐声会一路跟着你。·············⟧';
+
+  @override
+  String get roamPlaceOldHavanaTags => '⟦殖民老城 · 广场 · 音乐·····⟧';
+
+  @override
+  String get roamPlaceOldHavanaBestTime => '⟦清晨或傍晚··⟧';
+
+  @override
+  String get roamPlaceChefchaouenName => '⟦舍夫沙万·⟧';
+
+  @override
+  String get roamPlaceChefchaouenEnglishName => '⟦Çhéfçháóúéñ····⟧';
+
+  @override
+  String get roamPlaceChefchaouenRegion => '⟦蓝色麦地那 · 山城老巷····⟧';
+
+  @override
+  String get roamPlaceChefchaouenBlurb =>
+      '⟦在蓝色墙面的小巷里转个弯，染坊、香料摊和山间的风会把你带到下一个台阶。············⟧';
+
+  @override
+  String get roamPlaceChefchaouenTags => '⟦蓝色山城 · 老巷 · 手工艺·····⟧';
+
+  @override
+  String get roamPlaceChefchaouenBestTime => '⟦上午或黄昏··⟧';
+
+  @override
+  String get roamPlaceBoKaapName => '⟦波卡普·⟧';
+
+  @override
+  String get roamPlaceBoKaapEnglishName => '⟦Bó-Kááp··⟧';
+
+  @override
+  String get roamPlaceBoKaapRegion => '⟦开普敦 · 马来区彩色街屋·····⟧';
+
+  @override
+  String get roamPlaceBoKaapBlurb =>
+      '⟦沿着山坡上明黄、粉蓝和薄荷绿的街屋慢慢走，清真寺的宣礼声、香料店和桌山的风会陪你一段。···············⟧';
+
+  @override
+  String get roamPlaceBoKaapTags => '⟦彩色街屋 · 山坡 · 马来区·····⟧';
+
+  @override
+  String get roamPlaceBoKaapBestTime => '⟦上午或傍晚··⟧';
+
+  @override
+  String get roamPlaceKanazawaName => '⟦金泽·⟧';
+
+  @override
+  String get roamPlaceKanazawaEnglishName => '⟦Káñážáwá···⟧';
+
+  @override
+  String get roamPlaceKanazawaRegion => '⟦东茶屋街 · 浅野川周边····⟧';
+
+  @override
+  String get roamPlaceKanazawaBlurb =>
+      '⟦从东茶屋街的木格窗拐进浅野川边的石板路，金箔铺、和果子店和茶屋的灯火会自己出现。··············⟧';
+
+  @override
+  String get roamPlaceKanazawaTags => '⟦茶屋街 · 浅野川 · 金箔·····⟧';
+
+  @override
+  String get roamPlaceKanazawaBestTime => '⟦清晨或傍晚··⟧';
+
+  @override
+  String get roamPlaceLuangPrabangName => '⟦琅勃拉邦·⟧';
+
+  @override
+  String get roamPlaceLuangPrabangEnglishName => '⟦Lúáñg Prábáñg·····⟧';
+
+  @override
+  String get roamPlaceLuangPrabangRegion => '⟦湄公河与南康河之间的老城半岛·····⟧';
+
+  @override
+  String get roamPlaceLuangPrabangBlurb =>
+      '⟦在两条河之间的老城半岛慢慢走，清晨的布施、寺庙屋檐和咖啡香会陪你转过每一个街角。··············⟧';
+
+  @override
+  String get roamPlaceLuangPrabangTags => '⟦老城半岛 · 寺庙 · 河岸·····⟧';
+
+  @override
+  String get roamPlaceLuangPrabangBestTime => '⟦清晨或黄昏··⟧';
+
+  @override
+  String get roamPlaceValparaisoName => '⟦瓦尔帕莱索··⟧';
+
+  @override
+  String get roamPlaceValparaisoEnglishName => '⟦Válpáráíšó····⟧';
+
+  @override
+  String get roamPlaceValparaisoRegion => '⟦阿莱格雷山 · 彩色山坡巷道·····⟧';
+
+  @override
+  String get roamPlaceValparaisoBlurb =>
+      '⟦沿着山坡上的彩色铁皮屋和阶梯慢慢走，缆车、涂鸦墙和海风会把你带到下一个观景台。··············⟧';
+
+  @override
+  String get roamPlaceValparaisoTags => '⟦彩色山坡 · 涂鸦 · 海风·····⟧';
+
+  @override
+  String get roamPlaceValparaisoBestTime => '⟦上午或黄昏··⟧';
 
   @override
   String roamWalkedKm(String distance) {

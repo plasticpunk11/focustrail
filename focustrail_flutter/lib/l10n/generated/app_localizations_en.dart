@@ -4187,6 +4187,207 @@ class AppLocalizationsEn extends AppLocalizations {
   String get roamPlaceGulangyuBestTime => 'Morning or dusk';
 
   @override
+  String get roamPlaceMateraName => 'Matera';
+
+  @override
+  String get roamPlaceMateraEnglishName => 'Matera';
+
+  @override
+  String get roamPlaceMateraRegion => 'Basilicata · Sassi cave district';
+
+  @override
+  String get roamPlaceMateraBlurb =>
+      'Wander the stone lanes of the Sassi, where cave eaves, stairways, and sun-dried linen appear as you go.';
+
+  @override
+  String get roamPlaceMateraTags => 'Cave town · Stone lanes · World Heritage';
+
+  @override
+  String get roamPlaceMateraBestTime => 'Early morning or dusk';
+
+  @override
+  String get roamPlaceCeskyKrumlovName => 'Český Krumlov';
+
+  @override
+  String get roamPlaceCeskyKrumlovEnglishName => 'Český Krumlov';
+
+  @override
+  String get roamPlaceCeskyKrumlovRegion =>
+      'South Bohemia · Vltava River old town';
+
+  @override
+  String get roamPlaceCeskyKrumlovBlurb =>
+      'Follow the Vltava into the cobbled lanes beneath red roofs, where castle shadows, river bends, and bakery scents keep you company.';
+
+  @override
+  String get roamPlaceCeskyKrumlovTags =>
+      'River town · Red roofs · Cobbled lanes';
+
+  @override
+  String get roamPlaceCeskyKrumlovBestTime => 'Early morning or dusk';
+
+  @override
+  String get roamPlaceTbilisiName => 'Tbilisi';
+
+  @override
+  String get roamPlaceTbilisiEnglishName => 'Tbilisi';
+
+  @override
+  String get roamPlaceTbilisiRegion => 'Old Town · Abanotubani & Sololaki';
+
+  @override
+  String get roamPlaceTbilisiBlurb =>
+      'Turn from the domes of the sulphur baths into lanes of carved wooden balconies, where church bells, vines, and hillside smoke walk beside you.';
+
+  @override
+  String get roamPlaceTbilisiTags =>
+      'Old town · Wooden balconies · Sulphur baths';
+
+  @override
+  String get roamPlaceTbilisiBestTime => 'Early morning or dusk';
+
+  @override
+  String get roamPlaceHoiAnName => 'Hội An';
+
+  @override
+  String get roamPlaceHoiAnEnglishName => 'Hội An';
+
+  @override
+  String get roamPlaceHoiAnRegion => 'Quảng Nam · Hội An Ancient Town';
+
+  @override
+  String get roamPlaceHoiAnBlurb =>
+      'Stroll past yellow-walled shophouses along the Thu Bồn River; lanterns, tailors, and the timber scent of the Japanese Bridge find you on their own.';
+
+  @override
+  String get roamPlaceHoiAnTags => 'Ancient town · Lanterns · Riverbank';
+
+  @override
+  String get roamPlaceHoiAnBestTime => 'Dusk or early morning';
+
+  @override
+  String get roamPlaceOldHavanaName => 'Old Havana';
+
+  @override
+  String get roamPlaceOldHavanaEnglishName => 'Old Havana';
+
+  @override
+  String get roamPlaceOldHavanaRegion => 'Havana · Colonial Old Town';
+
+  @override
+  String get roamPlaceOldHavanaBlurb =>
+      'Cross arcaded streets and squares where classic cars pass by; cigar shops, old bookshops, and music from balconies follow you along the way.';
+
+  @override
+  String get roamPlaceOldHavanaTags => 'Colonial old town · Squares · Music';
+
+  @override
+  String get roamPlaceOldHavanaBestTime => 'Early morning or dusk';
+
+  @override
+  String get roamPlaceChefchaouenName => 'Chefchaouen';
+
+  @override
+  String get roamPlaceChefchaouenEnglishName => 'Chefchaouen';
+
+  @override
+  String get roamPlaceChefchaouenRegion => 'The Blue Medina · Mountain alleys';
+
+  @override
+  String get roamPlaceChefchaouenBlurb =>
+      'Turn a corner in the blue-washed lanes, and dye houses, spice stalls, and mountain breezes lead you up the next set of steps.';
+
+  @override
+  String get roamPlaceChefchaouenTags => 'Blue mountain town · Alleys · Crafts';
+
+  @override
+  String get roamPlaceChefchaouenBestTime => 'Morning or dusk';
+
+  @override
+  String get roamPlaceBoKaapName => 'Bo-Kaap';
+
+  @override
+  String get roamPlaceBoKaapEnglishName => 'Bo-Kaap';
+
+  @override
+  String get roamPlaceBoKaapRegion =>
+      'Cape Town · Malay Quarter colourful houses';
+
+  @override
+  String get roamPlaceBoKaapBlurb =>
+      'Wander past bright yellow, powder-blue, and mint-green houses on the slope; the call to prayer, spice shops, and Table Mountain breezes keep you company.';
+
+  @override
+  String get roamPlaceBoKaapTags =>
+      'Colourful houses · Hillside · Malay Quarter';
+
+  @override
+  String get roamPlaceBoKaapBestTime => 'Morning or dusk';
+
+  @override
+  String get roamPlaceKanazawaName => 'Kanazawa';
+
+  @override
+  String get roamPlaceKanazawaEnglishName => 'Kanazawa';
+
+  @override
+  String get roamPlaceKanazawaRegion =>
+      'Higashi Chaya District · Along the Asano River';
+
+  @override
+  String get roamPlaceKanazawaBlurb =>
+      'Turn from the wooden lattices of Higashi Chaya onto the stone lanes by the Asano River; gold-leaf shops, wagashi confectioners, and teahouse lights find you on their own.';
+
+  @override
+  String get roamPlaceKanazawaTags =>
+      'Teahouse district · Asano River · Gold leaf';
+
+  @override
+  String get roamPlaceKanazawaBestTime => 'Early morning or dusk';
+
+  @override
+  String get roamPlaceLuangPrabangName => 'Luang Prabang';
+
+  @override
+  String get roamPlaceLuangPrabangEnglishName => 'Luang Prabang';
+
+  @override
+  String get roamPlaceLuangPrabangRegion =>
+      'Old town peninsula between the Mekong and Nam Khan';
+
+  @override
+  String get roamPlaceLuangPrabangBlurb =>
+      'Wander the old-town peninsula between two rivers, where morning alms, temple eaves, and coffee aromas accompany you around every corner.';
+
+  @override
+  String get roamPlaceLuangPrabangTags =>
+      'Old-town peninsula · Temples · Riverbank';
+
+  @override
+  String get roamPlaceLuangPrabangBestTime => 'Early morning or dusk';
+
+  @override
+  String get roamPlaceValparaisoName => 'Valparaíso';
+
+  @override
+  String get roamPlaceValparaisoEnglishName => 'Valparaíso';
+
+  @override
+  String get roamPlaceValparaisoRegion =>
+      'Cerro Alegre · Colourful hillside lanes';
+
+  @override
+  String get roamPlaceValparaisoBlurb =>
+      'Climb the colourful corrugated-iron houses and stairways of the hills; funiculars, mural walls, and sea breezes lead you to the next lookout.';
+
+  @override
+  String get roamPlaceValparaisoTags =>
+      'Colourful hillside · Murals · Sea breeze';
+
+  @override
+  String get roamPlaceValparaisoBestTime => 'Morning or dusk';
+
+  @override
   String roamWalkedKm(String distance) {
     return 'Walked $distance';
   }

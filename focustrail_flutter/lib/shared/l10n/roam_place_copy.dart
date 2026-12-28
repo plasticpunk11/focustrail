@@ -3,7 +3,7 @@ import '../../l10n/generated/app_localizations.dart';
 
 /// 漫游地点的本地化策展文案（名称 / 英文名 / 区域 / 简介 / 标签 / 最佳时段）。
 ///
-/// 首批 3 个地点按 id 查 ARB；未知地点（测试夹具/未来扩展）回退 `RoamPlace` 字段。
+/// 13 个策展地点按 id 查 ARB；未知地点（测试夹具/未来扩展）回退 `RoamPlace` 字段。
 class RoamPlaceCopy {
   const RoamPlaceCopy({
     required this.name,
@@ -50,6 +50,96 @@ RoamPlaceCopy roamPlaceCopy(AppLocalizations l10n, RoamPlace place) {
         blurb: l10n.roamPlaceGulangyuBlurb,
         tags: _splitTags(l10n.roamPlaceGulangyuTags),
         bestTime: l10n.roamPlaceGulangyuBestTime,
+      );
+    case 'matera':
+      return RoamPlaceCopy(
+        name: l10n.roamPlaceMateraName,
+        englishName: l10n.roamPlaceMateraEnglishName,
+        region: l10n.roamPlaceMateraRegion,
+        blurb: l10n.roamPlaceMateraBlurb,
+        tags: _splitTags(l10n.roamPlaceMateraTags),
+        bestTime: l10n.roamPlaceMateraBestTime,
+      );
+    case 'cesky-krumlov':
+      return RoamPlaceCopy(
+        name: l10n.roamPlaceCeskyKrumlovName,
+        englishName: l10n.roamPlaceCeskyKrumlovEnglishName,
+        region: l10n.roamPlaceCeskyKrumlovRegion,
+        blurb: l10n.roamPlaceCeskyKrumlovBlurb,
+        tags: _splitTags(l10n.roamPlaceCeskyKrumlovTags),
+        bestTime: l10n.roamPlaceCeskyKrumlovBestTime,
+      );
+    case 'tbilisi':
+      return RoamPlaceCopy(
+        name: l10n.roamPlaceTbilisiName,
+        englishName: l10n.roamPlaceTbilisiEnglishName,
+        region: l10n.roamPlaceTbilisiRegion,
+        blurb: l10n.roamPlaceTbilisiBlurb,
+        tags: _splitTags(l10n.roamPlaceTbilisiTags),
+        bestTime: l10n.roamPlaceTbilisiBestTime,
+      );
+    case 'hoi-an':
+      return RoamPlaceCopy(
+        name: l10n.roamPlaceHoiAnName,
+        englishName: l10n.roamPlaceHoiAnEnglishName,
+        region: l10n.roamPlaceHoiAnRegion,
+        blurb: l10n.roamPlaceHoiAnBlurb,
+        tags: _splitTags(l10n.roamPlaceHoiAnTags),
+        bestTime: l10n.roamPlaceHoiAnBestTime,
+      );
+    case 'old-havana':
+      return RoamPlaceCopy(
+        name: l10n.roamPlaceOldHavanaName,
+        englishName: l10n.roamPlaceOldHavanaEnglishName,
+        region: l10n.roamPlaceOldHavanaRegion,
+        blurb: l10n.roamPlaceOldHavanaBlurb,
+        tags: _splitTags(l10n.roamPlaceOldHavanaTags),
+        bestTime: l10n.roamPlaceOldHavanaBestTime,
+      );
+    case 'chefchaouen':
+      return RoamPlaceCopy(
+        name: l10n.roamPlaceChefchaouenName,
+        englishName: l10n.roamPlaceChefchaouenEnglishName,
+        region: l10n.roamPlaceChefchaouenRegion,
+        blurb: l10n.roamPlaceChefchaouenBlurb,
+        tags: _splitTags(l10n.roamPlaceChefchaouenTags),
+        bestTime: l10n.roamPlaceChefchaouenBestTime,
+      );
+    case 'bo-kaap':
+      return RoamPlaceCopy(
+        name: l10n.roamPlaceBoKaapName,
+        englishName: l10n.roamPlaceBoKaapEnglishName,
+        region: l10n.roamPlaceBoKaapRegion,
+        blurb: l10n.roamPlaceBoKaapBlurb,
+        tags: _splitTags(l10n.roamPlaceBoKaapTags),
+        bestTime: l10n.roamPlaceBoKaapBestTime,
+      );
+    case 'kanazawa':
+      return RoamPlaceCopy(
+        name: l10n.roamPlaceKanazawaName,
+        englishName: l10n.roamPlaceKanazawaEnglishName,
+        region: l10n.roamPlaceKanazawaRegion,
+        blurb: l10n.roamPlaceKanazawaBlurb,
+        tags: _splitTags(l10n.roamPlaceKanazawaTags),
+        bestTime: l10n.roamPlaceKanazawaBestTime,
+      );
+    case 'luang-prabang':
+      return RoamPlaceCopy(
+        name: l10n.roamPlaceLuangPrabangName,
+        englishName: l10n.roamPlaceLuangPrabangEnglishName,
+        region: l10n.roamPlaceLuangPrabangRegion,
+        blurb: l10n.roamPlaceLuangPrabangBlurb,
+        tags: _splitTags(l10n.roamPlaceLuangPrabangTags),
+        bestTime: l10n.roamPlaceLuangPrabangBestTime,
+      );
+    case 'valparaiso':
+      return RoamPlaceCopy(
+        name: l10n.roamPlaceValparaisoName,
+        englishName: l10n.roamPlaceValparaisoEnglishName,
+        region: l10n.roamPlaceValparaisoRegion,
+        blurb: l10n.roamPlaceValparaisoBlurb,
+        tags: _splitTags(l10n.roamPlaceValparaisoTags),
+        bestTime: l10n.roamPlaceValparaisoBestTime,
       );
     default:
       return RoamPlaceCopy(
