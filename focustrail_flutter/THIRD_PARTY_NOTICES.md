@@ -25,6 +25,7 @@
 | `flutter_local_notifications` | 17.2.4 | BSD-3-Clause | Copyright 2018 Michael Bui |
 | `wakelock_plus` | 1.7.0 | BSD-3-Clause | Copyright (c) 2020-2023 creativecreatorormaybenot |
 | `share_plus` | 13.3.1 | BSD-3-Clause | Copyright 2017, the Flutter project authors |
+| `url_launcher` | 6.3.3 | BSD-3-Clause | Copyright 2013 The Flutter Authors |
 | `gal` | 3.0.1 | BSD-3-Clause | Copyright (c) 2023 Midori Design Studio by @natsuk4ze |
 | `flutter_soloud` | 4.1.7 | MIT | Copyright (c) 2024 The flutter_soloud Authors |
 | `shadcn_ui` | 0.61.2 | MIT | Copyright (c) 2023 Alexandru Mariuti（nank1ro） |
