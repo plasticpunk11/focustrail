@@ -11,7 +11,7 @@
  *   里程碑：首 0、严格递增、相邻 ≥0.5km、末项 = distanceKm ±0.1 且 isFinish FAIL
  *   自交：非相邻段相交次数（仅报告）
  *   覆盖：与现有路线重合 >30% 里程 WARN
- *   数据量：单条 ≤4000 点、全库 ≤40000 点（B0 收紧后的实测预算，routes.json ≤2.5MB）
+ *   数据量：单条 ≤4000 点、全库 ≤60000 点（B2/B3 扩容后预算，routes.json ≤2.5MB）
  *   契约 v2：provenance.coordSystem === WGS84，quality.points/maxSegmentM 与实际一致
  *
  * 用法：
@@ -293,8 +293,8 @@ async function main() {
   const warns = results.filter((r) => r.level === 'WARN');
   const totalPoints = results.reduce((s, r) => s + r.pts, 0);
   console.log(`\n合计 ${results.length} 条、${totalPoints} 点：PASS ${results.length - fails.length - warns.length} / WARN ${warns.length} / FAIL ${fails.length}`);
-  if (totalPoints > 40000) {
-    console.log(`[FAIL] 全库点数 ${totalPoints} > 40000`);
+  if (totalPoints > 60000) {
+    console.log(`[FAIL] 全库点数 ${totalPoints} > 60000`);
     process.exitCode = 1;
   }
   if (fails.length) {

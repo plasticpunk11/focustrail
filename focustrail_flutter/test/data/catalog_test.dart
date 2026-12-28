@@ -156,8 +156,9 @@ void main() {
         counts.values.fold<int>(0, (int sum, int n) => sum + n),
         catalog.routes.length,
       );
-      // B0 删除唯一的 pro 路线 kula-kangri；Pro 层级将在 B2 新路线中补齐。
+      // B0 删除唯一 pro 路线后，B2 以 huayhuash-circuit 恢复三档权益。
       expect(counts['iap'], 2);
+      expect(counts['pro'], 1);
     });
   });
 }

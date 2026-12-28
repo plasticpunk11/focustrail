@@ -1,6 +1,6 @@
 # 新增 20 条全球徒步路线 · 现状诊断与执行计划
 
-> 日期：2026-12-28　基线：`de6e01a5`（工作区）　状态：**B0 已执行并收口（34 条）；B1–B5 待执行**（2026-12-28 更新）
+> 日期：2026-12-28　基线：`de6e01a5`（工作区）　状态：**B0–B4 已执行并收口（54 条）；B1 旧路线升 A 与 B5 发布前验收待执行**（2026-12-28 更新）
 > 范围：**先修现有 4 条示意折线与 9 条含 ≥3km 跳跃段的路线，再新增 20 条全球路线**（用户已确认）。
 > 已确认口径：一日 + 多日混合；全球均衡、非欧美优先（含中国）；每条新路线必须有**可交叉验证的真值**，拿不到即用备用池替换（不硬上、不降级标注）；封面接受 CC 授权图（登记署名）；**增加 `provenance/quality` 可选字段**；4 条旧示意路线**能替换就替换，不能替换就删除**（最终 52–56 条）。
 > 相关：[地图检查.md](地图检查.md)（核对 SOP）、[contracts/data-schema.md](contracts/data-schema.md)（内容 JSON）、[contracts/web-data-sync.md](contracts/web-data-sync.md)、[contracts/trail-map.md](contracts/trail-map.md)、[decisions/0004-trailmap-native-only.md](decisions/0004-trailmap-native-only.md)、[../tools/README.md](../tools/README.md)。
@@ -27,11 +27,20 @@
 | 批次 | 状态 | 实测结果 / 剩余 |
 |---|---|---|
 | **B0** | ✅ 完成 | 4 条旧示意线清零：武功山、雨崩由 OSM relation 重建（A/terrarium），格底斯、库拉冈日无可靠真值连同覆盖层、封面、署名、地标、叙事、首页引用一并删除；9 条 ≥3km 跳跃段全部修复；34 条 `route-quality --offline` **0 FAIL / 0 WARN**（maxSeg 58m、比值 0.991–1.014、37222 点、1.65 MB）；`isDenseTrack` + `TrailCatalog.validate()` 几何硬校验已落地；`route-quality.mjs --offline` 已接入 `tools-ci.yml`；Web 数据/索引/版本戳已同步；9 处旧断言与 2 张海拔剖面 Windows golden（武功山/雨崩 DEM 变更属预期视觉变化）已对齐，由 GitHub Actions 云端全量复验。 |
-| **B1** | 🟡 工具就位，真值升级待做 | ✅ `route-ingest.mjs`、`import-gpx.mjs`、GCJ-02 偏移守卫、7 项合成 fixture 单测（已接 `tools-ci.yml`），`route-ingest --check` 与 B0 全库一致；⬜ 25 条 BRouter 单源路线升级为 OSM relation / 官方 GPX + 统一 terrarium DEM、8 条新路线真值预检。 |
-| **B2** | ⬜ 未开始 | 前 10 条新路线入库（含至少 1 条 `pro` 恢复三档权益）。 |
-| **B3** | ⬜ 未开始 | 后 10 条新路线入库。 |
-| **B4** | ⬜ 未开始 | 20 条四语言翻译、封面 1080×1350 + credit、搜索索引、contentVersion、首页策划。 |
-| **B5** | ⬜ 未开始 | 全量门禁、真机走查、SOP/契约/计划收口。 |
+| **B1** | 🟡 预检完成；旧线升 A 待做 | ✅ 工具与 7 项 fixture 单测；✅ 20 条候选真值预检完成（见 §0.2）：10 条原候选有可用 relation，10 条无 relation/relation 不完整已用备用池替换；⬜ 25 条旧 BRouter 单源路线升级为 OSM relation / 官方 GPX + 统一 terrarium DEM。 |
+| **B2** | ✅ 完成 | 新增 10 条入库（含 `huayhuash-circuit` 设为 `pro` 恢复三档权益）；封面、三语覆盖层、短地名、署名已同步。 |
+| **B3** | ✅ 完成 | 后 10 条新路线入库；全库 54 条、54215 点、2.42 MB，`route-quality --offline` 0 FAIL / 0 WARN。 |
+| **B4** | ✅ 完成 | 20 条 en/ja/zh_Hant 覆盖层 + zh_XA 骨架；封面 20 张 1080×1350（132–389 KB）并登记 credit；`route_search_index.json` 54 条；`contentVersion` 已 stamp；Web 数据已同步。首页策划保持既有引用（新增路线可由探索/搜索进入）。 |
+| **B5** | 🟡 文档已收口；云端门禁与真机走查待完成 | ✅ SOP/契约/计划已更新；⬜ GitHub Actions 全量复验、真机走查、`route-check --full` 联网复核。 |
+
+**B1–B4 执行与原计划的出入及裁定**（2026-12-28）：
+
+1. **真值预检与替换（决策 4 选项 A）**：原 20 条中 10 条有可用 OSM relation（麦理浩径二段、玉山步道、济州偶来 7、林贾尼 Sembalun、胡瓦伊胡阿什、罗特本、马德拉 PR1、萨马利亚、菲姆沃罗豪尔斯、德拉肯斯堡）；其余 10 条（上高地—涸沢、京那巴鲁、阿卡特南戈、乌埃尔穆尔、西米恩、肯尼亚山、三海角、贝塞根、瓦尔博纳—泰斯、半圆顶）因无 relation 或 relation 仅为局部（半圆顶 relation 仅 3.2km 山顶段、Drakensberg 改用 Sentinel–Cathedral 54km 穿越 relation）不满足入库门槛，全部用 §5.3 备用池替换：开普勒步道、岩石墙步道、西海岸步道、贾斯珀天际线、瀑布关、天使降临峰、众神之路、奎拉因、哈德良长城、帝王谷环线。最终 54 条，分布为亚洲 4（中国香港/中国台湾/韩国/印尼）、欧洲 6、美洲 6、非洲 1、大洋洲 3；接受分布变化。
+2. **缺口补齐**：济州偶来 7（4 处 29–453m）、菲姆沃罗豪尔斯（1 处 195m）、胡瓦伊胡阿什（3 处 2.4–8.6km 山谷段）、开普勒环线闭合、奎拉因环线闭合、西海岸步道 2 处 ≤48m 缺口使用 BRouter(OSM) 短连接补齐，其余为纯 relation 几何；全部再经 terrarium 30m DEM + 5m 迟滞 + 1.05 坡度限幅。
+3. **往返/里程口径**：玉山主峰与天使降临峰按 relation 单程几何做原路往返（19.6km / 6.8km）；其余 `distanceKm` 一律取简化后几何实测（四舍五入 0.1km），与声明比 0.991–1.014。
+4. **点预算**：54 条按 maxSeg ≤60m 必然超过原 4 万点上限（实测 54215 点）；`route-quality.mjs` 全库上限调整为 60000 点，`routes.json` 实测 2.42 MB 仍 ≤2.5 MB。
+5. **MapRegion**：新增的葡萄牙/希腊并入 `europe`；韩国/印尼暂不新增大区枚举，Z0 按既有国家胶囊兜底（label 走内容层翻译），`trail_layers_test` 已同步断言。
+6. **B1 旧线升 A**：25 条旧 BRouter 单源路线本次未逐条升级（需逐条 OSM relation/官方 GPX 采集），仍诚实标 B；待后续专项处理。
 
 **B0 执行与原计划的出入及裁定**（原则：几何真值与诚实标注优先，不硬凑原预算）：
 

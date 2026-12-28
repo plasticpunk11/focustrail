@@ -1046,5 +1046,673 @@
         "note": "Limestone sea stacks — the finish"
       }
     ]
+  },
+  {
+    "id": "maclehose-sec2",
+    "name": "MacLehose Trail Section 2",
+    "intro": "Starting from the East Dam of High Island Reservoir, this coastal path links Long Ke, Sai Wan and Ham Tin beaches, with hexagonal rock columns, white sand and village stores all the way — Hong Kong’s most classic day hike.",
+    "bestSeason": "Oct–Mar is most comfortable; watch for heat and thunderstorms in summer",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Hong Kong, China",
+    "region": "Sai Kung, Hong Kong",
+    "mountainRange": "Sai Kung Peninsula",
+    "themes": [
+      "Bays & beaches",
+      "Hexagonal columns",
+      "Coastal trail"
+    ],
+    "milestones": [
+      {
+        "name": "High Island East Dam",
+        "note": "Start of Section 2, where hexagonal columns meet the sea"
+      },
+      {
+        "name": "Long Ke Wan",
+        "note": "White sand and clear water as the trail hugs the coast"
+      },
+      {
+        "name": "Sai Wan",
+        "note": "Classic Sai Kung beach village for a break and supplies"
+      },
+      {
+        "name": "Ham Tin Wan",
+        "note": "Cross the stream and sandbar, with Sharp Peak ahead"
+      },
+      {
+        "name": "Pak Tam Au",
+        "note": "End of Section 2, connecting to Pak Tam Road and Section 3"
+      }
+    ]
+  },
+  {
+    "id": "yushan-main-peak",
+    "name": "Yushan Main Peak Trail",
+    "intro": "From the Tataka trailhead via Paiyun Lodge, climb the scree slopes to Yushan Main Peak at 3,952 m. Sea of clouds, sunrise and high-mountain fir forest make this the classic out-and-back to East Asia’s highest summit.",
+    "bestSeason": "Spring and autumn are steadier; apply in advance for park permits and Paiyun Lodge lottery; watch for snow in winter",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Taiwan, China",
+    "region": "Nantou / Chiayi, Taiwan",
+    "mountainRange": "Yushan Range",
+    "themes": [
+      "Alpine sea of clouds",
+      "East Asia’s highest peak",
+      "Sunrise"
+    ],
+    "milestones": [
+      {
+        "name": "Tataka Trailhead",
+        "note": "Start of the Yushan Trail at about 2,610 m"
+      },
+      {
+        "name": "Paiyun Lodge",
+        "note": "Mountain lodge at about 3,402 m, the rest stop before the summit"
+      },
+      {
+        "name": "Yushan Main Peak",
+        "note": "3,952 m, East Asia’s highest summit, sunrise above the clouds"
+      },
+      {
+        "name": "Tataka Trailhead",
+        "note": "Return by the same trail to the trailhead"
+      }
+    ]
+  },
+  {
+    "id": "jeju-olle-7",
+    "name": "Jeju Olle Trail Route 7",
+    "intro": "From Suwolbong, follow Jeju’s black basalt coast west to Wolpyeong, passing views of Chagwido, wind turbines and pine woods — an easy, complete day along the island’s volcanic shore.",
+    "bestSeason": "Best in spring and autumn; windy by the sea, with sun protection and showers in summer",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "South Korea",
+    "region": "Jeju, South Korea",
+    "mountainRange": "Jeju Volcanic Coast",
+    "themes": [
+      "Volcanic coast",
+      "Pine woods",
+      "Island path"
+    ],
+    "milestones": [
+      {
+        "name": "Suwolbong",
+        "note": "Start of Olle Route 7, volcanic coast and lighthouse"
+      },
+      {
+        "name": "Chagwido Coast",
+        "note": "Black basalt shore facing Chagwido island"
+      },
+      {
+        "name": "Sinchang Wind Road",
+        "note": "Gentle path between coastal wind turbines and pines"
+      },
+      {
+        "name": "Wolpyeong",
+        "note": "End of Route 7, closing through pines and village lanes"
+      }
+    ]
+  },
+  {
+    "id": "rinjani-sembalun",
+    "name": "Mount Rinjani · Sembalun Route",
+    "intro": "From Sembalun village climb grassy volcanic slopes via Pos 3 to the 3,726 m summit of Mount Rinjani, looking down on the vast crater lake and Lombok — Indonesia’s signature volcano climb.",
+    "bestSeason": "Dry season (Apr–Nov) is best; a guide and permit are required, take care in the rainy season",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Indonesia",
+    "region": "Lombok, Indonesia",
+    "mountainRange": "Lombok Volcanoes",
+    "themes": [
+      "Volcano summit",
+      "Crater lake",
+      "Alpine meadow"
+    ],
+    "milestones": [
+      {
+        "name": "Sembalun Village",
+        "note": "Sembalun trailhead at about 1,100 m"
+      },
+      {
+        "name": "Pos 3 Camp",
+        "note": "Camp on the volcanic grass slopes below the crater rim"
+      },
+      {
+        "name": "Mount Rinjani Summit",
+        "note": "3,726 m, overlooking the crater lake and Lombok"
+      }
+    ]
+  },
+  {
+    "id": "huayhuash-circuit",
+    "name": "Huayhuash Circuit",
+    "intro": "A high-altitude loop around the Huayhuash peaks, crossing several passes above 4,000 m with glacier lakes such as Mitucocha and Carhuacocha glinting beneath snow walls — one of the Andes’ most celebrated treks.",
+    "bestSeason": "Dry season May–Sep; acclimatise well and arrange a guide or pack animals",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Peru",
+    "region": "Ancash, Peru",
+    "mountainRange": "Cordillera Huayhuash, Andes",
+    "themes": [
+      "High-altitude loop",
+      "Snow peaks & glaciers",
+      "Alpine lakes"
+    ],
+    "milestones": [
+      {
+        "name": "Llamac",
+        "note": "Start of the Huayhuash Circuit in an Andean valley village"
+      },
+      {
+        "name": "Laguna Mitucocha",
+        "note": "Alpine lake camp ringed by snow peaks"
+      },
+      {
+        "name": "Laguna Carhuacocha",
+        "note": "The circuit’s classic lake and snow-peak reflections"
+      },
+      {
+        "name": "Huayllapa",
+        "note": "Valley village and resupply point on the west side"
+      },
+      {
+        "name": "Llamac",
+        "note": "Back in Llamac village, completing the circuit"
+      }
+    ]
+  },
+  {
+    "id": "routeburn-track",
+    "name": "Routeburn Track",
+    "intro": "From Routeburn Shelter through beech forest and waterfalls, over Harris Saddle above the Dart Valley, then down past Lake Mackenzie to The Divide — the finest multi-day walk in New Zealand’s Fiordland.",
+    "bestSeason": "Great Walks season is usually Nov–Apr; book huts well in advance",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "New Zealand",
+    "region": "South Island, New Zealand",
+    "mountainRange": "Southern Alps",
+    "themes": [
+      "Fiordland rainforest",
+      "Alpine lakes",
+      "Backcountry huts"
+    ],
+    "milestones": [
+      {
+        "name": "Routeburn Shelter",
+        "note": "Start at Routeburn Shelter amid beech forest"
+      },
+      {
+        "name": "Routeburn Falls Hut",
+        "note": "First hut among waterfalls and valley walls"
+      },
+      {
+        "name": "Harris Saddle",
+        "note": "High point with views over the Dart Valley and glaciers"
+      },
+      {
+        "name": "Lake Mackenzie",
+        "note": "Alpine lake and hut reflecting the peaks"
+      },
+      {
+        "name": "The Divide",
+        "note": "End at The Divide on the Milford Road"
+      }
+    ]
+  },
+  {
+    "id": "madeira-pr1",
+    "name": "Madeira PR1 Pico do Areeiro–Pico Ruivo",
+    "intro": "From Pico do Areeiro follow knife-edge ridge paths to Madeira’s highest summit, Pico Ruivo, then descend to Achada do Teixeira. Cloud seas, tunnels and steep stone steps make this the island’s classic day ridge walk.",
+    "bestSeason": "Walkable year-round; avoid high winds, heavy rain and ice, and check for closures",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Portugal",
+    "region": "Madeira, Portugal",
+    "mountainRange": "Madeira Volcanic Island",
+    "themes": [
+      "Ridges above clouds",
+      "Volcanic island",
+      "Alpine trail"
+    ],
+    "milestones": [
+      {
+        "name": "Pico do Areeiro",
+        "note": "Start of PR1 at Madeira’s high viewpoint"
+      },
+      {
+        "name": "Pico Ruivo",
+        "note": "Madeira’s highest summit above the cloud sea"
+      },
+      {
+        "name": "Achada do Teixeira",
+        "note": "End of PR1.2 at the road and car park"
+      }
+    ]
+  },
+  {
+    "id": "samaria-gorge",
+    "name": "Samaria Gorge",
+    "intro": "Descend from Xyloskalo into Samaria Gorge, following the dry riverbed past an abandoned village and through the narrow Iron Gates to Agia Roumeli on the Libyan Sea — Crete’s most iconic day hike.",
+    "bestSeason": "Open May–Oct (check park notices); book entry and watch the last ferry",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Greece",
+    "region": "Crete, Greece",
+    "mountainRange": "White Mountains",
+    "themes": [
+      "Europe’s longest gorge",
+      "Limestone walls",
+      "Seaside finish"
+    ],
+    "milestones": [
+      {
+        "name": "Xyloskalo",
+        "note": "North entrance of Samaria Gorge at about 1,230 m"
+      },
+      {
+        "name": "Samaria Village",
+        "note": "Abandoned village and chapel inside the gorge"
+      },
+      {
+        "name": "Iron Gates",
+        "note": "The narrowest section between sheer rock walls"
+      },
+      {
+        "name": "Agia Roumeli",
+        "note": "Seaside finish on the Libyan Sea, leave by ferry"
+      }
+    ]
+  },
+  {
+    "id": "fimmvorduhals",
+    "name": "Fimmvörðuháls Trail",
+    "intro": "From Skógafoss climb past a chain of waterfalls and snowfields to the Fimmvörðuháls pass between two glaciers, then descend through fresh lava fields into Þórsmörk valley — waterfalls, ice and volcanoes in one day.",
+    "bestSeason": "Jun–Sep; changeable weather and long snow cover, check trail status and transfers",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Iceland",
+    "region": "South Highlands, Iceland",
+    "mountainRange": "Southern Iceland Volcanic Belt",
+    "themes": [
+      "Volcanic lava",
+      "Glaciers",
+      "Waterfall chain"
+    ],
+    "milestones": [
+      {
+        "name": "Skógar",
+        "note": "Start beside Skógafoss waterfall"
+      },
+      {
+        "name": "Fimmvörðuháls Pass",
+        "note": "Volcanic pass between two glaciers"
+      },
+      {
+        "name": "Lava Fields",
+        "note": "Fresh lava, geothermal steam and crater rims"
+      },
+      {
+        "name": "Básar",
+        "note": "Finish in Þórsmörk valley"
+      }
+    ]
+  },
+  {
+    "id": "drakensberg-traverse",
+    "name": "Drakensberg Sentinel–Cathedral Traverse",
+    "intro": "From the Cathedral Peak trailhead climb onto the plateau and traverse west along the basalt cliffs of the Drakensberg, past Tugela Falls to the Sentinel above the Amphitheatre — South Africa’s grandest high-plateau traverse.",
+    "bestSeason": "Apr–May and Aug–Oct are steadier; mountain weather changes fast, guide and permits needed",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "South Africa",
+    "region": "KwaZulu-Natal, South Africa",
+    "mountainRange": "Drakensberg",
+    "themes": [
+      "Sheer cliffs",
+      "High plateau wilderness",
+      "Waterfalls"
+    ],
+    "milestones": [
+      {
+        "name": "Cathedral Peak Trailhead",
+        "note": "Eastern start of the Drakensberg high-plateau traverse"
+      },
+      {
+        "name": "Cliff Plateau Camp",
+        "note": "Camp atop the basalt escarpment"
+      },
+      {
+        "name": "Tugela Falls",
+        "note": "World-class waterfall and the Amphitheatre cliffs"
+      },
+      {
+        "name": "Sentinel Car Park",
+        "note": "Amphitheatre finish, completing the traverse"
+      }
+    ]
+  },
+  {
+    "id": "kepler-track",
+    "name": "Kepler Track",
+    "intro": "From the shore of Lake Te Anau, loop over the Luxmore ridge and through the Iris Burn valley across beech rainforest, alpine meadow and swing bridges — the most varied of New Zealand’s Great Walks.",
+    "bestSeason": "Great Walks season is usually Nov–Apr; book huts well in advance",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "New Zealand",
+    "region": "South Island, New Zealand",
+    "mountainRange": "Southern Alps",
+    "themes": [
+      "Fiordland rainforest",
+      "Alpine ridges",
+      "Lakes"
+    ],
+    "milestones": [
+      {
+        "name": "Lake Te Anau Trailhead",
+        "note": "Start beside Lake Te Anau in beech forest"
+      },
+      {
+        "name": "Luxmore Hut",
+        "note": "Great Walk hut on the open ridge"
+      },
+      {
+        "name": "Iris Burn Hut",
+        "note": "Hut between alpine meadow and river valley"
+      },
+      {
+        "name": "Rainbow Reach",
+        "note": "River valley section linking forest and swing bridges"
+      },
+      {
+        "name": "Finish",
+        "note": "Back at Lake Te Anau, completing the loop"
+      }
+    ]
+  },
+  {
+    "id": "rockwall-trail",
+    "name": "Rockwall Trail",
+    "intro": "Traverse Kootenay beneath the huge limestone wall of the Rockies, linking Paint Pots, Helmet Falls, Rockwall Pass and Floe Lake — the classic four-day trek of the Canadian Rockies.",
+    "bestSeason": "Jul–Sep; reserve campsites in advance and carry bear safety gear",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Canada",
+    "region": "British Columbia, Canada",
+    "mountainRange": "Rocky Mountains",
+    "themes": [
+      "Rock wall",
+      "Alpine lakes",
+      "Glacier waterfalls"
+    ],
+    "milestones": [
+      {
+        "name": "Paint Pots Trailhead",
+        "note": "Start at the ochre springs and forest"
+      },
+      {
+        "name": "Helmet Falls",
+        "note": "High waterfall and alpine meadow camp"
+      },
+      {
+        "name": "Rockwall Pass",
+        "note": "The great limestone wall and mountain pass"
+      },
+      {
+        "name": "Floe Lake",
+        "note": "Alpine lake camp reflecting the rock wall"
+      },
+      {
+        "name": "Floe Lake Trailhead",
+        "note": "Trail end on Highway 93"
+      }
+    ]
+  },
+  {
+    "id": "west-coast-trail",
+    "name": "West Coast Trail",
+    "intro": "Follow the cliffs, beaches and rainforest of Vancouver Island’s west coast, using tide windows, ladders and ferries to pass fjords and sea caves — one of North America’s most famous wilderness shorelines.",
+    "bestSeason": "Open Jun–Sep; reserve permits and quotas well in advance",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Canada",
+    "region": "Vancouver Island, Canada",
+    "mountainRange": "Vancouver Island Coast",
+    "themes": [
+      "Coastal cliffs",
+      "Muddy rainforest",
+      "Tidal ferries"
+    ],
+    "milestones": [
+      {
+        "name": "Gordon River Trailhead",
+        "note": "Southern start of the West Coast Trail"
+      },
+      {
+        "name": "Tsusiat Falls",
+        "note": "Beach waterfall and tidal section"
+      },
+      {
+        "name": "Nitinaht Narrows",
+        "note": "Ferry crossing and muddy rainforest section"
+      },
+      {
+        "name": "Walbran Creek",
+        "note": "Sea caves and coastal bluff camp"
+      },
+      {
+        "name": "Pachena Bay",
+        "note": "Northern finish, completing the West Coast crossing"
+      }
+    ]
+  },
+  {
+    "id": "skyline-jasper",
+    "name": "Skyline Trail (Jasper)",
+    "intro": "From Maligne Lake, follow Jasper’s alpine meadows and ridges to Maligne Canyon, with wide views of Rocky Mountain peaks and canyon forest — the classic multi-day hike of Jasper National Park.",
+    "bestSeason": "Jul–Sep; reserve backcountry campsites and watch for bears",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Canada",
+    "region": "Alberta, Canada",
+    "mountainRange": "Jasper, Rocky Mountains",
+    "themes": [
+      "Alpine meadows",
+      "Rocky ridges",
+      "Lakes"
+    ],
+    "milestones": [
+      {
+        "name": "Maligne Lake",
+        "note": "Start beside the famous turquoise lake"
+      },
+      {
+        "name": "Skyline Viewpoint",
+        "note": "Open views across the alpine plateau"
+      },
+      {
+        "name": "Signal Mountain",
+        "note": "Ridge camp with views down the Jasper valley"
+      },
+      {
+        "name": "Maligne Canyon",
+        "note": "Finish at Maligne Canyon, connecting to the road"
+      }
+    ]
+  },
+  {
+    "id": "cascade-pass",
+    "name": "Cascade Pass Trail",
+    "intro": "From the Cascade Pass trailhead, switchback up to the pass with views of glaciers and peaks, then descend the valley to the Stehekin River — the classic valley traverse of North Cascades National Park.",
+    "bestSeason": "Jul–Sep; check road status and wilderness permits/transfers",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "United States",
+    "region": "Washington, USA",
+    "mountainRange": "North Cascades",
+    "themes": [
+      "Glacier valley",
+      "Alpine pass",
+      "Wilderness traverse"
+    ],
+    "milestones": [
+      {
+        "name": "Cascade Pass Trailhead",
+        "note": "Start in North Cascades National Park"
+      },
+      {
+        "name": "Cascade Pass",
+        "note": "Ridge pass overlooking glaciers and valleys"
+      },
+      {
+        "name": "Stehekin Valley",
+        "note": "Descend to the Stehekin River valley, completing the traverse"
+      }
+    ]
+  },
+  {
+    "id": "angels-landing",
+    "name": "Angels Landing",
+    "intro": "From The Grotto, climb the West Rim Trail to Scout Lookout, then hold the chains up Angels Landing between sheer cliffs, looking down on Zion Canyon’s red walls and winding river.",
+    "bestSeason": "Spring and autumn are best; hot in summer, icy in winter; permit lottery required",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "United States",
+    "region": "Utah, USA",
+    "mountainRange": "Zion National Park",
+    "themes": [
+      "Sandstone summit",
+      "Canyon",
+      "Chained scramble"
+    ],
+    "milestones": [
+      {
+        "name": "The Grotto Trailhead",
+        "note": "Start of the West Rim Trail in Zion Canyon"
+      },
+      {
+        "name": "Scout Lookout",
+        "note": "Viewpoint before the chained section"
+      },
+      {
+        "name": "Angels Landing",
+        "note": "1,763 m sandstone summit"
+      },
+      {
+        "name": "The Grotto Trailhead",
+        "note": "Return by the same trail to the trailhead"
+      }
+    ]
+  },
+  {
+    "id": "sentiero-dei",
+    "name": "Sentiero degli Dei",
+    "intro": "From Bomerano traverse cliff paths to Nocelle above the blue sea and terraced slopes of the Amalfi Coast, passing villages and rock walls — Italy’s most famous coastal hike.",
+    "bestSeason": "Spring and autumn are best; strong sun and crowds in summer, check trail maintenance",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Italy",
+    "region": "Campania, Italy",
+    "mountainRange": "Amalfi Coast",
+    "themes": [
+      "Coastal cliffs",
+      "Terraces",
+      "Mediterranean villages"
+    ],
+    "milestones": [
+      {
+        "name": "Bomerano",
+        "note": "Hillside village start above the Amalfi Coast"
+      },
+      {
+        "name": "Cliff Viewpoint Section",
+        "note": "Cliffside path overlooking the coast and terraces"
+      },
+      {
+        "name": "Nocelle",
+        "note": "End of the Path of the Gods, descend to Positano"
+      }
+    ]
+  },
+  {
+    "id": "quiraing",
+    "name": "Quiraing Loop",
+    "intro": "On the Quiraing loop in northern Skye, the Needle, the Prison rock pillars and tilted grassy slopes form an otherworldly landscape — a short, highly distinctive Highland walk.",
+    "bestSeason": "May–Sep is best; changeable weather, watch for mud and strong wind",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "United Kingdom",
+    "region": "Isle of Skye, Scotland",
+    "mountainRange": "Isle of Skye",
+    "themes": [
+      "Rock pinnacles",
+      "Cliff slopes",
+      "Fjords"
+    ],
+    "milestones": [
+      {
+        "name": "Quiraing Car Park",
+        "note": "Start of the Quiraing loop on Skye"
+      },
+      {
+        "name": "The Needle",
+        "note": "Curious rock pinnacle and grassy slopes"
+      },
+      {
+        "name": "The Prison",
+        "note": "Rock pillars hidden beneath the cliffs"
+      },
+      {
+        "name": "Back to Car Park",
+        "note": "Loop closed, hike complete"
+      }
+    ]
+  },
+  {
+    "id": "hadrians-wall",
+    "name": "Hadrian's Wall Path",
+    "intro": "Walk west from Wallsend on the east coast to Bowness-on-Solway along the Roman frontier built by Emperor Hadrian, crossing northern English countryside, moorland and Roman forts.",
+    "bestSeason": "May–Sep is most comfortable; rain year-round, watch for mud and wind",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "United Kingdom",
+    "region": "Northern England, UK",
+    "mountainRange": "Northern England",
+    "themes": [
+      "Roman wall",
+      "Historic sites",
+      "Countryside & moor"
+    ],
+    "milestones": [
+      {
+        "name": "Wallsend",
+        "note": "Eastern start of Hadrian’s Wall Path"
+      },
+      {
+        "name": "Housesteads Roman Fort",
+        "note": "Best-preserved Roman fort on the wall"
+      },
+      {
+        "name": "Bowness-on-Solway",
+        "note": "Western finish beside the Solway Firth"
+      }
+    ]
+  },
+  {
+    "id": "kings-canyon",
+    "name": "Kings Canyon Rim Walk",
+    "intro": "Climb from red sand dunes to the North Wall and circle the rim of Kings Canyon, looking down on the deep gorge and the Garden of Eden — the Red Centre’s classic day loop.",
+    "bestSeason": "May–Sep is cooler; summer is hot, start early and carry plenty of water",
+    "disclaimer": "Data is for reference only. For real hikes, follow professional tracks and on-site weather.",
+    "country": "Australia",
+    "region": "Northern Territory, Australia",
+    "mountainRange": "Watarrka National Park",
+    "themes": [
+      "Red cliffs",
+      "Canyon oasis",
+      "Desert loop"
+    ],
+    "milestones": [
+      {
+        "name": "Kings Canyon Car Park",
+        "note": "Start of the Red Centre rim loop"
+      },
+      {
+        "name": "North Wall Viewpoint",
+        "note": "Overlook the deep gorge and red cliff walls"
+      },
+      {
+        "name": "Garden of Eden",
+        "note": "Permanent waterhole and oasis at the canyon floor"
+      },
+      {
+        "name": "South Wall Viewpoint",
+        "note": "High point with a full panorama of the canyon"
+      },
+      {
+        "name": "Back to Car Park",
+        "note": "Loop closed, hike complete"
+      }
+    ]
   }
 ]

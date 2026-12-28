@@ -172,13 +172,20 @@ void main() {
       expect(camera.zoom, lessThanOrEqualTo(12));
     });
 
-    test('全球视野包含 16 条路线，局部视野只含对应路线', () {
+    test('全球视野按包围盒筛选路线，局部视野只含对应路线', () {
       final MapViewBounds global = MapViewBounds.fromGeoBounds(
         globalTrailBounds,
       );
+      final int expectedGlobal = catalog.routes
+          .where(
+            (Route route) => route.coordinates.any(
+              (LatLngPoint point) => global.contains(point),
+            ),
+          )
+          .length;
       expect(
         visibleRouteIds(routes: catalog.routes, bounds: global),
-        hasLength(16),
+        hasLength(expectedGlobal),
       );
 
       final Route wugong = catalog.requireRoute('wugongshan-classic');

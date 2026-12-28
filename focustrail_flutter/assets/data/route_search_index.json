@@ -221,6 +221,123 @@
       "大洋路步道",
       "Great Ocean Walk",
       "グレート・オーシャン・ウォーク"
+    ],
+    "maclehose-sec2": [
+      "麦理浩径第二段",
+      "MacLehose Trail Section 2",
+      "マクレホーズ・トレイル第2セクション",
+      "麥理浩徑第二段"
+    ],
+    "yushan-main-peak": [
+      "玉山主峰步道",
+      "Yushan Main Peak Trail",
+      "玉山主峰登山道"
+    ],
+    "jeju-olle-7": [
+      "济州偶来小路第7段",
+      "Jeju Olle Trail Route 7",
+      "済州オルレ7コース",
+      "濟州偶來小路第7段"
+    ],
+    "rinjani-sembalun": [
+      "林贾尼火山（Sembalun 线）",
+      "Mount Rinjani · Sembalun Route",
+      "リンジャニ山（スンバルンルート）",
+      "林賈尼火山（Sembalun 線）"
+    ],
+    "huayhuash-circuit": [
+      "环胡瓦伊胡阿什",
+      "Huayhuash Circuit",
+      "ワイワッシュ・サーキット",
+      "環胡瓦伊胡阿什"
+    ],
+    "routeburn-track": [
+      "罗特本步道",
+      "Routeburn Track",
+      "ルートバーン・トラック",
+      "羅特本步道"
+    ],
+    "madeira-pr1": [
+      "马德拉 PR1 峰顶步道",
+      "Madeira PR1 Pico do Areeiro–Pico Ruivo",
+      "マデイラ PR1 峰頂トレイル",
+      "馬德拉 PR1 峰頂步道"
+    ],
+    "samaria-gorge": [
+      "萨马利亚峡谷",
+      "Samaria Gorge",
+      "サマリア渓谷",
+      "薩馬利亞峽谷"
+    ],
+    "fimmvorduhals": [
+      "菲姆沃罗豪尔斯",
+      "Fimmvörðuháls Trail",
+      "フィムヴルズハウルス",
+      "菲姆沃羅豪爾斯"
+    ],
+    "drakensberg-traverse": [
+      "德拉肯斯堡高原穿越",
+      "Drakensberg Sentinel–Cathedral Traverse",
+      "ドラケンスバーグ高原縦走"
+    ],
+    "kepler-track": [
+      "开普勒步道",
+      "Kepler Track",
+      "ケプラー・トラック",
+      "開普勒步道"
+    ],
+    "rockwall-trail": [
+      "岩石墙步道",
+      "Rockwall Trail",
+      "ロックウォール・トレイル",
+      "岩石牆步道"
+    ],
+    "west-coast-trail": [
+      "西海岸步道",
+      "West Coast Trail",
+      "ウエスト・コースト・トレイル"
+    ],
+    "skyline-jasper": [
+      "贾斯珀天际线步道",
+      "Skyline Trail (Jasper)",
+      "スカイライン・トレイル（ジャスパー）",
+      "賈斯珀天際線步道"
+    ],
+    "cascade-pass": [
+      "瀑布关步道",
+      "Cascade Pass Trail",
+      "カスケード・パス・トレイル",
+      "瀑布關步道"
+    ],
+    "angels-landing": [
+      "天使降临峰",
+      "Angels Landing",
+      "エンジェルス・ランディング",
+      "天使降臨峰"
+    ],
+    "sentiero-dei": [
+      "众神之路",
+      "Sentiero degli Dei",
+      "神々の道",
+      "眾神之路"
+    ],
+    "quiraing": [
+      "奎拉因环线",
+      "Quiraing Loop",
+      "キレイグ・ループ",
+      "奎拉因環線"
+    ],
+    "hadrians-wall": [
+      "哈德良长城步道",
+      "Hadrian's Wall Path",
+      "ハドリアヌスの長城歩道",
+      "哈德良長城步道"
+    ],
+    "kings-canyon": [
+      "帝王谷环线",
+      "Kings Canyon Rim Walk",
+      "キングズ・キャニオン・リム・ウォーク",
+      "帝王谷環線"
     ]
   }
 }

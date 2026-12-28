@@ -5,7 +5,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('打包资产', () {
-    test('9 款字体与 46 张图片均可从 asset bundle 读取', () async {
+    test('9 款字体与 66 张图片均可从 asset bundle 读取', () async {
       const List<String> fonts = <String>[
         'assets/fonts/PlusJakartaSans-Variable.ttf',
         'assets/fonts/PlayfairDisplay-Variable.ttf',
@@ -69,6 +69,26 @@ void main() {
         'assets/images/route_cover_w-trek.jpg',
         'assets/images/route_cover_west-highland-way.jpg',
         'assets/images/route_cover_zion-narrows.jpg',
+        'assets/images/route_cover_angels-landing.jpg',
+        'assets/images/route_cover_cascade-pass.jpg',
+        'assets/images/route_cover_drakensberg-traverse.jpg',
+        'assets/images/route_cover_fimmvorduhals.jpg',
+        'assets/images/route_cover_hadrians-wall.jpg',
+        'assets/images/route_cover_huayhuash-circuit.jpg',
+        'assets/images/route_cover_jeju-olle-7.jpg',
+        'assets/images/route_cover_kepler-track.jpg',
+        'assets/images/route_cover_kings-canyon.jpg',
+        'assets/images/route_cover_maclehose-sec2.jpg',
+        'assets/images/route_cover_madeira-pr1.jpg',
+        'assets/images/route_cover_quiraing.jpg',
+        'assets/images/route_cover_rinjani-sembalun.jpg',
+        'assets/images/route_cover_rockwall-trail.jpg',
+        'assets/images/route_cover_routeburn-track.jpg',
+        'assets/images/route_cover_samaria-gorge.jpg',
+        'assets/images/route_cover_sentiero-dei.jpg',
+        'assets/images/route_cover_skyline-jasper.jpg',
+        'assets/images/route_cover_west-coast-trail.jpg',
+        'assets/images/route_cover_yushan-main-peak.jpg',
       ];
       for (final String path in images) {
         final ByteData data = await rootBundle.load(path);

@@ -169,8 +169,8 @@ void main() {
     );
     expect(en, zh);
     expect(hant, zh);
-    // 17 个国家聚合为 8 个大区。
-    expect(zh, hasLength(8));
+    // 21 个国家/地区聚合为 8 个大区 + KR/ID 两个国家兜底胶囊。
+    expect(zh, hasLength(10));
     expect(
       zh,
       containsAll(<String>[
@@ -182,23 +182,26 @@ void main() {
         'region-southAmerica',
         'region-africa',
         'region-himalaya',
+        'region-kr',
+        'region-id',
       ]),
     );
   });
 
-  test('catalog 内所有路线都有可解析大区的 countryCode', () {
+  test('catalog 内所有路线都有 countryCode；未登记大区的走国家胶囊兜底', () {
+    final Set<String> unmapped = <String>{};
     for (final Route route in routes) {
       expect(
         route.resolvedCountryCode,
         isNotEmpty,
         reason: '${route.id} 缺少 countryCode，Z0 聚合会退化成国家胶囊',
       );
-      expect(
-        MapRegion.fromCountryCode(route.resolvedCountryCode),
-        isNotNull,
-        reason: '${route.id} 的 countryCode 未登记进 MapRegion',
-      );
+      if (MapRegion.fromCountryCode(route.resolvedCountryCode) == null) {
+        unmapped.add(route.resolvedCountryCode);
+      }
     }
+    // KR/ID 尚未并入 8 大区，Z0 按国家码兜底（label 来自内容层翻译）。
+    expect(unmapped, <String>{'KR', 'ID'});
   });
 
   test('区域层 includeEnd=false：只出起点、不出终点', () {

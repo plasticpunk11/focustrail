@@ -7,7 +7,7 @@
 
 | Flutter `assets/data/` | web `lib/data/` | 同步脚本 | 当前状态（2026-12-25，B2 后） |
 |---|---|---|---|
-| `routes.json`（36 条） | `routes.json`（36 条） | 复制 + 校验 | 已同步 |
+| `routes.json`（54 条） | `routes.json`（54 条） | 复制 + 校验 | 已同步 |
 | `trail_landmarks.json`（21 地标 / 6 预设 / 37 短地名） | `trail_landmarks.json`（21 / 6 / 37） | 复制 + 校验 | 已同步 |
 | `narrative_segments.json` | `narrative_segments.json` | 复制 | 一致 |
 | （无同名文件） | `achievements.json` | — | 已删除（B2；无代码引用） |

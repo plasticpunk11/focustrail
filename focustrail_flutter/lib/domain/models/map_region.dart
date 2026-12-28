@@ -21,6 +21,8 @@ enum MapRegion {
     'AT',
     'NO',
     'SE',
+    'PT',
+    'GR',
   ]),
   oceania('oceania', <String>['AU', 'NZ']),
   southAmerica('southAmerica', <String>['PE', 'CL', 'AR', 'BO', 'EC', 'CO']),

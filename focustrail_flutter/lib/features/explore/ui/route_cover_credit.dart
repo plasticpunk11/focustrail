@@ -263,4 +263,141 @@ routeCoverCredits = <String, RouteCoverCredit>{
     sourceUrl:
         'https://commons.wikimedia.org/wiki/File:Emerald_lakes_on_Tongariro_Alpine_Crossing.jpg',
   ),
+  'maclehose-sec2': RouteCoverCredit(
+    author: 'WFan',
+    license: 'CC BY-SA 3.0',
+    source: 'Wikimedia Commons',
+    sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:20190604_Maclehose_trail_sai_wan.jpg',
+  ),
+  'yushan-main-peak': RouteCoverCredit(
+    author: 'Huang Chung Yu',
+    license: 'CC BY-SA 4.0',
+    source: 'Wikimedia Commons',
+    sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Yushan_main_east_peak%2BHuang_Chung_Yu%E9%BB%83%E4%B8%AD%E4%BD%91%2B9030.png',
+  ),
+  'jeju-olle-7': RouteCoverCredit(
+    author: 'Sohyeon Bak',
+    license: 'CC BY-SA 3.0',
+    source: 'Wikimedia Commons',
+    sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Suwol_Peak_Geo_Park_1.jpg',
+  ),
+  'rinjani-sembalun': RouteCoverCredit(
+    author: 'Suryanata budi',
+    license: 'CC BY-SA 4.0',
+    source: 'Wikimedia Commons',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:KAGAGAHAN_RIJANI.jpg',
+  ),
+  'huayhuash-circuit': RouteCoverCredit(
+    author: 'Walter Beteta Pacheco',
+    license: 'CC BY 3.0',
+    source: 'Wikimedia Commons',
+    sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Cordillera_Huayhuash_02359.JPG',
+  ),
+  'routeburn-track': RouteCoverCredit(
+    author: 'ShakyIsles',
+    license: 'CC BY-SA 4.0',
+    source: 'Wikimedia Commons',
+    sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Lake_Harris_and_Mount_Xenicus_2.jpg',
+  ),
+  'madeira-pr1': RouteCoverCredit(
+    author: 'Luis Miguel Bugallo Sánchez (Lmbuga)',
+    license: 'CC BY-SA 4.0',
+    source: 'Wikimedia Commons',
+    sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:2016._Pico_Ruivo._Madeira._Portugal_%2716.jpg',
+  ),
+  'samaria-gorge': RouteCoverCredit(
+    author: 'Lapplaender',
+    license: 'CC BY-SA 3.0 de',
+    source: 'Wikimedia Commons',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Samaria_Gorge_09.jpg',
+  ),
+  'fimmvorduhals': RouteCoverCredit(
+    author: 'Chmee2/Valtameri',
+    license: 'CC BY 3.0',
+    source: 'Wikimedia Commons',
+    sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Fimmv%C3%B6r%C3%B0uh%C3%A1ls_(9).jpg',
+  ),
+  'drakensberg-traverse': RouteCoverCredit(
+    author: 'Juniper339',
+    license: 'CC BY-SA 4.0',
+    source: 'Wikimedia Commons',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Tugela_falls.jpg',
+  ),
+  'kepler-track': RouteCoverCredit(
+    author: 'Nomad Tales',
+    license: 'CC BY 2.1 au',
+    source: 'Wikimedia Commons',
+    sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Kepler_track_alpine_ridgeline.jpg',
+  ),
+  'rockwall-trail': RouteCoverCredit(
+    author: 'Benfwilliamson',
+    license: 'CC BY-SA 4.0',
+    source: 'Wikimedia Commons',
+    sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Floe_Lake,_British_Columbia,_Canada.jpg',
+  ),
+  'west-coast-trail': RouteCoverCredit(
+    author: 'Paxson Woelber',
+    license: 'CC BY 2.0',
+    source: 'Wikimedia Commons',
+    sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:A_quaint_sunset._West_Coast_Trail,_Vancouver_Island,_BC,_Canada_(6404595293).jpg',
+  ),
+  'skyline-jasper': RouteCoverCredit(
+    author: 'Benfwilliamson',
+    license: 'CC BY-SA 4.0',
+    source: 'Wikimedia Commons',
+    sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Skyline_Trail,_Jasper.jpg',
+  ),
+  'cascade-pass': RouteCoverCredit(
+    author: 'Jeffhollett',
+    license: 'CC BY-SA 4.0',
+    source: 'Wikimedia Commons',
+    sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Cascade_Pass_Trail_at_North_Cascades_in_Washington_18.jpg',
+  ),
+  'angels-landing': RouteCoverCredit(
+    author: 'Óðinn',
+    license: 'CC BY-SA 2.5 ca',
+    source: 'Wikimedia Commons',
+    sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Angels_Landing_-_Zion_Canyon.jpg',
+  ),
+  'sentiero-dei': RouteCoverCredit(
+    author: 'Stiflele',
+    license: 'CC BY-SA 4.0',
+    source: 'Wikimedia Commons',
+    sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Il_Sentiero_degli_dei.jpg',
+  ),
+  'quiraing': RouteCoverCredit(
+    author: 'Colin',
+    license: 'CC BY-SA 4.0',
+    source: 'Wikimedia Commons',
+    sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:North_over_the_Quiraing,_Isle_of_Skye.jpg',
+  ),
+  'hadrians-wall': RouteCoverCredit(
+    author: 'Steven Fruitsmaak',
+    license: 'Public domain',
+    source: 'Wikimedia Commons',
+    sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Hadrian%27s_Wall_west_of_Housesteads_3.jpg',
+  ),
+  'kings-canyon': RouteCoverCredit(
+    author: 'Zoharby',
+    license: 'CC BY-SA 3.0',
+    source: 'Wikimedia Commons',
+    sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Kings_Canyon_NT_view.jpg',
+  ),
 };
