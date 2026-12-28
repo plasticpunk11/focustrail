@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -39,7 +39,11 @@ class SettlementMilestoneCard extends StatelessWidget {
               color: tokens.ctaBg,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(LucideIcons.trophy, size: 20, color: tokens.ctaInk),
+            child: KubaiDuotoneIcon(
+              KubaiDuotoneIcons.trophy,
+              size: 20,
+              color: tokens.ctaInk,
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(

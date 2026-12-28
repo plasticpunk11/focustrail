@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -33,7 +33,11 @@ class FocusSessionNoticeBanner extends StatelessWidget {
       ),
       child: Row(
         children: <Widget>[
-          Icon(LucideIcons.triangleAlert, size: 16, color: tokens.inkPrimary),
+          KubaiLineIcon(
+            KubaiLineIcons.triangleAlert,
+            size: 16,
+            color: tokens.inkPrimary,
+          ),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -77,7 +81,7 @@ class FocusSessionEncounterToast extends StatelessWidget {
       ),
       child: Row(
         children: <Widget>[
-          Icon(LucideIcons.eye, size: 16, color: tokens.ctaInk),
+          KubaiLineIcon(KubaiLineIcons.eye, size: 16, color: tokens.ctaInk),
           const SizedBox(width: 10),
           Expanded(
             child: Column(

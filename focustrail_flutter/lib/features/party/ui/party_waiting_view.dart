@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../core/feedback/toast.dart';
 import '../../../core/theme/design_tokens.dart';
@@ -192,7 +192,9 @@ class _PartyWaitingViewState extends ConsumerState<PartyWaitingView> {
                             ),
                             const SizedBox(height: 20),
                             PartySectionLabel(
-                              icon: LucideIcons.usersRound,
+                              icon: const KubaiDuotoneIcon(
+                                KubaiDuotoneIcons.usersRound,
+                              ),
                               label: l10n.partyWaitingMembersSection,
                               trailing: Text(
                                 l10n.partyWaitingReadyCount(

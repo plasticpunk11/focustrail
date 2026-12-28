@@ -1,6 +1,9 @@
 import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart' hide Route;
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
+
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/dashed_rounded_box.dart';
@@ -148,7 +151,11 @@ class _EmptyMemberCard extends StatelessWidget {
               DashedRoundedBox(
                 radius: 999,
                 padding: const EdgeInsets.all(8),
-                child: Icon(LucideIcons.plus, size: 18, color: tokens.inkMuted),
+                child: KubaiLineIcon(
+                  KubaiLineIcons.plus,
+                  size: 18,
+                  color: tokens.inkMuted,
+                ),
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -222,8 +229,8 @@ class PartyPlanCard extends StatelessWidget {
               color: tokens.bgElevated,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(
-              LucideIcons.mountain,
+            child: AppIcon(
+              const KubaiDuotoneIcon(KubaiDuotoneIcons.mountain),
               size: 18,
               color: tokens.inkPrimary,
             ),

@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../domain/models/user_settings.dart';
@@ -33,7 +33,7 @@ class SettingsScheduleSection extends StatelessWidget {
         children: <Widget>[
           SettingsRow(
             tokens: tokens,
-            icon: LucideIcons.calendar,
+            icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.calendar),
             title: l10n.settingsReminderTitle,
             subtitle: l10n.settingsReminderSubtitle,
             trailing: SettingsSwitch(

@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -233,8 +234,8 @@ class _FullBody extends StatelessWidget {
                 if (occurrence.item.repeats)
                   Padding(
                     padding: const EdgeInsets.only(left: 4),
-                    child: Icon(
-                      LucideIcons.repeat2,
+                    child: AppIcon(
+                      const KubaiLineIcon(KubaiLineIcons.repeat),
                       size: 10,
                       color: tokens.inkMuted,
                     ),
@@ -363,7 +364,7 @@ class _RoundCheck extends StatelessWidget {
               ),
       ),
       child: completed
-          ? Icon(LucideIcons.check, size: 10, color: tokens.ctaInk)
+          ? KubaiLineIcon(KubaiLineIcons.check, size: 10, color: tokens.ctaInk)
           : null,
     );
   }

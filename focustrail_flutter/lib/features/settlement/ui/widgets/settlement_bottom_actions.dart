@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/app_button.dart';
@@ -49,7 +49,10 @@ class SettlementBottomActions extends StatelessWidget {
                   child: AppButton(
                     label: l10n.settlementAgain,
                     variant: AppButtonVariant.outline,
-                    icon: const Icon(LucideIcons.refreshCw, size: 14),
+                    icon: const KubaiLineIcon(
+                      KubaiLineIcons.rotateCw,
+                      size: 14,
+                    ),
                     onPressed: onReplay,
                   ),
                 ),
@@ -58,7 +61,7 @@ class SettlementBottomActions extends StatelessWidget {
                   child: AppButton(
                     label: l10n.settlementGenerateShareCard,
                     variant: AppButtonVariant.outline,
-                    icon: const Icon(LucideIcons.share, size: 14),
+                    icon: const KubaiLineIcon(KubaiLineIcons.share, size: 14),
                     isBusy: posterBusy,
                     onPressed: () => unawaited(onPoster()),
                   ),
@@ -69,7 +72,7 @@ class SettlementBottomActions extends StatelessWidget {
             AppButton(
               label: continueLabel,
               expand: true,
-              icon: const Icon(LucideIcons.house, size: 16),
+              icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.home, size: 16),
               onPressed: onContinue,
             ),
           ],

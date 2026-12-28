@@ -16,9 +16,8 @@ import 'package:focustrail_flutter/domain/models/focus_session.dart';
 import 'package:focustrail_flutter/domain/models/settlement_result.dart';
 import 'package:focustrail_flutter/domain/models/user_settings.dart';
 import 'package:focustrail_flutter/features/archive/ui/widgets/archive_header.dart';
-import 'package:focustrail_flutter/features/journal/controller/journal_studio_controller.dart';
+import 'package:focustrail_flutter/features/journal/ui/diary/diary_detail_view.dart';
 import 'package:focustrail_flutter/features/journal/ui/journal_page.dart';
-import 'package:focustrail_flutter/features/journal/ui/studio/journal_studio_page.dart';
 import 'package:focustrail_flutter/shared/overlay/overlay_controller.dart';
 import 'package:go_router/go_router.dart';
 
@@ -106,7 +105,7 @@ void main() {
     await _unmountApp(tester);
   });
 
-  testWidgets('旅记创作台覆盖底部 Tab，关闭后回到旅记', (WidgetTester tester) async {
+  testWidgets('日记内页覆盖底部 Tab，关闭后回到旅记', (WidgetTester tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -118,31 +117,21 @@ void main() {
     final ProviderContainer container = ProviderScope.containerOf(
       tester.element(find.byType(AppShell)),
     );
-    final TrailCatalog catalog = await container.read(catalogProvider.future);
-    await container
-        .read(journalStudioControllerProvider.notifier)
-        .startWithRoute(catalog.routes.first);
-
-    final Future<Object?> closed = JournalStudioPage.open(
-      tester.element(find.byType(JournalPage)),
-    );
-    await tester.pump();
+    container
+        .read(overlayControllerProvider.notifier)
+        .open(const DiaryDetailOverlay(diaryId: 'diary-missing'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(JournalStudioPage), findsOneWidget);
+    expect(find.byType(DiaryDetailView), findsOneWidget);
     expect(
       find.byKey(const ValueKey<String>('nav-tab-explore')).hitTestable(),
       findsNothing,
-      reason: '创作台应挡住底部 Tab 的触摸区域',
+      reason: '日记内页应挡住底部 Tab 的触摸区域',
     );
 
-    Navigator.of(
-      tester.element(find.byType(JournalStudioPage)),
-      rootNavigator: true,
-    ).pop();
+    container.read(overlayControllerProvider.notifier).closeTop();
     await tester.pumpAndSettle();
-    await closed;
-    expect(find.byType(JournalStudioPage), findsNothing);
+    expect(find.byType(DiaryDetailView), findsNothing);
     expect(find.byType(JournalPage), findsOneWidget);
     await _unmountApp(tester);
   });

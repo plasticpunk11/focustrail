@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart' hide Route;
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -205,7 +205,11 @@ class _PaidRouteRow extends StatelessWidget {
           if (unlocked)
             Row(
               children: <Widget>[
-                Icon(LucideIcons.check, size: 14, color: tokens.inkMuted),
+                KubaiLineIcon(
+                  KubaiLineIcons.check,
+                  size: 14,
+                  color: tokens.inkMuted,
+                ),
                 const SizedBox(width: 3),
                 Text(
                   l10n.storeUnlocked,
@@ -249,7 +253,11 @@ class _PaidRouteRow extends StatelessWidget {
                 ),
                 child: Row(
                   children: <Widget>[
-                    Icon(LucideIcons.lock, size: 12, color: tokens.ctaInk),
+                    KubaiDuotoneIcon(
+                      KubaiDuotoneIcons.lock,
+                      size: 12,
+                      color: tokens.ctaInk,
+                    ),
                     const SizedBox(width: 4),
                     Text(
                       // 付费路线缺价格时不能显示「¥0」并允许购买（A3-store-03）。

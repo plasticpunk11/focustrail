@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -22,7 +22,7 @@ class SettingsHeader extends StatelessWidget {
         children: <Widget>[
           AppIconButton(
             key: const Key('settings-back'),
-            icon: LucideIcons.chevronLeft,
+            icon: const KubaiLineIcon(KubaiLineIcons.chevronLeft),
             label: l10n.commonBack,
             variant: AppIconButtonVariant.outline,
             onPressed: onBack,
@@ -78,7 +78,11 @@ class SettingsLocalFirstBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          Icon(LucideIcons.shieldCheck, size: 13, color: tokens.inkPrimary),
+          KubaiLineIcon(
+            KubaiLineIcons.shieldCheck,
+            size: 13,
+            color: tokens.inkPrimary,
+          ),
           const SizedBox(width: 5),
           Text(
             AppLocalizations.of(context).settingsLocalFirst,

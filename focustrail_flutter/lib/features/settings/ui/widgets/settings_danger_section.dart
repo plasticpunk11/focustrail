@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -32,7 +32,7 @@ class SettingsDangerSection extends StatelessWidget {
         children: <Widget>[
           SettingsActionRow(
             tokens: tokens,
-            icon: LucideIcons.rotateCcw,
+            icon: const KubaiLineIcon(KubaiLineIcons.rotateCcw),
             title: l10n.settingsResetDemoTitle,
             subtitle: l10n.settingsResetDemoSubtitle,
             destructive: true,
@@ -40,7 +40,7 @@ class SettingsDangerSection extends StatelessWidget {
           ),
           SettingsActionRow(
             tokens: tokens,
-            icon: LucideIcons.trash2,
+            icon: const KubaiLineIcon(KubaiLineIcons.trash),
             title: l10n.settingsClearAllTitle,
             subtitle: l10n.settingsClearAllSubtitle,
             destructive: true,

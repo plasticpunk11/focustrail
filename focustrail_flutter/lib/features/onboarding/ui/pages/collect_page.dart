@@ -123,7 +123,9 @@ class _CollectPageState extends OnbPageState<_CollectPage> {
                                         StampMark(
                                           size: 58,
                                           press: _stamp,
-                                          icon: LucideIcons.mountain,
+                                          icon: const KubaiDuotoneIcon(
+                                            KubaiDuotoneIcons.mountain,
+                                          ),
                                           label: l10n.onboardingCollectStamp,
                                           background: palette.paperDeep,
                                         ),

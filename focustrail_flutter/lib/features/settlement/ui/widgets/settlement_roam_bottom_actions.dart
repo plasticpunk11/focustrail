@@ -1,13 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 
-/// 漫游结算底部动作条：再漫游一次 / 生成分享卡 / 查看手账 / 返回首页。
+/// 漫游结算底部动作条：再漫游一次 / 生成分享卡 / 查看日记 / 返回首页。
 class SettlementRoamBottomActions extends StatelessWidget {
   const SettlementRoamBottomActions({
     super.key,
@@ -45,7 +45,10 @@ class SettlementRoamBottomActions extends StatelessWidget {
                   child: AppButton(
                     label: l10n.roamSettlementAgain,
                     variant: AppButtonVariant.outline,
-                    icon: const Icon(LucideIcons.refreshCw, size: 14),
+                    icon: const KubaiLineIcon(
+                      KubaiLineIcons.rotateCw,
+                      size: 14,
+                    ),
                     onPressed: onReplay,
                   ),
                 ),
@@ -54,7 +57,7 @@ class SettlementRoamBottomActions extends StatelessWidget {
                   child: AppButton(
                     label: l10n.settlementGenerateShareCard,
                     variant: AppButtonVariant.outline,
-                    icon: const Icon(LucideIcons.share, size: 14),
+                    icon: const KubaiLineIcon(KubaiLineIcons.share, size: 14),
                     isBusy: posterBusy,
                     onPressed: () => unawaited(onPoster()),
                   ),
@@ -67,7 +70,10 @@ class SettlementRoamBottomActions extends StatelessWidget {
                 Expanded(
                   child: AppButton(
                     label: l10n.roamSettlementViewJournal,
-                    icon: const Icon(LucideIcons.bookOpen, size: 16),
+                    icon: const KubaiDuotoneIcon(
+                      KubaiDuotoneIcons.bookOpen,
+                      size: 16,
+                    ),
                     onPressed: onViewJournal,
                   ),
                 ),
@@ -77,7 +83,10 @@ class SettlementRoamBottomActions extends StatelessWidget {
                     key: const Key('roam-settle-back-home'),
                     label: l10n.roamSettlementBackHome,
                     variant: AppButtonVariant.outline,
-                    icon: const Icon(LucideIcons.house, size: 16),
+                    icon: const KubaiDuotoneIcon(
+                      KubaiDuotoneIcons.home,
+                      size: 16,
+                    ),
                     onPressed: onBackHome,
                   ),
                 ),

@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -281,8 +282,10 @@ class _TagRow extends StatelessWidget {
               behavior: HitTestBehavior.opaque,
               child: Padding(
                 padding: const EdgeInsets.all(5),
-                child: Icon(
-                  editing ? LucideIcons.chevronUp : LucideIcons.pencil,
+                child: AppIcon(
+                  editing
+                      ? const KubaiLineIcon(KubaiLineIcons.chevronUp)
+                      : const KubaiLineIcon(KubaiLineIcons.pencil),
                   size: 14,
                   color: tokens.inkSecondary,
                 ),
@@ -293,8 +296,8 @@ class _TagRow extends StatelessWidget {
               behavior: HitTestBehavior.opaque,
               child: Padding(
                 padding: const EdgeInsets.all(5),
-                child: Icon(
-                  LucideIcons.trash2,
+                child: AppIcon(
+                  const KubaiLineIcon(KubaiLineIcons.trash),
                   size: 14,
                   color: tokens.inkMuted,
                 ),

@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -43,7 +43,7 @@ class SettingsDataSection extends StatelessWidget {
         children: <Widget>[
           SettingsActionRow(
             tokens: tokens,
-            icon: LucideIcons.download,
+            icon: const KubaiLineIcon(KubaiLineIcons.download),
             title: l10n.settingsExportTitle,
             subtitle: l10n.settingsExportSubtitle,
             trailingLabel: exporting
@@ -55,7 +55,7 @@ class SettingsDataSection extends StatelessWidget {
           if (showRestore)
             SettingsActionRow(
               tokens: tokens,
-              icon: LucideIcons.refreshCw,
+              icon: const KubaiLineIcon(KubaiLineIcons.rotateCw),
               title: l10n.settingsRestoreTitle,
               subtitle: l10n.settingsRestoreSubtitle,
               trailingLabel: restoring
@@ -66,7 +66,7 @@ class SettingsDataSection extends StatelessWidget {
             ),
           SettingsActionRow(
             tokens: tokens,
-            icon: LucideIcons.undo2,
+            icon: const KubaiLineIcon(KubaiLineIcons.undo2),
             title: l10n.settingsReplayTitle,
             subtitle: l10n.settingsReplaySubtitle,
             trailingLabel: l10n.settingsViewAction,
@@ -74,7 +74,7 @@ class SettingsDataSection extends StatelessWidget {
           ),
           SettingsActionRow(
             tokens: tokens,
-            icon: LucideIcons.info,
+            icon: const KubaiLineIcon(KubaiLineIcons.info),
             title: l10n.settingsPrivacyTitle,
             subtitle: l10n.settingsPrivacySubtitle,
             trailingLabel: l10n.settingsPrivacyAction,

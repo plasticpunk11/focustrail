@@ -1,9 +1,11 @@
 import 'package:flutter/widgets.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// FocusTrail 标准图标按钮：shadcn ShadIconButton 的薄封装。
 ///
-/// 默认 44dp 热区（移动端无障碍），图标统一 Lucide，label 必填供 Semantics。
+/// 默认 44dp 热区（移动端无障碍），图标统一 Kubai Line，label 必填供 Semantics。
 class AppIconButton extends StatelessWidget {
   const AppIconButton({
     super.key,
@@ -16,8 +18,8 @@ class AppIconButton extends StatelessWidget {
     this.enabled = true,
   });
 
-  /// Lucide 图标数据；内部包成 [Icon]（shadcn 的 icon 参数是 Widget）。
-  final IconData icon;
+  /// Kubai 图标 widget；通过 [AppIcon] 注入 [size] 与主题色。
+  final Widget icon;
   final String label;
   final VoidCallback? onPressed;
   final double size;
@@ -31,7 +33,7 @@ class AppIconButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool isEnabled = enabled && onPressed != null;
     final VoidCallback? action = isEnabled ? onPressed : null;
-    final Widget iconWidget = Icon(icon, size: size);
+    final Widget iconWidget = AppIcon(icon, size: size);
 
     final ShadIconButton button = switch (variant) {
       AppIconButtonVariant.primary => ShadIconButton(
@@ -63,11 +65,15 @@ class AppIconButton extends StatelessWidget {
         enabled: isEnabled,
       ),
     };
-    return Semantics(
-      button: true,
+    // 整块热区（含按钮内边距）的 hover/点击/键盘聚焦都触发图标动效。
+    return KubaiMotionArea(
       enabled: isEnabled,
-      label: label,
-      child: button,
+      child: Semantics(
+        button: true,
+        enabled: isEnabled,
+        label: label,
+        child: button,
+      ),
     );
   }
 }

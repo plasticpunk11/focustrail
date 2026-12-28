@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../theme/design_tokens.dart';
@@ -48,7 +48,7 @@ class FullscreenPage extends StatelessWidget {
                 children: <Widget>[
                   AppIconButton(
                     key: const Key('fullscreen-back'),
-                    icon: LucideIcons.arrowLeft,
+                    icon: const KubaiLineIcon(KubaiLineIcons.arrowLeft),
                     label: AppLocalizations.of(context).commonBack,
                     size: 20,
                     onPressed:

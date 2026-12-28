@@ -15,7 +15,7 @@ import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/features/focus_session/ui/focus_session_view.dart';
 import 'package:focustrail_flutter/shared/map/trail_map.dart';
 import 'package:focustrail_flutter/shared/overlay/overlay_controller.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../helpers/catalog_fixture.dart';
 import '../../helpers/sqlite_native.dart';
@@ -114,7 +114,9 @@ void main() {
     expect(find.text('论文修改'), findsOneWidget);
     expect(await db.select(db.focusTags).get(), hasLength(6));
 
-    await tester.tap(find.byIcon(LucideIcons.x));
+    await tester.tap(
+      find.byWidgetPredicate((w) => w is KubaiLineIcon && w.name == 'x'),
+    );
     await tester.pumpAndSettle();
     expect(await db.select(db.focusTags).get(), hasLength(5));
 

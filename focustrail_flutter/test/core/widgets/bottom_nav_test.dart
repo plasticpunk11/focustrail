@@ -2,12 +2,12 @@ import 'dart:ui' show Brightness, Tristate;
 
 import 'package:flutter/semantics.dart' show SemanticsNode;
 import 'package:flutter/widgets.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/core/navigation/app_tab.dart';
 import 'package:focustrail_flutter/core/theme/design_tokens.dart';
 import 'package:focustrail_flutter/core/widgets/bottom_nav.dart';
 import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 Future<ValueNotifier<int>> _pumpNav(
   WidgetTester tester, {
@@ -336,14 +336,11 @@ void main() {
       expect(pillRect.left, closeTo(slotRect.left, 0.5));
       expect(pillRect.width, closeTo(slotRect.width, 0.5));
 
-      final SvgPicture icon = tester.widget<SvgPicture>(
+      final KubaiDuotoneIcon icon = tester.widget<KubaiDuotoneIcon>(
         _iconKey(AppTab.home.id),
       );
-      expect(icon.bytesLoader, isA<SvgAssetLoader>());
-      expect(
-        (icon.bytesLoader as SvgAssetLoader).assetName,
-        AppTab.home.iconAsset,
-      );
+      expect(icon.icon, AppTab.home.icon);
+      expect(icon.size, 24);
     }
   });
 

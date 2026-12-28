@@ -1,3 +1,5 @@
+import 'package:kubai_icons/kubai_icons.dart';
+
 import '../../l10n/generated/app_localizations.dart';
 
 /// 5 个主 Tab：与 Web 端 `TabKey` 对应，另含 Flutter 新增的 schedule。
@@ -27,12 +29,12 @@ enum AppTab {
     AppTab.archive => l10n.tabArchive,
   };
 
-  /// 与 design-demo 底部导航一致的灰底黑线图标资源。
-  String get iconAsset => switch (this) {
-    AppTab.home => 'assets/icons/tabbar/compass.svg',
-    AppTab.explore => 'assets/icons/tabbar/search.svg',
-    AppTab.schedule => 'assets/icons/tabbar/calendar.svg',
-    AppTab.journal => 'assets/icons/tabbar/home.svg',
-    AppTab.archive => 'assets/icons/tabbar/route.svg',
+  /// 与 design-demo 底部导航语义一致的 Kubai Two-tone 图标（底栏区域统一风格）。
+  KubaiDuotoneIconData get icon => switch (this) {
+    AppTab.home => KubaiDuotoneIcons.compass,
+    AppTab.explore => KubaiDuotoneIcons.search,
+    AppTab.schedule => KubaiDuotoneIcons.calendar,
+    AppTab.journal => KubaiDuotoneIcons.home,
+    AppTab.archive => KubaiDuotoneIcons.route,
   };
 }

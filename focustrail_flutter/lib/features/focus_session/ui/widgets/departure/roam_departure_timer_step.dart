@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../../core/theme/design_tokens.dart';
 import '../../../../../core/theme/text_styles.dart';
@@ -62,7 +62,7 @@ class RoamDepartureTimerStep extends StatelessWidget {
         Row(
           children: <Widget>[
             DepartureSectionLabel(
-              icon: LucideIcons.timer,
+              icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.timer),
               label: l10n.focusSessionTimerMode,
             ),
             const Spacer(),
@@ -166,7 +166,11 @@ class RoamDepartureTimerStep extends StatelessWidget {
         const SizedBox(height: 12),
         Row(
           children: <Widget>[
-            Icon(LucideIcons.footprints, size: 14, color: tokens.inkSecondary),
+            KubaiLineIcon(
+              KubaiLineIcons.footprints,
+              size: 14,
+              color: tokens.inkSecondary,
+            ),
             const SizedBox(width: 6),
             Text(
               l10n.roamTargetDistance((targetMeters / 1000).toStringAsFixed(1)),
@@ -272,13 +276,21 @@ class _RoamPomoRhythm extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: <Widget>[
               _rhythmChip(tokens, l10n.focusSessionPomoFocus(focusMinutes)),
-              Icon(LucideIcons.chevronRight, size: 14, color: tokens.inkMuted),
+              KubaiLineIcon(
+                KubaiLineIcons.chevronRight,
+                size: 14,
+                color: tokens.inkMuted,
+              ),
               _rhythmChip(tokens, l10n.focusSessionPomoBreak(breakMinutes)),
               Text(
                 l10n.focusSessionPomoRounds(4),
                 style: AppTextStyles.mono(size: 10.5, color: tokens.inkMuted),
               ),
-              Icon(LucideIcons.chevronRight, size: 14, color: tokens.inkMuted),
+              KubaiLineIcon(
+                KubaiLineIcons.chevronRight,
+                size: 14,
+                color: tokens.inkMuted,
+              ),
               _rhythmChip(
                 tokens,
                 l10n.focusSessionPomoLongBreak(15),

@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 import 'package:flutter/widgets.dart' hide Route;
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -50,7 +50,7 @@ class PartySettleBottomActions extends StatelessWidget {
             key: const Key('party-settle-generate'),
             label: l10n.partySettleGeneratePoster,
             expand: true,
-            icon: const Icon(LucideIcons.download, size: 16),
+            icon: const KubaiLineIcon(KubaiLineIcons.download, size: 16),
             onPressed: busy ? null : onPoster,
           ),
           const SizedBox(height: 8),
@@ -133,7 +133,10 @@ class PartySettlePosterPreview extends StatelessWidget {
                               variant: AppButtonVariant.outline,
                               height: 44,
                               expand: true,
-                              icon: const Icon(LucideIcons.download, size: 15),
+                              icon: const KubaiLineIcon(
+                                KubaiLineIcons.download,
+                                size: 15,
+                              ),
                               onPressed: busy ? null : onSave,
                             ),
                           ),
@@ -143,7 +146,10 @@ class PartySettlePosterPreview extends StatelessWidget {
                               label: l10n.commonShare,
                               height: 44,
                               expand: true,
-                              icon: const Icon(LucideIcons.share, size: 15),
+                              icon: const KubaiLineIcon(
+                                KubaiLineIcons.share,
+                                size: 15,
+                              ),
                               onPressed: busy ? null : onShare,
                             ),
                           ),

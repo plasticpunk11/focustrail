@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/clock.dart';
 import '../../../../core/theme/design_tokens.dart';
@@ -91,7 +91,11 @@ class ScheduleFlexibleSheet extends ConsumerWidget {
             ),
             child: Row(
               children: <Widget>[
-                Icon(LucideIcons.inbox, size: 18, color: tokens.inkMuted),
+                KubaiDuotoneIcon(
+                  KubaiDuotoneIcons.inbox,
+                  size: 18,
+                  color: tokens.inkMuted,
+                ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -150,7 +154,11 @@ class ScheduleFlexibleSheet extends ConsumerWidget {
         const SizedBox(height: 10),
         AppButton(
           label: l10n.scheduleFlexibleAdd,
-          icon: Icon(LucideIcons.plus, size: 15, color: tokens.ctaInk),
+          icon: KubaiLineIcon(
+            KubaiLineIcons.plus,
+            size: 15,
+            color: tokens.ctaInk,
+          ),
           labelColor: tokens.ctaInk,
           height: 44,
           expand: true,
@@ -222,7 +230,11 @@ class _FlexibleRow extends StatelessWidget {
                     ),
                   ),
                   child: done
-                      ? Icon(LucideIcons.check, size: 10, color: tokens.ctaInk)
+                      ? KubaiLineIcon(
+                          KubaiLineIcons.check,
+                          size: 10,
+                          color: tokens.ctaInk,
+                        )
                       : null,
                 ),
               ),

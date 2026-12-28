@@ -8,7 +8,7 @@ import 'package:focustrail_flutter/core/widgets/app_button.dart';
 import 'package:focustrail_flutter/core/widgets/app_icon_button.dart';
 import 'package:focustrail_flutter/dev/map_style_smoke_page.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import 'theme_mode_controller.dart';
 
@@ -63,8 +63,8 @@ class ThemePreviewPage extends ConsumerWidget {
                       ),
                       AppIconButton(
                         icon: mode == AppThemeMode.dark
-                            ? LucideIcons.sun
-                            : LucideIcons.moon,
+                            ? const KubaiDuotoneIcon(KubaiDuotoneIcons.sun)
+                            : const KubaiLineIcon(KubaiLineIcons.moon),
                         // i18n-ignore: 仅开发预览页，不进 ARB
                         label: mode == AppThemeMode.dark ? '切换到浅色' : '切换到深色',
                         onPressed: () =>

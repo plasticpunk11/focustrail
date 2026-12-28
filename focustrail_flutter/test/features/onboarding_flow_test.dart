@@ -7,7 +7,7 @@ import 'package:focustrail_flutter/data/repositories/app_state_repository.dart';
 import 'package:focustrail_flutter/domain/models/app_state_data.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/features/onboarding/ui/onboarding_flow.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers/catalog_fixture.dart';
@@ -130,7 +130,11 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
     expect(find.text('先选一条'), findsOneWidget);
 
-    await tester.tap(find.byIcon(LucideIcons.chevronLeft));
+    await tester.tap(
+      find.byWidgetPredicate(
+        (w) => w is KubaiLineIcon && w.name == 'chevron-left',
+      ),
+    );
     await tester.pump(const Duration(milliseconds: 600));
     expect(find.text('少一点喧嚣，'), findsOneWidget);
   });

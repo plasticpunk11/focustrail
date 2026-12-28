@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 /// 「激活」键：Enter / Space / 小键盘 Enter / Select（与 shadcn 对齐）。
 ///
@@ -118,21 +119,25 @@ class _AppPressableState extends State<AppPressable> {
 
     if (!_actionable) return semantics;
 
-    return Focus(
-      focusNode: widget.focusNode,
-      onKeyEvent: _handleKey,
-      onFocusChange: widget.onFocusChange,
-      child: MouseRegion(
-        cursor: widget.cursor,
-        onEnter: (_) => widget.onHoverChange?.call(true),
-        onExit: (_) => widget.onHoverChange?.call(false),
-        child: GestureDetector(
-          behavior: widget.behavior,
-          onTap: widget.onTap,
-          onTapDown: (_) => _setPressed(true),
-          onTapUp: (_) => _setPressed(false),
-          onTapCancel: () => _setPressed(false),
-          child: semantics,
+    // 整块可交互表面的 hover/点击/键盘聚焦都触发内部 Kubai 图标动效。
+    return KubaiMotionArea(
+      enabled: _actionable,
+      child: Focus(
+        focusNode: widget.focusNode,
+        onKeyEvent: _handleKey,
+        onFocusChange: widget.onFocusChange,
+        child: MouseRegion(
+          cursor: widget.cursor,
+          onEnter: (_) => widget.onHoverChange?.call(true),
+          onExit: (_) => widget.onHoverChange?.call(false),
+          child: GestureDetector(
+            behavior: widget.behavior,
+            onTap: widget.onTap,
+            onTapDown: (_) => _setPressed(true),
+            onTapUp: (_) => _setPressed(false),
+            onTapCancel: () => _setPressed(false),
+            child: semantics,
+          ),
         ),
       ),
     );

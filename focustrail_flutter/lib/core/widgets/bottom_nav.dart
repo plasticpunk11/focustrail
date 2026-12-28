@@ -2,7 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../navigation/app_tab.dart';
@@ -353,19 +353,24 @@ class _NavItemState extends State<_NavItem> {
   final FocusNode _focusNode = FocusNode();
   bool _pressed = false;
   bool _hovered = false;
-  late final SvgPicture _icon;
+  KubaiDuotoneIcon? _icon;
 
   @override
   void initState() {
     super.initState();
     _focusNode.addListener(_handleFocusChange);
-    // 图标只构建一次：过渡期间每帧重建的是几何，不是矢量资源。
-    _icon = SvgPicture.asset(
-      widget.tab.iconAsset,
+  }
+
+  KubaiDuotoneIcon _buildIcon() {
+    // 图标只构建一次（per tab）：过渡期间每帧重建的是胶囊与文字几何，不是图标。
+    // 默认 interactive=true，配合外层 KubaiMotionArea 在点击/悬停/键盘聚焦时播放动效。
+    return KubaiDuotoneIcon(
+      widget.tab.icon,
       key: ValueKey<String>('nav-icon-${widget.tab.id}'),
-      width: BottomNav._iconSize,
-      height: BottomNav._iconSize,
-      fit: BoxFit.contain,
+      size: BottomNav._iconSize,
+      color: BottomNav._ink,
+      // 托盘恒为浅色玻璃：浅色主体固定取浅色 token，避免深色主题下双色同时变暗。
+      lightColor: DesignTokens.light.bgElevated,
     );
   }
 
@@ -411,97 +416,99 @@ class _NavItemState extends State<_NavItem> {
       selected: widget.active,
       label: tabLabel,
       excludeSemantics: true,
-      child: Focus(
-        focusNode: _focusNode,
-        onKeyEvent: (FocusNode node, KeyEvent event) {
-          if (event is KeyDownEvent &&
-              (event.logicalKey == LogicalKeyboardKey.enter ||
-                  event.logicalKey == LogicalKeyboardKey.space)) {
-            widget.onTap();
-            return KeyEventResult.handled;
-          }
-          return KeyEventResult.ignored;
-        },
-        child: MouseRegion(
-          cursor: SystemMouseCursors.click,
-          onEnter: (_) => _setHovered(true),
-          onExit: (_) => _setHovered(false),
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: widget.onTap,
-            onTapDown: (_) => _setPressed(true),
-            onTapUp: (_) => _setPressed(false),
-            onTapCancel: () => _setPressed(false),
-            child: DecoratedBox(
-              decoration: _focusNode.hasFocus
-                  ? BoxDecoration(
-                      borderRadius: BorderRadius.circular(
-                        BottomNav._itemRadius,
-                      ),
-                      border: Border.all(color: tokens.ctaBg, width: 2),
-                    )
-                  : const BoxDecoration(),
-              child: AnimatedScale(
-                scale: _pressed && animate ? 0.97 : 1,
-                duration: animate ? MotionTokens.press : Duration.zero,
-                curve: MotionTokens.easeOutStrong,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: BottomNav._itemPaddingH,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      Transform.scale(
-                        scale: bottomNavIconScale(presence),
-                        child: Opacity(
-                          opacity: iconOpacity,
-                          child: Stack(
-                            clipBehavior: Clip.none,
-                            children: <Widget>[
-                              _icon,
-                              if (widget.badgeCount > 0)
-                                Positioned(
-                                  right: -8,
-                                  top: -5,
-                                  child: _ClaimableBadge(
-                                    count: widget.badgeCount,
+      child: KubaiMotionArea(
+        child: Focus(
+          focusNode: _focusNode,
+          onKeyEvent: (FocusNode node, KeyEvent event) {
+            if (event is KeyDownEvent &&
+                (event.logicalKey == LogicalKeyboardKey.enter ||
+                    event.logicalKey == LogicalKeyboardKey.space)) {
+              widget.onTap();
+              return KeyEventResult.handled;
+            }
+            return KeyEventResult.ignored;
+          },
+          child: MouseRegion(
+            cursor: SystemMouseCursors.click,
+            onEnter: (_) => _setHovered(true),
+            onExit: (_) => _setHovered(false),
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: widget.onTap,
+              onTapDown: (_) => _setPressed(true),
+              onTapUp: (_) => _setPressed(false),
+              onTapCancel: () => _setPressed(false),
+              child: DecoratedBox(
+                decoration: _focusNode.hasFocus
+                    ? BoxDecoration(
+                        borderRadius: BorderRadius.circular(
+                          BottomNav._itemRadius,
+                        ),
+                        border: Border.all(color: tokens.ctaBg, width: 2),
+                      )
+                    : const BoxDecoration(),
+                child: AnimatedScale(
+                  scale: _pressed && animate ? 0.97 : 1,
+                  duration: animate ? MotionTokens.press : Duration.zero,
+                  curve: MotionTokens.easeOutStrong,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: BottomNav._itemPaddingH,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        Transform.scale(
+                          scale: bottomNavIconScale(presence),
+                          child: Opacity(
+                            opacity: iconOpacity,
+                            child: Stack(
+                              clipBehavior: Clip.none,
+                              children: <Widget>[
+                                _icon ??= _buildIcon(),
+                                if (widget.badgeCount > 0)
+                                  Positioned(
+                                    right: -8,
+                                    top: -5,
+                                    child: _ClaimableBadge(
+                                      count: widget.badgeCount,
+                                    ),
                                   ),
-                                ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                      Flexible(
-                        child: ClipRect(
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            widthFactor: reveal,
-                            child: Padding(
-                              padding: const EdgeInsets.only(left: 8),
-                              child: ConstrainedBox(
-                                constraints: BoxConstraints(
-                                  maxWidth: widget.labelMaxWidth,
-                                ),
-                                child: AnimatedOpacity(
-                                  key: ValueKey<String>(
-                                    'nav-label-${widget.tab.id}',
+                        Flexible(
+                          child: ClipRect(
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              widthFactor: reveal,
+                              child: Padding(
+                                padding: const EdgeInsets.only(left: 8),
+                                child: ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                    maxWidth: widget.labelMaxWidth,
                                   ),
-                                  opacity: widget.active ? 1 : 0,
-                                  duration: animate
-                                      ? MotionTokens.label
-                                      : Duration.zero,
-                                  curve: MotionTokens.easeOutStrong,
-                                  child: Text(
-                                    tabLabel,
-                                    maxLines: 1,
-                                    softWrap: false,
-                                    overflow: TextOverflow.visible,
-                                    style: AppTextStyles.sans(
-                                      size: 14,
-                                      weight: FontWeight.w600,
-                                      height: 1,
-                                      color: BottomNav._ink,
+                                  child: AnimatedOpacity(
+                                    key: ValueKey<String>(
+                                      'nav-label-${widget.tab.id}',
+                                    ),
+                                    opacity: widget.active ? 1 : 0,
+                                    duration: animate
+                                        ? MotionTokens.label
+                                        : Duration.zero,
+                                    curve: MotionTokens.easeOutStrong,
+                                    child: Text(
+                                      tabLabel,
+                                      maxLines: 1,
+                                      softWrap: false,
+                                      overflow: TextOverflow.visible,
+                                      style: AppTextStyles.sans(
+                                        size: 14,
+                                        weight: FontWeight.w600,
+                                        height: 1,
+                                        color: BottomNav._ink,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -509,8 +516,8 @@ class _NavItemState extends State<_NavItem> {
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),

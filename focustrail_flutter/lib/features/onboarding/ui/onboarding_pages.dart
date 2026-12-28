@@ -2,7 +2,7 @@ import 'dart:ui' show ColorFilter, PathMetric;
 
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../core/theme/text_styles.dart';
 import '../../../l10n/generated/app_localizations.dart';

@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart' show TextInputAction;
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../../core/theme/design_tokens.dart';
 import '../../../../../core/theme/text_styles.dart';
@@ -111,7 +112,7 @@ class DepartureTagSection extends StatelessWidget {
         Row(
           children: <Widget>[
             DepartureSectionLabel(
-              icon: LucideIcons.tag,
+              icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.tag),
               label: l10n.focusSessionTagsSection,
             ),
             const Spacer(),
@@ -121,8 +122,8 @@ class DepartureTagSection extends StatelessWidget {
               variant: AppButtonVariant.ghost,
               height: 32,
               icon: addingTag
-                  ? const Icon(LucideIcons.x, size: 13)
-                  : const Icon(LucideIcons.plus, size: 13),
+                  ? const KubaiLineIcon(KubaiLineIcons.x, size: 13)
+                  : const KubaiLineIcon(KubaiLineIcons.plus, size: 13),
               onPressed: onToggleAddingTag,
             ),
           ],
@@ -213,8 +214,8 @@ class _TagChip extends StatelessWidget {
                 onTap: onDelete,
                 child: Padding(
                   padding: const EdgeInsets.only(left: 4),
-                  child: Icon(
-                    LucideIcons.x,
+                  child: AppIcon(
+                    const KubaiLineIcon(KubaiLineIcons.x),
                     size: 13,
                     color: selected
                         ? tokens.ctaInk.withValues(alpha: 0.65)

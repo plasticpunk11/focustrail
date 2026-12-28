@@ -1,7 +1,8 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -69,8 +70,8 @@ class FocusSessionTopStatusStrip extends StatelessWidget {
                           color: tokens.inkPrimary.withValues(alpha: 0.06),
                           borderRadius: BorderRadius.circular(9),
                         ),
-                        child: Icon(
-                          LucideIcons.mapPin,
+                        child: AppIcon(
+                          const KubaiDuotoneIcon(KubaiDuotoneIcons.mapPin),
                           size: 16,
                           color: tokens.inkPrimary,
                         ),
@@ -130,7 +131,9 @@ class FocusSessionTopStatusStrip extends StatelessWidget {
           const SizedBox(width: 8),
           AppIconButton(
             key: const Key('focus-mixer-toggle'),
-            icon: muted ? LucideIcons.volumeX : LucideIcons.volume2,
+            icon: muted
+                ? const KubaiLineIcon(KubaiLineIcons.volumeX)
+                : const KubaiLineIcon(KubaiLineIcons.volume2),
             size: 18,
             label: l10n.focusSessionMixer,
             onPressed: onOpenMixer,
@@ -144,7 +147,7 @@ class FocusSessionTopStatusStrip extends StatelessWidget {
           const SizedBox(width: 2),
           AppIconButton(
             key: const Key('focus-more-toggle'),
-            icon: LucideIcons.moreHorizontal,
+            icon: const KubaiLineIcon(KubaiLineIcons.moreHorizontal),
             size: 18,
             label: l10n.focusSessionMoreOptions,
             onPressed: onOpenMore,
@@ -197,8 +200,8 @@ class FocusSessionSpeedPill extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Icon(
-                LucideIcons.zap,
+              AppIcon(
+                const KubaiDuotoneIcon(KubaiDuotoneIcons.zap),
                 size: 13,
                 color: active ? tokens.ctaInk : tokens.inkPrimary,
               ),

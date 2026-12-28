@@ -1,7 +1,8 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -226,8 +227,10 @@ class FocusSessionPrimaryActions extends StatelessWidget {
                       : l10n.focusSessionPause,
                   variant: AppButtonVariant.ghost,
                   labelColor: tokens.inkPrimary,
-                  icon: Icon(
-                    paused ? LucideIcons.play : LucideIcons.pause,
+                  icon: AppIcon(
+                    paused
+                        ? const KubaiLineIcon(KubaiLineIcons.play)
+                        : const KubaiLineIcon(KubaiLineIcons.pause),
                     size: 15,
                     color: tokens.inkPrimary,
                   ),
@@ -243,7 +246,11 @@ class FocusSessionPrimaryActions extends StatelessWidget {
               key: const Key('focus-end'),
               label: l10n.focusSessionEnd,
               labelColor: tokens.ctaInk,
-              icon: Icon(LucideIcons.square, size: 14, color: tokens.ctaInk),
+              icon: KubaiLineIcon(
+                KubaiLineIcons.square,
+                size: 14,
+                color: tokens.ctaInk,
+              ),
               expand: true,
               onPressed: onEnd,
             ),

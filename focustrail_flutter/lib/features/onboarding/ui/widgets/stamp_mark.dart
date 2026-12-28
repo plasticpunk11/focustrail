@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
 
 import '../../../../core/theme/text_styles.dart';
 import '../onboarding_theme.dart';
@@ -19,7 +20,7 @@ class StampMark extends StatelessWidget {
 
   final double size;
   final Animation<double> press;
-  final IconData? icon;
+  final Widget? icon;
   final String? label;
 
   /// 内圈底色（放在纸张上时用纸色，放在卡片上时用卡片色）。
@@ -57,7 +58,7 @@ class StampMark extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
                       if (icon != null)
-                        Icon(icon, size: size * 0.3, color: color),
+                        AppIcon(icon!, size: size * 0.3, color: color),
                       if (label != null)
                         Text(
                           label!,

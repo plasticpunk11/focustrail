@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -253,7 +253,11 @@ class _FocusPill extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Icon(LucideIcons.timer, size: 11, color: tokens.ctaInk),
+              KubaiDuotoneIcon(
+                KubaiDuotoneIcons.timer,
+                size: 11,
+                color: tokens.ctaInk,
+              ),
               const SizedBox(width: 4),
               Text(
                 AppLocalizations.of(context).scheduleNowFocus,

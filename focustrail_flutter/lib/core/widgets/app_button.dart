@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../theme/text_styles.dart';
@@ -48,7 +49,7 @@ class AppButton extends StatelessWidget {
     horizontal: 16,
   );
 
-  /// 图标占位的保守估计：Lucide 常用尺寸 + 8px 间距。
+  /// 图标占位的保守估计：Kubai 常用尺寸 + 8px 间距。
   static const double _iconAllowance = 26;
 
   @override
@@ -197,12 +198,15 @@ class AppButton extends StatelessWidget {
       ),
     };
 
-    return ConstrainedBox(
-      constraints: BoxConstraints(
-        minHeight: height,
-        minWidth: expand || isInline ? 0 : AppTextStyles.minButtonWidth,
+    return KubaiMotionArea(
+      enabled: _enabled,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          minHeight: height,
+          minWidth: expand || isInline ? 0 : AppTextStyles.minButtonWidth,
+        ),
+        child: button,
       ),
-      child: button,
     );
   }
 }

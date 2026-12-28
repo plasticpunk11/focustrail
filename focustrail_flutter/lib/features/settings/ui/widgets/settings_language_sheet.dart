@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/l10n/app_locale_pref.dart';
 import '../../../../core/theme/design_tokens.dart';
@@ -48,7 +48,9 @@ class SettingsLanguageSheet extends StatelessWidget {
         for (final AppLocalePref pref in AppLocalePref.values)
           SettingsActionRow(
             tokens: tokens,
-            icon: pref == current ? LucideIcons.check : LucideIcons.languages,
+            icon: pref == current
+                ? const KubaiLineIcon(KubaiLineIcons.check)
+                : const KubaiLineIcon(KubaiLineIcons.languages),
             title: label(pref),
             subtitle: pref == AppLocalePref.system
                 ? l10n.settingsLanguageFollowSystemHint

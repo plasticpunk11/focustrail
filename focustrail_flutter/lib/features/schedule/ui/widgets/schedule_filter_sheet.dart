@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -78,8 +79,8 @@ class _ScheduleFilterSheetState extends ConsumerState<ScheduleFilterSheet> {
               child: SizedBox(
                 width: 30,
                 height: 30,
-                child: Icon(
-                  LucideIcons.x,
+                child: AppIcon(
+                  const KubaiLineIcon(KubaiLineIcons.x),
                   size: 17,
                   color: tokens.inkSecondary,
                 ),
@@ -90,7 +91,11 @@ class _ScheduleFilterSheetState extends ConsumerState<ScheduleFilterSheet> {
         const SizedBox(height: 12),
         Row(
           children: <Widget>[
-            Icon(LucideIcons.search, size: 15, color: tokens.inkMuted),
+            KubaiDuotoneIcon(
+              KubaiDuotoneIcons.search,
+              size: 15,
+              color: tokens.inkMuted,
+            ),
             const SizedBox(width: 8),
             Expanded(
               child: AppInput(
@@ -125,7 +130,11 @@ class _ScheduleFilterSheetState extends ConsumerState<ScheduleFilterSheet> {
               behavior: HitTestBehavior.opaque,
               child: Row(
                 children: <Widget>[
-                  Icon(LucideIcons.tags, size: 13, color: tokens.inkSecondary),
+                  KubaiDuotoneIcon(
+                    KubaiDuotoneIcons.tags,
+                    size: 13,
+                    color: tokens.inkSecondary,
+                  ),
                   const SizedBox(width: 4),
                   Text(
                     l10n.scheduleFilterManageTags,

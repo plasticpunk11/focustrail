@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/layout.dart';
@@ -305,7 +305,7 @@ class _RoamDepartureConfigSheetState
                         ),
                         AppIconButton(
                           key: const Key('roam-departure-close'),
-                          icon: LucideIcons.arrowLeft,
+                          icon: const KubaiLineIcon(KubaiLineIcons.arrowLeft),
                           label: l10n.focusSessionCloseDeparture,
                           size: 20,
                           onPressed: _close,

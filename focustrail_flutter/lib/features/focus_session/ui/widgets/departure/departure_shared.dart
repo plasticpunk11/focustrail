@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
 
 import '../../../../../core/theme/design_tokens.dart';
 import '../../../../../core/theme/text_styles.dart';
@@ -44,7 +45,7 @@ class DepartureSectionLabel extends StatelessWidget {
     required this.label,
   });
 
-  final IconData icon;
+  final Widget icon;
   final String label;
 
   @override
@@ -53,7 +54,7 @@ class DepartureSectionLabel extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Icon(icon, size: 14, color: tokens.inkSecondary),
+        AppIcon(icon, size: 14, color: tokens.inkSecondary),
         const SizedBox(width: 6),
         Text(
           label,

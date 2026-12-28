@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart' hide Route;
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_button.dart';
@@ -74,7 +74,7 @@ class PartyInviteCodeCard extends StatelessWidget {
                   label: l10n.partyWaitingCopyCode,
                   variant: AppButtonVariant.outline,
                   height: 44,
-                  icon: const Icon(LucideIcons.copy, size: 15),
+                  icon: const KubaiLineIcon(KubaiLineIcons.copy, size: 15),
                   onPressed: onCopy,
                 ),
               ),
@@ -84,7 +84,7 @@ class PartyInviteCodeCard extends StatelessWidget {
                   key: const Key('party-waiting-share-btn'),
                   label: l10n.partyWaitingShareLink,
                   height: 44,
-                  icon: const Icon(LucideIcons.share, size: 15),
+                  icon: const KubaiLineIcon(KubaiLineIcons.share, size: 15),
                   onPressed: onShare,
                 ),
               ),

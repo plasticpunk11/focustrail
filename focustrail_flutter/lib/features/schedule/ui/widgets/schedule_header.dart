@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/clock.dart';
 import '../../../../core/theme/design_tokens.dart';
@@ -58,7 +59,7 @@ class ScheduleHeader extends ConsumerWidget {
             if (fullscreen && onExitFullscreen != null)
               AppIconButton(
                 key: const Key('schedule-collapse'),
-                icon: LucideIcons.arrowLeft,
+                icon: const KubaiLineIcon(KubaiLineIcons.arrowLeft),
                 label: l10n.commonBack,
                 size: 20,
                 onPressed: onExitFullscreen!,
@@ -169,7 +170,11 @@ class _TitleButton extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 3),
-              Icon(LucideIcons.chevronDown, size: 13, color: tokens.inkMuted),
+              KubaiLineIcon(
+                KubaiLineIcons.chevronDown,
+                size: 13,
+                color: tokens.inkMuted,
+              ),
             ],
           ),
         ),
@@ -205,7 +210,11 @@ class _CreateButton extends StatelessWidget {
                 color: tokens.ctaBg,
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(LucideIcons.plus, size: 17, color: tokens.ctaInk),
+              child: KubaiLineIcon(
+                KubaiLineIcons.plus,
+                size: 17,
+                color: tokens.ctaInk,
+              ),
             ),
           ),
         ),
@@ -375,20 +384,20 @@ class _HeaderMenuSheet extends ConsumerWidget {
         const SizedBox(height: 12),
         if (!viewingToday)
           _MenuRow(
-            icon: LucideIcons.calendarCheck,
+            icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.calendarCheck),
             label: l10n.scheduleMenuToday,
             tokens: tokens,
             onTap: () => run(controller.goToday),
           ),
         if (!isDay) ...<Widget>[
           _MenuRow(
-            icon: LucideIcons.chevronLeft,
+            icon: const KubaiLineIcon(KubaiLineIcons.chevronLeft),
             label: l10n.scheduleMenuPrevious,
             tokens: tokens,
             onTap: () => run(controller.previous),
           ),
           _MenuRow(
-            icon: LucideIcons.chevronRight,
+            icon: const KubaiLineIcon(KubaiLineIcons.chevronRight),
             label: l10n.scheduleMenuNext,
             tokens: tokens,
             onTap: () => run(controller.next),
@@ -396,8 +405,8 @@ class _HeaderMenuSheet extends ConsumerWidget {
         ],
         _MenuRow(
           icon: view.collapseEmpty
-              ? LucideIcons.chevronsUpDown
-              : LucideIcons.chevronsDownUp,
+              ? const KubaiLineIcon(KubaiLineIcons.chevronsUpDown)
+              : const KubaiLineIcon(KubaiLineIcons.chevronsDownUp),
           label: view.collapseEmpty
               ? l10n.scheduleMenuExpandAll
               : l10n.scheduleMenuCollapseEmpty,
@@ -406,13 +415,13 @@ class _HeaderMenuSheet extends ConsumerWidget {
               run(() => controller.setCollapseEmpty(!view.collapseEmpty)),
         ),
         _MenuRow(
-          icon: LucideIcons.inbox,
+          icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.inbox),
           label: l10n.scheduleFlexibleTitle,
           tokens: tokens,
           onTap: () => run(onFlexible),
         ),
         _MenuRow(
-          icon: LucideIcons.search,
+          icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.search),
           label: view.hasFilter
               ? l10n.scheduleMenuFilterActive
               : l10n.scheduleFilterTitle,
@@ -422,7 +431,7 @@ class _HeaderMenuSheet extends ConsumerWidget {
         ),
         if (!view.fullscreen)
           _MenuRow(
-            icon: LucideIcons.maximize2,
+            icon: const KubaiLineIcon(KubaiLineIcons.maximize),
             label: l10n.scheduleMenuFullscreen,
             tokens: tokens,
             onTap: () => run(onFullscreen),
@@ -441,7 +450,7 @@ class _MenuRow extends StatelessWidget {
     this.trailing,
   });
 
-  final IconData icon;
+  final Widget icon;
   final String label;
   final DesignTokens tokens;
   final VoidCallback onTap;
@@ -461,7 +470,7 @@ class _MenuRow extends StatelessWidget {
           height: 44,
           child: Row(
             children: <Widget>[
-              Icon(icon, size: 16, color: tokens.inkSecondary),
+              AppIcon(icon, size: 16, color: tokens.inkSecondary),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -478,7 +487,11 @@ class _MenuRow extends StatelessWidget {
                   trailing!,
                   style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
                 ),
-              Icon(LucideIcons.chevronRight, size: 14, color: tokens.inkMuted),
+              KubaiLineIcon(
+                KubaiLineIcons.chevronRight,
+                size: 14,
+                color: tokens.inkMuted,
+              ),
             ],
           ),
         ),

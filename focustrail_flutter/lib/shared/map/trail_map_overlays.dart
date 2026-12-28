@@ -236,7 +236,7 @@ class _CircleToolbarButton extends StatelessWidget {
   });
 
   final DesignTokens tokens;
-  final IconData icon;
+  final Widget icon;
   final String label;
   final VoidCallback onTap;
 
@@ -266,7 +266,7 @@ class _CircleToolbarButton extends StatelessWidget {
               ),
             ],
           ),
-          child: Icon(icon, size: 16, color: surface.ink),
+          child: AppIcon(icon, size: 16, color: surface.ink),
         ),
       ),
     );
@@ -826,7 +826,11 @@ class _TeammateMarker extends StatelessWidget {
                     shape: BoxShape.circle,
                     border: Border.all(color: tokens.bgSurface, width: 1.5),
                   ),
-                  child: Icon(LucideIcons.check, size: 8, color: tokens.ctaInk),
+                  child: KubaiLineIcon(
+                    KubaiLineIcons.check,
+                    size: 8,
+                    color: tokens.ctaInk,
+                  ),
                 ),
               ),
           ],
@@ -907,7 +911,7 @@ class _ZoomControls extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    Widget button(IconData icon, String label, VoidCallback onTap) => Semantics(
+    Widget button(Widget icon, String label, VoidCallback onTap) => Semantics(
       button: true,
       label: label,
       child: GestureDetector(
@@ -916,7 +920,7 @@ class _ZoomControls extends StatelessWidget {
         child: SizedBox(
           width: 36,
           height: 36,
-          child: Icon(icon, size: 16, color: surface.ink),
+          child: AppIcon(icon, size: 16, color: surface.ink),
         ),
       ),
     );
@@ -930,12 +934,24 @@ class _ZoomControls extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          button(LucideIcons.plus, l10n.mapZoomIn, onZoomIn),
+          button(
+            const KubaiLineIcon(KubaiLineIcons.plus),
+            l10n.mapZoomIn,
+            onZoomIn,
+          ),
           Container(height: 1, color: surface.hairline),
-          button(LucideIcons.minus, l10n.mapZoomOut, onZoomOut),
+          button(
+            const KubaiLineIcon(KubaiLineIcons.minus),
+            l10n.mapZoomOut,
+            onZoomOut,
+          ),
           if (showGlobe) ...<Widget>[
             Container(height: 1, color: surface.hairline),
-            button(LucideIcons.globe, l10n.mapGlobalOverview, onGlobe),
+            button(
+              const KubaiDuotoneIcon(KubaiDuotoneIcons.globe),
+              l10n.mapGlobalOverview,
+              onGlobe,
+            ),
           ],
         ],
       ),

@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart' hide Route;
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../../core/theme/design_tokens.dart';
 import '../../../../../core/theme/text_styles.dart';
@@ -57,7 +58,7 @@ class DepartureTimerStep extends StatelessWidget {
         Row(
           children: <Widget>[
             DepartureSectionLabel(
-              icon: LucideIcons.timer,
+              icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.timer),
               label: l10n.focusSessionTimerMode,
             ),
             const Spacer(),
@@ -208,8 +209,8 @@ class _PartyInviteRow extends StatelessWidget {
                 shape: BoxShape.circle,
                 border: Border.all(color: tokens.hairline),
               ),
-              child: Icon(
-                LucideIcons.userPlus,
+              child: AppIcon(
+                const KubaiLineIcon(KubaiLineIcons.userPlus),
                 size: 16,
                 color: tokens.inkPrimary,
               ),
@@ -245,8 +246,8 @@ class _PartyInviteRow extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 2),
-            Icon(
-              LucideIcons.chevronRight,
+            AppIcon(
+              const KubaiLineIcon(KubaiLineIcons.chevronRight),
               size: 13,
               color: tokens.inkSecondary,
             ),
@@ -281,13 +282,21 @@ class _PomoRhythm extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: <Widget>[
               _rhythmChip(tokens, l10n.focusSessionPomoFocus(focusMinutes)),
-              Icon(LucideIcons.chevronRight, size: 14, color: tokens.inkMuted),
+              KubaiLineIcon(
+                KubaiLineIcons.chevronRight,
+                size: 14,
+                color: tokens.inkMuted,
+              ),
               _rhythmChip(tokens, l10n.focusSessionPomoBreak(breakMinutes)),
               Text(
                 l10n.focusSessionPomoRounds(4),
                 style: AppTextStyles.mono(size: 10.5, color: tokens.inkMuted),
               ),
-              Icon(LucideIcons.chevronRight, size: 14, color: tokens.inkMuted),
+              KubaiLineIcon(
+                KubaiLineIcons.chevronRight,
+                size: 14,
+                color: tokens.inkMuted,
+              ),
               _rhythmChip(
                 tokens,
                 l10n.focusSessionPomoLongBreak(15),

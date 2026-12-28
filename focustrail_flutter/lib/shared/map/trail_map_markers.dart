@@ -362,7 +362,7 @@ extension _TrailMapMarkers on _TrailMapState {
                 _CircleToolbarButton(
                   tokens: tokens,
                   surface: surface,
-                  icon: LucideIcons.globe,
+                  icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.globe),
                   label: AppLocalizations.of(context).mapGlobalOverview,
                   onTap: () {
                     widget.onResetGlobal?.call();

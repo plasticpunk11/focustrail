@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -41,7 +41,7 @@ class SettingsAppearanceSection extends StatelessWidget {
         children: <Widget>[
           SettingsActionRow(
             tokens: tokens,
-            icon: LucideIcons.languages,
+            icon: const KubaiLineIcon(KubaiLineIcons.languages),
             title: l10n.settingsLanguage,
             subtitle: l10n.settingsLanguageSubtitle,
             trailingLabel: languageLabel,
@@ -49,7 +49,7 @@ class SettingsAppearanceSection extends StatelessWidget {
           ),
           SettingsRow(
             tokens: tokens,
-            icon: LucideIcons.sun,
+            icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.sun),
             title: l10n.settingsThemeTitle,
             subtitle: l10n.settingsThemeSubtitle,
           ),
@@ -80,7 +80,7 @@ class SettingsAppearanceSection extends StatelessWidget {
           ),
           SettingsRow(
             tokens: tokens,
-            icon: LucideIcons.map,
+            icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.map),
             title: l10n.settingsMapTitle,
             subtitle: l10n.settingsMapSubtitle,
             trailing: Text(
@@ -90,7 +90,7 @@ class SettingsAppearanceSection extends StatelessWidget {
           ),
           SettingsRow(
             tokens: tokens,
-            icon: LucideIcons.sparkles,
+            icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.sparkles),
             title: l10n.settingsAnimationTitle,
             subtitle: l10n.settingsAnimationSubtitle,
             trailing: SettingsSwitch(

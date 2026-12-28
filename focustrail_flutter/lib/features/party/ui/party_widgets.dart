@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
 
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/text_styles.dart';
@@ -153,7 +154,7 @@ class PartySectionLabel extends StatelessWidget {
     this.trailing,
   });
 
-  final IconData icon;
+  final Widget icon;
   final String label;
   final Widget? trailing;
 
@@ -162,7 +163,7 @@ class PartySectionLabel extends StatelessWidget {
     final DesignTokens tokens = context.tokens;
     return Row(
       children: <Widget>[
-        Icon(icon, size: 14, color: tokens.inkSecondary),
+        AppIcon(icon, size: 14, color: tokens.inkSecondary),
         const SizedBox(width: 6),
         Text(
           label,

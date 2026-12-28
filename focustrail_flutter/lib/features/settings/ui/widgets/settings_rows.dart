@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -16,7 +17,7 @@ class SettingsRow extends StatelessWidget {
   });
 
   final DesignTokens tokens;
-  final IconData icon;
+  final Widget icon;
   final String title;
   final String? subtitle;
   final Widget? trailing;
@@ -83,7 +84,7 @@ class SettingsActionRow extends StatefulWidget {
   });
 
   final DesignTokens tokens;
-  final IconData icon;
+  final Widget icon;
   final String title;
   final String? subtitle;
   final String? trailingLabel;
@@ -177,7 +178,7 @@ class SettingsRowIcon extends StatelessWidget {
   const SettingsRowIcon({super.key, required this.tokens, required this.icon});
 
   final DesignTokens tokens;
-  final IconData icon;
+  final Widget icon;
 
   @override
   Widget build(BuildContext context) {
@@ -188,7 +189,7 @@ class SettingsRowIcon extends StatelessWidget {
         color: tokens.bgElevated,
         borderRadius: BorderRadius.circular(11),
       ),
-      child: Icon(icon, size: 18, color: tokens.inkPrimary),
+      child: AppIcon(icon, size: 18, color: tokens.inkPrimary),
     );
   }
 }

@@ -252,7 +252,11 @@ class _NotifyToggle extends StatelessWidget {
           ),
           child: Row(
             children: <Widget>[
-              Icon(LucideIcons.bell, size: 18, color: palette.inkSecondary),
+              KubaiDuotoneIcon(
+                KubaiDuotoneIcons.bell,
+                size: 18,
+                color: palette.inkSecondary,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -306,8 +310,8 @@ class _NotifyToggle extends StatelessWidget {
                             : palette.isDark
                             ? const Color(0xFF6E6659)
                             : palette.surface,
-                        boxShadow: <BoxShadow>[
-                          const BoxShadow(
+                        boxShadow: const <BoxShadow>[
+                          BoxShadow(
                             color: Color(0x2E000000),
                             blurRadius: 2,
                             offset: Offset(0, 1),

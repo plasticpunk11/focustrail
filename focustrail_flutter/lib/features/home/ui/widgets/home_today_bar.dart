@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -112,8 +113,8 @@ class HomeTodayBar extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 1),
-                      Icon(
-                        LucideIcons.chevronRight,
+                      AppIcon(
+                        const KubaiLineIcon(KubaiLineIcons.chevronRight),
                         size: 12,
                         color: tokens.inkSecondary,
                       ),

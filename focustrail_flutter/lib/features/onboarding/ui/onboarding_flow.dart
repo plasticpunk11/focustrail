@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../core/feedback/toast.dart';
 import '../../../core/services/notification_permission.dart';
@@ -276,8 +277,8 @@ class _Header extends StatelessWidget {
                       behavior: HitTestBehavior.opaque,
                       onTap: onBack,
                       child: Center(
-                        child: Icon(
-                          LucideIcons.chevronLeft,
+                        child: AppIcon(
+                          const KubaiLineIcon(KubaiLineIcons.chevronLeft),
                           size: 17,
                           color: palette.inkSecondary,
                         ),
@@ -463,7 +464,11 @@ class _CtaButton extends StatelessWidget {
             if (busy)
               AppSpinner(size: 15, color: palette.paper)
             else
-              Icon(LucideIcons.arrowRight, size: 15, color: palette.paper),
+              KubaiLineIcon(
+                KubaiLineIcons.arrowRight,
+                size: 15,
+                color: palette.paper,
+              ),
           ],
         ),
       ),

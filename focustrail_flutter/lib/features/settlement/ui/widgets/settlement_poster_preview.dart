@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/app_button.dart';
@@ -67,7 +67,10 @@ class SettlementPosterPreview extends StatelessWidget {
                         AppButton(
                           label: l10n.settlementSaveCard,
                           height: 40,
-                          icon: const Icon(LucideIcons.download, size: 14),
+                          icon: const KubaiLineIcon(
+                            KubaiLineIcons.download,
+                            size: 14,
+                          ),
                           isBusy: busy,
                           onPressed: () => unawaited(onSave()),
                         ),
@@ -75,7 +78,10 @@ class SettlementPosterPreview extends StatelessWidget {
                           label: l10n.commonShare,
                           variant: AppButtonVariant.outline,
                           height: 40,
-                          icon: const Icon(LucideIcons.share, size: 14),
+                          icon: const KubaiLineIcon(
+                            KubaiLineIcons.share,
+                            size: 14,
+                          ),
                           onPressed: busy ? null : () => unawaited(onShare()),
                         ),
                         AppButton(

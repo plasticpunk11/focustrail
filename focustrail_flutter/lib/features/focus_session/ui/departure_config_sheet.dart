@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../core/services/pending_schedule_departure.dart';
 import '../../../core/theme/design_tokens.dart';
@@ -279,7 +279,7 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
                         ),
                         AppIconButton(
                           key: const Key('departure-close'),
-                          icon: LucideIcons.arrowLeft,
+                          icon: const KubaiLineIcon(KubaiLineIcons.arrowLeft),
                           label: l10n.focusSessionCloseDeparture,
                           size: 20,
                           onPressed: _close,

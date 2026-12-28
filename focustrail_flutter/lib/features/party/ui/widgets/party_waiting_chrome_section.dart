@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart' hide Route;
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_button.dart';
@@ -27,7 +27,7 @@ class PartyWaitingTopBar extends StatelessWidget {
         children: <Widget>[
           AppIconButton(
             key: const Key('party-waiting-back'),
-            icon: LucideIcons.arrowLeft,
+            icon: const KubaiLineIcon(KubaiLineIcons.arrowLeft),
             label: l10n.partyWaitingBackToCreate,
             size: 20,
             onPressed: onBack,
@@ -57,7 +57,7 @@ class PartyWaitingTopBar extends StatelessWidget {
           ),
           AppIconButton(
             key: const Key('party-waiting-share'),
-            icon: LucideIcons.share,
+            icon: const KubaiLineIcon(KubaiLineIcons.share),
             label: l10n.partyWaitingShareInvite,
             size: 20,
             onPressed: onShare,
@@ -104,7 +104,7 @@ class PartyWaitingBottomBar extends StatelessWidget {
             key: const Key('party-waiting-start'),
             label: l10n.partyWaitingStart,
             expand: true,
-            icon: const Icon(LucideIcons.arrowRight, size: 16),
+            icon: const KubaiLineIcon(KubaiLineIcons.arrowRight, size: 16),
             onPressed: enabled ? onStart : null,
           ),
           const SizedBox(height: 8),

@@ -7,7 +7,7 @@ import 'package:focustrail_flutter/domain/models/plan_occurrence_override.dart';
 import 'package:focustrail_flutter/features/schedule/ui/widgets/schedule_block_tile.dart';
 import 'package:focustrail_flutter/features/schedule/ui/widgets/schedule_filter_sheet.dart';
 import 'package:focustrail_flutter/features/schedule/ui/widgets/schedule_tag_manager_sheet.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../helpers/app_harness.dart';
 
@@ -99,7 +99,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('标签管理'), findsOneWidget);
 
-    await tester.tap(find.byIcon(LucideIcons.pencil).first);
+    await tester.tap(
+      find
+          .byWidgetPredicate((w) => w is KubaiLineIcon && w.name == 'pencil')
+          .first,
+    );
     await tester.pumpAndSettle();
     await tester.enterText(
       find

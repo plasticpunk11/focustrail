@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -10,17 +11,44 @@ import '../../../../domain/models/enums.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 
 /// 混音台的固定声道顺序与图标；展示名由 `focusSessionSound*` 键解析。
-const List<({AmbientSoundChannel channel, IconData icon})>
-focusSessionSoundChannels = <({AmbientSoundChannel channel, IconData icon})>[
-  (channel: AmbientSoundChannel.wind, icon: LucideIcons.wind),
-  (channel: AmbientSoundChannel.stream, icon: LucideIcons.waves),
-  (channel: AmbientSoundChannel.campfire, icon: LucideIcons.flame),
-  (channel: AmbientSoundChannel.rain, icon: LucideIcons.cloudDrizzle),
-  (channel: AmbientSoundChannel.birds, icon: LucideIcons.bird),
-  (channel: AmbientSoundChannel.footsteps, icon: LucideIcons.footprints),
-  (channel: AmbientSoundChannel.leaves, icon: LucideIcons.leaf),
-  (channel: AmbientSoundChannel.snowwind, icon: LucideIcons.snowflake),
-  (channel: AmbientSoundChannel.crickets, icon: LucideIcons.bug),
+const List<({AmbientSoundChannel channel, Widget icon})>
+focusSessionSoundChannels = <({AmbientSoundChannel channel, Widget icon})>[
+  (
+    channel: AmbientSoundChannel.wind,
+    icon: KubaiDuotoneIcon(KubaiDuotoneIcons.wind),
+  ),
+  (
+    channel: AmbientSoundChannel.stream,
+    icon: KubaiDuotoneIcon(KubaiDuotoneIcons.waves),
+  ),
+  (
+    channel: AmbientSoundChannel.campfire,
+    icon: KubaiDuotoneIcon(KubaiDuotoneIcons.flame),
+  ),
+  (
+    channel: AmbientSoundChannel.rain,
+    icon: KubaiLineIcon(KubaiLineIcons.cloudDrizzle),
+  ),
+  (
+    channel: AmbientSoundChannel.birds,
+    icon: KubaiLineIcon(KubaiLineIcons.bird),
+  ),
+  (
+    channel: AmbientSoundChannel.footsteps,
+    icon: KubaiLineIcon(KubaiLineIcons.footprints),
+  ),
+  (
+    channel: AmbientSoundChannel.leaves,
+    icon: KubaiDuotoneIcon(KubaiDuotoneIcons.leaf),
+  ),
+  (
+    channel: AmbientSoundChannel.snowwind,
+    icon: KubaiDuotoneIcon(KubaiDuotoneIcons.snowflake),
+  ),
+  (
+    channel: AmbientSoundChannel.crickets,
+    icon: KubaiDuotoneIcon(KubaiDuotoneIcons.bug),
+  ),
 ];
 
 String focusSessionSoundChannelLabel(
@@ -106,7 +134,7 @@ class FocusSessionMixerPopover extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 4),
-          for (final ({AmbientSoundChannel channel, IconData icon}) c
+          for (final ({AmbientSoundChannel channel, Widget icon}) c
               in focusSessionSoundChannels)
             FocusSessionMixRow(
               label: focusSessionSoundChannelLabel(l10n, c.channel),
@@ -133,7 +161,7 @@ class FocusSessionMixRow extends StatelessWidget {
   });
 
   final String label;
-  final IconData icon;
+  final Widget icon;
   final double level;
   final ValueChanged<double> onChanged;
   final DesignTokens tokens;
@@ -142,7 +170,7 @@ class FocusSessionMixRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: <Widget>[
-        Icon(icon, size: 14, color: tokens.inkMuted),
+        AppIcon(icon, size: 14, color: tokens.inkMuted),
         const SizedBox(width: 6),
         SizedBox(
           width: 32,

@@ -28,9 +28,10 @@
 | `gal` | 3.0.1 | BSD-3-Clause | Copyright (c) 2023 Midori Design Studio by @natsuk4ze |
 | `flutter_soloud` | 4.1.7 | MIT | Copyright (c) 2024 The flutter_soloud Authors |
 | `shadcn_ui` | 0.61.2 | MIT | Copyright (c) 2023 Alexandru Mariuti（nank1ro） |
-| `lucide_icons_flutter` | 4.0.3 | MIT（包）；图标源自 Lucide（ISC） | Copyright (c) 2024 vqhapp；Lucide https://lucide.dev |
+| `kubai_icons` | 0.35.2 | MIT（图标与 Flutter 包）；线条图标名部分沿用 Lucide（ISC）/ Feather（MIT），包内附 `THIRD-PARTY-NOTICES.txt` | Copyright (c) 2026 Kubai087 and the Kubai Icons contributors；https://icons.kubai.design |
 | `material_ui` | 1.13.0 | BSD-3-Clause | Copyright 2013 The Flutter Authors |
-| `flutter_svg` | 2.5.1 | MIT | Copyright (c) 2018 Dan Field |
+
+> 图标迁移说明（2026-12-28，见 [ADR-0013](../docs/decisions/0013-kubai-icons-migration.md)）：业务代码已移除 `lucide_icons_flutter` 与 `flutter_svg` 直接依赖及 `assets/icons/tabbar/` 5 个 SVG；`pubspec.lock` 中仍可能作为 `shadcn_ui` 的**传递依赖**出现，其 MIT / Lucide ISC 许可随各自包分发。开发期安装的 `kubai-icons` 官方 skill 为 Kubai Icons License（source-available），仅本地用于图标绘制/自检，不随应用分发。`kubai_icons` 包本身与图标定义均为 MIT，不得把官方 style engine / skill 作为通用图标库再发布。
 | `flutter_timezone` | 5.1.1 | Apache-2.0 | flutter_timezone contributors |
 | `sensors_plus` | 7.1.1 | BSD-3-Clause | Copyright 2017 The Chromium Authors |
 

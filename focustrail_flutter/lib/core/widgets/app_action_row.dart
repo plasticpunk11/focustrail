@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../theme/design_tokens.dart';
@@ -25,7 +26,7 @@ class AppActionRow extends StatelessWidget {
 
   final String label;
   final String? subtitle;
-  final IconData? leadingIcon;
+  final Widget? leadingIcon;
   final Widget? trailing;
   final VoidCallback? onTap;
   final bool destructive;
@@ -49,7 +50,7 @@ class AppActionRow extends StatelessWidget {
         child: Row(
           children: <Widget>[
             if (leadingIcon != null) ...<Widget>[
-              Icon(leadingIcon, size: 20, color: tokens.inkSecondary),
+              AppIcon(leadingIcon!, size: 20, color: tokens.inkSecondary),
               const SizedBox(width: 12),
             ],
             Expanded(
@@ -73,7 +74,11 @@ class AppActionRow extends StatelessWidget {
             ),
             ?trailing,
             if (actionable && trailing == null)
-              Icon(LucideIcons.chevronRight, size: 18, color: tokens.inkMuted),
+              KubaiLineIcon(
+                KubaiLineIcons.chevronRight,
+                size: 18,
+                color: tokens.inkMuted,
+              ),
           ],
         ),
       ),

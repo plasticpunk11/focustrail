@@ -4,8 +4,9 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/clock.dart';
 import '../../../../core/navigation/app_tab.dart';
@@ -385,7 +386,11 @@ class _ScheduleEditorSheetState extends ConsumerState<ScheduleEditorSheet> {
           ),
           child: Row(
             children: <Widget>[
-              Icon(LucideIcons.sparkles, size: 13, color: tokens.inkSecondary),
+              KubaiDuotoneIcon(
+                KubaiDuotoneIcons.sparkles,
+                size: 13,
+                color: tokens.inkSecondary,
+              ),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
@@ -881,7 +886,7 @@ class _TimeRow extends StatelessWidget {
       children: <Widget>[
         _StepButton(
           id: 'editor-time-earlier',
-          icon: LucideIcons.minus,
+          icon: const KubaiLineIcon(KubaiLineIcons.minus),
           tokens: tokens,
           onTap: () => onDelta(-15),
           semantics: l10n.scheduleTimeEarlier15,
@@ -908,8 +913,10 @@ class _TimeRow extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 4),
-                Icon(
-                  expanded ? LucideIcons.chevronUp : LucideIcons.chevronDown,
+                AppIcon(
+                  expanded
+                      ? const KubaiLineIcon(KubaiLineIcons.chevronUp)
+                      : const KubaiLineIcon(KubaiLineIcons.chevronDown),
                   size: 13,
                   color: tokens.inkMuted,
                 ),
@@ -919,7 +926,7 @@ class _TimeRow extends StatelessWidget {
         ),
         _StepButton(
           id: 'editor-time-later',
-          icon: LucideIcons.plus,
+          icon: const KubaiLineIcon(KubaiLineIcons.plus),
           tokens: tokens,
           onTap: () => onDelta(15),
           semantics: l10n.scheduleTimeLater15,
@@ -947,7 +954,7 @@ class _StepButton extends StatelessWidget {
     this.id,
   });
 
-  final IconData icon;
+  final Widget icon;
   final DesignTokens tokens;
   final VoidCallback onTap;
   final String semantics;
@@ -966,7 +973,7 @@ class _StepButton extends StatelessWidget {
           width: 32,
           height: 32,
           alignment: Alignment.center,
-          child: Icon(icon, size: 15, color: tokens.inkSecondary),
+          child: AppIcon(icon, size: 15, color: tokens.inkSecondary),
         ),
       ),
     );
@@ -1064,7 +1071,7 @@ class _DurationRow extends StatelessWidget {
     return Row(
       children: <Widget>[
         _StepButton(
-          icon: LucideIcons.minus,
+          icon: const KubaiLineIcon(KubaiLineIcons.minus),
           tokens: tokens,
           semantics: l10n.scheduleDurationDecrease15,
           onTap: () => onChanged(duration - 15),
@@ -1082,7 +1089,7 @@ class _DurationRow extends StatelessWidget {
           ),
         ),
         _StepButton(
-          icon: LucideIcons.plus,
+          icon: const KubaiLineIcon(KubaiLineIcons.plus),
           tokens: tokens,
           semantics: l10n.scheduleDurationIncrease15,
           onTap: () => onChanged(duration + 15),
@@ -1220,8 +1227,10 @@ class _MoreSection extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 4),
-              Icon(
-                expanded ? LucideIcons.chevronUp : LucideIcons.chevronDown,
+              AppIcon(
+                expanded
+                    ? const KubaiLineIcon(KubaiLineIcons.chevronUp)
+                    : const KubaiLineIcon(KubaiLineIcons.chevronDown),
                 size: 13,
                 color: tokens.inkMuted,
               ),
@@ -1344,7 +1353,11 @@ class _ScopePicker extends StatelessWidget {
                     ),
                   ),
                   if (scope == value)
-                    Icon(LucideIcons.check, size: 15, color: tokens.ctaInk),
+                    KubaiLineIcon(
+                      KubaiLineIcons.check,
+                      size: 15,
+                      color: tokens.ctaInk,
+                    ),
                 ],
               ),
             ),

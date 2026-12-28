@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -36,7 +36,11 @@ class ScheduleUndoBar extends ConsumerWidget {
               ),
               child: Row(
                 children: <Widget>[
-                  Icon(LucideIcons.history, size: 15, color: tokens.bgCanvas),
+                  KubaiLineIcon(
+                    KubaiLineIcons.history,
+                    size: 15,
+                    color: tokens.bgCanvas,
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(

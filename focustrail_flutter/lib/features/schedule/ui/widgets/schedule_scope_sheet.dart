@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -49,7 +50,7 @@ class ScheduleScopeSheet extends StatelessWidget {
         const SizedBox(height: 16),
         _ScopeOption(
           optionKey: 'scope-single',
-          icon: LucideIcons.calendarDays,
+          icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.calendarDays),
           title: l10n.scheduleScopeOnce,
           description: l10n.scheduleScopeOnceHint(date),
           onTap: () => Navigator.of(context).pop(ScheduleApplyScope.single),
@@ -57,7 +58,7 @@ class ScheduleScopeSheet extends StatelessWidget {
         const SizedBox(height: 8),
         _ScopeOption(
           optionKey: 'scope-this-and-future',
-          icon: LucideIcons.calendarClock,
+          icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.calendarClock),
           title: l10n.scheduleScopeThisAndFuture,
           description: l10n.scheduleScopeThisAndFutureHint(date),
           onTap: () =>
@@ -66,7 +67,7 @@ class ScheduleScopeSheet extends StatelessWidget {
         const SizedBox(height: 8),
         _ScopeOption(
           optionKey: 'scope-all',
-          icon: LucideIcons.refreshCw,
+          icon: const KubaiLineIcon(KubaiLineIcons.rotateCw),
           title: l10n.scheduleScopeAll,
           description: l10n.scheduleScopeAllHint,
           onTap: () => Navigator.of(context).pop(ScheduleApplyScope.all),
@@ -104,7 +105,7 @@ class _ScopeOption extends StatelessWidget {
   });
 
   final String optionKey;
-  final IconData icon;
+  final Widget icon;
   final String title;
   final String description;
   final VoidCallback onTap;
@@ -125,7 +126,7 @@ class _ScopeOption extends StatelessWidget {
         ),
         child: Row(
           children: <Widget>[
-            Icon(icon, size: 18, color: tokens.inkSecondary),
+            AppIcon(icon, size: 18, color: tokens.inkSecondary),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -152,7 +153,11 @@ class _ScopeOption extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(LucideIcons.chevronRight, size: 16, color: tokens.inkMuted),
+            KubaiLineIcon(
+              KubaiLineIcons.chevronRight,
+              size: 16,
+              color: tokens.inkMuted,
+            ),
           ],
         ),
       ),

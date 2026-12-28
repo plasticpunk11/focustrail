@@ -13,6 +13,10 @@
 - `widgets/`：跨 feature 组件。可交互表面统一走 `AppPressable`（Focus + 键盘激活键
   Enter/Space/小键盘 Enter/Select + 按压反馈 + Semantics），不要各自实现
   Focus/GestureDetector。
+- `widgets/app_icon.dart`：图标参数规范中心。Line 线宽/变体/background 与 Two-tone
+  color/lightColor 由本组件按 `context.tokens` 派生，调用方只声明图标与语义尺寸；
+  公共组件图标参数统一为 `Widget`，详见 [ADR-0013](../../../docs/decisions/0013-kubai-icons-migration.md)。
 - `widgets/app_sheet.dart`：两个 Sheet 入口共用同一套圆角/barrier/宽度约束与拖动条。
-- `widgets/bottom_nav.dart`：玻璃托盘与选中态颜色都来自 `context.tokens`，深浅主题通用。
+- `widgets/bottom_nav.dart`：玻璃托盘与选中态颜色都来自 `context.tokens`，5 tab 图标统一
+  Kubai Two-tone，深浅主题通用。
 - 单测：`test/domain/geo_format_test.dart`、`test/core/`、`test/theme/`。

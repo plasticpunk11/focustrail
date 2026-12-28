@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -7,19 +8,23 @@ import '../../../../domain/models/roam_encounter.dart';
 import '../../../../domain/models/roam_graph.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 
-IconData roamCategoryIcon(RoamPoiCategory category) => switch (category) {
-  RoamPoiCategory.cafe => LucideIcons.coffee,
-  RoamPoiCategory.bakery => LucideIcons.croissant,
-  RoamPoiCategory.bookshop => LucideIcons.bookOpen,
-  RoamPoiCategory.sight => LucideIcons.mountain,
-  RoamPoiCategory.heritage => LucideIcons.landmark,
-  RoamPoiCategory.museum => LucideIcons.building2,
-  RoamPoiCategory.park => LucideIcons.trees,
-  RoamPoiCategory.food => LucideIcons.utensils,
-  RoamPoiCategory.bar => LucideIcons.wine,
-  RoamPoiCategory.sweets => LucideIcons.cakeSlice,
-  RoamPoiCategory.shop => LucideIcons.shoppingBag,
-  RoamPoiCategory.culture => LucideIcons.drama,
+Widget roamCategoryIcon(RoamPoiCategory category) => switch (category) {
+  RoamPoiCategory.cafe => const KubaiDuotoneIcon(KubaiDuotoneIcons.coffee),
+  RoamPoiCategory.bakery => const KubaiLineIcon(KubaiLineIcons.croissant),
+  RoamPoiCategory.bookshop => const KubaiDuotoneIcon(
+    KubaiDuotoneIcons.bookOpen,
+  ),
+  RoamPoiCategory.sight => const KubaiDuotoneIcon(KubaiDuotoneIcons.mountain),
+  RoamPoiCategory.heritage => const KubaiDuotoneIcon(
+    KubaiDuotoneIcons.landmark,
+  ),
+  RoamPoiCategory.museum => const KubaiLineIcon(KubaiLineIcons.building),
+  RoamPoiCategory.park => const KubaiDuotoneIcon(KubaiDuotoneIcons.trees),
+  RoamPoiCategory.food => const KubaiDuotoneIcon(KubaiDuotoneIcons.utensils),
+  RoamPoiCategory.bar => const KubaiDuotoneIcon(KubaiDuotoneIcons.wine),
+  RoamPoiCategory.sweets => const KubaiLineIcon(KubaiLineIcons.cakeSlice),
+  RoamPoiCategory.shop => const KubaiDuotoneIcon(KubaiDuotoneIcons.shoppingBag),
+  RoamPoiCategory.culture => const KubaiDuotoneIcon(KubaiDuotoneIcons.landmark),
 };
 
 String roamCategoryLabel(AppLocalizations l10n, RoamPoiCategory category) =>
@@ -131,7 +136,7 @@ class _EncounterRow extends StatelessWidget {
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: tokens.hairline),
           ),
-          child: Icon(
+          child: AppIcon(
             roamCategoryIcon(encounter.category),
             size: 16,
             color: tokens.inkPrimary,

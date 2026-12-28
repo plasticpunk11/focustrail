@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../core/l10n/app_locale.dart';
 import '../../../core/theme/design_tokens.dart';
@@ -159,7 +159,7 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
                         ),
                         AppIconButton(
                           key: const Key('party-create-close'),
-                          icon: LucideIcons.x,
+                          icon: const KubaiLineIcon(KubaiLineIcons.x),
                           label: l10n.partyCreateClose,
                           size: 20,
                           onPressed: _close,
@@ -176,7 +176,9 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
                               _RouteRecap(route: route),
                               const SizedBox(height: 22),
                               PartySectionLabel(
-                                icon: LucideIcons.circleDashed,
+                                icon: const KubaiLineIcon(
+                                  KubaiLineIcons.circleDashed,
+                                ),
                                 label: l10n.partyCreateGoalSection,
                                 trailing: Text(
                                   l10n.partyCreateGoalOptional,
@@ -222,7 +224,9 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
                               ),
                               const SizedBox(height: 22),
                               PartySectionLabel(
-                                icon: LucideIcons.usersRound,
+                                icon: const KubaiDuotoneIcon(
+                                  KubaiDuotoneIcons.usersRound,
+                                ),
                                 label: l10n.partyCreateSizeSection,
                               ),
                               const SizedBox(height: 10),
@@ -381,7 +385,11 @@ class _PartyNote extends StatelessWidget {
             if (i > 0) const SizedBox(height: 8),
             Row(
               children: <Widget>[
-                Icon(LucideIcons.check, size: 14, color: tokens.inkPrimary),
+                KubaiLineIcon(
+                  KubaiLineIcons.check,
+                  size: 14,
+                  color: tokens.inkPrimary,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(

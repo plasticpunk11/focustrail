@@ -1,5 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../../l10n/generated/app_localizations.dart';
@@ -24,7 +26,8 @@ import 'app_pressable.dart';
 /// 视觉对齐 shadcn 默认 primary toggle：高度 36、水平内边距 12、
 /// 圆角取主题 radius、选中 accent/accentForeground、悬停 muted/
 /// mutedForeground、禁用 0.4 透明度；保留组语义、方向键导航与
-/// Enter/Space 激活。图标统一为 Lucide（由调用方传入 [icons]）。
+/// Enter/Space 激活。图标统一为 Kubai（由调用方传入 [icons]），选中项以
+/// `KubaiLineVariant.solidTint` 表达状态，不靠换图标表达选中。
 class AppSegmentedControl<T extends Object> extends StatefulWidget {
   const AppSegmentedControl({
     super.key,
@@ -40,8 +43,8 @@ class AppSegmentedControl<T extends Object> extends StatefulWidget {
   /// 选项值到展示文案的映射（顺序即显示顺序）。
   final Map<T, String> options;
 
-  /// 选项值到 Lucide 图标的可选映射（与 [options] 同 key）。
-  final Map<T, IconData>? icons;
+  /// 选项值到 Kubai 图标的可选映射（与 [options] 同 key）。
+  final Map<T, Widget>? icons;
 
   final T value;
   final ValueChanged<T> onChanged;
@@ -182,7 +185,7 @@ class _AppSegmentedControlState<T extends Object>
   Widget _buildSegment(ShadThemeData theme, ShadColorScheme scheme, int i) {
     final T key = _keys[i];
     final String text = widget.options[key]!;
-    final IconData? icon = widget.icons?[key];
+    final Widget? icon = widget.icons?[key];
     final bool selected = widget.value == key;
 
     // expand 模式下内容 Row 拿到有界宽度，可用 Flexible 让 FittedBox
@@ -197,7 +200,13 @@ class _AppSegmentedControlState<T extends Object>
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         if (icon != null) ...<Widget>[
-          Icon(icon, size: 14),
+          AppIcon(
+            icon,
+            size: 14,
+            variant: selected
+                ? KubaiLineVariant.solidTint
+                : KubaiLineVariant.outline,
+          ),
           const SizedBox(width: 4),
         ],
         if (widget.expand) Expanded(child: textContent) else textContent,

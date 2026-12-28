@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -109,7 +109,11 @@ class ScheduleOverlapSheet extends ConsumerWidget {
         AppButton(
           label: l10n.scheduleOverlapAdd,
           variant: AppButtonVariant.ghost,
-          icon: Icon(LucideIcons.plus, size: 15, color: tokens.inkPrimary),
+          icon: KubaiLineIcon(
+            KubaiLineIcons.plus,
+            size: 15,
+            color: tokens.inkPrimary,
+          ),
           labelColor: tokens.inkPrimary,
           expand: true,
           height: 42,
@@ -185,7 +189,11 @@ class _OverlapRow extends StatelessWidget {
                   ),
                 ),
                 child: occurrence.isCompleted
-                    ? Icon(LucideIcons.check, size: 11, color: tokens.ctaInk)
+                    ? KubaiLineIcon(
+                        KubaiLineIcons.check,
+                        size: 11,
+                        color: tokens.ctaInk,
+                      )
                     : null,
               ),
             ),
@@ -238,7 +246,11 @@ class _OverlapRow extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(LucideIcons.pencil, size: 14, color: tokens.inkMuted),
+            KubaiLineIcon(
+              KubaiLineIcons.pencil,
+              size: 14,
+              color: tokens.inkMuted,
+            ),
           ],
         ),
       ),

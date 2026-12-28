@@ -31,7 +31,8 @@ import 'widgets/focus_session_scene.dart';
 /// 专注会话（全屏页，对齐 `FocusSessionView.tsx`）。
 ///
 /// P7 迁移说明：按钮/图标按钮/滑块/加载态走 core 薄封装，图标统一
-/// Lucide；专注 HUD、地图、顶部进度条、结束确认与放弃抽屉的视觉保持
+/// Kubai Icons（Line 控件 / Two-tone 对象，见 ADR-0013）；专注 HUD、地图、
+/// 顶部进度条、结束确认与放弃抽屉的视觉保持
 /// 自定义实现，业务状态机零改动。
 ///
 /// 各区块已拆到 `ui/widgets/`（TopStatusStrip / SensoryStrip / Sheet /

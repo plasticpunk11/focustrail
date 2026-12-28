@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../../core/theme/design_tokens.dart';
 import '../../../../../core/theme/text_styles.dart';
@@ -43,12 +44,14 @@ class DepartureDeveloperSection extends StatelessWidget {
           child: Row(
             children: <Widget>[
               DepartureSectionLabel(
-                icon: LucideIcons.blocks,
+                icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.blocks),
                 label: l10n.focusSessionDeveloperOptions,
               ),
               const Spacer(),
-              Icon(
-                devExpanded ? LucideIcons.chevronUp : LucideIcons.chevronDown,
+              AppIcon(
+                devExpanded
+                    ? const KubaiLineIcon(KubaiLineIcons.chevronUp)
+                    : const KubaiLineIcon(KubaiLineIcons.chevronDown),
                 size: 16,
                 color: tokens.inkMuted,
               ),
@@ -163,7 +166,11 @@ class _SpeedRow extends StatelessWidget {
               children: <Widget>[
                 Row(
                   children: <Widget>[
-                    Icon(LucideIcons.zap, size: 14, color: tokens.inkPrimary),
+                    KubaiDuotoneIcon(
+                      KubaiDuotoneIcons.zap,
+                      size: 14,
+                      color: tokens.inkPrimary,
+                    ),
                     const SizedBox(width: 4),
                     Text(
                       l10n.focusSessionDemoSpeedTitle,

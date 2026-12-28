@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../domain/models/user_settings.dart';
@@ -33,7 +33,7 @@ class SettingsFocusSection extends StatelessWidget {
         children: <Widget>[
           SettingsRow(
             tokens: tokens,
-            icon: LucideIcons.target,
+            icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.target),
             title: l10n.settingsDailyGoalTitle,
             subtitle: l10n.settingsDailyGoalSubtitle,
             trailing: SettingsStepper(
@@ -63,7 +63,7 @@ class SettingsFocusSection extends StatelessWidget {
           ),
           SettingsRow(
             tokens: tokens,
-            icon: LucideIcons.timer,
+            icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.timer),
             title: l10n.settingsGraceTitle,
             subtitle: l10n.settingsGraceSubtitle,
           ),
@@ -84,7 +84,7 @@ class SettingsFocusSection extends StatelessWidget {
           ),
           SettingsRow(
             tokens: tokens,
-            icon: LucideIcons.shield,
+            icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.shield),
             title: l10n.settingsDistractionTitle,
             subtitle: l10n.settingsDistractionSubtitle,
             trailing: SettingsSwitch(
@@ -97,7 +97,7 @@ class SettingsFocusSection extends StatelessWidget {
           ),
           SettingsRow(
             tokens: tokens,
-            icon: LucideIcons.smartphone,
+            icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.smartphone),
             title: l10n.settingsScreenOnTitle,
             subtitle: l10n.settingsScreenOnSubtitle,
             trailing: SettingsSwitch(

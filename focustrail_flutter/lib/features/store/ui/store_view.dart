@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../core/feedback/toast.dart';
 import '../../../core/theme/design_tokens.dart';
@@ -88,7 +88,11 @@ class _StoreViewState extends ConsumerState<StoreView> {
         behavior: HitTestBehavior.opaque,
         child: Row(
           children: <Widget>[
-            Icon(LucideIcons.rotateCcw, size: 12, color: tokens.inkMuted),
+            KubaiLineIcon(
+              KubaiLineIcons.rotateCcw,
+              size: 12,
+              color: tokens.inkMuted,
+            ),
             const SizedBox(width: 3),
             Text(
               l10n.storeRestorePurchases,

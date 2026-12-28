@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -35,7 +36,7 @@ class SettingsStepper extends StatelessWidget {
           SettingsStepperButton(
             key: const Key('settings-goal-decrement'),
             tokens: tokens,
-            icon: LucideIcons.minus,
+            icon: const KubaiLineIcon(KubaiLineIcons.minus),
             label: l10n.settingsDecrease,
             onTap: onDecrement,
           ),
@@ -54,7 +55,7 @@ class SettingsStepper extends StatelessWidget {
           SettingsStepperButton(
             key: const Key('settings-goal-increment'),
             tokens: tokens,
-            icon: LucideIcons.plus,
+            icon: const KubaiLineIcon(KubaiLineIcons.plus),
             label: l10n.settingsIncrease,
             onTap: onIncrement,
           ),
@@ -74,7 +75,7 @@ class SettingsStepperButton extends StatelessWidget {
   });
 
   final DesignTokens tokens;
-  final IconData icon;
+  final Widget icon;
   final String label;
   final VoidCallback? onTap;
 
@@ -91,7 +92,7 @@ class SettingsStepperButton extends StatelessWidget {
         child: SizedBox(
           width: 34,
           height: 34,
-          child: Icon(
+          child: AppIcon(
             icon,
             size: 15,
             color: enabled
@@ -381,7 +382,11 @@ class SettingsThemeCard extends StatelessWidget {
                     ),
                   ),
                   if (selected)
-                    Icon(LucideIcons.check, size: 15, color: tokens.inkPrimary),
+                    KubaiLineIcon(
+                      KubaiLineIcons.check,
+                      size: 15,
+                      color: tokens.inkPrimary,
+                    ),
                 ],
               ),
             ],

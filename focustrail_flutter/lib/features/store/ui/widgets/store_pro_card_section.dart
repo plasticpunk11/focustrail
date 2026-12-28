@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -62,7 +62,11 @@ class StoreProCardSection extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(LucideIcons.sparkles, size: 20, color: tokens.inkPrimary),
+              KubaiDuotoneIcon(
+                KubaiDuotoneIcons.sparkles,
+                size: 20,
+                color: tokens.inkPrimary,
+              ),
             ],
           ),
           const SizedBox(height: 12),

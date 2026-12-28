@@ -63,7 +63,11 @@ class _EditorHeader extends StatelessWidget {
             child: SizedBox(
               width: 30,
               height: 30,
-              child: Icon(LucideIcons.x, size: 17, color: tokens.inkSecondary),
+              child: KubaiLineIcon(
+                KubaiLineIcons.x,
+                size: 17,
+                color: tokens.inkSecondary,
+              ),
             ),
           ),
         ],
@@ -308,7 +312,11 @@ class _ScheduleSection extends StatelessWidget {
               padding: const EdgeInsets.only(top: 8),
               child: Row(
                 children: <Widget>[
-                  Icon(LucideIcons.rows3, size: 12, color: tokens.warning),
+                  KubaiLineIcon(
+                    KubaiLineIcons.rows,
+                    size: 12,
+                    color: tokens.warning,
+                  ),
                   const SizedBox(width: 5),
                   Expanded(
                     child: Text(
@@ -394,8 +402,8 @@ class _NotesSection extends StatelessWidget {
               behavior: HitTestBehavior.opaque,
               child: Row(
                 children: <Widget>[
-                  Icon(
-                    LucideIcons.refreshCcw,
+                  AppIcon(
+                    const KubaiLineIcon(KubaiLineIcons.rotateCcw),
                     size: 13,
                     color: tokens.inkSecondary,
                   ),

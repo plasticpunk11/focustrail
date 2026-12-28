@@ -84,7 +84,11 @@ class _GhostSlotCard extends StatelessWidget {
             children: <Widget>[
               Row(
                 children: <Widget>[
-                  Icon(LucideIcons.plus, size: 11, color: tokens.inkSecondary),
+                  KubaiLineIcon(
+                    KubaiLineIcons.plus,
+                    size: 11,
+                    color: tokens.inkSecondary,
+                  ),
                   const SizedBox(width: 3),
                   Text(
                     AppLocalizations.of(context).scheduleGridCreate,
@@ -708,7 +712,7 @@ class _GapCard extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Icon(LucideIcons.plus, size: 12, color: tokens.inkPrimary),
+        KubaiLineIcon(KubaiLineIcons.plus, size: 12, color: tokens.inkPrimary),
         const SizedBox(width: 4),
         Text(
           l10n.scheduleGridCreateHere,
