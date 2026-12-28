@@ -1,7 +1,6 @@
 @Tags(<String>['golden'])
 library;
 
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -123,31 +122,5 @@ Future<void> _loadFonts() async {
         Future<ByteData>.value(systemCjk.readAsBytesSync().buffer.asByteData()),
       );
     await loader.load();
-  }
-  await _loadPackageIconFont();
-}
-
-Future<void> _loadPackageIconFont() async {
-  final File config = File('.dart_tool/package_config.json');
-  if (!config.existsSync()) return;
-  final Map<String, dynamic> json =
-      jsonDecode(config.readAsStringSync()) as Map<String, dynamic>;
-  for (final Object? entry in json['packages'] as List<Object?>) {
-    final Map<String, dynamic> package = entry! as Map<String, dynamic>;
-    if (package['name'] != 'lucide_icons_flutter') continue;
-    final String root = (package['rootUri'] as String).replaceFirst(
-      'file:///',
-      '',
-    );
-    final File font = File(
-      Uri.decodeComponent('$root/assets/lucide.ttf').replaceAll('\\', '/'),
-    );
-    if (!font.existsSync()) return;
-    final FontLoader loader = FontLoader('packages/lucide_icons_flutter/Lucide')
-      ..addFont(
-        Future<ByteData>.value(font.readAsBytesSync().buffer.asByteData()),
-      );
-    await loader.load();
-    return;
   }
 }

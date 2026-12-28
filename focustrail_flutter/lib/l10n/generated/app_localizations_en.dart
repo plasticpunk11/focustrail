@@ -50,9 +50,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabJournal => 'Journal';
 
   @override
-  String get journalHubTitle => 'Travelogue';
-
-  @override
   String journalSectionPages(int count) {
     return 'Pages ($count)';
   }
@@ -61,225 +58,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get journalSectionAchievements => 'Achievements';
 
   @override
-  String get journalCreate => 'Create';
-
-  @override
-  String get journalContinueDraft => 'Continue draft';
-
-  @override
-  String get journalNewPage => 'New page';
-
-  @override
-  String get journalEditPage => 'Edit page';
-
-  @override
-  String get journalDeletePage => 'Delete page';
-
-  @override
-  String get journalDeletePageTitle => 'Delete this journal page?';
-
-  @override
-  String get journalDeletePageMessage =>
-      'This cannot be undone. Earned achievements and creative totals will be kept.';
-
-  @override
-  String get journalSaving => 'Saving';
-
-  @override
-  String get journalSave => 'Save';
-
-  @override
-  String get journalSaved => 'Added to your master book';
-
-  @override
-  String get journalSaveFailed => 'Could not save. Try again.';
-
-  @override
-  String get journalDraftSaveFailed =>
-      'Could not save the draft. Check available storage.';
-
-  @override
-  String get journalDiscardTitle => 'Discard unsaved changes?';
-
-  @override
-  String get journalDiscardMessage =>
-      'You can save to your master book before leaving. The auto-saved draft remains until your next save.';
-
-  @override
-  String get journalDiscard => 'Discard';
-
-  @override
-  String get journalContinueEditing => 'Keep editing';
-
-  @override
-  String get journalUndo => 'Undo';
-
-  @override
-  String get journalRedo => 'Redo';
-
-  @override
-  String get journalNoPages => 'No saved pages yet';
-
-  @override
-  String journalPageCounter(int current, int total) {
-    return '$current / $total';
-  }
-
-  @override
-  String get journalPreviousPage => 'Previous page';
-
-  @override
-  String get journalNextPage => 'Next page';
-
-  @override
   String get journalToolTrip => 'Trip';
 
   @override
-  String get journalToolTemplate => 'Layout';
-
-  @override
-  String get journalToolSticker => 'Stickers';
-
-  @override
-  String get journalToolFrame => 'Frame';
-
-  @override
-  String get journalToolBrush => 'Brush';
-
-  @override
-  String get journalToolStyle => 'Style';
-
-  @override
-  String get journalSelectRoute => 'Choose a route';
-
-  @override
-  String get journalRoutePending => 'Not started';
-
-  @override
-  String get journalRemix => 'Shuffle';
-
-  @override
-  String get journalSameLayoutCycle => 'Restyle layout';
-
-  @override
-  String journalStyleVariantCount(int current) {
-    return 'Style $current/3';
-  }
-
-  @override
-  String get journalGenreMapGuide => 'Map guide';
-
-  @override
-  String get journalGenreEditorial => 'Editorial';
-
-  @override
-  String get journalGenreFilm => 'Film';
-
-  @override
-  String get journalGenreScrapbook => 'Scrapbook';
-
-  @override
-  String journalPhotoCountUnit(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count photos',
-      one: '1 photo',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get journalHasMapBadge => 'Map';
-
-  @override
-  String get journalPaper => 'Paper';
-
-  @override
-  String get journalFrame => 'Frame';
-
-  @override
-  String get journalRotateLeft => 'Rotate left';
-
-  @override
-  String get journalRotateRight => 'Rotate right';
-
-  @override
-  String get journalLayerUp => 'Bring forward';
-
-  @override
-  String get journalLayerDown => 'Send backward';
-
-  @override
-  String get journalDeleteElement => 'Delete element';
-
-  @override
-  String get journalEditText => 'Edit text';
-
-  @override
-  String get journalTextTitle => 'Title';
-
-  @override
-  String get journalTextSubtitle => 'Subtitle';
-
-  @override
-  String get journalTextBody => 'Body';
-
-  @override
-  String get journalTextCaption => 'Text';
-
-  @override
-  String get journalTextMeta => 'Small text / date and place';
-
-  @override
-  String get journalHeading => 'Heading';
-
-  @override
-  String get journalOk => 'Done';
-
-  @override
-  String get journalBrushPen => 'Pen';
-
-  @override
-  String get journalBrushHighlighter => 'Highlighter';
-
-  @override
-  String get journalBrushUndo => 'Undo stroke';
-
-  @override
-  String get journalBrushClear => 'Clear strokes';
-
-  @override
-  String get journalPhotos => 'Route photos';
-
-  @override
-  String get journalRouteImageHint =>
-      'Route reference images, not photos from this trip';
-
-  @override
-  String get journalReplacePhoto => 'Replace photo';
-
-  @override
-  String get journalAddPhoto => 'Add photo';
-
-  @override
-  String get journalLockedReward => 'Unlock by claiming its achievement';
-
-  @override
-  String journalLockedRewardCondition(String title, String condition) {
-    return 'Claim “$title” to unlock: $condition';
-  }
-
-  @override
-  String get journalLoadingRoutes => 'Loading routes…';
-
-  @override
   String get journalLoadFailed => 'Could not load journal';
-
-  @override
-  String journalCorruptedPages(int count) {
-    return '$count damaged page(s) were skipped';
-  }
 
   @override
   String get journalAchDomainFocus => 'Focus depth';
@@ -476,376 +258,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journalAchTenPhotosDesc => 'Include 10 photos across saved pages.';
-
-  @override
-  String get journalExportBook => 'Export book as long image';
-
-  @override
-  String get journalExportSuccess => 'Journal image saved';
-
-  @override
-  String get journalExportFailed => 'Export failed. Try again.';
-
-  @override
-  String get journalExporting => 'Exporting…';
-
-  @override
-  String get journalBookExportTitle => 'Wandernote Master Book';
-
-  @override
-  String journalBookExportSubtitle(int count) {
-    return '$count travel pages';
-  }
-
-  @override
-  String get journalGenHighlightsTitle => 'Highlights';
-
-  @override
-  String get journalGenHike => 'Hike';
-
-  @override
-  String get journalGenSlowNote => 'Pack supplies and take it slow~';
-
-  @override
-  String journalGenWeatherSlowNote(String weather) {
-    return '$weather, take it slow~';
-  }
-
-  @override
-  String journalGenRouteDistance(String km, int elevation) {
-    return '$km km · $elevation m ascent';
-  }
-
-  @override
-  String journalGenBestSeason(String season) {
-    return 'Best season: $season';
-  }
-
-  @override
-  String journalGenTotalDistance(String km, int elevation) {
-    return '$km km total · $elevation m elevation gain';
-  }
-
-  @override
-  String journalGenViaMilestones(String milestones) {
-    return 'Via $milestones';
-  }
-
-  @override
-  String get journalGenMilestoneSeparator => ', ';
-
-  @override
-  String journalGenDifficultyCaption(int difficulty, String km, int elevation) {
-    return 'Difficulty $difficulty/5 · $km km · $elevation m ascent.';
-  }
-
-  @override
-  String journalGenFallbackQuote(int days, String theme) {
-    return '$days days · $theme, worth taking the slow road.';
-  }
-
-  @override
-  String journalGenFieldAtlasDay(String distance) {
-    return 'Trail route · $distance';
-  }
-
-  @override
-  String get journalGenNightEdition => 'NIGHT EDITION · Night Issue';
-
-  @override
-  String get journalGenTravelEssay => 'TRAVEL ESSAY · Field Notes';
-
-  @override
-  String journalGenTimelineDay(String day, String date) {
-    return 'Day $day · $date';
-  }
-
-  @override
-  String get journalTplRouteGuide => 'Route Guide';
-
-  @override
-  String get journalTplRouteGuideDesc => 'Route map + two photos + highlights';
-
-  @override
-  String get journalTplFieldAtlas => 'Field Sketchbook';
-
-  @override
-  String get journalTplFieldAtlasDesc =>
-      'Large map + one photo + daily schedule';
-
-  @override
-  String get journalTplEditorial => 'Editorial Two-Column';
-
-  @override
-  String get journalTplEditorialDesc =>
-      'Large format + long essay · no stickers';
-
-  @override
-  String get journalTplGallery => 'Minimal Triptych';
-
-  @override
-  String get journalTplGalleryDesc =>
-      'Three-photo whitespace grid · concise captions';
-
-  @override
-  String get journalTplFilm => '35mm Darkroom Film';
-
-  @override
-  String get journalTplFilmDesc =>
-      'Dark negatives + three-frame filmstrip + ticket stub';
-
-  @override
-  String get journalTplPostcard => 'Airmail Postcard';
-
-  @override
-  String get journalTplPostcardDesc => 'Stamped postcard + kraft-paper note';
-
-  @override
-  String get journalTplPolaroid => 'Polaroid Collage';
-
-  @override
-  String get journalTplPolaroidDesc =>
-      'Three tilted photos + sticky notes + little stars';
-
-  @override
-  String get journalTplQuad => 'Four-Frame Photo Wall';
-
-  @override
-  String get journalTplQuadDesc => 'Four mixed frames + ticket + doodles';
-
-  @override
-  String get journalTplTimeline => 'Slow Days Timeline';
-
-  @override
-  String get journalTplTimelineDesc =>
-      'Timeline + two photos + handwritten notes';
-
-  @override
-  String get journalMix1p => '1 Photo · Long-Form Pictorial';
-
-  @override
-  String get journalMix1pDesc => 'One hero photo with a long essay';
-
-  @override
-  String get journalMix2p => '2 Photos · Route Guide';
-
-  @override
-  String get journalMix2pDesc =>
-      'Illustrated map with two photos and highlights';
-
-  @override
-  String get journalMix3p => '3 Photos · Light Notes';
-
-  @override
-  String get journalMix3pDesc => 'Three-photo collage with notes and tickets';
-
-  @override
-  String get journalMix4p => '4 Photos · Four-Frame Wall';
-
-  @override
-  String get journalMix4pDesc =>
-      'Four moments from the journey with concise captions';
-
-  @override
-  String get journalVarMintJournal => 'Mint Journal';
-
-  @override
-  String get journalVarKraftRetro => 'Kraft Retro';
-
-  @override
-  String get journalVarSageGuide => 'Sage Guide';
-
-  @override
-  String get journalVarSageAtlas => 'Sage Atlas';
-
-  @override
-  String get journalVarCreamMirror => 'Cream Mirror';
-
-  @override
-  String get journalVarNewsNotes => 'Newspaper Notes';
-
-  @override
-  String get journalVarNewsDay => 'Newspaper Daylight';
-
-  @override
-  String get journalVarDarkIssue => 'Dark Issue';
-
-  @override
-  String get journalVarLinenGrid => 'Linen Grid';
-
-  @override
-  String get journalVarWhiteGallery => 'White Gallery';
-
-  @override
-  String get journalVarDarkGallery => 'Dark Gallery';
-
-  @override
-  String get journalVarNewsInstant => 'Warm Polaroid';
-
-  @override
-  String get journalVarDarkRoom => 'Darkroom Black';
-
-  @override
-  String get journalVarKraftProof => 'Kraft Proof';
-
-  @override
-  String get journalVarWhitePrint => 'White Print';
-
-  @override
-  String get journalVarKraftAir => 'Kraft Airmail';
-
-  @override
-  String get journalVarCreamMail => 'Cream Letter';
-
-  @override
-  String get journalVarMintBreeze => 'Mint Breeze';
-
-  @override
-  String get journalVarCreamCollage => 'Cream Collage';
-
-  @override
-  String get journalVarMintMirror => 'Mint Mirror';
-
-  @override
-  String get journalVarKraftMail => 'Kraft Letter';
-
-  @override
-  String get journalVarCreamQuad => 'Cream Four-Frame';
-
-  @override
-  String get journalVarDarkWall => 'Darkroom Film Wall';
-
-  @override
-  String get journalVarSageMix => 'Sage Mix';
-
-  @override
-  String get journalVarMintSchedule => 'Mint Schedule';
-
-  @override
-  String get journalVarCreamSymmetry => 'Cream Symmetry';
-
-  @override
-  String get journalVarNewsDocumentary => 'Documentary Newsprint';
-
-  @override
-  String get journalPaperMintDots => 'Mint Dots';
-
-  @override
-  String get journalPaperCreamDots => 'Cream Dots';
-
-  @override
-  String get journalPaperKraftDots => 'Kraft Dots';
-
-  @override
-  String get journalPaperLinenGrid => 'Linen Grid';
-
-  @override
-  String get journalPaperDarkFilm => 'Darkroom Black';
-
-  @override
-  String get journalPaperSageMatte => 'Sage';
-
-  @override
-  String get journalPaperNewsprint => 'Newsprint';
-
-  @override
-  String get journalPaperParchmentMap => 'Parchment Map';
-
-  @override
-  String get journalPaperCyanotypeStar => 'Cyanotype Starry Night';
-
-  @override
-  String get journalPaperSakuraLetter => 'Sakura Letter Paper';
-
-  @override
-  String get journalFontHandwriting => 'Handwritten';
-
-  @override
-  String get journalFontLiterary => 'Literary';
-
-  @override
-  String get journalFontPlayful => 'Playful';
-
-  @override
-  String get journalFontRetro => 'Retro';
-
-  @override
-  String get journalFramePolaroid => 'Polaroid';
-
-  @override
-  String get journalFrameWashiTape => 'Washi Tape';
-
-  @override
-  String get journalFrameRoundClip => 'Circle Crop';
-
-  @override
-  String get journalFrameDieCut => 'Die-Cut White Border';
-
-  @override
-  String get journalFrameFilmStrip => 'Filmstrip';
-
-  @override
-  String get journalFramePostcard => 'Airmail Postcard';
-
-  @override
-  String get journalFrameEditorialMat => 'Editorial Mat';
-
-  @override
-  String get journalTapeYellowDots => 'Yellow Dots';
-
-  @override
-  String get journalTapeBlueStripes => 'Blue Stripes';
-
-  @override
-  String get journalTapeSageKraft => 'Sage';
-
-  @override
-  String get journalTapeCrimsonGingham => 'Red Gingham';
-
-  @override
-  String get journalDoodleHeart => 'Heart';
-
-  @override
-  String get journalDoodleStar => 'Star';
-
-  @override
-  String get journalDoodleArrow => 'Arrow';
-
-  @override
-  String get journalDoodleCompass => 'Compass';
-
-  @override
-  String get journalDoodleSpark => 'Sparkle';
-
-  @override
-  String get journalDoodlePin => 'Location Pin';
-
-  @override
-  String get journalDoodleWaxSeal => 'Wax Seal';
-
-  @override
-  String get journalDoodleBoardingPass => 'Boarding Pass';
-
-  @override
-  String get journalDoodleDaisy => 'Daisy';
-
-  @override
-  String get journalDoodlePostPigeon => 'Carrier Pigeon';
-
-  @override
-  String get journalDoodleStarOrbit => 'Star Orbit';
-
-  @override
-  String get journalExportPng => 'Export current page';
-
-  @override
-  String get journalBrushWidthFine => 'Fine';
-
-  @override
-  String get journalBrushWidthMedium => 'Medium';
-
-  @override
-  String get journalBrushWidthBold => 'Bold';
 
   @override
   String get tabArchive => 'Footprints';
@@ -4031,6 +3443,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapRegionJapan => 'Japan';
 
   @override
+  String get mapRegionAsia => 'Asia';
+
+  @override
   String get mapRegionNorthAmerica => 'North America';
 
   @override
@@ -4139,18 +3554,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get motionOverlayPartySettle => 'Party summary';
-
-  @override
-  String get exploreGlobeLightingLabel => 'Day / night mode';
-
-  @override
-  String get exploreGlobeLightingDay => 'Day';
-
-  @override
-  String get exploreGlobeLightingFusion => 'Blend';
-
-  @override
-  String get exploreGlobeLightingNight => 'Night';
 
   @override
   String get exploreGlobeBackToGlobal => 'Back to globe';
@@ -5035,7 +4438,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get roamSettlementAgain => 'Roam again';
 
   @override
-  String get roamSettlementViewJournal => 'View journal';
+  String get roamSettlementViewJournal => 'View diary';
 
   @override
   String get roamSettlementBackHome => 'Back home';
@@ -5080,4 +4483,262 @@ class AppLocalizationsEn extends AppLocalizations {
   String roamSettlementPosterFocus(int minutes) {
     return '$minutes min focus';
   }
+
+  @override
+  String get journalSectionDiary => 'Diary';
+
+  @override
+  String get journalSectionPostcards => 'Postcards';
+
+  @override
+  String journalSectionDiaryCount(int count) {
+    return 'Diary $count';
+  }
+
+  @override
+  String journalSectionPostcardsCount(int count) {
+    return 'Postcards $count';
+  }
+
+  @override
+  String get journalStudioUnavailable =>
+      'The journal studio has been retired; rewards are unavailable for now.';
+
+  @override
+  String get journalDiaryModeTimeline => 'Timeline';
+
+  @override
+  String get journalDiaryModeCalendar => 'Calendar';
+
+  @override
+  String journalDiaryOpenAria(String title) {
+    return 'Open diary: $title';
+  }
+
+  @override
+  String get journalDiaryEmptyTitle => 'The first page is still blank';
+
+  @override
+  String get journalDiaryEmptyBody =>
+      'Finish a hike or a roam and a diary will be filed here automatically.';
+
+  @override
+  String get journalDiaryEmptyCta => 'Go for a walk';
+
+  @override
+  String journalDiaryMonthCount(int year, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries',
+      one: '1 entry',
+    );
+    return '$year · $_temp0';
+  }
+
+  @override
+  String journalDiaryDateCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries',
+      one: '1 entry',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get journalDiaryCalendarLegendEntry => 'Has a diary';
+
+  @override
+  String get journalDiaryCalendarLegendMulti => 'Multiple';
+
+  @override
+  String get journalDiaryCalendarLegendToday => 'Today';
+
+  @override
+  String get journalDiaryBackToThisMonth => 'Back to this month';
+
+  @override
+  String get journalDiaryLatestOne => 'Latest entry';
+
+  @override
+  String journalDiaryAllCount(int count) {
+    return 'All $count';
+  }
+
+  @override
+  String get journalDiaryCollapse => 'Collapse';
+
+  @override
+  String get journalDiaryCalendarMonthHeading => 'This month';
+
+  @override
+  String get journalDiaryCalendarEmpty => 'No diaries this month yet.';
+
+  @override
+  String journalDiaryCalendarSelectedHead(int month, int day, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries',
+      one: '1 entry',
+    );
+    return '$month/$day · $_temp0';
+  }
+
+  @override
+  String journalDiaryCalendarDayAria(int month, int day, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count diaries',
+      one: '1 diary',
+    );
+    return '$month/$day, $_temp0';
+  }
+
+  @override
+  String journalDiaryCalendarDayAriaNone(int month, int day) {
+    return '$month/$day, no diary';
+  }
+
+  @override
+  String journalDiaryPageOfTotal(int index, int total) {
+    return '$index of $total';
+  }
+
+  @override
+  String get journalDiaryPrevAria => 'Previous entry';
+
+  @override
+  String get journalDiaryNextAria => 'Next entry';
+
+  @override
+  String journalDiaryVisitOrdinal(int n) {
+    return 'Visit $n';
+  }
+
+  @override
+  String get journalDiaryKindHike => 'Hike';
+
+  @override
+  String get journalDiaryKindRoam => 'Roam';
+
+  @override
+  String get journalDiaryPassBy => 'Passed by';
+
+  @override
+  String get journalDiaryEncounterHeading => 'Met along the way';
+
+  @override
+  String get journalDiarySourceNote =>
+      'This page was put together automatically from this trip; images are route illustrations along the way.';
+
+  @override
+  String journalDiaryDurationHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes m';
+  }
+
+  @override
+  String journalDiaryDurationMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String journalDiaryDistanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String journalDiaryElevationApprox(int meters) {
+    return 'Elevation approx. $meters m';
+  }
+
+  @override
+  String get journalDiaryInfoTitle => 'About this page';
+
+  @override
+  String get journalDiaryInfoSubtitle =>
+      'This page was put together automatically from this trip and cannot be edited.';
+
+  @override
+  String get journalDiaryInfoFactsTitle => 'Trip data';
+
+  @override
+  String get journalDiaryInfoFactsBody =>
+      'Time, distance, duration and elevation come from the hike or roam you completed — nothing is invented.';
+
+  @override
+  String get journalDiaryInfoTextTitle => 'Text';
+
+  @override
+  String get journalDiaryInfoTextBody =>
+      'Assembled automatically from the route narrative or the roam pass-by lines; every segment of one trip goes into the same diary.';
+
+  @override
+  String get journalDiaryInfoImageTitle => 'Images';
+
+  @override
+  String get journalDiaryInfoImageBody =>
+      'Images marked “scene along the route” come from route assets, not from your phone camera roll.';
+
+  @override
+  String get journalDiaryInfoReadonlyTitle => 'Read-only';
+
+  @override
+  String get journalDiaryInfoReadonlyBody =>
+      'This page has no edit, add or delete entry; switch the language and the text updates automatically.';
+
+  @override
+  String get journalPostcardIntro =>
+      'Every completed hike earns one trip postcard; every place you pass on a roam earns one pass-by postcard.';
+
+  @override
+  String journalPostcardFilterAll(int count) {
+    return 'All $count';
+  }
+
+  @override
+  String journalPostcardFilterTrip(int count) {
+    return 'Trip $count';
+  }
+
+  @override
+  String journalPostcardFilterEncounter(int count) {
+    return 'Pass-by $count';
+  }
+
+  @override
+  String get journalPostcardEmpty =>
+      'No postcards yet.\nFinish a hike or a roam and they will be collected automatically.';
+
+  @override
+  String get journalPostcardDetailTitle => 'Postcard';
+
+  @override
+  String journalPostcardOpenAria(String title) {
+    return 'Open postcard: $title';
+  }
+
+  @override
+  String get journalPostcardFlipAria => 'Flip postcard';
+
+  @override
+  String get journalPostcardFlipToBack => 'Flip to back';
+
+  @override
+  String get journalPostcardFlipToFront => 'Flip to front';
+
+  @override
+  String get journalPostcardStampTrip => 'Trip';
+
+  @override
+  String get journalPostcardStampPassBy => 'Pass-by';
+
+  @override
+  String get journalPostcardToLabel => 'To';
+
+  @override
+  String get journalPostcardToSelf => 'Future me';
 }

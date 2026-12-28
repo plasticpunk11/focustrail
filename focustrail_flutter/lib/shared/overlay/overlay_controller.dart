@@ -107,6 +107,20 @@ final class TrekReportOverlay extends AppOverlay {
   final String trekId;
 }
 
+/// 旅记 · 日记详情（纸页内页；翻页经同类型原位替换载荷）。
+final class DiaryDetailOverlay extends AppOverlay {
+  const DiaryDetailOverlay({required this.diaryId});
+
+  final String diaryId;
+}
+
+/// 旅记 · 明信片详情（3:2 翻面）。
+final class PostcardDetailOverlay extends AppOverlay {
+  const PostcardDetailOverlay({required this.postcardId});
+
+  final String postcardId;
+}
+
 final class StoreOverlay extends AppOverlay {
   const StoreOverlay();
 }

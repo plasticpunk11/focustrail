@@ -50,9 +50,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tabJournal => '旅ノート';
 
   @override
-  String get journalHubTitle => '旅の記録';
-
-  @override
   String journalSectionPages(int count) {
     return 'ページ ($count)';
   }
@@ -61,215 +58,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get journalSectionAchievements => '実績';
 
   @override
-  String get journalCreate => '作る';
-
-  @override
-  String get journalContinueDraft => '下書きを続ける';
-
-  @override
-  String get journalNewPage => '新しいページ';
-
-  @override
-  String get journalEditPage => 'このページを編集';
-
-  @override
-  String get journalDeletePage => 'ページを削除';
-
-  @override
-  String get journalDeletePageTitle => 'このページを削除しますか？';
-
-  @override
-  String get journalDeletePageMessage => '元に戻せません。獲得済みの実績と制作累計は保持されます。';
-
-  @override
-  String get journalSaving => '保存中';
-
-  @override
-  String get journalSave => '保存';
-
-  @override
-  String get journalSaved => '手帳に収録しました';
-
-  @override
-  String get journalSaveFailed => '保存できませんでした。再試行してください。';
-
-  @override
-  String get journalDraftSaveFailed => '下書きを保存できません。空き容量を確認してください。';
-
-  @override
-  String get journalDiscardTitle => '未保存の変更を破棄しますか？';
-
-  @override
-  String get journalDiscardMessage => '終了前に手帳へ保存できます。破棄しても自動下書きは次の保存まで残ります。';
-
-  @override
-  String get journalDiscard => '破棄';
-
-  @override
-  String get journalContinueEditing => '編集を続ける';
-
-  @override
-  String get journalUndo => '元に戻す';
-
-  @override
-  String get journalRedo => 'やり直す';
-
-  @override
-  String get journalNoPages => '保存済みのページはありません';
-
-  @override
-  String journalPageCounter(int current, int total) {
-    return '$current / $total';
-  }
-
-  @override
-  String get journalPreviousPage => '前のページ';
-
-  @override
-  String get journalNextPage => '次のページ';
-
-  @override
   String get journalToolTrip => '旅';
 
   @override
-  String get journalToolTemplate => '版式';
-
-  @override
-  String get journalToolSticker => 'シール';
-
-  @override
-  String get journalToolFrame => '額縁';
-
-  @override
-  String get journalToolBrush => 'ペン';
-
-  @override
-  String get journalToolStyle => 'スタイル';
-
-  @override
-  String get journalSelectRoute => 'ルートを選択';
-
-  @override
-  String get journalRoutePending => '未出発';
-
-  @override
-  String get journalRemix => 'シャッフル';
-
-  @override
-  String get journalSameLayoutCycle => '同じ版で着せ替え';
-
-  @override
-  String journalStyleVariantCount(int current) {
-    return 'スタイル $current/3';
-  }
-
-  @override
-  String get journalGenreMapGuide => 'マップガイド';
-
-  @override
-  String get journalGenreEditorial => '雑誌ミニマル';
-
-  @override
-  String get journalGenreFilm => 'フィルム';
-
-  @override
-  String get journalGenreScrapbook => 'スクラップ';
-
-  @override
-  String journalPhotoCountUnit(int count) {
-    return '$count枚';
-  }
-
-  @override
-  String get journalHasMapBadge => 'マップ';
-
-  @override
-  String get journalPaper => '紙';
-
-  @override
-  String get journalFrame => '額縁';
-
-  @override
-  String get journalRotateLeft => '左へ回転';
-
-  @override
-  String get journalRotateRight => '右へ回転';
-
-  @override
-  String get journalLayerUp => '前面へ';
-
-  @override
-  String get journalLayerDown => '背面へ';
-
-  @override
-  String get journalDeleteElement => '要素を削除';
-
-  @override
-  String get journalEditText => '文字を編集';
-
-  @override
-  String get journalTextTitle => 'タイトル';
-
-  @override
-  String get journalTextSubtitle => 'サブタイトル';
-
-  @override
-  String get journalTextBody => '本文';
-
-  @override
-  String get journalTextCaption => '文字';
-
-  @override
-  String get journalTextMeta => '小さな文字 / 日時と場所';
-
-  @override
-  String get journalHeading => '見出し';
-
-  @override
-  String get journalOk => '完了';
-
-  @override
-  String get journalBrushPen => 'ペン';
-
-  @override
-  String get journalBrushHighlighter => '蛍光ペン';
-
-  @override
-  String get journalBrushUndo => '線を元に戻す';
-
-  @override
-  String get journalBrushClear => '線を消去';
-
-  @override
-  String get journalPhotos => 'ルート写真';
-
-  @override
-  String get journalRouteImageHint => 'ルート資料の画像で、今回の実際の写真ではありません';
-
-  @override
-  String get journalReplacePhoto => '写真を変更';
-
-  @override
-  String get journalAddPhoto => '写真を追加';
-
-  @override
-  String get journalLockedReward => '実績を受け取ると解放';
-
-  @override
-  String journalLockedRewardCondition(String title, String condition) {
-    return '「$title」を受け取ると解放：$condition';
-  }
-
-  @override
-  String get journalLoadingRoutes => 'ルートを読み込み中…';
-
-  @override
   String get journalLoadFailed => '旅記を読み込めません';
-
-  @override
-  String journalCorruptedPages(int count) {
-    return '破損した $count ページをスキップしました';
-  }
 
   @override
   String get journalAchDomainFocus => '集中の深さ';
@@ -452,368 +244,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get journalAchTenPhotosDesc => '保存済みページに写真を 10 枚収録する';
-
-  @override
-  String get journalExportBook => '本全体を長画像で書き出す';
-
-  @override
-  String get journalExportSuccess => '手帳画像を保存しました';
-
-  @override
-  String get journalExportFailed => '書き出しに失敗しました。再試行してください。';
-
-  @override
-  String get journalExporting => '書き出し中…';
-
-  @override
-  String get journalBookExportTitle => '拾光旅行総手帳';
-
-  @override
-  String journalBookExportSubtitle(int count) {
-    return '$count ページの旅の記録';
-  }
-
-  @override
-  String get journalGenHighlightsTitle => '見どころ';
-
-  @override
-  String get journalGenHike => 'ハイキング';
-
-  @override
-  String get journalGenSlowNote => '補給を忘れず、ゆっくり歩こう〜';
-
-  @override
-  String journalGenWeatherSlowNote(String weather) {
-    return '$weather、ゆっくり歩こう〜';
-  }
-
-  @override
-  String journalGenRouteDistance(String km, int elevation) {
-    return '$km km · 登り $elevation m';
-  }
-
-  @override
-  String journalGenBestSeason(String season) {
-    return 'ベストシーズン：$season';
-  }
-
-  @override
-  String journalGenTotalDistance(String km, int elevation) {
-    return '全長 $km km、累計登り $elevation m';
-  }
-
-  @override
-  String journalGenViaMilestones(String milestones) {
-    return '$milestonesを経由';
-  }
-
-  @override
-  String get journalGenMilestoneSeparator => '、';
-
-  @override
-  String journalGenDifficultyCaption(int difficulty, String km, int elevation) {
-    return '難易度 $difficulty/5 · $km km · 登り $elevation m。';
-  }
-
-  @override
-  String journalGenFallbackQuote(int days, String theme) {
-    return '$days 日間 · $theme、ゆっくり歩く価値あり。';
-  }
-
-  @override
-  String journalGenFieldAtlasDay(String distance) {
-    return '軌跡ルート · $distance';
-  }
-
-  @override
-  String get journalGenNightEdition => 'NIGHT EDITION · 夜の特刊';
-
-  @override
-  String get journalGenTravelEssay => 'TRAVEL ESSAY · 旅のエッセイ';
-
-  @override
-  String journalGenTimelineDay(String day, String date) {
-    return '$day 日目 · $date';
-  }
-
-  @override
-  String get journalTplRouteGuide => 'ルートガイド';
-
-  @override
-  String get journalTplRouteGuideDesc => 'ルートマップ＋写真2枚＋見どころ';
-
-  @override
-  String get journalTplFieldAtlas => 'フィールド手描き図鑑';
-
-  @override
-  String get journalTplFieldAtlasDesc => '大きな地図＋写真1枚＋タイムスケジュール';
-
-  @override
-  String get journalTplEditorial => '雑誌風2カラム';
-
-  @override
-  String get journalTplEditorialDesc => '大型ビジュアル＋長文エッセイ · シールなし';
-
-  @override
-  String get journalTplGallery => 'ミニマル三連ギャラリー';
-
-  @override
-  String get journalTplGalleryDesc => '余白のある3枚グリッド · 短いコピー';
-
-  @override
-  String get journalTplFilm => '暗室35mmフィルム';
-
-  @override
-  String get journalTplFilmDesc => 'ダークなネガ＋3コマフィルム＋半券';
-
-  @override
-  String get journalTplPostcard => '航空便ポストカード';
-
-  @override
-  String get journalTplPostcardDesc => '切手付きポストカード＋クラフト紙の一筆箋';
-
-  @override
-  String get journalTplPolaroid => 'ポラロイドコラージュ';
-
-  @override
-  String get journalTplPolaroidDesc => '傾けた3枚＋付箋＋小さな星';
-
-  @override
-  String get journalTplQuad => '4コマ写真ウォール';
-
-  @override
-  String get journalTplQuadDesc => '4枚のミックスフレーム＋切符＋落書き';
-
-  @override
-  String get journalTplTimeline => 'スロータイム手帳';
-
-  @override
-  String get journalTplTimelineDesc => 'タイムライン＋写真2枚＋手書きメモ';
-
-  @override
-  String get journalMix1p => '1枚・長文エッセイ';
-
-  @override
-  String get journalMix1pDesc => 'メイン写真1枚と長文エッセイ';
-
-  @override
-  String get journalMix2p => '2枚・ルートガイド';
-
-  @override
-  String get journalMix2pDesc => '手描きマップと写真2枚、見どころ';
-
-  @override
-  String get journalMix3p => '3枚・ライトな付箋風';
-
-  @override
-  String get journalMix3pDesc => '写真3枚のコラージュに付箋と切符';
-
-  @override
-  String get journalMix4p => '4枚・4コマ写真ウォール';
-
-  @override
-  String get journalMix4pDesc => '旅の一瞬4枚と簡潔なフレーズ';
-
-  @override
-  String get journalVarMintJournal => 'ミント手帳';
-
-  @override
-  String get journalVarKraftRetro => 'クラフトレトロ';
-
-  @override
-  String get journalVarSageGuide => 'セージガイド';
-
-  @override
-  String get journalVarSageAtlas => 'セージ図鑑';
-
-  @override
-  String get journalVarCreamMirror => 'クリームミラー';
-
-  @override
-  String get journalVarNewsNotes => '新聞手記';
-
-  @override
-  String get journalVarNewsDay => '新聞の昼';
-
-  @override
-  String get journalVarDarkIssue => 'ダーク特刊';
-
-  @override
-  String get journalVarLinenGrid => '生成りの方眼';
-
-  @override
-  String get journalVarWhiteGallery => 'ホワイトギャラリー';
-
-  @override
-  String get journalVarDarkGallery => 'ダークギャラリー';
-
-  @override
-  String get journalVarNewsInstant => 'クラフトポラロイド';
-
-  @override
-  String get journalVarDarkRoom => '暗室ブラック';
-
-  @override
-  String get journalVarKraftProof => 'クラフト校正刷り';
-
-  @override
-  String get journalVarWhitePrint => 'ホワイトプリント';
-
-  @override
-  String get journalVarKraftAir => 'クラフト航空便';
-
-  @override
-  String get journalVarCreamMail => 'クリームの便り';
-
-  @override
-  String get journalVarMintBreeze => 'ミントブリーズ';
-
-  @override
-  String get journalVarCreamCollage => 'クリームコラージュ';
-
-  @override
-  String get journalVarMintMirror => 'ミントミラー';
-
-  @override
-  String get journalVarKraftMail => 'クラフトの便り';
-
-  @override
-  String get journalVarCreamQuad => 'クリーム4コマ';
-
-  @override
-  String get journalVarDarkWall => '暗室フィルムウォール';
-
-  @override
-  String get journalVarSageMix => 'セージミックス';
-
-  @override
-  String get journalVarMintSchedule => 'ミントスケジュール';
-
-  @override
-  String get journalVarCreamSymmetry => 'クリームシンメトリー';
-
-  @override
-  String get journalVarNewsDocumentary => '新聞ドキュメンタリー';
-
-  @override
-  String get journalPaperMintDots => 'ミントドット';
-
-  @override
-  String get journalPaperCreamDots => 'クリームドット';
-
-  @override
-  String get journalPaperKraftDots => 'クラフトドット';
-
-  @override
-  String get journalPaperLinenGrid => 'リネン方眼';
-
-  @override
-  String get journalPaperDarkFilm => '暗室ブラック';
-
-  @override
-  String get journalPaperSageMatte => 'セージ';
-
-  @override
-  String get journalPaperNewsprint => '古新聞';
-
-  @override
-  String get journalPaperParchmentMap => '羊皮紙マップ';
-
-  @override
-  String get journalPaperCyanotypeStar => 'シアノタイプ星夜';
-
-  @override
-  String get journalPaperSakuraLetter => '桜の便箋';
-
-  @override
-  String get journalFontHandwriting => '手書き';
-
-  @override
-  String get journalFontLiterary => '文学';
-
-  @override
-  String get journalFontPlayful => '遊び心';
-
-  @override
-  String get journalFontRetro => 'レトロ';
-
-  @override
-  String get journalFramePolaroid => 'ポラロイド';
-
-  @override
-  String get journalFrameWashiTape => '和紙テープ';
-
-  @override
-  String get journalFrameRoundClip => '円形トリミング';
-
-  @override
-  String get journalFrameDieCut => 'ダイカット白縁';
-
-  @override
-  String get journalFrameFilmStrip => '映画フィルム';
-
-  @override
-  String get journalFramePostcard => '航空便ポストカード';
-
-  @override
-  String get journalFrameEditorialMat => '雑誌風マット';
-
-  @override
-  String get journalTapeYellowDots => 'イエロードット';
-
-  @override
-  String get journalTapeBlueStripes => 'ブルーストライプ';
-
-  @override
-  String get journalTapeSageKraft => 'セージ';
-
-  @override
-  String get journalTapeCrimsonGingham => 'レッドギンガム';
-
-  @override
-  String get journalDoodleHeart => 'ハート';
-
-  @override
-  String get journalDoodleStar => '星';
-
-  @override
-  String get journalDoodleArrow => '矢印';
-
-  @override
-  String get journalDoodleCompass => 'コンパス';
-
-  @override
-  String get journalDoodleSpark => 'きらめき';
-
-  @override
-  String get journalDoodlePin => 'ピン';
-
-  @override
-  String get journalDoodleWaxSeal => 'シーリングスタンプ';
-
-  @override
-  String get journalDoodleBoardingPass => '搭乗券';
-
-  @override
-  String get journalDoodleDaisy => 'デイジー';
-
-  @override
-  String get journalDoodlePostPigeon => '伝書鳩';
-
-  @override
-  String get journalDoodleStarOrbit => '星の軌道';
-
-  @override
-  String get journalExportPng => '現在のページを書き出す';
-
-  @override
-  String get journalBrushWidthFine => '細';
-
-  @override
-  String get journalBrushWidthMedium => '中';
-
-  @override
-  String get journalBrushWidthBold => '太';
 
   @override
   String get tabArchive => '軌跡';
@@ -3908,6 +3338,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mapRegionJapan => '日本';
 
   @override
+  String get mapRegionAsia => 'アジア';
+
+  @override
   String get mapRegionNorthAmerica => '北米';
 
   @override
@@ -4016,18 +3449,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get motionOverlayPartySettle => 'パーティー結果';
-
-  @override
-  String get exploreGlobeLightingLabel => '昼夜モード';
-
-  @override
-  String get exploreGlobeLightingDay => '昼';
-
-  @override
-  String get exploreGlobeLightingFusion => '融合';
-
-  @override
-  String get exploreGlobeLightingNight => '夜';
 
   @override
   String get exploreGlobeBackToGlobal => '地球に戻る';
@@ -4879,7 +4300,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get roamSettlementAgain => 'もう一度ローム';
 
   @override
-  String get roamSettlementViewJournal => '旅記を見る';
+  String get roamSettlementViewJournal => '日記を見る';
 
   @override
   String get roamSettlementBackHome => 'ホームへ戻る';
@@ -4923,4 +4344,234 @@ class AppLocalizationsJa extends AppLocalizations {
   String roamSettlementPosterFocus(int minutes) {
     return '集中 $minutes 分';
   }
+
+  @override
+  String get journalSectionDiary => '日記';
+
+  @override
+  String get journalSectionPostcards => 'ポストカード';
+
+  @override
+  String journalSectionDiaryCount(int count) {
+    return '日記 $count';
+  }
+
+  @override
+  String journalSectionPostcardsCount(int count) {
+    return 'ポストカード $count';
+  }
+
+  @override
+  String get journalStudioUnavailable => '手帳スタジオは終了しました。報酬は現在ご利用いただけません。';
+
+  @override
+  String get journalDiaryModeTimeline => 'タイムライン';
+
+  @override
+  String get journalDiaryModeCalendar => 'カレンダー';
+
+  @override
+  String journalDiaryOpenAria(String title) {
+    return '日記を開く：$title';
+  }
+
+  @override
+  String get journalDiaryEmptyTitle => '最初のページはまだ白紙';
+
+  @override
+  String get journalDiaryEmptyBody => 'ハイクかロームを一度終えると、ここに日記が自動で綴じられます。';
+
+  @override
+  String get journalDiaryEmptyCta => '少し歩いてみる';
+
+  @override
+  String journalDiaryMonthCount(int year, int count) {
+    return '$year · $count 篇';
+  }
+
+  @override
+  String journalDiaryDateCount(int count) {
+    return '$count 篇';
+  }
+
+  @override
+  String get journalDiaryCalendarLegendEntry => '日記あり';
+
+  @override
+  String get journalDiaryCalendarLegendMulti => '複数';
+
+  @override
+  String get journalDiaryCalendarLegendToday => '今日';
+
+  @override
+  String get journalDiaryBackToThisMonth => '今月へ';
+
+  @override
+  String get journalDiaryLatestOne => '最新の 1 篇';
+
+  @override
+  String journalDiaryAllCount(int count) {
+    return 'すべて $count 篇';
+  }
+
+  @override
+  String get journalDiaryCollapse => '閉じる';
+
+  @override
+  String get journalDiaryCalendarMonthHeading => '今月';
+
+  @override
+  String get journalDiaryCalendarEmpty => '今月はまだ日記がありません。';
+
+  @override
+  String journalDiaryCalendarSelectedHead(int month, int day, int count) {
+    return '$month 月 $day 日 · $count 篇';
+  }
+
+  @override
+  String journalDiaryCalendarDayAria(int month, int day, int count) {
+    return '$month 月 $day 日、$count 篇の日記';
+  }
+
+  @override
+  String journalDiaryCalendarDayAriaNone(int month, int day) {
+    return '$month 月 $day 日、日記なし';
+  }
+
+  @override
+  String journalDiaryPageOfTotal(int index, int total) {
+    return '第 $index 篇 / 全 $total 篇';
+  }
+
+  @override
+  String get journalDiaryPrevAria => '前の一篇';
+
+  @override
+  String get journalDiaryNextAria => '次の一篇';
+
+  @override
+  String journalDiaryVisitOrdinal(int n) {
+    return '$n 回目';
+  }
+
+  @override
+  String get journalDiaryKindHike => 'ハイク';
+
+  @override
+  String get journalDiaryKindRoam => 'ローム';
+
+  @override
+  String get journalDiaryPassBy => '通りがかり';
+
+  @override
+  String get journalDiaryEncounterHeading => 'その日出会ったもの';
+
+  @override
+  String get journalDiarySourceNote =>
+      'このページはこの行程から自動でまとめられ、画像はルート素材による途中のイメージです。';
+
+  @override
+  String journalDiaryDurationHoursMinutes(int hours, int minutes) {
+    return '$hours 時間 $minutes 分';
+  }
+
+  @override
+  String journalDiaryDurationMinutes(int minutes) {
+    return '$minutes 分';
+  }
+
+  @override
+  String journalDiaryDistanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String journalDiaryElevationApprox(int meters) {
+    return '標高約 $meters m';
+  }
+
+  @override
+  String get journalDiaryInfoTitle => 'このページについて';
+
+  @override
+  String get journalDiaryInfoSubtitle => 'このページはこの行程から自動でまとめられており、編集できません。';
+
+  @override
+  String get journalDiaryInfoFactsTitle => '行程データ';
+
+  @override
+  String get journalDiaryInfoFactsBody =>
+      '時刻・距離・時間・標高は、あなたが完了したハイクまたはロームの記録から来ており、作り話はありません。';
+
+  @override
+  String get journalDiaryInfoTextTitle => '文章';
+
+  @override
+  String get journalDiaryInfoTextBody =>
+      'ルートの語りやロームの通りがかりの文から自動で綴じられます。1 回の行程の断片はすべて同じ日記に収まります。';
+
+  @override
+  String get journalDiaryInfoImageTitle => '画像';
+
+  @override
+  String get journalDiaryInfoImageBody =>
+      '「途中のイメージ」とされた画像はルート素材からのもので、スマートフォンの写真ではありません。';
+
+  @override
+  String get journalDiaryInfoReadonlyTitle => '編集不可';
+
+  @override
+  String get journalDiaryInfoReadonlyBody =>
+      'このページには編集・追記・削除の入口はありません。言語を切り替えると、文章は自動で更新されます。';
+
+  @override
+  String get journalPostcardIntro =>
+      'ハイクを 1 回終えるごとに行程ポストカードが 1 枚、ロームで通りがかるたびに通過ポストカードが 1 枚もらえます。';
+
+  @override
+  String journalPostcardFilterAll(int count) {
+    return 'すべて $count';
+  }
+
+  @override
+  String journalPostcardFilterTrip(int count) {
+    return '行程 $count';
+  }
+
+  @override
+  String journalPostcardFilterEncounter(int count) {
+    return '通過 $count';
+  }
+
+  @override
+  String get journalPostcardEmpty => 'まだポストカードはありません。\nハイクかロームを一度終えると自動で収まります。';
+
+  @override
+  String get journalPostcardDetailTitle => 'ポストカード';
+
+  @override
+  String journalPostcardOpenAria(String title) {
+    return 'ポストカードを開く：$title';
+  }
+
+  @override
+  String get journalPostcardFlipAria => 'ポストカードを裏返す';
+
+  @override
+  String get journalPostcardFlipToBack => '裏面へ';
+
+  @override
+  String get journalPostcardFlipToFront => '表面へ';
+
+  @override
+  String get journalPostcardStampTrip => '行程';
+
+  @override
+  String get journalPostcardStampPassBy => '通過';
+
+  @override
+  String get journalPostcardToLabel => 'To';
+
+  @override
+  String get journalPostcardToSelf => '未来の自分';
 }

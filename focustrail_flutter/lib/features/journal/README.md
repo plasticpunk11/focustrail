@@ -1,48 +1,47 @@
 # journal（旅记）
 
-> 第 4 个主 Tab：手账本 + 成就护照。入口：`ui/journal_page.dart`；创作台：`ui/studio/journal_studio_page.dart`。
-> 总图见 [docs/architecture.md](../../../../docs/architecture.md) §3；设计见 [docs/travel-journal-design.md](../../../../docs/travel-journal-design.md)。
+> 第 4 个主 Tab：日记本 / 成就护照 / 明信片 三分区。入口：`ui/journal_page.dart`。
+> 执行计划见 [docs/journal-diary-postcards-execution-plan.md](../../../../docs/journal-diary-postcards-execution-plan.md)；总图见 [docs/architecture.md](../../../../docs/architecture.md) §3；视觉原型见 [design-demo/journal-notebook-demo.html](../../../../design-demo/journal-notebook-demo.html)。
 
 ## 职责
 
-- 手账 Hub：翻页书（`ui/flipbook/master_flipbook_view.dart`）、分段切换（手账/成就）、空态与继续编辑。
-- 创作台：模板/贴纸/画笔/文字/相框/胶带/纸底；画布渲染（`ui/canvas/`）、工具 dock（`ui/studio/journal_tool_dock.dart`）。
-- 成就护照：贴纸墙、筛选、详情领取、奖励回调（`ui/passport/`、`controller/journal_achievements_controller.dart`）。
-- 导出：单页/整本 PNG、相册保存、系统分享（`ui/export/`、`ui/journal_export_coordinator.dart`）。
-- 草稿/成品页/创作统计/成就领取的读写经 `data/providers.dart`（`journalStoreProvider` 等）。
+- **日记**（`ui/diary/`）：一次完成的徒步 / 漫游会话 = 一篇只读日记；时间流（`diary_notebook_view.dart`）+ 日历（`diary_calendar_view.dart`）二级切换；内页（`diary_detail_view.dart`）经 `DiaryDetailOverlay` 打开，含固定页脚翻页、「关于这页内容」浮层。
+- **明信片**（`ui/postcards/`）：由日记派生，画廊（`postcard_gallery_view.dart`，全部 / 行程 / 路过筛选）+ 详情（`postcard_detail_view.dart`，正反面翻面），经 `PostcardDetailOverlay` 打开；本轮只做显示 + 翻面，不做导出/分享。
+- **成就护照**（`ui/passport/`、`controller/journal_achievements_controller.dart`）：原样保留，贴纸墙、筛选、详情领取、奖励回调；`onGoToStudio` 降级为切日记分区，`onUseReward` 轻提示「手账创作台已下线，奖励暂不可用」。
+- **派生数据**（`controller/diary_providers.dart`）：`diaryBookProvider / diaryByDateProvider / diaryPostcardsProvider / diaryLoadingProvider / diaryErrorProvider`，只经 `data/providers.dart` 读会话 / 漫游会话 / 目录与 l10n 文案适配。
 
 ## 非职责
 
-- 不实现布局引擎/模板算法（入口 `domain/services/journal_layout_engine.dart`，9 模板实现在 `domain/services/journal_templates/`；行程数据在 `journal_trip_factory.dart`）。
-- 不直接访问 drift/repository；不 import 其他 feature；不注册路由（创作台是根 Navigator 覆盖页，不是 `AppOverlay`）。
+- 不写日记、不新建表、不迁移 schema（`journal_pages / journal_draft / journal_creative_stats / journal_claimed_achievements` 四张表与 `JournalStore / JournalRepository` 仅保留供成就数据源，停止写入）。
+- 不实现布局引擎/模板算法/画布/导出（旧手账创作台已随 B6 下线）。
+- 不直接访问 drift/repository；不 import 其他 feature；不注册路由（内容详情是 `AppOverlay`）。
 - 不手工编辑生成物/ARB 生成文件。
 
 ## 依赖
 
-- `core/`（主题、组件、overlay/confirm、feedback）、`domain/`（journal models/services）、`data/providers.dart`、`shared/painting/export.dart`（导出网关）、`l10n/generated`。
-- 不依赖 `features/` 其他模块；结伴/结算通过覆盖层与 `data/providers.dart` 协作。
+- `core/`（主题、组件、overlay、feedback）、`domain/`（`diary.dart`、`diary_composer.dart`、`diary_postcard_composer.dart`、`journal_composer.dart`、`narrative_engine.dart`、`roam_journal_composer.dart`）、`data/providers.dart`、`shared/l10n/`（`roam_journal_copy_l10n.dart`、`roam_place_copy.dart`）、`shared/overlay/`、`l10n/generated`。
+- 不依赖 `features/` 其他模块；结算通过 `data/providers.dart` 的 `roamJournalRequestProvider` 协作。
 
 ## 测试
 
-- Widget/流程：`test/features/journal/`（16 文件：画布、编辑器交互、导出、护照墙、成就、生命周期、无障碍布局等；`journal_test_harness.dart` 为 harness）。
-- 纯领域：`test/domain/journal_*`（布局、成就定义、统计、旅行工厂、资源、composer）。
-- Golden：`test/features/journal/passport_golden_test.dart`（`@Tags('golden')`）。
-- 手动预览/证据（默认不执行，已打 `manual` tag）：`journal_visual_preview_test.dart`（`JOURNAL_PREVIEW`）、`journal_screen_preview_test.dart`（`JOURNAL_SCREEN_PREVIEW`）、`journal_evidence_capture_test.dart`（`JOURNAL_EVIDENCE`）。
+- 领域：`test/domain/diary_composer_test.dart`、`diary_postcard_composer_test.dart`、`journal_composer_test.dart`、`roam_journal_composer_test.dart`、`journal_achievement_defs_test.dart`、`journal_stats_aggregator_test.dart`、`journal_assets_test.dart`。
+- 派生：`test/features/journal/diary_providers_test.dart`。
+- Widget/流程：`test/features/journal/`（`journal_diary_{notebook,calendar,detail}_test.dart`、`journal_postcards_test.dart`、`journal_section_switch_test.dart`、`journal_page_lifecycle_test.dart`、`journal_accessibility_layout_test.dart`、`journal_achievements_flow_test.dart`、`journal_passport_wall_test.dart`；`diary_ui_harness.dart` / `journal_test_harness.dart` 为 harness）。
+- Golden：`test/features/journal/passport_golden_test.dart`（`@Tags('golden')`，成就页零改动）。
+- 手动预览工具已随旧手账下线；本地只跑 `--fast` 与定向单测，全量/golden/构建交 GitHub Actions `flutter-ci.yml`。
 
-## 漫游手账（M4）
+## 读时派生口径（D1–D5）
 
-- 领域层：`domain/services/roam_journal_composer.dart`（`RoamJournalComposer`，确定性选句/选路过/槽位替换）、`roam_journal_copy.dart`（领域文案接口，不 import l10n）、`roam_journal_trip_factory.dart`（`buildRoamJournalTripData` 映射为现有 `TripData`）、`domain/models/roam_journal.dart`（`RoamJournalSnapshot`）。
-- 文案适配：`shared/l10n/roam_journal_copy_l10n.dart` 从 ARB 构造 `RoamJournalCopy`（每类 3 句，`|` 分隔；四语言 + 伪语言）。
-- 创作台：`JournalStudioController.startWithRoam(RoamSession)` 生成漫游手账并写入 `TripData.roam` 快照；`JournalRenderRef.kind = 'roam'` 携带快照，`JournalComposer.rebuildText/localizeEntry/localizePhoto` 走 `RoamJournalComposer` 重建（不查 `TrailCatalog`）。
-- 入口联动：结算页「查看手账」写 `roamJournalRequestProvider` 并跳旅记页；`JournalPage` 监听后调用 `startWithRoam` 并打开创作台，消费后清空请求。
-- 回写：`JournalStudioController.save()` 保存漫游手账后把 `journalPageId` 回写到对应 `roam_sessions` 行（按快照 `sessionId` 匹配，失败不阻塞保存）。
-- 沉浸式虚构：允许第一人称体验句，不标注想象；只使用真实 POI 名称/类别，不编造价格、具体人物身份、营业状态/交易事实；用户可在创作台继续编辑。
-- 手账页仍复用 `journal_pages` 表，`tripSnapshotJson` 随 `TripData.toJson()` 保存 `roam` 快照。
+- 徒步：取非漫游 `FocusSession`（`routeId` 不以 `roam:` 开头、排除 `roamSessions.sessionId`），有效专注 ≥ 180 秒；由 `DiaryComposer` 复用 `JournalComposer` + `NarrativeEngine` 规则重建 0–4 段拾光（<600s 为事实页）。
+- 漫游：取 `RoamSession`，复用 `RoamJournalComposer.composeFromSnapshot`；一天可多篇，按 `endedAt` 归本地日并倒序。
+- 稳定 ID：`diary-<sessionId>` / `diary-<roamSessionId>`；「第 N 次来」= 同 `routeId` 更早会话数 + 1。
+- 明信片：徒步 1 张行程卡；漫游每个 `RoamEncounter` 1 张路过卡（无路过时 1 张行程卡兜底）；ID 稳定，图片统一标注「沿途示意图」。
+- 多语言：切语言后标题 / 正文 / 路过句随 catalog 词池重建；日期 / 时长 / 里程由 UI 用占位符与 `intl` 格式化。
 
 ## 常见改动
 
-- 改模板/布局（B8b 已拆）：改对应 `domain/services/journal_templates/<template>.dart`（内容抽取袋在 `journal_content_bag.dart`、几何助手在 `journal_layout_geometry.dart`），分发入口在 `journal_layout_engine.dart`；跑 `test/domain/journal_layout_*` + 画布测试 + golden。
-- 改创作台工具：`ui/studio/journal_tool_dock.dart` / `journal_canvas_stage.dart` + `controller/journal_studio_controller.dart`；跑 `journal_tools_flow_test` / `journal_editor_interaction_test`。
-- 改导出：`ui/export/` + `journal_export_test.dart`；注意失败不计数、busy 防重入。
-- 改成就/护照：`domain/services/journal_achievement_defs.dart` + `ui/passport/` + `journal_passport_wall_test` / `journal_achievements_flow_test`。
-- 改文案：按 `AGENTS.md` i18n 流程；跑 `test/features/i18n_overflow_test.dart` 与相关 journal 测试。
+- 改日记派生规则：`domain/services/diary_composer.dart` + `test/domain/diary_composer_test.dart`；跑 `dart run tool/check_layers.dart`。
+- 改明信片来源：`domain/services/diary_postcard_composer.dart` + `test/domain/diary_postcard_composer_test.dart`。
+- 改日记 / 明信片 UI：`ui/diary/**`、`ui/postcards/**` + 对应 `journal_diary_*_test.dart` / `journal_postcards_test.dart`。
+- 改成就/护照：`domain/services/journal_achievement_defs.dart` + `ui/passport/` + `journal_passport_wall_test` / `journal_achievements_flow_test`（硬约束：成就页页面内容零改动）。
+- 改文案：按 `AGENTS.md` i18n 流程；跑 `dart run tool/i18n.dart pseudo` + `flutter gen-l10n` + `dart tool/i18n.dart check-all`。

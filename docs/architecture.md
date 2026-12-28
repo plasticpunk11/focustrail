@@ -55,7 +55,7 @@ lib/
 | 旅程 | `features/home/` | 今日条、旅程入口、推荐路线、成就 | `ui/home_view.dart` | ✅ |
 | 探索 | `features/explore/` | 3D 地球 + 2D 地图交接、搜索/筛选、路线详情、漫游地点高亮与地点卡（M2） | `ui/explore_view.dart`、`globe/explore_map_shell.dart` | ✅ |
 | 日程 | `features/schedule/` | 日/三日/周网格、拖拽、重复系列、提醒、撤销 | `ui/schedule_view.dart`、`controller/schedule_actions.dart` | ✅ |
-| 旅记 | `features/journal/` | 手账画布/工作室、护照墙、贴纸、导出 | `ui/journal_page.dart`、`controller/journal_studio_controller.dart` | ✅ |
+| 旅记 | `features/journal/` | 日记本（时间流 / 日历 / 纸页内页）、成就护照、明信片画廊与翻面 | `ui/journal_page.dart`、`controller/diary_providers.dart` | ✅ |
 | 足迹 | `features/archive/` | 足迹回顾：日/周/月/自定义区间、同期对比、趋势/时段/标签/坚持日历、记录 Sheet | `ui/archive_view.dart` | ✅ |
 | 专注会话 | `features/focus_session/` | 计时引擎、地图、音频、里程碑、组队、漫游出发配置与会话占位入口（M2） | `ui/focus_session_view.dart`、`controller/focus_session_controller.dart` | ✅ |
 | 结算 | `features/settlement/` | 统计、明信片、海报、分享 | `ui/settlement_view.dart` | ✅ |
@@ -70,17 +70,17 @@ lib/
 - `dev/`：开发/冒烟入口（不打包进生产）；说明见 [lib/dev/README.md](../focustrail_flutter/lib/dev/README.md)。
 - `features/`：11 个功能模块的边界与测试映射见 [lib/features/README.md](../focustrail_flutter/lib/features/README.md)；探索页 3D 地球见 [lib/features/explore/globe/README.md](../focustrail_flutter/lib/features/explore/globe/README.md)。
 - `core/theme/`：`design_tokens.dart`（9 token + success/warning/danger）、`text_styles.dart`（字体/文字样式）、`motion_tokens.dart`、`layout.dart`。
-- `core/widgets/`：跨 feature 组件；可交互表面统一走 `AppPressable`；Sheet 统一走 `app_sheet.dart`。
+- `core/widgets/`：跨 feature 组件；可交互表面统一走 `AppPressable`；Sheet 统一走 `app_sheet.dart`；图标统一走 `app_icon.dart`（`AppIcon` 作为 Line/Two-tone 参数规范中心，公共组件图标参数为 `Widget`，见 [ADR-0013](decisions/0013-kubai-icons-migration.md)）。
 - `core/overlay/`：`app_confirm.dart`（确认框）；覆盖层状态机已迁 `shared/overlay/`（`overlay_controller.dart`、`overlay_motion.dart`、`overlay_presentation.dart`，见 [ADR-0005](decisions/0005-core-domain-layer-migration.md)）。
 - `core/services/`：通知权限、屏幕常亮、日程出发预填（通知服务已迁 `shared/notifications/`）。
 - `shared/map/`：`TrailMap`（探索/专注/预览/足迹/回放 5 种 mode）+ 6 个 part（layers/camera/labels/markers/overlays/offline）+ `map_pin_card` / `style_registry` / `map_runtime`；探索模式含漫游地点标记（`roamPlace` / `roamCluster`），专注模式含漫游追尾相机（`roamMode` / `roamZoom`）；说明见 [lib/shared/map/README.md](../focustrail_flutter/lib/shared/map/README.md)，参数契约见 [contracts/trail-map.md](contracts/trail-map.md)。
 - `shared/painting/`：海拔剖面、奇遇明信片、结算海报、导出。
 - `shared/party/`：组队数据源与 `PartyController`。
-- `shared/overlay/`：`overlay_controller.dart`（`AppOverlay` 栈）、`overlay_motion.dart`（运动语法）、`overlay_presentation.dart`（呈现态 scope）；契约见 [contracts/overlay.md](contracts/overlay.md)。
+- `shared/overlay/`：`overlay_controller.dart`（`AppOverlay` 栈，含 `DiaryDetailOverlay` / `PostcardDetailOverlay`）、`overlay_motion.dart`（运动语法）、`overlay_presentation.dart`（呈现态 scope）；契约见 [contracts/overlay.md](contracts/overlay.md)。
 - `shared/notifications/`：`notification_service*.dart`（IO/Web 条件导出）与 `notification_providers.dart`。
 - `shared/l10n/`：`focus_tag_label.dart`（内置标签文案适配）、`roam_place_copy.dart`（漫游地点策展文案按 id 查 ARB，未知回退 JSON 字段）、`roam_encounter_copy.dart`（漫游 encounter 类别 → 短句 ARB）、`roam_journal_copy_l10n.dart`（ARB 漫游手账模板 → 领域 `RoamJournalCopy`，每类 3 句）。
-- `data/`：`providers.dart`（唯一入口，re-export `providers_platform.dart` + `derived_providers.dart` + `roam_journal_request.dart`）、`providers_platform.dart`（条件导出 io/web）、`roam_journal_request.dart`（跨 feature 的「打开漫游手账」请求 `roamJournalRequestProvider`）、`database/`（drift）、`repositories/`（含 `roam_repository.dart`：只读加载 `assets/data/roam/places.json` + 紧凑图，缓存 + fail-fast；`roam_session_repository.dart`：`roam_sessions` 读写/幂等 upsert）、`store/`、`seed/`、`content/`（覆盖层合并/校验/搜索索引）；契约见 [contracts/providers.md](contracts/providers.md) / [contracts/data-schema.md](contracts/data-schema.md)。
-- `domain/`：`models/`（含漫游 `roam_place` / `roam_graph` / `roam_encounter` / `roam_session` / `roam_catalog` / `roam_session_spec` / `roam_journal`）、`services/`（结算、计时、进度、叙事、统计、成就、日程展开、提醒、布局引擎，以及漫游 `roam_walk_generator` / `roam_route_resolver` / `roam_encounter_engine` / `roam_session_planner` / `roam_route_extender` / `roam_session_restorer` / `roam_journal_composer` / `roam_journal_copy` / `roam_journal_trip_factory` 等）、`support/`（`date_key.dart`、`format.dart`、`roam_policy.dart` 纯工具与漫游口径/开关）。
+- `data/`：`providers.dart`（唯一入口，re-export `providers_platform.dart` + `derived_providers.dart` + `roam_journal_request.dart`）、`providers_platform.dart`（条件导出 io/web）、`roam_journal_request.dart`（跨 feature 的「查看漫游日记」请求 `roamJournalRequestProvider`）、`database/`（drift）、`repositories/`（含 `roam_repository.dart`：只读加载 `assets/data/roam/places.json` + 紧凑图，缓存 + fail-fast；`roam_session_repository.dart`：`roam_sessions` 读写/幂等 upsert；`journal_repository.dart` 保留供成就数据源）、`store/`、`seed/`、`content/`（覆盖层合并/校验/搜索索引）；契约见 [contracts/providers.md](contracts/providers.md) / [contracts/data-schema.md](contracts/data-schema.md)。
+- `domain/`：`models/`（含 `diary.dart`、漫游 `roam_place` / `roam_graph` / `roam_encounter` / `roam_session` / `roam_catalog` / `roam_session_spec` / `roam_journal`；`journal_models.dart` 保留供旧 `JournalStore` 与成就数据源）、`services/`（结算、计时、进度、叙事、统计、成就、日程展开、提醒、日记派生 `diary_composer` / `diary_postcard_composer`，以及漫游 `roam_walk_generator` / `roam_route_resolver` / `roam_encounter_engine` / `roam_session_planner` / `roam_route_extender` / `roam_session_restorer` / `roam_journal_composer` / `roam_journal_copy` 等）、`support/`（`date_key.dart`、`format.dart`、`roam_policy.dart` 纯工具与漫游口径/开关）。
 
 ## 4. 依赖图（当前实测）
 
@@ -112,10 +112,10 @@ graph TD
 ## 5. 启动、主链路与数据流
 
 - **启动**：`main.dart` → `ProviderContainer` → `runGuardedApp`（`app/error_boundary.dart` 安装 `FlutterError.onError` / `PlatformDispatcher.onError` 与 Zone 兜底 + `warmUpApp(container)` 非 Web 预热 `ambientAudioProvider`）→ `FocusTrailApp`（`ShadApp.router`，读 `settingsProvider` 决定主题/语言）→ `routerProvider`（`StatefulShellRoute`，5 Tab）→ `AppShell`（`BottomNav` + 常驻 `OverlayHost/OverlayStage`）。
-- **主链路**：引导 → `seedIfEmpty` → 首页 → 探索（3D 地球 → 2D `TrailMap` 交接）→ 路线详情 → 出发配置 → 专注会话 → 结算 → 旅记/导出；日程可到点/预填进入出发配置；足迹读取会话与标签做分析。漫游（M2–M4）：探索页 2D 漫游地点高亮 / 搜索面板「漫游地点」分区 → `RoamPlaceSheet` → `RoamDepartureConfigOverlay` → `RoamSessionPlanner` 生成 `RoamSessionSpec` → `RoamSessionOverlay` → 漫游专注页（`FocusSessionView` roam 分支：3D 追尾相机、只画已走轨迹、HUD 已漫游里程、路过 encounter toast、走超路线延伸、5s 快照 + 首页恢复）→ 结束落库 `roam_sessions` → `RoamSettleOverlay` → `RoamSettlementView`（时长/里程/路过列表/手账预览/海报/再漫游/查看手账/返回首页）→ 查看手账写 `roamJournalRequestProvider` 并跳旅记页 → `JournalStudioController.startWithRoam` 生成漫游手账（`TripData.roam` / `JournalRenderRef.kind='roam'`），保存后回写 `roam_sessions.journalPageId`；归档 `TrekReportView` 通过 `RoamRouteResolver` + `roamSessionsProvider` 解析 `roam:` 报告。
+- **主链路**：引导 → `seedIfEmpty` → 首页 → 探索（3D 地球 → 2D `TrailMap` 交接）→ 路线详情 → 出发配置 → 专注会话 → 结算 → 旅记（日记 / 成就 / 明信片）；日程可到点/预填进入出发配置；足迹读取会话与标签做分析。漫游（M2–M4）：探索页 2D 漫游地点高亮 / 搜索面板「漫游地点」分区 → `RoamPlaceSheet` → `RoamDepartureConfigOverlay` → `RoamSessionPlanner` 生成 `RoamSessionSpec` → `RoamSessionOverlay` → 漫游专注页（`FocusSessionView` roam 分支：3D 追尾相机、只画已走轨迹、HUD 已漫游里程、路过 encounter toast、走超路线延伸、5s 快照 + 首页恢复）→ 结束落库 `roam_sessions` → `RoamSettleOverlay` → `RoamSettlementView`（时长/里程/路过列表/手账预览/海报/再漫游/查看日记/返回首页）→ 查看日记写 `roamJournalRequestProvider` 并跳旅记页 → `JournalPage` 消费后切日记分区并打开 `DiaryDetailOverlay(diaryId: 'diary-<roamSession.id>')`；日记与明信片由 `diaryBookProvider` 读时派生（不写库、不改 schema）；归档 `TrekReportView` 通过 `RoamRouteResolver` + `roamSessionsProvider` 解析 `roam:` 报告。
 - **漫游统计口径**：`RouteAccess.completedRouteIds`、`HomeView.finishedCount`、`JournalStatsAggregator`（`finishedPerRoute`/`singleRunRouteDone`/`maxRouteRepeat`）、`TrekProgressEngine.completedTreks` 过滤 `roam:`；`walkedKm` / `focusSessions` / 连续天数仍计入漫游。
 - **数据流**：UI/controller → `data/providers.dart` → `providers_platform.dart` → `providers_io`（drift + repositories + `IoFocusStore`）或 `providers_web`（内存 store）→ `domain` 纯计算；内容来自 `assets/data/*.json` + `assets/data/l10n/<locale>/` 覆盖层，由 `CatalogRepository` 校验/合并；`web/lib/data/*.json` 由 `web/scripts/sync-data.mjs` 从 Flutter 资产复制。
-- **覆盖层**：不注册路由；`OverlayController` 持有 `AppOverlay` sealed 栈，`OverlayStage` 管理 entering/active/exiting/covered 四相位；Android 返回键按栈关闭。
+- **覆盖层**：不注册路由；`OverlayController` 持有 `AppOverlay` sealed 栈（含 `DiaryDetailOverlay` / `PostcardDetailOverlay`），`OverlayStage` 管理 entering/active/exiting/covered 四相位；Android 返回键按栈关闭；日记内页翻页通过同类型载荷原位替换。
 
 ## 6. 关键契约
 

@@ -1,5 +1,6 @@
 # 旅记 · 旅行手记产品设计与实施计划
 
+> **历史参考**：手账创作台方案已被 [旅记 · 日记本 / 明信片 / 三分区切换 · 执行计划](journal-diary-postcards-execution-plan.md) 取代，仅作历史参考，不再按本文改代码。  
 > 状态：待评审，尚未实施  
 > 视觉原型：[`design-demo/travel-journal.html`](../design-demo/travel-journal.html)（可直接用浏览器打开，支持首页 / 章节 / 出行页、深浅色与轻编辑演示）  
 > 日期：2026-12-12  

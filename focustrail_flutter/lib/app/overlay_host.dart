@@ -9,6 +9,8 @@ import '../features/explore/ui/route_detail_sheet.dart';
 import '../features/focus_session/ui/departure_config_sheet.dart';
 import '../features/focus_session/ui/focus_session_view.dart';
 import '../features/focus_session/ui/roam_departure_config_sheet.dart';
+import '../features/journal/ui/diary/diary_detail_view.dart';
+import '../features/journal/ui/postcards/postcard_detail_view.dart';
 import '../features/party/ui/party_create_sheet.dart';
 import '../features/party/ui/party_settle_view.dart';
 import '../features/party/ui/party_waiting_view.dart';
@@ -72,6 +74,8 @@ class OverlayHost extends ConsumerWidget {
       TrekReportOverlay() => l10n.archiveReportSubtitle,
       StoreOverlay() => l10n.storeTitle,
       SettingsOverlay() => l10n.settingsTitle,
+      DiaryDetailOverlay() => l10n.tabJournal,
+      PostcardDetailOverlay() => l10n.journalPostcardDetailTitle,
     };
   }
 
@@ -155,6 +159,16 @@ class OverlayHost extends ConsumerWidget {
         return const StoreView();
       case SettingsOverlay():
         return const SettingsView(key: ValueKey<String>('settings'));
+      case DiaryDetailOverlay(:final String diaryId):
+        return DiaryDetailView(
+          key: ValueKey<String>('diary-$diaryId'),
+          diaryId: diaryId,
+        );
+      case PostcardDetailOverlay(:final String postcardId):
+        return PostcardDetailView(
+          key: ValueKey<String>('postcard-$postcardId'),
+          postcardId: postcardId,
+        );
     }
   }
 }

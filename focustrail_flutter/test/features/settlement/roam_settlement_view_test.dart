@@ -202,7 +202,7 @@ void main() {
     expect(top.initialDurationMinutes, 15);
   });
 
-  testWidgets('查看手账写入请求并跳转旅记页；返回首页关闭覆盖层', (WidgetTester tester) async {
+  testWidgets('查看日记写入请求并跳转旅记页；返回首页关闭覆盖层', (WidgetTester tester) async {
     final RoamCatalog roamCatalog = RoamCatalog(
       places: <RoamPlace>[testRoamPlace()],
       graphs: <String, RoamGraph>{'test': testRoamGraph()},
@@ -252,7 +252,7 @@ void main() {
     await tester.pumpWidget(_app(container: container, router: router));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('查看手账'));
+    await tester.tap(find.text('查看日记'));
     await tester.pumpAndSettle();
     expect(container.read(roamJournalRequestProvider), isNotNull);
     expect(container.read(roamJournalRequestProvider)!.id, 'roam-sess-1');

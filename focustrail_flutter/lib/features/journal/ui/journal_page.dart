@@ -1,30 +1,36 @@
-import 'dart:async';
-import 'dart:ui' as ui;
-
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:go_router/go_router.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
+import '../../../core/navigation/app_tab.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/motion_tokens.dart';
 import '../../../core/theme/text_styles.dart';
-import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/app_pressable.dart';
 import '../../../core/widgets/view_swap.dart';
 import '../../../data/providers.dart';
-import '../../../domain/models/journal_models.dart';
+import '../../../domain/models/diary.dart';
 import '../../../domain/models/roam_session.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/overlay/overlay_controller.dart';
+import '../controller/diary_providers.dart';
 import '../controller/journal_achievements_controller.dart';
-import '../controller/journal_studio_controller.dart';
 import '../controller/journal_studio_state.dart';
-import 'export/journal_book_export_sheet.dart';
-import 'flipbook/master_flipbook_view.dart';
-import 'journal_export_coordinator.dart';
+import 'diary/diary_calendar_view.dart';
+import 'diary/diary_notebook_view.dart';
+import 'journal_feedback.dart';
 import 'passport/achievement_passport_view.dart';
-import 'studio/journal_studio_page.dart';
-import 'studio/journal_trip_picker.dart';
+import 'postcards/postcard_gallery_view.dart';
 
-/// 第 4 Tab「旅记」：手账本 + 成就护照。
+/// 第 4 Tab「旅记」：日记 / 成就 / 明信片 三分区。
+///
+/// - 日记：时间流 / 日历二级切换（同一行右侧图标开关），打开内页走
+///   `DiaryDetailOverlay`；
+/// - 成就：原样接入 `AchievementPassportView`，回调按 D6 降级；
+/// - 明信片：画廊，打开详情走 `PostcardDetailOverlay`；
+/// - 漫游结算写入的 `roamJournalRequestProvider` 消费后切到日记分区并打开对应日记。
 class JournalPage extends ConsumerStatefulWidget {
   const JournalPage({super.key});
 
@@ -33,64 +39,26 @@ class JournalPage extends ConsumerStatefulWidget {
 }
 
 class _JournalPageState extends ConsumerState<JournalPage> {
-  int _section = 0;
+  static const int _sectionDiary = 0;
+  static const int _sectionAchievements = 1;
+  static const int _sectionPostcards = 2;
+
+  static const int _modeTimeline = 0;
+  static const int _modeCalendar = 1;
+
+  int _section = _sectionDiary;
   int _sectionDirection = 0;
-  int _initialIndex = 0;
-  int _focusVersion = 0;
-  String? _pendingFocusPageId;
-  final GlobalKey _pageBoundaryKey = GlobalKey();
-  bool _exportingCurrent = false;
-  bool _exportingBook = false;
-  List<SavedJournalPage>? _bookExportPages;
+  int _mode = _modeTimeline;
+  int _modeDirection = 0;
 
-  Future<void> _createOrContinue(JournalDraft? draft) async {
-    final controller = ref.read(journalStudioControllerProvider.notifier);
-    if (draft != null && draft.isDirty) {
-      controller.restoreDraft(draft);
-    } else {
-      final route = await showJournalTripPicker(context, ref);
-      if (route == null) return;
-      await controller.startWithRoute(route);
-    }
-    if (!mounted) return;
-    final SavedJournalPage? saved = await JournalStudioPage.open(context);
-    _focusSavedPage(saved);
-  }
-
-  Future<void> _edit(SavedJournalPage page) async {
-    ref.read(journalStudioControllerProvider.notifier).restorePage(page);
-    final SavedJournalPage? saved = await JournalStudioPage.open(context);
-    _focusSavedPage(saved);
-  }
-
-  Future<void> _openRoamJournal(RoamSession session) async {
-    ref.read(roamJournalRequestProvider.notifier).state = null;
-    final controller = ref.read(journalStudioControllerProvider.notifier);
-    await controller.startWithRoam(session);
-    if (!mounted || controller.currentState == null) return;
-    final SavedJournalPage? saved = await JournalStudioPage.open(context);
-    _focusSavedPage(saved);
-  }
-
-  void _focusSavedPage(SavedJournalPage? saved) {
-    if (saved == null || !mounted) return;
-    final List<SavedJournalPage> pages =
-        ref.read(journalPagesProvider).valueOrNull?.pages ??
-        const <SavedJournalPage>[];
-    final int index = pages.indexWhere(
-      (SavedJournalPage p) => p.id == saved.id,
-    );
-    if (index >= 0) {
-      setState(() {
-        _initialIndex = index;
-        _focusVersion++;
-        _pendingFocusPageId = null;
-      });
-    } else {
-      // drift 的 watch 可能尚未发出保存后的新排序；下一次 build 再对齐，
-      // 不能拿着旧列表把新页定位到错误索引。
-      _pendingFocusPageId = saved.id;
-    }
+  @override
+  void initState() {
+    super.initState();
+    // 结算页可能在旅记页首次构建前就写入请求（惰性分支尚未监听），
+    // 因此首帧后补查一次待消费请求。
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _consumePendingRoamRequest();
+    });
   }
 
   void _selectSection(int value) {
@@ -101,118 +69,70 @@ class _JournalPageState extends ConsumerState<JournalPage> {
     });
   }
 
-  Future<void> _useReward(JournalRewardTarget target) async {
-    final controller = ref.read(journalStudioControllerProvider.notifier);
-    final existing = ref.read(journalStudioControllerProvider);
-    var opened = existing?.editor != null;
-    if (!opened) {
-      final draft = await ref.read(journalDraftProvider.future);
-      if (!mounted) return;
-      if (draft != null) {
-        controller.restoreDraft(draft);
-        opened = true;
-      } else {
-        final route = await showJournalTripPicker(context, ref);
-        if (route == null || !mounted) return;
-        await controller.startWithRoute(route);
-        opened = true;
-      }
-    }
-    if (!opened || !mounted) return;
-    if (_section != 0) {
-      setState(() {
-        _sectionDirection = -_section;
-        _section = 0;
-      });
-    }
-    // 先推入创作台再携带奖励目标，避免 build 阶段同步消费并连续弹出两次。
-    final Future<SavedJournalPage?> studio = JournalStudioPage.open(context);
-    controller.openReward(target);
-    final SavedJournalPage? saved = await studio;
-    _focusSavedPage(saved);
-  }
-
-  Future<void> _delete(SavedJournalPage page) async {
-    final l10n = AppLocalizations.of(context);
-    final bool confirmed = await showJournalActionConfirm(
-      context,
-      title: l10n.journalDeletePageTitle,
-      message: l10n.journalDeletePageMessage,
-      confirmLabel: l10n.journalDeletePage,
-      destructive: true,
-    );
-    if (!confirmed) return;
-    await ref.read(journalStoreProvider).deletePage(page.id);
-  }
-
-  Future<void> _exportCurrent(SavedJournalPage page) async {
-    if (_exportingCurrent || _exportingBook) return;
-    setState(() => _exportingCurrent = true);
-    try {
-      await exportJournalCurrentPage(
-        context,
-        ref,
-        _pageBoundaryKey,
-        'focustrail-journal-${page.id}',
-      );
-    } finally {
-      if (mounted) setState(() => _exportingCurrent = false);
-    }
-  }
-
-  Future<void> _exportBook(List<SavedJournalPage> pages) async {
-    if (_exportingBook || _exportingCurrent || pages.isEmpty) return;
+  void _selectMode(int value) {
+    if (value == _mode) return;
     setState(() {
-      _exportingBook = true;
-      _bookExportPages = pages;
+      _modeDirection = value - _mode;
+      _mode = value;
     });
   }
 
-  Future<void> _onBookImagesReady(List<ui.Image> images) async {
-    await exportJournalBookImages(
-      context,
-      ref,
-      images,
-      pages: _bookExportPages ?? const <SavedJournalPage>[],
-    );
-    if (mounted) {
+  void _openDiaryById(String diaryId) {
+    ref
+        .read(overlayControllerProvider.notifier)
+        .open(DiaryDetailOverlay(diaryId: diaryId));
+  }
+
+  void _openPostcardById(String postcardId) {
+    ref
+        .read(overlayControllerProvider.notifier)
+        .open(PostcardDetailOverlay(postcardId: postcardId));
+  }
+
+  void _consumePendingRoamRequest() {
+    final RoamSession? pending = ref.read(roamJournalRequestProvider);
+    if (pending == null) return;
+    _openRoamDiary(pending);
+  }
+
+  void _openRoamDiary(RoamSession session) {
+    ref.read(roamJournalRequestProvider.notifier).state = null;
+    if (_section != _sectionDiary) {
       setState(() {
-        _exportingBook = false;
-        _bookExportPages = null;
+        _sectionDirection = _sectionDiary - _section;
+        _section = _sectionDiary;
       });
     }
+    _openDiaryById('diary-${session.id}');
   }
+
+  void _useReward(JournalRewardTarget target) {
+    // 手账创作台已下线：奖励回调按 D6 降级为轻提示，不改成就页文案。
+    showJournalFeedback(
+      context,
+      message: AppLocalizations.of(context).journalStudioUnavailable,
+    );
+  }
+
+  void _goToDiary() => _selectSection(_sectionDiary);
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final DesignTokens tokens = context.tokens;
     ref.listen<RoamSession?>(roamJournalRequestProvider, (
       RoamSession? previous,
       RoamSession? next,
     ) {
-      if (next != null) unawaited(_openRoamJournal(next));
-    });
-    final AsyncValue<JournalPageBatch> pagesAsync = ref.watch(
-      journalPagesProvider,
-    );
-    final JournalDraft? draft = ref.watch(journalDraftProvider).valueOrNull;
-    final int claimableCount = ref.watch(journalClaimableCountProvider);
-    final JournalPageBatch? pageBatch = pagesAsync.valueOrNull;
-    final List<SavedJournalPage> pages =
-        pageBatch?.pages ?? const <SavedJournalPage>[];
-    final int corruptedCount = pageBatch?.corruptedPageIds.length ?? 0;
-    final String? pendingFocusId = _pendingFocusPageId;
-    if (pendingFocusId != null) {
-      final int index = pages.indexWhere(
-        (SavedJournalPage page) => page.id == pendingFocusId,
-      );
-      if (index >= 0) {
-        _initialIndex = index;
-        _focusVersion++;
-        _pendingFocusPageId = null;
+      if (next != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _consumePendingRoamRequest();
+        });
       }
-    }
+    });
+
+    final DiaryBook book = ref.watch(diaryBookProvider);
+    final int claimableCount = ref.watch(journalClaimableCountProvider);
 
     return DefaultTextStyle.merge(
       style: TextStyle(
@@ -223,122 +143,334 @@ class _JournalPageState extends ConsumerState<JournalPage> {
         color: tokens.bgCanvas,
         child: SafeArea(
           bottom: false,
-          child: Stack(
+          child: Column(
             children: <Widget>[
-              Column(
-                children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
-                    child: Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: <Widget>[
-                        Text(
-                          l10n.journalHubTitle,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        _SectionSwitch(
-                          index: _section,
-                          pageCount: pages.length,
-                          claimableCount: claimableCount,
-                          onChanged: _selectSection,
-                        ),
-                        AppButton(
-                          label: draft?.isDirty == true
-                              ? l10n.journalContinueDraft
-                              : l10n.journalCreate,
-                          icon: Icon(
-                            draft?.isDirty == true
-                                ? LucideIcons.penLine
-                                : LucideIcons.plus,
-                            size: 15,
-                          ),
-                          height: 48,
-                          labelColor: tokens.ctaInk,
-                          onPressed: () => _createOrContinue(draft),
-                        ),
-                      ],
-                    ),
+              _JournalHeader(title: l10n.tabJournal, tokens: tokens),
+              _SectionRow(
+                section: _section,
+                diaryCount: book.entries.length,
+                postcardCount: book.postcards.length,
+                claimableCount: claimableCount,
+                mode: _mode,
+                onSection: _selectSection,
+                onMode: _selectMode,
+                tokens: tokens,
+                l10n: l10n,
+              ),
+              Expanded(
+                child: DirectionalViewSwap(
+                  direction: _sectionDirection,
+                  child: KeyedSubtree(
+                    key: ValueKey<int>(_section),
+                    child: _sectionBody(l10n),
                   ),
-                  if (pagesAsync.hasError)
-                    Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Text(l10n.journalLoadFailed),
-                    )
-                  else
-                    Expanded(
-                      child: DirectionalViewSwap(
-                        direction: _sectionDirection,
-                        child: KeyedSubtree(
-                          key: ValueKey<int>(_section),
-                          child: _section == 0
-                              ? Column(
-                                  children: <Widget>[
-                                    if (corruptedCount > 0)
-                                      Padding(
-                                        padding: const EdgeInsets.fromLTRB(
-                                          16,
-                                          0,
-                                          16,
-                                          6,
-                                        ),
-                                        child: Text(
-                                          l10n.journalCorruptedPages(
-                                            corruptedCount,
-                                          ),
-                                          style: TextStyle(
-                                            fontSize: 11,
-                                            color: tokens.inkSecondary,
-                                          ),
-                                        ),
-                                      ),
-                                    Expanded(
-                                      child: MasterFlipbookView(
-                                        pages: pages,
-                                        initialIndex: _initialIndex,
-                                        focusVersion: _focusVersion,
-                                        hasDraft: draft?.isDirty ?? false,
-                                        busy:
-                                            _exportingCurrent || _exportingBook,
-                                        onCreate: () => _createOrContinue(null),
-                                        onContinueDraft: () =>
-                                            _createOrContinue(draft),
-                                        onEdit: _edit,
-                                        onDelete: _delete,
-                                        pageBoundaryKey: _pageBoundaryKey,
-                                        onExport: _exportCurrent,
-                                        onExportBook: () => _exportBook(pages),
-                                      ),
-                                    ),
-                                  ],
-                                )
-                              : AchievementPassportView(
-                                  onUseReward: _useReward,
-                                  onGoToStudio: () => _createOrContinue(draft),
-                                ),
-                        ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _sectionBody(AppLocalizations l10n) {
+    switch (_section) {
+      case _sectionAchievements:
+        return AchievementPassportView(
+          onUseReward: _useReward,
+          onGoToStudio: _goToDiary,
+        );
+      case _sectionPostcards:
+        return PostcardGalleryView(
+          onOpenPostcard: (DiaryPostcard postcard) =>
+              _openPostcardById(postcard.id),
+        );
+      default:
+        return DirectionalViewSwap(
+          direction: _modeDirection,
+          child: KeyedSubtree(
+            key: ValueKey<int>(_mode),
+            child: _mode == _modeCalendar
+                ? DiaryCalendarView(
+                    onOpenDiary: (DiaryEntry entry) => _openDiaryById(entry.id),
+                    onShowAll: () => _selectMode(_modeTimeline),
+                  )
+                : DiaryNotebookView(
+                    onOpenDiary: (DiaryEntry entry) => _openDiaryById(entry.id),
+                    onEmptyCta: () => context.go(AppTab.explore.path),
+                  ),
+          ),
+        );
+    }
+  }
+}
+
+/// 单行大标题「旅记」（对齐足迹等 Tab 的页头规格）。
+class _JournalHeader extends StatelessWidget {
+  const _JournalHeader({required this.title, required this.tokens});
+
+  final String title;
+  final DesignTokens tokens;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 6, 20, 2),
+      child: Row(
+        children: <Widget>[
+          Expanded(
+            child: Semantics(
+              header: true,
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.sans(
+                  size: 34,
+                  weight: FontWeight.w600,
+                  height: 1.2,
+                  letterSpacing: -1.19,
+                  color: tokens.inkPrimary,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 一级分段（日记 / 成就 / 明信片）+ 二级模式开关（时间流 / 日历）。
+///
+/// 宽屏（390 等）同排；窄屏（≤340 或大字号）把模式开关换到下一行右侧，
+/// 避免三段标签被挤到不可读。
+class _SectionRow extends StatelessWidget {
+  const _SectionRow({
+    required this.section,
+    required this.diaryCount,
+    required this.postcardCount,
+    required this.claimableCount,
+    required this.mode,
+    required this.onSection,
+    required this.onMode,
+    required this.tokens,
+    required this.l10n,
+  });
+
+  final int section;
+  final int diaryCount;
+  final int postcardCount;
+  final int claimableCount;
+  final int mode;
+  final ValueChanged<int> onSection;
+  final ValueChanged<int> onMode;
+  final DesignTokens tokens;
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool showMode = section == 0;
+    final Widget switcher = _SectionSwitch(
+      section: section,
+      diaryCount: diaryCount,
+      postcardCount: postcardCount,
+      claimableCount: claimableCount,
+      onChanged: onSection,
+      tokens: tokens,
+      l10n: l10n,
+    );
+    final Widget? modeSwitch = showMode
+        ? _ModeSwitch(mode: mode, onChanged: onMode, tokens: tokens, l10n: l10n)
+        : null;
+    final double scale = MediaQuery.textScalerOf(context).scale(1);
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final bool stacked = constraints.maxWidth < 356 || scale > 1.2;
+        if (stacked) {
+          return Padding(
+            padding: const EdgeInsets.fromLTRB(12, 2, 8, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Align(alignment: Alignment.centerLeft, child: switcher),
+                if (modeSwitch != null)
+                  Align(alignment: Alignment.centerRight, child: modeSwitch),
+              ],
+            ),
+          );
+        }
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(12, 4, 8, 0),
+          child: Row(
+            children: <Widget>[
+              Expanded(
+                child: Align(alignment: Alignment.centerLeft, child: switcher),
+              ),
+              if (modeSwitch != null) ...<Widget>[
+                const SizedBox(width: 4),
+                modeSwitch,
+              ],
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _SectionSwitch extends StatelessWidget {
+  const _SectionSwitch({
+    required this.section,
+    required this.diaryCount,
+    required this.postcardCount,
+    required this.claimableCount,
+    required this.onChanged,
+    required this.tokens,
+    required this.l10n,
+  });
+
+  final int section;
+  final int diaryCount;
+  final int postcardCount;
+  final int claimableCount;
+  final ValueChanged<int> onChanged;
+  final DesignTokens tokens;
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Flexible(
+          child: _SectionPill(
+            key: const ValueKey<String>('journal-section-diary'),
+            label: l10n.journalSectionDiaryCount(diaryCount),
+            selected: section == 0,
+            onTap: () => onChanged(0),
+            tokens: tokens,
+          ),
+        ),
+        const SizedBox(width: 4),
+        Flexible(
+          child: _SectionPill(
+            key: const ValueKey<String>('journal-section-achievements'),
+            label: l10n.journalSectionAchievements,
+            selected: section == 1,
+            badgeCount: claimableCount,
+            onTap: () => onChanged(1),
+            tokens: tokens,
+          ),
+        ),
+        const SizedBox(width: 4),
+        Flexible(
+          child: _SectionPill(
+            key: const ValueKey<String>('journal-section-postcards'),
+            label: l10n.journalSectionPostcardsCount(postcardCount),
+            selected: section == 2,
+            onTap: () => onChanged(2),
+            tokens: tokens,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _SectionPill extends StatelessWidget {
+  const _SectionPill({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    required this.tokens,
+    this.badgeCount = 0,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  final DesignTokens tokens;
+  final int badgeCount;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      excludeSemantics: true,
+      child: AppPressable(
+        onTap: onTap,
+        pressedScale: 0.97,
+        child: AnimatedContainer(
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : MotionTokens.segment,
+          curve: Curves.linear,
+          constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          decoration: BoxDecoration(
+            color: selected ? tokens.bgSurface : const Color(0x00000000),
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(
+              color: selected ? tokens.hairline : const Color(0x00000000),
+              width: 1,
+            ),
+            boxShadow: selected
+                ? const <BoxShadow>[
+                    BoxShadow(
+                      color: Color(0x0D111112),
+                      blurRadius: 2,
+                      offset: Offset(0, 1),
+                    ),
+                  ]
+                : const <BoxShadow>[],
+          ),
+          child: Stack(
+            clipBehavior: Clip.none,
+            alignment: Alignment.center,
+            children: <Widget>[
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: AppTextStyles.sans(
+                    size: 13,
+                    weight: FontWeight.w600,
+                    height: 1.3,
+                    color: selected ? tokens.inkPrimary : tokens.inkSecondary,
+                  ),
+                ),
+              ),
+              if (badgeCount > 0)
+                Positioned(
+                  right: -6,
+                  top: -8,
+                  child: Container(
+                    key: const ValueKey<String>(
+                      'journal-section-claimable-badge',
+                    ),
+                    constraints: const BoxConstraints(minWidth: 16),
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: tokens.danger,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      '$badgeCount',
+                      style: AppTextStyles.sans(
+                        size: 11.5,
+                        weight: FontWeight.w700,
+                        height: 1.25,
+                        color: tokens.bgSurface,
                       ),
                     ),
-                ],
-              ),
-              if (_exportingBook && _bookExportPages != null)
-                JournalBookExporter(
-                  pages: _bookExportPages!,
-                  onComplete: _onBookImagesReady,
-                  onFailure: () {
-                    if (mounted) {
-                      setState(() {
-                        _exportingBook = false;
-                        _bookExportPages = null;
-                      });
-                    }
-                  },
+                  ),
                 ),
             ],
           ),
@@ -348,64 +480,62 @@ class _JournalPageState extends ConsumerState<JournalPage> {
   }
 }
 
-class _SectionSwitch extends StatelessWidget {
-  const _SectionSwitch({
-    required this.index,
-    required this.pageCount,
-    required this.claimableCount,
+/// 日记二级图标切换：时间流 / 日历（44×44）。
+class _ModeSwitch extends StatelessWidget {
+  const _ModeSwitch({
+    required this.mode,
     required this.onChanged,
+    required this.tokens,
+    required this.l10n,
   });
 
-  final int index;
-  final int pageCount;
-  final int claimableCount;
+  final int mode;
   final ValueChanged<int> onChanged;
+  final DesignTokens tokens;
+  final AppLocalizations l10n;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return Container(
-      padding: const EdgeInsets.all(2),
-      decoration: BoxDecoration(
-        color: context.tokens.bgElevated,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Expanded(
-            child: _Segment(
-              label: l10n.journalSectionPages(pageCount),
-              selected: index == 0,
-              onTap: () => onChanged(0),
-            ),
-          ),
-          Expanded(
-            child: _Segment(
-              label: l10n.journalSectionAchievements,
-              selected: index == 1,
-              badgeCount: claimableCount,
-              onTap: () => onChanged(1),
-            ),
-          ),
-        ],
-      ),
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        _ModeButton(
+          key: const ValueKey<String>('journal-mode-timeline'),
+          icon: const KubaiLineIcon(KubaiLineIcons.list),
+          label: l10n.journalDiaryModeTimeline,
+          selected: mode == 0,
+          onTap: () => onChanged(0),
+          tokens: tokens,
+        ),
+        const SizedBox(width: 2),
+        _ModeButton(
+          key: const ValueKey<String>('journal-mode-calendar'),
+          icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.calendar),
+          label: l10n.journalDiaryModeCalendar,
+          selected: mode == 1,
+          onTap: () => onChanged(1),
+          tokens: tokens,
+        ),
+      ],
     );
   }
 }
 
-class _Segment extends StatelessWidget {
-  const _Segment({
+class _ModeButton extends StatelessWidget {
+  const _ModeButton({
+    super.key,
+    required this.icon,
     required this.label,
     required this.selected,
     required this.onTap,
-    this.badgeCount = 0,
+    required this.tokens,
   });
 
+  final Widget icon;
   final String label;
   final bool selected;
   final VoidCallback onTap;
-  final int badgeCount;
+  final DesignTokens tokens;
 
   @override
   Widget build(BuildContext context) {
@@ -413,63 +543,30 @@ class _Segment extends StatelessWidget {
       button: true,
       selected: selected,
       label: label,
-      child: GestureDetector(
+      excludeSemantics: true,
+      child: AppPressable(
         onTap: onTap,
+        pressedScale: 0.94,
         child: AnimatedContainer(
           duration: MediaQuery.disableAnimationsOf(context)
               ? Duration.zero
               : MotionTokens.segment,
           curve: Curves.linear,
-          constraints: const BoxConstraints(minHeight: 48),
-          padding: const EdgeInsets.symmetric(horizontal: 6),
+          width: 44,
+          height: 44,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: selected
-                ? context.tokens.bgSurface
-                : const Color(0x00000000),
-            borderRadius: BorderRadius.circular(8),
+            color: selected ? tokens.bgSurface : const Color(0x00000000),
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(
+              color: selected ? tokens.hairline : const Color(0x00000000),
+              width: 1,
+            ),
           ),
-          child: Stack(
-            clipBehavior: Clip.none,
-            alignment: Alignment.center,
-            children: <Widget>[
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-                ),
-              ),
-              if (badgeCount > 0)
-                Positioned(
-                  right: -7,
-                  top: -6,
-                  child: Container(
-                    key: const ValueKey<String>(
-                      'journal-section-claimable-badge',
-                    ),
-                    constraints: const BoxConstraints(minWidth: 14),
-                    padding: const EdgeInsets.symmetric(horizontal: 3),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: context.tokens.danger,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Text(
-                      '$badgeCount',
-                      style: TextStyle(
-                        fontSize: 8.5,
-                        height: 1.3,
-                        fontWeight: FontWeight.w700,
-                        color: context.tokens.bgSurface,
-                      ),
-                    ),
-                  ),
-                ),
-            ],
+          child: AppIcon(
+            icon,
+            size: 18,
+            color: selected ? tokens.inkPrimary : tokens.inkSecondary,
           ),
         ),
       ),

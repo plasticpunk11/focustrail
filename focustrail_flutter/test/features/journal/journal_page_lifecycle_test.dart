@@ -1,204 +1,138 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focustrail_flutter/domain/models/journal_models.dart';
-import 'package:focustrail_flutter/features/journal/controller/journal_studio_controller.dart';
-import 'package:focustrail_flutter/features/journal/ui/flipbook/master_flipbook_view.dart';
+import 'package:focustrail_flutter/app/overlay_host.dart';
+import 'package:focustrail_flutter/data/providers.dart';
+import 'package:focustrail_flutter/domain/models/focus_session.dart';
+import 'package:focustrail_flutter/domain/models/roam_session.dart';
+import 'package:focustrail_flutter/features/journal/ui/diary/diary_notebook_view.dart';
 import 'package:focustrail_flutter/features/journal/ui/journal_page.dart';
-import 'package:focustrail_flutter/features/journal/ui/studio/journal_studio_page.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/shared/overlay/overlay_controller.dart';
 
-import '../../data/journal_repository_test.dart' show testJournalEditor;
-import '../../helpers/journal_memory_store.dart';
+import 'diary_ui_harness.dart';
 import 'journal_test_harness.dart';
 
+/// 旅记页生命周期：空态 → 会话完成自动派生 → 打开内页 → 返回分区；
+/// 漫游结算请求 → 切日记分区并打开对应漫游日记（D8）。
 void main() {
-  testWidgets('空态→编辑保存→重开更新→翻页→删除末页，索引与提示一致', (WidgetTester tester) async {
-    final store = MemoryJournalStore();
-    final container = ProviderContainer(
-      overrides: journalProviderOverrides(store),
+  testWidgets('空态→会话完成自动派生→打开内页→返回分区，索引一致', (WidgetTester tester) async {
+    final StreamController<List<FocusSession>> sessions =
+        StreamController<List<FocusSession>>.broadcast(onCancel: () {});
+    addTearDown(sessions.close);
+    final ProviderContainer container = diaryTestContainer(
+      sessionsStream: sessions.stream,
     );
     addTearDown(container.dispose);
     await setJournalSurface(tester);
-    await tester.pumpWidget(journalTestApp(container, const JournalPage()));
-    await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('还没有已保存的手账页'), findsOneWidget);
+    await tester.pumpWidget(
+      diaryTestShell(
+        container: container,
+        home: const Stack(children: <Widget>[JournalPage(), OverlayHost()]),
+      ),
+    );
+    sessions.add(const <FocusSession>[]);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
+    expect(find.text('第一页，还空着'), findsOneWidget);
+    expect(find.text('日记 0'), findsOneWidget);
+    expect(find.text('明信片 0'), findsOneWidget);
 
-    // 直接恢复固定快照，走真实创作台保存按钮与路由返回。
-    final controller = container.read(journalStudioControllerProvider.notifier);
-    controller.adoptExternalSnapshot(testJournalEditor());
-    unawaited(JournalStudioPage.open(tester.element(find.byType(JournalPage))));
+    // 完成两次徒步：自动派生两篇日记与两张行程明信片，无需写入手账页。
+    sessions.add(<FocusSession>[
+      diaryHike(
+        id: 's-1',
+        startedLocal: DateTime(2026, 12, 26, 8, 0),
+        endedLocal: DateTime(2026, 12, 26, 9, 20),
+        effectiveSeconds: 4800,
+        metersEarned: 4100,
+      ),
+      diaryHike(
+        id: 's-2',
+        startedLocal: DateTime(2026, 12, 10, 7, 30),
+        endedLocal: DateTime(2026, 12, 10, 8, 15),
+        effectiveSeconds: 2700,
+        metersEarned: 2300,
+      ),
+    ]);
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 350));
-    await tester.tap(find.text('保存'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 500));
-    await tester.pump(const Duration(milliseconds: 500));
-    expect(find.byType(MasterFlipbookView), findsOneWidget);
-    expect((await store.getPages()).pages, hasLength(1));
-    expect(find.text('已收录至总手账本'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 250));
+    expect(find.byType(DiaryNotebookView), findsOneWidget);
+    expect(find.text('日记 2'), findsOneWidget);
+    expect(find.text('明信片 2'), findsOneWidget);
+    expect(find.text('2026 · 2 篇'), findsOneWidget);
 
-    // 提示层不拦截底部操作；若有透明遮挡，这里会点到 Overlay 而失败。
-    // 同时覆盖编辑已有页并更新，不产生副本。
-    await tester.tap(find.text('编辑此页'));
+    // 点击较早一篇卡片进入内页覆盖层。
+    final Finder card = find.textContaining('07:30 — 08:15');
+    await tester.ensureVisible(card);
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 350));
-    expect(find.byType(JournalStudioPage), findsOneWidget);
-    controller.selectPaper(JournalPaperStyle.linenGrid);
-    await tester.tap(find.text('保存'));
+    await tester.tap(card);
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 350));
-    final pages = (await store.getPages()).pages;
-    expect(pages, hasLength(1));
-    expect(pages.single.paperStyle, JournalPaperStyle.linenGrid);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(
+      container.read(overlayControllerProvider).top,
+      isA<DiaryDetailOverlay>().having(
+        (DiaryDetailOverlay o) => o.diaryId,
+        'diaryId',
+        'diary-s-2',
+      ),
+    );
+    expect(find.text('第 1 篇 / 共 2 篇'), findsOneWidget);
 
-    // 增加第二页，验证页码、下一页/上一页与删除当前页。
-    final second = await store.savePage(testJournalEditor(title: '第二页'));
+    // 返回后栈清空，分区与时间流模式保留。
+    await tester.tap(find.byKey(const ValueKey<String>('diary-topbar-back')));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 350));
-    expect(find.text('1 / 2'), findsOneWidget);
-    await tester.tap(find.byIcon(LucideIcons.chevronRight));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 350));
-    expect(find.text('2 / 2'), findsOneWidget);
-    await tester.tap(find.byIcon(LucideIcons.chevronLeft));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 350));
-    expect(find.text('1 / 2'), findsOneWidget);
-
-    await tester.tap(find.byIcon(LucideIcons.trash2));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 350));
-    await tester.tap(find.text('删除当前页').last);
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 350));
-    expect((await store.getPages()).pages, hasLength(1));
-    expect(find.text('1 / 1'), findsOneWidget);
-    expect((await store.getPages()).pages.single.id, isNot(second.id));
-
-    // 删除最后一页后回到空态。
-    await tester.tap(find.byIcon(LucideIcons.trash2));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 350));
-    await tester.tap(find.text('删除当前页').last);
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 350));
-    expect(find.text('还没有已保存的手账页'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(container.read(overlayControllerProvider).isEmpty, isTrue);
+    expect(find.byType(DiaryNotebookView), findsOneWidget);
+    expect(find.text('日记 2'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
-  test('保存进行中的继续编辑不会被旧快照覆盖，保存后仍保留为未保存改动', () async {
-    final store = MemoryJournalStore();
-    final container = ProviderContainer(
-      overrides: journalProviderOverrides(store),
+  testWidgets('漫游结算请求消费后切到日记分区并打开对应漫游日记', (WidgetTester tester) async {
+    final RoamSession roam = diaryRoam(
+      id: 'roam-lifecycle',
+      startedLocal: DateTime(2026, 12, 20, 9, 0),
+      endedLocal: DateTime(2026, 12, 20, 9, 40),
+      effectiveSeconds: 2400,
+      durationMinutes: 40,
+      distanceM: 2600,
+    );
+    final ProviderContainer container = diaryTestContainer(
+      roamSessions: <RoamSession>[roam],
     );
     addTearDown(container.dispose);
-    final controller = container.read(journalStudioControllerProvider.notifier);
-    controller.adoptExternalSnapshot(testJournalEditor());
-    await controller.flushDraft();
-
-    final gate = Completer<void>();
-    store.saveGate = gate;
-    final Future<SavedJournalPage?> saving = controller.save();
-    await Future<void>.delayed(Duration.zero);
-    expect(controller.currentState!.isSaving, isTrue);
-
-    const newX = 123.0;
-    final selected = controller.currentState!.elements.first;
-    controller.moveElement(selected.id, newX, selected.y);
-    gate.complete();
-    final saved = await saving;
-    expect(saved, isNotNull);
-    final moved = controller.currentState!.elements.firstWhere(
-      (e) => e.id == selected.id,
+    await setJournalSurface(tester);
+    await tester.pumpWidget(
+      diaryTestShell(
+        container: container,
+        home: const Stack(children: <Widget>[JournalPage(), OverlayHost()]),
+      ),
     );
-    expect(moved.x, newX);
-    expect(controller.currentState!.isDirty, isTrue);
-    expect(controller.currentState!.isSaving, isFalse);
-    expect(controller.currentState!.editingPageId, saved!.id);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
+    expect(find.text('日记 1'), findsOneWidget);
 
-    await controller.flushDraft();
-    final draft = (await store.getDraft())!;
+    // 从成就分区触发结算联动：自动切回日记并打开漫游日记详情。
+    await tester.tap(
+      find.byKey(const ValueKey<String>('journal-section-achievements')),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
+    container.read(roamJournalRequestProvider.notifier).state = roam;
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(container.read(roamJournalRequestProvider), isNull);
+    expect(find.byType(DiaryNotebookView), findsOneWidget);
     expect(
-      draft.editor.elements.firstWhere((e) => e.id == selected.id).x,
-      newX,
+      container.read(overlayControllerProvider).top,
+      isA<DiaryDetailOverlay>().having(
+        (DiaryDetailOverlay o) => o.diaryId,
+        'diaryId',
+        'diary-roam-lifecycle',
+      ),
     );
-    expect(draft.isDirty, isTrue);
-
-    store.saveGate = null;
-    final reSaved = await controller.save();
-    expect(reSaved!.id, saved.id);
-    expect(reSaved.elements.firstWhere((e) => e.id == selected.id).x, newX);
-    expect(controller.currentState!.isDirty, isFalse);
-    expect(await store.getDraft(), isNull);
-  });
-
-  test('草稿写入期间保存成功，不会在清除草稿后回写旧草稿', () async {
-    final store = MemoryJournalStore();
-    final container = ProviderContainer(
-      overrides: journalProviderOverrides(store),
-    );
-    addTearDown(container.dispose);
-    final controller = container.read(journalStudioControllerProvider.notifier);
-    controller.adoptExternalSnapshot(testJournalEditor());
-
-    // 第一次手动 flush 进入内存仓库前即被拦截；随后 save 必须等待它结束，
-    // 不能先 clearDraft 再让旧写入完成。
-    final draftGate = Completer<void>();
-    final entered = Completer<void>();
-    store.draftGate = draftGate;
-    store.draftEntered = entered;
-    final drafting = controller.flushDraft();
-    await entered.future;
-    final saving = controller.save();
-    await Future<void>.delayed(Duration.zero);
-    draftGate.complete();
-    await drafting;
-    await saving;
-    expect(await store.getDraft(), isNull);
-
-    // 保存完成后若没有新编辑，延迟计时器不得再创建草稿。
-    await Future<void>.delayed(const Duration(milliseconds: 250));
-    expect(await store.getDraft(), isNull);
-  });
-
-  test('草稿包含编辑页 ID，重建 controller 后可恢复；保存失败可见', () async {
-    final store = MemoryJournalStore();
-    final container = ProviderContainer(
-      overrides: journalProviderOverrides(store),
-    );
-    addTearDown(container.dispose);
-    final SavedJournalPage page = await store.savePage(testJournalEditor());
-    final controller = container.read(journalStudioControllerProvider.notifier);
-    controller.restorePage(page);
-    controller.selectFont(JournalFontStyle.literary);
-    await testerAsyncPump();
-    await controller.flushDraft();
-    final JournalDraft draft = (await store.getDraft())!;
-    expect(draft.editingPageId, page.id);
-    expect(draft.editor.fontStyle, JournalFontStyle.literary);
-
-    final restored = ProviderContainer(
-      overrides: journalProviderOverrides(store),
-    );
-    addTearDown(restored.dispose);
-    final restoredController = restored.read(
-      journalStudioControllerProvider.notifier,
-    );
-    restoredController.restoreDraft(draft);
-    expect(restoredController.currentState!.editingPageId, page.id);
-    expect(restoredController.currentState!.editor, draft.editor);
-
-    store.failSaves = true;
-    expect(await restoredController.save(), isNull);
-    expect(restoredController.currentState!.error, 'save-failed');
-    store.failSaves = false;
-    final saved = await restoredController.save();
-    expect(saved!.id, page.id);
-    expect((await store.getPages()).pages, hasLength(1));
-    expect(await store.getDraft(), isNull);
+    expect(tester.takeException(), isNull);
   });
 }
-
-Future<void> testerAsyncPump() => Future<void>.delayed(Duration.zero);

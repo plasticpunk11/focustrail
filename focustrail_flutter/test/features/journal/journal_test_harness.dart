@@ -7,6 +7,10 @@ import 'package:focustrail_flutter/core/theme/text_styles.dart';
 import 'package:focustrail_flutter/data/providers.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
+import 'package:focustrail_flutter/domain/models/roam_catalog.dart';
+import 'package:focustrail_flutter/domain/models/roam_graph.dart';
+import 'package:focustrail_flutter/domain/models/roam_place.dart';
+import 'package:focustrail_flutter/domain/models/roam_session.dart';
 import 'package:focustrail_flutter/features/journal/ui/journal_feedback.dart';
 import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -21,12 +25,21 @@ TrailCatalog journalTestCatalog() => _catalog ??= loadCatalogFromDisk();
 List<Override> journalProviderOverrides(
   MemoryJournalStore store, {
   List<FocusSession> sessions = const <FocusSession>[],
+  List<RoamSession> roamSessions = const <RoamSession>[],
 }) => <Override>[
   journalStoreProvider.overrideWithValue(store),
   catalogLocaleProvider.overrideWithValue(const Locale('zh')),
   catalogProvider.overrideWith((Ref ref) async => journalTestCatalog()),
   sessionsProvider.overrideWith(
     (Ref ref) => Stream<List<FocusSession>>.value(sessions),
+  ),
+  // 旅记页的日记/明信片派生依赖漫游会话与漫游目录；不覆写会连到真实数据库与资产。
+  roamSessionsProvider.overrideWith(
+    (Ref ref) => Stream<List<RoamSession>>.value(roamSessions),
+  ),
+  roamCatalogProvider.overrideWith(
+    (Ref ref) async =>
+        const RoamCatalog(places: <RoamPlace>[], graphs: <String, RoamGraph>{}),
   ),
 ];
 

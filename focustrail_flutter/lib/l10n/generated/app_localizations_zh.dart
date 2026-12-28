@@ -50,9 +50,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tabJournal => '旅记';
 
   @override
-  String get journalHubTitle => '拾光旅记';
-
-  @override
   String journalSectionPages(int count) {
     return '手账本 ($count)';
   }
@@ -61,215 +58,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get journalSectionAchievements => '成就';
 
   @override
-  String get journalCreate => '创作';
-
-  @override
-  String get journalContinueDraft => '继续草稿';
-
-  @override
-  String get journalNewPage => '新建一页';
-
-  @override
-  String get journalEditPage => '编辑此页';
-
-  @override
-  String get journalDeletePage => '删除当前页';
-
-  @override
-  String get journalDeletePageTitle => '删除这页手账？';
-
-  @override
-  String get journalDeletePageMessage => '删除后无法恢复，已获得的成就与创作累计会保留。';
-
-  @override
-  String get journalSaving => '保存中';
-
-  @override
-  String get journalSave => '保存';
-
-  @override
-  String get journalSaved => '已收录至总手账本';
-
-  @override
-  String get journalSaveFailed => '保存失败，请重试';
-
-  @override
-  String get journalDraftSaveFailed => '草稿保存失败，请检查存储空间';
-
-  @override
-  String get journalDiscardTitle => '放弃未保存的修改？';
-
-  @override
-  String get journalDiscardMessage => '离开前可以先保存到总手账本；放弃后仍保留自动草稿直到下次保存。';
-
-  @override
-  String get journalDiscard => '放弃修改';
-
-  @override
-  String get journalContinueEditing => '继续编辑';
-
-  @override
-  String get journalUndo => '撤销';
-
-  @override
-  String get journalRedo => '重做';
-
-  @override
-  String get journalNoPages => '还没有已保存的手账页';
-
-  @override
-  String journalPageCounter(int current, int total) {
-    return '$current / $total';
-  }
-
-  @override
-  String get journalPreviousPage => '上一页';
-
-  @override
-  String get journalNextPage => '下一页';
-
-  @override
   String get journalToolTrip => '旅途';
 
   @override
-  String get journalToolTemplate => '换版';
-
-  @override
-  String get journalToolSticker => '图贴';
-
-  @override
-  String get journalToolFrame => '相框';
-
-  @override
-  String get journalToolBrush => '画笔';
-
-  @override
-  String get journalToolStyle => '样式';
-
-  @override
-  String get journalSelectRoute => '选择旅途';
-
-  @override
-  String get journalRoutePending => '待出发';
-
-  @override
-  String get journalRemix => '随机整理';
-
-  @override
-  String get journalSameLayoutCycle => '同版换风';
-
-  @override
-  String journalStyleVariantCount(int current) {
-    return '样式 $current/3';
-  }
-
-  @override
-  String get journalGenreMapGuide => '导览地图';
-
-  @override
-  String get journalGenreEditorial => '杂志极简';
-
-  @override
-  String get journalGenreFilm => '胶片复古';
-
-  @override
-  String get journalGenreScrapbook => '手账拼贴';
-
-  @override
-  String journalPhotoCountUnit(int count) {
-    return '$count图';
-  }
-
-  @override
-  String get journalHasMapBadge => '地图';
-
-  @override
-  String get journalPaper => '纸张';
-
-  @override
-  String get journalFrame => '相框';
-
-  @override
-  String get journalRotateLeft => '向左旋转';
-
-  @override
-  String get journalRotateRight => '向右旋转';
-
-  @override
-  String get journalLayerUp => '图层上移';
-
-  @override
-  String get journalLayerDown => '图层下移';
-
-  @override
-  String get journalDeleteElement => '删除元素';
-
-  @override
-  String get journalEditText => '编辑文字';
-
-  @override
-  String get journalTextTitle => '标题';
-
-  @override
-  String get journalTextSubtitle => '副标题';
-
-  @override
-  String get journalTextBody => '正文';
-
-  @override
-  String get journalTextCaption => '文字内容';
-
-  @override
-  String get journalTextMeta => '小字 / 时间地点';
-
-  @override
-  String get journalHeading => '标题';
-
-  @override
-  String get journalOk => '完成';
-
-  @override
-  String get journalBrushPen => '普通笔';
-
-  @override
-  String get journalBrushHighlighter => '荧光笔';
-
-  @override
-  String get journalBrushUndo => '撤销上一笔';
-
-  @override
-  String get journalBrushClear => '清空笔迹';
-
-  @override
-  String get journalPhotos => '路线图片';
-
-  @override
-  String get journalRouteImageHint => '以下为路线资料图片，不是本次实拍';
-
-  @override
-  String get journalReplacePhoto => '替换照片';
-
-  @override
-  String get journalAddPhoto => '添加照片';
-
-  @override
-  String get journalLockedReward => '领取对应成就后解锁';
-
-  @override
-  String journalLockedRewardCondition(String title, String condition) {
-    return '「$title」领取后解锁：$condition';
-  }
-
-  @override
-  String get journalLoadingRoutes => '正在加载路线…';
-
-  @override
   String get journalLoadFailed => '旅记加载失败';
-
-  @override
-  String journalCorruptedPages(int count) {
-    return '有 $count 页数据损坏，已暂时跳过';
-  }
 
   @override
   String get journalAchDomainFocus => '专注深度与时长';
@@ -452,368 +244,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get journalAchTenPhotosDesc => '当前手账页中累计收录 10 张照片';
-
-  @override
-  String get journalExportBook => '导出整本长图';
-
-  @override
-  String get journalExportSuccess => '手账图片已保存';
-
-  @override
-  String get journalExportFailed => '导出失败，请重试';
-
-  @override
-  String get journalExporting => '正在导出…';
-
-  @override
-  String get journalBookExportTitle => '拾光旅行总手账本';
-
-  @override
-  String journalBookExportSubtitle(int count) {
-    return '共 $count 篇旅途记录';
-  }
-
-  @override
-  String get journalGenHighlightsTitle => '看点';
-
-  @override
-  String get journalGenHike => '徒步';
-
-  @override
-  String get journalGenSlowNote => '注意补给，慢慢走~';
-
-  @override
-  String journalGenWeatherSlowNote(String weather) {
-    return '$weather，慢慢走~';
-  }
-
-  @override
-  String journalGenRouteDistance(String km, int elevation) {
-    return '$km 公里 · $elevation 米爬升';
-  }
-
-  @override
-  String journalGenBestSeason(String season) {
-    return '最佳季节：$season';
-  }
-
-  @override
-  String journalGenTotalDistance(String km, int elevation) {
-    return '全程 $km 公里，累计爬升 $elevation 米';
-  }
-
-  @override
-  String journalGenViaMilestones(String milestones) {
-    return '途经$milestones';
-  }
-
-  @override
-  String get journalGenMilestoneSeparator => '、';
-
-  @override
-  String journalGenDifficultyCaption(int difficulty, String km, int elevation) {
-    return '难度 $difficulty/5 · $km 公里 · 爬升 $elevation 米。';
-  }
-
-  @override
-  String journalGenFallbackQuote(int days, String theme) {
-    return '$days 天 · $theme，值得慢慢走。';
-  }
-
-  @override
-  String journalGenFieldAtlasDay(String distance) {
-    return '行迹路线 · $distance';
-  }
-
-  @override
-  String get journalGenNightEdition => 'NIGHT EDITION · 夜间特刊';
-
-  @override
-  String get journalGenTravelEssay => 'TRAVEL ESSAY · 旅途随笔';
-
-  @override
-  String journalGenTimelineDay(String day, String date) {
-    return '第 $day 天 · $date';
-  }
-
-  @override
-  String get journalTplRouteGuide => '路线导览版';
-
-  @override
-  String get journalTplRouteGuideDesc => '路线图 + 双图 + 看点提示';
-
-  @override
-  String get journalTplFieldAtlas => '田野手绘志';
-
-  @override
-  String get journalTplFieldAtlasDesc => '大地图 + 1图 + 时刻日程';
-
-  @override
-  String get journalTplEditorial => '杂志双栏画报';
-
-  @override
-  String get journalTplEditorialDesc => '大画幅 + 长随笔 · 无贴纸';
-
-  @override
-  String get journalTplGallery => '极简画廊三联';
-
-  @override
-  String get journalTplGalleryDesc => '3图留白网格 · 极简短句';
-
-  @override
-  String get journalTplFilm => '暗房35mm胶片';
-
-  @override
-  String get journalTplFilmDesc => '暗黑底片 + 3连胶卷 + 票根';
-
-  @override
-  String get journalTplPostcard => '航空明信片';
-
-  @override
-  String get journalTplPostcardDesc => '邮票明信片 + 牛皮纸短札';
-
-  @override
-  String get journalTplPolaroid => '拍立得拼贴';
-
-  @override
-  String get journalTplPolaroidDesc => '3图错落 + 便利贴 + 小星星';
-
-  @override
-  String get journalTplQuad => '四格照片墙';
-
-  @override
-  String get journalTplQuadDesc => '4图混搭框 + 车票 + 涂鸦';
-
-  @override
-  String get journalTplTimeline => '慢时光日程本';
-
-  @override
-  String get journalTplTimelineDesc => '时间轴 + 双图 + 随手批注';
-
-  @override
-  String get journalMix1p => '1图·长文画报';
-
-  @override
-  String get journalMix1pDesc => '单张主图配刊物长随笔';
-
-  @override
-  String get journalMix2p => '2图·路线攻略';
-
-  @override
-  String get journalMix2pDesc => '手绘地图配双图与看点';
-
-  @override
-  String get journalMix3p => '3图·轻便签风';
-
-  @override
-  String get journalMix3pDesc => '三图拼贴配便签与车票';
-
-  @override
-  String get journalMix4p => '4图·四格照片墙';
-
-  @override
-  String get journalMix4pDesc => '四张同程瞬间搭精简短句';
-
-  @override
-  String get journalVarMintJournal => '浅青手账';
-
-  @override
-  String get journalVarKraftRetro => '牛皮复古';
-
-  @override
-  String get journalVarSageGuide => '松绿导览';
-
-  @override
-  String get journalVarSageAtlas => '松绿图志';
-
-  @override
-  String get journalVarCreamMirror => '暖米镜像';
-
-  @override
-  String get journalVarNewsNotes => '报刊手记';
-
-  @override
-  String get journalVarNewsDay => '报刊白昼';
-
-  @override
-  String get journalVarDarkIssue => '暗夜特刊';
-
-  @override
-  String get journalVarLinenGrid => '素白方格';
-
-  @override
-  String get journalVarWhiteGallery => '素白展陈';
-
-  @override
-  String get journalVarDarkGallery => '暗黑画廊';
-
-  @override
-  String get journalVarNewsInstant => '暖纸拍立得';
-
-  @override
-  String get journalVarDarkRoom => '暗房黑底';
-
-  @override
-  String get journalVarKraftProof => '牛皮小样';
-
-  @override
-  String get journalVarWhitePrint => '素白印相';
-
-  @override
-  String get journalVarKraftAir => '牛皮航空';
-
-  @override
-  String get journalVarCreamMail => '暖米邮札';
-
-  @override
-  String get journalVarMintBreeze => '浅青海风';
-
-  @override
-  String get journalVarCreamCollage => '暖米拼贴';
-
-  @override
-  String get journalVarMintMirror => '浅青镜像';
-
-  @override
-  String get journalVarKraftMail => '牛皮邮札';
-
-  @override
-  String get journalVarCreamQuad => '暖米四格';
-
-  @override
-  String get journalVarDarkWall => '暗房胶片墙';
-
-  @override
-  String get journalVarSageMix => '松绿混搭';
-
-  @override
-  String get journalVarMintSchedule => '浅青日程';
-
-  @override
-  String get journalVarCreamSymmetry => '暖米对称';
-
-  @override
-  String get journalVarNewsDocumentary => '报刊纪实';
-
-  @override
-  String get journalPaperMintDots => '薄荷点阵';
-
-  @override
-  String get journalPaperCreamDots => '暖米点阵';
-
-  @override
-  String get journalPaperKraftDots => '牛皮点阵';
-
-  @override
-  String get journalPaperLinenGrid => '亚麻方格';
-
-  @override
-  String get journalPaperDarkFilm => '暗房黑';
-
-  @override
-  String get journalPaperSageMatte => '鼠尾草';
-
-  @override
-  String get journalPaperNewsprint => '旧报纸';
-
-  @override
-  String get journalPaperParchmentMap => '羊皮地图';
-
-  @override
-  String get journalPaperCyanotypeStar => '蓝晒星夜';
-
-  @override
-  String get journalPaperSakuraLetter => '樱花信笺';
-
-  @override
-  String get journalFontHandwriting => '手写';
-
-  @override
-  String get journalFontLiterary => '文学';
-
-  @override
-  String get journalFontPlayful => '童趣';
-
-  @override
-  String get journalFontRetro => '复古';
-
-  @override
-  String get journalFramePolaroid => '拍立得';
-
-  @override
-  String get journalFrameWashiTape => '和纸胶带';
-
-  @override
-  String get journalFrameRoundClip => '圆形裁切';
-
-  @override
-  String get journalFrameDieCut => '模切白边';
-
-  @override
-  String get journalFrameFilmStrip => '电影胶片';
-
-  @override
-  String get journalFramePostcard => '航空明信片';
-
-  @override
-  String get journalFrameEditorialMat => '杂志衬边';
-
-  @override
-  String get journalTapeYellowDots => '黄点胶带';
-
-  @override
-  String get journalTapeBlueStripes => '蓝条纹';
-
-  @override
-  String get journalTapeSageKraft => '鼠尾草';
-
-  @override
-  String get journalTapeCrimsonGingham => '红格纹';
-
-  @override
-  String get journalDoodleHeart => '爱心';
-
-  @override
-  String get journalDoodleStar => '星星';
-
-  @override
-  String get journalDoodleArrow => '箭头';
-
-  @override
-  String get journalDoodleCompass => '指南针';
-
-  @override
-  String get journalDoodleSpark => '闪光';
-
-  @override
-  String get journalDoodlePin => '定位';
-
-  @override
-  String get journalDoodleWaxSeal => '火漆印';
-
-  @override
-  String get journalDoodleBoardingPass => '登机牌';
-
-  @override
-  String get journalDoodleDaisy => '雏菊';
-
-  @override
-  String get journalDoodlePostPigeon => '信鸽';
-
-  @override
-  String get journalDoodleStarOrbit => '星轨';
-
-  @override
-  String get journalExportPng => '导出当前页';
-
-  @override
-  String get journalBrushWidthFine => '细';
-
-  @override
-  String get journalBrushWidthMedium => '中';
-
-  @override
-  String get journalBrushWidthBold => '粗';
 
   @override
   String get tabArchive => '足迹';
@@ -3897,6 +3327,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mapRegionJapan => '日本';
 
   @override
+  String get mapRegionAsia => '亚洲';
+
+  @override
   String get mapRegionNorthAmerica => '北美';
 
   @override
@@ -4005,18 +3438,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get motionOverlayPartySettle => '结伴合影';
-
-  @override
-  String get exploreGlobeLightingLabel => '昼夜模式';
-
-  @override
-  String get exploreGlobeLightingDay => '日间';
-
-  @override
-  String get exploreGlobeLightingFusion => '融合';
-
-  @override
-  String get exploreGlobeLightingNight => '夜间';
 
   @override
   String get exploreGlobeBackToGlobal => '回到全球';
@@ -4865,7 +4286,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get roamSettlementAgain => '再漫游一次';
 
   @override
-  String get roamSettlementViewJournal => '查看手账';
+  String get roamSettlementViewJournal => '查看日记';
 
   @override
   String get roamSettlementBackHome => '返回首页';
@@ -4909,6 +4330,230 @@ class AppLocalizationsZh extends AppLocalizations {
   String roamSettlementPosterFocus(int minutes) {
     return '专注 $minutes 分钟';
   }
+
+  @override
+  String get journalSectionDiary => '日记';
+
+  @override
+  String get journalSectionPostcards => '明信片';
+
+  @override
+  String journalSectionDiaryCount(int count) {
+    return '日记 $count';
+  }
+
+  @override
+  String journalSectionPostcardsCount(int count) {
+    return '明信片 $count';
+  }
+
+  @override
+  String get journalStudioUnavailable => '手账创作台已下线，奖励暂不可用';
+
+  @override
+  String get journalDiaryModeTimeline => '时间流';
+
+  @override
+  String get journalDiaryModeCalendar => '日历';
+
+  @override
+  String journalDiaryOpenAria(String title) {
+    return '打开日记：$title';
+  }
+
+  @override
+  String get journalDiaryEmptyTitle => '第一页，还空着';
+
+  @override
+  String get journalDiaryEmptyBody => '完成一次徒步或漫游后，这里会自动收下一篇日记。';
+
+  @override
+  String get journalDiaryEmptyCta => '去走一段路';
+
+  @override
+  String journalDiaryMonthCount(int year, int count) {
+    return '$year · $count 篇';
+  }
+
+  @override
+  String journalDiaryDateCount(int count) {
+    return '$count 篇';
+  }
+
+  @override
+  String get journalDiaryCalendarLegendEntry => '有日记';
+
+  @override
+  String get journalDiaryCalendarLegendMulti => '多篇';
+
+  @override
+  String get journalDiaryCalendarLegendToday => '今天';
+
+  @override
+  String get journalDiaryBackToThisMonth => '回本月';
+
+  @override
+  String get journalDiaryLatestOne => '最近一篇';
+
+  @override
+  String journalDiaryAllCount(int count) {
+    return '全部 $count 篇';
+  }
+
+  @override
+  String get journalDiaryCollapse => '收起';
+
+  @override
+  String get journalDiaryCalendarMonthHeading => '这个月';
+
+  @override
+  String get journalDiaryCalendarEmpty => '这个月还没有日记。';
+
+  @override
+  String journalDiaryCalendarSelectedHead(int month, int day, int count) {
+    return '$month 月 $day 日 · $count 篇';
+  }
+
+  @override
+  String journalDiaryCalendarDayAria(int month, int day, int count) {
+    return '$month 月 $day 日，$count 篇日记';
+  }
+
+  @override
+  String journalDiaryCalendarDayAriaNone(int month, int day) {
+    return '$month 月 $day 日，无日记';
+  }
+
+  @override
+  String journalDiaryPageOfTotal(int index, int total) {
+    return '第 $index 篇 / 共 $total 篇';
+  }
+
+  @override
+  String get journalDiaryPrevAria => '上一篇';
+
+  @override
+  String get journalDiaryNextAria => '下一篇';
+
+  @override
+  String journalDiaryVisitOrdinal(int n) {
+    return '第 $n 次来';
+  }
+
+  @override
+  String get journalDiaryKindHike => '徒步';
+
+  @override
+  String get journalDiaryKindRoam => '漫游';
+
+  @override
+  String get journalDiaryPassBy => '路过';
+
+  @override
+  String get journalDiaryEncounterHeading => '那天遇见';
+
+  @override
+  String get journalDiarySourceNote => '这页由这次行程自动整理，图片为沿途示意图。';
+
+  @override
+  String journalDiaryDurationHoursMinutes(int hours, int minutes) {
+    return '$hours 小时 $minutes 分';
+  }
+
+  @override
+  String journalDiaryDurationMinutes(int minutes) {
+    return '$minutes 分钟';
+  }
+
+  @override
+  String journalDiaryDistanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String journalDiaryElevationApprox(int meters) {
+    return '海拔约 $meters m';
+  }
+
+  @override
+  String get journalDiaryInfoTitle => '关于这页内容';
+
+  @override
+  String get journalDiaryInfoSubtitle => '这页由这次行程自动整理，不能编辑。';
+
+  @override
+  String get journalDiaryInfoFactsTitle => '行程数据';
+
+  @override
+  String get journalDiaryInfoFactsBody => '时间、里程、时长与海拔来自你完成的这次徒步或漫游，不会编造。';
+
+  @override
+  String get journalDiaryInfoTextTitle => '文字';
+
+  @override
+  String get journalDiaryInfoTextBody => '由路线叙事或漫游路过句自动拼成；一次行程里的全部片段会收进同一篇日记。';
+
+  @override
+  String get journalDiaryInfoImageTitle => '图片';
+
+  @override
+  String get journalDiaryInfoImageBody => '标为“沿途示意图”的图片来自路线素材，不是手机相册里的实拍。';
+
+  @override
+  String get journalDiaryInfoReadonlyTitle => '不能编辑';
+
+  @override
+  String get journalDiaryInfoReadonlyBody => '这页不提供编辑、补写或删改入口；切换语言后，文字会自动更新。';
+
+  @override
+  String get journalPostcardIntro => '每完成一次徒步，收 1 张行程明信片；漫游每路过一处，收 1 张路过明信片。';
+
+  @override
+  String journalPostcardFilterAll(int count) {
+    return '全部 $count';
+  }
+
+  @override
+  String journalPostcardFilterTrip(int count) {
+    return '行程 $count';
+  }
+
+  @override
+  String journalPostcardFilterEncounter(int count) {
+    return '路过 $count';
+  }
+
+  @override
+  String get journalPostcardEmpty => '还没有明信片。\n完成一次徒步或漫游后会自动收下。';
+
+  @override
+  String get journalPostcardDetailTitle => '明信片';
+
+  @override
+  String journalPostcardOpenAria(String title) {
+    return '打开明信片：$title';
+  }
+
+  @override
+  String get journalPostcardFlipAria => '翻转明信片';
+
+  @override
+  String get journalPostcardFlipToBack => '翻到背面';
+
+  @override
+  String get journalPostcardFlipToFront => '翻回正面';
+
+  @override
+  String get journalPostcardStampTrip => '行程';
+
+  @override
+  String get journalPostcardStampPassBy => '路过';
+
+  @override
+  String get journalPostcardToLabel => 'To';
+
+  @override
+  String get journalPostcardToSelf => '未来的自己';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -4957,9 +4602,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get tabJournal => '旅記';
 
   @override
-  String get journalHubTitle => '拾光旅記';
-
-  @override
   String journalSectionPages(int count) {
     return '手帳本 ($count)';
   }
@@ -4968,215 +4610,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get journalSectionAchievements => '成就';
 
   @override
-  String get journalCreate => '創作';
-
-  @override
-  String get journalContinueDraft => '繼續草稿';
-
-  @override
-  String get journalNewPage => '新建一頁';
-
-  @override
-  String get journalEditPage => '編輯此頁';
-
-  @override
-  String get journalDeletePage => '刪除當前頁';
-
-  @override
-  String get journalDeletePageTitle => '刪除這頁手帳？';
-
-  @override
-  String get journalDeletePageMessage => '刪除後無法復原，已獲得的成就與創作累計會保留。';
-
-  @override
-  String get journalSaving => '儲存中';
-
-  @override
-  String get journalSave => '儲存';
-
-  @override
-  String get journalSaved => '已收錄至總手帳本';
-
-  @override
-  String get journalSaveFailed => '儲存失敗，請重試';
-
-  @override
-  String get journalDraftSaveFailed => '草稿儲存失敗，請檢查儲存空間';
-
-  @override
-  String get journalDiscardTitle => '放棄未儲存的修改？';
-
-  @override
-  String get journalDiscardMessage => '離開前可以先儲存到總手帳本；放棄後仍保留自動草稿直到下次儲存。';
-
-  @override
-  String get journalDiscard => '放棄修改';
-
-  @override
-  String get journalContinueEditing => '繼續編輯';
-
-  @override
-  String get journalUndo => '復原';
-
-  @override
-  String get journalRedo => '重做';
-
-  @override
-  String get journalNoPages => '還沒有已儲存的手帳頁';
-
-  @override
-  String journalPageCounter(int current, int total) {
-    return '$current / $total';
-  }
-
-  @override
-  String get journalPreviousPage => '上一頁';
-
-  @override
-  String get journalNextPage => '下一頁';
-
-  @override
   String get journalToolTrip => '旅途';
 
   @override
-  String get journalToolTemplate => '換版';
-
-  @override
-  String get journalToolSticker => '圖貼';
-
-  @override
-  String get journalToolFrame => '相框';
-
-  @override
-  String get journalToolBrush => '畫筆';
-
-  @override
-  String get journalToolStyle => '樣式';
-
-  @override
-  String get journalSelectRoute => '選擇旅途';
-
-  @override
-  String get journalRoutePending => '待出發';
-
-  @override
-  String get journalRemix => '隨機整理';
-
-  @override
-  String get journalSameLayoutCycle => '同版換風';
-
-  @override
-  String journalStyleVariantCount(int current) {
-    return '樣式 $current/3';
-  }
-
-  @override
-  String get journalGenreMapGuide => '導覽地圖';
-
-  @override
-  String get journalGenreEditorial => '雜誌極簡';
-
-  @override
-  String get journalGenreFilm => '膠片復古';
-
-  @override
-  String get journalGenreScrapbook => '手帳拼貼';
-
-  @override
-  String journalPhotoCountUnit(int count) {
-    return '$count圖';
-  }
-
-  @override
-  String get journalHasMapBadge => '地圖';
-
-  @override
-  String get journalPaper => '紙張';
-
-  @override
-  String get journalFrame => '相框';
-
-  @override
-  String get journalRotateLeft => '向左旋轉';
-
-  @override
-  String get journalRotateRight => '向右旋轉';
-
-  @override
-  String get journalLayerUp => '圖層上移';
-
-  @override
-  String get journalLayerDown => '圖層下移';
-
-  @override
-  String get journalDeleteElement => '刪除元素';
-
-  @override
-  String get journalEditText => '編輯文字';
-
-  @override
-  String get journalTextTitle => '標題';
-
-  @override
-  String get journalTextSubtitle => '副標題';
-
-  @override
-  String get journalTextBody => '正文';
-
-  @override
-  String get journalTextCaption => '文字內容';
-
-  @override
-  String get journalTextMeta => '小字 / 時間地點';
-
-  @override
-  String get journalHeading => '標題';
-
-  @override
-  String get journalOk => '完成';
-
-  @override
-  String get journalBrushPen => '普通筆';
-
-  @override
-  String get journalBrushHighlighter => '螢光筆';
-
-  @override
-  String get journalBrushUndo => '復原上一筆';
-
-  @override
-  String get journalBrushClear => '清空筆跡';
-
-  @override
-  String get journalPhotos => '路線圖片';
-
-  @override
-  String get journalRouteImageHint => '以下為路線資料圖片，不是本次實拍';
-
-  @override
-  String get journalReplacePhoto => '替換照片';
-
-  @override
-  String get journalAddPhoto => '新增照片';
-
-  @override
-  String get journalLockedReward => '領取對應成就後解鎖';
-
-  @override
-  String journalLockedRewardCondition(String title, String condition) {
-    return '「$title」領取後解鎖：$condition';
-  }
-
-  @override
-  String get journalLoadingRoutes => '正在載入路線…';
-
-  @override
   String get journalLoadFailed => '旅記載入失敗';
-
-  @override
-  String journalCorruptedPages(int count) {
-    return '有 $count 頁資料損壞，已暫時跳過';
-  }
 
   @override
   String get journalAchDomainFocus => '專注深度與時長';
@@ -5359,368 +4796,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get journalAchTenPhotosDesc => '當前手帳頁中累計收錄 10 張照片';
-
-  @override
-  String get journalExportBook => '匯出整本長圖';
-
-  @override
-  String get journalExportSuccess => '手帳圖片已儲存';
-
-  @override
-  String get journalExportFailed => '匯出失敗，請重試';
-
-  @override
-  String get journalExporting => '正在匯出…';
-
-  @override
-  String get journalBookExportTitle => '拾光旅行總手帳本';
-
-  @override
-  String journalBookExportSubtitle(int count) {
-    return '共 $count 篇旅途記錄';
-  }
-
-  @override
-  String get journalGenHighlightsTitle => '看點';
-
-  @override
-  String get journalGenHike => '健行';
-
-  @override
-  String get journalGenSlowNote => '注意補給，慢慢走～';
-
-  @override
-  String journalGenWeatherSlowNote(String weather) {
-    return '$weather，慢慢走～';
-  }
-
-  @override
-  String journalGenRouteDistance(String km, int elevation) {
-    return '$km 公里 · $elevation 公尺爬升';
-  }
-
-  @override
-  String journalGenBestSeason(String season) {
-    return '最佳季節：$season';
-  }
-
-  @override
-  String journalGenTotalDistance(String km, int elevation) {
-    return '全程 $km 公里，累計爬升 $elevation 公尺';
-  }
-
-  @override
-  String journalGenViaMilestones(String milestones) {
-    return '途經$milestones';
-  }
-
-  @override
-  String get journalGenMilestoneSeparator => '、';
-
-  @override
-  String journalGenDifficultyCaption(int difficulty, String km, int elevation) {
-    return '難度 $difficulty/5 · $km 公里 · 爬升 $elevation 公尺。';
-  }
-
-  @override
-  String journalGenFallbackQuote(int days, String theme) {
-    return '$days 天 · $theme，值得慢慢走。';
-  }
-
-  @override
-  String journalGenFieldAtlasDay(String distance) {
-    return '行跡路線 · $distance';
-  }
-
-  @override
-  String get journalGenNightEdition => 'NIGHT EDITION · 夜間特刊';
-
-  @override
-  String get journalGenTravelEssay => 'TRAVEL ESSAY · 旅途隨筆';
-
-  @override
-  String journalGenTimelineDay(String day, String date) {
-    return '第 $day 天 · $date';
-  }
-
-  @override
-  String get journalTplRouteGuide => '路線導覽版';
-
-  @override
-  String get journalTplRouteGuideDesc => '路線圖＋雙圖＋看點提示';
-
-  @override
-  String get journalTplFieldAtlas => '田野手繪誌';
-
-  @override
-  String get journalTplFieldAtlasDesc => '大地圖＋1圖＋時刻日程';
-
-  @override
-  String get journalTplEditorial => '雜誌雙欄畫報';
-
-  @override
-  String get journalTplEditorialDesc => '大畫幅＋長隨筆 · 無貼紙';
-
-  @override
-  String get journalTplGallery => '極簡畫廊三聯';
-
-  @override
-  String get journalTplGalleryDesc => '3圖留白網格 · 極簡短句';
-
-  @override
-  String get journalTplFilm => '暗房35mm底片';
-
-  @override
-  String get journalTplFilmDesc => '暗黑底片＋3連膠卷＋票根';
-
-  @override
-  String get journalTplPostcard => '航空明信片';
-
-  @override
-  String get journalTplPostcardDesc => '郵票明信片＋牛皮紙短札';
-
-  @override
-  String get journalTplPolaroid => '拍立得拼貼';
-
-  @override
-  String get journalTplPolaroidDesc => '3圖錯落＋便利貼＋小星星';
-
-  @override
-  String get journalTplQuad => '四格照片牆';
-
-  @override
-  String get journalTplQuadDesc => '4圖混搭框＋車票＋塗鴉';
-
-  @override
-  String get journalTplTimeline => '慢時光日程本';
-
-  @override
-  String get journalTplTimelineDesc => '時間軸＋雙圖＋隨手批註';
-
-  @override
-  String get journalMix1p => '1圖·長文畫報';
-
-  @override
-  String get journalMix1pDesc => '單張主圖配刊物長隨筆';
-
-  @override
-  String get journalMix2p => '2圖·路線攻略';
-
-  @override
-  String get journalMix2pDesc => '手繪地圖配雙圖與看點';
-
-  @override
-  String get journalMix3p => '3圖·輕便簽風';
-
-  @override
-  String get journalMix3pDesc => '三圖拼貼配便簽與車票';
-
-  @override
-  String get journalMix4p => '4圖·四格照片牆';
-
-  @override
-  String get journalMix4pDesc => '四張同程瞬間搭精簡短句';
-
-  @override
-  String get journalVarMintJournal => '淺青手帳';
-
-  @override
-  String get journalVarKraftRetro => '牛皮復古';
-
-  @override
-  String get journalVarSageGuide => '松綠導覽';
-
-  @override
-  String get journalVarSageAtlas => '松綠圖誌';
-
-  @override
-  String get journalVarCreamMirror => '暖米鏡像';
-
-  @override
-  String get journalVarNewsNotes => '報刊手記';
-
-  @override
-  String get journalVarNewsDay => '報刊白晝';
-
-  @override
-  String get journalVarDarkIssue => '暗夜特刊';
-
-  @override
-  String get journalVarLinenGrid => '素白方格';
-
-  @override
-  String get journalVarWhiteGallery => '素白展陳';
-
-  @override
-  String get journalVarDarkGallery => '暗黑畫廊';
-
-  @override
-  String get journalVarNewsInstant => '暖紙拍立得';
-
-  @override
-  String get journalVarDarkRoom => '暗房黑底';
-
-  @override
-  String get journalVarKraftProof => '牛皮小樣';
-
-  @override
-  String get journalVarWhitePrint => '素白印相';
-
-  @override
-  String get journalVarKraftAir => '牛皮航空';
-
-  @override
-  String get journalVarCreamMail => '暖米郵札';
-
-  @override
-  String get journalVarMintBreeze => '淺青海風';
-
-  @override
-  String get journalVarCreamCollage => '暖米拼貼';
-
-  @override
-  String get journalVarMintMirror => '淺青鏡像';
-
-  @override
-  String get journalVarKraftMail => '牛皮郵札';
-
-  @override
-  String get journalVarCreamQuad => '暖米四格';
-
-  @override
-  String get journalVarDarkWall => '暗房膠片牆';
-
-  @override
-  String get journalVarSageMix => '松綠混搭';
-
-  @override
-  String get journalVarMintSchedule => '淺青日程';
-
-  @override
-  String get journalVarCreamSymmetry => '暖米對稱';
-
-  @override
-  String get journalVarNewsDocumentary => '報刊紀實';
-
-  @override
-  String get journalPaperMintDots => '薄荷點陣';
-
-  @override
-  String get journalPaperCreamDots => '暖米點陣';
-
-  @override
-  String get journalPaperKraftDots => '牛皮點陣';
-
-  @override
-  String get journalPaperLinenGrid => '亞麻方格';
-
-  @override
-  String get journalPaperDarkFilm => '暗房黑';
-
-  @override
-  String get journalPaperSageMatte => '鼠尾草';
-
-  @override
-  String get journalPaperNewsprint => '舊報紙';
-
-  @override
-  String get journalPaperParchmentMap => '羊皮地圖';
-
-  @override
-  String get journalPaperCyanotypeStar => '藍曬星夜';
-
-  @override
-  String get journalPaperSakuraLetter => '櫻花信箋';
-
-  @override
-  String get journalFontHandwriting => '手寫';
-
-  @override
-  String get journalFontLiterary => '文學';
-
-  @override
-  String get journalFontPlayful => '童趣';
-
-  @override
-  String get journalFontRetro => '復古';
-
-  @override
-  String get journalFramePolaroid => '拍立得';
-
-  @override
-  String get journalFrameWashiTape => '和紙膠帶';
-
-  @override
-  String get journalFrameRoundClip => '圓形裁切';
-
-  @override
-  String get journalFrameDieCut => '模切白邊';
-
-  @override
-  String get journalFrameFilmStrip => '電影膠片';
-
-  @override
-  String get journalFramePostcard => '航空明信片';
-
-  @override
-  String get journalFrameEditorialMat => '雜誌襯邊';
-
-  @override
-  String get journalTapeYellowDots => '黃點膠帶';
-
-  @override
-  String get journalTapeBlueStripes => '藍條紋';
-
-  @override
-  String get journalTapeSageKraft => '鼠尾草';
-
-  @override
-  String get journalTapeCrimsonGingham => '紅格紋';
-
-  @override
-  String get journalDoodleHeart => '愛心';
-
-  @override
-  String get journalDoodleStar => '星星';
-
-  @override
-  String get journalDoodleArrow => '箭頭';
-
-  @override
-  String get journalDoodleCompass => '指南針';
-
-  @override
-  String get journalDoodleSpark => '閃光';
-
-  @override
-  String get journalDoodlePin => '定位';
-
-  @override
-  String get journalDoodleWaxSeal => '火漆印';
-
-  @override
-  String get journalDoodleBoardingPass => '登機牌';
-
-  @override
-  String get journalDoodleDaisy => '雛菊';
-
-  @override
-  String get journalDoodlePostPigeon => '信鴿';
-
-  @override
-  String get journalDoodleStarOrbit => '星軌';
-
-  @override
-  String get journalExportPng => '匯出當前頁';
-
-  @override
-  String get journalBrushWidthFine => '細';
-
-  @override
-  String get journalBrushWidthMedium => '中';
-
-  @override
-  String get journalBrushWidthBold => '粗';
 
   @override
   String get tabArchive => '足跡';
@@ -8804,6 +7879,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mapRegionJapan => '日本';
 
   @override
+  String get mapRegionAsia => '亞洲';
+
+  @override
   String get mapRegionNorthAmerica => '北美';
 
   @override
@@ -8912,18 +7990,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get motionOverlayPartySettle => '結伴合影';
-
-  @override
-  String get exploreGlobeLightingLabel => '晝夜模式';
-
-  @override
-  String get exploreGlobeLightingDay => '日間';
-
-  @override
-  String get exploreGlobeLightingFusion => '融合';
-
-  @override
-  String get exploreGlobeLightingNight => '夜間';
 
   @override
   String get exploreGlobeBackToGlobal => '回到全球';
@@ -9772,7 +8838,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get roamSettlementAgain => '再漫遊一次';
 
   @override
-  String get roamSettlementViewJournal => '查看手帳';
+  String get roamSettlementViewJournal => '查看日記';
 
   @override
   String get roamSettlementBackHome => '返回首頁';
@@ -9816,6 +8882,230 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String roamSettlementPosterFocus(int minutes) {
     return '專注 $minutes 分鐘';
   }
+
+  @override
+  String get journalSectionDiary => '日記';
+
+  @override
+  String get journalSectionPostcards => '明信片';
+
+  @override
+  String journalSectionDiaryCount(int count) {
+    return '日記 $count';
+  }
+
+  @override
+  String journalSectionPostcardsCount(int count) {
+    return '明信片 $count';
+  }
+
+  @override
+  String get journalStudioUnavailable => '手帳創作台已下線，獎勵暫不可用';
+
+  @override
+  String get journalDiaryModeTimeline => '時間流';
+
+  @override
+  String get journalDiaryModeCalendar => '日曆';
+
+  @override
+  String journalDiaryOpenAria(String title) {
+    return '開啟日記：$title';
+  }
+
+  @override
+  String get journalDiaryEmptyTitle => '第一頁，還空著';
+
+  @override
+  String get journalDiaryEmptyBody => '完成一次徒步或漫遊後，這裡會自動收下一篇日記。';
+
+  @override
+  String get journalDiaryEmptyCta => '去走一段路';
+
+  @override
+  String journalDiaryMonthCount(int year, int count) {
+    return '$year · $count 篇';
+  }
+
+  @override
+  String journalDiaryDateCount(int count) {
+    return '$count 篇';
+  }
+
+  @override
+  String get journalDiaryCalendarLegendEntry => '有日記';
+
+  @override
+  String get journalDiaryCalendarLegendMulti => '多篇';
+
+  @override
+  String get journalDiaryCalendarLegendToday => '今天';
+
+  @override
+  String get journalDiaryBackToThisMonth => '回本月';
+
+  @override
+  String get journalDiaryLatestOne => '最近一篇';
+
+  @override
+  String journalDiaryAllCount(int count) {
+    return '全部 $count 篇';
+  }
+
+  @override
+  String get journalDiaryCollapse => '收合';
+
+  @override
+  String get journalDiaryCalendarMonthHeading => '本月';
+
+  @override
+  String get journalDiaryCalendarEmpty => '這個月還沒有日記。';
+
+  @override
+  String journalDiaryCalendarSelectedHead(int month, int day, int count) {
+    return '$month 月 $day 日 · $count 篇';
+  }
+
+  @override
+  String journalDiaryCalendarDayAria(int month, int day, int count) {
+    return '$month 月 $day 日，$count 篇日記';
+  }
+
+  @override
+  String journalDiaryCalendarDayAriaNone(int month, int day) {
+    return '$month 月 $day 日，無日記';
+  }
+
+  @override
+  String journalDiaryPageOfTotal(int index, int total) {
+    return '第 $index 篇 / 共 $total 篇';
+  }
+
+  @override
+  String get journalDiaryPrevAria => '上一篇';
+
+  @override
+  String get journalDiaryNextAria => '下一篇';
+
+  @override
+  String journalDiaryVisitOrdinal(int n) {
+    return '第 $n 次來';
+  }
+
+  @override
+  String get journalDiaryKindHike => '徒步';
+
+  @override
+  String get journalDiaryKindRoam => '漫遊';
+
+  @override
+  String get journalDiaryPassBy => '路過';
+
+  @override
+  String get journalDiaryEncounterHeading => '那天遇見';
+
+  @override
+  String get journalDiarySourceNote => '這頁由這次行程自動整理，圖片為沿途示意圖。';
+
+  @override
+  String journalDiaryDurationHoursMinutes(int hours, int minutes) {
+    return '$hours 小時 $minutes 分';
+  }
+
+  @override
+  String journalDiaryDurationMinutes(int minutes) {
+    return '$minutes 分鐘';
+  }
+
+  @override
+  String journalDiaryDistanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String journalDiaryElevationApprox(int meters) {
+    return '海拔約 $meters m';
+  }
+
+  @override
+  String get journalDiaryInfoTitle => '關於這頁內容';
+
+  @override
+  String get journalDiaryInfoSubtitle => '這頁由這次行程自動整理，不能編輯。';
+
+  @override
+  String get journalDiaryInfoFactsTitle => '行程資料';
+
+  @override
+  String get journalDiaryInfoFactsBody => '時間、里程、時長與海拔來自你完成的這次徒步或漫遊，不會編造。';
+
+  @override
+  String get journalDiaryInfoTextTitle => '文字';
+
+  @override
+  String get journalDiaryInfoTextBody => '由路線敘事或漫遊路過句自動拼成；一次行程裡的全部片段會收進同一篇日記。';
+
+  @override
+  String get journalDiaryInfoImageTitle => '圖片';
+
+  @override
+  String get journalDiaryInfoImageBody => '標為「沿途示意圖」的圖片來自路線素材，不是手機相簿裡的實拍。';
+
+  @override
+  String get journalDiaryInfoReadonlyTitle => '不能編輯';
+
+  @override
+  String get journalDiaryInfoReadonlyBody => '這頁不提供編輯、補寫或刪改入口；切換語言後，文字會自動更新。';
+
+  @override
+  String get journalPostcardIntro => '每完成一次徒步，收 1 張行程明信片；漫遊每路過一處，收 1 張路過明信片。';
+
+  @override
+  String journalPostcardFilterAll(int count) {
+    return '全部 $count';
+  }
+
+  @override
+  String journalPostcardFilterTrip(int count) {
+    return '行程 $count';
+  }
+
+  @override
+  String journalPostcardFilterEncounter(int count) {
+    return '路過 $count';
+  }
+
+  @override
+  String get journalPostcardEmpty => '還沒有明信片。\n完成一次徒步或漫遊後會自動收下。';
+
+  @override
+  String get journalPostcardDetailTitle => '明信片';
+
+  @override
+  String journalPostcardOpenAria(String title) {
+    return '開啟明信片：$title';
+  }
+
+  @override
+  String get journalPostcardFlipAria => '翻轉明信片';
+
+  @override
+  String get journalPostcardFlipToBack => '翻到背面';
+
+  @override
+  String get journalPostcardFlipToFront => '翻回正面';
+
+  @override
+  String get journalPostcardStampTrip => '行程';
+
+  @override
+  String get journalPostcardStampPassBy => '路過';
+
+  @override
+  String get journalPostcardToLabel => 'To';
+
+  @override
+  String get journalPostcardToSelf => '未來的自己';
 }
 
 /// The translations for Chinese (`zh_XA`).
@@ -9864,9 +9154,6 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get tabJournal => '⟦旅记·⟧';
 
   @override
-  String get journalHubTitle => '⟦拾光旅记·⟧';
-
-  @override
   String journalSectionPages(int count) {
     return '⟦手账本 ($count)·····⟧';
   }
@@ -9875,216 +9162,10 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get journalSectionAchievements => '⟦成就·⟧';
 
   @override
-  String get journalCreate => '⟦创作·⟧';
-
-  @override
-  String get journalContinueDraft => '⟦继续草稿·⟧';
-
-  @override
-  String get journalNewPage => '⟦新建一页·⟧';
-
-  @override
-  String get journalEditPage => '⟦编辑此页·⟧';
-
-  @override
-  String get journalDeletePage => '⟦删除当前页··⟧';
-
-  @override
-  String get journalDeletePageTitle => '⟦删除这页手账？··⟧';
-
-  @override
-  String get journalDeletePageMessage => '⟦删除后无法恢复，已获得的成就与创作累计会保留。········⟧';
-
-  @override
-  String get journalSaving => '⟦保存中·⟧';
-
-  @override
-  String get journalSave => '⟦保存·⟧';
-
-  @override
-  String get journalSaved => '⟦已收录至总手账本···⟧';
-
-  @override
-  String get journalSaveFailed => '⟦保存失败，请重试···⟧';
-
-  @override
-  String get journalDraftSaveFailed => '⟦草稿保存失败，请检查存储空间·····⟧';
-
-  @override
-  String get journalDiscardTitle => '⟦放弃未保存的修改？···⟧';
-
-  @override
-  String get journalDiscardMessage =>
-      '⟦离开前可以先保存到总手账本；放弃后仍保留自动草稿直到下次保存。···········⟧';
-
-  @override
-  String get journalDiscard => '⟦放弃修改·⟧';
-
-  @override
-  String get journalContinueEditing => '⟦继续编辑·⟧';
-
-  @override
-  String get journalUndo => '⟦撤销·⟧';
-
-  @override
-  String get journalRedo => '⟦重做·⟧';
-
-  @override
-  String get journalNoPages => '⟦还没有已保存的手账页····⟧';
-
-  @override
-  String journalPageCounter(int current, int total) {
-    return '⟦$current / $total·······⟧';
-  }
-
-  @override
-  String get journalPreviousPage => '⟦上一页·⟧';
-
-  @override
-  String get journalNextPage => '⟦下一页·⟧';
-
-  @override
   String get journalToolTrip => '⟦旅途·⟧';
 
   @override
-  String get journalToolTemplate => '⟦换版·⟧';
-
-  @override
-  String get journalToolSticker => '⟦图贴·⟧';
-
-  @override
-  String get journalToolFrame => '⟦相框·⟧';
-
-  @override
-  String get journalToolBrush => '⟦画笔·⟧';
-
-  @override
-  String get journalToolStyle => '⟦样式·⟧';
-
-  @override
-  String get journalSelectRoute => '⟦选择旅途·⟧';
-
-  @override
-  String get journalRoutePending => '⟦待出发·⟧';
-
-  @override
-  String get journalRemix => '⟦随机整理·⟧';
-
-  @override
-  String get journalSameLayoutCycle => '⟦同版换风·⟧';
-
-  @override
-  String journalStyleVariantCount(int current) {
-    return '⟦样式 $current/3·····⟧';
-  }
-
-  @override
-  String get journalGenreMapGuide => '⟦导览地图·⟧';
-
-  @override
-  String get journalGenreEditorial => '⟦杂志极简·⟧';
-
-  @override
-  String get journalGenreFilm => '⟦胶片复古·⟧';
-
-  @override
-  String get journalGenreScrapbook => '⟦手账拼贴·⟧';
-
-  @override
-  String journalPhotoCountUnit(int count) {
-    return '⟦$count图···⟧';
-  }
-
-  @override
-  String get journalHasMapBadge => '⟦地图·⟧';
-
-  @override
-  String get journalPaper => '⟦纸张·⟧';
-
-  @override
-  String get journalFrame => '⟦相框·⟧';
-
-  @override
-  String get journalRotateLeft => '⟦向左旋转·⟧';
-
-  @override
-  String get journalRotateRight => '⟦向右旋转·⟧';
-
-  @override
-  String get journalLayerUp => '⟦图层上移·⟧';
-
-  @override
-  String get journalLayerDown => '⟦图层下移·⟧';
-
-  @override
-  String get journalDeleteElement => '⟦删除元素·⟧';
-
-  @override
-  String get journalEditText => '⟦编辑文字·⟧';
-
-  @override
-  String get journalTextTitle => '⟦标题·⟧';
-
-  @override
-  String get journalTextSubtitle => '⟦副标题·⟧';
-
-  @override
-  String get journalTextBody => '⟦正文·⟧';
-
-  @override
-  String get journalTextCaption => '⟦文字内容·⟧';
-
-  @override
-  String get journalTextMeta => '⟦小字 / 时间地点···⟧';
-
-  @override
-  String get journalHeading => '⟦标题·⟧';
-
-  @override
-  String get journalOk => '⟦完成·⟧';
-
-  @override
-  String get journalBrushPen => '⟦普通笔·⟧';
-
-  @override
-  String get journalBrushHighlighter => '⟦荧光笔·⟧';
-
-  @override
-  String get journalBrushUndo => '⟦撤销上一笔··⟧';
-
-  @override
-  String get journalBrushClear => '⟦清空笔迹·⟧';
-
-  @override
-  String get journalPhotos => '⟦路线图片·⟧';
-
-  @override
-  String get journalRouteImageHint => '⟦以下为路线资料图片，不是本次实拍······⟧';
-
-  @override
-  String get journalReplacePhoto => '⟦替换照片·⟧';
-
-  @override
-  String get journalAddPhoto => '⟦添加照片·⟧';
-
-  @override
-  String get journalLockedReward => '⟦领取对应成就后解锁···⟧';
-
-  @override
-  String journalLockedRewardCondition(String title, String condition) {
-    return '⟦「$title」领取后解锁：$condition·········⟧';
-  }
-
-  @override
-  String get journalLoadingRoutes => '⟦正在加载路线…··⟧';
-
-  @override
   String get journalLoadFailed => '⟦旅记加载失败··⟧';
-
-  @override
-  String journalCorruptedPages(int count) {
-    return '⟦有 $count 页数据损坏，已暂时跳过·······⟧';
-  }
 
   @override
   String get journalAchDomainFocus => '⟦专注深度与时长··⟧';
@@ -10267,368 +9348,6 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get journalAchTenPhotosDesc => '⟦当前手账页中累计收录 10 张照片······⟧';
-
-  @override
-  String get journalExportBook => '⟦导出整本长图··⟧';
-
-  @override
-  String get journalExportSuccess => '⟦手账图片已保存··⟧';
-
-  @override
-  String get journalExportFailed => '⟦导出失败，请重试···⟧';
-
-  @override
-  String get journalExporting => '⟦正在导出…··⟧';
-
-  @override
-  String get journalBookExportTitle => '⟦拾光旅行总手账本···⟧';
-
-  @override
-  String journalBookExportSubtitle(int count) {
-    return '⟦共 $count 篇旅途记录·····⟧';
-  }
-
-  @override
-  String get journalGenHighlightsTitle => '⟦看点·⟧';
-
-  @override
-  String get journalGenHike => '⟦徒步·⟧';
-
-  @override
-  String get journalGenSlowNote => '⟦注意补给，慢慢走~···⟧';
-
-  @override
-  String journalGenWeatherSlowNote(String weather) {
-    return '⟦$weather，慢慢走~·····⟧';
-  }
-
-  @override
-  String journalGenRouteDistance(String km, int elevation) {
-    return '⟦$km 公里 · $elevation 米爬升·········⟧';
-  }
-
-  @override
-  String journalGenBestSeason(String season) {
-    return '⟦最佳季节：$season·····⟧';
-  }
-
-  @override
-  String journalGenTotalDistance(String km, int elevation) {
-    return '⟦全程 $km 公里，累计爬升 $elevation 米··········⟧';
-  }
-
-  @override
-  String journalGenViaMilestones(String milestones) {
-    return '⟦途经$milestones·····⟧';
-  }
-
-  @override
-  String get journalGenMilestoneSeparator => '⟦、⟧';
-
-  @override
-  String journalGenDifficultyCaption(int difficulty, String km, int elevation) {
-    return '⟦难度 $difficulty/5 · $km 公里 · 爬升 $elevation 米。················⟧';
-  }
-
-  @override
-  String journalGenFallbackQuote(int days, String theme) {
-    return '⟦$days 天 · $theme，值得慢慢走。·········⟧';
-  }
-
-  @override
-  String journalGenFieldAtlasDay(String distance) {
-    return '⟦行迹路线 · $distance······⟧';
-  }
-
-  @override
-  String get journalGenNightEdition => '⟦ÑÍGHT ÉDÍTÍÓÑ · 夜间特刊·······⟧';
-
-  @override
-  String get journalGenTravelEssay => '⟦TRÁVÉL ÉŠŠÁÝ · 旅途随笔·······⟧';
-
-  @override
-  String journalGenTimelineDay(String day, String date) {
-    return '⟦第 $day 天 · $date······⟧';
-  }
-
-  @override
-  String get journalTplRouteGuide => '⟦路线导览版··⟧';
-
-  @override
-  String get journalTplRouteGuideDesc => '⟦路线图 + 双图 + 看点提示·····⟧';
-
-  @override
-  String get journalTplFieldAtlas => '⟦田野手绘志··⟧';
-
-  @override
-  String get journalTplFieldAtlasDesc => '⟦大地图 + 1图 + 时刻日程·····⟧';
-
-  @override
-  String get journalTplEditorial => '⟦杂志双栏画报··⟧';
-
-  @override
-  String get journalTplEditorialDesc => '⟦大画幅 + 长随笔 · 无贴纸·····⟧';
-
-  @override
-  String get journalTplGallery => '⟦极简画廊三联··⟧';
-
-  @override
-  String get journalTplGalleryDesc => '⟦3图留白网格 · 极简短句·····⟧';
-
-  @override
-  String get journalTplFilm => '⟦暗房35mm胶片···⟧';
-
-  @override
-  String get journalTplFilmDesc => '⟦暗黑底片 + 3连胶卷 + 票根······⟧';
-
-  @override
-  String get journalTplPostcard => '⟦航空明信片··⟧';
-
-  @override
-  String get journalTplPostcardDesc => '⟦邮票明信片 + 牛皮纸短札·····⟧';
-
-  @override
-  String get journalTplPolaroid => '⟦拍立得拼贴··⟧';
-
-  @override
-  String get journalTplPolaroidDesc => '⟦3图错落 + 便利贴 + 小星星······⟧';
-
-  @override
-  String get journalTplQuad => '⟦四格照片墙··⟧';
-
-  @override
-  String get journalTplQuadDesc => '⟦4图混搭框 + 车票 + 涂鸦·····⟧';
-
-  @override
-  String get journalTplTimeline => '⟦慢时光日程本··⟧';
-
-  @override
-  String get journalTplTimelineDesc => '⟦时间轴 + 双图 + 随手批注·····⟧';
-
-  @override
-  String get journalMix1p => '⟦1图·长文画报··⟧';
-
-  @override
-  String get journalMix1pDesc => '⟦单张主图配刊物长随笔····⟧';
-
-  @override
-  String get journalMix2p => '⟦2图·路线攻略··⟧';
-
-  @override
-  String get journalMix2pDesc => '⟦手绘地图配双图与看点····⟧';
-
-  @override
-  String get journalMix3p => '⟦3图·轻便签风··⟧';
-
-  @override
-  String get journalMix3pDesc => '⟦三图拼贴配便签与车票····⟧';
-
-  @override
-  String get journalMix4p => '⟦4图·四格照片墙···⟧';
-
-  @override
-  String get journalMix4pDesc => '⟦四张同程瞬间搭精简短句····⟧';
-
-  @override
-  String get journalVarMintJournal => '⟦浅青手账·⟧';
-
-  @override
-  String get journalVarKraftRetro => '⟦牛皮复古·⟧';
-
-  @override
-  String get journalVarSageGuide => '⟦松绿导览·⟧';
-
-  @override
-  String get journalVarSageAtlas => '⟦松绿图志·⟧';
-
-  @override
-  String get journalVarCreamMirror => '⟦暖米镜像·⟧';
-
-  @override
-  String get journalVarNewsNotes => '⟦报刊手记·⟧';
-
-  @override
-  String get journalVarNewsDay => '⟦报刊白昼·⟧';
-
-  @override
-  String get journalVarDarkIssue => '⟦暗夜特刊·⟧';
-
-  @override
-  String get journalVarLinenGrid => '⟦素白方格·⟧';
-
-  @override
-  String get journalVarWhiteGallery => '⟦素白展陈·⟧';
-
-  @override
-  String get journalVarDarkGallery => '⟦暗黑画廊·⟧';
-
-  @override
-  String get journalVarNewsInstant => '⟦暖纸拍立得··⟧';
-
-  @override
-  String get journalVarDarkRoom => '⟦暗房黑底·⟧';
-
-  @override
-  String get journalVarKraftProof => '⟦牛皮小样·⟧';
-
-  @override
-  String get journalVarWhitePrint => '⟦素白印相·⟧';
-
-  @override
-  String get journalVarKraftAir => '⟦牛皮航空·⟧';
-
-  @override
-  String get journalVarCreamMail => '⟦暖米邮札·⟧';
-
-  @override
-  String get journalVarMintBreeze => '⟦浅青海风·⟧';
-
-  @override
-  String get journalVarCreamCollage => '⟦暖米拼贴·⟧';
-
-  @override
-  String get journalVarMintMirror => '⟦浅青镜像·⟧';
-
-  @override
-  String get journalVarKraftMail => '⟦牛皮邮札·⟧';
-
-  @override
-  String get journalVarCreamQuad => '⟦暖米四格·⟧';
-
-  @override
-  String get journalVarDarkWall => '⟦暗房胶片墙··⟧';
-
-  @override
-  String get journalVarSageMix => '⟦松绿混搭·⟧';
-
-  @override
-  String get journalVarMintSchedule => '⟦浅青日程·⟧';
-
-  @override
-  String get journalVarCreamSymmetry => '⟦暖米对称·⟧';
-
-  @override
-  String get journalVarNewsDocumentary => '⟦报刊纪实·⟧';
-
-  @override
-  String get journalPaperMintDots => '⟦薄荷点阵·⟧';
-
-  @override
-  String get journalPaperCreamDots => '⟦暖米点阵·⟧';
-
-  @override
-  String get journalPaperKraftDots => '⟦牛皮点阵·⟧';
-
-  @override
-  String get journalPaperLinenGrid => '⟦亚麻方格·⟧';
-
-  @override
-  String get journalPaperDarkFilm => '⟦暗房黑·⟧';
-
-  @override
-  String get journalPaperSageMatte => '⟦鼠尾草·⟧';
-
-  @override
-  String get journalPaperNewsprint => '⟦旧报纸·⟧';
-
-  @override
-  String get journalPaperParchmentMap => '⟦羊皮地图·⟧';
-
-  @override
-  String get journalPaperCyanotypeStar => '⟦蓝晒星夜·⟧';
-
-  @override
-  String get journalPaperSakuraLetter => '⟦樱花信笺·⟧';
-
-  @override
-  String get journalFontHandwriting => '⟦手写·⟧';
-
-  @override
-  String get journalFontLiterary => '⟦文学·⟧';
-
-  @override
-  String get journalFontPlayful => '⟦童趣·⟧';
-
-  @override
-  String get journalFontRetro => '⟦复古·⟧';
-
-  @override
-  String get journalFramePolaroid => '⟦拍立得·⟧';
-
-  @override
-  String get journalFrameWashiTape => '⟦和纸胶带·⟧';
-
-  @override
-  String get journalFrameRoundClip => '⟦圆形裁切·⟧';
-
-  @override
-  String get journalFrameDieCut => '⟦模切白边·⟧';
-
-  @override
-  String get journalFrameFilmStrip => '⟦电影胶片·⟧';
-
-  @override
-  String get journalFramePostcard => '⟦航空明信片··⟧';
-
-  @override
-  String get journalFrameEditorialMat => '⟦杂志衬边·⟧';
-
-  @override
-  String get journalTapeYellowDots => '⟦黄点胶带·⟧';
-
-  @override
-  String get journalTapeBlueStripes => '⟦蓝条纹·⟧';
-
-  @override
-  String get journalTapeSageKraft => '⟦鼠尾草·⟧';
-
-  @override
-  String get journalTapeCrimsonGingham => '⟦红格纹·⟧';
-
-  @override
-  String get journalDoodleHeart => '⟦爱心·⟧';
-
-  @override
-  String get journalDoodleStar => '⟦星星·⟧';
-
-  @override
-  String get journalDoodleArrow => '⟦箭头·⟧';
-
-  @override
-  String get journalDoodleCompass => '⟦指南针·⟧';
-
-  @override
-  String get journalDoodleSpark => '⟦闪光·⟧';
-
-  @override
-  String get journalDoodlePin => '⟦定位·⟧';
-
-  @override
-  String get journalDoodleWaxSeal => '⟦火漆印·⟧';
-
-  @override
-  String get journalDoodleBoardingPass => '⟦登机牌·⟧';
-
-  @override
-  String get journalDoodleDaisy => '⟦雏菊·⟧';
-
-  @override
-  String get journalDoodlePostPigeon => '⟦信鸽·⟧';
-
-  @override
-  String get journalDoodleStarOrbit => '⟦星轨·⟧';
-
-  @override
-  String get journalExportPng => '⟦导出当前页··⟧';
-
-  @override
-  String get journalBrushWidthFine => '⟦细⟧';
-
-  @override
-  String get journalBrushWidthMedium => '⟦中⟧';
-
-  @override
-  String get journalBrushWidthBold => '⟦粗⟧';
 
   @override
   String get tabArchive => '⟦足迹·⟧';
@@ -13724,6 +12443,9 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get mapRegionJapan => '⟦日本·⟧';
 
   @override
+  String get mapRegionAsia => '⟦亚洲·⟧';
+
+  @override
   String get mapRegionNorthAmerica => '⟦北美·⟧';
 
   @override
@@ -13832,18 +12554,6 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get motionOverlayPartySettle => '⟦结伴合影·⟧';
-
-  @override
-  String get exploreGlobeLightingLabel => '⟦昼夜模式·⟧';
-
-  @override
-  String get exploreGlobeLightingDay => '⟦日间·⟧';
-
-  @override
-  String get exploreGlobeLightingFusion => '⟦融合·⟧';
-
-  @override
-  String get exploreGlobeLightingNight => '⟦夜间·⟧';
 
   @override
   String get exploreGlobeBackToGlobal => '⟦回到全球·⟧';
@@ -14697,7 +13407,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get roamSettlementAgain => '⟦再漫游一次··⟧';
 
   @override
-  String get roamSettlementViewJournal => '⟦查看手账·⟧';
+  String get roamSettlementViewJournal => '⟦查看日记·⟧';
 
   @override
   String get roamSettlementBackHome => '⟦返回首页·⟧';
@@ -14741,4 +13451,233 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String roamSettlementPosterFocus(int minutes) {
     return '⟦专注 $minutes 分钟·····⟧';
   }
+
+  @override
+  String get journalSectionDiary => '⟦日记·⟧';
+
+  @override
+  String get journalSectionPostcards => '⟦明信片·⟧';
+
+  @override
+  String journalSectionDiaryCount(int count) {
+    return '⟦日记 $count····⟧';
+  }
+
+  @override
+  String journalSectionPostcardsCount(int count) {
+    return '⟦明信片 $count····⟧';
+  }
+
+  @override
+  String get journalStudioUnavailable => '⟦手账创作台已下线，奖励暂不可用·····⟧';
+
+  @override
+  String get journalDiaryModeTimeline => '⟦时间流·⟧';
+
+  @override
+  String get journalDiaryModeCalendar => '⟦日历·⟧';
+
+  @override
+  String journalDiaryOpenAria(String title) {
+    return '⟦打开日记：$title····⟧';
+  }
+
+  @override
+  String get journalDiaryEmptyTitle => '⟦第一页，还空着··⟧';
+
+  @override
+  String get journalDiaryEmptyBody => '⟦完成一次徒步或漫游后，这里会自动收下一篇日记。········⟧';
+
+  @override
+  String get journalDiaryEmptyCta => '⟦去走一段路··⟧';
+
+  @override
+  String journalDiaryMonthCount(int year, int count) {
+    return '⟦$year · $count 篇······⟧';
+  }
+
+  @override
+  String journalDiaryDateCount(int count) {
+    return '⟦$count 篇···⟧';
+  }
+
+  @override
+  String get journalDiaryCalendarLegendEntry => '⟦有日记·⟧';
+
+  @override
+  String get journalDiaryCalendarLegendMulti => '⟦多篇·⟧';
+
+  @override
+  String get journalDiaryCalendarLegendToday => '⟦今天·⟧';
+
+  @override
+  String get journalDiaryBackToThisMonth => '⟦回本月·⟧';
+
+  @override
+  String get journalDiaryLatestOne => '⟦最近一篇·⟧';
+
+  @override
+  String journalDiaryAllCount(int count) {
+    return '⟦全部 $count 篇····⟧';
+  }
+
+  @override
+  String get journalDiaryCollapse => '⟦收起·⟧';
+
+  @override
+  String get journalDiaryCalendarMonthHeading => '⟦这个月·⟧';
+
+  @override
+  String get journalDiaryCalendarEmpty => '⟦这个月还没有日记。···⟧';
+
+  @override
+  String journalDiaryCalendarSelectedHead(int month, int day, int count) {
+    return '⟦$month 月 $day 日 · $count 篇··········⟧';
+  }
+
+  @override
+  String journalDiaryCalendarDayAria(int month, int day, int count) {
+    return '⟦$month 月 $day 日，$count 篇日记··········⟧';
+  }
+
+  @override
+  String journalDiaryCalendarDayAriaNone(int month, int day) {
+    return '⟦$month 月 $day 日，无日记·······⟧';
+  }
+
+  @override
+  String journalDiaryPageOfTotal(int index, int total) {
+    return '⟦第 $index 篇 / 共 $total 篇·········⟧';
+  }
+
+  @override
+  String get journalDiaryPrevAria => '⟦上一篇·⟧';
+
+  @override
+  String get journalDiaryNextAria => '⟦下一篇·⟧';
+
+  @override
+  String journalDiaryVisitOrdinal(int n) {
+    return '⟦第 $n 次来···⟧';
+  }
+
+  @override
+  String get journalDiaryKindHike => '⟦徒步·⟧';
+
+  @override
+  String get journalDiaryKindRoam => '⟦漫游·⟧';
+
+  @override
+  String get journalDiaryPassBy => '⟦路过·⟧';
+
+  @override
+  String get journalDiaryEncounterHeading => '⟦那天遇见·⟧';
+
+  @override
+  String get journalDiarySourceNote => '⟦这页由这次行程自动整理，图片为沿途示意图。·······⟧';
+
+  @override
+  String journalDiaryDurationHoursMinutes(int hours, int minutes) {
+    return '⟦$hours 小时 $minutes 分········⟧';
+  }
+
+  @override
+  String journalDiaryDurationMinutes(int minutes) {
+    return '⟦$minutes 分钟····⟧';
+  }
+
+  @override
+  String journalDiaryDistanceKm(String km) {
+    return '⟦$km km··⟧';
+  }
+
+  @override
+  String journalDiaryElevationApprox(int meters) {
+    return '⟦海拔约 $meters m·····⟧';
+  }
+
+  @override
+  String get journalDiaryInfoTitle => '⟦关于这页内容··⟧';
+
+  @override
+  String get journalDiaryInfoSubtitle => '⟦这页由这次行程自动整理，不能编辑。······⟧';
+
+  @override
+  String get journalDiaryInfoFactsTitle => '⟦行程数据·⟧';
+
+  @override
+  String get journalDiaryInfoFactsBody =>
+      '⟦时间、里程、时长与海拔来自你完成的这次徒步或漫游，不会编造。···········⟧';
+
+  @override
+  String get journalDiaryInfoTextTitle => '⟦文字·⟧';
+
+  @override
+  String get journalDiaryInfoTextBody =>
+      '⟦由路线叙事或漫游路过句自动拼成；一次行程里的全部片段会收进同一篇日记。············⟧';
+
+  @override
+  String get journalDiaryInfoImageTitle => '⟦图片·⟧';
+
+  @override
+  String get journalDiaryInfoImageBody =>
+      '⟦标为“沿途示意图”的图片来自路线素材，不是手机相册里的实拍。···········⟧';
+
+  @override
+  String get journalDiaryInfoReadonlyTitle => '⟦不能编辑·⟧';
+
+  @override
+  String get journalDiaryInfoReadonlyBody =>
+      '⟦这页不提供编辑、补写或删改入口；切换语言后，文字会自动更新。···········⟧';
+
+  @override
+  String get journalPostcardIntro =>
+      '⟦每完成一次徒步，收 1 张行程明信片；漫游每路过一处，收 1 张路过明信片。·············⟧';
+
+  @override
+  String journalPostcardFilterAll(int count) {
+    return '⟦全部 $count····⟧';
+  }
+
+  @override
+  String journalPostcardFilterTrip(int count) {
+    return '⟦行程 $count····⟧';
+  }
+
+  @override
+  String journalPostcardFilterEncounter(int count) {
+    return '⟦路过 $count····⟧';
+  }
+
+  @override
+  String get journalPostcardEmpty => '⟦还没有明信片。\n完成一次徒步或漫游后会自动收下。········⟧';
+
+  @override
+  String get journalPostcardDetailTitle => '⟦明信片·⟧';
+
+  @override
+  String journalPostcardOpenAria(String title) {
+    return '⟦打开明信片：$title·····⟧';
+  }
+
+  @override
+  String get journalPostcardFlipAria => '⟦翻转明信片··⟧';
+
+  @override
+  String get journalPostcardFlipToBack => '⟦翻到背面·⟧';
+
+  @override
+  String get journalPostcardFlipToFront => '⟦翻回正面·⟧';
+
+  @override
+  String get journalPostcardStampTrip => '⟦行程·⟧';
+
+  @override
+  String get journalPostcardStampPassBy => '⟦路过·⟧';
+
+  @override
+  String get journalPostcardToLabel => '⟦Tó·⟧';
+
+  @override
+  String get journalPostcardToSelf => '⟦未来的自己··⟧';
 }

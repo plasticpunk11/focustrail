@@ -1,6 +1,6 @@
 # 契约：数据层 Provider 入口（providers）
 
-> 基线：`1a341fa`（2026-12-25）；2026-12-27 增补漫游仓库（M2）、`roamSessionsProvider`（M3）与 `roamJournalRequestProvider`（M4）。源码真源：`focustrail_flutter/lib/data/providers.dart`、`providers_platform.dart`、`providers_io.dart`、`providers_web.dart`、`derived_providers.dart`、`content/route_search_index.dart`。
+> 基线：`1a341fa`（2026-12-25）；2026-12-27 增补漫游仓库（M2）、`roamSessionsProvider`（M3）与 `roamJournalRequestProvider`（M4）；2026-12-28 修订 `roamJournalRequestProvider` 消费语义（查看日记，不再开创作台）。源码真源：`focustrail_flutter/lib/data/providers.dart`、`providers_platform.dart`、`providers_io.dart`、`providers_web.dart`、`derived_providers.dart`、`content/route_search_index.dart`。
 > 相关：[architecture.md](../architecture.md) §6、[ADR-0006](../decisions/0006-providers-platform-split.md)、[data-schema.md](data-schema.md)。
 
 ## 1. 入口与条件导出（当前实测）
@@ -51,7 +51,7 @@ export 'providers_web.dart' if (dart.library.io) 'providers_io.dart';
 
 ### 2.5 经 `providers.dart` 导出的跨 feature 请求（1）
 
-`roamJournalRequestProvider`（`StateProvider<RoamSession?>`，定义在 `data/roam_journal_request.dart`）：结算页写入一次漫游会话，旅记页监听后打开漫游手账创作台并清空；避免 `features/settlement` 直接 import `features/journal`。
+`roamJournalRequestProvider`（`StateProvider<RoamSession?>`，定义在 `data/roam_journal_request.dart`）：结算页写入一次漫游会话并跳旅记页，旅记页监听后切到日记分区并打开 `DiaryDetailOverlay(diaryId: 'diary-<roamSession.id>')` 后清空；避免 `features/settlement` 直接 import `features/journal`（不再打开手账创作台）。
 
 ### 2.6 平台差异（必须保持语义一致）
 

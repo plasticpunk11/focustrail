@@ -34,12 +34,12 @@
 | home | `flutter test test/features/home test/features/navigation_test.dart` | 全量非 Golden | 3.6s 定时重建见 B7 |
 | explore | `flutter test test/features/explore test/shared/map test/data/catalog_test.dart` | 全量非 Golden + Golden | `locale_golden_test`、`globe_transition_golden_test` |
 | schedule | `flutter test test/domain/recurrence_rule_test.dart test/domain/plan_occurrence_expander_test.dart test/domain/plan_item_split_test.dart test/domain/timeline_layout_test.dart test/domain/occurrence_packing_test.dart test/domain/quick_schedule_parser_test.dart test/domain/plan_reminder_planner_test.dart test/features/schedule test/app/notification_bootstrap_test.dart` | 全量非 Golden + Golden | `schedule_golden_test` |
-| journal | `flutter test test/domain/journal_*_test.dart test/features/journal test/data/journal_repository_test.dart` | 全量非 Golden + Golden | `passport_golden_test`；3 个手动预览见 §4 |
+| journal | `flutter test test/domain/diary_*_test.dart test/domain/journal_*_test.dart test/features/journal test/data/journal_repository_test.dart` | 全量非 Golden + Golden | `passport_golden_test`；旧手账创作台/手动预览已随 B6 下线 |
 | archive | `flutter test test/domain/archive_analytics_test.dart test/features/archive`；`dart run tool/check_layers.dart` | 全量非 Golden + Golden | 领域口径/widget 交互/模拟数据；`locale_golden_test` 的 archive 基准（四语言 + 2.0× 字号） |
 | party | `flutter test test/features/party test/shared/party_*_test.dart test/domain/party_model_test.dart` | 全量非 Golden | 合影/队友标记 |
 | focus_session | `flutter test test/features/focus_session test/domain/focus_timer_engine_test.dart test/domain/settlement_engine_test.dart test/domain/trek_progress_engine_test.dart test/data/focus_store_test.dart` | 全量非 Golden + Golden | 快照/结算链路 |
 | settlement | `flutter test test/features/settlement test/domain/settlement_engine_test.dart test/shared/poster_actions_test.dart` | 全量非 Golden + Golden | 海报 `visual_baseline_test`（含漫游海报基准） |
-| roam | `flutter test test/domain/roam_*_test.dart test/features/explore/explore_roam_flow_test.dart test/features/focus_session/roam_*_test.dart test/features/settlement/roam_*_test.dart test/features/archive/roam_trek_report_test.dart test/features/home/roam_home_finished_count_test.dart test/features/journal/roam_journal_studio_test.dart test/shared/painting/roam_poster_test.dart` | 全量非 Golden + Golden | 含离线 5/30/90 分钟生成与手账合成性能用例；`visual_baseline_test` 漫游海报 |
+| roam | `flutter test test/domain/roam_*_test.dart test/features/explore/explore_roam_flow_test.dart test/features/focus_session/roam_*_test.dart test/features/settlement/roam_*_test.dart test/features/archive/roam_trek_report_test.dart test/features/home/roam_home_finished_count_test.dart test/features/journal/diary_providers_test.dart test/shared/painting/roam_poster_test.dart` | 全量非 Golden + Golden | 含离线 5/30/90 分钟生成与手账合成性能用例；`visual_baseline_test` 漫游海报 |
 | settings | `flutter test test/features/settings test/data/focus_store_test.dart test/data/focus_tag_archive_test.dart test/app/app_locale_test.dart` | 全量非 Golden | 设置读改写见 B6 |
 | store | `flutter test test/features/store test/data/focus_store_test.dart` | 全量非 Golden | IAP 为本地 demo |
 | onboarding | `flutter test test/features/onboarding_flow_test.dart test/app/onboarding_host_test.dart test/data/seed_test.dart` | 全量非 Golden | — |
@@ -72,18 +72,7 @@
 
 ## 4. 手动测试与 `manual` tag
 
-3 个 `JOURNAL_*` 测试已打 `manual` tag（B5a），默认直接 return；CI 用 `--exclude-tags golden,manual` 排除：
-
-| 文件 | 门控 | 产物目录 |
-|---|---|---|
-| `test/features/journal/journal_visual_preview_test.dart` | `--dart-define=JOURNAL_PREVIEW=true` | `test/features/journal/journal-preview/` |
-| `test/features/journal/journal_screen_preview_test.dart` | `--dart-define=JOURNAL_SCREEN_PREVIEW=true` | `test/features/journal/journal-screen-preview/` |
-| `test/features/journal/journal_evidence_capture_test.dart` | `--dart-define=JOURNAL_EVIDENCE=true` | `test/features/journal/journal-evidence/` |
-
-已落地（B5a，ADR-0010）：
-1. 3 个文件已加 `@Tags(<String>['manual'])`；`dart_test.yaml` 已声明 `manual` tag。
-2. CI 默认 `flutter test --coverage --exclude-tags golden,manual`；本地按需 `flutter test --tags manual --dart-define=JOURNAL_PREVIEW=true`。
-3. 43 张手动 PNG（约 4.4 MB）保留为验收证据或后续清理；不参与 CI 回归。
+原 3 个 `JOURNAL_*` 手动预览/证据测试（`journal_visual_preview_test.dart`、`journal_screen_preview_test.dart`、`journal_evidence_capture_test.dart`）随旧手账创作台于 2026-12-28 B6 一并删除；`dart_test.yaml` 仍声明 `manual` tag，CI 继续用 `--exclude-tags golden,manual` 排除手动用例。覆盖率基线为 2026-12-25 实测值，删除旧手账代码后的新实测值以 GitHub Actions `flutter-ci.yml` 为准。
 
 ## 5. Integration 冒烟
 

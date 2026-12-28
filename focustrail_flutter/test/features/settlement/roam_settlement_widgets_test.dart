@@ -162,7 +162,7 @@ void main() {
     );
     await tester.tap(find.text('再漫游一次'));
     await tester.tap(find.text('生成分享卡'));
-    await tester.tap(find.text('查看手账'));
+    await tester.tap(find.text('查看日记'));
     await tester.tap(find.text('返回首页'));
     await tester.pump();
     expect(replay, 1);

@@ -28,7 +28,9 @@ OverlayMotion overlayMotionOf(AppOverlay overlay) => switch (overlay) {
   RouteDetailOverlay() ||
   TrekReportOverlay() ||
   StoreOverlay() ||
-  SettingsOverlay() => OverlayMotion.drill,
+  SettingsOverlay() ||
+  DiaryDetailOverlay() ||
+  PostcardDetailOverlay() => OverlayMotion.drill,
   DepartureConfigOverlay() ||
   RoamDepartureConfigOverlay() ||
   PartyCreateOverlay() => OverlayMotion.panel,
@@ -58,6 +60,8 @@ String overlayFrameKey(AppOverlay overlay) => switch (overlay) {
   TrekReportOverlay(:final String trekId) => 'report-$trekId',
   StoreOverlay() => 'store',
   SettingsOverlay() => 'settings',
+  DiaryDetailOverlay(:final String diaryId) => 'diary-$diaryId',
+  PostcardDetailOverlay(:final String postcardId) => 'postcard-$postcardId',
 };
 
 /// 下钻是否采用 Android FadeForwards 语法。

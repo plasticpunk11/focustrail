@@ -2,7 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_icon_button.dart';
@@ -136,7 +137,7 @@ class _PassportStickerDetailState extends ConsumerState<PassportStickerDetail> {
                     top: 8,
                     right: 8,
                     child: AppIconButton(
-                      icon: LucideIcons.x,
+                      icon: const KubaiLineIcon(KubaiLineIcons.x),
                       label: l10n.journalPassportCloseDetail,
                       hitSize: 48,
                       onPressed: () => Navigator.of(context).pop(),
@@ -341,20 +342,20 @@ class _Body extends StatelessWidget {
         if (evaluation.canClaim)
           PassportDetailButton(
             label: l10n.journalPassportClaimReveal,
-            icon: LucideIcons.stamp,
+            icon: const KubaiLineIcon(KubaiLineIcons.stamp),
             primary: true,
             onPressed: onClaim,
           )
         else if (evaluation.claimed && definition.hasReward)
           PassportDetailButton(
             label: l10n.journalPassportUseReward,
-            icon: LucideIcons.check,
+            icon: const KubaiLineIcon(KubaiLineIcons.check),
             onPressed: onUseReward,
           )
         else if (locked)
           PassportDetailButton(
             label: l10n.journalPassportGoJournal,
-            icon: LucideIcons.lock,
+            icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.lock),
             onPressed: onGoToStudio,
           ),
       ],
@@ -496,7 +497,7 @@ class PassportDetailButton extends StatelessWidget {
   });
 
   final String label;
-  final IconData icon;
+  final Widget icon;
   final VoidCallback? onPressed;
   final bool primary;
   final bool busy;
@@ -527,7 +528,7 @@ class PassportDetailButton extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              Icon(icon, size: 15, color: foreground),
+              AppIcon(icon, size: 15, color: foreground),
               const SizedBox(width: 6),
               Flexible(
                 child: Text(

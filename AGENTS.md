@@ -38,7 +38,7 @@ node tool/run_gates.mjs                # 发布前全量门禁（含 Web/APK 构
 
 - 不要并发跑两个 `flutter test` / `flutter build`；`.dart_tool` 构建锁会互相阻塞。
 - golden 以 Windows 基准为准；只有确认视觉变更是预期时才更新基准；更新政策与失败产物路径（`test/**/failures/`）见 `docs/testing.md`。
-- CI 的 golden job 只跑 5 个 `@Tags('golden')` 文件；`test/features/journal/journal_{visual_preview,screen_preview,evidence_capture}_test.dart` 是手动截图工具（`--dart-define=JOURNAL_*` 才执行），已打 `manual` tag（B5a），CI 使用 `--exclude-tags golden,manual`。
+- CI 的 golden job 只跑 5 个 `@Tags('golden')` 文件；旧 `test/features/journal/journal_{visual_preview,screen_preview,evidence_capture}_test.dart` 手动截图工具已随旅记日记本计划 B6 删除，CI 仍使用 `--exclude-tags golden,manual`（`manual` tag 保留给后续手动用例）。
 - 测试分层、改 X 跑哪些测试、覆盖率基线（domain 88.6% / 手写 75.5% / 整体 63.2%，2026-12-25 实测）与 ratchet 见 `docs/testing.md`。
 - 测试专用实现放 `test/support/`，不要放回 `lib/`。
 - 非 Windows 环境：用 `FOCUSTRAIL_FLUTTER_SDK` 指定 3.47.9 SDK（或把该 SDK 的 `bin` 放到 PATH 前面）；`tool/run_gates.mjs` 已跨平台（B11b：Linux/macOS 直接 spawn、超时按进程组杀），可直接执行 `node tool/run_gates.mjs --smoke` 等门禁。

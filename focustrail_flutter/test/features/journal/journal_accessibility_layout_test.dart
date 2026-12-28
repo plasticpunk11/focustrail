@@ -4,20 +4,31 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/core/widgets/app_button.dart';
 import 'package:focustrail_flutter/core/widgets/app_icon_button.dart';
-import 'package:focustrail_flutter/domain/models/journal_models.dart';
-import 'package:focustrail_flutter/features/journal/controller/journal_studio_controller.dart';
-import 'package:focustrail_flutter/features/journal/ui/canvas/journal_canvas.dart';
+import 'package:focustrail_flutter/domain/models/focus_session.dart';
+import 'package:focustrail_flutter/features/journal/ui/diary/diary_calendar_view.dart';
+import 'package:focustrail_flutter/features/journal/ui/diary/diary_notebook_view.dart';
 import 'package:focustrail_flutter/features/journal/ui/journal_page.dart';
 import 'package:focustrail_flutter/features/journal/ui/passport/achievement_passport_view.dart';
 import 'package:focustrail_flutter/features/journal/ui/passport/holo_sticker_card.dart';
 import 'package:focustrail_flutter/features/journal/ui/passport/passport_palette.dart';
-import 'package:focustrail_flutter/features/journal/ui/studio/journal_studio_page.dart';
+import 'package:focustrail_flutter/features/journal/ui/postcards/postcard_gallery_view.dart';
 import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../data/journal_repository_test.dart' show testJournalEditor;
 import '../../helpers/journal_memory_store.dart';
+import 'diary_ui_harness.dart';
 import 'journal_test_harness.dart';
+
+List<FocusSession> get _sampleDiarySessions => <FocusSession>[
+  diaryHike(
+    id: 's-layout-1',
+    startedLocal: DateTime(2026, 12, 26, 8, 0),
+    endedLocal: DateTime(2026, 12, 26, 9, 20),
+    effectiveSeconds: 4800,
+    metersEarned: 4100,
+  ),
+];
 
 void main() {
   for (final Locale locale in <Locale>[
@@ -26,13 +37,11 @@ void main() {
     const Locale('ja'),
     const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ]) {
-    testWidgets('${locale.toLanguageTag()} 大字号 Hub/创作台无溢出且图标有语义', (
+    testWidgets('${locale.toLanguageTag()} 320 大字号旅记三分区无溢出且图标有语义', (
       WidgetTester tester,
     ) async {
-      final store = MemoryJournalStore();
-      await store.savePage(testJournalEditor());
-      final container = ProviderContainer(
-        overrides: journalProviderOverrides(store),
+      final ProviderContainer container = diaryTestContainer(
+        sessions: _sampleDiarySessions,
       );
       addTearDown(container.dispose);
       await setJournalSurface(
@@ -40,14 +49,12 @@ void main() {
         size: const Size(320, 700),
         textScaler: const TextScaler.linear(1.3),
       );
-      final oldOnError = FlutterError.onError;
-      FlutterError.onError = (details) {
-        FlutterError.dumpErrorToConsole(details);
-        oldOnError?.call(details);
-      };
-      addTearDown(() => FlutterError.onError = oldOnError);
       await tester.pumpWidget(
-        journalTestApp(container, const JournalPage(), locale: locale),
+        diaryTestShell(
+          container: container,
+          home: const JournalPage(),
+          locale: locale,
+        ),
       );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 250));
@@ -64,37 +71,24 @@ void main() {
         findsWidgets,
       );
       semantics.dispose();
+      _expectMinimumButtonHitSizes(tester);
 
-      final controller = container.read(
-        journalStudioControllerProvider.notifier,
-      );
-      controller.restorePage((await store.getPages()).pages.single);
-      await tester.pumpWidget(
-        journalTestApp(container, const JournalStudioPage(), locale: locale),
+      // 二级切换日历、一级切换明信片，窄屏大字号均不溢出。
+      await tester.tap(
+        find.byKey(const ValueKey<String>('journal-mode-calendar')),
       );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 250));
+      expect(find.byType(DiaryCalendarView), findsOneWidget);
       expect(tester.takeException(), isNull);
 
-      expect(find.byType(JournalStudioPage), findsOneWidget);
-      _expectMinimumButtonHitSizes(tester);
-
-      // 逐个打开横向工具抽屉，验证 1.3 字号下抽屉本身无溢出；具体功能由
-      // tools_flow 用例覆盖，这里只检查布局与触控区域。
-      for (final IconData icon in <IconData>[
-        LucideIcons.map,
-        LucideIcons.layoutTemplate,
-        LucideIcons.imagePlus,
-        LucideIcons.frame,
-        LucideIcons.brush,
-        LucideIcons.palette,
-      ]) {
-        await tester.tap(find.byIcon(icon));
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 220));
-        expect(tester.takeException(), isNull);
-        _expectMinimumButtonHitSizes(tester);
-      }
+      await tester.tap(
+        find.byKey(const ValueKey<String>('journal-section-postcards')),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(find.byType(PostcardGalleryView), findsOneWidget);
+      expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
     });
   }
@@ -173,7 +167,9 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       expect(tester.takeException(), isNull);
-      await tester.tap(find.byIcon(LucideIcons.x).last);
+      await tester.tap(
+        find.byWidgetPredicate((w) => w is KubaiLineIcon && w.name == 'x').last,
+      );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       expect(tester.takeException(), isNull);
@@ -207,32 +203,26 @@ void main() {
     });
   }
 
-  testWidgets('390×844 翻页书完整显示固定画布，不裁切右侧或底部', (WidgetTester tester) async {
-    final store = MemoryJournalStore();
-    await store.savePage(testJournalEditor());
-    final container = ProviderContainer(
-      overrides: journalProviderOverrides(store),
+  testWidgets('390×844 日记时间流首内容 ≤150dp 且不裁切/不横向溢出', (
+    WidgetTester tester,
+  ) async {
+    final ProviderContainer container = diaryTestContainer(
+      sessions: _sampleDiarySessions,
     );
     addTearDown(container.dispose);
     await setJournalSurface(tester);
-    await tester.pumpWidget(journalTestApp(container, const JournalPage()));
+    await tester.pumpWidget(
+      diaryTestShell(container: container, home: const JournalPage()),
+    );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 250));
 
-    final RenderBox box = tester.renderObject<RenderBox>(
-      find.byType(JournalCanvas),
-    );
-    expect(box.size, const Size(kJournalCanvasWidth, kJournalCanvasHeight));
-    final Rect rect = MatrixUtils.transformRect(
-      box.getTransformTo(null),
-      Offset.zero & box.size,
-    );
-    expect(rect.width, closeTo(327, 1));
-    expect(rect.height, closeTo(545, 1));
-    expect(rect.right, lessThanOrEqualTo(390));
-    expect(rect.bottom, lessThanOrEqualTo(844));
-    expect(rect.left, greaterThanOrEqualTo(0));
-    expect(rect.top, greaterThanOrEqualTo(0));
+    expect(find.byType(DiaryNotebookView), findsOneWidget);
+    final Rect content = tester.getRect(find.byType(DiaryNotebookView));
+    expect(content.top, lessThanOrEqualTo(150));
+    expect(content.right, lessThanOrEqualTo(390));
+    expect(content.left, greaterThanOrEqualTo(0));
+    expect(tester.takeException(), isNull);
   });
 }
 

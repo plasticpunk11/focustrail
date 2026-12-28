@@ -38,7 +38,7 @@ import 'widgets/settlement_roam_journal_preview.dart';
 import 'widgets/settlement_roam_stats_card.dart';
 
 /// 漫游结算页（无终点/无进度条）：时长、已漫游里程、路过列表、手账预览、
-/// 海报与「再漫游一次 / 查看手账 / 返回首页」。
+/// 海报与「再漫游一次 / 查看日记 / 返回首页」。
 class RoamSettlementView extends ConsumerStatefulWidget {
   const RoamSettlementView({
     super.key,
@@ -207,6 +207,8 @@ class _RoamSettlementViewState extends ConsumerState<RoamSettlementView> {
     );
   }
 
+  /// 写入跨 feature 请求并跳旅记页：由 `JournalPage` 监听后切到日记分区
+  /// 并打开 `diary-<roamSession.id>` 详情（不再开创作台，见 D8）。
   void _viewJournal() {
     final OverlayController overlay = ref.read(
       overlayControllerProvider.notifier,

@@ -180,12 +180,6 @@ abstract class AppLocalizations {
   /// **'旅记'**
   String get tabJournal;
 
-  /// No description provided for @journalHubTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'拾光旅记'**
-  String get journalHubTitle;
-
   /// No description provided for @journalSectionPages.
   ///
   /// In zh, this message translates to:
@@ -198,407 +192,17 @@ abstract class AppLocalizations {
   /// **'成就'**
   String get journalSectionAchievements;
 
-  /// No description provided for @journalCreate.
-  ///
-  /// In zh, this message translates to:
-  /// **'创作'**
-  String get journalCreate;
-
-  /// No description provided for @journalContinueDraft.
-  ///
-  /// In zh, this message translates to:
-  /// **'继续草稿'**
-  String get journalContinueDraft;
-
-  /// No description provided for @journalNewPage.
-  ///
-  /// In zh, this message translates to:
-  /// **'新建一页'**
-  String get journalNewPage;
-
-  /// No description provided for @journalEditPage.
-  ///
-  /// In zh, this message translates to:
-  /// **'编辑此页'**
-  String get journalEditPage;
-
-  /// No description provided for @journalDeletePage.
-  ///
-  /// In zh, this message translates to:
-  /// **'删除当前页'**
-  String get journalDeletePage;
-
-  /// No description provided for @journalDeletePageTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'删除这页手账？'**
-  String get journalDeletePageTitle;
-
-  /// No description provided for @journalDeletePageMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'删除后无法恢复，已获得的成就与创作累计会保留。'**
-  String get journalDeletePageMessage;
-
-  /// No description provided for @journalSaving.
-  ///
-  /// In zh, this message translates to:
-  /// **'保存中'**
-  String get journalSaving;
-
-  /// No description provided for @journalSave.
-  ///
-  /// In zh, this message translates to:
-  /// **'保存'**
-  String get journalSave;
-
-  /// No description provided for @journalSaved.
-  ///
-  /// In zh, this message translates to:
-  /// **'已收录至总手账本'**
-  String get journalSaved;
-
-  /// No description provided for @journalSaveFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'保存失败，请重试'**
-  String get journalSaveFailed;
-
-  /// No description provided for @journalDraftSaveFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'草稿保存失败，请检查存储空间'**
-  String get journalDraftSaveFailed;
-
-  /// No description provided for @journalDiscardTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'放弃未保存的修改？'**
-  String get journalDiscardTitle;
-
-  /// No description provided for @journalDiscardMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'离开前可以先保存到总手账本；放弃后仍保留自动草稿直到下次保存。'**
-  String get journalDiscardMessage;
-
-  /// No description provided for @journalDiscard.
-  ///
-  /// In zh, this message translates to:
-  /// **'放弃修改'**
-  String get journalDiscard;
-
-  /// No description provided for @journalContinueEditing.
-  ///
-  /// In zh, this message translates to:
-  /// **'继续编辑'**
-  String get journalContinueEditing;
-
-  /// No description provided for @journalUndo.
-  ///
-  /// In zh, this message translates to:
-  /// **'撤销'**
-  String get journalUndo;
-
-  /// No description provided for @journalRedo.
-  ///
-  /// In zh, this message translates to:
-  /// **'重做'**
-  String get journalRedo;
-
-  /// No description provided for @journalNoPages.
-  ///
-  /// In zh, this message translates to:
-  /// **'还没有已保存的手账页'**
-  String get journalNoPages;
-
-  /// No description provided for @journalPageCounter.
-  ///
-  /// In zh, this message translates to:
-  /// **'{current} / {total}'**
-  String journalPageCounter(int current, int total);
-
-  /// No description provided for @journalPreviousPage.
-  ///
-  /// In zh, this message translates to:
-  /// **'上一页'**
-  String get journalPreviousPage;
-
-  /// No description provided for @journalNextPage.
-  ///
-  /// In zh, this message translates to:
-  /// **'下一页'**
-  String get journalNextPage;
-
   /// No description provided for @journalToolTrip.
   ///
   /// In zh, this message translates to:
   /// **'旅途'**
   String get journalToolTrip;
 
-  /// No description provided for @journalToolTemplate.
-  ///
-  /// In zh, this message translates to:
-  /// **'换版'**
-  String get journalToolTemplate;
-
-  /// No description provided for @journalToolSticker.
-  ///
-  /// In zh, this message translates to:
-  /// **'图贴'**
-  String get journalToolSticker;
-
-  /// No description provided for @journalToolFrame.
-  ///
-  /// In zh, this message translates to:
-  /// **'相框'**
-  String get journalToolFrame;
-
-  /// No description provided for @journalToolBrush.
-  ///
-  /// In zh, this message translates to:
-  /// **'画笔'**
-  String get journalToolBrush;
-
-  /// No description provided for @journalToolStyle.
-  ///
-  /// In zh, this message translates to:
-  /// **'样式'**
-  String get journalToolStyle;
-
-  /// No description provided for @journalSelectRoute.
-  ///
-  /// In zh, this message translates to:
-  /// **'选择旅途'**
-  String get journalSelectRoute;
-
-  /// No description provided for @journalRoutePending.
-  ///
-  /// In zh, this message translates to:
-  /// **'待出发'**
-  String get journalRoutePending;
-
-  /// No description provided for @journalRemix.
-  ///
-  /// In zh, this message translates to:
-  /// **'随机整理'**
-  String get journalRemix;
-
-  /// No description provided for @journalSameLayoutCycle.
-  ///
-  /// In zh, this message translates to:
-  /// **'同版换风'**
-  String get journalSameLayoutCycle;
-
-  /// No description provided for @journalStyleVariantCount.
-  ///
-  /// In zh, this message translates to:
-  /// **'样式 {current}/3'**
-  String journalStyleVariantCount(int current);
-
-  /// No description provided for @journalGenreMapGuide.
-  ///
-  /// In zh, this message translates to:
-  /// **'导览地图'**
-  String get journalGenreMapGuide;
-
-  /// No description provided for @journalGenreEditorial.
-  ///
-  /// In zh, this message translates to:
-  /// **'杂志极简'**
-  String get journalGenreEditorial;
-
-  /// No description provided for @journalGenreFilm.
-  ///
-  /// In zh, this message translates to:
-  /// **'胶片复古'**
-  String get journalGenreFilm;
-
-  /// No description provided for @journalGenreScrapbook.
-  ///
-  /// In zh, this message translates to:
-  /// **'手账拼贴'**
-  String get journalGenreScrapbook;
-
-  /// No description provided for @journalPhotoCountUnit.
-  ///
-  /// In zh, this message translates to:
-  /// **'{count}图'**
-  String journalPhotoCountUnit(int count);
-
-  /// No description provided for @journalHasMapBadge.
-  ///
-  /// In zh, this message translates to:
-  /// **'地图'**
-  String get journalHasMapBadge;
-
-  /// No description provided for @journalPaper.
-  ///
-  /// In zh, this message translates to:
-  /// **'纸张'**
-  String get journalPaper;
-
-  /// No description provided for @journalFrame.
-  ///
-  /// In zh, this message translates to:
-  /// **'相框'**
-  String get journalFrame;
-
-  /// No description provided for @journalRotateLeft.
-  ///
-  /// In zh, this message translates to:
-  /// **'向左旋转'**
-  String get journalRotateLeft;
-
-  /// No description provided for @journalRotateRight.
-  ///
-  /// In zh, this message translates to:
-  /// **'向右旋转'**
-  String get journalRotateRight;
-
-  /// No description provided for @journalLayerUp.
-  ///
-  /// In zh, this message translates to:
-  /// **'图层上移'**
-  String get journalLayerUp;
-
-  /// No description provided for @journalLayerDown.
-  ///
-  /// In zh, this message translates to:
-  /// **'图层下移'**
-  String get journalLayerDown;
-
-  /// No description provided for @journalDeleteElement.
-  ///
-  /// In zh, this message translates to:
-  /// **'删除元素'**
-  String get journalDeleteElement;
-
-  /// No description provided for @journalEditText.
-  ///
-  /// In zh, this message translates to:
-  /// **'编辑文字'**
-  String get journalEditText;
-
-  /// No description provided for @journalTextTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'标题'**
-  String get journalTextTitle;
-
-  /// No description provided for @journalTextSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'副标题'**
-  String get journalTextSubtitle;
-
-  /// No description provided for @journalTextBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'正文'**
-  String get journalTextBody;
-
-  /// No description provided for @journalTextCaption.
-  ///
-  /// In zh, this message translates to:
-  /// **'文字内容'**
-  String get journalTextCaption;
-
-  /// No description provided for @journalTextMeta.
-  ///
-  /// In zh, this message translates to:
-  /// **'小字 / 时间地点'**
-  String get journalTextMeta;
-
-  /// No description provided for @journalHeading.
-  ///
-  /// In zh, this message translates to:
-  /// **'标题'**
-  String get journalHeading;
-
-  /// No description provided for @journalOk.
-  ///
-  /// In zh, this message translates to:
-  /// **'完成'**
-  String get journalOk;
-
-  /// No description provided for @journalBrushPen.
-  ///
-  /// In zh, this message translates to:
-  /// **'普通笔'**
-  String get journalBrushPen;
-
-  /// No description provided for @journalBrushHighlighter.
-  ///
-  /// In zh, this message translates to:
-  /// **'荧光笔'**
-  String get journalBrushHighlighter;
-
-  /// No description provided for @journalBrushUndo.
-  ///
-  /// In zh, this message translates to:
-  /// **'撤销上一笔'**
-  String get journalBrushUndo;
-
-  /// No description provided for @journalBrushClear.
-  ///
-  /// In zh, this message translates to:
-  /// **'清空笔迹'**
-  String get journalBrushClear;
-
-  /// No description provided for @journalPhotos.
-  ///
-  /// In zh, this message translates to:
-  /// **'路线图片'**
-  String get journalPhotos;
-
-  /// No description provided for @journalRouteImageHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'以下为路线资料图片，不是本次实拍'**
-  String get journalRouteImageHint;
-
-  /// No description provided for @journalReplacePhoto.
-  ///
-  /// In zh, this message translates to:
-  /// **'替换照片'**
-  String get journalReplacePhoto;
-
-  /// No description provided for @journalAddPhoto.
-  ///
-  /// In zh, this message translates to:
-  /// **'添加照片'**
-  String get journalAddPhoto;
-
-  /// No description provided for @journalLockedReward.
-  ///
-  /// In zh, this message translates to:
-  /// **'领取对应成就后解锁'**
-  String get journalLockedReward;
-
-  /// No description provided for @journalLockedRewardCondition.
-  ///
-  /// In zh, this message translates to:
-  /// **'「{title}」领取后解锁：{condition}'**
-  String journalLockedRewardCondition(String title, String condition);
-
-  /// No description provided for @journalLoadingRoutes.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在加载路线…'**
-  String get journalLoadingRoutes;
-
   /// No description provided for @journalLoadFailed.
   ///
   /// In zh, this message translates to:
   /// **'旅记加载失败'**
   String get journalLoadFailed;
-
-  /// No description provided for @journalCorruptedPages.
-  ///
-  /// In zh, this message translates to:
-  /// **'有 {count} 页数据损坏，已暂时跳过'**
-  String journalCorruptedPages(int count);
 
   /// No description provided for @journalAchDomainFocus.
   ///
@@ -959,690 +563,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'当前手账页中累计收录 10 张照片'**
   String get journalAchTenPhotosDesc;
-
-  /// No description provided for @journalExportBook.
-  ///
-  /// In zh, this message translates to:
-  /// **'导出整本长图'**
-  String get journalExportBook;
-
-  /// No description provided for @journalExportSuccess.
-  ///
-  /// In zh, this message translates to:
-  /// **'手账图片已保存'**
-  String get journalExportSuccess;
-
-  /// No description provided for @journalExportFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'导出失败，请重试'**
-  String get journalExportFailed;
-
-  /// No description provided for @journalExporting.
-  ///
-  /// In zh, this message translates to:
-  /// **'正在导出…'**
-  String get journalExporting;
-
-  /// No description provided for @journalBookExportTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'拾光旅行总手账本'**
-  String get journalBookExportTitle;
-
-  /// No description provided for @journalBookExportSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'共 {count} 篇旅途记录'**
-  String journalBookExportSubtitle(int count);
-
-  /// No description provided for @journalGenHighlightsTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'看点'**
-  String get journalGenHighlightsTitle;
-
-  /// No description provided for @journalGenHike.
-  ///
-  /// In zh, this message translates to:
-  /// **'徒步'**
-  String get journalGenHike;
-
-  /// No description provided for @journalGenSlowNote.
-  ///
-  /// In zh, this message translates to:
-  /// **'注意补给，慢慢走~'**
-  String get journalGenSlowNote;
-
-  /// No description provided for @journalGenWeatherSlowNote.
-  ///
-  /// In zh, this message translates to:
-  /// **'{weather}，慢慢走~'**
-  String journalGenWeatherSlowNote(String weather);
-
-  /// No description provided for @journalGenRouteDistance.
-  ///
-  /// In zh, this message translates to:
-  /// **'{km} 公里 · {elevation} 米爬升'**
-  String journalGenRouteDistance(String km, int elevation);
-
-  /// No description provided for @journalGenBestSeason.
-  ///
-  /// In zh, this message translates to:
-  /// **'最佳季节：{season}'**
-  String journalGenBestSeason(String season);
-
-  /// No description provided for @journalGenTotalDistance.
-  ///
-  /// In zh, this message translates to:
-  /// **'全程 {km} 公里，累计爬升 {elevation} 米'**
-  String journalGenTotalDistance(String km, int elevation);
-
-  /// No description provided for @journalGenViaMilestones.
-  ///
-  /// In zh, this message translates to:
-  /// **'途经{milestones}'**
-  String journalGenViaMilestones(String milestones);
-
-  /// No description provided for @journalGenMilestoneSeparator.
-  ///
-  /// In zh, this message translates to:
-  /// **'、'**
-  String get journalGenMilestoneSeparator;
-
-  /// No description provided for @journalGenDifficultyCaption.
-  ///
-  /// In zh, this message translates to:
-  /// **'难度 {difficulty}/5 · {km} 公里 · 爬升 {elevation} 米。'**
-  String journalGenDifficultyCaption(int difficulty, String km, int elevation);
-
-  /// No description provided for @journalGenFallbackQuote.
-  ///
-  /// In zh, this message translates to:
-  /// **'{days} 天 · {theme}，值得慢慢走。'**
-  String journalGenFallbackQuote(int days, String theme);
-
-  /// No description provided for @journalGenFieldAtlasDay.
-  ///
-  /// In zh, this message translates to:
-  /// **'行迹路线 · {distance}'**
-  String journalGenFieldAtlasDay(String distance);
-
-  /// No description provided for @journalGenNightEdition.
-  ///
-  /// In zh, this message translates to:
-  /// **'NIGHT EDITION · 夜间特刊'**
-  String get journalGenNightEdition;
-
-  /// No description provided for @journalGenTravelEssay.
-  ///
-  /// In zh, this message translates to:
-  /// **'TRAVEL ESSAY · 旅途随笔'**
-  String get journalGenTravelEssay;
-
-  /// No description provided for @journalGenTimelineDay.
-  ///
-  /// In zh, this message translates to:
-  /// **'第 {day} 天 · {date}'**
-  String journalGenTimelineDay(String day, String date);
-
-  /// No description provided for @journalTplRouteGuide.
-  ///
-  /// In zh, this message translates to:
-  /// **'路线导览版'**
-  String get journalTplRouteGuide;
-
-  /// No description provided for @journalTplRouteGuideDesc.
-  ///
-  /// In zh, this message translates to:
-  /// **'路线图 + 双图 + 看点提示'**
-  String get journalTplRouteGuideDesc;
-
-  /// No description provided for @journalTplFieldAtlas.
-  ///
-  /// In zh, this message translates to:
-  /// **'田野手绘志'**
-  String get journalTplFieldAtlas;
-
-  /// No description provided for @journalTplFieldAtlasDesc.
-  ///
-  /// In zh, this message translates to:
-  /// **'大地图 + 1图 + 时刻日程'**
-  String get journalTplFieldAtlasDesc;
-
-  /// No description provided for @journalTplEditorial.
-  ///
-  /// In zh, this message translates to:
-  /// **'杂志双栏画报'**
-  String get journalTplEditorial;
-
-  /// No description provided for @journalTplEditorialDesc.
-  ///
-  /// In zh, this message translates to:
-  /// **'大画幅 + 长随笔 · 无贴纸'**
-  String get journalTplEditorialDesc;
-
-  /// No description provided for @journalTplGallery.
-  ///
-  /// In zh, this message translates to:
-  /// **'极简画廊三联'**
-  String get journalTplGallery;
-
-  /// No description provided for @journalTplGalleryDesc.
-  ///
-  /// In zh, this message translates to:
-  /// **'3图留白网格 · 极简短句'**
-  String get journalTplGalleryDesc;
-
-  /// No description provided for @journalTplFilm.
-  ///
-  /// In zh, this message translates to:
-  /// **'暗房35mm胶片'**
-  String get journalTplFilm;
-
-  /// No description provided for @journalTplFilmDesc.
-  ///
-  /// In zh, this message translates to:
-  /// **'暗黑底片 + 3连胶卷 + 票根'**
-  String get journalTplFilmDesc;
-
-  /// No description provided for @journalTplPostcard.
-  ///
-  /// In zh, this message translates to:
-  /// **'航空明信片'**
-  String get journalTplPostcard;
-
-  /// No description provided for @journalTplPostcardDesc.
-  ///
-  /// In zh, this message translates to:
-  /// **'邮票明信片 + 牛皮纸短札'**
-  String get journalTplPostcardDesc;
-
-  /// No description provided for @journalTplPolaroid.
-  ///
-  /// In zh, this message translates to:
-  /// **'拍立得拼贴'**
-  String get journalTplPolaroid;
-
-  /// No description provided for @journalTplPolaroidDesc.
-  ///
-  /// In zh, this message translates to:
-  /// **'3图错落 + 便利贴 + 小星星'**
-  String get journalTplPolaroidDesc;
-
-  /// No description provided for @journalTplQuad.
-  ///
-  /// In zh, this message translates to:
-  /// **'四格照片墙'**
-  String get journalTplQuad;
-
-  /// No description provided for @journalTplQuadDesc.
-  ///
-  /// In zh, this message translates to:
-  /// **'4图混搭框 + 车票 + 涂鸦'**
-  String get journalTplQuadDesc;
-
-  /// No description provided for @journalTplTimeline.
-  ///
-  /// In zh, this message translates to:
-  /// **'慢时光日程本'**
-  String get journalTplTimeline;
-
-  /// No description provided for @journalTplTimelineDesc.
-  ///
-  /// In zh, this message translates to:
-  /// **'时间轴 + 双图 + 随手批注'**
-  String get journalTplTimelineDesc;
-
-  /// No description provided for @journalMix1p.
-  ///
-  /// In zh, this message translates to:
-  /// **'1图·长文画报'**
-  String get journalMix1p;
-
-  /// No description provided for @journalMix1pDesc.
-  ///
-  /// In zh, this message translates to:
-  /// **'单张主图配刊物长随笔'**
-  String get journalMix1pDesc;
-
-  /// No description provided for @journalMix2p.
-  ///
-  /// In zh, this message translates to:
-  /// **'2图·路线攻略'**
-  String get journalMix2p;
-
-  /// No description provided for @journalMix2pDesc.
-  ///
-  /// In zh, this message translates to:
-  /// **'手绘地图配双图与看点'**
-  String get journalMix2pDesc;
-
-  /// No description provided for @journalMix3p.
-  ///
-  /// In zh, this message translates to:
-  /// **'3图·轻便签风'**
-  String get journalMix3p;
-
-  /// No description provided for @journalMix3pDesc.
-  ///
-  /// In zh, this message translates to:
-  /// **'三图拼贴配便签与车票'**
-  String get journalMix3pDesc;
-
-  /// No description provided for @journalMix4p.
-  ///
-  /// In zh, this message translates to:
-  /// **'4图·四格照片墙'**
-  String get journalMix4p;
-
-  /// No description provided for @journalMix4pDesc.
-  ///
-  /// In zh, this message translates to:
-  /// **'四张同程瞬间搭精简短句'**
-  String get journalMix4pDesc;
-
-  /// No description provided for @journalVarMintJournal.
-  ///
-  /// In zh, this message translates to:
-  /// **'浅青手账'**
-  String get journalVarMintJournal;
-
-  /// No description provided for @journalVarKraftRetro.
-  ///
-  /// In zh, this message translates to:
-  /// **'牛皮复古'**
-  String get journalVarKraftRetro;
-
-  /// No description provided for @journalVarSageGuide.
-  ///
-  /// In zh, this message translates to:
-  /// **'松绿导览'**
-  String get journalVarSageGuide;
-
-  /// No description provided for @journalVarSageAtlas.
-  ///
-  /// In zh, this message translates to:
-  /// **'松绿图志'**
-  String get journalVarSageAtlas;
-
-  /// No description provided for @journalVarCreamMirror.
-  ///
-  /// In zh, this message translates to:
-  /// **'暖米镜像'**
-  String get journalVarCreamMirror;
-
-  /// No description provided for @journalVarNewsNotes.
-  ///
-  /// In zh, this message translates to:
-  /// **'报刊手记'**
-  String get journalVarNewsNotes;
-
-  /// No description provided for @journalVarNewsDay.
-  ///
-  /// In zh, this message translates to:
-  /// **'报刊白昼'**
-  String get journalVarNewsDay;
-
-  /// No description provided for @journalVarDarkIssue.
-  ///
-  /// In zh, this message translates to:
-  /// **'暗夜特刊'**
-  String get journalVarDarkIssue;
-
-  /// No description provided for @journalVarLinenGrid.
-  ///
-  /// In zh, this message translates to:
-  /// **'素白方格'**
-  String get journalVarLinenGrid;
-
-  /// No description provided for @journalVarWhiteGallery.
-  ///
-  /// In zh, this message translates to:
-  /// **'素白展陈'**
-  String get journalVarWhiteGallery;
-
-  /// No description provided for @journalVarDarkGallery.
-  ///
-  /// In zh, this message translates to:
-  /// **'暗黑画廊'**
-  String get journalVarDarkGallery;
-
-  /// No description provided for @journalVarNewsInstant.
-  ///
-  /// In zh, this message translates to:
-  /// **'暖纸拍立得'**
-  String get journalVarNewsInstant;
-
-  /// No description provided for @journalVarDarkRoom.
-  ///
-  /// In zh, this message translates to:
-  /// **'暗房黑底'**
-  String get journalVarDarkRoom;
-
-  /// No description provided for @journalVarKraftProof.
-  ///
-  /// In zh, this message translates to:
-  /// **'牛皮小样'**
-  String get journalVarKraftProof;
-
-  /// No description provided for @journalVarWhitePrint.
-  ///
-  /// In zh, this message translates to:
-  /// **'素白印相'**
-  String get journalVarWhitePrint;
-
-  /// No description provided for @journalVarKraftAir.
-  ///
-  /// In zh, this message translates to:
-  /// **'牛皮航空'**
-  String get journalVarKraftAir;
-
-  /// No description provided for @journalVarCreamMail.
-  ///
-  /// In zh, this message translates to:
-  /// **'暖米邮札'**
-  String get journalVarCreamMail;
-
-  /// No description provided for @journalVarMintBreeze.
-  ///
-  /// In zh, this message translates to:
-  /// **'浅青海风'**
-  String get journalVarMintBreeze;
-
-  /// No description provided for @journalVarCreamCollage.
-  ///
-  /// In zh, this message translates to:
-  /// **'暖米拼贴'**
-  String get journalVarCreamCollage;
-
-  /// No description provided for @journalVarMintMirror.
-  ///
-  /// In zh, this message translates to:
-  /// **'浅青镜像'**
-  String get journalVarMintMirror;
-
-  /// No description provided for @journalVarKraftMail.
-  ///
-  /// In zh, this message translates to:
-  /// **'牛皮邮札'**
-  String get journalVarKraftMail;
-
-  /// No description provided for @journalVarCreamQuad.
-  ///
-  /// In zh, this message translates to:
-  /// **'暖米四格'**
-  String get journalVarCreamQuad;
-
-  /// No description provided for @journalVarDarkWall.
-  ///
-  /// In zh, this message translates to:
-  /// **'暗房胶片墙'**
-  String get journalVarDarkWall;
-
-  /// No description provided for @journalVarSageMix.
-  ///
-  /// In zh, this message translates to:
-  /// **'松绿混搭'**
-  String get journalVarSageMix;
-
-  /// No description provided for @journalVarMintSchedule.
-  ///
-  /// In zh, this message translates to:
-  /// **'浅青日程'**
-  String get journalVarMintSchedule;
-
-  /// No description provided for @journalVarCreamSymmetry.
-  ///
-  /// In zh, this message translates to:
-  /// **'暖米对称'**
-  String get journalVarCreamSymmetry;
-
-  /// No description provided for @journalVarNewsDocumentary.
-  ///
-  /// In zh, this message translates to:
-  /// **'报刊纪实'**
-  String get journalVarNewsDocumentary;
-
-  /// No description provided for @journalPaperMintDots.
-  ///
-  /// In zh, this message translates to:
-  /// **'薄荷点阵'**
-  String get journalPaperMintDots;
-
-  /// No description provided for @journalPaperCreamDots.
-  ///
-  /// In zh, this message translates to:
-  /// **'暖米点阵'**
-  String get journalPaperCreamDots;
-
-  /// No description provided for @journalPaperKraftDots.
-  ///
-  /// In zh, this message translates to:
-  /// **'牛皮点阵'**
-  String get journalPaperKraftDots;
-
-  /// No description provided for @journalPaperLinenGrid.
-  ///
-  /// In zh, this message translates to:
-  /// **'亚麻方格'**
-  String get journalPaperLinenGrid;
-
-  /// No description provided for @journalPaperDarkFilm.
-  ///
-  /// In zh, this message translates to:
-  /// **'暗房黑'**
-  String get journalPaperDarkFilm;
-
-  /// No description provided for @journalPaperSageMatte.
-  ///
-  /// In zh, this message translates to:
-  /// **'鼠尾草'**
-  String get journalPaperSageMatte;
-
-  /// No description provided for @journalPaperNewsprint.
-  ///
-  /// In zh, this message translates to:
-  /// **'旧报纸'**
-  String get journalPaperNewsprint;
-
-  /// No description provided for @journalPaperParchmentMap.
-  ///
-  /// In zh, this message translates to:
-  /// **'羊皮地图'**
-  String get journalPaperParchmentMap;
-
-  /// No description provided for @journalPaperCyanotypeStar.
-  ///
-  /// In zh, this message translates to:
-  /// **'蓝晒星夜'**
-  String get journalPaperCyanotypeStar;
-
-  /// No description provided for @journalPaperSakuraLetter.
-  ///
-  /// In zh, this message translates to:
-  /// **'樱花信笺'**
-  String get journalPaperSakuraLetter;
-
-  /// No description provided for @journalFontHandwriting.
-  ///
-  /// In zh, this message translates to:
-  /// **'手写'**
-  String get journalFontHandwriting;
-
-  /// No description provided for @journalFontLiterary.
-  ///
-  /// In zh, this message translates to:
-  /// **'文学'**
-  String get journalFontLiterary;
-
-  /// No description provided for @journalFontPlayful.
-  ///
-  /// In zh, this message translates to:
-  /// **'童趣'**
-  String get journalFontPlayful;
-
-  /// No description provided for @journalFontRetro.
-  ///
-  /// In zh, this message translates to:
-  /// **'复古'**
-  String get journalFontRetro;
-
-  /// No description provided for @journalFramePolaroid.
-  ///
-  /// In zh, this message translates to:
-  /// **'拍立得'**
-  String get journalFramePolaroid;
-
-  /// No description provided for @journalFrameWashiTape.
-  ///
-  /// In zh, this message translates to:
-  /// **'和纸胶带'**
-  String get journalFrameWashiTape;
-
-  /// No description provided for @journalFrameRoundClip.
-  ///
-  /// In zh, this message translates to:
-  /// **'圆形裁切'**
-  String get journalFrameRoundClip;
-
-  /// No description provided for @journalFrameDieCut.
-  ///
-  /// In zh, this message translates to:
-  /// **'模切白边'**
-  String get journalFrameDieCut;
-
-  /// No description provided for @journalFrameFilmStrip.
-  ///
-  /// In zh, this message translates to:
-  /// **'电影胶片'**
-  String get journalFrameFilmStrip;
-
-  /// No description provided for @journalFramePostcard.
-  ///
-  /// In zh, this message translates to:
-  /// **'航空明信片'**
-  String get journalFramePostcard;
-
-  /// No description provided for @journalFrameEditorialMat.
-  ///
-  /// In zh, this message translates to:
-  /// **'杂志衬边'**
-  String get journalFrameEditorialMat;
-
-  /// No description provided for @journalTapeYellowDots.
-  ///
-  /// In zh, this message translates to:
-  /// **'黄点胶带'**
-  String get journalTapeYellowDots;
-
-  /// No description provided for @journalTapeBlueStripes.
-  ///
-  /// In zh, this message translates to:
-  /// **'蓝条纹'**
-  String get journalTapeBlueStripes;
-
-  /// No description provided for @journalTapeSageKraft.
-  ///
-  /// In zh, this message translates to:
-  /// **'鼠尾草'**
-  String get journalTapeSageKraft;
-
-  /// No description provided for @journalTapeCrimsonGingham.
-  ///
-  /// In zh, this message translates to:
-  /// **'红格纹'**
-  String get journalTapeCrimsonGingham;
-
-  /// No description provided for @journalDoodleHeart.
-  ///
-  /// In zh, this message translates to:
-  /// **'爱心'**
-  String get journalDoodleHeart;
-
-  /// No description provided for @journalDoodleStar.
-  ///
-  /// In zh, this message translates to:
-  /// **'星星'**
-  String get journalDoodleStar;
-
-  /// No description provided for @journalDoodleArrow.
-  ///
-  /// In zh, this message translates to:
-  /// **'箭头'**
-  String get journalDoodleArrow;
-
-  /// No description provided for @journalDoodleCompass.
-  ///
-  /// In zh, this message translates to:
-  /// **'指南针'**
-  String get journalDoodleCompass;
-
-  /// No description provided for @journalDoodleSpark.
-  ///
-  /// In zh, this message translates to:
-  /// **'闪光'**
-  String get journalDoodleSpark;
-
-  /// No description provided for @journalDoodlePin.
-  ///
-  /// In zh, this message translates to:
-  /// **'定位'**
-  String get journalDoodlePin;
-
-  /// No description provided for @journalDoodleWaxSeal.
-  ///
-  /// In zh, this message translates to:
-  /// **'火漆印'**
-  String get journalDoodleWaxSeal;
-
-  /// No description provided for @journalDoodleBoardingPass.
-  ///
-  /// In zh, this message translates to:
-  /// **'登机牌'**
-  String get journalDoodleBoardingPass;
-
-  /// No description provided for @journalDoodleDaisy.
-  ///
-  /// In zh, this message translates to:
-  /// **'雏菊'**
-  String get journalDoodleDaisy;
-
-  /// No description provided for @journalDoodlePostPigeon.
-  ///
-  /// In zh, this message translates to:
-  /// **'信鸽'**
-  String get journalDoodlePostPigeon;
-
-  /// No description provided for @journalDoodleStarOrbit.
-  ///
-  /// In zh, this message translates to:
-  /// **'星轨'**
-  String get journalDoodleStarOrbit;
-
-  /// No description provided for @journalExportPng.
-  ///
-  /// In zh, this message translates to:
-  /// **'导出当前页'**
-  String get journalExportPng;
-
-  /// No description provided for @journalBrushWidthFine.
-  ///
-  /// In zh, this message translates to:
-  /// **'细'**
-  String get journalBrushWidthFine;
-
-  /// No description provided for @journalBrushWidthMedium.
-  ///
-  /// In zh, this message translates to:
-  /// **'中'**
-  String get journalBrushWidthMedium;
-
-  /// No description provided for @journalBrushWidthBold.
-  ///
-  /// In zh, this message translates to:
-  /// **'粗'**
-  String get journalBrushWidthBold;
 
   /// No description provided for @tabArchive.
   ///
@@ -6758,6 +5678,12 @@ abstract class AppLocalizations {
   /// **'日本'**
   String get mapRegionJapan;
 
+  /// No description provided for @mapRegionAsia.
+  ///
+  /// In zh, this message translates to:
+  /// **'亚洲'**
+  String get mapRegionAsia;
+
   /// No description provided for @mapRegionNorthAmerica.
   ///
   /// In zh, this message translates to:
@@ -6937,30 +5863,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'结伴合影'**
   String get motionOverlayPartySettle;
-
-  /// No description provided for @exploreGlobeLightingLabel.
-  ///
-  /// In zh, this message translates to:
-  /// **'昼夜模式'**
-  String get exploreGlobeLightingLabel;
-
-  /// No description provided for @exploreGlobeLightingDay.
-  ///
-  /// In zh, this message translates to:
-  /// **'日间'**
-  String get exploreGlobeLightingDay;
-
-  /// No description provided for @exploreGlobeLightingFusion.
-  ///
-  /// In zh, this message translates to:
-  /// **'融合'**
-  String get exploreGlobeLightingFusion;
-
-  /// No description provided for @exploreGlobeLightingNight.
-  ///
-  /// In zh, this message translates to:
-  /// **'夜间'**
-  String get exploreGlobeLightingNight;
 
   /// No description provided for @exploreGlobeBackToGlobal.
   ///
@@ -8417,7 +7319,7 @@ abstract class AppLocalizations {
   /// No description provided for @roamSettlementViewJournal.
   ///
   /// In zh, this message translates to:
-  /// **'查看手账'**
+  /// **'查看日记'**
   String get roamSettlementViewJournal;
 
   /// No description provided for @roamSettlementBackHome.
@@ -8485,6 +7387,378 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'专注 {minutes} 分钟'**
   String roamSettlementPosterFocus(int minutes);
+
+  /// No description provided for @journalSectionDiary.
+  ///
+  /// In zh, this message translates to:
+  /// **'日记'**
+  String get journalSectionDiary;
+
+  /// No description provided for @journalSectionPostcards.
+  ///
+  /// In zh, this message translates to:
+  /// **'明信片'**
+  String get journalSectionPostcards;
+
+  /// No description provided for @journalSectionDiaryCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'日记 {count}'**
+  String journalSectionDiaryCount(int count);
+
+  /// No description provided for @journalSectionPostcardsCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'明信片 {count}'**
+  String journalSectionPostcardsCount(int count);
+
+  /// No description provided for @journalStudioUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'手账创作台已下线，奖励暂不可用'**
+  String get journalStudioUnavailable;
+
+  /// No description provided for @journalDiaryModeTimeline.
+  ///
+  /// In zh, this message translates to:
+  /// **'时间流'**
+  String get journalDiaryModeTimeline;
+
+  /// No description provided for @journalDiaryModeCalendar.
+  ///
+  /// In zh, this message translates to:
+  /// **'日历'**
+  String get journalDiaryModeCalendar;
+
+  /// No description provided for @journalDiaryOpenAria.
+  ///
+  /// In zh, this message translates to:
+  /// **'打开日记：{title}'**
+  String journalDiaryOpenAria(String title);
+
+  /// No description provided for @journalDiaryEmptyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'第一页，还空着'**
+  String get journalDiaryEmptyTitle;
+
+  /// No description provided for @journalDiaryEmptyBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'完成一次徒步或漫游后，这里会自动收下一篇日记。'**
+  String get journalDiaryEmptyBody;
+
+  /// No description provided for @journalDiaryEmptyCta.
+  ///
+  /// In zh, this message translates to:
+  /// **'去走一段路'**
+  String get journalDiaryEmptyCta;
+
+  /// No description provided for @journalDiaryMonthCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'{year} · {count} 篇'**
+  String journalDiaryMonthCount(int year, int count);
+
+  /// No description provided for @journalDiaryDateCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 篇'**
+  String journalDiaryDateCount(int count);
+
+  /// No description provided for @journalDiaryCalendarLegendEntry.
+  ///
+  /// In zh, this message translates to:
+  /// **'有日记'**
+  String get journalDiaryCalendarLegendEntry;
+
+  /// No description provided for @journalDiaryCalendarLegendMulti.
+  ///
+  /// In zh, this message translates to:
+  /// **'多篇'**
+  String get journalDiaryCalendarLegendMulti;
+
+  /// No description provided for @journalDiaryCalendarLegendToday.
+  ///
+  /// In zh, this message translates to:
+  /// **'今天'**
+  String get journalDiaryCalendarLegendToday;
+
+  /// No description provided for @journalDiaryBackToThisMonth.
+  ///
+  /// In zh, this message translates to:
+  /// **'回本月'**
+  String get journalDiaryBackToThisMonth;
+
+  /// No description provided for @journalDiaryLatestOne.
+  ///
+  /// In zh, this message translates to:
+  /// **'最近一篇'**
+  String get journalDiaryLatestOne;
+
+  /// No description provided for @journalDiaryAllCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部 {count} 篇'**
+  String journalDiaryAllCount(int count);
+
+  /// No description provided for @journalDiaryCollapse.
+  ///
+  /// In zh, this message translates to:
+  /// **'收起'**
+  String get journalDiaryCollapse;
+
+  /// No description provided for @journalDiaryCalendarMonthHeading.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个月'**
+  String get journalDiaryCalendarMonthHeading;
+
+  /// No description provided for @journalDiaryCalendarEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个月还没有日记。'**
+  String get journalDiaryCalendarEmpty;
+
+  /// No description provided for @journalDiaryCalendarSelectedHead.
+  ///
+  /// In zh, this message translates to:
+  /// **'{month} 月 {day} 日 · {count} 篇'**
+  String journalDiaryCalendarSelectedHead(int month, int day, int count);
+
+  /// No description provided for @journalDiaryCalendarDayAria.
+  ///
+  /// In zh, this message translates to:
+  /// **'{month} 月 {day} 日，{count} 篇日记'**
+  String journalDiaryCalendarDayAria(int month, int day, int count);
+
+  /// No description provided for @journalDiaryCalendarDayAriaNone.
+  ///
+  /// In zh, this message translates to:
+  /// **'{month} 月 {day} 日，无日记'**
+  String journalDiaryCalendarDayAriaNone(int month, int day);
+
+  /// No description provided for @journalDiaryPageOfTotal.
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {index} 篇 / 共 {total} 篇'**
+  String journalDiaryPageOfTotal(int index, int total);
+
+  /// No description provided for @journalDiaryPrevAria.
+  ///
+  /// In zh, this message translates to:
+  /// **'上一篇'**
+  String get journalDiaryPrevAria;
+
+  /// No description provided for @journalDiaryNextAria.
+  ///
+  /// In zh, this message translates to:
+  /// **'下一篇'**
+  String get journalDiaryNextAria;
+
+  /// No description provided for @journalDiaryVisitOrdinal.
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {n} 次来'**
+  String journalDiaryVisitOrdinal(int n);
+
+  /// No description provided for @journalDiaryKindHike.
+  ///
+  /// In zh, this message translates to:
+  /// **'徒步'**
+  String get journalDiaryKindHike;
+
+  /// No description provided for @journalDiaryKindRoam.
+  ///
+  /// In zh, this message translates to:
+  /// **'漫游'**
+  String get journalDiaryKindRoam;
+
+  /// No description provided for @journalDiaryPassBy.
+  ///
+  /// In zh, this message translates to:
+  /// **'路过'**
+  String get journalDiaryPassBy;
+
+  /// No description provided for @journalDiaryEncounterHeading.
+  ///
+  /// In zh, this message translates to:
+  /// **'那天遇见'**
+  String get journalDiaryEncounterHeading;
+
+  /// No description provided for @journalDiarySourceNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'这页由这次行程自动整理，图片为沿途示意图。'**
+  String get journalDiarySourceNote;
+
+  /// No description provided for @journalDiaryDurationHoursMinutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'{hours} 小时 {minutes} 分'**
+  String journalDiaryDurationHoursMinutes(int hours, int minutes);
+
+  /// No description provided for @journalDiaryDurationMinutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'{minutes} 分钟'**
+  String journalDiaryDurationMinutes(int minutes);
+
+  /// No description provided for @journalDiaryDistanceKm.
+  ///
+  /// In zh, this message translates to:
+  /// **'{km} km'**
+  String journalDiaryDistanceKm(String km);
+
+  /// No description provided for @journalDiaryElevationApprox.
+  ///
+  /// In zh, this message translates to:
+  /// **'海拔约 {meters} m'**
+  String journalDiaryElevationApprox(int meters);
+
+  /// No description provided for @journalDiaryInfoTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'关于这页内容'**
+  String get journalDiaryInfoTitle;
+
+  /// No description provided for @journalDiaryInfoSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'这页由这次行程自动整理，不能编辑。'**
+  String get journalDiaryInfoSubtitle;
+
+  /// No description provided for @journalDiaryInfoFactsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'行程数据'**
+  String get journalDiaryInfoFactsTitle;
+
+  /// No description provided for @journalDiaryInfoFactsBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'时间、里程、时长与海拔来自你完成的这次徒步或漫游，不会编造。'**
+  String get journalDiaryInfoFactsBody;
+
+  /// No description provided for @journalDiaryInfoTextTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'文字'**
+  String get journalDiaryInfoTextTitle;
+
+  /// No description provided for @journalDiaryInfoTextBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'由路线叙事或漫游路过句自动拼成；一次行程里的全部片段会收进同一篇日记。'**
+  String get journalDiaryInfoTextBody;
+
+  /// No description provided for @journalDiaryInfoImageTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'图片'**
+  String get journalDiaryInfoImageTitle;
+
+  /// No description provided for @journalDiaryInfoImageBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'标为“沿途示意图”的图片来自路线素材，不是手机相册里的实拍。'**
+  String get journalDiaryInfoImageBody;
+
+  /// No description provided for @journalDiaryInfoReadonlyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'不能编辑'**
+  String get journalDiaryInfoReadonlyTitle;
+
+  /// No description provided for @journalDiaryInfoReadonlyBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'这页不提供编辑、补写或删改入口；切换语言后，文字会自动更新。'**
+  String get journalDiaryInfoReadonlyBody;
+
+  /// No description provided for @journalPostcardIntro.
+  ///
+  /// In zh, this message translates to:
+  /// **'每完成一次徒步，收 1 张行程明信片；漫游每路过一处，收 1 张路过明信片。'**
+  String get journalPostcardIntro;
+
+  /// No description provided for @journalPostcardFilterAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部 {count}'**
+  String journalPostcardFilterAll(int count);
+
+  /// No description provided for @journalPostcardFilterTrip.
+  ///
+  /// In zh, this message translates to:
+  /// **'行程 {count}'**
+  String journalPostcardFilterTrip(int count);
+
+  /// No description provided for @journalPostcardFilterEncounter.
+  ///
+  /// In zh, this message translates to:
+  /// **'路过 {count}'**
+  String journalPostcardFilterEncounter(int count);
+
+  /// No description provided for @journalPostcardEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有明信片。\n完成一次徒步或漫游后会自动收下。'**
+  String get journalPostcardEmpty;
+
+  /// No description provided for @journalPostcardDetailTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'明信片'**
+  String get journalPostcardDetailTitle;
+
+  /// No description provided for @journalPostcardOpenAria.
+  ///
+  /// In zh, this message translates to:
+  /// **'打开明信片：{title}'**
+  String journalPostcardOpenAria(String title);
+
+  /// No description provided for @journalPostcardFlipAria.
+  ///
+  /// In zh, this message translates to:
+  /// **'翻转明信片'**
+  String get journalPostcardFlipAria;
+
+  /// No description provided for @journalPostcardFlipToBack.
+  ///
+  /// In zh, this message translates to:
+  /// **'翻到背面'**
+  String get journalPostcardFlipToBack;
+
+  /// No description provided for @journalPostcardFlipToFront.
+  ///
+  /// In zh, this message translates to:
+  /// **'翻回正面'**
+  String get journalPostcardFlipToFront;
+
+  /// No description provided for @journalPostcardStampTrip.
+  ///
+  /// In zh, this message translates to:
+  /// **'行程'**
+  String get journalPostcardStampTrip;
+
+  /// No description provided for @journalPostcardStampPassBy.
+  ///
+  /// In zh, this message translates to:
+  /// **'路过'**
+  String get journalPostcardStampPassBy;
+
+  /// No description provided for @journalPostcardToLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'To'**
+  String get journalPostcardToLabel;
+
+  /// No description provided for @journalPostcardToSelf.
+  ///
+  /// In zh, this message translates to:
+  /// **'未来的自己'**
+  String get journalPostcardToSelf;
 }
 
 class _AppLocalizationsDelegate

@@ -2,7 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/text_styles.dart';
 import '../../../../domain/services/journal_achievement_defs.dart';
@@ -682,8 +683,8 @@ class _StickerCell extends StatelessWidget {
                   right: 0,
                   child: Semantics(
                     tooltip: reward.label,
-                    child: const Icon(
-                      LucideIcons.gift,
+                    child: const AppIcon(
+                      KubaiDuotoneIcon(KubaiDuotoneIcons.gift),
                       size: 14,
                       color: Color(0xB39E5B24),
                     ),

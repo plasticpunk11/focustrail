@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/domain/models/journal_entry.dart';
-import 'package:focustrail_flutter/domain/models/journal_models.dart';
 import 'package:focustrail_flutter/domain/models/journal_render_ref.dart';
 import 'package:focustrail_flutter/domain/models/roam_encounter.dart';
 import 'package:focustrail_flutter/domain/models/roam_graph.dart';
@@ -13,7 +12,6 @@ import 'package:focustrail_flutter/domain/models/trip_photo.dart';
 import 'package:focustrail_flutter/domain/services/journal_composer.dart';
 import 'package:focustrail_flutter/domain/services/roam_journal_composer.dart';
 import 'package:focustrail_flutter/domain/services/roam_journal_copy.dart';
-import 'package:focustrail_flutter/domain/services/roam_journal_trip_factory.dart';
 
 import '../helpers/catalog_fixture.dart';
 import '../support/roam_fixtures.dart';
@@ -326,57 +324,6 @@ void main() {
       expect(updated.id, session.id);
       expect(updated.routeId, session.routeId);
       expect(updated.encounters, session.encounters);
-    });
-
-    test('buildRoamJournalTripData 映射路过/轨迹/快照并可 JSON 往返', () {
-      final RoamSession session = _session(
-        encounters: <RoamEncounter>[
-          _encounter(
-            poiId: 'p0',
-            name: '咖啡店',
-            category: RoamPoiCategory.cafe,
-            atM: 200,
-          ),
-          _encounter(
-            poiId: 'p1',
-            name: '书店',
-            category: RoamPoiCategory.bookshop,
-            atM: 800,
-          ),
-        ],
-        routeSnapshotJson: jsonEncode(_route().toJson()),
-      );
-      final RoamJournalDraft draft = composer.compose(
-        place: testRoamPlace(),
-        session: session,
-        copy: copy,
-      );
-      final TripData trip = buildRoamJournalTripData(
-        place: testRoamPlace(),
-        session: session,
-        draft: draft,
-        copy: copy,
-      );
-      expect(trip.id, session.routeId);
-      expect(trip.title, draft.title);
-      expect(trip.location, '测试区');
-      expect(trip.roam, isNotNull);
-      expect(trip.roam!.placeId, 'test');
-      expect(trip.routeStops, hasLength(2));
-      expect(trip.routeStops.first.name, '咖啡店');
-      expect(trip.routeStops.last.name, '书店');
-      expect(trip.routeStops.first.x, lessThan(trip.routeStops.last.x));
-      expect(trip.schedule, hasLength(2));
-      expect(trip.schedule.first.sub, '咖啡');
-      expect(trip.highlights.first, contains('路过 2 处'));
-      expect(trip.editorialProse, draft.fullText);
-      expect(trip.photos, hasLength(1));
-      expect(trip.photos.first.src, testRoamPlace().coverAsset);
-
-      final TripData roundTrip = TripData.fromJson(
-        (jsonDecode(jsonEncode(trip.toJson())) as Map).cast<String, dynamic>(),
-      );
-      expect(roundTrip, trip);
     });
   });
 
