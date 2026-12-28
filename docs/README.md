@@ -51,7 +51,10 @@
 
 > 这些文档记录「当时为什么这么做、做到哪一步」，**不是现行规范**；与代码冲突时以代码与 `architecture.md` 为准。
 
+- [kubai-icons-migration-plan.md](kubai-icons-migration-plan.md)：图标库全面迁移至 Kubai Icons · 第一性原理分析与执行计划（2026-12-28；B0–B4 已实施，golden 与 CI 全量待收口；按语义分层混用 Line 控件 + Two-tone 对象，线宽/变体/token 派生配色规范与点击动效接入，B0–B4 批次、覆盖率实测与回滚；决策见 [ADR-0013](decisions/0013-kubai-icons-migration.md)）。
+- [journal-diary-postcards-execution-plan.md](journal-diary-postcards-execution-plan.md)：旅记 · 日记本 / 明信片 / 三分区切换执行计划（2026-12-28；B0–B7 已实施，待 CI 全量验证与人工走查；手账页改读时派生只读日记、明信片显示+翻面、日记/成就/明信片三段切换且成就页零改动；含文件清单、i18n、验收与待确认项）。
 - [new-routes-20-execution-plan.md](new-routes-20-execution-plan.md)：新增 20 条全球徒步路线 · 现状诊断与执行计划（2026-12-28；先修 4 条示意折线 + 9 条跳跃段，再按真值门槛新增 20 条，含门禁与验收）。
+- [roam-expand-10-places-execution-plan.md](roam-expand-10-places-execution-plan.md)：漫游模式扩展 10 个策展地点 · 执行计划（2026-12-28；**仅计划未执行**；先正式化建筑侵入容差/内缩与 POI 吸附修复，再按 B0–B3 批次上架 10 地，含锚点定法、四语言落点、视觉抽检与回滚）。
 - [footprint-redesign-execution-plan.md](footprint-redesign-execution-plan.md)：足迹页改版执行计划（2026-12-26；已按 A→D 批执行，去「年」+ 任意锚点日期 + 自定义区间 + 同期口径 + 日历锚点；现行实现见 [archive README](../focustrail_flutter/lib/features/archive/README.md)）。
 - [flutter-migration-plan.md](flutter-migration-plan.md)：Flutter 迁移总计划（架构与验收依据，部分已过时）
 - [dev-iteration-speed-plan.md](dev-iteration-speed-plan.md)：DX 提速计划（现行口径见 §9/§11，其余为过程）
@@ -77,6 +80,7 @@
 | [architecture-audit-2026-12.md](architecture-audit-2026-12.md) | **2026-12-25 架构审计（阶段一 · v1.2 完整版）**：实测基线、问题清单、重构计划、执行前后对比；§15–§27 补齐依赖/许可、配置/env、数据模型、API/契约、并发/一致性、性能/缓存、日志/监控、部署/回滚、安全/隐私/权限/IAP、各 feature 流程与量化指标 |
 | [architecture-review-2026-11.md](architecture-review-2026-11.md) | 2026-11-26 架构评审（历史快照；部分数字已过时） |
 | [review/code-review.md](review/code-review.md) | 2026-12-11 代码审查 145 条（历史快照；§10 跟踪表未随修复更新） |
+| [review/journal-notebook-demo-review-2026-12-28.md](review/journal-notebook-demo-review-2026-12-28.md) | 旅记「日记本」HTML 原型评审与修改报告（taste skill + Flutter 风格一致性 + 实测对比度/触摸/溢出；P0–P2 清单与验收门槛） |
 | [review/i18n-debt-execution-log-2026-12-14.md](review/i18n-debt-execution-log-2026-12-14.md) 等 | i18n 遗留项执行/审计记录 |
 | [globe-baseline/](globe-baseline/) | 地球 A0–A7 对拍帧与报告（75 MB 基线图；后续基线请压缩/归档） |
 

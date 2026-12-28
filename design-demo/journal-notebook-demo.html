@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="page-type" content="software" />
+<meta name="site-kind" content="software" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23806037' stroke-width='1.8'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z'/%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'/%3E%3C/svg%3E" />
+<title>旅记 · 日记本原型</title>
+<style>
+  @font-face {
+    font-family: 'Jakarta';
+    src: url('../focustrail_flutter/assets/fonts/PlusJakartaSans-Variable.ttf') format('truetype');
+    font-weight: 100 900;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'NotoSansSC';
+    src: url('../focustrail_flutter/assets/fonts/NotoSansSC-Subset.ttf') format('truetype');
+    font-weight: 100 900;
+    font-display: swap;
+  }
+
+  /* 设计令牌：与 focustrail_flutter/lib/core/theme/design_tokens.dart 对齐 */
+  :root {
+    --bg-canvas: #F6F6F4;
+    --bg-surface: #FFFFFF;
+    --bg-elevated: #ECECE8;
+    --ink-primary: #111112;
+    --ink-secondary: #5C5C62;
+    --ink-muted: #6E6E76;
+    --hairline: rgba(17, 17, 18, .10);
+    --hairline-soft: rgba(17, 17, 18, .065);
+    --cta-bg: #141416;
+    --cta-ink: #F8F8F6;
+    --warning: #806037;
+    --success: #3F6B52;
+    --danger: #9B463D;
+    --scrim: rgba(0, 0, 0, .32);
+    --paper: color-mix(in srgb, #FFFFFF 96%, #806037 4%);
+    --paper-deep: color-mix(in srgb, #ECECE8 94%, #806037 6%);
+    --page-bg: var(--paper);
+    --demo-bg: #ECEAE4;
+    --shadow: 0 1px 2px rgba(17, 17, 18, .035), 0 12px 30px rgba(17, 17, 18, .06);
+    --shadow-float: 0 18px 54px rgba(17, 17, 18, .16);
+    --sans: 'Jakarta', 'NotoSansSC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --ease: cubic-bezier(.23, 1, .32, 1);
+  }
+
+  html[data-theme="dark"] {
+    --bg-canvas: #0A0A0B;
+    --bg-surface: #131315;
+    --bg-elevated: #1C1C20;
+    --ink-primary: #F5F5F3;
+    --ink-secondary: #A1A1A8;
+    --ink-muted: #6E6E76;
+    --hairline: rgba(255, 255, 255, .10);
+    --hairline-soft: rgba(255, 255, 255, .065);
+    --cta-bg: #F5F5F3;
+    --cta-ink: #0A0A0B;
+    --warning: #D6B783;
+    --success: #9BC7A9;
+    --danger: #E0A198;
+    --scrim: rgba(0, 0, 0, .58);
+    --paper: color-mix(in srgb, #1C1C20 96%, #D6B783 4%);
+    --paper-deep: color-mix(in srgb, #1C1C20 92%, #D6B783 8%);
+    --page-bg: #0A0A0B;
+    --demo-bg: #111113;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .2), 0 14px 34px rgba(0, 0, 0, .24);
+    --shadow-float: 0 18px 54px rgba(0, 0, 0, .5);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  button, input, textarea { font: inherit; }
+  button { color: inherit; }
+  button, [role="button"] { -webkit-tap-highlight-color: transparent; }
+  svg {
+    fill: none; stroke: currentColor; stroke-width: 1.75;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid var(--warning);
+    outline-offset: 2px;
+  }
+  img { display: block; max-width: 100%; }
+  h1, h2, h3, p { margin: 0; }
+
+  body {
+    min-height: 100vh;
+    background: var(--demo-bg);
+    color: var(--ink-primary);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    display: grid;
+    grid-template-columns: minmax(230px, 290px) 390px;
+    justify-content: center;
+    align-items: center;
+    gap: 72px;
+    padding: 28px;
+  }
+
+  /* 左侧评审面板 */
+  .review-panel { align-self: center; color: var(--ink-primary); }
+  .review-kicker {
+    font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: .08em;
+    color: var(--ink-secondary); margin-bottom: 18px;
+  }
+  .review-panel h1 {
+    font-family: var(--sans); font-size: 40px; line-height: 1.15;
+    font-weight: 600; letter-spacing: -.02em; color: var(--ink-primary);
+  }
+  .review-panel .review-lede {
+    margin-top: 18px; max-width: 286px; color: var(--ink-secondary);
+    font-size: 14px; line-height: 1.8;
+  }
+  .review-meta {
+    margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--hairline);
+    display: grid; gap: 10px; font-size: 12px; color: var(--ink-secondary); line-height: 1.65;
+  }
+  .review-meta strong { color: var(--ink-primary); font-weight: 600; }
+  .review-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .review-button {
+    min-height: 44px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid var(--hairline); background: var(--bg-surface);
+    font-size: 12px; font-weight: 600; cursor: pointer; color: var(--ink-secondary);
+    transition: .18s ease;
+  }
+  .review-button:hover { color: var(--ink-primary); transform: translateY(-1px); }
+  .review-button.active { background: var(--cta-bg); color: var(--cta-ink); border-color: var(--cta-bg); }
+  .palette { display: flex; gap: 8px; margin-top: 24px; }
+  .swatch { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--hairline); }
+  .swatch:nth-child(1) { background: var(--bg-canvas); }
+  .swatch:nth-child(2) { background: var(--paper); }
+  .swatch:nth-child(3) { background: var(--warning); }
+  .swatch:nth-child(4) { background: var(--ink-primary); }
+
+  /* 手机外框 */
+  .device {
+    position: relative;
+    width: 390px;
+    height: min(844px, calc(100vh - 56px));
+    min-height: 640px;
+    overflow: hidden;
+    background: var(--page-bg);
+    border-radius: 44px;
+    box-shadow: 0 0 0 1px rgba(17, 17, 18, .08), 0 28px 80px rgba(17, 17, 18, .16);
+    display: flex;
+    flex-direction: column;
+    transition: background .25s;
+  }
+  .statusbar {
+    height: 44px; flex: 0 0 44px; display: flex; align-items: center;
+    justify-content: space-between; padding: 0 27px 0 30px;
+    font-size: 13px; font-weight: 650; letter-spacing: -.01em;
+    color: var(--ink-primary); position: relative; z-index: 20;
+  }
+  .status-icons { display: flex; align-items: center; gap: 6px; }
+  .status-icons svg { width: 16px; height: 16px; }
+
+  .screen { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+
+  /* 纸页视图：浅横线纸，颜色由 token 派生 */
+  .view {
+    position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain;
+    padding: 4px 16px 118px; scrollbar-width: none;
+    background-color: var(--page-bg);
+    opacity: 0; visibility: hidden; transform: translateY(12px);
+    transition: opacity .18s ease, transform .28s var(--ease), visibility .18s;
+    -webkit-overflow-scrolling: touch;
+  }
+  .view::-webkit-scrollbar { display: none; }
+  .view.active { opacity: 1; visibility: visible; transform: none; z-index: 2; }
+
+  .icon-button {
+    width: 44px; height: 44px; border: 0; background: transparent; border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; color: var(--ink-secondary); transition: background .16s, color .16s, transform .16s;
+  }
+  .icon-button:hover { background: color-mix(in srgb, var(--ink-primary) 6%, transparent); color: var(--ink-primary); }
+  .icon-button:active { transform: scale(.94); }
+  .icon-button svg { width: 20px; height: 20px; stroke-width: 1.75; }
+
+  /* 顶栏：单行大标题 + 右侧操作（与足迹等 Tab 一致） */
+  .tab-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .page-title {
+    font-family: var(--sans); font-size: 34px; line-height: 1.2;
+    font-weight: 600; letter-spacing: -1.19px; color: var(--ink-primary);
+  }
+  .head-actions { display: flex; gap: 0; flex: none; }
+
+  /* 旅记分区：日记 / 成就 / 明信片（一级） + 时间流 / 日历（二级） */
+  .section-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+  .section-switch { display: inline-flex; gap: 4px; min-width: 0; }
+  .section-item {
+    min-height: 44px; padding: 0 14px; border: 1px solid transparent; border-radius: 999px;
+    background: transparent; color: var(--ink-secondary); font-size: 13px; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+    transition: background .18s, color .18s, border-color .18s;
+  }
+  .section-item:hover { color: var(--ink-primary); }
+  .section-item.active {
+    background: var(--bg-surface); border-color: var(--hairline-soft);
+    color: var(--ink-primary); box-shadow: 0 1px 2px rgba(17, 17, 18, .05);
+  }
+  .mode-switch { display: inline-flex; gap: 2px; flex: none; }
+  .mode-item {
+    width: 44px; height: 44px; border: 1px solid transparent; border-radius: 999px;
+    background: transparent; color: var(--ink-secondary); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background .18s, color .18s, border-color .18s;
+  }
+  .mode-item svg { width: 18px; height: 18px; }
+  .mode-item:hover { color: var(--ink-primary); }
+  .mode-item.active {
+    background: var(--bg-surface); border-color: var(--hairline-soft);
+    color: var(--ink-primary); box-shadow: 0 1px 2px rgba(17, 17, 18, .05);
+  }
+
+  /* 月份分隔 */
+  .month-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    margin: 10px 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--hairline);
+  }
+  .month-head h2 {
+    font-family: var(--sans); font-size: 18px; font-weight: 600; letter-spacing: 0;
+  }
+  .month-head span { font-family: var(--sans); font-size: 11.5px; color: var(--ink-secondary); }
+
+  /* 日期分组 */
+  .date-head { display: flex; align-items: center; gap: 10px; margin: 16px 0 8px; }
+  .date-day {
+    font-family: var(--sans); font-size: 26px; line-height: 1; font-weight: 600;
+    letter-spacing: 0; color: var(--ink-primary); min-width: 34px;
+  }
+  .date-sub { display: flex; flex-direction: column; gap: 2px; line-height: 1.25; }
+  .date-week { font-size: 12px; font-weight: 600; color: var(--ink-secondary); }
+  .date-count { font-size: 11.5px; color: var(--ink-secondary); min-height: 14px; }
+
+  /* 日记卡片：标题整行、缩略图只伴摘录、meta 单行 */
+  .diary-card {
+    display: block; width: 100%; text-align: left; cursor: pointer;
+    background: var(--bg-surface); border: 1px solid var(--hairline-soft);
+    border-radius: 16px; padding: 13px 14px 12px; margin-top: 10px;
+    box-shadow: 0 1px 2px rgba(17, 17, 18, .025);
+    transition: transform .2s var(--ease), border-color .2s, box-shadow .2s;
+  }
+  .diary-card:hover { transform: translateY(-2px); border-color: var(--hairline); box-shadow: var(--shadow); }
+  .diary-card:active { transform: scale(.99); }
+  .card-top { display: flex; align-items: center; gap: 7px; font-size: 11.5px; line-height: 1.4; }
+  .card-kind { color: var(--warning); font-weight: 600; letter-spacing: .02em; flex: none; }
+  .card-kind::before {
+    content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--warning); margin-right: 5px; vertical-align: 1px;
+  }
+  .card-kind.roam::before { border-radius: 1px; transform: rotate(45deg); }
+  .card-route { color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .diary-card h3 {
+    margin-top: 6px; font-family: var(--sans); font-size: 16.5px; line-height: 1.45;
+    font-weight: 600; letter-spacing: 0; color: var(--ink-primary); text-wrap: balance;
+  }
+  .card-row { display: flex; align-items: flex-start; gap: 10px; margin-top: 6px; }
+  .excerpt {
+    flex: 1 1 auto; min-width: 0; color: var(--ink-secondary); font-size: 12.5px; line-height: 1.7;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card-thumb {
+    flex: none; width: 56px; height: 56px; border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--hairline-soft); background: var(--bg-elevated);
+  }
+  .card-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .card-foot {
+    margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--hairline-soft);
+    font-family: var(--sans); font-size: 11.5px; color: var(--ink-secondary); line-height: 1.5;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* 日历视图 */
+  .calendar-panel { margin-top: 10px; }
+  .month-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .month-nav-title { text-align: center; min-width: 0; }
+  .month-nav-title strong {
+    display: block; font-family: var(--sans); font-size: 17px; font-weight: 600; letter-spacing: 0;
+  }
+  .month-nav-title .cal-sub {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    margin-top: 2px; font-family: var(--sans); font-size: 11.5px; color: var(--ink-secondary);
+  }
+  .back-now {
+    border: 0; background: transparent; padding: 4px 2px; font-family: var(--sans);
+    font-size: 12px; font-weight: 600; color: var(--warning); cursor: pointer;
+  }
+  .cal-weekdays {
+    display: grid; grid-template-columns: repeat(7, 1fr); text-align: center;
+    font-size: 12px; color: var(--ink-secondary); margin: 12px 0 4px;
+  }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+  .cal-day {
+    position: relative; height: 48px; border: 0; background: transparent; border-radius: 12px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    color: var(--ink-secondary); cursor: default; padding: 0;
+  }
+  .cal-num {
+    font-family: var(--sans); font-size: 15px; font-weight: 600; line-height: 1;
+    width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%;
+  }
+  .cal-day.has-entry { cursor: pointer; }
+  .cal-day.has-entry .cal-num { color: var(--ink-primary); font-weight: 700; }
+  .cal-day.has-entry:hover { background: color-mix(in srgb, var(--ink-primary) 5%, transparent); }
+  .cal-day.is-today .cal-num { background: var(--warning); color: var(--cta-ink); }
+  .cal-day.selected { background: color-mix(in srgb, var(--ink-primary) 7%, transparent); }
+  .cal-day:disabled { opacity: .45; }
+  .cal-day.is-today:disabled { opacity: 1; }
+  .cal-day:focus-visible { outline-offset: -2px; }
+  .cal-dots { display: flex; gap: 2px; height: 4px; align-items: center; }
+  .cal-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--warning); }
+  .cal-legend {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    margin-top: 10px; font-size: 11.5px; color: var(--ink-secondary); line-height: 1.5;
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .legend-dots { display: inline-flex; gap: 2px; }
+  .legend-today { width: 12px; height: 12px; border-radius: 50%; background: var(--warning); display: inline-block; }
+  .cal-list-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    margin: 18px 0 8px;
+  }
+  .cal-list-head strong { font-family: var(--sans); font-size: 14px; font-weight: 600; }
+  .cal-list-head button {
+    border: 0; background: none; padding: 0 2px; min-height: 44px; font-size: 12px; font-weight: 600;
+    color: var(--warning); cursor: pointer;
+  }
+  .cal-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .cal-row {
+    display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; text-align: left; cursor: pointer;
+    border: 1px solid var(--hairline-soft); background: var(--bg-surface); border-radius: 14px;
+    padding: 9px 11px; transition: border-color .18s, transform .18s var(--ease), box-shadow .18s;
+  }
+  .cal-row:hover { border-color: var(--hairline); transform: translateY(-1px); box-shadow: var(--shadow); }
+  .cal-row-date { flex: none; width: 36px; text-align: center; line-height: 1.25; }
+  .cal-row-date b { display: block; font-family: var(--sans); font-size: 17px; font-weight: 600; color: var(--ink-primary); }
+  .cal-row-date span { display: block; font-size: 11.5px; color: var(--ink-secondary); margin-top: 1px; }
+  .cal-row img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex: none; background: var(--bg-elevated); }
+  .cal-row-text { min-width: 0; flex: 1 1 auto; }
+  .cal-row-text strong {
+    display: block; font-family: var(--sans); font-size: 14px; font-weight: 600; line-height: 1.45;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-primary);
+  }
+  .cal-row-text small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--ink-secondary); }
+  .cal-empty {
+    padding: 20px 16px; text-align: center; font-size: 12px; line-height: 1.7;
+    color: var(--ink-secondary); border: 1px dashed var(--hairline); border-radius: 14px;
+  }
+
+  /* 空状态 */
+  .empty-page {
+    margin-top: 36px; text-align: center; padding: 34px 18px 30px;
+    border: 1px dashed var(--hairline); border-radius: 16px;
+    background: color-mix(in srgb, var(--bg-surface) 60%, transparent);
+  }
+  .empty-icon {
+    width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 16px;
+    display: grid; place-items: center; background: color-mix(in srgb, var(--warning) 10%, transparent); color: var(--warning);
+  }
+  .empty-icon svg { width: 26px; height: 26px; }
+  .empty-page h2 { font-family: var(--sans); font-size: 19px; font-weight: 600; }
+  .empty-page p { margin-top: 9px; font-size: 12.5px; line-height: 1.8; color: var(--ink-secondary); }
+  .primary-button {
+    margin-top: 18px; min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px;
+    background: var(--cta-bg); color: var(--cta-ink); font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+
+  /* 日记内页：摊开的纸页（token 派生，不用皮革） */
+  #view-diary {
+    padding: 0; overflow: hidden; display: flex; flex-direction: column;
+    background-color: var(--bg-canvas); background-image: none;
+  }
+  .diary-topbar {
+    flex: none; height: 50px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 8px; gap: 8px;
+  }
+  .topbar-title {
+    font-family: var(--sans); font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: var(--ink-primary);
+  }
+  .book-wrap { flex: 1 1 auto; min-height: 0; display: flex; padding: 2px 8px 10px 0; }
+  .notebook {
+    position: relative; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column;
+    background: var(--paper); border-radius: 2px 16px 16px 2px;
+    box-shadow: 0 10px 28px rgba(17, 17, 18, .10), 0 0 0 1px var(--hairline-soft);
+    overflow: hidden;
+  }
+  .book-body { position: relative; flex: 1 1 auto; min-height: 0; display: flex; }
+  .spine {
+    width: 14px; flex: none; background: var(--paper-deep);
+    box-shadow: inset -8px 0 10px -6px rgba(17, 17, 18, .22), inset 6px 0 6px -4px rgba(17, 17, 18, .10);
+  }
+  .page-scroll {
+    flex: 1 1 auto; min-width: 0; overflow-y: auto; overscroll-behavior: contain;
+    background: var(--paper);
+    box-shadow: inset 16px 0 18px -12px rgba(17, 17, 18, .20);
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--ink-primary) 20%, transparent) transparent;
+    -webkit-overflow-scrolling: touch;
+  }
+  .page-scroll::-webkit-scrollbar { width: 4px; }
+  .page-scroll::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--ink-primary) 20%, transparent); border-radius: 2px;
+  }
+  .book-body::after {
+    content: ''; position: absolute; left: 14px; right: 4px; bottom: 0; height: 24px;
+    background: linear-gradient(to top, var(--paper), transparent); pointer-events: none;
+  }
+  .page { padding: 18px 20px 20px 22px; }
+  .page-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .page-date { font-size: 12px; font-weight: 600; color: var(--ink-secondary); line-height: 1.5; }
+  .page-stamp { font-family: var(--sans); font-size: 11.5px; color: var(--ink-secondary); line-height: 1.5; }
+  .diary-title {
+    margin-top: 10px; font-family: var(--sans); font-size: 22px; line-height: 1.4;
+    font-weight: 600; letter-spacing: 0; color: var(--ink-primary); text-wrap: balance;
+  }
+  .diary-meta { margin-top: 8px; font-size: 12px; line-height: 1.6; color: var(--ink-secondary); }
+  .diary-body { margin-top: 16px; }
+  .roam-line {
+    font-family: var(--sans); font-size: 15px; line-height: 1.8;
+    color: var(--ink-primary); text-align: left;
+  }
+  .roam-line.closing { margin-top: 18px; }
+  .entry-block { margin-top: 18px; }
+  .entry-block:first-child { margin-top: 0; }
+  .entry-date {
+    font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--warning);
+  }
+  .entry-date span {
+    font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--ink-secondary);
+    margin-left: 6px; letter-spacing: 0;
+  }
+  .entry-block p {
+    margin-top: 5px; font-family: var(--sans); font-size: 15px; line-height: 1.8;
+    color: var(--ink-primary); text-align: left;
+  }
+  .entry-photo { margin: 10px 0 0; width: 78%; max-width: 248px; }
+  .entry-photo img {
+    width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px;
+    background: var(--bg-elevated); box-shadow: 0 6px 16px rgba(17, 17, 18, .12);
+  }
+  .entry-photo.cover { margin-top: 14px; width: 84%; max-width: 268px; }
+  .entry-extra {
+    margin-top: 20px; padding: 11px 13px; border: 1px solid var(--hairline-soft);
+    border-left: 2px solid var(--warning); border-radius: 0 12px 12px 0;
+    background: color-mix(in srgb, var(--bg-surface) 55%, transparent);
+  }
+  .extra-label { font-size: 11.5px; font-weight: 600; color: var(--ink-secondary); margin-bottom: 4px; }
+  .extra-item strong { font-size: 13px; font-weight: 600; color: var(--ink-primary); }
+  .extra-item span { font-size: 12px; color: var(--ink-secondary); margin-left: 6px; }
+  .page-facts {
+    margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--hairline-soft);
+    font-family: var(--sans); font-size: 12px; line-height: 1.7; color: var(--ink-secondary);
+  }
+  .page-source { margin-top: 6px; font-size: 12px; line-height: 1.65; color: var(--ink-secondary); }
+
+  /* 固定页脚：品牌 + 翻页（44px 触摸区，始终可见） */
+  .page-bar {
+    flex: none; height: 54px; display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; padding: 0 6px 0 16px; border-top: 1px solid var(--hairline-soft);
+    background: var(--paper-deep);
+  }
+  .page-brand {
+    font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--ink-secondary);
+  }
+  .page-pager { display: flex; align-items: center; gap: 0; }
+  .pager-arrow {
+    width: 44px; height: 44px; border: 0; background: transparent; border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--ink-secondary); cursor: pointer; transition: background .16s, color .16s;
+  }
+  .pager-arrow svg { width: 18px; height: 18px; }
+  .pager-arrow:hover:not(:disabled) { background: color-mix(in srgb, var(--ink-primary) 6%, transparent); color: var(--ink-primary); }
+  .pager-arrow:disabled { opacity: .3; cursor: default; }
+  .page-num {
+    font-family: var(--sans); font-size: 11.5px; color: var(--ink-secondary);
+    min-width: 108px; text-align: center; white-space: nowrap;
+  }
+
+  /* 成就页 */
+  .ach-summary {
+    margin-top: 12px; padding: 16px; border-radius: 16px;
+    background: var(--bg-surface); border: 1px solid var(--hairline-soft); box-shadow: var(--shadow);
+  }
+  .ach-rank { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .ach-rank strong { font-size: 17px; font-weight: 600; color: var(--ink-primary); }
+  .ach-rank-code { font-size: 11.5px; color: var(--warning); font-weight: 600; letter-spacing: .04em; }
+  .ach-bar { margin-top: 12px; height: 6px; border-radius: 999px; background: var(--bg-elevated); overflow: hidden; }
+  .ach-bar span { display: block; height: 100%; border-radius: 999px; background: var(--warning); }
+  .ach-summary-foot {
+    margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 12px; color: var(--ink-secondary);
+  }
+  .ach-summary-foot b { color: var(--ink-primary); font-weight: 600; }
+  .ach-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .ach-chip {
+    min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--hairline-soft);
+    background: var(--bg-surface); color: var(--ink-secondary); font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .ach-chip.active { background: var(--cta-bg); color: var(--cta-ink); border-color: var(--cta-bg); }
+  .ach-group { margin-top: 20px; }
+  .ach-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .ach-group-head strong { font-size: 14px; font-weight: 600; color: var(--ink-primary); }
+  .ach-group-head span { font-size: 11.5px; color: var(--ink-secondary); }
+  .ach-list { display: grid; gap: 8px; }
+  .ach-row {
+    display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 14px;
+    background: var(--bg-surface); border: 1px solid var(--hairline-soft);
+  }
+  .ach-badge {
+    width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center;
+    font-size: 11.5px; font-weight: 700; letter-spacing: .02em; border: 1.5px solid var(--hairline);
+    color: var(--ink-secondary); background: var(--page-bg);
+  }
+  .ach-badge.claimed { background: var(--warning); border-color: var(--warning); color: var(--cta-ink); }
+  .ach-badge.claimable { border-color: var(--warning); color: var(--warning); }
+  .ach-text { flex: 1 1 auto; min-width: 0; }
+  .ach-text strong { display: block; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--ink-primary); }
+  .ach-text span { display: block; margin-top: 2px; font-size: 12px; line-height: 1.5; color: var(--ink-secondary); }
+  .ach-state { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .ach-progress { font-size: 11.5px; color: var(--ink-secondary); white-space: nowrap; }
+  .ach-claim {
+    min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px;
+    background: var(--cta-bg); color: var(--cta-ink); font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .ach-tag { font-size: 11.5px; color: var(--ink-secondary); white-space: nowrap; }
+  .ach-tag.claimed { color: var(--warning); font-weight: 600; }
+  .ach-empty {
+    margin-top: 14px; padding: 22px 16px; text-align: center; font-size: 12px; color: var(--ink-secondary);
+    border: 1px dashed var(--hairline); border-radius: 14px;
+  }
+
+  /* 明信片页 */
+  .pc-intro { margin-top: 12px; font-size: 12px; line-height: 1.65; color: var(--ink-secondary); }
+  .pc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pc-chip {
+    min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--hairline-soft);
+    background: var(--bg-surface); color: var(--ink-secondary); font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .pc-chip.active { background: var(--cta-bg); color: var(--cta-ink); border-color: var(--cta-bg); }
+  .pc-grid { margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .pc-card {
+    display: block; text-align: left; padding: 8px 8px 10px; cursor: pointer;
+    background: var(--bg-surface); border: 1px solid var(--hairline-soft); border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(17, 17, 18, .03);
+    transition: transform .2s var(--ease), border-color .2s, box-shadow .2s;
+  }
+  .pc-card:hover { transform: translateY(-2px); border-color: var(--hairline); box-shadow: var(--shadow); }
+  .pc-card-img { display: block; position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--bg-elevated); }
+  .pc-card-img img { width: 100%; height: 100%; object-fit: cover; }
+  .pc-card-tag {
+    position: absolute; left: 8px; top: 8px; padding: 3px 8px; border-radius: 999px;
+    background: color-mix(in srgb, var(--bg-canvas) 86%, transparent); color: var(--ink-primary);
+    font-size: 11.5px; font-weight: 600;
+  }
+  .pc-card-body { display: block; padding: 9px 3px 0; }
+  .pc-card-body strong {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    font-size: 13.5px; font-weight: 600; line-height: 1.45; color: var(--ink-primary);
+  }
+  .pc-card-body small {
+    display: block; margin-top: 3px; font-size: 11.5px; color: var(--ink-secondary);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .pc-empty {
+    grid-column: 1 / -1; padding: 24px 16px; text-align: center; font-size: 12px; line-height: 1.7;
+    color: var(--ink-secondary); border: 1px dashed var(--hairline); border-radius: 14px;
+  }
+
+  /* 明信片详情（可翻面） */
+  .postcard-overlay {
+    position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column;
+    background: var(--page-bg); opacity: 0; visibility: hidden; transform: translateY(10px);
+    transition: opacity .22s ease, transform .28s var(--ease), visibility .22s;
+  }
+  .postcard-overlay.open { opacity: 1; visibility: visible; transform: none; }
+  .pc-overlay-head { flex: none; height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; }
+  .pc-overlay-title { font-size: 16px; font-weight: 600; color: var(--ink-primary); }
+  .pc-stage {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 10px 20px 24px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .pc-flip { width: 100%; max-width: 330px; aspect-ratio: 3 / 2; perspective: 1200px; cursor: pointer; }
+  .pc-flip-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .5s var(--ease); }
+  .pc-flip.flipped .pc-flip-inner { transform: rotateY(180deg); }
+  .pc-face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: 16px; overflow: hidden; box-shadow: 0 12px 30px rgba(17, 17, 18, .16);
+  }
+  .pc-front { background: var(--bg-elevated); }
+  .pc-front img { width: 100%; height: 100%; object-fit: cover; }
+  .pc-front::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, .55), transparent 55%);
+  }
+  .pc-front-stamp {
+    position: absolute; right: 12px; top: 12px; z-index: 1; padding: 4px 10px; border-radius: 999px;
+    background: color-mix(in srgb, var(--bg-canvas) 90%, transparent); color: var(--ink-primary);
+    font-size: 11.5px; font-weight: 600;
+  }
+  .pc-front-text { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 1; color: #FFFFFF; }
+  .pc-front-text strong { display: block; font-size: 16px; font-weight: 600; line-height: 1.4; }
+  .pc-front-text span { display: block; margin-top: 2px; font-size: 11.5px; opacity: .9; }
+  .pc-back {
+    background: var(--paper); border: 1px solid var(--hairline-soft); transform: rotateY(180deg);
+    padding: 12px 14px; display: flex; flex-direction: column;
+  }
+  .pc-back-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .pc-postmark {
+    width: 64px; height: 64px; border-radius: 50%; border: 1.5px dashed var(--warning); color: var(--warning);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 11.5px; font-weight: 700; line-height: 1.2; letter-spacing: .02em; flex: none;
+  }
+  .pc-stamp-box {
+    width: 60px; height: 72px; border: 1px solid var(--warning); border-radius: 4px; background: var(--page-bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    color: var(--warning); font-size: 11.5px; font-weight: 700; flex: none;
+  }
+  .pc-stamp-box small { font-size: 11.5px; font-weight: 600; }
+  .pc-back-body { flex: 1 1 auto; min-height: 0; margin-top: 8px; display: flex; gap: 12px; }
+  .pc-message { flex: 1 1 62%; min-width: 0; border-right: 1px solid var(--hairline-soft); padding-right: 10px; overflow: hidden; }
+  .pc-message p {
+    font-size: 12.5px; line-height: 1.7; color: var(--ink-primary);
+    display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .pc-back > .pc-facts {
+    flex: none; margin-top: 6px; padding-top: 5px; border-top: 1px solid var(--hairline-soft);
+    font-size: 11.5px; color: var(--ink-secondary);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .pc-address {
+    flex: 1 1 38%; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px;
+    font-size: 11.5px; color: var(--ink-secondary);
+  }
+  .pc-address strong { font-size: 12.5px; font-weight: 600; color: var(--ink-primary); }
+  .pc-actions { width: 100%; max-width: 330px; margin-top: 18px; display: flex; gap: 8px; }
+  .pc-btn {
+    flex: 1 1 0; min-height: 44px; border-radius: 999px; border: 1px solid var(--hairline-soft);
+    background: var(--bg-surface); color: var(--ink-primary); font-size: 12.5px; font-weight: 600; cursor: pointer;
+    transition: transform .18s var(--ease), border-color .18s;
+  }
+  .pc-btn:hover { transform: translateY(-1px); border-color: var(--hairline); }
+  .pc-btn.primary { background: var(--cta-bg); color: var(--cta-ink); border-color: var(--cta-bg); }
+  .pc-note { margin-top: 10px; font-size: 11.5px; line-height: 1.6; color: var(--ink-secondary); text-align: center; }
+
+  /* 底部导航 */
+  .bottomnav {
+    position: absolute; left: 14px; right: 14px; bottom: max(16px, env(safe-area-inset-bottom));
+    height: 70px; z-index: 30; pointer-events: none;
+    transition: transform .28s var(--ease), opacity .22s;
+  }
+  .device[data-nav="hidden"] .bottomnav { transform: translateY(110%); opacity: 0; }
+  .nav-tray {
+    pointer-events: auto; height: 70px; border-radius: 35px; padding: 7px;
+    display: flex; align-items: center;
+    background: color-mix(in srgb, var(--bg-surface) 84%, transparent);
+    border: 1px solid var(--hairline-soft);
+    box-shadow: 0 12px 34px rgba(17, 17, 18, .10);
+    backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
+  }
+  .nav-item {
+    flex: 1 1 0; min-width: 0; height: 56px; border: 0; background: transparent;
+    border-radius: 28px; padding: 0 4px; display: flex; align-items: center; justify-content: center;
+    gap: 7px; color: var(--ink-primary); cursor: pointer; transition: flex .32s var(--ease), background .22s;
+  }
+  .nav-item.active { flex: 1.4 1 0; background: color-mix(in srgb, var(--ink-primary) 7%, transparent); padding: 0 10px; }
+  .nav-item svg { width: 23px; height: 23px; flex: none; stroke-width: 1.75; opacity: .62; }
+  .nav-item.active svg { opacity: 1; }
+  .nav-label {
+    max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap;
+    font-size: 13px; font-weight: 600; line-height: 1;
+    transition: max-width .3s var(--ease), opacity .18s;
+  }
+  .nav-item.active .nav-label { max-width: 76px; opacity: 1; }
+
+  /* 浮层 */
+  .scrim {
+    position: absolute; inset: 0; z-index: 40; background: var(--scrim);
+    opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s;
+    border: 0; width: 100%; height: 100%; cursor: default;
+  }
+  .scrim.open { opacity: 1; visibility: visible; }
+  .sheet {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 41;
+    max-height: 86%; background: var(--bg-surface); border-radius: 26px 26px 0 0;
+    border-top: 1px solid var(--hairline); box-shadow: var(--shadow-float);
+    transform: translateY(104%); transition: transform .32s var(--ease);
+    display: flex; flex-direction: column; padding-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+  .sheet.open { transform: none; }
+  .sheet-handle { width: 38px; height: 4px; border-radius: 2px; background: var(--hairline); margin: 9px auto 4px; flex: none; }
+  .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px 20px 10px; }
+  .sheet-head h2 { font-family: var(--sans); font-size: 18px; font-weight: 600; line-height: 1.4; }
+  .sheet-head p { margin-top: 4px; color: var(--ink-secondary); font-size: 12px; line-height: 1.6; }
+  .sheet-head .icon-button { margin: -8px -8px 0 0; flex: none; }
+  .sheet-body { padding: 6px 20px 16px; overflow-y: auto; }
+  .info-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .info-list li {
+    padding: 12px 13px; border: 1px solid var(--hairline-soft); border-radius: 14px; background: var(--page-bg);
+  }
+  .info-list strong { display: block; font-size: 13px; font-weight: 600; line-height: 1.5; }
+  .info-list span { display: block; margin-top: 4px; font-size: 12px; line-height: 1.75; color: var(--ink-secondary); }
+
+  .toast {
+    position: absolute; left: 50%; bottom: 102px; z-index: 60;
+    transform: translate(-50%, 12px); opacity: 0; visibility: hidden;
+    background: var(--cta-bg); color: var(--cta-ink); border-radius: 20px;
+    padding: 10px 16px; font-size: 12px; line-height: 1.5; white-space: nowrap;
+    box-shadow: var(--shadow-float); transition: .22s var(--ease); pointer-events: none;
+    max-width: calc(100% - 40px); overflow: hidden; text-overflow: ellipsis;
+  }
+  .toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+  @media (max-width: 900px) {
+    html, body { height: 100%; overflow: hidden; }
+    body { display: block; padding: 0; background: var(--page-bg); }
+    .review-panel { display: none; }
+    .device { width: 100%; height: 100dvh; min-height: 0; border-radius: 0; box-shadow: none; }
+  }
+  @media (max-width: 340px) {
+    .view { padding-left: 12px; padding-right: 12px; }
+    .cal-grid { margin-left: -12px; margin-right: -12px; gap: 0; }
+    .page-title { font-size: 30px; letter-spacing: -1px; }
+    .diary-card h3 { font-size: 16.5px; }
+    .page { padding-left: 18px; padding-right: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+  .no-motion *, .no-motion *::before, .no-motion *::after { transition: none !important; }
+</style>
+</head>
+<body>
+  <aside class="review-panel" aria-label="原型说明">
+    <div class="review-kicker">FOCUSTRAIL / JOURNAL 05</div>
+    <h1>旅记<br />日记本</h1>
+    <p class="review-lede">旅记下分「日记 / 成就 / 明信片」三个分区：日记保留摊开纸页的阅读版式，成就沿用护照框架，明信片作为新收集层，全部沿用 Flutter DesignTokens 与同一套无衬线字体。</p>
+    <div class="review-actions" aria-label="直接查看页面">
+      <button class="review-button active" data-jump="home">日记首页</button>
+      <button class="review-button" data-jump="calendar">日历视图</button>
+      <button class="review-button" data-jump="diary">日记内页</button>
+      <button class="review-button" data-jump="achievements">成就页</button>
+      <button class="review-button" data-jump="postcards">明信片页</button>
+      <button class="review-button" data-jump="empty">空状态</button>
+    </div>
+    <div class="review-actions">
+      <button class="review-button" id="reviewTheme" type="button">切换深色</button>
+    </div>
+    <div class="palette" aria-hidden="true"><span class="swatch"></span><span class="swatch"></span><span class="swatch"></span><span class="swatch"></span></div>
+    <div class="review-meta">
+      <span><strong>本轮改动</strong><br />一级分区：日记 / 成就 / 明信片；同一行右侧为时间流 / 日历切换<br />成就页：沿用护照框架与 24 枚成就；原 5 枚手账类成就改判为日记 / 明信片 / 路过<br />明信片页：徒步收 1 张行程明信片，漫游每路过一处收 1 张；点击可翻面<br />明信片导出 / 分享在 App 侧尚未实装（旧奇遇明信片已下线），原型仅演示卡片</span>
+      <span><strong>原型范围</strong><br />日记（时间流 / 日历 / 内页）、成就页、明信片页与详情翻面、深浅色。<br />示例内容与图片仅作演示，不代表真实用户行程。</span>
+    </div>
+  </aside>
+
+  <div class="device" id="device" data-nav="visible">
+    <div class="statusbar" aria-hidden="true">
+      <span>9:41</span>
+      <div class="status-icons">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18h2v3H3zM8 14h2v7H8zM13 10h2v11h-2zM18 6h2v15h-2z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M6 10v4h10v-4z"/></svg>
+      </div>
+    </div>
+
+    <main class="screen" id="screen">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+          <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+          <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></symbol>
+          <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+          <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+          <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+          <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+          <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h5a4 4 0 0 0 0-8H10a4 4 0 0 1 0-8h5"/></symbol>
+          <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/></symbol>
+          <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+          <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+          <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+        </defs>
+      </svg>
+
+      <!-- 首页：时间流 -->
+      <section class="view active" id="view-home" aria-label="旅记时间流">
+        <header class="tab-head">
+          <h1 class="page-title">旅记</h1>
+          <div class="head-actions">
+            <button class="icon-button theme-toggle" type="button" aria-label="切换深浅色"><svg><use href="#i-moon"/></svg></button>
+          </div>
+        </header>
+        <div class="section-row">
+          <div class="section-switch" role="tablist" aria-label="旅记分区">
+            <button class="section-item active" type="button" role="tab" data-section="diary" aria-selected="true">日记</button>
+            <button class="section-item" type="button" role="tab" data-section="achievements" aria-selected="false">成就</button>
+            <button class="section-item" type="button" role="tab" data-section="postcards" aria-selected="false">明信片</button>
+          </div>
+          <div class="mode-switch" role="tablist" aria-label="日记视图">
+            <button class="mode-item active" type="button" role="tab" data-mode="home" aria-label="时间流" aria-selected="true"><svg aria-hidden="true"><use href="#i-list"/></svg></button>
+            <button class="mode-item" type="button" role="tab" data-mode="calendar" aria-label="日历" aria-selected="false"><svg aria-hidden="true"><use href="#i-calendar"/></svg></button>
+          </div>
+        </div>
+
+        <div id="timeline"></div>
+
+        <div id="emptyState" hidden>
+          <div class="empty-page">
+            <div class="empty-icon"><svg aria-hidden="true"><use href="#i-book"/></svg></div>
+            <h2>第一页，还空着</h2>
+            <p>完成一次徒步或漫游后，这里会自动收下一篇日记。</p>
+            <button class="primary-button" id="emptyCta" type="button">去走一段路</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 日历视图 -->
+      <section class="view" id="view-calendar" aria-label="旅记日历视图">
+        <header class="tab-head">
+          <h1 class="page-title">旅记</h1>
+          <div class="head-actions">
+            <button class="icon-button theme-toggle" type="button" aria-label="切换深浅色"><svg><use href="#i-moon"/></svg></button>
+          </div>
+        </header>
+        <div class="section-row">
+          <div class="section-switch" role="tablist" aria-label="旅记分区">
+            <button class="section-item active" type="button" role="tab" data-section="diary" aria-selected="true">日记</button>
+            <button class="section-item" type="button" role="tab" data-section="achievements" aria-selected="false">成就</button>
+            <button class="section-item" type="button" role="tab" data-section="postcards" aria-selected="false">明信片</button>
+          </div>
+          <div class="mode-switch" role="tablist" aria-label="日记视图">
+            <button class="mode-item" type="button" role="tab" data-mode="home" aria-label="时间流" aria-selected="false"><svg aria-hidden="true"><use href="#i-list"/></svg></button>
+            <button class="mode-item active" type="button" role="tab" data-mode="calendar" aria-label="日历" aria-selected="true"><svg aria-hidden="true"><use href="#i-calendar"/></svg></button>
+          </div>
+        </div>
+
+        <div class="calendar-panel">
+          <div class="month-nav">
+            <button class="icon-button" id="calPrev" type="button" aria-label="上个月"><svg><use href="#i-arrow-left"/></svg></button>
+            <div class="month-nav-title">
+              <strong id="calMonthLabel"></strong>
+              <span class="cal-sub"><span id="calMonthCount"></span><button class="back-now" id="calBackNow" type="button" hidden>回本月</button></span>
+            </div>
+            <button class="icon-button" id="calNext" type="button" aria-label="下个月"><svg><use href="#i-arrow-right"/></svg></button>
+          </div>
+          <div class="cal-weekdays" aria-hidden="true">
+            <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-legend">
+            <span class="legend-item"><span class="cal-dot"></span>有日记</span>
+            <span class="legend-item"><span class="legend-dots"><span class="cal-dot"></span><span class="cal-dot"></span></span>多篇</span>
+            <span class="legend-item"><span class="legend-today"></span>今天</span>
+          </div>
+          <div class="cal-list-head" id="calListHead"></div>
+          <div class="cal-list" id="calList"></div>
+        </div>
+      </section>
+
+      <!-- 成就页 -->
+      <section class="view" id="view-achievements" aria-label="旅记成就页">
+        <header class="tab-head">
+          <h1 class="page-title">旅记</h1>
+          <div class="head-actions">
+            <button class="icon-button theme-toggle" type="button" aria-label="切换深浅色"><svg><use href="#i-moon"/></svg></button>
+          </div>
+        </header>
+        <div class="section-row">
+          <div class="section-switch" role="tablist" aria-label="旅记分区">
+            <button class="section-item" type="button" role="tab" data-section="diary" aria-selected="false">日记</button>
+            <button class="section-item active" type="button" role="tab" data-section="achievements" aria-selected="true">成就</button>
+            <button class="section-item" type="button" role="tab" data-section="postcards" aria-selected="false">明信片</button>
+          </div>
+        </div>
+        <div id="achContent"></div>
+      </section>
+
+      <!-- 明信片页 -->
+      <section class="view" id="view-postcards" aria-label="旅记明信片页">
+        <header class="tab-head">
+          <h1 class="page-title">旅记</h1>
+          <div class="head-actions">
+            <button class="icon-button theme-toggle" type="button" aria-label="切换深浅色"><svg><use href="#i-moon"/></svg></button>
+          </div>
+        </header>
+        <div class="section-row">
+          <div class="section-switch" role="tablist" aria-label="旅记分区">
+            <button class="section-item" type="button" role="tab" data-section="diary" aria-selected="false">日记</button>
+            <button class="section-item" type="button" role="tab" data-section="achievements" aria-selected="false">成就</button>
+            <button class="section-item active" type="button" role="tab" data-section="postcards" aria-selected="true">明信片</button>
+          </div>
+        </div>
+        <p class="pc-intro">每完成一次徒步，收 1 张行程明信片；漫游每路过一处，收 1 张路过明信片。</p>
+        <div class="pc-chips" id="pcChips" role="tablist" aria-label="明信片筛选"></div>
+        <div class="pc-grid" id="pcGrid"></div>
+      </section>
+
+      <!-- 日记内页：摊开的纸页 -->
+      <section class="view" id="view-diary" aria-label="日记内页">
+        <header class="diary-topbar">
+          <button class="icon-button" id="diaryBack" type="button" aria-label="返回"><svg><use href="#i-arrow-left"/></svg></button>
+          <span class="topbar-title" id="diaryTopDate"></span>
+          <button class="icon-button" id="diaryInfo" type="button" aria-label="关于这页内容"><svg><use href="#i-info"/></svg></button>
+        </header>
+        <div class="book-wrap">
+          <div class="notebook">
+            <div class="book-body">
+              <div class="spine" aria-hidden="true"></div>
+              <div class="page-scroll" id="diaryPage"></div>
+            </div>
+            <footer class="page-bar">
+              <span class="page-brand">旅记</span>
+              <div class="page-pager">
+                <button class="pager-arrow" id="pagerPrev" type="button" aria-label="上一篇"><svg><use href="#i-arrow-left"/></svg></button>
+                <span class="page-num" id="pageNum"></span>
+                <button class="pager-arrow" id="pagerNext" type="button" aria-label="下一篇"><svg><use href="#i-arrow-right"/></svg></button>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </section>
+
+      <!-- 底部导航 -->
+      <nav class="bottomnav" id="bottomnav" aria-label="主导航">
+        <div class="nav-tray" id="navTray"></div>
+      </nav>
+
+      <!-- 浮层 -->
+      <button class="scrim" id="scrim" type="button" aria-label="关闭浮层"></button>
+
+      <section class="sheet" id="infoSheet" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <div>
+            <h2 id="infoTitle">关于这页内容</h2>
+            <p>这页由这次行程自动整理，不能编辑。</p>
+          </div>
+          <button class="icon-button" data-close type="button" aria-label="关闭说明"><svg><use href="#i-close"/></svg></button>
+        </div>
+        <div class="sheet-body">
+          <ul class="info-list">
+            <li><strong>行程数据</strong><span>时间、里程、时长与海拔来自你完成的这次徒步或漫游，不会编造。</span></li>
+            <li><strong>文字</strong><span>由路线叙事或漫游路过句自动拼成；一次行程里的全部片段会收进同一篇日记。</span></li>
+            <li><strong>图片</strong><span>标为“沿途示意图”的图片来自路线素材，不是手机相册里的实拍。</span></li>
+            <li><strong>不能编辑</strong><span>这页不提供编辑、补写或删改入口；切换语言后，文字会自动更新。</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 明信片详情：可翻面 -->
+      <section class="postcard-overlay" id="postcardOverlay" role="dialog" aria-modal="true" aria-labelledby="pcOverlayTitle">
+        <header class="pc-overlay-head">
+          <button class="icon-button" id="pcClose" type="button" aria-label="关闭明信片"><svg><use href="#i-arrow-left"/></svg></button>
+          <span class="pc-overlay-title" id="pcOverlayTitle">明信片</span>
+          <span style="width:44px" aria-hidden="true"></span>
+        </header>
+        <div class="pc-stage" id="pcStage"></div>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+<script>
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const icon = (name) => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
+  const imageBase = '../focustrail_flutter/assets/images/';
+  const TODAY = { year: 2026, month: 12, day: 28 };
+  const TODAY_KEY = '2026-12-28';
+  const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+  const diaries = [
+    {
+      id: 'wugong-1226',
+      kind: 'hike',
+      date: '2026-12-26',
+      start: '09:12',
+      end: '13:04',
+      title: '发云界的风，把云吹开了一道口',
+      route: '武功山经典穿越',
+      place: '江西',
+      ordinal: 2,
+      weather: '晴 · 山风',
+      durationMin: 232,
+      distanceKm: 12.6,
+      elevationM: 1918,
+      cover: 'route_cover_wugongshan-classic.jpg',
+      moments: [
+        {
+          time: '09:40',
+          place: '发云界',
+          text: '出林线那一刻风突然大了。草甸一直铺到看不见的地方，木桩路标隔几十米一根。我停下来喝了口水，水是温的，风是凉的。',
+          photo: 'photo_ridge_sunrise_1795263782120.jpg',
+          photoAlt: '云海之上的山脊小径',
+        },
+        {
+          time: '11:20',
+          place: '绝望坡',
+          text: '台阶比记忆里陡。数到第三十级就不数了，只盯着前面那截被太阳晒白的石阶，一步一步往上挪。',
+        },
+        {
+          time: '13:05',
+          place: '金顶',
+          text: '云从脚底翻上来，把来时的路盖住了一半。山顶比想象中安静，只有旗子被风吹得啪啪响。',
+        },
+      ],
+      encounters: [{ name: '云海观景台', note: '在垭口多站了十分钟' }],
+    },
+    {
+      id: 'kyoto-1220',
+      kind: 'roam',
+      date: '2026-12-20',
+      start: '16:20',
+      end: '18:05',
+      title: '在京都，灯笼比路牌先亮起来',
+      route: '京都东山',
+      place: '关西',
+      durationMin: 105,
+      distanceKm: 4.8,
+      cover: 'route_cover_nakasendo.jpg',
+      opening: '从鸭川边的巷口出发时，天还没完全暗下来。',
+      encounters: [
+        { name: '花见小路', note: '第一家店刚点上灯，木格门里透出暖黄的光。石板路上有人踩着木屐慢慢走过去。', image: 'photo_pilgrim_stonepath_1795263781643.jpg', imageAlt: '石板路与林荫' },
+        { name: '鸭川河边', note: '走到河边，对岸的灯已经连成一条线，水面被风揉成细碎的金色。', image: 'route_cover_nakasendo.jpg', imageAlt: '京都东山沿途示意图' },
+      ],
+      closing: '回到起点时，整条街都亮了。',
+    },
+    {
+      id: 'xiangshan-1220',
+      kind: 'hike',
+      date: '2026-12-20',
+      start: '15:10',
+      end: '16:15',
+      title: '香山的红叶落在石阶上',
+      route: '香山环线',
+      place: '北京',
+      ordinal: 1,
+      weather: '多云 · 微风',
+      durationMin: 65,
+      distanceKm: 3.4,
+      elevationM: 557,
+      cover: 'route_cover_xiangshan-loop.jpg',
+      moments: [
+        {
+          time: '15:10',
+          place: '香炉峰',
+          text: '红叶落了大半，石阶上还留着薄薄一层。下山的人比上山的多，风从背后推着走。',
+          photo: 'route_cover_xiangshan-loop.jpg',
+          photoAlt: '香山环线山景',
+        },
+      ],
+    },
+    {
+      id: 'fuji-1213',
+      kind: 'hike',
+      date: '2026-12-13',
+      start: '08:20',
+      end: '10:30',
+      title: '吉田口的碎石路，比想象中安静',
+      route: '富士山吉田路线',
+      place: '山梨',
+      ordinal: 1,
+      weather: '晴 · 高处有风',
+      durationMin: 130,
+      distanceKm: 6.8,
+      elevationM: 2305,
+      cover: 'route_cover_fuji-yoshida.jpg',
+      moments: [
+        {
+          time: '08:20',
+          place: '吉田口五合目',
+          text: '碎石路比想象中安静。云在比人低的地方，往上走一段，它就跟着翻一截。',
+          photo: 'photo_volcano_gravel_1795263782445.jpg',
+          photoAlt: '火山碎石坡上的小路',
+        },
+        {
+          time: '10:35',
+          place: '六合目',
+          text: '风变硬了，手套里还是凉的。回头看，来时的路只剩细细一条，在云里断断续续。',
+        },
+      ],
+      encounters: [{ name: '山间小屋', note: '买了一罐热咖啡' }],
+    },
+    {
+      id: 'huangshan-1207',
+      kind: 'hike',
+      date: '2026-12-07',
+      start: '10:15',
+      end: '12:50',
+      title: '雾从山谷里漫上来，松树只剩轮廓',
+      route: '黄山经典环线',
+      place: '安徽',
+      ordinal: 1,
+      weather: '雾 · 转晴',
+      durationMin: 155,
+      distanceKm: 7.2,
+      elevationM: 1860,
+      cover: 'route_cover_huangshan.jpg',
+      moments: [
+        {
+          time: '10:15',
+          place: '始信峰',
+          text: '雾从山谷里漫上来，松树只剩轮廓。等了一阵，风把雾吹开，远处的石峰才露出半个身子。',
+          photo: 'route_cover_huangshan.jpg',
+          photoAlt: '黄山群峰与松林',
+        },
+        {
+          time: '12:40',
+          place: '光明顶',
+          text: '顶上人多，都举着手机等云散。我没拍，站在栏杆边看了一会儿就下来了。',
+        },
+      ],
+    },
+    {
+      id: 'hutiao-1129',
+      kind: 'hike',
+      date: '2026-11-29',
+      start: '14:20',
+      end: '15:40',
+      title: '江水在脚下拐了个弯',
+      route: '虎跳峡高路',
+      place: '云南',
+      ordinal: 1,
+      weather: '晴 · 峡谷风',
+      durationMin: 80,
+      distanceKm: 4.1,
+      elevationM: 2670,
+      cover: 'route_cover_tiger-leaping-gorge.jpg',
+      moments: [
+        {
+          time: '14:20',
+          place: '中虎跳',
+          text: '江水在脚下拐了个弯，声音比看到的大得多。栈道贴着岩壁往下走，扶手是热的。',
+          photo: 'photo_canyon_stream_1795263782009.jpg',
+          photoAlt: '峡谷里的溪流与石径',
+        },
+      ],
+    },
+  ];
+
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const parseKey = (key) => {
+    const [y, m, d] = key.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  };
+  const sortDiaries = (list) => [...list].sort((a, b) => {
+    if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+    return a.start < b.start ? 1 : -1;
+  });
+  const findDiary = (id) => diaries.find((d) => d.id === id);
+  const kindLabel = (d) => (d.kind === 'roam' ? '漫游' : '徒步');
+  const excerptOf = (d) => (d.kind === 'roam' ? d.opening : d.moments[0].text);
+  const formatDuration = (min) => {
+    const h = Math.floor(min / 60);
+    const m = min % 60;
+    if (!h) return `${m} 分钟`;
+    return m ? `${h} 小时 ${m} 分` : `${h} 小时`;
+  };
+  const factsOf = (d) => {
+    const list = [formatDuration(d.durationMin), `${d.distanceKm} km`];
+    if (d.elevationM) list.push(`海拔约 ${d.elevationM} m`);
+    return list;
+  };
+  const monthDay = (dt) => `${dt.getMonth() + 1} 月 ${dt.getDate()} 日`;
+  const diaryByDate = {};
+  diaries.forEach((d) => {
+    (diaryByDate[d.date] ||= []).push(d);
+  });
+  Object.values(diaryByDate).forEach((list) => list.sort((a, b) => (a.start < b.start ? 1 : -1)));
+
+  /* ---------- 主题 ---------- */
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const dark = theme === 'dark';
+    $$('.theme-toggle').forEach((btn) => {
+      btn.querySelector('use').setAttribute('href', dark ? '#i-sun' : '#i-moon');
+      btn.setAttribute('aria-label', dark ? '切换到浅色' : '切换到深色');
+    });
+    $('#reviewTheme').textContent = dark ? '切换浅色' : '切换深色';
+  }
+  function toggleTheme() {
+    setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  }
+  $$('.theme-toggle').forEach((btn) => btn.addEventListener('click', toggleTheme));
+  $('#reviewTheme').addEventListener('click', toggleTheme);
+
+  /* ---------- 首页时间流 ---------- */
+  function renderTimeline() {
+    const sorted = sortDiaries(diaries);
+    const months = new Map();
+    sorted.forEach((d) => {
+      const dt = parseKey(d.date);
+      const mk = `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}`;
+      if (!months.has(mk)) months.set(mk, { year: dt.getFullYear(), month: dt.getMonth() + 1, items: [] });
+      months.get(mk).items.push(d);
+    });
+
+    const html = [...months.values()].map((group) => {
+      const dates = new Map();
+      group.items.forEach((d) => {
+        if (!dates.has(d.date)) dates.set(d.date, []);
+        dates.get(d.date).push(d);
+      });
+      const dateHtml = [...dates.entries()].map(([key, items]) => {
+        const dt = parseKey(key);
+        const cards = items.map((d) => {
+          const foot = `${d.start} — ${d.end} · ${formatDuration(d.durationMin)} · ${d.distanceKm} km`;
+          return `
+            <article class="diary-card" role="button" tabindex="0" data-id="${d.id}" aria-label="打开日记：${d.title}">
+              <div class="card-top">
+                <span class="card-kind ${d.kind}">${kindLabel(d)}</span>
+                <span class="card-route">${d.route}</span>
+              </div>
+              <h3>${d.title}</h3>
+              <div class="card-row">
+                <p class="excerpt">${excerptOf(d)}</p>
+                <div class="card-thumb"><img src="${imageBase + d.cover}" alt="" loading="lazy" /></div>
+              </div>
+              <div class="card-foot">${foot}</div>
+            </article>`;
+        }).join('');
+        return `
+          <div class="date-group">
+            <div class="date-head">
+              <span class="date-day">${dt.getDate()}</span>
+              <span class="date-sub">
+                <span class="date-week">${WEEKDAYS[dt.getDay()]}</span>
+                <span class="date-count">${items.length > 1 ? `${items.length} 篇` : ''}</span>
+              </span>
+            </div>
+            ${cards}
+          </div>`;
+      }).join('');
+      return `
+        <section class="month" aria-label="${group.year} 年 ${group.month} 月">
+          <div class="month-head">
+            <h2>${group.month} 月</h2>
+            <span>${group.year} · ${group.items.length} 篇</span>
+          </div>
+          ${dateHtml}
+        </section>`;
+    }).join('');
+    $('#timeline').innerHTML = html;
+  }
+
+  /* ---------- 日历视图 ---------- */
+  let calYear = 2026;
+  let calMonth = 12;
+  let calSelectedKey = null;
+
+  function renderCalendarView() {
+    const monthItems = sortDiaries(diaries.filter((d) => {
+      const dt = parseKey(d.date);
+      return dt.getFullYear() === calYear && dt.getMonth() + 1 === calMonth;
+    }));
+
+    $('#calMonthLabel').textContent = `${calYear} 年 ${calMonth} 月`;
+    $('#calMonthCount').textContent = `${monthItems.length} 篇`;
+    $('#calBackNow').hidden = calYear === TODAY.year && calMonth === TODAY.month;
+
+    const first = new Date(calYear, calMonth - 1, 1);
+    const offset = (first.getDay() + 6) % 7;
+    const daysInMonth = new Date(calYear, calMonth, 0).getDate();
+    let grid = '';
+    for (let i = 0; i < offset; i += 1) grid += '<span aria-hidden="true"></span>';
+    for (let day = 1; day <= daysInMonth; day += 1) {
+      const key = `${calYear}-${pad2(calMonth)}-${pad2(day)}`;
+      const items = diaryByDate[key] || [];
+      const classes = ['cal-day'];
+      if (items.length) classes.push('has-entry');
+      if (items.length > 1) classes.push('multi');
+      if (key === TODAY_KEY) classes.push('is-today');
+      if (key === calSelectedKey) classes.push('selected');
+      const aria = items.length ? `${calMonth} 月 ${day} 日，${items.length} 篇日记` : `${calMonth} 月 ${day} 日，无日记`;
+      const dots = items.length
+        ? `<span class="cal-dots" aria-hidden="true"><span class="cal-dot"></span>${items.length > 1 ? '<span class="cal-dot"></span>' : ''}</span>`
+        : '';
+      grid += `<button class="${classes.join(' ')}" type="button" data-date="${key}" aria-label="${aria}" ${items.length ? '' : 'disabled'}>
+        <span class="cal-num">${day}</span>${dots}
+      </button>`;
+    }
+    $('#calGrid').innerHTML = grid;
+
+    const selectedItems = calSelectedKey ? (diaryByDate[calSelectedKey] || []) : null;
+    const filtering = selectedItems && selectedItems.length > 1;
+    const listItems = filtering ? selectedItems : monthItems.slice(0, 1);
+    if (filtering) {
+      const sdt = parseKey(calSelectedKey);
+      $('#calListHead').innerHTML = `<strong>${monthDay(sdt)} · ${listItems.length} 篇</strong><button type="button" id="calClear">收起</button>`;
+    } else if (monthItems.length) {
+      $('#calListHead').innerHTML = `<strong>最近一篇</strong><button type="button" id="calAll">全部 ${monthItems.length} 篇</button>`;
+    } else {
+      $('#calListHead').innerHTML = '<strong>这个月</strong>';
+    }
+
+    if (!listItems.length) {
+      $('#calList').innerHTML = '<div class="cal-empty">这个月还没有日记。<br />完成一次徒步或漫游后会自动出现在这里。</div>';
+      return;
+    }
+    $('#calList').innerHTML = listItems.map((d) => {
+      const dt = parseKey(d.date);
+      return `
+        <button class="cal-row" type="button" data-id="${d.id}" aria-label="打开日记：${d.title}">
+          <span class="cal-row-date"><b>${dt.getDate()}</b><span>${WEEKDAYS[dt.getDay()]}</span></span>
+          <img src="${imageBase + d.cover}" alt="" loading="lazy" />
+          <span class="cal-row-text">
+            <strong>${d.title}</strong>
+            <small>${kindLabel(d)} · ${d.route}</small>
+          </span>
+        </button>`;
+    }).join('');
+  }
+
+  /* ---------- 日记内页 ---------- */
+  function renderDiary(d) {
+    const dt = parseKey(d.date);
+    const sorted = sortDiaries(diaries);
+    const idx = sorted.findIndex((item) => item.id === d.id);
+    const older = idx < sorted.length - 1 ? sorted[idx + 1] : null;
+    const newer = idx > 0 ? sorted[idx - 1] : null;
+
+    $('#diaryTopDate').textContent = `${dt.getFullYear()} 年 ${dt.getMonth() + 1} 月`;
+
+    const stampParts = d.kind === 'roam'
+      ? ['漫游', `${d.start} — ${d.end}`]
+      : [...(d.ordinal ? [`第 ${d.ordinal} 次来`] : []), `${d.start} — ${d.end}`];
+    const metaParts = d.kind === 'roam'
+      ? [d.route, d.place]
+      : [d.route, d.place, d.weather];
+
+    const blockLabel = (time, place) =>
+      `<div class="entry-date">${time}<span>${place}</span></div>`;
+
+    let body = '';
+    if (d.kind === 'roam') {
+      const cover = `
+        <figure class="entry-photo cover">
+          <img src="${imageBase + d.cover}" alt="${d.place}沿途示意图" />
+        </figure>`;
+      const blocks = d.encounters.map((item) => `
+        <section class="entry-block">
+          ${blockLabel('路过', item.name)}
+          <p>${item.note}</p>
+        </section>`).join('');
+      body = `
+        <div class="diary-body">
+          <p class="roam-line">${d.opening}</p>
+          ${cover}
+          ${blocks}
+          <p class="roam-line closing">${d.closing}</p>
+        </div>`;
+    } else {
+      const blocks = d.moments.map((m) => `
+        <section class="entry-block">
+          ${blockLabel(m.time, m.place)}
+          <p>${m.text}</p>
+          ${m.photo ? `
+            <figure class="entry-photo">
+              <img src="${imageBase + m.photo}" alt="${m.photoAlt || m.place}" loading="lazy" />
+            </figure>` : ''}
+        </section>`).join('');
+      body = `<div class="diary-body">${blocks}</div>`;
+    }
+
+    const extra = d.kind === 'hike' && d.encounters && d.encounters.length ? `
+      <div class="entry-extra">
+        <div class="extra-label">那天遇见</div>
+        ${d.encounters.map((e) => `<div class="extra-item"><strong>${e.name}</strong><span>${e.note}</span></div>`).join('')}
+      </div>` : '';
+
+    $('#diaryPage').innerHTML = `
+      <div class="page">
+        <div class="page-head">
+          <span class="page-date">${monthDay(dt)} · ${WEEKDAYS[dt.getDay()]}</span>
+          <span class="page-stamp">${stampParts.join(' · ')}</span>
+        </div>
+        <h1 class="diary-title">${d.title}</h1>
+        <div class="diary-meta">${metaParts.filter(Boolean).join(' · ')}</div>
+        ${body}
+        ${extra}
+        <div class="page-facts">${factsOf(d).join(' · ')}</div>
+        <p class="page-source">这页由这次行程自动整理，图片为沿途示意图。</p>
+      </div>`;
+
+    const prevBtn = $('#pagerPrev');
+    const nextBtn = $('#pagerNext');
+    prevBtn.disabled = !older;
+    prevBtn.dataset.id = older ? older.id : '';
+    nextBtn.disabled = !newer;
+    nextBtn.dataset.id = newer ? newer.id : '';
+    $('#pageNum').textContent = `第 ${sorted.length - idx} 篇 / 共 ${sorted.length} 篇`;
+  }
+
+  /* ---------- 成就（护照框架，演示数据） ---------- */
+  const achievementStats = {
+    focusSessions: 6,
+    effectiveMinutes: 767,
+    zeroDistractSessions: 4,
+    maxSingleMinutes: 232,
+    maxZeroDistractSingleMinutes: 232,
+    maxDailyMinutes: 232,
+    longestStreakDays: 1,
+    activeDaysIn7: 1,
+    dawnSessions: 0,
+    nightSessions: 0,
+    completedRoutes: 5,
+    threePeaksProgress: 3,
+    walkedKm: 37.1,
+    maxRouteRepeat: 1,
+    singleRunRoute: 1,
+    postcards: 7,
+    roamEncounters: 2,
+    diaries: 6,
+    photos: 6,
+  };
+  const ACH_UNITS = {
+    focusSessions: ' 次', effectiveMinutes: ' 分钟', zeroDistractSessions: ' 次',
+    maxSingleMinutes: ' 分钟', maxZeroDistractSingleMinutes: ' 分钟', maxDailyMinutes: ' 分钟',
+    longestStreakDays: ' 天', activeDaysIn7: ' 天', dawnSessions: ' 次', nightSessions: ' 次',
+    completedRoutes: ' 条', threePeaksProgress: ' 条', walkedKm: ' 公里', maxRouteRepeat: ' 次',
+    singleRunRoute: ' 次', postcards: ' 张', roamEncounters: ' 处', diaries: ' 篇', photos: ' 张',
+  };
+  const ACH_DOMAINS = [
+    ['focus', '专注深度与时长'],
+    ['rhythm', '节律与连续'],
+    ['route', '路线与探索'],
+    ['collection', '日记与明信片'],
+  ];
+  const ACH_RANKS = [
+    { min: 20, code: 'FT-SUMMIT-24', title: '山海归途旅者' },
+    { min: 12, code: 'FT-RANGER-12', title: '深林漫游行者' },
+    { min: 6, code: 'FT-VOYAGER-06', title: '山径拾光旅人' },
+    { min: 0, code: 'FT-TRAIL-01', title: '初踏山路旅人' },
+  ];
+  const achDefs = [
+    { id: 'ach-first-step', code: 'NO.01', domain: 'focus', metric: 'focusSessions', target: 1, title: '踏上山路', desc: '完成首次专注，开启属于你的山径之旅' },
+    { id: 'ach-ten-hours', code: 'NO.02', domain: 'focus', metric: 'effectiveMinutes', target: 600, title: '十小时长路', desc: '累计有效专注时长达到 600 分钟' },
+    { id: 'ach-zero-distract', code: 'NO.03', domain: 'focus', metric: 'zeroDistractSessions', target: 5, title: '止水心境', desc: '完成 5 次全程零分心专注' },
+    { id: 'ach-fifty-minutes', code: 'NO.04', domain: 'focus', metric: 'maxSingleMinutes', target: 50, title: '一气呵成', desc: '单次有效专注达到 50 分钟' },
+    { id: 'ach-ninety-zen', code: 'NO.05', domain: 'focus', metric: 'maxZeroDistractSingleMinutes', target: 90, title: '深林独行', desc: '同一次专注 ≥90 分钟且保持零分心' },
+    { id: 'ach-day-four-hours', code: 'NO.06', domain: 'focus', metric: 'maxDailyMinutes', target: 240, title: '山中一日', desc: '单日累计有效专注达到 240 分钟' },
+    { id: 'ach-fifty-sessions', code: 'NO.07', domain: 'focus', metric: 'focusSessions', target: 50, title: '步履不停', desc: '累计完成 50 次专注行程' },
+    { id: 'ach-three-day-streak', code: 'NO.08', domain: 'rhythm', metric: 'longestStreakDays', target: 3, title: '三日不息', desc: '历史最长连续 3 个自然日有专注记录' },
+    { id: 'ach-seven-day-streak', code: 'NO.09', domain: 'rhythm', metric: 'longestStreakDays', target: 7, title: '七日山行', desc: '历史最长连续 7 个自然日有专注记录' },
+    { id: 'ach-five-days-week', code: 'NO.10', domain: 'rhythm', metric: 'activeDaysIn7', target: 5, title: '一周五程', desc: '任意连续 7 个自然日内有 5 天专注' },
+    { id: 'ach-dawn-focus', code: 'NO.11', domain: 'rhythm', metric: 'dawnSessions', target: 1, title: '晨光启程', desc: '在清晨 05:00–08:00 完成一次专注' },
+    { id: 'ach-night-focus', code: 'NO.12', domain: 'rhythm', metric: 'nightSessions', target: 1, title: '星夜归途', desc: '在夜晚 22:00–02:00 完成一次专注' },
+    { id: 'ach-first-finish', code: 'NO.13', domain: 'route', metric: 'completedRoutes', target: 1, title: '初次抵达', desc: '走完第 1 条真实徒步路线' },
+    { id: 'ach-three-peaks', code: 'NO.14', domain: 'route', metric: 'threePeaksProgress', target: 3, title: '山脊漫游者', desc: '走完 3 条不同的徒步路线' },
+    { id: 'ach-hundred-km', code: 'NO.15', domain: 'route', metric: 'walkedKm', target: 100, title: '百公里丈量', desc: '累计徒步里程达到 100 公里' },
+    { id: 'ach-route-revisit', code: 'NO.16', domain: 'route', metric: 'maxRouteRepeat', target: 5, title: '故道重逢', desc: '同一条路线累计走完 5 次' },
+    { id: 'ach-route-single-run', code: 'NO.17', domain: 'route', metric: 'singleRunRoute', target: 1, title: '一气走完', desc: '单场专注换算里程达到该路线全程' },
+    { id: 'ach-five-routes', code: 'NO.18', domain: 'route', metric: 'completedRoutes', target: 5, title: '五径通幽', desc: '走完 5 条不同的徒步路线' },
+    { id: 'ach-thousand-km', code: 'NO.19', domain: 'route', metric: 'walkedKm', target: 1000, title: '千里之行', desc: '累计徒步里程达到 1000 公里' },
+    { id: 'ach-ten-encounters', code: 'NO.20', domain: 'collection', metric: 'postcards', target: 10, title: '沿途拾页', desc: '收下 10 张明信片' },
+    { id: 'ach-five-souvenirs', code: 'NO.21', domain: 'collection', metric: 'roamEncounters', target: 3, title: '路过三处', desc: '漫游中累计路过 3 个地方' },
+    { id: 'ach-first-journal', code: 'NO.22', domain: 'collection', metric: 'diaries', target: 1, title: '第一篇日记', desc: '收下第 1 篇日记' },
+    { id: 'ach-ten-journals', code: 'NO.23', domain: 'collection', metric: 'diaries', target: 10, title: '山中日记', desc: '累计收下 10 篇日记' },
+    { id: 'ach-ten-photos', code: 'NO.24', domain: 'collection', metric: 'photos', target: 10, title: '光影拾遗', desc: '日记与明信片中累计收录 10 张图' },
+  ];
+  const claimedAch = new Set([
+    'ach-first-step', 'ach-fifty-minutes', 'ach-ninety-zen', 'ach-first-finish', 'ach-first-journal',
+  ]);
+  let achFilter = 'all';
+
+  const achUnlocked = (def) => achievementStats[def.metric] >= def.target;
+  const achState = (def) => (claimedAch.has(def.id) ? 'claimed' : achUnlocked(def) ? 'claimable' : 'locked');
+
+  function renderAchRow(def) {
+    const state = achState(def);
+    const raw = achievementStats[def.metric];
+    const value = Math.min(raw, def.target);
+    const shown = Number.isInteger(value) ? value : Math.round(value * 10) / 10;
+    const progress = `${shown} / ${def.target}${ACH_UNITS[def.metric] || ''}`;
+    const right = state === 'claimable'
+      ? `<button class="ach-claim" type="button" data-claim="${def.id}">领取</button>`
+      : state === 'claimed'
+        ? '<span class="ach-tag claimed">已收录</span>'
+        : '<span class="ach-tag">未解锁</span>';
+    return `
+      <div class="ach-row">
+        <span class="ach-badge ${state}">${def.code}</span>
+        <div class="ach-text"><strong>${def.title}</strong><span>${def.desc}</span></div>
+        <div class="ach-state"><span class="ach-progress">${progress}</span>${right}</div>
+      </div>`;
+  }
+
+  function renderAchievements() {
+    const states = achDefs.map((def) => ({ def, state: achState(def) }));
+    const claimedCount = states.filter((s) => s.state === 'claimed').length;
+    const claimableCount = states.filter((s) => s.state === 'claimable').length;
+    const lockedCount = states.length - claimedCount - claimableCount;
+    const rank = ACH_RANKS.find((r) => claimedCount >= r.min);
+    const pct = Math.round((claimedCount / states.length) * 100);
+    const chips = [
+      ['all', `全部 ${states.length}`],
+      ['claimable', `待揭 ${claimableCount}`],
+      ['claimed', `已收 ${claimedCount}`],
+      ['locked', `未解 ${lockedCount}`],
+    ];
+    const visible = states.filter((s) => achFilter === 'all' || s.state === achFilter);
+    const groups = ACH_DOMAINS.map(([key, label]) => {
+      const items = visible.filter((s) => s.def.domain === key);
+      if (!items.length) return '';
+      const totalInGroup = states.filter((s) => s.def.domain === key).length;
+      const claimedInGroup = states.filter((s) => s.def.domain === key && s.state === 'claimed').length;
+      return `
+        <section class="ach-group">
+          <div class="ach-group-head"><strong>${label}</strong><span>${claimedInGroup} / ${totalInGroup}</span></div>
+          <div class="ach-list">${items.map((s) => renderAchRow(s.def)).join('')}</div>
+        </section>`;
+    }).join('');
+    $('#achContent').innerHTML = `
+      <section class="ach-summary">
+        <div class="ach-rank"><strong>${rank.title}</strong><span class="ach-rank-code">${rank.code}</span></div>
+        <div class="ach-bar"><span style="width:${pct}%"></span></div>
+        <div class="ach-summary-foot">
+          <span>已收录 <b>${claimedCount} / ${states.length}</b></span>
+          <span>${claimableCount ? `待揭开 ${claimableCount} 枚` : '没有待揭开的成就'}</span>
+        </div>
+      </section>
+      <div class="ach-chips" role="tablist" aria-label="成就筛选">
+        ${chips.map(([key, label]) => `<button class="ach-chip ${achFilter === key ? 'active' : ''}" type="button" data-ach-filter="${key}">${label}</button>`).join('')}
+      </div>
+      ${groups || '<div class="ach-empty">这个筛选下没有成就。</div>'}`;
+  }
+
+  $('#achContent').addEventListener('click', (event) => {
+    const chip = event.target.closest('[data-ach-filter]');
+    if (chip) {
+      achFilter = chip.dataset.achFilter;
+      renderAchievements();
+      return;
+    }
+    const claim = event.target.closest('[data-claim]');
+    if (!claim) return;
+    const def = achDefs.find((item) => item.id === claim.dataset.claim);
+    if (!def || !achUnlocked(def) || claimedAch.has(def.id)) return;
+    claimedAch.add(def.id);
+    renderAchievements();
+    showToast(`已收录「${def.title}」`);
+  });
+
+  /* ---------- 明信片（原型：由行程自动收下，App 侧待实装） ---------- */
+  let postcards = [];
+  let pcFilter = 'all';
+  let currentPostcard = null;
+
+  function buildPostcards() {
+    const list = [];
+    diaries.forEach((d) => {
+      const dt = parseKey(d.date);
+      if (d.kind === 'hike') {
+        list.push({
+          id: `pc-${d.id}`, type: 'trip', sortKey: `${d.date}-${d.start}`,
+          date: dt, kindLabel: '行程', title: d.title, route: d.route, region: d.place,
+          image: d.cover, imageAlt: `${d.route}沿途示意图`,
+          message: excerptOf(d), stamp: d.ordinal > 1 ? `第 ${d.ordinal} 次来` : '徒步',
+          facts: factsOf(d),
+        });
+      } else {
+        d.encounters.forEach((e, i) => {
+          list.push({
+            id: `pc-${d.id}-${i}`, type: 'encounter', sortKey: `${d.date}-${d.start}-${i}`,
+            date: dt, kindLabel: '路过', title: e.name, route: d.route, region: d.place,
+            image: e.image || d.cover, imageAlt: e.imageAlt || `${d.place}沿途示意图`,
+            message: e.note, stamp: '路过',
+            facts: [`${d.start} — ${d.end}`, `${d.distanceKm} km`],
+          });
+        });
+      }
+    });
+    return list.sort((a, b) => (a.sortKey < b.sortKey ? 1 : -1));
+  }
+
+  function renderPostcards() {
+    const tripCount = postcards.filter((p) => p.type === 'trip').length;
+    const encCount = postcards.filter((p) => p.type === 'encounter').length;
+    const chips = [['all', `全部 ${postcards.length}`], ['trip', `行程 ${tripCount}`], ['encounter', `路过 ${encCount}`]];
+    $('#pcChips').innerHTML = chips.map(([key, label]) => `<button class="pc-chip ${pcFilter === key ? 'active' : ''}" type="button" data-pc-filter="${key}">${label}</button>`).join('');
+    const visible = postcards.filter((p) => pcFilter === 'all' || p.type === pcFilter);
+    $('#pcGrid').innerHTML = visible.length
+      ? visible.map((pc) => `
+        <button class="pc-card" type="button" data-pc="${pc.id}" aria-label="打开明信片：${pc.title}">
+          <span class="pc-card-img"><img src="${imageBase + pc.image}" alt="" loading="lazy" /><span class="pc-card-tag">${pc.kindLabel}</span></span>
+          <span class="pc-card-body"><strong>${pc.title}</strong><small>${monthDay(pc.date)} · ${pc.route}</small></span>
+        </button>`).join('')
+      : '<div class="pc-empty">还没有明信片。<br />完成一次徒步或漫游后会自动收下。</div>';
+  }
+
+  function openPostcard(id) {
+    const pc = postcards.find((p) => p.id === id);
+    if (!pc) return;
+    currentPostcard = pc;
+    const y = pc.date.getFullYear();
+    const md = `${pad2(pc.date.getMonth() + 1)}.${pad2(pc.date.getDate())}`;
+    $('#pcStage').innerHTML = `
+      <div class="pc-flip" id="pcFlip" role="button" tabindex="0" aria-label="翻转明信片">
+        <div class="pc-flip-inner">
+          <div class="pc-face pc-front">
+            <img src="${imageBase + pc.image}" alt="${pc.imageAlt}" />
+            <span class="pc-front-stamp">${pc.stamp}</span>
+            <div class="pc-front-text"><strong>${pc.title}</strong><span>${monthDay(pc.date)} · ${pc.route}</span></div>
+          </div>
+          <div class="pc-face pc-back">
+            <div class="pc-back-head">
+              <div class="pc-postmark"><span>旅记</span><span>${md}</span><span>${y}</span></div>
+              <div class="pc-stamp-box"><span>${pc.kindLabel}</span><small>${pc.region}</small></div>
+            </div>
+            <div class="pc-back-body">
+              <div class="pc-message"><p>${pc.message}</p></div>
+              <div class="pc-address"><span>To</span><strong>未来的自己</strong><span>${pc.region}</span></div>
+            </div>
+            <div class="pc-facts">${pc.facts.join(' · ')}</div>
+          </div>
+        </div>
+      </div>
+      <div class="pc-actions">
+        <button class="pc-btn primary" id="pcFlipBtn" type="button">翻到背面</button>
+        <button class="pc-btn" type="button" data-pc-action="save">保存图片</button>
+        <button class="pc-btn" type="button" data-pc-action="share">分享</button>
+      </div>
+      <p class="pc-note">导出与分享尚未实装，原型仅演示卡片样式。</p>`;
+    $('#postcardOverlay').classList.add('open');
+  }
+
+  function closePostcard() {
+    $('#postcardOverlay').classList.remove('open');
+    currentPostcard = null;
+  }
+
+  function togglePostcardFlip() {
+    const flip = $('#pcFlip');
+    if (!flip) return;
+    const flipped = flip.classList.toggle('flipped');
+    const btn = $('#pcFlipBtn');
+    if (btn) btn.textContent = flipped ? '翻回正面' : '翻到背面';
+  }
+
+  /* ---------- 视图切换 ---------- */
+  const device = $('#device');
+  const views = {
+    home: $('#view-home'),
+    calendar: $('#view-calendar'),
+    achievements: $('#view-achievements'),
+    postcards: $('#view-postcards'),
+    diary: $('#view-diary'),
+  };
+  const scrollPos = { home: 0, calendar: 0, achievements: 0, postcards: 0 };
+  let currentView = 'home';
+  let previousView = 'home';
+  let lastDiaryView = 'home';
+  let currentDiaryId = null;
+  let emptyMode = false;
+
+  function sectionOf(name) {
+    if (name === 'home' || name === 'calendar' || name === 'diary') return 'diary';
+    return name;
+  }
+
+  function updateReviewActive() {
+    const active = currentView === 'diary' ? 'diary'
+      : currentView === 'calendar' ? 'calendar'
+      : currentView === 'achievements' ? 'achievements'
+      : currentView === 'postcards' ? 'postcards'
+      : emptyMode ? 'empty' : 'home';
+    $$('.review-button[data-jump]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.jump === active);
+    });
+  }
+
+  function showView(name) {
+    Object.entries(views).forEach(([key, view]) => view.classList.toggle('active', key === name));
+    device.dataset.nav = name === 'diary' ? 'hidden' : 'visible';
+    const sec = sectionOf(name);
+    $$('.section-item').forEach((btn) => {
+      const active = btn.dataset.section === sec;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    $$('.mode-item').forEach((btn) => {
+      const active = btn.dataset.mode === (name === 'calendar' ? 'calendar' : 'home');
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    updateReviewActive();
+  }
+
+  function saveScroll() {
+    if (currentView in scrollPos) scrollPos[currentView] = views[currentView].scrollTop;
+  }
+
+  function restoreScroll(name) {
+    if (!(name in scrollPos)) return;
+    requestAnimationFrame(() => { views[name].scrollTop = scrollPos[name]; });
+  }
+
+  function switchTo(name) {
+    saveScroll();
+    currentView = name;
+    if (name === 'home' || name === 'calendar') lastDiaryView = name;
+    showView(name);
+    restoreScroll(name);
+  }
+
+  function openDiary(id) {
+    const d = findDiary(id);
+    if (!d) return;
+    if (currentView !== 'diary') previousView = currentView;
+    saveScroll();
+    currentDiaryId = id;
+    renderDiary(d);
+    currentView = 'diary';
+    showView('diary');
+    $('#diaryPage').scrollTop = 0;
+  }
+
+  function backFromDiary() {
+    const target = previousView === 'calendar' ? 'calendar' : 'home';
+    currentView = target;
+    showView(target);
+    restoreScroll(target);
+  }
+
+  function setEmptyMode(value) {
+    emptyMode = value;
+    $('#timeline').hidden = value;
+    $('#emptyState').hidden = !value;
+    if (value) {
+      currentView = 'home';
+      lastDiaryView = 'home';
+      showView('home');
+    }
+    updateReviewActive();
+  }
+
+  /* ---------- 浮层 ---------- */
+  function openSheet(id) {
+    closeSheets();
+    $('#scrim').classList.add('open');
+    $(`#${id}`).classList.add('open');
+  }
+  function closeSheets() {
+    $('#scrim').classList.remove('open');
+    $$('.sheet').forEach((sheet) => sheet.classList.remove('open'));
+  }
+  $('#scrim').addEventListener('click', closeSheets);
+  $$('[data-close]').forEach((btn) => btn.addEventListener('click', closeSheets));
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if ($('#postcardOverlay').classList.contains('open')) { closePostcard(); return; }
+    if ($('#scrim').classList.contains('open')) closeSheets();
+    else if (currentView === 'diary') backFromDiary();
+  });
+
+  /* ---------- 事件绑定 ---------- */
+  $$('.section-item').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      closeSheets();
+      closePostcard();
+      const sec = btn.dataset.section;
+      if (sec === 'diary') {
+        if (emptyMode) setEmptyMode(false);
+        switchTo(lastDiaryView);
+      } else {
+        switchTo(sec);
+      }
+    });
+  });
+  $$('.mode-item').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      closeSheets();
+      if (btn.dataset.mode === 'home' && emptyMode) {
+        switchTo('home');
+      } else {
+        switchTo(btn.dataset.mode === 'calendar' ? 'calendar' : 'home');
+      }
+    });
+  });
+
+  $('#timeline').addEventListener('click', (event) => {
+    const card = event.target.closest('.diary-card');
+    if (card) openDiary(card.dataset.id);
+  });
+  $('#timeline').addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const card = event.target.closest('.diary-card');
+    if (!card) return;
+    event.preventDefault();
+    openDiary(card.dataset.id);
+  });
+
+  $('#calPrev').addEventListener('click', () => {
+    calMonth -= 1;
+    if (calMonth < 1) { calMonth = 12; calYear -= 1; }
+    calSelectedKey = null;
+    renderCalendarView();
+    views.calendar.scrollTop = 0;
+  });
+  $('#calNext').addEventListener('click', () => {
+    calMonth += 1;
+    if (calMonth > 12) { calMonth = 1; calYear += 1; }
+    calSelectedKey = null;
+    renderCalendarView();
+    views.calendar.scrollTop = 0;
+  });
+  $('#calBackNow').addEventListener('click', () => {
+    calYear = TODAY.year;
+    calMonth = TODAY.month;
+    calSelectedKey = null;
+    renderCalendarView();
+    views.calendar.scrollTop = 0;
+  });
+  $('#calGrid').addEventListener('click', (event) => {
+    const btn = event.target.closest('.cal-day.has-entry');
+    if (!btn) return;
+    const key = btn.dataset.date;
+    const items = diaryByDate[key] || [];
+    if (items.length === 1) {
+      openDiary(items[0].id);
+    } else if (items.length > 1) {
+      calSelectedKey = calSelectedKey === key ? null : key;
+      renderCalendarView();
+    }
+  });
+  $('#calListHead').addEventListener('click', (event) => {
+    if (event.target.closest('#calClear')) {
+      calSelectedKey = null;
+      renderCalendarView();
+    } else if (event.target.closest('#calAll')) {
+      switchTo('home');
+    }
+  });
+  $('#calList').addEventListener('click', (event) => {
+    const row = event.target.closest('.cal-row');
+    if (row) openDiary(row.dataset.id);
+  });
+
+  $('#diaryBack').addEventListener('click', backFromDiary);
+  $('#diaryInfo').addEventListener('click', () => openSheet('infoSheet'));
+
+  $('#pcChips').addEventListener('click', (event) => {
+    const chip = event.target.closest('[data-pc-filter]');
+    if (!chip) return;
+    pcFilter = chip.dataset.pcFilter;
+    renderPostcards();
+  });
+  $('#pcGrid').addEventListener('click', (event) => {
+    const card = event.target.closest('.pc-card');
+    if (card) openPostcard(card.dataset.pc);
+  });
+  $('#pcClose').addEventListener('click', closePostcard);
+  $('#pcStage').addEventListener('click', (event) => {
+    if (event.target.closest('#pcFlip') || event.target.closest('#pcFlipBtn')) {
+      togglePostcardFlip();
+      return;
+    }
+    const action = event.target.closest('[data-pc-action]');
+    if (action) showToast('导出与分享尚未实装');
+  });
+  $('#pcStage').addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    if (!event.target.closest('#pcFlip')) return;
+    event.preventDefault();
+    togglePostcardFlip();
+  });
+  const bindPager = (id) => {
+    $(id).addEventListener('click', () => {
+      const btn = $(id);
+      if (btn.disabled || !btn.dataset.id) return;
+      openDiary(btn.dataset.id);
+    });
+  };
+  bindPager('#pagerPrev');
+  bindPager('#pagerNext');
+  $('#emptyCta').addEventListener('click', () => {
+    setEmptyMode(false);
+    showToast('原型中不跳转探索页');
+  });
+
+  /* ---------- 底部导航 ---------- */
+  const tabs = [
+    { id: 'home', label: '旅程', icon: 'compass' },
+    { id: 'explore', label: '探索', icon: 'search' },
+    { id: 'schedule', label: '日程', icon: 'calendar' },
+    { id: 'journal', label: '旅记', icon: 'book', active: true },
+    { id: 'archive', label: '足迹', icon: 'route' },
+  ];
+  $('#navTray').innerHTML = tabs.map((tab) => `
+    <button class="nav-item ${tab.active ? 'active' : ''}" type="button" data-tab="${tab.id}" aria-label="${tab.label}" ${tab.active ? 'aria-current="page"' : ''}>
+      ${icon(tab.icon)}<span class="nav-label">${tab.label}</span>
+    </button>`).join('');
+  $('#navTray').addEventListener('click', (event) => {
+    const btn = event.target.closest('.nav-item');
+    if (!btn) return;
+    if (btn.dataset.tab === 'journal') {
+      if (emptyMode) setEmptyMode(false);
+      if (currentView === 'diary') backFromDiary();
+      else switchTo('home');
+    } else {
+      showToast('原型只演示旅记页');
+    }
+  });
+
+  /* ---------- 左侧评审面板 ---------- */
+  $$('.review-button[data-jump]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const jump = btn.dataset.jump;
+      closeSheets();
+      closePostcard();
+      if (jump === 'home') {
+        if (emptyMode) setEmptyMode(false);
+        if (currentView === 'diary') backFromDiary();
+        switchTo('home');
+      } else if (jump === 'calendar') {
+        switchTo('calendar');
+      } else if (jump === 'diary') {
+        if (emptyMode) setEmptyMode(false);
+        openDiary(currentDiaryId || sortDiaries(diaries)[0].id);
+      } else if (jump === 'achievements') {
+        switchTo('achievements');
+      } else if (jump === 'postcards') {
+        switchTo('postcards');
+      } else if (jump === 'empty') {
+        setEmptyMode(true);
+      }
+    });
+  });
+
+  /* ---------- Toast ---------- */
+  let toastTimer = null;
+  function showToast(message) {
+    const toast = $('#toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+
+  /* ---------- 初始化 ---------- */
+  postcards = buildPostcards();
+  renderTimeline();
+  renderCalendarView();
+  renderAchievements();
+  renderPostcards();
+  setTheme('light');
+  showView('home');
+
+  /* 便于评审直接打开指定状态：#diary=wugong-1226 / #calendar / #achievements / #postcards / #postcard=pc-wugong-1226 / #empty / #theme=dark */
+  (function applyHash() {
+    const raw = location.hash.replace(/^#/, '');
+    if (!raw) return;
+    const params = new URLSearchParams(raw);
+    document.documentElement.classList.add('no-motion');
+    if (params.get('theme') === 'dark') setTheme('dark');
+    if (params.has('empty')) setEmptyMode(true);
+    if (params.has('calendar')) switchTo('calendar');
+    if (params.has('achievements')) switchTo('achievements');
+    if (params.has('postcards')) switchTo('postcards');
+    const pcId = params.get('postcard');
+    if (pcId) {
+      switchTo('postcards');
+      openPostcard(pcId);
+    }
+    const diaryId = params.get('diary');
+    if (diaryId && findDiary(diaryId)) openDiary(diaryId);
+    setTimeout(() => document.documentElement.classList.remove('no-motion'), 300);
+  })();
+</script>
+</body>
+</html>

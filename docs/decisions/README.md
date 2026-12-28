@@ -17,6 +17,7 @@
 | [0010](0010-test-layering-manual-tag.md) | 测试分层与手动测试标记（manual tag） | 已接受 |
 | [0011](0011-free-strategy-iap.md) | 上架前明确免费策略，`IAP_ENABLED` 默认关 | 已接受 |
 | [0012](0012-incremental-gate-strategy.md) | 分层门禁与确定性增量选测（本地快循环，CI 仍全量） | 已接受 |
+| [0013](0013-kubai-icons-migration.md) | 图标库迁移至 Kubai Icons，Line 控件 + Two-tone 对象按语义分层 | 已接受 |
 
 ## 维护规则
 
