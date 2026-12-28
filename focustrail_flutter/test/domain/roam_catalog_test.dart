@@ -237,7 +237,7 @@ void main() {
         },
       );
       expect(
-        poiCatalog.validate().any((String e) => e.contains('超过 35m')),
+        poiCatalog.validate().any((String e) => e.contains('超过 50m')),
         isTrue,
       );
 

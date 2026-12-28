@@ -6,23 +6,34 @@ import 'package:focustrail_flutter/domain/models/roam_graph.dart';
 import 'package:focustrail_flutter/domain/models/roam_place.dart';
 import 'package:focustrail_flutter/domain/models/roam_session.dart';
 import 'package:focustrail_flutter/domain/models/route.dart';
+import 'package:focustrail_flutter/domain/services/track_geometry.dart';
 
 import '../support/roam_fixtures.dart';
 
 void main() {
   group('漫游资产模型', () {
-    test('places.json 解析 3 个首批地点且字段完整', () {
+    test('places.json 解析 13 个策展地点且字段完整', () {
       final List<RoamPlace> places = loadRoamPlacesFromDisk();
       expect(places.map((RoamPlace p) => p.id).toList(), <String>[
         'paris',
         'kyoto',
         'gulangyu',
+        'matera',
+        'cesky-krumlov',
+        'tbilisi',
+        'hoi-an',
+        'old-havana',
+        'chefchaouen',
+        'bo-kaap',
+        'kanazawa',
+        'luang-prabang',
+        'valparaiso',
       ]);
       for (final RoamPlace place in places) {
         expect(place.name, isNotEmpty);
         expect(place.englishName, isNotEmpty);
         expect(place.graphAsset, startsWith('assets/data/roam/graphs/'));
-        expect(place.startAnchors.length, greaterThanOrEqualTo(2));
+        expect(place.startAnchors.length, 3);
         expect(place.contains(place.centerLat, place.centerLng), isTrue);
         expect(place.radiusM, greaterThan(0));
         for (final RoamStartAnchor anchor in place.startAnchors) {
@@ -53,6 +64,11 @@ void main() {
           expect(graph.startNodeIds, contains(anchor.nodeId));
           final RoamNode node = nodeById[anchor.nodeId]!;
           expect(place.contains(node.lat, node.lng), isTrue);
+          final double distance = haversineMeters(
+            LatLngPoint(lat: anchor.lat, lng: anchor.lng, ele: 0),
+            LatLngPoint(lat: node.lat, lng: node.lng, ele: 0),
+          );
+          expect(distance, lessThanOrEqualTo(200));
         }
         for (final RoamEdge edge in graph.edges) {
           expect(nodeById.containsKey(edge.fromNodeId), isTrue);

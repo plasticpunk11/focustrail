@@ -4,6 +4,7 @@ import '../models/roam_encounter.dart';
 import '../models/roam_graph.dart';
 import '../models/roam_session.dart';
 import '../models/route.dart';
+import '../support/roam_policy.dart';
 import 'track_geometry.dart';
 
 const double _earthRadiusMeters = 6371008.8;
@@ -72,14 +73,14 @@ class _Candidate {
 
 /// 从生成路线的边序列与图上 POI 规划 encounter 锚点。
 ///
-/// 规则：POI 距边 ≤35m；按里程排序；相邻至少 85m；前 4 个尽量类别多样；
+/// 规则：POI 距边 ≤50m；按里程排序；相邻至少 85m；前 4 个尽量类别多样；
 /// 最多 30 个；同一 POI 只出现一次。
 class RoamEncounterPlanner {
   const RoamEncounterPlanner({
     this.minSpacingM = 85,
     this.maxEncounters = 30,
     this.minCategoryDiversityCount = 4,
-    this.maxPoiDistanceM = 35,
+    this.maxPoiDistanceM = kRoamMaxPoiDistanceM,
   });
 
   final double minSpacingM;

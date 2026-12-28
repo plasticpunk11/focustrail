@@ -6944,6 +6944,366 @@ abstract class AppLocalizations {
   /// **'上午或傍晚'**
   String get roamPlaceGulangyuBestTime;
 
+  /// No description provided for @roamPlaceMateraName.
+  ///
+  /// In zh, this message translates to:
+  /// **'马泰拉'**
+  String get roamPlaceMateraName;
+
+  /// No description provided for @roamPlaceMateraEnglishName.
+  ///
+  /// In zh, this message translates to:
+  /// **'Matera'**
+  String get roamPlaceMateraEnglishName;
+
+  /// No description provided for @roamPlaceMateraRegion.
+  ///
+  /// In zh, this message translates to:
+  /// **'巴西利卡塔 · 萨西石窟老城'**
+  String get roamPlaceMateraRegion;
+
+  /// No description provided for @roamPlaceMateraBlurb.
+  ///
+  /// In zh, this message translates to:
+  /// **'沿着石窟老城的石巷慢慢走，窑洞屋檐、石阶和晾晒的亚麻布会自己出现。'**
+  String get roamPlaceMateraBlurb;
+
+  /// No description provided for @roamPlaceMateraTags.
+  ///
+  /// In zh, this message translates to:
+  /// **'石窟老城 · 石巷 · 世界遗产'**
+  String get roamPlaceMateraTags;
+
+  /// No description provided for @roamPlaceMateraBestTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'清晨或黄昏'**
+  String get roamPlaceMateraBestTime;
+
+  /// No description provided for @roamPlaceCeskyKrumlovName.
+  ///
+  /// In zh, this message translates to:
+  /// **'克鲁姆洛夫'**
+  String get roamPlaceCeskyKrumlovName;
+
+  /// No description provided for @roamPlaceCeskyKrumlovEnglishName.
+  ///
+  /// In zh, this message translates to:
+  /// **'Český Krumlov'**
+  String get roamPlaceCeskyKrumlovEnglishName;
+
+  /// No description provided for @roamPlaceCeskyKrumlovRegion.
+  ///
+  /// In zh, this message translates to:
+  /// **'南波希米亚 · 伏尔塔瓦河谷老城'**
+  String get roamPlaceCeskyKrumlovRegion;
+
+  /// No description provided for @roamPlaceCeskyKrumlovBlurb.
+  ///
+  /// In zh, this message translates to:
+  /// **'沿着伏尔塔瓦河拐进红屋顶下的石板巷，城堡的影子、河湾和面包房的香气一路跟着你。'**
+  String get roamPlaceCeskyKrumlovBlurb;
+
+  /// No description provided for @roamPlaceCeskyKrumlovTags.
+  ///
+  /// In zh, this message translates to:
+  /// **'河谷老城 · 红屋顶 · 石板巷'**
+  String get roamPlaceCeskyKrumlovTags;
+
+  /// No description provided for @roamPlaceCeskyKrumlovBestTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'清晨或傍晚'**
+  String get roamPlaceCeskyKrumlovBestTime;
+
+  /// No description provided for @roamPlaceTbilisiName.
+  ///
+  /// In zh, this message translates to:
+  /// **'第比利斯'**
+  String get roamPlaceTbilisiName;
+
+  /// No description provided for @roamPlaceTbilisiEnglishName.
+  ///
+  /// In zh, this message translates to:
+  /// **'Tbilisi'**
+  String get roamPlaceTbilisiEnglishName;
+
+  /// No description provided for @roamPlaceTbilisiRegion.
+  ///
+  /// In zh, this message translates to:
+  /// **'老城 · 阿巴诺图巴尼与索洛拉基'**
+  String get roamPlaceTbilisiRegion;
+
+  /// No description provided for @roamPlaceTbilisiBlurb.
+  ///
+  /// In zh, this message translates to:
+  /// **'从硫磺浴池的圆顶拐进老城木阳台之间，教堂钟声、葡萄藤和山城的炊烟会陪你走一段。'**
+  String get roamPlaceTbilisiBlurb;
+
+  /// No description provided for @roamPlaceTbilisiTags.
+  ///
+  /// In zh, this message translates to:
+  /// **'老城 · 木阳台 · 硫磺浴池'**
+  String get roamPlaceTbilisiTags;
+
+  /// No description provided for @roamPlaceTbilisiBestTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'清晨或黄昏'**
+  String get roamPlaceTbilisiBestTime;
+
+  /// No description provided for @roamPlaceHoiAnName.
+  ///
+  /// In zh, this message translates to:
+  /// **'会安'**
+  String get roamPlaceHoiAnName;
+
+  /// No description provided for @roamPlaceHoiAnEnglishName.
+  ///
+  /// In zh, this message translates to:
+  /// **'Hội An'**
+  String get roamPlaceHoiAnEnglishName;
+
+  /// No description provided for @roamPlaceHoiAnRegion.
+  ///
+  /// In zh, this message translates to:
+  /// **'广南 · 会安古镇'**
+  String get roamPlaceHoiAnRegion;
+
+  /// No description provided for @roamPlaceHoiAnBlurb.
+  ///
+  /// In zh, this message translates to:
+  /// **'沿着秋盆河边的黄墙老屋慢慢走，灯笼、裁缝铺和日本廊桥的木头香气会自己出现。'**
+  String get roamPlaceHoiAnBlurb;
+
+  /// No description provided for @roamPlaceHoiAnTags.
+  ///
+  /// In zh, this message translates to:
+  /// **'古镇 · 灯笼 · 河岸'**
+  String get roamPlaceHoiAnTags;
+
+  /// No description provided for @roamPlaceHoiAnBestTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'傍晚或清晨'**
+  String get roamPlaceHoiAnBestTime;
+
+  /// No description provided for @roamPlaceOldHavanaName.
+  ///
+  /// In zh, this message translates to:
+  /// **'哈瓦那老城'**
+  String get roamPlaceOldHavanaName;
+
+  /// No description provided for @roamPlaceOldHavanaEnglishName.
+  ///
+  /// In zh, this message translates to:
+  /// **'Old Havana'**
+  String get roamPlaceOldHavanaEnglishName;
+
+  /// No description provided for @roamPlaceOldHavanaRegion.
+  ///
+  /// In zh, this message translates to:
+  /// **'哈瓦那 · 殖民老城'**
+  String get roamPlaceOldHavanaRegion;
+
+  /// No description provided for @roamPlaceOldHavanaBlurb.
+  ///
+  /// In zh, this message translates to:
+  /// **'穿过彩色骑楼和老爷车经过的广场，雪茄店、旧书店和阳台上的音乐声会一路跟着你。'**
+  String get roamPlaceOldHavanaBlurb;
+
+  /// No description provided for @roamPlaceOldHavanaTags.
+  ///
+  /// In zh, this message translates to:
+  /// **'殖民老城 · 广场 · 音乐'**
+  String get roamPlaceOldHavanaTags;
+
+  /// No description provided for @roamPlaceOldHavanaBestTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'清晨或傍晚'**
+  String get roamPlaceOldHavanaBestTime;
+
+  /// No description provided for @roamPlaceChefchaouenName.
+  ///
+  /// In zh, this message translates to:
+  /// **'舍夫沙万'**
+  String get roamPlaceChefchaouenName;
+
+  /// No description provided for @roamPlaceChefchaouenEnglishName.
+  ///
+  /// In zh, this message translates to:
+  /// **'Chefchaouen'**
+  String get roamPlaceChefchaouenEnglishName;
+
+  /// No description provided for @roamPlaceChefchaouenRegion.
+  ///
+  /// In zh, this message translates to:
+  /// **'蓝色麦地那 · 山城老巷'**
+  String get roamPlaceChefchaouenRegion;
+
+  /// No description provided for @roamPlaceChefchaouenBlurb.
+  ///
+  /// In zh, this message translates to:
+  /// **'在蓝色墙面的小巷里转个弯，染坊、香料摊和山间的风会把你带到下一个台阶。'**
+  String get roamPlaceChefchaouenBlurb;
+
+  /// No description provided for @roamPlaceChefchaouenTags.
+  ///
+  /// In zh, this message translates to:
+  /// **'蓝色山城 · 老巷 · 手工艺'**
+  String get roamPlaceChefchaouenTags;
+
+  /// No description provided for @roamPlaceChefchaouenBestTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'上午或黄昏'**
+  String get roamPlaceChefchaouenBestTime;
+
+  /// No description provided for @roamPlaceBoKaapName.
+  ///
+  /// In zh, this message translates to:
+  /// **'波卡普'**
+  String get roamPlaceBoKaapName;
+
+  /// No description provided for @roamPlaceBoKaapEnglishName.
+  ///
+  /// In zh, this message translates to:
+  /// **'Bo-Kaap'**
+  String get roamPlaceBoKaapEnglishName;
+
+  /// No description provided for @roamPlaceBoKaapRegion.
+  ///
+  /// In zh, this message translates to:
+  /// **'开普敦 · 马来区彩色街屋'**
+  String get roamPlaceBoKaapRegion;
+
+  /// No description provided for @roamPlaceBoKaapBlurb.
+  ///
+  /// In zh, this message translates to:
+  /// **'沿着山坡上明黄、粉蓝和薄荷绿的街屋慢慢走，清真寺的宣礼声、香料店和桌山的风会陪你一段。'**
+  String get roamPlaceBoKaapBlurb;
+
+  /// No description provided for @roamPlaceBoKaapTags.
+  ///
+  /// In zh, this message translates to:
+  /// **'彩色街屋 · 山坡 · 马来区'**
+  String get roamPlaceBoKaapTags;
+
+  /// No description provided for @roamPlaceBoKaapBestTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'上午或傍晚'**
+  String get roamPlaceBoKaapBestTime;
+
+  /// No description provided for @roamPlaceKanazawaName.
+  ///
+  /// In zh, this message translates to:
+  /// **'金泽'**
+  String get roamPlaceKanazawaName;
+
+  /// No description provided for @roamPlaceKanazawaEnglishName.
+  ///
+  /// In zh, this message translates to:
+  /// **'Kanazawa'**
+  String get roamPlaceKanazawaEnglishName;
+
+  /// No description provided for @roamPlaceKanazawaRegion.
+  ///
+  /// In zh, this message translates to:
+  /// **'东茶屋街 · 浅野川周边'**
+  String get roamPlaceKanazawaRegion;
+
+  /// No description provided for @roamPlaceKanazawaBlurb.
+  ///
+  /// In zh, this message translates to:
+  /// **'从东茶屋街的木格窗拐进浅野川边的石板路，金箔铺、和果子店和茶屋的灯火会自己出现。'**
+  String get roamPlaceKanazawaBlurb;
+
+  /// No description provided for @roamPlaceKanazawaTags.
+  ///
+  /// In zh, this message translates to:
+  /// **'茶屋街 · 浅野川 · 金箔'**
+  String get roamPlaceKanazawaTags;
+
+  /// No description provided for @roamPlaceKanazawaBestTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'清晨或傍晚'**
+  String get roamPlaceKanazawaBestTime;
+
+  /// No description provided for @roamPlaceLuangPrabangName.
+  ///
+  /// In zh, this message translates to:
+  /// **'琅勃拉邦'**
+  String get roamPlaceLuangPrabangName;
+
+  /// No description provided for @roamPlaceLuangPrabangEnglishName.
+  ///
+  /// In zh, this message translates to:
+  /// **'Luang Prabang'**
+  String get roamPlaceLuangPrabangEnglishName;
+
+  /// No description provided for @roamPlaceLuangPrabangRegion.
+  ///
+  /// In zh, this message translates to:
+  /// **'湄公河与南康河之间的老城半岛'**
+  String get roamPlaceLuangPrabangRegion;
+
+  /// No description provided for @roamPlaceLuangPrabangBlurb.
+  ///
+  /// In zh, this message translates to:
+  /// **'在两条河之间的老城半岛慢慢走，清晨的布施、寺庙屋檐和咖啡香会陪你转过每一个街角。'**
+  String get roamPlaceLuangPrabangBlurb;
+
+  /// No description provided for @roamPlaceLuangPrabangTags.
+  ///
+  /// In zh, this message translates to:
+  /// **'老城半岛 · 寺庙 · 河岸'**
+  String get roamPlaceLuangPrabangTags;
+
+  /// No description provided for @roamPlaceLuangPrabangBestTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'清晨或黄昏'**
+  String get roamPlaceLuangPrabangBestTime;
+
+  /// No description provided for @roamPlaceValparaisoName.
+  ///
+  /// In zh, this message translates to:
+  /// **'瓦尔帕莱索'**
+  String get roamPlaceValparaisoName;
+
+  /// No description provided for @roamPlaceValparaisoEnglishName.
+  ///
+  /// In zh, this message translates to:
+  /// **'Valparaíso'**
+  String get roamPlaceValparaisoEnglishName;
+
+  /// No description provided for @roamPlaceValparaisoRegion.
+  ///
+  /// In zh, this message translates to:
+  /// **'阿莱格雷山 · 彩色山坡巷道'**
+  String get roamPlaceValparaisoRegion;
+
+  /// No description provided for @roamPlaceValparaisoBlurb.
+  ///
+  /// In zh, this message translates to:
+  /// **'沿着山坡上的彩色铁皮屋和阶梯慢慢走，缆车、涂鸦墙和海风会把你带到下一个观景台。'**
+  String get roamPlaceValparaisoBlurb;
+
+  /// No description provided for @roamPlaceValparaisoTags.
+  ///
+  /// In zh, this message translates to:
+  /// **'彩色山坡 · 涂鸦 · 海风'**
+  String get roamPlaceValparaisoTags;
+
+  /// No description provided for @roamPlaceValparaisoBestTime.
+  ///
+  /// In zh, this message translates to:
+  /// **'上午或黄昏'**
+  String get roamPlaceValparaisoBestTime;
+
   /// No description provided for @roamWalkedKm.
   ///
   /// In zh, this message translates to:

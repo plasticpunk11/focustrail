@@ -2,23 +2,23 @@
   "places": {
     "paris": {
       "graphVersion": "roam-graph-v1",
-      "nodes": 2282,
-      "edges": 2906,
-      "pois": 588,
+      "nodes": 2322,
+      "edges": 2966,
+      "pois": 593,
       "startAnchors": [
         {
           "id": "paris-place-vosges",
           "name": "孚日广场",
           "lat": 48.8556,
           "lng": 2.3655,
-          "nodeId": 1023
+          "nodeId": 1027
         },
         {
           "id": "paris-pont-marie",
           "name": "玛丽桥",
           "lat": 48.8539,
           "lng": 2.3575,
-          "nodeId": 2087
+          "nodeId": 2117
         },
         {
           "id": "paris-hotel-de-ville",
@@ -28,28 +28,31 @@
           "nodeId": 840
         }
       ],
-      "droppedEdges": 223,
+      "droppedEdges": 142,
       "buildingIntersections": 0,
       "waterIntersections": 0,
       "rawCounts": {
         "ways": 2381,
-        "pois": 714,
+        "pois": 710,
         "buildings": 1230,
         "water": 4
       },
       "dropped": {
-        "buildingSegments": 199,
+        "buildingSegments": 142,
         "waterSegments": 0,
-        "buildingFinalEdges": 24,
+        "buildingFinalEdges": 0,
         "waterFinalEdges": 0,
-        "skippedWays": 0
+        "skippedWays": 0,
+        "buildingToleranceM": 2,
+        "buildingErodeM": 1,
+        "poiRadiusM": 50
       },
       "poiLimit": 900,
       "limitations": [
         "buildings/water only use OSM way polygons; relations are skipped",
-        "coastline is not polygonized; water check covers natural=water and waterway=riverbank"
+        "water mask covers only natural=water and waterway=riverbank way polygons; relation water and natural=coastline are not polygonized"
       ],
-      "graphBytes": 431129,
+      "graphBytes": 438927,
       "bbox": {
         "south": 48.8535,
         "west": 2.35,
@@ -59,54 +62,57 @@
     },
     "kyoto": {
       "graphVersion": "roam-graph-v1",
-      "nodes": 1540,
-      "edges": 1875,
-      "pois": 549,
+      "nodes": 1713,
+      "edges": 2064,
+      "pois": 565,
       "startAnchors": [
         {
           "id": "kyoto-yasaka",
           "name": "八坂神社",
           "lat": 35.0037,
           "lng": 135.7788,
-          "nodeId": 878
+          "nodeId": 931
         },
         {
           "id": "kyoto-kiyomizu",
           "name": "清水寺",
           "lat": 34.9949,
           "lng": 135.785,
-          "nodeId": 985
+          "nodeId": 1044
         },
         {
           "id": "kyoto-gion-shijo",
           "name": "祇园四条",
           "lat": 35.0037,
           "lng": 135.7727,
-          "nodeId": 267
+          "nodeId": 281
         }
       ],
-      "droppedEdges": 295,
+      "droppedEdges": 88,
       "buildingIntersections": 0,
       "waterIntersections": 0,
       "rawCounts": {
-        "ways": 1633,
+        "ways": 1634,
         "pois": 789,
         "buildings": 5894,
         "water": 22
       },
       "dropped": {
-        "buildingSegments": 283,
+        "buildingSegments": 80,
         "waterSegments": 7,
-        "buildingFinalEdges": 5,
+        "buildingFinalEdges": 1,
         "waterFinalEdges": 0,
-        "skippedWays": 0
+        "skippedWays": 0,
+        "buildingToleranceM": 2,
+        "buildingErodeM": 1,
+        "poiRadiusM": 50
       },
       "poiLimit": 900,
       "limitations": [
         "buildings/water only use OSM way polygons; relations are skipped",
-        "coastline is not polygonized; water check covers natural=water and waterway=riverbank"
+        "water mask covers only natural=water and waterway=riverbank way polygons; relation water and natural=coastline are not polygonized"
       ],
-      "graphBytes": 306670,
+      "graphBytes": 332938,
       "bbox": {
         "south": 34.994,
         "west": 135.772,
@@ -116,9 +122,9 @@
     },
     "gulangyu": {
       "graphVersion": "roam-graph-v1",
-      "nodes": 432,
-      "edges": 558,
-      "pois": 172,
+      "nodes": 465,
+      "edges": 593,
+      "pois": 175,
       "startAnchors": [
         {
           "id": "gulangyu-sanqiutian",
@@ -139,10 +145,10 @@
           "name": "菽庄花园",
           "lat": 24.4435,
           "lng": 118.0665,
-          "nodeId": 220
+          "nodeId": 228
         }
       ],
-      "droppedEdges": 70,
+      "droppedEdges": 30,
       "buildingIntersections": 0,
       "waterIntersections": 0,
       "rawCounts": {
@@ -152,28 +158,631 @@
         "water": 2
       },
       "dropped": {
-        "buildingSegments": 68,
+        "buildingSegments": 28,
         "waterSegments": 1,
         "buildingFinalEdges": 1,
         "waterFinalEdges": 0,
-        "skippedWays": 0
+        "skippedWays": 0,
+        "buildingToleranceM": 2,
+        "buildingErodeM": 1,
+        "poiRadiusM": 50
       },
       "poiLimit": 900,
       "limitations": [
         "buildings/water only use OSM way polygons; relations are skipped",
-        "coastline is not polygonized; water check covers natural=water and waterway=riverbank"
+        "water mask covers only natural=water and waterway=riverbank way polygons; relation water and natural=coastline are not polygonized"
       ],
-      "graphBytes": 93929,
+      "graphBytes": 98768,
       "bbox": {
         "south": 24.44,
         "west": 118.06,
         "north": 24.453,
         "east": 118.075
       }
+    },
+    "matera": {
+      "graphVersion": "roam-graph-v1",
+      "nodes": 1094,
+      "edges": 1283,
+      "pois": 247,
+      "startAnchors": [
+        {
+          "id": "matera-sasso-barisano",
+          "name": "萨西巴里萨诺",
+          "lat": 40.6658,
+          "lng": 16.6053,
+          "nodeId": 242
+        },
+        {
+          "id": "matera-sasso-caveoso",
+          "name": "萨西卡韦奥索",
+          "lat": 40.6645,
+          "lng": 16.6075,
+          "nodeId": 534
+        },
+        {
+          "id": "matera-piazza-vittorio-veneto",
+          "name": "维托里奥·维内托广场",
+          "lat": 40.6664,
+          "lng": 16.606,
+          "nodeId": 600
+        }
+      ],
+      "droppedEdges": 17,
+      "buildingIntersections": 0,
+      "waterIntersections": 0,
+      "rawCounts": {
+        "ways": 1013,
+        "pois": 359,
+        "buildings": 1434,
+        "water": 1
+      },
+      "dropped": {
+        "buildingSegments": 17,
+        "waterSegments": 0,
+        "buildingFinalEdges": 0,
+        "waterFinalEdges": 0,
+        "skippedWays": 0,
+        "buildingToleranceM": 2,
+        "buildingErodeM": 1,
+        "poiRadiusM": 50
+      },
+      "poiLimit": 900,
+      "limitations": [
+        "buildings/water only use OSM way polygons; relations are skipped",
+        "water mask covers only natural=water and waterway=riverbank way polygons; relation water and natural=coastline are not polygonized"
+      ],
+      "graphBytes": 213946,
+      "bbox": {
+        "south": 40.66,
+        "west": 16.598,
+        "north": 40.672,
+        "east": 16.612
+      }
+    },
+    "cesky-krumlov": {
+      "graphVersion": "roam-graph-v1",
+      "nodes": 1639,
+      "edges": 1910,
+      "pois": 248,
+      "startAnchors": [
+        {
+          "id": "cesky-krumlov-old-town-square",
+          "name": "老城广场",
+          "lat": 48.811,
+          "lng": 14.3155,
+          "nodeId": 185
+        },
+        {
+          "id": "cesky-krumlov-castle",
+          "name": "克鲁姆洛夫城堡",
+          "lat": 48.8127,
+          "lng": 14.3155,
+          "nodeId": 579
+        },
+        {
+          "id": "cesky-krumlov-latran",
+          "name": "拉特兰街",
+          "lat": 48.8135,
+          "lng": 14.3165,
+          "nodeId": 801
+        }
+      ],
+      "droppedEdges": 105,
+      "buildingIntersections": 0,
+      "waterIntersections": 0,
+      "rawCounts": {
+        "ways": 1655,
+        "pois": 458,
+        "buildings": 1992,
+        "water": 9
+      },
+      "dropped": {
+        "buildingSegments": 101,
+        "waterSegments": 4,
+        "buildingFinalEdges": 0,
+        "waterFinalEdges": 0,
+        "skippedWays": 0,
+        "buildingToleranceM": 2,
+        "buildingErodeM": 1,
+        "poiRadiusM": 50
+      },
+      "poiLimit": 900,
+      "limitations": [
+        "buildings/water only use OSM way polygons; relations are skipped",
+        "water mask covers only natural=water and waterway=riverbank way polygons; relation water and natural=coastline are not polygonized"
+      ],
+      "graphBytes": 276295,
+      "bbox": {
+        "south": 48.805,
+        "west": 14.308,
+        "north": 48.818,
+        "east": 14.325
+      }
+    },
+    "tbilisi": {
+      "graphVersion": "roam-graph-v1",
+      "nodes": 1445,
+      "edges": 1751,
+      "pois": 489,
+      "startAnchors": [
+        {
+          "id": "tbilisi-freedom-square",
+          "name": "自由广场",
+          "lat": 41.6934,
+          "lng": 44.8015,
+          "nodeId": 533
+        },
+        {
+          "id": "tbilisi-sioni-cathedral",
+          "name": "锡奥尼大教堂",
+          "lat": 41.6915,
+          "lng": 44.8065,
+          "nodeId": 665
+        },
+        {
+          "id": "tbilisi-anchiskhati",
+          "name": "安奇斯哈蒂教堂",
+          "lat": 41.6955,
+          "lng": 44.8065,
+          "nodeId": 146
+        }
+      ],
+      "droppedEdges": 65,
+      "buildingIntersections": 0,
+      "waterIntersections": 0,
+      "rawCounts": {
+        "ways": 1418,
+        "pois": 607,
+        "buildings": 1277,
+        "water": 5
+      },
+      "dropped": {
+        "buildingSegments": 60,
+        "waterSegments": 3,
+        "buildingFinalEdges": 1,
+        "waterFinalEdges": 1,
+        "skippedWays": 0,
+        "buildingToleranceM": 2,
+        "buildingErodeM": 1,
+        "poiRadiusM": 50
+      },
+      "poiLimit": 900,
+      "limitations": [
+        "buildings/water only use OSM way polygons; relations are skipped",
+        "water mask covers only natural=water and waterway=riverbank way polygons; relation water and natural=coastline are not polygonized"
+      ],
+      "graphBytes": 321667,
+      "bbox": {
+        "south": 41.688,
+        "west": 44.8,
+        "north": 41.698,
+        "east": 44.812
+      }
+    },
+    "hoi-an": {
+      "graphVersion": "roam-graph-v1",
+      "nodes": 426,
+      "edges": 520,
+      "pois": 540,
+      "startAnchors": [
+        {
+          "id": "hoi-an-japanese-bridge",
+          "name": "日本廊桥",
+          "lat": 15.8771,
+          "lng": 108.326,
+          "nodeId": 357
+        },
+        {
+          "id": "hoi-an-market",
+          "name": "会安市场",
+          "lat": 15.8775,
+          "lng": 108.329,
+          "nodeId": 241
+        },
+        {
+          "id": "hoi-an-tan-ky-house",
+          "name": "进记古宅",
+          "lat": 15.8775,
+          "lng": 108.3275,
+          "nodeId": 89
+        }
+      ],
+      "droppedEdges": 35,
+      "buildingIntersections": 0,
+      "waterIntersections": 0,
+      "rawCounts": {
+        "ways": 507,
+        "pois": 648,
+        "buildings": 14186,
+        "water": 7
+      },
+      "dropped": {
+        "buildingSegments": 31,
+        "waterSegments": 2,
+        "buildingFinalEdges": 2,
+        "waterFinalEdges": 0,
+        "skippedWays": 0,
+        "buildingToleranceM": 2,
+        "buildingErodeM": 1,
+        "poiRadiusM": 50
+      },
+      "poiLimit": 900,
+      "limitations": [
+        "buildings/water only use OSM way polygons; relations are skipped",
+        "water mask covers only natural=water and waterway=riverbank way polygons; relation water and natural=coastline are not polygonized"
+      ],
+      "graphBytes": 139279,
+      "bbox": {
+        "south": 15.872,
+        "west": 108.32,
+        "north": 15.884,
+        "east": 108.336
+      }
+    },
+    "old-havana": {
+      "graphVersion": "roam-graph-v1",
+      "nodes": 823,
+      "edges": 1209,
+      "pois": 806,
+      "startAnchors": [
+        {
+          "id": "old-havana-plaza-de-armas",
+          "name": "武器广场",
+          "lat": 23.1405,
+          "lng": -82.35,
+          "nodeId": 290
+        },
+        {
+          "id": "old-havana-plaza-vieja",
+          "name": "老广场",
+          "lat": 23.136,
+          "lng": -82.35,
+          "nodeId": 268
+        },
+        {
+          "id": "old-havana-capitolio",
+          "name": "国会大厦",
+          "lat": 23.135,
+          "lng": -82.3595,
+          "nodeId": 750
+        }
+      ],
+      "droppedEdges": 2,
+      "buildingIntersections": 0,
+      "waterIntersections": 0,
+      "rawCounts": {
+        "ways": 491,
+        "pois": 925,
+        "buildings": 3755,
+        "water": 2
+      },
+      "dropped": {
+        "buildingSegments": 2,
+        "waterSegments": 0,
+        "buildingFinalEdges": 0,
+        "waterFinalEdges": 0,
+        "skippedWays": 0,
+        "buildingToleranceM": 2,
+        "buildingErodeM": 1,
+        "poiRadiusM": 50
+      },
+      "poiLimit": 900,
+      "limitations": [
+        "buildings/water only use OSM way polygons; relations are skipped",
+        "water mask covers only natural=water and waterway=riverbank way polygons; relation water and natural=coastline are not polygonized"
+      ],
+      "graphBytes": 262894,
+      "bbox": {
+        "south": 23.13,
+        "west": -82.366,
+        "north": 23.144,
+        "east": -82.348
+      }
+    },
+    "chefchaouen": {
+      "graphVersion": "roam-graph-v1",
+      "nodes": 530,
+      "edges": 588,
+      "pois": 205,
+      "startAnchors": [
+        {
+          "id": "chefchaouen-plaza-uta-el-hammam",
+          "name": "乌塔·哈曼广场",
+          "lat": 35.1687,
+          "lng": -5.2635,
+          "nodeId": 157
+        },
+        {
+          "id": "chefchaouen-kasbah",
+          "name": "卡斯巴",
+          "lat": 35.1685,
+          "lng": -5.263,
+          "nodeId": 492
+        },
+        {
+          "id": "chefchaouen-spanish-mosque",
+          "name": "西班牙清真寺",
+          "lat": 35.1675,
+          "lng": -5.2605,
+          "nodeId": 481
+        }
+      ],
+      "droppedEdges": 107,
+      "buildingIntersections": 0,
+      "waterIntersections": 0,
+      "rawCounts": {
+        "ways": 548,
+        "pois": 272,
+        "buildings": 3299,
+        "water": 7
+      },
+      "dropped": {
+        "buildingSegments": 102,
+        "waterSegments": 0,
+        "buildingFinalEdges": 5,
+        "waterFinalEdges": 0,
+        "skippedWays": 0,
+        "buildingToleranceM": 2,
+        "buildingErodeM": 1,
+        "poiRadiusM": 50
+      },
+      "poiLimit": 900,
+      "limitations": [
+        "buildings/water only use OSM way polygons; relations are skipped",
+        "water mask covers only natural=water and waterway=riverbank way polygons; relation water and natural=coastline are not polygonized"
+      ],
+      "graphBytes": 121492,
+      "bbox": {
+        "south": 35.161,
+        "west": -5.276,
+        "north": 35.176,
+        "east": -5.26
+      }
+    },
+    "bo-kaap": {
+      "graphVersion": "roam-graph-v1",
+      "nodes": 809,
+      "edges": 993,
+      "pois": 169,
+      "startAnchors": [
+        {
+          "id": "bo-kaap-museum",
+          "name": "波卡普博物馆",
+          "lat": -33.9205,
+          "lng": 18.4145,
+          "nodeId": 201
+        },
+        {
+          "id": "bo-kaap-auwal-mosque",
+          "name": "奥瓦尔清真寺",
+          "lat": -33.921,
+          "lng": 18.415,
+          "nodeId": 119
+        },
+        {
+          "id": "bo-kaap-bree-street",
+          "name": "布里街",
+          "lat": -33.9185,
+          "lng": 18.4165,
+          "nodeId": 40
+        }
+      ],
+      "droppedEdges": 8,
+      "buildingIntersections": 0,
+      "waterIntersections": 0,
+      "rawCounts": {
+        "ways": 797,
+        "pois": 177,
+        "buildings": 1467,
+        "water": 0
+      },
+      "dropped": {
+        "buildingSegments": 8,
+        "waterSegments": 0,
+        "buildingFinalEdges": 0,
+        "waterFinalEdges": 0,
+        "skippedWays": 0,
+        "buildingToleranceM": 2,
+        "buildingErodeM": 1,
+        "poiRadiusM": 50
+      },
+      "poiLimit": 900,
+      "limitations": [
+        "buildings/water only use OSM way polygons; relations are skipped",
+        "water mask covers only natural=water and waterway=riverbank way polygons; relation water and natural=coastline are not polygonized"
+      ],
+      "graphBytes": 150353,
+      "bbox": {
+        "south": -33.924,
+        "west": 18.408,
+        "north": -33.914,
+        "east": 18.422
+      }
+    },
+    "kanazawa": {
+      "graphVersion": "roam-graph-v1",
+      "nodes": 519,
+      "edges": 661,
+      "pois": 135,
+      "startAnchors": [
+        {
+          "id": "kanazawa-higashi-chaya",
+          "name": "东茶屋街",
+          "lat": 36.572,
+          "lng": 136.6665,
+          "nodeId": 82
+        },
+        {
+          "id": "kanazawa-kazuemachi",
+          "name": "主计町茶屋街",
+          "lat": 36.5705,
+          "lng": 136.665,
+          "nodeId": 85
+        },
+        {
+          "id": "kanazawa-omicho-market",
+          "name": "近江町市场",
+          "lat": 36.5715,
+          "lng": 136.6605,
+          "nodeId": 11
+        }
+      ],
+      "droppedEdges": 5,
+      "buildingIntersections": 0,
+      "waterIntersections": 0,
+      "rawCounts": {
+        "ways": 599,
+        "pois": 197,
+        "buildings": 1746,
+        "water": 3
+      },
+      "dropped": {
+        "buildingSegments": 4,
+        "waterSegments": 1,
+        "buildingFinalEdges": 0,
+        "waterFinalEdges": 0,
+        "skippedWays": 0,
+        "buildingToleranceM": 2,
+        "buildingErodeM": 1,
+        "poiRadiusM": 50
+      },
+      "poiLimit": 900,
+      "limitations": [
+        "buildings/water only use OSM way polygons; relations are skipped",
+        "water mask covers only natural=water and waterway=riverbank way polygons; relation water and natural=coastline are not polygonized"
+      ],
+      "graphBytes": 107828,
+      "bbox": {
+        "south": 36.566,
+        "west": 136.66,
+        "north": 36.578,
+        "east": 136.676
+      }
+    },
+    "luang-prabang": {
+      "graphVersion": "roam-graph-v1",
+      "nodes": 351,
+      "edges": 386,
+      "pois": 202,
+      "startAnchors": [
+        {
+          "id": "luang-prabang-mount-phousi",
+          "name": "普西山",
+          "lat": 19.8895,
+          "lng": 102.137,
+          "nodeId": 60
+        },
+        {
+          "id": "luang-prabang-royal-palace",
+          "name": "皇宫博物馆",
+          "lat": 19.8925,
+          "lng": 102.136,
+          "nodeId": 30
+        },
+        {
+          "id": "luang-prabang-wat-visoun",
+          "name": "维逊寺",
+          "lat": 19.886,
+          "lng": 102.1355,
+          "nodeId": 81
+        }
+      ],
+      "droppedEdges": 1,
+      "buildingIntersections": 0,
+      "waterIntersections": 0,
+      "rawCounts": {
+        "ways": 417,
+        "pois": 380,
+        "buildings": 1991,
+        "water": 16
+      },
+      "dropped": {
+        "buildingSegments": 1,
+        "waterSegments": 0,
+        "buildingFinalEdges": 0,
+        "waterFinalEdges": 0,
+        "skippedWays": 0,
+        "buildingToleranceM": 2,
+        "buildingErodeM": 1,
+        "poiRadiusM": 50
+      },
+      "poiLimit": 900,
+      "limitations": [
+        "buildings/water only use OSM way polygons; relations are skipped",
+        "water mask covers only natural=water and waterway=riverbank way polygons; relation water and natural=coastline are not polygonized"
+      ],
+      "graphBytes": 77321,
+      "bbox": {
+        "south": 19.88,
+        "west": 102.128,
+        "north": 19.895,
+        "east": 102.146
+      }
+    },
+    "valparaiso": {
+      "graphVersion": "roam-graph-v1",
+      "nodes": 739,
+      "edges": 840,
+      "pois": 145,
+      "startAnchors": [
+        {
+          "id": "valparaiso-paseo-yugoslavo",
+          "name": "南斯拉夫步道",
+          "lat": -33.0445,
+          "lng": -71.6225,
+          "nodeId": 624
+        },
+        {
+          "id": "valparaiso-cerro-concepcion",
+          "name": "康塞普西翁山",
+          "lat": -33.046,
+          "lng": -71.621,
+          "nodeId": 265
+        },
+        {
+          "id": "valparaiso-la-sebastiana",
+          "name": "拉塞巴斯蒂亚纳",
+          "lat": -33.045,
+          "lng": -71.615,
+          "nodeId": 551
+        }
+      ],
+      "droppedEdges": 35,
+      "buildingIntersections": 0,
+      "waterIntersections": 0,
+      "rawCounts": {
+        "ways": 906,
+        "pois": 253,
+        "buildings": 3545,
+        "water": 0
+      },
+      "dropped": {
+        "buildingSegments": 35,
+        "waterSegments": 0,
+        "buildingFinalEdges": 0,
+        "waterFinalEdges": 0,
+        "skippedWays": 0,
+        "buildingToleranceM": 2,
+        "buildingErodeM": 1,
+        "poiRadiusM": 50
+      },
+      "poiLimit": 900,
+      "limitations": [
+        "buildings/water only use OSM way polygons; relations are skipped",
+        "water mask covers only natural=water and waterway=riverbank way polygons; relation water and natural=coastline are not polygonized"
+      ],
+      "graphBytes": 134786,
+      "bbox": {
+        "south": -33.054,
+        "west": -71.624,
+        "north": -33.038,
+        "east": -71.604
+      }
     }
   },
-  "generatedAt": "2026-12-26T21:53:48.231Z",
-  "osmSnapshot": "2026-12-26",
+  "generatedAt": "2026-12-28T19:34:06.483Z",
+  "osmSnapshot": "2026-12-28",
   "source": "OpenStreetMap via Overpass API",
   "scoringVersion": "roam-scoring-v1",
   "algorithmVersion": "roam-walk-v1"

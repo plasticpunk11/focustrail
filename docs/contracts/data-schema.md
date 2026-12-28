@@ -51,13 +51,13 @@
 | `route_search_index.json` | 跨语言搜索索引 | 由 `tool/i18n.dart` 生成，不影响 `contentVersion` |
 | `content_meta.json` | `contentVersion` | 缺失时回退快照 |
 | `l10n/<locale>/` | 覆盖层 | `en` / `ja` / `zh_Hant`（另有 `zh_XA` 伪语言）；中文不建目录 |
-| `roam/places.json` | 漫游策展地点（首批巴黎/京都/鼓浪屿） | 只读资产，不进 `content_schema` 覆盖层；`RoamRepository` 加载并校验 |
+| `roam/places.json` | 漫游策展地点（13 个：巴黎/京都/鼓浪屿 + v1.1 扩展 10 地） | 只读资产，不进 `content_schema` 覆盖层；`RoamRepository` 加载并校验 |
 | `roam/graphs/<placeId>.json` | 每个地点的紧凑步行图（节点/边/POI/起点锚点） | 与 `places.json` 的 `graphAsset` 一一对应；`RoamCatalog.validateOrThrow()` fail-fast |
 | `roam/build_manifest.json` | 烘焙清单 | 构建期产物，运行期不读取 |
 
 - 唯一契约：`lib/data/content/content_schema.dart`（可翻译字段路径 + 合并对齐方式）；`CatalogRepository` 启动期 `validateOrThrow()` fail-fast；覆盖层空串/缺失回退基线。
 - 结构字段（`id` / `countryCode` / `terrain` / `themeCodes` / `regionParts` 等）不进覆盖层。
-- 漫游资产（M1 烘焙、M2 接入）：`RoamRepository` 只读加载 `assets/data/roam/places.json` 与各 `graphAsset` 并缓存；校验规则见 `lib/domain/models/roam_catalog.dart`（id 唯一、坐标/bbox、锚点、图节点/边/几何连续、POI 吸附 ≤35 m、连通性、精选路线 `atM` 严格递增且在里程内）；地点文案走 ARB（`shared/l10n/roam_place_copy.dart`），未知地点回退 JSON 字段。
+- 漫游资产（M1 烘焙、M2 接入）：`RoamRepository` 只读加载 `assets/data/roam/places.json` 与各 `graphAsset` 并缓存；校验规则见 `lib/domain/models/roam_catalog.dart`（id 唯一、坐标/bbox、锚点、图节点/边/几何连续、POI 吸附 ≤50 m、连通性、精选路线 `atM` 严格递增且在里程内）；地点文案走 ARB（`shared/l10n/roam_place_copy.dart`），未知地点回退 JSON 字段。
 
 ## 4. web localStorage（Next.js 上线网页版，7 个 key）
 

@@ -1,6 +1,6 @@
 # 漫游模式 · 领域分析、技术方案与执行计划（v2）
 
-> 状态：**方案已按评审意见修订（v2）**；v1 采用“紧凑步行图 + 5–90 分钟自由选时 + 3–5 个策展地点 + 直接 OSM 建图”；Flutter M1–M4 已实现（M1 已合并 master；M2/M3/M4 分别见 PR），M5 测试补齐（含漫游海报 golden 与离线性能用例）与 M6 文档同步已完成；真机走查除外；demo 暂不更新，后续按 v2 同步。
+> 状态：**方案已按评审意见修订（v2）**；v1 采用“紧凑步行图 + 5–90 分钟自由选时 + 3–5 个策展地点 + 直接 OSM 建图”；Flutter M1–M4 已实现（M1 已合并 master；M2/M3/M4 分别见 PR），M5 测试补齐（含漫游海报 golden 与离线性能用例）与 M6 文档同步已完成；真机走查除外；demo 暂不更新，后续按 v2 同步。**v1.1 地点扩展已按 [roam-expand-10-places-execution-plan.md](roam-expand-10-places-execution-plan.md) 完成：地点由 3 个增至 13 个，POI 吸附半径由 35 m 调整为 50 m。**
 > 日期：2026-12-27
 > 范围：FocusTrail Flutter 客户端（功能真源）+ 构建期数据管线（`tools/`）；`web/` 按仓库规则保持冻结，不新增功能。
 > 关联文档：[architecture.md](architecture.md)、[contracts/data-schema.md](contracts/data-schema.md)、[contracts/trail-map.md](contracts/trail-map.md)、[contracts/providers.md](contracts/providers.md)、[contracts/overlay.md](contracts/overlay.md)、[地图选点.md](地图选点.md)、[review/route-spike-report.md](review/route-spike-report.md)。
@@ -88,7 +88,7 @@
 | 产品 / 体验设计 | 漫游和“路线挑战”有什么本质不同？ | 把“完成”换成“陪伴”：没有终点、没有进度条、没有失败；入口放在探索页的“值得去的地方”，用高亮而不是新 Tab；专注页只保留计时、已走里程和路过的瞬间；结算页把重点从“完成了什么”转向“遇到了什么” | 探索页高亮 + 地点卡 + 出发配置 + 漫游专注页 + 结算/手账 |
 | 城市漫游 / 旅游内容 | 哪些地点值得收录？怎么保证“好走、好看、有东西可路过”？ | 选可步行核心区/多街区（允许扩大 bbox、核心区绕行/重复），要求步行边密度、POI 密度、连通性达标；首批 3–5 个，宁缺毋滥；每个地点写一句编辑手记和最佳时段；避开需要门票/预约/危险路段的区域 | `roam_places.json` 策展字段；首批候选：巴黎玛黑/塞纳河、京都祇园东山、厦门鼓浪屿、杭州西湖、大理古城（按 OSM 覆盖门禁筛选） |
 | GIS / 路网与路径规划 | 怎么保证轨迹沿真实街道、不穿建筑？怎么“随机”又不乱走？ | 用 OSM 步行路网（`footway`/`pedestrian`/`living_street`/`residential`/`path`/`steps` 等）建紧凑图；运行期按种子做带权随机游走 + 已走边降权 + 禁止立即回头 + POI 锚点引导；不强制闭环、允许任意点结束、允许核心区绕行/重复；轨迹只沿边几何拼接，不做直线插值 | 构建期 `tools/roam_bake.mjs`；端上 `RoamWalkGenerator`（纯 Dart，可单测） |
-| POI / 地理数据 | 路过什么？怎么保证名字、类别、位置可信？ | 用 OSM `amenity`/`tourism`/`shop`/`historic`/`leisure` 标签映射到 12 个漫游类别（咖啡、面包、书店、风景、老建筑、博物馆、公园、小馆子、小酒馆、甜品、小店、剧场）；按名称去重；投影到轨迹 35 m 内才算“路过”；保留 OSM 署名；构建期缓存，运行期离线 | `roam_places.json` 内嵌 POI/encounter；`RoamEncounterEngine` |
+| POI / 地理数据 | 路过什么？怎么保证名字、类别、位置可信？ | 用 OSM `amenity`/`tourism`/`shop`/`historic`/`leisure` 标签映射到 12 个漫游类别（咖啡、面包、书店、风景、老建筑、博物馆、公园、小馆子、小酒馆、甜品、小店、剧场）；按名称去重；投影到轨迹 50 m 内才算“路过”；保留 OSM 署名；构建期缓存，运行期离线 | `roam_places.json` 内嵌 POI/encounter；`RoamEncounterEngine` |
 | 专注 / 行为心理 | 路过提示会不会打断专注？无目的会不会让人不知道什么时候结束？ | 计时仍然给确定性边界（倒计时 5–90 分钟/正计时/番茄）；不显示进度条，减少“还差多少”的压力；路过提示要轻（底部小卡/轻震动，3–4 秒自动消失），频率约每 80–150 m 一次（冷却 45 s/80 m）；允许暂停/恢复；结算时再集中回放“遇到了什么” | 复用 `FocusTimerEngine`；复用 `FocusSessionEncounterToast`；频率/冷却在 domain 层可调 |
 | 叙事 / 手账设计 | 怎么把“路过一家咖啡店”写成不假、不腻的句子？ | 不做自由生成，用“类别模板 + 地点名 + 时段/天气槽位”的确定性组合；每个类别准备 3–5 个句式，按种子选一个；**沉浸式虚构**：允许第一人称体验句，不标注想象；只使用真实 POI 名称/类别，不编造价格、具体人物身份、营业状态/交易事实；四语言各自维护模板；用户可编辑 | `RoamJournalComposer` + 领域文案接口 + ARB 模板；`TripData` 增加漫游字段或 `RoamTripData` |
 | Flutter 客户端架构 | 怎么不破坏现有分层与专注/结算/手账链路？ | 领域模型与算法放 `domain/`（零 Flutter 依赖）；地点选择/高亮放 `features/explore/`；漫游会话复用 `features/focus_session/`（加 roam 模式）；结算/手账复用现有页面并加漫游分支；数据只经 `data/providers.dart`；地图统一 `TrailMap`；合成路线统一走 `RoamRouteResolver` | 见 §6 文件清单 |
@@ -319,7 +319,7 @@ class RoamEncounterSeed {
   final double atM; // 沿轨迹累计里程
   final double lat;
   final double lng;
-  final double offsetM; // 距轨迹的垂直距离（≤ 35m）
+  final double offsetM; // 距轨迹的垂直距离（≤ 50m）
   final String shortLineKey;
 }
 ```
@@ -369,7 +369,7 @@ class RoamEncounter {
 3. **建图**：从 OSM way 节点序列建图；节点=交叉点/端点/POI 吸附点；边=可步行街段，带折线几何、长度、道路等级、街道名、POI 列表、风景权重；合并度 2 链；只保留最大连通分量；死路保留但降权。
 4. **道路过滤**：保留 `highway` ∈ `footway/pedestrian/living_street/residential/service/path/steps/unclassified` 等；排除 `foot=no/private`、`access=no/private`、`construction`、`ferry`、`motorway/trunk`；v1 排除 `indoor=yes`、`tunnel=yes`（避免 3D 建筑内“穿楼”视觉）；桥保留。
 5. **边权**：`pedestrian/footway/living_street` > `residential` > `service`；`steps` 降权；POI 密度/风景标签加分；已走边降权；主干道/私路/施工排除或重罚；不走出地点 bbox/半径。
-6. **POI 吸附**：POI 吸附到边（≤ 25–35 m）；同名去重；类别白名单；按间距 ≥85 m 生成，5 分钟约 4–6 个、90 分钟约 20–30 个（不固定 8–22）；优先咖啡/面包/书店/风景/老建筑；类别级短描述走 ARB，不逐 POI 生成。
+6. **POI 吸附**：POI 吸附到边（≤ 50 m）；同名去重；类别白名单；按间距 ≥85 m 生成，5 分钟约 4–6 个、90 分钟约 20–30 个（不固定 8–22）；优先咖啡/面包/书店/风景/老建筑；类别级短描述走 ARB，不逐 POI 生成。
 7. **几何**：只拼接边几何，不做跨建筑直线插值；输出前 Douglas–Peucker 简化（≤1 m 容差）或保留原始 way 几何；**不做 Catmull-Rom 加密**。
 8. **确定性/版本**：`graphVersion` 写入 `build_manifest.json`；`routeId = roam:<placeId>:<seed>`；同输入可复现；产物入库，CI 只校验不调用外部 API。
 
@@ -385,7 +385,7 @@ class RoamEncounter {
 
 ### 5.4 路过（Encounter）引擎
 
-- 构建期：POI 吸附到边（≤ 25–35 m）；同名去重；按类别多样性 + 间距（≥ 85 m）挑选；5 分钟约 4–6 个、90 分钟约 20–30 个（不固定 8–22）；类别级短描述走 ARB，运行期不调 LLM。
+- 构建期：POI 吸附到边（≤ 50 m）；同名去重；按类别多样性 + 间距（≥ 85 m）挑选；5 分钟约 4–6 个、90 分钟约 20–30 个（不固定 8–22）；类别级短描述走 ARB，运行期不调 LLM。
 - 运行期：`RoamEncounterEngine` 根据 `walkedMeters` 与 `encounters` 计算新触发项：
   - `walkedMeters >= atM` 且未触发过；
   - 与上一次触发至少间隔 `minGapMeters`（默认 80 m）或 `minGapSeconds`（默认 45 s）；
@@ -521,7 +521,7 @@ class RoamEncounter {
 
 ### 6.6 数据层改动
 
-- `RoamRepository.loadPlaces()`：读取 `assets/data/roam/places.json` 和 `graphs/<placeId>.json`，校验 id 唯一、坐标范围、图节点/边/连通性/边几何、POI 吸附距离 ≤35 m、encounter `atM` 单调、路线与建筑/水面不相交；失败 fail-fast（与 `CatalogRepository` 一致）。
+- `RoamRepository.loadPlaces()`：读取 `assets/data/roam/places.json` 和 `graphs/<placeId>.json`，校验 id 唯一、坐标范围、图节点/边/连通性/边几何、POI 吸附距离 ≤50 m、encounter `atM` 单调、路线与建筑/水面不相交；失败 fail-fast（与 `CatalogRepository` 一致）。
 - Provider：`roamPlacesProvider`（FutureProvider）、`roamSessionsProvider`（StreamProvider）、`roamPlaceByIdProvider`；`providers_io`/`providers_web`/`providers_platform`/`derived_providers` 同步。
 - drift v12：新增 `roam_sessions` 表；迁移前自动备份；`contentTableNames` 加入 `roam_sessions`；IO/Web 双实现；补迁移测试。
 - `RoamRouteResolver`：统一解析 `roam:` 路线；`HomeView` 快照恢复、`TrekReportView` 归档报告、`JournalComposer` 重建、`SettlementView` 再漫游都走它。
@@ -577,11 +577,11 @@ focustrail_flutter/assets/data/roam/
 ### 7.3 校验（`tools/check_roam_data.mjs`，CI）
 
 - 地点 id 唯一、坐标在合法范围、半径/bbox 合理；
-- 图：节点/边坐标合法、边几何连续、最大连通分量覆盖起点锚点、POI 吸附距离 ≤ 35 m；
+- 图：节点/边坐标合法、边几何连续、最大连通分量覆盖起点锚点、POI 吸附距离 ≤ 50 m；
 - 轨迹：每条路线 ≥ 2 点、相邻点距离 ≤ 30–80 m（防止跳点穿建筑）、总长与 `distanceM` 误差 ≤ 2%；
 - 路线质量：长度误差、自重叠、回头路比例、主干道/私路/施工/室内/隧道占比、POI 覆盖；
 - 建筑/水面：路线与 OSM `building=*` 多边形不相交；与水面多边形相交且无 `bridge=yes` 则拒绝；
-- encounter `atM` 严格递增且在 `[0, distanceM]`；POI 距轨迹 ≤ 35 m；
+- encounter `atM` 严格递增且在 `[0, distanceM]`；POI 距轨迹 ≤ 50 m；
 - 类别枚举合法；名称非空；四语言 key 存在；
 - 产物与脚本版本/生成时间戳一致（可选）。
 
@@ -604,7 +604,7 @@ focustrail_flutter/assets/data/roam/
 | **M4（已完成，PR 待合并）** | 结算 + 手账 + 统计口径 + 归档/首页解析 + 四语言 | 结算/手账可读；完成路线数不变；四语言 + 伪语言 | 独立提交 |
 | **M5（已完成，真机走查除外）** | 测试补齐（domain/feature/golden）+ 性能/离线走查 | `--skip-builds` 全量通过；golden 更新经确认 | 测试提交 |
 | **M6（已完成，真机走查除外）** | 发布前走查 + 文档同步（architecture/contracts/README） | 全量门禁；文档链接检查 | 发布批次 |
-| **v1.1（后续）** | 扩展地点（8–12）、3D 地球高亮、精选路线池、离线地图/地形、漫游专属成就 | 覆盖/质量指标达标 | 独立批次 |
+| **v1.1（地点扩展已完成）** | 扩展地点（10 个新地点，共 13 个；POI 吸附半径 50 m）；3D 地球高亮、精选路线池、离线地图/地形、漫游专属成就仍后续 | 13 地 `check_roam_data.mjs` 0 错误；四语言文案与测试通过 | 独立批次 |
 
 > 每批独立验收、独立回滚；不把多个批次混在一个提交里（遵循 `AGENTS.md` 阶段四规则）。共享文件（`TrailMap`、`providers`、`overlay`、ARB、domain models）按 M1→M2→M3→M4 顺序改，避免并行冲突。
 
@@ -658,7 +658,7 @@ focustrail_flutter/assets/data/roam/
 - Demo 文件：`design-demo/roam-mode-prototype.html`。
 - 地点：巴黎（玛黑/塞纳河）、京都（祇园东山）、厦门鼓浪屿、杭州西湖、大理古城。
 - 轨迹：demo 当前内嵌 16 条轨迹，长度 1.56–3.96 km；**16/16 条存在 >80 m 的相邻点跳变（最大 552 m）**，不满足 v2 的 80 m 连续性门禁；demo 当前仍是 15/25/45 固定档，且路线走完会 ping-pong。M0 需按 v2 更新：5–90 分钟 scrubber、不折返延伸、轨迹补密/校验；demo 数据不代表正式版规模。
-- POI：构建期从 OpenStreetMap Overpass 拉取，按类别映射、去重、投影到轨迹 35 m 内；demo 内嵌真实名称与坐标。
+- POI：构建期从 OpenStreetMap Overpass 拉取，按类别映射、去重、投影到轨迹 50 m 内；demo 内嵌真实名称与坐标。
 - 底图：OpenFreeMap 矢量瓦片 + FocusTrail `storybook_light` 风格；MapLibre GL JS 4.7.1。
 - 署名：© OpenStreetMap contributors（ODbL，含衍生数据库 share-alike 说明）；OpenFreeMap © OpenMapTiles；Natural Earth II（CC0）；AWS terrarium DEM（Mapzen/OSM）；BRouter（可选构建期校验，MIT）；GraphHopper（可选构建期校验，Apache 2.0）。
 - 覆盖性粗略统计（bbox 内 way/POI 数，未做连通性/可走性过滤）：巴黎 8,311 ways / 6,269 POI；京都 3,850 / 3,330；鼓浪屿 397 / 323；杭州 560 / 310；大理 715 / 457。首批：巴黎、京都、鼓浪屿；若鼓浪屿校验不达标回退大理/杭州。

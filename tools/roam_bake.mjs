@@ -37,14 +37,17 @@ const GRAPH_DIR = path.join(ASSET_DIR, 'graphs');
 const GRAPH_VERSION = 'roam-graph-v1';
 const MAX_SEGMENT_M = 50;
 const SIMPLIFY_TOLERANCE_M = 1.0;
-const POI_MAX_DISTANCE_M = 35;
+const DEFAULT_BUILDING_TOLERANCE_M = 2;
+const DEFAULT_BUILDING_ERODE_M = 1.0;
+const DEFAULT_POI_RADIUS_M = 50;
 const MIN_SEGMENT_M = 0.5;
 const MAX_POIS_PER_PLACE = 900;
 
 const MIRRORS = [
+  'https://overpass.openstreetmap.fr/api/interpreter',
+  'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
   'https://overpass-api.de/api/interpreter',
   'https://overpass.kumi.systems/api/interpreter',
-  'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
   'https://overpass.private.coffee/api/interpreter',
   'https://overpass.nchc.org.tw/api/interpreter',
 ];
@@ -75,7 +78,19 @@ function buildQueries(place) {
 }
 
 let activeCacheDir = CACHE_DIR;
-const activeOptions = { buildingToleranceM: 0, buildingErodeM: 0, poiRadiusM: POI_MAX_DISTANCE_M };
+const activeOptions = {
+  buildingToleranceM: DEFAULT_BUILDING_TOLERANCE_M,
+  buildingErodeM: DEFAULT_BUILDING_ERODE_M,
+  poiRadiusM: DEFAULT_POI_RADIUS_M,
+};
+const REQUEST_GAP_MS = 2000;
+let lastRequestAt = 0;
+
+async function throttleRequests() {
+  const wait = REQUEST_GAP_MS - (Date.now() - lastRequestAt);
+  if (wait > 0) await sleep(wait);
+  lastRequestAt = Date.now();
+}
 
 async function fetchOverpass(query, cacheKey, refresh) {
   const cachePath = path.join(activeCacheDir, `${cacheKey}.json`);
@@ -88,9 +103,12 @@ async function fetchOverpass(query, cacheKey, refresh) {
     }
   }
   let lastError = null;
-  for (const mirror of MIRRORS) {
-    for (let attempt = 0; attempt < 2; attempt += 1) {
+  for (let mirrorIndex = 0; mirrorIndex < MIRRORS.length; mirrorIndex += 1) {
+    const mirror = MIRRORS[mirrorIndex];
+    const maxAttempts = mirrorIndex === 0 ? 4 : 1;
+    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
       try {
+        await throttleRequests();
         const response = await fetch(mirror, {
           method: 'POST',
           headers: {
@@ -98,8 +116,18 @@ async function fetchOverpass(query, cacheKey, refresh) {
             'User-Agent': 'FocusTrail-roam-bake/1.0 (offline travel app data build)',
           },
           body: new URLSearchParams({ data: query }).toString(),
-          signal: AbortSignal.timeout(260000),
+          signal: AbortSignal.timeout(mirrorIndex === 0 ? 60000 : 45000),
         });
+        if (response.status === 429) {
+          const retryAfter = Number(response.headers.get('retry-after'));
+          const waitMs = Number.isFinite(retryAfter) && retryAfter > 0
+            ? retryAfter * 1000
+            : 15000 * (attempt + 1);
+          const error = new Error('HTTP 429');
+          error.rateLimited = true;
+          error.waitMs = waitMs;
+          throw error;
+        }
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const text = await response.text();
         let json;
@@ -111,12 +139,25 @@ async function fetchOverpass(query, cacheKey, refresh) {
         if (!Array.isArray(json.elements)) {
           throw new Error(`missing elements: ${JSON.stringify(json).slice(0, 160)}`);
         }
+        const osmTimestamp = json.osm3s?.timestamp_osm_base;
+        if (typeof osmTimestamp === 'string' && !/^\d{4}-\d{2}-\d{2}T/.test(osmTimestamp)) {
+          throw new Error(`invalid osm timestamp: ${osmTimestamp}`);
+        }
+        if (json.elements.length === 0 && !cacheKey.includes('-water-')) {
+          throw new Error('empty elements response');
+        }
         await fs.writeFile(cachePath, JSON.stringify(json));
         return json;
       } catch (error) {
         lastError = error;
         console.warn(`[overpass] ${mirror} attempt ${attempt + 1} failed: ${error.message}`);
-        await sleep(2500);
+        if (error.rateLimited) {
+          if (attempt + 1 < maxAttempts) await sleep(error.waitMs);
+        } else if (mirrorIndex === 0 && attempt === 0) {
+          await sleep(2500);
+        } else {
+          break;
+        }
       }
     }
   }
@@ -479,10 +520,12 @@ function buildGraph(place, waysData, poisData, buildingData, waterData, autoAnch
   let nodeIds = component.nodeIds;
 
   const anchorNodes = new Map();
-  for (const anchor of place.startAnchors) {
-    const nearest = nearestNode(nodeCoords, nodeIds, anchor);
-    if (!nearest.id) throw new Error(`No node for anchor ${anchor.id}`);
-    anchorNodes.set(anchor.id, nearest);
+  if (!autoAnchors) {
+    for (const anchor of place.startAnchors ?? []) {
+      const nearest = nearestNode(nodeCoords, nodeIds, anchor);
+      if (!nearest.id) throw new Error(`No node for anchor ${anchor.id}`);
+      anchorNodes.set(anchor.id, nearest);
+    }
   }
 
   const importantNodes = new Set();
@@ -727,11 +770,14 @@ function buildGraph(place, waysData, poisData, buildingData, waterData, autoAnch
       buildingFinalEdges: droppedFinalBuilding,
       waterFinalEdges: droppedFinalWater,
       skippedWays: segmentStats.skippedWays,
+      buildingToleranceM: activeOptions.buildingToleranceM,
+      buildingErodeM: activeOptions.buildingErodeM,
+      poiRadiusM: activeOptions.poiRadiusM,
     },
     poiLimit: MAX_POIS_PER_PLACE,
     limitations: [
       'buildings/water only use OSM way polygons; relations are skipped',
-      'coastline is not polygonized; water check covers natural=water and waterway=riverbank',
+      'water mask covers only natural=water and waterway=riverbank way polygons; relation water and natural=coastline are not polygonized',
     ],
   };
   return { graph, stats };
@@ -783,12 +829,10 @@ async function main() {
         const hash = createHash('sha1').update(queries[kind]).digest('hex').slice(0, 12);
         return `${place.id}-${kind}-${hash}`;
       };
-      const [waysData, poisData, buildingData, waterData] = await Promise.all([
-        fetchOverpass(queries.ways, cacheKey('ways'), refresh),
-        fetchOverpass(queries.pois, cacheKey('pois'), refresh),
-        fetchOverpass(queries.buildings, cacheKey('buildings'), refresh),
-        fetchOverpass(queries.water, cacheKey('water'), refresh),
-      ]);
+      const waysData = await fetchOverpass(queries.ways, cacheKey('ways'), refresh);
+      const poisData = await fetchOverpass(queries.pois, cacheKey('pois'), refresh);
+      const buildingData = await fetchOverpass(queries.buildings, cacheKey('buildings'), refresh);
+      const waterData = await fetchOverpass(queries.water, cacheKey('water'), refresh);
       const { graph, stats } = buildGraph(place, waysData, poisData, buildingData, waterData, autoAnchors);
       const graphPath = path.join(targetGraphDir, `${place.id}.json`);
       const graphJson = JSON.stringify(graph);
@@ -823,6 +867,7 @@ async function main() {
     } catch (error) {
       failures.push(`${place.id}: ${error.message}`);
       console.error(`[roam] FAILED ${place.id}: ${error.message}`);
+      console.error(error.stack);
     }
   }
 
