@@ -33,7 +33,7 @@ dependencies:
   # Kubai Icons（Line 风格）：统一线性图标 + 点击/悬停动效，原生绘制无 SVG/字体。
   kubai_icons: 0.35.2
   # 测试与 app.dart 直接使用 material_ui（shadcn_ui 0.61.2 已依赖，补直接声明消除 depend_on_referenced_packages）
-  material_ui: ^1.13.0
+  material_ui: ^1.14.0
   flutter_timezone: ^5.1.1
   # 成就贴纸随手机倾斜产生 3D 视差（Android/iOS/Web 加速度计重力方向）
   sensors_plus: ^7.1.1
