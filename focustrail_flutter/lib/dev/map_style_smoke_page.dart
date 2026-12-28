@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 
 import '../core/theme/design_tokens.dart';
@@ -218,8 +219,8 @@ class _InfoPanel extends StatelessWidget {
               GestureDetector(
                 onTap: onClose,
                 behavior: HitTestBehavior.opaque,
-                child: Icon(
-                  LucideIcons.x,
+                child: AppIcon(
+                  const KubaiLineIcon(KubaiLineIcons.x),
                   size: 18,
                   color: tokens.inkSecondary,
                 ),

@@ -5,7 +5,8 @@ import 'dart:ui' show PathMetric;
 import 'package:flutter/foundation.dart' show Factory, kDebugMode, kIsWeb;
 import 'package:flutter/gestures.dart' show OneSequenceGestureRecognizer;
 import 'package:flutter/widgets.dart' hide Route;
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 
 import '../../core/theme/design_tokens.dart';
@@ -31,12 +32,12 @@ import 'style_registry.dart';
 import 'trail_layers.dart';
 import 'viewport_route_filter.dart';
 
-part 'trail_map_layers.dart';
 part 'trail_map_camera.dart';
 part 'trail_map_labels.dart';
+part 'trail_map_layers.dart';
 part 'trail_map_markers.dart';
-part 'trail_map_overlays.dart';
 part 'trail_map_offline.dart';
+part 'trail_map_overlays.dart';
 
 /// 5 种地图模式（对齐 Web `TrailMap.tsx`）。
 enum TrailMapMode { explore, preview, focus, footprint, replay }
@@ -437,6 +438,7 @@ class _TrailMapState extends State<TrailMap>
       focusMode:
           config.mode == TrailMapMode.focus &&
           !focusUsesFlatBasemap(config.animationQuality),
+      locale: Localizations.maybeLocaleOf(context),
     ).variant;
   }
 
@@ -537,6 +539,7 @@ class _TrailMapState extends State<TrailMap>
     final MapStyleSpec spec = MapStyleRegistry.resolve(
       theme: widget.theme,
       focusMode: _isFocus && !focusSoft,
+      locale: Localizations.maybeLocaleOf(context),
     );
     final TrailPalette palette = _isFocus
         ? TrailPalette.forFocus(dark: spec.isDarkSurface)

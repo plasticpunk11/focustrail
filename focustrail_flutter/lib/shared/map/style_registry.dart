@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../../domain/models/enums.dart';
+import 'map_label_localization.dart';
 
 /// 一次解析结果：样式地址 + 调色板 + attribution。
 @immutable
@@ -67,9 +68,26 @@ abstract final class MapStyleRegistry {
   static const String gomapLightVariant = 'gomap_light';
   static const String gomapDarkVariant = 'gomap_dark';
 
+  /// 按 App locale 选择 Storybook 静态样式资产（4 语言，避免底图地名简繁混用）。
+  static String storybookAssetForLocale(Locale? locale) {
+    final String key = MapLabelLocalization.localeKey(locale);
+    return key == 'zh'
+        ? storybookLightAsset
+        : 'assets/mapstyles/storybook_light_$key.json';
+  }
+
+  /// 地名语言纳入样式变体：locale 切换时重建底图以加载对应静态样式。
+  static String storybookVariantForLocale(Locale? locale) {
+    final String key = MapLabelLocalization.localeKey(locale);
+    return key == 'zh'
+        ? storybookLightVariant
+        : '${storybookLightVariant}_$key';
+  }
+
   /// 解析当前底图。
   ///
   /// - 默认：无论 App 主题与模式，统一返回亮色 Storybook（2D 永远亮色）；
+  ///   按 [locale] 选择对应语言的静态样式资产（缺省为简体基线）；
   /// - `MAP_STYLE_FAMILY=gomap`：恢复「随主题深浅切换」的 GoMap 家族。
   ///
   /// [focusMode] 仅为兼容既有调用保留：专注页复用同一底图，
@@ -77,11 +95,12 @@ abstract final class MapStyleRegistry {
   static MapStyleSpec resolve({
     required AppThemeMode theme,
     bool focusMode = false,
+    Locale? locale,
   }) {
     if (MapStyleFamily.usesStorybook) {
-      return const MapStyleSpec(
-        variant: storybookLightVariant,
-        styleString: storybookLightAsset,
+      return MapStyleSpec(
+        variant: storybookVariantForLocale(locale),
+        styleString: storybookAssetForLocale(locale),
         attribution: storybookAttribution,
       );
     }

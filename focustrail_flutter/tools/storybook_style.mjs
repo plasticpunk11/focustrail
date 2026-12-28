@@ -136,13 +136,79 @@ export const STORYBOOK_LABEL_LAYERS = STORYBOOK_LAYER_ORDER.filter((id) =>
   id.startsWith('label-'),
 );
 
-const preferredName = [
-  'coalesce',
-  ['get', 'name:zh'],
-  ['get', 'name:zh-Hans'],
-  ['get', 'name'],
-  ['get', 'name:en'],
-];
+/**
+ * 底图地名语言/字形优先级（OpenMapTiles / OpenFreeMap 字段）。
+ *
+ * 数据源字段本身并不保证单字形：`name:zh` 在大陆是简体、在中国台湾/中国香港/
+ * 中国澳门多为繁体，且部分要素直接把两种写法并成一个字符串
+ * （如 `東京都/东京都`、`横滨市 / 橫濱市`、`橄榄门/橄欖門`）。
+ * 因此按 App locale 选择首选字段，并对易含并列双名的字段做斜杠截断。
+ *
+ * 每项为 [字段名, cleanSlash]：cleanSlash=true 时仅保留 `/` 前第一段。
+ * 该表与 `lib/shared/map/map_label_localization.dart` 是同一契约（单测校验）。
+ */
+export const MAP_LABEL_NAME_FIELDS = {
+  zh: [
+    ['name:zh-Hans', true],
+    ['name:zh', true],
+    ['name:zh-Hant', true],
+    ['name', false],
+    ['name:en', false],
+  ],
+  zh_Hant: [
+    ['name:zh-Hant', true],
+    ['name:zh', true],
+    ['name:zh-Hans', true],
+    ['name', false],
+    ['name:en', false],
+  ],
+  en: [
+    ['name:en', false],
+    ['name_en', false],
+    ['name:latin', true],
+    ['name', false],
+  ],
+  ja: [
+    ['name:ja', true],
+    ['name:ja-Hira', true],
+    ['name', false],
+    ['name:en', false],
+  ],
+};
+
+/** 字段存在时截断 `A / B` 或 `A/B` 并列双名，只保留第一段；缺失返回 null 让 coalesce 继续。 */
+export function buildCleanNameField(field) {
+  const value = ['get', field];
+  return [
+    'case',
+    ['has', field],
+    [
+      'case',
+      ['==', ['index-of', ' / ', value], -1],
+      [
+        'case',
+        ['==', ['index-of', '/', value], -1],
+        value,
+        ['slice', value, 0, ['index-of', '/', value]],
+      ],
+      ['slice', value, 0, ['index-of', ' / ', value]],
+    ],
+    null,
+  ];
+}
+
+export function buildMapLabelNameExpression(locale = 'zh') {
+  const fields = MAP_LABEL_NAME_FIELDS[locale] ?? MAP_LABEL_NAME_FIELDS.zh;
+  return [
+    'coalesce',
+    ...fields.map(([field, clean]) =>
+      clean ? buildCleanNameField(field) : ['get', field],
+    ),
+  ];
+}
+
+/** 生成的静态样式语言变体（默认基线为 zh）。 */
+export const STORYBOOK_LOCALE_VARIANTS = ['zh', 'zh_Hant', 'en', 'ja'];
 
 const roadFilter = (classes) => [
   'in',
@@ -163,8 +229,9 @@ function roadLayer(id, extra) {
   };
 }
 
-export function buildStorybookStyle() {
+export function buildStorybookStyle(locale = 'zh') {
   const P = STORYBOOK_PALETTE;
+  const preferredName = buildMapLabelNameExpression(locale);
 
   return {
     version: 8,
@@ -172,6 +239,7 @@ export function buildStorybookStyle() {
     glyphs: STORYBOOK_GLYPHS_URL,
     metadata: {
       'focustrail:variant': STORYBOOK_VARIANT,
+      'focustrail:locale': locale,
       'focustrail:source':
         'Ported from reference buildStorybookMapStyle(ne2) · OpenFreeMap (OpenMapTiles) · Natural Earth II (CC0)',
       'focustrail:label-layers': STORYBOOK_LABEL_LAYERS,

@@ -55,6 +55,7 @@
 - 探索页与专注页共用同一引擎；探索页另有 `features/explore/globe/` 原生 3D 地球负责交接，专注页用 `focus` 模式顶视相机。
 - 样式来自 `assets/mapstyles/`；`style_registry.dart` 解析默认 `storybook_light`（`MAP_STYLE_FAMILY=gomap` 回退）；2D 永远亮色，深色主题不换底图。
 - 运行期只新增 `trail-*` / `focus-*` / `hiker-*` 图层；样式层调色在构建期完成。
+- 底图地名按 App locale 本地化：`tools/storybook_style.mjs` 的 `MAP_LABEL_NAME_FIELDS` 定义 4 语言（`zh` / `zh_Hant` / `en` / `ja`）字段优先级与 `/` 并列双名清洗，构建期生成 4 份静态样式资产（`storybook_light.json` 简体基线 + `_zh_Hant` / `_en` / `_ja`）；`MapStyleRegistry.resolve(locale:)` 将 locale 纳入变体，`TrailMap` 据此切换底图，`map_label_localization.dart` 负责 locale 归一。
 - 同一时刻最多一个 `active` 的 `TrailMap`；单测环境（`FLUTTER_TEST=true`）走离线示意图层。
 - 6 个 part（`part of 'trail_map.dart'`）：`trail_map_layers`（图层装配）、`trail_map_camera`（相机/跟随）、`trail_map_labels`（投影/标签）、`trail_map_markers`（点击/marker/飞行）、`trail_map_overlays`（自绘覆盖层/控件）、`trail_map_offline`（离线示意回退）。
 - 漫游地点标记（M2）：`trail_layers.dart` 的 `TrailMarkerKind.roamPlace` / `roamCluster` 与 `buildRoamPlaceMarkers`；探索模式在 `kRoamPlaceNameMinZoom = 6.0` 以上显示琥珀光晕 + 地点名，远缩放按 120px 屏幕距离聚合为胶囊簇（点击飞往簇中心）；离线示意用 `Key('roam-marker-<id>')` 渲染可点击标记。3D 地球高亮为 M2b。

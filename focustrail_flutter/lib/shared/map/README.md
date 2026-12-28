@@ -9,6 +9,7 @@ Phase 4 起所有地图能力集中于此，feature 只允许组合 `TrailMap`�
 | `style_registry.dart` | 底图解析（默认亮色 `storybook_light`，`MAP_STYLE_FAMILY=gomap` 回退 GoMap）；轨迹/专注调色板；`MapSurfaceTokens`（2D 亮面）/`MapSpaceTokens`（3D 深空） |
 | `map_pin_card.dart` | 探索页 Polaroid 照片 Pin 卡（2D/3D 共用；46/54 照片、amber 选中、叠卡 `N 条`） |
 | `map_pin_layout.dart` | Pin 屏幕空间聚类/可见性/短名/里程纯函数（可单测） |
+| `map_label_localization.dart` | 把 App locale 归一到 Storybook 4 语言底图样式变体键（纯函数） |
 | `tile_source_config.dart` | 栅格瓦片源抽象（默认 A 档关闭，`FOCUSTRAIL_RASTER_TILES` 开启） |
 | `map_session.dart` | 预热、相机记忆、实例登记（单实例软约束） |
 | `trail_layers.dart` | GeoJSON 构造、里程碑/图钉/标签数据（纯函数，可单测）；漫游地点标记 `TrailMarkerKind.roamPlace` / `roamCluster`、`buildRoamPlaceMarkers`、`kRoamPlaceNameMinZoom = 6.0`；漫游轨迹 `buildRoamLayerPayloads`（只保留已走段） |
@@ -33,6 +34,7 @@ Phase 4 起所有地图能力集中于此，feature 只允许组合 `TrailMap`�
 ## 约束
 
 - 运行期只新增 `trail-*` / `focus-*` / `hiker-*` 图层；样式层调色在构建期完成。
+- 底图地名按 App locale 选择 4 份静态样式资产（`storybook_light.json` 简体基线 + `_zh_Hant` / `_en` / `_ja`），由 `MapStyleRegistry.resolve(locale:)` 纳入样式变体；`map_label_localization.dart` 负责 locale 归一，字段优先级与 `/` 并列双名清洗真源在 `tools/storybook_style.mjs` 的 `MAP_LABEL_NAME_FIELDS`，由 `port_storybook_style.mjs` 落盘、`check_storybook_style.mjs` 校验。
 - 底图默认 `assets/mapstyles/storybook_light.json`（43 层，参考 `buildStorybookMapStyle`
   直移植，`tools/storybook_style.mjs` 生成、`check_storybook_style.mjs` 校验）；
   `gomap_*` / `soft_*` / `nav_*` 保留为回退。2D 永远亮色，深色主题不换底图。
