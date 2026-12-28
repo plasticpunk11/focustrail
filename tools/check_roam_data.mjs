@@ -15,9 +15,13 @@ import { ALLOWED_HIGHWAYS, ROAM_ALGORITHM_VERSION, ROAM_SCORING_VERSION } from '
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const ASSET_DIR = path.join(ROOT, 'focustrail_flutter', 'assets', 'data', 'roam');
+const dirArg = process.argv.indexOf('--dir');
+const TARGET_ASSET_DIR = dirArg >= 0 ? path.resolve(process.argv[dirArg + 1]) : ASSET_DIR;
 const MAX_GRAPH_BYTES = 600 * 1024;
 const MAX_SEGMENT_M = 80;
 const MAX_POI_DISTANCE_M = 35;
+const checkPoiArg = process.argv.indexOf('--poi-radius-m');
+const CHECK_MAX_POI_DISTANCE_M = checkPoiArg >= 0 ? Number(process.argv[checkPoiArg + 1]) : MAX_POI_DISTANCE_M;
 const POI_CATEGORIES = new Set(['cafe', 'bakery', 'bookshop', 'sight', 'heritage', 'museum', 'park', 'food', 'bar', 'sweets', 'shop', 'culture']);
 
 const errors = [];
@@ -240,7 +244,7 @@ function checkGraph(place, graph, manifestPlace) {
         continue;
       }
       if (projection.distanceM > maxPoiDistance) maxPoiDistance = projection.distanceM;
-      if (projection.distanceM > MAX_POI_DISTANCE_M + 0.5) {
+      if (projection.distanceM > CHECK_MAX_POI_DISTANCE_M + 0.5) {
         fail(id, `poi ${poiId} distance ${projection.distanceM.toFixed(1)}m > ${MAX_POI_DISTANCE_M}m`);
       }
     }
@@ -267,8 +271,8 @@ function checkGraph(place, graph, manifestPlace) {
 }
 
 async function main() {
-  const placesPath = path.join(ASSET_DIR, 'places.json');
-  const manifestPath = path.join(ASSET_DIR, 'build_manifest.json');
+  const placesPath = path.join(TARGET_ASSET_DIR, 'places.json');
+  const manifestPath = path.join(TARGET_ASSET_DIR, 'build_manifest.json');
   let places;
   let manifest;
   try {
@@ -298,7 +302,9 @@ async function main() {
     seenIds.add(place.id);
     const manifestPlace = manifest.places?.[place.id];
     checkPlace(place, manifestPlace);
-    const graphPath = path.join(ROOT, 'focustrail_flutter', place.graphAsset);
+    const graphPath = path.isAbsolute(place.graphAsset)
+      ? place.graphAsset
+      : path.join(ROOT, 'focustrail_flutter', place.graphAsset);
     let graph;
     try {
       graph = await readJson(graphPath);

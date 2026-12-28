@@ -1,16 +1,18 @@
 // 漫游数据构建：Overpass 拉取 OSM way/POI/建筑/水面 -> 紧凑步行图 + places.json + manifest。
-// 用法：node tools/roam_bake.mjs [--place paris] [--refresh]
+// 用法：node tools/roam_bake.mjs [--place paris] [--refresh] [--config <module>] [--out <dir>]
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
-import { ROAM_PLACES } from './roam_places.mjs';
+import { ROAM_PLACES as DEFAULT_ROAM_PLACES } from './roam_places.mjs';
 import {
   bboxContains,
   densifyLinear,
   encodePolyline,
   haversineMeters,
   nearestPointOnPolyline,
+  nearestPointOnSegment,
+  pointInPolygon,
   polygonBBox,
   polylineLength,
   roundCoord,
@@ -43,6 +45,8 @@ const MIRRORS = [
   'https://overpass-api.de/api/interpreter',
   'https://overpass.kumi.systems/api/interpreter',
   'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter',
+  'https://overpass.nchc.org.tw/api/interpreter',
 ];
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -70,8 +74,11 @@ function buildQueries(place) {
   };
 }
 
+let activeCacheDir = CACHE_DIR;
+const activeOptions = { buildingToleranceM: 0, buildingErodeM: 0, poiRadiusM: POI_MAX_DISTANCE_M };
+
 async function fetchOverpass(query, cacheKey, refresh) {
-  const cachePath = path.join(CACHE_DIR, `${cacheKey}.json`);
+  const cachePath = path.join(activeCacheDir, `${cacheKey}.json`);
   if (!refresh) {
     try {
       const cached = JSON.parse(await fs.readFile(cachePath, 'utf8'));
@@ -168,7 +175,7 @@ function buildPolygonIndex(polygons, cellSize = 0.002) {
   return { grid, global, cellSize, polygons };
 }
 
-function segmentHitsIndex(a, b, index) {
+function candidatePolygons(a, b, index) {
   const { grid, global, cellSize, polygons } = index;
   const minLat = Math.floor(Math.min(a.lat, b.lat) / cellSize);
   const maxLat = Math.floor(Math.max(a.lat, b.lat) / cellSize);
@@ -181,16 +188,51 @@ function segmentHitsIndex(a, b, index) {
       if (list) for (const indexValue of list) candidates.add(indexValue);
     }
   }
-  for (const indexValue of candidates) {
-    const item = polygons[indexValue];
+  return [...candidates].map((indexValue) => polygons[indexValue]);
+}
+
+function segmentHitsIndex(a, b, index) {
+  for (const item of candidatePolygons(a, b, index)) {
     if (segmentIntersectsPolygon(a, b, item.polygon, item.bbox)) return true;
   }
   return false;
 }
 
-function geometryHitsIndex(points, index) {
+function pointInErodedPolygon(point, polygon, erodeM) {
+  if (!pointInPolygon(point, polygon)) return false;
+  if (erodeM <= 0) return true;
+  for (let i = 1; i < polygon.length; i += 1) {
+    if (nearestPointOnSegment(point, polygon[i - 1], polygon[i]).distanceM < erodeM) return false;
+  }
+  const first = polygon[0];
+  const last = polygon[polygon.length - 1];
+  if (first !== last && nearestPointOnSegment(point, last, first).distanceM < erodeM) return false;
+  return true;
+}
+
+// 侵入长度判据：沿线段每 1m 采样，统计落在建筑多边形内的连续长度，
+// 用于区分「巷道中心线擦过建筑轮廓」与「真正穿楼」。tolerance=0 时退回严格相交。
+function segmentIntrudesIndex(a, b, index, toleranceM, erodeM = 0) {
+  if (toleranceM <= 0 && erodeM <= 0) return segmentHitsIndex(a, b, index);
+  const polys = candidatePolygons(a, b, index);
+  if (polys.length === 0) return false;
+  const points = densifyLinear([a, b], 1.0);
+  let run = 0;
+  for (let i = 0; i < points.length; i += 1) {
+    const inside = polys.some((item) => pointInErodedPolygon(points[i], item.polygon, erodeM));
+    if (inside) {
+      run += 1;
+      if (run >= Math.max(1, toleranceM)) return true;
+    } else {
+      run = 0;
+    }
+  }
+  return false;
+}
+
+function geometryHitsIndex(points, index, toleranceM = 0, erodeM = 0) {
   for (let i = 1; i < points.length; i += 1) {
-    if (segmentHitsIndex(points[i - 1], points[i], index)) return true;
+    if (segmentIntrudesIndex(points[i - 1], points[i], index, toleranceM, erodeM)) return true;
   }
   return false;
 }
@@ -226,7 +268,7 @@ function buildSegments(waysData, buildingIndex, waterIndex, bbox) {
       const length = haversineMeters(a, b);
       if (length < MIN_SEGMENT_M) continue;
       const bridge = tags.bridge === 'yes' || tags.bridge === 'viaduct' || tags.bridge === 'boardwalk';
-      if (segmentHitsIndex(a, b, buildingIndex)) {
+      if (segmentIntrudesIndex(a, b, buildingIndex, activeOptions.buildingToleranceM, activeOptions.buildingErodeM)) {
         droppedBuilding += 1;
         continue;
       }
@@ -420,7 +462,7 @@ function parsePois(poisData, place) {
   return pois;
 }
 
-function buildGraph(place, waysData, poisData, buildingData, waterData) {
+function buildGraph(place, waysData, poisData, buildingData, waterData, autoAnchors = false) {
   const buildings = parsePolygons(buildingData, 'building');
   const water = parsePolygons(waterData, 'water');
   const buildingIndex = buildPolygonIndex(buildings);
@@ -468,7 +510,7 @@ function buildGraph(place, waysData, poisData, buildingData, waterData) {
     const densified = densifyLinear(simplified, MAX_SEGMENT_M)
       .map((p) => ({ lat: roundCoord(p.lat, 6), lng: roundCoord(p.lng, 6) }));
     if (densified.length < 2) continue;
-    if (geometryHitsIndex(densified, buildingIndex)) {
+    if (geometryHitsIndex(densified, buildingIndex, activeOptions.buildingToleranceM, activeOptions.buildingErodeM)) {
       droppedFinalBuilding += 1;
       continue;
     }
@@ -559,20 +601,52 @@ function buildGraph(place, waysData, poisData, buildingData, waterData) {
     else delete edge.dead;
   }
 
-  const startAnchors = place.startAnchors.map((anchor) => {
-    const nearest = nearestNode(nodeCoords, usedNodeIds, anchor);
-    if (!nearest.id) throw new Error(`No final node for anchor ${anchor.id}`);
-    if (nearest.distanceM > 200) {
-      throw new Error(`Anchor ${anchor.id} is ${nearest.distanceM.toFixed(1)}m from graph`);
-    }
-    return {
-      id: anchor.id,
-      name: anchor.name,
-      lat: anchor.lat,
-      lng: anchor.lng,
-      nodeId: nodeIndex.get(nearest.id),
+  let startAnchors;
+  if (autoAnchors) {
+    const nodeListIds = [...usedNodeIds];
+    const nodeCoordArray = nodeListIds.map((id) => nodeCoords.get(id));
+    const center = { lat: place.center[0], lng: place.center[1] };
+    let first = 0;
+    let best = Infinity;
+    nodeCoordArray.forEach((coord, i) => {
+      const d = haversineMeters(coord, center);
+      if (d < best) { best = d; first = i; }
+    });
+    const farthest = (picked) => {
+      let idx = 0;
+      let max = -1;
+      nodeCoordArray.forEach((coord, i) => {
+        const d = Math.min(...picked.map((p) => haversineMeters(coord, nodeCoordArray[p])));
+        if (d > max) { max = d; idx = i; }
+      });
+      return idx;
     };
-  });
+    const picked = [first];
+    picked.push(farthest(picked));
+    picked.push(farthest(picked));
+    startAnchors = picked.map((i, order) => ({
+      id: `${place.id}-auto-${order + 1}`,
+      name: `图内起点 ${order + 1}`,
+      lat: nodeCoordArray[i].lat,
+      lng: nodeCoordArray[i].lng,
+      nodeId: i,
+    }));
+  } else {
+    startAnchors = place.startAnchors.map((anchor) => {
+      const nearest = nearestNode(nodeCoords, usedNodeIds, anchor);
+      if (!nearest.id) throw new Error(`No final node for anchor ${anchor.id}`);
+      if (nearest.distanceM > 200) {
+        throw new Error(`Anchor ${anchor.id} is ${nearest.distanceM.toFixed(1)}m from graph`);
+      }
+      return {
+        id: anchor.id,
+        name: anchor.name,
+        lat: anchor.lat,
+        lng: anchor.lng,
+        nodeId: nodeIndex.get(nearest.id),
+      };
+    });
+  }
   const startNodeIds = [...new Set(startAnchors.map((anchor) => anchor.nodeId))];
 
   const rawPois = parsePois(poisData, place);
@@ -605,7 +679,7 @@ function buildGraph(place, waysData, poisData, buildingData, waterData) {
         bestEdge = i;
       }
     }
-    if (bestEdge < 0 || bestDistance > POI_MAX_DISTANCE_M) continue;
+    if (bestEdge < 0 || bestDistance > activeOptions.poiRadiusM) continue;
     const id = `p${pois.length}`;
     const line = `roamShort${raw.category[0].toUpperCase()}${raw.category.slice(1)}`;
     const poi = {
@@ -665,15 +739,32 @@ function buildGraph(place, waysData, poisData, buildingData, waterData) {
 
 async function main() {
   const args = process.argv.slice(2);
-  const placeFilter = args.includes('--place') ? args[args.indexOf('--place') + 1] : null;
+  const arg = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
+  const placeFilter = arg('--place');
   const refresh = args.includes('--refresh');
-  await fs.mkdir(CACHE_DIR, { recursive: true });
-  await fs.mkdir(GRAPH_DIR, { recursive: true });
+  const autoAnchors = args.includes('--auto-anchors');
+  const tolArg = arg('--building-tolerance-m');
+  const erodeArg = arg('--building-erode-m');
+  const poiArg = arg('--poi-radius-m');
+  if (tolArg) activeOptions.buildingToleranceM = Number(tolArg);
+  if (erodeArg) activeOptions.buildingErodeM = Number(erodeArg);
+  if (poiArg) activeOptions.poiRadiusM = Number(poiArg);
+  const configPath = arg('--config');
+  const outDir = arg('--out');
+  const ROAM_PLACES = configPath
+    ? (await import(pathToFileURL(path.resolve(configPath)).href)).ROAM_PLACES
+    : DEFAULT_ROAM_PLACES;
+  const targetAssetDir = outDir ? path.resolve(outDir) : ASSET_DIR;
+  const targetGraphDir = path.join(targetAssetDir, 'graphs');
+  const targetCacheDir = outDir ? path.join(outDir, '.overpass-cache') : CACHE_DIR;
+  activeCacheDir = targetCacheDir;
+  await fs.mkdir(targetCacheDir, { recursive: true });
+  await fs.mkdir(targetGraphDir, { recursive: true });
 
   const places = ROAM_PLACES.filter((place) => !placeFilter || place.id === placeFilter);
   if (places.length === 0) throw new Error(`Unknown place: ${placeFilter}`);
 
-  const manifestPath = path.join(ASSET_DIR, 'build_manifest.json');
+  const manifestPath = path.join(targetAssetDir, 'build_manifest.json');
   let manifest = { places: {} };
   try {
     manifest = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
@@ -683,52 +774,60 @@ async function main() {
   }
 
   const placeOutputs = [];
+  const failures = [];
   for (const place of places) {
     console.log(`[roam] building ${place.id}...`);
-    const queries = buildQueries(place);
-    const cacheKey = (kind) => {
-      const hash = createHash('sha1').update(queries[kind]).digest('hex').slice(0, 12);
-      return `${place.id}-${kind}-${hash}`;
-    };
-    const [waysData, poisData, buildingData, waterData] = await Promise.all([
-      fetchOverpass(queries.ways, cacheKey('ways'), refresh),
-      fetchOverpass(queries.pois, cacheKey('pois'), refresh),
-      fetchOverpass(queries.buildings, cacheKey('buildings'), refresh),
-      fetchOverpass(queries.water, cacheKey('water'), refresh),
-    ]);
-    const { graph, stats } = buildGraph(place, waysData, poisData, buildingData, waterData);
-    const graphPath = path.join(GRAPH_DIR, `${place.id}.json`);
-    const graphJson = JSON.stringify(graph);
-    await fs.writeFile(graphPath, graphJson);
-    stats.graphBytes = Buffer.byteLength(graphJson);
-    stats.bbox = place.bbox;
-    manifest.places[place.id] = stats;
-    placeOutputs.push({
-      id: place.id,
-      name: place.name,
-      englishName: place.englishName,
-      country: place.country,
-      countryCode: place.countryCode,
-      region: place.region,
-      centerLat: place.center[0],
-      centerLng: place.center[1],
-      bbox: place.bbox,
-      radiusM: place.radiusM,
-      blurb: place.blurb,
-      tags: place.tags,
-      bestTime: place.bestTime,
-      coverAsset: place.coverAsset,
-      featured: place.featured,
-      graphAsset: `assets/data/roam/graphs/${place.id}.json`,
-      graphVersion: GRAPH_VERSION,
-      startAnchors: stats.startAnchors,
-      curatedRoutes: [],
-    });
-    console.log(`[roam] ${place.id}: ${stats.nodes} nodes, ${stats.edges} edges, ${stats.pois} pois, ${(stats.graphBytes / 1024).toFixed(1)} KB`);
+    try {
+      const queries = buildQueries(place);
+      const cacheKey = (kind) => {
+        const hash = createHash('sha1').update(queries[kind]).digest('hex').slice(0, 12);
+        return `${place.id}-${kind}-${hash}`;
+      };
+      const [waysData, poisData, buildingData, waterData] = await Promise.all([
+        fetchOverpass(queries.ways, cacheKey('ways'), refresh),
+        fetchOverpass(queries.pois, cacheKey('pois'), refresh),
+        fetchOverpass(queries.buildings, cacheKey('buildings'), refresh),
+        fetchOverpass(queries.water, cacheKey('water'), refresh),
+      ]);
+      const { graph, stats } = buildGraph(place, waysData, poisData, buildingData, waterData, autoAnchors);
+      const graphPath = path.join(targetGraphDir, `${place.id}.json`);
+      const graphJson = JSON.stringify(graph);
+      await fs.writeFile(graphPath, graphJson);
+      stats.graphBytes = Buffer.byteLength(graphJson);
+      stats.bbox = place.bbox;
+      manifest.places[place.id] = stats;
+      placeOutputs.push({
+        id: place.id,
+        name: place.name,
+        englishName: place.englishName,
+        country: place.country,
+        countryCode: place.countryCode,
+        region: place.region,
+        centerLat: place.center[0],
+        centerLng: place.center[1],
+        bbox: place.bbox,
+        radiusM: place.radiusM,
+        blurb: place.blurb,
+        tags: place.tags,
+        bestTime: place.bestTime,
+        coverAsset: place.coverAsset,
+        featured: place.featured,
+        graphAsset: outDir
+          ? path.resolve(outDir, 'graphs', `${place.id}.json`).replace(/\\/g, '/')
+          : `assets/data/roam/graphs/${place.id}.json`,
+        graphVersion: GRAPH_VERSION,
+        startAnchors: stats.startAnchors,
+        curatedRoutes: [],
+      });
+      console.log(`[roam] ${place.id}: ${stats.nodes} nodes, ${stats.edges} edges, ${stats.pois} pois, ${(stats.graphBytes / 1024).toFixed(1)} KB`);
+    } catch (error) {
+      failures.push(`${place.id}: ${error.message}`);
+      console.error(`[roam] FAILED ${place.id}: ${error.message}`);
+    }
   }
 
   // 合并已有 places.json，支持 --place 单点重建。
-  const placesPath = path.join(ASSET_DIR, 'places.json');
+  const placesPath = path.join(targetAssetDir, 'places.json');
   let existingPlaces = [];
   try {
     existingPlaces = JSON.parse(await fs.readFile(placesPath, 'utf8'));
@@ -748,6 +847,9 @@ async function main() {
   manifest.algorithmVersion = ROAM_ALGORITHM_VERSION;
   await fs.writeFile(manifestPath, JSON.stringify(manifest, null, 2));
   console.log(`[roam] wrote ${placesPath}`);
+  if (failures.length > 0) {
+    throw new Error(`${failures.length} place(s) failed: ${failures.join(' | ')}`);
+  }
 }
 
 main().catch((error) => {
