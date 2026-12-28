@@ -58,7 +58,7 @@ void main() {
         expect(seeds[i].atM - seeds[i - 1].atM, greaterThanOrEqualTo(85));
       }
       for (final RoamEncounterSeed seed in seeds) {
-        expect(seed.offsetM, lessThanOrEqualTo(35));
+        expect(seed.offsetM, lessThanOrEqualTo(50));
         expect(seed.shortLineKey, seed.category.shortLineKey);
       }
     });

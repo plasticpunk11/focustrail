@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../support/roam_policy.dart';
 import 'roam_encounter.dart';
 import 'roam_graph.dart';
 import 'roam_place.dart';
@@ -158,10 +159,10 @@ class RoamCatalog {
           '${place.id} 精选路线 ${route.id} encounter atM 越界',
         );
       }
-      if (encounter.offsetM > 35.0 + 1e-6) {
+      if (encounter.offsetM > kRoamMaxPoiDistanceM + 1e-6) {
         errors.add(
           // i18n-ignore: 内部异常消息
-          '${place.id} 精选路线 ${route.id} encounter 距轨迹超过 35m',
+          '${place.id} 精选路线 ${route.id} encounter 距轨迹超过 50m',
         );
       }
       lastAtM = encounter.atM;
@@ -282,10 +283,10 @@ class RoamCatalog {
         referencedPoiIds.add(poiId);
         if (edge.geometry.length >= 2 &&
             _distanceToPolylineMeters(poi.lat, poi.lng, edge.geometry) >
-                35.0 + 1e-6) {
+                kRoamMaxPoiDistanceM + 1e-6) {
           errors.add(
             // i18n-ignore: 内部异常消息
-            '${place.id} POI $poiId 距边 ${edge.id} 超过 35m',
+            '${place.id} POI $poiId 距边 ${edge.id} 超过 50m',
           );
         }
       }

@@ -18,6 +18,9 @@ const int kRoamPomodoroMaxMinutes = 60;
 const double kRoamMetersPerMinute = 100;
 const double kRoamTargetMargin = 1.2;
 
+/// POI 吸附到图边 / 轨迹的最大距离（米），与构建期 `--poi-radius-m` 默认值一致。
+const double kRoamMaxPoiDistanceM = 50;
+
 /// 漫游计划时长（分钟）：倒计时 5–90；正计时按 90 分钟上限；番茄 10–60。
 int roamPlannedMinutes({
   required TimerMode mode,

@@ -19,9 +19,12 @@ const dirArg = process.argv.indexOf('--dir');
 const TARGET_ASSET_DIR = dirArg >= 0 ? path.resolve(process.argv[dirArg + 1]) : ASSET_DIR;
 const MAX_GRAPH_BYTES = 600 * 1024;
 const MAX_SEGMENT_M = 80;
-const MAX_POI_DISTANCE_M = 35;
+const DEFAULT_MAX_POI_DISTANCE_M = 50;
+const MIN_WALKABLE_KM = 20;
+const MIN_POI_COUNT = 100;
+const MIN_POI_CATEGORIES = 6;
 const checkPoiArg = process.argv.indexOf('--poi-radius-m');
-const CHECK_MAX_POI_DISTANCE_M = checkPoiArg >= 0 ? Number(process.argv[checkPoiArg + 1]) : MAX_POI_DISTANCE_M;
+const CHECK_MAX_POI_DISTANCE_M = checkPoiArg >= 0 ? Number(process.argv[checkPoiArg + 1]) : DEFAULT_MAX_POI_DISTANCE_M;
 const POI_CATEGORIES = new Set(['cafe', 'bakery', 'bookshop', 'sight', 'heritage', 'museum', 'park', 'food', 'bar', 'sweets', 'shop', 'culture']);
 
 const errors = [];
@@ -41,6 +44,8 @@ function checkPlace(place, manifestPlace) {
   if (!place.bbox) fail(id, 'missing bbox');
   if (!Array.isArray(place.startAnchors) || place.startAnchors.length === 0) {
     fail(id, 'missing startAnchors');
+  } else if (place.startAnchors.length < 3) {
+    fail(id, 'expected at least 3 startAnchors');
   }
   if (!manifestPlace) fail(id, 'missing manifest entry');
   if (manifestPlace) {
@@ -49,6 +54,12 @@ function checkPlace(place, manifestPlace) {
     if (manifestPlace.graphVersion !== place.graphVersion) fail(id, 'manifest graphVersion mismatch');
     if (manifestPlace.graphBytes > MAX_GRAPH_BYTES) {
       fail(id, `graphBytes ${manifestPlace.graphBytes} > ${MAX_GRAPH_BYTES}`);
+    }
+    if (!manifestPlace.dropped ||
+      !Number.isFinite(manifestPlace.dropped.buildingToleranceM) ||
+      !Number.isFinite(manifestPlace.dropped.buildingErodeM) ||
+      !Number.isFinite(manifestPlace.dropped.poiRadiusM)) {
+      warn(id, 'manifest missing bake params (buildingToleranceM/buildingErodeM/poiRadiusM)');
     }
   }
   if (place.bbox) {
@@ -245,7 +256,7 @@ function checkGraph(place, graph, manifestPlace) {
       }
       if (projection.distanceM > maxPoiDistance) maxPoiDistance = projection.distanceM;
       if (projection.distanceM > CHECK_MAX_POI_DISTANCE_M + 0.5) {
-        fail(id, `poi ${poiId} distance ${projection.distanceM.toFixed(1)}m > ${MAX_POI_DISTANCE_M}m`);
+        fail(id, `poi ${poiId} distance ${projection.distanceM.toFixed(1)}m > ${CHECK_MAX_POI_DISTANCE_M}m`);
       }
     }
   }
@@ -253,17 +264,31 @@ function checkGraph(place, graph, manifestPlace) {
     if (!attached.has(poiId)) fail(id, `poi ${poiId} not attached to any edge`);
   }
 
+  const poiCount = (graph.pois ?? []).length;
+  const poiCategories = new Set((graph.pois ?? []).map((poi) => poi.cat)).size;
+  const totalKm = totalLength / 1000;
+  if (totalKm < MIN_WALKABLE_KM) {
+    fail(id, `walkable length ${totalKm.toFixed(1)} km < ${MIN_WALKABLE_KM} km`);
+  }
+  if (poiCount < MIN_POI_COUNT) {
+    fail(id, `poi count ${poiCount} < ${MIN_POI_COUNT}`);
+  }
+  if (poiCategories < MIN_POI_CATEGORIES) {
+    fail(id, `poi categories ${poiCategories} < ${MIN_POI_CATEGORIES}`);
+  }
+
   if (manifestPlace) {
     if (manifestPlace.nodes !== nodeCount) fail(id, 'manifest node count mismatch');
     if (manifestPlace.edges !== graph.edges.length) fail(id, 'manifest edge count mismatch');
-    if (manifestPlace.pois !== (graph.pois ?? []).length) fail(id, 'manifest poi count mismatch');
+    if (manifestPlace.pois !== poiCount) fail(id, 'manifest poi count mismatch');
   }
 
   return {
     nodes: nodeCount,
     edges: graph.edges.length,
-    pois: (graph.pois ?? []).length,
-    totalKm: totalLength / 1000,
+    pois: poiCount,
+    poiCategories,
+    totalKm,
     maxSegment,
     maxPoiDistance,
     startAnchors: anchorNodeIds.size,
@@ -323,10 +348,14 @@ async function main() {
     summaries.push({ id: place.id, ...summary, bytes: stat.size });
   }
 
+  console.log(
+    '[roam-check] note: water mask covers only natural=water and waterway=riverbank way polygons; ' +
+    'relation water and natural=coastline are not polygonized',
+  );
   for (const summary of summaries) {
     console.log(
       `[roam-check] ${summary.id}: ${summary.nodes} nodes, ${summary.edges} edges, ` +
-      `${summary.pois} pois, ${(summary.bytes / 1024).toFixed(1)} KB, ` +
+      `${summary.pois} pois (${summary.poiCategories} categories), ${(summary.bytes / 1024).toFixed(1)} KB, ` +
       `${summary.totalKm.toFixed(1)} km, max segment ${summary.maxSegment.toFixed(1)}m, ` +
       `max POI ${summary.maxPoiDistance.toFixed(1)}m, anchors ${summary.startAnchors}`,
     );

@@ -185,7 +185,7 @@ void main() {
           }
           for (final RoamEncounterSeed encounter in route.encounters) {
             expect(encounter.atM, lessThanOrEqualTo(route.distanceM + 1e-6));
-            expect(encounter.offsetM, lessThanOrEqualTo(35.5));
+            expect(encounter.offsetM, lessThanOrEqualTo(50.5));
             expect(encounter.shortLineKey, encounter.category.shortLineKey);
           }
 
