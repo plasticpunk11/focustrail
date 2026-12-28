@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:io';
 
 import 'package:drift/native.dart';
@@ -16,8 +15,7 @@ import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/features/archive/controller/archive_mock_controller.dart';
 import 'package:focustrail_flutter/features/focus_session/ui/focus_session_view.dart';
 import 'package:focustrail_flutter/features/home/ui/home_view.dart';
-import 'package:focustrail_flutter/features/journal/controller/journal_studio_controller.dart';
-import 'package:focustrail_flutter/features/journal/ui/studio/journal_studio_page.dart';
+import 'package:focustrail_flutter/features/journal/controller/diary_providers.dart';
 import 'package:focustrail_flutter/features/schedule/controller/schedule_view_controller.dart';
 import 'package:focustrail_flutter/shared/notifications/notification_providers.dart';
 import 'package:focustrail_flutter/shared/notifications/notification_service_base.dart';
@@ -75,9 +73,7 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(configureTestSqlite);
 
-  testWidgets('首启 seed → 探索 → 专注 → 结算 → 保存旅记 → 重启恢复', (
-    WidgetTester tester,
-  ) async {
+  testWidgets('首启 seed → 探索 → 专注 → 结算 → 重启恢复', (WidgetTester tester) async {
     tester.view.physicalSize = const Size(390, 1600);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -223,34 +219,10 @@ void main() {
     expect(liveSession.effectiveSeconds, 60);
     expect(liveSession.routeId, 'wugongshan-classic');
 
-    // 4. 用本次行进路线生成手账并在工作室 UI 点击「保存」。
-    final route = catalog.routes.firstWhere(
-      (r) => r.id == 'wugongshan-classic',
-    );
-    final JournalStudioController studio = container.read(
-      journalStudioControllerProvider.notifier,
-    );
-    await studio.startWithRoute(route, seed: 7);
-    final BuildContext hostContext = tester.element(find.text('本次行进'));
-    unawaited(JournalStudioPage.open(hostContext));
-    await _pumpUntil(
-      tester,
-      () => find.byType(JournalStudioPage).evaluate().isNotEmpty,
-    );
-    await _settle(tester);
-    await tester.tap(find.text('保存').last);
-    await _pumpUntil(
-      tester,
-      () => find.byType(JournalStudioPage).evaluate().isEmpty,
-    );
-    final List<JournalPageRow> pagesBeforeRestart = await db
-        .select(db.journalPages)
-        .get();
-    expect(pagesBeforeRestart, isNotEmpty);
-    final String savedPageId = pagesBeforeRestart.first.id;
-    final String savedPageTitle = pagesBeforeRestart.first.tripTitle;
+    // 4. 日记读时派生：60 秒短会话低于 180 秒阈值，不产生日记与明信片。
+    expect(container.read(diaryBookProvider).isEmpty, isTrue);
 
-    // 关闭结算层，验证重启前手账列表可见。
+    // 关闭结算层，准备重启验证。
     container.read(overlayControllerProvider.notifier).closeAll();
     await _settle(tester);
 
@@ -287,19 +259,19 @@ void main() {
       isTrue,
       reason: '重启后专注会话必须仍在文件数据库中',
     );
-    final List<JournalPageRow> pagesAfterRestart = await db
-        .select(db.journalPages)
-        .get();
-    expect(
-      pagesAfterRestart.any((JournalPageRow p) => p.id == savedPageId),
-      isTrue,
-      reason: '重启后旅记页面必须仍在文件数据库中',
-    );
-
-    // 6. 切到旅记 Tab，确认持久化页面在 UI 中恢复显示。
+    // 6. 切到旅记 Tab，确认日记分区在重启后正常展示。
     await tester.tap(find.byKey(const ValueKey<String>('nav-tab-journal')));
-    await _settle(tester);
-    expect(find.text(savedPageTitle), findsWidgets);
+    await _pumpUntil(
+      tester,
+      () => find
+          .byKey(const ValueKey<String>('journal-section-diary'))
+          .evaluate()
+          .isNotEmpty,
+    );
+    expect(
+      find.byKey(const ValueKey<String>('journal-mode-timeline')),
+      findsOneWidget,
+    );
 
     await tester.pumpWidget(const SizedBox.shrink());
     container.dispose();
