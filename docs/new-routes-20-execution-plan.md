@@ -31,7 +31,7 @@
 | **B2** | ✅ 完成 | 新增 10 条入库（含 `huayhuash-circuit` 设为 `pro` 恢复三档权益）；封面、三语覆盖层、短地名、署名已同步。 |
 | **B3** | ✅ 完成 | 后 10 条新路线入库；全库 54 条、54215 点、2.42 MB，`route-quality --offline` 0 FAIL / 0 WARN。 |
 | **B4** | ✅ 完成 | 20 条 en/ja/zh_Hant 覆盖层 + zh_XA 骨架；封面 20 张 1080×1350（132–389 KB）并登记 credit；`route_search_index.json` 54 条；`contentVersion` 已 stamp；Web 数据已同步。首页策划保持既有引用（新增路线可由探索/搜索进入）。 |
-| **B5** | 🟡 文档已收口；云端门禁与真机走查待完成 | ✅ SOP/契约/计划已更新；⬜ GitHub Actions 全量复验、真机走查、`route-check --full` 联网复核。 |
+| **B5** | 🟡 云端门禁已绿；人工走查待完成 | ✅ SOP/契约/计划已更新；✅ GitHub Actions Flutter CI（analyze/test/golden/i18n/layers/coverage）、Tools CI、Web CI 全绿；⬜ 真机走查、`route-check --full` 联网复核（发布前人工执行）。 |
 
 **B1–B4 执行与原计划的出入及裁定**（2026-12-28）：
 
