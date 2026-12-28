@@ -18,6 +18,11 @@
 | `route-ingest.mjs` | 现行（B1） | 入库管线：relation 拓扑拼接 / GPX → 断点拒绝 → 双约束简化 → DEM → provenance/quality；`--check` 复核全库 |
 | `import-gpx.mjs` | 现行（B1） | GPX `trkseg`/`rtept` 解析与段间断点检测 |
 | `route-ingest.test.mjs` | 现行（CI） | 合成 fixture 单测（反向/重复 way、断点、环线、回头弯、GCJ-02 偏移守卫；`tools-ci.yml`） |
+| `roam_bake.mjs` | 现行 | 漫游紧凑图烘焙（Overpass → 图 + `places.json` + `build_manifest.json`；默认建筑侵入容差 2 m / 内缩 1.0 m / POI 吸附 50 m；支持 `--config/--out/--auto-anchors/--place/--refresh`；请求串行 + 429 退避） |
+| `check_roam_data.mjs` | 现行（CI） | 漫游数据校验（schema/连通性/POI 吸附 ≤50 m/建筑水面/统计下限 ≥20 km、≥100 POI、≥6 类/包体 ≤600 KB；`tools-ci.yml`） |
+| `roam_places.mjs` | 现行 | 漫游策展地点输入（13 地：id/名称/bbox/锚点/文案） |
+| `roam_geo.mjs` / `roam_scoring.mjs` | 现行 | 漫游几何与道路/POI 评分公共库 |
+| `roam_visual_check.mjs` | 按需 | 漫游图边/建筑/水面/抽检路线叠加图与 ≥1 km 连续可达抽检（产物写 `tools/.cache/roam-visual/`，不入库；`--png` 调 Chrome/Edge headless 出图） |
 | `verify_routes.mjs` | 按需 | 路线贴合度核查（BRouter 真值对比） |
 | `export_web_data.mjs` | 一次性 | 从旧 Web 源导出静态目录数据到 Flutter `assets/data` |
 | `golden_expectations.mjs` | 一次性 | 生成 Phase 1 对拍基准 `test/fixtures/golden_expectations.json` |
