@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -40,8 +41,10 @@ class ArchiveEmptyState extends StatelessWidget {
               color: tokens.bgElevated,
               borderRadius: BorderRadius.circular(16),
             ),
-            child: Icon(
-              isFiltered ? LucideIcons.filter : LucideIcons.calendar,
+            child: AppIcon(
+              isFiltered
+                  ? const KubaiLineIcon(KubaiLineIcons.filter)
+                  : const KubaiDuotoneIcon(KubaiDuotoneIcons.calendar),
               size: 22,
               color: tokens.inkPrimary,
             ),

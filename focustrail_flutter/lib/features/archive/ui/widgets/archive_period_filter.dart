@@ -7,7 +7,7 @@ import '../../../../domain/services/archive_analytics.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../archive_l10n.dart';
 
-/// 日 / 周 / 月 / 自定义四项等宽分段（44px 高，无「年」、无标签胶囊）。
+/// 日 / 周 / 月三项等宽分段（44px 高；自定义与时间选择统一收口到头部时间入口）。
 class ArchivePeriodFilter extends StatelessWidget {
   const ArchivePeriodFilter({
     super.key,
@@ -22,7 +22,6 @@ class ArchivePeriodFilter extends StatelessWidget {
     ArchivePeriod.day,
     ArchivePeriod.week,
     ArchivePeriod.month,
-    ArchivePeriod.custom,
   ];
 
   @override

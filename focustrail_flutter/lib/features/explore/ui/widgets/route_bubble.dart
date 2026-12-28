@@ -1,7 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart' hide Route;
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/text_styles.dart';
 import '../../../../domain/models/route.dart';
@@ -87,8 +88,8 @@ class RouteBubble extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 4),
-                  Icon(
-                    LucideIcons.chevronRight,
+                  AppIcon(
+                    const KubaiLineIcon(KubaiLineIcons.chevronRight),
                     size: 16,
                     color: surface.inkMuted,
                   ),

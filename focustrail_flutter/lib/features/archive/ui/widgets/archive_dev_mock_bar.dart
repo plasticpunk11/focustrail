@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -90,7 +91,9 @@ class ArchiveDevMockBar extends StatelessWidget {
               label: active
                   ? l10n.archiveDevMockClear
                   : l10n.archiveDevMockFill,
-              icon: active ? LucideIcons.trash2 : LucideIcons.plus,
+              icon: active
+                  ? const KubaiLineIcon(KubaiLineIcons.trash)
+                  : const KubaiLineIcon(KubaiLineIcons.plus),
               tokens: tokens,
               destructive: active,
               onTap: active ? onClear : onFill,
@@ -113,7 +116,7 @@ class _DevActionButton extends StatelessWidget {
   });
 
   final String label;
-  final IconData icon;
+  final Widget icon;
   final DesignTokens tokens;
   final bool destructive;
   final VoidCallback onTap;
@@ -141,7 +144,7 @@ class _DevActionButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Icon(icon, size: 13, color: foreground),
+              AppIcon(icon, size: 13, color: foreground),
               const SizedBox(width: 5),
               Flexible(
                 child: Text(

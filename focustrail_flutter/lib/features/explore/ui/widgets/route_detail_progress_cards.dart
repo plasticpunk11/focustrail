@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart' hide Route;
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -42,7 +42,11 @@ class RouteDetailAchievementCard extends StatelessWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
-              Icon(LucideIcons.circleCheck, size: 16, color: tokens.ctaBg),
+              KubaiLineIcon(
+                KubaiLineIcons.circleCheck,
+                size: 16,
+                color: tokens.ctaBg,
+              ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(

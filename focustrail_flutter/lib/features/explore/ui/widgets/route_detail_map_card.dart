@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart' hide Route;
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -72,8 +73,8 @@ class RouteDetailMapCard extends StatelessWidget {
                   ),
                   child: Row(
                     children: <Widget>[
-                      const Icon(
-                        LucideIcons.lock,
+                      const AppIcon(
+                        KubaiDuotoneIcon(KubaiDuotoneIcons.lock),
                         size: 14,
                         color: Color(0xFFFFFFFF),
                       ),

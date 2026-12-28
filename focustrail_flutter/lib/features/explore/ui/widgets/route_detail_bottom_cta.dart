@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart' hide Route;
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -120,7 +120,9 @@ class RouteDetailBottomCta extends StatelessWidget {
             variant: AppButtonVariant.primary,
             expand: true,
             isBusy: starting,
-            icon: !unlocked ? const Icon(LucideIcons.lock, size: 15) : null,
+            icon: !unlocked
+                ? const KubaiDuotoneIcon(KubaiDuotoneIcons.lock, size: 15)
+                : null,
             onPressed: starting ? null : onStart,
           ),
         ],

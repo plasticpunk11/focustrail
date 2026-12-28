@@ -1,7 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -48,8 +49,8 @@ class ArchiveTrendCard extends StatelessWidget {
           ArchiveSectionHead(
             title: l10n.archiveTrendTitle,
             subtitle: archiveRangeLabel(context, window),
-            trailing: Icon(
-              LucideIcons.barChart3,
+            trailing: AppIcon(
+              const KubaiDuotoneIcon(KubaiDuotoneIcons.chartBar),
               size: 17,
               color: tokens.inkPrimary,
             ),

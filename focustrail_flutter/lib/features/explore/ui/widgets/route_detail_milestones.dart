@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart' hide Route;
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -153,8 +154,10 @@ class RouteDetailMilestoneRow extends StatelessWidget {
                       width: isNext ? 1.6 : 1,
                     ),
                   ),
-                  child: Icon(
-                    reached ? LucideIcons.check : _milestoneIcon(milestone),
+                  child: AppIcon(
+                    reached
+                        ? const KubaiLineIcon(KubaiLineIcons.check)
+                        : _milestoneIcon(milestone),
                     size: reached ? 12 : 11,
                     color: reached
                         ? tokens.ctaInk
@@ -191,8 +194,8 @@ class RouteDetailMilestoneRow extends StatelessWidget {
                       ),
                       const SizedBox(width: 4),
                       // P0：行内「可定位」affordance，替代「点节点定位」黑话。
-                      Icon(
-                        LucideIcons.mapPin,
+                      AppIcon(
+                        const KubaiDuotoneIcon(KubaiDuotoneIcons.mapPin),
                         size: 12,
                         color: tokens.inkMuted,
                       ),
@@ -260,18 +263,18 @@ class RouteDetailMilestoneRow extends StatelessWidget {
   }
 }
 
-IconData _milestoneIcon(Milestone milestone) {
-  if (milestone.isFinish) return LucideIcons.flag;
+Widget _milestoneIcon(Milestone milestone) {
+  if (milestone.isFinish) return const KubaiDuotoneIcon(KubaiDuotoneIcons.flag);
   switch (milestone.icon) {
     case MilestoneIcon.start:
-      return LucideIcons.flag;
+      return const KubaiDuotoneIcon(KubaiDuotoneIcons.flag);
     case MilestoneIcon.village:
-      return LucideIcons.house;
+      return const KubaiDuotoneIcon(KubaiDuotoneIcons.home);
     case MilestoneIcon.camp:
-      return LucideIcons.tent;
+      return const KubaiDuotoneIcon(KubaiDuotoneIcons.tent);
     case MilestoneIcon.pass:
-      return LucideIcons.mountain;
+      return const KubaiDuotoneIcon(KubaiDuotoneIcons.mountain);
     case MilestoneIcon.peak:
-      return LucideIcons.mountainSnow;
+      return const KubaiLineIcon(KubaiLineIcons.mountainSnow);
   }
 }

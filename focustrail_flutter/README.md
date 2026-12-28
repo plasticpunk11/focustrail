@@ -102,6 +102,7 @@ MapLibre GL JS（无需修改 `web/index.html`）；瓦片与字体来自 OpenFr
 
 ## 资产
 
+- 图标：业务代码 100% 使用 `kubai_icons 0.35.2`（原生 `CustomPaint` 绘制、无 SVG/字体打包）。功能控件与仅 Line 可用的对象图标用 Line，对象/叙事与底栏 5 tab 用 Two-tone；参数（线宽、变体、token 派生配色）统一由 `lib/core/widgets/app_icon.dart` 收口，点击动效经 `KubaiMotionArea` 触发，详见 [ADR-0013](../docs/decisions/0013-kubai-icons-migration.md)。
 - `assets/fonts/`：UI 字体已按语言子集化（Noto Sans/Serif 的 SC/TC/JP），配套 OFL 许可证；
   Noto Serif SC 只保留全量版（`assets/journal/fonts/`，子集码位被其完全包含，P1-1）。
   字体族命名、使用范围与回退链见 `pubspec.yaml` 注释与 `AppFonts.applyLocale`。
@@ -123,8 +124,8 @@ node ../tools/stylegen.mjs --refresh   # 重新拉取 Liberty 并生成 4 份样
 
 - 探索页**首屏即 3D 全球态**；2D `TrailMap` 按需挂载（接近交接阈值时按当前球体位姿预热），
   越过 `handoffZoom` 且 2D 就绪后同中心同尺度淡出地球，缩回 `handoffZoom − 0.35` 从 0 渐显空间层。
-  昼夜三态（`day` / `fusion` 默认 / `night`）胶囊切换。特性开关 `--dart-define=EXPLORE_CINEMATIC_V1=false`
-  退回纯平面。
+  昼夜光照固定为 `fusion` 融合形态（不提供日间/夜间切换）。特性开关
+  `--dart-define=EXPLORE_CINEMATIC_V1=false` 退回纯平面。
 - 纹理三档：桌面横向大视口 4K day（high）；移动默认 medium（辅助纹理降 1K，驻留 ≤40 MiB）；
   弱机 low（全 1K）。`GlobeRenderer.detectTier()` 按物理短边/长边 + 平台选档，**Web 不再一律当桌面**。
 - Pin 卡：探索页 2D/3D 共用 Polaroid 卡（`lib/shared/map/map_pin_card.dart`），

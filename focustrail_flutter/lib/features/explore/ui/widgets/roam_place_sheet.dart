@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -131,7 +131,7 @@ class _RoamPlaceSheetState extends ConsumerState<RoamPlaceSheet> {
             ),
             AppIconButton(
               key: const Key('roam-place-close'),
-              icon: LucideIcons.x,
+              icon: const KubaiLineIcon(KubaiLineIcons.x),
               label: l10n.roamPlaceSheetClose,
               size: 18,
               onPressed: () => Navigator.of(context).pop(),
@@ -177,7 +177,11 @@ class _RoamPlaceSheetState extends ConsumerState<RoamPlaceSheet> {
         const SizedBox(height: 10),
         Row(
           children: <Widget>[
-            Icon(LucideIcons.sunMedium, size: 13, color: tokens.inkMuted),
+            KubaiLineIcon(
+              KubaiLineIcons.sunMedium,
+              size: 13,
+              color: tokens.inkMuted,
+            ),
             const SizedBox(width: 5),
             Text(
               l10n.roamPlaceBestTime(copy.bestTime),
@@ -190,7 +194,11 @@ class _RoamPlaceSheetState extends ConsumerState<RoamPlaceSheet> {
         const SizedBox(height: 14),
         Row(
           children: <Widget>[
-            Icon(LucideIcons.timer, size: 14, color: tokens.inkSecondary),
+            KubaiDuotoneIcon(
+              KubaiDuotoneIcons.timer,
+              size: 14,
+              color: tokens.inkSecondary,
+            ),
             const SizedBox(width: 6),
             Text(
               l10n.focusSessionTimerMode,
@@ -287,7 +295,11 @@ class _RoamPlaceSheetState extends ConsumerState<RoamPlaceSheet> {
         const SizedBox(height: 12),
         Row(
           children: <Widget>[
-            Icon(LucideIcons.footprints, size: 14, color: tokens.inkSecondary),
+            KubaiLineIcon(
+              KubaiLineIcons.footprints,
+              size: 14,
+              color: tokens.inkSecondary,
+            ),
             const SizedBox(width: 6),
             Expanded(
               child: Text(

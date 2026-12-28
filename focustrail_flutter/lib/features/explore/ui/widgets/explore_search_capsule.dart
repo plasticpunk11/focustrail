@@ -1,7 +1,8 @@
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -58,8 +59,8 @@ class ExploreSearchCapsule extends StatelessWidget {
                     onTap: onOpen,
                     child: Row(
                       children: <Widget>[
-                        Icon(
-                          LucideIcons.search,
+                        AppIcon(
+                          const KubaiDuotoneIcon(KubaiDuotoneIcons.search),
                           size: 16,
                           color: tokens.inkMuted,
                         ),
@@ -97,8 +98,8 @@ class ExploreSearchCapsule extends StatelessWidget {
                     child: Stack(
                       alignment: Alignment.center,
                       children: <Widget>[
-                        Icon(
-                          LucideIcons.slidersHorizontal,
+                        AppIcon(
+                          const KubaiLineIcon(KubaiLineIcons.sliders),
                           size: 15,
                           color: tokens.inkPrimary,
                         ),

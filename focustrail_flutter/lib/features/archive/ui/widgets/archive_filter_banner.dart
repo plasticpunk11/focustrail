@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -30,7 +30,11 @@ class ArchiveFilterBanner extends StatelessWidget {
       ),
       child: Row(
         children: <Widget>[
-          Icon(LucideIcons.filter, size: 15, color: tokens.inkPrimary),
+          KubaiLineIcon(
+            KubaiLineIcons.filter,
+            size: 15,
+            color: tokens.inkPrimary,
+          ),
           const SizedBox(width: 8),
           Expanded(
             child: FittedBox(

@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -32,8 +33,8 @@ class ArchiveFirstRun extends StatelessWidget {
               color: tokens.bgElevated,
               shape: BoxShape.circle,
             ),
-            child: Icon(
-              LucideIcons.footprints,
+            child: AppIcon(
+              const KubaiLineIcon(KubaiLineIcons.footprints),
               size: 36,
               color: tokens.inkPrimary,
             ),
@@ -69,8 +70,8 @@ class ArchiveFirstRun extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 6),
                     child: Row(
                       children: <Widget>[
-                        Icon(
-                          LucideIcons.check,
+                        AppIcon(
+                          const KubaiLineIcon(KubaiLineIcons.check),
                           size: 15,
                           color: tokens.inkPrimary,
                         ),

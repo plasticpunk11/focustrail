@@ -1,6 +1,7 @@
 # archive（足迹）
 
-对应真源：`docs/footprint-redesign-execution-plan.md`（执行定案）与 `design-demo/footprint-redesign.html`（视觉原型）。
+对应真源：`docs/footprint-redesign-execution-plan.md`（历史执行定案）与 `design-demo/footprint-redesign.html`（视觉原型）；现行时间入口交互以本文件「页面骨架」为准。
+
 
 ## 边界
 
@@ -14,11 +15,11 @@
 
 ## 页面骨架
 
-- H1 复用 `tabArchive`（足迹）；右上「回到今天 / 回到本周 / 回到本月」仅在过去周期显示，自定义模式固定显示「回到本周」。
-- 四项等宽分段（44px 高）：日 / 周 / 月 / 自定义，无「年」、无标签胶囊；点「自定义」先打开区间选择 Sheet，取消保持原分段。
-- 周期导航：左箭头 / 中间周期按钮 / 右箭头（均 44px 热区），中间按钮打开对应模式的选择器 Sheet。
+- H1 复用 `tabArchive`（足迹）；右上时间胶囊常驻（首次使用态除外），显示 `archiveRangeLabel`（当前选中的时间或时间范围），点击打开统一选择器 Sheet。
+- 三项等宽分段（44px 高）：日 / 周 / 月，无「年」、无「自定义」、无标签胶囊。
+- 已移除旧的「自定义」分段与左右箭头周期导航行；时间与自定义区间均在头部时间胶囊打开的 Sheet 内切换（Sheet 内含 日 / 周 / 月 / 自定义 模式切换）。
 - 标签筛选只在「时间去向」卡片内，选中后顶部出现 `只看「X」 清除` 状态条。
-- 空态三分类：首次使用（隐藏分段与导航，插画 + 三条价值预览 + CTA）、所选范围/区间无记录、标签筛选为空；后两者下方仍显示坚持日历。
+- 空态三分类：首次使用（隐藏头部时间入口与分段，插画 + 三条价值预览 + CTA）、所选范围/区间无记录、标签筛选为空；后两者下方仍显示坚持日历。
 - 日视图隐藏「专注时段」卡；自定义区间 2 天隐藏，≥3 天显示。
 
 ## 周期与锚点模型
@@ -28,15 +29,14 @@
 - `anchorDate == null`：日/周/月当前周期，跟随 `clockProvider`，窗口为「周期开始 → 现在」；跨午夜自动跟随新的一天。
 - `anchorDate != null`：严格过去的完整日/周/月周期；任何让所选周期包含今天的操作都归一为 `null`。
 - `customRange != null`：仅 `period == custom` 成立，`anchorDate == null`；含首尾完整自然日，`2 ≤ dayCount ≤ 366`，`end ≤ 今天`。
-- 自定义与日/周/月互切：切走取 `customRange.end` 为锚点（若新周期包含今天则归一为 `null`）；从自定义点「回到本周」退出到当前周；切走不保留上次自定义区间。
-- 自定义左右箭头按 N 天等长平移；右移后若 `end > 今天` 则禁用，不截断。
+- 自定义与日/周/月互切：切走取 `customRange.end` 为锚点（若新周期包含今天则归一为 `null`）；在 Sheet 内点「本周 / 本月 / 今天」快捷项回到当前周期；切走不保留上次自定义区间。
 - 周期/区间变化后重置 `selectedHeatDayKey` 为新的 `heatmapAnchorDate` 并清 `selectedBarKey`。
 
 ## 选择器 Sheet
 
-`ui/widgets/archive_date_picker_sheet.dart`：纯 widgets + `showAppSheet`，不依赖 `features/schedule`，不调用 Material `showDatePicker`。
+`ui/widgets/archive_date_picker_sheet.dart`：纯 widgets + `showAppSheet`，不依赖 `features/schedule`，不调用 Material `showDatePicker`。统一返回 `ArchivePickerResult`，由 `archive_view.dart` 分派到 `selectPeriod` + `selectDate` 或 `setCustomRange`。
 
-- 日 / 周 / 月点选即生效并关闭；自定义区间两击选范围，点「查看这 N 天」确认。
+- Sheet 顶部 日 / 周 / 月 / 自定义 模式切换；日 / 周 / 月点选即生效并关闭；自定义区间两击选范围，点「查看这 N 天」确认；取消保持原周期。
 - 未来日期禁用；今天描边、选中反色；日期格 ≥44px 并带完整语义。
 - 自定义：第二击早于开始日则以该日重新开始；点已选开始日不产生 1 天区间；至少 2 天、最多 366 天，超过 366 天提示「最多选择 366 天」且确认禁用；快捷「最近 7 天」「最近 30 天」「重选」。
 

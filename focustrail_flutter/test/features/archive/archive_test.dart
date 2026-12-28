@@ -105,7 +105,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(configureTestSqlite);
 
-  testWidgets('默认进入足迹，四项分段无「年」，主总结与卡片齐备', (WidgetTester tester) async {
+  testWidgets('默认进入足迹，三项分段无「年」「自定义」，头部显示当前时间', (WidgetTester tester) async {
     final ProviderContainer container = await _pumpArchive(tester);
 
     expect(
@@ -119,15 +119,23 @@ void main() {
     expect(find.text('专注分析'), findsNothing);
     expect(find.text('全部标签'), findsNothing);
     expect(find.text('年'), findsNothing);
-    expect(find.text('自定义'), findsOneWidget);
+    expect(find.text('自定义'), findsNothing);
     expect(
-      find.byKey(const ValueKey<String>('archive-back-to-current')),
-      findsNothing,
+      find.descendant(
+        of: find.byKey(const ValueKey<String>('archive-range-trigger')),
+        matching: find.textContaining('本周'),
+      ),
+      findsOneWidget,
     );
 
     final ArchivePeriodFilter filter = tester.widget<ArchivePeriodFilter>(
       find.byType(ArchivePeriodFilter),
     );
+    expect(ArchivePeriodFilter.options, <ArchivePeriod>[
+      ArchivePeriod.day,
+      ArchivePeriod.week,
+      ArchivePeriod.month,
+    ]);
     expect(filter.period, ArchivePeriod.week);
     expect(container.read(analyticsFilterProvider).tagFilter, 'all');
     expect(find.textContaining('本周专注'), findsOneWidget);
@@ -156,8 +164,11 @@ void main() {
     expect(container.read(analyticsFilterProvider).period, ArchivePeriod.day);
     expect(find.byType(ArchiveHourlyCard), findsNothing);
     expect(
-      find.byKey(const ValueKey<String>('archive-back-to-current')),
-      findsNothing,
+      find.descendant(
+        of: find.byKey(const ValueKey<String>('archive-range-trigger')),
+        matching: find.textContaining('今天'),
+      ),
+      findsOneWidget,
     );
 
     await _scrollToAndTap(
@@ -167,8 +178,11 @@ void main() {
     expect(find.text('本月专注'), findsOneWidget);
     expect(find.byType(ArchiveHourlyCard), findsOneWidget);
     expect(
-      find.byKey(const ValueKey<String>('archive-back-to-current')),
-      findsNothing,
+      find.descendant(
+        of: find.byKey(const ValueKey<String>('archive-range-trigger')),
+        matching: find.textContaining('本月'),
+      ),
+      findsOneWidget,
     );
 
     expect(
@@ -177,43 +191,63 @@ void main() {
     );
   });
 
-  testWidgets('左右翻页与回到本周，右箭头在当前周期禁用', (WidgetTester tester) async {
+  testWidgets('头部时间入口：选择过去周期并快捷回到本周', (WidgetTester tester) async {
     final ProviderContainer container = await _pumpArchive(tester);
-
-    final Finder next = find.byKey(const ValueKey<String>('archive-nav-next'));
-    // 当前周期右箭头禁用：点击不改变状态。
-    await tester.tap(next);
-    await tester.pumpAndSettle();
-    expect(container.read(analyticsFilterProvider).anchorDate, isNull);
 
     await _scrollToAndTap(
       tester,
-      find.byKey(const ValueKey<String>('archive-nav-prev')),
+      find.byKey(const ValueKey<String>('archive-range-trigger')),
+    );
+    expect(find.text('选择一周'), findsOneWidget);
+    await _scrollToAndTap(
+      tester,
+      find.byKey(const ValueKey<String>('archive-picker-day-2026-11-12')),
     );
     expect(
       container.read(analyticsFilterProvider).anchorDate,
-      DateTime(2026, 11, 14),
+      DateTime(2026, 11, 12),
     );
     expect(find.textContaining('11月9日—15日'), findsWidgets);
     expect(
-      find.byKey(const ValueKey<String>('archive-back-to-current')),
+      find.descendant(
+        of: find.byKey(const ValueKey<String>('archive-range-trigger')),
+        matching: find.text('11月9日—15日'),
+      ),
       findsOneWidget,
     );
 
-    await _scrollToAndTap(tester, next);
+    await _scrollToAndTap(
+      tester,
+      find.byKey(const ValueKey<String>('archive-range-trigger')),
+    );
+    await _scrollToAndTap(tester, find.text('本周'));
     expect(container.read(analyticsFilterProvider).anchorDate, isNull);
     expect(
-      find.byKey(const ValueKey<String>('archive-back-to-current')),
-      findsNothing,
+      find.descendant(
+        of: find.byKey(const ValueKey<String>('archive-range-trigger')),
+        matching: find.textContaining('本周'),
+      ),
+      findsOneWidget,
     );
   });
 
   testWidgets('周期选择器：选日 / 选周 / 选月并归一当前周期', (WidgetTester tester) async {
     final ProviderContainer container = await _pumpArchive(tester);
+    final Finder trigger = find.byKey(
+      const ValueKey<String>('archive-range-trigger'),
+    );
 
+    await _scrollToAndTap(tester, trigger);
+    expect(find.text('选择一周'), findsOneWidget);
+    // Sheet 内可直接切换粒度。
     await _scrollToAndTap(
       tester,
-      find.byKey(const ValueKey<String>('archive-nav-period')),
+      find.byKey(const ValueKey<String>('archive-picker-mode-month')),
+    );
+    expect(find.text('选择月份'), findsOneWidget);
+    await _scrollToAndTap(
+      tester,
+      find.byKey(const ValueKey<String>('archive-picker-mode-week')),
     );
     expect(find.text('选择一周'), findsOneWidget);
     await _scrollToAndTap(
@@ -225,10 +259,7 @@ void main() {
       DateTime(2026, 11, 12),
     );
     expect(
-      find.descendant(
-        of: find.byKey(const ValueKey<String>('archive-nav-period')),
-        matching: find.text('11月9日—15日'),
-      ),
+      find.descendant(of: trigger, matching: find.text('11月9日—15日')),
       findsOneWidget,
     );
 
@@ -236,10 +267,7 @@ void main() {
       tester,
       find.byKey(const ValueKey<String>('archive-range-day')),
     );
-    await _scrollToAndTap(
-      tester,
-      find.byKey(const ValueKey<String>('archive-nav-period')),
-    );
+    await _scrollToAndTap(tester, trigger);
     expect(find.text('选择日期'), findsOneWidget);
     await _scrollToAndTap(
       tester,
@@ -256,10 +284,7 @@ void main() {
       find.byKey(const ValueKey<String>('archive-range-month')),
     );
     expect(container.read(analyticsFilterProvider).anchorDate, isNull);
-    await _scrollToAndTap(
-      tester,
-      find.byKey(const ValueKey<String>('archive-nav-period')),
-    );
+    await _scrollToAndTap(tester, trigger);
     expect(find.text('选择月份'), findsOneWidget);
     await _scrollToAndTap(
       tester,
@@ -270,18 +295,12 @@ void main() {
       DateTime(2026, 10, 21),
     );
     expect(
-      find.descendant(
-        of: find.byKey(const ValueKey<String>('archive-nav-period')),
-        matching: find.text('2026年10月'),
-      ),
+      find.descendant(of: trigger, matching: find.text('2026年10月')),
       findsOneWidget,
     );
 
     // 过去月再选月时保持锚点日号。
-    await _scrollToAndTap(
-      tester,
-      find.byKey(const ValueKey<String>('archive-nav-period')),
-    );
+    await _scrollToAndTap(tester, trigger);
     await _scrollToAndTap(
       tester,
       find.byKey(const ValueKey<String>('archive-picker-month-2026-9')),
@@ -292,12 +311,16 @@ void main() {
     );
   });
 
-  testWidgets('自定义 Tab：取消保持原分段，确认后切自定义并按 N 天平移', (WidgetTester tester) async {
+  testWidgets('头部时间入口：取消保持原周期，确认自定义区间并切回周', (WidgetTester tester) async {
     final ProviderContainer container = await _pumpArchive(tester);
+    final Finder trigger = find.byKey(
+      const ValueKey<String>('archive-range-trigger'),
+    );
 
+    await _scrollToAndTap(tester, trigger);
     await _scrollToAndTap(
       tester,
-      find.byKey(const ValueKey<String>('archive-range-custom')),
+      find.byKey(const ValueKey<String>('archive-picker-mode-custom')),
     );
     expect(find.text('选择日期区间'), findsOneWidget);
     // 取消（barrier 点击）：保持原周分段。
@@ -305,9 +328,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(container.read(analyticsFilterProvider).period, ArchivePeriod.week);
 
+    await _scrollToAndTap(tester, trigger);
     await _scrollToAndTap(
       tester,
-      find.byKey(const ValueKey<String>('archive-range-custom')),
+      find.byKey(const ValueKey<String>('archive-picker-mode-custom')),
     );
     await _scrollToAndTap(
       tester,
@@ -329,45 +353,22 @@ void main() {
       ),
     );
     expect(find.textContaining('较前 7 天'), findsOneWidget);
-
-    // 右箭头越界禁用，左箭头前移 7 天。
-    await tester.tap(find.byKey(const ValueKey<String>('archive-nav-next')));
-    await tester.pumpAndSettle();
     expect(
-      container.read(analyticsFilterProvider).customRange,
-      ArchiveDateRange(
-        start: DateTime(2026, 11, 15),
-        end: DateTime(2026, 11, 21),
-      ),
-    );
-    await _scrollToAndTap(
-      tester,
-      find.byKey(const ValueKey<String>('archive-nav-prev')),
-    );
-    expect(
-      container.read(analyticsFilterProvider).customRange,
-      ArchiveDateRange(
-        start: DateTime(2026, 11, 8),
-        end: DateTime(2026, 11, 14),
-      ),
+      find.descendant(of: trigger, matching: find.text('11月15日—11月21日')),
+      findsOneWidget,
     );
 
-    // 切回周：锚点取自定义结束日（保留星期）；回到本周退出。
+    // 切回周：锚点取自定义结束日，若所在周包含今天则归一为当前周。
     await _scrollToAndTap(
       tester,
       find.byKey(const ValueKey<String>('archive-range-week')),
     );
     expect(container.read(analyticsFilterProvider).period, ArchivePeriod.week);
-    expect(
-      container.read(analyticsFilterProvider).anchorDate,
-      DateTime(2026, 11, 14),
-    );
-
-    await _scrollToAndTap(
-      tester,
-      find.byKey(const ValueKey<String>('archive-back-to-current')),
-    );
     expect(container.read(analyticsFilterProvider).anchorDate, isNull);
+    expect(
+      find.descendant(of: trigger, matching: find.textContaining('本周')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('自定义区间选择器：两击选范围、重选、上限与最少天数提示', (WidgetTester tester) async {
@@ -375,7 +376,11 @@ void main() {
 
     await _scrollToAndTap(
       tester,
-      find.byKey(const ValueKey<String>('archive-range-custom')),
+      find.byKey(const ValueKey<String>('archive-range-trigger')),
+    );
+    await _scrollToAndTap(
+      tester,
+      find.byKey(const ValueKey<String>('archive-picker-mode-custom')),
     );
     final Finder start = find.byKey(
       const ValueKey<String>('archive-picker-day-2026-11-03'),
@@ -433,7 +438,7 @@ void main() {
     // 366 天边界：正好 366 天可确认，367 天提示并禁用确认。
     await _scrollToAndTap(
       tester,
-      find.byKey(const ValueKey<String>('archive-nav-period')),
+      find.byKey(const ValueKey<String>('archive-range-trigger')),
     );
     await _scrollToAndTap(
       tester,
@@ -589,7 +594,7 @@ void main() {
     expect(find.text('从第一段专注开始'), findsOneWidget);
     expect(find.byType(ArchivePeriodFilter), findsNothing);
     expect(
-      find.byKey(const ValueKey<String>('archive-nav-period')),
+      find.byKey(const ValueKey<String>('archive-range-trigger')),
       findsNothing,
     );
     await _scrollToAndTap(

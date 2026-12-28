@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart' hide Route;
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -37,7 +37,7 @@ class RouteDetailDisclaimer extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Icon(LucideIcons.info, size: 14, color: tokens.inkMuted),
+          KubaiLineIcon(KubaiLineIcons.info, size: 14, color: tokens.inkMuted),
           const SizedBox(width: 8),
           Expanded(
             child: Text(

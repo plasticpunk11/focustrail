@@ -4,7 +4,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/text_styles.dart';
@@ -182,10 +183,13 @@ class _TrekReportViewState extends ConsumerState<TrekReportView> {
                               ? l10n.archiveReplaying
                               : l10n.archiveReplay,
                           height: 32,
-                          icon: Icon(
+                          icon: AppIcon(
                             _isReplaying
-                                ? LucideIcons.rotateCcw
-                                : LucideIcons.play,
+                                ? KubaiLineIcon(
+                                    KubaiLineIcons.rotateCcw,
+                                    active: _isReplaying,
+                                  )
+                                : const KubaiLineIcon(KubaiLineIcons.play),
                             size: 13,
                           ),
                           onPressed: () => _toggleReplay(route),

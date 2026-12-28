@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart' hide Route;
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -83,8 +84,8 @@ class RouteDetailTitleBlock extends StatelessWidget {
             children: <Widget>[
               Padding(
                 padding: const EdgeInsets.only(top: 2),
-                child: Icon(
-                  LucideIcons.calendar,
+                child: AppIcon(
+                  const KubaiDuotoneIcon(KubaiDuotoneIcons.calendar),
                   size: 12,
                   color: tokens.inkMuted,
                 ),
@@ -121,7 +122,11 @@ class RouteDetailPaceExplainer extends StatelessWidget {
       children: <Widget>[
         Padding(
           padding: const EdgeInsets.only(top: 2),
-          child: Icon(LucideIcons.timer, size: 14, color: tokens.inkSecondary),
+          child: KubaiDuotoneIcon(
+            KubaiDuotoneIcons.timer,
+            size: 14,
+            color: tokens.inkSecondary,
+          ),
         ),
         const SizedBox(width: 8),
         Expanded(

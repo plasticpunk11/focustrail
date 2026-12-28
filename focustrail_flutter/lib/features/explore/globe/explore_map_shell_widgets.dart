@@ -1,72 +1,5 @@
 part of 'explore_map_shell.dart';
 
-class _LightingToggle extends StatelessWidget {
-  const _LightingToggle({
-    required this.tokens,
-    required this.value,
-    required this.onChanged,
-  });
-
-  final DesignTokens tokens;
-  final GlobeLightingMode value;
-  final ValueChanged<GlobeLightingMode> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    final List<(GlobeLightingMode, String)> items =
-        <(GlobeLightingMode, String)>[
-          (GlobeLightingMode.day, l10n.exploreGlobeLightingDay),
-          (GlobeLightingMode.fusion, l10n.exploreGlobeLightingFusion),
-          (GlobeLightingMode.night, l10n.exploreGlobeLightingNight),
-        ];
-    return Semantics(
-      label: l10n.exploreGlobeLightingLabel,
-      container: true,
-      child: Container(
-        height: 32,
-        padding: const EdgeInsets.all(3),
-        decoration: BoxDecoration(
-          color: tokens.bgSurface.withValues(alpha: 0.88),
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: tokens.hairline),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            for (final (GlobeLightingMode mode, String label) in items)
-              GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () => onChanged(mode),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 160),
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: mode == value
-                        ? tokens.inkPrimary.withValues(alpha: 0.10)
-                        : const Color(0x00000000),
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Text(
-                    label,
-                    style: AppTextStyles.sans(
-                      size: 11,
-                      weight: mode == value ? FontWeight.w600 : FontWeight.w500,
-                      color: mode == value
-                          ? tokens.inkPrimary
-                          : tokens.inkMuted,
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 class _GlobeResetButton extends StatelessWidget {
   const _GlobeResetButton({
     required this.tokens,
@@ -102,7 +35,11 @@ class _GlobeResetButton extends StatelessWidget {
               ),
             ],
           ),
-          child: Icon(LucideIcons.globe, size: 17, color: tokens.inkPrimary),
+          child: KubaiDuotoneIcon(
+            KubaiDuotoneIcons.globe,
+            size: 17,
+            color: tokens.inkPrimary,
+          ),
         ),
       ),
     );
@@ -159,7 +96,7 @@ class _GlobePinLayer extends StatelessWidget {
               final bool selected = route.id == selectedRouteId;
               final Offset? offset = projection.project(point);
               if (offset == null) continue;
-              // 顶部 92px 是昼夜切换/搜索等控件带，非选中卡不叠上去。
+              // 顶部 92px 是搜索等控件带，非选中卡不叠上去。
               if (!selected && offset.dy < 92) continue;
               byId[route.id] = route;
               items.add(

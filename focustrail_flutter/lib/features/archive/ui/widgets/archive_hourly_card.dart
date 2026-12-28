@@ -1,7 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -34,8 +35,8 @@ class ArchiveHourlyCard extends StatelessWidget {
           ArchiveSectionHead(
             title: l10n.archiveHoursTitle,
             subtitle: l10n.archiveHoursSubtitle(hourly.sampleCount),
-            trailing: Icon(
-              LucideIcons.clock,
+            trailing: AppIcon(
+              const KubaiLineIcon(KubaiLineIcons.clock),
               size: 17,
               color: tokens.inkPrimary,
             ),
@@ -117,7 +118,11 @@ class ArchiveHourlyCard extends StatelessWidget {
             ),
             child: Row(
               children: <Widget>[
-                Icon(LucideIcons.clock, size: 15, color: tokens.inkPrimary),
+                KubaiLineIcon(
+                  KubaiLineIcons.clock,
+                  size: 15,
+                  color: tokens.inkPrimary,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: FittedBox(

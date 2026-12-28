@@ -31,7 +31,6 @@ import 'widgets/archive_heatmap_card.dart';
 import 'widgets/archive_hero.dart';
 import 'widgets/archive_hourly_card.dart';
 import 'widgets/archive_period_filter.dart';
-import 'widgets/archive_period_navigator.dart';
 import 'widgets/archive_records_sheet.dart';
 import 'widgets/archive_tag_card.dart';
 import 'widgets/archive_trend_card.dart';
@@ -173,72 +172,26 @@ class ArchiveView extends ConsumerWidget {
 
     Future<void> openPicker() async {
       final DateTime today = data.window.today;
-      switch (filter.period) {
+      final ArchivePickerResult? picked = await ArchiveDatePickerSheet.show(
+        context,
+        initialPeriod: filter.period,
+        today: today,
+        selected: filter.period == ArchivePeriod.custom
+            ? filter.customRange?.end
+            : (filter.anchorDate ?? today),
+        initialRange: filter.customRange,
+      );
+      if (picked == null) return;
+      switch (picked.period) {
         case ArchivePeriod.day:
-          final DateTime? picked = await ArchiveDatePickerSheet.showDay(
-            context,
-            today: today,
-            selected: filter.anchorDate ?? today,
-          );
-          if (picked != null) controller.selectDate(picked);
         case ArchivePeriod.week:
-          final DateTime? picked = await ArchiveDatePickerSheet.showWeek(
-            context,
-            today: today,
-            selected: filter.anchorDate ?? today,
-          );
-          if (picked != null) controller.selectDate(picked);
         case ArchivePeriod.month:
-          final DateTime? picked = await ArchiveDatePickerSheet.showMonth(
-            context,
-            today: today,
-            selected: filter.anchorDate ?? today,
-          );
-          if (picked != null) controller.selectDate(picked);
+          controller.selectPeriod(picked.period);
+          controller.selectDate(picked.date!);
         case ArchivePeriod.custom:
-          final ArchiveDateRange? picked =
-              await ArchiveDatePickerSheet.showRange(
-                context,
-                today: today,
-                initialRange: filter.customRange,
-              );
-          if (picked != null) controller.setCustomRange(picked);
+          controller.setCustomRange(picked.range!);
       }
     }
-
-    Future<void> openCustomRangePicker() async {
-      final DateTime today = data.window.today;
-      final DateTime windowEnd = DateTime(
-        data.window.end.year,
-        data.window.end.month,
-        data.window.end.day - 1,
-      );
-      final DateTime start = windowEnd.isBefore(data.window.start)
-          ? _addDays(today, -1)
-          : data.window.start;
-      final ArchiveDateRange? picked = await ArchiveDatePickerSheet.showRange(
-        context,
-        today: today,
-        initialRange: ArchiveDateRange(start: start, end: windowEnd),
-      );
-      if (picked != null) controller.setCustomRange(picked);
-    }
-
-    final String backLabel = filter.period == ArchivePeriod.custom
-        ? l10n.archiveBackToThisWeek
-        : (data.window.isCurrent
-              ? ''
-              : l10n.archiveBackToCurrent(
-                  archivePeriodName(l10n, filter.period),
-                ));
-
-    final bool canGoNext = filter.period == ArchivePeriod.custom
-        ? (filter.customRange
-                  ?.shiftDays(filter.customRange!.dayCount)
-                  .end
-                  .isAfter(data.window.today) ==
-              false)
-        : !data.window.isCurrent;
 
     final String? selectedTagName = filter.tagFilter == ArchiveAnalytics.allTags
         ? null
@@ -297,8 +250,10 @@ class ArchiveView extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
               ArchiveHeader(
-                backLabel: backLabel,
-                onBackToCurrent: controller.goToCurrent,
+                rangeLabel: data.hasAnySessions
+                    ? archiveRangeLabel(context, data.window)
+                    : '',
+                onOpenPicker: openPicker,
               ),
               if (devToolsEnabled) ...<Widget>[
                 const SizedBox(height: 12),
@@ -319,13 +274,7 @@ class ArchiveView extends ConsumerWidget {
                 const SizedBox(height: 18),
                 ArchivePeriodFilter(
                   period: filter.period,
-                  onPeriodSelected: (ArchivePeriod period) {
-                    if (period == ArchivePeriod.custom) {
-                      unawaited(openCustomRangePicker());
-                    } else {
-                      controller.selectPeriod(period);
-                    }
-                  },
+                  onPeriodSelected: controller.selectPeriod,
                 ),
                 if (selectedTagName != null) ...<Widget>[
                   const SizedBox(height: 10),
@@ -334,15 +283,6 @@ class ArchiveView extends ConsumerWidget {
                     onClear: controller.clearTagFilter,
                   ),
                 ],
-                const SizedBox(height: 10),
-                ArchivePeriodNavigator(
-                  label: archiveRangeLabel(context, data.window),
-                  canGoPrev: true,
-                  canGoNext: canGoNext,
-                  onPrev: controller.previousPeriod,
-                  onNext: controller.nextPeriod,
-                  onOpenPicker: openPicker,
-                ),
                 const SizedBox(height: ArchivePalette.cardGap),
                 if (data.periodSessions.isEmpty) ...<Widget>[
                   emptyState,
@@ -414,6 +354,3 @@ bool _showHourly(AnalyticsFilter filter, ArchiveAnalyticsData data) {
   }
   return true;
 }
-
-DateTime _addDays(DateTime day, int days) =>
-    DateTime(day.year, day.month, day.day + days);

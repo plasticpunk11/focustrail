@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -47,8 +48,8 @@ class RouteDetailBackButton extends StatelessWidget {
                   : tokens.bgCanvas.withValues(alpha: 0.8),
               border: collapsed ? null : Border.all(color: tokens.hairline),
             ),
-            child: Icon(
-              LucideIcons.chevronLeft,
+            child: AppIcon(
+              const KubaiLineIcon(KubaiLineIcons.chevronLeft),
               size: 17,
               color: tokens.inkPrimary,
             ),

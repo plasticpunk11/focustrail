@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -117,8 +118,8 @@ class ArchiveRecordsSheet extends StatelessWidget {
                       shape: BoxShape.circle,
                       border: Border.all(color: tokens.hairline),
                     ),
-                    child: Icon(
-                      LucideIcons.x,
+                    child: AppIcon(
+                      const KubaiLineIcon(KubaiLineIcons.x),
                       size: 17,
                       color: tokens.inkPrimary,
                     ),
@@ -257,7 +258,11 @@ class _RecordRow extends StatelessWidget {
               color: tokens.bgElevated,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(LucideIcons.clock, size: 17, color: tokens.inkPrimary),
+            child: KubaiLineIcon(
+              KubaiLineIcons.clock,
+              size: 17,
+              color: tokens.inkPrimary,
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(

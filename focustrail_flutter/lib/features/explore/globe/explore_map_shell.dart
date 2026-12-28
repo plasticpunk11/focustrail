@@ -5,11 +5,10 @@ import 'package:flutter/gestures.dart'
     show PointerScrollEvent, PointerSignalEvent;
 import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:flutter/widgets.dart' hide Route;
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/motion_tokens.dart';
-import '../../../core/theme/text_styles.dart';
 import '../../../domain/models/enums.dart';
 import '../../../domain/models/landmark.dart';
 import '../../../domain/models/roam_place.dart';
@@ -134,7 +133,6 @@ class _ExploreMapShellState extends State<ExploreMapShell>
 
   GlobeTransitionModel? _model;
   GlobeStage _stage = GlobeStage.globe;
-  GlobeLightingMode _lighting = GlobeLightingMode.fusion;
   GlobeTextureTier _tier = GlobeTextureTier.medium;
 
   bool _globeReady = false;
@@ -788,7 +786,7 @@ class _ExploreMapShellState extends State<ExploreMapShell>
                         },
                         child: GlobeScene(
                           controller: _globe,
-                          lightingMode: _lighting,
+                          lightingMode: GlobeLightingMode.fusion,
                           transition: model,
                           dissolve: _dissolve,
                           textureTier: _tier,
@@ -806,24 +804,6 @@ class _ExploreMapShellState extends State<ExploreMapShell>
                         ),
                       );
                     },
-                  ),
-                ),
-              ),
-            if (_globeVisible)
-              Positioned(
-                left: 16,
-                top: 60,
-                child: IgnorePointer(
-                  ignoring: !_globeOwnsGestures,
-                  child: Opacity(
-                    opacity: (_fade.value * 1.4 - 0.4).clamp(0.0, 1.0),
-                    child: _LightingToggle(
-                      tokens: tokens,
-                      value: _lighting,
-                      onChanged: (GlobeLightingMode mode) {
-                        setState(() => _lighting = mode);
-                      },
-                    ),
                   ),
                 ),
               ),
@@ -909,5 +889,3 @@ class _ExploreMapShellState extends State<ExploreMapShell>
     _publishProbe(event: 'globeError', force: true);
   }
 }
-
-/// 昼夜三态切换（日间 / 融合 / 夜间），默认融合；3D 深空浮层保持深色 token。

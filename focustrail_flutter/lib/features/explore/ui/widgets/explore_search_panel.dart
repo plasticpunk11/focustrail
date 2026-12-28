@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -102,8 +103,8 @@ class _ExploreSearchPanelState extends ConsumerState<ExploreSearchPanel> {
                         label: l10n.exploreClearSearch,
                         child: Padding(
                           padding: const EdgeInsets.all(8),
-                          child: Icon(
-                            LucideIcons.x,
+                          child: AppIcon(
+                            const KubaiLineIcon(KubaiLineIcons.x),
                             size: 14,
                             color: tokens.inkMuted,
                           ),
@@ -315,7 +316,11 @@ class _RouteResultRow extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(LucideIcons.chevronRight, size: 16, color: tokens.inkMuted),
+              KubaiLineIcon(
+                KubaiLineIcons.chevronRight,
+                size: 16,
+                color: tokens.inkMuted,
+              ),
             ],
           ),
         ),
