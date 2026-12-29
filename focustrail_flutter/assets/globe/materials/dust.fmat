@@ -1,0 +1,48 @@
+material {
+  name: "DustCinematic",
+  shading_model: unlit,
+  blending: alpha,
+  culling: none,
+  depth_write: false,
+  depth_test: less_equal,
+  render_order: 4,
+  parameters: [
+    { name: "time", type: float, default: 0.0 },
+    { name: "color_dust", type: vec3, default: [0.58, 0.67, 0.79] },
+    { name: "color_accent", type: vec3, default: [0.80, 0.72, 0.58] },
+    { name: "twilight_warm", type: vec3, default: [0.89, 0.29, 0.06] },
+    { name: "ring_density", type: float, default: 1.0 },
+    { name: "layer_fade", type: float, default: 1.0 },
+    { name: "sun_dir", type: vec3, default: [0.0, 0.0, 1.0] },
+  ],
+}
+
+fragment {
+  precision highp float;
+
+  // 参考 shaders.ts:1281-1418 createKeplerianDustBelt：点精灵（gl_PointSize +
+  // gl_PointCoord）。这里用引擎原生 BillboardGeometry 承载同样的点语义：
+  // 顶点色 r/g/b = 色温 tint，a = 闪烁相位（0..1），尺寸与中心由实例数据给出。
+  void Surface(inout MaterialInputs material) {
+    vec2 p = GetUV0() - vec2(0.5);
+    float d = length(p);
+    if (d > 0.5) discard;
+
+    vec4 tint = GetVertexColor();
+    float glow = smoothstep(0.5, 0.04, d);
+    vec3 col = mix(material_params.color_dust, material_params.color_accent,
+                   smoothstep(0.55, 0.96, tint.r));
+    col = mix(col, material_params.twilight_warm, tint.b * 0.35);
+
+    float phase = tint.a * 6.2831853;
+    float twinkle =
+        0.48 + 0.52 * (0.5 + 0.5 * sin(material_params.time *
+                                           (0.8 + tint.r * 0.9) +
+                                       phase));
+
+    float a = glow * twinkle * material_params.ring_density *
+        material_params.layer_fade * 0.26;
+    if (a < 0.008) discard;
+    material.base_color = vec4(col, a);
+  }
+}

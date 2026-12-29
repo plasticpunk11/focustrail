@@ -77,6 +77,23 @@ const browser = await puppeteer.launch({
 });
 
 try {
+  // 新 Chrome 配置下首个页面可能长时间停留在黑屏（B0.5/B1 已记录），
+  // 先用一个预热页把 GPU/着色器缓存热起来，避免首帧交付黑图。
+  {
+    const warmPage = await browser.newPage();
+    warmPage.setDefaultNavigationTimeout(180000);
+    let warmReady = false;
+    warmPage.on('console', (m) => {
+      if (m.text().includes('"ready":true')) warmReady = true;
+    });
+    await warmPage.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
+    await warmPage.goto(buildUrl(stateNames[0]), { waitUntil: 'domcontentloaded' });
+    const warmDeadline = Date.now() + 180000;
+    while (!warmReady && Date.now() < warmDeadline) await sleep(500);
+    await sleep(4000);
+    await warmPage.close();
+  }
+
   const page = await browser.newPage();
   page.setDefaultNavigationTimeout(180000);
   let ready = false;
@@ -110,11 +127,22 @@ try {
       if (!ready) throw new Error('SceneView did not become ready in 180s');
       await sleep(waitMs);
       const file = path.join(outDir, `${stateName}_${vp.tag}${tagSuffix ? `_${tagSuffix}` : ''}.png`);
+      let captured = false;
       for (let attempt = 0; attempt < 3; attempt++) {
         await page.screenshot({ path: file });
-        if (fs.statSync(file).size >= 20000) break;
-        await sleep(5000);
+        if (fs.statSync(file).size >= 20000) {
+          captured = true;
+          break;
+        }
+        ready = false;
+        setupError = null;
+        await page.reload({ waitUntil: 'domcontentloaded' });
+        const retryDeadline = Date.now() + 180000;
+        while (!ready && !setupError && Date.now() < retryDeadline) await sleep(500);
+        if (setupError) throw new Error(setupError);
+        await sleep(waitMs);
       }
+      if (!captured) throw new Error(`blank frame after retries: ${stateName}_${vp.tag}`);
       const info = await page.evaluate(() => ({
         canvas: Array.from(document.querySelectorAll('canvas')).map((c) => ({ w: c.width, h: c.height })),
         resources: performance.getEntriesByType('resource')

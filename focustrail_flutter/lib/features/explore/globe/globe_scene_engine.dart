@@ -1,5 +1,9 @@
+import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:typed_data';
+import 'dart:ui' show Size;
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_scene/scene.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 
@@ -9,14 +13,36 @@ import 'globe_renderer.dart' show GlobeTextureTier;
 /// 路线 C 的 `flutter_scene` 适配层：隔离引擎 API，负责场景构建、材质参数、
 /// 时间推进与资源生命周期。`ExploreMapShell` 只通过本类与 `SceneView` 交互。
 ///
-/// B1 范围：地球/太阳/晨昏线 + 色彩管线（ACES 1.06 / 参考调色 / DPR 上限 2）
-/// + 深空/云/大气/极光/环的最小完整场景；B2–B4 再逐层精修。
+/// B1：地球/太阳/晨昏线 + 色彩管线（ACES 1.06 / 参考调色 / DPR 上限 2）。
+/// B2：极光/云/双壳大气参考移植。
+/// B3：行星带/尘粒/3 条发丝引导线、4200 星场、4 条流星、NE 50m 国界/海岸。
 class GlobeSceneEngine {
   GlobeSceneEngine();
 
   final Scene scene = Scene();
   final List<FmatMaterial> _timeMaterials = <FmatMaterial>[];
+  final List<FmatMaterial> _sunMaterials = <FmatMaterial>[];
+  final List<FmatMaterial> _lightingMaterials = <FmatMaterial>[];
   final List<Node> _auroraNodes = <Node>[];
+  final List<Node> _guideNodes = <Node>[];
+  final List<_MeteorEntry> _meteors = <_MeteorEntry>[];
+
+  FmatMaterial? _earthMat;
+  FmatMaterial? _cloudMat;
+  FmatMaterial? _spaceMat;
+  FmatMaterial? _starsMat;
+  final List<FmatMaterial> _guideMats = <FmatMaterial>[];
+  final List<FmatMaterial> _meteorMats = <FmatMaterial>[];
+
+  Node? _spaceNode;
+  Node? _cloudNode;
+  Node? _ringNode;
+  Node? _dustNode;
+  Node? _starNode;
+  Node? _borderNode;
+  Node? _coastNode;
+  BillboardGeometry? _dustGeometry;
+  final List<_DustSeed> _dustSeeds = <_DustSeed>[];
 
   bool _loaded = false;
   Object? _error;
@@ -26,9 +52,18 @@ class GlobeSceneEngine {
   bool _showRings = true;
   bool _showSpace = true;
   bool _showBloom = true;
+  bool _showStars = true;
+  bool _showMeteors = true;
+  bool _showBorders = true;
+  bool _showDust = true;
+  double _pixelScale = 0.0008;
+  double _lastDustTime = -1.0;
+  Vec3? _lastSun;
 
   bool get loaded => _loaded;
   Object? get error => _error;
+
+  bool get _isNightActive => _lightingMode != GlobeLightingMode.day;
 
   static vm.Vector3 _linear(String hex) {
     final int v = int.parse(hex.substring(1), radix: 16);
@@ -57,6 +92,10 @@ class GlobeSceneEngine {
     bool showRings = true,
     bool showSpace = true,
     bool showBloom = true,
+    bool showStars = true,
+    bool showMeteors = true,
+    bool showBorders = true,
+    bool showDust = true,
     GlobeCamera camera = const GlobeCamera(),
   }) async {
     _lightingMode = lightingMode;
@@ -65,6 +104,10 @@ class GlobeSceneEngine {
     _showRings = showRings;
     _showSpace = showSpace;
     _showBloom = showBloom;
+    _showStars = showStars;
+    _showMeteors = showMeteors;
+    _showBorders = showBorders;
+    _showDust = showDust;
     try {
       await Scene.initializeStaticResources();
       final bool tier4k = tier == GlobeTextureTier.high;
@@ -76,36 +119,73 @@ class GlobeSceneEngine {
           : 'assets/globe/earth_night_2k.jpg';
 
       final results = await Future.wait<Object>([
-        loadFmatMaterial('assets/globe/materials/earth.fmat'),
-        loadFmatMaterial('assets/globe/materials/cloud.fmat'),
-        loadFmatMaterial('assets/globe/materials/atmosphere.fmat'),
-        loadFmatMaterial('assets/globe/materials/aurora.fmat'),
-        loadFmatMaterial('assets/globe/materials/ring.fmat'),
-        loadFmatMaterial('assets/globe/materials/space.fmat'),
-        loadTexture(dayPath),
-        loadTexture(nightPath),
-        loadTexture('assets/globe/earth_normal_2k.png'),
-        loadTexture('assets/globe/earth_data_2k.png'),
-        loadTexture('assets/globe/earth_dark_2k.jpg'),
+        loadFmatMaterial('assets/globe/materials/earth.fmat'), // 0
+        loadFmatMaterial('assets/globe/materials/cloud.fmat'), // 1
+        loadFmatMaterial('assets/globe/materials/atmosphere.fmat'), // 2
+        loadFmatMaterial('assets/globe/materials/atmosphere_inner.fmat'), // 3
+        loadFmatMaterial('assets/globe/materials/ring.fmat'), // 4
+        loadFmatMaterial('assets/globe/materials/space.fmat'), // 5
+        loadFmatMaterial('assets/globe/materials/stars.fmat'), // 6
+        loadFmatMaterial('assets/globe/materials/dust.fmat'), // 7
+        loadFmatMaterial('assets/globe/materials/guide.fmat'), // 8
+        loadFmatMaterial('assets/globe/materials/guide.fmat'), // 9
+        loadFmatMaterial('assets/globe/materials/guide.fmat'), // 10
+        loadFmatMaterial('assets/globe/materials/meteor.fmat'), // 11
+        loadFmatMaterial('assets/globe/materials/meteor.fmat'), // 12
+        loadFmatMaterial('assets/globe/materials/meteor.fmat'), // 13
+        loadFmatMaterial('assets/globe/materials/meteor.fmat'), // 14
+        loadFmatMaterial('assets/globe/materials/border.fmat'), // 15
+        loadFmatMaterial('assets/globe/materials/border.fmat'), // 16
+        loadTexture(dayPath), // 17
+        loadTexture(nightPath), // 18
+        loadTexture('assets/globe/earth_normal_2k.png'), // 19
+        loadTexture('assets/globe/earth_data_2k.png'), // 20
+        loadTexture('assets/globe/earth_dark_2k.jpg'), // 21
+        rootBundle.loadString('assets/globe/starfield.json'), // 22
+        rootBundle.load('assets/globe/borders_ne50m.bin'), // 23
       ]);
       final earthMat = results[0] as FmatMaterial;
       final cloudMat = results[1] as FmatMaterial;
       final atmoMat = results[2] as FmatMaterial;
+      final atmoInnerMat = results[3] as FmatMaterial;
       final ringMat = results[4] as FmatMaterial;
       final spaceMat = results[5] as FmatMaterial;
-      final dayTex = results[6] as TextureSource;
-      final nightTex = results[7] as TextureSource;
-      final normalTex = results[8] as TextureSource;
-      final dataTex = results[9] as TextureSource;
-      final darkTex = results[10] as TextureSource;
+      final starsMat = results[6] as FmatMaterial;
+      final dustMat = results[7] as FmatMaterial;
+      final guideMats = <FmatMaterial>[
+        results[8] as FmatMaterial,
+        results[9] as FmatMaterial,
+        results[10] as FmatMaterial,
+      ];
+      final meteorMats = <FmatMaterial>[
+        results[11] as FmatMaterial,
+        results[12] as FmatMaterial,
+        results[13] as FmatMaterial,
+        results[14] as FmatMaterial,
+      ];
+      final borderMat = results[15] as FmatMaterial;
+      final coastMat = results[16] as FmatMaterial;
+      final dayTex = results[17] as TextureSource;
+      final nightTex = results[18] as TextureSource;
+      final normalTex = results[19] as TextureSource;
+      final dataTex = results[20] as TextureSource;
+      final darkTex = results[21] as TextureSource;
+      final starfieldJson = results[22] as String;
+      final borderBytes = results[23] as ByteData;
+
+      _earthMat = earthMat;
+      _cloudMat = cloudMat;
+      _spaceMat = spaceMat;
+      _starsMat = starsMat;
+      _guideMats
+        ..clear()
+        ..addAll(guideMats);
+      _meteorMats
+        ..clear()
+        ..addAll(meteorMats);
 
       final vm.Vector3 sunDir = _toVm(camera.sunDirection);
-      final double terminator = _lightingMode == GlobeLightingMode.day ? 0.0 : 1.0;
-      final double nightWeight = _lightingMode == GlobeLightingMode.night ? 1.0 : 0.0;
 
-      // 参考项目默认：style=ne2、mood=cinematic、lighting=fusion、tuning=1.0。
-      // 地球 day_map 是 NE2 等距圆柱纹理，因此使用参考 tileLayer 的 NE2 覆盖值
-      // （sat 1.55 / con 1.55 / bri 0.88 / pivot 0.78 / replaceWhiteOcean=true）。
       earthMat.parameters
         ..setTextureSource('day_map', dayTex)
         ..setTextureSource('night_map', nightTex)
@@ -114,10 +194,6 @@ class GlobeSceneEngine {
         ..setTextureSource('dark_map', darkTex)
         ..setVec3('sun_dir', sunDir)
         ..setFloat('time', 0)
-        ..setFloat('terminator_enabled', terminator)
-        ..setFloat('night_weight', nightWeight)
-        ..setFloat('clouds_enabled', _showClouds ? 1 : 0)
-        ..setFloat('aurora_enabled', _showAurora ? 1 : 0)
         ..setFloat('exposure', 1.0)
         ..setVec3('night_ocean', _linear('#02060e'))
         ..setVec3('night_land', _linear('#080e1a'))
@@ -153,13 +229,9 @@ class GlobeSceneEngine {
 
       cloudMat.parameters
         ..setTextureSource('night_map', nightTex)
-        ..setTextureSource('data_map', dataTex)
         ..setVec3('sun_dir', sunDir)
         ..setFloat('time', 0)
         ..setFloat('opacity', 0.25)
-        ..setFloat('aurora_enabled', _showAurora ? 1 : 0)
-        ..setFloat('terminator_enabled', terminator)
-        ..setFloat('night_weight', nightWeight)
         ..setVec3('cloud_day', _linear('#ffffff'))
         ..setVec3('cloud_shadow', _linear('#c9d7e3'))
         ..setVec3('cloud_twilight', _linear('#f59c6c'))
@@ -178,17 +250,22 @@ class GlobeSceneEngine {
         ..setVec3('atmo_inner', _linear('#63d6ff'))
         ..setVec3('atmo_outer', _linear('#2d7cd6'))
         ..setVec3('atmo_twilight', _linear('#ea804e'))
-        ..setFloat('strength', 0.72)
-        ..setFloat('night_weight', nightWeight);
+        ..setFloat('strength', 0.72);
+
+      atmoInnerMat.parameters
+        ..setVec3('sun_dir', sunDir)
+        ..setVec3('atmo_inner', _linear('#63d6ff'))
+        ..setVec3('atmo_twilight', _linear('#ea804e'))
+        ..setVec3('twilight_rose', _linear('#c85b74'))
+        ..setFloat('strength', 0.72);
 
       ringMat.parameters
         ..setVec3('sun_dir', sunDir)
         ..setFloat('time', 0)
         ..setFloat('opacity', 0.22)
         ..setFloat('ring_density', 1.0)
+        ..setFloat('layer_fade', 1.0)
         ..setFloat('planet_radius', 1.0)
-        ..setFloat('terminator_enabled', terminator)
-        ..setFloat('night_weight', nightWeight)
         ..setVec3('inner_color', _linear('#9ab0c4'))
         ..setVec3('outer_color', _linear('#768ea6'))
         ..setVec3('accent_color', _linear('#e8dcc8'))
@@ -196,7 +273,6 @@ class GlobeSceneEngine {
 
       spaceMat.parameters
         ..setVec3('sun_dir', sunDir)
-        ..setFloat('night_weight', nightWeight)
         ..setFloat('exposure', 1.0)
         ..setVec3('bg', _linear('#040811'))
         ..setVec3('tint_a', _linear('#0b182c'))
@@ -206,88 +282,266 @@ class GlobeSceneEngine {
         ..setVec3('sun_glow_color', _linear('#fff1d4'))
         ..setFloat('sun_glow_strength', 0.65);
 
-      _timeMaterials
-        ..add(earthMat)
-        ..add(cloudMat)
-        ..add(ringMat);
+      starsMat.parameters
+        ..setFloat('time', 0)
+        ..setFloat('global_opacity', 0.96)
+        ..setFloat('spike_boost', 0.92)
+        ..setFloat('pixel_scale', _pixelScale);
 
-      if (_showSpace) {
-        scene.add(Node(
-          name: 'space',
-          mesh: Mesh(SphereGeometry(radius: 50, segments: 48, rings: 24), spaceMat),
-        ));
+      dustMat.parameters
+        ..setVec3('sun_dir', sunDir)
+        ..setFloat('time', 0)
+        ..setVec3('color_dust', _linear('#c9d7e6'))
+        ..setVec3('color_accent', _linear('#e8dcc8'))
+        ..setVec3('twilight_warm', _linear('#f29248'))
+        ..setFloat('ring_density', 1.0)
+        ..setFloat('layer_fade', 1.0);
+
+      const List<List<double>> guideSpecs = <List<double>>[
+        <double>[1.23, 0.0030, 0.08, 0.0],
+        <double>[1.66, 0.0026, 0.08 * 0.78, 40.0],
+        <double>[1.80, 0.0022, 0.08 * 0.42, 0.0],
+      ];
+      for (int i = 0; i < guideMats.length; i++) {
+        final List<double> g = guideSpecs[i];
+        guideMats[i].parameters
+          ..setVec3('color', _linear('#c2d3e2'))
+          ..setVec3('accent', _linear('#e8dcc8'))
+          ..setFloat('opacity', g[2])
+          ..setFloat('layer_fade', 1.0)
+          ..setFloat('ring_density', 1.0)
+          ..setFloat('dash_count', g[3])
+          ..setVec3('sun_dir', sunDir)
+          ..setFloat('planet_radius', 1.0)
+          ..setFloat('time', 0);
       }
+
+      borderMat.parameters
+        // 参考 vectorBorders：borders #ffffff 0.32 / coasts #dff2ff 0.14，
+        // 硬件 1px 线；本实现用带宽四边形，宽度与不透明度按 1px 视觉等效收敛。
+        ..setVec3('color', _linear('#ffffff'))
+        ..setFloat('opacity', 0.30);
+      coastMat.parameters
+        ..setVec3('color', _linear('#dff2ff'))
+        ..setFloat('opacity', 0.14);
+
+      _timeMaterials
+        ..clear()
+        ..addAll(<FmatMaterial>[
+          earthMat,
+          cloudMat,
+          ringMat,
+          ...guideMats,
+          dustMat,
+          starsMat,
+        ]);
+      _sunMaterials
+        ..clear()
+        ..addAll(<FmatMaterial>[
+          earthMat,
+          cloudMat,
+          atmoMat,
+          atmoInnerMat,
+          ringMat,
+          spaceMat,
+          ...guideMats,
+          dustMat,
+        ]);
+      _lightingMaterials
+        ..clear()
+        ..addAll(<FmatMaterial>[
+          earthMat,
+          cloudMat,
+          atmoMat,
+          atmoInnerMat,
+          ringMat,
+          ...guideMats,
+        ]);
+      _auroraNodes.clear();
+      _guideNodes.clear();
+      _meteors.clear();
+
+      _spaceNode = Node(
+        name: 'space',
+        mesh: Mesh(
+          SphereGeometry(radius: 68, segments: 40, rings: 28),
+          spaceMat,
+        ),
+      );
+      scene.add(_spaceNode!);
       scene.add(Node(
         name: 'earth',
         mesh: Mesh(SphereGeometry(radius: 1.0, segments: 128, rings: 96), earthMat),
       ));
-      if (_showClouds) {
-        scene.add(Node(
-          name: 'clouds',
-          mesh: Mesh(SphereGeometry(radius: 1.016, segments: 96, rings: 64), cloudMat),
-        ));
-      }
+      _cloudNode = Node(
+        name: 'clouds',
+        mesh: Mesh(SphereGeometry(radius: 1.016, segments: 96, rings: 64), cloudMat),
+      );
+      scene.add(_cloudNode!);
+      scene.add(Node(
+        name: 'atmosphere_inner',
+        mesh: Mesh(SphereGeometry(radius: 1.012, segments: 84, rings: 60), atmoInnerMat),
+      ));
       scene.add(Node(
         name: 'atmosphere',
         mesh: Mesh(SphereGeometry(radius: 1.15, segments: 76, rings: 52), atmoMat),
       ));
-      if (_showRings) {
-        scene.add(Node(
-          name: 'ring',
-          localTransform: _eulerXyz(0.26, 0.14, -0.34),
-          mesh: Mesh(_buildRingGeometry(1.24, 1.62, 240, 2), ringMat),
-        ));
-      }
-      if (_showAurora) {
-        const List<List<double>> curtains = <List<double>>[
-          <double>[70.0, 0.165, 0.048, 0.4],
-          <double>[66.8, 0.135, 0.056, 2.3],
-          <double>[63.6, 0.105, 0.042, 4.1],
-          <double>[-69.5, 0.155, 0.046, 1.7],
-          <double>[-66.0, 0.125, 0.052, 3.6],
-          <double>[-63.0, 0.095, 0.038, 5.5],
-        ];
-        final vm.Matrix4 auroraTilt = _eulerXyz(0.09, 0.0, 0.20);
-        for (int i = 0; i < curtains.length; i++) {
-          final List<double> c = curtains[i];
-          final FmatMaterial mat =
-              await loadFmatMaterial('assets/globe/materials/aurora.fmat');
-          mat.parameters
-            ..setFloat('time', 0)
-            ..setFloat('seed', c[3])
-            ..setFloat('opacity', 1.12)
-            ..setFloat('terminator_enabled', terminator)
-            ..setFloat('night_weight', nightWeight)
-            ..setVec3('sun_dir', sunDir)
-            ..setVec3('color_edge', _linear('#9e54ff'))
-            ..setVec3('color_low', _linear('#23f0ad'))
-            ..setVec3('color_mid', _linear('#2dc8ff'))
-            ..setVec3('color_high', _linear('#e04878'));
-          _timeMaterials.add(mat);
-          final Node node = Node(
-            name: 'aurora_$i',
-            localTransform: auroraTilt.clone(),
-            mesh: Mesh(_buildAuroraGeometry(c[0], c[1], c[2], c[3]), mat),
-          );
-          _auroraNodes.add(node);
-          scene.add(node);
-        }
+
+      // B3 行星带：环带 + 720 尘粒 + 3 条发丝引导线共用参考 orbitGroup 朝向。
+      final Node orbitGroup = Node(
+        name: 'orbit',
+        localTransform: _eulerXyz(0.26, 0.14, -0.34),
+      );
+      scene.add(orbitGroup);
+
+      _ringNode = Node(
+        name: 'ring',
+        mesh: Mesh(_buildRingGeometry(1.24, 1.62, 240, 2), ringMat),
+      );
+      orbitGroup.add(_ringNode!);
+
+      // 参考用 THREE.Points + gl_PointSize 绘制 720 尘粒；scene3d 的点语义
+      // 图元是 BillboardGeometry（顶点四边形 + 实例中心/尺寸/颜色），
+      // 与 gl_PointCoord 等价，且自带按实例中心计算的包围盒。
+      //
+      // TODO(globe-b3): 实测该路径与 InstancedMesh+instance_attributes 路径
+      // 都不产生像素（nodust 与基准帧逐字节相同），组件已挂载、实例数为 720；
+      // 下一步在 B4/B6 用「预烘 720 个小面片 Mesh + 顶点色」绕开 scene3d 的
+      // 图元路径，或在 `FLUTTER_SCENE_PROFILE` 下比对 draw call。详见
+      // docs/globe-baseline/b3/report.md。
+      _dustNode = Node(
+        name: 'dust',
+        mesh: Mesh(_buildDustGeometry(dustMat), dustMat),
+      )..frustumCulled = false;
+      orbitGroup.add(_dustNode!);
+
+      for (int i = 0; i < guideMats.length; i++) {
+        final List<double> g = guideSpecs[i];
+        final Node guide = Node(
+          name: 'guide_$i',
+          localTransform: i == 2 ? _eulerXyz(0.14, -0.3, 0.16) : null,
+          mesh: Mesh(
+            _buildRingGeometry(g[0] - g[1] * 0.5, g[0] + g[1] * 0.5, 220, 1),
+            guideMats[i],
+          ),
+        );
+        _guideNodes.add(guide);
+        orbitGroup.add(guide);
       }
 
-      // 参考口径：ACESFilmicToneMapping + toneMappingExposure 1.06。
-      // scene3d 的 ACES 与 Three.js 0.188 同源（shader 内 exposure / 0.6）。
-      scene.environmentSettings = EnvironmentSettings(
-        toneMapping: ToneMappingMode.aces,
-        exposure: 1.06,
-        bloomEnabled: _showBloom,
-        bloomThreshold: 0.90,
-        bloomIntensity: 0.17,
-        bloomScatter: 0.58,
-        vignetteEnabled: true,
-        vignetteIntensity: 0.18,
-        vignetteRadius: 0.75,
-        vignetteSmoothness: 0.5,
+      const List<List<double>> curtains = <List<double>>[
+        <double>[70.0, 0.165, 0.048, 0.4],
+        <double>[66.8, 0.135, 0.056, 2.3],
+        <double>[63.6, 0.105, 0.042, 4.1],
+        <double>[-69.5, 0.155, 0.046, 1.7],
+        <double>[-66.0, 0.125, 0.052, 3.6],
+        <double>[-63.0, 0.095, 0.038, 5.5],
+      ];
+      final vm.Matrix4 auroraTilt = _eulerXyz(0.09, 0.0, 0.20);
+      for (int i = 0; i < curtains.length; i++) {
+        final List<double> c = curtains[i];
+        final FmatMaterial mat =
+            await loadFmatMaterial('assets/globe/materials/aurora.fmat');
+        mat.parameters
+          ..setFloat('time', 0)
+          ..setFloat('seed', c[3])
+          ..setFloat('opacity', 1.12)
+          ..setFloat('aurora_boost', 1.0)
+          ..setFloat('layer_fade', 1.0)
+          ..setVec3('sun_dir', sunDir)
+          ..setVec3('color_edge', _linear('#9e54ff'))
+          ..setVec3('color_low', _linear('#23f0ad'))
+          ..setVec3('color_mid', _linear('#2dc8ff'))
+          ..setVec3('color_high', _linear('#e04878'));
+        _timeMaterials.add(mat);
+        _sunMaterials.add(mat);
+        _lightingMaterials.add(mat);
+        final Node node = Node(
+          name: 'aurora_$i',
+          localTransform: auroraTilt.clone(),
+          mesh: Mesh(_buildAuroraGeometry(c[0], c[1], c[2], c[3]), mat),
+        );
+        _auroraNodes.add(node);
+        scene.add(node);
+      }
+
+      // B3 星场：4200 星实例化（44% 银道聚集 + 65 hero Airy 四芒）。
+      _starNode = Node(name: 'stars')..frustumCulled = false;
+      final InstancedMesh starsMesh = InstancedMesh(
+        geometry: _buildBillboardQuad(),
+        material: starsMat,
+        sortTransparentInstances: false,
       );
+      _fillStarInstances(starsMesh, starfieldJson);
+      _starNode!.addComponent(InstancedMeshComponent(starsMesh));
+      scene.add(_starNode!);
+
+      // B3 流星：4 条偶发回收光带。
+      const List<List<double>> meteorPresets = <List<double>>[
+        <double>[-18, 12, -26, 0.86, -0.45, 0.14, 11.5, 1.5, 19],
+        <double>[16, 14, -29, -0.82, -0.51, 0.18, 15.0, 6.2, 22],
+        <double>[-12, -6, -24, 0.91, 0.31, -0.10, 18.5, 10.4, 17],
+        <double>[20, 4, -27, -0.88, -0.34, 0.22, 21.0, 3.9, 24],
+      ];
+      final MeshGeometry meteorQuad = _buildMeteorQuad();
+      for (int i = 0; i < meteorPresets.length; i++) {
+        final List<double> p = meteorPresets[i];
+        final vm.Vector3 start = vm.Vector3(p[0], p[1], p[2]);
+        final vm.Vector3 dir = vm.Vector3(p[3], p[4], p[5]).normalized();
+        final FmatMaterial mat = meteorMats[i];
+        mat.parameters
+          ..setFloat('alpha', 0.0)
+          ..setVec3('color', _linear('#eaf4ff'));
+        final Node node = Node(
+          name: 'meteor_$i',
+          mesh: Mesh(meteorQuad, mat),
+        );
+        node.visible = false;
+        scene.add(node);
+        _meteors.add(_MeteorEntry(
+          node: node,
+          mat: mat,
+          start: start,
+          dir: dir,
+          quaternion: vm.Quaternion.fromTwoVectors(
+            vm.Vector3(1, 0, 0),
+            dir,
+          ),
+          period: p[6],
+          offset: p[7],
+          speed: p[8],
+        ));
+      }
+
+      // B3 国界/海岸：NE 50m GPU 线段带（台湾仅海岸线，见 bake_globe_borders.py）。
+      final _BorderSegments segments = _decodeBorderSegments(borderBytes);
+      _coastNode = Node(
+        name: 'coastlines',
+        mesh: Mesh(
+          LineSegmentsGeometry(
+            LineSegmentData(positions: segments.coasts),
+            width: 0.0018,
+          ),
+          coastMat,
+        ),
+      );
+      scene.add(_coastNode!);
+      _borderNode = Node(
+        name: 'borders',
+        mesh: Mesh(
+          LineSegmentsGeometry(
+            LineSegmentData(positions: segments.borders),
+            width: 0.0022,
+          ),
+          borderMat,
+        ),
+      );
+      scene.add(_borderNode!);
+
+      _applySun(camera.sunDirection);
+      _applyLighting();
+      _applyState();
+      _applyEnvironment();
       scene.antiAliasingMode = AntiAliasingMode.fxaa;
       _loaded = true;
     } catch (e) {
@@ -296,10 +550,147 @@ class GlobeSceneEngine {
     }
   }
 
-  /// 每帧推进时间 uniform 与极光自转（参考 `auroraSpinGroup.rotation.y = t * 0.020`）。
+  void _applyEnvironment() {
+    // 参考口径：ACESFilmicToneMapping + toneMappingExposure 1.06。
+    // scene3d 的 ACES 与 Three.js 0.188 同源（shader 内 exposure / 0.6）。
+    scene.environmentSettings = EnvironmentSettings(
+      toneMapping: ToneMappingMode.aces,
+      exposure: 1.06,
+      bloomEnabled: _showBloom,
+      bloomThreshold: 0.90,
+      bloomIntensity: 0.17,
+      bloomScatter: 0.58,
+      vignetteEnabled: true,
+      vignetteIntensity: 0.18,
+      vignetteRadius: 0.75,
+      vignetteSmoothness: 0.5,
+    );
+  }
+
+  void _applySun(Vec3 sun) {
+    final Vec3 normalized = sun.normalized();
+    final Vec3? last = _lastSun;
+    if (last != null &&
+        (last.x - normalized.x).abs() < 1e-6 &&
+        (last.y - normalized.y).abs() < 1e-6 &&
+        (last.z - normalized.z).abs() < 1e-6) {
+      return;
+    }
+    _lastSun = normalized;
+    final vm.Vector3 value = _toVm(normalized);
+    for (final FmatMaterial m in _sunMaterials) {
+      m.parameters.setVec3('sun_dir', value);
+    }
+  }
+
+  void _applyLighting() {
+    final double terminator =
+        _lightingMode == GlobeLightingMode.day ? 0.0 : 1.0;
+    final double nightWeight =
+        _lightingMode == GlobeLightingMode.night ? 1.0 : 0.0;
+    for (final FmatMaterial m in _lightingMaterials) {
+      m.parameters
+        ..setFloat('terminator_enabled', terminator)
+        ..setFloat('night_weight', nightWeight);
+    }
+    _spaceMat?.parameters.setFloat('night_weight', nightWeight);
+    _starsMat?.parameters.setFloat(
+      'global_opacity',
+      _isNightActive ? 0.96 : 0.48,
+    );
+  }
+
+  void _applyState() {
+    final FmatMaterial? earthMat = _earthMat;
+    if (earthMat != null) {
+      earthMat.parameters
+        ..setFloat('clouds_enabled', _showClouds ? 1 : 0)
+        ..setFloat('aurora_enabled', _showAurora ? 1 : 0);
+    }
+    _cloudMat?.parameters.setFloat('aurora_enabled', _showAurora ? 1 : 0);
+    _cloudNode?.visible = _showClouds;
+    _spaceNode?.visible = _showSpace;
+    _starNode?.visible = _showStars;
+    _ringNode?.visible = _showRings;
+    for (final Node n in _guideNodes) {
+      n.visible = _showRings;
+    }
+    _dustNode?.visible = _showDust;
+    _borderNode?.visible = _showBorders;
+    _coastNode?.visible = _showBorders;
+    for (final Node n in _auroraNodes) {
+      n.visible = _showAurora;
+    }
+    _starsMat?.parameters.setFloat(
+      'global_opacity',
+      _isNightActive ? 0.96 : 0.48,
+    );
+    if (!_showMeteors) {
+      for (final _MeteorEntry e in _meteors) {
+        e.node.visible = false;
+      }
+    }
+  }
+
+  void setLightingMode(GlobeLightingMode mode) {
+    if (_lightingMode == mode) return;
+    _lightingMode = mode;
+    _applyLighting();
+    _applyState();
+  }
+
+  void setBloom(bool enabled) {
+    if (_showBloom == enabled) return;
+    _showBloom = enabled;
+    _applyEnvironment();
+  }
+
+  void setLayerVisibility({
+    bool? clouds,
+    bool? aurora,
+    bool? rings,
+    bool? space,
+    bool? stars,
+    bool? meteors,
+    bool? borders,
+    bool? dust,
+  }) {
+    if (clouds != null) _showClouds = clouds;
+    if (aurora != null) _showAurora = aurora;
+    if (rings != null) _showRings = rings;
+    if (space != null) _showSpace = space;
+    if (stars != null) _showStars = stars;
+    if (meteors != null) _showMeteors = meteors;
+    if (borders != null) _showBorders = borders;
+    if (dust != null) _showDust = dust;
+    _applyState();
+  }
+
+  void setSunDirection(Vec3 sun) {
+    if (!_loaded) return;
+    _applySun(sun);
+  }
+
+  void setViewport(Size size, double fovDegrees) {
+    if (size.height <= 0) return;
+    final double scale =
+        2.0 * math.tan(fovDegrees * math.pi / 360.0) / size.height;
+    if ((scale - _pixelScale).abs() < 1e-9) return;
+    _pixelScale = scale;
+    _starsMat?.parameters.setFloat('pixel_scale', scale);
+  }
+
+  /// 每帧推进时间 uniform、星场自转、极光自转与流星位置/透明度。
   void updateTime(double t) {
     for (final FmatMaterial m in _timeMaterials) {
       m.parameters.setFloat('time', t);
+    }
+    if ((t - _lastDustTime).abs() > 0.0005) {
+      _lastDustTime = t;
+      _advanceDust(t);
+    }
+    if (_starNode != null) {
+      _starNode!.localTransform = vm.Matrix4.rotationY(t * 0.0022);
     }
     if (_auroraNodes.isNotEmpty) {
       final vm.Matrix4 spin = vm.Matrix4.rotationY(t * 0.020);
@@ -307,6 +698,31 @@ class GlobeSceneEngine {
       for (final Node n in _auroraNodes) {
         n.localTransform = m.clone();
       }
+    }
+    final double meteorOpacity = _showMeteors
+        ? 0.72 * (_isNightActive ? 1.0 : 0.35)
+        : 0.0;
+    for (final _MeteorEntry e in _meteors) {
+      if (meteorOpacity < 0.02) {
+        e.node.visible = false;
+        continue;
+      }
+      final double phase = (t + e.offset) % e.period;
+      const double activeDur = 1.15;
+      if (phase > activeDur) {
+        e.node.visible = false;
+        continue;
+      }
+      final double u = phase / activeDur;
+      final double env = math.sin(u * math.pi);
+      final vm.Vector3 pos = e.start + e.dir * (u * e.speed);
+      e.node.visible = true;
+      e.node.localTransform = vm.Matrix4.compose(
+        pos,
+        e.quaternion,
+        vm.Vector3.all(1.0),
+      );
+      e.mat.parameters.setFloat('alpha', env * env * meteorOpacity * 0.85);
     }
   }
 
@@ -324,9 +740,252 @@ class GlobeSceneEngine {
 
   void dispose() {
     _timeMaterials.clear();
+    _sunMaterials.clear();
+    _lightingMaterials.clear();
     _auroraNodes.clear();
+    _guideNodes.clear();
+    _guideMats.clear();
+    _meteorMats.clear();
+    _meteors.clear();
     scene.dispose();
   }
+
+  void _fillStarInstances(InstancedMesh mesh, String starfieldJson) {
+    final Map<String, dynamic> json =
+        jsonDecode(starfieldJson) as Map<String, dynamic>;
+    final List<dynamic> rawColors = json['colors'] as List<dynamic>;
+    final List<vm.Vector3> colors = <vm.Vector3>[
+      for (final dynamic c in rawColors) _linear(c as String),
+    ];
+    final List<dynamic> stars = json['stars'] as List<dynamic>;
+    final vm.Matrix4 identity = vm.Matrix4.identity();
+    final Float32List packed = Float32List(7);
+    for (int i = 0; i < stars.length; i++) {
+      final List<dynamic> s = stars[i] as List<dynamic>;
+      final double dx = (s[0] as num).toDouble();
+      final double dy = (s[1] as num).toDouble();
+      final double dz = (s[2] as num).toDouble();
+      final double size = (s[3] as num).toDouble();
+      final int colorIndex = (s[4] as num).toInt().clamp(0, colors.length - 1);
+      final double phase = (s[5] as num).toDouble();
+      final double spike = (s[6] as num).toInt() == 1 ? 1.0 : 0.0;
+      final vm.Vector3 color = colors[colorIndex];
+      mesh.addInstance(
+        identity,
+        color: vm.Vector4(color.x, color.y, color.z, 1.0),
+      );
+      packed[0] = dx * 40.0;
+      packed[1] = dy * 40.0;
+      packed[2] = dz * 40.0;
+      packed[3] = 0.0;
+      packed[4] = size;
+      packed[5] = phase;
+      packed[6] = spike;
+      mesh.setInstanceAttributes(i, packed);
+    }
+  }
+
+  /// 参考 `createKeplerianDustBelt`：720 颗点精灵，开普勒差速、地球本影、
+  /// 闪烁。点尺寸按参考 `gl_PointSize = aSize * 4.6 / depth` 换算成世界尺寸
+  /// （默认视角 depth≈4 → `size * 0.0033` 世界单位 ≈ 0.8–3 px）。
+  BillboardGeometry _buildDustGeometry(FmatMaterial mat) {
+    const int count = 720;
+    const double innerRadius = 1.24;
+    const double outerRadius = 1.66;
+    int s = 419931;
+    double rand() {
+      s = (s * 16807) % 2147483647;
+      return (s - 1) / 2147483646;
+    }
+
+    final BillboardGeometry geo = BillboardGeometry(capacity: count);
+    _dustSeeds.clear();
+    for (int i = 0; i < count; i++) {
+      double t = rand();
+      if (t > 0.59 && t < 0.67) {
+        t = t < 0.63 ? 0.54 - rand() * 0.18 : 0.70 + rand() * 0.16;
+      }
+      final _DustSeed seed = _DustSeed(
+        radius: innerRadius + t * (outerRadius - innerRadius),
+        angle: rand() * math.pi * 2,
+        height: (rand() - 0.5) *
+            (0.012 + t * 0.022) *
+            (rand() > 0.25 ? 0.6 : 1.0),
+        size: 0.72 + math.pow(rand(), 4.2) * 1.85,
+        phase: rand(),
+        tint: rand(),
+      );
+      _dustSeeds.add(seed);
+      geo.setInstance(
+        i,
+        center: seed.centerAt(0),
+        width: seed.size * 0.0033,
+        height: seed.size * 0.0033,
+        color: vm.Vector4(seed.tint, seed.tint, 0.0, seed.phase),
+      );
+    }
+    geo.commit(count);
+    _dustGeometry = geo;
+    return geo;
+  }
+
+  /// 开普勒差速漂移：参考 `omega = 0.032 / radius^1.5`，逐实例重写中心。
+  void _advanceDust(double t) {
+    final BillboardGeometry? geo = _dustGeometry;
+    if (geo == null) return;
+    for (int i = 0; i < _dustSeeds.length; i++) {
+      final _DustSeed seed = _dustSeeds[i];
+      geo.setInstance(
+        i,
+        center: seed.centerAt(t),
+        width: seed.size * 0.0033,
+        height: seed.size * 0.0033,
+        color: vm.Vector4(seed.tint, seed.tint, 0.0, seed.phase),
+      );
+    }
+    geo.commit(_dustSeeds.length);
+  }
+}
+
+/// 单颗尘粒的确定性参数（参考 createKeplerianDustBelt）。
+class _DustSeed {
+  const _DustSeed({
+    required this.radius,
+    required this.angle,
+    required this.height,
+    required this.size,
+    required this.phase,
+    required this.tint,
+  });
+
+  final double radius;
+  final double angle;
+  final double height;
+  final double size;
+  final double phase;
+  final double tint;
+
+  vm.Vector3 centerAt(double t) {
+    final double omega = 0.032 / math.pow(math.max(radius, 0.5), 1.5);
+    final double theta = angle + t * omega;
+    return vm.Vector3(
+      math.cos(theta) * radius,
+      height,
+      math.sin(theta) * radius,
+    );
+  }
+}
+
+class _MeteorEntry {
+  _MeteorEntry({
+    required this.node,
+    required this.mat,
+    required this.start,
+    required this.dir,
+    required this.quaternion,
+    required this.period,
+    required this.offset,
+    required this.speed,
+  });
+
+  final Node node;
+  final FmatMaterial mat;
+  final vm.Vector3 start;
+  final vm.Vector3 dir;
+  final vm.Quaternion quaternion;
+  final double period;
+  final double offset;
+  final double speed;
+}
+
+class _BorderSegments {
+  const _BorderSegments(this.borders, this.coasts);
+  final Float32List borders;
+  final Float32List coasts;
+}
+
+_BorderSegments _decodeBorderSegments(ByteData data) {
+  final Uint8List bytes =
+      data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+  final ByteData view = ByteData.sublistView(bytes);
+  if (String.fromCharCodes(bytes.sublist(0, 4)) != 'FTB1') {
+    throw const FormatException('borders asset: bad magic');
+  }
+  final int version = view.getUint16(4, Endian.little);
+  if (version != 1) {
+    throw FormatException('borders asset: unsupported version $version');
+  }
+  final int borderCount = view.getUint32(8, Endian.little);
+  final int coastCount = view.getUint32(12, Endian.little);
+  int offset = 16;
+
+  Float32List readSegments(int count, double radius) {
+    final List<double> out = <double>[];
+    for (int i = 0; i < count; i++) {
+      final int points = view.getUint32(offset, Endian.little);
+      offset += 4;
+      double prevX = 0, prevY = 0, prevZ = 0;
+      for (int p = 0; p < points; p++) {
+        final int lonQ = view.getUint16(offset, Endian.little);
+        final int latQ = view.getUint16(offset + 2, Endian.little);
+        offset += 4;
+        final double lon = lonQ / 65535.0 * 360.0 - 180.0;
+        final double lat = latQ / 65535.0 * 180.0 - 90.0;
+        final double phi = (90.0 - lat) * math.pi / 180.0;
+        final double theta = (lon + 180.0) * math.pi / 180.0;
+        final double x = -radius * math.sin(phi) * math.cos(theta);
+        final double y = radius * math.cos(phi);
+        final double z = radius * math.sin(phi) * math.sin(theta);
+        if (p > 0) {
+          out
+            ..add(prevX)
+            ..add(prevY)
+            ..add(prevZ)
+            ..add(x)
+            ..add(y)
+            ..add(z);
+        }
+        prevX = x;
+        prevY = y;
+        prevZ = z;
+      }
+    }
+    return Float32List.fromList(out);
+  }
+
+  final Float32List borders = readSegments(borderCount, 1.0046);
+  final Float32List coasts = readSegments(coastCount, 1.0043);
+  return _BorderSegments(borders, coasts);
+}
+
+MeshGeometry _buildBillboardQuad() {
+  final GeometryBuilder builder = GeometryBuilder();
+  builder
+    ..addVertex(vm.Vector3(-0.5, -0.5, 0))
+    ..addVertex(vm.Vector3(0.5, -0.5, 0))
+    ..addVertex(vm.Vector3(0.5, 0.5, 0))
+    ..addVertex(vm.Vector3(-0.5, 0.5, 0))
+    ..addTriangle(0, 1, 2)
+    ..addTriangle(0, 2, 3);
+  return builder.build();
+}
+
+MeshGeometry _buildMeteorQuad() {
+  final GeometryBuilder builder = GeometryBuilder();
+  const double halfW = 1.4;
+  const double halfH = 0.016;
+  builder
+    ..texCoord(vm.Vector2(0, 0))
+    ..addVertex(vm.Vector3(-halfW, -halfH, 0))
+    ..texCoord(vm.Vector2(1, 0))
+    ..addVertex(vm.Vector3(halfW, -halfH, 0))
+    ..texCoord(vm.Vector2(1, 1))
+    ..addVertex(vm.Vector3(halfW, halfH, 0))
+    ..texCoord(vm.Vector2(0, 1))
+    ..addVertex(vm.Vector3(-halfW, halfH, 0))
+    ..addTriangle(0, 1, 2)
+    ..addTriangle(0, 2, 3);
+  return builder.build();
 }
 
 MeshGeometry _buildAuroraGeometry(
@@ -392,9 +1051,11 @@ MeshGeometry _buildRingGeometry(
     for (int ia = 0; ia <= segments; ia++) {
       final double u = ia / segments;
       final double angle = u * math.pi * 2;
+      // 参考 RingGeometry 先位于 XY 平面再 rotateX(-π/2)，局部位置 (cos, 0, -sin)，
+      // UV.y = atan2(y, x)/(2π)+0.5 = u + 0.5。
       builder
-        ..texCoord(vm.Vector2(rT, u))
-        ..addVertex(vm.Vector3(r * math.cos(angle), 0, r * math.sin(angle)));
+        ..texCoord(vm.Vector2(rT, u + 0.5))
+        ..addVertex(vm.Vector3(r * math.cos(angle), 0, -r * math.sin(angle)));
     }
   }
   for (int ir = 0; ir < radialSegs; ir++) {

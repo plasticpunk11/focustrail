@@ -1,0 +1,74 @@
+material {
+  name: "GuideCinematic",
+  shading_model: unlit,
+  blending: alpha,
+  culling: none,
+  depth_write: false,
+  depth_test: less_equal,
+  render_order: 4,
+  parameters: [
+    { name: "color", type: vec3, default: [0.54, 0.65, 0.76] },
+    { name: "accent", type: vec3, default: [0.80, 0.72, 0.58] },
+    { name: "opacity", type: float, default: 0.08 },
+    { name: "layer_fade", type: float, default: 1.0 },
+    { name: "ring_density", type: float, default: 1.0 },
+    { name: "dash_count", type: float, default: 0.0 },
+    { name: "sun_dir", type: vec3, default: [0.0, 0.0, 1.0] },
+    { name: "terminator_enabled", type: float, default: 1.0 },
+    { name: "night_weight", type: float, default: 0.0 },
+    { name: "planet_radius", type: float, default: 1.0 },
+    { name: "time", type: float, default: 0.0 },
+  ],
+}
+
+fragment {
+  precision highp float;
+
+  // 参考 shaders.ts:1422-1516 createHairlineOrbitRing（逐项移植）。
+  vec2 computeEarthShadow(vec3 worldPos, vec3 sunDir, float radius) {
+    vec3 L = normalize(sunDir);
+    float proj = dot(worldPos, L);
+    if (proj >= 0.0) return vec2(1.0, 0.0);
+    float distToAxis = length(worldPos - L * proj);
+    float coneExpand = (-proj) * 0.018;
+    float umbraEdge = radius * 0.965 + coneExpand * 0.4;
+    float penumbraEdge = radius * 1.075 + coneExpand;
+    float shadow = smoothstep(umbraEdge, penumbraEdge, distToAxis);
+    float lip = exp(-pow((distToAxis - (umbraEdge + penumbraEdge) * 0.5) /
+                             (radius * 0.045),
+                         2.0));
+    return vec2(shadow, lip * (1.0 - shadow * 0.65));
+  }
+
+  void Surface(inout MaterialInputs material) {
+    vec2 uv = GetUV0();
+    float line = smoothstep(0.0, 0.35, uv.x) * smoothstep(1.0, 0.65, uv.x);
+
+    float dashMask = 1.0;
+    if (material_params.dash_count > 0.5) {
+      float phase = uv.y * material_params.dash_count +
+          material_params.time * 0.008;
+      dashMask = smoothstep(0.18, 0.24, fract(phase)) *
+          smoothstep(0.92, 0.86, fract(phase));
+    } else {
+      dashMask = 0.38 +
+          0.62 * pow(sin(uv.y * 6.2831853 + 0.9) * 0.5 + 0.5, 0.72);
+    }
+
+    float sparkDist = abs(fract(uv.y - material_params.time * 0.022) - 0.5);
+    float glint = exp(-sparkDist * 75.0);
+
+    vec2 sh = computeEarthShadow(GetWorldPosition(), material_params.sun_dir,
+                                 material_params.planet_radius);
+    float effShadow = mix(
+        mix(1.0, mix(0.18, 1.0, sh.x), material_params.terminator_enabled),
+        0.72, material_params.night_weight);
+
+    vec3 col = mix(material_params.color, material_params.accent, glint * 0.65);
+    float alpha = line *
+        (dashMask * material_params.opacity + glint * material_params.opacity * 1.4) *
+        effShadow * material_params.ring_density * material_params.layer_fade;
+    if (alpha < 0.003) discard;
+    material.base_color = vec4(col, alpha);
+  }
+}

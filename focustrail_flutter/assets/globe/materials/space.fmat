@@ -92,14 +92,7 @@ fragment {
            material_params.sun_glow_strength *
            (1.0 - material_params.night_weight * 0.85);
 
-    // 最小星场：方向格点哈希，稀疏冷白星点。
-    vec3 sd = d * 170.0;
-    vec3 cell = floor(sd);
-    vec3 f = fract(sd) - 0.5;
-    float h = hash31(cell);
-    float star = smoothstep(0.9985, 1.0, h) * smoothstep(0.38, 0.0, length(f));
-    col += vec3(0.75, 0.84, 1.0) * star * 0.9;
-
+    // 星场由独立 4200 星实例化层（stars.fmat）承载，参考穹顶 shader 不含星点。
     material.base_color = vec4(max(col * (material_params.exposure / 0.6), vec3(0.0)), 1.0);
   }
 }

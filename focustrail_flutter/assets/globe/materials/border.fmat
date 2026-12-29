@@ -1,0 +1,25 @@
+material {
+  name: "BorderCinematic",
+  shading_model: unlit,
+  blending: alpha,
+  culling: none,
+  depth_write: false,
+  depth_test: less_equal,
+  render_order: 3,
+  parameters: [
+    { name: "color", type: vec3, default: [1.0, 0.99, 0.96] },
+    { name: "opacity", type: float, default: 0.34 },
+  ],
+}
+
+fragment {
+  precision highp float;
+
+  // LineSegmentsGeometry 输出标准 v_texture_coords：x 沿线段、y 跨线带。
+  void Surface(inout MaterialInputs material) {
+    float across = GetUV0().y;
+    float edge = smoothstep(0.0, 0.35, across) * smoothstep(1.0, 0.65, across);
+    material.base_color = vec4(
+        material_params.color, material_params.opacity * edge);
+  }
+}

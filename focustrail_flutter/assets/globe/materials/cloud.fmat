@@ -5,6 +5,7 @@ material {
   culling: back,
   depth_write: false,
   depth_test: less_equal,
+  render_order: 2,
   parameters: [
     { name: "sun_dir", type: vec3, default: [0.0, 0.0, 1.0] },
     { name: "time", type: float, default: 0.0 },
@@ -25,7 +26,6 @@ material {
     { name: "city_warm", type: vec3, default: [0.87, 0.32, 0.05] },
     { name: "aurora_low", type: vec3, default: [0.016, 0.87, 0.42] },
     { name: "night_map", type: sampler2D, hint: default_white },
-    { name: "data_map", type: sampler2D, hint: default_white },
   ],
 }
 
@@ -93,10 +93,11 @@ fragment {
     return smoothstep(0.56, 0.84, wisp) * (0.45 + 0.55 * abs(dir.y));
   }
 
+  // 参考项目 src/globe/shaders.ts createCloudMaterial（逐项移植）。
   void Surface(inout MaterialInputs material) {
     vec3 P = GetWorldPosition();
     vec3 localDir = normalize(P);
-    vec3 N = normalize(GetWorldNormal());
+    vec3 N = normalize(P);
     vec3 V = normalize(GetViewDirection());
     vec3 L = normalize(material_params.sun_dir);
     float uTime = material_params.time;
@@ -135,7 +136,9 @@ fragment {
     float absLat = abs(localDir.y);
     float polBounce = exp(-pow((absLat - 0.90) / 0.12, 2.0)) * material_params.aurora_enabled * 0.30;
     vec2 eqUv = GetUV0();
-    vec3 cRaw = pow(max(texture(night_map, eqUv).rgb, vec3(0.0)), vec3(1.0 / 2.2));
+    // 参考的 uNightMap 经 Three.js sRGB 解码为线性，再 pow(1/2.2) 回到感知空间；
+    // .fstex 按原始 sRGB 采样，直接取值即等价（与 earth.fmat 的城市灯口径一致）。
+    vec3 cRaw = max(texture(night_map, eqUv).rgb, vec3(0.0));
     float cCity = max(dot(cRaw, vec3(0.30, 0.52, 0.18)) - 0.18, 0.0) / 0.82;
     vec3 cityUnderGlow = material_params.city_warm * pow(smoothstep(0.06, 0.85, cCity), 1.45) * 0.34 * material_params.city_boost * (0.45 + 0.55 * cloud);
     vec3 nightCloud = material_params.cloud_night * (0.82 + 0.32 * cirrus) + material_params.aurora_low * polBounce * (1.0 - dayLit) + cityUnderGlow * (1.0 - dayLit);

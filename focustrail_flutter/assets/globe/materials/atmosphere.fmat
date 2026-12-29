@@ -5,54 +5,57 @@ material {
   culling: front,
   depth_write: false,
   depth_test: less_equal,
+  render_order: 0,
   parameters: [
     { name: "sun_dir", type: vec3, default: [0.0, 0.0, 1.0] },
     { name: "atmo_inner", type: vec3, default: [0.13, 0.67, 1.0] },
     { name: "atmo_outer", type: vec3, default: [0.026, 0.20, 0.67] },
     { name: "atmo_twilight", type: vec3, default: [0.82, 0.22, 0.08] },
     { name: "strength", type: float, default: 0.72 },
+    { name: "terminator_enabled", type: float, default: 1.0 },
     { name: "night_weight", type: float, default: 0.0 },
   ],
 }
 
 fragment {
   precision highp float;
+
+  // 参考项目 src/globe/shaders.ts createAtmosphereMaterial（BackSide 外晕，逐项移植）。
   void Surface(inout MaterialInputs material) {
     vec3 P = GetWorldPosition();
-    vec3 camPos = P + v_viewvector;
-    vec3 rayDir = normalize(P - camPos);
-    float impact = length(cross(camPos, rayDir));
-    if (impact < 0.998) {
-      material.base_color = vec4(0.0);
-      return;
-    }
-    float h = impact - 1.0;
-    if (h > 0.16) {
-      material.base_color = vec4(0.0);
-      return;
-    }
-    float tClose = -dot(camPos, rayDir);
-    vec3 closest = normalize(camPos + rayDir * tClose);
+    // 参考 BackSide 球壳使用朝外法线（Three.js 不按背面翻转）；
+    // scene3d 的 GetWorldNormal 会对背面取反，因此直接用球心向外的归一化位置。
+    vec3 N = normalize(P);
+    vec3 V = normalize(GetViewDirection());
     vec3 L = normalize(material_params.sun_dir);
-    float sunDot = dot(closest, L);
 
-    float dayW = smoothstep(-0.28, 0.30, sunDot);
-    float nightDim = mix(0.24, 1.0, dayW);
-    float inner = exp(-h / 0.007);
-    float outer = exp(-h / 0.042);
-    float density = inner * 0.52 + outer * 0.34;
+    float rim = clamp(0.62 + dot(N, V), 0.0, 1.0);
+    float glow = pow(rim, 4.2);
+    float tightRim = pow(rim, 8.5);
 
-    vec3 col = mix(material_params.atmo_outer, material_params.atmo_inner,
-                   clamp(inner, 0.0, 1.0));
-    float mie = pow(max(dot(rayDir, L), 0.0), 8.0);
-    col += material_params.atmo_inner * mie * 0.75 * dayW;
-    float twi = exp(-pow(sunDot * 5.0, 2.0));
-    col = mix(col, material_params.atmo_twilight * 1.08, twi * inner * 0.50);
+    float ndl = dot(N, L);
+    vec3 T = cross(vec3(0.0, 1.0, 0.0), N);
+    float tLen = length(T);
+    T = tLen > 0.001 ? T / tLen : vec3(1.0, 0.0, 0.0);
+    float sunriseW = smoothstep(-0.32, 0.32, dot(T, L) * smoothstep(0.05, 0.35, tLen));
+    vec3 mieTwiCol = mix(
+        mix(material_params.atmo_twilight, vec3(0.98, 0.48, 0.26), 0.45),
+        mix(material_params.atmo_twilight, vec3(0.98, 0.76, 0.62), 0.45),
+        sunriseW);
 
-    float gain = 0.42 * material_params.strength *
-                 mix(1.0, 0.55, material_params.night_weight);
-    vec3 glow = col * density * gain * nightDim;
-    float edge = 1.0 - smoothstep(0.125, 0.16, h);
-    material.base_color = vec4(max(glow * edge, vec3(0.0)), 1.0);
+    float terminator = material_params.terminator_enabled;
+    float nightWeight = material_params.night_weight;
+    float forwardScatter = pow(max(dot(-V, L), 0.0), 4.0) * 0.35 * terminator * (1.0 - nightWeight);
+    float sunBias = mix(
+        mix(1.0, 0.24 + 0.76 * smoothstep(-0.42, 0.58, ndl), terminator),
+        0.56,
+        nightWeight);
+    float mieTwi = exp(-pow((ndl + 0.04) * 4.2, 2.0)) * terminator * (1.0 - nightWeight);
+
+    vec3 col = mix(material_params.atmo_outer, material_params.atmo_inner, tightRim * 0.55);
+    col = mix(col, mieTwiCol * 1.18, clamp(mieTwi * 0.68 + forwardScatter * 0.35, 0.0, 0.9));
+    float alpha = (glow * 0.60 + tightRim * 0.50) * material_params.strength *
+                  (sunBias + forwardScatter * 0.25);
+    material.base_color = vec4(max(col, vec3(0.0)) * alpha, 1.0);
   }
 }

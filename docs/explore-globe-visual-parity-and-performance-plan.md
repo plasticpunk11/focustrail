@@ -1,6 +1,6 @@
 # 探索页 3D 地球：视觉复刻与性能优化执行计划
 
-> 状态：v5（2026-12-29）；**B0/B0.5 已完成，B0.5 判定 GO（路线 C），B1 已完成（有已知缺口），B0.6/B2 待执行**。
+> 状态：v7（2026-12-30）；**B0/B0.5/B1/B2 已完成，B0.5 判定 GO（路线 C）；B0.6 复核后不单独执行，剩余能力探针并入 B3/B4/B6；B3 部分完成（尘粒未出图），B4–B7 待执行**。
 > 目标：**完全复刻参考项目的 3D 地球形式**（逐层对齐 + 同参对拍 + 量化指标），同时让 Web 与手机端性能优于参考/当前实现。
 > 参考项目：`D:\BaiduNetdiskDownload\星图地球-·-minimalist-3d-globe`（Three.js 0.188 / WebGL2 / EffectComposer）。
 > 范围：`focustrail_flutter/lib/features/explore/globe/**`、`assets/globe/**`、`hook/build.dart`、`pubspec.yaml`、平台工程配置。
@@ -78,7 +78,9 @@
 
 ### 待执行
 
-#### B0.6 — 能力探针与冷启动/包体基线（0.5–1 天）
+#### B0.6 — 能力探针与冷启动/包体基线（0.5–1 天；复核后并入 B3/B4/B6，不单独执行）
+
+> 2026-12-29 复核：B2 所需 `.fmat` 能力已在 B0.5/B1 验证，不需要先做 B0.6；B2 报告已记录冷启动/首帧/包体基线。剩余探针按归属并入：InstancedMesh/GPU 粒子/点精灵、hairline 引导线、NE 国界线/网格 → B3；`PostEffect(beforeTonemap)` → B4；KTX2/冷启动黑屏与 118.9s 根因 → B6。能力矩阵在对应批次报告里逐项给出“可用/不可用 + 替代方案”。
 
 - 验证 `InstancedMesh`/GPU 粒子/点精灵（4200 星、720 尘粒）、3 条 hairline 引导线、NE 国界 GPU 线/网格、`PostEffect(beforeTonemap)`、KTX2、`SceneView.warmUp`。
 - 测 release Web 冷/热启动首帧、`loadMs`、shaderbundle/fstex 体积（gzip/br 后）；定位 B0.5 118.9s 冷启动原因。
@@ -100,16 +102,18 @@
 
 **验收**：地球/晨昏线/色彩同参对拍达到 §2 视觉指标；朝阳/日落差异明显；默认视角不回归；Chrome 跑通；无黑屏；Android/iOS 未验证。
 
-#### B2 — 极光/云/大气（5–8 天）
+#### B2 — 极光/云/大气（5–8 天；已完成，见 `docs/globe-baseline/b2/report.md`）
 
 - 极光：6 条帘幕（224×18）+ `Vertex()` billow + 参考 `NOISE_3D_GLSL` fbm3/细丝/亚暴/四色光谱 + additive + depth test；逐帘幕独立加色。
 - 云：1.016R 球壳 + 参考 `sampleClouds`/`sampleCirrus`；自阴影、晨昏金/玫瑰、夜间城市底光。
 - 大气：内层 1.012R + 外层 1.15R 球壳，`sunBias` 昼/夜、Mie 前向散射、晨昏暖弧。
 - 对拍：极光特写/默认/朝阳/日落；10 秒序列检查闪烁/漏帘；逐层 A/B。
 
+**B2 结果**：新增内层大气材质并把外层大气重写为参考 BackSide 外晕；云/极光按参考逐项对齐（修正云夜间纹理双重提亮、对齐 render order）；6 组预设 12 帧对拍 + 逐层 A/B + 桌面/移动 10 秒序列（相邻帧最大平均亮度差 0.0096/0.0173，无闪烁/漏帘）；桌面 rAF avg 17.36ms（B0 40.85ms）、移动视口 p95 16.76ms（B0 33.49ms）；analyze 0 issue、`--fast` 门禁通过。**未达标**：冷启动/首帧（资源就绪 5.87s/4.22s、首帧 2.69s/1.36s）、新配置首页面长时间黑屏、桌面 p99/max 尖峰、Bloom/暗角仍为引擎近似；星场/流星/尘粒/国界未迁移。详见 `docs/globe-baseline/b2/report.md`。
+
 **验收**：极光形态/颜色/重叠亮度接近参考；云/大气观感一致；无可见闪烁；性能优于 B0。
 
-#### B3 — 行星带/尘粒/星场/流星/国界（3–5 天）
+#### B3 — 行星带/尘粒/星场/流星/国界（3–5 天；部分完成，见 `docs/globe-baseline/b3/report.md`）
 
 - 行星带：环网格/材质（240×2），远/近半深度、地球本影、Cassini 缝、ribbon。
 - 尘粒：GPU 粒子/实例化（720 颗）+ 3 条 hairline 引导线；地球阴影/闪烁。
@@ -120,6 +124,8 @@
 - 可选 B3.5：如产品要求 3D 表面瓦片细节，再评估 NE2 瓦片/道路/参考标注。
 
 **验收**：环/尘/星/流星/国界与参考观感一致；无 CPU 逐帧投影瓶颈；标签/Pin 位置正确。
+
+**B3 结果**：行星带/引导线/星场/流星/国界按参考逐项移植，`orbitGroup` 朝向、环带 shader、星场分布与闪烁、流星预设与 shader、NE 50m 国界参数均与参考对齐；新增 dev-only `window.__globePoc.apply()` 状态切换与单会话批量截图，12 帧 + 两组逐层 A/B 落 `docs/globe-baseline/b3/`。像素确认：环带亮度 26.1 vs 参考 27.7、国界线亮度 96.9 vs 87.5（原 118.9）、星场像素 446 → 1 608。**未完成**：尘粒 0 像素（实例化与 `BillboardGeometry` 两条路径都不出图，见报告 §5）；流星在 6 组预设视锥内不可见（参考同参数下同样不可见，需专用 QA 位姿）；环缺显式 `render_order`。
 
 #### B4 — 后处理：Bloom/ACES/暗角/色彩管理（2–3 天）
 
@@ -202,12 +208,14 @@
 
 - [x] B0 基线/对拍工具完成；参考项目同参帧可复现。
 - [x] B0.5 spike 有明确 GO/NO-GO 结论与报告；GO 路线 C 在 Chrome 跑通；Android/iOS 未验证。
-- [ ] B0.6 能力探针完成：星场/尘粒/引导线/国界/自定义后处理/KTX2/warmUp 有结论与替代方案；冷启动/包体基线落盘。
+- [ ] B0.6 能力探针完成：星场/尘粒/引导线/国界/自定义后处理/KTX2/warmUp 有结论与替代方案；冷启动/包体基线落盘（复核后并入 B3/B4/B6；冷启动/包体基线已见 B2 报告）。
 - [x] B1 场景骨架/地球/晨昏线/色彩管线落地：`flutter_scene` 接入、参考 earth shader、ACES 1.06、DPR 上限 2、12 帧对拍、`--fast` 通过；见 `docs/globe-baseline/b1/report.md`。
-- [ ] B1 冷启动达标：热启动首帧 ≤1s、冷启动 ≤2s、无黑屏（当前资源就绪 5.6s/4.3s，B6 处理）。
-- [ ] 朝阳/日落/正午/极夜四组对拍通过；地球盘 ΔE2000 p95 ≤3、SSIM ≥0.95。
-- [ ] 极光形态/颜色/重叠亮度/细丝一致性接近参考；10 秒无跳变。
-- [ ] 云/大气/行星带/尘粒/星场/流星/国界/标签全部纳入；默认视角/极光特写/交接无视觉回归。
+- [x] B2 极光/云/大气落地：参考 shader 逐项移植、双壳大气、云夜间采样修正、12 帧对拍 + 逐层 A/B + 10 秒序列、性能优于 B0；见 `docs/globe-baseline/b2/report.md`。
+- [ ] B3 行星带/尘粒/星场/流星/国界：环/引导线/星场/流星/国界已落地并有像素确认；**尘粒未出图**、流星缺专用 QA 帧（见 `docs/globe-baseline/b3/report.md` §5）。
+- [ ] B1 冷启动达标：热启动首帧 ≤1s、冷启动 ≤2s、无黑屏（当前资源就绪 5.9s/4.2s、首帧 2.7s/1.4s，B6 处理）。
+- [ ] 朝阳/日落/正午/极夜四组对拍通过；地球盘 ΔE2000 p95 ≤3、SSIM ≥0.95（B7 补 ROI/SSIM/ΔE 自动评分）。
+- [x] 极光形态/颜色/重叠亮度/细丝一致性接近参考；10 秒无跳变（B2；全圆盘原始指标与残余差异见报告）。
+- [ ] 云/大气/行星带/尘粒/星场/流星/国界/标签全部纳入；默认视角/极光特写/交接无视觉回归（云/大气/极光/环/星场/国界已完成；尘粒、标签与交接待 B3 收口/B5）。
 - [ ] Bloom/暗角/ACES 同参对拍达标；Bloom 不糊成雾。
 - [ ] Web：首屏新增 ≤4MB（gzip/br 后）、总首屏 ≤8MB；桌面/移动视口 p95 ≤16.7ms；无黑屏。
 - [ ] 移动端：真机/云真机 60fps，p95 帧时间在预算内；UI 线程 ≤2ms；后台/静置 0 fps；无真机则标注“未验证”。
@@ -219,12 +227,12 @@
 
 ### 7.1 当前状态
 
-- B0/B0.5 已完成，GO 路线 C；**B1 已完成（有已知缺口）**：`flutter_scene 0.25.1`、资产管线、`globe_scene_engine` 适配层、参考对齐 `earth.fmat`、12 帧对拍、性能基线；报告 `docs/globe-baseline/b1/report.md`。
-- B1 未达标项：冷启动资源就绪 5.6s/4.3s、首帧 2.67s/1.22s；桌面 p99 33ms/max 150ms；云/大气/极光/环仍为 spike 级；星场/流星/尘粒/国界未实现；Bloom/暗角仍为引擎近似。
-- 下一步：B0.6 能力探针（星场/尘粒/引导线/国界/自定义后处理/KTX2/warmUp）→ B2 极光/云/大气 → B3 行星带/尘粒/星场/流星/国界 → B4 后处理 → B5 集成 → B6 性能（含冷启动/KTX2/真机）→ B7 验收。
+- B0/B0.5 已完成，GO 路线 C；**B1/B2 已完成（有已知缺口）**；**B3 部分完成**：环/引导线/星场/流星/国界按源码对拍落地并有像素确认，尘粒未出图。报告 `docs/globe-baseline/b1|b2|b3/report.md`。
+- 未达标项：冷启动首帧约 105s（新 Chrome 进程，profile 不缓存）、同进程第二页 1.6–3.4s；桌面 p99 33ms/max 133ms；尘粒 0 像素；流星需专用 QA 位姿；Bloom/暗角仍为引擎近似（scene3d 暗角在 tone map 之后，参考在之前）。
+- 下一步：B3 收口（尘粒绘制路径、环 `render_order`、流星 QA 帧）→ B4 后处理（`PostEffect(beforeTonemap)` 暗角 + Bloom 光晕宽度）→ B5 集成 → B6 性能（冷启动 105s 根因/KTX2/真机）→ B7 验收。
 - 参考项目：`D:\BaiduNetdiskDownload\星图地球-·-minimalist-3d-globe`；`node_modules` 已安装，Vite 端口 3100。
 - 本机：Windows，Flutter 3.47.9，Chrome/Edge；无 Android/iOS 真机。
-- 当前工作树改动：B0/B0.5/B1 产物、计划文档、`flutter_scene` 接入与 B1 代码；未提交。
+- 当前工作树改动：B0/B0.5/B1/B2/B3 产物、计划文档、`flutter_scene` 接入与 B1–B3 代码；待提交。
 
 ### 7.2 常用命令
 
@@ -258,3 +266,60 @@ node ../tools/check_docs_links.mjs
 - 不并发跑两个 `flutter test` / `flutter build`。
 - 不提交 `.temp/`、`gates_log/`、`build/`、`.dart_tool/`、截图产物、`node_modules/`。
 - 不声称 Android/iOS 已验证；没有真机就明确写“未验证”。
+
+## 8. 执行效率与验证分层（2026-12-29 复盘，B3–B7 全程执行）
+
+### 8.1 B2 耗时复盘
+
+B2 实际约 3 小时 20 分，其中：Web release 构建约 8 分钟、对拍/诊断/序列截图约 15 分钟、`run_gates --fast` 223 秒、性能基准与 12 组指标约 6 分钟；**约 45 分钟花在排查“新 Chrome 配置首个页面长时间黑屏”**，另约 10 分钟因黑帧重拍。黑帧根因是 B0.5/B1 已记录的冷启动问题，不是 B2 shader 内容问题；`capture-globe-spike.mjs` 已加预热页与空白帧重载重试。
+
+### 8.2 结论：合并会话 + 减少等待 + 日常关键预设 + 里程碑全量是对的，但还不是完整最优解
+
+- 仅把多个预设/诊断/序列放进同一个 Chrome 启动，仍会在每个状态 `goto` 重新加载页面，省不掉每状态约 10–15 秒的 Flutter 启动 + 字体/纹理/着色器编译。
+- 真正的大头是**避免页面重载**：让 dev-only POC 支持状态切换（相机/太阳/时间/图层）而不 reload，截图脚本等待“首帧实际呈现 + 画面稳定”而不是固定 `--wait 6000/8000`。
+- CI 边界要写清：标准 GitHub-hosted runner 可跑 analyze/test/golden/覆盖率，但**没有硬件 GPU**；B0.5 已确认视觉/帧时间结论要求硬件 GPU，软件 GL 的帧时间不可比。Chrome 对拍/性能不能直接甩给标准 CI，需要本机、自托管 GPU runner 或云真机。
+
+### 8.3 B3 开工前优先改造（按收益排序；B3–B7 全程复用，不重复走慢路径）
+
+1. **POC dev-only 状态切换**（收益最大）：在 `lib/dev/globe_scene_poc_main.dart` 暴露仅 dev 的 JS 入口（如 `window.__globePoc.apply({lat, lon, dist, sun, sunLat, lighting, clouds, aurora, rings, bloom, space, time, frozen})`），或监听 `hashchange`；相机/太阳/时间/图层切换不 reload 页面。配套把 `GlobeSceneEngine` 的 `sun_dir`/lighting/图层可见性从“仅 `load()` 设置一次”改为可更新（或保留材质、切换 `Node` 可见性）。只进 dev 入口，不进产品路由。
+2. **首帧/稳定帧信号**：POC 在首帧实际呈现后输出 `[globe-timing] first-frame`（例如首次 `onTick` 之后）；截图脚本等到该信号 + 连续两帧画面差低于阈值再截图，替代固定 8 秒等待；保留空白帧检测与重载兜底。
+3. **单 Chrome 会话批处理**：把预设/逐层 A/B/序列/性能前的页面加载合并到一次 Chrome 启动，预热页只开一次；即使第 1 项暂未做，也能省掉多次浏览器启动与预热。
+4. **可选实验**：Chrome `userDataDir` 指向被忽略的临时目录（如 `D:/Temp/globe-chrome-profile`）保留 GPU shader cache，验证能否省掉预热页。
+5. **shader 调参走热重载**：改 `.fmat`/视觉参数先用 `tool\use-flutter.cmd run -d chrome` 迭代；只有需要测量帧时间/包体或出正式对拍帧时才跑 `flutter build web --release`。
+
+### 8.4 验证分层（日常 / 里程碑）
+
+| 场景 | 本地必跑 | 可选/不跑 |
+|---|---|---|
+| 纯文档/计划 | `node tools/check_docs_links.mjs` | 不跑 Flutter/Chrome |
+| 改单层视觉/shader | `flutter run -d chrome` 热重载；桌面关键预设（`default` + `auroraCloseup`，必要时 `polarNight`）；受影响测试 | 不跑全量 12 帧、10 秒序列、性能基准 |
+| 改逻辑/数据层 | 受影响单测 + `node tool/run_gates.mjs --smoke`；可用 `--changed --changed-from <ref>` / `gate_loop --plan` 预览选测 | 全量 `--skip-builds` 留里程碑 |
+| 里程碑/提交前 | 全量 12 帧（6 预设 × 2 视口）+ 逐层 A/B + 10 秒序列 + 性能基准 + `node tool/run_gates.mjs --skip-builds` | `flutter build web --release` 只在此节点跑 |
+| CI | `flutter-ci.yml`：analyze/test/golden/覆盖率 ratchet | 不在标准 CI 承诺硬件 GPU 对拍/帧时间；需要自托管 GPU runner 或真机 |
+
+- 每批报告固定记录：构建耗时、截图耗时、门禁耗时、首帧/资源就绪、帧时间、包体，作为下一批判断是否继续优化工具链的依据。
+- 不并发跑两个 `flutter test`/`flutter build`，也不并发跑两个 Chrome GPU 对拍（帧时间基准会被污染）。
+
+### 8.5 B3–B7 逐批减少等待的做法
+
+总原则：**每批只在“里程碑/正式验收”节点跑一次全量构建 + 全量对拍 + 性能基准；迭代过程用热重载 + 单 Chrome 会话 + POC 状态切换 + 桌面关键预设。** 任何需要等待 8 秒以上固定等待、或每个参数都重载页面的步骤，先在当批开工时消掉；每批报告记录实际耗时，若截图/等待时间超过预算，先修工具链再继续。
+
+| 批次 | 迭代期（不等待） | 里程碑（只跑一次） |
+|---|---|---|
+| B3 行星带/尘粒/星场/流星/国界 | 用 §8.3 的 POC 状态切换逐层开关（rings/dust/stars/meteors/borders）在同一个 Chrome 会话里对照；桌面只拍 `default`/`auroraCloseup` 关键帧；`run -d chrome` 热重载调参 | 全量 12 帧 + 逐层 A/B + 性能基准 + `--skip-builds`；B0.6 的实例化/粒子/线能力探针并入本批报告 |
+| B4 Bloom/ACES/暗角 | 把 mood/bloom/exposure/vignette 参数接入 POC 状态切换，同一会话里连续对比；热重载 `PostEffect`/fmat；不每改一个参数就重拍 12 帧 | 全量 12 帧 + 10 秒序列 + 性能基准；确认暗角 `beforeTonemap` 与 Bloom 光晕宽度/亮度 |
+| B5 集成/交接/手势/Pin/生命周期 | `flutter run -d chrome` 热重载走查交接/手势/Pin；只跑受影响 widget/golden 测试（`--changed`）；不每次改 UI 都做 release 构建 | 完整交接/手势/Pin/生命周期走查 + 全量 12 帧 + `--skip-builds` |
+| B6 性能调优 | 同一次 release 构建里用 POC 状态切换批量跑 CanvasKit/Skwasm、presentation、DPR、tier 等配置；保留静态服务与 Chrome profile；用首帧信号代替固定等待；只对已稳定的代码测帧时间 | 最终 Web 桌面/移动视口性能 + 包体 + 真机/云真机 profile；Android/iOS 真机结果单独记录 |
+| B7 验收/文档/回滚 | 只补受影响状态的帧/指标；文档与链接检查单独跑 | 最终全量对拍 + 逐层 A/B + 10 秒序列 + 性能对比 + `--skip-builds`/CI 全量兜底，只跑一次 |
+
+- 通用底线：不为了“看一眼”启动完整 release 构建；不在日常重复跑全量 12 帧/10 秒序列/性能基准；不重复排查已知冷启动黑帧（工具已预热 + 空白帧重载）；CI 只承接 analyze/test/golden/覆盖率，硬件 GPU 对拍与帧时间留在本机/自托管 GPU 或真机。
+
+### 8.6 源码级对拍优先（2026-12-30 起，B3 起强制）
+
+像素对拍的成本是「构建 3–4 min + 新进程首帧约 105s + 截图/分析 1–2 min」，一轮 5–7 分钟，且只能告诉你「不一样」，不告诉「为什么」。B3 改为：
+
+1. 先按层做**源码对拍**：图元类型（`Points`/`Mesh`/`LineSegments` vs `InstancedMesh`/`BillboardGeometry`/`LineSegmentsGeometry`）、实例属性布局、尺寸/距离换算公式、混合模式、深度写/测、`render_order`、以及每个 uniform 的参考数值；
+2. 只有「源码一致」之后才进像素确认，并用**逐层开关**的像素差证明该层真的产生像素（避免肉眼误判「看起来有」）；
+3. 一轮改动尽量合并（材质 + 引擎 + 工具），把构建次数压到每批 1–2 次。
+
+B3 用这条路径直接发现了两个肉眼看不出的问题（星场/尘粒的亚像素丢弃、尘粒实例数据全零）。后续批次：**先对源码，再对像素**；像素帧只用于最终验收与报告。

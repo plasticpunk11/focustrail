@@ -208,6 +208,12 @@ class GlobeController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// QA/对拍用：更新太阳方向，不触发惯性（POC 状态切换复用）。
+  void setSun({double? sunAngle, double? sunLat}) {
+    _camera = _camera.copyWith(sunAngle: sunAngle, sunLat: sunLat);
+    notifyListeners();
+  }
+
   void zoom(double factor) {
     final d = (_camera.distance * factor).clamp(
       CinematicGlobeTokens.minCameraDistance,
