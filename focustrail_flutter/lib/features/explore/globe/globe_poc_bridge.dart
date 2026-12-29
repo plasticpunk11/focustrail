@@ -4,4 +4,5 @@
 /// 只在 `lib/dev/globe_scene_poc_main.dart` 引入，不进入产品路由。
 library;
 
-export 'globe_poc_bridge_web.dart' if (dart.library.io) 'globe_poc_bridge_stub.dart';
+export 'globe_poc_bridge_web.dart'
+    if (dart.library.io) 'globe_poc_bridge_stub.dart';

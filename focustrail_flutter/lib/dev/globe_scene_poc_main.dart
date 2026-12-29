@@ -39,6 +39,7 @@ class _GlobeScenePocPageState extends State<GlobeScenePocPage> {
   bool _showAurora = true;
   bool _showRings = true;
   bool _showBloom = true;
+  bool _showVignette = true;
   bool _showSpace = true;
   bool _showStars = true;
   bool _showMeteors = true;
@@ -68,6 +69,7 @@ class _GlobeScenePocPageState extends State<GlobeScenePocPage> {
     _showAurora = flagArg('aurora', true);
     _showRings = flagArg('rings', true);
     _showBloom = flagArg('bloom', true);
+    _showVignette = flagArg('vignette', true);
     _showSpace = flagArg('space', true);
     _showStars = flagArg('stars', true);
     _showMeteors = flagArg('meteors', true);
@@ -130,6 +132,7 @@ class _GlobeScenePocPageState extends State<GlobeScenePocPage> {
     final bool aurora = _flag(values['aurora'], _showAurora);
     final bool rings = _flag(values['rings'], _showRings);
     final bool bloom = _flag(values['bloom'], _showBloom);
+    final bool vignette = _flag(values['vignette'], _showVignette);
     final bool space = _flag(values['space'], _showSpace);
     final bool stars = _flag(values['stars'], _showStars);
     final bool meteors = _flag(values['meteors'], _showMeteors);
@@ -146,6 +149,7 @@ class _GlobeScenePocPageState extends State<GlobeScenePocPage> {
       _showAurora = aurora;
       _showRings = rings;
       _showBloom = bloom;
+      _showVignette = vignette;
       _showSpace = space;
       _showStars = stars;
       _showMeteors = meteors;
@@ -205,6 +209,7 @@ class _GlobeScenePocPageState extends State<GlobeScenePocPage> {
               showRings: _showRings,
               showSpace: _showSpace,
               showBloom: _showBloom,
+              showVignette: _showVignette,
               showStars: _showStars,
               showMeteors: _showMeteors,
               showBorders: _showBorders,

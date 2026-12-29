@@ -22,5 +22,13 @@ void main(List<String> args) async {
     );
     buildScenes(buildInput: input, buildOutput: output);
     await buildMaterials(buildInput: input, buildOutput: output);
+    // B4：参考在 tone map 之前做暗角，用自定义后处理着色器复刻
+    // （scene3d 内置暗角在 tone map 之后且模型不同）。
+    await buildTargetShaderBundleJson(
+      buildInput: input,
+      buildOutput: output,
+      manifestFileName: 'shaders/vignette_post.shaderbundle.json',
+      glesLanguageVersion: 300,
+    );
   });
 }

@@ -13,8 +13,7 @@ void main() {
       final String raw = await rootBundle.loadString(
         'assets/globe/starfield.json',
       );
-      final Map<String, dynamic> json =
-          jsonDecode(raw) as Map<String, dynamic>;
+      final Map<String, dynamic> json = jsonDecode(raw) as Map<String, dynamic>;
       final List<dynamic> stars = json['stars'] as List<dynamic>;
       expect(stars.length, 4200);
       int hero = 0;

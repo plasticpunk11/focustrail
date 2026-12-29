@@ -1,6 +1,6 @@
 # 探索页 3D 地球：视觉复刻与性能优化执行计划
 
-> 状态：v7（2026-12-30）；**B0/B0.5/B1/B2 已完成，B0.5 判定 GO（路线 C）；B0.6 复核后不单独执行，剩余能力探针并入 B3/B4/B6；B3 部分完成（尘粒未出图），B4–B7 待执行**。
+> 状态：v8（2026-12-30）；**B0/B0.5/B1/B2 已完成，B0.5 判定 GO（路线 C）；B0.6 复核后不单独执行，剩余能力探针并入 B3/B4/B6；B3 部分完成（尘粒未出图），B4 暗角已完成、Bloom 待收口；B5–B7 待执行**。
 > 目标：**完全复刻参考项目的 3D 地球形式**（逐层对齐 + 同参对拍 + 量化指标），同时让 Web 与手机端性能优于参考/当前实现。
 > 参考项目：`D:\BaiduNetdiskDownload\星图地球-·-minimalist-3d-globe`（Three.js 0.188 / WebGL2 / EffectComposer）。
 > 范围：`focustrail_flutter/lib/features/explore/globe/**`、`assets/globe/**`、`hook/build.dart`、`pubspec.yaml`、平台工程配置。
@@ -127,13 +127,15 @@
 
 **B3 结果**：行星带/引导线/星场/流星/国界按参考逐项移植，`orbitGroup` 朝向、环带 shader、星场分布与闪烁、流星预设与 shader、NE 50m 国界参数均与参考对齐；新增 dev-only `window.__globePoc.apply()` 状态切换与单会话批量截图，12 帧 + 两组逐层 A/B 落 `docs/globe-baseline/b3/`。像素确认：环带亮度 26.1 vs 参考 27.7、国界线亮度 96.9 vs 87.5（原 118.9）、星场像素 446 → 1 608。**未完成**：尘粒 0 像素（实例化与 `BillboardGeometry` 两条路径都不出图，见报告 §5）；流星在 6 组预设视锥内不可见（参考同参数下同样不可见，需专用 QA 位姿）；环缺显式 `render_order`。
 
-#### B4 — 后处理：Bloom/ACES/暗角/色彩管理（2–3 天）
+#### B4 — 后处理：Bloom/ACES/暗角/色彩管理（2–3 天；暗角已完成，Bloom 待收口，见 `docs/globe-baseline/b4/report.md`）
 
 - 确认 ACES + exposure 1.06 与参考 `OutputPass` 一致；`PostEffect(beforeTonemap)` 暗角逐字对齐。
 - Bloom：按 mood 对齐阈值/强度/半径；对比 `scene3d` bloom 与 `UnrealBloomPass` 的光晕宽度/亮度/5 级 mip；必要时自定义后处理链或 patch `scene3d`。
 - 校准线性 HDR → ACES → sRGB；对拍深空黑位、城市灯、极光、晨昏线。
 
 **验收**：Bloom/暗角/ACES 同参对拍达标；无过曝/灰雾；性能达标。
+
+**B4 结果**：暗角改为参考公式的 `PostEffect(beforeTonemap)`（`shaders/vignette_post.frag` + build hook shaderbundle），A/B 实测中心 0.9995、角落 0.958，与参考 `mix(0.66,1,vig)` 同形同量级；ACES + exposure 1.06 与参考 `OutputPass` 口径一致；Bloom 参数（0.17/0.58/0.90）与参考逐一对应，但算法不同（scene3d 13-tap/256px vs UnrealBloomPass 5 级 mip），光晕宽度尚未实测对齐。**未完成**：Bloom 光晕宽度/软硬对拍、深空黑位/城市灯/晨昏线取色、含新暗角的 12 帧 + 10 秒序列复跑。
 
 #### B5 — 集成：交接/手势/Pin/生命周期（3–5 天）
 
@@ -216,7 +218,7 @@
 - [ ] 朝阳/日落/正午/极夜四组对拍通过；地球盘 ΔE2000 p95 ≤3、SSIM ≥0.95（B7 补 ROI/SSIM/ΔE 自动评分）。
 - [x] 极光形态/颜色/重叠亮度/细丝一致性接近参考；10 秒无跳变（B2；全圆盘原始指标与残余差异见报告）。
 - [ ] 云/大气/行星带/尘粒/星场/流星/国界/标签全部纳入；默认视角/极光特写/交接无视觉回归（云/大气/极光/环/星场/国界已完成；尘粒、标签与交接待 B3 收口/B5）。
-- [ ] Bloom/暗角/ACES 同参对拍达标；Bloom 不糊成雾。
+- [ ] Bloom/暗角/ACES 同参对拍达标；Bloom 不糊成雾（暗角已按参考 `beforeTonemap` 公式复刻并 A/B 验证；Bloom 仅参数对齐，光晕宽度待收口）。
 - [ ] Web：首屏新增 ≤4MB（gzip/br 后）、总首屏 ≤8MB；桌面/移动视口 p95 ≤16.7ms；无黑屏。
 - [ ] 移动端：真机/云真机 60fps，p95 帧时间在预算内；UI 线程 ≤2ms；后台/静置 0 fps；无真机则标注“未验证”。
 - [ ] 极光/云/Bloom 工作量相对 B0 降 ≥10×（目标 100×），记录实测数据。

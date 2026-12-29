@@ -28,6 +28,7 @@ class GlobeSceneEngineView extends StatefulWidget {
     this.showRings = true,
     this.showSpace = true,
     this.showBloom = true,
+    this.showVignette = true,
     this.showStars = true,
     this.showMeteors = true,
     this.showBorders = true,
@@ -51,6 +52,7 @@ class GlobeSceneEngineView extends StatefulWidget {
   final bool showRings;
   final bool showSpace;
   final bool showBloom;
+  final bool showVignette;
   final bool showStars;
   final bool showMeteors;
   final bool showBorders;
@@ -128,6 +130,7 @@ class _GlobeSceneEngineViewState extends State<GlobeSceneEngineView> {
     _engine
       ..setLightingMode(widget.lightingMode)
       ..setBloom(widget.showBloom)
+      ..setVignette(widget.showVignette)
       ..setLayerVisibility(
         clouds: widget.showClouds,
         aurora: widget.showAurora,
@@ -155,6 +158,7 @@ class _GlobeSceneEngineViewState extends State<GlobeSceneEngineView> {
         oldWidget.showRings != widget.showRings ||
         oldWidget.showSpace != widget.showSpace ||
         oldWidget.showBloom != widget.showBloom ||
+        oldWidget.showVignette != widget.showVignette ||
         oldWidget.showStars != widget.showStars ||
         oldWidget.showMeteors != widget.showMeteors ||
         oldWidget.showBorders != widget.showBorders ||
@@ -209,16 +213,20 @@ class _GlobeSceneEngineViewState extends State<GlobeSceneEngineView> {
           warmUp: true,
           loadingBuilder: (BuildContext context, double progress) =>
               const ColoredBox(color: Color(0xFF040811)),
-          errorBuilder: (BuildContext context, Object error, VoidCallback retry) {
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              if (mounted) widget.onError?.call(error);
-            });
-            return const SizedBox.expand();
-          },
+          errorBuilder:
+              (BuildContext context, Object error, VoidCallback retry) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted) widget.onError?.call(error);
+                });
+                return const SizedBox.expand();
+              },
           webPresentation: ScenePresentation.flutterCanvas,
         );
         if (widget.opacity >= 0.999) return sceneView;
-        return Opacity(opacity: widget.opacity.clamp(0.0, 1.0), child: sceneView);
+        return Opacity(
+          opacity: widget.opacity.clamp(0.0, 1.0),
+          child: sceneView,
+        );
       },
     );
   }

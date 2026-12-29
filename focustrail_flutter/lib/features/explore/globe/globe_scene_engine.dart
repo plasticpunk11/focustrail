@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'dart:ui' show Size;
 
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter_scene/gpu.dart' as gpu;
 import 'package:flutter_scene/scene.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 
@@ -58,6 +59,8 @@ class GlobeSceneEngine {
   bool _showDust = true;
   double _pixelScale = 0.0008;
   double _lastDustTime = -1.0;
+  PostEffect? _vignetteEffect;
+  bool _showVignette = true;
   Vec3? _lastSun;
 
   bool get loaded => _loaded;
@@ -67,8 +70,9 @@ class GlobeSceneEngine {
 
   static vm.Vector3 _linear(String hex) {
     final int v = int.parse(hex.substring(1), radix: 16);
-    double srgbToLinear(double c) =>
-        c <= 0.04045 ? c / 12.92 : math.pow((c + 0.055) / 1.055, 2.4).toDouble();
+    double srgbToLinear(double c) => c <= 0.04045
+        ? c / 12.92
+        : math.pow((c + 0.055) / 1.055, 2.4).toDouble();
     return vm.Vector3(
       srgbToLinear(((v >> 16) & 0xFF) / 255.0),
       srgbToLinear(((v >> 8) & 0xFF) / 255.0),
@@ -369,23 +373,41 @@ class GlobeSceneEngine {
         ),
       );
       scene.add(_spaceNode!);
-      scene.add(Node(
-        name: 'earth',
-        mesh: Mesh(SphereGeometry(radius: 1.0, segments: 128, rings: 96), earthMat),
-      ));
+      scene.add(
+        Node(
+          name: 'earth',
+          mesh: Mesh(
+            SphereGeometry(radius: 1.0, segments: 128, rings: 96),
+            earthMat,
+          ),
+        ),
+      );
       _cloudNode = Node(
         name: 'clouds',
-        mesh: Mesh(SphereGeometry(radius: 1.016, segments: 96, rings: 64), cloudMat),
+        mesh: Mesh(
+          SphereGeometry(radius: 1.016, segments: 96, rings: 64),
+          cloudMat,
+        ),
       );
       scene.add(_cloudNode!);
-      scene.add(Node(
-        name: 'atmosphere_inner',
-        mesh: Mesh(SphereGeometry(radius: 1.012, segments: 84, rings: 60), atmoInnerMat),
-      ));
-      scene.add(Node(
-        name: 'atmosphere',
-        mesh: Mesh(SphereGeometry(radius: 1.15, segments: 76, rings: 52), atmoMat),
-      ));
+      scene.add(
+        Node(
+          name: 'atmosphere_inner',
+          mesh: Mesh(
+            SphereGeometry(radius: 1.012, segments: 84, rings: 60),
+            atmoInnerMat,
+          ),
+        ),
+      );
+      scene.add(
+        Node(
+          name: 'atmosphere',
+          mesh: Mesh(
+            SphereGeometry(radius: 1.15, segments: 76, rings: 52),
+            atmoMat,
+          ),
+        ),
+      );
 
       // B3 行星带：环带 + 720 尘粒 + 3 条发丝引导线共用参考 orbitGroup 朝向。
       final Node orbitGroup = Node(
@@ -440,8 +462,9 @@ class GlobeSceneEngine {
       final vm.Matrix4 auroraTilt = _eulerXyz(0.09, 0.0, 0.20);
       for (int i = 0; i < curtains.length; i++) {
         final List<double> c = curtains[i];
-        final FmatMaterial mat =
-            await loadFmatMaterial('assets/globe/materials/aurora.fmat');
+        final FmatMaterial mat = await loadFmatMaterial(
+          'assets/globe/materials/aurora.fmat',
+        );
         mat.parameters
           ..setFloat('time', 0)
           ..setFloat('seed', c[3])
@@ -492,25 +515,21 @@ class GlobeSceneEngine {
         mat.parameters
           ..setFloat('alpha', 0.0)
           ..setVec3('color', _linear('#eaf4ff'));
-        final Node node = Node(
-          name: 'meteor_$i',
-          mesh: Mesh(meteorQuad, mat),
-        );
+        final Node node = Node(name: 'meteor_$i', mesh: Mesh(meteorQuad, mat));
         node.visible = false;
         scene.add(node);
-        _meteors.add(_MeteorEntry(
-          node: node,
-          mat: mat,
-          start: start,
-          dir: dir,
-          quaternion: vm.Quaternion.fromTwoVectors(
-            vm.Vector3(1, 0, 0),
-            dir,
+        _meteors.add(
+          _MeteorEntry(
+            node: node,
+            mat: mat,
+            start: start,
+            dir: dir,
+            quaternion: vm.Quaternion.fromTwoVectors(vm.Vector3(1, 0, 0), dir),
+            period: p[6],
+            offset: p[7],
+            speed: p[8],
           ),
-          period: p[6],
-          offset: p[7],
-          speed: p[8],
-        ));
+        );
       }
 
       // B3 国界/海岸：NE 50m GPU 线段带（台湾仅海岸线，见 bake_globe_borders.py）。
@@ -538,6 +557,7 @@ class GlobeSceneEngine {
       );
       scene.add(_borderNode!);
 
+      await _installVignette();
       _applySun(camera.sunDirection);
       _applyLighting();
       _applyState();
@@ -550,6 +570,33 @@ class GlobeSceneEngine {
     }
   }
 
+  /// 参考 `VignettePostShader`：在 tone map 之前按
+  /// `rgb *= mix(0.66, 1.0, clamp(1 - dot(uv*1.06, uv*1.06)*0.18, 0, 1))` 压暗。
+  /// 着色器由 `hook/build.dart` 编译成 shaderbundle；加载失败时保留内置近似。
+  Future<void> _installVignette() async {
+    if (_vignetteEffect != null) return;
+    try {
+      final String key = await gpu.resolveShaderBundleKey('vignette_post');
+      final gpu.ShaderLibrary? library = await gpu.loadShaderLibraryAsync(key);
+      final gpu.Shader? shader = library?['VignettePost'];
+      if (shader == null) return;
+      final PostEffect effect = PostEffect(
+        fragmentShader: shader,
+        insertion: PostInsertion.beforeTonemap,
+      )..enabled = _showVignette;
+      scene.postProcess.customEffects.add(effect);
+      _vignetteEffect = effect;
+    } catch (_) {
+      // 老版本工具链/无 shaderbundle 时退回内置暗角。
+    }
+  }
+
+  void setVignette(bool enabled) {
+    if (_showVignette == enabled) return;
+    _showVignette = enabled;
+    _vignetteEffect?.enabled = enabled;
+  }
+
   void _applyEnvironment() {
     // 参考口径：ACESFilmicToneMapping + toneMappingExposure 1.06。
     // scene3d 的 ACES 与 Three.js 0.188 同源（shader 内 exposure / 0.6）。
@@ -560,7 +607,9 @@ class GlobeSceneEngine {
       bloomThreshold: 0.90,
       bloomIntensity: 0.17,
       bloomScatter: 0.58,
-      vignetteEnabled: true,
+      // 参考暗角在 tone map 之前（自定义 PostEffect）；内置暗角在
+      // tone map 之后且模型不同，加载成功后一律关闭，仅作为兜底。
+      vignetteEnabled: _vignetteEffect == null,
       vignetteIntensity: 0.18,
       vignetteRadius: 0.75,
       vignetteSmoothness: 0.5,
@@ -584,10 +633,12 @@ class GlobeSceneEngine {
   }
 
   void _applyLighting() {
-    final double terminator =
-        _lightingMode == GlobeLightingMode.day ? 0.0 : 1.0;
-    final double nightWeight =
-        _lightingMode == GlobeLightingMode.night ? 1.0 : 0.0;
+    final double terminator = _lightingMode == GlobeLightingMode.day
+        ? 0.0
+        : 1.0;
+    final double nightWeight = _lightingMode == GlobeLightingMode.night
+        ? 1.0
+        : 0.0;
     for (final FmatMaterial m in _lightingMaterials) {
       m.parameters
         ..setFloat('terminator_enabled', terminator)
@@ -808,9 +859,8 @@ class GlobeSceneEngine {
       final _DustSeed seed = _DustSeed(
         radius: innerRadius + t * (outerRadius - innerRadius),
         angle: rand() * math.pi * 2,
-        height: (rand() - 0.5) *
-            (0.012 + t * 0.022) *
-            (rand() > 0.25 ? 0.6 : 1.0),
+        height:
+            (rand() - 0.5) * (0.012 + t * 0.022) * (rand() > 0.25 ? 0.6 : 1.0),
         size: 0.72 + math.pow(rand(), 4.2) * 1.85,
         phase: rand(),
         tint: rand(),
@@ -905,8 +955,10 @@ class _BorderSegments {
 }
 
 _BorderSegments _decodeBorderSegments(ByteData data) {
-  final Uint8List bytes =
-      data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+  final Uint8List bytes = data.buffer.asUint8List(
+    data.offsetInBytes,
+    data.lengthInBytes,
+  );
   final ByteData view = ByteData.sublistView(bytes);
   if (String.fromCharCodes(bytes.sublist(0, 4)) != 'FTB1') {
     throw const FormatException('borders asset: bad magic');
@@ -1016,11 +1068,13 @@ MeshGeometry _buildAuroraGeometry(
       final double yLat = math.sin(effLat);
       builder
         ..texCoord(vm.Vector2(u, v))
-        ..addVertex(vm.Vector3(
-          rScale * rLat * math.cos(angle),
-          rScale * yLat,
-          rScale * rLat * math.sin(angle),
-        ));
+        ..addVertex(
+          vm.Vector3(
+            rScale * rLat * math.cos(angle),
+            rScale * yLat,
+            rScale * rLat * math.sin(angle),
+          ),
+        );
     }
   }
   for (int iy = 0; iy < heightSegs; iy++) {
