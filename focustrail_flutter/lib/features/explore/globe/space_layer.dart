@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import 'cinematic_tokens.dart';
 import 'globe_controller.dart';
+import 'globe_timeline.dart';
 import 'space_background_painter.dart';
 
 /// A4 深空穹顶渲染器：`space_cinematic.frag`（参考 `createCosmosBackdropMaterial`）。
@@ -138,14 +139,19 @@ class SpaceSkyPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width * 0.5, size.height * 0.5);
-    final shader = renderer.buildShader(
-      size: size,
-      center: center,
-      camera: camera,
-      lightingMode: lightingMode,
-    );
-    canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
+    globeTimelineStart('globe.paint.space_sky');
+    try {
+      final center = Offset(size.width * 0.5, size.height * 0.5);
+      final shader = renderer.buildShader(
+        size: size,
+        center: center,
+        camera: camera,
+        lightingMode: lightingMode,
+      );
+      canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
+    } finally {
+      globeTimelineFinish();
+    }
   }
 
   @override
@@ -270,9 +276,14 @@ class VignetteOverlayPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (opacity <= 0.001) return;
-    final shader = renderer.buildShader(size: size, opacity: opacity);
-    canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
+    globeTimelineStart('globe.paint.vignette_shader');
+    try {
+      if (opacity <= 0.001) return;
+      final shader = renderer.buildShader(size: size, opacity: opacity);
+      canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
+    } finally {
+      globeTimelineFinish();
+    }
   }
 
   @override

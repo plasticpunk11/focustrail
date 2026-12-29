@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 
 import 'cinematic_tokens.dart';
 import 'globe_controller.dart';
+import 'globe_timeline.dart';
 
 /// A2 云壳渲染器：`cloud_cinematic.frag`（1.016R 全屏片元、3D 域扭曲积云/卷云、
 /// 自阴影、晨昏金边、夜间城市底光）。
@@ -194,17 +195,22 @@ class CloudShellPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width * 0.5, size.height * 0.5);
-    final shader = renderer.buildShader(
-      size: size,
-      center: center,
-      camera: camera,
-      timeSeconds: timeSeconds,
-      auroraEnabled: auroraEnabled,
-      opacity: opacity,
-      lightingMode: lightingMode,
-    );
-    canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
+    globeTimelineStart('globe.paint.clouds');
+    try {
+      final center = Offset(size.width * 0.5, size.height * 0.5);
+      final shader = renderer.buildShader(
+        size: size,
+        center: center,
+        camera: camera,
+        timeSeconds: timeSeconds,
+        auroraEnabled: auroraEnabled,
+        opacity: opacity,
+        lightingMode: lightingMode,
+      );
+      canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
+    } finally {
+      globeTimelineFinish();
+    }
   }
 
   @override

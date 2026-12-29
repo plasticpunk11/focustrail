@@ -1,0 +1,345 @@
+material {
+  name: "EarthCinematic",
+  shading_model: unlit,
+  blending: opaque,
+  culling: back,
+  parameters: [
+    { name: "sun_dir", type: vec3, default: [0.0, 0.0, 1.0] },
+    { name: "time", type: float, default: 0.0 },
+    { name: "terminator_enabled", type: float, default: 1.0 },
+    { name: "night_weight", type: float, default: 0.0 },
+    { name: "clouds_enabled", type: float, default: 1.0 },
+    { name: "aurora_enabled", type: float, default: 1.0 },
+    { name: "exposure", type: float, default: 1.0 },
+    { name: "night_ocean", type: vec3, default: [0.0003, 0.0018, 0.0048] },
+    { name: "night_land", type: vec3, default: [0.0024, 0.0048, 0.0100] },
+    { name: "city_core", type: vec3, default: [1.0, 0.90, 0.67] },
+    { name: "city_warm", type: vec3, default: [0.87, 0.32, 0.05] },
+    { name: "twilight_warm", type: vec3, default: [0.89, 0.29, 0.06] },
+    { name: "twilight_rose", type: vec3, default: [0.58, 0.10, 0.17] },
+    { name: "twilight_color", type: vec3, default: [0.024, 0.072, 0.34] },
+    { name: "atmo_inner", type: vec3, default: [0.13, 0.67, 1.0] },
+    { name: "aurora_low", type: vec3, default: [0.016, 0.87, 0.42] },
+    { name: "aurora_high", type: vec3, default: [0.75, 0.065, 0.19] },
+    { name: "sun_color", type: vec3, default: [1.0, 0.96, 0.87] },
+    { name: "ambient_cool", type: vec3, default: [0.39, 0.60, 0.75] },
+    { name: "sea_deep", type: vec3, default: [0.068, 0.392, 0.640] },
+    { name: "sea_mid", type: vec3, default: [0.141, 0.539, 0.745] },
+    { name: "sea_shelf", type: vec3, default: [0.775, 0.915, 0.931] },
+    { name: "focus_dir", type: vec3, default: [0.0, 1.0, 0.0] },
+    { name: "city_intensity", type: float, default: 0.98 },
+    { name: "city_boost", type: float, default: 1.0 },
+    { name: "aurora_boost", type: float, default: 1.0 },
+    { name: "always_city_lights", type: float, default: 0.0 },
+    { name: "focus_weight", type: float, default: 0.0 },
+    { name: "albedo_saturation", type: float, default: 1.55 },
+    { name: "albedo_contrast", type: float, default: 1.55 },
+    { name: "albedo_brightness", type: float, default: 0.88 },
+    { name: "albedo_pivot", type: float, default: 0.78 },
+    { name: "replace_white_ocean", type: float, default: 1.0 },
+    { name: "relief_strength", type: float, default: 0.52 },
+    { name: "ocean_shininess", type: float, default: 0.26 },
+    { name: "atmo_strength", type: float, default: 0.72 },
+    { name: "sun_intensity", type: float, default: 1.06 },
+    { name: "direct_output", type: float, default: 0.0 },
+    { name: "day_map", type: sampler2D, hint: default_white },
+    { name: "night_map", type: sampler2D, hint: default_white },
+    { name: "normal_map", type: sampler2D, hint: default_normal },
+    { name: "data_map", type: sampler2D, hint: default_white },
+    { name: "dark_map", type: sampler2D, hint: default_white },
+  ],
+}
+
+fragment {
+  precision highp float;
+  const float PI = 3.14159265359;
+
+  float wrapU(float u) { return u - floor(u); }
+
+  // 参考项目 src/globe/shaders.ts NOISE_3D_GLSL（逐字移植，勿改 hash 常量）
+  float hash31(vec3 p) {
+    p = fract(p * 0.1031);
+    p += dot(p, p.zyx + 31.32);
+    return fract((p.x + p.y) * p.z);
+  }
+
+  float vnoise3(vec3 p) {
+    vec3 i = floor(p);
+    vec3 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(
+      mix(
+        mix(hash31(i + vec3(0,0,0)), hash31(i + vec3(1,0,0)), f.x),
+        mix(hash31(i + vec3(0,1,0)), hash31(i + vec3(1,1,0)), f.x),
+        f.y
+      ),
+      mix(
+        mix(hash31(i + vec3(0,0,1)), hash31(i + vec3(1,0,1)), f.x),
+        mix(hash31(i + vec3(0,1,1)), hash31(i + vec3(1,1,1)), f.x),
+        f.y
+      ),
+      f.z
+    );
+  }
+
+  float fbm3(vec3 p) {
+    float v = 0.0;
+    float a = 0.52;
+    mat3 m = mat3(
+       0.00,  0.80,  0.60,
+      -0.80,  0.36, -0.48,
+      -0.60, -0.48,  0.64
+    );
+    for (int i = 0; i < 4; i++) {
+      v += a * vnoise3(p);
+      p = m * p * 2.06;
+      a *= 0.49;
+    }
+    return v;
+  }
+
+  float sampleClouds(vec3 dir, float t) {
+    vec3 drift = vec3(t * 0.011, 0.0, t * 0.0042);
+    vec3 p = vec3(dir.x * 2.7, dir.y * 3.5, dir.z * 2.7) + drift;
+    vec3 q = vec3(
+      fbm3(p + vec3(1.7, 9.2, 3.1)),
+      fbm3(p + vec3(8.3, 2.8, 5.4)),
+      fbm3(p + vec3(4.1, 6.5, 1.2))
+    );
+    float c = fbm3(p + q * 1.45);
+    float latBand = 0.86 + 0.22 * sin(abs(dir.y) * 5.6) + 0.08 * exp(-dir.y * dir.y * 28.0);
+    return smoothstep(0.50, 0.80, c * latBand);
+  }
+
+  void Surface(inout MaterialInputs material) {
+    vec3 Ngeom = normalize(GetWorldPosition());
+    vec3 V = normalize(GetViewDirection());
+    vec3 L = normalize(material_params.sun_dir);
+    float uTime = material_params.time;
+    float uTerminatorEnabled = material_params.terminator_enabled;
+    float uNightWeight = material_params.night_weight;
+    float uCloudsEnabled = material_params.clouds_enabled;
+    float uAuroraEnabled = material_params.aurora_enabled;
+    float uExposure = material_params.exposure;
+
+    float lat = asin(clamp(Ngeom.y, -1.0, 1.0));
+    float lon = atan(-Ngeom.z, Ngeom.x);
+    vec2 eqUv = vec2(wrapU((lon + PI) / (2.0 * PI)), 0.5 - lat / PI);
+
+    vec3 surfData = texture(data_map, eqUv).rgb;
+    float rough = surfData.r;
+    float land = surfData.g;
+    float elev = surfData.b;
+    vec3 cityRaw = texture(night_map, eqUv).rgb;
+    vec3 albedo = texture(day_map, eqUv).rgb;
+
+    // .fstex 颜色纹理按原始 sRGB 采样；参考的 albedo 是线性，pow(1/2.2) 后等价于这里的原始 sRGB。
+    vec3 srgb = max(albedo, vec3(0.0));
+    float effSat = material_params.albedo_saturation;
+    float effCon = material_params.albedo_contrast;
+    float effBri = material_params.albedo_brightness;
+    float effPivot = material_params.albedo_pivot;
+    float luma = dot(srgb, vec3(0.2126, 0.7152, 0.0722));
+    srgb = mix(vec3(luma), srgb, effSat);
+    srgb = clamp(((srgb - effPivot) * effCon + effPivot) * effBri, 0.0, 1.0);
+
+    if (material_params.replace_white_ocean > 0.5) {
+      float maxC = max(albedo.r, max(albedo.g, albedo.b));
+      float minC = min(albedo.r, min(albedo.g, albedo.b));
+      vec3 rawSrgb = max(albedo, vec3(0.0));
+      float rawMin = min(rawSrgb.r, min(rawSrgb.g, rawSrgb.b));
+      float rawSpread = max(rawSrgb.r, max(rawSrgb.g, rawSrgb.b)) - rawMin;
+      float isWhiteBg = smoothstep(0.84, 0.96, rawMin) * (1.0 - smoothstep(0.04, 0.12, rawSpread));
+      float oceanMask = clamp(max(1.0 - smoothstep(0.22, 0.62, land), isWhiteBg * (1.0 - smoothstep(0.75, 0.94, land))), 0.0, 1.0);
+      oceanMask *= 1.0 - smoothstep(0.85, 0.98, land) * (1.0 - step(maxC - minC, 0.02));
+      float coastalShelf = smoothstep(0.03, 0.50, land) * (1.0 - smoothstep(0.50, 0.85, land));
+      float oceanGrad = 0.5 + 0.5 * (1.0 - abs(Ngeom.y));
+      vec3 seaCol = mix(material_params.sea_deep, material_params.sea_mid, oceanGrad);
+      seaCol = mix(seaCol, material_params.sea_shelf, coastalShelf * 0.72);
+      seaCol *= 0.95 + 0.10 * elev;
+      srgb = mix(srgb, seaCol, oceanMask);
+    }
+
+    vec3 dayCol = pow(max(srgb, vec3(0.0)), vec3(2.2));
+
+    // 极冠：与参考 tileLayer 的海洋/南极雪原一致，同时覆盖 ±85° Mercator 缺口。
+    float absPoleY = abs(Ngeom.y);
+    float poleCapW = smoothstep(0.985, 0.9945, absPoleY);
+    if (poleCapW > 0.001) {
+      float n3d = fbm3(Ngeom * 15.0);
+      if (Ngeom.y > 0.0) {
+        float oceanGradP = 0.5 + 0.5 * (1.0 - absPoleY);
+        vec3 arcticSrgb = mix(material_params.sea_deep, material_params.sea_mid, oceanGradP) * (0.94 + 0.04 * n3d);
+        dayCol = mix(dayCol, pow(max(arcticSrgb, vec3(0.0)), vec3(2.2)), poleCapW);
+        land = mix(land, 0.0, poleCapW);
+        rough = mix(rough, 0.28, poleCapW);
+        elev = mix(elev, 0.0, poleCapW);
+      } else {
+        vec3 antSrgb = mix(vec3(0.79, 0.83, 0.87), vec3(0.87, 0.90, 0.93), n3d);
+        dayCol = mix(dayCol, pow(max(antSrgb, vec3(0.0)), vec3(2.2)), poleCapW);
+        land = mix(land, 1.0, poleCapW);
+        rough = mix(rough, 0.72, poleCapW);
+        elev = mix(elev, 0.58 + 0.06 * n3d, poleCapW);
+      }
+    }
+
+    vec3 T = cross(vec3(0.0, 1.0, 0.0), Ngeom);
+    float tLen = length(T);
+    T = tLen > 0.001 ? T / tLen : vec3(1.0, 0.0, 0.0);
+    vec3 B = normalize(cross(Ngeom, T));
+
+    float poleNormalFade = 1.0 - smoothstep(0.955, 0.992, absPoleY);
+    vec3 nMap = texture(normal_map, eqUv).rgb * 2.0 - 1.0;
+    nMap.xy *= material_params.relief_strength * (0.45 + land * 0.90) * poleNormalFade;
+    vec3 N = normalize(T * nMap.x + B * nMap.y + Ngeom * nMap.z);
+
+    float ndlGeom = dot(Ngeom, L);
+    float ndlRelief = dot(N, L);
+    float ndv = max(dot(Ngeom, V), 0.0);
+
+    float eastSun = dot(T, L) * smoothstep(0.05, 0.35, tLen);
+    float sunriseW = smoothstep(-0.32, 0.32, eastSun);
+    float sunsetW = 1.0 - sunriseW;
+    float ndlAlpen = ndlGeom + elev * land * 0.075;
+
+    float cloudClear = 1.0 - smoothstep(0.04, 0.16, acos(clamp(dot(normalize(Ngeom), material_params.focus_dir), -1.0, 1.0))) * material_params.focus_weight;
+    float cloudOver = sampleClouds(Ngeom, uTime) * uCloudsEnabled * cloudClear;
+    vec3 shadowDir = normalize(Ngeom + L * 0.026);
+    float cShadow = sampleClouds(shadowDir, uTime) * uCloudsEnabled * cloudClear * 0.18;
+
+    vec3 sunRiseWarm = mix(material_params.twilight_warm, vec3(0.98, 0.78, 0.62), 0.45);
+    vec3 sunSetWarm = mix(material_params.twilight_warm, vec3(0.96, 0.46, 0.24), 0.48);
+    vec3 twiWarmCol = mix(sunSetWarm, sunRiseWarm, sunriseW);
+
+    vec3 sunRiseRose = mix(material_params.twilight_rose, vec3(0.86, 0.60, 0.68), 0.40);
+    vec3 sunSetRose = mix(material_params.twilight_rose, vec3(0.78, 0.26, 0.42), 0.46);
+    vec3 twiRoseCol = mix(sunSetRose, sunRiseRose, sunriseW);
+
+    vec3 sunRiseBlue = mix(material_params.twilight_color, vec3(0.24, 0.42, 0.76), 0.45);
+    vec3 sunSetBlue = mix(material_params.twilight_color, vec3(0.15, 0.22, 0.56), 0.50);
+    vec3 twiBlueCol = mix(sunSetBlue, sunRiseBlue, sunriseW);
+
+    float reliefWrap = clamp((ndlRelief + 0.22) / 1.22, 0.0, 1.0);
+    float shadowSide = 1.0 - smoothstep(-0.22, 0.34, ndlRelief);
+
+    float sunLowWarm = exp(-pow((ndlAlpen - 0.10) * 4.4, 2.0)) * uTerminatorEnabled;
+    vec3 effSunColor = mix(material_params.sun_color, twiWarmCol * 1.18, sunLowWarm * (0.44 + 0.18 * sunsetW));
+
+    vec3 dayDirect = effSunColor * (0.32 + 0.66 * smoothstep(0.0, 1.0, reliefWrap)) * min(material_params.sun_intensity, 1.08);
+    vec3 shadowFillTint = mix(material_params.ambient_cool, twiBlueCol * 1.35, sunLowWarm * 0.48);
+    vec3 dayFill = shadowFillTint * (0.14 * shadowSide);
+    vec3 litDayTerm = dayCol * (dayDirect + dayFill) * (1.0 - cShadow * smoothstep(-0.10, 0.36, ndlGeom));
+    litDayTerm = litDayTerm / (1.0 + max(litDayTerm - vec3(0.68), vec3(0.0)) * 0.52);
+
+    float reliefShade = mix(1.0, 0.84 + 0.28 * smoothstep(0.0, 1.0, reliefWrap), min(1.0, material_params.relief_strength * 0.92));
+    vec3 litDayClear = dayCol * mix(vec3(1.0), material_params.sun_color, 0.16) * reliefShade * (1.0 - cShadow * 0.36);
+
+    vec3 litDay = mix(litDayClear, litDayTerm, uTerminatorEnabled);
+
+    float waveA = vnoise3(Ngeom * 190.0 + vec3(uTime * 0.18, 0.0, -uTime * 0.12)) - 0.5;
+    float waveB = vnoise3(Ngeom * 340.0 + vec3(-uTime * 0.12, uTime * 0.16, 0.0)) - 0.5;
+    vec3 Nwater = normalize(N + (T * (waveA * 0.022) + B * (waveB * 0.022)) * poleNormalFade);
+    vec3 H = normalize(L + V);
+    float schlick = 0.03 + 0.97 * pow(1.0 - ndv, 4.2);
+    float specPow = mix(96.0, 28.0, rough);
+    float oceanMaskSpec = (1.0 - smoothstep(0.15, 0.55, land)) * material_params.ocean_shininess;
+    float glintBroad = pow(max(dot(Nwater, H), 0.0), specPow * 0.45) * 0.34;
+    float glintTight = pow(max(dot(Nwater, H), 0.0), specPow * 1.45) * 0.92;
+    float oceanSpec = (glintBroad + glintTight) * (0.45 + 0.55 * schlick) * oceanMaskSpec;
+    vec3 glitterColor = mix(effSunColor, twiWarmCol * 1.28, sunLowWarm * 0.72);
+    litDay += glitterColor * oceanSpec * smoothstep(-0.08, 0.32, ndlGeom) * mix(0.42, 0.88, uTerminatorEnabled);
+
+    // NASA Black Marble 城市灯：参考 shaders.ts 逐项移植（含云遮挡、双频微闪、慢 twinkle、色温分层）
+    vec3 cityPercep = max(cityRaw, vec3(0.0));
+    float rawCityLum = dot(cityPercep, vec3(0.30, 0.52, 0.18));
+    float cleanLum = max(rawCityLum - 0.12, 0.0) / 0.88;
+    float landClip = mix(0.05, 1.0, smoothstep(0.08, 0.46, land));
+
+    float townWeb = pow(smoothstep(0.02, 0.36, cleanLum), 1.65) * 0.30;
+    float urbanCluster = pow(smoothstep(0.16, 0.68, cleanLum), 1.45) * 0.58;
+    float metroCore = pow(smoothstep(0.48, 0.96, cleanLum), 1.85) * 1.08;
+
+    float microA = vnoise3(Ngeom * 240.0 + vec3(1.7, 3.2, 5.1));
+    float microB = vnoise3(Ngeom * 520.0 - vec3(4.3, 1.9, 2.7));
+    float microSpark = smoothstep(0.28, 0.84, microA * 0.62 + microB * 0.38);
+    float carveDetail = mix(mix(0.20, 1.52, microSpark), 1.04, smoothstep(0.44, 0.86, cleanLum));
+    float cityMask = (townWeb + urbanCluster + metroCore) * carveDetail * landClip;
+
+    float twinkleSeed = vnoise3(Ngeom * 135.0 + vec3(3.1, 7.4, 2.2));
+    float twinkleAmp = mix(0.16, 0.04, smoothstep(0.35, 0.80, cleanLum));
+    float twinkle = 1.0 + twinkleAmp * sin(uTime * (1.1 + twinkleSeed * 1.6) + twinkleSeed * 6.28318);
+    cityMask *= twinkle;
+
+    vec3 sodiumAmber = material_params.city_warm * vec3(0.84, 0.64, 0.42);
+    vec3 cityColor = mix(sodiumAmber, material_params.city_warm * 1.06, smoothstep(0.10, 0.42, cleanLum));
+    vec3 metroWhite = mix(material_params.city_core, vec3(0.95, 0.96, 1.0), 0.16);
+    cityColor = mix(cityColor, metroWhite, smoothstep(0.46, 0.88, cleanLum));
+
+    float limbWarm = pow(1.0 - ndv, 2.2);
+    float limbAtten = mix(1.0, 0.48, limbWarm);
+    cityColor = mix(cityColor, sodiumAmber * 1.1, limbWarm * 0.42);
+
+    float cloudAtten = 1.0 - smoothstep(0.08, 0.88, cloudOver) * 0.72;
+    vec3 cloudCityDiffuse = material_params.city_warm * smoothstep(0.14, 0.78, cleanLum) * cloudOver * 0.18 * landClip;
+
+    float nightVisTerm = 1.0 - smoothstep(-0.19, 0.05, ndlGeom);
+    float nightVis = mix(nightVisTerm, 1.0, uNightWeight);
+    float cityVisWeight = mix(material_params.always_city_lights * 0.7, nightVis, uTerminatorEnabled);
+    vec3 cityGlow = (cityColor * cityMask * cloudAtten + cloudCityDiffuse) * material_params.city_intensity * material_params.city_boost * cityVisWeight * limbAtten;
+
+    vec3 darkBaseRaw = texture(dark_map, eqUv).rgb;
+    vec3 darkBaseLin = pow(max(darkBaseRaw, vec3(0.0)), vec3(2.2));
+    vec3 nightBase = mix(material_params.night_ocean, material_params.night_land, smoothstep(0.15, 0.65, land));
+    vec3 nightRelief = mix(nightBase, nightBase * (0.74 + 0.56 * elev), 0.65 * land);
+    vec3 nightDarkCanvas = mix(nightRelief, darkBaseLin * 0.18 + nightRelief * 0.86, 0.28);
+    float iceCapHint = smoothstep(0.76, 0.96, absPoleY) * land;
+    nightDarkCanvas += dayCol * (0.014 + 0.028 * elev * elev + 0.036 * iceCapHint);
+    vec3 cityGroundBounce = material_params.city_warm * pow(smoothstep(0.28, 0.82, cleanLum), 1.9) * 0.055 * landClip * material_params.city_boost * cityVisWeight;
+
+    float auroraZone = exp(-pow((absPoleY - 0.90) / 0.105, 2.0));
+    float auroraWave = 0.55 + 0.45 * sin(atan(Ngeom.z, Ngeom.x) * 3.0 + uTime * 0.32);
+    float auroraFlicker = 0.72 + 0.28 * vnoise3(Ngeom * 6.5 + vec3(uTime * 0.22, 0.0, -uTime * 0.16));
+    vec3 polarBounceCol = mix(material_params.aurora_low, material_params.aurora_high, smoothstep(0.92, 0.985, absPoleY) * 0.55);
+    vec3 polarGlow = polarBounceCol * auroraZone * auroraWave * auroraFlicker * 0.26 * uAuroraEnabled * material_params.aurora_boost * (0.48 + 0.55 * elev + 0.32 * iceCapHint) * nightVis;
+
+    vec3 nightCol = nightDarkCanvas + cityGroundBounce + cityGlow + polarGlow;
+
+    float dayFactor = smoothstep(-0.16, 0.14, ndlAlpen);
+    float effDay = mix(mix(1.0, dayFactor, uTerminatorEnabled), 0.0, uNightWeight);
+    vec3 col = mix(nightCol, litDay, effDay);
+
+    float lateDusk = (1.0 - smoothstep(-0.10, 0.02, ndlGeom)) * smoothstep(-0.22, -0.06, ndlGeom) * uTerminatorEnabled * (1.0 - uNightWeight);
+    col += cityColor * metroCore * cloudAtten * material_params.city_intensity * material_params.city_boost * lateDusk * 0.28 * effDay * limbAtten;
+
+    float twiMask = uTerminatorEnabled * (1.0 - uNightWeight);
+    float twiGoldWidth = mix(7.2, 8.6, sunriseW);
+    float twiGold = exp(-pow((ndlAlpen - 0.075) * twiGoldWidth, 2.0)) * twiMask;
+    float twiRose = exp(-pow((ndlAlpen + 0.012) * mix(8.2, 9.8, sunriseW), 2.0)) * twiMask;
+    float twiBlue = exp(-pow((ndlGeom + 0.115) * 6.2, 2.0)) * twiMask;
+    float sunsetRichness = mix(1.22, 0.90, sunriseW);
+    vec3 twiScatter = (
+      twiWarmCol * twiGold * 0.25 * sunsetRichness +
+      twiRoseCol * twiRose * 0.23 * sunsetRichness +
+      twiBlueCol * twiBlue * 0.29
+    ) * (0.56 + 0.48 * elev + 0.14 * (1.0 - land));
+    float alpineKiss = exp(-pow((ndlAlpen - 0.01) * 11.0, 2.0)) * smoothstep(0.32, 0.85, elev) * land * twiMask;
+    col += twiScatter + mix(twiWarmCol, twiRoseCol, 0.45) * alpineKiss * 0.22 * sunsetRichness;
+
+    float fresnel = pow(1.0 - ndv, 4.4);
+    float rimDay = mix(smoothstep(-0.32, 0.55, ndlGeom), 0.16, uNightWeight);
+    vec3 rimCol = mix(twiBlueCol * 1.15, material_params.atmo_inner, rimDay);
+    rimCol = mix(rimCol, twiWarmCol * 1.12, twiGold * 0.72);
+    rimCol = mix(rimCol, twiRoseCol * 1.15, twiRose * 0.52);
+    float rimSunBias = mix(mix(0.85, 0.36 + 0.64 * rimDay, uTerminatorEnabled), 0.58, uNightWeight);
+    col = mix(col, rimCol, fresnel * 0.38 * material_params.atmo_strength * rimSunBias);
+
+    col *= uExposure;
+
+    if (material_params.direct_output > 0.5) {
+      col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
+      col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
+    }
+
+    material.base_color = vec4(max(col, vec3(0.0)), 1.0);
+  }
+}

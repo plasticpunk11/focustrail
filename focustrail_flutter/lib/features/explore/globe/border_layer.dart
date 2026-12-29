@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 
 import 'globe_controller.dart';
 import 'globe_projection.dart';
+import 'globe_timeline.dart';
 
 /// NE 50m 国界 / 海岸线几何（`assets/globe/borders_ne50m.bin`，A5 烘焙）。
 ///
@@ -112,23 +113,28 @@ class BorderShellPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (opacity <= 0.01) return;
-    final projection = GlobeProjection(camera: camera, size: size);
-    final Vec3 forward = projection.forward;
-    _paintLines(
-      canvas,
-      projection,
-      forward,
-      geometry.coastlines,
-      BorderGeometry.coastColor,
-    );
-    _paintLines(
-      canvas,
-      projection,
-      forward,
-      geometry.borders,
-      BorderGeometry.borderColor,
-    );
+    globeTimelineStart('globe.paint.borders');
+    try {
+      if (opacity <= 0.01) return;
+      final projection = GlobeProjection(camera: camera, size: size);
+      final Vec3 forward = projection.forward;
+      _paintLines(
+        canvas,
+        projection,
+        forward,
+        geometry.coastlines,
+        BorderGeometry.coastColor,
+      );
+      _paintLines(
+        canvas,
+        projection,
+        forward,
+        geometry.borders,
+        BorderGeometry.borderColor,
+      );
+    } finally {
+      globeTimelineFinish();
+    }
   }
 
   void _paintLines(

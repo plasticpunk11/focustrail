@@ -3,12 +3,14 @@ import 'package:flutter/material.dart';
 import '../features/explore/globe/cinematic_tokens.dart';
 import '../features/explore/globe/globe_controller.dart';
 import '../features/explore/globe/globe_renderer.dart';
+import '../features/explore/globe/globe_timeline.dart';
 import '../features/explore/globe/globe_view.dart';
 
 /// B1a 球体 POC 对拍独立入口（Web）：
 /// `flutter run -d chrome -t lib/dev/globe_poc_main.dart`
 ///
-/// 测试视角参数：lat/lon/dist/sun/sunLat/lighting=day,fusion,night/clouds/aurora/rings/borders/labels
+/// 测试视角参数：lat/lon/dist/sun/sunLat/lighting=day,fusion,night/clouds/aurora/rings/borders/labels/
+/// bloom/time（秒，冻结到指定动画时间；frozen=1 等价于 time=0）/tier/timing/benchmark
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   final Map<String, String> q = Uri.base.queryParameters;
@@ -33,12 +35,18 @@ void main() {
     sunLat: numArg('sunLat', CinematicGlobeTokens.sunLat),
     sunAngle: numArg('sun', CinematicGlobeTokens.sunAngle),
   );
-  final bool frozen = q['frozen'] == '1';
+  GlobeTimingProbe.enabled = q['timing'] == '1';
+  GlobeFrameBenchmark.enabled =
+      q['benchmark'] == '1' || const bool.fromEnvironment('GLOBE_BENCHMARK');
+  GlobeFrameBenchmark.install();
+  final double? frozenTime = q['time'] != null
+      ? double.tryParse(q['time']!)
+      : (q['frozen'] == '1' ? 0.0 : null);
   runApp(
     MaterialApp(
       debugShowCheckedModeBanner: false,
       home: GlobePocView(
-        frozenTime: frozen ? 0.0 : null,
+        frozenTime: frozenTime,
         camera: camera,
         lightingMode: lighting,
         showClouds: flagArg('clouds'),

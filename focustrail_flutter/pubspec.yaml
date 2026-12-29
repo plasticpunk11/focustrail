@@ -37,6 +37,10 @@ dependencies:
   flutter_timezone: ^5.1.1
   # 成就贴纸随手机倾斜产生 3D 视差（Android/iOS/Web 加速度计重力方向）
   sensors_plus: ^7.1.1
+  # 探索页 3D 地球路线 C：Flutter GPU 场景引擎（锁定 0.25.1，见 docs/explore-globe-visual-parity-and-performance-plan.md）
+  flutter_scene: 0.25.1
+  vector_math: ^2.1.4
+  hooks: ^2.0.0
 
 dev_dependencies:
   flutter_test:
@@ -72,6 +76,23 @@ flutter:
     - assets/audio/chimes/
     - assets/journal/stickers/
     - assets/globe/
+    - assets/globe/materials/
+    # flutter_scene 构建 hook 生成的材质/纹理/场景资产（不提交，见 .gitignore）
+    - flutter_scene_generated/
+    - path: flutter_scene_generated/metal_ios/
+      platforms:
+        - ios
+    - path: flutter_scene_generated/metal_desktop/
+      platforms:
+        - macos
+    - path: flutter_scene_generated/opengl_es_vulkan/
+      platforms:
+        - android
+        - linux
+        - windows
+    - path: flutter_scene_generated/opengl_es/
+      platforms:
+        - web
 
   shaders:
     - shaders/earth_cinematic.frag

@@ -1,0 +1,526 @@
+{
+  "generatedAt": "2026-12-29T00:10:08.993Z",
+  "url": "http://127.0.0.1:8765/",
+  "query": "lat=26&lon=74&dist=3.68&sun=34&sunLat=16&timing=1&benchmark=1",
+  "seconds": 5,
+  "viewports": {
+    "desktop_1440x900": {
+      "viewport": {
+        "tag": "desktop_1440x900",
+        "width": 1440,
+        "height": 900,
+        "isMobile": false
+      },
+      "assetsReadyMs": 5645,
+      "info": {
+        "webgl2": true,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (AMD)",
+        "devicePixelRatio": 1,
+        "firstFrameMs": 2261.7999999821186,
+        "canvas": []
+      },
+      "raf": {
+        "count": 122,
+        "avgMs": 40.847,
+        "p50Ms": 33.745,
+        "p95Ms": 50.31,
+        "p99Ms": 50.455,
+        "maxMs": 83.345,
+        "over16_7": 121,
+        "over33_3": 100
+      },
+      "memory": {
+        "usedJSHeapSize": 70847757,
+        "totalJSHeapSize": 80776885,
+        "jsHeapSizeLimit": 3807379456
+      },
+      "resources": {
+        "count": 51,
+        "transferBytes": 59068746,
+        "decodedBytes": 59054046,
+        "byType": {
+          "js": 1658138,
+          "json": 194225,
+          "wasm": 0,
+          "png": 3475064,
+          "otf": 1645484,
+          "ttf": 50368536,
+          "woff2": 63764,
+          "frag": 106717,
+          "webp": 510324,
+          "jpg": 715874,
+          "bin": 330620
+        },
+        "largest": [
+          {
+            "name": "fonts/NotoSerifSC.ttf",
+            "transfer": 25125812,
+            "decoded": 25125512
+          },
+          {
+            "name": "fonts/ZCOOLXiaoWei.ttf",
+            "transfer": 6314108,
+            "decoded": 6313808
+          },
+          {
+            "name": "fonts/MaShanZheng.ttf",
+            "transfer": 5858236,
+            "decoded": 5857936
+          },
+          {
+            "name": "fonts/NotoSansSC-Subset.ttf",
+            "transfer": 1960060,
+            "decoded": 1959760
+          },
+          {
+            "name": "fonts/MaterialIcons-Regular.otf",
+            "transfer": 1645484,
+            "decoded": 1645184
+          },
+          {
+            "name": "127.0.0.1:8765/main.dart.js",
+            "transfer": 1644744,
+            "decoded": 1644444
+          },
+          {
+            "name": "fonts/ZCOOLKuaiLe.ttf",
+            "transfer": 1515268,
+            "decoded": 1514968
+          },
+          {
+            "name": "globe/noise_1k.png",
+            "transfer": 1402598,
+            "decoded": 1402298
+          },
+          {
+            "name": "globe/earth_normal_2k.png",
+            "transfer": 1284075,
+            "decoded": 1283775
+          },
+          {
+            "name": "fonts/NotoSerifTC-Subset.ttf",
+            "transfer": 1172160,
+            "decoded": 1171860
+          },
+          {
+            "name": "fonts/NotoSerifJP-Subset.ttf",
+            "transfer": 1110008,
+            "decoded": 1109708
+          },
+          {
+            "name": "assets/lucide.ttf",
+            "transfer": 986508,
+            "decoded": 986208
+          }
+        ]
+      },
+      "cdpMetricsDelta": {
+        "Timestamp": 92.25221900001634,
+        "AudioHandlers": 0,
+        "AudioWorkletProcessors": 0,
+        "Documents": -1,
+        "Frames": 0,
+        "JSEventListeners": 28,
+        "LayoutObjects": 13,
+        "MediaKeySessions": 0,
+        "MediaKeys": 0,
+        "Nodes": 61,
+        "Resources": 1,
+        "ContextLifecycleStateObservers": 1,
+        "V8PerContextDatas": 0,
+        "WorkerGlobalScopes": 0,
+        "UACSSResources": 0,
+        "RTCPeerConnections": 0,
+        "ResourceFetchers": -1,
+        "AdSubframes": 0,
+        "DetachedScriptStates": 0,
+        "ArrayBufferContents": 2009,
+        "LayoutCount": 6,
+        "RecalcStyleCount": 9,
+        "LayoutDuration": 0.022006,
+        "RecalcStyleDuration": 0.00236,
+        "DevToolsCommandDuration": 0.019858,
+        "ScriptDuration": 89.310184,
+        "V8CompileDuration": 0.000305,
+        "TaskDuration": 90.177673,
+        "TaskOtherDuration": 0.82296,
+        "ThreadTime": 5.887808,
+        "ProcessTime": 10.785328,
+        "JSHeapUsedSize": 15278740,
+        "JSHeapTotalSize": 24469504,
+        "FirstMeaningfulPaint": 142921.289435,
+        "DomContentLoaded": 0.40526599998702295,
+        "NavigationStart": 0.3704359999974258
+      },
+      "frameTimings": [
+        {
+          "frames": 122,
+          "buildAvgMs": 11.939950819672132,
+          "buildP95Ms": 15.416,
+          "rasterAvgMs": 702.1259590163934,
+          "rasterP95Ms": 22.52,
+          "totalAvgMs": 714.8585983606557,
+          "totalP95Ms": 35.775
+        }
+      ],
+      "layerTimings": [
+        {
+          "frames": 120,
+          "layers": {
+            "globe.paint.vignette": {
+              "avgUs": 3921,
+              "count": 1
+            },
+            "globe.paint.skeleton": {
+              "avgUs": 1760,
+              "count": 1
+            },
+            "globe.paint.space_sky": {
+              "avgUs": 313.4623655913978,
+              "count": 93
+            },
+            "globe.paint.stars": {
+              "avgUs": 1735.5698924731182,
+              "count": 93
+            },
+            "globe.paint.ring": {
+              "avgUs": 182.6290322580645,
+              "count": 186
+            },
+            "globe.paint.earth": {
+              "avgUs": 267.23655913978496,
+              "count": 93
+            },
+            "globe.paint.borders": {
+              "avgUs": 99610,
+              "count": 1
+            },
+            "globe.paint.clouds": {
+              "avgUs": 119.46236559139786,
+              "count": 93
+            },
+            "globe.paint.atmosphere": {
+              "avgUs": 325,
+              "count": 1
+            },
+            "globe.paint.aurora": {
+              "avgUs": 171.43010752688173,
+              "count": 93
+            },
+            "globe.paint.orbit_dust": {
+              "avgUs": 5780.139784946236,
+              "count": 93
+            },
+            "globe.paint.labels": {
+              "avgUs": 84761,
+              "count": 1
+            },
+            "globe.paint.bloom": {
+              "avgUs": 555.9032258064516,
+              "count": 93
+            },
+            "globe.paint.vignette_shader": {
+              "avgUs": 78.83870967741936,
+              "count": 93
+            }
+          }
+        }
+      ]
+    },
+    "mobile_390x844": {
+      "viewport": {
+        "tag": "mobile_390x844",
+        "width": 390,
+        "height": 844,
+        "isMobile": true
+      },
+      "assetsReadyMs": 4236,
+      "info": {
+        "webgl2": true,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (AMD)",
+        "devicePixelRatio": 1,
+        "firstFrameMs": 1281.1399999856949,
+        "canvas": []
+      },
+      "raf": {
+        "count": 205,
+        "avgMs": 24.391,
+        "p50Ms": 17.155,
+        "p95Ms": 33.49,
+        "p99Ms": 33.995,
+        "maxMs": 49.99,
+        "over16_7": 126,
+        "over33_3": 67
+      },
+      "memory": {
+        "usedJSHeapSize": 123482272,
+        "totalJSHeapSize": 137445796,
+        "jsHeapSizeLimit": 3807379456
+      },
+      "resources": {
+        "count": 50,
+        "transferBytes": 58164445,
+        "decodedBytes": 58213809,
+        "byType": {
+          "js": 1658138,
+          "json": 194225,
+          "wasm": 0,
+          "png": 3473847,
+          "otf": 1645484,
+          "ttf": 50368536,
+          "woff2": 0,
+          "frag": 106717,
+          "webp": 130994,
+          "jpg": 255884,
+          "bin": 330620
+        },
+        "largest": [
+          {
+            "name": "fonts/NotoSerifSC.ttf",
+            "transfer": 25125812,
+            "decoded": 25125512
+          },
+          {
+            "name": "fonts/ZCOOLXiaoWei.ttf",
+            "transfer": 6314108,
+            "decoded": 6313808
+          },
+          {
+            "name": "fonts/MaShanZheng.ttf",
+            "transfer": 5858236,
+            "decoded": 5857936
+          },
+          {
+            "name": "fonts/NotoSansSC-Subset.ttf",
+            "transfer": 1960060,
+            "decoded": 1959760
+          },
+          {
+            "name": "fonts/MaterialIcons-Regular.otf",
+            "transfer": 1645484,
+            "decoded": 1645184
+          },
+          {
+            "name": "127.0.0.1:8765/main.dart.js",
+            "transfer": 1644744,
+            "decoded": 1644444
+          },
+          {
+            "name": "fonts/ZCOOLKuaiLe.ttf",
+            "transfer": 1515268,
+            "decoded": 1514968
+          },
+          {
+            "name": "globe/noise_1k.png",
+            "transfer": 1402598,
+            "decoded": 1402298
+          },
+          {
+            "name": "globe/earth_normal_2k.png",
+            "transfer": 1284075,
+            "decoded": 1283775
+          },
+          {
+            "name": "fonts/NotoSerifTC-Subset.ttf",
+            "transfer": 1172160,
+            "decoded": 1171860
+          },
+          {
+            "name": "fonts/NotoSerifJP-Subset.ttf",
+            "transfer": 1110008,
+            "decoded": 1109708
+          },
+          {
+            "name": "assets/lucide.ttf",
+            "transfer": 986508,
+            "decoded": 986208
+          }
+        ]
+      },
+      "cdpMetricsDelta": {
+        "Timestamp": 9.33232900002622,
+        "AudioHandlers": 0,
+        "AudioWorkletProcessors": 0,
+        "Documents": -3,
+        "Frames": -3,
+        "JSEventListeners": 30,
+        "LayoutObjects": 9,
+        "MediaKeySessions": 0,
+        "MediaKeys": 0,
+        "Nodes": 56,
+        "Resources": 19,
+        "ContextLifecycleStateObservers": -2,
+        "V8PerContextDatas": -2,
+        "WorkerGlobalScopes": 0,
+        "UACSSResources": 0,
+        "RTCPeerConnections": 0,
+        "ResourceFetchers": -3,
+        "AdSubframes": 0,
+        "DetachedScriptStates": -2,
+        "ArrayBufferContents": 2146,
+        "LayoutCount": 9,
+        "RecalcStyleCount": 11,
+        "LayoutDuration": 0.01952,
+        "RecalcStyleDuration": 0.002542,
+        "DevToolsCommandDuration": 0.053591,
+        "ScriptDuration": 7.516717,
+        "V8CompileDuration": 0.000338,
+        "TaskDuration": 8.273631,
+        "TaskOtherDuration": 0.680923,
+        "ThreadTime": 7.8747419999999995,
+        "ProcessTime": 10.631365,
+        "JSHeapUsedSize": 21570720,
+        "JSHeapTotalSize": 34897920,
+        "FirstMeaningfulPaint": 143012.323858,
+        "DomContentLoaded": 0.10639399997307919,
+        "NavigationStart": 0.05340600002091378
+      },
+      "frameTimings": [
+        {
+          "frames": 120,
+          "buildAvgMs": 9.089391666666668,
+          "buildP95Ms": 13,
+          "rasterAvgMs": 12.75300833333333,
+          "rasterP95Ms": 16.235,
+          "totalAvgMs": 22.462091666666662,
+          "totalP95Ms": 27.115
+        },
+        {
+          "frames": 124,
+          "buildAvgMs": 8.53633064516129,
+          "buildP95Ms": 10.905,
+          "rasterAvgMs": 12.053306451612897,
+          "rasterP95Ms": 15.165,
+          "totalAvgMs": 20.88233870967741,
+          "totalP95Ms": 25.28
+        }
+      ],
+      "layerTimings": [
+        {
+          "frames": 120,
+          "layers": {
+            "globe.paint.vignette": {
+              "avgUs": 1142.5,
+              "count": 2
+            },
+            "globe.paint.skeleton": {
+              "avgUs": 602.5,
+              "count": 2
+            },
+            "globe.paint.space_sky": {
+              "avgUs": 247.54255319148936,
+              "count": 94
+            },
+            "globe.paint.stars": {
+              "avgUs": 1267.2659574468084,
+              "count": 94
+            },
+            "globe.paint.ring": {
+              "avgUs": 147.28191489361703,
+              "count": 188
+            },
+            "globe.paint.earth": {
+              "avgUs": 258.0531914893617,
+              "count": 94
+            },
+            "globe.paint.borders": {
+              "avgUs": 65330,
+              "count": 1
+            },
+            "globe.paint.clouds": {
+              "avgUs": 129.4255319148936,
+              "count": 94
+            },
+            "globe.paint.atmosphere": {
+              "avgUs": 650,
+              "count": 1
+            },
+            "globe.paint.aurora": {
+              "avgUs": 135.3404255319149,
+              "count": 94
+            },
+            "globe.paint.orbit_dust": {
+              "avgUs": 4320,
+              "count": 94
+            },
+            "globe.paint.labels": {
+              "avgUs": 36480,
+              "count": 1
+            },
+            "globe.paint.bloom": {
+              "avgUs": 520.8297872340426,
+              "count": 94
+            },
+            "globe.paint.vignette_shader": {
+              "avgUs": 77.93617021276596,
+              "count": 94
+            }
+          }
+        },
+        {
+          "frames": 240,
+          "layers": {
+            "globe.paint.vignette": {
+              "avgUs": 1142.5,
+              "count": 2
+            },
+            "globe.paint.skeleton": {
+              "avgUs": 602.5,
+              "count": 2
+            },
+            "globe.paint.space_sky": {
+              "avgUs": 245.9626168224299,
+              "count": 214
+            },
+            "globe.paint.stars": {
+              "avgUs": 1256.4065420560748,
+              "count": 214
+            },
+            "globe.paint.ring": {
+              "avgUs": 139.26168224299064,
+              "count": 428
+            },
+            "globe.paint.earth": {
+              "avgUs": 229.5467289719626,
+              "count": 214
+            },
+            "globe.paint.borders": {
+              "avgUs": 65330,
+              "count": 1
+            },
+            "globe.paint.clouds": {
+              "avgUs": 111.49532710280374,
+              "count": 214
+            },
+            "globe.paint.atmosphere": {
+              "avgUs": 650,
+              "count": 1
+            },
+            "globe.paint.aurora": {
+              "avgUs": 122.01869158878505,
+              "count": 214
+            },
+            "globe.paint.orbit_dust": {
+              "avgUs": 4094.9813084112147,
+              "count": 214
+            },
+            "globe.paint.labels": {
+              "avgUs": 36480,
+              "count": 1
+            },
+            "globe.paint.bloom": {
+              "avgUs": 486.77570093457945,
+              "count": 214
+            },
+            "globe.paint.vignette_shader": {
+              "avgUs": 68.96728971962617,
+              "count": 214
+            }
+          }
+        }
+      ]
+    }
+  }
+}

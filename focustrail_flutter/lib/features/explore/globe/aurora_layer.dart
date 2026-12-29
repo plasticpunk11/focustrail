@@ -6,6 +6,7 @@ import 'package:flutter/rendering.dart';
 import 'cinematic_tokens.dart';
 import 'globe_controller.dart';
 import 'globe_projection.dart';
+import 'globe_timeline.dart';
 
 /// 极光球壳帘幕（B2）：6 条折叠偶极帘幕，参数与参考 `GlobeViewport.tsx:552-589` 一致。
 ///
@@ -42,117 +43,122 @@ class AuroraLayerPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (!visible || opacity <= 0.01) return;
-    final projection = GlobeProjection(camera: camera, size: size);
-    final double t = reducedMotion ? 0.0 : timeSeconds;
-    final Vec3 sun = camera.sunDirection;
-    final Color edge = CinematicGlobeTokens.hexColor(
-      CinematicGlobeTokens.moodAuroraColorEdge,
-    );
-    final Color low = CinematicGlobeTokens.hexColor(
-      CinematicGlobeTokens.moodAuroraColorLow,
-    );
-    final Color mid = CinematicGlobeTokens.hexColor(
-      CinematicGlobeTokens.moodAuroraColorMid,
-    );
-    final Color high = CinematicGlobeTokens.hexColor(
-      CinematicGlobeTokens.moodAuroraColorHigh,
-    );
+    globeTimelineStart('globe.paint.aurora_cpu');
+    try {
+      if (!visible || opacity <= 0.01) return;
+      final projection = GlobeProjection(camera: camera, size: size);
+      final double t = reducedMotion ? 0.0 : timeSeconds;
+      final Vec3 sun = camera.sunDirection;
+      final Color edge = CinematicGlobeTokens.hexColor(
+        CinematicGlobeTokens.moodAuroraColorEdge,
+      );
+      final Color low = CinematicGlobeTokens.hexColor(
+        CinematicGlobeTokens.moodAuroraColorLow,
+      );
+      final Color mid = CinematicGlobeTokens.hexColor(
+        CinematicGlobeTokens.moodAuroraColorMid,
+      );
+      final Color high = CinematicGlobeTokens.hexColor(
+        CinematicGlobeTokens.moodAuroraColorHigh,
+      );
 
-    for (final List<double> cfg in _curtains) {
-      final double lat = cfg[0];
-      final double height = cfg[1];
-      final double wave = cfg[2];
-      final double seed = cfg[3];
-      final double latRad = lat * math.pi / 180;
-      const int row = _columns + 1;
+      for (final List<double> cfg in _curtains) {
+        final double lat = cfg[0];
+        final double height = cfg[1];
+        final double wave = cfg[2];
+        final double seed = cfg[3];
+        final double latRad = lat * math.pi / 180;
+        const int row = _columns + 1;
 
-      final List<Offset> positions = <Offset>[];
-      final List<Color> colors = <Color>[];
-      final List<int> indices = <int>[];
-      final List<int> rowStart = <int>[];
-      final List<bool> usable = <bool>[];
+        final List<Offset> positions = <Offset>[];
+        final List<Color> colors = <Color>[];
+        final List<int> indices = <int>[];
+        final List<int> rowStart = <int>[];
+        final List<bool> usable = <bool>[];
 
-      for (var iy = 0; iy <= _bands; iy++) {
-        rowStart.add(positions.length);
-        final double v = iy / _bands;
-        for (var ix = 0; ix <= _columns; ix++) {
-          final double u = ix / _columns;
-          final double angle = u * math.pi * 2;
-          final Vec3 pos = _position(
-            latRad: latRad,
-            height: height,
-            wave: wave,
-            seed: seed,
-            angle: angle,
-            v: v,
-            t: t,
-          );
-          final Offset? screen = projection.project(pos);
-          if (screen == null) {
-            positions.add(Offset.zero);
-            colors.add(const Color(0x00000000));
-            usable.add(false);
-            continue;
+        for (var iy = 0; iy <= _bands; iy++) {
+          rowStart.add(positions.length);
+          final double v = iy / _bands;
+          for (var ix = 0; ix <= _columns; ix++) {
+            final double u = ix / _columns;
+            final double angle = u * math.pi * 2;
+            final Vec3 pos = _position(
+              latRad: latRad,
+              height: height,
+              wave: wave,
+              seed: seed,
+              angle: angle,
+              v: v,
+              t: t,
+            );
+            final Offset? screen = projection.project(pos);
+            if (screen == null) {
+              positions.add(Offset.zero);
+              colors.add(const Color(0x00000000));
+              usable.add(false);
+              continue;
+            }
+            // 极光整体绘制在地球之前，由不透明的球面自然遮挡背面；
+            // 不做逐顶点遮挡剔除，避免遮挡边界在网格上切出直线硬边。
+            final double streaky = _columnFactor(angle, seed, t);
+            final double alpha = _alpha(
+              u: u,
+              v: v,
+              angle: angle,
+              seed: seed,
+              t: t,
+              pos: pos,
+              sun: sun,
+              projection: projection,
+              columnFactor: streaky,
+            );
+            positions.add(screen);
+            colors.add(
+              _spectrum(
+                edge,
+                low,
+                mid,
+                high,
+                v,
+              ).withValues(alpha: alpha.clamp(0.0, 1.0)),
+            );
+            usable.add(true);
           }
-          // 极光整体绘制在地球之前，由不透明的球面自然遮挡背面；
-          // 不做逐顶点遮挡剔除，避免遮挡边界在网格上切出直线硬边。
-          final double streaky = _columnFactor(angle, seed, t);
-          final double alpha = _alpha(
-            u: u,
-            v: v,
-            angle: angle,
-            seed: seed,
-            t: t,
-            pos: pos,
-            sun: sun,
-            projection: projection,
-            columnFactor: streaky,
-          );
-          positions.add(screen);
-          colors.add(
-            _spectrum(
-              edge,
-              low,
-              mid,
-              high,
-              v,
-            ).withValues(alpha: alpha.clamp(0.0, 1.0)),
-          );
-          usable.add(true);
         }
-      }
 
-      for (var iy = 0; iy < _bands; iy++) {
-        for (var ix = 0; ix < _columns; ix++) {
-          final int a = iy * row + ix;
-          final int b = a + 1;
-          final int c = a + row;
-          final int d = c + 1;
-          if (!usable[a] || !usable[b] || !usable[c] || !usable[d]) continue;
-          indices
-            ..add(a)
-            ..add(c)
-            ..add(b)
-            ..add(b)
-            ..add(c)
-            ..add(d);
+        for (var iy = 0; iy < _bands; iy++) {
+          for (var ix = 0; ix < _columns; ix++) {
+            final int a = iy * row + ix;
+            final int b = a + 1;
+            final int c = a + row;
+            final int d = c + 1;
+            if (!usable[a] || !usable[b] || !usable[c] || !usable[d]) continue;
+            indices
+              ..add(a)
+              ..add(c)
+              ..add(b)
+              ..add(b)
+              ..add(c)
+              ..add(d);
+          }
         }
-      }
-      if (indices.isEmpty) continue;
+        if (indices.isEmpty) continue;
 
-      final ui.Vertices vertices = ui.Vertices(
-        ui.VertexMode.triangles,
-        positions,
-        colors: colors,
-        indices: indices,
-      );
-      canvas.drawVertices(
-        vertices,
-        BlendMode.srcOver,
-        Paint()..blendMode = BlendMode.plus,
-      );
-      vertices.dispose();
+        final ui.Vertices vertices = ui.Vertices(
+          ui.VertexMode.triangles,
+          positions,
+          colors: colors,
+          indices: indices,
+        );
+        canvas.drawVertices(
+          vertices,
+          BlendMode.srcOver,
+          Paint()..blendMode = BlendMode.plus,
+        );
+        vertices.dispose();
+      }
+    } finally {
+      globeTimelineFinish();
     }
   }
 
@@ -466,28 +472,36 @@ class AuroraShellPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (!visible || opacity <= 0.01) return;
-    final center = Offset(size.width * 0.5, size.height * 0.5);
-    final shader = renderer.buildShader(
-      size: size,
-      center: center,
-      camera: camera,
-      timeSeconds: timeSeconds,
-      lightingMode: lightingMode,
-      animated: !reducedMotion,
-    );
-    final Rect rect = Offset.zero & size;
-    final bool fade = opacity < 0.999;
-    if (fade) {
-      canvas.saveLayer(rect, Paint()..color = Color.fromRGBO(0, 0, 0, opacity));
+    globeTimelineStart('globe.paint.aurora');
+    try {
+      if (!visible || opacity <= 0.01) return;
+      final center = Offset(size.width * 0.5, size.height * 0.5);
+      final shader = renderer.buildShader(
+        size: size,
+        center: center,
+        camera: camera,
+        timeSeconds: timeSeconds,
+        lightingMode: lightingMode,
+        animated: !reducedMotion,
+      );
+      final Rect rect = Offset.zero & size;
+      final bool fade = opacity < 0.999;
+      if (fade) {
+        canvas.saveLayer(
+          rect,
+          Paint()..color = Color.fromRGBO(0, 0, 0, opacity),
+        );
+      }
+      canvas.drawRect(
+        rect,
+        Paint()
+          ..shader = shader
+          ..blendMode = BlendMode.plus,
+      );
+      if (fade) canvas.restore();
+    } finally {
+      globeTimelineFinish();
     }
-    canvas.drawRect(
-      rect,
-      Paint()
-        ..shader = shader
-        ..blendMode = BlendMode.plus,
-    );
-    if (fade) canvas.restore();
   }
 
   @override

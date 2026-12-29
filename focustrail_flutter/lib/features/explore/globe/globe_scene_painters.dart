@@ -21,19 +21,24 @@ class _GlobePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width * 0.5, size.height * 0.5);
-    final radius = camera.screenRadius(size);
-    final shader = renderer.buildShader(
-      size: size,
-      center: center,
-      camera: camera,
-      timeSeconds: timeSeconds,
-      cloudsEnabled: cloudsEnabled,
-      auroraEnabled: auroraEnabled,
-      lightingMode: lightingMode,
-      spaceKeep: spaceKeep,
-    );
-    canvas.drawCircle(center, radius, Paint()..shader = shader);
+    globeTimelineStart('globe.paint.earth');
+    try {
+      final center = Offset(size.width * 0.5, size.height * 0.5);
+      final radius = camera.screenRadius(size);
+      final shader = renderer.buildShader(
+        size: size,
+        center: center,
+        camera: camera,
+        timeSeconds: timeSeconds,
+        cloudsEnabled: cloudsEnabled,
+        auroraEnabled: auroraEnabled,
+        lightingMode: lightingMode,
+        spaceKeep: spaceKeep,
+      );
+      canvas.drawCircle(center, radius, Paint()..shader = shader);
+    } finally {
+      globeTimelineFinish();
+    }
   }
 
   @override
@@ -61,28 +66,33 @@ class _GlobeSkeleton extends StatelessWidget {
 class _GlobeSkeletonPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final Offset center = Offset(size.width * 0.5, size.height * 0.5);
-    final double radius = math.min(size.width, size.height) * 0.3;
-    final Paint glow = Paint()
-      ..shader = ui.Gradient.radial(
+    globeTimelineStart('globe.paint.skeleton');
+    try {
+      final Offset center = Offset(size.width * 0.5, size.height * 0.5);
+      final double radius = math.min(size.width, size.height) * 0.3;
+      final Paint glow = Paint()
+        ..shader = ui.Gradient.radial(
+          center,
+          radius,
+          <Color>[
+            const Color(0x3358A6C8),
+            const Color(0x1458A6C8),
+            const Color(0x00040811),
+          ],
+          <double>[0, 0.65, 1],
+        );
+      canvas.drawCircle(center, radius, glow);
+      canvas.drawCircle(
         center,
         radius,
-        <Color>[
-          const Color(0x3358A6C8),
-          const Color(0x1458A6C8),
-          const Color(0x00040811),
-        ],
-        <double>[0, 0.65, 1],
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1
+          ..color = const Color(0x1FA8CBE0),
       );
-    canvas.drawCircle(center, radius, glow);
-    canvas.drawCircle(
-      center,
-      radius,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1
-        ..color = const Color(0x1FA8CBE0),
-    );
+    } finally {
+      globeTimelineFinish();
+    }
   }
 
   @override

@@ -25,6 +25,7 @@ import 'globe_dissolve.dart';
 import 'globe_projection.dart';
 import 'globe_renderer.dart';
 import 'globe_scene.dart';
+import 'globe_scene_engine_view.dart';
 import 'globe_transition.dart';
 
 part 'explore_map_shell_widgets.dart';
@@ -34,6 +35,14 @@ const bool kExploreCinematicV1 = bool.fromEnvironment(
   'EXPLORE_CINEMATIC_V1',
   defaultValue: true,
 );
+
+/// 路线 C 引擎开关：`--dart-define=EXPLORE_GLOBE_ENGINE=scene` 启用
+/// `flutter_scene`；默认仍走现有 FragmentProgram 路径，B1 对拍通过后切换默认值。
+const String kExploreGlobeEngine = String.fromEnvironment(
+  'EXPLORE_GLOBE_ENGINE',
+  defaultValue: 'fragment',
+);
+const bool kExploreGlobeSceneEngine = kExploreGlobeEngine == 'scene';
 
 /// 探索页地图外壳：**首屏 3D 地球 + 按需挂载的 2D 平面底层**。
 ///
@@ -784,24 +793,39 @@ class _ExploreMapShellState extends State<ExploreMapShell>
                             _onGlobeScroll(event);
                           }
                         },
-                        child: GlobeScene(
-                          controller: _globe,
-                          lightingMode: GlobeLightingMode.fusion,
-                          transition: model,
-                          dissolve: _dissolve,
-                          textureTier: _tier,
-                          animate:
-                              widget.active &&
-                              !_paused &&
-                              _globeReady &&
-                              opacity > 0.001 &&
-                              _stage == GlobeStage.globe,
-                          interactive: _globeOwnsGestures,
-                          opacity: opacity,
-                          labels: _labelTexts(l10n),
-                          onLoaded: _handleGlobeLoaded,
-                          onError: _handleGlobeError,
-                        ),
+                        child: kExploreGlobeSceneEngine
+                            ? GlobeSceneEngineView(
+                                controller: _globe,
+                                lightingMode: GlobeLightingMode.fusion,
+                                textureTier: _tier,
+                                animate:
+                                    widget.active &&
+                                    !_paused &&
+                                    _globeReady &&
+                                    opacity > 0.001 &&
+                                    _stage == GlobeStage.globe,
+                                opacity: opacity,
+                                onLoaded: _handleGlobeLoaded,
+                                onError: _handleGlobeError,
+                              )
+                            : GlobeScene(
+                                controller: _globe,
+                                lightingMode: GlobeLightingMode.fusion,
+                                transition: model,
+                                dissolve: _dissolve,
+                                textureTier: _tier,
+                                animate:
+                                    widget.active &&
+                                    !_paused &&
+                                    _globeReady &&
+                                    opacity > 0.001 &&
+                                    _stage == GlobeStage.globe,
+                                interactive: _globeOwnsGestures,
+                                opacity: opacity,
+                                labels: _labelTexts(l10n),
+                                onLoaded: _handleGlobeLoaded,
+                                onError: _handleGlobeError,
+                              ),
                       );
                     },
                   ),

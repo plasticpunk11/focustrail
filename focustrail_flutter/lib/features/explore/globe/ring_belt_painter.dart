@@ -7,6 +7,7 @@ import 'package:flutter/rendering.dart';
 import 'cinematic_tokens.dart';
 import 'globe_controller.dart';
 import 'globe_projection.dart';
+import 'globe_timeline.dart';
 
 /// 行星带在球体前/后的拆分绘制（B2）：远半在球体之前画，近半在球体之后画。
 enum RingHalf { far, near }
@@ -36,132 +37,144 @@ class RingBeltPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (!visible || opacity <= 0.01) return;
-    final projection = GlobeProjection(camera: camera, size: size);
-    final double t = reducedMotion ? 0.0 : timeSeconds;
-    final Vec3 sun = camera.sunDirection;
-    final Color innerColor = CinematicGlobeTokens.hexColor(
-      CinematicGlobeTokens.moodRingInnerColor,
-    );
-    final Color outerColor = CinematicGlobeTokens.hexColor(
-      CinematicGlobeTokens.moodRingOuterColor,
-    );
-    final Color accent = CinematicGlobeTokens.hexColor(
-      CinematicGlobeTokens.moodRingAccentColor,
-    );
-    final Color twilight = CinematicGlobeTokens.hexColor(
-      CinematicGlobeTokens.moodTwilightWarm,
-    );
-    // A3 止血：参考 shaders.ts:1250 的 alpha = opticalDepth * azimuthBreath *
-    // (uOpacity * 0.48)，旧值 0.07 让整条环偏暗约 6.9 倍（ringHorizon 比参考暗 0.03–0.05）。
-    final double baseAlpha =
-        CinematicGlobeTokens.moodRingOpacity * 0.48 * opacity;
+    globeTimelineStart('globe.paint.ring_cpu_far');
+    try {
+      if (!visible || opacity <= 0.01) return;
+      final projection = GlobeProjection(camera: camera, size: size);
+      final double t = reducedMotion ? 0.0 : timeSeconds;
+      final Vec3 sun = camera.sunDirection;
+      final Color innerColor = CinematicGlobeTokens.hexColor(
+        CinematicGlobeTokens.moodRingInnerColor,
+      );
+      final Color outerColor = CinematicGlobeTokens.hexColor(
+        CinematicGlobeTokens.moodRingOuterColor,
+      );
+      final Color accent = CinematicGlobeTokens.hexColor(
+        CinematicGlobeTokens.moodRingAccentColor,
+      );
+      final Color twilight = CinematicGlobeTokens.hexColor(
+        CinematicGlobeTokens.moodTwilightWarm,
+      );
+      // A3 止血：参考 shaders.ts:1250 的 alpha = opticalDepth * azimuthBreath *
+      // (uOpacity * 0.48)，旧值 0.07 让整条环偏暗约 6.9 倍（ringHorizon 比参考暗 0.03–0.05）。
+      final double baseAlpha =
+          CinematicGlobeTokens.moodRingOpacity * 0.48 * opacity;
 
-    final List<Offset> positions = <Offset>[];
-    final List<Color> colors = <Color>[];
-    final List<bool> usable = <bool>[];
-    final List<int> indices = <int>[];
-    const int row = _angularSteps + 1;
+      final List<Offset> positions = <Offset>[];
+      final List<Color> colors = <Color>[];
+      final List<bool> usable = <bool>[];
+      final List<int> indices = <int>[];
+      const int row = _angularSteps + 1;
 
-    for (var ir = 0; ir <= _radialSteps; ir++) {
-      final double rT = ir / _radialSteps;
-      final double radius = _inner + (_outer - _inner) * rT;
-      final double innerFade = smoothstep(0.0, 0.22, rT);
-      final double outerFade = smoothstep(1.0, 0.72, rT);
-      final double ribbonA = math.exp(-math.pow((rT - 0.30) / 0.085, 2)) * 0.42;
-      final double ribbonB = math.exp(-math.pow((rT - 0.54) / 0.068, 2)) * 0.78;
-      final double ribbonC = math.exp(-math.pow((rT - 0.76) / 0.052, 2)) * 0.34;
-      final double gossamer =
-          smoothstep(0.08, 0.45, rT) * (1 - smoothstep(0.55, 0.96, rT)) * 0.14;
-      final double fineGrain =
-          0.86 + 0.10 * math.sin(rT * 72.0) + 0.04 * math.cos(rT * 138.0 + 0.9);
-      final double baseDepth =
-          (ribbonA + ribbonB + ribbonC + gossamer) *
-          fineGrain *
-          innerFade *
-          outerFade;
+      for (var ir = 0; ir <= _radialSteps; ir++) {
+        final double rT = ir / _radialSteps;
+        final double radius = _inner + (_outer - _inner) * rT;
+        final double innerFade = smoothstep(0.0, 0.22, rT);
+        final double outerFade = smoothstep(1.0, 0.72, rT);
+        final double ribbonA =
+            math.exp(-math.pow((rT - 0.30) / 0.085, 2)) * 0.42;
+        final double ribbonB =
+            math.exp(-math.pow((rT - 0.54) / 0.068, 2)) * 0.78;
+        final double ribbonC =
+            math.exp(-math.pow((rT - 0.76) / 0.052, 2)) * 0.34;
+        final double gossamer =
+            smoothstep(0.08, 0.45, rT) *
+            (1 - smoothstep(0.55, 0.96, rT)) *
+            0.14;
+        final double fineGrain =
+            0.86 +
+            0.10 * math.sin(rT * 72.0) +
+            0.04 * math.cos(rT * 138.0 + 0.9);
+        final double baseDepth =
+            (ribbonA + ribbonB + ribbonC + gossamer) *
+            fineGrain *
+            innerFade *
+            outerFade;
 
-      for (var ia = 0; ia <= _angularSteps; ia++) {
-        final double theta = ia / _angularSteps * math.pi * 2;
-        final Vec3 local = Vec3(
-          math.cos(theta) * radius,
-          0,
-          math.sin(theta) * radius,
-        );
-        final Vec3 world = Vec3.applyEulerXyz(local, 0.26, 0.14, -0.34);
-        final Offset? screen = projection.project(world);
-        if (screen == null) {
-          positions.add(Offset.zero);
-          colors.add(const Color(0x00000000));
-          usable.add(false);
-          continue;
+        for (var ia = 0; ia <= _angularSteps; ia++) {
+          final double theta = ia / _angularSteps * math.pi * 2;
+          final Vec3 local = Vec3(
+            math.cos(theta) * radius,
+            0,
+            math.sin(theta) * radius,
+          );
+          final Vec3 world = Vec3.applyEulerXyz(local, 0.26, 0.14, -0.34);
+          final Offset? screen = projection.project(world);
+          if (screen == null) {
+            positions.add(Offset.zero);
+            colors.add(const Color(0x00000000));
+            usable.add(false);
+            continue;
+          }
+          final double azimuthBreath =
+              0.48 + 0.52 * math.pow(0.5 + 0.5 * math.sin(theta + 0.65), 0.85);
+          final ({double shadow, double refract}) sh =
+              GlobeProjection.earthShadow(world, sun);
+          final double effShadow = 0.22 + 0.78 * sh.shadow;
+          final double sparklePhase =
+              ((theta / (math.pi * 2) - t * 0.016) % 1.0).abs();
+          final double glintWave =
+              math.exp(-((sparklePhase - 0.5).abs()) * 52.0) * 0.22;
+
+          Color col = Color.lerp(
+            innerColor,
+            outerColor,
+            smoothstep(0.18, 0.84, rT),
+          )!;
+          col = Color.lerp(
+            col,
+            accent,
+            (glintWave + ribbonB * 0.16).clamp(0.0, 1.0),
+          )!;
+          col = Color.lerp(col, twilight, (sh.refract * 0.28).clamp(0.0, 1.0))!;
+          final double alpha =
+              (baseDepth * azimuthBreath * baseAlpha * effShadow).clamp(
+                0.0,
+                0.26,
+              ) *
+              opacity;
+          positions.add(screen);
+          colors.add(col.withValues(alpha: alpha.clamp(0.0, 1.0)));
+          usable.add(true);
         }
-        final double azimuthBreath =
-            0.48 + 0.52 * math.pow(0.5 + 0.5 * math.sin(theta + 0.65), 0.85);
-        final ({double shadow, double refract}) sh =
-            GlobeProjection.earthShadow(world, sun);
-        final double effShadow = 0.22 + 0.78 * sh.shadow;
-        final double sparklePhase = ((theta / (math.pi * 2) - t * 0.016) % 1.0)
-            .abs();
-        final double glintWave =
-            math.exp(-((sparklePhase - 0.5).abs()) * 52.0) * 0.22;
-
-        Color col = Color.lerp(
-          innerColor,
-          outerColor,
-          smoothstep(0.18, 0.84, rT),
-        )!;
-        col = Color.lerp(
-          col,
-          accent,
-          (glintWave + ribbonB * 0.16).clamp(0.0, 1.0),
-        )!;
-        col = Color.lerp(col, twilight, (sh.refract * 0.28).clamp(0.0, 1.0))!;
-        final double alpha =
-            (baseDepth * azimuthBreath * baseAlpha * effShadow).clamp(
-              0.0,
-              0.26,
-            ) *
-            opacity;
-        positions.add(screen);
-        colors.add(col.withValues(alpha: alpha.clamp(0.0, 1.0)));
-        usable.add(true);
       }
-    }
 
-    for (var ir = 0; ir < _radialSteps; ir++) {
-      for (var ia = 0; ia < _angularSteps; ia++) {
-        final int a = ir * row + ia;
-        final int b = a + 1;
-        final int c = a + row;
-        final int d = c + 1;
-        if (!usable[a] || !usable[b] || !usable[c] || !usable[d]) continue;
-        // 以单元中心相对球心的深度决定远/近半：world·forward < 0 为远半
-        final double rT0 = ir / _radialSteps;
-        final double ang = (ia + 0.5) / _angularSteps * math.pi * 2;
-        final Vec3 world = _ringWorld(rT0 + 0.5 / _radialSteps, ang);
-        final bool isFar = world.dot(projection.forward) < 0;
-        if ((half == RingHalf.far) != isFar) continue;
-        // A3：按单元中心的 occludedByEarth 剔除会在球缘切出锯齿/断口，
-        // 改由「环平面远半先画、地球后画」+ 近半逐像素 shader 遮挡负责。
-        indices
-          ..add(a)
-          ..add(c)
-          ..add(b)
-          ..add(b)
-          ..add(c)
-          ..add(d);
+      for (var ir = 0; ir < _radialSteps; ir++) {
+        for (var ia = 0; ia < _angularSteps; ia++) {
+          final int a = ir * row + ia;
+          final int b = a + 1;
+          final int c = a + row;
+          final int d = c + 1;
+          if (!usable[a] || !usable[b] || !usable[c] || !usable[d]) continue;
+          // 以单元中心相对球心的深度决定远/近半：world·forward < 0 为远半
+          final double rT0 = ir / _radialSteps;
+          final double ang = (ia + 0.5) / _angularSteps * math.pi * 2;
+          final Vec3 world = _ringWorld(rT0 + 0.5 / _radialSteps, ang);
+          final bool isFar = world.dot(projection.forward) < 0;
+          if ((half == RingHalf.far) != isFar) continue;
+          // A3：按单元中心的 occludedByEarth 剔除会在球缘切出锯齿/断口，
+          // 改由「环平面远半先画、地球后画」+ 近半逐像素 shader 遮挡负责。
+          indices
+            ..add(a)
+            ..add(c)
+            ..add(b)
+            ..add(b)
+            ..add(c)
+            ..add(d);
+        }
       }
+      if (indices.isEmpty) return;
+      final ui.Vertices vertices = ui.Vertices(
+        ui.VertexMode.triangles,
+        positions,
+        colors: colors,
+        indices: indices,
+      );
+      canvas.drawVertices(vertices, BlendMode.srcOver, Paint());
+      vertices.dispose();
+    } finally {
+      globeTimelineFinish();
     }
-    if (indices.isEmpty) return;
-    final ui.Vertices vertices = ui.Vertices(
-      ui.VertexMode.triangles,
-      positions,
-      colors: colors,
-      indices: indices,
-    );
-    canvas.drawVertices(vertices, BlendMode.srcOver, Paint());
-    vertices.dispose();
   }
 
   static Vec3 _ringWorld(double rT, double angle) {
@@ -206,12 +219,17 @@ class OrbitDustPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (!visible || opacity <= 0.03) return;
-    final projection = GlobeProjection(camera: camera, size: size);
-    final double t = reducedMotion ? 0.0 : timeSeconds;
-    final Vec3 sun = camera.sunDirection;
-    _paintGuides(canvas, projection, t);
-    _paintDust(canvas, projection, t, sun);
+    globeTimelineStart('globe.paint.orbit_dust');
+    try {
+      if (!visible || opacity <= 0.03) return;
+      final projection = GlobeProjection(camera: camera, size: size);
+      final double t = reducedMotion ? 0.0 : timeSeconds;
+      final Vec3 sun = camera.sunDirection;
+      _paintGuides(canvas, projection, t);
+      _paintDust(canvas, projection, t, sun);
+    } finally {
+      globeTimelineFinish();
+    }
   }
 
   void _paintDust(

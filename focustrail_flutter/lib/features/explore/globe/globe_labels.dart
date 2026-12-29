@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import 'globe_controller.dart';
 import 'globe_projection.dart';
+import 'globe_timeline.dart';
 
 /// 大洲 / 大洋标签锚点（A5 默认视野信息层）。
 ///
@@ -56,54 +57,61 @@ class GlobeLabelsPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (opacity <= 0.01 || labels.isEmpty) return;
-    final projection = GlobeProjection(camera: camera, size: size);
-    final Vec3 forward = projection.forward;
-    final double base = size.width < 600 ? 10.0 : 11.0;
-    // 标签必须落在球盘内（球缘附近经度压缩，投影点会跑到轮廓外）。
-    final double discRadius = camera.screenRadius(size) * 0.96;
-    final Offset center = projection.center;
-    for (final GlobeLabelAnchor anchor in kGlobeLabelAnchors) {
-      final String? text = labels[anchor.id];
-      if (text == null || text.isEmpty) continue;
-      final Vec3 dir = GlobeCamera.latLonToVec3(anchor.lat, anchor.lon);
-      final double facing = dir.dot(forward);
-      if (facing <= 0.18) continue;
-      final Offset? point = projection.project(dir);
-      if (point == null) continue;
-      if ((point - center).distance > discRadius) continue;
-      if (point.dx < 8 ||
-          point.dy < 8 ||
-          point.dx > size.width - 8 ||
-          point.dy > size.height - 8) {
-        continue;
-      }
-      final double edgeFade = smoothstep(0.12, 0.32, facing);
-      final double alpha = opacity * edgeFade * (anchor.major ? 0.72 : 0.52);
-      if (alpha <= 0.01) continue;
-      final TextPainter painter = TextPainter(
-        text: TextSpan(
-          text: text,
-          style: TextStyle(
-            fontSize: base * textScaler,
-            fontWeight: anchor.major ? FontWeight.w600 : FontWeight.w500,
-            letterSpacing: anchor.major ? 2.6 : 2.2,
-            color: const Color(0xFFFFFFFF).withValues(alpha: alpha),
-            shadows: <Shadow>[
-              Shadow(
-                color: const Color(0xFF000000).withValues(alpha: alpha * 0.85),
-                blurRadius: 8,
-              ),
-            ],
+    globeTimelineStart('globe.paint.labels');
+    try {
+      if (opacity <= 0.01 || labels.isEmpty) return;
+      final projection = GlobeProjection(camera: camera, size: size);
+      final Vec3 forward = projection.forward;
+      final double base = size.width < 600 ? 10.0 : 11.0;
+      // 标签必须落在球盘内（球缘附近经度压缩，投影点会跑到轮廓外）。
+      final double discRadius = camera.screenRadius(size) * 0.96;
+      final Offset center = projection.center;
+      for (final GlobeLabelAnchor anchor in kGlobeLabelAnchors) {
+        final String? text = labels[anchor.id];
+        if (text == null || text.isEmpty) continue;
+        final Vec3 dir = GlobeCamera.latLonToVec3(anchor.lat, anchor.lon);
+        final double facing = dir.dot(forward);
+        if (facing <= 0.18) continue;
+        final Offset? point = projection.project(dir);
+        if (point == null) continue;
+        if ((point - center).distance > discRadius) continue;
+        if (point.dx < 8 ||
+            point.dy < 8 ||
+            point.dx > size.width - 8 ||
+            point.dy > size.height - 8) {
+          continue;
+        }
+        final double edgeFade = smoothstep(0.12, 0.32, facing);
+        final double alpha = opacity * edgeFade * (anchor.major ? 0.72 : 0.52);
+        if (alpha <= 0.01) continue;
+        final TextPainter painter = TextPainter(
+          text: TextSpan(
+            text: text,
+            style: TextStyle(
+              fontSize: base * textScaler,
+              fontWeight: anchor.major ? FontWeight.w600 : FontWeight.w500,
+              letterSpacing: anchor.major ? 2.6 : 2.2,
+              color: const Color(0xFFFFFFFF).withValues(alpha: alpha),
+              shadows: <Shadow>[
+                Shadow(
+                  color: const Color(
+                    0xFF000000,
+                  ).withValues(alpha: alpha * 0.85),
+                  blurRadius: 8,
+                ),
+              ],
+            ),
           ),
-        ),
-        textDirection: TextDirection.ltr,
-        textAlign: TextAlign.center,
-      )..layout();
-      painter.paint(
-        canvas,
-        Offset(point.dx - painter.width / 2, point.dy - painter.height / 2),
-      );
+          textDirection: TextDirection.ltr,
+          textAlign: TextAlign.center,
+        )..layout();
+        painter.paint(
+          canvas,
+          Offset(point.dx - painter.width / 2, point.dy - painter.height / 2),
+        );
+      }
+    } finally {
+      globeTimelineFinish();
     }
   }
 

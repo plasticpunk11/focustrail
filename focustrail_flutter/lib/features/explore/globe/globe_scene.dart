@@ -18,6 +18,7 @@ import 'globe_dissolve.dart';
 import 'globe_halo_painter.dart';
 import 'globe_labels.dart';
 import 'globe_renderer.dart';
+import 'globe_timeline.dart';
 import 'globe_transition.dart';
 import 'ring_belt_painter.dart';
 import 'ring_layer.dart';
@@ -200,6 +201,7 @@ class _GlobeSceneState extends State<GlobeScene>
     }
     // 各层 painter 依赖 build 里的 timeSeconds：必须重建才会重绘。
     if (mounted) setState(() {});
+    GlobeTimingProbe.frame();
   }
 
   double _cameraDistance() => widget.controller.camera.distance;

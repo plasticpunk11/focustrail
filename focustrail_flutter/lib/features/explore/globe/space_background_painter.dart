@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'cinematic_tokens.dart';
 import 'globe_controller.dart';
 import 'globe_projection.dart';
+import 'globe_timeline.dart';
 
 /// 4200 星场数据（B3）：`assets/globe/starfield.json` 与参考 shaders.ts:1650-1730
 /// 同种子 88123，含 44% 银道面聚集与 65 颗带 Airy 四芒的 hero 星。
@@ -263,19 +264,24 @@ class SpaceBackgroundPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final projection = GlobeProjection(camera: camera, size: size);
-    if (fallbackSky) {
-      canvas.drawColor(
-        CinematicGlobeTokens.hexColor(
-          CinematicGlobeTokens.moodSpaceBg,
-        ).withValues(alpha: opacity),
-        BlendMode.srcOver,
-      );
-      _paintNebulaFallback(canvas, size, projection);
-      _paintSunFallback(canvas, size, projection);
+    globeTimelineStart('globe.paint.stars');
+    try {
+      final projection = GlobeProjection(camera: camera, size: size);
+      if (fallbackSky) {
+        canvas.drawColor(
+          CinematicGlobeTokens.hexColor(
+            CinematicGlobeTokens.moodSpaceBg,
+          ).withValues(alpha: opacity),
+          BlendMode.srcOver,
+        );
+        _paintNebulaFallback(canvas, size, projection);
+        _paintSunFallback(canvas, size, projection);
+      }
+      _paintStars(canvas, size, projection);
+      _paintMeteors(canvas, size, projection);
+    } finally {
+      globeTimelineFinish();
     }
-    _paintStars(canvas, size, projection);
-    _paintMeteors(canvas, size, projection);
   }
 
   /// 参考 `createStarfield`：星星绕 Y 以 0.0022 rad/s 旋转；逐星尺寸与闪烁同式。

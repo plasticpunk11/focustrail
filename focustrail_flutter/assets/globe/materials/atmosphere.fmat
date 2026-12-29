@@ -1,0 +1,58 @@
+material {
+  name: "AtmosphereCinematic",
+  shading_model: unlit,
+  blending: additive,
+  culling: front,
+  depth_write: false,
+  depth_test: less_equal,
+  parameters: [
+    { name: "sun_dir", type: vec3, default: [0.0, 0.0, 1.0] },
+    { name: "atmo_inner", type: vec3, default: [0.13, 0.67, 1.0] },
+    { name: "atmo_outer", type: vec3, default: [0.026, 0.20, 0.67] },
+    { name: "atmo_twilight", type: vec3, default: [0.82, 0.22, 0.08] },
+    { name: "strength", type: float, default: 0.72 },
+    { name: "night_weight", type: float, default: 0.0 },
+  ],
+}
+
+fragment {
+  precision highp float;
+  void Surface(inout MaterialInputs material) {
+    vec3 P = GetWorldPosition();
+    vec3 camPos = P + v_viewvector;
+    vec3 rayDir = normalize(P - camPos);
+    float impact = length(cross(camPos, rayDir));
+    if (impact < 0.998) {
+      material.base_color = vec4(0.0);
+      return;
+    }
+    float h = impact - 1.0;
+    if (h > 0.16) {
+      material.base_color = vec4(0.0);
+      return;
+    }
+    float tClose = -dot(camPos, rayDir);
+    vec3 closest = normalize(camPos + rayDir * tClose);
+    vec3 L = normalize(material_params.sun_dir);
+    float sunDot = dot(closest, L);
+
+    float dayW = smoothstep(-0.28, 0.30, sunDot);
+    float nightDim = mix(0.24, 1.0, dayW);
+    float inner = exp(-h / 0.007);
+    float outer = exp(-h / 0.042);
+    float density = inner * 0.52 + outer * 0.34;
+
+    vec3 col = mix(material_params.atmo_outer, material_params.atmo_inner,
+                   clamp(inner, 0.0, 1.0));
+    float mie = pow(max(dot(rayDir, L), 0.0), 8.0);
+    col += material_params.atmo_inner * mie * 0.75 * dayW;
+    float twi = exp(-pow(sunDot * 5.0, 2.0));
+    col = mix(col, material_params.atmo_twilight * 1.08, twi * inner * 0.50);
+
+    float gain = 0.42 * material_params.strength *
+                 mix(1.0, 0.55, material_params.night_weight);
+    vec3 glow = col * density * gain * nightDim;
+    float edge = 1.0 - smoothstep(0.125, 0.16, h);
+    material.base_color = vec4(max(glow * edge, vec3(0.0)), 1.0);
+  }
+}

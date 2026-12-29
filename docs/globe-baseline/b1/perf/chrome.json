@@ -1,0 +1,322 @@
+{
+  "generatedAt": "2026-12-29T05:59:51.831Z",
+  "url": "http://127.0.0.1:8765/",
+  "query": "lat=26&lon=74&dist=3.68&sun=34&sunLat=16&lighting=fusion&clouds=1&aurora=1&rings=1&bloom=1&space=1",
+  "seconds": 5,
+  "viewports": {
+    "desktop_1440x900": {
+      "viewport": {
+        "tag": "desktop_1440x900",
+        "width": 1440,
+        "height": 900,
+        "isMobile": false
+      },
+      "assetsReadyMs": 5597,
+      "info": {
+        "webgl2": true,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (AMD)",
+        "devicePixelRatio": 1,
+        "firstFrameMs": 2673.0400000214577,
+        "canvas": []
+      },
+      "raf": {
+        "count": 282,
+        "avgMs": 17.79,
+        "p50Ms": 16.67,
+        "p95Ms": 16.81,
+        "p99Ms": 33.315,
+        "maxMs": 150.02,
+        "over16_7": 52,
+        "over33_3": 4
+      },
+      "memory": {
+        "usedJSHeapSize": 126894662,
+        "totalJSHeapSize": 143215538,
+        "jsHeapSizeLimit": 3807379456
+      },
+      "resources": {
+        "count": 56,
+        "transferBytes": 63860751,
+        "decodedBytes": 63844551,
+        "byType": {
+          "js": 2508118,
+          "json": 103849,
+          "wasm": 0,
+          "png": 6809,
+          "otf": 1645484,
+          "ttf": 50368536,
+          "woff2": 63764,
+          "bin": 98904,
+          "shaderbundle": 3779396,
+          "fstex": 5285891
+        },
+        "largest": [
+          {
+            "name": "fonts/NotoSerifSC.ttf",
+            "transfer": 25125812,
+            "decoded": 25125512
+          },
+          {
+            "name": "fonts/ZCOOLXiaoWei.ttf",
+            "transfer": 6314108,
+            "decoded": 6313808
+          },
+          {
+            "name": "fonts/MaShanZheng.ttf",
+            "transfer": 5858236,
+            "decoded": 5857936
+          },
+          {
+            "name": "opengl_es/shaderbundle.base.783fa99e.shaderbundle",
+            "transfer": 2707148,
+            "decoded": 2706848
+          },
+          {
+            "name": "127.0.0.1:8765/main.dart.js",
+            "transfer": 2494591,
+            "decoded": 2494291
+          },
+          {
+            "name": "fonts/NotoSansSC-Subset.ttf",
+            "transfer": 1960060,
+            "decoded": 1959760
+          },
+          {
+            "name": "fonts/MaterialIcons-Regular.otf",
+            "transfer": 1645484,
+            "decoded": 1645184
+          },
+          {
+            "name": "fonts/ZCOOLKuaiLe.ttf",
+            "transfer": 1515268,
+            "decoded": 1514968
+          },
+          {
+            "name": "flutter_scene_generated/texture.earth_night_2k.7b3b2365.fstex",
+            "transfer": 1394041,
+            "decoded": 1393741
+          },
+          {
+            "name": "fonts/NotoSerifTC-Subset.ttf",
+            "transfer": 1172160,
+            "decoded": 1171860
+          },
+          {
+            "name": "flutter_scene_generated/texture.earth_day_2k.7c569ed1.fstex",
+            "transfer": 1128955,
+            "decoded": 1128655
+          },
+          {
+            "name": "fonts/NotoSerifJP-Subset.ttf",
+            "transfer": 1110008,
+            "decoded": 1109708
+          }
+        ]
+      },
+      "cdpMetricsDelta": {
+        "Timestamp": 11.388146999990568,
+        "AudioHandlers": 0,
+        "AudioWorkletProcessors": 0,
+        "Documents": -1,
+        "Frames": 0,
+        "JSEventListeners": 32,
+        "LayoutObjects": 13,
+        "MediaKeySessions": 0,
+        "MediaKeys": 0,
+        "Nodes": 64,
+        "Resources": 24,
+        "ContextLifecycleStateObservers": 1,
+        "V8PerContextDatas": 0,
+        "WorkerGlobalScopes": 0,
+        "UACSSResources": 0,
+        "RTCPeerConnections": 0,
+        "ResourceFetchers": -1,
+        "AdSubframes": 0,
+        "DetachedScriptStates": 0,
+        "ArrayBufferContents": 898,
+        "LayoutCount": 6,
+        "RecalcStyleCount": 9,
+        "LayoutDuration": 0.021065,
+        "RecalcStyleDuration": 0.002145,
+        "DevToolsCommandDuration": 0.022016,
+        "ScriptDuration": 6.34089,
+        "V8CompileDuration": 0.000779,
+        "TaskDuration": 7.424008,
+        "TaskOtherDuration": 1.0371130000000002,
+        "ThreadTime": 2.875843,
+        "ProcessTime": 4.502272,
+        "JSHeapUsedSize": 25901840,
+        "JSHeapTotalSize": 41476096,
+        "FirstMeaningfulPaint": 163903.85271,
+        "DomContentLoaded": 0.33709600000292994,
+        "NavigationStart": 0.1721360000083223
+      },
+      "frameTimings": [],
+      "layerTimings": [
+        {
+          "ready": true,
+          "engine": "flutter_scene",
+          "tier": "medium"
+        }
+      ]
+    },
+    "mobile_390x844": {
+      "viewport": {
+        "tag": "mobile_390x844",
+        "width": 390,
+        "height": 844,
+        "isMobile": true
+      },
+      "assetsReadyMs": 4300,
+      "info": {
+        "webgl2": true,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (AMD)",
+        "devicePixelRatio": 1,
+        "firstFrameMs": 1219.594999998808,
+        "canvas": []
+      },
+      "raf": {
+        "count": 299,
+        "avgMs": 16.723,
+        "p50Ms": 16.665,
+        "p95Ms": 16.745,
+        "p99Ms": 17.095,
+        "maxMs": 33.36,
+        "over16_7": 53,
+        "over33_3": 1
+      },
+      "memory": {
+        "usedJSHeapSize": 154085334,
+        "totalJSHeapSize": 166910554,
+        "jsHeapSizeLimit": 3807379456
+      },
+      "resources": {
+        "count": 57,
+        "transferBytes": 63825372,
+        "decodedBytes": 63872636,
+        "byType": {
+          "js": 2508118,
+          "json": 133451,
+          "wasm": 0,
+          "png": 5592,
+          "otf": 1645484,
+          "ttf": 50368536,
+          "woff2": 0,
+          "bin": 98904,
+          "shaderbundle": 3779396,
+          "fstex": 5285891
+        },
+        "largest": [
+          {
+            "name": "fonts/NotoSerifSC.ttf",
+            "transfer": 25125812,
+            "decoded": 25125512
+          },
+          {
+            "name": "fonts/ZCOOLXiaoWei.ttf",
+            "transfer": 6314108,
+            "decoded": 6313808
+          },
+          {
+            "name": "fonts/MaShanZheng.ttf",
+            "transfer": 5858236,
+            "decoded": 5857936
+          },
+          {
+            "name": "opengl_es/shaderbundle.base.783fa99e.shaderbundle",
+            "transfer": 2707148,
+            "decoded": 2706848
+          },
+          {
+            "name": "127.0.0.1:8765/main.dart.js",
+            "transfer": 2494591,
+            "decoded": 2494291
+          },
+          {
+            "name": "fonts/NotoSansSC-Subset.ttf",
+            "transfer": 1960060,
+            "decoded": 1959760
+          },
+          {
+            "name": "fonts/MaterialIcons-Regular.otf",
+            "transfer": 1645484,
+            "decoded": 1645184
+          },
+          {
+            "name": "fonts/ZCOOLKuaiLe.ttf",
+            "transfer": 1515268,
+            "decoded": 1514968
+          },
+          {
+            "name": "flutter_scene_generated/texture.earth_night_2k.7b3b2365.fstex",
+            "transfer": 1394041,
+            "decoded": 1393741
+          },
+          {
+            "name": "fonts/NotoSerifTC-Subset.ttf",
+            "transfer": 1172160,
+            "decoded": 1171860
+          },
+          {
+            "name": "flutter_scene_generated/texture.earth_day_2k.7c569ed1.fstex",
+            "transfer": 1128955,
+            "decoded": 1128655
+          },
+          {
+            "name": "fonts/NotoSerifJP-Subset.ttf",
+            "transfer": 1110008,
+            "decoded": 1109708
+          }
+        ]
+      },
+      "cdpMetricsDelta": {
+        "Timestamp": 9.333343999984208,
+        "AudioHandlers": 0,
+        "AudioWorkletProcessors": 0,
+        "Documents": -3,
+        "Frames": -3,
+        "JSEventListeners": 32,
+        "LayoutObjects": 9,
+        "MediaKeySessions": 0,
+        "MediaKeys": 0,
+        "Nodes": 56,
+        "Resources": 26,
+        "ContextLifecycleStateObservers": -3,
+        "V8PerContextDatas": -2,
+        "WorkerGlobalScopes": 0,
+        "UACSSResources": 0,
+        "RTCPeerConnections": 0,
+        "ResourceFetchers": -3,
+        "AdSubframes": 0,
+        "DetachedScriptStates": -2,
+        "ArrayBufferContents": 1537,
+        "LayoutCount": 8,
+        "RecalcStyleCount": 10,
+        "LayoutDuration": 0.011807,
+        "RecalcStyleDuration": 0.002577,
+        "DevToolsCommandDuration": 0.01956,
+        "ScriptDuration": 4.146947,
+        "V8CompileDuration": 0.000465,
+        "TaskDuration": 4.891922,
+        "TaskOtherDuration": 0.710566,
+        "ThreadTime": 4.461323,
+        "ProcessTime": 6.600644999999999,
+        "JSHeapUsedSize": 32180488,
+        "JSHeapTotalSize": 44359680,
+        "FirstMeaningfulPaint": 164000.070607,
+        "DomContentLoaded": 0.06544500001473352,
+        "NavigationStart": 0.03870999999344349
+      },
+      "frameTimings": [],
+      "layerTimings": [
+        {
+          "ready": true,
+          "engine": "flutter_scene",
+          "tier": "medium"
+        }
+      ]
+    }
+  }
+}

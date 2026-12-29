@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 
 import 'cinematic_tokens.dart';
 import 'globe_controller.dart';
+import 'globe_timeline.dart';
 import 'ring_belt_painter.dart' show RingHalf;
 
 /// A3 行星带渲染器：`ring_cinematic.frag`（透视射线 × 环平面、ribbonA/B/C、
@@ -197,23 +198,31 @@ class RingShellPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (!visible || opacity <= 0.01) return;
-    final center = Offset(size.width * 0.5, size.height * 0.5);
-    final shader = renderer.buildShader(
-      size: size,
-      center: center,
-      camera: camera,
-      timeSeconds: timeSeconds,
-      half: half,
-      lightingMode: lightingMode,
-    );
-    final Rect rect = Offset.zero & size;
-    final bool fade = opacity < 0.999;
-    if (fade) {
-      canvas.saveLayer(rect, Paint()..color = Color.fromRGBO(0, 0, 0, opacity));
+    globeTimelineStart('globe.paint.ring');
+    try {
+      if (!visible || opacity <= 0.01) return;
+      final center = Offset(size.width * 0.5, size.height * 0.5);
+      final shader = renderer.buildShader(
+        size: size,
+        center: center,
+        camera: camera,
+        timeSeconds: timeSeconds,
+        half: half,
+        lightingMode: lightingMode,
+      );
+      final Rect rect = Offset.zero & size;
+      final bool fade = opacity < 0.999;
+      if (fade) {
+        canvas.saveLayer(
+          rect,
+          Paint()..color = Color.fromRGBO(0, 0, 0, opacity),
+        );
+      }
+      canvas.drawRect(rect, Paint()..shader = shader);
+      if (fade) canvas.restore();
+    } finally {
+      globeTimelineFinish();
     }
-    canvas.drawRect(rect, Paint()..shader = shader);
-    if (fade) canvas.restore();
   }
 
   @override

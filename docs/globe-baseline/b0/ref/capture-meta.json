@@ -1,0 +1,482 @@
+{
+  "generatedAt": "2026-12-28T23:49:46.722Z",
+  "url": "http://127.0.0.1:3100/",
+  "outDir": "docs/globe-baseline/b0/ref",
+  "launchArgs": [
+    "--no-sandbox",
+    "--disable-setuid-sandbox",
+    "--disable-dev-shm-usage",
+    "--enable-gpu",
+    "--ignore-gpu-blocklist",
+    "--use-angle=d3d11",
+    "--enable-webgl",
+    "--window-size=1440,900",
+    "--no-proxy-server"
+  ],
+  "presets": [
+    {
+      "name": "default",
+      "label": "默认",
+      "lat": 26,
+      "lon": 74,
+      "dist": 3.68,
+      "sun": 34,
+      "sunLat": 16,
+      "lighting": "fusion",
+      "clouds": 1,
+      "aurora": 1,
+      "rings": 1,
+      "borders": 1,
+      "labels": 1,
+      "bloom": 1,
+      "time": 0,
+      "refKey": "1",
+      "refSun": 34
+    },
+    {
+      "name": "sunrise",
+      "label": "朝阳",
+      "lat": 22,
+      "lon": 108,
+      "dist": 3.05,
+      "sun": 178,
+      "sunLat": 16,
+      "lighting": "fusion",
+      "clouds": 1,
+      "aurora": 1,
+      "rings": 1,
+      "borders": 1,
+      "labels": 1,
+      "bloom": 1,
+      "time": 0,
+      "refKey": "2",
+      "refSun": 178
+    },
+    {
+      "name": "sunset",
+      "label": "日落",
+      "lat": 22,
+      "lon": 108,
+      "dist": 3.05,
+      "sun": 38,
+      "sunLat": 16,
+      "lighting": "fusion",
+      "clouds": 1,
+      "aurora": 1,
+      "rings": 1,
+      "borders": 1,
+      "labels": 1,
+      "bloom": 1,
+      "time": 0,
+      "refKey": "2",
+      "refSun": 38
+    },
+    {
+      "name": "noon",
+      "label": "正午",
+      "lat": 26,
+      "lon": 74,
+      "dist": 3.68,
+      "sun": 74,
+      "sunLat": 16,
+      "lighting": "fusion",
+      "clouds": 1,
+      "aurora": 1,
+      "rings": 1,
+      "borders": 1,
+      "labels": 1,
+      "bloom": 1,
+      "time": 0,
+      "refKey": "1",
+      "refSun": 74
+    },
+    {
+      "name": "polarNight",
+      "label": "极夜",
+      "lat": 68,
+      "lon": 18,
+      "dist": 2.38,
+      "sun": -162,
+      "sunLat": -14,
+      "lighting": "fusion",
+      "clouds": 1,
+      "aurora": 1,
+      "rings": 1,
+      "borders": 1,
+      "labels": 1,
+      "bloom": 1,
+      "time": 0,
+      "refKey": "3",
+      "refSun": -162
+    },
+    {
+      "name": "auroraCloseup",
+      "label": "极光特写",
+      "lat": 68,
+      "lon": 18,
+      "dist": 2.38,
+      "sun": -135,
+      "sunLat": -14,
+      "lighting": "fusion",
+      "clouds": 1,
+      "aurora": 1,
+      "rings": 1,
+      "borders": 1,
+      "labels": 1,
+      "bloom": 1,
+      "time": 0,
+      "refKey": "3",
+      "refSun": -135
+    }
+  ],
+  "frames": [
+    {
+      "state": "default",
+      "viewport": "mobile_390x844",
+      "file": "docs/globe-baseline/b0/ref/default_mobile_390x844.png",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (AMD)",
+      "devicePixelRatio": 1,
+      "sliderOk": true,
+      "stats": {
+        "nasa": [
+          "earth-night.jpg",
+          "earth-dark.jpg",
+          "earth-topology.png",
+          "earth-water.png"
+        ],
+        "ne2Tiles": 9,
+        "esriTiles": 9,
+        "canvas": [
+          {
+            "w": 390,
+            "h": 844,
+            "cw": 390,
+            "ch": 844
+          }
+        ]
+      }
+    },
+    {
+      "state": "sunrise",
+      "viewport": "mobile_390x844",
+      "file": "docs/globe-baseline/b0/ref/sunrise_mobile_390x844.png",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (AMD)",
+      "devicePixelRatio": 1,
+      "sliderOk": true,
+      "stats": {
+        "nasa": [
+          "earth-night.jpg",
+          "earth-dark.jpg",
+          "earth-topology.png",
+          "earth-water.png"
+        ],
+        "ne2Tiles": 43,
+        "esriTiles": 38,
+        "canvas": [
+          {
+            "w": 390,
+            "h": 844,
+            "cw": 390,
+            "ch": 844
+          }
+        ]
+      }
+    },
+    {
+      "state": "sunset",
+      "viewport": "mobile_390x844",
+      "file": "docs/globe-baseline/b0/ref/sunset_mobile_390x844.png",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (AMD)",
+      "devicePixelRatio": 1,
+      "sliderOk": true,
+      "stats": {
+        "nasa": [
+          "earth-night.jpg",
+          "earth-dark.jpg",
+          "earth-topology.png",
+          "earth-water.png"
+        ],
+        "ne2Tiles": 43,
+        "esriTiles": 38,
+        "canvas": [
+          {
+            "w": 390,
+            "h": 844,
+            "cw": 390,
+            "ch": 844
+          }
+        ]
+      }
+    },
+    {
+      "state": "noon",
+      "viewport": "mobile_390x844",
+      "file": "docs/globe-baseline/b0/ref/noon_mobile_390x844.png",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (AMD)",
+      "devicePixelRatio": 1,
+      "sliderOk": true,
+      "stats": {
+        "nasa": [
+          "earth-night.jpg",
+          "earth-dark.jpg",
+          "earth-topology.png",
+          "earth-water.png"
+        ],
+        "ne2Tiles": 44,
+        "esriTiles": 39,
+        "canvas": [
+          {
+            "w": 390,
+            "h": 844,
+            "cw": 390,
+            "ch": 844
+          }
+        ]
+      }
+    },
+    {
+      "state": "polarNight",
+      "viewport": "mobile_390x844",
+      "file": "docs/globe-baseline/b0/ref/polarNight_mobile_390x844.png",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (AMD)",
+      "devicePixelRatio": 1,
+      "sliderOk": true,
+      "stats": {
+        "nasa": [
+          "earth-night.jpg",
+          "earth-dark.jpg",
+          "earth-topology.png",
+          "earth-water.png"
+        ],
+        "ne2Tiles": 93,
+        "esriTiles": 98,
+        "canvas": [
+          {
+            "w": 390,
+            "h": 844,
+            "cw": 390,
+            "ch": 844
+          },
+          {
+            "w": 390,
+            "h": 844,
+            "cw": 390,
+            "ch": 844
+          }
+        ]
+      }
+    },
+    {
+      "state": "auroraCloseup",
+      "viewport": "mobile_390x844",
+      "file": "docs/globe-baseline/b0/ref/auroraCloseup_mobile_390x844.png",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (AMD)",
+      "devicePixelRatio": 1,
+      "sliderOk": true,
+      "stats": {
+        "nasa": [
+          "earth-night.jpg",
+          "earth-dark.jpg",
+          "earth-topology.png",
+          "earth-water.png"
+        ],
+        "ne2Tiles": 93,
+        "esriTiles": 98,
+        "canvas": [
+          {
+            "w": 390,
+            "h": 844,
+            "cw": 390,
+            "ch": 844
+          },
+          {
+            "w": 390,
+            "h": 844,
+            "cw": 390,
+            "ch": 844
+          }
+        ]
+      }
+    },
+    {
+      "state": "default",
+      "viewport": "desktop_1440x900",
+      "file": "docs/globe-baseline/b0/ref/default_desktop_1440x900.png",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (AMD)",
+      "devicePixelRatio": 1,
+      "sliderOk": true,
+      "stats": {
+        "nasa": [
+          "earth-night.jpg",
+          "earth-dark.jpg",
+          "earth-topology.png",
+          "earth-water.png"
+        ],
+        "ne2Tiles": 9,
+        "esriTiles": 9,
+        "canvas": [
+          {
+            "w": 1440,
+            "h": 900,
+            "cw": 1440,
+            "ch": 900
+          }
+        ]
+      }
+    },
+    {
+      "state": "sunrise",
+      "viewport": "desktop_1440x900",
+      "file": "docs/globe-baseline/b0/ref/sunrise_desktop_1440x900.png",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (AMD)",
+      "devicePixelRatio": 1,
+      "sliderOk": true,
+      "stats": {
+        "nasa": [
+          "earth-night.jpg",
+          "earth-dark.jpg",
+          "earth-topology.png",
+          "earth-water.png"
+        ],
+        "ne2Tiles": 43,
+        "esriTiles": 38,
+        "canvas": [
+          {
+            "w": 1440,
+            "h": 900,
+            "cw": 1440,
+            "ch": 900
+          }
+        ]
+      }
+    },
+    {
+      "state": "sunset",
+      "viewport": "desktop_1440x900",
+      "file": "docs/globe-baseline/b0/ref/sunset_desktop_1440x900.png",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (AMD)",
+      "devicePixelRatio": 1,
+      "sliderOk": true,
+      "stats": {
+        "nasa": [
+          "earth-night.jpg",
+          "earth-dark.jpg",
+          "earth-topology.png",
+          "earth-water.png"
+        ],
+        "ne2Tiles": 43,
+        "esriTiles": 38,
+        "canvas": [
+          {
+            "w": 1440,
+            "h": 900,
+            "cw": 1440,
+            "ch": 900
+          }
+        ]
+      }
+    },
+    {
+      "state": "noon",
+      "viewport": "desktop_1440x900",
+      "file": "docs/globe-baseline/b0/ref/noon_desktop_1440x900.png",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (AMD)",
+      "devicePixelRatio": 1,
+      "sliderOk": true,
+      "stats": {
+        "nasa": [
+          "earth-night.jpg",
+          "earth-dark.jpg",
+          "earth-topology.png",
+          "earth-water.png"
+        ],
+        "ne2Tiles": 45,
+        "esriTiles": 39,
+        "canvas": [
+          {
+            "w": 1440,
+            "h": 900,
+            "cw": 1440,
+            "ch": 900
+          }
+        ]
+      }
+    },
+    {
+      "state": "polarNight",
+      "viewport": "desktop_1440x900",
+      "file": "docs/globe-baseline/b0/ref/polarNight_desktop_1440x900.png",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (AMD)",
+      "devicePixelRatio": 1,
+      "sliderOk": true,
+      "stats": {
+        "nasa": [
+          "earth-night.jpg",
+          "earth-dark.jpg",
+          "earth-topology.png",
+          "earth-water.png"
+        ],
+        "ne2Tiles": 118,
+        "esriTiles": 74,
+        "canvas": [
+          {
+            "w": 1440,
+            "h": 900,
+            "cw": 1440,
+            "ch": 900
+          },
+          {
+            "w": 1440,
+            "h": 900,
+            "cw": 1440,
+            "ch": 900
+          }
+        ]
+      }
+    },
+    {
+      "state": "auroraCloseup",
+      "viewport": "desktop_1440x900",
+      "file": "docs/globe-baseline/b0/ref/auroraCloseup_desktop_1440x900.png",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (AMD)",
+      "devicePixelRatio": 1,
+      "sliderOk": true,
+      "stats": {
+        "nasa": [
+          "earth-night.jpg",
+          "earth-dark.jpg",
+          "earth-topology.png",
+          "earth-water.png"
+        ],
+        "ne2Tiles": 118,
+        "esriTiles": 74,
+        "canvas": [
+          {
+            "w": 1440,
+            "h": 900,
+            "cw": 1440,
+            "ch": 900
+          },
+          {
+            "w": 1440,
+            "h": 900,
+            "cw": 1440,
+            "ch": 900
+          }
+        ]
+      }
+    }
+  ]
+}

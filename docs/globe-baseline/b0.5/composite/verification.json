@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-12-29T02:27:53.312Z",
+  "url": "http://127.0.0.1:8766/",
+  "scenarios": [
+    {
+      "name": "maplibre_globe_interactive",
+      "url": "http://127.0.0.1:8766/?maplibre=1&space=0&globeOpacity=1&globeInteractive=1&composite=1&frozen=1&lat=26&lon=74&dist=3.68&sun=34&sunLat=16&lighting=fusion&clouds=1&aurora=1&rings=1&bloom=1&time=0",
+      "ready": true,
+      "maplibreReady": true,
+      "canvas": [
+        {
+          "w": 1440,
+          "h": 900
+        }
+      ],
+      "mapCenterBefore": {
+        "lng": 74,
+        "lat": 26
+      },
+      "mapCenterAfter": {
+        "lng": 74,
+        "lat": 26
+      },
+      "deltaLng": 0,
+      "mapDragged": false,
+      "globeGesture": true,
+      "expectMapDrag": false,
+      "pass": true
+    },
+    {
+      "name": "maplibre_handoff_to_map",
+      "url": "http://127.0.0.1:8766/?maplibre=1&space=0&globeOpacity=0&globeInteractive=0&composite=1&frozen=1&lat=26&lon=74&dist=3.68&sun=34&sunLat=16&lighting=fusion&clouds=1&aurora=1&rings=1&bloom=1&time=0",
+      "ready": true,
+      "maplibreReady": true,
+      "canvas": [
+        {
+          "w": 1440,
+          "h": 900
+        }
+      ],
+      "mapCenterBefore": {
+        "lng": 74,
+        "lat": 26
+      },
+      "mapCenterAfter": {
+        "lng": 32.91773489478658,
+        "lat": 25.999999999999304
+      },
+      "deltaLng": -41.082,
+      "mapDragged": true,
+      "globeGesture": false,
+      "expectMapDrag": true,
+      "pass": true
+    },
+    {
+      "name": "maplibre_blend",
+      "url": "http://127.0.0.1:8766/?maplibre=1&space=0&globeOpacity=0.5&globeInteractive=1&composite=1&frozen=1&lat=26&lon=74&dist=3.68&sun=34&sunLat=16&lighting=fusion&clouds=1&aurora=1&rings=1&bloom=1&time=0",
+      "ready": true,
+      "maplibreReady": true,
+      "canvas": [
+        {
+          "w": 1440,
+          "h": 900
+        }
+      ],
+      "mapCenterBefore": {
+        "lng": 74,
+        "lat": 26
+      },
+      "mapCenterAfter": {
+        "lng": 74,
+        "lat": 26
+      },
+      "deltaLng": 0,
+      "mapDragged": false,
+      "globeGesture": true,
+      "expectMapDrag": false,
+      "pass": true
+    },
+    {
+      "name": "maplibre_dom_canvas",
+      "url": "http://127.0.0.1:8766/?maplibre=1&space=0&presentation=dom&globeOpacity=1&globeInteractive=1&composite=1&frozen=1&lat=26&lon=74&dist=3.68&sun=34&sunLat=16&lighting=fusion&clouds=1&aurora=1&rings=1&bloom=1&time=0",
+      "ready": true,
+      "maplibreReady": true,
+      "canvas": [
+        {
+          "w": 1440,
+          "h": 900
+        },
+        {
+          "w": 1440,
+          "h": 900
+        }
+      ],
+      "mapCenterBefore": {
+        "lng": 74,
+        "lat": 26
+      },
+      "mapCenterAfter": {
+        "lng": 74,
+        "lat": 26
+      },
+      "deltaLng": 0,
+      "mapDragged": false,
+      "globeGesture": true,
+      "expectMapDrag": false,
+      "pass": true
+    }
+  ]
+}

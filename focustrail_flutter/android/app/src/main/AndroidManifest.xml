@@ -37,6 +37,10 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!-- 探索页 3D 地球路线 C：flutter_scene 需要 Flutter GPU（Impeller） -->
+        <meta-data
+            android:name="io.flutter.embedding.android.EnableFlutterGPU"
+            android:value="true" />
         <!-- flutter_local_notifications：到点提醒的调度广播与开机重排 -->
         <receiver
             android:exported="false"

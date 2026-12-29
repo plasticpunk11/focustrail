@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 
 import 'cinematic_tokens.dart';
 import 'globe_controller.dart';
+import 'globe_timeline.dart';
 
 /// A2 大气壳渲染器：`atmosphere_cinematic.frag`（内缘 1.012R + 外晕 1.15R 的
 /// 屏幕空间近似，sunBias 昼 1.0 / 夜 0.24、Mie 前向散射、晨昏暖弧）。
@@ -129,20 +130,25 @@ class AtmosphereShellPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (opacity <= 0.01) return;
-    final center = Offset(size.width * 0.5, size.height * 0.5);
-    final shader = renderer.buildShader(
-      size: size,
-      center: center,
-      camera: camera,
-      lightingMode: lightingMode,
-    );
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()
-        ..shader = shader
-        ..blendMode = BlendMode.plus,
-    );
+    globeTimelineStart('globe.paint.atmosphere');
+    try {
+      if (opacity <= 0.01) return;
+      final center = Offset(size.width * 0.5, size.height * 0.5);
+      final shader = renderer.buildShader(
+        size: size,
+        center: center,
+        camera: camera,
+        lightingMode: lightingMode,
+      );
+      canvas.drawRect(
+        Offset.zero & size,
+        Paint()
+          ..shader = shader
+          ..blendMode = BlendMode.plus,
+      );
+    } finally {
+      globeTimelineFinish();
+    }
   }
 
   @override

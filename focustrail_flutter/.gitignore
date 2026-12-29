@@ -44,3 +44,5 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 gates_log/
+# flutter_scene 构建 hook 生成物（按引擎/平台生成，不提交）
+flutter_scene_generated/

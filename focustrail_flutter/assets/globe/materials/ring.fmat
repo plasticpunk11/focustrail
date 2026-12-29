@@ -1,0 +1,90 @@
+material {
+  name: "RingCinematic",
+  shading_model: unlit,
+  blending: alpha,
+  culling: none,
+  depth_write: false,
+  depth_test: less_equal,
+  parameters: [
+    { name: "sun_dir", type: vec3, default: [0.0, 0.0, 1.0] },
+    { name: "time", type: float, default: 0.0 },
+    { name: "opacity", type: float, default: 0.22 },
+    { name: "ring_density", type: float, default: 1.0 },
+    { name: "planet_radius", type: float, default: 1.0 },
+    { name: "terminator_enabled", type: float, default: 1.0 },
+    { name: "night_weight", type: float, default: 0.0 },
+    { name: "inner_color", type: vec3, default: [0.32, 0.43, 0.56] },
+    { name: "outer_color", type: vec3, default: [0.18, 0.27, 0.38] },
+    { name: "accent_color", type: vec3, default: [0.80, 0.72, 0.58] },
+    { name: "twilight_warm", type: vec3, default: [0.89, 0.29, 0.06] },
+  ],
+}
+
+fragment {
+  precision highp float;
+  vec2 computeEarthShadow(vec3 worldPos, vec3 sunDir, float radius) {
+    vec3 L = normalize(sunDir);
+    float proj = dot(worldPos, L);
+    if (proj >= 0.0) {
+      return vec2(1.0, 0.0);
+    }
+    float distToAxis = length(worldPos - L * proj);
+    float coneExpand = (-proj) * 0.018;
+    float umbraEdge = radius * 0.965 + coneExpand * 0.4;
+    float penumbraEdge = radius * 1.075 + coneExpand;
+    float shadow = smoothstep(umbraEdge, penumbraEdge, distToAxis);
+    float lip = exp(-pow((distToAxis - (umbraEdge + penumbraEdge) * 0.5) /
+                             (radius * 0.045),
+                         2.0));
+    return vec2(shadow, lip * (1.0 - shadow * 0.65));
+  }
+
+  void Surface(inout MaterialInputs material) {
+    vec2 uv = GetUV0();
+    float r = uv.x;
+    float theta = uv.y * 6.2831853;
+    float t = material_params.time;
+
+    float innerFade = smoothstep(0.0, 0.22, r);
+    float outerFade = smoothstep(1.0, 0.72, r);
+    float ribbonA = exp(-pow((r - 0.30) / 0.085, 2.0)) * 0.42;
+    float ribbonB = exp(-pow((r - 0.54) / 0.068, 2.0)) * 0.78;
+    float ribbonC = exp(-pow((r - 0.76) / 0.052, 2.0)) * 0.34;
+    float gossamer = smoothstep(0.08, 0.45, r) *
+                     (1.0 - smoothstep(0.55, 0.96, r)) * 0.14;
+    float fineGrain = 0.86 + 0.10 * sin(r * 72.0) + 0.04 * cos(r * 138.0 + 0.9);
+    float azimuthBreath = 0.48 + 0.52 * pow(sin(theta + 0.65) * 0.5 + 0.5, 0.85);
+    float opticalDepth = (ribbonA + ribbonB + ribbonC + gossamer) *
+                         fineGrain * innerFade * outerFade;
+    if (opticalDepth < 0.008) {
+      material.base_color = vec4(0.0);
+      return;
+    }
+
+    float sparklePhase = abs(fract(uv.y - t * 0.016) - 0.5);
+    float glintWave = exp(-sparklePhase * 52.0) * 0.22;
+
+    vec2 sh = computeEarthShadow(GetWorldPosition(), material_params.sun_dir,
+                                 material_params.planet_radius);
+    float effShadow = mix(
+        mix(1.0, mix(0.22, 1.0, sh.x), material_params.terminator_enabled),
+        0.70, material_params.night_weight);
+
+    vec3 col = mix(material_params.inner_color, material_params.outer_color,
+                   smoothstep(0.18, 0.84, r));
+    col = mix(col, material_params.accent_color, glintWave + ribbonB * 0.16);
+    col = mix(col, material_params.twilight_warm * 0.95,
+              sh.y * 0.28 * material_params.terminator_enabled *
+                  (1.0 - material_params.night_weight));
+
+    float alpha = opticalDepth * azimuthBreath *
+                  (material_params.opacity * 0.48) * material_params.ring_density *
+                  effShadow;
+    if (alpha < 0.003) {
+      material.base_color = vec4(0.0);
+      return;
+    }
+    alpha = clamp(alpha, 0.0, 0.26);
+    material.base_color = vec4(max(col, vec3(0.0)), alpha);
+  }
+}

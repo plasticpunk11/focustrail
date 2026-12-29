@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { GLOBE_PRESETS } from './globe-presets.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -37,6 +38,7 @@ const stateNames = getArg('states', 'global')
 
 // 与参考项目 CAMERA_PRESETS / App.tsx 默认值保持一致（见 docs/explore-globe-route-a-fidelity-plan.md §4.1）
 const STATES = {
+  ...GLOBE_PRESETS,
   global: { lat: 26, lon: 74, dist: 3.68, sun: 34, sunLat: 16, lighting: 'fusion', clouds: 1, aurora: 1, rings: 1 },
   terminator: { lat: 22, lon: 108, dist: 3.05, sun: 32, sunLat: 16, lighting: 'fusion', clouds: 1, aurora: 1, rings: 1 },
   aurora: { lat: 68, lon: 18, dist: 2.38, sun: -135, sunLat: -14, lighting: 'fusion', clouds: 1, aurora: 1, rings: 1 },
@@ -59,6 +61,7 @@ function buildUrl(stateName) {
   u.searchParams.set('globePoc', '1');
   u.searchParams.set('frozen', '1');
   for (const [k, v] of Object.entries(STATES[stateName])) {
+    if (k === 'label' || k === 'refKey' || k === 'refSun') continue;
     u.searchParams.set(k, String(v));
   }
   for (const pair of extraParams) {

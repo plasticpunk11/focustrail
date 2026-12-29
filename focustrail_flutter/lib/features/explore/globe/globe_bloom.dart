@@ -6,6 +6,7 @@ import 'aurora_layer.dart';
 import 'cloud_layer.dart';
 import 'globe_controller.dart';
 import 'globe_renderer.dart';
+import 'globe_timeline.dart';
 
 /// A2 离屏 Bloom 近似：只把「自发光」通道（城市灯 / 极光地面反照 / 云顶底光）
 /// 画进一个离屏层，经高斯模糊后以 `BlendMode.plus` 叠回场景。
@@ -39,55 +40,60 @@ class GlobeBloomPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final Rect rect = Offset.zero & size;
-    final center = Offset(size.width * 0.5, size.height * 0.5);
-    final layerPaint = Paint()
-      ..blendMode = BlendMode.plus
-      ..imageFilter = ui.ImageFilter.blur(sigmaX: sigma, sigmaY: sigma);
-    canvas.saveLayer(rect, layerPaint);
+    globeTimelineStart('globe.paint.bloom');
+    try {
+      final Rect rect = Offset.zero & size;
+      final center = Offset(size.width * 0.5, size.height * 0.5);
+      final layerPaint = Paint()
+        ..blendMode = BlendMode.plus
+        ..imageFilter = ui.ImageFilter.blur(sigmaX: sigma, sigmaY: sigma);
+      canvas.saveLayer(rect, layerPaint);
 
-    final globeGlow = globe.buildShader(
-      size: size,
-      center: center,
-      camera: camera,
-      timeSeconds: timeSeconds,
-      auroraEnabled: auroraEnabled,
-      glowOnly: true,
-    );
-    canvas.drawCircle(
-      center,
-      camera.screenRadius(size),
-      Paint()..shader = globeGlow,
-    );
-
-    final cloudGlow = cloud.buildShader(
-      size: size,
-      center: center,
-      camera: camera,
-      timeSeconds: timeSeconds,
-      auroraEnabled: auroraEnabled,
-      glowOnly: true,
-      opacity: 0.9,
-      lightingMode: lightingMode,
-    );
-    canvas.drawRect(rect, Paint()..shader = cloudGlow);
-
-    // A3：极光下缘 hot edge + 绿色帘幕的辉光（参考 UnrealBloom 阈值 0.90 的近似）
-    final auroraGlow = aurora;
-    if (auroraGlow != null && auroraEnabled) {
-      final shader = auroraGlow.buildShader(
+      final globeGlow = globe.buildShader(
         size: size,
         center: center,
         camera: camera,
         timeSeconds: timeSeconds,
-        lightingMode: lightingMode,
+        auroraEnabled: auroraEnabled,
         glowOnly: true,
-        animated: !reducedMotion,
       );
-      canvas.drawRect(rect, Paint()..shader = shader);
-    }
+      canvas.drawCircle(
+        center,
+        camera.screenRadius(size),
+        Paint()..shader = globeGlow,
+      );
 
-    canvas.restore();
+      final cloudGlow = cloud.buildShader(
+        size: size,
+        center: center,
+        camera: camera,
+        timeSeconds: timeSeconds,
+        auroraEnabled: auroraEnabled,
+        glowOnly: true,
+        opacity: 0.9,
+        lightingMode: lightingMode,
+      );
+      canvas.drawRect(rect, Paint()..shader = cloudGlow);
+
+      // A3：极光下缘 hot edge + 绿色帘幕的辉光（参考 UnrealBloom 阈值 0.90 的近似）
+      final auroraGlow = aurora;
+      if (auroraGlow != null && auroraEnabled) {
+        final shader = auroraGlow.buildShader(
+          size: size,
+          center: center,
+          camera: camera,
+          timeSeconds: timeSeconds,
+          lightingMode: lightingMode,
+          glowOnly: true,
+          animated: !reducedMotion,
+        );
+        canvas.drawRect(rect, Paint()..shader = shader);
+      }
+
+      canvas.restore();
+    } finally {
+      globeTimelineFinish();
+    }
   }
 
   @override
