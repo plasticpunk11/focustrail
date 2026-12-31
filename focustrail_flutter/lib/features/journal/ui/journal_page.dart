@@ -139,8 +139,9 @@ class _JournalPageState extends ConsumerState<JournalPage> {
                     active: mockActive,
                     count: mockSessionCount,
                     onFill: ref.read(journalMockEnabledProvider.notifier).fill,
-                    onClear:
-                        ref.read(journalMockEnabledProvider.notifier).clear,
+                    onClear: ref
+                        .read(journalMockEnabledProvider.notifier)
+                        .clear,
                   ),
                 ),
               ],
