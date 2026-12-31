@@ -2,6 +2,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:focustrail_flutter/app/overlay_host.dart';
 import 'package:focustrail_flutter/core/widgets/app_button.dart';
 import 'package:focustrail_flutter/core/widgets/app_icon_button.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
@@ -10,9 +11,9 @@ import 'package:focustrail_flutter/features/journal/ui/journal_page.dart';
 import 'package:focustrail_flutter/features/journal/ui/passport/achievement_passport_view.dart';
 import 'package:focustrail_flutter/features/journal/ui/passport/holo_sticker_card.dart';
 import 'package:focustrail_flutter/features/journal/ui/passport/passport_palette.dart';
+import 'package:focustrail_flutter/features/journal/ui/passport/passport_sticker_detail.dart';
 import 'package:focustrail_flutter/features/journal/ui/postcards/postcard_gallery_view.dart';
 import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
-import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../data/journal_repository_test.dart' show testJournalEditor;
 import '../../helpers/journal_memory_store.dart';
@@ -154,7 +155,16 @@ void main() {
         textScaler: const TextScaler.linear(1.3),
       );
       await tester.pumpWidget(
-        journalTestApp(container, const JournalPage(), locale: locale),
+        journalTestApp(
+          container,
+          const Stack(
+            children: <Widget>[
+              Positioned.fill(child: JournalPage()),
+              Positioned.fill(child: OverlayHost()),
+            ],
+          ),
+          locale: locale,
+        ),
       );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 250));
@@ -167,19 +177,26 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.byType(AchievementPassportView), findsOneWidget);
 
-      // 打开第一枚贴纸详情再关闭，检查贴纸墙与弹层在窄屏大字号下可布局。
+      // 打开第一枚贴纸的全屏详情再返回，检查拼贴墙与轮播在窄屏大字号下可布局。
       final Finder firstSticker = find.byType(HoloStickerCard).first;
       await tester.ensureVisible(firstSticker);
       await tester.pump();
       await tester.tap(firstSticker);
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(tester.takeException(), isNull);
+      expect(find.byType(PassportStickerDetail), findsOneWidget);
+      await tester.fling(find.byType(PageView), const Offset(-100, 0), 1000);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
       expect(tester.takeException(), isNull);
       await tester.tap(
-        find.byWidgetPredicate((w) => w is KubaiLineIcon && w.name == 'x').last,
+        find.byKey(const ValueKey<String>('passport-detail-back')),
       );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byType(PassportStickerDetail), findsNothing);
       expect(tester.takeException(), isNull);
 
       // 逐个切换 4 个状态筛选，列表与空态都不溢出。

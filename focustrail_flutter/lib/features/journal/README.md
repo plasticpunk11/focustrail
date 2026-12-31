@@ -7,7 +7,7 @@
 
 - **日记**（`ui/diary/`）：一次完成的徒步 / 漫游会话 = 一篇只读日记；山径手记（`diary_notebook_view.dart`：衬线刊头 + 路标尺 + 行山记录卡，不显示路迹条；月历为底部弹窗 `diary_focus_calendar_sheet.dart`，选日滚动定位）；内页（`diary_detail_view.dart`）经 `DiaryDetailOverlay` 打开，含横滑照片印画廊、全屏预览层与固定页脚翻页；「关于这页内容」浮层由刊头说明钮打开（`diary_info_sheet.dart`）。组件拆分：`diary_masthead.dart`、`diary_waypoint_rail.dart`、`diary_log_card.dart`、`diary_entry_parts.dart`、`diary_photo_print.dart`、`diary_photo_gallery.dart`、`diary_round_button.dart`、`diary_l10n.dart`；配色全部取自 `core/theme/design_tokens.dart`，标题用 `AppTextStyles.editorial`，数字用 `AppTextStyles.mono`。
 - **明信片**（`ui/postcards/`）：由日记派生，画廊（`postcard_gallery_view.dart`，全部 / 行程 / 路过筛选）+ 详情（`postcard_detail_view.dart`，正反面翻面 + 左右切换上一张 / 下一张），经 `PostcardDetailOverlay` 打开；本轮只做显示 + 翻面，不做导出/分享。正面为奶油纸卡（`postcard_paper.dart`：邮票齿边、点阵纸底、细内框、真实轨迹插画、衬线短句引文、路线 · 里程 / 日期），背面保留邮戳 / 邮票框 / 正文 / To 未来的自己。
-- **成就护照**（`ui/passport/`、`controller/journal_achievements_controller.dart`）：原样保留，贴纸墙、筛选、详情领取、奖励回调；`onGoToStudio` 降级为切日记分区，`onUseReward` 轻提示「手账创作台已下线，奖励暂不可用」。
+- **成就护照**（`ui/passport/`、`controller/journal_achievements_controller.dart`）：贴纸墙为 2-1 错落拼贴（头部摘要 + 状态筛选），点击贴纸经 `AchievementDetailOverlay` 打开全屏轮播详情（中间贴纸放大、左右邻贴纸缩小露边，左右滑动或点击侧边切换，保留 3D 倾斜）；详情只做展示与既有「揭开并收录」，不提供穿戴/分享/奖励使用/去创作台入口。
 - **派生数据**（`controller/diary_providers.dart`）：`diaryBookProvider / diaryByDateProvider / diaryPostcardsProvider / diaryLoadingProvider / diaryErrorProvider`，只经 `data/providers.dart` 读会话 / 漫游会话 / 目录与 l10n 文案适配。
 
 ## 非职责
@@ -27,7 +27,7 @@
 - 领域：`test/domain/diary_composer_test.dart`、`diary_postcard_composer_test.dart`、`journal_composer_test.dart`、`roam_journal_composer_test.dart`、`journal_achievement_defs_test.dart`、`journal_stats_aggregator_test.dart`、`journal_assets_test.dart`。
 - 派生：`test/features/journal/diary_providers_test.dart`。
 - Widget/流程：`test/features/journal/`（`journal_diary_{notebook,calendar,detail}_test.dart`、`journal_postcards_test.dart`、`journal_section_switch_test.dart`、`journal_page_lifecycle_test.dart`、`journal_accessibility_layout_test.dart`、`journal_achievements_flow_test.dart`、`journal_passport_wall_test.dart`；`diary_ui_harness.dart` / `journal_test_harness.dart` 为 harness）。
-- Golden：`test/features/journal/passport_golden_test.dart`（`@Tags('golden')`，成就页零改动）。
+- Golden：`test/features/journal/passport_golden_test.dart`（`@Tags('golden')`，成就拼贴墙 / 待揭筛选 / 全屏详情）。
 - 手动预览工具已随旧手账下线；本地只跑 `--fast` 与定向单测，全量/golden/构建交 GitHub Actions `flutter-ci.yml`。
 
 ## 读时派生口径（D1–D5）
@@ -52,5 +52,5 @@
 - 改日记派生规则：`domain/services/diary_composer.dart` + `test/domain/diary_composer_test.dart`；跑 `dart run tool/check_layers.dart`。
 - 改明信片来源：`domain/services/diary_postcard_composer.dart` + `test/domain/diary_postcard_composer_test.dart`。
 - 改日记 / 明信片 UI：`ui/diary/**`、`ui/postcards/**` + 对应 `journal_diary_{notebook,calendar,detail}_test.dart` / `journal_postcards_test.dart`；日记卡片与详情不得再引入路迹条。
-- 改成就/护照：`domain/services/journal_achievement_defs.dart` + `ui/passport/` + `journal_passport_wall_test` / `journal_achievements_flow_test`（硬约束：成就页页面内容零改动）。
+- 改成就/护照：`domain/services/journal_achievement_defs.dart` + `ui/passport/` + `journal_passport_wall_test` / `journal_achievements_flow_test`；详情覆盖层改动同步 `docs/contracts/overlay.md`。
 - 改文案：按 `AGENTS.md` i18n 流程；跑 `dart run tool/i18n.dart pseudo` + `flutter gen-l10n` + `dart tool/i18n.dart check-all`。

@@ -1,6 +1,6 @@
 # 手帐成就页 · 贴纸手帐改造执行计划
 
-> 版本 v1.2 · 2026-12-18 · 状态：**T0–T6 已实施**（实施偏差见 §11）；**v2 已按源项目最新版整体替换为单页贴纸墙**（见 §12）
+> 版本 v1.3 · 2026-12-31 · 状态：**T0–T6 已实施**（实施偏差见 §11）；**v2 已按源项目最新版整体替换为单页贴纸墙**（见 §12）；**v3 改为 2-1 贴纸拼贴墙 + 全屏轮播详情**（见 §13）
 >
 > 目标一句话：把 `focustrail_flutter/` 的「旅记 → 成就」从纵向列表式图鉴，改造成 `D:\360Downloads\拾光手账-·-wandernote` 里的 **7 页可翻页贴纸手帐**（1 页牛皮纸扉页目录 + 6 页内页、每页 4 枚大尺寸模切贴纸），保留 FocusTrail 现有数据层、领取校验、四语言与奖励体系。
 
@@ -437,3 +437,35 @@ sessions/treks/routes/pages/creativeStats
 - 证据：`journal-evidence/passport-{wall,filter,detail,dark,en,ja,zh-hant}.png`、`journal-screen-preview/passport{,-filter,-detail}.png`。
 - 门禁：`node tool/run_gates.mjs --skip-builds`。
 - 未在真机验证传感器倾斜（Windows 测试环境无传感器，真机手感需手动确认）。
+
+---
+
+## 13. v3：贴纸拼贴墙 + 全屏轮播详情（2026-12-31）
+
+> 按用户提供参考图 1 / 图 2 改造：成就墙排列改为错落贴纸拼贴；点击成就进入全屏详情页（非弹层），
+> 当前成就放大、左右邻贴纸缩小露边，左右滑动切换，保留 3D 倾斜；不提供穿戴/分享功能，仅展示。
+
+### 13.1 决策
+
+| 项 | 决策 |
+|---|---|
+| 成就墙 | 移除领域分组标题与卡片文字，改为 2-1 错落贴纸拼贴（每 3 枚一组：左右两枚错落 + 居中一枚叠压），保留摘要头部与 4 状态筛选；锁定/可揭/已收视觉沿用 HoloStickerCard |
+| 详情 | 移除 `showPassportStickerDetail` 弹层；新增 `AchievementDetailOverlay`（drill 全屏覆盖层），`PassportStickerDetail` 重写为全屏轮播：`PageView` viewportFraction 0.66、中心放大、邻页缩小 60% 并向内平移露出边缘、叠加 `rotateY` 透视；左右滑动或点击侧边贴纸切换 |
+| 3D 倾斜 | `HoloStickerCard` 新增 `tiltWhenLocked`（详情传 true），锁定贴纸也可响应指针/传感器倾斜；中心与侧边贴纸均开启 |
+| 详情内容 | 保留头部（返回 / 当前贴纸头像 / 成就计数）、轮播、代码·领域·节奏、标题、说明、当前进度、已收录日期与既有「揭开并收录」；移除奖励样品、去创作台使用、去记录手账按钮（不提供穿戴/分享/奖励使用/导出） |
+| 回调 | 移除 `AchievementPassportView` 的 `onUseReward` / `onGoToStudio` 与 `PassportStickerDetail` 的宿主回调；关闭经 `overlayControllerProvider.closeTop()`，领取经 `journalAchievementActionsProvider.claim()` |
+| 纯函数 | `passport_wall.dart` 新增 `filterPassportWallItems`（平铺筛选）与 `groupPassportCollage`（3 枚一块）；保留领域分组函数供兼容测试 |
+
+### 13.2 文件
+
+- 修改：`overlay_controller.dart`（`AchievementDetailOverlay`）、`overlay_motion.dart`（drill + frame key）、`overlay_host.dart`（挂载与语义标题）、`holo_sticker_card.dart`（`tiltWhenLocked`）、`passport_wall.dart`、`achievement_passport_view.dart`、`passport_sticker_detail.dart`、`journal_page.dart`（移除奖励/创作台回调）
+- 文档：`docs/contracts/overlay.md`、`docs/architecture.md`、`focustrail_flutter/lib/features/journal/README.md`、`docs/achievement-design.md`、本文件
+- 测试：`journal_passport_wall_test.dart`、`journal_achievements_flow_test.dart`、`journal_accessibility_layout_test.dart`、`passport_golden_test.dart`
+
+### 13.3 验证（2026-12-31）
+
+- `journal_passport_wall_test.dart`：新增拼贴筛选与 3 枚切块断言。
+- `journal_achievements_flow_test.dart`：拼贴排列、筛选、全屏详情、不提供奖励/导出/去手账入口、领取、左右滑动切换、锁定详情纯展示。
+- `journal_accessibility_layout_test.dart`：4 语言 320×700 大字号下拼贴墙、全屏轮播与滑动无溢出。
+- `passport_golden_test.dart`：重新生成 `passport-golden/{wall,filter,detail}.png`。
+- 门禁：本地 `flutter analyze`（改动文件）、上述定向测试与 golden 更新；全量门禁交 CI `flutter-ci.yml`。

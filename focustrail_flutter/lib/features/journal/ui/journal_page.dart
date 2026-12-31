@@ -16,10 +16,8 @@ import '../../../shared/overlay/overlay_controller.dart';
 import '../controller/diary_providers.dart';
 import '../controller/journal_achievements_controller.dart';
 import '../controller/journal_mock_controller.dart';
-import '../controller/journal_studio_state.dart';
 import 'diary/diary_l10n.dart';
 import 'diary/diary_notebook_view.dart';
-import 'journal_feedback.dart';
 import 'passport/achievement_passport_view.dart';
 import 'postcards/postcard_gallery_view.dart';
 
@@ -27,7 +25,7 @@ import 'postcards/postcard_gallery_view.dart';
 ///
 /// - 日记：山径手记（衬线刊头 + 路标尺 + 行山记录卡），月历改为底部弹窗，
 ///   打开内页走 `DiaryDetailOverlay`；
-/// - 成就：原样接入 `AchievementPassportView`，回调按 D6 降级；
+/// - 成就：贴纸拼贴墙 `AchievementPassportView`，详情走 `AchievementDetailOverlay`；
 /// - 明信片：画廊，打开详情走 `PostcardDetailOverlay`；
 /// - 漫游结算写入的 `roamJournalRequestProvider` 消费后切到日记分区并打开对应日记。
 class JournalPage extends ConsumerStatefulWidget {
@@ -91,16 +89,6 @@ class _JournalPageState extends ConsumerState<JournalPage> {
     }
     _openDiaryById('diary-${session.id}');
   }
-
-  void _useReward(JournalRewardTarget target) {
-    // 手账创作台已下线：奖励回调按 D6 降级为轻提示，不改成就页文案。
-    showJournalFeedback(
-      context,
-      message: AppLocalizations.of(context).journalStudioUnavailable,
-    );
-  }
-
-  void _goToDiary() => _selectSection(_sectionDiary);
 
   @override
   Widget build(BuildContext context) {
@@ -178,12 +166,7 @@ class _JournalPageState extends ConsumerState<JournalPage> {
         return Column(
           children: <Widget>[
             tabs,
-            Expanded(
-              child: AchievementPassportView(
-                onUseReward: _useReward,
-                onGoToStudio: _goToDiary,
-              ),
-            ),
+            const Expanded(child: AchievementPassportView()),
           ],
         );
       case _sectionPostcards:

@@ -86,6 +86,38 @@ JournalAchievementEvaluation _fallbackEvaluation(
   unlocked: false,
 );
 
+/// 按状态筛选后的可见贴纸，保持定义顺序（拼贴墙用）。
+List<PassportWallItem> filterPassportWallItems(
+  List<PassportWallItem> items,
+  PassportFilter filter,
+) {
+  if (filter == PassportFilter.all) {
+    return List<PassportWallItem>.unmodifiable(items);
+  }
+  final PassportStickerStatus status = _statusForFilter(filter);
+  return items
+      .where((PassportWallItem item) => item.status == status)
+      .toList(growable: false);
+}
+
+/// 拼贴墙每 3 枚一组：2 枚左右错落 + 1 枚居中。
+const int kPassportCollageBlockSize = 3;
+
+/// 按拼贴块切分可见贴纸（保持顺序，最后一块可不足 3 枚）。
+List<List<PassportWallItem>> groupPassportCollage(
+  List<PassportWallItem> items,
+) {
+  return <List<PassportWallItem>>[
+    for (int i = 0; i < items.length; i += kPassportCollageBlockSize)
+      items.sublist(
+        i,
+        i + kPassportCollageBlockSize > items.length
+            ? items.length
+            : i + kPassportCollageBlockSize,
+      ),
+  ];
+}
+
 /// 按领域分组并按状态筛选；空分组不返回。
 List<PassportDomainGroup> groupPassportWallItems(
   List<PassportWallItem> items,
