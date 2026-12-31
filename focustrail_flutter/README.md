@@ -102,7 +102,7 @@ MapLibre GL JS（无需修改 `web/index.html`）；瓦片与字体来自 OpenFr
 
 ## 资产
 
-- 图标：业务代码 100% 使用 `kubai_icons 0.35.2`（原生 `CustomPaint` 绘制、无 SVG/字体打包）。功能控件与仅 Line 可用的对象图标用 Line，对象/叙事与底栏 5 tab 用 Two-tone；参数（线宽、变体、token 派生配色）统一由 `lib/core/widgets/app_icon.dart` 收口，点击动效经 `KubaiMotionArea` 触发，详见 [ADR-0013](../docs/decisions/0013-kubai-icons-migration.md)。
+- 图标：业务代码 100% 使用 `kubai_icons 0.35.2`（原生 `CustomPaint` 绘制、无 SVG/字体打包）。功能控件与仅 Line 可用的对象图标用 Line，对象/叙事图标用 Two-tone；底栏 5 tab 用 Line + 选中墨点（选中 2.25 / 未选中 2.0 线宽，选中项图标下方 4dp 墨点，语义为 `compass` / `telescope` / `calendar-days` / `notebook-pen` / `route`）；参数（线宽、变体、token 派生配色）统一由 `lib/core/widgets/app_icon.dart` 收口，点击动效经 `KubaiMotionArea` 触发，详见 [ADR-0013](../docs/decisions/0013-kubai-icons-migration.md)。
 - `assets/fonts/`：UI 字体已按语言子集化（Noto Sans/Serif 的 SC/TC/JP），配套 OFL 许可证；
   Noto Serif SC 只保留全量版（`assets/journal/fonts/`，子集码位被其完全包含，P1-1）。
   字体族命名、使用范围与回退链见 `pubspec.yaml` 注释与 `AppFonts.applyLocale`。
