@@ -217,7 +217,7 @@ void main() {
   test('正面短句池：字数受控、四语言各 12 句且按 ID 稳定选取', () async {
     final List<Locale> locales = <Locale>[
       const Locale('zh'),
-      Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
+      const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
       const Locale('en'),
       const Locale('ja'),
     ];
