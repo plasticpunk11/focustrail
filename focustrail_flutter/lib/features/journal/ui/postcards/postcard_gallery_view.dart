@@ -7,12 +7,12 @@ import '../../../../core/widgets/app_page.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/app_spinner.dart';
 import '../../../../core/widgets/dashed_rounded_box.dart';
-import '../../../../core/widgets/inverted_image.dart';
 import '../../../../data/providers.dart';
 import '../../../../domain/models/diary.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../controller/diary_providers.dart';
 import '../diary/diary_l10n.dart';
+import 'postcard_paper.dart';
 
 /// 明信片筛选：全部 / 行程 / 路过。
 enum PostcardFilter { all, trip, encounter }
@@ -195,7 +195,6 @@ class _FilterChip extends StatelessWidget {
         pressedScale: 0.97,
         child: Container(
           constraints: const BoxConstraints(minHeight: 44),
-          alignment: Alignment.center,
           padding: const EdgeInsets.symmetric(horizontal: 14),
           decoration: BoxDecoration(
             color: selected ? tokens.ctaBg : tokens.bgSurface,
@@ -205,13 +204,16 @@ class _FilterChip extends StatelessWidget {
               width: 1,
             ),
           ),
-          child: Text(
-            label,
-            style: AppTextStyles.sans(
-              size: 12,
-              weight: FontWeight.w600,
-              height: 1.4,
-              color: selected ? tokens.ctaInk : tokens.inkSecondary,
+          child: Center(
+            widthFactor: 1,
+            child: Text(
+              label,
+              style: AppTextStyles.sans(
+                size: 12,
+                weight: FontWeight.w600,
+                height: 1.4,
+                color: selected ? tokens.ctaInk : tokens.inkSecondary,
+              ),
             ),
           ),
         ),
@@ -293,9 +295,6 @@ class _PostcardCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String kindLabel = postcard.type == DiaryPostcardType.trip
-        ? l10n.journalPostcardStampTrip
-        : l10n.journalPostcardStampPassBy;
     return Semantics(
       button: true,
       label: l10n.journalPostcardOpenAria(postcard.title),
@@ -303,103 +302,40 @@ class _PostcardCard extends StatelessWidget {
       child: AppPressable(
         onTap: onTap,
         pressedScale: 0.985,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: tokens.bgSurface,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: diaryHairlineSoft(tokens), width: 1),
-            boxShadow: const <BoxShadow>[
-              BoxShadow(
-                color: Color(0x080B0B0C),
-                blurRadius: 2,
-                offset: Offset(0, 1),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            AspectRatio(
+              aspectRatio: 3 / 2,
+              child: FittedBox(
+                fit: BoxFit.contain,
+                child: SizedBox(
+                  width: 330,
+                  height: 220,
+                  child: PostcardCardFace(postcard: postcard, l10n: l10n),
+                ),
               ),
-            ],
-          ),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(8, 8, 8, 10),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                AspectRatio(
-                  aspectRatio: 4 / 3,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: <Widget>[
-                        ColoredBox(
-                          color: tokens.bgElevated,
-                          child: postcard.image.isEmpty
-                              ? const SizedBox.expand()
-                              : InvertedImage(
-                                  assetPath: postcard.image,
-                                  cacheWidth: 480,
-                                  fallback: ColoredBox(
-                                    color: tokens.bgElevated,
-                                  ),
-                                ),
-                        ),
-                        Positioned(
-                          left: 8,
-                          top: 8,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 3,
-                            ),
-                            decoration: BoxDecoration(
-                              color: tokens.bgCanvas.withValues(alpha: 0.86),
-                              borderRadius: BorderRadius.circular(999),
-                            ),
-                            child: Text(
-                              kindLabel,
-                              style: AppTextStyles.sans(
-                                size: 11.5,
-                                weight: FontWeight.w600,
-                                height: 1.4,
-                                color: tokens.inkPrimary,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(3, 9, 3, 0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Text(
+                    postcard.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.sans(
+                      size: 13.5,
+                      weight: FontWeight.w600,
+                      height: 1.45,
+                      color: tokens.inkPrimary,
                     ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(3, 9, 3, 0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      Text(
-                        postcard.title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.sans(
-                          size: 13.5,
-                          weight: FontWeight.w600,
-                          height: 1.45,
-                          color: tokens.inkPrimary,
-                        ),
-                      ),
-                      const SizedBox(height: 3),
-                      Text(
-                        '${diaryMonthDayLabel(l10n, postcard.date)} · ${postcard.routeName}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.sans(
-                          size: 11.5,
-                          height: 1.4,
-                          color: tokens.inkSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );

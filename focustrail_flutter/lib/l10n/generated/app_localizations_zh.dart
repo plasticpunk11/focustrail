@@ -4560,6 +4560,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get journalPostcardToSelf => '未来的自己';
+
+  @override
+  String get journalPostcardPrevious => '上一张';
+
+  @override
+  String get journalPostcardNext => '下一张';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -9118,6 +9124,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get journalPostcardToSelf => '未來的自己';
+
+  @override
+  String get journalPostcardPrevious => '上一張';
+
+  @override
+  String get journalPostcardNext => '下一張';
 }
 
 /// The translations for Chinese (`zh_XA`).
@@ -13698,4 +13710,10 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get journalPostcardToSelf => '⟦未来的自己··⟧';
+
+  @override
+  String get journalPostcardPrevious => '⟦上一张·⟧';
+
+  @override
+  String get journalPostcardNext => '⟦下一张·⟧';
 }

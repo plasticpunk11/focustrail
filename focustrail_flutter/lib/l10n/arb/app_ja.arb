@@ -1389,5 +1389,7 @@
   "journalPostcardStampTrip": "行程",
   "journalPostcardStampPassBy": "通過",
   "journalPostcardToLabel": "To",
-  "journalPostcardToSelf": "未来の自分"
+  "journalPostcardToSelf": "未来の自分",
+  "journalPostcardPrevious": "前のポストカード",
+  "journalPostcardNext": "次のポストカード"
 }

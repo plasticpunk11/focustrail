@@ -1837,5 +1837,7 @@
   "journalPostcardStampTrip": "行程",
   "journalPostcardStampPassBy": "路过",
   "journalPostcardToLabel": "To",
-  "journalPostcardToSelf": "未来的自己"
+  "journalPostcardToSelf": "未来的自己",
+  "journalPostcardPrevious": "上一张",
+  "journalPostcardNext": "下一张"
 }

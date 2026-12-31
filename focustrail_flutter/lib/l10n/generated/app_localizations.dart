@@ -7771,6 +7771,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'未来的自己'**
   String get journalPostcardToSelf;
+
+  /// No description provided for @journalPostcardPrevious.
+  ///
+  /// In zh, this message translates to:
+  /// **'上一张'**
+  String get journalPostcardPrevious;
+
+  /// No description provided for @journalPostcardNext.
+  ///
+  /// In zh, this message translates to:
+  /// **'下一张'**
+  String get journalPostcardNext;
 }
 
 class _AppLocalizationsDelegate

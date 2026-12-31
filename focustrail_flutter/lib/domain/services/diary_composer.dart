@@ -93,6 +93,8 @@ class DiaryComposer {
       maxElevationM: _maxElevation(route),
       moments: moments,
       isFactOnly: factOnly,
+      track: route.coordinates,
+      trackTotalMeters: route.totalMeters,
     );
   }
 
@@ -185,6 +187,7 @@ class DiaryComposer {
       closing: known ? draft.closing : null,
       encounters: encounters,
       isFactOnly: !known,
+      track: draft.routeCoordinates,
     );
   }
 

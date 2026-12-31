@@ -119,7 +119,11 @@ void main() {
 
     expect(find.text('明信片'), findsOneWidget);
     expect(find.text('翻到背面'), findsOneWidget);
-    expect(find.text('行程'), findsOneWidget);
+    expect(
+      find.byKey(ValueKey<String>('postcard-face-$postcardId')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey<String>('postcard-next')), findsNothing);
 
     await tester.tap(find.byKey(const ValueKey<String>('postcard-flip')));
     await tester.pumpAndSettle();
@@ -130,6 +134,74 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey<String>('postcard-back')));
     expect(closes, 1);
+  });
+
+  testWidgets('详情：左右箭头切换上一张 / 下一张明信片并回到正面', (WidgetTester tester) async {
+    final ProviderContainer container = diaryTestContainer(
+      sessions: _oneHike,
+      roamSessions: <RoamSession>[
+        diaryRoam(
+          id: 'roam-1',
+          startedLocal: DateTime(2026, 12, 20, 9),
+          endedLocal: DateTime(2026, 12, 20, 9, 30),
+          encounters: <RoamEncounter>[
+            diaryEncounter(poiId: 'p1', name: '街角咖啡', atM: 600),
+            diaryEncounter(poiId: 'p2', name: '旧书店', atM: 1500),
+          ],
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+    await setJournalSurface(tester);
+    await settleDiaryProviders(container);
+    final List<DiaryPostcard> cards = container
+        .read(diaryBookProvider)
+        .postcards;
+    expect(cards, hasLength(3));
+    await tester.pumpWidget(
+      diaryTestShell(
+        container: container,
+        home: PostcardDetailView(postcardId: cards.first.id),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+
+    expect(
+      find.byKey(ValueKey<String>('postcard-face-${cards[0].id}')),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.byKey(const ValueKey<String>('postcard-next')));
+    await tester.pump();
+    expect(
+      find.byKey(ValueKey<String>('postcard-face-${cards[1].id}')),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.byKey(const ValueKey<String>('postcard-next')));
+    await tester.pump();
+    expect(
+      find.byKey(ValueKey<String>('postcard-face-${cards[2].id}')),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.byKey(const ValueKey<String>('postcard-prev')));
+    await tester.pump();
+    expect(
+      find.byKey(ValueKey<String>('postcard-face-${cards[1].id}')),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.byKey(const ValueKey<String>('postcard-flip')));
+    await tester.pumpAndSettle();
+    expect(find.text('翻回正面'), findsOneWidget);
+    expect(find.byKey(const ValueKey<String>('postcard-next')), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey<String>('postcard-flip')));
+    await tester.pumpAndSettle();
+    expect(find.text('翻到背面'), findsOneWidget);
+    expect(find.byKey(const ValueKey<String>('postcard-next')), findsOneWidget);
   });
 
   testWidgets('减弱动效下翻面不做旋转（直接切面）', (WidgetTester tester) async {

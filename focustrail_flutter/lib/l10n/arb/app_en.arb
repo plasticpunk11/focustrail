@@ -1389,5 +1389,7 @@
   "journalPostcardStampTrip": "Trip",
   "journalPostcardStampPassBy": "Pass-by",
   "journalPostcardToLabel": "To",
-  "journalPostcardToSelf": "Future me"
+  "journalPostcardToSelf": "Future me",
+  "journalPostcardPrevious": "Previous postcard",
+  "journalPostcardNext": "Next postcard"
 }

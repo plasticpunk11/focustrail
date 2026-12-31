@@ -4580,4 +4580,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get journalPostcardToSelf => '未来の自分';
+
+  @override
+  String get journalPostcardPrevious => '前のポストカード';
+
+  @override
+  String get journalPostcardNext => '次のポストカード';
 }

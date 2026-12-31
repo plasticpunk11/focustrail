@@ -4747,4 +4747,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journalPostcardToSelf => 'Future me';
+
+  @override
+  String get journalPostcardPrevious => 'Previous postcard';
+
+  @override
+  String get journalPostcardNext => 'Next postcard';
 }

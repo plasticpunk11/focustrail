@@ -1,6 +1,7 @@
 import '../support/date_key.dart';
 import '../support/format.dart';
 import 'roam_graph.dart';
+import 'route.dart';
 
 /// 日记类型：一次结算会话 = 一篇日记。
 enum DiaryKind {
@@ -89,6 +90,8 @@ class DiaryEntry {
     this.moments = const <DiaryMoment>[],
     this.encounters = const <DiaryEncounter>[],
     this.isFactOnly = false,
+    this.track = const <LatLngPoint>[],
+    this.trackTotalMeters,
   });
 
   /// 稳定 ID：`diary-<sessionId>` / `diary-<roamSessionId>`。
@@ -137,6 +140,12 @@ class DiaryEntry {
   /// 事实页（短会话 / 无叙事段 / 未知路线或地点）：只有事实行，不伪造正文。
   final bool isFactOnly;
 
+  /// 真实轨迹坐标（徒步取路线坐标，漫游取会话路线快照；缺失为空）。
+  final List<LatLngPoint> track;
+
+  /// 轨迹总里程（米）：仅徒步路线给出，用于计算行程进度。
+  final double? trackTotalMeters;
+
   /// 开始时刻 `HH:mm`（本地）。
   String get startHm => '${pad2(startedAt.hour)}:${pad2(startedAt.minute)}';
 
@@ -183,6 +192,8 @@ class DiaryPostcard {
     this.visitOrdinal,
     this.category,
     this.atM,
+    this.track = const <LatLngPoint>[],
+    this.trackProgress = 1.0,
   });
 
   /// 稳定 ID：`postcard-<diaryId>-trip` / `postcard-<diaryId>-enc-<poiId>`。
@@ -215,6 +226,13 @@ class DiaryPostcard {
 
   /// 路过的里程位置（仅路过卡）。
   final double? atM;
+
+  /// 真实轨迹坐标（来自日记；缺失为空）。
+  final List<LatLngPoint> track;
+
+  /// 轨迹已完成进度（0..1）：行程卡按本次里程 / 路线总里程，
+  /// 路过卡按 `atM / 本次总里程`。
+  final double trackProgress;
 
   /// 邮戳日期（与 [date] 同源，单独暴露便于 UI 直接格式化）。
   DateTime get postmarkDate => date;
