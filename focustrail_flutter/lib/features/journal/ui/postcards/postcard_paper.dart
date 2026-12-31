@@ -63,7 +63,11 @@ Path buildPostcardPaperPath(Size size, double notchRadius) {
 
 /// 邮票齿边纸卡：奶油纸底 + 点阵 + 细内框 + 齿边裁切。
 class PostcardPaperSurface extends StatelessWidget {
-  const PostcardPaperSurface({super.key, required this.child, this.notchRadius});
+  const PostcardPaperSurface({
+    super.key,
+    required this.child,
+    this.notchRadius,
+  });
 
   final Widget child;
   final double? notchRadius;
@@ -161,7 +165,11 @@ class _PostcardPaperPainter extends CustomPainter {
 
 /// 明信片正面纸卡：轨迹插画 + 分隔线 + 衬线引文 + 底部「路线 · 里程 / 日期」。
 class PostcardCardFace extends StatelessWidget {
-  const PostcardCardFace({super.key, required this.postcard, required this.l10n});
+  const PostcardCardFace({
+    super.key,
+    required this.postcard,
+    required this.l10n,
+  });
 
   final DiaryPostcard postcard;
   final AppLocalizations l10n;
@@ -278,11 +286,7 @@ String _postcardDistanceLabel(AppLocalizations l10n, double meters) {
 
 /// 真实轨迹插画：旋转 + 等比缩放后放进固定轨迹框，红色已完成段 + 虚线未完成段。
 class PostcardTrail extends StatelessWidget {
-  const PostcardTrail({
-    super.key,
-    required this.track,
-    required this.progress,
-  });
+  const PostcardTrail({super.key, required this.track, required this.progress});
 
   /// 真实轨迹坐标（少于 2 点时不绘制）。
   final List<LatLngPoint> track;
@@ -350,7 +354,8 @@ class _PostcardTrailPainter extends CustomPainter {
       if (distance <= redEnd + 2 * unit) continue;
       final Offset? center = _pointAt(metric, distance);
       if (center == null) continue;
-      final double radius = (fraction == _nodeFractions.last ? 3.1 : 2.5) * unit;
+      final double radius =
+          (fraction == _nodeFractions.last ? 3.1 : 2.5) * unit;
       canvas.drawCircle(center, radius, nodeFill);
       canvas.drawCircle(center, radius, nodeStroke);
     }
@@ -505,12 +510,7 @@ class _PostcardTrailPainter extends CustomPainter {
         .toList(growable: false);
   }
 
-  static double _fitScale(
-    double bw,
-    double bh,
-    double boxW,
-    double boxH,
-  ) {
+  static double _fitScale(double bw, double bh, double boxW, double boxH) {
     if (bw <= 0 && bh <= 0) return 0;
     final double sx = bw > 0 ? boxW / bw : double.infinity;
     final double sy = bh > 0 ? boxH / bh : double.infinity;

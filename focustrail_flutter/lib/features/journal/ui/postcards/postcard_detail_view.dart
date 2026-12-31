@@ -69,9 +69,7 @@ class _PostcardDetailViewState extends ConsumerState<PostcardDetailView>
   void _navigate(int delta) {
     final List<DiaryPostcard> cards = ref.read(diaryBookProvider).postcards;
     if (cards.length < 2) return;
-    final int index = cards.indexWhere(
-      (DiaryPostcard p) => p.id == _currentId,
-    );
+    final int index = cards.indexWhere((DiaryPostcard p) => p.id == _currentId);
     if (index < 0) return;
     final int next = (index + delta + cards.length) % cards.length;
     if (next == index) return;
@@ -161,7 +159,9 @@ class _PostcardDetailViewState extends ConsumerState<PostcardDetailView>
                           flipped: _flipped,
                           flip: _flip,
                           onTap: _toggle,
-                          onPrevious: cardCount > 1 ? () => _navigate(-1) : null,
+                          onPrevious: cardCount > 1
+                              ? () => _navigate(-1)
+                              : null,
                           onNext: cardCount > 1 ? () => _navigate(1) : null,
                           tokens: tokens,
                           l10n: l10n,
