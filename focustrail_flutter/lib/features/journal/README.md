@@ -6,7 +6,7 @@
 ## 职责
 
 - **日记**（`ui/diary/`）：一次完成的徒步 / 漫游会话 = 一篇只读日记；时间流（`diary_notebook_view.dart`）+ 日历（`diary_calendar_view.dart`）二级切换；内页（`diary_detail_view.dart`）经 `DiaryDetailOverlay` 打开，含固定页脚翻页、「关于这页内容」浮层。
-- **明信片**（`ui/postcards/`）：由日记派生，画廊（`postcard_gallery_view.dart`，全部 / 行程 / 路过筛选）+ 详情（`postcard_detail_view.dart`，正反面翻面 + 左右切换上一张 / 下一张），经 `PostcardDetailOverlay` 打开；本轮只做显示 + 翻面，不做导出/分享。正面为奶油纸卡（`postcard_paper.dart`：邮票齿边、点阵纸底、细内框、真实轨迹插画、衬线引文、路线 · 里程 / 日期），背面保留邮戳 / 邮票框 / 正文 / To 未来的自己。
+- **明信片**（`ui/postcards/`）：由日记派生，画廊（`postcard_gallery_view.dart`，全部 / 行程 / 路过筛选）+ 详情（`postcard_detail_view.dart`，正反面翻面 + 左右切换上一张 / 下一张），经 `PostcardDetailOverlay` 打开；本轮只做显示 + 翻面，不做导出/分享。正面为奶油纸卡（`postcard_paper.dart`：邮票齿边、点阵纸底、细内框、真实轨迹插画、衬线短句引文、路线 · 里程 / 日期），背面保留邮戳 / 邮票框 / 正文 / To 未来的自己。
 - **成就护照**（`ui/passport/`、`controller/journal_achievements_controller.dart`）：原样保留，贴纸墙、筛选、详情领取、奖励回调；`onGoToStudio` 降级为切日记分区，`onUseReward` 轻提示「手账创作台已下线，奖励暂不可用」。
 - **派生数据**（`controller/diary_providers.dart`）：`diaryBookProvider / diaryByDateProvider / diaryPostcardsProvider / diaryLoadingProvider / diaryErrorProvider`，只经 `data/providers.dart` 读会话 / 漫游会话 / 目录与 l10n 文案适配。
 
@@ -36,6 +36,7 @@
 - 漫游：取 `RoamSession`，复用 `RoamJournalComposer.composeFromSnapshot`；一天可多篇，按 `endedAt` 归本地日并倒序。
 - 稳定 ID：`diary-<sessionId>` / `diary-<roamSessionId>`；「第 N 次来」= 同 `routeId` 更早会话数 + 1。
 - 明信片：徒步 1 张行程卡；漫游每个 `RoamEncounter` 1 张路过卡（无路过时 1 张行程卡兜底）；ID 稳定。轨迹取真实坐标（徒步 `Route.coordinates`，漫游路线快照 `routeSnapshotJson`），进度为徒步 `本次里程 / 路线总里程`、路过 `atM / 本次总里程`；纸卡绘制时先旋转到等比缩放后最贴合固定轨迹框的倾角，再缩放居中，保证不越出明信片。
+- 明信片正面引文：与日记内容无关，从 ARB `journalPostcardQuote1..12` 鼓舞短句池按明信片 ID 稳定选取（CJK 每条 ≤ 13 字、英文 ≤ 50 字符，正面最多 2 行）；日记正文仍显示在背面。
 - 多语言：切语言后标题 / 正文 / 路过句随 catalog 词池重建；日期 / 时长 / 里程由 UI 用占位符与 `intl` 格式化。
 
 ## 常见改动

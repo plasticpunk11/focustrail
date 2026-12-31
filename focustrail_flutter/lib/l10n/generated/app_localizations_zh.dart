@@ -4566,6 +4566,42 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get journalPostcardNext => '下一张';
+
+  @override
+  String get journalPostcardQuote1 => '我比自己想象的更有力量。';
+
+  @override
+  String get journalPostcardQuote2 => '每一步都在靠近更好的自己。';
+
+  @override
+  String get journalPostcardQuote3 => '我值得所有认真生活的回报。';
+
+  @override
+  String get journalPostcardQuote4 => '今天的坚持，是明天的底气。';
+
+  @override
+  String get journalPostcardQuote5 => '不必着急，我有自己的节奏。';
+
+  @override
+  String get journalPostcardQuote6 => '我可以慢慢来，但不停下。';
+
+  @override
+  String get journalPostcardQuote7 => '所有的努力都会留下痕迹。';
+
+  @override
+  String get journalPostcardQuote8 => '我选择相信，明天会更好。';
+
+  @override
+  String get journalPostcardQuote9 => '此刻的我，已经足够好。';
+
+  @override
+  String get journalPostcardQuote10 => '把注意力放回自己身上。';
+
+  @override
+  String get journalPostcardQuote11 => '我有能力跨过眼前的坎。';
+
+  @override
+  String get journalPostcardQuote12 => '认真走过的路都算数。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -9130,6 +9166,42 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get journalPostcardNext => '下一張';
+
+  @override
+  String get journalPostcardQuote1 => '我比自己想像的更有力量。';
+
+  @override
+  String get journalPostcardQuote2 => '每一步都在靠近更好的自己。';
+
+  @override
+  String get journalPostcardQuote3 => '我值得所有認真生活的回報。';
+
+  @override
+  String get journalPostcardQuote4 => '今天的堅持，是明天的底氣。';
+
+  @override
+  String get journalPostcardQuote5 => '不必著急，我有自己的節奏。';
+
+  @override
+  String get journalPostcardQuote6 => '我可以慢慢來，但不停下。';
+
+  @override
+  String get journalPostcardQuote7 => '所有的努力都會留下痕跡。';
+
+  @override
+  String get journalPostcardQuote8 => '我選擇相信，明天會更好。';
+
+  @override
+  String get journalPostcardQuote9 => '此刻的我，已經足夠好。';
+
+  @override
+  String get journalPostcardQuote10 => '把注意力放回自己身上。';
+
+  @override
+  String get journalPostcardQuote11 => '我有能力跨過眼前的坎。';
+
+  @override
+  String get journalPostcardQuote12 => '認真走過的路都算數。';
 }
 
 /// The translations for Chinese (`zh_XA`).
@@ -13716,4 +13788,40 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get journalPostcardNext => '⟦下一张·⟧';
+
+  @override
+  String get journalPostcardQuote1 => '⟦我比自己想象的更有力量。····⟧';
+
+  @override
+  String get journalPostcardQuote2 => '⟦每一步都在靠近更好的自己。·····⟧';
+
+  @override
+  String get journalPostcardQuote3 => '⟦我值得所有认真生活的回报。·····⟧';
+
+  @override
+  String get journalPostcardQuote4 => '⟦今天的坚持，是明天的底气。·····⟧';
+
+  @override
+  String get journalPostcardQuote5 => '⟦不必着急，我有自己的节奏。·····⟧';
+
+  @override
+  String get journalPostcardQuote6 => '⟦我可以慢慢来，但不停下。····⟧';
+
+  @override
+  String get journalPostcardQuote7 => '⟦所有的努力都会留下痕迹。····⟧';
+
+  @override
+  String get journalPostcardQuote8 => '⟦我选择相信，明天会更好。····⟧';
+
+  @override
+  String get journalPostcardQuote9 => '⟦此刻的我，已经足够好。····⟧';
+
+  @override
+  String get journalPostcardQuote10 => '⟦把注意力放回自己身上。····⟧';
+
+  @override
+  String get journalPostcardQuote11 => '⟦我有能力跨过眼前的坎。····⟧';
+
+  @override
+  String get journalPostcardQuote12 => '⟦认真走过的路都算数。····⟧';
 }

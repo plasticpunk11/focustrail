@@ -4586,4 +4586,40 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get journalPostcardNext => '次のポストカード';
+
+  @override
+  String get journalPostcardQuote1 => '私は思っているより強い。';
+
+  @override
+  String get journalPostcardQuote2 => '一歩ずつ、なりたい自分へ。';
+
+  @override
+  String get journalPostcardQuote3 => '頑張りは明日の自信になる。';
+
+  @override
+  String get journalPostcardQuote4 => '自分のペースで進めばいい。';
+
+  @override
+  String get journalPostcardQuote5 => 'ゆっくりでも、止まらない。';
+
+  @override
+  String get journalPostcardQuote6 => '努力は必ず跡を残す。';
+
+  @override
+  String get journalPostcardQuote7 => '明日はきっと良くなる。';
+
+  @override
+  String get journalPostcardQuote8 => '今の自分で十分いい。';
+
+  @override
+  String get journalPostcardQuote9 => '意識を自分自身に戻そう。';
+
+  @override
+  String get journalPostcardQuote10 => '目の前の壁は越えられる。';
+
+  @override
+  String get journalPostcardQuote11 => '誠実に歩んだ道は残る。';
+
+  @override
+  String get journalPostcardQuote12 => '私は私のままでいい。';
 }

@@ -184,9 +184,7 @@ class PostcardCardFace extends StatelessWidget {
         final double scale = width / 330;
         final double inset = (width * 0.036).clamp(6.0, 12.0);
         final double horizontal = 16 * scale;
-        final String quote = postcard.message.trim().isEmpty
-            ? postcard.title
-            : postcard.message.trim();
+        final String quote = postcardMotivationQuote(l10n, postcard);
         final List<String> facts = <String>[
           postcard.routeName.trim(),
           _postcardDistanceLabel(l10n, postcard.distanceM),
@@ -222,7 +220,7 @@ class PostcardCardFace extends StatelessWidget {
                       child: Text(
                         quote,
                         textAlign: TextAlign.center,
-                        maxLines: 3,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.editorial(
                           size: 14.2 * scale,
@@ -270,6 +268,34 @@ class PostcardCardFace extends StatelessWidget {
       },
     );
   }
+}
+
+/// 明信片正面短句池：鼓舞 / 自我肯定，与徒步或漫游内容无关。
+///
+/// 字数已受控（CJK 每条 ≤ 13 字，英文每条 ≤ 50 字符），正面最多 2 行。
+List<String> postcardMotivationQuotes(AppLocalizations l10n) => <String>[
+  l10n.journalPostcardQuote1,
+  l10n.journalPostcardQuote2,
+  l10n.journalPostcardQuote3,
+  l10n.journalPostcardQuote4,
+  l10n.journalPostcardQuote5,
+  l10n.journalPostcardQuote6,
+  l10n.journalPostcardQuote7,
+  l10n.journalPostcardQuote8,
+  l10n.journalPostcardQuote9,
+  l10n.journalPostcardQuote10,
+  l10n.journalPostcardQuote11,
+  l10n.journalPostcardQuote12,
+];
+
+/// 按明信片 ID 稳定选一句（切语言只换文案，不换序号）。
+String postcardMotivationQuote(AppLocalizations l10n, DiaryPostcard postcard) {
+  final List<String> quotes = postcardMotivationQuotes(l10n);
+  int hash = 0;
+  for (final int unit in postcard.id.codeUnits) {
+    hash = (hash * 31 + unit) & 0x7fffffff;
+  }
+  return quotes[hash % quotes.length];
 }
 
 String _postcardDateLabel(DateTime date) =>

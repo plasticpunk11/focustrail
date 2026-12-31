@@ -9,6 +9,8 @@ import 'package:focustrail_flutter/domain/models/roam_session.dart';
 import 'package:focustrail_flutter/features/journal/controller/diary_providers.dart';
 import 'package:focustrail_flutter/features/journal/ui/postcards/postcard_detail_view.dart';
 import 'package:focustrail_flutter/features/journal/ui/postcards/postcard_gallery_view.dart';
+import 'package:focustrail_flutter/features/journal/ui/postcards/postcard_paper.dart';
+import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
 import 'package:focustrail_flutter/shared/overlay/overlay_controller.dart';
 
 import 'diary_ui_harness.dart';
@@ -104,7 +106,12 @@ void main() {
     int closes = 0;
     await settleDiaryProviders(container);
     final DiaryBook book = container.read(diaryBookProvider);
-    final String postcardId = book.postcards.single.id;
+    final DiaryPostcard card = book.postcards.single;
+    final String postcardId = card.id;
+    final String quote = postcardMotivationQuote(
+      lookupAppLocalizations(const Locale('zh')),
+      card,
+    );
     await tester.pumpWidget(
       diaryTestShell(
         container: container,
@@ -123,6 +130,8 @@ void main() {
       find.byKey(ValueKey<String>('postcard-face-$postcardId')),
       findsOneWidget,
     );
+    expect(find.text(quote), findsOneWidget);
+    expect(find.text(card.message), findsNothing);
     expect(find.byKey(const ValueKey<String>('postcard-next')), findsNothing);
 
     await tester.tap(find.byKey(const ValueKey<String>('postcard-flip')));
@@ -131,6 +140,7 @@ void main() {
     expect(find.text('未来的自己'), findsOneWidget);
     expect(find.text('To'), findsOneWidget);
     expect(find.text('行程'), findsOneWidget);
+    expect(find.text(card.message), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey<String>('postcard-back')));
     expect(closes, 1);
@@ -202,6 +212,40 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('翻到背面'), findsOneWidget);
     expect(find.byKey(const ValueKey<String>('postcard-next')), findsOneWidget);
+  });
+
+  test('正面短句池：字数受控、四语言各 12 句且按 ID 稳定选取', () async {
+    final List<Locale> locales = <Locale>[
+      const Locale('zh'),
+      Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
+      const Locale('en'),
+      const Locale('ja'),
+    ];
+    for (final Locale locale in locales) {
+      final AppLocalizations l10n = lookupAppLocalizations(locale);
+      final List<String> quotes = postcardMotivationQuotes(l10n);
+      expect(quotes, hasLength(12));
+      expect(quotes.toSet(), hasLength(12));
+      final int maxChars = locale.languageCode == 'en' ? 50 : 13;
+      for (final String quote in quotes) {
+        expect(
+          quote.runes.length,
+          lessThanOrEqualTo(maxChars),
+          reason: '$locale: $quote',
+        );
+      }
+    }
+    final ProviderContainer container = diaryTestContainer(sessions: _oneHike);
+    addTearDown(container.dispose);
+    await settleDiaryProviders(container);
+    final DiaryPostcard card = container
+        .read(diaryBookProvider)
+        .postcards
+        .single;
+    final AppLocalizations zh = lookupAppLocalizations(const Locale('zh'));
+    final String first = postcardMotivationQuote(zh, card);
+    expect(postcardMotivationQuotes(zh), contains(first));
+    expect(postcardMotivationQuote(zh, card), first);
   });
 
   testWidgets('减弱动效下翻面不做旋转（直接切面）', (WidgetTester tester) async {

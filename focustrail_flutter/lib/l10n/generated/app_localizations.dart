@@ -7783,6 +7783,78 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'下一张'**
   String get journalPostcardNext;
+
+  /// No description provided for @journalPostcardQuote1.
+  ///
+  /// In zh, this message translates to:
+  /// **'我比自己想象的更有力量。'**
+  String get journalPostcardQuote1;
+
+  /// No description provided for @journalPostcardQuote2.
+  ///
+  /// In zh, this message translates to:
+  /// **'每一步都在靠近更好的自己。'**
+  String get journalPostcardQuote2;
+
+  /// No description provided for @journalPostcardQuote3.
+  ///
+  /// In zh, this message translates to:
+  /// **'我值得所有认真生活的回报。'**
+  String get journalPostcardQuote3;
+
+  /// No description provided for @journalPostcardQuote4.
+  ///
+  /// In zh, this message translates to:
+  /// **'今天的坚持，是明天的底气。'**
+  String get journalPostcardQuote4;
+
+  /// No description provided for @journalPostcardQuote5.
+  ///
+  /// In zh, this message translates to:
+  /// **'不必着急，我有自己的节奏。'**
+  String get journalPostcardQuote5;
+
+  /// No description provided for @journalPostcardQuote6.
+  ///
+  /// In zh, this message translates to:
+  /// **'我可以慢慢来，但不停下。'**
+  String get journalPostcardQuote6;
+
+  /// No description provided for @journalPostcardQuote7.
+  ///
+  /// In zh, this message translates to:
+  /// **'所有的努力都会留下痕迹。'**
+  String get journalPostcardQuote7;
+
+  /// No description provided for @journalPostcardQuote8.
+  ///
+  /// In zh, this message translates to:
+  /// **'我选择相信，明天会更好。'**
+  String get journalPostcardQuote8;
+
+  /// No description provided for @journalPostcardQuote9.
+  ///
+  /// In zh, this message translates to:
+  /// **'此刻的我，已经足够好。'**
+  String get journalPostcardQuote9;
+
+  /// No description provided for @journalPostcardQuote10.
+  ///
+  /// In zh, this message translates to:
+  /// **'把注意力放回自己身上。'**
+  String get journalPostcardQuote10;
+
+  /// No description provided for @journalPostcardQuote11.
+  ///
+  /// In zh, this message translates to:
+  /// **'我有能力跨过眼前的坎。'**
+  String get journalPostcardQuote11;
+
+  /// No description provided for @journalPostcardQuote12.
+  ///
+  /// In zh, this message translates to:
+  /// **'认真走过的路都算数。'**
+  String get journalPostcardQuote12;
 }
 
 class _AppLocalizationsDelegate

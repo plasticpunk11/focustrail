@@ -4753,4 +4753,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journalPostcardNext => 'Next postcard';
+
+  @override
+  String get journalPostcardQuote1 => 'I am stronger than I think.';
+
+  @override
+  String get journalPostcardQuote2 =>
+      'Every step brings me closer to who I am becoming.';
+
+  @override
+  String get journalPostcardQuote3 =>
+      'I deserve the rewards of a life lived fully.';
+
+  @override
+  String get journalPostcardQuote4 =>
+      'Today\'s persistence is tomorrow\'s confidence.';
+
+  @override
+  String get journalPostcardQuote5 =>
+      'I move at my own pace, and that is enough.';
+
+  @override
+  String get journalPostcardQuote6 =>
+      'I can go slowly, as long as I keep going.';
+
+  @override
+  String get journalPostcardQuote7 => 'Every effort leaves its mark.';
+
+  @override
+  String get journalPostcardQuote8 =>
+      'I choose to believe tomorrow will be kinder.';
+
+  @override
+  String get journalPostcardQuote9 => 'Who I am right now is already enough.';
+
+  @override
+  String get journalPostcardQuote10 => 'I bring my attention back to myself.';
+
+  @override
+  String get journalPostcardQuote11 =>
+      'I have what it takes to get through this.';
+
+  @override
+  String get journalPostcardQuote12 => 'Every honest step counts.';
 }
