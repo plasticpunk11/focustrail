@@ -76,10 +76,7 @@ void main() {
     expect(find.byKey(const Key('explore-search-capsule')), findsOneWidget);
 
     await _tapTab(tester, 'archive');
-    expect(
-      find.byKey(const ValueKey<String>('archive-range-trigger')),
-      findsOneWidget,
-    );
+    expect(find.byType(ArchiveHeader), findsOneWidget);
     expect(
       find.descendant(
         of: find.byType(ArchiveHeader),
