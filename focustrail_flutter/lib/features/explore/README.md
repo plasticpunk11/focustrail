@@ -27,11 +27,11 @@
   `FocusStore.selectOrResumeRoute` / `restartCompletedRoute` 写 trek。
 - 地图统一使用 `shared/map/trail_map.dart`，不直接使用 `maplibre_gl`。
 
-## 3D 地球（路线 A）
+## 3D 地球（flutter_scene）
 
 - 子模块说明见 [globe/README.md](globe/README.md)。
-- `globe/` 是探索页写实地球的 Flutter 原生分层实现：球体 shader、云 / 大气、
-  极光 / 行星带 / 尘粒、星场 / 星云 / 流星、外晕 / 暗角、NE 50m 国界 / 海岸线 + 大洲大洋标签。
+- `globe/` 是探索页写实地球的 Flutter 原生实现，3D 引擎为 `flutter_scene`（`.fmat` 材质）：
+  地球 / 云 / 大气、极光 / 行星带 / 尘粒、星场 / 星云 / 流星、Bloom / 暗角、NE 50m 国界 / 海岸线 + 大洲大洋标签。
 - 产品入口：`explore_map_shell.dart`。A7 起：
   - **首屏即 3D 全球态**，2D `TrailMap` 不挂载；缩放到 `handoffZoom − 0.8` 或开始手势时
     才按当前球体位姿预热挂载（`jumpTo`，被地球盖住）。
@@ -45,8 +45,25 @@
 - Pin 卡：`shared/map/map_pin_card.dart`（Polaroid 版式）+ `map_pin_layout.dart`（2D/3D 共用的
   屏幕空间聚类/可见性）；2D 通过 `TrailMarkerKind.pinCard` 渲染，3D 由 `explore_map_shell`
   的 `_GlobePinLayer` 用 `GlobeProjection` 投影。单击只选中（`selectRouteOnly`），不飞行。
+  性能计划 1.2 起：3D Pin 层按 routeId 复用卡片子树（每帧只算聚类/位置/透明度，透明度 1/64 量化，
+  `RepaintBoundary` 在 `Opacity` 之内），`MapPinCard` 的文本宽度按 (文案, 样式, 缩放) 缓存。
+- 性能（[第一性原理计划](../../../../docs/explore-globe-performance-first-principles-plan.md) Phase 1）：
+  `ExploreController.chromeHidden` 是独立 `ValueNotifier`（拖动让位只通知底栏与地图 section，不重建 `ExploreView`）；
+  搜索胶囊用 0.94 不透明实色（不再叠 `BackdropFilter`）；`GlobeController.pose` 承载每帧位姿；
+  产品壳层的地球走 `SceneRenderMode.onDemand`（`EXPLORE_GLOBE_ON_DEMAND=false` 可回退）。
+- 性能（Phase 3，像素预算/自适应/回退）：`globe_pixel_budget.dart` 按物理像素预算
+  `min(1, sqrt(2.6 MP / physicalPixels))` 降内部渲染比例（1440×900@DPR1 不降，DPR2 → 0.708），
+  交互期（拖动/缩放/滚轮）临时 ×0.75、停手 200 ms 恢复；`globe_adaptive_quality.dart` 按滑动窗口
+  帧时间迟滞降级（FXAA → renderScale → 非核心层 → low 纹理档，最低档仍慢则退化 2D）；
+  启动时 `globe_env_probe*.dart` 探测 WebGL2/软件渲染（无 WebGL2 直接 2D，软件渲染 DPR1 + low 档）；
+  视口/DPR 变化防抖 350 ms 重算纹理档。开关：`EXPLORE_GLOBE_PIXEL_BUDGET=0`、
+  `EXPLORE_GLOBE_INTERACTION_SCALE=false`、`EXPLORE_GLOBE_ADAPTIVE_QUALITY=false`、`EXPLORE_GLOBE_ENV_PROBE=false`。
+- 性能基准与门禁（Phase 4）：`npm run perf:globe`（POC release 后评估冷启动 + 4 视口交互矩阵，对比
+  `docs/globe-baseline/b7/perf/perf-gate-baseline.json`；nightly/手动见 `.github/workflows/globe-perf.yml`）；
+  产品壳层矩阵 `node tools/benchmark-globe-shell.mjs --no-probe`。数据/报告在 `docs/globe-baseline/b7/`
+  （§11 记录壳层 DPR1 33 ms p95 与自适应质量误降级两项未达标）。
 - 特性开关：`--dart-define=EXPLORE_CINEMATIC_V1=false` 回退纯平面（`kExploreCinematicV1`）。
-- 对拍入口已移至 `lib/dev/globe_poc_main.dart`（`flutter run -d chrome -t lib/dev/globe_poc_main.dart`，支持 `lat/lon/dist/sun/sunLat/lighting/clouds/aurora/rings/borders/labels` 同参）。
+- 对拍入口为 `lib/dev/globe_scene_poc_main.dart`（`flutter run -d chrome -t lib/dev/globe_scene_poc_main.dart`，支持 `lat/lon/dist/sun/sunLat/lighting/clouds/aurora/rings/borders/stars/meteors/dust/tier/frozen/time/progressive/cloudmap/spacemap/pixelbudget/dprcap/adapt/interact` 同参）。
 - 进度、偏差与后续批次见 `docs/explore-globe-route-a-fidelity-plan.md` / `docs/explore-cinematic-globe-migration-plan.md`；
   对拍基准帧与每批报告在 `docs/globe-baseline/`，A7 交接与 Pin 卡报告见 `docs/globe-baseline/a7-report.md`。
 

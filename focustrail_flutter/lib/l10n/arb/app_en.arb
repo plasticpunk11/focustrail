@@ -1010,6 +1010,8 @@
   "motionOverlaySettlement": "Session summary",
   "motionOverlayPartySettle": "Party summary",
   "exploreGlobeBackToGlobal": "Back to globe",
+  "exploreGlobeLoadingPreparing": "Preparing the globe…",
+  "exploreGlobeLoadingCompiling": "Compiling the scene…",
   "exploreGlobeLabelAsia": "ASIA",
   "exploreGlobeLabelEurope": "EUROPE",
   "exploreGlobeLabelAfrica": "AFRICA",

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../data/providers.dart';
@@ -58,7 +59,6 @@ class ExploreState {
     this.roamHighlightVisible = true,
     this.visibleRouteIds = const <String>[],
     this.searchOpen = false,
-    this.chromeHidden = false,
     this.activeRegionId = 'global',
     this.focusTarget,
     this.focusBounds,
@@ -83,9 +83,6 @@ class ExploreState {
   /// 搜索面板是否展开。
   final bool searchOpen;
 
-  /// 底栏与地图控件是否让位（拖动地图期间）。
-  final bool chromeHidden;
-
   final String activeRegionId;
   final MapFocusRequest? focusTarget;
   final MapFocusBoundsRequest? focusBounds;
@@ -108,7 +105,6 @@ class ExploreState {
     bool? roamHighlightVisible,
     List<String>? visibleRouteIds,
     bool? searchOpen,
-    bool? chromeHidden,
     String? activeRegionId,
     MapFocusRequest? focusTarget,
     bool clearFocusTarget = false,
@@ -129,7 +125,6 @@ class ExploreState {
     roamHighlightVisible: roamHighlightVisible ?? this.roamHighlightVisible,
     visibleRouteIds: visibleRouteIds ?? this.visibleRouteIds,
     searchOpen: searchOpen ?? this.searchOpen,
-    chromeHidden: chromeHidden ?? this.chromeHidden,
     activeRegionId: activeRegionId ?? this.activeRegionId,
     focusTarget: clearFocusTarget ? null : (focusTarget ?? this.focusTarget),
     focusBounds: clearFocusBounds ? null : (focusBounds ?? this.focusBounds),
@@ -139,8 +134,19 @@ class ExploreState {
 
 /// 探索页控制器（Feature Controller，仅瞬态 UI 状态）。
 class ExploreController extends Notifier<ExploreState> {
+  /// 底栏与地图控件是否让位（拖动地图期间）。
+  ///
+  /// 1.4 / P13：独立于 [ExploreState] 的 `ValueNotifier`。`chromeHidden`
+  /// 每次拖动起手/恢复都会翻转，放进 Riverpod 状态会让 `ExploreView` 整棵树
+  /// 重建（含搜索胶囊、气泡、地图 section）；拆出来后只通知真正关心它的
+  /// 两处控件子树（底栏、地图 `controlsHidden`）。
+  final ValueNotifier<bool> chromeHidden = ValueNotifier<bool>(false);
+
   @override
-  ExploreState build() => const ExploreState();
+  ExploreState build() {
+    ref.onDispose(chromeHidden.dispose);
+    return const ExploreState();
+  }
 
   void setSearchQuery(String value) {
     state = state.copyWith(searchQuery: value);
@@ -151,7 +157,8 @@ class ExploreController extends Notifier<ExploreState> {
   }
 
   void openSearch() {
-    state = state.copyWith(searchOpen: true, chromeHidden: false);
+    state = state.copyWith(searchOpen: true);
+    chromeHidden.value = false;
   }
 
   void closeSearch() {
@@ -159,8 +166,8 @@ class ExploreController extends Notifier<ExploreState> {
   }
 
   void setChromeHidden(bool hidden) {
-    if (state.chromeHidden == hidden) return;
-    state = state.copyWith(chromeHidden: hidden);
+    if (chromeHidden.value == hidden) return;
+    chromeHidden.value = hidden;
   }
 
   void setRegionFilter(RegionFilter value) {
@@ -191,6 +198,7 @@ class ExploreController extends Notifier<ExploreState> {
         clearSelectedRoamPlace: true,
         searchOpen: false,
       );
+      chromeHidden.value = false;
       return;
     }
     final LatLngPoint mid = route.coordinates[route.coordinates.length ~/ 2];
@@ -199,7 +207,6 @@ class ExploreController extends Notifier<ExploreState> {
       selectedRouteId: route.id,
       clearSelectedRoamPlace: true,
       searchOpen: false,
-      chromeHidden: false,
       focusTarget: MapFocusRequest(
         lat: mid.lat,
         lng: mid.lng,
@@ -208,6 +215,7 @@ class ExploreController extends Notifier<ExploreState> {
       ),
       focusNonce: nonce,
     );
+    chromeHidden.value = false;
   }
 
   /// Pin 卡单击：只选中并显示气泡，不移动相机（参考 `selectDest` 不飞行）。
@@ -216,8 +224,8 @@ class ExploreController extends Notifier<ExploreState> {
       selectedRouteId: route.id,
       clearSelectedRoamPlace: true,
       searchOpen: false,
-      chromeHidden: false,
     );
+    chromeHidden.value = false;
   }
 
   /// 选中漫游地点：与路线选中互斥，并把地图飞到地点中心。
@@ -228,7 +236,6 @@ class ExploreController extends Notifier<ExploreState> {
       clearSelectedRoute: true,
       roamHighlightVisible: true,
       searchOpen: false,
-      chromeHidden: false,
       clearFocusBounds: true,
       focusTarget: MapFocusRequest(
         lat: place.centerLat,
@@ -238,6 +245,7 @@ class ExploreController extends Notifier<ExploreState> {
       ),
       focusNonce: nonce,
     );
+    chromeHidden.value = false;
   }
 
   void clearRoamSelection() {

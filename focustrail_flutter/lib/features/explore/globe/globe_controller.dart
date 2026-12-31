@@ -147,19 +147,40 @@ class GlobeCamera {
 }
 
 /// 球体旋转、惯性、自动旋转与缩放状态。
+///
+/// 通知分级（P07/P08/P12，第一性原理计划 1.2）：
+/// - **位姿**（拖动/惯性/自转/缩放引起的 `GlobeCamera` 变化）只发到 [pose]，
+///   渲染层（`SceneView` 相机、标签层、Pin 层）直接监听它，不经过
+///   `ChangeNotifier`，因此**不会**让任何 widget 重建；
+/// - `ChangeNotifier` 只承载「状态性」变化（太阳预设等 QA 切换），
+///   壳层等语义监听者挂在它上面。
 class GlobeController extends ChangeNotifier {
   GlobeController({GlobeCamera? camera, this.autoRotate = false})
-    : _camera = camera ?? const GlobeCamera();
+    : _pose = ValueNotifier<GlobeCamera>(camera ?? const GlobeCamera());
 
-  GlobeCamera _camera;
+  final ValueNotifier<GlobeCamera> _pose;
+  final ValueNotifier<int> _interaction = ValueNotifier<int>(0);
   bool autoRotate;
   double _velLat = 0;
   double _velLon = 0;
   bool _dragging = false;
   Offset? _lastPointer;
 
-  GlobeCamera get camera => _camera;
+  /// 相机位姿（每帧可变）：独立 `ValueListenable`，只通知渲染层。
+  ValueListenable<GlobeCamera> get pose => _pose;
+
+  /// 3.2：交互输入信号（拖动/缩放/滚轮，每次输入 +1）。
+  ///
+  /// 只给「交互期动态分辨率」用：视图层据此在交互期临时降低内部渲染
+  /// 比例、停手后恢复；不驱动 widget 重建（壳层不监听它）。
+  ValueListenable<int> get interaction => _interaction;
+
+  GlobeCamera get camera => _pose.value;
   bool get isDragging => _dragging;
+
+  /// 是否仍在推进姿势（惯性未衰减或自动旋转中）。按需渲染据此保持出帧。
+  bool get isAnimating =>
+      _velLon.abs() > 0.01 || _velLat.abs() > 0.01 || autoRotate;
 
   /// 与 2D Mercator 一致：纬度夹 ±82，避免极点附近交接中心跳变。
   static const double _maxLat = 82.0;
@@ -169,6 +190,7 @@ class GlobeController extends ChangeNotifier {
     _lastPointer = point;
     _velLat = 0;
     _velLon = 0;
+    _noteInteraction();
   }
 
   void updateDrag(Offset point, double radiusPx) {
@@ -181,11 +203,11 @@ class GlobeController extends ChangeNotifier {
     final dLat = dy * degPerPx;
     _velLon = dLon;
     _velLat = dLat;
-    _camera = _camera.copyWith(
-      lat: (_camera.lat + dLat).clamp(-_maxLat, _maxLat),
-      lon: _wrapLon(_camera.lon + dLon),
+    _pose.value = camera.copyWith(
+      lat: (camera.lat + dLat).clamp(-_maxLat, _maxLat),
+      lon: _wrapLon(camera.lon + dLon),
     );
-    notifyListeners();
+    _noteInteraction();
   }
 
   void endDrag() {
@@ -197,30 +219,35 @@ class GlobeController extends ChangeNotifier {
   void setPose({double? lat, double? lon, double? distance}) {
     _velLat = 0;
     _velLon = 0;
-    _camera = _camera.copyWith(
-      lat: (lat ?? _camera.lat).clamp(-_maxLat, _maxLat),
-      lon: _wrapLon(lon ?? _camera.lon),
-      distance: (distance ?? _camera.distance).clamp(
+    _pose.value = camera.copyWith(
+      lat: (lat ?? camera.lat).clamp(-_maxLat, _maxLat),
+      lon: _wrapLon(lon ?? camera.lon),
+      distance: (distance ?? camera.distance).clamp(
         CinematicGlobeTokens.minCameraDistance,
         CinematicGlobeTokens.maxCameraDistance,
       ),
     );
-    notifyListeners();
   }
 
   /// QA/对拍用：更新太阳方向，不触发惯性（POC 状态切换复用）。
   void setSun({double? sunAngle, double? sunLat}) {
-    _camera = _camera.copyWith(sunAngle: sunAngle, sunLat: sunLat);
+    _pose.value = camera.copyWith(sunAngle: sunAngle, sunLat: sunLat);
+    // 太阳预设是低频 QA 切换：同时走 ChangeNotifier，兼容既有监听者。
     notifyListeners();
   }
 
   void zoom(double factor) {
-    final d = (_camera.distance * factor).clamp(
+    final d = (camera.distance * factor).clamp(
       CinematicGlobeTokens.minCameraDistance,
       CinematicGlobeTokens.maxCameraDistance,
     );
-    _camera = _camera.copyWith(distance: d);
-    notifyListeners();
+    _pose.value = camera.copyWith(distance: d);
+    _noteInteraction();
+  }
+
+  /// 3.2：交互输入（拖动/缩放/滚轮）→ 交互期动态分辨率信号。
+  void _noteInteraction() {
+    _interaction.value = _interaction.value + 1;
   }
 
   /// 每帧推进惯性/自动旋转；无动画时不要调用（静置 0 fps）。
@@ -228,18 +255,23 @@ class GlobeController extends ChangeNotifier {
     if (_dragging) return;
     if (_velLon.abs() > 0.01 || _velLat.abs() > 0.01) {
       final decay = math.exp(-4.5 * dt);
-      _camera = _camera.copyWith(
-        lat: (_camera.lat + _velLat * dt * 60).clamp(-_maxLat, _maxLat),
-        lon: _wrapLon(_camera.lon + _velLon * dt * 60),
+      _pose.value = camera.copyWith(
+        lat: (camera.lat + _velLat * dt * 60).clamp(-_maxLat, _maxLat),
+        lon: _wrapLon(camera.lon + _velLon * dt * 60),
       );
       _velLat *= decay;
       _velLon *= decay;
-      notifyListeners();
     } else if (autoRotate) {
       // OrbitControls autoRotateSpeed=0.28 ≈ 1.68°/s
-      _camera = _camera.copyWith(lon: _wrapLon(_camera.lon - 1.68 * dt));
-      notifyListeners();
+      _pose.value = camera.copyWith(lon: _wrapLon(camera.lon - 1.68 * dt));
     }
+  }
+
+  @override
+  void dispose() {
+    _pose.dispose();
+    _interaction.dispose();
+    super.dispose();
   }
 
   static double _wrapLon(double lon) =>

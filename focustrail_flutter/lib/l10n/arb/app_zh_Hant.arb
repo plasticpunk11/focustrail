@@ -1010,6 +1010,8 @@
   "motionOverlaySettlement": "專注結算",
   "motionOverlayPartySettle": "結伴合影",
   "exploreGlobeBackToGlobal": "回到全球",
+  "exploreGlobeLoadingPreparing": "正在準備地球…",
+  "exploreGlobeLoadingCompiling": "正在編譯場景…",
   "exploreGlobeLabelAsia": "亞洲",
   "exploreGlobeLabelEurope": "歐洲",
   "exploreGlobeLabelAfrica": "非洲",

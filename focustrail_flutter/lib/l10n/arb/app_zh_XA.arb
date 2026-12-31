@@ -959,6 +959,8 @@
   "motionOverlaySettlement": "⟦专注结算·⟧",
   "motionOverlayPartySettle": "⟦结伴合影·⟧",
   "exploreGlobeBackToGlobal": "⟦回到全球·⟧",
+  "exploreGlobeLoadingPreparing": "⟦正在准备地球…··⟧",
+  "exploreGlobeLoadingCompiling": "⟦正在编译场景…··⟧",
   "exploreGlobeLabelAsia": "⟦亚洲·⟧",
   "exploreGlobeLabelEurope": "⟦欧洲·⟧",
   "exploreGlobeLabelAfrica": "⟦非洲·⟧",

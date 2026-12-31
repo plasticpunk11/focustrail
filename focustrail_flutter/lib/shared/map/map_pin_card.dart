@@ -279,6 +279,9 @@ class MapPinCard extends StatelessWidget {
   }
 
   double _measure(String text, TextStyle style, TextScaler scaler) {
+    final (String, TextStyle, double) key = (text, style, scaler.scale(10));
+    final double? cached = _measureCache[key];
+    if (cached != null) return cached;
     final TextPainter painter = TextPainter(
       text: TextSpan(text: text, style: style),
       maxLines: 1,
@@ -287,6 +290,14 @@ class MapPinCard extends StatelessWidget {
     )..layout();
     final double width = painter.width;
     painter.dispose();
+    if (_measureCache.length >= _measureCacheMax) _measureCache.clear();
+    _measureCache[key] = width;
     return width;
   }
+
+  /// 文本宽度缓存：同一 (文案, 样式, 缩放) 只 layout 一次。2D Pin 与 3D
+  /// 地球 Pin 共用（3D 层在 1.2 已按 routeId 缓存整张卡，这里是第二道保险）。
+  static final Map<(String, TextStyle, double), double> _measureCache =
+      <(String, TextStyle, double), double>{};
+  static const int _measureCacheMax = 256;
 }

@@ -1,17 +1,32 @@
+import 'dart:js_interop';
+
 import 'package:flutter/material.dart';
 
+import '../features/explore/globe/globe_adaptive_quality.dart';
 import '../features/explore/globe/globe_controller.dart';
+import '../features/explore/globe/globe_pixel_budget.dart';
 import '../features/explore/globe/globe_poc_bridge.dart';
-import '../features/explore/globe/globe_renderer.dart' show GlobeTextureTier;
 import '../features/explore/globe/globe_scene_engine_view.dart';
+import '../features/explore/globe/globe_texture_tier.dart'
+    show GlobeTextureTier;
 
-/// 路线 C（`flutter_scene`）POC 对拍入口：与 `globe_poc_main.dart` 共用同一组
-/// 查询参数（lat/lon/dist/sun/sunLat/lighting/clouds/aurora/rings/bloom/space/
-/// stars/meteors/borders/dust/tier/frozen/time）。
+/// 3D 地球（`flutter_scene`）POC 对拍入口，查询参数：
+/// (lat/lon/dist/sun/sunLat/lighting/clouds/aurora/rings/bloom/space/
+/// stars/meteors/borders/dust/tier/frozen/time/progressive/cloudmap/
+/// spacemap/spacefirst/pixelbudget/dprcap/adapt/interact）。
 ///
 /// B3 起额外暴露 `window.__globePoc.apply({...})`（仅 dev 入口），相机/太阳/
 /// 时间/图层切换不 reload 页面；首帧后输出 `[globe-timing] first-frame`。
+@JS('performance.now')
+external double _performanceNow();
+
 void main() {
+  // 冷启动分段：navigationStart → Dart main。其余阶段由引擎/视图打点。
+  // ignore: avoid_print
+  print(
+    '[globe-timing] {"event":"stage","stage":"nav-to-main",'
+    '"ms":${_performanceNow().round()}}',
+  );
   WidgetsFlutterBinding.ensureInitialized();
   runApp(
     const MaterialApp(
@@ -45,6 +60,14 @@ class _GlobeScenePocPageState extends State<GlobeScenePocPage> {
   bool _showMeteors = true;
   bool _showBorders = true;
   bool _showDust = true;
+  bool _progressive = true;
+  bool _useCloudMap = true;
+  bool _useSpaceMap = true;
+  bool _spaceFirst = false;
+  double _pixelBudget = kExploreGlobePixelBudget;
+  double _dprCap = kGlobeMaxDpr;
+  bool _adaptive = false;
+  bool _interactionScale = true;
   double? _frozenTime;
   Object? _error;
 
@@ -75,6 +98,16 @@ class _GlobeScenePocPageState extends State<GlobeScenePocPage> {
     _showMeteors = flagArg('meteors', true);
     _showBorders = flagArg('borders', true);
     _showDust = flagArg('dust', true);
+    _progressive = flagArg('progressive', true);
+    _useCloudMap = flagArg('cloudmap', true);
+    _useSpaceMap = flagArg('spacemap', true);
+    _spaceFirst = flagArg('spacefirst', false);
+    // Phase 3 对拍参数：`pixelbudget=0` 关闭预算；`dprcap=1` 模拟环境降级；
+    // `adapt=1` 开自适应质量（默认关，保持既有截图/基准与 Phase 2 可比）。
+    _pixelBudget = numArg('pixelbudget', kExploreGlobePixelBudget);
+    _dprCap = numArg('dprcap', kGlobeMaxDpr);
+    _adaptive = flagArg('adapt', false);
+    _interactionScale = flagArg('interact', true);
     _frozenTime = _q['frozen'] == '1' || _q['time'] != null
         ? (double.tryParse(_q['time'] ?? '') ?? 0)
         : null;
@@ -159,25 +192,50 @@ class _GlobeScenePocPageState extends State<GlobeScenePocPage> {
     });
   }
 
-  void _onLoaded() {
-    if (!mounted) return;
-    // ignore: avoid_print
-    print(
-      '[globe-timing] {"ready":true,"engine":"flutter_scene","tier":"${_tier.name}"}',
-    );
-  }
-
   void _onFirstFrame() {
     if (!mounted) return;
-    globePocSetReady(true);
     // ignore: avoid_print
     print(
       '[globe-timing] {"event":"first-frame","engine":"flutter_scene","ms":${_stopwatch.elapsedMilliseconds}}',
+    );
+    // 2.4：core-first 时首帧只保证核心层可见，等 `onLayersReady` 再置 ready，
+    // 避免截图/基准在其余层补齐前抓帧；回退路径（progressive=0）保持旧时序。
+    if (!_progressive) globePocSetReady(true);
+  }
+
+  /// 2.4：延后层阶段结束（全层就绪；回退路径加载完成即触发）。
+  void _onLayersReady() {
+    if (!mounted) return;
+    // ignore: avoid_print
+    print(
+      '[globe-timing] {"ready":true,"engine":"flutter_scene","tier":"${_tier.name}","progressive":$_progressive}',
+    );
+    // ignore: avoid_print
+    print(
+      '[globe-timing] {"event":"stage","stage":"layers-ready","ms":${_stopwatch.elapsedMilliseconds},"totalMs":${_stopwatch.elapsedMilliseconds}}',
+    );
+    globePocSetReady(true);
+  }
+
+  void _onLoadStage(String stage, int ms) {
+    if (!mounted) return;
+    // ignore: avoid_print
+    print(
+      '[globe-timing] {"event":"stage","stage":"$stage","ms":$ms,'
+      '"totalMs":${_stopwatch.elapsedMilliseconds}}',
     );
   }
 
   void _onFrame(int frames) {
     globePocSetFrames(frames);
+  }
+
+  void _onQualityEvent(GlobeQualityEvent event) {
+    // ignore: avoid_print
+    print(
+      '[globe-quality] ${event.kind.name} ${event.from.name}->${event.to.name}'
+      ' ms=${event.frameMs.toStringAsFixed(1)}',
+    );
   }
 
   void _onError(Object error) {
@@ -214,9 +272,19 @@ class _GlobeScenePocPageState extends State<GlobeScenePocPage> {
               showMeteors: _showMeteors,
               showBorders: _showBorders,
               showDust: _showDust,
-              onLoaded: _onLoaded,
+              progressiveReveal: _progressive,
+              useCloudMap: _useCloudMap,
+              useSpaceMap: _useSpaceMap,
+              debugSpaceFirst: _spaceFirst,
+              pixelBudget: _pixelBudget,
+              dprCap: _dprCap,
+              adaptiveQuality: _adaptive,
+              dynamicInteractionScale: _interactionScale,
+              onQualityEvent: _onQualityEvent,
               onFirstFrame: _onFirstFrame,
+              onLayersReady: _onLayersReady,
               onFrame: _onFrame,
+              onLoadStage: _onLoadStage,
               onError: _onError,
             ),
     );

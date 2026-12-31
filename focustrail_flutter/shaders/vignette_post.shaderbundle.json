@@ -1,6 +1,0 @@
-{
-  "VignettePost": {
-    "type": "fragment",
-    "file": "shaders/vignette_post.frag"
-  }
-}

@@ -57,9 +57,9 @@ class _AppShellState extends ConsumerState<AppShell> {
     // 常驻 watch 以保持课表提醒协调器存活（数据变化时重排提醒）。
     ref.watch(planReminderCoordinatorProvider);
     final AsyncValue<AppStateData> appState = ref.watch(appStateProvider);
-    final bool exploreChromeHidden = ref.watch(
+    final bool exploreSearchOpen = ref.watch(
       exploreControllerProvider.select(
-        (ExploreState state) => state.chromeHidden || state.searchOpen,
+        (ExploreState state) => state.searchOpen,
       ),
     );
     final bool resolved = appState.valueOrNull != null;
@@ -117,14 +117,24 @@ class _AppShellState extends ConsumerState<AppShell> {
                 left: 0,
                 right: 0,
                 bottom: 0,
-                child: BottomNav(
-                  currentIndex: navigationShell.currentIndex,
-                  onSelect: (int index) => _onSelect(ref, index),
-                  hidden:
-                      (navigationShell.currentIndex == AppTab.explore.index &&
-                          exploreChromeHidden) ||
-                      (onSchedule && scheduleFullscreen),
-                  journalClaimableCount: journalClaimable,
+                // 1.4：底栏让位只重建底栏自身（不连带 ExploreView 整树）。
+                child: ValueListenableBuilder<bool>(
+                  valueListenable: ref
+                      .read(exploreControllerProvider.notifier)
+                      .chromeHidden,
+                  builder:
+                      (BuildContext context, bool chromeHidden, Widget? _) {
+                        return BottomNav(
+                          currentIndex: navigationShell.currentIndex,
+                          onSelect: (int index) => _onSelect(ref, index),
+                          hidden:
+                              (navigationShell.currentIndex ==
+                                      AppTab.explore.index &&
+                                  (chromeHidden || exploreSearchOpen)) ||
+                              (onSchedule && scheduleFullscreen),
+                          journalClaimableCount: journalClaimable,
+                        );
+                      },
                 ),
               ),
             ],

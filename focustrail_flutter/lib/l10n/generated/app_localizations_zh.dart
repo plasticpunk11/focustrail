@@ -3443,6 +3443,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exploreGlobeBackToGlobal => '回到全球';
 
   @override
+  String get exploreGlobeLoadingPreparing => '正在准备地球…';
+
+  @override
+  String get exploreGlobeLoadingCompiling => '正在编译场景…';
+
+  @override
   String get exploreGlobeLabelAsia => '亚洲';
 
   @override
@@ -7993,6 +7999,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get exploreGlobeBackToGlobal => '回到全球';
+
+  @override
+  String get exploreGlobeLoadingPreparing => '正在準備地球…';
+
+  @override
+  String get exploreGlobeLoadingCompiling => '正在編譯場景…';
 
   @override
   String get exploreGlobeLabelAsia => '亞洲';
@@ -12557,6 +12569,12 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get exploreGlobeBackToGlobal => '⟦回到全球·⟧';
+
+  @override
+  String get exploreGlobeLoadingPreparing => '⟦正在准备地球…··⟧';
+
+  @override
+  String get exploreGlobeLoadingCompiling => '⟦正在编译场景…··⟧';
 
   @override
   String get exploreGlobeLabelAsia => '⟦亚洲·⟧';

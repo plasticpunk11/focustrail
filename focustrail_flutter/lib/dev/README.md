@@ -9,7 +9,7 @@
 |---|---|
 | `map_style_smoke_page.dart` | 地图样式冒烟页：验证 `assets/mapstyles/` 样式能被 MapLibre 原生/Web 加载，并用 `getLayerIds` 检查关键图层 |
 | `web_map_smoke_main.dart` | Web 冒烟独立入口（`flutter build web -t lib/dev/web_map_smoke_main.dart`） |
-| `globe_poc_main.dart` | 3D 地球 POC 对拍独立入口（`flutter run -d chrome -t lib/dev/globe_poc_main.dart`；支持 `lat/lon/dist/sun/sunLat/lighting/clouds/aurora/rings/borders/labels/tier/frozen` 查询参数） |
+| `globe_scene_poc_main.dart` | 3D 地球（`flutter_scene`）POC 对拍独立入口（`flutter run -d chrome -t lib/dev/globe_scene_poc_main.dart`；支持 `lat/lon/dist/sun/sunLat/lighting/clouds/aurora/rings/borders/stars/meteors/dust/bloom/space/vignette/tier/frozen/time/progressive/cloudmap/spacemap/pixelbudget/dprcap/adapt/interact` 查询参数；`progressive=0` 回退全量加载后一次揭幕，`cloudmap=0`/`spacemap=0` 回退程序化噪声做同构建 A/B，`pixelbudget=0` 关像素预算，`dprcap=1` 模拟软件渲染回退，`adapt=1` 开自适应质量（默认关以保持既有基准可比），`interact=0` 关交互期降分辨率，`spacefirst=1` 复现旧绘制顺序） |
 
 ## 非职责
 
@@ -25,11 +25,11 @@ cd focustrail_flutter
 flutter run -d chrome -t lib/dev/web_map_smoke_main.dart
 # 或构建验证
 flutter build web -t lib/dev/web_map_smoke_main.dart
-# 3D 地球 POC 对拍（独立入口；查询参数与旧 ?globePoc=1 一致）
-flutter run -d chrome -t lib/dev/globe_poc_main.dart
+# 3D 地球（flutter_scene）POC 对拍
+flutter run -d chrome -t lib/dev/globe_scene_poc_main.dart
 ```
 
-- B3 已把原 `main.dart` 的 `?globePoc=1` 对拍入口移到 `lib/dev/globe_poc_main.dart`，`main.dart` 只 import `app/`（`check_layers` 规则 13）。
+- 对拍入口为 `lib/dev/globe_scene_poc_main.dart`，`main.dart` 只 import `app/`（`check_layers` 规则 13）。
 
 ## 依赖与测试
 

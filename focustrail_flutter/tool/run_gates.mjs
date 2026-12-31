@@ -268,11 +268,11 @@ const lintFingerprint = fingerprint([
   'analysis_options.yaml',
 ]);
 const analyzeFingerprint = lintFingerprint;
-// golden 指纹：lib/assets/shaders/pubspec 全量保留（零漏判），
+// golden 指纹：lib/assets/pubspec 全量保留（零漏判），
 // test/ 只纳入 golden 入口的传递依赖文件，避免普通测试文件改动白跑 53–65s golden。
 const goldenTestFiles = getGoldenReachableTestFiles(flutterRoot, goldenTests);
 const goldenFingerprint = fingerprint(
-  ['lib', 'assets', 'shaders', 'pubspec.yaml', 'pubspec.lock', ...goldenTestFiles],
+  ['lib', 'assets', 'pubspec.yaml', 'pubspec.lock', ...goldenTestFiles],
   { includeBinary: true },
 );
 

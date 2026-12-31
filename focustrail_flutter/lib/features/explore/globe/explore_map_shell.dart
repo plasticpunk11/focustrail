@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:flutter/gestures.dart'
     show PointerScrollEvent, PointerSignalEvent;
 import 'package:flutter/scheduler.dart' show Ticker;
@@ -20,12 +21,16 @@ import '../../../shared/map/style_registry.dart';
 import '../../../shared/map/trail_map.dart';
 import 'a7_probe.dart';
 import 'cinematic_tokens.dart';
+import 'globe_adaptive_quality.dart';
 import 'globe_controller.dart';
 import 'globe_dissolve.dart';
+import 'globe_env_probe.dart';
+import 'globe_env_profile.dart';
+import 'globe_pixel_budget.dart';
 import 'globe_projection.dart';
-import 'globe_renderer.dart';
-import 'globe_scene.dart';
 import 'globe_scene_engine_view.dart';
+import 'globe_skeleton.dart' show GlobeLoadingPhase;
+import 'globe_texture_tier.dart';
 import 'globe_transition.dart';
 
 part 'explore_map_shell_widgets.dart';
@@ -36,14 +41,6 @@ const bool kExploreCinematicV1 = bool.fromEnvironment(
   defaultValue: true,
 );
 
-/// 路线 C 引擎开关：`--dart-define=EXPLORE_GLOBE_ENGINE=scene` 启用
-/// `flutter_scene`；默认仍走现有 FragmentProgram 路径，B1 对拍通过后切换默认值。
-const String kExploreGlobeEngine = String.fromEnvironment(
-  'EXPLORE_GLOBE_ENGINE',
-  defaultValue: 'fragment',
-);
-const bool kExploreGlobeSceneEngine = kExploreGlobeEngine == 'scene';
-
 /// 探索页地图外壳：**首屏 3D 地球 + 按需挂载的 2D 平面底层**。
 ///
 /// 状态机（A7）：
@@ -53,7 +50,7 @@ const bool kExploreGlobeSceneEngine = kExploreGlobeEngine == 'scene';
 /// - 越过 `handoffZoom` 且 2D 已就绪（样式 + 首帧）→ 同步相机后淡出地球；
 ///   未就绪则保持地球，就绪后自动完成（不淡出到空白/旧相机）；
 /// - 缩回 `handoffZoom − 0.35` → 按地图中心反算球体距离，从 0 渐显空间层；
-/// - 地球着色器/纹理失败 → 同尺度切 2D（或离线示意），不显示调试文字。
+/// - 地球管线/纹理失败 → 同尺度切 2D（或离线示意），不显示调试文字。
 ///
 /// 防抖：进入 2D 后 550ms 内不回地球；回到地球后 750ms 内不再次进入 2D；
 /// 桌面滚轮需在 320ms 窗口累计 70px（或越过 `handoff + 0.25` 兜底）。
@@ -144,7 +141,26 @@ class _ExploreMapShellState extends State<ExploreMapShell>
   GlobeStage _stage = GlobeStage.globe;
   GlobeTextureTier _tier = GlobeTextureTier.medium;
 
+  /// 3.4：环境探测结果与降级档位（软件渲染 → DPR 上限 1 + low 纹理档；
+  /// 无 WebGL2 → 直接 2D）。
+  GlobeEnvFallback _envFallback = GlobeEnvFallback.full;
+  double _dprCap = kGlobeMaxDpr;
+  bool _envForce2D = false;
+
+  /// 3.3/3.5：纹理档的钉住覆盖（环境降级或自适应降级后本次会话不回升）。
+  GlobeTextureTier? _tierOverride;
+  GlobeQualityStage _qualityStage = GlobeQualityStage.full;
+
+  /// 3.5：视口/DPR 变化后的纹理档重算防抖。
+  Timer? _tierRecheck;
+  Size? _tierSeenViewport;
+  double _tierSeenDpr = 0;
+
   bool _globeReady = false;
+
+  /// 首帧是否真的出图（`flutter_scene` 走 `onFirstFrame`）。未呈现前
+  /// 不挂 Pin/标签，否则卡片会浮在黑屏上。
+  bool _globePresented = false;
   bool _globeFailed = false;
   bool _paused = false;
   bool _autoRotate = true;
@@ -205,11 +221,20 @@ class _ExploreMapShellState extends State<ExploreMapShell>
   bool get _globeVisible => _fade.value > 0.001;
   bool get _globeOwnsGestures => _stage == GlobeStage.globe;
 
+  /// 3D 场景的 ticker 门控（后台/不可见/未就绪/已淡出 → 0 fps）。
+  bool _shouldTick(double opacity) => globeShouldTick(
+    active: widget.active,
+    paused: _paused,
+    ready: _globeReady,
+    opacity: opacity,
+  );
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _tier = GlobeRenderer.detectTier();
+    _resolveEnvironment();
+    _tier = _tierOverride ?? GlobeTextureTiers.detectTier();
     _globe = GlobeController(
       autoRotate: _autoRotate,
       camera: const GlobeCamera(
@@ -219,12 +244,15 @@ class _ExploreMapShellState extends State<ExploreMapShell>
       ),
     );
     _globe.addListener(_onGlobeChanged);
+    // 1.2：位姿走独立 `pose` 通知——拖动/惯性/自转只重算几何与交接判定，
+    // 不再驱动 `ChangeNotifier` 语义监听者。
+    _globe.pose.addListener(_onGlobeChanged);
     _fade = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 300),
-      value: widget.debugStartFlat ? 0.0 : 1.0,
+      value: widget.debugStartFlat || _envForce2D ? 0.0 : 1.0,
     );
-    if (widget.debugStartFlat) {
+    if (widget.debugStartFlat || _envForce2D) {
       _stage = GlobeStage.flat;
       _mapMounted = true;
       _mapReady = true;
@@ -234,6 +262,30 @@ class _ExploreMapShellState extends State<ExploreMapShell>
       _fade.addStatusListener(_onProbeFadeStatus);
       _probeTicker = createTicker(_onProbeTick)..start();
       _publishProbe(event: 'init', force: true);
+    }
+  }
+
+  /// 3.4：启动时一次环境探测（`EXPLORE_GLOBE_ENV_PROBE=false` 可关）。
+  /// 无 WebGL2 直接 2D（复用既有退化形态）；软件渲染压 DPR 上限到 1 并
+  /// 钉住 low 纹理档；不新增视觉分支。
+  void _resolveEnvironment() {
+    if (!kExploreGlobeEnvProbe) return;
+    final GlobeEnvironmentProfile profile = probeGlobeEnvironment();
+    _envFallback = resolveGlobeEnvFallback(profile);
+    switch (_envFallback) {
+      case GlobeEnvFallback.full:
+        break;
+      case GlobeEnvFallback.reduced:
+        _dprCap = kGlobeReducedDprCap;
+        _tierOverride = GlobeTextureTier.low;
+        break;
+      case GlobeEnvFallback.flat2D:
+        _envForce2D = true;
+        break;
+    }
+    if (_envFallback != GlobeEnvFallback.full) {
+      // i18n-ignore: 调试日志
+      debugPrint('[explore-globe] 环境探测: $profile → ${_envFallback.name}');
     }
   }
 
@@ -296,6 +348,8 @@ class _ExploreMapShellState extends State<ExploreMapShell>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _globe.removeListener(_onGlobeChanged);
+    _globe.pose.removeListener(_onGlobeChanged);
+    _tierRecheck?.cancel();
     _readyFallback?.cancel();
     _probeTicker?.dispose();
     if (kA7ProbeEnabled) {
@@ -388,10 +442,15 @@ class _ExploreMapShellState extends State<ExploreMapShell>
       'mapMounted': _mapMounted,
       'pendingFlat': _pendingFlat,
       'globeReady': _globeReady,
+      'globePresented': _globePresented,
       'globeFailed': _globeFailed,
       'handoffs': _handoffCount,
       'tier': _tier.name,
-      'dayTextureWidth': GlobeRenderer.dayTextureWidthFor(_tier),
+      'tierOverride': _tierOverride?.name,
+      'envFallback': _envFallback.name,
+      'qualityStage': _qualityStage.name,
+      'dprCap': _probeRound(_dprCap),
+      'dayTextureWidth': GlobeTextureTiers.dayTextureWidthFor(_tier),
       'dpr': _probeRound(MediaQuery.maybeDevicePixelRatioOf(context) ?? 1.0),
       'viewport': <double>[
         _probeRound(_viewport.width),
@@ -677,18 +736,30 @@ class _ExploreMapShellState extends State<ExploreMapShell>
     }
   }
 
-  Map<String, String> _labelTexts(AppLocalizations l10n) => <String, String>{
-    'asia': l10n.exploreGlobeLabelAsia,
-    'europe': l10n.exploreGlobeLabelEurope,
-    'africa': l10n.exploreGlobeLabelAfrica,
-    'northAmerica': l10n.exploreGlobeLabelNorthAmerica,
-    'southAmerica': l10n.exploreGlobeLabelSouthAmerica,
-    'oceania': l10n.exploreGlobeLabelOceania,
-    'antarctica': l10n.exploreGlobeLabelAntarctica,
-    'pacific': l10n.exploreGlobeLabelPacific,
-    'atlantic': l10n.exploreGlobeLabelAtlantic,
-    'indian': l10n.exploreGlobeLabelIndian,
-  };
+  Map<String, String> _labelTexts(AppLocalizations l10n) {
+    // 1.2：文案 Map 只在语言实例变化时重建（原先每次壳层 build 都是新
+    // Map，令标签 painter 的 `shouldRepaint` 恒真）。
+    final Map<String, String>? cached = _labelsCache;
+    if (cached != null && identical(_labelsCacheL10n, l10n)) return cached;
+    final Map<String, String> next = <String, String>{
+      'asia': l10n.exploreGlobeLabelAsia,
+      'europe': l10n.exploreGlobeLabelEurope,
+      'africa': l10n.exploreGlobeLabelAfrica,
+      'northAmerica': l10n.exploreGlobeLabelNorthAmerica,
+      'southAmerica': l10n.exploreGlobeLabelSouthAmerica,
+      'oceania': l10n.exploreGlobeLabelOceania,
+      'antarctica': l10n.exploreGlobeLabelAntarctica,
+      'pacific': l10n.exploreGlobeLabelPacific,
+      'atlantic': l10n.exploreGlobeLabelAtlantic,
+      'indian': l10n.exploreGlobeLabelIndian,
+    };
+    _labelsCache = next;
+    _labelsCacheL10n = l10n;
+    return next;
+  }
+
+  Map<String, String>? _labelsCache;
+  AppLocalizations? _labelsCacheL10n;
 
   // ---------------------------------------------------------------------------
   // build
@@ -711,12 +782,14 @@ class _ExploreMapShellState extends State<ExploreMapShell>
           _cameraSeeded = false;
         }
         final double dpr = MediaQuery.maybeDevicePixelRatioOf(context) ?? 1.0;
+        // 3.5：视口/DPR 变化后（防抖）重算纹理档——不能只信 initState 的 detectTier。
+        _trackViewportForTier(next, dpr);
         final GlobeTransitionModel model = GlobeTransitionModel(
           viewportHeight: next.height,
           viewportWidth: next.width,
           lat: _globe.camera.lat,
           devicePixelRatio: dpr,
-          dayTextureWidth: GlobeRenderer.dayTextureWidthFor(_tier),
+          dayTextureWidth: GlobeTextureTiers.dayTextureWidthFor(_tier),
         );
         _model = model;
         if (!_cameraSeeded) {
@@ -776,7 +849,7 @@ class _ExploreMapShellState extends State<ExploreMapShell>
                     )
                   : ColoredBox(color: palette.basemap),
             ),
-            if (!_globeFailed)
+            if (!_globeFailed && !widget.debugStartFlat && !_envForce2D)
               Positioned.fill(
                 child: IgnorePointer(
                   ignoring: !_globeOwnsGestures || !_globeVisible,
@@ -793,46 +866,39 @@ class _ExploreMapShellState extends State<ExploreMapShell>
                             _onGlobeScroll(event);
                           }
                         },
-                        child: kExploreGlobeSceneEngine
-                            ? GlobeSceneEngineView(
-                                controller: _globe,
-                                lightingMode: GlobeLightingMode.fusion,
-                                textureTier: _tier,
-                                animate:
-                                    widget.active &&
-                                    !_paused &&
-                                    _globeReady &&
-                                    opacity > 0.001 &&
-                                    _stage == GlobeStage.globe,
-                                opacity: opacity,
-                                onLoaded: _handleGlobeLoaded,
-                                onError: _handleGlobeError,
-                              )
-                            : GlobeScene(
-                                controller: _globe,
-                                lightingMode: GlobeLightingMode.fusion,
-                                transition: model,
-                                dissolve: _dissolve,
-                                textureTier: _tier,
-                                animate:
-                                    widget.active &&
-                                    !_paused &&
-                                    _globeReady &&
-                                    opacity > 0.001 &&
-                                    _stage == GlobeStage.globe,
-                                interactive: _globeOwnsGestures,
-                                opacity: opacity,
-                                labels: _labelTexts(l10n),
-                                onLoaded: _handleGlobeLoaded,
-                                onError: _handleGlobeError,
-                              ),
+                        child: GlobeSceneEngineView(
+                          controller: _globe,
+                          lightingMode: GlobeLightingMode.fusion,
+                          textureTier: _tier,
+                          dprCap: _dprCap,
+                          animate: _shouldTick(opacity),
+                          interactive: _globeOwnsGestures,
+                          opacity: opacity,
+                          // 1.6：减少动效时冻结时间（云/极光/星闪停在同一相位）。
+                          frozenTime: _reduceMotion ? 0.0 : null,
+                          renderOnDemand: kExploreGlobeOnDemand,
+                          labels: _labelTexts(l10n),
+                          onLoaded: _handleGlobeLoaded,
+                          onFirstFrame: _handleGlobeFirstFrame,
+                          onError: _handleGlobeError,
+                          onTierDowngrade: _handleQualityTierDowngrade,
+                          onPerformanceFallback: _handlePerformanceFallback,
+                          onQualityEvent: _handleQualityEvent,
+                          loadingLabelBuilder: (GlobeLoadingPhase phase) =>
+                              switch (phase) {
+                                GlobeLoadingPhase.preparing =>
+                                  l10n.exploreGlobeLoadingPreparing,
+                                GlobeLoadingPhase.compilingPipelines =>
+                                  l10n.exploreGlobeLoadingCompiling,
+                              },
+                        ),
                       );
                     },
                   ),
                 ),
               ),
             // 骨架态（shader/纹理未就绪）不挂 Pin，否则卡片会悬在深空里。
-            if (_globeVisible && _globeReady)
+            if (_globeVisible && _globeReady && _globePresented)
               Positioned.fill(
                 child: IgnorePointer(
                   ignoring: !_globeOwnsGestures || _fade.value < 0.5,
@@ -849,7 +915,7 @@ class _ExploreMapShellState extends State<ExploreMapShell>
                   ),
                 ),
               ),
-            if (_globeVisible && _globeOwnsGestures)
+            if (_globeVisible && _globeOwnsGestures && _globePresented)
               Positioned(
                 right: widget.controlsInsets.right,
                 bottom: widget.controlsInsets.bottom > 0
@@ -873,9 +939,11 @@ class _ExploreMapShellState extends State<ExploreMapShell>
   void _handleGlobeLoaded() {
     if (!mounted) return;
     _loadedMs ??= DateTime.now().difference(_bootedAt).inMicroseconds / 1000.0;
-    // 必须 setState：Pin 层与 GlobeScene.animate 都门控在 _globeReady 上，
+    // 必须 setState：Pin 层与场景 animate 都门控在 _globeReady 上，
     // 只改字段会让首屏一直停在「有球无 Pin、不旋转」直到下一次重建。
-    setState(() => _globeReady = true);
+    setState(() {
+      _globeReady = true;
+    });
     _publishProbe(event: 'globeLoaded', force: true);
     final GlobeTransitionModel? model = _liveModel;
     if (model == null || _stage != GlobeStage.flat) return;
@@ -885,11 +953,24 @@ class _ExploreMapShellState extends State<ExploreMapShell>
     }
   }
 
+  /// `flutter_scene` 首帧真的画出来了：此时才允许 Pin/标签/复位按钮出现。
+  void _handleGlobeFirstFrame() {
+    if (!mounted || _globePresented) return;
+    setState(() => _globePresented = true);
+    _publishProbe(event: 'globeFirstFrame', force: true);
+  }
+
   /// 地球失败：不显示调试文字，同尺度切 2D；2D 不可用时由 TrailMap 走离线示意。
   void _handleGlobeError(Object error) {
     if (!mounted) return;
     // i18n-ignore: 调试日志
     debugPrint('[explore-globe] 地球加载失败，退化 2D: $error');
+    _degradeToFlat();
+    _publishProbe(event: 'globeError', force: true);
+  }
+
+  /// 3.4：退化 2D 的统一形态（加载失败与极低帧率兜底共用）。
+  void _degradeToFlat() {
     final GlobeTransitionModel? model = _liveModel;
     final GlobeCamera camera = _globe.camera;
     final double zoom = model == null
@@ -898,6 +979,7 @@ class _ExploreMapShellState extends State<ExploreMapShell>
     setState(() {
       _globeFailed = true;
       _globeReady = false;
+      _globePresented = false;
       _stage = GlobeStage.flat;
       _mapMounted = true;
       _pendingFlat = false;
@@ -910,6 +992,68 @@ class _ExploreMapShellState extends State<ExploreMapShell>
       );
     });
     _fadeTo(0);
-    _publishProbe(event: 'globeError', force: true);
+  }
+
+  /// 3.5（P15）：视口/DPR 变化后（防抖）重算纹理档。
+  ///
+  /// 首次观测只记录基线（避免启动时与 `detectTier` 比出一次无意义重建）；
+  /// 变化后等 [GlobeTextureTiers.tierRecheckDelay] 再重算，停下才换一次。
+  /// 换档会重建引擎（同进程 `scene3d` 管线缓存复用），骨架重新盖住并等
+  /// 新引擎首帧后恢复 Pin/标签。
+  void _trackViewportForTier(Size size, double dpr) {
+    final Size? seen = _tierSeenViewport;
+    if (seen == null) {
+      _tierSeenViewport = size;
+      _tierSeenDpr = dpr;
+      return;
+    }
+    if (size == seen && dpr == _tierSeenDpr) return;
+    _tierSeenViewport = size;
+    _tierSeenDpr = dpr;
+    _tierRecheck?.cancel();
+    _tierRecheck = Timer(GlobeTextureTiers.tierRecheckDelay, () {
+      if (!mounted) return;
+      final GlobeTextureTier? nextTier = GlobeTextureTiers.nextTierForViewport(
+        current: _tier,
+        logicalSize: size,
+        devicePixelRatio: dpr,
+        platform: defaultTargetPlatform,
+        isWeb: kIsWeb,
+        override: _tierOverride,
+      );
+      if (nextTier == null) return;
+      setState(() {
+        _tier = nextTier;
+        _globePresented = false;
+        _qualityStage = GlobeQualityStage.full;
+      });
+    });
+  }
+
+  /// 3.3：自适应质量最后档——纹理档落 low 并钉住（本次会话不再回升）。
+  void _handleQualityTierDowngrade() {
+    if (_tier == GlobeTextureTier.low) return;
+    // i18n-ignore: 调试日志
+    debugPrint('[explore-globe] 自适应降级：纹理档 → low');
+    setState(() {
+      _tierOverride = GlobeTextureTier.low;
+      _tier = GlobeTextureTier.low;
+      _globePresented = false;
+      _qualityStage = GlobeQualityStage.full;
+    });
+  }
+
+  void _handleQualityEvent(GlobeQualityEvent event) {
+    _qualityStage = event.to;
+    _publishProbe(event: 'globeQuality', force: true);
+  }
+
+  /// 3.4：最低档仍持续低帧率——退回 2D（复用失败退化形态）。
+  void _handlePerformanceFallback() {
+    if (!mounted || _globeFailed) return;
+    // i18n-ignore: 调试日志
+    debugPrint('[explore-globe] 持续低帧率，退化 2D');
+    _degradeToFlat();
+    _publishProbe(event: 'globeFallback', force: true);
   }
 }
