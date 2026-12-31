@@ -76,12 +76,13 @@ void main() {
     expect(find.byKey(const Key('explore-search-capsule')), findsOneWidget);
 
     await _tapTab(tester, 'archive');
+    expect(find.byType(ArchiveHeader), findsOneWidget);
     expect(
       find.descendant(
         of: find.byType(ArchiveHeader),
         matching: find.text('足迹'),
       ),
-      findsOneWidget,
+      findsNothing,
     );
 
     await _tapTab(tester, 'journal');

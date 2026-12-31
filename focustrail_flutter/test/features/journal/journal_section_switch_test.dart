@@ -44,8 +44,8 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 250));
 
-    // 标题 + 三段计数（1 篇日记 / 1 张明信片）+ 默认时间流。
-    expect(find.text('旅记'), findsOneWidget);
+    // 页头即三段分段（Tab 名由底部导航承担），默认时间流。
+    expect(find.text('旅记'), findsNothing);
     expect(find.text('日记 1'), findsOneWidget);
     expect(find.text('明信片 1'), findsOneWidget);
     expect(find.byType(DiaryNotebookView), findsOneWidget);
