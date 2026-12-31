@@ -3490,21 +3490,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get exploreGlobeLabelIndian => 'インド洋';
 
   @override
-  String get archiveDevMockTitle => 'モックデータ';
+  String get devMockTitle => 'モックデータ';
 
   @override
-  String get archiveDevMockHint => 'デバッグ時のみ表示 · DB には書き込みません';
+  String get devMockHint => 'デバッグ時のみ表示 · DB には書き込みません';
 
   @override
-  String archiveDevMockActive(int count) {
+  String devMockActive(int count) {
     return '$count 件のモックデータを読み込み済み';
   }
 
   @override
-  String get archiveDevMockFill => 'モックデータを入れる';
+  String get devMockFill => 'モックデータを入れる';
 
   @override
-  String get archiveDevMockClear => '一括クリア';
+  String get devMockClear => '一括クリア';
 
   @override
   String get journalPassportCoverTitle => '集中山径シールブック';

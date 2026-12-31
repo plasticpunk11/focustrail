@@ -13,6 +13,7 @@ import '../../../domain/services/diary_composer.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/l10n/roam_journal_copy_l10n.dart';
 import '../../../shared/l10n/roam_place_copy.dart';
+import 'journal_mock_controller.dart';
 
 /// 旅记日记本 / 明信片派生 Provider（读时派生，不落库、不写库）。
 ///
@@ -36,7 +37,7 @@ final Provider<DiaryBook> diaryBookProvider = Provider<DiaryBook>((ref) {
   final AppLocalizations l10n = _l10n(ref);
   final TrailCatalog? catalog = ref.watch(catalogProvider).valueOrNull;
   final List<FocusSession> sessions =
-      ref.watch(sessionsProvider).valueOrNull ?? const <FocusSession>[];
+      ref.watch(diarySessionsProvider).valueOrNull ?? const <FocusSession>[];
   final List<RoamSession> roamSessions =
       ref.watch(roamSessionsProvider).valueOrNull ?? const <RoamSession>[];
   final RoamCatalog? roamCatalog = ref.watch(roamCatalogProvider).valueOrNull;
@@ -76,7 +77,7 @@ bool _awaitingFirstValue(AsyncValue<Object?> value) =>
 /// 派生所需数据源是否仍在等首值（加载态；已有旧值的刷新不算）。
 final Provider<bool> diaryLoadingProvider = Provider<bool>((ref) {
   return _awaitingFirstValue(ref.watch(catalogProvider)) ||
-      _awaitingFirstValue(ref.watch(sessionsProvider)) ||
+      _awaitingFirstValue(ref.watch(diarySessionsProvider)) ||
       _awaitingFirstValue(ref.watch(roamSessionsProvider));
 });
 
@@ -84,7 +85,9 @@ final Provider<bool> diaryLoadingProvider = Provider<bool>((ref) {
 final Provider<Object?> diaryErrorProvider = Provider<Object?>((ref) {
   final AsyncValue<TrailCatalog> catalog = ref.watch(catalogProvider);
   if (catalog.hasError) return catalog.error;
-  final AsyncValue<List<FocusSession>> sessions = ref.watch(sessionsProvider);
+  final AsyncValue<List<FocusSession>> sessions = ref.watch(
+    diarySessionsProvider,
+  );
   if (sessions.hasError) return sessions.error;
   final AsyncValue<List<RoamSession>> roamSessions = ref.watch(
     roamSessionsProvider,

@@ -3479,21 +3479,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exploreGlobeLabelIndian => '印度洋';
 
   @override
-  String get archiveDevMockTitle => '模拟数据';
+  String get devMockTitle => '模拟数据';
 
   @override
-  String get archiveDevMockHint => '仅调试可见 · 不写入数据库';
+  String get devMockHint => '仅调试可见 · 不写入数据库';
 
   @override
-  String archiveDevMockActive(int count) {
+  String devMockActive(int count) {
     return '已填充 $count 条模拟记录';
   }
 
   @override
-  String get archiveDevMockFill => '填充模拟数据';
+  String get devMockFill => '填充模拟数据';
 
   @override
-  String get archiveDevMockClear => '一键清除';
+  String get devMockClear => '一键清除';
 
   @override
   String get journalPassportCoverTitle => '专注山径贴纸集';
@@ -8079,21 +8079,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get exploreGlobeLabelIndian => '印度洋';
 
   @override
-  String get archiveDevMockTitle => '模擬資料';
+  String get devMockTitle => '模擬資料';
 
   @override
-  String get archiveDevMockHint => '僅偵錯可見 · 不寫入資料庫';
+  String get devMockHint => '僅偵錯可見 · 不寫入資料庫';
 
   @override
-  String archiveDevMockActive(int count) {
+  String devMockActive(int count) {
     return '已填入 $count 筆模擬記錄';
   }
 
   @override
-  String get archiveDevMockFill => '填入模擬資料';
+  String get devMockFill => '填入模擬資料';
 
   @override
-  String get archiveDevMockClear => '一鍵清除';
+  String get devMockClear => '一鍵清除';
 
   @override
   String get journalPassportCoverTitle => '專注山徑貼紙集';
@@ -12691,21 +12691,21 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get exploreGlobeLabelIndian => '⟦印度洋·⟧';
 
   @override
-  String get archiveDevMockTitle => '⟦模拟数据·⟧';
+  String get devMockTitle => '⟦模拟数据·⟧';
 
   @override
-  String get archiveDevMockHint => '⟦仅调试可见 · 不写入数据库·····⟧';
+  String get devMockHint => '⟦仅调试可见 · 不写入数据库·····⟧';
 
   @override
-  String archiveDevMockActive(int count) {
+  String devMockActive(int count) {
     return '⟦已填充 $count 条模拟记录······⟧';
   }
 
   @override
-  String get archiveDevMockFill => '⟦填充模拟数据··⟧';
+  String get devMockFill => '⟦填充模拟数据··⟧';
 
   @override
-  String get archiveDevMockClear => '⟦一键清除·⟧';
+  String get devMockClear => '⟦一键清除·⟧';
 
   @override
   String get journalPassportCoverTitle => '⟦专注山径贴纸集··⟧';

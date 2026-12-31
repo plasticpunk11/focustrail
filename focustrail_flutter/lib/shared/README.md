@@ -10,5 +10,6 @@
   `overlay_presentation.dart`（呈现态 scope）。
 - `notifications/`：`notification_service*.dart`（IO/Web 条件导出）与 `notification_providers.dart`。
 - `l10n/`：`focus_tag_label.dart`（内置标签文案适配）。
+- `dev/`：`dev_mock_bar.dart`（开发者模拟数据浮层，足迹页 / 旅记页共用，仅 debug 由页面挂载）。
 
 跨 feature 复用时从这里 import；`features/*` 之间仍然禁止互相 import。

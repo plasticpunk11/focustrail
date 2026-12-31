@@ -5942,35 +5942,35 @@ abstract class AppLocalizations {
   /// **'印度洋'**
   String get exploreGlobeLabelIndian;
 
-  /// No description provided for @archiveDevMockTitle.
+  /// No description provided for @devMockTitle.
   ///
   /// In zh, this message translates to:
   /// **'模拟数据'**
-  String get archiveDevMockTitle;
+  String get devMockTitle;
 
-  /// No description provided for @archiveDevMockHint.
+  /// No description provided for @devMockHint.
   ///
   /// In zh, this message translates to:
   /// **'仅调试可见 · 不写入数据库'**
-  String get archiveDevMockHint;
+  String get devMockHint;
 
-  /// No description provided for @archiveDevMockActive.
+  /// No description provided for @devMockActive.
   ///
   /// In zh, this message translates to:
   /// **'已填充 {count} 条模拟记录'**
-  String archiveDevMockActive(int count);
+  String devMockActive(int count);
 
-  /// No description provided for @archiveDevMockFill.
+  /// No description provided for @devMockFill.
   ///
   /// In zh, this message translates to:
   /// **'填充模拟数据'**
-  String get archiveDevMockFill;
+  String get devMockFill;
 
-  /// No description provided for @archiveDevMockClear.
+  /// No description provided for @devMockClear.
   ///
   /// In zh, this message translates to:
   /// **'一键清除'**
-  String get archiveDevMockClear;
+  String get devMockClear;
 
   /// No description provided for @journalPassportCoverTitle.
   ///

@@ -39,6 +39,13 @@
 - 明信片正面引文：与日记内容无关，从 ARB `journalPostcardQuote1..12` 鼓舞短句池按明信片 ID 稳定选取（CJK 每条 ≤ 13 字、英文 ≤ 50 字符，正面最多 2 行）；日记正文仍显示在背面。
 - 多语言：切语言后标题 / 正文 / 路过句随 catalog 词池重建；日期 / 时长 / 里程由 UI 用占位符与 `intl` 格式化。
 
+## 开发者模拟数据（仅 debug）
+
+- 入口：旅记页顶部 `DevMockBar`（`journalDevToolsEnabledProvider`，仅 `kDebugMode` 为 true；测试 harness 默认关闭）。
+- 填充：`journalMockEnabledProvider.notifier.fill()` 在当前页面内存中覆盖日记 / 明信片的会话来源（`diarySessionsProvider`），**不写数据库**，也不影响其它页面。
+- 清除：`clear()` 一键撤销覆盖，真实数据原样恢复。
+- 数据：与足迹页模拟数据同源（`lib/dev/archive_mock_data.dart` 的 `ArchiveMockData.sessions`），相对 `now` 确定性生成；所有徒步会话都会派生出日记与行程明信片。
+
 ## 常见改动
 
 - 改日记派生规则：`domain/services/diary_composer.dart` + `test/domain/diary_composer_test.dart`；跑 `dart run tool/check_layers.dart`。

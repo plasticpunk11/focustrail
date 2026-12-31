@@ -3595,21 +3595,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exploreGlobeLabelIndian => 'INDIAN OCEAN';
 
   @override
-  String get archiveDevMockTitle => 'Mock data';
+  String get devMockTitle => 'Mock data';
 
   @override
-  String get archiveDevMockHint => 'Debug only · never written to the database';
+  String get devMockHint => 'Debug only · never written to the database';
 
   @override
-  String archiveDevMockActive(int count) {
+  String devMockActive(int count) {
     return '$count mock sessions loaded';
   }
 
   @override
-  String get archiveDevMockFill => 'Fill mock data';
+  String get devMockFill => 'Fill mock data';
 
   @override
-  String get archiveDevMockClear => 'Clear all';
+  String get devMockClear => 'Clear all';
 
   @override
   String get journalPassportCoverTitle => 'Mountain Trail Sticker Book';

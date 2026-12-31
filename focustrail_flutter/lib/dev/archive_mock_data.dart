@@ -2,7 +2,8 @@ import '../domain/models/enums.dart';
 import '../domain/models/focus_session.dart';
 import '../domain/models/focus_tag.dart';
 
-/// 足迹页开发者模拟数据（仅 debug 构建可启用，见 `archive_mock_controller.dart`）。
+/// 开发者模拟数据（仅 debug 构建可启用）：足迹页与旅记页共用同一份会话，
+/// 入口分别见 `archive_mock_controller.dart` / `journal_mock_controller.dart`。
 ///
 /// 纯内存计算，**不写入数据库**；所有日期相对 `now` 生成，
 /// 保证任意一天打开都能覆盖日 / 周 / 月 / 年与 16 周热力图。

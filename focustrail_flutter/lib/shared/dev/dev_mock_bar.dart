@@ -1,25 +1,28 @@
 import 'package:flutter/widgets.dart';
-import 'package:focustrail_flutter/core/widgets/app_icon.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 
-import '../../../../core/theme/design_tokens.dart';
-import '../../../../core/theme/text_styles.dart';
-import '../../../../l10n/generated/app_localizations.dart';
+import '../../core/theme/design_tokens.dart';
+import '../../core/theme/text_styles.dart';
+import '../../core/widgets/app_icon.dart';
+import '../../l10n/generated/app_localizations.dart';
 
-/// 足迹页开发者浮层：一键填充 / 一键清除模拟数据。
+/// 开发者模拟数据浮层：一键填充 / 一键清除模拟数据。
 ///
-/// 纯展示组件（不 watch Provider），是否显示由页面按 debug 开关决定。
-class ArchiveDevMockBar extends StatelessWidget {
-  const ArchiveDevMockBar({
+/// 纯展示组件（不 watch Provider），是否显示由页面按 debug 开关决定；
+/// 足迹页与旅记页共用同一套布局与文案，通过 [keyPrefix] 区分测试 Key。
+class DevMockBar extends StatelessWidget {
+  const DevMockBar({
     super.key,
+    required this.keyPrefix,
     required this.active,
-    required this.sessionCount,
+    required this.count,
     required this.onFill,
     required this.onClear,
   });
 
+  final String keyPrefix;
   final bool active;
-  final int sessionCount;
+  final int count;
   final VoidCallback onFill;
   final VoidCallback onClear;
 
@@ -29,7 +32,7 @@ class ArchiveDevMockBar extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
 
     return Container(
-      key: const ValueKey<String>('archive-dev-mock-bar'),
+      key: ValueKey<String>('$keyPrefix-bar'),
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
       decoration: BoxDecoration(
         color: tokens.bgElevated,
@@ -60,9 +63,7 @@ class ArchiveDevMockBar extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  active
-                      ? l10n.archiveDevMockActive(sessionCount)
-                      : l10n.archiveDevMockTitle,
+                  active ? l10n.devMockActive(count) : l10n.devMockTitle,
                   style: AppTextStyles.sans(
                     size: 12.5,
                     weight: FontWeight.w600,
@@ -74,7 +75,7 @@ class ArchiveDevMockBar extends StatelessWidget {
           ),
           const SizedBox(height: 3),
           Text(
-            l10n.archiveDevMockHint,
+            l10n.devMockHint,
             style: AppTextStyles.sans(
               size: 11.5,
               height: 1.4,
@@ -86,11 +87,9 @@ class ArchiveDevMockBar extends StatelessWidget {
             alignment: Alignment.centerRight,
             child: _DevActionButton(
               key: ValueKey<String>(
-                active ? 'archive-dev-mock-clear' : 'archive-dev-mock-fill',
+                active ? '$keyPrefix-clear' : '$keyPrefix-fill',
               ),
-              label: active
-                  ? l10n.archiveDevMockClear
-                  : l10n.archiveDevMockFill,
+              label: active ? l10n.devMockClear : l10n.devMockFill,
               icon: active
                   ? const KubaiLineIcon(KubaiLineIcons.trash)
                   : const KubaiLineIcon(KubaiLineIcons.plus),

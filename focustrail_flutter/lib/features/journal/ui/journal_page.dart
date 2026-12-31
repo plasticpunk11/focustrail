@@ -14,9 +14,11 @@ import '../../../data/providers.dart';
 import '../../../domain/models/diary.dart';
 import '../../../domain/models/roam_session.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/dev/dev_mock_bar.dart';
 import '../../../shared/overlay/overlay_controller.dart';
 import '../controller/diary_providers.dart';
 import '../controller/journal_achievements_controller.dart';
+import '../controller/journal_mock_controller.dart';
 import '../controller/journal_studio_state.dart';
 import 'diary/diary_calendar_view.dart';
 import 'diary/diary_notebook_view.dart';
@@ -133,6 +135,9 @@ class _JournalPageState extends ConsumerState<JournalPage> {
 
     final DiaryBook book = ref.watch(diaryBookProvider);
     final int claimableCount = ref.watch(journalClaimableCountProvider);
+    final bool devToolsEnabled = ref.watch(journalDevToolsEnabledProvider);
+    final bool mockActive = ref.watch(journalMockEnabledProvider);
+    final int mockSessionCount = ref.watch(journalMockSessionsProvider).length;
 
     return DefaultTextStyle.merge(
       style: TextStyle(
@@ -145,6 +150,19 @@ class _JournalPageState extends ConsumerState<JournalPage> {
           bottom: false,
           child: Column(
             children: <Widget>[
+              if (devToolsEnabled) ...<Widget>[
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(18, 8, 18, 0),
+                  child: DevMockBar(
+                    keyPrefix: 'journal-dev-mock',
+                    active: mockActive,
+                    count: mockSessionCount,
+                    onFill: ref.read(journalMockEnabledProvider.notifier).fill,
+                    onClear:
+                        ref.read(journalMockEnabledProvider.notifier).clear,
+                  ),
+                ),
+              ],
               _SectionRow(
                 section: _section,
                 diaryCount: book.entries.length,

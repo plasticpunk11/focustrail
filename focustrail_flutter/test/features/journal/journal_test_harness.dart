@@ -11,6 +11,7 @@ import 'package:focustrail_flutter/domain/models/roam_catalog.dart';
 import 'package:focustrail_flutter/domain/models/roam_graph.dart';
 import 'package:focustrail_flutter/domain/models/roam_place.dart';
 import 'package:focustrail_flutter/domain/models/roam_session.dart';
+import 'package:focustrail_flutter/features/journal/controller/journal_mock_controller.dart';
 import 'package:focustrail_flutter/features/journal/ui/journal_feedback.dart';
 import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -41,6 +42,7 @@ List<Override> journalProviderOverrides(
     (Ref ref) async =>
         const RoamCatalog(places: <RoamPlace>[], graphs: <String, RoamGraph>{}),
   ),
+  journalDevToolsEnabledProvider.overrideWithValue(false),
 ];
 
 Widget journalTestApp(

@@ -16,13 +16,13 @@ import '../../../domain/services/archive_analytics.dart';
 import '../../../domain/services/roam_route_resolver.dart';
 import '../../../domain/support/format.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/dev/dev_mock_bar.dart';
 import '../../../shared/overlay/overlay_controller.dart';
 import '../controller/archive_controller.dart';
 import '../controller/archive_mock_controller.dart';
 import 'archive_l10n.dart';
 import 'archive_palette.dart';
 import 'widgets/archive_date_picker_sheet.dart';
-import 'widgets/archive_dev_mock_bar.dart';
 import 'widgets/archive_empty_state.dart';
 import 'widgets/archive_filter_banner.dart';
 import 'widgets/archive_first_run.dart';
@@ -257,9 +257,10 @@ class ArchiveView extends ConsumerWidget {
               ),
               if (devToolsEnabled) ...<Widget>[
                 const SizedBox(height: 12),
-                ArchiveDevMockBar(
+                DevMockBar(
+                  keyPrefix: 'archive-dev-mock',
                   active: mockActive,
-                  sessionCount: mockSessionCount,
+                  count: mockSessionCount,
                   onFill: ref.read(archiveMockEnabledProvider.notifier).fill,
                   onClear: () {
                     ref.read(archiveMockEnabledProvider.notifier).clear();

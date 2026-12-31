@@ -61,10 +61,10 @@
 
 ## 开发者模拟数据（仅 debug）
 
-- 入口：足迹页顶部 `ArchiveDevMockBar`（`archiveDevToolsEnabledProvider`，仅 `kDebugMode` 为 true；测试 harness 默认关闭）。
+- 入口：足迹页顶部 `DevMockBar`（`shared/dev/dev_mock_bar.dart`，`archiveDevToolsEnabledProvider`，仅 `kDebugMode` 为 true；测试 harness 默认关闭）。
 - 填充：`archiveMockEnabledProvider.notifier.fill()` 在当前页面内存中覆盖会话与标签（`archiveSessionsProvider` / `archiveTagsProvider`），**不写数据库**，也不影响其它页面。
 - 清除：`clear()` 一键撤销覆盖并重置筛选；真实数据原样恢复。
-- 数据：`lib/dev/archive_mock_data.dart`，全部日期相对 `now` 生成，覆盖日 / 周 / 月 / 年、16 周热力图 0~4 级与 5 个内置标签。
+- 数据：`lib/dev/archive_mock_data.dart`，全部日期相对 `now` 生成，覆盖日 / 周 / 月 / 年、16 周热力图 0~4 级与 5 个内置标签；旅记页模拟数据（`features/journal/controller/journal_mock_controller.dart`）复用同一份会话生成器。
 
 ## 数据依赖
 
