@@ -16,6 +16,12 @@ FocusTrail 的 Flutter 移动端实现，也是产品的功能真源。工程规
   同一套动效；地图统一走原生 `TrailMap`（`lib/shared/map/trail_map.dart`），探索页首屏 3D 地球为
   Flutter 原生实现（`lib/features/explore/globe/`）。原 WebView 真 3D 栈（`assets/webview/`）
   已于 2026-12-21 整体下线，见 `../AGENTS.md`。
+- **开发期 Web 预览地球**：Flutter Web debug 构建下，探索页地球默认用 iframe 嵌入参考地球
+  （`../tools/globe-webview`，产物 `web/globe_webview/` 已 gitignore），方便预览真实观感；
+  移动端/release 仍走原生 `flutter_scene` 地球，iframe 不可用时自动回退原生。
+  推荐 `node tool/web_preview.mjs`（自动构建预览包 + 启动 Chrome 预览）；
+  `--dart-define=EXPLORE_GLOBE_WEBVIEW=false` 回原生，`EXPLORE_GLOBE_WEBVIEW_URL=...` 指向
+  `tools/globe-webview` 的 Vite dev server。决策见 `../docs/decisions/0014-dev-web-preview-globe-webview.md`。
 - `web/` 在移植前**只跟随数据（`node web/scripts/sync-data.mjs`）并保持可构建，不新增功能**（W-4），
   避免同一需求写两遍。移植时以 `../docs/page-transition-motion-design.md` 为唯一动效真源做对拍（W-5）；
   3D 地球按 `../docs/explore-globe-route-a-fidelity-plan.md` 对拍。
@@ -80,7 +86,8 @@ lib/
 
 ```bash
 flutter pub get
-tool\use-flutter.cmd run -d chrome   # W-1：固定 3.47.9 的 Web 预览（需 WebGL2）
+node tool/web_preview.mjs           # W-1：自动构建地球 WebView 预览包 + 固定 3.47.9 的 Web 预览
+tool\use-flutter.cmd run -d chrome   # W-1：固定 3.47.9 的 Web 预览（需 WebGL2；预览包已构建时）
 flutter run -d <android-device>
 flutter analyze
 flutter test

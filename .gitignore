@@ -19,6 +19,8 @@ google-services.json
 GoogleService-Info.plist
 
 # Flutter
+# 开发期 Web 预览：探索页地球 WebView 预览包（由 tools/globe-webview 构建，不入库）
+focustrail_flutter/web/globe_webview/
 focustrail_flutter/.dart_tool/
 focustrail_flutter/.flutter-plugins
 focustrail_flutter/.flutter-plugins-dependencies

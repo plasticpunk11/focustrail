@@ -68,7 +68,7 @@ lib/
 
 - `app/`：组合根（router、app_shell、overlay_host/stage、theme、启动协调）；说明见 [lib/app/README.md](../focustrail_flutter/lib/app/README.md)。
 - `dev/`：开发/冒烟入口（不打包进生产）；说明见 [lib/dev/README.md](../focustrail_flutter/lib/dev/README.md)。
-- `features/`：11 个功能模块的边界与测试映射见 [lib/features/README.md](../focustrail_flutter/lib/features/README.md)；探索页 3D 地球见 [lib/features/explore/globe/README.md](../focustrail_flutter/lib/features/explore/globe/README.md)。
+- `features/`：11 个功能模块的边界与测试映射见 [lib/features/README.md](../focustrail_flutter/lib/features/README.md)；探索页 3D 地球见 [lib/features/explore/globe/README.md](../focustrail_flutter/lib/features/explore/globe/README.md)（Flutter Web debug 预览时用 iframe 嵌入参考地球，见 [ADR-0014](decisions/0014-dev-web-preview-globe-webview.md)）。
 - `core/theme/`：`design_tokens.dart`（9 token + success/warning/danger）、`text_styles.dart`（字体/文字样式）、`motion_tokens.dart`、`layout.dart`。
 - `core/widgets/`：跨 feature 组件；可交互表面统一走 `AppPressable`；Sheet 统一走 `app_sheet.dart`；图标统一走 `app_icon.dart`（`AppIcon` 作为 Line/Two-tone 参数规范中心，公共组件图标参数为 `Widget`，见 [ADR-0013](decisions/0013-kubai-icons-migration.md)）。
 - `core/overlay/`：`app_confirm.dart`（确认框）；覆盖层状态机已迁 `shared/overlay/`（`overlay_controller.dart`、`overlay_motion.dart`、`overlay_presentation.dart`，见 [ADR-0005](decisions/0005-core-domain-layer-migration.md)）。

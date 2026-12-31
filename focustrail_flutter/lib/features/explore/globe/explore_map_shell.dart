@@ -4,7 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:flutter/gestures.dart'
     show PointerScrollEvent, PointerSignalEvent;
-import 'package:flutter/scheduler.dart' show Ticker;
+import 'package:flutter/scheduler.dart' show SchedulerPhase, Ticker;
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:kubai_icons/kubai_icons.dart';
 
@@ -26,12 +26,14 @@ import 'globe_controller.dart';
 import 'globe_dissolve.dart';
 import 'globe_env_probe.dart';
 import 'globe_env_profile.dart';
+import 'globe_labels.dart';
 import 'globe_pixel_budget.dart';
 import 'globe_projection.dart';
 import 'globe_scene_engine_view.dart';
-import 'globe_skeleton.dart' show GlobeLoadingPhase;
+import 'globe_skeleton.dart' show GlobeLoadingPhase, GlobeSkeleton;
 import 'globe_texture_tier.dart';
 import 'globe_transition.dart';
+import 'globe_webview.dart';
 
 part 'explore_map_shell_widgets.dart';
 
@@ -158,6 +160,16 @@ class _ExploreMapShellState extends State<ExploreMapShell>
 
   bool _globeReady = false;
 
+  /// 开发期 Flutter Web 预览：用 iframe 嵌入参考地球（默认开启，仅 debug web）。
+  /// iframe 超时/报错时置 false，回退 Flutter 原生地球。
+  bool _useWebView = kExploreGlobeWebViewEnabled;
+  int _webResetSeq = 0;
+  int _webRestoreSeq = 0;
+  GlobeWebViewReset? _webReset;
+  GlobeWebViewRestore? _webRestore;
+
+  bool get _webViewActive => _useWebView && kExploreGlobeWebViewEnabled;
+
   /// 首帧是否真的出图（`flutter_scene` 走 `onFirstFrame`）。未呈现前
   /// 不挂 Pin/标签，否则卡片会浮在黑屏上。
   bool _globePresented = false;
@@ -269,6 +281,8 @@ class _ExploreMapShellState extends State<ExploreMapShell>
   /// 无 WebGL2 直接 2D（复用既有退化形态）；软件渲染压 DPR 上限到 1 并
   /// 钉住 low 纹理档；不新增视觉分支。
   void _resolveEnvironment() {
+    // WebView 预览直接承载参考地球，不套用原生引擎的软件渲染/无 WebGL2 退化。
+    if (_webViewActive) return;
     if (!kExploreGlobeEnvProbe) return;
     final GlobeEnvironmentProfile profile = probeGlobeEnvironment();
     _envFallback = resolveGlobeEnvFallback(profile);
@@ -522,6 +536,11 @@ class _ExploreMapShellState extends State<ExploreMapShell>
     if (!_autoRotate) return;
     _autoRotate = false;
     _globe.autoRotate = false;
+    if (_webViewActive &&
+        mounted &&
+        WidgetsBinding.instance.schedulerPhase == SchedulerPhase.idle) {
+      setState(() {});
+    }
   }
 
   void _onGlobeChanged() {
@@ -666,6 +685,15 @@ class _ExploreMapShellState extends State<ExploreMapShell>
     setState(() {
       _stage = GlobeStage.globe;
       _globeEnteredAt = DateTime.now();
+      if (_webViewActive) {
+        _webRestoreSeq += 1;
+        _webRestore = GlobeWebViewRestore(
+          lat: snapshot.lat,
+          lon: snapshot.lng,
+          zoomMl: snapshot.zoom,
+          token: _webRestoreSeq,
+        );
+      }
     });
     _probeStartRecording();
     _fadeTo(1);
@@ -726,6 +754,25 @@ class _ExploreMapShellState extends State<ExploreMapShell>
     _autoRotate = !_reduceMotion;
     _globe.autoRotate = _autoRotate;
     _userInteracted = false;
+    if (_webViewActive && mounted) {
+      final GlobeTransitionModel target =
+          (model ??
+                  const GlobeTransitionModel(
+                    viewportHeight: 700,
+                    lat: CinematicGlobeTokens.cameraLat,
+                  ))
+              .copyWithLat(CinematicGlobeTokens.cameraLat);
+      _webResetSeq += 1;
+      _webReset = GlobeWebViewReset(
+        lat: CinematicGlobeTokens.cameraLat,
+        lon: CinematicGlobeTokens.cameraLon,
+        zoomMl: target.zoomForDistance(
+          model?.initialDistance ?? CinematicGlobeTokens.cameraDistance,
+        ),
+        token: _webResetSeq,
+      );
+      setState(() {});
+    }
   }
 
   void _handleResetGlobal() {
@@ -857,6 +904,9 @@ class _ExploreMapShellState extends State<ExploreMapShell>
                     animation: _fade,
                     builder: (BuildContext context, Widget? child) {
                       final double opacity = _fade.value;
+                      if (_webViewActive) {
+                        return _buildWebViewGlobe(l10n: l10n, opacity: opacity);
+                      }
                       return Listener(
                         onPointerDown: (_) => _handleGlobePointerDown(),
                         onPointerUp: (_) => _handleGlobePointerUp(),
@@ -936,6 +986,129 @@ class _ExploreMapShellState extends State<ExploreMapShell>
     );
   }
 
+  /// 开发期 Web 预览：参考地球 iframe + Flutter 标签/骨架覆盖层。
+  ///
+  /// iframe 自己处理拖拽/缩放/自动旋转，相机位姿经 postMessage 回传给
+  /// `_globe`，标签/Pin/2D 交接沿用既有状态机；iframe 不可用时回退原生地球。
+  Widget _buildWebViewGlobe({
+    required AppLocalizations l10n,
+    required double opacity,
+  }) {
+    final bool visible = opacity > 0.001;
+    return Stack(
+      fit: StackFit.expand,
+      children: <Widget>[
+        GlobeWebView(
+          opacity: opacity,
+          visible: visible,
+          paused: !widget.active || _paused || !visible,
+          interactive: _globeOwnsGestures && opacity > 0.5,
+          autoRotate: _autoRotate,
+          reset: _webReset,
+          restorePose: _webRestore,
+          onReady: _handleWebViewReady,
+          onPose: _handleWebViewPose,
+          onPreload2D: _handleWebViewPreload2D,
+          onEnter2D: _handleWebViewEnter2D,
+          onUserInteract: _pauseAutoRotate,
+          onFallback: _handleWebViewFallback,
+        ),
+        if (_globePresented && visible)
+          GlobeLabelLayer(
+            controller: _globe,
+            labels: _labelTexts(l10n),
+            opacity: opacity,
+          ),
+        if (!_globePresented && visible)
+          Opacity(
+            opacity: opacity.clamp(0.0, 1.0),
+            child: ColoredBox(
+              color: const Color(0xFF040811),
+              child: GlobeSkeleton(label: l10n.exploreGlobeLoadingPreparing),
+            ),
+          ),
+      ],
+    );
+  }
+
+  void _handleWebViewReady() {
+    if (!mounted || !_webViewActive) return;
+    _loadedMs ??= DateTime.now().difference(_bootedAt).inMicroseconds / 1000.0;
+    final GlobeTransitionModel? model = _model;
+    final GlobeCamera camera = _globe.camera;
+    setState(() {
+      _globeReady = true;
+      _globePresented = true;
+      if (model != null) {
+        _webRestoreSeq += 1;
+        _webRestore = GlobeWebViewRestore(
+          lat: camera.lat,
+          lon: camera.lon,
+          zoomMl: model.zoomForDistance(camera.distance),
+          token: _webRestoreSeq,
+        );
+      }
+    });
+    _publishProbe(event: 'globeLoaded', force: true);
+    _publishProbe(event: 'globeFirstFrame', force: true);
+    if (model == null || _stage != GlobeStage.flat) return;
+    if (_mapSnapshot.zoom <= model.globeEnterZoom) {
+      _enterGlobe(_mapSnapshot, model);
+    }
+  }
+
+  void _handleWebViewPose(GlobeWebViewPose pose) {
+    if (!mounted || !_webViewActive) return;
+    final GlobeTransitionModel? base = _model;
+    if (base == null) return;
+    final GlobeTransitionModel model = base.copyWithLat(pose.lat);
+    _globe.setPose(
+      lat: pose.lat,
+      lon: pose.lon,
+      distance: model.distanceForZoom(pose.zoomMl),
+    );
+  }
+
+  void _handleWebViewPreload2D(GlobeWebViewPose pose) {
+    if (!mounted || !_webViewActive || _stage != GlobeStage.globe) return;
+    final GlobeTransitionModel? base = _model;
+    if (base == null) return;
+    final GlobeTransitionModel model = base.copyWithLat(pose.lat);
+    _globe.setPose(
+      lat: pose.lat,
+      lon: pose.lon,
+      distance: model.distanceForZoom(pose.zoomMl),
+    );
+    _mountMap(model, pose.zoomMl);
+  }
+
+  void _handleWebViewEnter2D(GlobeWebViewPose pose) {
+    if (!mounted || !_webViewActive || _stage != GlobeStage.globe) return;
+    final GlobeTransitionModel? base = _model;
+    if (base == null) return;
+    final GlobeTransitionModel model = base.copyWithLat(pose.lat);
+    _globe.setPose(
+      lat: pose.lat,
+      lon: pose.lon,
+      distance: model.distanceForZoom(pose.zoomMl),
+    );
+    _mountMap(model, pose.zoomMl);
+    _returnToFlat(force: true);
+  }
+
+  void _handleWebViewFallback() {
+    if (!mounted || !_useWebView) return;
+    // i18n-ignore: 调试日志
+    debugPrint('[explore-globe] WebView 预览不可用，回退原生地球');
+    setState(() {
+      _useWebView = false;
+      _globeReady = false;
+      _globePresented = false;
+      _webReset = null;
+      _webRestore = null;
+    });
+  }
+
   void _handleGlobeLoaded() {
     if (!mounted) return;
     _loadedMs ??= DateTime.now().difference(_bootedAt).inMicroseconds / 1000.0;
@@ -1001,6 +1174,7 @@ class _ExploreMapShellState extends State<ExploreMapShell>
   /// 换档会重建引擎（同进程 `scene3d` 管线缓存复用），骨架重新盖住并等
   /// 新引擎首帧后恢复 Pin/标签。
   void _trackViewportForTier(Size size, double dpr) {
+    if (_webViewActive) return;
     final Size? seen = _tierSeenViewport;
     if (seen == null) {
       _tierSeenViewport = size;
