@@ -1,0 +1,75 @@
+name: Globe Perf Gate
+
+# 探索页 3D 地球性能门禁（docs/explore-globe-performance-first-principles-plan.md Phase 4）：
+# nightly + 手动触发。托管 runner 没有真实 GPU（ANGLE/WARP 软件光栅），帧时间与基线机
+# （Vega 8 / HeadlessChrome 159）不可比，所以默认 `--advisory`：记录趋势与硬错误（构建失败、
+# 地球没出图、指标缺失）；在带 GPU 的自托管 runner 上手动触发并勾选 strict 才按阈值失败。
+# 本地/基线机严格门禁：node tools/globe-perf-gate.mjs --run（见 tools/README.md §3）。
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+    inputs:
+      strict:
+        description: '按基线阈值判定失败（仅在有 GPU 的 runner 上有意义）'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: globe-perf-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  globe-perf:
+    name: Globe perf gate (POC release)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: focustrail_flutter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.9
+          channel: stable
+          cache: true
+      - name: Assert Flutter version
+        shell: pwsh
+        run: |
+          $v = flutter --version
+          if (-not ($v -match 'Flutter 3\.47\.9')) { Write-Error 'Expected Flutter 3.47.9'; exit 1 }
+          $v
+      - name: Pub get
+        run: flutter pub get
+      - name: Build POC web release
+        run: flutter build web --release --no-tree-shake-icons -t lib/dev/globe_scene_poc_main.dart
+      - name: Install benchmark deps
+        working-directory: .
+        run: npm ci
+      - name: Run globe perf gate
+        working-directory: .
+        shell: pwsh
+        run: |
+          $strict = '${{ inputs.strict }}' -eq 'true'
+          $gateArgs = @('tools/globe-perf-gate.mjs', '--run',
+            '--out', 'docs/globe-baseline/b7/perf/ci-gate-report.json')
+          if (-not $strict) { $gateArgs += '--advisory' }
+          node @gateArgs
+      - name: Upload gate results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: globe-perf-gate
+          path: |
+            docs/globe-baseline/b7/perf/ci-gate-report.json
+            docs/globe-baseline/b7/perf/gate-coldstart.json
+            docs/globe-baseline/b7/perf/gate-interaction.json
+          if-no-files-found: ignore

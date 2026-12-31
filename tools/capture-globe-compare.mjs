@@ -118,7 +118,7 @@ try {
       const info = await page.evaluate(() => ({
         canvas: Array.from(document.querySelectorAll('canvas')).map((c) => ({ w: c.width, h: c.height })),
         globeAssets: performance.getEntriesByType('resource')
-          .filter((e) => e.name.includes('assets/globe/') || e.name.includes('.frag'))
+          .filter((e) => e.name.includes('assets/globe/'))
           .map((e) => e.name.split('/').slice(-2).join('/')),
       }));
       console.log(JSON.stringify({ frame: `${stateName}_${vp.tag}`, url, file, info }));

@@ -35,6 +35,13 @@ const viewportNames = getArg('viewports', 'desktop_1440x900,mobile_390x844')
   .split(',')
   .map((s) => s.trim())
   .filter(Boolean);
+const variantNames = getArg(
+  'variants',
+  'default,noPost,noBloom,noVignette,noB3,noClouds,noAurora',
+)
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
 const VIEWPORTS = {
   desktop_1440x900: { tag: 'desktop_1440x900', width: 1440, height: 900, isMobile: false },
   mobile_390x844: { tag: 'mobile_390x844', width: 390, height: 844, isMobile: true },
@@ -96,6 +103,9 @@ async function openPage(url) {
         if (match) firstFrameMs = Number(match[1]);
       }
       if (text.includes('setup error')) setupError = text;
+    }
+    if (text.includes('flutter_scene') || text.includes('FLUTTER_SCENE')) {
+      console.log('[profile]', text);
     }
     if (m.type() === 'error') console.error('[browser]', text);
   });
@@ -206,14 +216,35 @@ try {
     );
   }
 
-  const variants = {
+  // B6：逐项关层，用来把帧时间尖峰归因到具体 pass/图层。
+  const ALL_VARIANTS = {
     default: {},
+    noPost: { bloom: 0, vignette: 0 },
+    noBloom: { bloom: 0 },
+    noVignette: { vignette: 0 },
     noB3: { stars: 0, meteors: 0, borders: 0, rings: 0, dust: 0 },
+    noClouds: { clouds: 0 },
+    noAurora: { aurora: 0 },
+    noSpace: { space: 0 },
   };
+  const variants = {};
+  for (const name of variantNames) {
+    if (!ALL_VARIANTS[name]) {
+      console.error(`unknown variant: ${name}`);
+      process.exit(2);
+    }
+    variants[name] = ALL_VARIANTS[name];
+  }
 
   for (const vpName of viewportNames) {
     const vp = VIEWPORTS[vpName];
     await page.setViewport({ ...vp, deviceScaleFactor: 1 });
+    // 移动视口仿真会触发 Chrome 重载页面，`window.__globePoc` 会重建；
+    // 这里等它重新就绪再切状态（与 capture-globe-batch 同口径）。
+    await page.waitForFunction(
+      () => window.__globePoc && window.__globePoc.ready === true,
+      { timeout: 180000, polling: 250 },
+    );
     const entry = {
       viewport: vp,
       readyMs,
