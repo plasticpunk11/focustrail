@@ -73,7 +73,7 @@ flutter gen-l10n
 
 ## Web 与地图
 
-- 开发预览走 Flutter web：`tool\use-flutter.cmd run -d chrome`。
+- 开发预览走 Flutter web：`node tool/web_preview.mjs`（自动构建 `tools/globe-webview` 预览包再启动）或 `tool\use-flutter.cmd run -d chrome`。Flutter Web debug 预览下探索页地球默认用 iframe 嵌入参考地球（`web/globe_webview/` 为 gitignore 构建产物，`--dart-define=EXPLORE_GLOBE_WEBVIEW=false` 关闭并回原生；决策见 `docs/decisions/0014-dev-web-preview-globe-webview.md`，不影响 ADR-0004 的原生地图栈约定）。
 - 仓库根 `web/`（Next.js）在 Flutter v1 冻结前**只跟随数据并保持可构建，不新增功能**；移植时按 `docs/page-transition-motion-design.md` 对拍。数据映射与漂移见 `docs/contracts/web-data-sync.md`；决策见 `docs/decisions/0003-web-frozen-data-only.md`。
 - 地图统一走原生 `TrailMap`（`focustrail_flutter/lib/shared/map/trail_map.dart`），探索页与专注页共用同一引擎。原「3D 单一真源 `assets/webview/focus_map.html`」约定已作废：WebView 真 3D 栈（`focus_terrain_webview*.dart`、`assets/webview/`、桥接协议）于 2026-12-21 整体下线，不要在 Next.js 另写第三套实现。方案依据见 `docs/focus-session-map-visual-redesign.md`；参数契约见 `docs/contracts/trail-map.md`；决策见 `docs/decisions/0004-trailmap-native-only.md`。
 - 预览盲区：`providers_web` 为内存态、不持久化；持久化/迁移类改动需要真机或集成测试验证。

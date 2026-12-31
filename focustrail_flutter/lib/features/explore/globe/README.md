@@ -15,11 +15,19 @@
 - 3D↔2D 交接：`globe_transition.dart`（`GlobeStage`、`handoffZoom`、回滞）、`globe_dissolve.dart`（预演带）、`explore_map_shell.dart`（产品入口状态机）。
 - 对拍/QA：独立入口 `lib/dev/globe_scene_poc_main.dart`、`globe_poc_bridge*.dart`、`a7_probe*.dart`（`A7_PROBE=true` 时写 `window.__a7`，否则空实现）。
 
+## 开发期 Flutter Web 预览：地球 WebView（iframe）
+
+- 仅 **Flutter Web debug**（`kIsWeb && kDebugMode`，`--dart-define=EXPLORE_GLOBE_WEBVIEW` 默认开）生效：`ExploreMapShell` 用 `GlobeWebView`（`globe_webview*.dart`，`HtmlElementView` + `<iframe>`）替换 `GlobeSceneEngineView`，iframe 加载 `tools/globe-webview` 构建出的参考地球（`web/globe_webview/index.html`）。
+- 预览只替换地球渲染：参考地球自己处理拖拽/缩放/自动旋转/双击；位姿经 `postMessage`（`globe_webview_protocol.dart`，`ready`/`pose`/`preload2d`/`enter2d`/`userInteract`）回传给 `GlobeController`，Flutter 的 `GlobeLabelLayer`、`_GlobePinLayer`、复位按钮与 2D `TrailMap` 交接保持原逻辑；壳层回发 `pause`/`autoRotate`/`reset`/`restore`。
+- iframe 10 s 未 `ready` 或报错 → 自动回退原生 `GlobeSceneEngineView`；预览启用时跳过原生环境探测（软件渲染/无 WebGL2 退化）。移动端/release/profile/测试恒走原生地球。
+- 启动：`node tool/web_preview.mjs`（先构建 `tools/globe-webview` 再 `flutter run -d chrome`）；或已构建后直接 `tool\use-flutter.cmd run -d chrome`。调试 embed 用 `--dart-define=EXPLORE_GLOBE_WEBVIEW_URL=http://127.0.0.1:3110/`；关闭预览用 `--dart-define=EXPLORE_GLOBE_WEBVIEW=false`。
+- 非职责：不是产品地图栈（ADR-0004 不变），不进入上线网页版方案；后续 React Web 版另行实施。决策见 [ADR-0014](../../../../../docs/decisions/0014-dev-web-preview-globe-webview.md)。
+
 ## 非职责
 
 - 不是独立路由；不服务专注页（专注页用 `shared/map/trail_map.dart` 的 `focus` 模式）。
 - 不直接使用 `maplibre_gl`；2D 地图统一走 `TrailMap`。
-- 不承载 WebView 3D 栈（已下线，见 ADR-0004）；不新增第三套地图实现。
+- 不承载产品 WebView 3D 栈（已下线，见 ADR-0004）；不新增第三套地图实现。开发期 Flutter Web 预览的参考地球 iframe 见上节（ADR-0014）。
 - 场景材质统一走 `assets/globe/materials/*.fmat`。
 - 不直接访问 drift/repository；不 import 其他 feature。
 

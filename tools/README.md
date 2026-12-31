@@ -98,6 +98,7 @@
 
 ## 7. 子项目与 Flutter 侧工具
 
+- `tools/globe-webview/`：开发期 Flutter Web 预览用的参考地球 iframe 包（参考项目地球子集 vendored，`npm run build` 输出到 `focustrail_flutter/web/globe_webview/`，已 gitignore；见其 README 与 ADR-0014）。
 - `tools/scene-renderer/`：**占位子项目**（仅保留 `package.json` 与依赖声明，暂无源码与测试；见其 README）。
 - `focustrail_flutter/tool/`：`run_gates.mjs`（门禁）、`check_layers.dart`（分层）、`check_coverage.mjs`（覆盖率 ratchet）、`fn_scan.dart`（函数规模扫描）、`i18n.dart`（i18n 校验/伪语言）、`measure_dx.mjs`（DX 基线）。
 - `focustrail_flutter/tools/`：`storybook_style.mjs` / `port_storybook_style.mjs` / `check_storybook_style.mjs`（样式）、`bake_journal_stickers.mjs`、`bake_globe_stars.py`、`gen_journal_golden.mjs`、`journal_trip_sample.dart`。
