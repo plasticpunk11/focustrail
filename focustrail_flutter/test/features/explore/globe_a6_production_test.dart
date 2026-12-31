@@ -4,21 +4,21 @@ import 'package:flutter/foundation.dart' show TargetPlatform;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/features/explore/globe/globe_controller.dart';
 import 'package:focustrail_flutter/features/explore/globe/globe_labels.dart';
-import 'package:focustrail_flutter/features/explore/globe/globe_renderer.dart';
+import 'package:focustrail_flutter/features/explore/globe/globe_texture_tier.dart';
 import 'package:focustrail_flutter/features/explore/globe/globe_transition.dart';
 
 /// A6 生产化与多端门禁：无 GPU 可跑的分档 / 内存 / 标签 / 状态机单元，
-/// 以及探索页地球外壳 flat 态 golden（shader 视觉由 Web 同参截图覆盖，不进 golden）。
+/// 以及探索页地球外壳 flat 态 golden（`flutter_scene` 视觉由 Web 同参截图覆盖，不进 golden）。
 void main() {
   group('A6 纹理分档与内存预算', () {
     test('低配 ≤ 40 MiB，中配 ≤ 40 MiB，高配高于中配', () {
-      final double low = GlobeRenderer.computeTextureMemoryMiB(
+      final double low = GlobeTextureTiers.computeTextureMemoryMiB(
         GlobeTextureTier.low,
       );
-      final double medium = GlobeRenderer.computeTextureMemoryMiB(
+      final double medium = GlobeTextureTiers.computeTextureMemoryMiB(
         GlobeTextureTier.medium,
       );
-      final double high = GlobeRenderer.computeTextureMemoryMiB(
+      final double high = GlobeTextureTiers.computeTextureMemoryMiB(
         GlobeTextureTier.high,
       );
       expect(low, lessThanOrEqualTo(40));
@@ -29,24 +29,24 @@ void main() {
 
     test('分档规则：桌面大屏高配、移动小屏低配、其余中配', () {
       expect(
-        GlobeRenderer.resolveTier(desktop: true, physicalShortSide: 800),
+        GlobeTextureTiers.resolveTier(desktop: true, physicalShortSide: 800),
         GlobeTextureTier.high,
       );
       expect(
-        GlobeRenderer.resolveTier(desktop: true, physicalShortSide: 500),
+        GlobeTextureTiers.resolveTier(desktop: true, physicalShortSide: 500),
         GlobeTextureTier.medium,
       );
       expect(
-        GlobeRenderer.resolveTier(desktop: false, physicalShortSide: 600),
+        GlobeTextureTiers.resolveTier(desktop: false, physicalShortSide: 600),
         GlobeTextureTier.low,
       );
       expect(
-        GlobeRenderer.resolveTier(desktop: false, physicalShortSide: 900),
+        GlobeTextureTiers.resolveTier(desktop: false, physicalShortSide: 900),
         GlobeTextureTier.medium,
       );
       // 强制档覆盖设备探测。
       expect(
-        GlobeRenderer.resolveTier(
+        GlobeTextureTiers.resolveTier(
           desktop: true,
           physicalShortSide: 300,
           override: GlobeTextureTier.high,
@@ -56,20 +56,30 @@ void main() {
     });
 
     test('A7 修正：按视口/DPR 选档，Web 不再一律当桌面', () {
-      // 桌面浏览器（1440×900、DPR1）：横向大视口 → high。
+      // 桌面浏览器（1440×900、DPR1）：B6 起 Web 封顶 medium，
+      // 避免为预览端首屏多传 4K day/night（约 8 MB）。
       expect(
-        GlobeRenderer.resolveTierForViewport(
+        GlobeTextureTiers.resolveTierForViewport(
           logicalSize: const Size(1440, 900),
           devicePixelRatio: 1,
           platform: TargetPlatform.windows,
           isWeb: true,
+        ),
+        GlobeTextureTier.medium,
+      );
+      // 同一视口的原生桌面仍走高配 4K。
+      expect(
+        GlobeTextureTiers.resolveTierForViewport(
+          logicalSize: const Size(1440, 900),
+          devicePixelRatio: 1,
+          platform: TargetPlatform.windows,
         ),
         GlobeTextureTier.high,
       );
       // 移动浏览器（390×844、DPR3）：物理短边 1170，但平台是 android，
       // 不能因为 kIsWeb 就升到 105 MiB 的 high。
       expect(
-        GlobeRenderer.resolveTierForViewport(
+        GlobeTextureTiers.resolveTierForViewport(
           logicalSize: const Size(390, 844),
           devicePixelRatio: 3,
           platform: TargetPlatform.android,
@@ -79,7 +89,7 @@ void main() {
       );
       // 桌面小窗口（900×600、DPR1）：物理长边不足 1280 → medium。
       expect(
-        GlobeRenderer.resolveTierForViewport(
+        GlobeTextureTiers.resolveTierForViewport(
           logicalSize: const Size(900, 600),
           devicePixelRatio: 1,
           platform: TargetPlatform.windows,
@@ -88,7 +98,7 @@ void main() {
       );
       // 极窄窗口 → low。
       expect(
-        GlobeRenderer.resolveTierForViewport(
+        GlobeTextureTiers.resolveTierForViewport(
           logicalSize: const Size(420, 380),
           devicePixelRatio: 1,
           platform: TargetPlatform.windows,
@@ -97,7 +107,7 @@ void main() {
       );
       // 强制档优先。
       expect(
-        GlobeRenderer.resolveTierForViewport(
+        GlobeTextureTiers.resolveTierForViewport(
           logicalSize: const Size(390, 844),
           devicePixelRatio: 3,
           platform: TargetPlatform.android,
@@ -108,9 +118,12 @@ void main() {
     });
 
     test('day 贴图宽度与档位一致（交接清晰度输入）', () {
-      expect(GlobeRenderer.dayTextureWidthFor(GlobeTextureTier.high), 4096);
-      expect(GlobeRenderer.dayTextureWidthFor(GlobeTextureTier.medium), 2048);
-      expect(GlobeRenderer.dayTextureWidthFor(GlobeTextureTier.low), 1024);
+      expect(GlobeTextureTiers.dayTextureWidthFor(GlobeTextureTier.high), 4096);
+      expect(
+        GlobeTextureTiers.dayTextureWidthFor(GlobeTextureTier.medium),
+        2048,
+      );
+      expect(GlobeTextureTiers.dayTextureWidthFor(GlobeTextureTier.low), 1024);
     });
   });
 

@@ -4,7 +4,7 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/features/explore/globe/globe_controller.dart';
 import 'package:focustrail_flutter/features/explore/globe/globe_projection.dart';
-import 'package:focustrail_flutter/features/explore/globe/globe_renderer.dart';
+import 'package:focustrail_flutter/features/explore/globe/globe_texture_tier.dart';
 
 void main() {
   const GlobeCamera camera = GlobeCamera();
@@ -75,19 +75,19 @@ void main() {
   group('A1 纹理分档', () {
     test('桌面大屏走高配 4K，移动/小屏走中配 2K', () {
       expect(
-        GlobeRenderer.resolveTier(desktop: true, physicalShortSide: 900),
+        GlobeTextureTiers.resolveTier(desktop: true, physicalShortSide: 900),
         GlobeTextureTier.high,
       );
       expect(
-        GlobeRenderer.resolveTier(desktop: true, physicalShortSide: 699),
+        GlobeTextureTiers.resolveTier(desktop: true, physicalShortSide: 699),
         GlobeTextureTier.medium,
       );
       expect(
-        GlobeRenderer.resolveTier(desktop: false, physicalShortSide: 1440),
+        GlobeTextureTiers.resolveTier(desktop: false, physicalShortSide: 1440),
         GlobeTextureTier.medium,
       );
       expect(
-        GlobeRenderer.resolveTier(
+        GlobeTextureTiers.resolveTier(
           desktop: true,
           physicalShortSide: 900,
           override: GlobeTextureTier.medium,

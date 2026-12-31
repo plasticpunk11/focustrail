@@ -53,13 +53,16 @@ void main() {
     });
 
     test('尘粒点精灵材质：软边圆盘 + 顶点色相位闪烁', () async {
-      // 参考 createKeplerianDustBelt 的 gl_PointCoord 语义由 BillboardGeometry
-      // 承载（顶点四边形 + 实例中心/尺寸/颜色），开普勒漂移在 Dart 侧计算。
+      // 参考 createKeplerianDustBelt 的 gl_PointSize 语义由实例化四边形 +
+      // 顶点阶段广告牌承载；B6 起开普勒漂移也在顶点阶段按 time 复算。
       final String src = await fmat('dust');
       expect(src, contains('render_order: 4'));
       expect(src, contains('smoothstep(0.5, 0.04, d)'));
       expect(src, contains('GetVertexColor()'));
-      expect(src, isNot(contains('instance_attributes')));
+      expect(src, contains('instance_attributes'));
+      expect(src, contains('name: seed'));
+      expect(src, contains('0.032 / pow(radius, 1.5)'));
+      expect(src, contains('instance_seed.w * 4.6 / depth'));
       expect(src, contains('* 0.26'));
     });
 
