@@ -135,6 +135,7 @@ RoamSession _roam({
   int durationMinutes = 30,
   List<RoamEncounter> encounters = const <RoamEncounter>[],
   String? sessionId,
+  String? routeSnapshotJson,
 }) => RoamSession(
   id: id,
   routeId: 'roam:$placeId:seed-a',
@@ -148,6 +149,7 @@ RoamSession _roam({
   timerMode: 'countdown',
   encounters: encounters,
   sessionId: sessionId,
+  routeSnapshotJson: routeSnapshotJson,
 );
 
 void main() {
@@ -260,6 +262,9 @@ void main() {
       expect(entry.weather, entry.moments.first.weather);
       expect(entry.visitOrdinal, 1);
       expect(entry.maxElevationM, isNotNull);
+      final Route route = catalog.requireRoute('wugongshan-classic');
+      expect(entry.track, route.coordinates);
+      expect(entry.trackTotalMeters, route.totalMeters);
     });
 
     test('配图去重：同图片段回退到 narratives 中首个未用过的可用图片', () {
@@ -318,6 +323,8 @@ void main() {
       expect(entry.moments, isEmpty);
       expect(entry.distanceM, 3000);
       expect(entry.durationMinutes, 30);
+      expect(entry.track, isEmpty);
+      expect(entry.trackTotalMeters, isNull);
     });
 
     test('跨午夜会话归属结束日（本地日历日）', () {
@@ -390,6 +397,36 @@ void main() {
       }
       expect(entry.excerpt, entry.opening);
       expect(entry.visitOrdinal, isNull);
+    });
+
+    test('漫游路线快照坐标进入日记轨迹', () {
+      final String snapshot = jsonEncode(<String, Object?>{
+        'id': 'roam:kyoto:seed-a',
+        'placeId': 'kyoto',
+        'seed': 'seed-a',
+        'targetM': 2600,
+        'coordinates': <Map<String, Object?>>[
+          <String, Object?>{'lat': 35.0, 'lng': 135.0, 'ele': 10},
+          <String, Object?>{'lat': 35.001, 'lng': 135.001, 'ele': 12},
+        ],
+        'distanceM': 2600,
+        'edgeIds': <String>[],
+        'nodeIds': <String>[],
+      });
+      final RoamSession session = _roam(
+        startedLocal: DateTime(2026, 12, 20, 16, 20),
+        endedLocal: DateTime(2026, 12, 20, 18, 5),
+        routeSnapshotJson: snapshot,
+      );
+      final DiaryEntry? entry = composer.composeRoam(
+        session,
+        copy: _roamCopy(),
+        place: roamCatalog.placeById('kyoto'),
+      );
+      expect(entry, isNotNull);
+      expect(entry!.track, hasLength(2));
+      expect(entry.track.first.lat, 35.0);
+      expect(entry.track.last.lng, 135.001);
     });
 
     test('路过超过 4 个不截断（正文只取 4 句，其余兜底）', () {

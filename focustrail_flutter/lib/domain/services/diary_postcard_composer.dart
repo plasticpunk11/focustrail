@@ -32,6 +32,8 @@ List<DiaryPostcard> composeDiaryPostcards(List<DiaryEntry> entries) {
               distanceM: entry.distanceM,
               category: encounter.category,
               atM: encounter.atM,
+              track: entry.track,
+              trackProgress: _encounterProgress(entry.distanceM, encounter.atM),
             ),
           );
         }
@@ -71,7 +73,21 @@ DiaryPostcard _tripPostcard(DiaryEntry entry) => DiaryPostcard(
   durationMinutes: entry.durationMinutes,
   distanceM: entry.distanceM,
   visitOrdinal: entry.visitOrdinal,
+  track: entry.track,
+  trackProgress: _tripProgress(entry),
 );
+
+double _tripProgress(DiaryEntry entry) {
+  if (entry.kind != DiaryKind.hike) return 1.0;
+  final double? total = entry.trackTotalMeters;
+  if (total == null || total <= 0 || entry.distanceM <= 0) return 1.0;
+  return (entry.distanceM / total).clamp(0.0, 1.0).toDouble();
+}
+
+double _encounterProgress(double totalMeters, double atM) {
+  if (totalMeters <= 0) return 1.0;
+  return (atM / totalMeters).clamp(0.0, 1.0).toDouble();
+}
 
 int _typeOrder(DiaryPostcardType type) =>
     type == DiaryPostcardType.encounter ? 0 : 1;

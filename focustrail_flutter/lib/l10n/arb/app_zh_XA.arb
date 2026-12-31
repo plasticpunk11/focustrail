@@ -1275,5 +1275,19 @@
   "journalPostcardStampTrip": "⟦行程·⟧",
   "journalPostcardStampPassBy": "⟦路过·⟧",
   "journalPostcardToLabel": "⟦Tó·⟧",
-  "journalPostcardToSelf": "⟦未来的自己··⟧"
+  "journalPostcardToSelf": "⟦未来的自己··⟧",
+  "journalPostcardPrevious": "⟦上一张·⟧",
+  "journalPostcardNext": "⟦下一张·⟧",
+  "journalPostcardQuote1": "⟦我比自己想象的更有力量。····⟧",
+  "journalPostcardQuote2": "⟦每一步都在靠近更好的自己。·····⟧",
+  "journalPostcardQuote3": "⟦我值得所有认真生活的回报。·····⟧",
+  "journalPostcardQuote4": "⟦今天的坚持，是明天的底气。·····⟧",
+  "journalPostcardQuote5": "⟦不必着急，我有自己的节奏。·····⟧",
+  "journalPostcardQuote6": "⟦我可以慢慢来，但不停下。····⟧",
+  "journalPostcardQuote7": "⟦所有的努力都会留下痕迹。····⟧",
+  "journalPostcardQuote8": "⟦我选择相信，明天会更好。····⟧",
+  "journalPostcardQuote9": "⟦此刻的我，已经足够好。····⟧",
+  "journalPostcardQuote10": "⟦把注意力放回自己身上。····⟧",
+  "journalPostcardQuote11": "⟦我有能力跨过眼前的坎。····⟧",
+  "journalPostcardQuote12": "⟦认真走过的路都算数。····⟧"
 }

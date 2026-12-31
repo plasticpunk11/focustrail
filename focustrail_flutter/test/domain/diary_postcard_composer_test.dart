@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/domain/models/diary.dart';
 import 'package:focustrail_flutter/domain/models/roam_graph.dart';
+import 'package:focustrail_flutter/domain/models/route.dart';
 import 'package:focustrail_flutter/domain/services/diary_postcard_composer.dart';
 
 DiaryEntry _hike({
@@ -12,6 +13,8 @@ DiaryEntry _hike({
   String coverImage = 'assets/images/cover.jpg',
   String excerpt = '第一段正文',
   int? visitOrdinal = 1,
+  List<LatLngPoint> track = const <LatLngPoint>[],
+  double? trackTotalMeters,
 }) => DiaryEntry(
   id: id,
   kind: DiaryKind.hike,
@@ -31,6 +34,8 @@ DiaryEntry _hike({
   distanceM: 4200,
   weather: '晴',
   visitOrdinal: visitOrdinal,
+  track: track,
+  trackTotalMeters: trackTotalMeters,
   moments: <DiaryMoment>[
     DiaryMoment(
       timeLabel: '09:00',
@@ -51,6 +56,7 @@ DiaryEntry _roam({
   List<DiaryEncounter> encounters = const <DiaryEncounter>[],
   String? opening = '从巷口出发。',
   String coverImage = 'assets/images/kyoto.jpg',
+  List<LatLngPoint> track = const <LatLngPoint>[],
 }) => DiaryEntry(
   id: id,
   kind: DiaryKind.roam,
@@ -72,6 +78,7 @@ DiaryEntry _roam({
   opening: opening,
   closing: '回到起点。',
   encounters: encounters,
+  track: track,
 );
 
 DiaryEncounter _enc(String poiId, {double atM = 100}) => DiaryEncounter(
@@ -110,6 +117,50 @@ void main() {
     expect(card.durationMinutes, 30);
     expect(card.distanceM, 4200);
     expect(card.category, isNull);
+  });
+
+  test('轨迹与进度：行程卡按本次里程 / 路线总里程，路过卡按 atM / 总里程', () {
+    const List<LatLngPoint> track = <LatLngPoint>[
+      LatLngPoint(lat: 27.0, lng: 114.0, ele: 100),
+      LatLngPoint(lat: 27.01, lng: 114.01, ele: 200),
+    ];
+    final DiaryPostcard hike = composeDiaryPostcards(<DiaryEntry>[
+      _hike(
+        id: 'diary-t1',
+        endedAt: day1,
+        track: track,
+        trackTotalMeters: 8400,
+      ),
+    ]).single;
+    expect(hike.track, track);
+    expect(hike.trackProgress, closeTo(0.5, 1e-9));
+
+    final DiaryPostcard fallback = composeDiaryPostcards(<DiaryEntry>[
+      _hike(id: 'diary-t2', endedAt: day1),
+    ]).single;
+    expect(fallback.track, isEmpty);
+    expect(fallback.trackProgress, 1.0);
+
+    final List<DiaryPostcard> roam = composeDiaryPostcards(<DiaryEntry>[
+      _roam(
+        id: 'diary-r3',
+        endedAt: day1,
+        track: track,
+        encounters: <DiaryEncounter>[
+          _enc('p0', atM: 100),
+          _enc('p1', atM: 1950),
+        ],
+      ),
+    ]);
+    expect(roam.first.track, track);
+    expect(roam.first.trackProgress, closeTo(100 / 2600, 1e-9));
+    expect(roam.last.trackProgress, closeTo(1950 / 2600, 1e-9));
+
+    final DiaryPostcard roamTrip = composeDiaryPostcards(<DiaryEntry>[
+      _roam(id: 'diary-r4', endedAt: day1, track: track),
+    ]).single;
+    expect(roamTrip.track, track);
+    expect(roamTrip.trackProgress, 1.0);
   });
 
   test('徒步第 2 次来保留 visitOrdinal；第 1 次为 1', () {

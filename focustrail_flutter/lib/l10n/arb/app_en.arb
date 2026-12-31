@@ -1389,5 +1389,19 @@
   "journalPostcardStampTrip": "Trip",
   "journalPostcardStampPassBy": "Pass-by",
   "journalPostcardToLabel": "To",
-  "journalPostcardToSelf": "Future me"
+  "journalPostcardToSelf": "Future me",
+  "journalPostcardPrevious": "Previous postcard",
+  "journalPostcardNext": "Next postcard",
+  "journalPostcardQuote1": "I am stronger than I think.",
+  "journalPostcardQuote2": "Every step brings me closer to who I am becoming.",
+  "journalPostcardQuote3": "I deserve the rewards of a life lived fully.",
+  "journalPostcardQuote4": "Today's persistence is tomorrow's confidence.",
+  "journalPostcardQuote5": "I move at my own pace, and that is enough.",
+  "journalPostcardQuote6": "I can go slowly, as long as I keep going.",
+  "journalPostcardQuote7": "Every effort leaves its mark.",
+  "journalPostcardQuote8": "I choose to believe tomorrow will be kinder.",
+  "journalPostcardQuote9": "Who I am right now is already enough.",
+  "journalPostcardQuote10": "I bring my attention back to myself.",
+  "journalPostcardQuote11": "I have what it takes to get through this.",
+  "journalPostcardQuote12": "Every honest step counts."
 }

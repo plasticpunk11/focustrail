@@ -11,13 +11,13 @@ import '../../../../core/widgets/app_icon_button.dart';
 import '../../../../core/widgets/app_page.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/app_spinner.dart';
-import '../../../../core/widgets/inverted_image.dart';
 import '../../../../data/providers.dart';
 import '../../../../domain/models/diary.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../shared/overlay/overlay_controller.dart';
 import '../../controller/diary_providers.dart';
 import '../diary/diary_l10n.dart';
+import 'postcard_paper.dart';
 
 /// 明信片详情：正面 / 背面 3:2 翻面（减弱动效下不做 3D 旋转，直接切面）。
 ///
@@ -37,11 +37,13 @@ class PostcardDetailView extends ConsumerStatefulWidget {
 class _PostcardDetailViewState extends ConsumerState<PostcardDetailView>
     with SingleTickerProviderStateMixin {
   late final AnimationController _flip;
+  late String _currentId;
   bool _flipped = false;
 
   @override
   void initState() {
     super.initState();
+    _currentId = widget.postcardId;
     _flip = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 500),
@@ -49,9 +51,33 @@ class _PostcardDetailViewState extends ConsumerState<PostcardDetailView>
   }
 
   @override
+  void didUpdateWidget(covariant PostcardDetailView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.postcardId != widget.postcardId) {
+      _currentId = widget.postcardId;
+      _flipped = false;
+      _flip.value = 0;
+    }
+  }
+
+  @override
   void dispose() {
     _flip.dispose();
     super.dispose();
+  }
+
+  void _navigate(int delta) {
+    final List<DiaryPostcard> cards = ref.read(diaryBookProvider).postcards;
+    if (cards.length < 2) return;
+    final int index = cards.indexWhere((DiaryPostcard p) => p.id == _currentId);
+    if (index < 0) return;
+    final int next = (index + delta + cards.length) % cards.length;
+    if (next == index) return;
+    setState(() {
+      _currentId = cards[next].id;
+      _flipped = false;
+    });
+    _flip.value = 0;
   }
 
   void _toggle() {
@@ -85,7 +111,9 @@ class _PostcardDetailViewState extends ConsumerState<PostcardDetailView>
     final bool loading = ref.watch(diaryLoadingProvider);
     final Object? error = ref.watch(diaryErrorProvider);
     final DiaryBook book = ref.watch(diaryBookProvider);
-    final DiaryPostcard? postcard = book.postcardById(widget.postcardId);
+    final DiaryPostcard? postcard =
+        book.postcardById(_currentId) ?? book.postcardById(widget.postcardId);
+    final int cardCount = book.postcards.length;
 
     if (postcard == null) {
       return ColoredBox(
@@ -126,11 +154,15 @@ class _PostcardDetailViewState extends ConsumerState<PostcardDetailView>
                     padding: const EdgeInsets.fromLTRB(20, 10, 20, 24),
                     child: Column(
                       children: <Widget>[
-                        _PostcardFlip(
+                        _PostcardStage(
                           postcard: postcard,
                           flipped: _flipped,
                           flip: _flip,
                           onTap: _toggle,
+                          onPrevious: cardCount > 1
+                              ? () => _navigate(-1)
+                              : null,
+                          onNext: cardCount > 1 ? () => _navigate(1) : null,
                           tokens: tokens,
                           l10n: l10n,
                         ),
@@ -236,6 +268,133 @@ class _PostcardHead extends StatelessWidget {
   }
 }
 
+class _PostcardStage extends StatelessWidget {
+  const _PostcardStage({
+    required this.postcard,
+    required this.flipped,
+    required this.flip,
+    required this.onTap,
+    required this.onPrevious,
+    required this.onNext,
+    required this.tokens,
+    required this.l10n,
+  });
+
+  final DiaryPostcard postcard;
+  final bool flipped;
+  final AnimationController flip;
+  final VoidCallback onTap;
+  final VoidCallback? onPrevious;
+  final VoidCallback? onNext;
+  final DesignTokens tokens;
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 330),
+      child: Stack(
+        alignment: Alignment.center,
+        clipBehavior: Clip.none,
+        children: <Widget>[
+          _PostcardFlip(
+            postcard: postcard,
+            flipped: flipped,
+            flip: flip,
+            onTap: onTap,
+            tokens: tokens,
+            l10n: l10n,
+          ),
+          if (!flipped && onPrevious != null)
+            Positioned(
+              left: -20,
+              top: 0,
+              bottom: 0,
+              child: Center(
+                child: _PostcardNavButton(
+                  key: const ValueKey<String>('postcard-prev'),
+                  icon: const KubaiLineIcon(
+                    KubaiLineIcons.chevronLeft,
+                    size: 18,
+                    color: PostcardPalette.arrowInk,
+                    strokeWidth: 2,
+                  ),
+                  label: l10n.journalPostcardPrevious,
+                  onTap: onPrevious!,
+                ),
+              ),
+            ),
+          if (!flipped && onNext != null)
+            Positioned(
+              right: -20,
+              top: 0,
+              bottom: 0,
+              child: Center(
+                child: _PostcardNavButton(
+                  key: const ValueKey<String>('postcard-next'),
+                  icon: const KubaiLineIcon(
+                    KubaiLineIcons.chevronRight,
+                    size: 18,
+                    color: PostcardPalette.arrowInk,
+                    strokeWidth: 2,
+                  ),
+                  label: l10n.journalPostcardNext,
+                  onTap: onNext!,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PostcardNavButton extends StatelessWidget {
+  const _PostcardNavButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final Widget icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return AppPressable(
+      onTap: onTap,
+      pressedScale: 0.94,
+      semanticsLabel: label,
+      excludeChildSemantics: true,
+      child: Container(
+        width: 44,
+        height: 44,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: PostcardPalette.arrowBg,
+          shape: BoxShape.circle,
+          border: Border.all(color: PostcardPalette.arrowBorder, width: 1),
+          boxShadow: const <BoxShadow>[
+            BoxShadow(
+              color: Color(0x1A2A241E),
+              blurRadius: 12,
+              offset: Offset(0, 4),
+            ),
+            BoxShadow(
+              color: Color(0x0F2A241E),
+              blurRadius: 2,
+              offset: Offset(0, 1),
+            ),
+          ],
+        ),
+        child: icon,
+      ),
+    );
+  }
+}
+
 /// 3:2 卡片翻面：`rotateY` 0 → π，前后两面按 `backface` 显隐。
 class _PostcardFlip extends StatelessWidget {
   const _PostcardFlip({
@@ -277,11 +436,7 @@ class _PostcardFlip extends StatelessWidget {
                           tokens: tokens,
                           l10n: l10n,
                         )
-                      : _FrontFace(
-                          postcard: postcard,
-                          tokens: tokens,
-                          l10n: l10n,
-                        ))
+                      : _FrontFace(postcard: postcard, l10n: l10n))
                 : AnimatedBuilder(
                     animation: flip,
                     builder: (BuildContext context, Widget? child) {
@@ -303,11 +458,7 @@ class _PostcardFlip extends StatelessWidget {
                                   l10n: l10n,
                                 ),
                               )
-                            : _FrontFace(
-                                postcard: postcard,
-                                tokens: tokens,
-                                l10n: l10n,
-                              ),
+                            : _FrontFace(postcard: postcard, l10n: l10n),
                       );
                     },
                   ),
@@ -319,129 +470,17 @@ class _PostcardFlip extends StatelessWidget {
 }
 
 class _FrontFace extends StatelessWidget {
-  const _FrontFace({
-    required this.postcard,
-    required this.tokens,
-    required this.l10n,
-  });
+  const _FrontFace({required this.postcard, required this.l10n});
 
   final DiaryPostcard postcard;
-  final DesignTokens tokens;
   final AppLocalizations l10n;
 
   @override
   Widget build(BuildContext context) {
-    final String stamp;
-    if (postcard.type == DiaryPostcardType.trip) {
-      final int? ordinal = postcard.visitOrdinal;
-      stamp = ordinal != null && ordinal > 1
-          ? l10n.journalDiaryVisitOrdinal(ordinal)
-          : l10n.journalPostcardStampTrip;
-    } else {
-      stamp = l10n.journalPostcardStampPassBy;
-    }
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: tokens.bgElevated,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: const <BoxShadow>[
-          BoxShadow(
-            color: Color(0x29111112),
-            blurRadius: 30,
-            offset: Offset(0, 12),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(16),
-        child: Stack(
-          fit: StackFit.expand,
-          children: <Widget>[
-            if (postcard.image.isNotEmpty)
-              InvertedImage(
-                assetPath: postcard.image,
-                cacheWidth: 720,
-                fallback: ColoredBox(color: tokens.bgElevated),
-              )
-            else
-              ColoredBox(color: tokens.bgElevated),
-            // 底部 55% 渐暗遮罩，保证白字可读。
-            const Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              height: 110,
-              child: IgnorePointer(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: <Color>[Color(0x00000000), Color(0x8C000000)],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            Positioned(
-              right: 12,
-              top: 12,
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  color: tokens.bgCanvas.withValues(alpha: 0.9),
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: Text(
-                  stamp,
-                  style: AppTextStyles.sans(
-                    size: 11.5,
-                    weight: FontWeight.w600,
-                    height: 1.4,
-                    color: tokens.inkPrimary,
-                  ),
-                ),
-              ),
-            ),
-            Positioned(
-              left: 14,
-              right: 14,
-              bottom: 12,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Text(
-                    postcard.title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.sans(
-                      size: 16,
-                      weight: FontWeight.w600,
-                      height: 1.4,
-                      color: const Color(0xFFFFFFFF),
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    '${diaryMonthDayLabel(l10n, postcard.date)} · ${postcard.routeName}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.sans(
-                      size: 11.5,
-                      height: 1.4,
-                      color: const Color(0xE6FFFFFF),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
+    return PostcardCardFace(
+      key: ValueKey<String>('postcard-face-${postcard.id}'),
+      postcard: postcard,
+      l10n: l10n,
     );
   }
 }
