@@ -7,9 +7,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:focustrail_flutter/domain/services/journal_achievement_defs.dart';
+import 'package:focustrail_flutter/app/overlay_host.dart';
 import 'package:focustrail_flutter/features/journal/ui/passport/achievement_passport_view.dart';
-import 'package:focustrail_flutter/features/journal/ui/passport/journal_achievement_l10n.dart';
 import 'package:focustrail_flutter/features/journal/ui/passport/passport_sticker_detail.dart';
 import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
 
@@ -50,7 +49,15 @@ void main() {
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
 
     await tester.pumpWidget(
-      journalTestApp(container, const AchievementPassportView()),
+      journalTestApp(
+        container,
+        const Stack(
+          children: <Widget>[
+            Positioned.fill(child: AchievementPassportView()),
+            Positioned.fill(child: OverlayHost()),
+          ],
+        ),
+      ),
     );
     await _settle(tester);
     await tester.pump(const Duration(milliseconds: 300));
@@ -72,11 +79,12 @@ void main() {
       matchesGoldenFile('passport-golden/filter.png'),
     );
 
-    final String title = requireJournalAchievementDefinition(
-      'ach-first-journal',
-    ).title(l10n);
-    await tester.tap(find.text(title));
+    await tester.tap(
+      find.byKey(const ValueKey<String>('passport-sticker-ach-first-journal')),
+    );
     await _settle(tester);
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.byType(PassportStickerDetail), findsOneWidget);
     await expectLater(
       find.byType(PassportStickerDetail),
       matchesGoldenFile('passport-golden/detail.png'),

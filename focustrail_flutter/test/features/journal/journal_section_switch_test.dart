@@ -2,7 +2,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
-import 'package:focustrail_flutter/features/journal/ui/diary/diary_calendar_view.dart';
 import 'package:focustrail_flutter/features/journal/ui/diary/diary_notebook_view.dart';
 import 'package:focustrail_flutter/features/journal/ui/journal_page.dart';
 import 'package:focustrail_flutter/features/journal/ui/passport/achievement_passport_view.dart';
@@ -13,7 +12,7 @@ import 'diary_ui_harness.dart';
 import 'journal_test_harness.dart';
 
 double _dxOf(WidgetTester tester, Finder finder) {
-  // 取最外层分区切换的 Transform（日记分区内部还有二级模式切换的 Transform）。
+  // 取分区切换的 Transform。
   final Transform transform = tester.widget<Transform>(
     find.ancestor(of: finder, matching: find.byType(Transform)).last,
   );
@@ -31,9 +30,7 @@ List<FocusSession> get _oneHike => <FocusSession>[
 ];
 
 void main() {
-  testWidgets('三分区：日记 / 成就 / 明信片 切换与计数徽标；日记二级时间流/日历', (
-    WidgetTester tester,
-  ) async {
+  testWidgets('三分区：日记 / 成就 / 明信片 切换与计数徽标', (WidgetTester tester) async {
     final store = MemoryJournalStore();
     final container = ProviderContainer(
       overrides: journalProviderOverrides(store, sessions: _oneHike),
@@ -46,36 +43,24 @@ void main() {
 
     // 页头即三段分段（Tab 名由底部导航承担），默认时间流。
     expect(find.text('旅记'), findsNothing);
+    // 日记刊头 + 三段计数（1 篇日记 / 1 张明信片）+ 默认日记分区。
+    expect(find.text('日记'), findsOneWidget);
     expect(find.text('日记 1'), findsOneWidget);
     expect(find.text('明信片 1'), findsOneWidget);
     expect(find.byType(DiaryNotebookView), findsOneWidget);
-    expect(find.byType(DiaryCalendarView), findsNothing);
-
-    // 二级模式切到日历，再切回时间流。
-    await tester.tap(
+    expect(
       find.byKey(const ValueKey<String>('journal-mode-calendar')),
+      findsNothing,
     );
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 250));
-    expect(find.byType(DiaryCalendarView), findsOneWidget);
-    await tester.tap(
-      find.byKey(const ValueKey<String>('journal-mode-timeline')),
-    );
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 250));
-    expect(find.byType(DiaryNotebookView), findsOneWidget);
 
-    // 切成就：成就页出现，日记模式开关消失。
+    // 切成就：成就页出现，页头仍不重复 Tab 大标题（Tab 名由底部导航承担）。
     await tester.tap(
       find.byKey(const ValueKey<String>('journal-section-achievements')),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 250));
     expect(find.byType(AchievementPassportView), findsOneWidget);
-    expect(
-      find.byKey(const ValueKey<String>('journal-mode-timeline')),
-      findsNothing,
-    );
+    expect(find.text('旅记'), findsNothing);
 
     // 切明信片：画廊出现，选中态在明信片分段。
     await tester.tap(
@@ -85,7 +70,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 250));
     expect(find.byType(PostcardGalleryView), findsOneWidget);
 
-    // 回到日记：保留分区方向与模式状态（此处默认时间流）。
+    // 回到日记：回到山径手记列表。
     await tester.tap(
       find.byKey(const ValueKey<String>('journal-section-diary')),
     );

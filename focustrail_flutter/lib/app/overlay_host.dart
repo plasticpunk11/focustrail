@@ -10,6 +10,7 @@ import '../features/focus_session/ui/departure_config_sheet.dart';
 import '../features/focus_session/ui/focus_session_view.dart';
 import '../features/focus_session/ui/roam_departure_config_sheet.dart';
 import '../features/journal/ui/diary/diary_detail_view.dart';
+import '../features/journal/ui/passport/passport_sticker_detail.dart';
 import '../features/journal/ui/postcards/postcard_detail_view.dart';
 import '../features/party/ui/party_create_sheet.dart';
 import '../features/party/ui/party_settle_view.dart';
@@ -76,6 +77,7 @@ class OverlayHost extends ConsumerWidget {
       SettingsOverlay() => l10n.settingsTitle,
       DiaryDetailOverlay() => l10n.tabJournal,
       PostcardDetailOverlay() => l10n.journalPostcardDetailTitle,
+      AchievementDetailOverlay() => l10n.journalSectionAchievements,
     };
   }
 
@@ -168,6 +170,11 @@ class OverlayHost extends ConsumerWidget {
         return PostcardDetailView(
           key: ValueKey<String>('postcard-$postcardId'),
           postcardId: postcardId,
+        );
+      case AchievementDetailOverlay(:final String achievementId):
+        return PassportStickerDetail(
+          key: ValueKey<String>('achievement-$achievementId'),
+          achievementId: achievementId,
         );
     }
   }

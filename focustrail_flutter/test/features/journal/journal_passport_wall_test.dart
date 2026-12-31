@@ -101,6 +101,35 @@ void main() {
     expect(locked.expand((PassportDomainGroup g) => g.items).length, 20);
   });
 
+  test('拼贴墙筛选保持定义顺序，并按 3 枚一组切块', () {
+    final List<PassportWallItem> items = buildPassportWallItems(
+      _all(claimable: <int>{4}, claimed: <int>{0, 5}),
+    );
+    expect(filterPassportWallItems(items, PassportFilter.all), hasLength(24));
+    final List<PassportWallItem> claimable = filterPassportWallItems(
+      items,
+      PassportFilter.claimable,
+    );
+    expect(claimable.single.definition.id, 'ach-ninety-zen');
+    final List<PassportWallItem> claimed = filterPassportWallItems(
+      items,
+      PassportFilter.claimed,
+    );
+    expect(
+      claimed.map((PassportWallItem i) => i.definition.id).toList(),
+      <String>['ach-first-step', 'ach-day-four-hours'],
+    );
+
+    final List<List<PassportWallItem>> blocks = groupPassportCollage(items);
+    expect(blocks, hasLength(8));
+    expect(blocks.first, hasLength(3));
+    expect(blocks.last, hasLength(3));
+    expect(
+      groupPassportCollage(items.sublist(0, 7)).map((b) => b.length).toList(),
+      <int>[3, 3, 1],
+    );
+  });
+
   group('PassportTiltCalculator', () {
     test('首帧作为基线，保持同一姿态时倾斜为 0 且 active', () {
       final PassportTiltCalculator calc = PassportTiltCalculator();

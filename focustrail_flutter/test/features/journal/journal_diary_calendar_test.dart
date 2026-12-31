@@ -3,52 +3,187 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/domain/models/diary.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
-import 'package:focustrail_flutter/features/journal/ui/diary/diary_calendar_view.dart';
+import 'package:focustrail_flutter/features/journal/ui/diary/diary_log_card.dart';
+import 'package:focustrail_flutter/features/journal/ui/diary/diary_notebook_view.dart';
+import 'package:focustrail_flutter/features/journal/ui/diary/diary_waypoint_rail.dart';
 
 import 'diary_ui_harness.dart';
 import 'journal_test_harness.dart';
 
+List<FocusSession> get _twoDecembers => <FocusSession>[
+  diaryHike(
+    id: 's-1',
+    startedLocal: DateTime(2026, 12, 26, 8, 0),
+    endedLocal: DateTime(2026, 12, 26, 9, 20),
+    effectiveSeconds: 4800,
+    metersEarned: 4100,
+  ),
+  diaryHike(
+    id: 's-2',
+    startedLocal: DateTime(2026, 12, 10, 7, 30),
+    endedLocal: DateTime(2026, 12, 10, 8, 15),
+    effectiveSeconds: 2700,
+    metersEarned: 2300,
+  ),
+];
+
+Future<void> _pumpNotebook(
+  WidgetTester tester,
+  ProviderContainer container,
+) async {
+  await tester.pumpWidget(
+    diaryTestShell(
+      container: container,
+      home: DiaryNotebookView(
+        onOpenDiary: (DiaryEntry e) {},
+        today: DateTime(2026, 12, 31),
+      ),
+    ),
+  );
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 50));
+}
+
+Future<void> _openCalendar(WidgetTester tester) async {
+  await tester.tap(
+    find.byKey(const ValueKey<String>('journal-diary-calendar-button')),
+  );
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
+}
+
 void main() {
-  testWidgets('空月：回本月按钮出现 / 空月说明 / 切月', (WidgetTester tester) async {
+  testWidgets('月历弹窗：标题 / 说明 / 月汇总 / 切月跨年 / 今天 / 关闭', (
+    WidgetTester tester,
+  ) async {
     final ProviderContainer container = diaryTestContainer(
-      sessions: <FocusSession>[
-        diaryHike(
-          id: 's-1',
-          startedLocal: DateTime(2026, 12, 26, 8, 0),
-          endedLocal: DateTime(2026, 12, 26, 9, 20),
-          effectiveSeconds: 4800,
-        ),
-      ],
+      sessions: _twoDecembers,
     );
     addTearDown(container.dispose);
     await setJournalSurface(tester);
-    await tester.pumpWidget(
-      diaryTestShell(
-        container: container,
-        home: DiaryCalendarView(
-          initialYear: 2026,
-          initialMonth: 11,
-          onOpenDiary: (DiaryEntry e) {},
-          onShowAll: () {},
-        ),
-      ),
+    await _pumpNotebook(tester, container);
+    await _openCalendar(tester);
+
+    expect(
+      find.byKey(const ValueKey<String>('diary-calendar-sheet')),
+      findsOneWidget,
+    );
+    expect(find.text('选择日期'), findsOneWidget);
+    expect(find.text('日期下的竖条是当天专注时长；选中后列表会滚动到当天'), findsOneWidget);
+    expect(find.text('2026年12月'), findsNWidgets(2));
+    expect(find.text('2 篇'), findsOneWidget);
+    expect(find.text('专注 2 小时 5 分'), findsOneWidget);
+    expect(find.text('6.40 km'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('diary-calendar-day-2026-12-26')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey<String>('diary-calendar-day-2026-12-31')),
+      findsOneWidget,
+    );
+
+    // 上个月：空月汇总。
+    await tester.tap(find.byKey(const ValueKey<String>('diary-calendar-prev')));
+    await tester.pump();
+    expect(find.text('2026年11月'), findsNWidgets(2));
+    expect(find.text('0 篇'), findsOneWidget);
+    expect(find.text('专注 0 分钟'), findsOneWidget);
+    expect(find.text('0 m'), findsOneWidget);
+
+    // 下个月 ×2 → 跨年到 2027 年 1 月。
+    await tester.tap(find.byKey(const ValueKey<String>('diary-calendar-next')));
+    await tester.pump();
+    expect(find.text('2026年12月'), findsNWidgets(2));
+    await tester.tap(find.byKey(const ValueKey<String>('diary-calendar-next')));
+    await tester.pump();
+    expect(find.text('2027年1月'), findsNWidgets(2));
+
+    // 今天 → 回到 2026 年 12 月。
+    await tester.tap(
+      find.byKey(const ValueKey<String>('diary-calendar-today')),
     );
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 50));
+    expect(find.text('2026年12月'), findsNWidgets(2));
 
-    expect(find.text('这个月'), findsOneWidget);
-    expect(find.text('这个月还没有日记。'), findsOneWidget);
-    // 非本月才出现「回本月」。
-    expect(find.text('回本月'), findsOneWidget);
-
-    // 点「回本月」回到 2026-12，显示最近一篇 + 全部 N 篇。
-    await tester.tap(find.text('回本月'));
+    await tester.tap(
+      find.byKey(const ValueKey<String>('diary-calendar-close')),
+    );
     await tester.pump();
-    expect(find.text('最近一篇'), findsOneWidget);
-    expect(find.text('全部 1 篇'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(
+      find.byKey(const ValueKey<String>('diary-calendar-sheet')),
+      findsNothing,
+    );
   });
 
-  testWidgets('单篇日点击直接打开；多篇日选中展开/收起，全部 N 篇回调', (WidgetTester tester) async {
+  testWidgets('选中有日记日期：关闭弹窗、滚动定位并短暂高亮', (WidgetTester tester) async {
+    final ProviderContainer container = diaryTestContainer(
+      sessions: _twoDecembers,
+    );
+    addTearDown(container.dispose);
+    await setJournalSurface(tester);
+    await _pumpNotebook(tester, container);
+    await _openCalendar(tester);
+
+    await tester.tap(
+      find.byKey(const ValueKey<String>('diary-calendar-day-2026-12-10')),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(
+      find.byKey(const ValueKey<String>('diary-calendar-sheet')),
+      findsNothing,
+    );
+    DiaryLogCard card(String id) => tester.widget<DiaryLogCard>(
+      find.byKey(ValueKey<String>('diary-card-$id')),
+    );
+    expect(card('diary-s-2').highlighted, isTrue);
+    expect(card('diary-s-1').highlighted, isFalse);
+
+    await tester.pump(const Duration(milliseconds: 1700));
+    expect(card('diary-s-2').highlighted, isFalse);
+  });
+
+  testWidgets('选中无日记日期：显示可关闭提示条，查看全部清除并回到顶部', (WidgetTester tester) async {
+    final ProviderContainer container = diaryTestContainer(
+      sessions: _twoDecembers,
+    );
+    addTearDown(container.dispose);
+    await setJournalSurface(tester);
+    await _pumpNotebook(tester, container);
+    await _openCalendar(tester);
+
+    await tester.tap(
+      find.byKey(const ValueKey<String>('diary-calendar-day-2026-12-15')),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump();
+
+    expect(
+      find.byKey(const ValueKey<String>('diary-date-notice')),
+      findsOneWidget,
+    );
+    expect(find.text('12 月 15 日没有日记'), findsOneWidget);
+    expect(find.text('查看全部'), findsOneWidget);
+
+    await tester.tap(
+      find.byKey(const ValueKey<String>('diary-date-notice-clear')),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(
+      find.byKey(const ValueKey<String>('diary-date-notice')),
+      findsNothing,
+    );
+    expect(find.text('12 月 15 日没有日记'), findsNothing);
+  });
+
+  testWidgets('路标尺：无日记月份轻提示；滚到底联动到旧年份', (WidgetTester tester) async {
     final ProviderContainer container = diaryTestContainer(
       sessions: <FocusSession>[
         diaryHike(
@@ -56,69 +191,53 @@ void main() {
           startedLocal: DateTime(2026, 12, 26, 8, 0),
           endedLocal: DateTime(2026, 12, 26, 9, 20),
           effectiveSeconds: 4800,
+          metersEarned: 4100,
         ),
         diaryHike(
-          id: 's-2',
-          startedLocal: DateTime(2026, 12, 26, 15, 0),
-          endedLocal: DateTime(2026, 12, 26, 16, 0),
-          effectiveSeconds: 3600,
-        ),
-        diaryHike(
-          id: 's-3',
-          startedLocal: DateTime(2026, 12, 10, 7, 30),
-          endedLocal: DateTime(2026, 12, 10, 8, 15),
-          effectiveSeconds: 2700,
+          id: 's-old',
+          startedLocal: DateTime(2025, 12, 31, 8, 0),
+          endedLocal: DateTime(2025, 12, 31, 9, 20),
+          effectiveSeconds: 4800,
+          metersEarned: 4100,
         ),
       ],
     );
     addTearDown(container.dispose);
-    await setJournalSurface(tester);
-    final List<String> opened = <String>[];
-    int showAllCalls = 0;
-    await tester.pumpWidget(
-      diaryTestShell(
-        container: container,
-        home: DiaryCalendarView(
-          initialYear: 2026,
-          initialMonth: 12,
-          onOpenDiary: (DiaryEntry e) => opened.add(e.id),
-          onShowAll: () => showAllCalls += 1,
-        ),
-      ),
+    await setJournalSurface(tester, size: const Size(390, 500));
+    await _pumpNotebook(tester, container);
+
+    DiaryWaypointRail rail() =>
+        tester.widget<DiaryWaypointRail>(find.byType(DiaryWaypointRail));
+    expect(rail().year, 2026);
+
+    // 2026 年 11 月没有日记：轻提示。
+    await tester.tap(find.byKey(const ValueKey<String>('diary-rail-month-11')));
+    await tester.pump();
+    expect(find.text('2026 年 11 月还没有日记'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 1900));
+
+    // 点有日记的月份不报错并滚动。
+    await tester.tap(find.byKey(const ValueKey<String>('diary-rail-month-12')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
+
+    // 滚到底：路标尺切到 2025 年。
+    await tester.drag(
+      find.byKey(const PageStorageKey<String>('journal-diary-timeline')),
+      const Offset(0, -800),
     );
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 50));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(rail().year, 2025);
+    expect(find.text('2025'), findsOneWidget);
 
-    expect(find.text('最近一篇'), findsOneWidget);
-    expect(find.text('全部 3 篇'), findsOneWidget);
-
-    // 点单篇日 10 号 → 直接打开。
-    await tester.tap(find.text('10').first);
-    expect(opened, <String>['diary-s-3']);
-
-    // 点 26 号（两篇）→ 选中展开。
-    await tester.tap(find.text('26').first);
-    await tester.pump();
-    expect(find.text('12 月 26 日 · 2 篇'), findsOneWidget);
-    expect(find.text('收起'), findsOneWidget);
-    expect(find.text('全部 3 篇'), findsNothing);
-
-    // 再点 26 号取消选中。
-    await tester.tap(find.text('26').first);
-    await tester.pump();
-    expect(find.text('最近一篇'), findsOneWidget);
-
-    // 全部 3 篇 → 回调。
-    await tester.tap(find.text('全部 3 篇'));
-    expect(showAllCalls, 1);
-
-    // 上个月切换：清空选中、显示 11 月空月。
-    await tester.tap(
-      find.byWidgetPredicate(
-        (Widget w) => w is Semantics && w.properties.label == '上个月',
-      ),
+    // 滚回顶部：路标尺回到 2026 年。
+    await tester.drag(
+      find.byKey(const PageStorageKey<String>('journal-diary-timeline')),
+      const Offset(0, 800),
     );
     await tester.pump();
-    expect(find.text('这个月还没有日记。'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(rail().year, 2026);
   });
 }

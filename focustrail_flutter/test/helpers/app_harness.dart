@@ -10,6 +10,7 @@ import 'package:focustrail_flutter/data/seed/demo_seeder.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/user_settings.dart';
 import 'package:focustrail_flutter/features/archive/controller/archive_mock_controller.dart';
+import 'package:focustrail_flutter/features/journal/controller/journal_mock_controller.dart';
 import 'package:focustrail_flutter/features/schedule/controller/schedule_view_controller.dart';
 import 'package:focustrail_flutter/shared/notifications/notification_providers.dart';
 import 'package:focustrail_flutter/shared/notifications/notification_service_base.dart';
@@ -52,6 +53,7 @@ Future<AppHarness> pumpSeededApp(
   DateTime? now,
   AppLocalePref locale = AppLocalePref.system,
   bool archiveDevTools = false,
+  bool journalDevTools = false,
   List<Override> overrides = const <Override>[],
 }) async {
   tester.view.physicalSize = size;
@@ -86,6 +88,7 @@ Future<AppHarness> pumpSeededApp(
       scheduleNowProvider.overrideWith((ref) => const Stream<DateTime>.empty()),
       // 视觉基线 / 溢出巡检默认不挂载开发者模拟数据浮层。
       archiveDevToolsEnabledProvider.overrideWithValue(archiveDevTools),
+      journalDevToolsEnabledProvider.overrideWithValue(journalDevTools),
       ...overrides,
     ],
   );

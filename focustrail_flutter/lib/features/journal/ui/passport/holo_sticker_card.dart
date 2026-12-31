@@ -24,6 +24,7 @@ class HoloStickerCard extends StatefulWidget {
     this.interactive = true,
     this.justClaimed = false,
     this.showSparkles = true,
+    this.tiltWhenLocked = false,
     this.onTap,
   });
 
@@ -47,6 +48,9 @@ class HoloStickerCard extends StatefulWidget {
 
   /// 可领取或倾斜时显示星芒。
   final bool showSparkles;
+
+  /// 锁定态是否仍响应指针/传感器 3D 倾斜（详情轮播用）。
+  final bool tiltWhenLocked;
 
   final VoidCallback? onTap;
 
@@ -104,7 +108,8 @@ class _HoloStickerCardState extends State<HoloStickerCard>
     }
     if (oldWidget.interactive != widget.interactive ||
         oldWidget.claimed != widget.claimed ||
-        oldWidget.claimable != widget.claimable) {
+        oldWidget.claimable != widget.claimable ||
+        oldWidget.tiltWhenLocked != widget.tiltWhenLocked) {
       _syncSensor();
     }
     _syncMotion();
@@ -120,7 +125,10 @@ class _HoloStickerCardState extends State<HoloStickerCard>
     super.dispose();
   }
 
-  bool get _shouldListen => widget.interactive && !_locked && !_reduceMotion;
+  bool get _tiltEnabled => !_locked || widget.tiltWhenLocked;
+
+  bool get _shouldListen =>
+      widget.interactive && _tiltEnabled && !_reduceMotion;
 
   void _syncSensor() {
     if (_shouldListen && !_sensorRetained) {
@@ -143,7 +151,7 @@ class _HoloStickerCardState extends State<HoloStickerCard>
   }
 
   bool get _tiltActive {
-    if (_locked || !widget.interactive || _reduceMotion) return false;
+    if (!_tiltEnabled || !widget.interactive || _reduceMotion) return false;
     return _pointerActive || _sensor.tilt.value.active;
   }
 
@@ -194,7 +202,7 @@ class _HoloStickerCardState extends State<HoloStickerCard>
   }
 
   PassportTilt _resolveTilt(bool reduceMotion) {
-    if (_locked || !widget.interactive || reduceMotion) {
+    if (!_tiltEnabled || !widget.interactive || reduceMotion) {
       return PassportTilt.zero;
     }
     if (_pointerActive) {

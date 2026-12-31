@@ -1,40 +1,26 @@
-import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:focustrail_flutter/core/widgets/app_icon.dart';
-import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/text_styles.dart';
 import '../../../../domain/services/journal_achievement_defs.dart';
 import '../../../../domain/services/journal_stats_aggregator.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../../shared/overlay/overlay_controller.dart';
 import '../../controller/journal_achievements_controller.dart';
-import '../../controller/journal_studio_state.dart';
 import 'holo_sticker_card.dart';
 import 'journal_achievement_l10n.dart';
 import 'journal_passport_l10n.dart';
 import 'passport_palette.dart';
-import 'passport_sticker_detail.dart';
 import 'passport_wall.dart';
 
-/// 旅记 → 成就：单页可滚动贴纸墙。
+/// 旅记 → 成就：单页可滚动贴纸拼贴墙。
 ///
-/// 结构对应源项目 `AchievementPassportView.tsx`：摘要头部 + 状态筛选 +
-/// 按领域分组的 2 列贴纸网格 + 详情弹层；数据、领取校验与四语言沿用
-/// FocusTrail 现有实现。
+/// 结构对应图 1 的贴纸墙：摘要头部 + 状态筛选 + 2-1 错落拼贴贴纸；
+/// 点击贴纸经 `AchievementDetailOverlay` 进入全屏详情页，不再使用弹层。
 class AchievementPassportView extends ConsumerStatefulWidget {
-  const AchievementPassportView({
-    super.key,
-    this.onUseReward,
-    this.onGoToStudio,
-  });
-
-  /// 由 Hub 提供：打开创作台并定位到对应纸张/图贴。
-  final ValueChanged<JournalRewardTarget>? onUseReward;
-
-  /// 由 Hub 提供：进入创作台新建/继续手账。
-  final VoidCallback? onGoToStudio;
+  const AchievementPassportView({super.key});
 
   @override
   ConsumerState<AchievementPassportView> createState() =>
@@ -44,32 +30,11 @@ class AchievementPassportView extends ConsumerStatefulWidget {
 class _AchievementPassportViewState
     extends ConsumerState<AchievementPassportView> {
   PassportFilter _filter = PassportFilter.all;
-  String? _recentClaimId;
-  Timer? _recentTimer;
 
-  @override
-  void dispose() {
-    _recentTimer?.cancel();
-    super.dispose();
-  }
-
-  Future<void> _openDetail(String achievementId) async {
-    await showPassportStickerDetail(
-      context,
-      achievementId: achievementId,
-      onUseReward: widget.onUseReward,
-      onGoToStudio: widget.onGoToStudio,
-      onJustClaimed: _markJustClaimed,
-    );
-  }
-
-  void _markJustClaimed(String achievementId) {
-    if (!mounted) return;
-    setState(() => _recentClaimId = achievementId);
-    _recentTimer?.cancel();
-    _recentTimer = Timer(const Duration(milliseconds: 900), () {
-      if (mounted) setState(() => _recentClaimId = null);
-    });
+  void _openDetail(String achievementId) {
+    ref
+        .read(overlayControllerProvider.notifier)
+        .open(AchievementDetailOverlay(achievementId: achievementId));
   }
 
   @override
@@ -91,7 +56,7 @@ class _AchievementPassportViewState
         .where((PassportWallItem item) => item.isLocked)
         .length;
     final JournalTravelerRank rank = getTravelerRank(claimedCount);
-    final List<PassportDomainGroup> groups = groupPassportWallItems(
+    final List<PassportWallItem> visible = filterPassportWallItems(
       items,
       _filter,
     );
@@ -107,7 +72,7 @@ class _AchievementPassportViewState
         key: const ValueKey<String>('journal-passport-canvas'),
         color: PassportPalette.canvas,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(12, 10, 12, 20),
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 28),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
@@ -128,19 +93,17 @@ class _AchievementPassportViewState
                 onFilter: (PassportFilter filter) =>
                     setState(() => _filter = filter),
               ),
-              if (groups.isEmpty)
+              if (visible.isEmpty)
                 _EmptyFilter(
                   l10n: l10n,
                   onShowAll: () => setState(() => _filter = PassportFilter.all),
                 )
               else
-                for (final PassportDomainGroup group in groups)
-                  _DomainSection(
-                    l10n: l10n,
-                    group: group,
-                    recentClaimId: _recentClaimId,
-                    onOpen: _openDetail,
-                  ),
+                _StickerCollage(
+                  l10n: l10n,
+                  items: visible,
+                  onOpen: _openDetail,
+                ),
             ],
           ),
         ),
@@ -473,275 +436,152 @@ class _EmptyFilter extends StatelessWidget {
   }
 }
 
-class _DomainSection extends StatelessWidget {
-  const _DomainSection({
+/// 2-1 错落贴纸拼贴：每 3 枚一组，左右两枚错落 + 中间一枚居中叠压。
+class _StickerCollage extends StatelessWidget {
+  const _StickerCollage({
     required this.l10n,
-    required this.group,
-    required this.recentClaimId,
+    required this.items,
     required this.onOpen,
   });
 
   final AppLocalizations l10n;
-  final PassportDomainGroup group;
-  final String? recentClaimId;
+  final List<PassportWallItem> items;
   final ValueChanged<String> onOpen;
+
+  static const List<double> _tilts = <double>[
+    -5.5,
+    4.2,
+    -2.8,
+    5.8,
+    -4.4,
+    3.2,
+    -6.0,
+    4.8,
+  ];
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          Container(
-            padding: const EdgeInsets.only(bottom: 4),
-            decoration: const BoxDecoration(
-              border: Border(bottom: BorderSide(color: Color(0xFFE7E2D8))),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: <Widget>[
-                Expanded(
-                  child: Text(
-                    journalAchievementDomainLabel(l10n, group.domain),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: PassportFonts.literary,
-                      fontFamilyFallback: AppFonts.serifCjkFallback,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: PassportPalette.ink,
-                    ),
-                  ),
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final double width = constraints.maxWidth;
+        final double side = (width * 0.37).clamp(100.0, 148.0);
+        final double center = (side * 1.12).clamp(112.0, 164.0);
+        final List<Widget> children = <Widget>[];
+        final List<List<PassportWallItem>> blocks = groupPassportCollage(items);
+        double cursor = 0;
+        int tiltIndex = 0;
+
+        Widget sticker(PassportWallItem item, double size, double tiltDeg) =>
+            _CollageSticker(
+              l10n: l10n,
+              item: item,
+              size: size,
+              tiltDeg: tiltDeg,
+              onTap: () => onOpen(item.definition.id),
+            );
+
+        for (final List<PassportWallItem> block in blocks) {
+          if (block.length == 1) {
+            children.add(
+              Positioned(
+                left: (width - center) / 2,
+                top: cursor + side * 0.16,
+                child: sticker(
+                  block[0],
+                  center,
+                  _tilts[tiltIndex % _tilts.length],
                 ),
-                const SizedBox(width: 8),
-                Text(
-                  '${group.claimedCount}/${group.totalCount}',
-                  style: TextStyle(
-                    fontFamily: PassportFonts.sans,
-                    fontFamilyFallback: AppFonts.sansCjkFallback,
-                    fontSize: 11,
-                    color: const Color(0xFF7A7C74),
-                    fontFeatures: const <FontFeature>[
-                      FontFeature.tabularFigures(),
-                    ],
-                  ),
-                ),
-              ],
+              ),
+            );
+            tiltIndex += 1;
+            cursor += side * 0.16 + center + 10;
+            continue;
+          }
+          final double leftSize = side * (0.95 + (tiltIndex % 2) * 0.05);
+          final double rightSize = side * (1.0 - (tiltIndex % 2) * 0.05);
+          children.add(
+            Positioned(
+              left: width * 0.02,
+              top: cursor,
+              child: sticker(
+                block[0],
+                leftSize,
+                _tilts[tiltIndex % _tilts.length],
+              ),
             ),
-          ),
-          const SizedBox(height: 12),
-          LayoutBuilder(
-            builder: (BuildContext context, BoxConstraints constraints) {
-              final double cellWidth = (constraints.maxWidth - 12) / 2 - 0.5;
-              return Wrap(
-                spacing: 12,
-                runSpacing: 16,
-                children: <Widget>[
-                  for (int i = 0; i < group.items.length; i += 1)
-                    SizedBox(
-                      width: cellWidth,
-                      child: _StickerCell(
-                        l10n: l10n,
-                        item: group.items[i],
-                        tiltDeg:
-                            kPassportStickerTilts[i %
-                                kPassportStickerTilts.length],
-                        justClaimed:
-                            recentClaimId == group.items[i].definition.id,
-                        onTap: () => onOpen(group.items[i].definition.id),
-                      ),
-                    ),
-                ],
-              );
-            },
-          ),
-        ],
-      ),
+          );
+          tiltIndex += 1;
+          children.add(
+            Positioned(
+              left: width - rightSize - width * 0.02,
+              top: cursor + side * 0.12,
+              child: sticker(
+                block[1],
+                rightSize,
+                _tilts[tiltIndex % _tilts.length],
+              ),
+            ),
+          );
+          tiltIndex += 1;
+          double blockBottom = cursor + side * 0.12 + rightSize;
+          if (block.length >= 3) {
+            children.add(
+              Positioned(
+                left: (width - center) / 2,
+                top: cursor + side * 0.76,
+                child: sticker(
+                  block[2],
+                  center,
+                  _tilts[tiltIndex % _tilts.length],
+                ),
+              ),
+            );
+            tiltIndex += 1;
+            blockBottom = cursor + side * 0.76 + center;
+          }
+          cursor = blockBottom + 14;
+        }
+
+        return SizedBox(
+          height: math.max(cursor, 0),
+          child: Stack(clipBehavior: Clip.none, children: children),
+        );
+      },
     );
   }
 }
 
-class _StickerCell extends StatelessWidget {
-  const _StickerCell({
+class _CollageSticker extends StatelessWidget {
+  const _CollageSticker({
     required this.l10n,
     required this.item,
+    required this.size,
     required this.tiltDeg,
-    required this.justClaimed,
     required this.onTap,
   });
 
   final AppLocalizations l10n;
   final PassportWallItem item;
+  final double size;
   final double tiltDeg;
-  final bool justClaimed;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final JournalAchievementDefinition definition = item.definition;
-    final bool isClaimable = item.isClaimable;
-    final bool isClaimed = item.isClaimed;
     final String title = definition.title(l10n);
-    final ({String label, String desc})? reward = journalPassportRewardCopy(
-      l10n,
-      definition.rewardId,
-    );
-    final Color nameColor = isClaimed
-        ? PassportPalette.ink
-        : isClaimable
-        ? PassportPalette.accent
-        : const Color(0xFF6D6F68);
-    return Semantics(
-      button: true,
-      label: title,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(8, 8, 8, 10),
-          decoration: BoxDecoration(
-            color: isClaimable
-                ? const Color(0xFFFDF4F3)
-                : const Color(0x00000000),
-            borderRadius: BorderRadius.circular(12),
-            border: isClaimable
-                ? Border.all(color: const Color(0x40C83E37))
-                : null,
-          ),
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: <Widget>[
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  ExcludeSemantics(
-                    child: HoloStickerCard(
-                      assetPath: definition.stickerAssetPath,
-                      claimed: isClaimed,
-                      claimable: isClaimable,
-                      size: 114,
-                      interactive: true,
-                      maxTilt: 14,
-                      showSparkles: isClaimable,
-                      tiltDeg: tiltDeg,
-                      justClaimed: justClaimed,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    title,
-                    textAlign: TextAlign.center,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: PassportFonts.literary,
-                      fontFamilyFallback: AppFonts.serifCjkFallback,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      height: 1.2,
-                      color: nameColor,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  if (isClaimable)
-                    Text(
-                      l10n.journalPassportTapToReveal,
-                      textAlign: TextAlign.center,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontFamily: PassportFonts.sans,
-                        fontFamilyFallback: AppFonts.sansCjkFallback,
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w600,
-                        color: PassportPalette.accent,
-                      ),
-                    )
-                  else if (isClaimed)
-                    Text(
-                      l10n.journalPassportCollected,
-                      textAlign: TextAlign.center,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontFamily: PassportFonts.sans,
-                        fontFamilyFallback: AppFonts.sansCjkFallback,
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w500,
-                        color: PassportPalette.deepGreen,
-                      ),
-                    )
-                  else
-                    _LockedProgress(evaluation: item.evaluation),
-                ],
-              ),
-              if (definition.hasReward && reward != null)
-                Positioned(
-                  top: 0,
-                  right: 0,
-                  child: Semantics(
-                    tooltip: reward.label,
-                    child: const AppIcon(
-                      KubaiDuotoneIcon(KubaiDuotoneIcons.gift),
-                      size: 14,
-                      color: Color(0xB39E5B24),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _LockedProgress extends StatelessWidget {
-  const _LockedProgress({required this.evaluation});
-
-  final JournalAchievementEvaluation evaluation;
-
-  @override
-  Widget build(BuildContext context) {
-    final String current = journalPassportNumber(evaluation.current);
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        Text(
-          '$current/${evaluation.target}',
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontFamily: PassportFonts.sans,
-            fontFamilyFallback: AppFonts.sansCjkFallback,
-            fontSize: 10,
-            height: 1.0,
-            color: const Color(0xFF8A8880),
-            fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
-          ),
-        ),
-        const SizedBox(height: 4),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(999),
-          child: SizedBox(
-            width: 56,
-            height: 4,
-            child: Stack(
-              children: <Widget>[
-                const Positioned.fill(
-                  child: ColoredBox(color: Color(0xFFE5E0D5)),
-                ),
-                FractionallySizedBox(
-                  widthFactor: evaluation.progress.clamp(0.0, 1.0),
-                  child: const ColoredBox(color: Color(0xA6395A4F)),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
+    return HoloStickerCard(
+      key: ValueKey<String>('passport-sticker-${definition.id}'),
+      assetPath: definition.stickerAssetPath,
+      claimed: item.isClaimed,
+      claimable: item.isClaimable,
+      size: size,
+      interactive: true,
+      maxTilt: 16,
+      showSparkles: item.isClaimable,
+      tiltDeg: tiltDeg,
+      semanticLabel: title,
+      onTap: onTap,
     );
   }
 }

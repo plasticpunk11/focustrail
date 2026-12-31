@@ -6,10 +6,8 @@ import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_icon.dart';
-import '../../../../core/widgets/app_icon_button.dart';
 import '../../../../core/widgets/app_page.dart';
 import '../../../../core/widgets/app_pressable.dart';
-import '../../../../core/widgets/app_sheet.dart';
 import '../../../../core/widgets/app_spinner.dart';
 import '../../../../core/widgets/inverted_image.dart';
 import '../../../../core/widgets/view_swap.dart';
@@ -18,13 +16,17 @@ import '../../../../domain/models/diary.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../shared/overlay/overlay_controller.dart';
 import '../../controller/diary_providers.dart';
+import 'diary_entry_parts.dart';
 import 'diary_l10n.dart';
+import 'diary_photo_gallery.dart';
+import 'diary_round_button.dart';
 
-/// 日记内页：摊开的纸页（只读、固定页脚翻页、「关于这页内容」浮层）。
+/// 日记内页：只读详情（日志行 / 衬线标题 / 专注行 / 照片印画廊 / 正文）。
 ///
 /// 由 `DiaryDetailOverlay(diaryId: …)` 驱动。翻页（上一篇 / 下一篇）默认经
 /// `overlayControllerProvider.open(DiaryDetailOverlay(...))` 原位替换载荷；
 /// 也可通过 [onOpenDiary]、[onClose] 注入回调（独立测试 / 复用场景）。
+/// 全屏图片预览是详情内部的 Stack 层，不改动 OverlayController 栈。
 class DiaryDetailView extends ConsumerStatefulWidget {
   const DiaryDetailView({
     super.key,
@@ -48,11 +50,13 @@ class DiaryDetailView extends ConsumerStatefulWidget {
 class _DiaryDetailViewState extends ConsumerState<DiaryDetailView> {
   final ScrollController _scroll = ScrollController();
   int _direction = 0;
+  int? _previewIndex;
 
   @override
   void didUpdateWidget(covariant DiaryDetailView oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.diaryId != widget.diaryId) {
+      _previewIndex = null;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (_scroll.hasClients) _scroll.jumpTo(0);
       });
@@ -87,89 +91,6 @@ class _DiaryDetailViewState extends ConsumerState<DiaryDetailView> {
         .open(DiaryDetailOverlay(diaryId: diaryId));
   }
 
-  void _showInfo(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    showAppSheet<void>(
-      context,
-      builder: (BuildContext sheetContext) {
-        final DesignTokens tokens = sheetContext.tokens;
-        final Color paper = diaryPaperColor(tokens);
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        l10n.journalDiaryInfoTitle,
-                        style: AppTextStyles.sans(
-                          size: 18,
-                          weight: FontWeight.w600,
-                          height: 1.4,
-                          color: tokens.inkPrimary,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        l10n.journalDiaryInfoSubtitle,
-                        style: AppTextStyles.sans(
-                          size: 12,
-                          height: 1.6,
-                          color: tokens.inkSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 12),
-                AppIconButton(
-                  key: const ValueKey<String>('diary-info-close'),
-                  icon: const KubaiLineIcon(KubaiLineIcons.x),
-                  label: l10n.commonClose,
-                  size: 18,
-                  onPressed: () => Navigator.of(sheetContext).pop(),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            _InfoItem(
-              title: l10n.journalDiaryInfoFactsTitle,
-              body: l10n.journalDiaryInfoFactsBody,
-              tokens: tokens,
-              paper: paper,
-            ),
-            const SizedBox(height: 10),
-            _InfoItem(
-              title: l10n.journalDiaryInfoTextTitle,
-              body: l10n.journalDiaryInfoTextBody,
-              tokens: tokens,
-              paper: paper,
-            ),
-            const SizedBox(height: 10),
-            _InfoItem(
-              title: l10n.journalDiaryInfoImageTitle,
-              body: l10n.journalDiaryInfoImageBody,
-              tokens: tokens,
-              paper: paper,
-            ),
-            const SizedBox(height: 10),
-            _InfoItem(
-              title: l10n.journalDiaryInfoReadonlyTitle,
-              body: l10n.journalDiaryInfoReadonlyBody,
-              tokens: tokens,
-              paper: paper,
-            ),
-          ],
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
@@ -187,11 +108,9 @@ class _DiaryDetailViewState extends ConsumerState<DiaryDetailView> {
           child: Column(
             children: <Widget>[
               _DiaryTopBar(
-                title: l10n.tabJournal,
+                title: l10n.journalDiaryTitle,
+                countLabel: null,
                 onBack: _close,
-                onInfo: null,
-                tokens: tokens,
-                l10n: l10n,
               ),
               Expanded(
                 child: loading
@@ -217,35 +136,48 @@ class _DiaryDetailViewState extends ConsumerState<DiaryDetailView> {
         ? sorted[idx + 1]
         : null;
     final DiaryEntry? newer = idx > 0 ? sorted[idx - 1] : null;
-    final int pageNo = idx >= 0 ? sorted.length - idx : 1;
+    final int pageNo = idx >= 0 ? idx + 1 : 1;
     final int total = sorted.length;
+    final List<String> urls = entry.imageUrls;
+    final int? previewIndex = _previewIndex;
 
     return ColoredBox(
       key: const ValueKey<String>('diary-detail'),
       color: tokens.bgCanvas,
-      child: SafeArea(
-        bottom: true,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: kAppMaxWidth),
-            child: Column(
-              children: <Widget>[
-                _DiaryTopBar(
-                  title: diaryYearMonthLabel(l10n, entry.endedAt),
-                  onBack: _close,
-                  onInfo: () => _showInfo(context),
-                  tokens: tokens,
-                  l10n: l10n,
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(0, 2, 8, 10),
-                    child: _Notebook(
-                      tokens: tokens,
-                      entry: entry,
-                      scrollController: _scroll,
-                      direction: _direction,
-                      footer: _PageBar(
+      child: Stack(
+        children: <Widget>[
+          Positioned.fill(
+            child: SafeArea(
+              bottom: true,
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: kAppMaxWidth),
+                  child: Column(
+                    children: <Widget>[
+                      _DiaryTopBar(
+                        title: l10n.journalDiaryTitle,
+                        countLabel: '$pageNo / $total',
+                        onBack: _close,
+                      ),
+                      Expanded(
+                        child: SingleChildScrollView(
+                          controller: _scroll,
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          padding: const EdgeInsets.fromLTRB(16, 2, 16, 24),
+                          child: DirectionalViewSwap(
+                            direction: _direction,
+                            duration: const Duration(milliseconds: 180),
+                            reverseDuration: const Duration(milliseconds: 180),
+                            child: _DiaryDetailBody(
+                              key: ValueKey<String>('diary-page-${entry.id}'),
+                              entry: entry,
+                              onOpenPreview: (int index) =>
+                                  setState(() => _previewIndex = index),
+                            ),
+                          ),
+                        ),
+                      ),
+                      _PageBar(
                         pageNo: pageNo,
                         total: total,
                         onPrev: older == null
@@ -255,13 +187,22 @@ class _DiaryDetailViewState extends ConsumerState<DiaryDetailView> {
                         tokens: tokens,
                         l10n: l10n,
                       ),
-                    ),
+                    ],
                   ),
                 ),
-              ],
+              ),
             ),
           ),
-        ),
+          if (previewIndex != null && urls.isNotEmpty)
+            Positioned.fill(
+              child: _PhotoPreviewLayer(
+                key: ValueKey<String>('diary-preview-${entry.id}'),
+                urls: urls,
+                initialIndex: previewIndex.clamp(0, urls.length - 1),
+                onClose: () => setState(() => _previewIndex = null),
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -270,268 +211,67 @@ class _DiaryDetailViewState extends ConsumerState<DiaryDetailView> {
 class _DiaryTopBar extends StatelessWidget {
   const _DiaryTopBar({
     required this.title,
+    required this.countLabel,
     required this.onBack,
-    required this.onInfo,
-    required this.tokens,
-    required this.l10n,
   });
 
   final String title;
+  final String? countLabel;
   final VoidCallback onBack;
-  final VoidCallback? onInfo;
-  final DesignTokens tokens;
-  final AppLocalizations l10n;
 
   @override
   Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
     return SizedBox(
       height: 50,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8),
         child: Row(
           children: <Widget>[
-            AppIconButton(
+            DiaryRoundButton(
               key: const ValueKey<String>('diary-topbar-back'),
               icon: const KubaiLineIcon(KubaiLineIcons.arrowLeft),
               label: l10n.commonBack,
-              size: 20,
               onPressed: onBack,
             ),
-            const SizedBox(width: 8),
             Expanded(
-              child: Text(
-                title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.sans(
-                  size: 16,
-                  weight: FontWeight.w600,
-                  letterSpacing: -0.16,
-                  color: tokens.inkPrimary,
+              child: Center(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.editorial(
+                    size: 17,
+                    weight: FontWeight.w600,
+                    height: 1.3,
+                    color: tokens.inkPrimary,
+                  ),
                 ),
               ),
             ),
-            const SizedBox(width: 8),
-            if (onInfo != null)
-              AppIconButton(
-                key: const ValueKey<String>('diary-topbar-info'),
-                icon: const KubaiLineIcon(KubaiLineIcons.info),
-                label: l10n.journalDiaryInfoTitle,
-                size: 20,
-                onPressed: onInfo,
-              )
-            else
-              const SizedBox(width: 44),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// 摊开的纸页：纸色底 + 左侧纸脊 + 内阴影 + 底部渐隐。
-class _Notebook extends StatelessWidget {
-  const _Notebook({
-    required this.tokens,
-    required this.entry,
-    required this.scrollController,
-    required this.direction,
-    required this.footer,
-  });
-
-  final DesignTokens tokens;
-  final DiaryEntry entry;
-  final ScrollController scrollController;
-  final int direction;
-  final Widget footer;
-
-  @override
-  Widget build(BuildContext context) {
-    final Color paper = diaryPaperColor(tokens);
-    final Color paperDeep = diaryPaperDeepColor(tokens);
-    final Color hairlineSoft = diaryHairlineSoft(tokens);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: const BorderRadius.horizontal(
-          left: Radius.circular(2),
-          right: Radius.circular(16),
-        ),
-        boxShadow: <BoxShadow>[
-          // 外投影 + 1px 细边（原型 box-shadow: 0 10px 28px + 0 0 0 1px）。
-          const BoxShadow(
-            color: Color(0x1A111112),
-            blurRadius: 28,
-            offset: Offset(0, 10),
-          ),
-          BoxShadow(color: hairlineSoft, spreadRadius: 1),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: const BorderRadius.horizontal(
-          left: Radius.circular(2),
-          right: Radius.circular(16),
-        ),
-        child: ColoredBox(
-          color: paper,
-          child: Column(
-            children: <Widget>[
-              Expanded(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    _Spine(paperDeep: paperDeep),
-                    Expanded(
-                      child: Stack(
-                        children: <Widget>[
-                          Positioned.fill(
-                            child: SingleChildScrollView(
-                              controller: scrollController,
-                              physics: const AlwaysScrollableScrollPhysics(),
-                              child: DirectionalViewSwap(
-                                direction: direction,
-                                duration: const Duration(milliseconds: 180),
-                                reverseDuration: const Duration(
-                                  milliseconds: 180,
-                                ),
-                                child: _DiaryPageBody(
-                                  key: ValueKey<String>(
-                                    'diary-page-${entry.id}',
-                                  ),
-                                  entry: entry,
-                                  tokens: tokens,
-                                ),
-                              ),
-                            ),
+            SizedBox(
+              width: 44,
+              child: countLabel == null
+                  ? null
+                  : Center(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          countLabel!,
+                          maxLines: 1,
+                          style: AppTextStyles.mono(
+                            size: 10.5,
+                            weight: FontWeight.w500,
+                            height: 1.2,
+                            color: tokens.inkSecondary,
                           ),
-                          // 左侧纸脊投下的内阴影（inset 16px 0 18px -12px）。
-                          const Positioned(
-                            left: 0,
-                            top: 0,
-                            bottom: 0,
-                            width: 18,
-                            child: IgnorePointer(
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    begin: Alignment.centerLeft,
-                                    end: Alignment.centerRight,
-                                    colors: <Color>[
-                                      Color(0x33111112),
-                                      Color(0x00111112),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          // 底部 24px 渐隐（提示还有下文，不拦滚动）。
-                          Positioned(
-                            left: 0,
-                            right: 0,
-                            bottom: 0,
-                            height: 24,
-                            child: IgnorePointer(
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    begin: Alignment.topCenter,
-                                    end: Alignment.bottomCenter,
-                                    colors: <Color>[
-                                      paper.withValues(alpha: 0),
-                                      paper,
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
                     ),
-                  ],
-                ),
-              ),
-              // 固定页脚：品牌 + 翻页（44px 触摸区，始终可见）。
-              footer,
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Spine extends StatelessWidget {
-  const _Spine({required this.paperDeep});
-
-  final Color paperDeep;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 14,
-      color: paperDeep,
-      foregroundDecoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-          colors: <Color>[
-            Color(0x1A111112),
-            Color(0x00111112),
-            Color(0x00111112),
-            Color(0x38111112),
+            ),
           ],
-          stops: <double>[0, 0.28, 0.55, 1],
         ),
-      ),
-    );
-  }
-}
-
-class _InfoItem extends StatelessWidget {
-  const _InfoItem({
-    required this.title,
-    required this.body,
-    required this.tokens,
-    required this.paper,
-  });
-
-  final String title;
-  final String body;
-  final DesignTokens tokens;
-  final Color paper;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
-      decoration: BoxDecoration(
-        color: paper,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: diaryHairlineSoft(tokens), width: 1),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Text(
-            title,
-            style: AppTextStyles.sans(
-              size: 13,
-              weight: FontWeight.w600,
-              height: 1.5,
-              color: tokens.inkPrimary,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            body,
-            style: AppTextStyles.sans(
-              size: 12,
-              height: 1.75,
-              color: tokens.inkSecondary,
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -556,20 +296,21 @@ class _PageBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color paperDeep = diaryPaperDeepColor(tokens);
-    final Color hairlineSoft = diaryHairlineSoft(tokens);
     return Container(
       key: const ValueKey<String>('diary-page-bar'),
       height: 54,
       padding: const EdgeInsets.only(left: 16, right: 6),
       decoration: BoxDecoration(
-        color: paperDeep,
-        border: Border(top: BorderSide(color: hairlineSoft, width: 1)),
+        color: tokens.bgSurface,
+        border: Border(
+          top: BorderSide(color: diaryHairlineSoft(tokens), width: 1),
+        ),
       ),
       child: Row(
         children: <Widget>[
           Text(
-            l10n.tabJournal,
+            l10n.journalDiaryTitle,
+            maxLines: 1,
             style: AppTextStyles.sans(
               size: 12.5,
               weight: FontWeight.w600,
@@ -580,28 +321,30 @@ class _PageBar extends StatelessWidget {
           const Spacer(),
           _PagerButton(
             key: const ValueKey<String>('diary-pager-prev'),
-            icon: const KubaiLineIcon(KubaiLineIcons.arrowLeft),
+            icon: const KubaiLineIcon(KubaiLineIcons.chevronLeft),
             label: l10n.journalDiaryPrevAria,
             onPressed: onPrev,
             tokens: tokens,
           ),
           SizedBox(
-            width: 108,
-            child: Text(
-              l10n.journalDiaryPageOfTotal(pageNo, total),
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTextStyles.sans(
-                size: 11.5,
-                height: 1.4,
-                color: tokens.inkSecondary,
+            width: 120,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                l10n.journalDiaryPageOfTotal(pageNo, total),
+                maxLines: 1,
+                style: AppTextStyles.mono(
+                  size: 10.5,
+                  weight: FontWeight.w500,
+                  height: 1.4,
+                  color: tokens.inkSecondary,
+                ),
               ),
             ),
           ),
           _PagerButton(
             key: const ValueKey<String>('diary-pager-next'),
-            icon: const KubaiLineIcon(KubaiLineIcons.arrowRight),
+            icon: const KubaiLineIcon(KubaiLineIcons.chevronRight),
             label: l10n.journalDiaryNextAria,
             onPressed: onNext,
             tokens: tokens,
@@ -630,7 +373,6 @@ class _PagerButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool enabled = onPressed != null;
     return Opacity(
-      // 原型 .pager-arrow:disabled { opacity: .3 }；AppIconButton 禁用时不降透明度。
       opacity: enabled ? 1 : 0.3,
       child: Semantics(
         button: true,
@@ -655,135 +397,105 @@ class _PagerButton extends StatelessWidget {
   }
 }
 
-/// 内页正文：页眉日期 / 印章、标题、元信息、正文（徒步拾光 / 漫游路过）、
-/// 那次遇见（hike 的 encounters，当前 composer 不产出但保留条件）、事实行与来源说明。
-class _DiaryPageBody extends StatelessWidget {
-  const _DiaryPageBody({super.key, required this.entry, required this.tokens});
+class _DiaryDetailBody extends StatelessWidget {
+  const _DiaryDetailBody({
+    super.key,
+    required this.entry,
+    required this.onOpenPreview,
+  });
 
   final DiaryEntry entry;
-  final DesignTokens tokens;
+  final ValueChanged<int> onOpenPreview;
 
   @override
   Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
     final AppLocalizations l10n = AppLocalizations.of(context);
-    final Color hairlineSoft = diaryHairlineSoft(tokens);
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(22, 18, 20, 20),
-      child: LayoutBuilder(
-        builder: (BuildContext context, BoxConstraints constraints) {
-          final double width = constraints.maxWidth;
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: <Widget>[
-                  Expanded(
-                    child: Text(
-                      diaryMonthDayWeekdayLabel(l10n, entry.endedAt),
-                      style: AppTextStyles.sans(
-                        size: 12,
-                        weight: FontWeight.w600,
-                        height: 1.5,
-                        color: tokens.inkSecondary,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Text(
-                    diaryStampLabel(l10n, entry),
-                    style: AppTextStyles.sans(
-                      size: 11.5,
-                      height: 1.5,
-                      color: tokens.inkSecondary,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              Text(
-                entry.title,
-                style: AppTextStyles.sans(
-                  size: 22,
-                  weight: FontWeight.w600,
-                  height: 1.4,
-                  color: tokens.inkPrimary,
-                ),
-              ),
-              if (diaryMetaLine(entry).isNotEmpty) ...<Widget>[
-                const SizedBox(height: 8),
-                Text(
-                  diaryMetaLine(entry),
-                  style: AppTextStyles.sans(
-                    size: 12,
-                    height: 1.6,
-                    color: tokens.inkSecondary,
-                  ),
-                ),
-              ],
-              const SizedBox(height: 16),
-              ..._bodyBlocks(l10n, width),
-              if (entry.isFactOnly && entry.coverImage.isNotEmpty) ...<Widget>[
-                const SizedBox(height: 14),
-                _Photo(
-                  assetPath: entry.coverImage,
-                  width: _figureWidth(width, 0.84, 268),
-                  tokens: tokens,
-                  label: entry.routeName,
-                ),
-              ],
-              if (entry.kind == DiaryKind.hike && entry.encounters.isNotEmpty)
-                _EncounterExtra(encounters: entry.encounters, tokens: tokens),
-              const SizedBox(height: 22),
-              Container(
-                padding: const EdgeInsets.only(top: 12),
-                decoration: BoxDecoration(
-                  border: Border(
-                    top: BorderSide(color: hairlineSoft, width: 1),
-                  ),
-                ),
-                child: Text(
-                  diaryFactParts(l10n, entry).join(' · '),
-                  style: AppTextStyles.sans(
-                    size: 12,
-                    height: 1.7,
-                    color: tokens.inkSecondary,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                l10n.journalDiarySourceNote,
-                style: AppTextStyles.sans(
-                  size: 12,
-                  height: 1.65,
-                  color: tokens.inkSecondary,
-                ),
-              ),
-            ],
-          );
-        },
-      ),
+    final List<String> urls = entry.imageUrls;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        DiaryLogHead(entry: entry),
+        const SizedBox(height: 8),
+        Text(
+          entry.title,
+          style: AppTextStyles.editorial(
+            size: 24,
+            weight: FontWeight.w600,
+            height: 1.38,
+            letterSpacing: 0.12,
+            color: tokens.inkPrimary,
+          ),
+        ),
+        const SizedBox(height: 12),
+        DiaryFocusRow(entry: entry, large: true),
+        const SizedBox(height: 10),
+        _FactsRow(entry: entry, tokens: tokens, l10n: l10n),
+        if (urls.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 14, bottom: 16),
+            child: DiaryPhotoGallery(
+              images: urls,
+              onOpenPreview: onOpenPreview,
+            ),
+          )
+        else
+          const SizedBox(height: 14),
+        ..._bodyBlocks(l10n, tokens),
+        if (entry.kind == DiaryKind.hike && entry.encounters.isNotEmpty)
+          _EncounterExtra(encounters: entry.encounters, tokens: tokens),
+        const SizedBox(height: 22),
+        Container(
+          padding: const EdgeInsets.only(top: 12),
+          decoration: BoxDecoration(
+            border: Border(
+              top: BorderSide(color: diaryHairlineSoft(tokens), width: 1),
+            ),
+          ),
+          child: Text(
+            l10n.journalDiarySourceNote,
+            style: AppTextStyles.sans(
+              size: 11.5,
+              height: 1.7,
+              color: tokens.inkMuted,
+            ),
+          ),
+        ),
+      ],
     );
   }
 
-  List<Widget> _bodyBlocks(AppLocalizations l10n, double width) {
+  List<Widget> _bodyBlocks(AppLocalizations l10n, DesignTokens tokens) {
     final TextStyle lineStyle = AppTextStyles.sans(
-      size: 15,
-      height: 1.8,
+      size: 14.5,
+      height: 1.84,
       color: tokens.inkPrimary,
     );
-    final TextStyle labelStyle = AppTextStyles.sans(
-      size: 12,
+    final TextStyle labelStyle = AppTextStyles.mono(
+      size: 10,
       weight: FontWeight.w600,
+      height: 1.4,
       color: tokens.warning,
     );
     final TextStyle subLabelStyle = AppTextStyles.sans(
       size: 12,
       weight: FontWeight.w600,
+      height: 1.4,
       color: tokens.inkSecondary,
     );
+
+    if (entry.isFactOnly) {
+      return <Widget>[
+        Text(
+          l10n.journalDiaryShortTripNote,
+          style: AppTextStyles.sans(
+            size: 14.5,
+            height: 1.84,
+            color: tokens.inkSecondary,
+          ),
+        ),
+      ];
+    }
 
     if (entry.kind == DiaryKind.roam) {
       final List<Widget> blocks = <Widget>[];
@@ -791,19 +503,8 @@ class _DiaryPageBody extends StatelessWidget {
       if (opening != null && opening.trim().isNotEmpty) {
         blocks.add(Text(opening, style: lineStyle));
       }
-      if (entry.coverImage.isNotEmpty) {
-        blocks.add(const SizedBox(height: 14));
-        blocks.add(
-          _Photo(
-            assetPath: entry.coverImage,
-            width: _figureWidth(width, 0.84, 268),
-            tokens: tokens,
-            label: entry.routeName,
-          ),
-        );
-      }
       for (final DiaryEncounter encounter in entry.encounters) {
-        blocks.add(const SizedBox(height: 18));
+        if (blocks.isNotEmpty) blocks.add(const SizedBox(height: 12));
         blocks.add(
           _EntryLabel(
             primary: l10n.journalDiaryPassBy,
@@ -812,22 +513,23 @@ class _DiaryPageBody extends StatelessWidget {
             secondaryStyle: subLabelStyle,
           ),
         );
-        blocks.add(const SizedBox(height: 5));
-        blocks.add(Text(encounter.line, style: lineStyle));
+        if (encounter.line.trim().isNotEmpty) {
+          blocks.add(const SizedBox(height: 5));
+          blocks.add(Text(encounter.line, style: lineStyle));
+        }
       }
       final String? closing = entry.closing;
       if (closing != null && closing.trim().isNotEmpty) {
-        blocks.add(const SizedBox(height: 18));
+        if (blocks.isNotEmpty) blocks.add(const SizedBox(height: 12));
         blocks.add(Text(closing, style: lineStyle));
       }
       return blocks;
     }
 
-    // 徒步：每段拾光。
     final List<Widget> blocks = <Widget>[];
     for (int i = 0; i < entry.moments.length; i += 1) {
       final DiaryMoment moment = entry.moments[i];
-      if (i > 0) blocks.add(const SizedBox(height: 18));
+      if (blocks.isNotEmpty) blocks.add(const SizedBox(height: 12));
       blocks.add(
         _EntryLabel(
           primary: moment.timeLabel,
@@ -840,24 +542,67 @@ class _DiaryPageBody extends StatelessWidget {
         blocks.add(const SizedBox(height: 5));
         blocks.add(Text(moment.content, style: lineStyle));
       }
-      if (moment.photoUrl.isNotEmpty) {
-        blocks.add(const SizedBox(height: 10));
-        blocks.add(
-          _Photo(
-            assetPath: moment.photoUrl,
-            width: _figureWidth(width, 0.78, 248),
-            tokens: tokens,
-            label: moment.placeLabel,
-          ),
-        );
-      }
     }
     return blocks;
   }
+}
 
-  static double _figureWidth(double available, double fraction, double max) {
-    final double raw = available * fraction;
-    return raw > max ? max : raw;
+class _FactsRow extends StatelessWidget {
+  const _FactsRow({
+    required this.entry,
+    required this.tokens,
+    required this.l10n,
+  });
+
+  final DiaryEntry entry;
+  final DesignTokens tokens;
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    final String location = diaryLocationLabel(entry);
+    final String distance = diaryDistanceLabel(l10n, entry.distanceM);
+    return Wrap(
+      spacing: 12,
+      runSpacing: 6,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: <Widget>[
+        if (location.isNotEmpty)
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              AppIcon(
+                const KubaiLineIcon(KubaiLineIcons.mapPin),
+                size: 12,
+                color: tokens.inkSecondary,
+              ),
+              const SizedBox(width: 4),
+              Flexible(
+                child: Text(
+                  location,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.sans(
+                    size: 12,
+                    height: 1.5,
+                    color: tokens.inkSecondary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        Text(
+          distance,
+          maxLines: 1,
+          style: AppTextStyles.mono(
+            size: 10.5,
+            weight: FontWeight.w500,
+            height: 1.5,
+            color: tokens.inkSecondary,
+          ),
+        ),
+      ],
+    );
   }
 }
 
@@ -884,56 +629,6 @@ class _EntryLabel extends StatelessWidget {
         Text(primary, style: primaryStyle),
         if (secondary.trim().isNotEmpty) Text(secondary, style: secondaryStyle),
       ],
-    );
-  }
-}
-
-class _Photo extends StatelessWidget {
-  const _Photo({
-    required this.assetPath,
-    required this.width,
-    required this.tokens,
-    required this.label,
-  });
-
-  final String assetPath;
-  final double width;
-  final DesignTokens tokens;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: SizedBox(
-        width: width,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: const <BoxShadow>[
-              BoxShadow(
-                color: Color(0x1F111112),
-                blurRadius: 16,
-                offset: Offset(0, 6),
-              ),
-            ],
-          ),
-          child: AspectRatio(
-            aspectRatio: 4 / 3,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: ColoredBox(
-                color: tokens.bgElevated,
-                child: InvertedImage(
-                  assetPath: assetPath,
-                  cacheWidth: (width * 2.5).round(),
-                  fallback: ColoredBox(color: tokens.bgElevated),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }
@@ -1002,6 +697,258 @@ class _EncounterExtra extends StatelessWidget {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// 全屏图片预览层（详情内部 Stack 层）：深色底、关闭、页码、缩放、左右切换。
+class _PhotoPreviewLayer extends StatefulWidget {
+  const _PhotoPreviewLayer({
+    super.key,
+    required this.urls,
+    required this.initialIndex,
+    required this.onClose,
+  });
+
+  final List<String> urls;
+  final int initialIndex;
+  final VoidCallback onClose;
+
+  @override
+  State<_PhotoPreviewLayer> createState() => _PhotoPreviewLayerState();
+}
+
+class _PhotoPreviewLayerState extends State<_PhotoPreviewLayer> {
+  late final PageController _controller;
+  late int _index;
+
+  @override
+  void initState() {
+    super.initState();
+    _index = widget.initialIndex.clamp(0, widget.urls.length - 1);
+    _controller = PageController(initialPage: _index);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _go(int delta) {
+    final int next = (_index + delta).clamp(0, widget.urls.length - 1);
+    if (next == _index) return;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _controller.jumpToPage(next);
+      return;
+    }
+    _controller.animateToPage(
+      next,
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    const DesignTokens dark = DesignTokens.dark;
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final int total = widget.urls.length;
+    final int index = _index.clamp(0, total - 1);
+    return ColoredBox(
+      key: const ValueKey<String>('diary-photo-preview'),
+      color: dark.bgCanvas,
+      child: SafeArea(
+        child: Column(
+          children: <Widget>[
+            SizedBox(
+              height: 50,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Row(
+                  children: <Widget>[
+                    DiaryRoundButton(
+                      key: const ValueKey<String>('diary-photo-preview-close'),
+                      icon: const KubaiLineIcon(KubaiLineIcons.x),
+                      label: l10n.journalDiaryPhotoPreviewClose,
+                      onPressed: widget.onClose,
+                      size: 36,
+                      iconSize: 17,
+                      backgroundColor: dark.inkPrimary.withValues(alpha: 0.13),
+                      borderColor: const Color(0x00000000),
+                      foregroundColor: dark.inkPrimary,
+                    ),
+                    Expanded(
+                      child: Center(
+                        child: Text(
+                          '${index + 1} / $total',
+                          maxLines: 1,
+                          style: AppTextStyles.mono(
+                            size: 11,
+                            weight: FontWeight.w600,
+                            height: 1.2,
+                            color: dark.inkPrimary,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 44),
+                  ],
+                ),
+              ),
+            ),
+            Expanded(
+              child: Stack(
+                alignment: Alignment.center,
+                children: <Widget>[
+                  Positioned.fill(
+                    child: PageView.builder(
+                      key: const ValueKey<String>('diary-photo-preview-pages'),
+                      controller: _controller,
+                      itemCount: total,
+                      onPageChanged: (int value) =>
+                          setState(() => _index = value),
+                      itemBuilder: (BuildContext context, int i) {
+                        return InteractiveViewer(
+                          minScale: 1,
+                          maxScale: 4,
+                          child: Center(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 18,
+                              ),
+                              child: AspectRatio(
+                                aspectRatio: 4 / 3,
+                                child: _PreviewFrame(
+                                  assetPath: widget.urls[i],
+                                  dark: dark,
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 6),
+                      child: DiaryRoundButton(
+                        key: const ValueKey<String>('diary-photo-preview-prev'),
+                        icon: const KubaiLineIcon(KubaiLineIcons.chevronLeft),
+                        label: l10n.journalDiaryPrevAria,
+                        onPressed: index > 0 ? () => _go(-1) : null,
+                        size: 36,
+                        iconSize: 17,
+                        backgroundColor: dark.inkPrimary.withValues(
+                          alpha: 0.22,
+                        ),
+                        borderColor: const Color(0x00000000),
+                        foregroundColor: dark.inkPrimary,
+                      ),
+                    ),
+                  ),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 6),
+                      child: DiaryRoundButton(
+                        key: const ValueKey<String>('diary-photo-preview-next'),
+                        icon: const KubaiLineIcon(KubaiLineIcons.chevronRight),
+                        label: l10n.journalDiaryNextAria,
+                        onPressed: index < total - 1 ? () => _go(1) : null,
+                        size: 36,
+                        iconSize: 17,
+                        backgroundColor: dark.inkPrimary.withValues(
+                          alpha: 0.22,
+                        ),
+                        borderColor: const Color(0x00000000),
+                        foregroundColor: dark.inkPrimary,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 26),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  if (total > 1) ...<Widget>[
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        for (int i = 0; i < total; i += 1)
+                          Container(
+                            width: 5,
+                            height: 5,
+                            margin: const EdgeInsets.symmetric(horizontal: 2.5),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: i == index
+                                  ? dark.inkPrimary
+                                  : dark.inkPrimary.withValues(alpha: 0.28),
+                            ),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                  ],
+                  Text(
+                    l10n.journalDiaryPhotoPreviewHint,
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.sans(
+                      size: 11,
+                      height: 1.5,
+                      color: dark.inkPrimary.withValues(alpha: 0.55),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PreviewFrame extends StatelessWidget {
+  const _PreviewFrame({required this.assetPath, required this.dark});
+
+  final String assetPath;
+  final DesignTokens dark;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(5),
+      decoration: BoxDecoration(
+        color: DesignTokens.light.ctaInk,
+        borderRadius: BorderRadius.circular(7),
+        boxShadow: const <BoxShadow>[
+          BoxShadow(
+            color: Color(0x8C000000),
+            blurRadius: 50,
+            offset: Offset(0, 18),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(4),
+        child: ColoredBox(
+          color: dark.bgElevated,
+          child: SizedBox.expand(
+            child: InvertedImage(
+              assetPath: assetPath,
+              cacheWidth: 1080,
+              fallback: ColoredBox(color: dark.bgElevated),
+            ),
+          ),
+        ),
       ),
     );
   }

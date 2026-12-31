@@ -3595,21 +3595,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exploreGlobeLabelIndian => 'INDIAN OCEAN';
 
   @override
-  String get archiveDevMockTitle => 'Mock data';
+  String get devMockTitle => 'Mock data';
 
   @override
-  String get archiveDevMockHint => 'Debug only · never written to the database';
+  String get devMockHint => 'Debug only · never written to the database';
 
   @override
-  String archiveDevMockActive(int count) {
+  String devMockActive(int count) {
     return '$count mock sessions loaded';
   }
 
   @override
-  String get archiveDevMockFill => 'Fill mock data';
+  String get devMockFill => 'Fill mock data';
 
   @override
-  String get archiveDevMockClear => 'Clear all';
+  String get devMockClear => 'Clear all';
 
   @override
   String get journalPassportCoverTitle => 'Mountain Trail Sticker Book';
@@ -4511,12 +4511,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'The journal studio has been retired; rewards are unavailable for now.';
 
   @override
-  String get journalDiaryModeTimeline => 'Timeline';
-
-  @override
-  String get journalDiaryModeCalendar => 'Calendar';
-
-  @override
   String journalDiaryOpenAria(String title) {
     return 'Open diary: $title';
   }
@@ -4532,17 +4526,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get journalDiaryEmptyCta => 'Go for a walk';
 
   @override
-  String journalDiaryMonthCount(int year, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count entries',
-      one: '1 entry',
-    );
-    return '$year · $_temp0';
-  }
-
-  @override
   String journalDiaryDateCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -4554,44 +4537,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get journalDiaryCalendarLegendEntry => 'Has a diary';
-
-  @override
-  String get journalDiaryCalendarLegendMulti => 'Multiple';
-
-  @override
   String get journalDiaryCalendarLegendToday => 'Today';
-
-  @override
-  String get journalDiaryBackToThisMonth => 'Back to this month';
-
-  @override
-  String get journalDiaryLatestOne => 'Latest entry';
-
-  @override
-  String journalDiaryAllCount(int count) {
-    return 'All $count';
-  }
-
-  @override
-  String get journalDiaryCollapse => 'Collapse';
-
-  @override
-  String get journalDiaryCalendarMonthHeading => 'This month';
-
-  @override
-  String get journalDiaryCalendarEmpty => 'No diaries this month yet.';
-
-  @override
-  String journalDiaryCalendarSelectedHead(int month, int day, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count entries',
-      one: '1 entry',
-    );
-    return '$month/$day · $_temp0';
-  }
 
   @override
   String journalDiaryCalendarDayAria(int month, int day, int count) {
@@ -4695,6 +4641,98 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get journalDiaryInfoReadonlyBody =>
       'This page has no edit, add or delete entry; switch the language and the text updates automatically.';
+
+  @override
+  String get journalDiaryTitle => 'Diary';
+
+  @override
+  String journalDiaryFullDate(int year, String month, int day, String weekday) {
+    return '$weekday, $month $day, $year';
+  }
+
+  @override
+  String journalDiaryFocusMinutes(String duration) {
+    return 'Focus $duration';
+  }
+
+  @override
+  String get journalDiaryCalendarButton => 'Open calendar to pick a date';
+
+  @override
+  String get journalDiaryAll => 'All';
+
+  @override
+  String get journalDiarySelectDate => 'Choose a date';
+
+  @override
+  String get journalDiaryCalendarSheetSub =>
+      'Bars show focus time for the day; picking a day scrolls the list to it';
+
+  @override
+  String get journalDiaryToday => 'Today';
+
+  @override
+  String get journalDiaryPrevMonth => 'Previous month';
+
+  @override
+  String get journalDiaryNextMonth => 'Next month';
+
+  @override
+  String get journalDiaryCalendarLegendFocus => 'Focus time that day';
+
+  @override
+  String journalDiaryNoDiaryOnDate(int month, int day) {
+    return 'No diary on $month/$day';
+  }
+
+  @override
+  String journalDiaryNoDiaryInMonth(int year, int month) {
+    return 'No diaries in $month/$year';
+  }
+
+  @override
+  String get journalDiaryViewAll => 'View all';
+
+  @override
+  String journalDiaryRailMonthWithEntries(int year, int month) {
+    return '$month/$year, has diary';
+  }
+
+  @override
+  String journalDiaryRailMonthNoEntries(int year, int month) {
+    return '$month/$year, no diary';
+  }
+
+  @override
+  String journalDiaryPhotoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String journalDiaryPhotoAria(int index, int total) {
+    return 'View photo $index of $total';
+  }
+
+  @override
+  String journalDiaryGalleryAria(int count) {
+    return 'Diary photos, $count in total, swipe to browse';
+  }
+
+  @override
+  String get journalDiaryPhotoPreviewClose => 'Close photo preview';
+
+  @override
+  String get journalDiaryPhotoPreviewHint => 'Swipe to switch · Pinch to zoom';
+
+  @override
+  String get journalDiaryShortTripNote =>
+      'This trip was short, so no text was generated.';
 
   @override
   String get journalPostcardIntro =>

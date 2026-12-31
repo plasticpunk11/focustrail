@@ -1,9 +1,9 @@
 # 契约：覆盖层（AppOverlay / OverlayHost / OverlayStage）
 
-> 基线：`1a341fa`（2026-12-25）；2026-12-27 增补漫游覆盖层（M2）、漫游专注页（M3）与完整漫游结算页（M4）；2026-12-28 增补 `DiaryDetailOverlay` / `PostcardDetailOverlay`（旅记日记本）。源码真源：`focustrail_flutter/lib/shared/overlay/overlay_controller.dart`、`lib/shared/overlay/overlay_motion.dart`、`lib/shared/overlay/overlay_presentation.dart`、`lib/app/overlay_host.dart`、`lib/app/overlay_stage.dart`。
+> 基线：`1a341fa`（2026-12-25）；2026-12-27 增补漫游覆盖层（M2）、漫游专注页（M3）与完整漫游结算页（M4）；2026-12-28 增补 `DiaryDetailOverlay` / `PostcardDetailOverlay`（旅记日记本）；2026-12-31 增补 `AchievementDetailOverlay`（成就全屏轮播详情）。源码真源：`focustrail_flutter/lib/shared/overlay/overlay_controller.dart`、`lib/shared/overlay/overlay_motion.dart`、`lib/shared/overlay/overlay_presentation.dart`、`lib/app/overlay_host.dart`、`lib/app/overlay_stage.dart`。
 > 相关：[architecture.md](../architecture.md) §5–§6、[ADR-0001](../decisions/0001-overlay-not-in-router.md)、[ADR-0005](../decisions/0005-core-domain-layer-migration.md)。
 
-## 1. 当前实测清单：15 个 `AppOverlay` 类型
+## 1. 当前实测清单：16 个 `AppOverlay` 类型
 
 | 类型 | 载荷字段 | 运动语法 | `overlayFrameKey` | `OverlayHost` 分支（widget / key） |
 |---|---|---|---|---|
@@ -22,8 +22,9 @@
 | `SettingsOverlay` | 无 | `drill` | `settings` | `SettingsView(key: settings)` |
 | `DiaryDetailOverlay` | `diaryId: String` | `drill` | `diary-$diaryId` | `DiaryDetailView(key: diary-$diaryId, diaryId: diaryId)`（翻页同类型原位替换载荷） |
 | `PostcardDetailOverlay` | `postcardId: String` | `drill` | `postcard-$postcardId` | `PostcardDetailView(key: postcard-$postcardId, postcardId: postcardId)` |
+| `AchievementDetailOverlay` | `achievementId: String` | `drill` | `achievement-$achievementId` | `PassportStickerDetail(key: achievement-$achievementId, achievementId: achievementId)`（全屏贴纸轮播，左右滑动切换成就） |
 
-- `AppOverlay` 是 `sealed class`；`OverlayHost._semanticLabel` 为 15 个类型各提供语义标题（`motionOverlay*` / 页面标题 ARB；漫游三型用 `roamDepartureTitle` / `roamFocusTitle` / `roamSettleTitle`）。
+- `AppOverlay` 是 `sealed class`；`OverlayHost._semanticLabel` 为 16 个类型各提供语义标题（`motionOverlay*` / 页面标题 ARB；漫游三型用 `roamDepartureTitle` / `roamFocusTitle` / `roamSettleTitle`）。
 - `OverlayController` 提供 `open`（同 `runtimeType` 只保留一个并置顶）、`close`、`closeTop`、`closeIfContains<T>`、`closeAll`；`AppOverlayState` 暴露 `layers`、`top`、`isEmpty`、`contains<T>`。
 
 ## 2. 状态机与呈现契约
@@ -39,7 +40,7 @@
 
 | `OverlayMotion` | 类型 | 语法 |
 |---|---|---|
-| `drill` | `RouteDetailOverlay`、`TrekReportOverlay`、`StoreOverlay`、`SettingsOverlay`、`DiaryDetailOverlay`、`PostcardDetailOverlay` | 自右推入；下层视差/淡出（`DrillLowerStyle`） |
+| `drill` | `RouteDetailOverlay`、`TrekReportOverlay`、`StoreOverlay`、`SettingsOverlay`、`DiaryDetailOverlay`、`PostcardDetailOverlay`、`AchievementDetailOverlay` | 自右推入；下层视差/淡出（`DrillLowerStyle`） |
 | `panel` | `DepartureConfigOverlay`、`RoamDepartureConfigOverlay`、`PartyCreateOverlay` | 自底升起 |
 | `task` | `FocusSessionOverlay`、`RoamSessionOverlay`、`PartyWaitingOverlay` | 自底升起，更重 |
 | `result` | `SettlementOverlay`、`PartySettleOverlay`、`RoamSettleOverlay` | 覆盖淡入 + 小位移 |

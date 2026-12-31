@@ -30,7 +30,8 @@ OverlayMotion overlayMotionOf(AppOverlay overlay) => switch (overlay) {
   StoreOverlay() ||
   SettingsOverlay() ||
   DiaryDetailOverlay() ||
-  PostcardDetailOverlay() => OverlayMotion.drill,
+  PostcardDetailOverlay() ||
+  AchievementDetailOverlay() => OverlayMotion.drill,
   DepartureConfigOverlay() ||
   RoamDepartureConfigOverlay() ||
   PartyCreateOverlay() => OverlayMotion.panel,
@@ -62,6 +63,8 @@ String overlayFrameKey(AppOverlay overlay) => switch (overlay) {
   SettingsOverlay() => 'settings',
   DiaryDetailOverlay(:final String diaryId) => 'diary-$diaryId',
   PostcardDetailOverlay(:final String postcardId) => 'postcard-$postcardId',
+  AchievementDetailOverlay(:final String achievementId) =>
+    'achievement-$achievementId',
 };
 
 /// 下钻是否采用 Android FadeForwards 语法。

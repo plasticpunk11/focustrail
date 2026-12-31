@@ -121,6 +121,13 @@ final class PostcardDetailOverlay extends AppOverlay {
   final String postcardId;
 }
 
+/// 旅记 · 成就详情（全屏贴纸轮播，左右滑动切换成就）。
+final class AchievementDetailOverlay extends AppOverlay {
+  const AchievementDetailOverlay({required this.achievementId});
+
+  final String achievementId;
+}
+
 final class StoreOverlay extends AppOverlay {
   const StoreOverlay();
 }

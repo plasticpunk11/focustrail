@@ -3479,21 +3479,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exploreGlobeLabelIndian => '印度洋';
 
   @override
-  String get archiveDevMockTitle => '模拟数据';
+  String get devMockTitle => '模拟数据';
 
   @override
-  String get archiveDevMockHint => '仅调试可见 · 不写入数据库';
+  String get devMockHint => '仅调试可见 · 不写入数据库';
 
   @override
-  String archiveDevMockActive(int count) {
+  String devMockActive(int count) {
     return '已填充 $count 条模拟记录';
   }
 
   @override
-  String get archiveDevMockFill => '填充模拟数据';
+  String get devMockFill => '填充模拟数据';
 
   @override
-  String get archiveDevMockClear => '一键清除';
+  String get devMockClear => '一键清除';
 
   @override
   String get journalPassportCoverTitle => '专注山径贴纸集';
@@ -4357,12 +4357,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get journalStudioUnavailable => '手账创作台已下线，奖励暂不可用';
 
   @override
-  String get journalDiaryModeTimeline => '时间流';
-
-  @override
-  String get journalDiaryModeCalendar => '日历';
-
-  @override
   String journalDiaryOpenAria(String title) {
     return '打开日记：$title';
   }
@@ -4377,48 +4371,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get journalDiaryEmptyCta => '去走一段路';
 
   @override
-  String journalDiaryMonthCount(int year, int count) {
-    return '$year · $count 篇';
-  }
-
-  @override
   String journalDiaryDateCount(int count) {
     return '$count 篇';
   }
 
   @override
-  String get journalDiaryCalendarLegendEntry => '有日记';
-
-  @override
-  String get journalDiaryCalendarLegendMulti => '多篇';
-
-  @override
   String get journalDiaryCalendarLegendToday => '今天';
-
-  @override
-  String get journalDiaryBackToThisMonth => '回本月';
-
-  @override
-  String get journalDiaryLatestOne => '最近一篇';
-
-  @override
-  String journalDiaryAllCount(int count) {
-    return '全部 $count 篇';
-  }
-
-  @override
-  String get journalDiaryCollapse => '收起';
-
-  @override
-  String get journalDiaryCalendarMonthHeading => '这个月';
-
-  @override
-  String get journalDiaryCalendarEmpty => '这个月还没有日记。';
-
-  @override
-  String journalDiaryCalendarSelectedHead(int month, int day, int count) {
-    return '$month 月 $day 日 · $count 篇';
-  }
 
   @override
   String journalDiaryCalendarDayAria(int month, int day, int count) {
@@ -4510,6 +4468,90 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get journalDiaryInfoReadonlyBody => '这页不提供编辑、补写或删改入口；切换语言后，文字会自动更新。';
+
+  @override
+  String get journalDiaryTitle => '日记';
+
+  @override
+  String journalDiaryFullDate(int year, String month, int day, String weekday) {
+    return '$year年$month$day日 $weekday';
+  }
+
+  @override
+  String journalDiaryFocusMinutes(String duration) {
+    return '专注 $duration';
+  }
+
+  @override
+  String get journalDiaryCalendarButton => '打开日历选择日期';
+
+  @override
+  String get journalDiaryAll => '全部';
+
+  @override
+  String get journalDiarySelectDate => '选择日期';
+
+  @override
+  String get journalDiaryCalendarSheetSub => '日期下的竖条是当天专注时长；选中后列表会滚动到当天';
+
+  @override
+  String get journalDiaryToday => '今天';
+
+  @override
+  String get journalDiaryPrevMonth => '上个月';
+
+  @override
+  String get journalDiaryNextMonth => '下个月';
+
+  @override
+  String get journalDiaryCalendarLegendFocus => '当天专注时长';
+
+  @override
+  String journalDiaryNoDiaryOnDate(int month, int day) {
+    return '$month 月 $day 日没有日记';
+  }
+
+  @override
+  String journalDiaryNoDiaryInMonth(int year, int month) {
+    return '$year 年 $month 月还没有日记';
+  }
+
+  @override
+  String get journalDiaryViewAll => '查看全部';
+
+  @override
+  String journalDiaryRailMonthWithEntries(int year, int month) {
+    return '$year年$month月，有日记';
+  }
+
+  @override
+  String journalDiaryRailMonthNoEntries(int year, int month) {
+    return '$year年$month月，无日记';
+  }
+
+  @override
+  String journalDiaryPhotoCount(int count) {
+    return '$count 张';
+  }
+
+  @override
+  String journalDiaryPhotoAria(int index, int total) {
+    return '查看大图：第 $index 张，共 $total 张';
+  }
+
+  @override
+  String journalDiaryGalleryAria(int count) {
+    return '日记图片，共 $count 张，左右滑动查看';
+  }
+
+  @override
+  String get journalDiaryPhotoPreviewClose => '关闭图片预览';
+
+  @override
+  String get journalDiaryPhotoPreviewHint => '左右滑动切换 · 双指缩放';
+
+  @override
+  String get journalDiaryShortTripNote => '这次行程较短，没有生成正文。';
 
   @override
   String get journalPostcardIntro => '每完成一次徒步，收 1 张行程明信片；漫游每路过一处，收 1 张路过明信片。';
@@ -8079,21 +8121,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get exploreGlobeLabelIndian => '印度洋';
 
   @override
-  String get archiveDevMockTitle => '模擬資料';
+  String get devMockTitle => '模擬資料';
 
   @override
-  String get archiveDevMockHint => '僅偵錯可見 · 不寫入資料庫';
+  String get devMockHint => '僅偵錯可見 · 不寫入資料庫';
 
   @override
-  String archiveDevMockActive(int count) {
+  String devMockActive(int count) {
     return '已填入 $count 筆模擬記錄';
   }
 
   @override
-  String get archiveDevMockFill => '填入模擬資料';
+  String get devMockFill => '填入模擬資料';
 
   @override
-  String get archiveDevMockClear => '一鍵清除';
+  String get devMockClear => '一鍵清除';
 
   @override
   String get journalPassportCoverTitle => '專注山徑貼紙集';
@@ -8957,12 +8999,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get journalStudioUnavailable => '手帳創作台已下線，獎勵暫不可用';
 
   @override
-  String get journalDiaryModeTimeline => '時間流';
-
-  @override
-  String get journalDiaryModeCalendar => '日曆';
-
-  @override
   String journalDiaryOpenAria(String title) {
     return '開啟日記：$title';
   }
@@ -8977,48 +9013,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get journalDiaryEmptyCta => '去走一段路';
 
   @override
-  String journalDiaryMonthCount(int year, int count) {
-    return '$year · $count 篇';
-  }
-
-  @override
   String journalDiaryDateCount(int count) {
     return '$count 篇';
   }
 
   @override
-  String get journalDiaryCalendarLegendEntry => '有日記';
-
-  @override
-  String get journalDiaryCalendarLegendMulti => '多篇';
-
-  @override
   String get journalDiaryCalendarLegendToday => '今天';
-
-  @override
-  String get journalDiaryBackToThisMonth => '回本月';
-
-  @override
-  String get journalDiaryLatestOne => '最近一篇';
-
-  @override
-  String journalDiaryAllCount(int count) {
-    return '全部 $count 篇';
-  }
-
-  @override
-  String get journalDiaryCollapse => '收合';
-
-  @override
-  String get journalDiaryCalendarMonthHeading => '本月';
-
-  @override
-  String get journalDiaryCalendarEmpty => '這個月還沒有日記。';
-
-  @override
-  String journalDiaryCalendarSelectedHead(int month, int day, int count) {
-    return '$month 月 $day 日 · $count 篇';
-  }
 
   @override
   String journalDiaryCalendarDayAria(int month, int day, int count) {
@@ -9110,6 +9110,90 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get journalDiaryInfoReadonlyBody => '這頁不提供編輯、補寫或刪改入口；切換語言後，文字會自動更新。';
+
+  @override
+  String get journalDiaryTitle => '日記';
+
+  @override
+  String journalDiaryFullDate(int year, String month, int day, String weekday) {
+    return '$year年$month$day日 $weekday';
+  }
+
+  @override
+  String journalDiaryFocusMinutes(String duration) {
+    return '專注 $duration';
+  }
+
+  @override
+  String get journalDiaryCalendarButton => '開啟日曆選擇日期';
+
+  @override
+  String get journalDiaryAll => '全部';
+
+  @override
+  String get journalDiarySelectDate => '選擇日期';
+
+  @override
+  String get journalDiaryCalendarSheetSub => '日期下的長條是當天專注時長；選取後列表會捲動到當天';
+
+  @override
+  String get journalDiaryToday => '今天';
+
+  @override
+  String get journalDiaryPrevMonth => '上個月';
+
+  @override
+  String get journalDiaryNextMonth => '下個月';
+
+  @override
+  String get journalDiaryCalendarLegendFocus => '當天專注時長';
+
+  @override
+  String journalDiaryNoDiaryOnDate(int month, int day) {
+    return '$month 月 $day 日沒有日記';
+  }
+
+  @override
+  String journalDiaryNoDiaryInMonth(int year, int month) {
+    return '$year 年 $month 月還沒有日記';
+  }
+
+  @override
+  String get journalDiaryViewAll => '查看全部';
+
+  @override
+  String journalDiaryRailMonthWithEntries(int year, int month) {
+    return '$year年$month月，有日記';
+  }
+
+  @override
+  String journalDiaryRailMonthNoEntries(int year, int month) {
+    return '$year年$month月，無日記';
+  }
+
+  @override
+  String journalDiaryPhotoCount(int count) {
+    return '$count 張';
+  }
+
+  @override
+  String journalDiaryPhotoAria(int index, int total) {
+    return '查看大圖：第 $index 張，共 $total 張';
+  }
+
+  @override
+  String journalDiaryGalleryAria(int count) {
+    return '日記圖片，共 $count 張，左右滑動查看';
+  }
+
+  @override
+  String get journalDiaryPhotoPreviewClose => '關閉圖片預覽';
+
+  @override
+  String get journalDiaryPhotoPreviewHint => '左右滑動切換 · 雙指縮放';
+
+  @override
+  String get journalDiaryShortTripNote => '這次行程較短，沒有生成正文。';
 
   @override
   String get journalPostcardIntro => '每完成一次徒步，收 1 張行程明信片；漫遊每路過一處，收 1 張路過明信片。';
@@ -12691,21 +12775,21 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get exploreGlobeLabelIndian => '⟦印度洋·⟧';
 
   @override
-  String get archiveDevMockTitle => '⟦模拟数据·⟧';
+  String get devMockTitle => '⟦模拟数据·⟧';
 
   @override
-  String get archiveDevMockHint => '⟦仅调试可见 · 不写入数据库·····⟧';
+  String get devMockHint => '⟦仅调试可见 · 不写入数据库·····⟧';
 
   @override
-  String archiveDevMockActive(int count) {
+  String devMockActive(int count) {
     return '⟦已填充 $count 条模拟记录······⟧';
   }
 
   @override
-  String get archiveDevMockFill => '⟦填充模拟数据··⟧';
+  String get devMockFill => '⟦填充模拟数据··⟧';
 
   @override
-  String get archiveDevMockClear => '⟦一键清除·⟧';
+  String get devMockClear => '⟦一键清除·⟧';
 
   @override
   String get journalPassportCoverTitle => '⟦专注山径贴纸集··⟧';
@@ -13574,12 +13658,6 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get journalStudioUnavailable => '⟦手账创作台已下线，奖励暂不可用·····⟧';
 
   @override
-  String get journalDiaryModeTimeline => '⟦时间流·⟧';
-
-  @override
-  String get journalDiaryModeCalendar => '⟦日历·⟧';
-
-  @override
   String journalDiaryOpenAria(String title) {
     return '⟦打开日记：$title····⟧';
   }
@@ -13594,48 +13672,12 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get journalDiaryEmptyCta => '⟦去走一段路··⟧';
 
   @override
-  String journalDiaryMonthCount(int year, int count) {
-    return '⟦$year · $count 篇······⟧';
-  }
-
-  @override
   String journalDiaryDateCount(int count) {
     return '⟦$count 篇···⟧';
   }
 
   @override
-  String get journalDiaryCalendarLegendEntry => '⟦有日记·⟧';
-
-  @override
-  String get journalDiaryCalendarLegendMulti => '⟦多篇·⟧';
-
-  @override
   String get journalDiaryCalendarLegendToday => '⟦今天·⟧';
-
-  @override
-  String get journalDiaryBackToThisMonth => '⟦回本月·⟧';
-
-  @override
-  String get journalDiaryLatestOne => '⟦最近一篇·⟧';
-
-  @override
-  String journalDiaryAllCount(int count) {
-    return '⟦全部 $count 篇····⟧';
-  }
-
-  @override
-  String get journalDiaryCollapse => '⟦收起·⟧';
-
-  @override
-  String get journalDiaryCalendarMonthHeading => '⟦这个月·⟧';
-
-  @override
-  String get journalDiaryCalendarEmpty => '⟦这个月还没有日记。···⟧';
-
-  @override
-  String journalDiaryCalendarSelectedHead(int month, int day, int count) {
-    return '⟦$month 月 $day 日 · $count 篇··········⟧';
-  }
 
   @override
   String journalDiaryCalendarDayAria(int month, int day, int count) {
@@ -13731,6 +13773,91 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   @override
   String get journalDiaryInfoReadonlyBody =>
       '⟦这页不提供编辑、补写或删改入口；切换语言后，文字会自动更新。···········⟧';
+
+  @override
+  String get journalDiaryTitle => '⟦日记·⟧';
+
+  @override
+  String journalDiaryFullDate(int year, String month, int day, String weekday) {
+    return '⟦$year年$month$day日 $weekday···········⟧';
+  }
+
+  @override
+  String journalDiaryFocusMinutes(String duration) {
+    return '⟦专注 $duration·····⟧';
+  }
+
+  @override
+  String get journalDiaryCalendarButton => '⟦打开日历选择日期···⟧';
+
+  @override
+  String get journalDiaryAll => '⟦全部·⟧';
+
+  @override
+  String get journalDiarySelectDate => '⟦选择日期·⟧';
+
+  @override
+  String get journalDiaryCalendarSheetSub =>
+      '⟦日期下的竖条是当天专注时长；选中后列表会滚动到当天·········⟧';
+
+  @override
+  String get journalDiaryToday => '⟦今天·⟧';
+
+  @override
+  String get journalDiaryPrevMonth => '⟦上个月·⟧';
+
+  @override
+  String get journalDiaryNextMonth => '⟦下个月·⟧';
+
+  @override
+  String get journalDiaryCalendarLegendFocus => '⟦当天专注时长··⟧';
+
+  @override
+  String journalDiaryNoDiaryOnDate(int month, int day) {
+    return '⟦$month 月 $day 日没有日记·······⟧';
+  }
+
+  @override
+  String journalDiaryNoDiaryInMonth(int year, int month) {
+    return '⟦$year 年 $month 月还没有日记········⟧';
+  }
+
+  @override
+  String get journalDiaryViewAll => '⟦查看全部·⟧';
+
+  @override
+  String journalDiaryRailMonthWithEntries(int year, int month) {
+    return '⟦$year年$month月，有日记·······⟧';
+  }
+
+  @override
+  String journalDiaryRailMonthNoEntries(int year, int month) {
+    return '⟦$year年$month月，无日记·······⟧';
+  }
+
+  @override
+  String journalDiaryPhotoCount(int count) {
+    return '⟦$count 张···⟧';
+  }
+
+  @override
+  String journalDiaryPhotoAria(int index, int total) {
+    return '⟦查看大图：第 $index 张，共 $total 张··········⟧';
+  }
+
+  @override
+  String journalDiaryGalleryAria(int count) {
+    return '⟦日记图片，共 $count 张，左右滑动查看········⟧';
+  }
+
+  @override
+  String get journalDiaryPhotoPreviewClose => '⟦关闭图片预览··⟧';
+
+  @override
+  String get journalDiaryPhotoPreviewHint => '⟦左右滑动切换 · 双指缩放·····⟧';
+
+  @override
+  String get journalDiaryShortTripNote => '⟦这次行程较短，没有生成正文。·····⟧';
 
   @override
   String get journalPostcardIntro =>
