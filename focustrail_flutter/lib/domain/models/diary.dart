@@ -1,5 +1,6 @@
 import '../support/date_key.dart';
 import '../support/format.dart';
+import 'enums.dart';
 import 'roam_graph.dart';
 import 'route.dart';
 
@@ -10,6 +11,29 @@ enum DiaryKind {
 
   /// 漫游（`RoamSession`）。
   roam,
+}
+
+/// 日记里的专注事项（由会话的专注标签解析，领域层不依赖 l10n）。
+class DiaryFocusTag {
+  const DiaryFocusTag({
+    required this.id,
+    required this.name,
+    required this.colorKey,
+  });
+
+  final String id;
+  final String name;
+  final TagColorKey colorKey;
+
+  @override
+  bool operator ==(Object other) =>
+      other is DiaryFocusTag &&
+      other.id == id &&
+      other.name == name &&
+      other.colorKey == colorKey;
+
+  @override
+  int get hashCode => Object.hash(id, name, colorKey);
 }
 
 /// 漫游地点的本地化名称与地区（由 UI 边界注入，领域层不依赖 l10n）。
@@ -89,6 +113,7 @@ class DiaryEntry {
     this.closing,
     this.moments = const <DiaryMoment>[],
     this.encounters = const <DiaryEncounter>[],
+    this.focusTag,
     this.isFactOnly = false,
     this.track = const <LatLngPoint>[],
     this.trackTotalMeters,
@@ -137,6 +162,9 @@ class DiaryEntry {
   /// 漫游路过（按里程正序、按 poiId 去重；不截断）。
   final List<DiaryEncounter> encounters;
 
+  /// 专注事项（出发时选的专注标签；缺失为 null）。
+  final DiaryFocusTag? focusTag;
+
   /// 事实页（短会话 / 无叙事段 / 未知路线或地点）：只有事实行，不伪造正文。
   final bool isFactOnly;
 
@@ -145,6 +173,22 @@ class DiaryEntry {
 
   /// 轨迹总里程（米）：仅徒步路线给出，用于计算行程进度。
   final double? trackTotalMeters;
+
+  /// 图片列表（非空去重）：徒步取各拾光配图，空则回退路线封面；漫游取地点封面。
+  List<String> get imageUrls {
+    final List<String> urls = <String>[];
+    if (kind == DiaryKind.hike) {
+      for (final DiaryMoment moment in moments) {
+        final String url = moment.photoUrl.trim();
+        if (url.isNotEmpty && !urls.contains(url)) urls.add(url);
+      }
+    }
+    if (urls.isEmpty) {
+      final String cover = coverImage.trim();
+      if (cover.isNotEmpty) urls.add(cover);
+    }
+    return List<String>.unmodifiable(urls);
+  }
 
   /// 开始时刻 `HH:mm`（本地）。
   String get startHm => '${pad2(startedAt.hour)}:${pad2(startedAt.minute)}';
@@ -278,6 +322,12 @@ class DiaryCalendarCell {
   final int day;
   final String dateKey;
   final List<DiaryEntry> entries;
+
+  /// 当天专注分钟合计（月历竖条与无障碍文案共用）。
+  int get focusMinutes => entries.fold(
+    0,
+    (int sum, DiaryEntry entry) => sum + entry.durationMinutes,
+  );
 }
 
 /// 一个月历月（四态：今天 / 有日记 / 多篇 / 选中由 UI 叠加）。
@@ -360,6 +410,12 @@ class DiaryBook {
         sum + (e.kind == DiaryKind.roam ? e.encounters.length : 0),
   );
 
+  /// 全部日记的专注分钟合计。
+  int get totalFocusMinutes => entries.fold(
+    0,
+    (int sum, DiaryEntry entry) => sum + entry.durationMinutes,
+  );
+
   /// 去重后的图片张数（封面 + 拾光配图 + 明信片图片）。
   int get photoCount {
     final Set<String> images = <String>{};
@@ -412,6 +468,47 @@ List<DiaryMonthGroup> groupDiariesByMonth(List<DiaryEntry> entries) {
     }
   }
   return months;
+}
+
+/// 单月汇总（专注出勤月历顶部：篇数 / 专注分钟 / 里程）。
+class DiaryMonthSummary {
+  const DiaryMonthSummary({
+    required this.year,
+    required this.month,
+    required this.entryCount,
+    required this.focusMinutes,
+    required this.distanceM,
+  });
+
+  final int year;
+  final int month;
+  final int entryCount;
+  final int focusMinutes;
+  final double distanceM;
+}
+
+/// 按归属日所在年月汇总日记；无日记时返回全 0。
+DiaryMonthSummary summarizeDiaryMonth(
+  Iterable<DiaryEntry> entries,
+  int year,
+  int month,
+) {
+  int count = 0;
+  int minutes = 0;
+  double distance = 0;
+  for (final DiaryEntry entry in entries) {
+    if (entry.endedAt.year != year || entry.endedAt.month != month) continue;
+    count += 1;
+    minutes += entry.durationMinutes;
+    distance += entry.distanceM;
+  }
+  return DiaryMonthSummary(
+    year: year,
+    month: month,
+    entryCount: count,
+    focusMinutes: minutes,
+    distanceM: distance,
+  );
 }
 
 /// 月历索引：周一首列，补位为 null。

@@ -5,7 +5,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/core/widgets/app_button.dart';
 import 'package:focustrail_flutter/core/widgets/app_icon_button.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
-import 'package:focustrail_flutter/features/journal/ui/diary/diary_calendar_view.dart';
 import 'package:focustrail_flutter/features/journal/ui/diary/diary_notebook_view.dart';
 import 'package:focustrail_flutter/features/journal/ui/journal_page.dart';
 import 'package:focustrail_flutter/features/journal/ui/passport/achievement_passport_view.dart';
@@ -73,13 +72,22 @@ void main() {
       semantics.dispose();
       _expectMinimumButtonHitSizes(tester);
 
-      // 二级切换日历、一级切换明信片，窄屏大字号均不溢出。
+      // 打开月历弹窗、一级切换明信片，窄屏大字号均不溢出。
       await tester.tap(
-        find.byKey(const ValueKey<String>('journal-mode-calendar')),
+        find.byKey(const ValueKey<String>('journal-diary-calendar-button')),
       );
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 250));
-      expect(find.byType(DiaryCalendarView), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(
+        find.byKey(const ValueKey<String>('diary-calendar-sheet')),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+      await tester.tap(
+        find.byKey(const ValueKey<String>('diary-calendar-close')),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
       expect(tester.takeException(), isNull);
 
       await tester.tap(

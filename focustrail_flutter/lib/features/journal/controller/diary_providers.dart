@@ -6,6 +6,7 @@ import '../../../data/providers.dart';
 import '../../../domain/models/catalog.dart';
 import '../../../domain/models/diary.dart';
 import '../../../domain/models/focus_session.dart';
+import '../../../domain/models/focus_tag.dart';
 import '../../../domain/models/roam_catalog.dart';
 import '../../../domain/models/roam_place.dart';
 import '../../../domain/models/roam_session.dart';
@@ -42,12 +43,22 @@ final Provider<DiaryBook> diaryBookProvider = Provider<DiaryBook>((ref) {
       ref.watch(roamSessionsProvider).valueOrNull ?? const <RoamSession>[];
   final RoamCatalog? roamCatalog = ref.watch(roamCatalogProvider).valueOrNull;
   if (catalog == null) return DiaryBook.empty;
+  final List<FocusTag> focusTags =
+      ref.watch(focusTagsProvider).valueOrNull ?? const <FocusTag>[];
+  final Map<String, FocusTag> tagsById = <String, FocusTag>{
+    for (final FocusTag tag in focusTags) tag.id: tag,
+  };
   return buildDiaryBook(
     sessions: sessions,
     roamSessions: roamSessions,
     catalog: catalog,
     roamCopy: roamJournalCopy(l10n),
     roamCatalog: roamCatalog,
+    focusTagFor: (String? tagId) {
+      final FocusTag? tag = tagId == null ? null : tagsById[tagId];
+      if (tag == null) return null;
+      return DiaryFocusTag(id: tag.id, name: tag.name, colorKey: tag.colorKey);
+    },
     roamLabel: (RoamSession session) {
       final RoamPlace? place = roamCatalog?.placeById(session.placeId);
       if (place == null) {

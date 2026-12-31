@@ -36,7 +36,11 @@ class DiaryComposer {
   ///
   /// [visitOrdinal] 为同路线日记序号（「第 N 次来」），由调用方按
   /// `endedAt` 更早的同路线日记数 + 1 计算。
-  DiaryEntry? composeHike(FocusSession session, {int visitOrdinal = 1}) {
+  DiaryEntry? composeHike(
+    FocusSession session, {
+    int visitOrdinal = 1,
+    DiaryFocusTag? focusTag,
+  }) {
     if (session.effectiveSeconds < kDiaryMinEffectiveSeconds) return null;
     final DateTime startedAt = _parseLocal(session.startedAt);
     final DateTime endedAt = _parseLocal(session.endedAt, fallback: startedAt);
@@ -61,6 +65,7 @@ class DiaryComposer {
         distanceM: session.metersEarned,
         weather: '',
         visitOrdinal: visitOrdinal,
+        focusTag: focusTag,
         isFactOnly: true,
       );
     }
@@ -92,6 +97,7 @@ class DiaryComposer {
       visitOrdinal: visitOrdinal,
       maxElevationM: _maxElevation(route),
       moments: moments,
+      focusTag: focusTag,
       isFactOnly: factOnly,
       track: route.coordinates,
       trackTotalMeters: route.totalMeters,
@@ -108,6 +114,7 @@ class DiaryComposer {
     RoamPlace? place,
     String? placeName,
     String? placeRegion,
+    DiaryFocusTag? focusTag,
   }) {
     if (session.effectiveSeconds < kDiaryMinEffectiveSeconds) return null;
     final DateTime startedAt = _parseLocal(session.startedAt);
@@ -186,6 +193,7 @@ class DiaryComposer {
       opening: known ? draft.opening : null,
       closing: known ? draft.closing : null,
       encounters: encounters,
+      focusTag: focusTag,
       isFactOnly: !known,
       track: draft.routeCoordinates,
     );
@@ -386,8 +394,12 @@ DiaryBook buildDiaryBook({
   required RoamJournalCopy roamCopy,
   RoamCatalog? roamCatalog,
   DiaryPlaceLabel Function(RoamSession session)? roamLabel,
+  DiaryFocusTag? Function(String? tagId)? focusTagFor,
 }) {
   final DiaryComposer composer = DiaryComposer(catalog: catalog);
+  final Map<String, FocusSession> sessionsById = <String, FocusSession>{
+    for (final FocusSession session in sessions) session.id: session,
+  };
 
   final Set<String> roamLinkedSessionIds = <String>{
     for (final RoamSession session in roamSessions)
@@ -425,18 +437,24 @@ DiaryBook buildDiaryBook({
     final DiaryEntry? entry = composer.composeHike(
       session,
       visitOrdinal: ordinalBySession[session.id] ?? 1,
+      focusTag: focusTagFor?.call(session.tagId),
     );
     if (entry != null) entries.add(entry);
   }
   for (final RoamSession session in roamSessions) {
     final RoamPlace? place = roamCatalog?.placeById(session.placeId);
     final DiaryPlaceLabel? label = roamLabel?.call(session);
+    final String? linkedSessionId = session.sessionId;
+    final FocusSession? linkedSession = linkedSessionId == null
+        ? null
+        : sessionsById[linkedSessionId];
     final DiaryEntry? entry = composer.composeRoam(
       session,
       copy: roamCopy,
       place: place,
       placeName: label?.name,
       placeRegion: label?.region,
+      focusTag: focusTagFor?.call(linkedSession?.tagId),
     );
     if (entry != null) entries.add(entry);
   }

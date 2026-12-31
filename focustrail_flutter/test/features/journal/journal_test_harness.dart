@@ -7,6 +7,7 @@ import 'package:focustrail_flutter/core/theme/text_styles.dart';
 import 'package:focustrail_flutter/data/providers.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
+import 'package:focustrail_flutter/domain/models/focus_tag.dart';
 import 'package:focustrail_flutter/domain/models/roam_catalog.dart';
 import 'package:focustrail_flutter/domain/models/roam_graph.dart';
 import 'package:focustrail_flutter/domain/models/roam_place.dart';
@@ -27,6 +28,7 @@ List<Override> journalProviderOverrides(
   MemoryJournalStore store, {
   List<FocusSession> sessions = const <FocusSession>[],
   List<RoamSession> roamSessions = const <RoamSession>[],
+  List<FocusTag> focusTags = const <FocusTag>[],
 }) => <Override>[
   journalStoreProvider.overrideWithValue(store),
   catalogLocaleProvider.overrideWithValue(const Locale('zh')),
@@ -41,6 +43,9 @@ List<Override> journalProviderOverrides(
   roamCatalogProvider.overrideWith(
     (Ref ref) async =>
         const RoamCatalog(places: <RoamPlace>[], graphs: <String, RoamGraph>{}),
+  ),
+  focusTagsProvider.overrideWith(
+    (Ref ref) => Stream<List<FocusTag>>.value(focusTags),
   ),
   journalDevToolsEnabledProvider.overrideWithValue(false),
 ];

@@ -1,0 +1,2562 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山径手记 · FocusTrail 日记页改版方案 v2</title>
+<style>
+/* ---------- Theme tokens ---------- */
+:root {
+  color-scheme: light dark;
+
+  --p-bg: light-dark(#FAF9F5, #0B0B0C);
+  --p-text: light-dark(#191815, #EDECE7);
+  --p-muted: light-dark(#5F5B53, #A3A099);
+  --p-faint: light-dark(#88847B, #74716B);
+  --p-line: light-dark(rgba(25, 24, 21, 0.14), rgba(255, 255, 255, 0.13));
+  --p-line-soft: light-dark(rgba(25, 24, 21, 0.08), rgba(255, 255, 255, 0.075));
+  --p-code: light-dark(#F1EFE8, #151517);
+  --p-accent: light-dark(#1A1916, #F2F0EA);
+  --p-on-accent: light-dark(#F8F6F0, #121214);
+  --p-chip: light-dark(rgba(25, 24, 21, 0.055), rgba(255, 255, 255, 0.075));
+  --p-amber: light-dark(#806037, #D6B783);
+
+  /* FocusTrail DesignTokens（与 Flutter lib/core/theme/design_tokens.dart 一致） */
+  --ft-bg: light-dark(#F6F6F4, #0A0A0B);
+  --ft-surface: light-dark(#FFFFFF, #131315);
+  --ft-surface2: light-dark(#ECECE8, #1C1C20);
+  --ft-ink: light-dark(#111112, #F5F5F3);
+  --ft-ink2: light-dark(#5C5C62, #A1A1A8);
+  --ft-muted: light-dark(#6E6E76, #6E6E76);
+  --ft-hairline: light-dark(rgba(17, 17, 18, 0.10), rgba(255, 255, 255, 0.10));
+  --ft-hairline-soft: light-dark(rgba(17, 17, 18, 0.065), rgba(255, 255, 255, 0.065));
+  --ft-amber: light-dark(#806037, #D6B783);
+  --ft-cta: light-dark(#141416, #F5F5F3);
+  --ft-cta-ink: light-dark(#F8F8F6, #0A0A0B);
+  --ft-scrim: rgba(0, 0, 0, 0.32);
+
+  --font-sans: Inter, "Inter Variable", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--p-bg); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--p-bg);
+  color: var(--p-text);
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button { font: inherit; color: inherit; }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--p-text); outline-offset: 2px; }
+h1, h2, h3, h4, p { margin: 0; }
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--p-chip);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+pre {
+  margin: 0;
+  background: var(--p-code);
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  border-radius: 6px;
+}
+
+/* ---------- Document ---------- */
+.page { max-width: 1180px; margin: 0 auto; padding: 44px 28px 88px; }
+.doc-head { max-width: 840px; }
+.kicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--p-faint);
+  margin-bottom: 12px;
+}
+.title {
+  font-size: 40px;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.title em { font-family: var(--font-serif); font-style: normal; font-weight: 600; }
+.lede {
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.72;
+  color: var(--p-muted);
+  text-wrap: pretty;
+}
+.lede strong { color: var(--p-text); font-weight: 600; }
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--p-line-soft);
+  font-size: 12.5px;
+  color: var(--p-faint);
+}
+.meta b { color: var(--p-muted); font-weight: 600; }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 52px;
+  align-items: start;
+  margin-top: 32px;
+}
+.side-title {
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--p-faint);
+  margin-bottom: 14px;
+}
+.takeaways { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.takeaways li {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.68;
+}
+.takeaways li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: var(--p-amber);
+}
+.takeaways strong { font-weight: 620; }
+.decisions {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--p-line-soft);
+}
+.decisions h3 {
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--p-faint);
+  margin-bottom: 12px;
+}
+.decisions ol {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.66;
+  color: var(--p-muted);
+}
+.decisions ol strong { color: var(--p-text); font-weight: 600; }
+
+section {
+  margin-top: 60px;
+  padding-top: 30px;
+  border-top: 1px solid var(--p-line);
+}
+section > h2 {
+  font-size: 24px;
+  font-weight: 640;
+  letter-spacing: -0.01em;
+  line-height: 1.32;
+}
+section > .intro {
+  margin-top: 8px;
+  max-width: 800px;
+  color: var(--p-muted);
+  font-size: 14.5px;
+}
+section > h3 { font-size: 16px; font-weight: 620; margin-top: 28px; }
+section > p { margin-top: 12px; max-width: 840px; }
+section > p + p { margin-top: 10px; }
+.note {
+  margin-top: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--p-line-soft);
+  border-bottom: 1px solid var(--p-line-soft);
+  color: var(--p-muted);
+  font-size: 13.5px;
+  max-width: 840px;
+}
+.note strong { color: var(--p-text); font-weight: 600; }
+
+.table-wrap { margin-top: 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.66; }
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 14px 10px 0;
+  border-bottom: 1px solid var(--p-line-soft);
+}
+th {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: var(--p-faint);
+  border-bottom-color: var(--p-line);
+  white-space: nowrap;
+}
+td:first-child { font-weight: 600; padding-right: 22px; }
+td.nowrap { white-space: nowrap; }
+td code { white-space: nowrap; }
+
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 36px; margin-top: 18px; }
+.cols.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cols h3 { font-size: 14px; font-weight: 620; margin-bottom: 8px; }
+.cols ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px; color: var(--p-muted); }
+.cols li strong { color: var(--p-text); font-weight: 600; }
+
+.concept {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px 32px;
+  margin-top: 20px;
+}
+.concept > div { padding-top: 14px; border-top: 1px solid var(--p-line); }
+.concept .num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--p-amber);
+  margin-bottom: 6px;
+}
+.concept h3 { font-family: var(--font-serif); font-size: 19px; font-weight: 600; margin-bottom: 8px; }
+.concept p { font-size: 13.5px; line-height: 1.72; color: var(--p-muted); }
+.concept p strong { color: var(--p-text); font-weight: 600; }
+
+.checklist { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 9px; max-width: 880px; }
+.checklist li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; font-size: 14px; line-height: 1.66; }
+.checklist li::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+  border: 1.5px solid var(--p-faint);
+  border-radius: 4px;
+}
+
+.doc-foot {
+  margin-top: 64px;
+  padding-top: 20px;
+  border-top: 1px solid var(--p-line);
+  font-size: 12.5px;
+  color: var(--p-faint);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+/* ---------- Prototype column ---------- */
+.phone-col {
+  width: 100%;
+  max-width: 398px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+.phone {
+  position: relative;
+  width: 100%;
+  height: 822px;
+  border-radius: 46px;
+  border: 9px solid light-dark(#1B1B1E, #2A2A2E);
+  background: var(--ft-bg);
+  color: var(--ft-ink);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  isolation: isolate;
+  box-shadow:
+    0 28px 60px light-dark(rgba(20, 20, 22, 0.16), rgba(0, 0, 0, 0.55)),
+    0 3px 10px light-dark(rgba(20, 20, 22, 0.08), rgba(0, 0, 0, 0.4));
+  user-select: none;
+}
+.statusbar {
+  flex: none;
+  height: 30px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ft-ink);
+  font-variant-numeric: tabular-nums;
+}
+.statusbar .sb-icons { display: inline-flex; align-items: center; gap: 6px; }
+.statusbar .sb-icons i {
+  display: inline-block;
+  width: 16px;
+  height: 9px;
+  border: 1.4px solid currentColor;
+  border-radius: 3px;
+  position: relative;
+}
+.statusbar .sb-icons i::after {
+  content: "";
+  position: absolute;
+  left: 1.5px;
+  top: 1.5px;
+  bottom: 1.5px;
+  width: 10px;
+  background: currentColor;
+  border-radius: 1.5px;
+}
+.screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--ft-bg);
+}
+.app { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+/* Masthead */
+.masthead {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 14px 8px;
+}
+.round-btn {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 999px;
+  border: 1px solid var(--ft-hairline);
+  background: var(--ft-surface);
+  color: var(--ft-ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s, transform 0.15s;
+}
+.round-btn:hover { background: var(--ft-surface2); }
+.round-btn:active { transform: scale(0.94); }
+.masthead-title { flex: 1; min-width: 0; }
+.masthead-title h1 {
+  font-family: var(--font-serif);
+  font-size: 23px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ft-ink);
+}
+.masthead-meta {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.01em;
+  color: var(--ft-ink2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.masthead-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+.text-btn {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--ft-hairline);
+  background: var(--ft-surface);
+  color: var(--ft-ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.text-btn:hover { background: var(--ft-surface2); }
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 999px;
+  border: 1px solid var(--ft-hairline);
+  background: var(--ft-surface);
+  color: var(--ft-ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+.icon-btn:hover { background: var(--ft-surface2); }
+
+/* Section tabs */
+.section-tabs {
+  flex: none;
+  display: flex;
+  gap: 18px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--ft-hairline-soft);
+}
+.tab {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 6px 0 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ft-ink2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tab span { font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; opacity: 0.8; margin-left: 2px; }
+.tab.active { color: var(--ft-ink); }
+.tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--ft-ink);
+  border-radius: 2px;
+}
+
+/* Notice */
+.notice {
+  flex: none;
+  margin: 8px 14px 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--ft-surface2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--ft-ink2);
+}
+.notice button {
+  border: 0;
+  background: transparent;
+  color: var(--ft-ink);
+  font-size: 12px;
+  font-weight: 650;
+  padding: 2px 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.content { flex: 1; min-height: 0; display: flex; min-width: 0; }
+
+/* Diary body */
+.diary-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 4px;
+  padding: 10px 10px 0 6px;
+}
+.rail {
+  flex: none;
+  width: 46px;
+  position: relative;
+  padding: 2px 0 0;
+}
+.rail::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 26px;
+  bottom: 12px;
+  width: 1px;
+  background: var(--ft-hairline);
+}
+.rail-year {
+  height: 18px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ft-ink);
+  text-align: center;
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+.rail-month {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 28px;
+  margin: 0 0 3px 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ft-ink2);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.15s, color 0.15s;
+}
+.rail-month:hover { background: var(--ft-surface2); }
+.rail-month .dot {
+  position: absolute;
+  left: -9px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  border: 1px solid var(--ft-hairline);
+  background: transparent;
+}
+.rail-month.has-entry .dot { background: var(--ft-amber); border-color: var(--ft-amber); }
+.rail-month.active { background: var(--ft-cta); color: var(--ft-cta-ink); }
+.rail-month.active .dot { background: var(--ft-cta-ink); border-color: var(--ft-cta-ink); }
+
+.list-scroll {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 4px 112px 0;
+  scrollbar-width: none;
+}
+.list-scroll::-webkit-scrollbar { display: none; }
+.date-group { scroll-margin-top: 4px; }
+
+/* Log card */
+.log-card {
+  position: relative;
+  background: var(--ft-surface);
+  border: 1px solid var(--ft-hairline);
+  border-radius: 14px;
+  padding: 13px 14px 11px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 2px light-dark(rgba(26, 25, 22, 0.035), rgba(0, 0, 0, 0.25));
+}
+.log-card:hover { border-color: color-mix(in srgb, var(--ft-ink) 26%, transparent); }
+.date-group.is-highlight .log-card {
+  border-color: var(--ft-ink);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ft-ink) 13%, transparent);
+}
+.log-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.log-date {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ft-ink);
+  letter-spacing: 0.005em;
+}
+.log-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ft-ink2);
+  white-space: nowrap;
+}
+.log-time {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ft-ink2);
+  margin-left: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.log-title {
+  margin: 7px 0 5px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.42;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  color: var(--ft-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.log-main { display: flex; align-items: flex-start; gap: 11px; }
+.log-excerpt {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.74;
+  color: var(--ft-ink2);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.log-excerpt.fact { color: var(--ft-muted); }
+
+/* Photo print */
+.print-stack { position: relative; flex: none; width: 92px; height: 92px; }
+.print {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 86px;
+  height: 86px;
+  padding: 3px;
+  border-radius: 5px;
+  background: var(--ft-surface);
+  box-shadow: 0 2px 7px light-dark(rgba(26, 25, 22, 0.14), rgba(0, 0, 0, 0.5)), 0 0 0 1px var(--ft-hairline);
+  z-index: 3;
+}
+.print-stack.multi .print { width: 80px; height: 80px; }
+.print-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  background-size: cover;
+  background-position: center;
+}
+.print-back {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 5px;
+  background: var(--ft-surface2);
+  border: 1px solid var(--ft-hairline);
+}
+.print-back.b1 { left: 5px; top: 4px; transform: rotate(2.5deg); z-index: 2; }
+.print-back.b2 { left: 9px; top: 7px; transform: rotate(4.5deg); z-index: 1; opacity: 0.8; }
+.print-count {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  min-width: 24px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--ft-ink);
+  color: var(--ft-surface);
+  border: 1.5px solid var(--ft-surface);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus row */
+.focus-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+}
+.focus-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ft-ink);
+  white-space: nowrap;
+}
+.focus-tag .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+}
+.focus-min {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ft-ink2);
+  white-space: nowrap;
+}
+.focus-stamp {
+  margin-left: auto;
+  flex: none;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--ft-amber) 46%, transparent);
+  background: color-mix(in srgb, var(--ft-amber) 7%, transparent);
+  color: var(--ft-amber);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.log-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ft-hairline-soft);
+  font-size: 11px;
+  color: var(--ft-ink2);
+}
+.log-foot .loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.log-foot .dist {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  flex: none;
+  white-space: nowrap;
+}
+
+/* States */
+.state-panel, .placeholder-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 30px 110px;
+  gap: 8px;
+}
+.state-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--ft-amber) 11%, transparent);
+  color: var(--ft-amber);
+  margin-bottom: 6px;
+}
+.state-title { font-family: var(--font-serif); font-size: 19px; font-weight: 600; color: var(--ft-ink); }
+.state-sub { font-size: 12.5px; line-height: 1.75; color: var(--ft-ink2); max-width: 240px; }
+.state-cta {
+  margin-top: 10px;
+  min-height: 40px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ft-cta);
+  color: var(--ft-cta-ink);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.spinner {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ft-hairline);
+  border-top-color: var(--ft-ink);
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Bottom nav */
+.bottom-nav {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  height: 56px;
+  z-index: 20;
+  border-radius: 999px;
+  border: 1px solid var(--ft-hairline);
+  background: color-mix(in srgb, var(--ft-surface) 93%, transparent);
+  box-shadow: 0 8px 26px light-dark(rgba(26, 25, 22, 0.09), rgba(0, 0, 0, 0.45));
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 6px;
+}
+.nav-item {
+  border: 0;
+  background: transparent;
+  color: var(--ft-ink2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 14px;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.nav-item.active { color: var(--ft-ink); }
+.nav-item .nav-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--ft-ink); margin-top: 1px; }
+.nav-item:not(.active) .nav-dot { visibility: hidden; }
+
+/* Detail layer */
+.detail-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: var(--ft-bg);
+  display: flex;
+  flex-direction: column;
+  animation: slideIn 0.24s cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes slideIn {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.detail-top {
+  flex: none;
+  height: 82px;
+  padding: 30px 14px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.detail-top-title { font-family: var(--font-serif); font-size: 17px; font-weight: 600; }
+.detail-top-count { font-family: var(--font-mono); font-size: 10.5px; color: var(--ft-ink2); font-variant-numeric: tabular-nums; }
+.detail-scroll { flex: 1; overflow-y: auto; padding: 2px 16px 24px; scrollbar-width: none; }
+.detail-scroll::-webkit-scrollbar { display: none; }
+.detail-title {
+  margin: 8px 0 0;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 1.38;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+.detail-focus {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+}
+.detail-focus .focus-tag { font-size: 13px; }
+.detail-focus .focus-min { font-size: 11px; }
+.detail-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--ft-ink2);
+}
+.detail-facts .loc { display: inline-flex; align-items: center; gap: 4px; }
+.detail-facts .mono { font-family: var(--font-mono); font-size: 10.5px; }
+.gallery-wrap { position: relative; margin: 14px 0 16px; }
+.gallery {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  gap: 10px;
+  padding: 3px;
+  margin: -3px;
+}
+.gallery::-webkit-scrollbar { display: none; }
+.gallery-slide {
+  flex: 0 0 100%;
+  aspect-ratio: 4 / 3;
+  scroll-snap-align: center;
+  border: 0;
+  padding: 4px;
+  border-radius: 7px;
+  background: var(--ft-surface);
+  box-shadow: 0 3px 12px light-dark(rgba(26, 25, 22, 0.15), rgba(0, 0, 0, 0.5)), 0 0 0 1px var(--ft-hairline);
+  cursor: zoom-in;
+}
+.gallery-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  background-size: cover;
+  background-position: center;
+}
+.gallery-counter {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ft-ink) 86%, transparent);
+  color: var(--ft-surface);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.gallery-dots { display: flex; justify-content: center; gap: 5px; margin-top: 9px; }
+.gallery-dots span, .preview-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ft-ink) 24%, transparent);
+}
+.gallery-dots span.active { background: var(--ft-ink); }
+.detail-body { display: grid; gap: 12px; margin-top: 14px; }
+.block-label { display: flex; align-items: baseline; gap: 6px; font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--ft-amber); }
+.block-label .bl-sub { font-family: var(--font-sans); font-size: 12px; color: var(--ft-ink2); font-weight: 600; }
+.detail-p { font-size: 14.5px; line-height: 1.84; color: var(--ft-ink); }
+.detail-note {
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ft-hairline-soft);
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--ft-muted);
+}
+.detail-foot {
+  flex: none;
+  height: 54px;
+  padding: 0 12px;
+  border-top: 1px solid var(--ft-hairline-soft);
+  background: var(--ft-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ft-ink2);
+  font-variant-numeric: tabular-nums;
+}
+.foot-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 0;
+  background: transparent;
+  color: var(--ft-ink);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 6px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.foot-btn:hover:not(:disabled) { background: var(--ft-surface2); }
+.foot-btn:disabled { opacity: 0.35; cursor: default; }
+
+/* Sheet */
+.sheet-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 38;
+  background: var(--ft-scrim);
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  max-height: 86%;
+  overflow-y: auto;
+  background: var(--ft-surface);
+  border-radius: 22px 22px 0 0;
+  padding: 8px 18px 24px;
+  box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.2);
+  animation: sheetUp 0.26s cubic-bezier(0.23, 1, 0.32, 1);
+  scrollbar-width: none;
+}
+.sheet::-webkit-scrollbar { display: none; }
+@keyframes sheetUp {
+  from { transform: translateY(40px); opacity: 0.6; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.sheet-grip { width: 36px; height: 4px; border-radius: 999px; background: var(--ft-hairline); margin: 0 auto 12px; }
+.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.sheet-title { font-family: var(--font-serif); font-size: 18px; font-weight: 600; color: var(--ft-ink); }
+.sheet-sub { font-size: 11.5px; line-height: 1.6; color: var(--ft-ink2); margin-top: 2px; }
+.cal-summary {
+  margin-top: 12px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--ft-bg);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1.5;
+  color: var(--ft-ink2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.cal-summary b { color: var(--ft-ink); font-weight: 600; }
+.cal-nav { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.cal-month { flex: 1; text-align: center; font-family: var(--font-serif); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cal-today {
+  border: 1px solid var(--ft-hairline);
+  background: transparent;
+  color: var(--ft-ink);
+  font-size: 12px;
+  font-weight: 650;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.cal-today:hover { background: var(--ft-surface2); }
+.cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+.cal-weekdays { margin-top: 10px; }
+.cal-weekdays span { text-align: center; font-family: var(--font-mono); font-size: 9.5px; color: var(--ft-muted); padding: 4px 0 4px; }
+.cal-day {
+  height: 46px;
+  border: 0;
+  background: transparent;
+  border-radius: 10px;
+  color: var(--ft-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  padding: 6px 0 0;
+  cursor: pointer;
+  position: relative;
+}
+.cal-day:hover:not(.empty) { background: var(--ft-surface2); }
+.cal-day.empty { pointer-events: none; }
+.cal-day .num {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  line-height: 1;
+}
+.cal-day.is-today .num { box-shadow: inset 0 0 0 1.5px var(--ft-ink); }
+.cal-day.is-selected .num { background: var(--ft-cta); color: var(--ft-cta-ink); }
+.cal-bar-slot { height: 10px; display: flex; align-items: flex-end; }
+.cal-bar { width: 4px; border-radius: 2px; background: var(--ft-amber); }
+.cal-day.is-selected .cal-bar { background: var(--ft-ink); }
+.cal-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ft-hairline-soft);
+  font-size: 10.5px;
+  color: var(--ft-muted);
+}
+.cal-legend .lg { display: inline-flex; align-items: center; gap: 5px; }
+.cal-legend .lg i { display: inline-block; width: 4px; border-radius: 2px; background: var(--ft-amber); }
+.cal-legend .lg.ring i { width: 12px; height: 12px; border-radius: 999px; background: transparent; box-shadow: inset 0 0 0 1.5px var(--ft-ink); }
+.info-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+.info-list li {
+  display: grid;
+  gap: 2px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ft-hairline-soft);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+.info-list li strong { font-size: 12.5px; font-weight: 650; color: var(--ft-ink); }
+.info-list li span { color: var(--ft-ink2); }
+
+/* Preview layer */
+.preview-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: #0A0A0B;
+  color: #F5F5F3;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.18s ease;
+}
+.preview-top {
+  flex: none;
+  height: 86px;
+  padding: 30px 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.preview-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.13);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+.preview-count { font-family: var(--font-mono); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.preview-stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.preview-frame {
+  width: calc(100% - 36px);
+  padding: 5px;
+  border-radius: 7px;
+  background: #F8F8F6;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  transition: transform 0.22s cubic-bezier(0.23, 1, 0.32, 1);
+  cursor: zoom-in;
+}
+.preview-frame.zoomed { transform: scale(1.75); cursor: zoom-out; }
+.preview-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+  background-size: cover;
+  background-position: center;
+}
+.preview-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+.preview-arrow.prev { left: 10px; }
+.preview-arrow.next { right: 10px; }
+.preview-arrow:disabled { opacity: 0.25; cursor: default; }
+.preview-bottom { flex: none; padding: 14px 20px 26px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.preview-dots span { background: rgba(255, 255, 255, 0.28); }
+.preview-dots span.active { background: #FFFFFF; }
+.preview-hint { font-size: 11px; color: rgba(255, 255, 255, 0.55); }
+
+/* Toast */
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 86px;
+  transform: translateX(-50%);
+  z-index: 60;
+  max-width: 84%;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ft-cta) 92%, transparent);
+  color: var(--ft-cta-ink);
+  font-size: 12px;
+  font-weight: 550;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: fadeIn 0.16s ease;
+}
+
+/* Controls under the phone */
+.state-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--p-line);
+  border-radius: 12px;
+  background: var(--p-chip);
+}
+.state-bar .bar-label { font-size: 11.5px; font-weight: 600; color: var(--p-faint); padding: 0 4px 0 6px; }
+.state-bar button {
+  border: 0;
+  background: transparent;
+  color: var(--p-muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.state-bar button:hover { color: var(--p-text); background: var(--p-chip); }
+.state-bar button.active { background: var(--p-accent); color: var(--p-on-accent); }
+.phone-hint { font-size: 12px; line-height: 1.6; color: var(--p-faint); text-align: center; }
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; gap: 34px; }
+  .phone-col { order: 1; }
+  .hero-side { order: 2; }
+  .concept { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 640px) {
+  .page { padding: 26px 16px 64px; }
+  .title { font-size: 30px; }
+  .lede { font-size: 15.5px; }
+  section > h2 { font-size: 21px; }
+  .cols, .cols.three { grid-template-columns: 1fr; }
+  .phone { height: 792px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="doc-head">
+    <div class="kicker">FocusTrail · 旅记 / 日记分区 · 方案 v2</div>
+    <h1 class="title">山径手记：为 FocusTrail 重新设计日记页</h1>
+    <p class="lede">上一版把截图里的日记列表直接搬了过来，换个 App 也成立，所以原创性低。这一版从 FocusTrail 的产品特性出发——<strong>真实路线、专注时长、拾光与路过、重访次数</strong>——把日记页做成一本「山径手记」：左侧是路标尺，卡片是行山记录，月历是专注出勤图。按你的反馈，本版删掉了「路迹」栏，配色改为与 Flutter 项目一致的 <strong>DesignTokens</strong>，并已落地到 Flutter 项目。</p>
+    <div class="meta">
+      <span><b>状态</b> 已确认并落地 Flutter</span>
+      <span><b>日期</b> 2026-12-31</span>
+      <span><b>范围</b> 方案 + 交互原型 + Flutter 实现</span>
+      <span><b>数据</b> 继续读时派生，不新建表</span>
+    </div>
+  </header>
+
+  <section class="hero" id="prototype" style="border-top:0;padding-top:0;margin-top:28px;">
+    <div class="phone-col">
+      <div class="phone" id="phone" aria-label="山径手记日记页交互原型">
+        <div class="statusbar" aria-hidden="true">
+          <span>05:07</span>
+          <span class="sb-icons"><i></i><i></i></span>
+        </div>
+        <div class="screen">
+          <div class="app">
+            <div class="masthead">
+              <button type="button" class="round-btn" id="btn-calendar" aria-label="打开专注出勤月历选择日期" title="选择日期">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3.5V7M16 3.5V7M3.5 10h17"/><circle cx="8.5" cy="14" r="1" fill="currentColor" stroke="none"/></svg>
+              </button>
+              <div class="masthead-title">
+                <h1 id="masthead-title">日记</h1>
+                <p class="masthead-meta" id="masthead-meta"></p>
+              </div>
+              <div class="masthead-actions" id="masthead-actions">
+                <button type="button" class="text-btn" id="btn-all" title="清除筛选，回到全部">全部</button>
+                <button type="button" class="icon-btn" id="btn-info" aria-label="日记说明" title="日记说明">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="section-tabs" role="tablist" aria-label="旅记分区">
+              <button type="button" class="tab active" data-section="diary" role="tab" aria-selected="true">日记 <span id="diary-count">13</span></button>
+              <button type="button" class="tab" data-section="achievements" role="tab" aria-selected="false">成就</button>
+              <button type="button" class="tab" data-section="postcards" role="tab" aria-selected="false">明信片 <span>13</span></button>
+            </div>
+            <div class="notice" id="date-notice" hidden></div>
+            <div class="content" id="content"></div>
+            <nav class="bottom-nav" aria-label="主导航">
+              <button type="button" class="nav-item" data-nav="home">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>
+                <span>首页</span><span class="nav-dot"></span>
+              </button>
+              <button type="button" class="nav-item" data-nav="explore">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+                <span>探索</span><span class="nav-dot"></span>
+              </button>
+              <button type="button" class="nav-item" data-nav="schedule">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3.5V7M16 3.5V7M3.5 10h17"/></svg>
+                <span>日程</span><span class="nav-dot"></span>
+              </button>
+              <button type="button" class="nav-item active" data-nav="journal" aria-current="page">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5h9.5A3.5 3.5 0 0 1 19 8v11.5H9.5A3.5 3.5 0 0 1 6 16V4.5Z"/><path d="M6 15.5A3.5 3.5 0 0 1 9.5 12H19"/></svg>
+                <span>旅记</span><span class="nav-dot"></span>
+              </button>
+              <button type="button" class="nav-item" data-nav="archive">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 18c4-1 5-9 8-9s3 5 6 4"/><circle cx="5" cy="18" r="1.6"/><circle cx="19" cy="13" r="1.6"/></svg>
+                <span>足迹</span><span class="nav-dot"></span>
+              </button>
+            </nav>
+          </div>
+          <div class="sheet-scrim" id="sheet-scrim" hidden></div>
+          <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="弹窗" hidden></div>
+          <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+        </div>
+        <div class="detail-layer" id="detail-layer" hidden></div>
+        <div class="preview-layer" id="preview-layer" role="dialog" aria-modal="true" aria-label="图片预览" hidden></div>
+      </div>
+
+      <div class="state-bar" role="group" aria-label="状态预览">
+        <span class="bar-label">状态</span>
+        <button type="button" data-state="ready" class="active">正常</button>
+        <button type="button" data-state="loading">加载中</button>
+        <button type="button" data-state="empty">空</button>
+        <button type="button" data-state="error">失败</button>
+      </div>
+      <p class="phone-hint">可点：日历按钮、路标尺月份、记录卡、照片印、详情图；Esc 关闭弹层。图片为原型示意图。</p>
+    </div>
+
+    <div class="hero-side">
+      <h2 class="side-title">这一版改了什么</h2>
+      <ul class="takeaways">
+        <li><span><strong>路标尺</strong>：左侧竖栏不再只是月份列表，而是一条竖向路线主轴；有日记的月份在轴上亮起赭石圆点，当前月是墨色站点，滚动联动、点月跳转、跨年切换。</span></li>
+        <li><span><strong>行山记录卡</strong>：日期与模式时刻 → 衬线标题 → 摘录与白边照片印 → <strong>专注行</strong>（专注事项色点 + 专注时长 + 「第 N 次来」印章）→ 地点与里程；不显示「路迹」栏。</span></li>
+        <li><span><strong>专注出勤月历</strong>：弹窗月历的每一天用 3–10px 短竖条表示当天专注时长，顶部给出当月篇数 / 专注 / 里程；选中有日记的日期即关闭并滚动定位。</span></li>
+        <li><span><strong>照片印与预览</strong>：照片做成带白边的「照片印」，多图在背后叠放并带张数角标；无图时正文通栏；详情横滑查看，点击全屏预览、可切换缩放。</span></li>
+        <li><span><strong>数据不变</strong>：继续读时派生，不新建表；新增 <code>focusTag</code> 与 <code>imageUrls</code> 两个派生字段，专注行与月历汇总全部来自现有 <code>moments / encounters / durationMinutes / distanceM / visitOrdinal</code>。</span></li>
+        <li><span><strong>配色统一</strong>：去掉自定义暖白纸面，全部改用 Flutter 的 <code>DesignTokens</code>（<code>bgCanvas / bgSurface / bgElevated / inkPrimary / inkSecondary / inkMuted / hairline / ctaBg / ctaInk / warning</code>），深浅色与其余页面一致。</span></li>
+      </ul>
+
+      <div class="decisions">
+        <h3>保留你已确认的决策</h3>
+        <ol>
+          <li><strong>删除两种显示方式</strong>：时间流 / 日历切换与整页月历都删掉，日记分区只留一种列表。</li>
+          <li><strong>日历按钮开弹窗</strong>：选完日期滚动到那一天。</li>
+          <li><strong>专注事项在原胶囊位置</strong>：从糖果色标签改为「色点 + 专注事项 + 专注时长」的专注行，更安静也更像专注产品。</li>
+          <li><strong>图片</strong>：单图直出、多图叠放标识、无图通栏、点击预览大图。</li>
+          <li><strong>边界</strong>：只改日记分区；成就 / 明信片与底部导航不动；无点赞评论；日记保持只读派生。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="diagnosis">
+    <h2>上一版为什么原创性低</h2>
+    <p class="intro">v1 本质上是「像素级搬运」：把另一款图片日记 App 的居中标题、列表 / 齿轮胶囊、年月竖栏、糖果色标签和右下角互动位原样搬来。问题不在细节，而在结构——这套结构编码的是别家产品的前提（照片日记 + 标签分类 + 社交互动），而不是 FocusTrail 的前提（专注训练 + 真实路线 + 会话派生）。把 Logo 换掉也能用，所以没有属于我们的东西。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>截图元素</th><th>它背后的假设</th><th>FocusTrail 的真实情况</th><th>本版的做法</th></tr></thead>
+        <tbody>
+          <tr><td>居中「日记」+ 列表 / 齿轮胶囊</td><td>通用内容浏览页，需要一个设置入口</td><td>日记是专注结束后的回顾仪式，没有可配置项</td><td>衬线刊头「日记」+ 安静的年度汇总（篇数 · 专注时长）；右侧只留「全部 / 说明」</td></tr>
+          <tr><td>年月竖栏</td><td>只是月份目录</td><td>用户是在一条条真实路线上积累行程</td><td>路标尺：竖向路线主轴 + 月份站点 + 有日记的赭石圆点</td></tr>
+          <tr><td>彩色糖果标签</td><td>生活分类 / 心情标签，越醒目越好</td><td>专注事项是出发时选的专注标签，是专注训练的一部分</td><td>专注行：色点 + 专注事项 + 等宽「专注 N 分钟」，不抢正文</td></tr>
+          <tr><td>普通圆角缩略图</td><td>图片日记，照片只是配图</td><td>有真实路线、拾光、路过、重访次数与里程</td><td>白边照片印 + 多图叠放；「第 N 次来」印章；地点与里程脚注</td></tr>
+          <tr><td>点赞与评论</td><td>社交互动与比较</td><td>专注产品不做比较和表演</td><td>不设互动位，用专注时长、里程、重访次数这些真实证据替代</td></tr>
+          <tr><td>月历上的普通圆点</td><td>只标记「这天有内容」</td><td>专注训练需要温和的坚持反馈</td><td>专注出勤月历：竖条高度编码当天专注时长，配月度汇总</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="fields">
+    <h2>这涉及什么领域，专业人士会怎么做</h2>
+    <p class="intro">一个「日记页改版」表面是 UI，实际同时涉及 7 个领域。下面写清楚每个领域的专业人士会先问什么、用什么方法、会拒绝什么，以及本方案落在哪里。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>领域</th><th>专业人士会先问</th><th>会怎么做 / 会拒绝什么</th><th>本方案的落地</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>产品策略与信息架构</td>
+            <td>这个页面替用户完成什么任务？哪些数据是只有 FocusTrail 才有的？</td>
+            <td>先做数据资产盘点与任务清单，再定层级；写「反目标」清单；用卡片分类 / 树测试验证「找某一天、找某条路线、找某个专注事项」的检索路径。拒绝把竞品结构当需求。</td>
+            <td>日记页只服务「回看与检索」；核心资产是路线、专注事项与时长、拾光 / 路过、重访次数；反目标是社交信息流与统计仪表盘。</td>
+          </tr>
+          <tr>
+            <td>编辑设计 / 出版设计</td>
+            <td>如果这是一本纸质旅行年鉴，这一页怎么排？</td>
+            <td>建立刊头、题眼、正文、图版、脚注的层级；衬线标题配等宽数字；控制每张卡片只有一个视觉重点；分别校对深浅纸色与中英日行高。</td>
+            <td>衬线刊头与标题、白边照片印、细线脚注、等宽数字；配色沿用 Flutter 的 <code>DesignTokens</code>；卡片只让标题与照片印当主角。</td>
+          </tr>
+          <tr>
+            <td>制图与信息设计</td>
+            <td>地图语言里哪些符号可以借？怎样保证只编码真实数据？</td>
+            <td>把路线、站点、里程、海拔转译成界面符号；标注单位与来源；不用装饰性假曲线。拒绝为了好看编造数据可视化。</td>
+            <td>路标尺（主轴 + 站点 + 圆点）；月历竖条编码当天专注分钟；专注行与里程用等宽数字呈现真实时长与距离。</td>
+          </tr>
+          <tr>
+            <td>交互设计与动效</td>
+            <td>三个关键瞬间是什么？动效是在帮助理解还是炫技？</td>
+            <td>先定义「找到某天、扫读列表、打开一页」三个瞬间；做滚动联动、定位高亮节奏、列表到详情的连续感；遵守减少动态效果偏好；保证 44dp 点击区与触觉反馈。</td>
+            <td>路标尺随滚动更新；选日平滑滚动到当天并高亮 1.6 秒；列表 → 详情 → 全屏预览连续过渡；原型与实现都支持 reduced motion。</td>
+          </tr>
+          <tr>
+            <td>内容设计 / 文案</td>
+            <td>用户看到的是产品语言还是通用黑话？数据从哪来解释清楚了吗？</td>
+            <td>先做术语表，统一「拾光、路过、第 N 次来、专注事项、徒步 / 漫游」；空态与说明弹窗解释数据来源；占位符不拼语序，四语言同步。</td>
+            <td>卡片与弹窗全部用产品词汇；说明弹窗写清「日记来自完成的会话，图片为沿途示意图」；新增文案走 ARB 四语言流程。</td>
+          </tr>
+          <tr>
+            <td>行为心理与动机设计</td>
+            <td>这个设计是在制造焦虑和比较，还是让人想再专注一次？</td>
+            <td>用自我决定理论（自主、胜任、归属）设计正向反馈：展示真实进步，避免点赞排名、红点催促与 streak 惩罚；让回顾成为奖励本身。</td>
+            <td>专注时长、里程、重访印章是安静的「努力证据」；月历是出勤记录而不是打卡惩罚；没有互动位和排行榜。</td>
+          </tr>
+          <tr>
+            <td>无障碍与 Flutter 工程</td>
+            <td>读屏能读懂吗？大字号、深色、弱动效还好用吗？数据怎么算、怎么测？</td>
+            <td>先定语义标签与焦点顺序、对比度与点击区；派生逻辑放纯函数并写单测；定位用 <code>GlobalKey</code> + <code>ensureVisible</code>；覆盖边界数据；按分层约定拆组件。</td>
+            <td>卡片、月历、路标尺都有语义标签；四语言与深浅色；覆盖无图 / 多图 / 无专注 / 事实页 / 同日多篇 / 跨年；测试与门禁清单见后文。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><strong>专业人士不会做的五件事：</strong>直接照搬竞品截图；为了「原创」发明假数据或假曲线；把统计仪表盘塞进回顾页；用高饱和装饰掩盖信息层级；在回顾页加入社交比较或游戏化压力。</p>
+  </section>
+
+  <section id="principles">
+    <h2>设计原则与反目标</h2>
+    <div class="cols">
+      <div>
+        <h3>六条原则</h3>
+        <ul>
+          <li><strong>先翻再读</strong>：打开就是自己的行程，不先要求操作。</li>
+          <li><strong>回忆靠前，数据退后</strong>：数字小、准、等宽，只在该出现的位置出现。</li>
+          <li><strong>用产品自己的符号</strong>：路标尺、照片印、重访印章，而不是通用组件换皮。</li>
+          <li><strong>专注是主角</strong>：每篇都留下专注事项与专注时长。</li>
+          <li><strong>克制的层级</strong>：与 Flutter 一致的 DesignTokens 配色、细线、衬线、留白，不堆胶带贴纸。</li>
+          <li><strong>不伪造回忆</strong>：事实页只写事实，示意图明确标注来源。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>反目标（明确不做）</h3>
+        <ul>
+          <li><strong>不做社交信息流</strong>：没有点赞、评论、关注、分享入口。</li>
+          <li><strong>不做第二套统计仪表盘</strong>：没有图表页、排行榜、等级。</li>
+          <li><strong>不做双显示模式</strong>：时间流 / 日历切换与整页月历全部删除。</li>
+          <li><strong>本期不做手动写日记 / 编辑 / 删除</strong>：保持只读派生，不新建表。</li>
+          <li><strong>不做高饱和糖果色堆叠</strong>：颜色只留给专注事项色点与赭石提示。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="concept">
+    <h2>概念：山径手记 Trail Log</h2>
+    <p class="intro">日记页是一本按时间装订的山径手记：左侧一条路线主轴，中间一页页行山记录，日历是一张专注出勤图。三个原创设计点彼此咬合，都建立在现有真实数据上。</p>
+    <div class="concept">
+      <div>
+        <div class="num">01 / WAYPOINT RAIL</div>
+        <h3>路标尺</h3>
+        <p>左栏是一条竖向<strong>路线主轴</strong>。顶部是年份；12 个月份是主轴上的站点，有日记的月份亮起<strong>赭石圆点</strong>，当前月是墨色站点胶囊。列表滚动时主轴跟随顶部可见日期，跨年自动切换年份；点月份滚到该月首条，没有日记时轻提示。</p>
+      </div>
+      <div>
+        <div class="num">02 / FIELD LOG CARD</div>
+        <h3>行山记录卡</h3>
+        <p>从上到下五层：① 日志行：日期 + 星期，右侧模式符号与时刻；② <strong>衬线标题</strong>；③ 摘录（3 行）+ 白边<strong>照片印</strong>（无图通栏）；④ <strong>专注行</strong>：色点 + 专注事项 + 等宽专注时长，右侧「第 N 次来」印章；⑤ 脚注：地点 + 里程。不显示路迹条。</p>
+      </div>
+      <div>
+        <div class="num">03 / FOCUS CALENDAR</div>
+        <h3>专注出勤月历</h3>
+        <p>日历按钮打开底部弹窗。顶部给出当前月汇总「4 篇 · 专注 4 小时 49 分 · 19.7 km」；每一天日期下方用 3–10px <strong>短竖条</strong>表示当天专注时长，无日记留空；今天描边、选中实心。选中有日记的日期关闭弹窗并滚动定位，无日记日期给提示条。</p>
+      </div>
+    </div>
+
+    <h3>记录卡规范</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>层 / 状态</th><th>规格</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>刊头</td><td>左日历圆钮；中间衬线「日记」23px + 等宽小字「13 篇 · 专注 14 小时 8 分」；右侧「全部」文字按钮 + 说明圆钮。</td><td>切到成就 / 明信片时恢复「旅记」标题并隐藏日记控件；分区改为细下划线页签。</td></tr>
+          <tr><td>路标尺</td><td>宽 46；左侧 1px 主轴；年份等宽 10px；月份 10.5px 等宽，行高 28；站点圆点 5px；选中月为 36×28 墨色胶囊。</td><td>有日记的月份圆点填赭石；无日记为空心；滚动联动与点月跳转见日历章节。</td></tr>
+          <tr><td>日志行</td><td>左「2026年12月28日 周一」12px 半粗；右模式图标 +「漫游」11.5px + 等宽时刻 11px。</td><td>时间取 <code>endedAt</code>；模式由 <code>DiaryEntry.kind</code> 决定，只读。</td></tr>
+          <tr><td>标题与摘录</td><td>标题衬线 19px / 1.42，最多 2 行；摘录 12.5px / 1.74，最多 3 行。</td><td>无正文的事实页用一行事实说明替代摘录，不伪造正文。</td></tr>
+          <tr><td>照片印</td><td>单图 86×86 带 3px 纸白边框与细阴影；多图 80×80 + 背后两张偏移叠印 + 右下角张数角标；无图不渲染。</td><td>角标与叠印就是多图提示；不出现空占位框。</td></tr>
+          <tr><td>专注行</td><td>色点 7px（标签色）+ 专注事项 12px 半粗 + 等宽「专注 N 分钟」10px；右侧「第 N 次来」赭石印章（N &gt; 1）。</td><td>没有专注标签时只显示「专注 N 分钟」；没有重访（N=1）不显示印章。</td></tr>
+          <tr><td>脚注</td><td>左侧地点图标 + 「地区 · 路线 / 地点名」；右侧等宽里程。</td><td>没有图片数、没有点赞评论、没有编辑删除入口。</td></tr>
+          <tr><td>同日多篇 / 跨年</td><td>同一天多篇各自成卡，路标尺按顶部可见日期更新；跨年时年份与月份站点一起切换。</td><td>选日定位到当天第一张卡并高亮整组。</td></tr>
+          <tr><td>视觉 token</td><td>全部来自 Flutter <code>DesignTokens</code>：浅色 <code>bgCanvas #F6F6F4</code> / <code>bgSurface #FFFFFF</code> / <code>bgElevated #ECECE8</code> / <code>inkPrimary #111112</code> / <code>inkSecondary #5C5C62</code> / <code>inkMuted #6E6E76</code> / <code>hairline rgba(17,17,18,.10)</code> / <code>ctaBg #141416</code> / <code>ctaInk #F8F8F6</code> / <code>warning #806037</code>；深色 <code>#0A0A0B / #131315 / #1C1C20 / #F5F5F3 / #A1A1A8 / #6E6E76 / rgba(255,255,255,.10) / #F5F5F3 / #0A0A0B / #D6B783</code>；圆角 14；hairline 1px。</td><td>与其余页面共用同一套 token，不定义第二套纸面色；颜色只留给专注事项色点与 warning 提示。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="calendar">
+    <h2>专注出勤月历与定位</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>环节</th><th>行为</th></tr></thead>
+        <tbody>
+          <tr><td>打开</td><td>点刊头左侧日历按钮（key <code>journal-diary-calendar-button</code>），底部弹窗默认定位到列表顶部所在年月；标题「选择日期」+ 说明；顶部汇总当前显示月的「N 篇 · 专注 X · Y km」。</td></tr>
+          <tr><td>月历</td><td>月份切换 ‹ 2026年12月 › + 「今天」；周一首列；有日记的日期下方画 3–10px 赭石短竖条，高度按当天专注分钟映射（约每 14 分钟 1px，封顶 10px）；今天日期描边；选中日期实心。复用 <code>buildDiaryCalendarMonth</code> 与 <code>diaryByDateProvider</code>。</td></tr>
+          <tr><td>选中有日记的日期</td><td>关闭弹窗 → 列表滚动到该日期分组（对齐顶部约 4%）→ 目标卡片 1.6 秒高亮描边；路标尺年份与选中月同步；清除已有提示条。</td></tr>
+          <tr><td>选中无日记的日期</td><td>关闭弹窗 → 页签下方出现提示条「12月27日 没有日记 · 查看全部」，列表位置不变；点「查看全部」或刊头「全部」清除提示并回到顶部。</td></tr>
+          <tr><td>路标尺</td><td>点月份滚到该月第一条；无日记轻提示「2026年6月还没有日记」；滚动列表时年份与选中月跟随顶部可见日期；滚到底部时最后一个日期组成为当前站点。</td></tr>
+          <tr><td>关闭</td><td>关闭按钮、遮罩、返回键 / Esc 均可关闭，不改变列表位置。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><strong>为什么用竖条而不是圆点：</strong>圆点只回答「有没有」，竖条同时回答「那天专注了多久」，并且和卡片里的「专注 N 分钟」是同一套语言。它是出勤记录，不是评分——所以不设颜色分级、不设连续打卡惩罚，也不放排行榜。</p>
+  </section>
+
+  <section id="images">
+    <h2>详情页与图片预览</h2>
+    <div class="cols">
+      <div>
+        <h3>列表里的照片印</h3>
+        <ul>
+          <li><strong>单图</strong>：86×86 白边照片印，不加角标。</li>
+          <li><strong>多图</strong>：首图 80×80，背后两张偏移叠印（2.5° / 4.5°），右下角张数角标；点击进入详情横滑查看。</li>
+          <li><strong>无图</strong>：不保留图片位置，摘录通栏，卡片自然变矮。</li>
+          <li><strong>来源</strong>：新增 <code>DiaryEntry.imageUrls</code>，徒步取各拾光 <code>photoUrl</code> 去重、空则回退路线封面；漫游取地点封面。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>详情与全屏预览</h3>
+        <ul>
+          <li><strong>详情延续</strong>：详情使用与列表一致的 DesignTokens 画布与固定翻页脚注；顶部换成同一套日志行、衬线标题与专注行，不显示路迹条。</li>
+          <li><strong>横滑画廊</strong>：正文上方 4:3 白边照片印横滑（<code>PageView</code>），右下角页码「1 / N」+ 圆点；单图不显示圆点。</li>
+          <li><strong>全屏预览</strong>：点任意照片打开深色预览层，左右滑动或箭头切换，页码与圆点同步；<code>InteractiveViewer</code> 支持双指缩放与拖动；返回键 / Esc 关闭。</li>
+          <li><strong>不重复</strong>：详情正文里原来的内嵌小图移除；预览层做成 <code>DiaryDetailView</code> 内部全屏层，不动共享覆盖层。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="data">
+    <h2>数据映射与 Flutter 改动</h2>
+    <p class="intro">不改存储结构，继续由 <code>DiaryComposer</code> 读时派生；只补两个派生字段与一个纯函数汇总，不新建表、不迁移 schema。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>展示项</th><th>数据来源</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>日期与时刻</td><td><code>DiaryEntry.endedAt</code> / <code>endHm</code></td><td>新 ARB 占位符拼「{year}年{month}月{day}日 {weekday}」；时刻取结束时刻；详情保留起止区间。</td></tr>
+          <tr><td>模式</td><td><code>DiaryEntry.kind</code></td><td><code>hike</code> → 徒步，<code>roam</code> → 漫游。</td></tr>
+          <tr><td>标题 / 摘录</td><td><code>title</code> / <code>excerpt</code></td><td>列表摘录最多 3 行；详情沿用现有完整内容与分段。</td></tr>
+          <tr><td>专注事项与时长</td><td><code>FocusSession.tagId</code> → <code>FocusTag.name / colorKey</code>；<code>durationMinutes</code></td><td>徒步取 <code>session.tagId</code>；漫游经 <code>RoamSession.sessionId</code> 关联对应 <code>FocusSession</code>（与结算页同源）；找不到标签时只显示时长。</td></tr>
+          <tr><td>第 N 次来</td><td><code>DiaryEntry.visitOrdinal</code></td><td>已有字段；徒步且 N &gt; 1 时显示印章。</td></tr>
+          <tr><td>地点 / 里程</td><td><code>routeName</code> + <code>region</code>；<code>distanceM</code></td><td>UI 组合「地区 · 路线 / 地点名」，去重去空；里程保留一位小数或米。</td></tr>
+          <tr><td>照片与张数</td><td><code>DiaryEntry.imageUrls</code>（新增 getter）</td><td>非空去重；列表首图、多图叠印与角标、详情画廊、全屏预览共用。</td></tr>
+          <tr><td>月历竖条与月汇总</td><td><code>buildDiaryCalendarMonth</code> / <code>diaryByDateProvider</code>；新增纯函数 <code>summarizeDiaryMonth</code></td><td>按日期汇总 <code>durationMinutes</code> 映射竖条高度；月汇总返回篇数、专注分钟、里程。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>文件改动点</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>文件</th><th>改动</th></tr></thead>
+        <tbody>
+          <tr><td>domain/models/diary.dart</td><td>新增 <code>DiaryFocusTag</code>（id / name / colorKey）；<code>DiaryEntry</code> 新增可选 <code>focusTag</code> 与 <code>imageUrls</code> getter；新增 <code>DiaryMonthSummary</code> 与纯函数 <code>summarizeDiaryMonth</code>；补单测。</td></tr>
+          <tr><td>domain/services/diary_composer.dart</td><td><code>composeHike</code> / <code>composeRoam</code> / <code>buildDiaryBook</code> 接收 <code>focusTagFor(tagId)</code> 回调并写入 <code>focusTag</code>；无标签传 null。</td></tr>
+          <tr><td>features/journal/controller/diary_providers.dart</td><td>watch <code>focusTagsProvider</code> 构建 tagId → FocusTag 映射；漫游通过 <code>sessionId</code> 查对应 FocusSession 的 tagId。</td></tr>
+          <tr><td>features/journal/ui/journal_page.dart</td><td>删除 <code>_mode</code>、<code>_ModeSwitch</code>、<code>DiaryCalendarView</code> 分支与 import；日记分区始终渲染新的日记视图；分区胶囊改为细下划线页签（成就 / 明信片内容不变）。</td></tr>
+          <tr><td>features/journal/ui/diary/diary_notebook_view.dart</td><td>重写为刊头 + 路标尺 + 记录卡列表 + 滚动定位与空日提示；按职责拆出 <code>diary_masthead.dart</code>、<code>diary_waypoint_rail.dart</code>、<code>diary_log_card.dart</code>、<code>diary_entry_parts.dart</code>、<code>diary_photo_print.dart</code>、<code>diary_photo_gallery.dart</code>、<code>diary_focus_calendar_sheet.dart</code>、<code>diary_info_sheet.dart</code>、<code>diary_round_button.dart</code>。</td></tr>
+          <tr><td>features/journal/ui/diary/diary_calendar_view.dart</td><td>删除整页日历视图及其专用子组件。</td></tr>
+          <tr><td>features/journal/ui/diary/diary_detail_view.dart</td><td>顶部对齐日志行 / 衬线标题 / 专注行；新增横滑照片印画廊与全屏预览层；移除正文内嵌小图；说明浮层抽到 <code>diary_info_sheet.dart</code> 供刊头说明钮使用。</td></tr>
+          <tr><td>features/journal/ui/diary/diary_l10n.dart</td><td>新增完整日期格式、地点组合、专注行、月汇总与竖条高度等文案 / 视觉辅助；保留旧日期 / 星期辅助（明信片详情仍用 <code>diaryPaperColor</code>）。</td></tr>
+          <tr><td>lib/l10n/arb/*.arb</td><td>四语言新增：刊头标题、完整日期、专注行、选择日期、今天、没有日记提示、查看全部、该月还没有日记、月汇总、图片数量、查看大图、第 N 张共 M 张、关闭预览、预览提示、短行程说明等；删除旧模式开关与整页日历专用 key；执行 <code>dart run tool/i18n.dart pseudo</code> + <code>flutter gen-l10n</code>。</td></tr>
+          <tr><td>features/journal/README.md</td><td>同步「日记」职责、读时派生口径与测试清单；如涉及模块接口变化，按 AGENTS 同步 <code>docs/architecture.md</code>。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>测试与门禁</h3>
+    <ul class="checklist" style="margin-top:10px;">
+      <li>领域单测：<code>diary_composer_test.dart</code> 补 <code>focusTag</code>（徒步 / 漫游经 sessionId 关联 / 无标签）、<code>imageUrls</code> 去重与回退、<code>summarizeDiaryMonth</code>、月历格子专注分钟累加。</li>
+      <li>Widget：重写 <code>journal_diary_notebook_test.dart</code>（刊头、路标尺、记录卡各层、单图 / 多图、无专注标签、事实页、第 N 次来印章、无路迹断言）。</li>
+      <li>Widget：重写 <code>journal_diary_calendar_test.dart</code> 为专注出勤月历弹窗测试（竖条高度、月汇总、选日定位、空日提示、关闭）；更新 <code>journal_section_switch_test.dart</code>、<code>journal_accessibility_layout_test.dart</code>、<code>journal_page_lifecycle_test.dart</code>、<code>journal_diary_detail_test.dart</code>。</li>
+      <li>无障碍与多语言：语义标签覆盖日期、模式、专注事项、专注时长、第 N 次来、图片数；四语言 ARB + 伪语言生成；深浅色对比度检查；大字号不截断关键操作。</li>
+      <li>门禁：<code>dart run tool/check_layers.dart</code>、<code>node tool/run_gates.mjs --fast</code>、定向单测；提交前 <code>node tool/run_gates.mjs --skip-builds</code>，推送后 CI 跑全量 analyze / test / golden。</li>
+    </ul>
+  </section>
+
+  <section id="risks">
+    <h2>取舍、风险与验证</h2>
+    <div class="cols">
+      <div>
+        <h3>主要取舍</h3>
+        <ul>
+          <li><strong>原创 vs 熟悉</strong>：保留你确认过的骨架（左侧竖栏 + 卡片列表 + 日历弹窗 + 滚动定位），只替换视觉语言与信息组织，降低学习成本。</li>
+          <li><strong>信息密度</strong>：记录卡比 v1 多了专注行与白边照片印，首屏大约显示 2.5–3 张卡；如果嫌密，可再收敛摘录行数。</li>
+          <li><strong>衬线标题</strong>：与 App 其余页面的无衬线不同，但详情页已有 editorial 衬线样式，且只在日记标题使用，像一本手记。</li>
+          <li><strong>数据诚实</strong>：不画假海拔曲线，也不显示路迹条；事实页只写事实，月历竖条只编码真实专注分钟。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>怎么验证</h3>
+        <ul>
+          <li><strong>任务测试（5 人）</strong>：找到 11 月 30 日那篇；判断哪篇有 3 张图；打开第 2 张图并放大；找到专注「阅读」的日记；说出这个月专注了多少。</li>
+          <li><strong>可读性</strong>：390 宽无横向溢出；首屏 2.5 张以上；路标尺点击区 ≥ 44dp（视觉 28，热区扩展）。</li>
+          <li><strong>性能</strong>：日记数量级小用分组 + <code>GlobalKey</code> + <code>ensureVisible</code>；若单用户日记超过数百篇，再改为分组 Sliver + 预估偏移。</li>
+          <li><strong>降级</strong>：无图、无专注标签、无拾光 / 路过的短会话、同日多篇、跨年数据都必须有确定形态。</li>
+        </ul>
+      </div>
+    </div>
+    <h3>已确认的决策</h3>
+    <ul class="checklist">
+      <li><strong>配色</strong>：使用 Flutter <code>DesignTokens</code>，不再用自定义暖白纸面；衬线标题保留（<code>AppTextStyles.editorial</code>）。</li>
+      <li><strong>路迹栏</strong>：从列表、详情、数据、文案与测试中全部删除。</li>
+      <li><strong>月历</strong>：保留「专注时长竖条」与月度汇总。</li>
+      <li><strong>专注行</strong>：「专注 N 分钟」与「第 N 次来」印章出现在列表卡片与详情。</li>
+    </ul>
+    <p class="note"><strong>当前状态：</strong>已按确认结果落地 Flutter（<code>focustrail_flutter/lib/features/journal/ui/diary/</code> 与对应测试）；本页原型同步移除路迹条并切换为 DesignTokens 配色。</p>
+  </section>
+
+  <footer class="doc-foot">
+    <span>FocusTrail · 山径手记 · 日记页改版方案 v2（已落地 Flutter）· 2026-12-31</span>
+    <span>原型中的日记与图片均为示意数据；v1 方案保留在 journal-diary-redesign.html 供对照。</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var TODAY = { year: 2026, month: 12, day: 31 };
+  var TODAY_KEY = '2026-12-31';
+  var WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  var MONTHS_PAD = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'];
+
+  var TAG_STYLES = {
+    read: { name: '阅读', color: '#0284C7' },
+    write: { name: '写作', color: '#7C3AED' },
+    tidy: { name: '整理', color: '#059669' },
+    review: { name: '复盘', color: '#D97706' },
+    walk: { name: '散步', color: '#E11D48' },
+    plan: { name: '规划', color: '#18181B' }
+  };
+
+  var ICONS = {
+    close: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    back: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>',
+    chevL: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>',
+    chevR: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+    roam: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>',
+    hike: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 19 6-10 4 6 2.5-3.5L21 19H3Z"/></svg>',
+    book: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5h9.5A3.5 3.5 0 0 1 19 8v11.5H9.5A3.5 3.5 0 0 1 6 16V4.5Z"/><path d="M6 15.5A3.5 3.5 0 0 1 9.5 12H19"/></svg>'
+  };
+
+  var PALETTES = {
+    lake: { a: '#F3C79B', b: '#FBEFD9', sun: '#E9A05C', m1: '#5C7A7E', m2: '#3E5A60', g1: '#4D858A', g2: '#2F5C63', h: 360 },
+    ridge: { a: '#9DBBD4', b: '#EFF4F7', sun: '#FBF3E0', m1: '#7B97AB', m2: '#4F6D83', g1: '#607E91', g2: '#3A5468', h: 400 },
+    street: { a: '#EAD3B4', b: '#F8EFE2', sun: '#E7B887', m1: '#C4926C', m2: '#A46E4E', g1: '#B68B6D', g2: '#87604A', h: 400 },
+    forest: { a: '#B9D2BE', b: '#EDF4E8', sun: '#F4F0D4', m1: '#587E64', m2: '#355C46', g1: '#446F52', g2: '#274535', h: 380 },
+    temple: { a: '#EAB5A2', b: '#F9E6DA', sun: '#E79575', m1: '#A05245', m2: '#71352F', g1: '#8B4E42', g2: '#572D29', h: 420 },
+    snow: { a: '#AEC9E3', b: '#F0F6FB', sun: '#FFFFFF', m1: '#DDE8F1', m2: '#AEC1D2', g1: '#E9F0F5', g2: '#C7D5E1', h: 420 },
+    night: { a: '#232B49', b: '#414F7C', sun: '#F3E6AF', m1: '#2D375B', m2: '#1D2542', g1: '#262F52', g2: '#171D35', h: 400 },
+    sunset: { a: '#E8A17C', b: '#F8DAB9', sun: '#FBE0A8', m1: '#7D5660', m2: '#523745', g1: '#C27D70', g2: '#7D4E59', h: 350 },
+    sea: { a: '#A2CADB', b: '#E7F3F7', sun: '#FBF3DD', m1: '#648FA4', m2: '#456F82', g1: '#65A0B5', g2: '#417C91', h: 360 },
+    boat: { a: '#F0C29A', b: '#FAE6CE', sun: '#E9A46B', m1: '#5F717B', m2: '#3D505A', g1: '#558792', g2: '#35626E', h: 370 },
+    cafe: { a: '#E3C9AF', b: '#F6ECE0', sun: '#DDA874', m1: '#AE8060', m2: '#865D44', g1: '#A37B60', g2: '#77543E', h: 420 }
+  };
+
+  function scene(kind) {
+    var p = PALETTES[kind] || PALETTES.lake;
+    var sun = p.sun === '#FFFFFF' ? '' : '<circle cx="610" cy="140" r="52" fill="' + p.sun + '" opacity=".9"/>';
+    var extra = '';
+    if (kind === 'lake' || kind === 'sea' || kind === 'boat' || kind === 'sunset') {
+      extra = '<rect y="' + p.h + '" width="800" height="' + (600 - p.h) + '" fill="url(#g)"/>' +
+        '<g stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round">' +
+        '<path d="M120 ' + (p.h + 34) + 'h120M430 ' + (p.h + 52) + 'h150M220 ' + (p.h + 86) + 'h110M520 ' + (p.h + 112) + 'h130M90 ' + (p.h + 140) + 'h90"/></g>' +
+        (kind === 'boat' || kind === 'lake'
+          ? '<path d="M360 ' + (p.h + 38) + 'l26 16h92l26-16z" fill="#2B3A42" opacity=".85"/><path d="M455 ' + (p.h + 38) + 'V' + (p.h - 12) + 'l34 50z" fill="#F7EFE2" opacity=".9"/>'
+          : '');
+    } else if (kind === 'ridge' || kind === 'snow') {
+      extra = '<path d="M0 ' + p.h + ' L180 ' + (p.h - 150) + ' L290 ' + (p.h - 70) + ' L420 ' + (p.h - 210) + ' L560 ' + (p.h - 90) + ' L690 ' + (p.h - 160) + ' L800 ' + (p.h - 60) + ' V600 H0 Z" fill="' + p.m2 + '"/>' +
+        '<path d="M420 ' + (p.h - 210) + ' l46 42 -30 -8 -18 22 -16 -20 -26 8z" fill="#fff" opacity="' + (kind === 'snow' ? '.95' : '.55') + '"/>' +
+        '<path d="M0 ' + (p.h + 40) + ' L200 ' + (p.h - 40) + ' L360 ' + (p.h + 20) + ' L540 ' + (p.h - 50) + ' L720 ' + (p.h + 30) + ' L800 ' + p.h + ' V600 H0 Z" fill="' + p.g2 + '"/>';
+    } else if (kind === 'street' || kind === 'cafe') {
+      extra = '<rect y="' + p.h + '" width="800" height="' + (600 - p.h) + '" fill="url(#g)"/>' +
+        '<rect x="40" y="' + (p.h - 210) + '" width="150" height="210" rx="8" fill="' + p.m1 + '"/>' +
+        '<rect x="220" y="' + (p.h - 270) + '" width="170" height="270" rx="8" fill="' + p.m2 + '"/>' +
+        '<rect x="420" y="' + (p.h - 190) + '" width="140" height="190" rx="8" fill="' + p.m1 + '"/>' +
+        '<rect x="590" y="' + (p.h - 250) + '" width="170" height="250" rx="8" fill="' + p.m2 + '"/>' +
+        '<g fill="#FBEBD0" opacity=".85">' +
+        '<rect x="70" y="' + (p.h - 170) + '" width="34" height="50" rx="4"/><rect x="124" y="' + (p.h - 170) + '" width="34" height="50" rx="4"/>' +
+        '<rect x="250" y="' + (p.h - 230) + '" width="38" height="56" rx="4"/><rect x="308" y="' + (p.h - 230) + '" width="38" height="56" rx="4"/>' +
+        '<rect x="450" y="' + (p.h - 150) + '" width="32" height="48" rx="4"/><rect x="500" y="' + (p.h - 150) + '" width="32" height="48" rx="4"/>' +
+        '<rect x="620" y="' + (p.h - 210) + '" width="40" height="58" rx="4"/><rect x="682" y="' + (p.h - 210) + '" width="40" height="58" rx="4"/></g>' +
+        '<path d="M0 ' + (p.h + 20) + ' Q200 ' + (p.h - 10) + ' 400 ' + (p.h + 14) + ' T800 ' + (p.h + 6) + ' V600 H0Z" fill="' + p.g2 + '" opacity=".55"/>';
+    } else if (kind === 'forest') {
+      var trees = '';
+      for (var t = 0; t < 9; t++) {
+        var x = 40 + t * 90;
+        var h = 170 + ((t * 53) % 90);
+        trees += '<path d="M' + x + ' ' + (p.h + 30) + ' L' + (x + 42) + ' ' + (p.h - h) + ' L' + (x + 84) + ' ' + (p.h + 30) + 'Z" fill="' + (t % 2 ? p.m1 : p.m2) + '"/>' +
+          '<rect x="' + (x + 36) + '" y="' + (p.h + 10) + '" width="12" height="46" fill="#4A382C"/>';
+      }
+      extra = '<rect y="' + p.h + '" width="800" height="' + (600 - p.h) + '" fill="url(#g)"/>' +
+        '<g>' + trees + '</g>' +
+        '<path d="M300 600 L370 ' + (p.h + 10) + ' L430 ' + (p.h + 10) + ' L520 600Z" fill="#E4D6BC" opacity=".5"/>';
+    } else if (kind === 'temple') {
+      extra = '<rect y="' + p.h + '" width="800" height="' + (600 - p.h) + '" fill="url(#g)"/>' +
+        '<g fill="' + p.m2 + '"><rect x="330" y="' + (p.h - 210) + '" width="140" height="210" rx="6"/>' +
+        '<path d="M270 ' + (p.h - 210) + ' L400 ' + (p.h - 300) + ' L530 ' + (p.h - 210) + 'Z"/>' +
+        '<path d="M300 ' + (p.h - 150) + ' L400 ' + (p.h - 225) + ' L500 ' + (p.h - 150) + 'Z"/></g>' +
+        '<g fill="#F6D9B8"><rect x="360" y="' + (p.h - 120) + '" width="28" height="60" rx="4"/><rect x="412" y="' + (p.h - 120) + '" width="28" height="60" rx="4"/></g>';
+    } else if (kind === 'night') {
+      var stars = '';
+      for (var s = 0; s < 22; s++) {
+        stars += '<circle cx="' + (40 + (s * 137) % 740) + '" cy="' + (40 + (s * 71) % 240) + '" r="' + (1.6 + (s % 3) * 0.8) + '" opacity=".8"/>';
+      }
+      extra = '<rect y="' + p.h + '" width="800" height="' + (600 - p.h) + '" fill="url(#g)"/>' +
+        '<g fill="#F6E7A8">' + stars + '</g>' +
+        '<g fill="#F6E7A8" opacity=".9"><circle cx="150" cy="190" r="12"/><circle cx="300" cy="120" r="9"/><circle cx="520" cy="170" r="11"/></g>' +
+        '<path d="M0 ' + (p.h + 60) + ' L160 ' + (p.h - 40) + ' L320 ' + (p.h + 40) + ' L480 ' + (p.h - 60) + ' L640 ' + (p.h + 30) + ' L800 ' + (p.h - 20) + ' V600 H0Z" fill="' + p.g2 + '"/>';
+    } else {
+      extra = '<rect y="' + p.h + '" width="800" height="' + (600 - p.h) + '" fill="url(#g)"/>';
+    }
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">' +
+      '<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + p.a + '"/><stop offset="1" stop-color="' + p.b + '"/></linearGradient>' +
+      '<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + p.g1 + '"/><stop offset="1" stop-color="' + p.g2 + '"/></linearGradient></defs>' +
+      '<rect width="800" height="600" fill="url(#s)"/>' + sun +
+      '<path d="M0 ' + p.h + ' L170 ' + (p.h - 90) + ' L320 ' + (p.h - 20) + ' L470 ' + (p.h - 130) + ' L640 ' + (p.h - 40) + ' L800 ' + (p.h - 110) + ' V600 H0Z" fill="' + p.m1 + '" opacity=".7"/>' +
+      extra + '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  var RAW = [
+    {
+      id: 'e1', kind: 'roam', y: 2026, m: 12, d: 28, hh: 18, mm: 40,
+      title: '湖边的风把书页吹回了序章',
+      excerpt: '坐在断桥边的长椅上读到第三章，风一阵一阵把纸页翻回去。合上书的时候，湖面刚好被夕阳铺成一条金色的路，有人划着小船从那条路上慢慢穿过去。',
+      location: '杭州 · 西湖', tag: 'read', images: ['lake', 'sunset', 'boat'], duration: 42, km: 2.1,
+      blocks: [
+        { text: '出门时天还亮着，走到湖边的时候，风已经带上了傍晚的凉意。' },
+        { label: '路过', sub: '断桥残雪', text: '桥上人不多，有人停下来拍照，也有人只是靠着栏杆发呆。' },
+        { text: '回程时绕到北山街，路灯一盏一盏亮起来，书页里还夹着今天捡的一片银杏叶。' }
+      ]
+    },
+    {
+      id: 'e2', kind: 'hike', y: 2026, m: 12, d: 26, hh: 9, mm: 20,
+      title: '发云界的云从脚边漫过去',
+      excerpt: '爬到山脊的时候云刚好压得很低，前面的人走着走着就只剩一个影子。停下来喘气的两分钟里，整片草甸被风吹得像水面一样起伏。',
+      location: '江西 · 武功山经典穿越', tag: 'write', images: ['ridge'], duration: 128, km: 9.4,
+      ordinal: 2,
+      blocks: [
+        { label: '09:50', sub: '发云界', text: '爬到山脊的时候云刚好压得很低，前面的人走着走着就只剩一个影子。' },
+        { label: '11:20', sub: '绝望坡', text: '停下来喘气的两分钟里，整片草甸被风吹得像水面一样起伏，把想说的话都吹散了。' }
+      ]
+    },
+    {
+      id: 'e3', kind: 'hike', y: 2026, m: 12, d: 24, hh: 21, mm: 15,
+      title: '夜里的香山比白天更安静',
+      excerpt: '下班后临时起意去走了一段，石阶上只有自己的脚步声。走到打鹰洼的时候回头，整座城市的灯像被放在山脚下的棋盘上。',
+      location: '北京 · 京郊香八拉轻穿越', tag: 'tidy', images: [], duration: 64, km: 5.2,
+      ordinal: 5,
+      blocks: [
+        { label: '21:40', sub: '好汉坡', text: '下班后临时起意去走了一段，石阶上只有自己的脚步声。' },
+        { label: '22:25', sub: '打鹰洼', text: '回头的时候，整座城市的灯像被放在山脚下的棋盘上，安安静静的。' }
+      ]
+    },
+    {
+      id: 'e4', kind: 'roam', y: 2026, m: 12, d: 18, hh: 7, mm: 5,
+      title: '在鼓浪屿的小巷里迷路，是今天最正确的决定',
+      excerpt: '本来想直接去日光岩，拐错一个弯之后走进了一条没有游客的巷子。墙头探出来的三角梅落了一地，早餐店的蒸汽从门口慢慢飘出来。',
+      location: '厦门 · 鼓浪屿', tag: 'read', images: ['street', 'sea'], duration: 55, km: 3.0,
+      blocks: [
+        { text: '本来想直接去日光岩，拐错一个弯之后走进了一条没有游客的巷子。' },
+        { label: '路过', sub: '菽庄花园', text: '墙头探出来的三角梅落了一地，早餐店的蒸汽从门口慢慢飘出来。' },
+        { text: '走到海边的时候太阳已经升起来了，索性坐下来把早餐吃完。' }
+      ]
+    },
+    {
+      id: 'e5', kind: 'hike', y: 2026, m: 11, d: 30, hh: 20, mm: 30,
+      title: '雨崩的雨落在神瀑边上',
+      excerpt: '进山的时候还是阴天，走到神瀑脚下突然下起雨来。水声比想象中大得多，站在经幡下面等雨停，衣服湿了一半，人却觉得特别清醒。',
+      location: '云南 · 雨崩神瀑线', tag: 'review', images: ['forest'], duration: 96, km: 7.8,
+      ordinal: 1,
+      blocks: [
+        { label: '10:10', sub: '下雨崩村', text: '进山的时候还是阴天，沿途的杉树上挂满了水汽。' },
+        { label: '12:40', sub: '神瀑', text: '走到神瀑脚下突然下起雨来，水声比想象中大得多。站在经幡下面等雨停，衣服湿了一半，人却觉得特别清醒。' }
+      ]
+    },
+    {
+      id: 'e6', kind: 'roam', y: 2026, m: 11, d: 28, hh: 20, mm: 30,
+      title: '祇园四条傍晚的灯笼',
+      excerpt: '从八坂神社一路走到鸭川，店铺的灯笼一盏一盏亮起来。木屐踩在石板路上的声音很轻，有只猫蹲在便利店门口，看了我们很久。',
+      location: '京都 · 祇园四条', tag: 'write', images: ['temple', 'night', 'street'], duration: 48, km: 2.4,
+      blocks: [
+        { text: '从八坂神社一路走到鸭川，店铺的灯笼一盏一盏亮起来。' },
+        { label: '路过', sub: '鸭川', text: '木屐踩在石板路上的声音很轻，有只猫蹲在便利店门口，看了我们很久。' },
+        { text: '在桥边站了一会儿，风里有一点烤栗子的味道。' }
+      ]
+    },
+    {
+      id: 'e7', kind: 'hike', y: 2026, m: 11, d: 26, hh: 20, mm: 30,
+      title: '转山路上遇见的那些人',
+      excerpt: '一路上遇到很多背着大包的人，大家走得都不快。在止热寺旁边的小茶馆里喝了壶甜茶，老板说今天的云比昨天薄，山口应该看得见。',
+      location: '西藏 · 冈仁波齐外圈转山', tag: 'read', images: [], duration: 180, km: 14.6,
+      ordinal: 2,
+      blocks: [
+        { label: '13:05', sub: '止热寺', text: '在止热寺旁边的小茶馆里喝了壶甜茶，老板说今天的云比昨天薄。' },
+        { label: '16:40', sub: '卓玛拉山口', text: '翻过山口的时候风很大，经幡被吹得笔直，有人在那里挂了一串新的。' }
+      ]
+    },
+    {
+      id: 'e8', kind: 'roam', y: 2026, m: 11, d: 26, hh: 7, mm: 10,
+      title: '清水寺的清晨',
+      excerpt: '赶在第一班巴士之前到了山门，台阶上只有扫地的僧人。站在舞台边往下看，整片京都还笼在一层很淡的雾里。',
+      location: '京都 · 清水寺', tag: null, images: ['temple'], duration: 35, km: 1.8,
+      blocks: [
+        { text: '赶在第一班巴士之前到了山门，台阶上只有扫地的僧人。' },
+        { label: '路过', sub: '清水舞台', text: '站在舞台边往下看，整片京都还笼在一层很淡的雾里。' }
+      ]
+    },
+    {
+      id: 'e9', kind: 'roam', y: 2026, m: 10, d: 12, hh: 16, mm: 45,
+      title: '孚日广场的长椅',
+      excerpt: '雨刚停，广场上的石板还反着光。买了杯咖啡坐在拱廊下面，看鸽子在积水边走来走去，一下午什么也没做。',
+      location: '巴黎 · 孚日广场', tag: 'walk', images: ['street', 'cafe'], duration: 28, km: 1.5,
+      blocks: [
+        { text: '雨刚停，广场上的石板还反着光。' },
+        { label: '路过', sub: '拱廊', text: '买了杯咖啡坐在拱廊下面，看鸽子在积水边走来走去，一下午什么也没做。' }
+      ]
+    },
+    {
+      id: 'e10', kind: 'hike', y: 2026, m: 9, d: 6, hh: 6, mm: 30,
+      title: '熊野古道的石阶与杉树',
+      excerpt: '从滝尻王子出发的时候天刚亮，石阶被露水打湿，踩上去有点滑。杉树高得看不到顶，走到継桜王子才遇到第一队同样早起的人。',
+      location: '日本 · 熊野古道中边路', tag: 'write', images: ['forest'], duration: 112, km: 8.9,
+      ordinal: 1,
+      blocks: [
+        { label: '07:15', sub: '滝尻王子', text: '石阶被露水打湿，踩上去有点滑，杉树高得看不到顶。' },
+        { label: '09:40', sub: '継桜王子', text: '走到这里才遇到第一队同样早起的人，大家互相点了点头就继续往前走。' }
+      ]
+    },
+    {
+      id: 'e11', kind: 'hike', y: 2026, m: 8, d: 15, hh: 10, mm: 0,
+      title: '富士山吉田线', factOnly: true,
+      excerpt: '',
+      location: '日本 · 富士山吉田线', tag: null, images: ['snow'], duration: 4, km: 0.3,
+      ordinal: 1,
+      blocks: []
+    },
+    {
+      id: 'e12', kind: 'roam', y: 2026, m: 7, d: 2, hh: 19, mm: 20,
+      title: '玛丽桥上看日落',
+      excerpt: '太阳落得很慢，桥上的风把头发吹得乱七八糟。旁边有人拉手风琴，曲子听不出名字，但和眼前这条河很配。',
+      location: '巴黎 · 玛丽桥', tag: 'read', images: ['sunset'], duration: 30, km: 1.7,
+      blocks: [
+        { text: '太阳落得很慢，桥上的风把头发吹得乱七八糟。' },
+        { label: '路过', sub: '塞纳河', text: '旁边有人拉手风琴，曲子听不出名字，但和眼前这条河很配。' }
+      ]
+    },
+    {
+      id: 'e13', kind: 'roam', y: 2025, m: 12, d: 31, hh: 23, mm: 10,
+      title: '跨年前的八坂神社',
+      excerpt: '零点的钟声还没敲，参道上已经挤满了人。灯笼把每个人的脸照得红红的，空气里全是热清酒和烤年糕的味道。',
+      location: '京都 · 八坂神社', tag: 'review', images: ['night', 'temple'], duration: 26, km: 1.4,
+      blocks: [
+        { text: '零点的钟声还没敲，参道上已经挤满了人。' },
+        { label: '路过', sub: '西楼门', text: '灯笼把每个人的脸照得红红的，空气里全是热清酒和烤年糕的味道。' }
+      ]
+    }
+  ];
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  var ENTRIES = RAW.map(function (r) {
+    var date = new Date(r.y, r.m - 1, r.d, r.hh, r.mm);
+    var dateKey = r.y + '-' + pad2(r.m) + '-' + pad2(r.d);
+    return {
+      id: r.id, kind: r.kind, y: r.y, m: r.m, d: r.d, hh: r.hh, mm: r.mm,
+      title: r.title, excerpt: r.excerpt, location: r.location, tag: r.tag,
+      images: r.images, duration: r.duration, km: r.km, blocks: r.blocks || [],
+      ordinal: r.ordinal || 1,
+      factOnly: !!r.factOnly, dateKey: dateKey, date: date,
+      dateLabel: r.y + '年' + r.m + '月' + r.d + '日 ' + WEEKDAYS[date.getDay()],
+      time: pad2(r.hh) + ':' + pad2(r.mm),
+      sort: date.getTime()
+    };
+  }).sort(function (a, b) { return b.sort - a.sort; });
+
+  var BY_DATE = {};
+  ENTRIES.forEach(function (e) {
+    if (!BY_DATE[e.dateKey]) BY_DATE[e.dateKey] = [];
+    BY_DATE[e.dateKey].push(e);
+  });
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function formatMinutes(min) {
+    if (min < 60) return min + ' 分钟';
+    var h = Math.floor(min / 60);
+    var m = min % 60;
+    return m === 0 ? h + ' 小时' : h + ' 小时 ' + m + ' 分';
+  }
+
+  function formatKm(km) { return km.toFixed(1) + ' km'; }
+
+  function summarizeMonth(year, month) {
+    var count = 0, minutes = 0, km = 0;
+    ENTRIES.forEach(function (e) {
+      if (e.y === year && e.m === month) {
+        count += 1;
+        minutes += e.duration;
+        km += e.km;
+      }
+    });
+    return { count: count, minutes: minutes, km: km };
+  }
+
+  function summarizeAll() {
+    var count = ENTRIES.length, minutes = 0;
+    ENTRIES.forEach(function (e) { minutes += e.duration; });
+    return { count: count, minutes: minutes };
+  }
+
+  function tagHtml(tag, extraClass) {
+    if (!tag || !TAG_STYLES[tag]) return '';
+    var t = TAG_STYLES[tag];
+    return '<span class="focus-tag"><i class="dot" style="background:' + t.color + ';box-shadow:0 0 0 2.5px ' + t.color + '22"></i>' + t.name + '</span>';
+  }
+
+  function modeLabel(e) { return e.kind === 'roam' ? '漫游' : '徒步'; }
+  function modeIcon(e) { return e.kind === 'roam' ? ICONS.roam : ICONS.hike; }
+
+  function printHtml(e) {
+    if (!e.images.length) return '';
+    var imgs = e.images.map(scene);
+    var multi = imgs.length > 1;
+    return '<div class="print-stack' + (multi ? ' multi' : '') + '" aria-hidden="true">' +
+      (multi ? '<span class="print-back b2"></span><span class="print-back b1"></span>' : '') +
+      '<span class="print"><span class="print-img" style="background-image:url(\'' + imgs[0] + '\')"></span></span>' +
+      (multi ? '<span class="print-count">' + imgs.length + ' 张</span>' : '') +
+      '</div>';
+  }
+
+  function stampHtml(e) {
+    if (e.kind !== 'hike' || !e.ordinal || e.ordinal <= 1) return '';
+    return '<span class="focus-stamp">第 ' + e.ordinal + ' 次来</span>';
+  }
+
+  function focusRowHtml(e) {
+    var tag = tagHtml(e.tag);
+    var min = '<span class="focus-min">专注 ' + formatMinutes(e.duration) + '</span>';
+    return '<div class="focus-row">' + (tag || '<span class="focus-tag"><i class="dot" style="background:var(--ft-hairline)"></i></span>') + min + stampHtml(e) + '</div>';
+  }
+
+  var state = {
+    section: 'diary',
+    load: 'ready',
+    rail: { year: 2026, month: 12 },
+    notice: null,
+    sheet: null,
+    cal: { year: 2026, month: 12 },
+    detailId: null,
+    preview: null
+  };
+
+  var els = {
+    content: document.getElementById('content'),
+    mastheadTitle: document.getElementById('masthead-title'),
+    mastheadMeta: document.getElementById('masthead-meta'),
+    mastheadActions: document.getElementById('masthead-actions'),
+    btnCalendar: document.getElementById('btn-calendar'),
+    btnAll: document.getElementById('btn-all'),
+    btnInfo: document.getElementById('btn-info'),
+    notice: document.getElementById('date-notice'),
+    detail: document.getElementById('detail-layer'),
+    scrim: document.getElementById('sheet-scrim'),
+    sheet: document.getElementById('sheet'),
+    preview: document.getElementById('preview-layer'),
+    toast: document.getElementById('toast')
+  };
+
+  var toastTimer = null;
+  function showToast(text) {
+    els.toast.textContent = text;
+    els.toast.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.hidden = true; }, 1900);
+  }
+
+  /* ---------- List rendering ---------- */
+  function cardHtml(e) {
+    var imgs = e.images.map(scene);
+    var hasImg = imgs.length > 0;
+    var excerpt = e.factOnly
+      ? '<p class="log-excerpt fact">这次行程较短，没有生成正文 · 有效专注 ' + e.duration + ' 分钟</p>'
+      : '<p class="log-excerpt">' + esc(e.excerpt) + '</p>';
+    return '<article class="log-card" data-id="' + e.id + '" tabindex="0" role="button" aria-label="打开日记：' + esc(e.title) + '">' +
+      '<div class="log-head"><span class="log-date">' + e.dateLabel + '</span>' +
+      '<span class="log-mode">' + modeIcon(e) + modeLabel(e) + '<span class="log-time">' + e.time + '</span></span></div>' +
+      '<h3 class="log-title">' + esc(e.title) + '</h3>' +
+      '<div class="log-main">' + excerpt + (hasImg ? printHtml(e) : '') + '</div>' +
+      focusRowHtml(e) +
+      '<div class="log-foot"><span class="loc">' + ICONS.pin + esc(e.location) + '</span>' +
+      '<span class="dist">' + formatKm(e.km) + '</span></div>' +
+      '</article>';
+  }
+
+  function groupByDate() {
+    var groups = [];
+    var index = {};
+    ENTRIES.forEach(function (e) {
+      if (!index[e.dateKey]) {
+        index[e.dateKey] = { key: e.dateKey, year: e.y, month: e.m, entries: [] };
+        groups.push(index[e.dateKey]);
+      }
+      index[e.dateKey].entries.push(e);
+    });
+    return groups;
+  }
+
+  function diaryBodyHtml() {
+    if (state.load === 'loading') {
+      return '<div class="state-panel"><span class="spinner" aria-hidden="true"></span><p class="state-sub">正在整理你的山径手记…</p></div>';
+    }
+    if (state.load === 'error') {
+      return '<div class="state-panel"><div class="state-icon">' + ICONS.book + '</div><h3 class="state-title">日记加载失败</h3><p class="state-sub">数据没有读出来，可以再试一次。</p><button type="button" class="state-cta" id="retry-btn">重试</button></div>';
+    }
+    if (state.load === 'empty') {
+      return '<div class="state-panel"><div class="state-icon">' + ICONS.book + '</div><h3 class="state-title">第一页，还空着</h3><p class="state-sub">完成一次徒步或漫游后，这里会自动收下一篇日记。</p><button type="button" class="state-cta" id="empty-cta">去走一段路</button></div>';
+    }
+    var groups = groupByDate();
+    var cards = groups.map(function (g) {
+      return '<div class="date-group" data-date="' + g.key + '" data-year="' + g.year + '" data-month="' + g.month + '">' +
+        g.entries.map(cardHtml).join('') + '</div>';
+    }).join('');
+    return '<div class="diary-body">' +
+      '<aside class="rail" aria-label="按年月跳转"><div class="rail-year" id="rail-year"></div><div class="rail-months" id="rail-months"></div></aside>' +
+      '<div class="list-scroll" id="list-scroll"><div class="diary-list" id="diary-list">' + cards + '</div></div>' +
+      '</div>';
+  }
+
+  function renderRail() {
+    var yEl = document.getElementById('rail-year');
+    var mEl = document.getElementById('rail-months');
+    if (!yEl || !mEl) return;
+    yEl.textContent = state.rail.year;
+    var withEntries = {};
+    ENTRIES.forEach(function (e) {
+      if (e.y === state.rail.year) withEntries[e.m] = true;
+    });
+    var html = '';
+    for (var i = 0; i < 12; i++) {
+      var m = 12 - i;
+      var active = state.rail.month === m;
+      html += '<button type="button" class="rail-month' + (withEntries[m] ? ' has-entry' : '') + (active ? ' active' : '') + '" data-month="' + m + '" aria-label="' + state.rail.year + '年' + m + '月' + (withEntries[m] ? '，有日记' : '') + '"' + (active ? ' aria-current="true"' : '') + '>' +
+        '<span class="dot" aria-hidden="true"></span>' + MONTHS_PAD[m - 1] + '</button>';
+    }
+    mEl.innerHTML = html;
+  }
+
+  function onListScroll() {
+    var sc = document.getElementById('list-scroll');
+    if (!sc) return;
+    var groups = sc.querySelectorAll('.date-group');
+    if (!groups.length) return;
+    var top = sc.scrollTop + 22;
+    var active = groups[0];
+    for (var i = 0; i < groups.length; i++) {
+      if (groups[i].offsetTop <= top) active = groups[i]; else break;
+    }
+    if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4) {
+      active = groups[groups.length - 1];
+    }
+    var y = Number(active.getAttribute('data-year'));
+    var m = Number(active.getAttribute('data-month'));
+    if (y !== state.rail.year || m !== state.rail.month) {
+      state.rail.year = y;
+      state.rail.month = m;
+      renderRail();
+    }
+  }
+
+  function mountDiary() {
+    renderRail();
+    var sc = document.getElementById('list-scroll');
+    if (sc) {
+      sc.addEventListener('scroll', onListScroll, { passive: true });
+      onListScroll();
+    }
+    var retry = document.getElementById('retry-btn');
+    if (retry) retry.addEventListener('click', function () { retryLoad(); });
+    var emptyCta = document.getElementById('empty-cta');
+    if (emptyCta) emptyCta.addEventListener('click', function () { showToast('将跳转到探索页'); });
+  }
+
+  function renderNotice() {
+    if (!state.notice) {
+      els.notice.hidden = true;
+      els.notice.innerHTML = '';
+      return;
+    }
+    els.notice.hidden = false;
+    els.notice.innerHTML = '<span>' + esc(state.notice.text) + '</span><button type="button" id="notice-clear">查看全部</button>';
+    var btn = document.getElementById('notice-clear');
+    if (btn) btn.addEventListener('click', clearNotice);
+  }
+
+  function clearNotice() {
+    state.notice = null;
+    renderNotice();
+    var sc = document.getElementById('list-scroll');
+    if (sc) sc.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderMasthead() {
+    var isDiary = state.section === 'diary';
+    els.mastheadTitle.textContent = isDiary ? '日记' : '旅记';
+    els.btnCalendar.hidden = !isDiary;
+    els.mastheadActions.hidden = !isDiary;
+    if (isDiary) {
+      var total = summarizeAll();
+      els.mastheadMeta.textContent = total.count + ' 篇 · 专注 ' + formatMinutes(total.minutes);
+      els.mastheadMeta.hidden = state.load !== 'ready';
+    } else {
+      els.mastheadMeta.hidden = true;
+    }
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-section') === state.section;
+      tabs[i].classList.toggle('active', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+  }
+
+  function renderApp() {
+    renderMasthead();
+    renderNotice();
+    if (state.section !== 'diary') {
+      var label = state.section === 'achievements' ? '成就护照' : '明信片';
+      els.content.innerHTML = '<div class="placeholder-panel"><div class="state-icon">' + ICONS.book + '</div><h3 class="state-title">' + label + '</h3><p class="state-sub">本方案不改动这个分区，布局与内容保持现状。</p><button type="button" class="state-cta" id="back-diary">回到日记</button></div>';
+      var back = document.getElementById('back-diary');
+      if (back) back.addEventListener('click', function () { state.section = 'diary'; renderApp(); });
+      return;
+    }
+    els.content.innerHTML = diaryBodyHtml();
+    mountDiary();
+  }
+
+  /* ---------- Scrolling ---------- */
+  function scrollToDate(key, highlight) {
+    var sc = document.getElementById('list-scroll');
+    if (!sc) return false;
+    var group = sc.querySelector('.date-group[data-date="' + key + '"]');
+    if (!group) return false;
+    sc.scrollTo({ top: Math.max(0, group.offsetTop - 4), behavior: 'smooth' });
+    if (highlight) {
+      group.classList.add('is-highlight');
+      setTimeout(function () { group.classList.remove('is-highlight'); }, 1600);
+    }
+    return true;
+  }
+
+  function scrollToMonth(year, month) {
+    var sc = document.getElementById('list-scroll');
+    if (!sc) return;
+    var group = sc.querySelector('.date-group[data-year="' + year + '"][data-month="' + month + '"]');
+    if (!group) {
+      showToast(year + '年' + month + '月还没有日记');
+      return;
+    }
+    sc.scrollTo({ top: Math.max(0, group.offsetTop - 4), behavior: 'smooth' });
+  }
+
+  /* ---------- Sheet: focus calendar / info ---------- */
+  function openCalendar() {
+    if (state.load !== 'ready') { showToast('日记还没加载好'); return; }
+    state.sheet = 'calendar';
+    state.cal.year = state.rail.year;
+    state.cal.month = state.rail.month;
+    renderSheet();
+  }
+
+  function openInfo() {
+    state.sheet = 'info';
+    renderSheet();
+  }
+
+  function closeSheet() {
+    state.sheet = null;
+    els.scrim.hidden = true;
+    els.sheet.hidden = true;
+    els.sheet.innerHTML = '';
+  }
+
+  function barHeight(minutes) {
+    if (!minutes) return 0;
+    return Math.max(3, Math.min(10, Math.round(minutes / 14)));
+  }
+
+  function renderSheet() {
+    if (!state.sheet) { closeSheet(); return; }
+    els.scrim.hidden = false;
+    els.sheet.hidden = false;
+    if (state.sheet === 'calendar') {
+      var year = state.cal.year;
+      var month = state.cal.month;
+      var stats = summarizeMonth(year, month);
+      var first = new Date(year, month - 1, 1);
+      var offset = (first.getDay() + 6) % 7;
+      var days = new Date(year, month, 0).getDate();
+      var cells = '';
+      for (var b = 0; b < offset; b++) cells += '<span class="cal-day empty" aria-hidden="true"></span>';
+      for (var d = 1; d <= days; d++) {
+        var key = year + '-' + pad2(month) + '-' + pad2(d);
+        var list = BY_DATE[key] || [];
+        var dayMin = 0;
+        list.forEach(function (item) { dayMin += item.duration; });
+        var isToday = key === TODAY_KEY;
+        var cls = 'cal-day' + (list.length ? ' has-entry' : '') + (isToday ? ' is-today' : '');
+        var aria = month + '月' + d + '日，' + (list.length ? list.length + ' 篇日记，专注 ' + formatMinutes(dayMin) : '无日记') + (isToday ? '，今天' : '');
+        var h = barHeight(dayMin);
+        cells += '<button type="button" class="' + cls + '" data-day="' + key + '" aria-label="' + aria + '"' + (isToday ? ' aria-current="date"' : '') + '>' +
+          '<span class="num">' + d + '</span>' +
+          '<span class="cal-bar-slot">' + (h ? '<span class="cal-bar" style="height:' + h + 'px"></span>' : '') + '</span>' +
+          '</button>';
+      }
+      els.sheet.setAttribute('aria-label', '选择日期');
+      els.sheet.innerHTML =
+        '<div class="sheet-grip" aria-hidden="true"></div>' +
+        '<div class="sheet-head"><div><div class="sheet-title">选择日期</div><div class="sheet-sub">日期下的竖条是当天专注时长；选中后列表会滚动到当天</div></div>' +
+        '<button type="button" class="icon-btn" data-sheet-close aria-label="关闭月历">' + ICONS.close + '</button></div>' +
+        '<div class="cal-summary"><span><b>' + year + '年' + month + '月</b></span><span><b>' + stats.count + '</b> 篇</span><span>专注 <b>' + formatMinutes(stats.minutes) + '</b></span><span><b>' + formatKm(stats.km) + '</b></span></div>' +
+        '<div class="cal-nav"><button type="button" class="icon-btn" data-cal-prev aria-label="上个月">' + ICONS.chevL + '</button>' +
+        '<div class="cal-month">' + year + '年' + month + '月</div>' +
+        '<button type="button" class="icon-btn" data-cal-next aria-label="下个月">' + ICONS.chevR + '</button>' +
+        '<button type="button" class="cal-today" data-cal-today>今天</button></div>' +
+        '<div class="cal-weekdays" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>' +
+        '<div class="cal-grid">' + cells + '</div>' +
+        '<div class="cal-legend"><span class="lg"><i style="height:9px"></i>当天专注时长</span><span class="lg ring"><i></i>今天</span></div>';
+    } else {
+      els.sheet.setAttribute('aria-label', '日记说明');
+      els.sheet.innerHTML =
+        '<div class="sheet-grip" aria-hidden="true"></div>' +
+        '<div class="sheet-head"><div><div class="sheet-title">关于这页内容</div><div class="sheet-sub">这页由这次行程自动整理，不能编辑。</div></div>' +
+        '<button type="button" class="icon-btn" data-sheet-close aria-label="关闭说明">' + ICONS.close + '</button></div>' +
+        '<ul class="info-list">' +
+        '<li><strong>行程数据</strong><span>时间、里程、时长与海拔来自你完成的这次徒步或漫游，不会编造。</span></li>' +
+        '<li><strong>文字</strong><span>由路线叙事或漫游路过句自动拼成；一次行程里的全部片段会收进同一篇日记。</span></li>' +
+        '<li><strong>图片</strong><span>标为“沿途示意图”的图片来自路线素材，不是手机相册里的实拍；点开日记可以左右滑动查看。</span></li>' +
+        '<li><strong>不能编辑</strong><span>不提供补写、改标题、删改入口；切换语言后文字会自动更新。</span></li>' +
+        '</ul>';
+    }
+  }
+
+  function shiftCalendar(delta) {
+    var y = state.cal.year;
+    var m = state.cal.month + delta;
+    if (m < 1) { m = 12; y -= 1; }
+    if (m > 12) { m = 1; y += 1; }
+    state.cal.year = y;
+    state.cal.month = m;
+    renderSheet();
+  }
+
+  function selectDay(key) {
+    var parts = key.split('-');
+    var m = Number(parts[1]);
+    var d = Number(parts[2]);
+    closeSheet();
+    if (BY_DATE[key] && BY_DATE[key].length) {
+      state.notice = null;
+      renderNotice();
+      requestAnimationFrame(function () { scrollToDate(key, true); });
+    } else {
+      state.notice = { text: m + '月' + d + '日 没有日记' };
+      renderNotice();
+      showToast(m + '月' + d + '日 没有日记');
+    }
+  }
+
+  /* ---------- Detail ---------- */
+  function detailBlocks(e) {
+    if (e.factOnly) {
+      return '<p class="detail-p">这次行程较短，没有生成正文。有效专注 ' + e.duration + ' 分钟 · ' + formatKm(e.km) + '。</p>';
+    }
+    return e.blocks.map(function (b) {
+      var label = b.label
+        ? '<div class="block-label"><span class="bl-primary">' + esc(b.label) + '</span>' + (b.sub ? '<span class="bl-sub">' + esc(b.sub) + '</span>' : '') + '</div>'
+        : '';
+      return label + '<p class="detail-p">' + esc(b.text) + '</p>';
+    }).join('');
+  }
+
+  function openDetail(id) {
+    state.detailId = id;
+    els.detail.hidden = false;
+    renderDetail();
+  }
+
+  function closeDetail() {
+    els.detail.hidden = true;
+    state.detailId = null;
+  }
+
+  function renderDetail() {
+    els.toast.hidden = true;
+    var idx = -1;
+    for (var i = 0; i < ENTRIES.length; i++) {
+      if (ENTRIES[i].id === state.detailId) { idx = i; break; }
+    }
+    if (idx < 0) { closeDetail(); return; }
+    var e = ENTRIES[idx];
+    var imgs = e.images.map(scene);
+    var hasImg = imgs.length > 0;
+    var tag = tagHtml(e.tag);
+    var gallery = '';
+    if (hasImg) {
+      gallery = '<div class="gallery-wrap">' +
+        '<div class="gallery" id="gallery" tabindex="0" aria-label="日记图片，共 ' + imgs.length + ' 张，左右滑动查看">' +
+        imgs.map(function (src, k) {
+          return '<button type="button" class="gallery-slide" data-slide="' + k + '" aria-label="查看大图：第 ' + (k + 1) + ' 张，共 ' + imgs.length + ' 张"><span class="gallery-img" style="background-image:url(\'' + src + '\')"></span></button>';
+        }).join('') +
+        '</div>' +
+        '<span class="gallery-counter" id="gallery-counter">1 / ' + imgs.length + '</span>' +
+        (imgs.length > 1
+          ? '<div class="gallery-dots" id="gallery-dots">' + imgs.map(function (_, k) { return '<span' + (k === 0 ? ' class="active"' : '') + '></span>'; }).join('') + '</div>'
+          : '') +
+        '</div>';
+    }
+    els.detail.innerHTML =
+      '<div class="detail-top"><button type="button" class="round-btn" id="detail-back" aria-label="返回日记列表">' + ICONS.back + '</button>' +
+      '<div class="detail-top-title">日记</div><span class="detail-top-count">' + (idx + 1) + ' / ' + ENTRIES.length + '</span></div>' +
+      '<div class="detail-scroll" id="detail-scroll">' +
+      '<div class="log-head"><span class="log-date">' + e.dateLabel + '</span>' +
+      '<span class="log-mode">' + modeIcon(e) + modeLabel(e) + '<span class="log-time">' + e.time + '</span></span></div>' +
+      '<h2 class="detail-title">' + esc(e.title) + '</h2>' +
+      '<div class="detail-focus">' + (tag || '<span class="focus-tag"><i class="dot" style="background:var(--ft-hairline)"></i></span>') +
+      '<span class="focus-min">专注 ' + formatMinutes(e.duration) + '</span>' + stampHtml(e) + '</div>' +
+      '<div class="detail-facts"><span class="loc">' + ICONS.pin + esc(e.location) + '</span><span class="mono">' + formatKm(e.km) + '</span></div>' +
+      gallery +
+      '<div class="detail-body">' + detailBlocks(e) + '</div>' +
+      '<p class="detail-note">这页由这次行程自动整理，图片为沿途示意图。</p>' +
+      '</div>' +
+      '<div class="detail-foot"><button type="button" class="foot-btn" id="detail-newer"' + (idx === 0 ? ' disabled' : '') + '>' + ICONS.chevL + '较新</button>' +
+      '<span>第 ' + (idx + 1) + ' 篇 / 共 ' + ENTRIES.length + ' 篇</span>' +
+      '<button type="button" class="foot-btn" id="detail-older"' + (idx === ENTRIES.length - 1 ? ' disabled' : '') + '>较早' + ICONS.chevR + '</button></div>';
+
+    document.getElementById('detail-back').addEventListener('click', closeDetail);
+    var newer = document.getElementById('detail-newer');
+    if (newer) newer.addEventListener('click', function () { if (idx > 0) { state.detailId = ENTRIES[idx - 1].id; renderDetail(); } });
+    var older = document.getElementById('detail-older');
+    if (older) older.addEventListener('click', function () { if (idx < ENTRIES.length - 1) { state.detailId = ENTRIES[idx + 1].id; renderDetail(); } });
+
+    var galleryEl = document.getElementById('gallery');
+    if (galleryEl) {
+      galleryEl.addEventListener('click', function (ev) {
+        var slide = ev.target.closest('[data-slide]');
+        if (slide) openPreview(e.id, Number(slide.getAttribute('data-slide')));
+      });
+      galleryEl.addEventListener('scroll', function () {
+        var k = Math.round(galleryEl.scrollLeft / Math.max(1, galleryEl.clientWidth + 10));
+        k = Math.max(0, Math.min(imgs.length - 1, k));
+        var counter = document.getElementById('gallery-counter');
+        if (counter) counter.textContent = (k + 1) + ' / ' + imgs.length;
+        var dots = document.getElementById('gallery-dots');
+        if (dots) {
+          var spans = dots.querySelectorAll('span');
+          for (var s = 0; s < spans.length; s++) spans[s].classList.toggle('active', s === k);
+        }
+      }, { passive: true });
+    }
+  }
+
+  /* ---------- Preview ---------- */
+  function openPreview(entryId, index) {
+    state.preview = { entryId: entryId, index: index };
+    els.preview.hidden = false;
+    renderPreview();
+  }
+
+  function closePreview() {
+    els.preview.hidden = true;
+    state.preview = null;
+  }
+
+  function setPreviewIndex(next) {
+    if (!state.preview) return;
+    var e = null;
+    for (var i = 0; i < ENTRIES.length; i++) if (ENTRIES[i].id === state.preview.entryId) e = ENTRIES[i];
+    if (!e) return;
+    var clamped = Math.max(0, Math.min(e.images.length - 1, next));
+    if (clamped === state.preview.index) return;
+    state.preview.index = clamped;
+    renderPreview();
+  }
+
+  function renderPreview() {
+    if (!state.preview) { closePreview(); return; }
+    var e = null;
+    for (var i = 0; i < ENTRIES.length; i++) if (ENTRIES[i].id === state.preview.entryId) e = ENTRIES[i];
+    if (!e) { closePreview(); return; }
+    var imgs = e.images.map(scene);
+    var k = state.preview.index;
+    els.preview.innerHTML =
+      '<div class="preview-top"><button type="button" class="preview-btn" id="preview-close" aria-label="关闭图片预览">' + ICONS.close + '</button>' +
+      '<span class="preview-count">' + (k + 1) + ' / ' + imgs.length + '</span><span style="width:36px"></span></div>' +
+      '<div class="preview-stage" id="preview-stage">' +
+      '<button type="button" class="preview-arrow prev" id="preview-prev" aria-label="上一张"' + (k === 0 ? ' disabled' : '') + '>' + ICONS.chevL + '</button>' +
+      '<div class="preview-frame" id="preview-frame" role="img" aria-label="' + esc(e.title) + ' 图片 ' + (k + 1) + '"><span class="preview-img" style="background-image:url(\'' + imgs[k] + '\')"></span></div>' +
+      '<button type="button" class="preview-arrow next" id="preview-next" aria-label="下一张"' + (k === imgs.length - 1 ? ' disabled' : '') + '>' + ICONS.chevR + '</button>' +
+      '</div>' +
+      '<div class="preview-bottom"><div class="preview-dots">' + imgs.map(function (_, s) { return '<span' + (s === k ? ' class="active"' : '') + '></span>'; }).join('') + '</div>' +
+      '<div class="preview-hint">左右滑动或点箭头切换 · 点击图片放大</div></div>';
+
+    document.getElementById('preview-close').addEventListener('click', closePreview);
+    document.getElementById('preview-prev').addEventListener('click', function () { setPreviewIndex(k - 1); });
+    document.getElementById('preview-next').addEventListener('click', function () { setPreviewIndex(k + 1); });
+    var frame = document.getElementById('preview-frame');
+    frame.addEventListener('click', function () { frame.classList.toggle('zoomed'); });
+    var stage = document.getElementById('preview-stage');
+    var startX = null;
+    stage.addEventListener('pointerdown', function (ev) { startX = ev.clientX; });
+    stage.addEventListener('pointerup', function (ev) {
+      if (startX === null) return;
+      var dx = ev.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 42) setPreviewIndex(k + (dx < 0 ? 1 : -1));
+    });
+    stage.addEventListener('pointercancel', function () { startX = null; });
+  }
+
+  /* ---------- Load states ---------- */
+  function updateStateBar() {
+    var btns = document.querySelectorAll('.state-bar button[data-state]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', btns[i].getAttribute('data-state') === state.load);
+    }
+  }
+
+  function setLoad(kind) {
+    closeDetail();
+    closePreview();
+    closeSheet();
+    state.notice = null;
+    state.load = kind;
+    renderApp();
+    updateStateBar();
+    if (kind === 'loading') {
+      setTimeout(function () {
+        if (state.load === 'loading') {
+          state.load = 'ready';
+          state.rail = { year: 2026, month: 12 };
+          renderApp();
+          updateStateBar();
+        }
+      }, 800);
+    }
+  }
+
+  function retryLoad() {
+    state.load = 'loading';
+    renderApp();
+    updateStateBar();
+    setTimeout(function () {
+      if (state.load === 'loading') {
+        state.load = 'ready';
+        state.rail = { year: 2026, month: 12 };
+        renderApp();
+        updateStateBar();
+      }
+    }, 700);
+  }
+
+  /* ---------- Events ---------- */
+  els.btnCalendar.addEventListener('click', openCalendar);
+  els.btnAll.addEventListener('click', clearNotice);
+  els.btnInfo.addEventListener('click', openInfo);
+
+  document.querySelectorAll('.tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = btn.getAttribute('data-section');
+      if (next === state.section) return;
+      closeDetail();
+      closePreview();
+      closeSheet();
+      state.section = next;
+      renderApp();
+    });
+  });
+
+  document.querySelectorAll('.nav-item').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.classList.contains('active')) return;
+      showToast('原型仅演示旅记页');
+    });
+  });
+
+  els.content.addEventListener('click', function (ev) {
+    var railBtn = ev.target.closest('.rail-month');
+    if (railBtn) {
+      scrollToMonth(state.rail.year, Number(railBtn.getAttribute('data-month')));
+      return;
+    }
+    var card = ev.target.closest('.log-card');
+    if (card) openDetail(card.getAttribute('data-id'));
+  });
+
+  els.content.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    var card = ev.target.closest('.log-card');
+    if (card) {
+      ev.preventDefault();
+      openDetail(card.getAttribute('data-id'));
+    }
+  });
+
+  els.scrim.addEventListener('click', closeSheet);
+
+  els.sheet.addEventListener('click', function (ev) {
+    var closeBtn = ev.target.closest('[data-sheet-close]');
+    if (closeBtn) { closeSheet(); return; }
+    var prev = ev.target.closest('[data-cal-prev]');
+    if (prev) { shiftCalendar(-1); return; }
+    var next = ev.target.closest('[data-cal-next]');
+    if (next) { shiftCalendar(1); return; }
+    var today = ev.target.closest('[data-cal-today]');
+    if (today) {
+      state.cal.year = TODAY.year;
+      state.cal.month = TODAY.month;
+      renderSheet();
+      return;
+    }
+    var day = ev.target.closest('[data-day]');
+    if (day) selectDay(day.getAttribute('data-day'));
+  });
+
+  document.querySelectorAll('.state-bar button[data-state]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setLoad(btn.getAttribute('data-state')); });
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape') return;
+    if (state.preview) { closePreview(); return; }
+    if (state.sheet) { closeSheet(); return; }
+    if (state.detailId) { closeDetail(); }
+  });
+
+  renderApp();
+  updateStateBar();
+})();
+</script>
+</body>
+</html>

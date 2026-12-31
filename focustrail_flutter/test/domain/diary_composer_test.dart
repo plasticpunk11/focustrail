@@ -97,6 +97,7 @@ FocusSession _hike({
   required DateTime endedLocal,
   required double effectiveSeconds,
   double metersEarned = 4200,
+  String? tagId,
 }) => FocusSession(
   id: id,
   trekId: 'trek-$id',
@@ -109,6 +110,7 @@ FocusSession _hike({
   distractSeconds: 0,
   distractCount: 0,
   convertRate: ConvertRate.rate100,
+  tagId: tagId,
 );
 
 RoamEncounter _encounter({
@@ -760,6 +762,233 @@ void main() {
         'a',
         'b',
       ]);
+    });
+  });
+
+  group('专注标签 / 图片列表 / 月汇总', () {
+    const DiaryFocusTag tag = DiaryFocusTag(
+      id: 'tag-read',
+      name: '阅读',
+      colorKey: TagColorKey.cobalt,
+    );
+    final DateTime day1 = DateTime(2026, 12, 18, 8, 0);
+    final DateTime day2 = DateTime(2026, 12, 20, 9, 0);
+
+    test('buildDiaryBook：徒步按 tagId、漫游经 sessionId 关联、缺失为 null', () {
+      final DiaryBook book = buildDiaryBook(
+        sessions: <FocusSession>[
+          _hike(
+            id: 'hike-tag',
+            startedLocal: day1,
+            endedLocal: day1.add(const Duration(minutes: 30)),
+            effectiveSeconds: 1800,
+            tagId: 'tag-read',
+          ),
+          _hike(
+            id: 'roam-linked-session',
+            startedLocal: day2,
+            endedLocal: day2.add(const Duration(minutes: 30)),
+            effectiveSeconds: 1800,
+            tagId: 'tag-read',
+          ),
+          _hike(
+            id: 'hike-no-tag',
+            routeId: 'yubeng-trek',
+            startedLocal: day1,
+            endedLocal: day1.add(const Duration(minutes: 30)),
+            effectiveSeconds: 1800,
+          ),
+        ],
+        roamSessions: <RoamSession>[
+          _roam(
+            id: 'roam-tag',
+            startedLocal: day2,
+            endedLocal: day2.add(const Duration(minutes: 30)),
+            sessionId: 'roam-linked-session',
+          ),
+          _roam(
+            id: 'roam-plain',
+            startedLocal: day1,
+            endedLocal: day1.add(const Duration(minutes: 30)),
+          ),
+        ],
+        catalog: catalog,
+        roamCopy: _roamCopy(),
+        roamCatalog: roamCatalog,
+        focusTagFor: (String? tagId) => tagId == 'tag-read' ? tag : null,
+      );
+      final Map<String, DiaryEntry> byId = <String, DiaryEntry>{
+        for (final DiaryEntry entry in book.entries) entry.id: entry,
+      };
+      expect(byId['diary-hike-tag']!.focusTag, tag);
+      expect(byId['diary-roam-tag']!.focusTag, tag);
+      expect(byId['diary-hike-no-tag']!.focusTag, isNull);
+      expect(byId['diary-roam-plain']!.focusTag, isNull);
+    });
+
+    test('composeHike / composeRoam 透传 focusTag', () {
+      final DiaryEntry hike = composer.composeHike(
+        _hike(
+          id: 'h-tag',
+          startedLocal: day1,
+          endedLocal: day1.add(const Duration(minutes: 30)),
+          effectiveSeconds: 1800,
+          tagId: 'tag-read',
+        ),
+        focusTag: tag,
+      )!;
+      expect(hike.focusTag, tag);
+      final DiaryEntry roam = composer.composeRoam(
+        _roam(
+          id: 'r-tag',
+          startedLocal: day2,
+          endedLocal: day2.add(const Duration(minutes: 30)),
+        ),
+        copy: _roamCopy(),
+        place: roamCatalog.placeById('kyoto'),
+        focusTag: tag,
+      )!;
+      expect(roam.focusTag, tag);
+    });
+
+    test('imageUrls：徒步取拾光配图去重，空则回退封面；漫游取封面；事实页回退封面', () {
+      final DiaryEntry hike = composer.composeHike(
+        _hike(
+          id: 'hike-img',
+          startedLocal: day1,
+          endedLocal: day1.add(const Duration(minutes: 35)),
+          effectiveSeconds: 1800,
+        ),
+      )!;
+      final List<String> momentPhotos = hike.moments
+          .map((DiaryMoment m) => m.photoUrl)
+          .toList();
+      expect(hike.imageUrls, momentPhotos);
+      expect(hike.imageUrls.toSet(), hasLength(hike.imageUrls.length));
+
+      final DiaryEntry fact = composer.composeHike(
+        _hike(
+          id: 'hike-fact',
+          startedLocal: day1,
+          endedLocal: day1.add(const Duration(minutes: 5)),
+          effectiveSeconds: 300,
+        ),
+      )!;
+      expect(fact.isFactOnly, isTrue);
+      expect(fact.imageUrls, <String>[fact.coverImage]);
+
+      final RoamPlace kyoto = roamCatalog.placeById('kyoto')!;
+      final DiaryEntry roam = composer.composeRoam(
+        _roam(
+          id: 'roam-img',
+          startedLocal: day2,
+          endedLocal: day2.add(const Duration(minutes: 30)),
+        ),
+        copy: _roamCopy(),
+        place: kyoto,
+      )!;
+      expect(
+        roam.imageUrls,
+        kyoto.coverAsset.isEmpty
+            ? const <String>[]
+            : <String>[kyoto.coverAsset],
+      );
+
+      final DiaryEntry ghost = composer.composeHike(
+        _hike(
+          id: 'ghost-img',
+          routeId: 'no-such-route',
+          startedLocal: day1,
+          endedLocal: day1.add(const Duration(minutes: 30)),
+          effectiveSeconds: 1800,
+        ),
+      )!;
+      expect(ghost.imageUrls, isEmpty);
+    });
+
+    test('summarizeDiaryMonth：按年月汇总篇数 / 专注分钟 / 里程，空月为 0', () {
+      final List<DiaryEntry> list = <DiaryEntry>[
+        composer.composeHike(
+          _hike(
+            id: 'd1',
+            startedLocal: DateTime(2026, 12, 18, 9),
+            endedLocal: DateTime(2026, 12, 18, 9, 40),
+            effectiveSeconds: 2400,
+            metersEarned: 4000,
+          ),
+        )!,
+        composer.composeHike(
+          _hike(
+            id: 'd2',
+            startedLocal: DateTime(2026, 12, 20, 9),
+            endedLocal: DateTime(2026, 12, 20, 9, 30),
+            effectiveSeconds: 1800,
+            metersEarned: 2600,
+          ),
+        )!,
+        composer.composeHike(
+          _hike(
+            id: 'd3',
+            routeId: 'yubeng-trek',
+            startedLocal: DateTime(2026, 11, 30, 9),
+            endedLocal: DateTime(2026, 11, 30, 9, 30),
+            effectiveSeconds: 1800,
+            metersEarned: 2000,
+          ),
+        )!,
+      ];
+      final DiaryMonthSummary dec = summarizeDiaryMonth(list, 2026, 12);
+      expect(dec.entryCount, 2);
+      expect(dec.focusMinutes, 70);
+      expect(dec.distanceM, 6600);
+      final DiaryMonthSummary nov = summarizeDiaryMonth(list, 2026, 11);
+      expect(nov.entryCount, 1);
+      expect(nov.focusMinutes, 30);
+      final DiaryMonthSummary empty = summarizeDiaryMonth(list, 2026, 10);
+      expect(empty.entryCount, 0);
+      expect(empty.focusMinutes, 0);
+      expect(empty.distanceM, 0);
+      expect(
+        const DiaryBook(
+          entries: <DiaryEntry>[],
+          byDate: <String, List<DiaryEntry>>{},
+          postcards: <DiaryPostcard>[],
+        ).totalFocusMinutes,
+        0,
+      );
+    });
+
+    test('DiaryCalendarCell.focusMinutes：当天多篇累加专注分钟', () {
+      final DiaryBook book = buildDiaryBook(
+        sessions: <FocusSession>[
+          _hike(
+            id: 'same-day-a',
+            startedLocal: DateTime(2026, 12, 20, 8),
+            endedLocal: DateTime(2026, 12, 20, 8, 30),
+            effectiveSeconds: 1800,
+          ),
+          _hike(
+            id: 'same-day-b',
+            routeId: 'yubeng-trek',
+            startedLocal: DateTime(2026, 12, 20, 15),
+            endedLocal: DateTime(2026, 12, 20, 15, 20),
+            effectiveSeconds: 1200,
+          ),
+        ],
+        roamSessions: const <RoamSession>[],
+        catalog: catalog,
+        roamCopy: _roamCopy(),
+      );
+      final DiaryCalendarMonth month = buildDiaryCalendarMonth(
+        year: 2026,
+        month: 12,
+        byDate: book.byDate,
+      );
+      final DiaryCalendarCell day20 = month.cells
+          .whereType<DiaryCalendarCell>()
+          .firstWhere((DiaryCalendarCell c) => c.day == 20);
+      expect(day20.entries, hasLength(2));
+      expect(day20.focusMinutes, 50);
     });
   });
 

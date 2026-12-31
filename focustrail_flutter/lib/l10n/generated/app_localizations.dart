@@ -7430,18 +7430,6 @@ abstract class AppLocalizations {
   /// **'手账创作台已下线，奖励暂不可用'**
   String get journalStudioUnavailable;
 
-  /// No description provided for @journalDiaryModeTimeline.
-  ///
-  /// In zh, this message translates to:
-  /// **'时间流'**
-  String get journalDiaryModeTimeline;
-
-  /// No description provided for @journalDiaryModeCalendar.
-  ///
-  /// In zh, this message translates to:
-  /// **'日历'**
-  String get journalDiaryModeCalendar;
-
   /// No description provided for @journalDiaryOpenAria.
   ///
   /// In zh, this message translates to:
@@ -7466,77 +7454,17 @@ abstract class AppLocalizations {
   /// **'去走一段路'**
   String get journalDiaryEmptyCta;
 
-  /// No description provided for @journalDiaryMonthCount.
-  ///
-  /// In zh, this message translates to:
-  /// **'{year} · {count} 篇'**
-  String journalDiaryMonthCount(int year, int count);
-
   /// No description provided for @journalDiaryDateCount.
   ///
   /// In zh, this message translates to:
   /// **'{count} 篇'**
   String journalDiaryDateCount(int count);
 
-  /// No description provided for @journalDiaryCalendarLegendEntry.
-  ///
-  /// In zh, this message translates to:
-  /// **'有日记'**
-  String get journalDiaryCalendarLegendEntry;
-
-  /// No description provided for @journalDiaryCalendarLegendMulti.
-  ///
-  /// In zh, this message translates to:
-  /// **'多篇'**
-  String get journalDiaryCalendarLegendMulti;
-
   /// No description provided for @journalDiaryCalendarLegendToday.
   ///
   /// In zh, this message translates to:
   /// **'今天'**
   String get journalDiaryCalendarLegendToday;
-
-  /// No description provided for @journalDiaryBackToThisMonth.
-  ///
-  /// In zh, this message translates to:
-  /// **'回本月'**
-  String get journalDiaryBackToThisMonth;
-
-  /// No description provided for @journalDiaryLatestOne.
-  ///
-  /// In zh, this message translates to:
-  /// **'最近一篇'**
-  String get journalDiaryLatestOne;
-
-  /// No description provided for @journalDiaryAllCount.
-  ///
-  /// In zh, this message translates to:
-  /// **'全部 {count} 篇'**
-  String journalDiaryAllCount(int count);
-
-  /// No description provided for @journalDiaryCollapse.
-  ///
-  /// In zh, this message translates to:
-  /// **'收起'**
-  String get journalDiaryCollapse;
-
-  /// No description provided for @journalDiaryCalendarMonthHeading.
-  ///
-  /// In zh, this message translates to:
-  /// **'这个月'**
-  String get journalDiaryCalendarMonthHeading;
-
-  /// No description provided for @journalDiaryCalendarEmpty.
-  ///
-  /// In zh, this message translates to:
-  /// **'这个月还没有日记。'**
-  String get journalDiaryCalendarEmpty;
-
-  /// No description provided for @journalDiaryCalendarSelectedHead.
-  ///
-  /// In zh, this message translates to:
-  /// **'{month} 月 {day} 日 · {count} 篇'**
-  String journalDiaryCalendarSelectedHead(int month, int day, int count);
 
   /// No description provided for @journalDiaryCalendarDayAria.
   ///
@@ -7687,6 +7615,138 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'这页不提供编辑、补写或删改入口；切换语言后，文字会自动更新。'**
   String get journalDiaryInfoReadonlyBody;
+
+  /// No description provided for @journalDiaryTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'日记'**
+  String get journalDiaryTitle;
+
+  /// No description provided for @journalDiaryFullDate.
+  ///
+  /// In zh, this message translates to:
+  /// **'{year}年{month}{day}日 {weekday}'**
+  String journalDiaryFullDate(int year, String month, int day, String weekday);
+
+  /// No description provided for @journalDiaryFocusMinutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'专注 {duration}'**
+  String journalDiaryFocusMinutes(String duration);
+
+  /// No description provided for @journalDiaryCalendarButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'打开日历选择日期'**
+  String get journalDiaryCalendarButton;
+
+  /// No description provided for @journalDiaryAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部'**
+  String get journalDiaryAll;
+
+  /// No description provided for @journalDiarySelectDate.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择日期'**
+  String get journalDiarySelectDate;
+
+  /// No description provided for @journalDiaryCalendarSheetSub.
+  ///
+  /// In zh, this message translates to:
+  /// **'日期下的竖条是当天专注时长；选中后列表会滚动到当天'**
+  String get journalDiaryCalendarSheetSub;
+
+  /// No description provided for @journalDiaryToday.
+  ///
+  /// In zh, this message translates to:
+  /// **'今天'**
+  String get journalDiaryToday;
+
+  /// No description provided for @journalDiaryPrevMonth.
+  ///
+  /// In zh, this message translates to:
+  /// **'上个月'**
+  String get journalDiaryPrevMonth;
+
+  /// No description provided for @journalDiaryNextMonth.
+  ///
+  /// In zh, this message translates to:
+  /// **'下个月'**
+  String get journalDiaryNextMonth;
+
+  /// No description provided for @journalDiaryCalendarLegendFocus.
+  ///
+  /// In zh, this message translates to:
+  /// **'当天专注时长'**
+  String get journalDiaryCalendarLegendFocus;
+
+  /// No description provided for @journalDiaryNoDiaryOnDate.
+  ///
+  /// In zh, this message translates to:
+  /// **'{month} 月 {day} 日没有日记'**
+  String journalDiaryNoDiaryOnDate(int month, int day);
+
+  /// No description provided for @journalDiaryNoDiaryInMonth.
+  ///
+  /// In zh, this message translates to:
+  /// **'{year} 年 {month} 月还没有日记'**
+  String journalDiaryNoDiaryInMonth(int year, int month);
+
+  /// No description provided for @journalDiaryViewAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看全部'**
+  String get journalDiaryViewAll;
+
+  /// No description provided for @journalDiaryRailMonthWithEntries.
+  ///
+  /// In zh, this message translates to:
+  /// **'{year}年{month}月，有日记'**
+  String journalDiaryRailMonthWithEntries(int year, int month);
+
+  /// No description provided for @journalDiaryRailMonthNoEntries.
+  ///
+  /// In zh, this message translates to:
+  /// **'{year}年{month}月，无日记'**
+  String journalDiaryRailMonthNoEntries(int year, int month);
+
+  /// No description provided for @journalDiaryPhotoCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 张'**
+  String journalDiaryPhotoCount(int count);
+
+  /// No description provided for @journalDiaryPhotoAria.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看大图：第 {index} 张，共 {total} 张'**
+  String journalDiaryPhotoAria(int index, int total);
+
+  /// No description provided for @journalDiaryGalleryAria.
+  ///
+  /// In zh, this message translates to:
+  /// **'日记图片，共 {count} 张，左右滑动查看'**
+  String journalDiaryGalleryAria(int count);
+
+  /// No description provided for @journalDiaryPhotoPreviewClose.
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭图片预览'**
+  String get journalDiaryPhotoPreviewClose;
+
+  /// No description provided for @journalDiaryPhotoPreviewHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'左右滑动切换 · 双指缩放'**
+  String get journalDiaryPhotoPreviewHint;
+
+  /// No description provided for @journalDiaryShortTripNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'这次行程较短，没有生成正文。'**
+  String get journalDiaryShortTripNote;
 
   /// No description provided for @journalPostcardIntro.
   ///

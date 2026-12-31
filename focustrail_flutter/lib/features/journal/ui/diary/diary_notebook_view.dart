@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kubai_icons/kubai_icons.dart';
@@ -9,22 +11,32 @@ import '../../../../core/widgets/app_page.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/app_spinner.dart';
 import '../../../../core/widgets/dashed_rounded_box.dart';
-import '../../../../core/widgets/inverted_image.dart';
 import '../../../../data/providers.dart';
 import '../../../../domain/models/diary.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../controller/diary_providers.dart';
+import '../journal_feedback.dart';
+import 'diary_focus_calendar_sheet.dart';
+import 'diary_info_sheet.dart';
 import 'diary_l10n.dart';
+import 'diary_log_card.dart';
+import 'diary_masthead.dart';
+import 'diary_waypoint_rail.dart';
 
-/// 日记时间流：按月 / 按日分组，卡片列表；空态、加载态、失败态。
+/// 日记视图：衬线刊头 + 路标尺 + 行山记录卡列表。
 ///
-/// 只负责呈现与「打开日记」回调；不直接导航（由上层分区容器或测试 harness
-/// 决定打开方式）。底部留白对齐底部导航（118）。
-class DiaryNotebookView extends ConsumerWidget {
+/// - 只负责呈现、滚动定位与打开回调；不直接导航（由上层分区容器或测试
+///   harness 决定打开方式）；
+/// - 月历为底部弹窗，选中日期后滚动定位并短暂高亮；选中无日记日期显示
+///   可关闭提示条；
+/// - 底部留白对齐底部导航（118）。
+class DiaryNotebookView extends ConsumerStatefulWidget {
   const DiaryNotebookView({
     super.key,
     required this.onOpenDiary,
     this.onEmptyCta,
+    this.tabs,
+    this.today,
   });
 
   /// 点击卡片：打开对应日记内页。
@@ -33,256 +45,390 @@ class DiaryNotebookView extends ConsumerWidget {
   /// 空态 CTA「去走一段路」；为空时隐藏按钮（例如测试或只读场景）。
   final VoidCallback? onEmptyCta;
 
+  /// 分区页签（由 JournalPage 传入，排在刊头下方）。
+  final Widget? tabs;
+
+  /// 今天（测试注入；默认取系统时间）。
+  final DateTime? today;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<DiaryNotebookView> createState() => _DiaryNotebookViewState();
+}
+
+class _DiaryNotebookViewState extends ConsumerState<DiaryNotebookView> {
+  final ScrollController _scroll = ScrollController();
+  final GlobalKey _viewportKey = GlobalKey(debugLabel: 'diary-list-viewport');
+  final Map<String, GlobalKey> _groupKeys = <String, GlobalKey>{};
+
+  int? _railYear;
+  int? _railMonth;
+  DateTime? _noticeDate;
+  String? _highlightDateKey;
+  Timer? _highlightTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(_onScroll);
+  }
+
+  @override
+  void dispose() {
+    _scroll.removeListener(_onScroll);
+    _scroll.dispose();
+    _highlightTimer?.cancel();
+    super.dispose();
+  }
+
+  GlobalKey _groupKey(String dateKey) =>
+      _groupKeys.putIfAbsent(dateKey, () => GlobalKey());
+
+  static List<DiaryDateGroup> _dateGroups(DiaryBook book) {
+    final List<DiaryDateGroup> groups = <DiaryDateGroup>[];
+    for (final DiaryMonthGroup month in groupDiariesByMonth(book.entries)) {
+      groups.addAll(month.dates);
+    }
+    return groups;
+  }
+
+  DateTime _now() => widget.today ?? DateTime.now();
+
+  int _railYearFor(DiaryBook book) {
+    final int? stored = _railYear;
+    if (stored != null) return stored;
+    if (book.entries.isNotEmpty) return book.entries.first.endedAt.year;
+    return _now().year;
+  }
+
+  int _railMonthFor(DiaryBook book) {
+    final int? stored = _railMonth;
+    if (stored != null) return stored;
+    if (book.entries.isNotEmpty) return book.entries.first.endedAt.month;
+    return _now().month;
+  }
+
+  void _onScroll() {
+    if (!mounted) return;
+    final DiaryBook book = ref.read(diaryBookProvider);
+    final List<DiaryDateGroup> groups = _dateGroups(book);
+    if (groups.isEmpty) return;
+    final RenderBox? viewport =
+        _viewportKey.currentContext?.findRenderObject() as RenderBox?;
+    if (viewport == null || !viewport.hasSize) return;
+    int activeIndex = 0;
+    for (int i = 0; i < groups.length; i += 1) {
+      final RenderObject? render = _groupKeys[groups[i].dateKey]?.currentContext
+          ?.findRenderObject();
+      if (render is! RenderBox || !render.hasSize) continue;
+      final double dy = render
+          .localToGlobal(Offset.zero, ancestor: viewport)
+          .dy;
+      if (dy <= 22) {
+        activeIndex = i;
+      } else {
+        break;
+      }
+    }
+    if (_scroll.hasClients) {
+      final ScrollPosition position = _scroll.position;
+      if (position.hasContentDimensions &&
+          position.maxScrollExtent > 0 &&
+          position.pixels >= position.maxScrollExtent - 4) {
+        activeIndex = groups.length - 1;
+      }
+    }
+    final DateTime date = groups[activeIndex].date;
+    if (date.year != _railYear || date.month != _railMonth) {
+      setState(() {
+        _railYear = date.year;
+        _railMonth = date.month;
+      });
+    }
+  }
+
+  void _scrollToDate(String dateKey, {bool highlight = true}) {
+    final BuildContext? target = _groupKeys[dateKey]?.currentContext;
+    if (target == null) return;
+    final bool reduceMotion = MediaQuery.disableAnimationsOf(context);
+    Scrollable.ensureVisible(
+      target,
+      alignment: 0.0,
+      duration: reduceMotion
+          ? Duration.zero
+          : const Duration(milliseconds: 280),
+      curve: Curves.easeOutCubic,
+    );
+    if (!highlight) return;
+    _highlightTimer?.cancel();
+    setState(() => _highlightDateKey = dateKey);
+    _highlightTimer = Timer(const Duration(milliseconds: 1600), () {
+      if (!mounted) return;
+      if (_highlightDateKey == dateKey) {
+        setState(() => _highlightDateKey = null);
+      }
+    });
+  }
+
+  void _scrollToMonth(int year, int month) {
+    final DiaryBook book = ref.read(diaryBookProvider);
+    final List<DiaryDateGroup> groups = _dateGroups(book);
+    DiaryDateGroup? target;
+    for (final DiaryDateGroup group in groups) {
+      if (group.date.year == year && group.date.month == month) {
+        target = group;
+        break;
+      }
+    }
+    if (target == null) {
+      showJournalFeedback(
+        context,
+        message: AppLocalizations.of(
+          context,
+        ).journalDiaryNoDiaryInMonth(year, month),
+      );
+      return;
+    }
+    setState(() {
+      _railYear = year;
+      _railMonth = month;
+    });
+    _scrollToDate(target.dateKey, highlight: false);
+  }
+
+  Future<void> _openCalendar(DiaryBook book) async {
+    final DateTime now = _now();
+    final String? picked = await showDiaryFocusCalendarSheet(
+      context,
+      entries: book.entries,
+      initialYear: _railYearFor(book),
+      initialMonth: _railMonthFor(book),
+      today: now,
+    );
+    if (!mounted || picked == null) return;
+    final DateTime? date = DateTime.tryParse(picked);
+    if (date == null) return;
+    if ((book.byDate[picked] ?? const <DiaryEntry>[]).isNotEmpty) {
+      setState(() => _noticeDate = null);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _scrollToDate(picked);
+      });
+    } else {
+      setState(() => _noticeDate = DateTime(date.year, date.month, date.day));
+    }
+  }
+
+  void _showAll() {
+    setState(() => _noticeDate = null);
+    if (!_scroll.hasClients) return;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _scroll.jumpTo(0);
+      return;
+    }
+    _scroll.animateTo(
+      0,
+      duration: const Duration(milliseconds: 280),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
     final AppLocalizations l10n = AppLocalizations.of(context);
     final bool loading = ref.watch(diaryLoadingProvider);
     final Object? error = ref.watch(diaryErrorProvider);
     final DiaryBook book = ref.watch(diaryBookProvider);
+    final int railYear = _railYearFor(book);
+    final int railMonth = _railMonthFor(book);
+    final List<DiaryDateGroup> groups = _dateGroups(book);
+    final Set<int> monthsWithEntries = <int>{
+      for (final DiaryEntry entry in book.entries)
+        if (entry.endedAt.year == railYear) entry.endedAt.month,
+    };
+    final bool ready = !loading && error == null;
+    final String meta = ready
+        ? '${l10n.journalDiaryDateCount(book.entries.length)} · '
+              '${diaryFocusMinutesLabel(l10n, book.totalFocusMinutes)}'
+        : '';
 
-    if (loading) {
-      return const _DiaryStatus(child: Center(child: AppSpinner(size: 24)));
-    }
-    if (error != null) {
-      return _DiaryStatus(
-        child: AppPage(
-          errorMessage: l10n.journalLoadFailed,
-          onRetry: () => ref.invalidate(sessionsProvider),
-          child: const SizedBox.shrink(),
+    return ColoredBox(
+      color: tokens.bgCanvas,
+      child: SafeArea(
+        bottom: false,
+        child: Column(
+          children: <Widget>[
+            DiaryMasthead(
+              title: l10n.journalDiaryTitle,
+              meta: meta,
+              onCalendar: ready ? () => _openCalendar(book) : null,
+              onAll: _showAll,
+              onInfo: () => showDiaryInfoSheet(context),
+            ),
+            if (widget.tabs != null) widget.tabs!,
+            if (_noticeDate != null)
+              Container(
+                key: const ValueKey<String>('diary-date-notice'),
+                margin: const EdgeInsets.fromLTRB(14, 8, 14, 0),
+                padding: const EdgeInsets.fromLTRB(12, 4, 6, 4),
+                decoration: BoxDecoration(
+                  color: tokens.bgElevated,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: Text(
+                        l10n.journalDiaryNoDiaryOnDate(
+                          _noticeDate!.month,
+                          _noticeDate!.day,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.sans(
+                          size: 12,
+                          height: 1.5,
+                          color: tokens.inkSecondary,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    AppPressable(
+                      key: const ValueKey<String>('diary-date-notice-clear'),
+                      onTap: _showAll,
+                      semanticsLabel: l10n.journalDiaryViewAll,
+                      excludeChildSemantics: true,
+                      child: SizedBox(
+                        height: 44,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          child: Center(
+                            child: Text(
+                              l10n.journalDiaryViewAll,
+                              maxLines: 1,
+                              style: AppTextStyles.sans(
+                                size: 12,
+                                weight: FontWeight.w600,
+                                color: tokens.inkPrimary,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            Expanded(
+              child: _buildBody(
+                tokens: tokens,
+                l10n: l10n,
+                loading: loading,
+                error: error,
+                book: book,
+                groups: groups,
+                railYear: railYear,
+                railMonth: railMonth,
+                monthsWithEntries: monthsWithEntries,
+              ),
+            ),
+          ],
         ),
-      );
-    }
-    if (book.entries.isEmpty) {
-      return _DiaryStatus(
-        child: _DiaryEmptyState(
-          onCta: onEmptyCta,
-          scrollKey: const PageStorageKey<String>(
-            'journal-diary-timeline-empty',
-          ),
-        ),
-      );
-    }
-
-    final List<DiaryMonthGroup> months = groupDiariesByMonth(book.entries);
-    return _DiaryStatus(
-      child: _TimelineList(
-        months: months,
-        onOpenDiary: onOpenDiary,
-        tokens: tokens,
-        l10n: l10n,
       ),
     );
   }
-}
 
-/// 统一底色与安全区（页面内分区容器负责标题与分段，视图自己只铺内容）。
-class _DiaryStatus extends StatelessWidget {
-  const _DiaryStatus({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return ColoredBox(
-      color: context.tokens.bgCanvas,
-      child: SafeArea(bottom: false, child: child),
-    );
-  }
-}
-
-class _TimelineList extends StatelessWidget {
-  const _TimelineList({
-    required this.months,
-    required this.onOpenDiary,
-    required this.tokens,
-    required this.l10n,
-  });
-
-  final List<DiaryMonthGroup> months;
-  final ValueChanged<DiaryEntry> onOpenDiary;
-  final DesignTokens tokens;
-  final AppLocalizations l10n;
-
-  @override
-  Widget build(BuildContext context) {
-    // 实测底部导航占位：用常量 118 与归档页一致；不依赖 BottomNav 运行时状态。
-    const double bottomSpace = 118;
-    return ListView.builder(
-      key: const PageStorageKey<String>('journal-diary-timeline'),
-      padding: const EdgeInsets.fromLTRB(18, 10, 18, bottomSpace),
-      physics: const AlwaysScrollableScrollPhysics(),
-      itemCount: months.length,
-      itemBuilder: (BuildContext context, int index) {
-        final DiaryMonthGroup month = months[index];
-        return _MonthSection(
-          month: month,
-          first: index == 0,
-          onOpenDiary: onOpenDiary,
-          tokens: tokens,
-          l10n: l10n,
-        );
-      },
-    );
-  }
-}
-
-class _MonthSection extends StatelessWidget {
-  const _MonthSection({
-    required this.month,
-    required this.first,
-    required this.onOpenDiary,
-    required this.tokens,
-    required this.l10n,
-  });
-
-  final DiaryMonthGroup month;
-  final bool first;
-  final ValueChanged<DiaryEntry> onOpenDiary;
-  final DesignTokens tokens;
-  final AppLocalizations l10n;
-
-  @override
-  Widget build(BuildContext context) {
-    final DateTime monthDate = DateTime(month.year, month.month, 1);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        Padding(
-          padding: EdgeInsets.only(top: first ? 2 : 20),
-          child: Semantics(
-            header: true,
-            label: diaryYearMonthLabel(l10n, monthDate),
-            child: Container(
-              padding: const EdgeInsets.only(bottom: 8),
-              decoration: BoxDecoration(
-                border: Border(
-                  bottom: BorderSide(color: tokens.hairline, width: 1),
+  Widget _buildBody({
+    required DesignTokens tokens,
+    required AppLocalizations l10n,
+    required bool loading,
+    required Object? error,
+    required DiaryBook book,
+    required List<DiaryDateGroup> groups,
+    required int railYear,
+    required int railMonth,
+    required Set<int> monthsWithEntries,
+  }) {
+    if (loading) {
+      return const Center(child: AppSpinner(size: 24));
+    }
+    if (error != null) {
+      return AppPage(
+        errorMessage: l10n.journalLoadFailed,
+        onRetry: () => ref.invalidate(sessionsProvider),
+        child: const SizedBox.shrink(),
+      );
+    }
+    if (book.entries.isEmpty) {
+      return _DiaryEmptyState(onCta: widget.onEmptyCta);
+    }
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(6, 10, 10, 0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          DiaryWaypointRail(
+            year: railYear,
+            month: railMonth,
+            monthsWithEntries: monthsWithEntries,
+            onTapMonth: _scrollToMonth,
+          ),
+          const SizedBox(width: 4),
+          Expanded(
+            child: SizedBox.expand(
+              key: _viewportKey,
+              child: SingleChildScrollView(
+                key: const PageStorageKey<String>('journal-diary-timeline'),
+                controller: _scroll,
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.only(bottom: 118),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    for (final DiaryDateGroup group in groups)
+                      _DateGroup(
+                        key: _groupKey(group.dateKey),
+                        group: group,
+                        highlighted: _highlightDateKey == group.dateKey,
+                        onOpenDiary: widget.onOpenDiary,
+                      ),
+                  ],
                 ),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.baseline,
-                textBaseline: TextBaseline.alphabetic,
-                children: <Widget>[
-                  Flexible(
-                    child: Text(
-                      diaryMonthLabel(l10n, month.year, month.month),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.sans(
-                        size: 18,
-                        weight: FontWeight.w600,
-                        color: tokens.inkPrimary,
-                        height: 1.3,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  const Spacer(),
-                  Flexible(
-                    child: Text(
-                      l10n.journalDiaryMonthCount(month.year, month.entryCount),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.end,
-                      style: AppTextStyles.sans(
-                        size: 11.5,
-                        color: tokens.inkSecondary,
-                      ),
-                    ),
-                  ),
-                ],
               ),
             ),
           ),
-        ),
-        for (int i = 0; i < month.dates.length; i += 1)
-          _DateGroup(
-            group: month.dates[i],
-            onOpenDiary: onOpenDiary,
-            tokens: tokens,
-            l10n: l10n,
-          ),
-      ],
+        ],
+      ),
     );
   }
 }
 
 class _DateGroup extends StatelessWidget {
   const _DateGroup({
+    super.key,
     required this.group,
+    required this.highlighted,
     required this.onOpenDiary,
-    required this.tokens,
-    required this.l10n,
   });
 
   final DiaryDateGroup group;
+  final bool highlighted;
   final ValueChanged<DiaryEntry> onOpenDiary;
-  final DesignTokens tokens;
-  final AppLocalizations l10n;
 
   @override
   Widget build(BuildContext context) {
-    final DateTime date = group.date;
-    final bool multi = group.entries.length > 1;
     return Column(
+      key: ValueKey<String>('diary-date-group-${group.dateKey}'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Padding(
-          padding: const EdgeInsets.only(top: 16, bottom: 0),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: <Widget>[
-              SizedBox(
-                width: 34,
-                child: Text(
-                  '${date.day}',
-                  style: AppTextStyles.sans(
-                    size: 26,
-                    weight: FontWeight.w600,
-                    height: 1,
-                    color: tokens.inkPrimary,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Text(
-                    diaryWeekdayFull(l10n, date),
-                    style: AppTextStyles.sans(
-                      size: 12,
-                      weight: FontWeight.w600,
-                      height: 1.25,
-                      color: tokens.inkSecondary,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    multi
-                        ? l10n.journalDiaryDateCount(group.entries.length)
-                        : '',
-                    style: AppTextStyles.sans(
-                      size: 11.5,
-                      height: 1.25,
-                      color: tokens.inkSecondary,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
         for (final DiaryEntry entry in group.entries)
           Padding(
-            padding: const EdgeInsets.only(top: 10),
-            child: _DiaryCard(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: DiaryLogCard(
+              key: ValueKey<String>('diary-card-${entry.id}'),
               entry: entry,
+              highlighted: highlighted,
               onTap: () => onOpenDiary(entry),
-              tokens: tokens,
-              l10n: l10n,
             ),
           ),
       ],
@@ -290,228 +436,18 @@ class _DateGroup extends StatelessWidget {
   }
 }
 
-class _DiaryCard extends StatelessWidget {
-  const _DiaryCard({
-    required this.entry,
-    required this.onTap,
-    required this.tokens,
-    required this.l10n,
-  });
-
-  final DiaryEntry entry;
-  final VoidCallback onTap;
-  final DesignTokens tokens;
-  final AppLocalizations l10n;
-
-  @override
-  Widget build(BuildContext context) {
-    final Color hairlineSoft = diaryHairlineSoft(tokens);
-    final bool hasImage = entry.coverImage.isNotEmpty;
-    final bool hasExcerpt = diaryHasExcerpt(entry);
-    final String kindLabel = diaryKindLabel(l10n, entry.kind);
-
-    return Semantics(
-      button: true,
-      label: l10n.journalDiaryOpenAria(entry.title),
-      excludeSemantics: true,
-      child: AppPressable(
-        onTap: onTap,
-        pressedScale: 0.985,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: tokens.bgSurface,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: hairlineSoft, width: 1),
-            boxShadow: const <BoxShadow>[
-              BoxShadow(
-                color: Color(0x060B0B0C),
-                blurRadius: 2,
-                offset: Offset(0, 1),
-              ),
-            ],
-          ),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 13, 14, 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: <Widget>[
-                    _KindDot(
-                      roam: entry.kind == DiaryKind.roam,
-                      tokens: tokens,
-                    ),
-                    const SizedBox(width: 5),
-                    Flexible(
-                      flex: 0,
-                      child: Text(
-                        kindLabel,
-                        style: AppTextStyles.sans(
-                          size: 11.5,
-                          weight: FontWeight.w600,
-                          height: 1.4,
-                          letterSpacing: 0.23,
-                          color: tokens.warning,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 7),
-                    Expanded(
-                      child: Text(
-                        entry.routeName,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.sans(
-                          size: 11.5,
-                          height: 1.4,
-                          color: tokens.inkSecondary,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  entry.title,
-                  style: AppTextStyles.sans(
-                    size: 16.5,
-                    weight: FontWeight.w600,
-                    height: 1.45,
-                    color: tokens.inkPrimary,
-                  ),
-                ),
-                if (hasExcerpt || hasImage) ...<Widget>[
-                  const SizedBox(height: 6),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      if (hasExcerpt)
-                        Expanded(
-                          child: Text(
-                            entry.excerpt,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTextStyles.sans(
-                              size: 12.5,
-                              height: 1.7,
-                              color: tokens.inkSecondary,
-                            ),
-                          ),
-                        )
-                      else
-                        const Spacer(),
-                      if (hasImage) ...<Widget>[
-                        const SizedBox(width: 10),
-                        _Thumb(
-                          assetPath: entry.coverImage,
-                          size: 56,
-                          radius: 10,
-                          tokens: tokens,
-                        ),
-                      ],
-                    ],
-                  ),
-                ],
-                const SizedBox(height: 10),
-                Container(
-                  padding: const EdgeInsets.only(top: 9),
-                  decoration: BoxDecoration(
-                    border: Border(
-                      top: BorderSide(color: hairlineSoft, width: 1),
-                    ),
-                  ),
-                  child: Text(
-                    diarySpanFoot(l10n, entry),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.sans(
-                      size: 11.5,
-                      height: 1.5,
-                      color: tokens.inkSecondary,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// 类型点：徒步为圆形，漫游为旋转 45° 的小方块（对齐原型菱形）。
-class _KindDot extends StatelessWidget {
-  const _KindDot({required this.roam, required this.tokens});
-
-  final bool roam;
-  final DesignTokens tokens;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 5,
-      height: 5,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: tokens.warning,
-          borderRadius: BorderRadius.circular(roam ? 1 : 999),
-        ),
-      ),
-    );
-  }
-}
-
-/// 圆角缩略图：缺图时退回底色，不崩溃。
-class _Thumb extends StatelessWidget {
-  const _Thumb({
-    required this.assetPath,
-    required this.size,
-    required this.radius,
-    required this.tokens,
-  });
-
-  final String assetPath;
-  final double size;
-  final double radius;
-  final DesignTokens tokens;
-
-  @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(radius),
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          color: tokens.bgElevated,
-          border: Border.all(color: diaryHairlineSoft(tokens), width: 1),
-          borderRadius: BorderRadius.circular(radius),
-        ),
-        child: InvertedImage(
-          assetPath: assetPath,
-          cacheWidth: (size * 3).round(),
-          fallback: ColoredBox(color: tokens.bgElevated),
-        ),
-      ),
-    );
-  }
-}
-
 class _DiaryEmptyState extends StatelessWidget {
-  const _DiaryEmptyState({required this.onCta, required this.scrollKey});
+  const _DiaryEmptyState({required this.onCta});
 
   final VoidCallback? onCta;
-  final Key scrollKey;
 
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
     final AppLocalizations l10n = AppLocalizations.of(context);
     return SingleChildScrollView(
-      key: scrollKey,
-      padding: const EdgeInsets.fromLTRB(18, 36 + 10, 18, 118),
+      key: const PageStorageKey<String>('journal-diary-timeline-empty'),
+      padding: const EdgeInsets.fromLTRB(18, 36, 18, 118),
       child: DashedRoundedBox(
         radius: 16,
         color: tokens.hairline,
@@ -538,7 +474,7 @@ class _DiaryEmptyState extends StatelessWidget {
             Text(
               l10n.journalDiaryEmptyTitle,
               textAlign: TextAlign.center,
-              style: AppTextStyles.sans(
+              style: AppTextStyles.editorial(
                 size: 19,
                 weight: FontWeight.w600,
                 height: 1.35,
@@ -551,7 +487,7 @@ class _DiaryEmptyState extends StatelessWidget {
               textAlign: TextAlign.center,
               style: AppTextStyles.sans(
                 size: 12.5,
-                height: 1.8,
+                height: 1.75,
                 color: tokens.inkSecondary,
               ),
             ),

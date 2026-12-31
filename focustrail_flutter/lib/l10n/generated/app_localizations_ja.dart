@@ -4371,12 +4371,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get journalStudioUnavailable => '手帳スタジオは終了しました。報酬は現在ご利用いただけません。';
 
   @override
-  String get journalDiaryModeTimeline => 'タイムライン';
-
-  @override
-  String get journalDiaryModeCalendar => 'カレンダー';
-
-  @override
   String journalDiaryOpenAria(String title) {
     return '日記を開く：$title';
   }
@@ -4391,48 +4385,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get journalDiaryEmptyCta => '少し歩いてみる';
 
   @override
-  String journalDiaryMonthCount(int year, int count) {
-    return '$year · $count 篇';
-  }
-
-  @override
   String journalDiaryDateCount(int count) {
     return '$count 篇';
   }
 
   @override
-  String get journalDiaryCalendarLegendEntry => '日記あり';
-
-  @override
-  String get journalDiaryCalendarLegendMulti => '複数';
-
-  @override
   String get journalDiaryCalendarLegendToday => '今日';
-
-  @override
-  String get journalDiaryBackToThisMonth => '今月へ';
-
-  @override
-  String get journalDiaryLatestOne => '最新の 1 篇';
-
-  @override
-  String journalDiaryAllCount(int count) {
-    return 'すべて $count 篇';
-  }
-
-  @override
-  String get journalDiaryCollapse => '閉じる';
-
-  @override
-  String get journalDiaryCalendarMonthHeading => '今月';
-
-  @override
-  String get journalDiaryCalendarEmpty => '今月はまだ日記がありません。';
-
-  @override
-  String journalDiaryCalendarSelectedHead(int month, int day, int count) {
-    return '$month 月 $day 日 · $count 篇';
-  }
 
   @override
   String journalDiaryCalendarDayAria(int month, int day, int count) {
@@ -4529,6 +4487,91 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get journalDiaryInfoReadonlyBody =>
       'このページには編集・追記・削除の入口はありません。言語を切り替えると、文章は自動で更新されます。';
+
+  @override
+  String get journalDiaryTitle => '日記';
+
+  @override
+  String journalDiaryFullDate(int year, String month, int day, String weekday) {
+    return '$year年$month$day日 $weekday';
+  }
+
+  @override
+  String journalDiaryFocusMinutes(String duration) {
+    return '集中 $duration';
+  }
+
+  @override
+  String get journalDiaryCalendarButton => 'カレンダーを開いて日付を選択';
+
+  @override
+  String get journalDiaryAll => 'すべて';
+
+  @override
+  String get journalDiarySelectDate => '日付を選択';
+
+  @override
+  String get journalDiaryCalendarSheetSub =>
+      '日付の下のバーはその日の集中時間。選ぶとリストがその日までスクロールします';
+
+  @override
+  String get journalDiaryToday => '今日';
+
+  @override
+  String get journalDiaryPrevMonth => '前の月';
+
+  @override
+  String get journalDiaryNextMonth => '次の月';
+
+  @override
+  String get journalDiaryCalendarLegendFocus => 'その日の集中時間';
+
+  @override
+  String journalDiaryNoDiaryOnDate(int month, int day) {
+    return '$month月$day日は日記がありません';
+  }
+
+  @override
+  String journalDiaryNoDiaryInMonth(int year, int month) {
+    return '$year年$month月には日記がありません';
+  }
+
+  @override
+  String get journalDiaryViewAll => 'すべて見る';
+
+  @override
+  String journalDiaryRailMonthWithEntries(int year, int month) {
+    return '$year年$month月、日記あり';
+  }
+
+  @override
+  String journalDiaryRailMonthNoEntries(int year, int month) {
+    return '$year年$month月、日記なし';
+  }
+
+  @override
+  String journalDiaryPhotoCount(int count) {
+    return '$count 枚';
+  }
+
+  @override
+  String journalDiaryPhotoAria(int index, int total) {
+    return '写真を表示：$index / $total';
+  }
+
+  @override
+  String journalDiaryGalleryAria(int count) {
+    return '日記の画像 $count 枚、左右にスワイプ';
+  }
+
+  @override
+  String get journalDiaryPhotoPreviewClose => '写真プレビューを閉じる';
+
+  @override
+  String get journalDiaryPhotoPreviewHint => '左右にスワイプ・ピンチで拡大';
+
+  @override
+  String get journalDiaryShortTripNote => '短い行程のため本文は生成されていません。';
 
   @override
   String get journalPostcardIntro =>

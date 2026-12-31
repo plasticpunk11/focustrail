@@ -10,6 +10,7 @@ import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/diary.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
+import 'package:focustrail_flutter/domain/models/focus_tag.dart';
 import 'package:focustrail_flutter/domain/models/roam_catalog.dart';
 import 'package:focustrail_flutter/domain/models/roam_encounter.dart';
 import 'package:focustrail_flutter/domain/models/roam_graph.dart';
@@ -69,6 +70,7 @@ FocusSession _hike({
   required DateTime endedLocal,
   double effectiveSeconds = 1800,
   double metersEarned = 4200,
+  String? tagId,
 }) => FocusSession(
   id: id,
   trekId: 'trek-$id',
@@ -81,6 +83,7 @@ FocusSession _hike({
   distractSeconds: 0,
   distractCount: 0,
   convertRate: ConvertRate.rate100,
+  tagId: tagId,
 );
 
 RoamSession _roam({
@@ -130,6 +133,7 @@ ProviderContainer _container({
   RoamCatalog? roamCatalog,
   Stream<List<FocusSession>>? sessionsStream,
   Future<TrailCatalog>? catalogFuture,
+  List<FocusTag> focusTags = const <FocusTag>[],
 }) {
   final ProviderContainer container = ProviderContainer(
     overrides: <Override>[
@@ -147,6 +151,9 @@ ProviderContainer _container({
       ),
       roamCatalogProvider.overrideWith(
         (Ref ref) async => roamCatalog ?? _roamCatalog,
+      ),
+      focusTagsProvider.overrideWith(
+        (Ref ref) => Stream<List<FocusTag>>.value(focusTags),
       ),
     ],
   );
@@ -192,6 +199,11 @@ Future<void> _settle(ProviderContainer container) async {
   await _waitFor<AsyncValue<Object?>>(
     container,
     roamCatalogProvider,
+    (AsyncValue<Object?> v) => !v.isLoading,
+  );
+  await _waitFor<AsyncValue<Object?>>(
+    container,
+    focusTagsProvider,
     (AsyncValue<Object?> v) => !v.isLoading,
   );
 }
@@ -387,6 +399,57 @@ void main() {
       expect(entry.moments, isEmpty);
       expect(book.postcardCount, 1);
       expect(book.postcards.single.type, DiaryPostcardType.trip);
+    });
+
+    test('专注标签解析：徒步按 tagId、漫游经 sessionId 关联，缺失为 null', () async {
+      final DateTime day = DateTime(2026, 12, 20, 9);
+      const FocusTag tag = FocusTag(
+        id: 'tag-read',
+        name: '阅读',
+        iconKey: FocusTagIcon.book,
+        colorKey: TagColorKey.cobalt,
+      );
+      final ProviderContainer container = _container(
+        focusTags: <FocusTag>[tag],
+        sessions: <FocusSession>[
+          _hike(
+            id: 's-hike',
+            startedLocal: day,
+            endedLocal: day.add(const Duration(minutes: 30)),
+            tagId: 'tag-read',
+          ),
+          _hike(
+            id: 's-roam-session',
+            routeId: 'roam:kyoto:seed-a',
+            startedLocal: day,
+            endedLocal: day.add(const Duration(minutes: 30)),
+            tagId: 'tag-read',
+          ),
+        ],
+        roamSessions: <RoamSession>[
+          _roam(
+            id: 'roam-linked',
+            startedLocal: day,
+            endedLocal: day.add(const Duration(minutes: 30)),
+            sessionId: 's-roam-session',
+          ),
+        ],
+      );
+      await _settle(container);
+
+      final DiaryBook book = container.read(diaryBookProvider);
+      final Map<String, DiaryEntry> byId = <String, DiaryEntry>{
+        for (final DiaryEntry entry in book.entries) entry.id: entry,
+      };
+      expect(byId['diary-s-hike']!.focusTag, isNotNull);
+      expect(byId['diary-s-hike']!.focusTag!.id, 'tag-read');
+      expect(byId['diary-s-hike']!.focusTag!.name, '阅读');
+      expect(byId['diary-s-hike']!.focusTag!.colorKey, TagColorKey.cobalt);
+      expect(
+        byId['diary-roam-linked']!.focusTag,
+        byId['diary-s-hike']!.focusTag,
+      );
+      expect(book.totalFocusMinutes, greaterThan(0));
     });
 
     test('目录未就绪时返回空书且加载态为真', () async {

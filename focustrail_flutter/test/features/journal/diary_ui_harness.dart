@@ -10,6 +10,7 @@ import 'package:focustrail_flutter/data/providers.dart';
 import 'package:focustrail_flutter/domain/models/catalog.dart';
 import 'package:focustrail_flutter/domain/models/enums.dart';
 import 'package:focustrail_flutter/domain/models/focus_session.dart';
+import 'package:focustrail_flutter/domain/models/focus_tag.dart';
 import 'package:focustrail_flutter/domain/models/roam_catalog.dart';
 import 'package:focustrail_flutter/domain/models/roam_encounter.dart';
 import 'package:focustrail_flutter/domain/models/roam_graph.dart';
@@ -75,6 +76,7 @@ FocusSession diaryHike({
   required DateTime endedLocal,
   double effectiveSeconds = 1800,
   double metersEarned = 4200,
+  String? tagId,
 }) => FocusSession(
   id: id,
   trekId: 'trek-$id',
@@ -87,6 +89,7 @@ FocusSession diaryHike({
   distractSeconds: 0,
   distractCount: 0,
   convertRate: ConvertRate.rate100,
+  tagId: tagId,
 );
 
 RoamSession diaryRoam({
@@ -114,6 +117,17 @@ RoamSession diaryRoam({
   sessionId: sessionId,
 );
 
+FocusTag diaryTag({
+  String id = 'tag-read',
+  String name = '阅读',
+  TagColorKey colorKey = TagColorKey.cobalt,
+}) => FocusTag(
+  id: id,
+  name: name,
+  iconKey: FocusTagIcon.book,
+  colorKey: colorKey,
+);
+
 RoamEncounter diaryEncounter({
   String poiId = 'poi-cafe',
   String name = '街角咖啡',
@@ -135,6 +149,7 @@ ProviderContainer diaryTestContainer({
   Locale locale = const Locale('zh'),
   Future<TrailCatalog>? catalogFuture,
   Stream<List<FocusSession>>? sessionsStream,
+  List<FocusTag> focusTags = const <FocusTag>[],
 }) {
   final ProviderContainer container = ProviderContainer(
     overrides: <Override>[
@@ -151,6 +166,9 @@ ProviderContainer diaryTestContainer({
         (Ref ref) => Stream<List<RoamSession>>.value(roamSessions),
       ),
       roamCatalogProvider.overrideWith((Ref ref) async => diaryTestRoamCatalog),
+      focusTagsProvider.overrideWith(
+        (Ref ref) => Stream<List<FocusTag>>.value(focusTags),
+      ),
       journalDevToolsEnabledProvider.overrideWithValue(false),
     ],
   );

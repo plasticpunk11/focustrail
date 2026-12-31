@@ -8,7 +8,7 @@
 | 旅程 | `home/` | 今日条、旅程入口、推荐路线、成就 | `ui/home_view.dart` | [home](home/README.md) |
 | 探索 | `explore/` | 3D 地球 + 2D 地图交接、搜索/筛选、路线详情 | `ui/explore_view.dart`、`globe/explore_map_shell.dart` | [explore](explore/README.md) |
 | 日程 | `schedule/` | 日/三日/周网格、拖拽、重复系列、提醒、撤销 | `ui/schedule_view.dart`、`controller/schedule_actions.dart` | [schedule](schedule/README.md) |
-| 旅记 | `journal/` | 日记本（时间流 / 日历 / 纸页内页）、成就护照、明信片画廊与翻面 | `ui/journal_page.dart`、`controller/diary_providers.dart` | [journal](journal/README.md) |
+| 旅记 | `journal/` | 日记本（山径手记：路标尺 + 记录卡 + 专注出勤月历弹窗、只读详情与图片预览）、成就护照、明信片画廊与翻面 | `ui/journal_page.dart`、`controller/diary_providers.dart` | [journal](journal/README.md) |
 | 足迹 | `archive/` | 足迹回顾：日/周/月/自定义区间、同期对比、趋势/时段/标签/坚持日历、记录 Sheet | `ui/archive_view.dart` | [archive](archive/README.md) |
 | 专注会话 | `focus_session/` | 计时引擎、地图、音频、里程碑、组队 | `ui/focus_session_view.dart`、`controller/focus_session_controller.dart` | [focus_session](focus_session/README.md) |
 | 结算 | `settlement/` | 统计、明信片、海报、分享 | `ui/settlement_view.dart` | [settlement](settlement/README.md) |

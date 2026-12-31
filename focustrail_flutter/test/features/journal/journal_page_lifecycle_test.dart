@@ -61,10 +61,12 @@ void main() {
     expect(find.byType(DiaryNotebookView), findsOneWidget);
     expect(find.text('日记 2'), findsOneWidget);
     expect(find.text('明信片 2'), findsOneWidget);
-    expect(find.text('2026 · 2 篇'), findsOneWidget);
+    expect(find.text('2 篇 · 专注 2 小时 5 分'), findsOneWidget);
 
     // 点击较早一篇卡片进入内页覆盖层。
-    final Finder card = find.textContaining('07:30 — 08:15');
+    final Finder card = find.byKey(
+      const ValueKey<String>('diary-card-diary-s-2'),
+    );
     await tester.ensureVisible(card);
     await tester.pump();
     await tester.tap(card);
@@ -78,7 +80,8 @@ void main() {
         'diary-s-2',
       ),
     );
-    expect(find.text('第 1 篇 / 共 2 篇'), findsOneWidget);
+    expect(find.text('第 2 篇 / 共 2 篇'), findsOneWidget);
+    expect(find.text('2 / 2'), findsOneWidget);
 
     // 返回后栈清空，分区与时间流模式保留。
     await tester.tap(find.byKey(const ValueKey<String>('diary-topbar-back')));
