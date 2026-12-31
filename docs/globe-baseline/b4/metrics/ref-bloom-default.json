@@ -1,0 +1,24 @@
+{
+  "on": "docs/globe-baseline/b4/ref/bloomOn_default_desktop_1440x900.png",
+  "off": "docs/globe-baseline/b4/ref/bloomOff_default_desktop_1440x900.png",
+  "on2": "docs/globe-baseline/b4/ref/bloomOn2_default_desktop_1440x900.png",
+  "off2": "docs/globe-baseline/b4/ref/bloomOff2_default_desktop_1440x900.png",
+  "metrics": {
+    "width": 1440,
+    "height": 900,
+    "peak_px": [
+      478,
+      823
+    ],
+    "mean_excess": 0.00010331563680665568,
+    "peak": 0.11040627956390381,
+    "half_width_px": 1.0,
+    "r50_px": 694.9741002368362,
+    "r90_px": 832.0126200965944,
+    "tail30_over_peak": 0.023026301027500796,
+    "tail60_over_peak": 0.006738907052207784,
+    "disc_mean": 7.499232742702588e-05,
+    "bright_excess": 7.5774391007144e-05,
+    "bright_pixels": 195187
+  }
+}

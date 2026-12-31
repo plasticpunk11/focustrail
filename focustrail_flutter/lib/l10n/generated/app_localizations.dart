@@ -5870,6 +5870,18 @@ abstract class AppLocalizations {
   /// **'回到全球'**
   String get exploreGlobeBackToGlobal;
 
+  /// No description provided for @exploreGlobeLoadingPreparing.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在准备地球…'**
+  String get exploreGlobeLoadingPreparing;
+
+  /// No description provided for @exploreGlobeLoadingCompiling.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在编译场景…'**
+  String get exploreGlobeLoadingCompiling;
+
   /// No description provided for @exploreGlobeLabelAsia.
   ///
   /// In zh, this message translates to:

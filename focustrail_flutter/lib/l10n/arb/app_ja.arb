@@ -1010,6 +1010,8 @@
   "motionOverlaySettlement": "セッション結果",
   "motionOverlayPartySettle": "パーティー結果",
   "exploreGlobeBackToGlobal": "地球に戻る",
+  "exploreGlobeLoadingPreparing": "地球を準備中…",
+  "exploreGlobeLoadingCompiling": "シーンをコンパイル中…",
   "exploreGlobeLabelAsia": "アジア",
   "exploreGlobeLabelEurope": "ヨーロッパ",
   "exploreGlobeLabelAfrica": "アフリカ",

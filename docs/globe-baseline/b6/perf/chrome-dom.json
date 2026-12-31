@@ -1,0 +1,213 @@
+{
+  "generatedAt": "2026-12-29T23:34:36.469Z",
+  "url": "http://127.0.0.1:8899/",
+  "query": "lat=26&lon=74&dist=3.68&sun=34&sunLat=16&lighting=fusion&clouds=1&aurora=1&rings=1&borders=1&labels=1&bloom=1&stars=1&meteors=1&dust=1&space=1",
+  "seconds": 8,
+  "profile": "D:/Temp/globe-chrome-profile",
+  "viewports": {
+    "desktop_1440x900": {
+      "viewport": {
+        "tag": "desktop_1440x900",
+        "width": 1440,
+        "height": 900,
+        "isMobile": false
+      },
+      "readyMs": 3150,
+      "firstFrameMs": 1979,
+      "info": {
+        "webgl2": true,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "devicePixelRatio": 1,
+        "canvas": [],
+        "resources": {
+          "count": 81,
+          "transferBytes": 13500,
+          "decodedBytes": 67082925,
+          "byType": {
+            "js": 600,
+            "wasm": 0,
+            "json": 6900,
+            "otf": 0,
+            "ttf": 0,
+            "woff2": 0,
+            "png": 0,
+            "bin": 0,
+            "other": 5400,
+            "fstex": 600
+          },
+          "largest": [
+            {
+              "name": "127.0.0.1:8899/flutter_bootstrap.js",
+              "transfer": 300
+            },
+            {
+              "name": "127.0.0.1:8899/main.dart.js",
+              "transfer": 300
+            },
+            {
+              "name": "assets/FontManifest.json",
+              "transfer": 300
+            },
+            {
+              "name": "assets/AssetManifest.bin.json",
+              "transfer": 300
+            },
+            {
+              "name": "flutter_scene_generated/manifest.json",
+              "transfer": 300
+            },
+            {
+              "name": "flutter_scene_generated/manifest.json",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/shaderbundle.base.783fa99e.shaderbundle",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/material.materials.ede3ce21.index.json",
+              "transfer": 300
+            },
+            {
+              "name": "flutter_scene_generated/texture.earth_day_2k.7c569ed1.fstex",
+              "transfer": 300
+            },
+            {
+              "name": "flutter_scene_generated/texture.earth_night_2k.7b3b2365.fstex",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/material.physical.52ae8481.index.json",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/material.materials.ede3ce21.shaderbundle",
+              "transfer": 300
+            }
+          ]
+        }
+      },
+      "variants": {
+        "default": {
+          "raf": {
+            "count": 469,
+            "avgMs": 17.093390191897655,
+            "p50Ms": 16.69999999999891,
+            "p95Ms": 16.900000000000546,
+            "p99Ms": 33.400000000000546,
+            "maxMs": 33.5,
+            "over16_7": 162,
+            "over33_3": 11
+          },
+          "memory": {
+            "usedJSHeapSize": 101517539,
+            "totalJSHeapSize": 130156519,
+            "jsHeapSizeLimit": 3807379456
+          }
+        }
+      }
+    },
+    "mobile_390x844": {
+      "viewport": {
+        "tag": "mobile_390x844",
+        "width": 390,
+        "height": 844,
+        "isMobile": true
+      },
+      "readyMs": 3150,
+      "firstFrameMs": 1979,
+      "info": {
+        "webgl2": true,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "devicePixelRatio": 1,
+        "canvas": [],
+        "resources": {
+          "count": 81,
+          "transferBytes": 13500,
+          "decodedBytes": 67082925,
+          "byType": {
+            "js": 600,
+            "wasm": 0,
+            "json": 6900,
+            "otf": 0,
+            "ttf": 0,
+            "woff2": 0,
+            "png": 0,
+            "bin": 0,
+            "other": 5400,
+            "fstex": 600
+          },
+          "largest": [
+            {
+              "name": "127.0.0.1:8899/flutter_bootstrap.js",
+              "transfer": 300
+            },
+            {
+              "name": "127.0.0.1:8899/main.dart.js",
+              "transfer": 300
+            },
+            {
+              "name": "assets/FontManifest.json",
+              "transfer": 300
+            },
+            {
+              "name": "assets/AssetManifest.bin.json",
+              "transfer": 300
+            },
+            {
+              "name": "flutter_scene_generated/manifest.json",
+              "transfer": 300
+            },
+            {
+              "name": "flutter_scene_generated/manifest.json",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/shaderbundle.base.783fa99e.shaderbundle",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/material.materials.ede3ce21.index.json",
+              "transfer": 300
+            },
+            {
+              "name": "flutter_scene_generated/texture.earth_day_2k.7c569ed1.fstex",
+              "transfer": 300
+            },
+            {
+              "name": "flutter_scene_generated/texture.earth_night_2k.7b3b2365.fstex",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/material.physical.52ae8481.index.json",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/material.materials.ede3ce21.shaderbundle",
+              "transfer": 300
+            }
+          ]
+        }
+      },
+      "variants": {
+        "default": {
+          "raf": {
+            "count": 481,
+            "avgMs": 16.667151767151765,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 16.80000000000109,
+            "p99Ms": 17,
+            "maxMs": 17.300000000000182,
+            "over16_7": 136,
+            "over33_3": 0
+          },
+          "memory": {
+            "usedJSHeapSize": 118775520,
+            "totalJSHeapSize": 171111460,
+            "jsHeapSizeLimit": 3807379456
+          }
+        }
+      }
+    }
+  }
+}

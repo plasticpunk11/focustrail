@@ -64,7 +64,7 @@ class GlobeProjection {
     return tNear > 1e-4 && tFar < 1.0 - 1e-4;
   }
 
-  /// 透视射线与单位球求交；与 `earth_cinematic.frag` 的 A1 求交完全同式。
+  /// 透视射线与单位球求交（A1 透视口径）。
   ///
   /// 返回射线方向、交点与球面法线（= 单位化交点）。点在球盘外返回 null。
   ({Vec3 dir, Vec3 point, Vec3 normal})? rayForPixel(Offset pixel) {

@@ -13,7 +13,7 @@ import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
 
 /// A6 状态机 golden：探索页地球外壳 **flat 分支** 的壳层与控件基线。
 ///
-/// 说明：`flutter test` 无 GPU，`FragmentProgram` 无法渲染，球体视觉不进 golden；
+/// 说明：`flutter test` 无 GPU，`flutter_scene` 无法渲染，球体视觉不进 golden；
 /// 这里只固定「平面态外壳 + 控件」这一状态机分支，地球分支视觉由 Web 同参截图回归覆盖。
 /// 地图在无 GPU 测试里走 `TrailMap` 的离线示意图（无平台视图），结果确定可复现。
 Future<void> _loadAppFonts() async {

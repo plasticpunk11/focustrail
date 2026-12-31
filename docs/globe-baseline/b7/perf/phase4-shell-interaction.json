@@ -1,0 +1,267 @@
+{
+  "generatedAt": "2026-12-31T02:55:16.642Z",
+  "url": "http://127.0.0.1:8765/",
+  "seconds": 5,
+  "entry": "lib/main.dart (release, clean build)",
+  "scenarios": [
+    "idle",
+    "drag",
+    "wheel"
+  ],
+  "viewports": {
+    "desktop_1440x900@1": {
+      "viewport": {
+        "name": "desktop_1440x900@1",
+        "width": 1440,
+        "height": 900,
+        "dpr": 1,
+        "isMobile": false
+      },
+      "enterMs": 37559,
+      "pixelReady": true,
+      "shotBytes": 235720,
+      "probe": null,
+      "scenarios": {
+        "idle": {
+          "count": 227,
+          "avgMs": 22.100242290748888,
+          "p50Ms": 16.69499999999971,
+          "p95Ms": 33.37000000000262,
+          "p99Ms": 33.43500000000495,
+          "maxMs": 83.31500000000233,
+          "over16_7": 111,
+          "over33_3": 55,
+          "heapUsedMB": 120.30720520019531,
+          "cameraMoved": null,
+          "stage": null
+        },
+        "drag": {
+          "count": 185,
+          "avgMs": 27.11740540540541,
+          "p50Ms": 33.25,
+          "p95Ms": 33.45999999999913,
+          "p99Ms": 83.27500000000146,
+          "maxMs": 83.48999999999796,
+          "over16_7": 129,
+          "over33_3": 75,
+          "heapUsedMB": 146.34589195251465,
+          "cameraMoved": null,
+          "stage": null
+        },
+        "wheel": {
+          "count": 222,
+          "avgMs": 22.597612612612604,
+          "p50Ms": 16.700000000004366,
+          "p95Ms": 33.37999999999738,
+          "p99Ms": 33.470000000001164,
+          "maxMs": 50.03499999999622,
+          "over16_7": 112,
+          "over33_3": 56,
+          "heapUsedMB": 157.47873783111572,
+          "cameraMoved": null,
+          "stage": null
+        }
+      },
+      "errors": [
+        "console: Error: layers[36].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "console: Error: layers[38].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "console: Error: layers[39].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "console: Error: layers[40].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "console: Error: layers[41].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "console: Error: layers[42].layout.text-field[1][3]: Expected formatted but found null instead."
+      ]
+    },
+    "desktop_1440x900@2": {
+      "viewport": {
+        "name": "desktop_1440x900@2",
+        "width": 1440,
+        "height": 900,
+        "dpr": 2,
+        "isMobile": false
+      },
+      "enterMs": 26729,
+      "pixelReady": true,
+      "shotBytes": 174382,
+      "probe": null,
+      "scenarios": {
+        "idle": {
+          "count": 128,
+          "avgMs": 39.19355468750001,
+          "p50Ms": 33.20999999999913,
+          "p95Ms": 116.57500000000073,
+          "p99Ms": 233.65000000000146,
+          "maxMs": 284.03999999999724,
+          "over16_7": 98,
+          "over33_3": 53,
+          "heapUsedMB": 143.01144695281982,
+          "cameraMoved": null,
+          "stage": null
+        },
+        "drag": {
+          "count": 168,
+          "avgMs": 29.861964285714272,
+          "p50Ms": 33.28499999999622,
+          "p95Ms": 50.020000000004075,
+          "p99Ms": 99.94999999999709,
+          "maxMs": 133.21500000000378,
+          "over16_7": 126,
+          "over33_3": 76,
+          "heapUsedMB": 165.09420680999756,
+          "cameraMoved": null,
+          "stage": null
+        },
+        "wheel": {
+          "count": 300,
+          "avgMs": 16.66685,
+          "p50Ms": 16.665000000000873,
+          "p95Ms": 16.869999999995343,
+          "p99Ms": 17.469999999993888,
+          "maxMs": 17.665000000000873,
+          "over16_7": 77,
+          "over33_3": 0,
+          "heapUsedMB": 112.34646320343018,
+          "cameraMoved": null,
+          "stage": null
+        }
+      },
+      "errors": [
+        "console: Error: layers[36].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "console: Error: layers[38].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "console: Error: layers[39].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "console: Error: layers[40].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "console: Error: layers[41].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "console: Error: layers[42].layout.text-field[1][3]: Expected formatted but found null instead."
+      ]
+    },
+    "desktop_1920x1080@1.5": {
+      "viewport": {
+        "name": "desktop_1920x1080@1.5",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.5,
+        "isMobile": false
+      },
+      "enterMs": 28027,
+      "pixelReady": true,
+      "shotBytes": 580851,
+      "probe": null,
+      "scenarios": {
+        "idle": {
+          "count": 172,
+          "avgMs": 29.167529069767454,
+          "p50Ms": 16.764999999999418,
+          "p95Ms": 83.86000000000058,
+          "p99Ms": 133.0649999999987,
+          "maxMs": 166.59500000000116,
+          "over16_7": 114,
+          "over33_3": 52,
+          "heapUsedMB": 175.53664112091064,
+          "cameraMoved": null,
+          "stage": null
+        },
+        "drag": {
+          "count": 197,
+          "avgMs": 25.38497461928936,
+          "p50Ms": 16.785000000003492,
+          "p95Ms": 49.96999999999389,
+          "p99Ms": 66.6449999999968,
+          "maxMs": 149.81500000000233,
+          "over16_7": 125,
+          "over33_3": 59,
+          "heapUsedMB": 111.4673547744751,
+          "cameraMoved": null,
+          "stage": null
+        },
+        "wheel": {
+          "count": 300,
+          "avgMs": 16.666750000000004,
+          "p50Ms": 16.665000000000873,
+          "p95Ms": 16.93499999999767,
+          "p99Ms": 17.43000000000029,
+          "maxMs": 17.5,
+          "over16_7": 81,
+          "over33_3": 0,
+          "heapUsedMB": 128.8653564453125,
+          "cameraMoved": null,
+          "stage": null
+        }
+      },
+      "errors": [
+        "console: Error: layers[36].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "console: Error: layers[38].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "console: Error: layers[39].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "console: Error: layers[40].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "console: Error: layers[41].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "console: Error: layers[42].layout.text-field[1][3]: Expected formatted but found null instead."
+      ]
+    },
+    "mobile_390x844@3": {
+      "viewport": {
+        "name": "mobile_390x844@3",
+        "width": 390,
+        "height": 844,
+        "dpr": 3,
+        "isMobile": true
+      },
+      "enterMs": 26848,
+      "pixelReady": true,
+      "shotBytes": 189916,
+      "probe": null,
+      "scenarios": {
+        "idle": {
+          "count": 211,
+          "avgMs": 23.77601895734598,
+          "p50Ms": 16.729999999999563,
+          "p95Ms": 33.625,
+          "p99Ms": 67.03499999999985,
+          "maxMs": 99.67499999999927,
+          "over16_7": 122,
+          "over33_3": 53,
+          "heapUsedMB": 159.63395881652832,
+          "cameraMoved": null,
+          "stage": null
+        },
+        "drag": {
+          "count": 173,
+          "avgMs": 28.998699421965327,
+          "p50Ms": 16.810000000004948,
+          "p95Ms": 66.61999999999534,
+          "p99Ms": 150.12000000000262,
+          "maxMs": 216.6600000000035,
+          "over16_7": 112,
+          "over33_3": 65,
+          "heapUsedMB": 196.80689430236816,
+          "cameraMoved": null,
+          "stage": null
+        },
+        "wheel": {
+          "count": 207,
+          "avgMs": 24.315966183574872,
+          "p50Ms": 16.80999999999767,
+          "p95Ms": 33.56999999999971,
+          "p99Ms": 49.9800000000032,
+          "maxMs": 83.03500000000349,
+          "over16_7": 133,
+          "over33_3": 55,
+          "heapUsedMB": 196.10612869262695,
+          "cameraMoved": null,
+          "stage": null
+        }
+      },
+      "errors": [
+        "console: Error: layers[36].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "console: Error: layers[38].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "console: Error: layers[39].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "console: Error: layers[40].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "console: Error: layers[41].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "console: Error: layers[42].layout.text-field[1][3]: Expected formatted but found null instead."
+      ]
+    }
+  },
+  "info": {
+    "webgl2": true,
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "hardwareConcurrency": 8
+  }
+}

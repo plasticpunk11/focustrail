@@ -1,0 +1,29 @@
+material {
+  name: "MeteorCinematic",
+  shading_model: unlit,
+  blending: additive,
+  culling: none,
+  depth_write: false,
+  depth_test: less_equal,
+  render_order: 0,
+  parameters: [
+    { name: "alpha", type: float, default: 0.0 },
+    { name: "color", type: vec3, default: [0.92, 0.96, 1.0] },
+  ],
+}
+
+fragment {
+  precision highp float;
+
+  // 参考 shaders.ts:1808-1896 createMeteorSystem：头部亮、尾部渐隐、横向柔光。
+  void Surface(inout MaterialInputs material) {
+    vec2 uv = GetUV0();
+    float head = pow(max(uv.x, 0.0), 3.4);
+    float across = 1.0 - abs(uv.y - 0.5) * 2.0;
+    float widthGlow = pow(max(across, 0.0), 2.2);
+    float a = head * widthGlow * material_params.alpha;
+    if (a < 0.005) discard;
+    vec3 col = mix(vec3(0.55, 0.80, 1.0), material_params.color, head);
+    material.base_color = vec4(col, a);
+  }
+}

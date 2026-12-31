@@ -5,11 +5,13 @@ material {
   culling: none,
   depth_write: false,
   depth_test: less_equal,
+  render_order: 4,
   parameters: [
     { name: "sun_dir", type: vec3, default: [0.0, 0.0, 1.0] },
     { name: "time", type: float, default: 0.0 },
     { name: "opacity", type: float, default: 0.22 },
     { name: "ring_density", type: float, default: 1.0 },
+    { name: "layer_fade", type: float, default: 1.0 },
     { name: "planet_radius", type: float, default: 1.0 },
     { name: "terminator_enabled", type: float, default: 1.0 },
     { name: "night_weight", type: float, default: 0.0 },
@@ -56,10 +58,7 @@ fragment {
     float azimuthBreath = 0.48 + 0.52 * pow(sin(theta + 0.65) * 0.5 + 0.5, 0.85);
     float opticalDepth = (ribbonA + ribbonB + ribbonC + gossamer) *
                          fineGrain * innerFade * outerFade;
-    if (opticalDepth < 0.008) {
-      material.base_color = vec4(0.0);
-      return;
-    }
+    if (opticalDepth < 0.008) discard;
 
     float sparklePhase = abs(fract(uv.y - t * 0.016) - 0.5);
     float glintWave = exp(-sparklePhase * 52.0) * 0.22;
@@ -79,12 +78,8 @@ fragment {
 
     float alpha = opticalDepth * azimuthBreath *
                   (material_params.opacity * 0.48) * material_params.ring_density *
-                  effShadow;
-    if (alpha < 0.003) {
-      material.base_color = vec4(0.0);
-      return;
-    }
-    alpha = clamp(alpha, 0.0, 0.26);
-    material.base_color = vec4(max(col, vec3(0.0)), alpha);
+                  effShadow * material_params.layer_fade;
+    if (alpha < 0.003) discard;
+    material.base_color = vec4(max(col, vec3(0.0)), clamp(alpha, 0.0, 0.26));
   }
 }

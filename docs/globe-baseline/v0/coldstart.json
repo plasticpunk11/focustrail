@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-12-29T18:40:32.265Z",
+  "url": "http://127.0.0.1:8899/",
+  "runs": [
+    {
+      "run": 1,
+      "profile": "(temporary)",
+      "wallMs": 109367,
+      "error": null,
+      "stages": {
+        "nav-to-main": {
+          "ms": 2295
+        },
+        "static-resources": {
+          "ms": 155,
+          "totalMs": 230
+        },
+        "materials": {
+          "ms": 590,
+          "totalMs": 666
+        },
+        "assets": {
+          "ms": 591,
+          "totalMs": 667
+        },
+        "vignette": {
+          "ms": 936,
+          "totalMs": 1012
+        },
+        "scene-build": {
+          "ms": 939,
+          "totalMs": 1014
+        },
+        "first-frame": {
+          "ms": 104192,
+          "at": 1798569631570
+        }
+      }
+    }
+  ]
+}

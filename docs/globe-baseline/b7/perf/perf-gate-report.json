@@ -1,0 +1,226 @@
+{
+  "generatedAt": "2026-12-31T03:09:07.779Z",
+  "status": "pass",
+  "advisory": false,
+  "baseline": "docs/globe-baseline/b7/perf/perf-gate-baseline.json",
+  "baselineMeasuredAt": "2026-12-31",
+  "environment": "Windows 11 / HeadlessChrome 159 / ANGLE D3D11 / AMD Radeon Vega 8 / 8 线程 / release（POC 入口 lib/dev/globe_scene_poc_main.dart）",
+  "sources": {
+    "coldstart": {
+      "file": "docs/globe-baseline/b7/coldstart-phase4.json",
+      "firstFrameMs": 5827
+    },
+    "pocInteraction": {
+      "file": "docs/globe-baseline/b7/perf/phase4-poc-interaction.json"
+    }
+  },
+  "summary": {
+    "total": 25,
+    "passed": 25,
+    "failed": 0,
+    "warned": 1
+  },
+  "error": null,
+  "checks": [
+    {
+      "name": "coldstart.firstFrameMs",
+      "actualMs": 5827,
+      "maxMs": 10000,
+      "targetMs": 5000,
+      "ok": true,
+      "warn": true
+    },
+    {
+      "name": "pocInteraction.desktop_1440x900@1.idle.p95Ms",
+      "actualMs": 16.81,
+      "maxMs": 20,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.desktop_1440x900@1.idle.p99Ms",
+      "actualMs": 17.13,
+      "maxMs": 40,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.desktop_1440x900@1.drag.p95Ms",
+      "actualMs": 16.81,
+      "maxMs": 20,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.desktop_1440x900@1.drag.p99Ms",
+      "actualMs": 17.08,
+      "maxMs": 40,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.desktop_1440x900@1.wheel.p95Ms",
+      "actualMs": 16.8,
+      "maxMs": 20,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.desktop_1440x900@1.wheel.p99Ms",
+      "actualMs": 17.24,
+      "maxMs": 40,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.desktop_1440x900@2.idle.p95Ms",
+      "actualMs": 16.83,
+      "maxMs": 20,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.desktop_1440x900@2.idle.p99Ms",
+      "actualMs": 17.13,
+      "maxMs": 40,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.desktop_1440x900@2.drag.p95Ms",
+      "actualMs": 16.8,
+      "maxMs": 20,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.desktop_1440x900@2.drag.p99Ms",
+      "actualMs": 17.16,
+      "maxMs": 40,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.desktop_1440x900@2.wheel.p95Ms",
+      "actualMs": 16.79,
+      "maxMs": 20,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.desktop_1440x900@2.wheel.p99Ms",
+      "actualMs": 17.19,
+      "maxMs": 40,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.desktop_1920x1080@1.5.idle.p95Ms",
+      "actualMs": 16.89,
+      "maxMs": 20,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.desktop_1920x1080@1.5.idle.p99Ms",
+      "actualMs": 17.29,
+      "maxMs": 40,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.desktop_1920x1080@1.5.drag.p95Ms",
+      "actualMs": 16.88,
+      "maxMs": 20,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.desktop_1920x1080@1.5.drag.p99Ms",
+      "actualMs": 17.17,
+      "maxMs": 40,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.desktop_1920x1080@1.5.wheel.p95Ms",
+      "actualMs": 17.02,
+      "maxMs": 20,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.desktop_1920x1080@1.5.wheel.p99Ms",
+      "actualMs": 17.48,
+      "maxMs": 40,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.mobile_390x844@3.idle.p95Ms",
+      "actualMs": 16.89,
+      "maxMs": 20,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.mobile_390x844@3.idle.p99Ms",
+      "actualMs": 16.97,
+      "maxMs": 40,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.mobile_390x844@3.drag.p95Ms",
+      "actualMs": 16.97,
+      "maxMs": 20,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.mobile_390x844@3.drag.p99Ms",
+      "actualMs": 33.44,
+      "maxMs": 40,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.mobile_390x844@3.wheel.p95Ms",
+      "actualMs": 16.9,
+      "maxMs": 20,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    },
+    {
+      "name": "pocInteraction.mobile_390x844@3.wheel.p99Ms",
+      "actualMs": 17.03,
+      "maxMs": 40,
+      "targetMs": null,
+      "ok": true,
+      "warn": false
+    }
+  ]
+}

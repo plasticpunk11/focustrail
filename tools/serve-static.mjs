@@ -32,7 +32,6 @@ const MIME = {
   '.otf': 'font/otf',
   '.woff': 'font/woff',
   '.woff2': 'font/woff2',
-  '.frag': 'application/octet-stream',
   '.bin': 'application/octet-stream',
 };
 
@@ -62,5 +61,7 @@ const server = http.createServer((req, res) => {
   }
 });
 server.listen(port, host, () => {
-  console.log(`serving ${root} at http://${host}:${port}/`);
+  const addr = server.address();
+  const actualPort = typeof addr === 'object' && addr ? addr.port : port;
+  console.log(`serving ${root} at http://${host}:${actualPort}/`);
 });

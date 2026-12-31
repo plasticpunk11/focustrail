@@ -3454,6 +3454,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get exploreGlobeBackToGlobal => '地球に戻る';
 
   @override
+  String get exploreGlobeLoadingPreparing => '地球を準備中…';
+
+  @override
+  String get exploreGlobeLoadingCompiling => 'シーンをコンパイル中…';
+
+  @override
   String get exploreGlobeLabelAsia => 'アジア';
 
   @override

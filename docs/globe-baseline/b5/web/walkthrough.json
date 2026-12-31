@@ -1,0 +1,1611 @@
+{
+  "baseUrl": "http://127.0.0.1:4009/",
+  "outRoot": "docs\\globe-baseline\\b5\\web",
+  "generatedAt": "2026-12-29T22:07:35.290Z",
+  "results": [
+    {
+      "viewport": "1440x900",
+      "tag": "desktop1440x900",
+      "frames": [
+        [
+          "01_globe_initial",
+          "docs/globe-baseline/b5/web/desktop1440x900/01_globe_initial.png"
+        ],
+        [
+          "02_zoom_in_01",
+          "docs/globe-baseline/b5/web/desktop1440x900/02_zoom_in_01.png"
+        ],
+        [
+          "02_zoom_in_02",
+          "docs/globe-baseline/b5/web/desktop1440x900/02_zoom_in_02.png"
+        ],
+        [
+          "02_zoom_in_03",
+          "docs/globe-baseline/b5/web/desktop1440x900/02_zoom_in_03.png"
+        ],
+        [
+          "02_zoom_in_04",
+          "docs/globe-baseline/b5/web/desktop1440x900/02_zoom_in_04.png"
+        ],
+        [
+          "03_flat",
+          "docs/globe-baseline/b5/web/desktop1440x900/03_flat.png"
+        ],
+        [
+          "04_back_globe",
+          "docs/globe-baseline/b5/web/desktop1440x900/04_back_globe.png"
+        ],
+        [
+          "05_day",
+          "docs/globe-baseline/b5/web/desktop1440x900/05_day.png"
+        ],
+        [
+          "06_night",
+          "docs/globe-baseline/b5/web/desktop1440x900/06_night.png"
+        ],
+        [
+          "07_globe_lat60",
+          "docs/globe-baseline/b5/web/desktop1440x900/07_globe_lat60.png"
+        ],
+        [
+          "08_flat_lat60",
+          "docs/globe-baseline/b5/web/desktop1440x900/08_flat_lat60.png"
+        ]
+      ],
+      "frameProbes": [
+        {
+          "name": "01_globe_initial",
+          "probe": {
+            "t": 1798581640366,
+            "stage": "globe",
+            "zoom": 1.3909,
+            "mapZoom": 3,
+            "distance": 6.2,
+            "lat": 26,
+            "lon": 74,
+            "handoffZoom": 2.2409,
+            "handoffDistance": 3.8849,
+            "globeEnterZoom": 1.8909,
+            "fitZoom": 1.3909,
+            "clarityZoom": 3,
+            "dissolve": 1,
+            "fade": 1,
+            "loadedMs": 24558,
+            "frameMs": 73.2884,
+            "frames": 26,
+            "mapReady": false,
+            "mapMounted": false,
+            "pendingFlat": false,
+            "globeReady": true,
+            "globePresented": false,
+            "globeFailed": false,
+            "handoffs": 0,
+            "tier": "high",
+            "dayTextureWidth": 4096,
+            "dpr": 1,
+            "viewport": [
+              430,
+              900
+            ],
+            "active": true,
+            "events": [
+              {
+                "t": 1798581606790,
+                "name": "init",
+                "stage": "globe",
+                "zoom": null,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581631347,
+                "name": "globeLoaded",
+                "stage": "globe",
+                "zoom": 1.3909,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "02_zoom_in_01",
+          "probe": {
+            "t": 1798581664129,
+            "stage": "globe",
+            "zoom": 1.6601,
+            "mapZoom": 2,
+            "distance": 5.3151,
+            "lat": 26,
+            "lon": 73.832,
+            "handoffZoom": 2.2409,
+            "handoffDistance": 3.8849,
+            "globeEnterZoom": 1.8909,
+            "fitZoom": 1.3909,
+            "clarityZoom": 3,
+            "dissolve": 1,
+            "fade": 1,
+            "loadedMs": 24558,
+            "frameMs": 88.5681,
+            "frames": 37,
+            "mapReady": false,
+            "mapMounted": true,
+            "pendingFlat": false,
+            "globeReady": true,
+            "globePresented": true,
+            "globeFailed": false,
+            "handoffs": 0,
+            "tier": "high",
+            "dayTextureWidth": 4096,
+            "dpr": 1,
+            "viewport": [
+              430,
+              900
+            ],
+            "active": true,
+            "events": [
+              {
+                "t": 1798581606790,
+                "name": "init",
+                "stage": "globe",
+                "zoom": null,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581631347,
+                "name": "globeLoaded",
+                "stage": "globe",
+                "zoom": 1.3909,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581647283,
+                "name": "globeFirstFrame",
+                "stage": "globe",
+                "zoom": 1.3909,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "02_zoom_in_02",
+          "probe": {
+            "t": 1798581680501,
+            "stage": "globe",
+            "zoom": 1.939,
+            "mapZoom": 2.31,
+            "distance": 4.5565,
+            "lat": 26,
+            "lon": 73.832,
+            "handoffZoom": 2.2409,
+            "handoffDistance": 3.8849,
+            "globeEnterZoom": 1.8909,
+            "fitZoom": 1.3909,
+            "clarityZoom": 3,
+            "dissolve": 1,
+            "fade": 1,
+            "loadedMs": 24558,
+            "frameMs": 121.0661,
+            "frames": 45,
+            "mapReady": false,
+            "mapMounted": true,
+            "pendingFlat": false,
+            "globeReady": true,
+            "globePresented": true,
+            "globeFailed": false,
+            "handoffs": 0,
+            "tier": "high",
+            "dayTextureWidth": 4096,
+            "dpr": 1,
+            "viewport": [
+              430,
+              900
+            ],
+            "active": true,
+            "events": [
+              {
+                "t": 1798581606790,
+                "name": "init",
+                "stage": "globe",
+                "zoom": null,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581631347,
+                "name": "globeLoaded",
+                "stage": "globe",
+                "zoom": 1.3909,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581647283,
+                "name": "globeFirstFrame",
+                "stage": "globe",
+                "zoom": 1.3909,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "02_zoom_in_03",
+          "probe": {
+            "t": 1798581698728,
+            "stage": "globe",
+            "zoom": 2.2303,
+            "mapZoom": 2.62,
+            "distance": 3.9061,
+            "lat": 26,
+            "lon": 73.832,
+            "handoffZoom": 2.2409,
+            "handoffDistance": 3.8849,
+            "globeEnterZoom": 1.8909,
+            "fitZoom": 1.3909,
+            "clarityZoom": 3,
+            "dissolve": 1,
+            "fade": 1,
+            "loadedMs": 24558,
+            "frameMs": 121.0661,
+            "frames": 53,
+            "mapReady": false,
+            "mapMounted": true,
+            "pendingFlat": false,
+            "globeReady": true,
+            "globePresented": true,
+            "globeFailed": false,
+            "handoffs": 0,
+            "tier": "high",
+            "dayTextureWidth": 4096,
+            "dpr": 1,
+            "viewport": [
+              430,
+              900
+            ],
+            "active": true,
+            "events": [
+              {
+                "t": 1798581606790,
+                "name": "init",
+                "stage": "globe",
+                "zoom": null,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581631347,
+                "name": "globeLoaded",
+                "stage": "globe",
+                "zoom": 1.3909,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581647283,
+                "name": "globeFirstFrame",
+                "stage": "globe",
+                "zoom": 1.3909,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "02_zoom_in_04",
+          "probe": {
+            "t": 1798581713439,
+            "stage": "flat",
+            "zoom": 2.5376,
+            "mapZoom": 2.9299,
+            "distance": 3.3486,
+            "lat": 26,
+            "lon": 73.832,
+            "handoffZoom": 2.2409,
+            "handoffDistance": 3.8849,
+            "globeEnterZoom": 1.8909,
+            "fitZoom": 1.3909,
+            "clarityZoom": 3,
+            "dissolve": 0,
+            "fade": 1,
+            "loadedMs": 24558,
+            "frameMs": 112.2595,
+            "frames": 62,
+            "mapReady": false,
+            "mapMounted": true,
+            "pendingFlat": false,
+            "globeReady": true,
+            "globePresented": true,
+            "globeFailed": false,
+            "handoffs": 1,
+            "tier": "high",
+            "dayTextureWidth": 4096,
+            "dpr": 1,
+            "viewport": [
+              430,
+              900
+            ],
+            "active": true,
+            "events": [
+              {
+                "t": 1798581606790,
+                "name": "init",
+                "stage": "globe",
+                "zoom": null,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581631347,
+                "name": "globeLoaded",
+                "stage": "globe",
+                "zoom": 1.3909,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581647283,
+                "name": "globeFirstFrame",
+                "stage": "globe",
+                "zoom": 1.3909,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581712366,
+                "name": "handoff",
+                "stage": "flat",
+                "zoom": 2.5376,
+                "mapZoom": 2.9299,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 0
+              }
+            ]
+          }
+        },
+        {
+          "name": "03_flat",
+          "probe": {
+            "t": 1798581720230,
+            "stage": "flat",
+            "zoom": 2.5376,
+            "mapZoom": 2.9299,
+            "distance": 3.3486,
+            "lat": 26,
+            "lon": 73.832,
+            "handoffZoom": 2.2409,
+            "handoffDistance": 3.8849,
+            "globeEnterZoom": 1.8909,
+            "fitZoom": 1.3909,
+            "clarityZoom": 3,
+            "dissolve": 0,
+            "fade": 0,
+            "loadedMs": 24558,
+            "frameMs": 107.5452,
+            "frames": 68,
+            "mapReady": false,
+            "mapMounted": true,
+            "pendingFlat": false,
+            "globeReady": true,
+            "globePresented": true,
+            "globeFailed": false,
+            "handoffs": 1,
+            "tier": "high",
+            "dayTextureWidth": 4096,
+            "dpr": 1,
+            "viewport": [
+              430,
+              900
+            ],
+            "active": true,
+            "events": [
+              {
+                "t": 1798581606790,
+                "name": "init",
+                "stage": "globe",
+                "zoom": null,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581631347,
+                "name": "globeLoaded",
+                "stage": "globe",
+                "zoom": 1.3909,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581647283,
+                "name": "globeFirstFrame",
+                "stage": "globe",
+                "zoom": 1.3909,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581712366,
+                "name": "handoff",
+                "stage": "flat",
+                "zoom": 2.5376,
+                "mapZoom": 2.9299,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 0
+              },
+              {
+                "t": 1798581716007,
+                "name": "fadeSettled",
+                "stage": "flat",
+                "zoom": 2.5376,
+                "mapZoom": 2.9299,
+                "lat": 26,
+                "fade": 0,
+                "dissolve": 0
+              }
+            ]
+          }
+        },
+        {
+          "name": "04_back_globe",
+          "probe": {
+            "t": 1798581775491,
+            "stage": "globe",
+            "zoom": 1.5126,
+            "mapZoom": 0.8138,
+            "distance": 6.2,
+            "lat": 12.0809,
+            "lon": 8.0035,
+            "handoffZoom": 2.3626,
+            "handoffDistance": 3.8849,
+            "globeEnterZoom": 2.0126,
+            "fitZoom": 1.5126,
+            "clarityZoom": 3,
+            "dissolve": 0,
+            "fade": 1,
+            "loadedMs": 24558,
+            "frameMs": 176.1767,
+            "frames": 114,
+            "mapReady": false,
+            "mapMounted": true,
+            "pendingFlat": false,
+            "globeReady": true,
+            "globePresented": true,
+            "globeFailed": false,
+            "handoffs": 1,
+            "tier": "high",
+            "dayTextureWidth": 4096,
+            "dpr": 1,
+            "viewport": [
+              430,
+              900
+            ],
+            "active": true,
+            "events": [
+              {
+                "t": 1798581606790,
+                "name": "init",
+                "stage": "globe",
+                "zoom": null,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581631347,
+                "name": "globeLoaded",
+                "stage": "globe",
+                "zoom": 1.3909,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581647283,
+                "name": "globeFirstFrame",
+                "stage": "globe",
+                "zoom": 1.3909,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581712366,
+                "name": "handoff",
+                "stage": "flat",
+                "zoom": 2.5376,
+                "mapZoom": 2.9299,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 0
+              },
+              {
+                "t": 1798581716007,
+                "name": "fadeSettled",
+                "stage": "flat",
+                "zoom": 2.5376,
+                "mapZoom": 2.9299,
+                "lat": 26,
+                "fade": 0,
+                "dissolve": 0
+              },
+              {
+                "t": 1798581722244,
+                "name": "enterGlobe",
+                "stage": "globe",
+                "zoom": 2.0085,
+                "mapZoom": 1.8868,
+                "lat": 12.0809,
+                "fade": 0,
+                "dissolve": 0
+              },
+              {
+                "t": 1798581723476,
+                "name": "fadeSettled",
+                "stage": "globe",
+                "zoom": 2.0085,
+                "mapZoom": 1.3653,
+                "lat": 12.0809,
+                "fade": 1,
+                "dissolve": 0
+              }
+            ]
+          }
+        },
+        {
+          "name": "05_day",
+          "probe": {
+            "t": 1798581785149,
+            "stage": "globe",
+            "zoom": 1.5126,
+            "mapZoom": 0.8138,
+            "distance": 6.2,
+            "lat": 12.0809,
+            "lon": 8.0035,
+            "handoffZoom": 2.3626,
+            "handoffDistance": 3.8849,
+            "globeEnterZoom": 2.0126,
+            "fitZoom": 1.5126,
+            "clarityZoom": 3,
+            "dissolve": 0,
+            "fade": 1,
+            "loadedMs": 24558,
+            "frameMs": 182.759,
+            "frames": 120,
+            "mapReady": false,
+            "mapMounted": true,
+            "pendingFlat": false,
+            "globeReady": true,
+            "globePresented": true,
+            "globeFailed": false,
+            "handoffs": 1,
+            "tier": "high",
+            "dayTextureWidth": 4096,
+            "dpr": 1,
+            "viewport": [
+              430,
+              900
+            ],
+            "active": true,
+            "events": [
+              {
+                "t": 1798581606790,
+                "name": "init",
+                "stage": "globe",
+                "zoom": null,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581631347,
+                "name": "globeLoaded",
+                "stage": "globe",
+                "zoom": 1.3909,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581647283,
+                "name": "globeFirstFrame",
+                "stage": "globe",
+                "zoom": 1.3909,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581712366,
+                "name": "handoff",
+                "stage": "flat",
+                "zoom": 2.5376,
+                "mapZoom": 2.9299,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 0
+              },
+              {
+                "t": 1798581716007,
+                "name": "fadeSettled",
+                "stage": "flat",
+                "zoom": 2.5376,
+                "mapZoom": 2.9299,
+                "lat": 26,
+                "fade": 0,
+                "dissolve": 0
+              },
+              {
+                "t": 1798581722244,
+                "name": "enterGlobe",
+                "stage": "globe",
+                "zoom": 2.0085,
+                "mapZoom": 1.8868,
+                "lat": 12.0809,
+                "fade": 0,
+                "dissolve": 0
+              },
+              {
+                "t": 1798581723476,
+                "name": "fadeSettled",
+                "stage": "globe",
+                "zoom": 2.0085,
+                "mapZoom": 1.3653,
+                "lat": 12.0809,
+                "fade": 1,
+                "dissolve": 0
+              }
+            ]
+          }
+        },
+        {
+          "name": "06_night",
+          "probe": {
+            "t": 1798581794214,
+            "stage": "globe",
+            "zoom": 1.5126,
+            "mapZoom": 0.8138,
+            "distance": 6.2,
+            "lat": 12.0809,
+            "lon": 8.0035,
+            "handoffZoom": 2.3626,
+            "handoffDistance": 3.8849,
+            "globeEnterZoom": 2.0126,
+            "fitZoom": 1.5126,
+            "clarityZoom": 3,
+            "dissolve": 0,
+            "fade": 1,
+            "loadedMs": 24558,
+            "frameMs": 190.7948,
+            "frames": 126,
+            "mapReady": false,
+            "mapMounted": true,
+            "pendingFlat": false,
+            "globeReady": true,
+            "globePresented": true,
+            "globeFailed": false,
+            "handoffs": 1,
+            "tier": "high",
+            "dayTextureWidth": 4096,
+            "dpr": 1,
+            "viewport": [
+              430,
+              900
+            ],
+            "active": true,
+            "events": [
+              {
+                "t": 1798581606790,
+                "name": "init",
+                "stage": "globe",
+                "zoom": null,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581631347,
+                "name": "globeLoaded",
+                "stage": "globe",
+                "zoom": 1.3909,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581647283,
+                "name": "globeFirstFrame",
+                "stage": "globe",
+                "zoom": 1.3909,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581712366,
+                "name": "handoff",
+                "stage": "flat",
+                "zoom": 2.5376,
+                "mapZoom": 2.9299,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 0
+              },
+              {
+                "t": 1798581716007,
+                "name": "fadeSettled",
+                "stage": "flat",
+                "zoom": 2.5376,
+                "mapZoom": 2.9299,
+                "lat": 26,
+                "fade": 0,
+                "dissolve": 0
+              },
+              {
+                "t": 1798581722244,
+                "name": "enterGlobe",
+                "stage": "globe",
+                "zoom": 2.0085,
+                "mapZoom": 1.8868,
+                "lat": 12.0809,
+                "fade": 0,
+                "dissolve": 0
+              },
+              {
+                "t": 1798581723476,
+                "name": "fadeSettled",
+                "stage": "globe",
+                "zoom": 2.0085,
+                "mapZoom": 1.3653,
+                "lat": 12.0809,
+                "fade": 1,
+                "dissolve": 0
+              }
+            ]
+          }
+        },
+        {
+          "name": "07_globe_lat60",
+          "probe": {
+            "t": 1798581946013,
+            "stage": "globe",
+            "zoom": 0.8154,
+            "mapZoom": 0.8138,
+            "distance": 6.2,
+            "lat": 52.9048,
+            "lon": 8.0035,
+            "handoffZoom": 1.5336,
+            "handoffDistance": 4.161,
+            "globeEnterZoom": 1.1836,
+            "fitZoom": 0.8154,
+            "clarityZoom": 3,
+            "dissolve": 0,
+            "fade": 1,
+            "loadedMs": 24558,
+            "frameMs": 227.1291,
+            "frames": 225,
+            "mapReady": false,
+            "mapMounted": true,
+            "pendingFlat": false,
+            "globeReady": true,
+            "globePresented": true,
+            "globeFailed": false,
+            "handoffs": 1,
+            "tier": "high",
+            "dayTextureWidth": 4096,
+            "dpr": 1,
+            "viewport": [
+              430,
+              900
+            ],
+            "active": true,
+            "events": [
+              {
+                "t": 1798581606790,
+                "name": "init",
+                "stage": "globe",
+                "zoom": null,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581631347,
+                "name": "globeLoaded",
+                "stage": "globe",
+                "zoom": 1.3909,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581647283,
+                "name": "globeFirstFrame",
+                "stage": "globe",
+                "zoom": 1.3909,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581712366,
+                "name": "handoff",
+                "stage": "flat",
+                "zoom": 2.5376,
+                "mapZoom": 2.9299,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 0
+              },
+              {
+                "t": 1798581716007,
+                "name": "fadeSettled",
+                "stage": "flat",
+                "zoom": 2.5376,
+                "mapZoom": 2.9299,
+                "lat": 26,
+                "fade": 0,
+                "dissolve": 0
+              },
+              {
+                "t": 1798581722244,
+                "name": "enterGlobe",
+                "stage": "globe",
+                "zoom": 2.0085,
+                "mapZoom": 1.8868,
+                "lat": 12.0809,
+                "fade": 0,
+                "dissolve": 0
+              },
+              {
+                "t": 1798581723476,
+                "name": "fadeSettled",
+                "stage": "globe",
+                "zoom": 2.0085,
+                "mapZoom": 1.3653,
+                "lat": 12.0809,
+                "fade": 1,
+                "dissolve": 0
+              }
+            ]
+          }
+        },
+        {
+          "name": "08_flat_lat60",
+          "probe": {
+            "t": 1798582049957,
+            "stage": "globe",
+            "zoom": 0.8154,
+            "mapZoom": 7.0134,
+            "distance": 6.2,
+            "lat": 52.9048,
+            "lon": 8.0035,
+            "handoffZoom": 1.5336,
+            "handoffDistance": 4.161,
+            "globeEnterZoom": 1.1836,
+            "fitZoom": 0.8154,
+            "clarityZoom": 3,
+            "dissolve": 0,
+            "fade": 1,
+            "loadedMs": 24558,
+            "frameMs": 233.286,
+            "frames": 293,
+            "mapReady": false,
+            "mapMounted": true,
+            "pendingFlat": false,
+            "globeReady": true,
+            "globePresented": true,
+            "globeFailed": false,
+            "handoffs": 1,
+            "tier": "high",
+            "dayTextureWidth": 4096,
+            "dpr": 1,
+            "viewport": [
+              430,
+              900
+            ],
+            "active": true,
+            "events": [
+              {
+                "t": 1798581606790,
+                "name": "init",
+                "stage": "globe",
+                "zoom": null,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581631347,
+                "name": "globeLoaded",
+                "stage": "globe",
+                "zoom": 1.3909,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581647283,
+                "name": "globeFirstFrame",
+                "stage": "globe",
+                "zoom": 1.3909,
+                "mapZoom": 3,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 1
+              },
+              {
+                "t": 1798581712366,
+                "name": "handoff",
+                "stage": "flat",
+                "zoom": 2.5376,
+                "mapZoom": 2.9299,
+                "lat": 26,
+                "fade": 1,
+                "dissolve": 0
+              },
+              {
+                "t": 1798581716007,
+                "name": "fadeSettled",
+                "stage": "flat",
+                "zoom": 2.5376,
+                "mapZoom": 2.9299,
+                "lat": 26,
+                "fade": 0,
+                "dissolve": 0
+              },
+              {
+                "t": 1798581722244,
+                "name": "enterGlobe",
+                "stage": "globe",
+                "zoom": 2.0085,
+                "mapZoom": 1.8868,
+                "lat": 12.0809,
+                "fade": 0,
+                "dissolve": 0
+              },
+              {
+                "t": 1798581723476,
+                "name": "fadeSettled",
+                "stage": "globe",
+                "zoom": 2.0085,
+                "mapZoom": 1.3653,
+                "lat": 12.0809,
+                "fade": 1,
+                "dissolve": 0
+              }
+            ]
+          }
+        }
+      ],
+      "enterProbe": {
+        "t": 1798581631554,
+        "stage": "globe",
+        "zoom": 1.3909,
+        "mapZoom": 3,
+        "distance": 6.2,
+        "lat": 26,
+        "lon": 74,
+        "handoffZoom": 2.2409,
+        "handoffDistance": 3.8849,
+        "globeEnterZoom": 1.8909,
+        "fitZoom": 1.3909,
+        "clarityZoom": 3,
+        "dissolve": 1,
+        "fade": 1,
+        "loadedMs": 24558,
+        "frameMs": 40.022,
+        "frames": 18,
+        "mapReady": false,
+        "mapMounted": false,
+        "pendingFlat": false,
+        "globeReady": true,
+        "globePresented": false,
+        "globeFailed": false,
+        "handoffs": 0,
+        "tier": "high",
+        "dayTextureWidth": 4096,
+        "dpr": 1,
+        "viewport": [
+          430,
+          900
+        ],
+        "active": true,
+        "events": [
+          {
+            "t": 1798581606790,
+            "name": "init",
+            "stage": "globe",
+            "zoom": null,
+            "mapZoom": 3,
+            "lat": 26,
+            "fade": 1,
+            "dissolve": 1
+          },
+          {
+            "t": 1798581631347,
+            "name": "globeLoaded",
+            "stage": "globe",
+            "zoom": 1.3909,
+            "mapZoom": 3,
+            "lat": 26,
+            "fade": 1,
+            "dissolve": 1
+          }
+        ]
+      },
+      "zoomProbe": [
+        {
+          "step": 1,
+          "stage": "globe",
+          "zoom": 1.6601,
+          "mapZoom": 2
+        },
+        {
+          "step": 2,
+          "stage": "globe",
+          "zoom": 1.939,
+          "mapZoom": 2.31
+        },
+        {
+          "step": 3,
+          "stage": "globe",
+          "zoom": 2.2303,
+          "mapZoom": 2.62
+        },
+        {
+          "step": 4,
+          "stage": "flat",
+          "zoom": 2.5376,
+          "mapZoom": 2.9299
+        }
+      ],
+      "crossedIndex": 4,
+      "handoffEvent": {
+        "t": 1798581712366,
+        "name": "handoff",
+        "stage": "flat",
+        "zoom": 2.5376,
+        "mapZoom": 2.9299,
+        "lat": 26,
+        "fade": 1,
+        "dissolve": 0
+      },
+      "samples": [
+        {
+          "t": 1798581644172,
+          "stage": "globe",
+          "zoom": 1.3909,
+          "mapZoom": 3,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 68.7436
+        },
+        {
+          "t": 1798581647510,
+          "stage": "globe",
+          "zoom": 1.3909,
+          "mapZoom": 3,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 68.7436
+        },
+        {
+          "t": 1798581647584,
+          "stage": "globe",
+          "zoom": 1.6601,
+          "mapZoom": 3,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 68.7436
+        },
+        {
+          "t": 1798581659487,
+          "stage": "globe",
+          "zoom": 1.6601,
+          "mapZoom": 3,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 68.7436
+        },
+        {
+          "t": 1798581659767,
+          "stage": "globe",
+          "zoom": 1.6601,
+          "mapZoom": 2,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 83.2693
+        },
+        {
+          "t": 1798581659896,
+          "stage": "globe",
+          "zoom": 1.6601,
+          "mapZoom": 2,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 84.7423
+        },
+        {
+          "t": 1798581662223,
+          "stage": "globe",
+          "zoom": 1.6601,
+          "mapZoom": 2,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 84.7423
+        },
+        {
+          "t": 1798581664104,
+          "stage": "globe",
+          "zoom": 1.6601,
+          "mapZoom": 2,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 84.7423
+        },
+        {
+          "t": 1798581664166,
+          "stage": "globe",
+          "zoom": 1.6601,
+          "mapZoom": 2,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 88.5681
+        },
+        {
+          "t": 1798581666882,
+          "stage": "globe",
+          "zoom": 1.6601,
+          "mapZoom": 2,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 88.5681
+        },
+        {
+          "t": 1798581668784,
+          "stage": "globe",
+          "zoom": 1.6601,
+          "mapZoom": 2,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 88.5681
+        },
+        {
+          "t": 1798581673348,
+          "stage": "globe",
+          "zoom": 1.939,
+          "mapZoom": 2,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 88.5681
+        },
+        {
+          "t": 1798581673394,
+          "stage": "globe",
+          "zoom": 1.939,
+          "mapZoom": 2,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 103.7113
+        },
+        {
+          "t": 1798581678020,
+          "stage": "globe",
+          "zoom": 1.939,
+          "mapZoom": 2,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 114.7402
+        },
+        {
+          "t": 1798581678056,
+          "stage": "globe",
+          "zoom": 1.939,
+          "mapZoom": 2,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 114.7402
+        },
+        {
+          "t": 1798581678422,
+          "stage": "globe",
+          "zoom": 1.939,
+          "mapZoom": 2,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 121.0661
+        },
+        {
+          "t": 1798581680499,
+          "stage": "globe",
+          "zoom": 1.939,
+          "mapZoom": 2,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 121.0661
+        },
+        {
+          "t": 1798581682926,
+          "stage": "globe",
+          "zoom": 1.939,
+          "mapZoom": 2.31,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 121.0661
+        },
+        {
+          "t": 1798581685003,
+          "stage": "globe",
+          "zoom": 1.939,
+          "mapZoom": 2.31,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 121.0661
+        },
+        {
+          "t": 1798581687449,
+          "stage": "globe",
+          "zoom": 2.2303,
+          "mapZoom": 2.31,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 121.0661
+        },
+        {
+          "t": 1798581689510,
+          "stage": "globe",
+          "zoom": 2.2303,
+          "mapZoom": 2.31,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 121.0661
+        },
+        {
+          "t": 1798581692047,
+          "stage": "globe",
+          "zoom": 2.2303,
+          "mapZoom": 2.31,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 121.0661
+        },
+        {
+          "t": 1798581694254,
+          "stage": "globe",
+          "zoom": 2.2303,
+          "mapZoom": 2.62,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 121.0661
+        },
+        {
+          "t": 1798581696484,
+          "stage": "globe",
+          "zoom": 2.2303,
+          "mapZoom": 2.62,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 121.0661
+        },
+        {
+          "t": 1798581698794,
+          "stage": "globe",
+          "zoom": 2.2303,
+          "mapZoom": 2.62,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 121.0661
+        },
+        {
+          "t": 1798581701097,
+          "stage": "globe",
+          "zoom": 2.2303,
+          "mapZoom": 2.62,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 121.0661
+        },
+        {
+          "t": 1798581703359,
+          "stage": "globe",
+          "zoom": 2.2303,
+          "mapZoom": 2.62,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 121.0661
+        },
+        {
+          "t": 1798581703478,
+          "stage": "globe",
+          "zoom": 2.5376,
+          "mapZoom": 2.62,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 121.0661
+        },
+        {
+          "t": 1798581705993,
+          "stage": "globe",
+          "zoom": 2.5376,
+          "mapZoom": 2.62,
+          "fade": 1,
+          "dissolve": 1,
+          "loadedMs": 24558,
+          "frameMs": 112.2595
+        }
+      ],
+      "timeline": [
+        {
+          "t": 1798581712366,
+          "stage": "flat",
+          "fade": 1,
+          "zoom": 2.5376,
+          "mapZoom": 2.9299,
+          "dissolve": 0
+        },
+        {
+          "t": 1798581713181,
+          "stage": "flat",
+          "fade": 1,
+          "zoom": 2.5376,
+          "mapZoom": 2.9299,
+          "dissolve": 0
+        },
+        {
+          "t": 1798581713439,
+          "stage": "flat",
+          "fade": 1,
+          "zoom": 2.5376,
+          "mapZoom": 2.9299,
+          "dissolve": 0
+        },
+        {
+          "t": 1798581715882,
+          "stage": "flat",
+          "fade": 0.1663,
+          "zoom": 2.5376,
+          "mapZoom": 2.9299,
+          "dissolve": 0
+        }
+      ],
+      "handoffWindow": {
+        "start": 1798581712366,
+        "end": 1798581715882
+      },
+      "cameraAfterHandoff": null,
+      "transition": {
+        "saved": [
+          {
+            "file": "000_1798581713196.jpg",
+            "t": 1798581713196
+          },
+          {
+            "file": "001_1798581713446.jpg",
+            "t": 1798581713446
+          },
+          {
+            "file": "002_1798581715896.jpg",
+            "t": 1798581715896
+          }
+        ],
+        "dir": "docs/globe-baseline/b5/web/desktop1440x900/transition"
+      },
+      "screencastError": null,
+      "summary": {
+        "canvases": 1,
+        "maplibre": 1,
+        "webgl": true,
+        "dpr": 1,
+        "probeAvailable": true
+      },
+      "finalProbe": {
+        "t": 1798582054482,
+        "stage": "globe",
+        "zoom": 0.8154,
+        "mapZoom": 7.0134,
+        "distance": 6.2,
+        "lat": 52.9048,
+        "lon": 8.0035,
+        "handoffZoom": 1.5336,
+        "handoffDistance": 4.161,
+        "globeEnterZoom": 1.1836,
+        "fitZoom": 0.8154,
+        "clarityZoom": 3,
+        "dissolve": 0,
+        "fade": 1,
+        "loadedMs": 24558,
+        "frameMs": 233.286,
+        "frames": 294,
+        "mapReady": false,
+        "mapMounted": true,
+        "pendingFlat": false,
+        "globeReady": true,
+        "globePresented": true,
+        "globeFailed": false,
+        "handoffs": 1,
+        "tier": "high",
+        "dayTextureWidth": 4096,
+        "dpr": 1,
+        "viewport": [
+          430,
+          900
+        ],
+        "active": true,
+        "events": [
+          {
+            "t": 1798581606790,
+            "name": "init",
+            "stage": "globe",
+            "zoom": null,
+            "mapZoom": 3,
+            "lat": 26,
+            "fade": 1,
+            "dissolve": 1
+          },
+          {
+            "t": 1798581631347,
+            "name": "globeLoaded",
+            "stage": "globe",
+            "zoom": 1.3909,
+            "mapZoom": 3,
+            "lat": 26,
+            "fade": 1,
+            "dissolve": 1
+          },
+          {
+            "t": 1798581647283,
+            "name": "globeFirstFrame",
+            "stage": "globe",
+            "zoom": 1.3909,
+            "mapZoom": 3,
+            "lat": 26,
+            "fade": 1,
+            "dissolve": 1
+          },
+          {
+            "t": 1798581712366,
+            "name": "handoff",
+            "stage": "flat",
+            "zoom": 2.5376,
+            "mapZoom": 2.9299,
+            "lat": 26,
+            "fade": 1,
+            "dissolve": 0
+          },
+          {
+            "t": 1798581716007,
+            "name": "fadeSettled",
+            "stage": "flat",
+            "zoom": 2.5376,
+            "mapZoom": 2.9299,
+            "lat": 26,
+            "fade": 0,
+            "dissolve": 0
+          },
+          {
+            "t": 1798581722244,
+            "name": "enterGlobe",
+            "stage": "globe",
+            "zoom": 2.0085,
+            "mapZoom": 1.8868,
+            "lat": 12.0809,
+            "fade": 0,
+            "dissolve": 0
+          },
+          {
+            "t": 1798581723476,
+            "name": "fadeSettled",
+            "stage": "globe",
+            "zoom": 2.0085,
+            "mapZoom": 1.3653,
+            "lat": 12.0809,
+            "fade": 1,
+            "dissolve": 0
+          }
+        ]
+      },
+      "errors": [
+        "[boot] canvas 60s 未出现，重载一次",
+        "[console.error] Error: layers[36].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "[console.error] Error: layers[38].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "[console.error] Error: layers[39].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "[console.error] Error: layers[40].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "[console.error] Error: layers[41].layout.text-field[1][3]: Expected formatted but found null instead.",
+        "[console.error] Error: layers[42].layout.text-field[1][3]: Expected formatted but found null instead."
+      ]
+    }
+  ],
+  "errors": [
+    "[desktop1440x900] [boot] canvas 60s 未出现，重载一次",
+    "[desktop1440x900] [console.error] Error: layers[36].layout.text-field[1][3]: Expected formatted but found null instead.",
+    "[desktop1440x900] [console.error] Error: layers[38].layout.text-field[1][3]: Expected formatted but found null instead.",
+    "[desktop1440x900] [console.error] Error: layers[39].layout.text-field[1][3]: Expected formatted but found null instead.",
+    "[desktop1440x900] [console.error] Error: layers[40].layout.text-field[1][3]: Expected formatted but found null instead.",
+    "[desktop1440x900] [console.error] Error: layers[41].layout.text-field[1][3]: Expected formatted but found null instead.",
+    "[desktop1440x900] [console.error] Error: layers[42].layout.text-field[1][3]: Expected formatted but found null instead."
+  ]
+}

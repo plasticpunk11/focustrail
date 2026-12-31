@@ -5,85 +5,46 @@ material {
   culling: front,
   depth_write: false,
   depth_test: less_equal,
+  render_order: 1,
   parameters: [
     { name: "sun_dir", type: vec3, default: [0.0, 0.0, 1.0] },
     { name: "night_weight", type: float, default: 0.0 },
-    { name: "exposure", type: float, default: 1.0 },
-    { name: "bg", type: vec3, default: [0.0006, 0.0022, 0.0056] },
-    { name: "tint_a", type: vec3, default: [0.0033, 0.0110, 0.0331] },
-    { name: "tint_b", type: vec3, default: [0.0024, 0.0060, 0.0168] },
-    { name: "milky_way", type: vec3, default: [0.0103, 0.0242, 0.0580] },
-    { name: "milky_way_core", type: vec3, default: [0.0423, 0.0296, 0.0212] },
     { name: "sun_glow_color", type: vec3, default: [1.0, 0.88, 0.66] },
     { name: "sun_glow_strength", type: float, default: 0.65 },
+    { name: "space_map", type: sampler2D, hint: default_black },
   ],
 }
 
 fragment {
   precision highp float;
-  float hash31(vec3 p) {
-    p = fract(p * 0.1031);
-    p += dot(p, p.zyx + 31.32);
-    return fract((p.x + p.y) * p.z);
+  const float PI = 3.14159265359;
+
+  // 2.1 / 2.3：静态深空（星云带 + 银河 + 核球，原每像素 3×fbm3 = 96 次 hash31）
+  // 离线烘成等距柱状图（tools/bake_globe_space_field.py），运行期 1 次纹理采样；
+  // 依赖 sun_dir/night_weight 的太阳日冕与圆盘仍按原解析式叠加。
+  // render_order: 1 让地球（默认 0）先画并写深度，深空片元在 early-Z 被剔除。
+  const float SPACE_GAIN = 16.0;
+
+  float wrapU(float u) { return u - floor(u); }
+
+  // 与 earth/cloud 的 eqUv / 烘焙脚本同一映射。
+  vec2 spaceUv(vec3 dir) {
+    float lat = asin(clamp(dir.y, -1.0, 1.0));
+    float lon = atan(-dir.z, dir.x);
+    return vec2(wrapU((lon + PI) / (2.0 * PI)), 0.5 - lat / PI);
   }
 
-  float vnoise3(vec3 p) {
-    vec3 i = floor(p);
-    vec3 f = fract(p);
-    f = f * f * (3.0 - 2.0 * f);
-    return mix(
-        mix(
-            mix(hash31(i + vec3(0.0, 0.0, 0.0)), hash31(i + vec3(1.0, 0.0, 0.0)), f.x),
-            mix(hash31(i + vec3(0.0, 1.0, 0.0)), hash31(i + vec3(1.0, 1.0, 0.0)), f.x),
-            f.y),
-        mix(
-            mix(hash31(i + vec3(0.0, 0.0, 1.0)), hash31(i + vec3(1.0, 0.0, 1.0)), f.x),
-            mix(hash31(i + vec3(0.0, 1.0, 1.0)), hash31(i + vec3(1.0, 1.0, 1.0)), f.x),
-            f.y),
-        f.z);
-  }
-
-  float fbm3(vec3 p) {
-    float v = 0.0;
-    float a = 0.52;
-    mat3 m = mat3(
-        0.00,  0.80,  0.60,
-       -0.80,  0.36, -0.48,
-       -0.60, -0.48,  0.64);
-    for (int i = 0; i < 4; i++) {
-      v += a * vnoise3(p);
-      p = m * p * 2.06;
-      a *= 0.49;
-    }
-    return v;
+  // 烘焙图按 sRGB 编码存（静态色最大约 0.059，SPACE_GAIN=16 后落 0..0.95），
+  // 采样后逐通道解码回线性再除增益。
+  vec3 srgbToLinear(vec3 c) {
+    vec3 lo = c / 12.92;
+    vec3 hi = pow((c + 0.055) / 1.055, vec3(2.4));
+    return mix(hi, lo, step(c, vec3(0.04045)));
   }
 
   void Surface(inout MaterialInputs material) {
     vec3 d = normalize(GetWorldPosition());
-
-    float band1 = pow(max(0.0, dot(d, normalize(vec3(0.55, 0.30, -0.78)))), 2.8);
-    float band2 = pow(max(0.0, dot(d, normalize(vec3(-0.62, -0.22, -0.70)))), 3.2);
-    float nebNoise = fbm3(d * 2.8 + vec3(0.4, 2.1, -1.7));
-
-    vec3 galNormal = normalize(vec3(0.38, 0.80, -0.46));
-    float planeDist = abs(dot(d, galNormal));
-    float milkyMask = exp(-planeDist * planeDist * 13.0);
-    float mwCloud = fbm3(d * 4.5 + vec3(1.1, 0.4, 2.3));
-    float mwWarp = fbm3(d * 8.2 + vec3(mwCloud * 1.4, -mwCloud * 1.1, 0.8));
-    float dustRift = exp(-planeDist * planeDist * 120.0) *
-                     smoothstep(0.40, 0.72, mwWarp);
-    float milky = milkyMask * smoothstep(0.28, 0.82, mwCloud) *
-                  (1.0 - dustRift * 0.68);
-
-    vec3 coreDir = normalize(vec3(-0.74, 0.16, -0.65));
-    float coreGlow = pow(max(0.0, dot(d, coreDir)), 5.5) * milkyMask *
-                     (0.65 + 0.55 * mwCloud);
-
-    vec3 col = material_params.bg;
-    col += material_params.tint_a * band1 * (0.28 + 0.34 * nebNoise);
-    col += material_params.tint_b * band2 * (0.26 + 0.32 * nebNoise);
-    col += material_params.milky_way * milky * 0.82;
-    col += material_params.milky_way_core * coreGlow * 0.95;
+    vec3 col = srgbToLinear(texture(space_map, spaceUv(d)).rgb) / SPACE_GAIN;
 
     float sunCos = max(0.0, dot(d, normalize(material_params.sun_dir)));
     float sunCorona = pow(sunCos, 16.0) * 0.34 + pow(sunCos, 180.0) * 0.85;
@@ -92,14 +53,10 @@ fragment {
            material_params.sun_glow_strength *
            (1.0 - material_params.night_weight * 0.85);
 
-    // 最小星场：方向格点哈希，稀疏冷白星点。
-    vec3 sd = d * 170.0;
-    vec3 cell = floor(sd);
-    vec3 f = fract(sd) - 0.5;
-    float h = hash31(cell);
-    float star = smoothstep(0.9985, 1.0, h) * smoothstep(0.38, 0.0, length(f));
-    col += vec3(0.75, 0.84, 1.0) * star * 0.9;
-
-    material.base_color = vec4(max(col * (material_params.exposure / 0.6), vec3(0.0)), 1.0);
+    // 星场由独立 4200 星实例化层（stars.fmat）承载，参考穹顶 shader 不含星点。
+    // B4：参考 `createCosmosBackdropMaterial` 直接输出线性 HDR 颜色，
+    // 曝光/ACES 只由 OutputPass（scene3d 的 resolve `Display()`）应用一次，
+    // 这里不预乘 exposure。
+    material.base_color = vec4(max(col, vec3(0.0)), 1.0);
   }
 }

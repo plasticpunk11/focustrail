@@ -9,7 +9,11 @@
  *     --ref docs/globe-baseline/hw-v2/global_desktop_1440x900.png \
  *     --cur docs/globe-baseline/a6/poc/global_desktop_1440x900.png \
  *     --viewport desktop --state global \
+ *     [--roi 520,330,400,240] \
  *     --json-out docs/globe-baseline/a6/metrics/global_desktop_1440x900.json
+ *
+ * `--roi x,y,w,h` 把统计限制在矩形内（与地球盘取交集），用于逐层取色；
+ * 不传时保持旧的整盘口径。
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -49,6 +53,24 @@ function percentile(sorted, p) {
   return sorted[idx];
 }
 
+function parseRoi(raw) {
+  if (!raw) return null;
+  const parts = raw.split(',').map((v) => Number(v));
+  if (parts.length !== 4 || parts.some((v) => !Number.isFinite(v))) {
+    throw new Error(`invalid --roi "${raw}", expected x,y,w,h`);
+  }
+  const [x, y, w, h] = parts;
+  if (w <= 0 || h <= 0) throw new Error(`invalid --roi size ${w}x${h}`);
+  return { x, y, w, h };
+}
+
+function inRoi(roi, x, y) {
+  return (
+    roi == null ||
+    (x >= roi.x && x < roi.x + roi.w && y >= roi.y && y < roi.y + roi.h)
+  );
+}
+
 async function loadPixels(browser, file) {
   const page = await browser.newPage();
   try {
@@ -79,7 +101,7 @@ async function loadPixels(browser, file) {
   }
 }
 
-function stats(img, viewport, distance) {
+function stats(img, viewport, distance, roi) {
   const { data, width: w, height: h } = img;
   const cx = w / 2.0, cy = h / 2.0;
   const radius = screenRadius(h, distance);
@@ -90,6 +112,7 @@ function stats(img, viewport, distance) {
   let rSum = [0, 0, 0];
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
+      if (!inRoi(roi, x, y)) continue;
       const dx = x - cx, dy = y - cy;
       if (dx * dx + dy * dy > r2) continue;
       const o = (y * w + x) * 3;
@@ -105,12 +128,16 @@ function stats(img, viewport, distance) {
   }
   luma.sort((a, b) => a - b);
   const n = luma.length;
+  if (n === 0) {
+    throw new Error(`ROI ${JSON.stringify(roi)} has no pixels inside the disc`);
+  }
   return {
     width: w,
     height: h,
     center: [cx, cy],
     radius,
     disc_pixels: n,
+    roi,
     mean_rgb: rSum.map((v) => v / n),
     mean_luma: luma.reduce((a, b) => a + b, 0) / n,
     mean_sat: sats.reduce((a, b) => a + b, 0) / n,
@@ -124,7 +151,7 @@ function stats(img, viewport, distance) {
   };
 }
 
-async function compare(ref, cur, distance) {
+async function compare(ref, cur, distance, roi) {
   if (ref.width !== cur.width || ref.height !== cur.height) {
     return { aligned: false, reason: `size mismatch ${ref.width}x${ref.height} vs ${cur.width}x${cur.height}` };
   }
@@ -135,6 +162,7 @@ async function compare(ref, cur, distance) {
   let sumAbsRgb = 0, cnt = 0;
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
+      if (!inRoi(roi, x, y)) continue;
       const dx = x - w / 2, dy = y - h / 2;
       if (dx * dx + dy * dy > r2) continue;
       const o = (y * w + x) * 3;
@@ -143,6 +171,9 @@ async function compare(ref, cur, distance) {
       lb.push(0.2126 * cur.data[o] + 0.7152 * cur.data[o + 1] + 0.0722 * cur.data[o + 2]);
       cnt++;
     }
+  }
+  if (cnt === 0) {
+    return { aligned: false, reason: `ROI ${JSON.stringify(roi)} has no pixels` };
   }
   const meanAbsLuma = la.reduce((a, b, i) => a + Math.abs(b - lb[i]), 0) / cnt;
   const ma = la.reduce((a, b) => a + b, 0) / cnt;
@@ -166,7 +197,8 @@ const refPath = path.resolve(REPO_ROOT, arg('ref', ''));
 const curPath = path.resolve(REPO_ROOT, arg('cur', ''));
 const viewport = arg('viewport', 'desktop');
 const state = arg('state', 'global');
-const distance = parseFloat(arg('dist', String(STATE_DISTANCE[state])));
+const distance = parseFloat(arg('dist', String(STATE_DISTANCE[state] ?? DEFAULT_DIST)));
+const roi = parseRoi(arg('roi', ''));
 const jsonOut = arg('json-out', '');
 
 const browser = await puppeteer.launch({
@@ -183,9 +215,10 @@ try {
     viewport,
     state,
     distance,
-    ref: stats(refImg, viewport, distance),
-    cur: stats(curImg, viewport, distance),
-    compare: await compare(refImg, curImg, distance),
+    roi,
+    ref: stats(refImg, viewport, distance, roi),
+    cur: stats(curImg, viewport, distance, roi),
+    compare: await compare(refImg, curImg, distance, roi),
   };
   const text = JSON.stringify(out, null, 2);
   if (jsonOut) {

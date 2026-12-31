@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-12-31T02:05:33.244Z",
+  "url": "http://127.0.0.1:8765/",
+  "seconds": 5,
+  "profile": null,
+  "scenarios": [
+    "idle",
+    "drag"
+  ],
+  "viewports": {
+    "desktop_1440x900@2": {
+      "viewport": {
+        "name": "desktop_1440x900@2",
+        "width": 1440,
+        "height": 900,
+        "dpr": 2,
+        "isMobile": false
+      },
+      "scenarios": {
+        "idle": {
+          "raf": {
+            "count": 296,
+            "avgMs": 16.893074324324324,
+            "p50Ms": 16.669999999999163,
+            "p95Ms": 16.895000000000437,
+            "p99Ms": 33.32500000000073,
+            "maxMs": 33.48000000000138,
+            "over16_7": 106,
+            "over33_3": 3
+          },
+          "memory": {
+            "usedJSHeapSize": 167653207,
+            "totalJSHeapSize": 182874987,
+            "jsHeapSizeLimit": 3807379456
+          },
+          "sceneFrames": 322
+        },
+        "drag": {
+          "raf": {
+            "count": 296,
+            "avgMs": 16.89163851351351,
+            "p50Ms": 16.665000000000873,
+            "p95Ms": 17.020000000000437,
+            "p99Ms": 33.404999999998836,
+            "maxMs": 50.0049999999992,
+            "over16_7": 108,
+            "over33_3": 3
+          },
+          "memory": {
+            "usedJSHeapSize": 96421403,
+            "totalJSHeapSize": 131285783,
+            "jsHeapSizeLimit": 3807379456
+          },
+          "sceneFrames": 324
+        }
+      }
+    }
+  },
+  "info": {
+    "webgl2": true,
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "hardwareConcurrency": 8
+  }
+}

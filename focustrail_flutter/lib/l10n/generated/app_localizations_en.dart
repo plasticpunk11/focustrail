@@ -3559,6 +3559,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exploreGlobeBackToGlobal => 'Back to globe';
 
   @override
+  String get exploreGlobeLoadingPreparing => 'Preparing the globe…';
+
+  @override
+  String get exploreGlobeLoadingCompiling => 'Compiling the scene…';
+
+  @override
   String get exploreGlobeLabelAsia => 'ASIA';
 
   @override

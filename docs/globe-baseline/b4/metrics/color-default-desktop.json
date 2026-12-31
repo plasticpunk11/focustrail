@@ -1,0 +1,84 @@
+{
+  "state": "default",
+  "viewport": "desktop",
+  "distance": 3.68,
+  "ref": "docs/globe-baseline/b4/ref/bloomOff_default_desktop_1440x900.png",
+  "cur": "docs/globe-baseline/b4/cur/default_desktop_1440x900_nobloom.png",
+  "ref_stats": {
+    "radius_px": 349.105203412762,
+    "space": {
+      "pixels": 789623,
+      "median_luma": 0.0008494117647058824,
+      "mean_luma": 0.00460633233337736,
+      "p99_luma": 0.07232313725490196,
+      "lit_share": 0.05609892315700024
+    },
+    "disc": {
+      "mean_rgb": [
+        0.47141633424479207,
+        0.6435950588752775,
+        0.613652509700866
+      ],
+      "mean_luma": 0.6048280099686922,
+      "mean_sat": 0.4766244609332898
+    },
+    "terminator": {
+      "pixels": 159877,
+      "mean_rgb": [
+        0.15295881257746297,
+        0.5160793340273868,
+        0.6240823613541293
+      ],
+      "mean_luma": 0.4466777297400318
+    },
+    "city": {
+      "pixels": 0,
+      "mean_luma": null,
+      "mean_rgb": null
+    },
+    "night_base": {
+      "pixels": 367,
+      "mean_luma": 0.0971996238713469
+    }
+  },
+  "cur_stats": {
+    "radius_px": 349.105203412762,
+    "space": {
+      "pixels": 789623,
+      "median_luma": 0.0008494117647058824,
+      "mean_luma": 0.00463960581039753,
+      "p99_luma": 0.07232313725490196,
+      "lit_share": 0.0577022199201391
+    },
+    "disc": {
+      "mean_rgb": [
+        0.5195717856206008,
+        0.659871947420679,
+        0.6273548884673076
+      ],
+      "mean_luma": 0.6276964013655869,
+      "mean_sat": 0.4165689460900188
+    },
+    "terminator": {
+      "pixels": 120797,
+      "mean_rgb": [
+        0.18789016802953878,
+        0.5326639231236718,
+        0.6434513777528821
+      ],
+      "mean_luma": 0.4673638770148655
+    },
+    "city": {
+      "pixels": 0,
+      "mean_luma": null,
+      "mean_rgb": null
+    },
+    "night_base": {
+      "pixels": 84,
+      "mean_luma": 0.13569830065359478
+    }
+  },
+  "delta_e_disc": 3.4051261873143175,
+  "delta_e_terminator": 1.8359168094413985,
+  "delta_e_city": null
+}

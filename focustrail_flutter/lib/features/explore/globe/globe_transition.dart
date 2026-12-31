@@ -267,6 +267,19 @@ bool shouldEnterGlobe({
   required GlobeTransitionModel model,
 }) => current == GlobeStage.flat && zoom <= model.globeEnterZoom;
 
+/// 3D 场景是否应继续逐帧渲染（B5 生命周期门控）。
+///
+/// 只剩「可见性」一个条件：应用在后台、不可见、资源未就绪、整层已淡出
+/// 都停 ticker（0 fps，不空转）。**不再**额外要求 `stage == globe`——交接
+/// 淡出期间 stage 已切到 flat，但整层仍可见，停渲染会冻住最后一帧，
+/// 淡出看起来像“定格再消失”。
+bool globeShouldTick({
+  required bool active,
+  required bool paused,
+  required bool ready,
+  required double opacity,
+}) => active && !paused && ready && opacity > 0.001;
+
 /// Web Mercator 归一化 y（0..1），与 MapLibre 512px 基准瓦片一致。
 double _mercatorY(double latDeg) {
   final double s = math.sin(

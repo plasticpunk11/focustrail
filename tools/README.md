@@ -35,7 +35,6 @@
 |---|---|---|
 | `stylegen.mjs` | 现行 | 构建期地图样式生成器（`soft_*` / `gomap_*` / `nav_*`） |
 | `bake_gomap_styles.js` | 按需 | 烘焙 GoMap 家族底图样式（`gomap_{light,dark}.json`） |
-| `recompile_web_shader.mjs` | 按需 | 快速重编译 Web shader 产物（跳过全量 `flutter build web`） |
 | `focustrail_flutter/tools/storybook_style.mjs` | 现行 | Storybook 亮色样式 43 层直移植真源 |
 | `focustrail_flutter/tools/port_storybook_style.mjs` | 现行 | 由真源生成 `assets/mapstyles/storybook_light.json` |
 | `focustrail_flutter/tools/check_storybook_style.mjs` | 现行 | Storybook 样式结构 parity 校验（`--reference` 比对参考源码） |
@@ -49,7 +48,10 @@
 | `bake_globe_assets.py` | 一次性 | 离线烘焙地球资产（NASA 纹理 / NE2 瓦片 / SRTM 法线 / 云 / 噪声 / 星场） |
 | `bake_globe_borders.py` | 一次性 | 烘焙 Natural Earth 50m 国界/海岸线球面线资产 |
 | `bake_globe_cloud.py` | 一次性 | 单独重烘 2K 云层 |
+| `bake_globe_cloud_field.py` | 一次性 | 烘焙云场查表贴图 `cloud_field_2k.png`（2.2：复算 `cloud.fmat`/`earth.fmat` 的程序化云噪声为等距柱状图 R=cumulus / G=cirrus，并输出 8bit+双线性误差自检） |
+| `bake_globe_space_field.py` | 一次性 | 烘焙深空静态色场 `space_field_1k.png`（2.1：复算 `space.fmat` 的星云带/银河/核球为等距柱状图，sRGB 编码 ×16；太阳日冕/圆盘仍由 shader 叠加） |
 | `bake_globe_starfield.py` | 一次性 | 重烘 4200 星场 `starfield.json` |
+| `downsample_globe_aux.py` | 一次性 | 由 2K normal/data/dark 生成 1K 辅助贴图（B6 中低档） |
 | `export_cinematic_globe.mjs` | 一次性 | 从参考项目导出 cinematic 视觉真源 |
 | `capture-globe-baseline.mjs` | 一次性 | 抓取参考项目基准帧到 `docs/globe-baseline/` |
 | `capture-globe-compare.mjs` | 一次性 | Flutter Web POC 同参对拍截图 |
@@ -57,6 +59,11 @@
 | `globe_compare_metrics.mjs` / `.py` | 一次性 | 同参帧指标（亮度/饱和度/p95/对拍差） |
 | `a6-web-walkthrough.mjs` | 一次性 | A6 Web 走查（探索页/昼夜/平面切换） |
 | `a7-web-walkthrough.mjs` / `a7-web-metrics.py` / `a7-handoff-metrics.py` | 一次性 | A7 交接走查与投影残差度量 |
+| `benchmark-globe-interaction.mjs` | 按需 | 性能计划 Phase 0：`idle`/`drag`/`wheel` × 视口×DPR 的 rAF 与 JS 堆（`docs/globe-baseline/b7/report.md`） |
+| `benchmark-globe-shell.mjs` | 按需 | 产品壳层（`lib/main.dart` release，带 Pin/标签/搜索胶囊）`idle`/`drag`/`wheel` × 视口×DPR；`--no-probe` 配干净包（按截图字节数等「地球出图」再 settle，`--globe-wait-ms`/`--min-shot-bytes` 可调），`--shot-dir` 存进入地球截图 |
+| `globe-perf-gate.mjs` | 现行（手动/nightly） | 地球性能门禁（Phase 4）：评估冷启动 / POC 交互结果 JSON 对比 `docs/globe-baseline/b7/perf/perf-gate-baseline.json`（超阈值退出 1，`--advisory` 只报告）；`--run` 自起静态服务器跑 `measure-globe-coldstart` + `benchmark-globe-interaction`。`npm run perf:globe`；CI `.github/workflows/globe-perf.yml` |
+| `benchmark-globe-scene.mjs` | 按需 | 逐层关层变体帧时间（`--variants default,noClouds,noSpace,...`） |
+| `measure-globe-coldstart.mjs` | 按需 | 全新 profile 冷启动分段（配合 POC `?clouds=0` 等做逐层编译归因） |
 
 ## 4. 路线 / route_proxy
 

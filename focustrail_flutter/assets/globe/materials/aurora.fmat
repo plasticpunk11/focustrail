@@ -5,11 +5,14 @@ material {
   culling: none,
   depth_write: false,
   depth_test: less_equal,
+  render_order: 4,
   vertex_displaces_position: true,
   parameters: [
     { name: "time", type: float, default: 0.0 },
     { name: "seed", type: float, default: 0.0 },
     { name: "opacity", type: float, default: 1.12 },
+    { name: "aurora_boost", type: float, default: 1.0 },
+    { name: "layer_fade", type: float, default: 1.0 },
     { name: "terminator_enabled", type: float, default: 1.0 },
     { name: "night_weight", type: float, default: 0.0 },
     { name: "sun_dir", type: vec3, default: [0.0, 0.0, 1.0] },
@@ -76,6 +79,7 @@ fragment {
     return v;
   }
 
+  // 参考项目 src/globe/shaders.ts createAuroraMaterial（逐项移植）。
   void Surface(inout MaterialInputs material) {
     vec2 uv = GetUV0();
     float t = material_params.time;
@@ -116,7 +120,8 @@ fragment {
     float limbBoost = 0.78 + 0.65 * (1.0 - viewDot);
 
     float alpha = vGrad * (0.28 + 0.95 * curtainStreaks) * arcMask * substorm *
-                  nightBoost * viewSoft * limbBoost * material_params.opacity * 0.56;
+                  nightBoost * viewSoft * limbBoost * material_params.opacity *
+                  material_params.aurora_boost * material_params.layer_fade * 0.56;
     if (alpha < 0.004) {
       material.base_color = vec4(0.0);
       return;

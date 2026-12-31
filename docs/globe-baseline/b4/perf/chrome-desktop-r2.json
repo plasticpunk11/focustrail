@@ -1,0 +1,128 @@
+{
+  "generatedAt": "2026-12-29T20:33:28.840Z",
+  "url": "http://127.0.0.1:8899/",
+  "query": "lat=26&lon=74&dist=3.68&sun=34&sunLat=16&lighting=fusion&clouds=1&aurora=1&rings=1&borders=1&labels=1&bloom=1&stars=1&meteors=1&dust=1&space=1",
+  "seconds": 5,
+  "profile": "D:/Temp/globe-chrome-profile",
+  "viewports": {
+    "desktop_1440x900": {
+      "viewport": {
+        "tag": "desktop_1440x900",
+        "width": 1440,
+        "height": 900,
+        "isMobile": false
+      },
+      "readyMs": 2669,
+      "firstFrameMs": 1635,
+      "info": {
+        "webgl2": true,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "devicePixelRatio": 1,
+        "canvas": [],
+        "resources": {
+          "count": 72,
+          "transferBytes": 9900,
+          "decodedBytes": 67973213,
+          "byType": {
+            "js": 300,
+            "json": 3900,
+            "wasm": 0,
+            "png": 0,
+            "otf": 0,
+            "ttf": 0,
+            "woff2": 0,
+            "bin": 0,
+            "other": 5700,
+            "fstex": 0
+          },
+          "largest": [
+            {
+              "name": "127.0.0.1:8899/flutter_bootstrap.js",
+              "transfer": 300
+            },
+            {
+              "name": "assets/FontManifest.json",
+              "transfer": 300
+            },
+            {
+              "name": "assets/AssetManifest.bin.json",
+              "transfer": 300
+            },
+            {
+              "name": "flutter_scene_generated/manifest.json",
+              "transfer": 300
+            },
+            {
+              "name": "flutter_scene_generated/manifest.json",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/shaderbundle.base.783fa99e.shaderbundle",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/material.materials.ede3ce21.index.json",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/material.physical.52ae8481.index.json",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/material.materials.ede3ce21.shaderbundle",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/material.materials.ede3ce21.shaderbundle",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/material.materials.ede3ce21.shaderbundle",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/material.materials.ede3ce21.shaderbundle",
+              "transfer": 300
+            }
+          ]
+        }
+      },
+      "variants": {
+        "default": {
+          "raf": {
+            "count": 154,
+            "avgMs": 32.57597402597403,
+            "p50Ms": 16.800000000000182,
+            "p95Ms": 66.70000000000073,
+            "p99Ms": 83.39999999999964,
+            "maxMs": 99.80000000000018,
+            "over16_7": 89,
+            "over33_3": 67
+          },
+          "memory": {
+            "usedJSHeapSize": 94512665,
+            "totalJSHeapSize": 130593029,
+            "jsHeapSizeLimit": 3807379456
+          }
+        },
+        "noB3": {
+          "raf": {
+            "count": 189,
+            "avgMs": 27.24920634920635,
+            "p50Ms": 16.700000000000728,
+            "p95Ms": 66.60000000000036,
+            "p99Ms": 83.5,
+            "maxMs": 166.70000000000073,
+            "over16_7": 100,
+            "over33_3": 52
+          },
+          "memory": {
+            "usedJSHeapSize": 105634765,
+            "totalJSHeapSize": 131156613,
+            "jsHeapSizeLimit": 3807379456
+          }
+        }
+      }
+    }
+  }
+}
