@@ -105,7 +105,9 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(configureTestSqlite);
 
-  testWidgets('默认进入足迹，三项分段无「年」「自定义」，头部显示当前时间', (WidgetTester tester) async {
+  testWidgets('默认进入足迹，页头不重复 Tab 标题，三项分段无「年」「自定义」，头部显示当前时间', (
+    WidgetTester tester,
+  ) async {
     final ProviderContainer container = await _pumpArchive(tester);
 
     expect(
@@ -113,7 +115,7 @@ void main() {
         of: find.byType(ArchiveHeader),
         matching: find.text('足迹'),
       ),
-      findsOneWidget,
+      findsNothing,
     );
     expect(find.text('专注数据'), findsNothing);
     expect(find.text('专注分析'), findsNothing);

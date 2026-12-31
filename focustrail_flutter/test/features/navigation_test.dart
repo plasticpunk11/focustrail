@@ -77,11 +77,15 @@ void main() {
 
     await _tapTab(tester, 'archive');
     expect(
+      find.byKey(const ValueKey<String>('archive-range-trigger')),
+      findsOneWidget,
+    );
+    expect(
       find.descendant(
         of: find.byType(ArchiveHeader),
         matching: find.text('足迹'),
       ),
-      findsOneWidget,
+      findsNothing,
     );
 
     await _tapTab(tester, 'journal');

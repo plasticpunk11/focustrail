@@ -6,6 +6,7 @@ import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 
+/// 足迹页页头：左上当前时间/时间范围胶囊（Tab 名由底部导航承担）。
 class ArchiveHeader extends StatelessWidget {
   const ArchiveHeader({
     super.key,
@@ -13,7 +14,7 @@ class ArchiveHeader extends StatelessWidget {
     required this.onOpenPicker,
   });
 
-  /// 右侧当前选中的时间或时间范围；空串表示首次使用态，不显示入口。
+  /// 左侧当前选中的时间或时间范围；空串表示首次使用态，不显示入口。
   final String rangeLabel;
   final VoidCallback onOpenPicker;
 
@@ -21,70 +22,56 @@ class ArchiveHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
     final AppLocalizations l10n = AppLocalizations.of(context);
+    if (rangeLabel.isEmpty) return const SizedBox.shrink();
     return Row(
       children: <Widget>[
-        Expanded(
-          child: Text(
-            l10n.tabArchive,
-            style: AppTextStyles.sans(
-              size: 34,
-              weight: FontWeight.w600,
-              height: 1.2,
-              letterSpacing: -1.19,
-              color: tokens.inkPrimary,
-            ),
-          ),
-        ),
-        if (rangeLabel.isNotEmpty) ...<Widget>[
-          const SizedBox(width: 8),
-          Semantics(
-            button: true,
-            label: '${l10n.archiveOpenDatePicker}：$rangeLabel',
-            child: GestureDetector(
-              key: const ValueKey<String>('archive-range-trigger'),
-              behavior: HitTestBehavior.opaque,
-              onTap: onOpenPicker,
-              child: Container(
-                constraints: const BoxConstraints(minHeight: 44, maxWidth: 186),
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: tokens.bgElevated,
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      AppIcon(
-                        const KubaiDuotoneIcon(KubaiDuotoneIcons.calendar),
-                        size: 14,
-                        color: tokens.inkSecondary,
+        Semantics(
+          button: true,
+          label: '${l10n.archiveOpenDatePicker}：$rangeLabel',
+          child: GestureDetector(
+            key: const ValueKey<String>('archive-range-trigger'),
+            behavior: HitTestBehavior.opaque,
+            onTap: onOpenPicker,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 44, maxWidth: 186),
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: tokens.bgElevated,
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    AppIcon(
+                      const KubaiDuotoneIcon(KubaiDuotoneIcons.calendar),
+                      size: 14,
+                      color: tokens.inkSecondary,
+                    ),
+                    const SizedBox(width: 5),
+                    Text(
+                      rangeLabel,
+                      maxLines: 1,
+                      style: AppTextStyles.sans(
+                        size: 13,
+                        weight: FontWeight.w600,
+                        color: tokens.inkPrimary,
                       ),
-                      const SizedBox(width: 5),
-                      Text(
-                        rangeLabel,
-                        maxLines: 1,
-                        style: AppTextStyles.sans(
-                          size: 13,
-                          weight: FontWeight.w600,
-                          color: tokens.inkPrimary,
-                        ),
-                      ),
-                      const SizedBox(width: 4),
-                      AppIcon(
-                        const KubaiLineIcon(KubaiLineIcons.chevronDown),
-                        size: 14,
-                        color: tokens.inkSecondary,
-                      ),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(width: 4),
+                    AppIcon(
+                      const KubaiLineIcon(KubaiLineIcons.chevronDown),
+                      size: 14,
+                      color: tokens.inkSecondary,
+                    ),
+                  ],
                 ),
               ),
             ),
           ),
-        ],
+        ),
       ],
     );
   }

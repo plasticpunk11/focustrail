@@ -145,7 +145,6 @@ class _JournalPageState extends ConsumerState<JournalPage> {
           bottom: false,
           child: Column(
             children: <Widget>[
-              _JournalHeader(title: l10n.tabJournal, tokens: tokens),
               _SectionRow(
                 section: _section,
                 diaryCount: book.entries.length,
@@ -205,46 +204,10 @@ class _JournalPageState extends ConsumerState<JournalPage> {
   }
 }
 
-/// 单行大标题「旅记」（对齐足迹等 Tab 的页头规格）。
-class _JournalHeader extends StatelessWidget {
-  const _JournalHeader({required this.title, required this.tokens});
-
-  final String title;
-  final DesignTokens tokens;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 6, 20, 2),
-      child: Row(
-        children: <Widget>[
-          Expanded(
-            child: Semantics(
-              header: true,
-              child: Text(
-                title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.sans(
-                  size: 34,
-                  weight: FontWeight.w600,
-                  height: 1.2,
-                  letterSpacing: -1.19,
-                  color: tokens.inkPrimary,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 /// 一级分段（日记 / 成就 / 明信片）+ 二级模式开关（时间流 / 日历）。
 ///
-/// 宽屏（390 等）同排；窄屏（≤340 或大字号）把模式开关换到下一行右侧，
-/// 避免三段标签被挤到不可读。
+/// 分段行即页头（Tab 名由底部导航承担）；宽屏（390 等）同排，窄屏
+/// （≤340 或大字号）把模式开关换到下一行右侧，避免三段标签被挤到不可读。
 class _SectionRow extends StatelessWidget {
   const _SectionRow({
     required this.section,
@@ -289,7 +252,7 @@ class _SectionRow extends StatelessWidget {
         final bool stacked = constraints.maxWidth < 356 || scale > 1.2;
         if (stacked) {
           return Padding(
-            padding: const EdgeInsets.fromLTRB(12, 2, 8, 0),
+            padding: const EdgeInsets.fromLTRB(12, 8, 8, 0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
@@ -301,7 +264,7 @@ class _SectionRow extends StatelessWidget {
           );
         }
         return Padding(
-          padding: const EdgeInsets.fromLTRB(12, 4, 8, 0),
+          padding: const EdgeInsets.fromLTRB(12, 8, 8, 0),
           child: Row(
             children: <Widget>[
               Expanded(
