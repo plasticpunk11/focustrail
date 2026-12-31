@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-12-29T19:44:20.415Z",
+  "url": "http://127.0.0.1:8899/",
+  "warmup": true,
+  "profile": "D:/Temp/globe-chrome-profile",
+  "viewportReloads": 0,
+  "loadMs": 2611,
+  "captureMs": 6262,
+  "frames": [
+    {
+      "frame": "default_desktop_1440x900.png",
+      "kind": "preset",
+      "state": "default",
+      "viewport": "desktop_1440x900",
+      "ms": 1259,
+      "bytes": 726688
+    },
+    {
+      "frame": "auroraCloseup_desktop_1440x900.png",
+      "kind": "preset",
+      "state": "auroraCloseup",
+      "viewport": "desktop_1440x900",
+      "ms": 1640,
+      "bytes": 1007851
+    },
+    {
+      "frame": "default_desktop_1440x900_nobloom.png",
+      "kind": "diag",
+      "state": "default",
+      "viewport": "desktop_1440x900",
+      "layerOff": "bloom",
+      "ms": 1111,
+      "bytes": 719382
+    },
+    {
+      "frame": "default_desktop_1440x900_novignette.png",
+      "kind": "diag",
+      "state": "default",
+      "viewport": "desktop_1440x900",
+      "layerOff": "vignette",
+      "ms": 1038,
+      "bytes": 727151
+    },
+    {
+      "frame": "default_desktop_1440x900_meteor-on.png",
+      "kind": "diag",
+      "state": "default",
+      "viewport": "desktop_1440x900",
+      "meteorTime": 10,
+      "ms": 1214,
+      "bytes": 728324
+    }
+  ]
+}

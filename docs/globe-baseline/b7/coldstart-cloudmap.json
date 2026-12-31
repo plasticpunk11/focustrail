@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-12-30T23:07:21.534Z",
+  "url": "http://127.0.0.1:14428/",
+  "runs": [
+    {
+      "run": 1,
+      "profile": "(temporary)",
+      "wallMs": 13862,
+      "error": null,
+      "stages": {
+        "nav-to-main": {
+          "ms": 3349
+        },
+        "static-resources": {
+          "ms": 337,
+          "totalMs": 348
+        },
+        "materials": {
+          "ms": 694,
+          "totalMs": 706
+        },
+        "assets": {
+          "ms": 695,
+          "totalMs": 706
+        },
+        "scene-build": {
+          "ms": 755,
+          "totalMs": 766
+        },
+        "deferred-materials": {
+          "ms": 22,
+          "totalMs": 7403
+        },
+        "deferred-assets": {
+          "ms": 33,
+          "totalMs": 7414
+        },
+        "first-frame": {
+          "ms": 7375,
+          "at": 1798672040923
+        }
+      }
+    }
+  ]
+}

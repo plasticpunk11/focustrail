@@ -1,0 +1,24 @@
+{
+  "on": "docs/globe-baseline/b4/ref/bloomOn_polarNight_desktop_1440x900.png",
+  "off": "docs/globe-baseline/b4/ref/bloomOff_polarNight_desktop_1440x900.png",
+  "on2": "docs/globe-baseline/b4/ref/bloomOn2_polarNight_desktop_1440x900.png",
+  "off2": "docs/globe-baseline/b4/ref/bloomOff2_polarNight_desktop_1440x900.png",
+  "metrics": {
+    "width": 1440,
+    "height": 900,
+    "peak_px": [
+      610,
+      768
+    ],
+    "mean_excess": 0.003724474925547838,
+    "peak": 0.36213257908821106,
+    "half_width_px": 1.0,
+    "r50_px": 153.7010084547268,
+    "r90_px": 401.8718701277809,
+    "tail30_over_peak": 0.2210662230983348,
+    "tail60_over_peak": 0.14459394306038284,
+    "disc_mean": 0.007543665822595358,
+    "bright_excess": 0.0020967519376426935,
+    "bright_pixels": 51717
+  }
+}

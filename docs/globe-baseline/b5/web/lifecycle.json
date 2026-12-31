@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-12-29T22:26:52.539Z",
+  "loadedMs": 19162,
+  "fpsMode": "probe.frames（SceneView onTick 累计帧数）",
+  "foreground": {
+    "start": 24,
+    "after2000ms": 24,
+    "delta": 0
+  },
+  "background": {
+    "visibility": "hidden",
+    "start": 24,
+    "after2500ms": 24,
+    "delta": 0
+  },
+  "resumed": {
+    "start": 26,
+    "after1500ms": 26,
+    "delta": 0
+  },
+  "pass": false
+}

@@ -1,0 +1,279 @@
+{
+  "generatedAt": "2026-12-31T02:18:30.642Z",
+  "url": "http://127.0.0.1:8765/",
+  "seconds": 5,
+  "profile": null,
+  "scenarios": [
+    "idle",
+    "drag",
+    "wheel"
+  ],
+  "viewports": {
+    "desktop_1440x900@1": {
+      "viewport": {
+        "name": "desktop_1440x900@1",
+        "width": 1440,
+        "height": 900,
+        "dpr": 1,
+        "isMobile": false
+      },
+      "scenarios": {
+        "idle": {
+          "raf": {
+            "count": 301,
+            "avgMs": 16.66702657807309,
+            "p50Ms": 16.664999999999964,
+            "p95Ms": 16.80999999999949,
+            "p99Ms": 17.13000000000011,
+            "maxMs": 17.43499999999949,
+            "over16_7": 77,
+            "over33_3": 0
+          },
+          "memory": {
+            "usedJSHeapSize": 101655366,
+            "totalJSHeapSize": 128574058,
+            "jsHeapSizeLimit": 3807379456
+          },
+          "sceneFrames": 328
+        },
+        "drag": {
+          "raf": {
+            "count": 300,
+            "avgMs": 16.666800000000002,
+            "p50Ms": 16.664999999999054,
+            "p95Ms": 16.80500000000029,
+            "p99Ms": 17.079999999999927,
+            "maxMs": 18.06500000000051,
+            "over16_7": 86,
+            "over33_3": 0
+          },
+          "memory": {
+            "usedJSHeapSize": 97190376,
+            "totalJSHeapSize": 131956652,
+            "jsHeapSizeLimit": 3807379456
+          },
+          "sceneFrames": 329
+        },
+        "wheel": {
+          "raf": {
+            "count": 300,
+            "avgMs": 16.667066666666663,
+            "p50Ms": 16.665000000000873,
+            "p95Ms": 16.79500000000189,
+            "p99Ms": 17.24499999999898,
+            "maxMs": 17.25500000000102,
+            "over16_7": 66,
+            "over33_3": 0
+          },
+          "memory": {
+            "usedJSHeapSize": 108135557,
+            "totalJSHeapSize": 132457361,
+            "jsHeapSizeLimit": 3807379456
+          },
+          "sceneFrames": 329
+        }
+      }
+    },
+    "desktop_1440x900@2": {
+      "viewport": {
+        "name": "desktop_1440x900@2",
+        "width": 1440,
+        "height": 900,
+        "dpr": 2,
+        "isMobile": false
+      },
+      "scenarios": {
+        "idle": {
+          "raf": {
+            "count": 300,
+            "avgMs": 16.666800000000002,
+            "p50Ms": 16.67000000000189,
+            "p95Ms": 16.825000000000728,
+            "p99Ms": 17.125,
+            "maxMs": 17.364999999997963,
+            "over16_7": 84,
+            "over33_3": 0
+          },
+          "memory": {
+            "usedJSHeapSize": 112973145,
+            "totalJSHeapSize": 132932881,
+            "jsHeapSizeLimit": 3807379456
+          },
+          "sceneFrames": 326
+        },
+        "drag": {
+          "raf": {
+            "count": 300,
+            "avgMs": 16.666816666666673,
+            "p50Ms": 16.665000000000873,
+            "p95Ms": 16.799999999999272,
+            "p99Ms": 17.159999999999854,
+            "maxMs": 17.31499999999869,
+            "over16_7": 78,
+            "over33_3": 0
+          },
+          "memory": {
+            "usedJSHeapSize": 106520633,
+            "totalJSHeapSize": 159382081,
+            "jsHeapSizeLimit": 3807379456
+          },
+          "sceneFrames": 327
+        },
+        "wheel": {
+          "raf": {
+            "count": 300,
+            "avgMs": 16.66693333333334,
+            "p50Ms": 16.665000000000873,
+            "p95Ms": 16.790000000000873,
+            "p99Ms": 17.19499999999971,
+            "maxMs": 17.43499999999767,
+            "over16_7": 64,
+            "over33_3": 0
+          },
+          "memory": {
+            "usedJSHeapSize": 112279349,
+            "totalJSHeapSize": 162481505,
+            "jsHeapSizeLimit": 3807379456
+          },
+          "sceneFrames": 327
+        }
+      }
+    },
+    "desktop_1920x1080@1.5": {
+      "viewport": {
+        "name": "desktop_1920x1080@1.5",
+        "width": 1920,
+        "height": 1080,
+        "dpr": 1.5,
+        "isMobile": false
+      },
+      "scenarios": {
+        "idle": {
+          "raf": {
+            "count": 300,
+            "avgMs": 16.721466666666675,
+            "p50Ms": 16.665000000000873,
+            "p95Ms": 16.889999999999418,
+            "p99Ms": 17.290000000000873,
+            "maxMs": 33.86499999999796,
+            "over16_7": 104,
+            "over33_3": 1
+          },
+          "memory": {
+            "usedJSHeapSize": 98685343,
+            "totalJSHeapSize": 162573923,
+            "jsHeapSizeLimit": 3807379456
+          },
+          "sceneFrames": 324
+        },
+        "drag": {
+          "raf": {
+            "count": 300,
+            "avgMs": 16.667083333333334,
+            "p50Ms": 16.665000000000873,
+            "p95Ms": 16.880000000004657,
+            "p99Ms": 17.174999999995634,
+            "maxMs": 17.205000000001746,
+            "over16_7": 93,
+            "over33_3": 0
+          },
+          "memory": {
+            "usedJSHeapSize": 104284589,
+            "totalJSHeapSize": 162856697,
+            "jsHeapSizeLimit": 3807379456
+          },
+          "sceneFrames": 327
+        },
+        "wheel": {
+          "raf": {
+            "count": 299,
+            "avgMs": 16.722257525083595,
+            "p50Ms": 16.665000000000873,
+            "p95Ms": 17.020000000004075,
+            "p99Ms": 17.4800000000032,
+            "maxMs": 33.69499999999971,
+            "over16_7": 98,
+            "over33_3": 1
+          },
+          "memory": {
+            "usedJSHeapSize": 107859566,
+            "totalJSHeapSize": 163065278,
+            "jsHeapSizeLimit": 3807379456
+          },
+          "sceneFrames": 326
+        }
+      }
+    },
+    "mobile_390x844@3": {
+      "viewport": {
+        "name": "mobile_390x844@3",
+        "width": 390,
+        "height": 844,
+        "dpr": 3,
+        "isMobile": true
+      },
+      "scenarios": {
+        "idle": {
+          "raf": {
+            "count": 300,
+            "avgMs": 16.66606666666667,
+            "p50Ms": 16.664999999999964,
+            "p95Ms": 16.88500000000022,
+            "p99Ms": 16.970000000000255,
+            "maxMs": 17.015000000000327,
+            "over16_7": 99,
+            "over33_3": 0
+          },
+          "memory": {
+            "usedJSHeapSize": 112810710,
+            "totalJSHeapSize": 186550914,
+            "jsHeapSizeLimit": 3807379456
+          },
+          "sceneFrames": 326
+        },
+        "drag": {
+          "raf": {
+            "count": 295,
+            "avgMs": 17.005474576271187,
+            "p50Ms": 16.664999999999054,
+            "p95Ms": 16.965000000000146,
+            "p99Ms": 33.43999999999869,
+            "maxMs": 33.539999999999054,
+            "over16_7": 94,
+            "over33_3": 3
+          },
+          "memory": {
+            "usedJSHeapSize": 111762047,
+            "totalJSHeapSize": 186785035,
+            "jsHeapSizeLimit": 3807379456
+          },
+          "sceneFrames": 322
+        },
+        "wheel": {
+          "raf": {
+            "count": 300,
+            "avgMs": 16.666983333333338,
+            "p50Ms": 16.665000000000873,
+            "p95Ms": 16.904999999998836,
+            "p99Ms": 17.034999999999854,
+            "maxMs": 17.18999999999869,
+            "over16_7": 90,
+            "over33_3": 0
+          },
+          "memory": {
+            "usedJSHeapSize": 121394484,
+            "totalJSHeapSize": 187021808,
+            "jsHeapSizeLimit": 3807379456
+          },
+          "sceneFrames": 327
+        }
+      }
+    }
+  },
+  "info": {
+    "webgl2": true,
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "hardwareConcurrency": 8
+  }
+}

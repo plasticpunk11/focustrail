@@ -1,0 +1,19 @@
+{
+  "generatedAt": "2026-12-29T19:18:58.046Z",
+  "url": "http://127.0.0.1:8899/",
+  "warmup": false,
+  "profile": "D:/Temp/globe-chrome-profile",
+  "viewportReloads": 0,
+  "loadMs": 2610,
+  "captureMs": 659,
+  "frames": [
+    {
+      "frame": "meteorQa_desktop_1440x900.png",
+      "kind": "preset",
+      "state": "meteorQa",
+      "viewport": "desktop_1440x900",
+      "ms": 659,
+      "bytes": 182055
+    }
+  ]
+}

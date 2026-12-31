@@ -1,0 +1,149 @@
+{
+  "generatedAt": "2026-12-30T17:53:46.813Z",
+  "url": "http://127.0.0.1:8899/",
+  "seconds": 5,
+  "profile": "D:/Temp/globe-chrome-profile",
+  "scenarios": [
+    "idle",
+    "drag",
+    "wheel"
+  ],
+  "viewports": {
+    "desktop_1440x900@1": {
+      "viewport": {
+        "name": "desktop_1440x900@1",
+        "width": 1440,
+        "height": 900,
+        "dpr": 1,
+        "isMobile": false
+      },
+      "scenarios": {
+        "idle": {
+          "raf": {
+            "count": 279,
+            "avgMs": 17.98351254480287,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.29999999999927,
+            "p99Ms": 33.5,
+            "maxMs": 33.69999999999891,
+            "over16_7": 95,
+            "over33_3": 13
+          },
+          "memory": {
+            "usedJSHeapSize": 95169525,
+            "totalJSHeapSize": 132255781,
+            "jsHeapSizeLimit": 3807379456
+          },
+          "sceneFrames": 302
+        },
+        "drag": {
+          "raf": {
+            "count": 269,
+            "avgMs": 18.64981412639405,
+            "p50Ms": 16.69999999999891,
+            "p95Ms": 33.30000000000109,
+            "p99Ms": 33.5,
+            "maxMs": 33.70000000000073,
+            "over16_7": 134,
+            "over33_3": 18
+          },
+          "memory": {
+            "usedJSHeapSize": 110798059,
+            "totalJSHeapSize": 134109483,
+            "jsHeapSizeLimit": 3807379456
+          },
+          "sceneFrames": 294
+        },
+        "wheel": {
+          "raf": {
+            "count": 287,
+            "avgMs": 17.36376306620209,
+            "p50Ms": 16.69999999999891,
+            "p95Ms": 17.100000000000364,
+            "p99Ms": 33.5,
+            "maxMs": 33.60000000000218,
+            "over16_7": 140,
+            "over33_3": 7
+          },
+          "memory": {
+            "usedJSHeapSize": 107539192,
+            "totalJSHeapSize": 134550480,
+            "jsHeapSizeLimit": 3807379456
+          },
+          "sceneFrames": 314
+        }
+      }
+    },
+    "desktop_1440x900@2": {
+      "viewport": {
+        "name": "desktop_1440x900@2",
+        "width": 1440,
+        "height": 900,
+        "dpr": 2,
+        "isMobile": false
+      },
+      "scenarios": {
+        "idle": {
+          "raf": {
+            "count": 280,
+            "avgMs": 17.855357142857144,
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 33.29999999999927,
+            "p99Ms": 33.599999999998545,
+            "maxMs": 33.79999999999927,
+            "over16_7": 132,
+            "over33_3": 13
+          },
+          "memory": {
+            "usedJSHeapSize": 112362000,
+            "totalJSHeapSize": 135014812,
+            "jsHeapSizeLimit": 3807379456
+          },
+          "sceneFrames": 303
+        },
+        "drag": {
+          "raf": {
+            "count": 283,
+            "avgMs": 17.669257950530028,
+            "p50Ms": 16.700000000000728,
+            "p95Ms": 33,
+            "p99Ms": 33.70000000000073,
+            "maxMs": 33.79999999999927,
+            "over16_7": 147,
+            "over33_3": 6
+          },
+          "memory": {
+            "usedJSHeapSize": 115259568,
+            "totalJSHeapSize": 135789984,
+            "jsHeapSizeLimit": 3807379456
+          },
+          "sceneFrames": 308
+        },
+        "wheel": {
+          "raf": {
+            "count": 290,
+            "avgMs": 17.24172413793103,
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 17.099999999998545,
+            "p99Ms": 33.5,
+            "maxMs": 33.5,
+            "over16_7": 110,
+            "over33_3": 7
+          },
+          "memory": {
+            "usedJSHeapSize": 107239916,
+            "totalJSHeapSize": 135918880,
+            "jsHeapSizeLimit": 3807379456
+          },
+          "sceneFrames": 317
+        }
+      }
+    }
+  },
+  "info": {
+    "webgl2": true,
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "hardwareConcurrency": 8
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "on": "docs/globe-baseline/b6/cur/polarNight_desktop_1440x900.png",
+  "off": "docs/globe-baseline/b6/cur/polarNight_desktop_1440x900_nobloom.png",
+  "on2": null,
+  "off2": null,
+  "metrics": {
+    "width": 1440,
+    "height": 900,
+    "peak_px": [
+      792,
+      881
+    ],
+    "mean_excess": 2.0292271074140444e-05,
+    "peak": 0.07395922392606735,
+    "half_width_px": 1.0,
+    "r50_px": 758.330402924741,
+    "r90_px": 856.5891664035917,
+    "tail30_over_peak": 0.00042112196117877865,
+    "tail60_over_peak": 0.0004396171161413496,
+    "disc_mean": 2.4585388018749654e-05,
+    "bright_excess": 5.2117113227723166e-05,
+    "bright_pixels": 30898
+  }
+}

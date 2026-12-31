@@ -1,0 +1,179 @@
+{
+  "generatedAt": "2026-12-30T17:56:10.680Z",
+  "url": "http://127.0.0.1:8899/",
+  "query": "lat=26&lon=74&dist=3.68&sun=34&sunLat=16&lighting=fusion&clouds=1&aurora=1&rings=1&borders=1&labels=1&bloom=1&stars=1&meteors=1&dust=1&space=1",
+  "seconds": 8,
+  "profile": "D:/Temp/globe-chrome-profile",
+  "viewports": {
+    "desktop_1440x900": {
+      "viewport": {
+        "tag": "desktop_1440x900",
+        "width": 1440,
+        "height": 900,
+        "isMobile": false
+      },
+      "readyMs": 2082,
+      "firstFrameMs": 1260,
+      "info": {
+        "webgl2": true,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "devicePixelRatio": 1,
+        "canvas": [],
+        "resources": {
+          "count": 80,
+          "transferBytes": 12600,
+          "decodedBytes": 68534296,
+          "byType": {
+            "js": 600,
+            "json": 4800,
+            "wasm": 0,
+            "png": 0,
+            "otf": 0,
+            "ttf": 0,
+            "woff2": 0,
+            "bin": 0,
+            "other": 7200,
+            "fstex": 0
+          },
+          "largest": [
+            {
+              "name": "127.0.0.1:8899/flutter_bootstrap.js",
+              "transfer": 300
+            },
+            {
+              "name": "127.0.0.1:8899/main.dart.js",
+              "transfer": 300
+            },
+            {
+              "name": "assets/FontManifest.json",
+              "transfer": 300
+            },
+            {
+              "name": "assets/AssetManifest.bin.json",
+              "transfer": 300
+            },
+            {
+              "name": "flutter_scene_generated/manifest.json",
+              "transfer": 300
+            },
+            {
+              "name": "flutter_scene_generated/manifest.json",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/shaderbundle.base.783fa99e.shaderbundle",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/material.materials.ede3ce21.index.json",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/material.physical.52ae8481.index.json",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/material.materials.ede3ce21.shaderbundle",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/material.materials.ede3ce21.shaderbundle",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/material.materials.ede3ce21.shaderbundle",
+              "transfer": 300
+            }
+          ]
+        }
+      },
+      "variants": {
+        "default": {
+          "raf": {
+            "count": 444,
+            "avgMs": 18.01846846846847,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.30000000000018,
+            "p99Ms": 33.5,
+            "maxMs": 50.19999999999982,
+            "over16_7": 176,
+            "over33_3": 25
+          },
+          "memory": {
+            "usedJSHeapSize": 99259319,
+            "totalJSHeapSize": 134628247,
+            "jsHeapSizeLimit": 3807379456
+          }
+        },
+        "noClouds": {
+          "raf": {
+            "count": 479,
+            "avgMs": 16.701670146137783,
+            "p50Ms": 16.69999999999891,
+            "p95Ms": 16.899999999999636,
+            "p99Ms": 17.099999999998545,
+            "maxMs": 33.600000000000364,
+            "over16_7": 214,
+            "over33_3": 1
+          },
+          "memory": {
+            "usedJSHeapSize": 101154283,
+            "totalJSHeapSize": 134632919,
+            "jsHeapSizeLimit": 3807379456
+          }
+        },
+        "noAurora": {
+          "raf": {
+            "count": 466,
+            "avgMs": 17.167381974248926,
+            "p50Ms": 16.700000000000728,
+            "p95Ms": 17,
+            "p99Ms": 33.400000000001455,
+            "maxMs": 33.5,
+            "over16_7": 251,
+            "over33_3": 8
+          },
+          "memory": {
+            "usedJSHeapSize": 108825679,
+            "totalJSHeapSize": 135441559,
+            "jsHeapSizeLimit": 3807379456
+          }
+        },
+        "noSpace": {
+          "raf": {
+            "count": 480,
+            "avgMs": 16.701666666666657,
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 16.900000000001455,
+            "p99Ms": 17.10000000000582,
+            "maxMs": 33.30000000000291,
+            "over16_7": 167,
+            "over33_3": 1
+          },
+          "memory": {
+            "usedJSHeapSize": 103953079,
+            "totalJSHeapSize": 135714775,
+            "jsHeapSizeLimit": 3807379456
+          }
+        },
+        "noBloom": {
+          "raf": {
+            "count": 466,
+            "avgMs": 17.167596566523603,
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 16.900000000001455,
+            "p99Ms": 33.400000000001455,
+            "maxMs": 33.700000000004366,
+            "over16_7": 172,
+            "over33_3": 10
+          },
+          "memory": {
+            "usedJSHeapSize": 109105495,
+            "totalJSHeapSize": 135991735,
+            "jsHeapSizeLimit": 3807379456
+          }
+        }
+      }
+    }
+  }
+}

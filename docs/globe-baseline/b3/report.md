@@ -1,7 +1,7 @@
 # B3 报告：行星带 / 尘粒 / 星场 / 流星 / 国界
 
 > 计划：`docs/explore-globe-visual-parity-and-performance-plan.md` §3 B3。
-> 日期：2026-12-29/30。状态：**B3 部分完成（星场/行星带/引导线/国界/流星已实现并对拍；尘粒未出图，见 §5）**。
+> 日期：2026-12-29/30。状态：**B3 完成**（尘粒改为实例化四边形 + 顶点广告牌后出像素；环补 `render_order: 4`；流星补 QA 位姿与帧；国界亮度仍差约 11%，留 B4/B6）。
 > 环境：Windows 11 x64，Chrome headless（ANGLE / AMD Radeon Vega 8，D3D11），Flutter 3.47.9，`flutter_scene 0.25.1`，CanvasKit，2K 纹理档。
 > Android/iOS 无真机，**未验证**。
 
@@ -34,14 +34,14 @@
 | 星场图元 | `THREE.Points` + `gl_PointSize = aSize * min(dpr,2)`，`gl_PointCoord` 圆形遮罩 | 实例化朝相机四边形，`pixel_scale` 把 px 换算成世界尺寸 | **图元不同**，尺寸语义等价；亚像素差异见 §4.1 |
 | 星场尺寸分布 | hero 8.5–16；银道 0.7–3.0；普通 0.8–3.9 | `starfield.json` 同种子重烘（0.7–15.9，hero 最后 65 颗） | 一致 |
 | 星场颜色/闪烁 | 5 色温表 + `vAlpha = mix(0.36,0.85,spike) + …sin(time*speed+phase)` | 同公式，色温来自 `bake_globe_starfield.py` 同种子 | 一致 |
-| 尘粒图元 | `THREE.Points`，`gl_PointSize = aSize * dpr * 4.6 / depth` | `BillboardGeometry`（顶点四边形 + 实例中心/尺寸/颜色） | **未出图**，见 §5 |
+| 尘粒图元 | `THREE.Points`，`gl_PointSize = aSize * dpr * 4.6 / depth` | 实例化四边形 + `dust.fmat` 顶点广告牌（`instance_center/size`），像素尺寸按 `max(aSize*4.6/depth,1)` | 已出图（1113 px 差异，见 §3.1） |
 | 尘粒分布 | 720 颗，半径 1.24–1.66，Cassini 空隙重采样，height ±(0.012+0.022t)·0.6，size 0.72+rand^4.2·1.85 | 同种子同公式（`_DustSeed`） | 参数一致 |
-| 尘粒着色 | 开普勒 `omega=0.032/r^1.5`、本影/半影、闪烁、`alpha 0.26` | 同公式（闪烁相位走顶点色，见 §3） | 着色一致，绘制未生效 |
-| 行星环 | `RingGeometry(1.24,1.62,240,2)`，三段高斯 + 细grain + glint + 本影，`opacity 0.22`，`renderOrder 4` | 同网格/同 shader 公式，`render_order` 未显式设置（默认） | 亮度已对齐（§3），render order 待补 |
+| 尘粒着色 | 开普勒 `omega=0.032/r^1.5`、本影/半影、闪烁、`alpha 0.26` | 同公式（闪烁相位走顶点色） | 一致 |
+| 行星环 | `RingGeometry(1.24,1.62,240,2)`，三段高斯 + 细grain + glint + 本影，`opacity 0.22`，`renderOrder 4` | 同网格/同 shader 公式，`render_order: 4` | 亮度与顺序均对齐 |
 | 引导线 | 3 条 hairline，`renderOrder 4` | 同参数，`render_order 4` | 一致 |
-| 流星 | `createMeteorSystem(4)`，位置半径 ~30，`renderOrder` 默认 | 同预设/同 shader/同 `quaternion.setFromUnitVectors` | 实现一致；视锥覆盖率 0（§3.4） |
+| 流星 | `createMeteorSystem(4)`，位置半径 ~30，`renderOrder` 默认 | 同预设/同 shader/同 `quaternion.setFromUnitVectors` | 实现一致；QA 位姿可见（§3.4） |
 | 国界 | `THREE.LineSegments`，1px 硬件线，#fff 0.32 / #dff2ff 0.14 | `LineSegmentsGeometry` 带宽四边形，#fff 0.30 / #dff2ff 0.14，宽 0.0022/0.0018 | 已按参考口径收敛 |
-| 渲染顺序 | 星云 → 远半环 → 地球 → 外晕 → 极光 → 近半环 → 尘粒/轨道 → 暗角 | 外大气 0 / 云 2 / 国界 3 / 内大气 3 / 极光 4 / 环+引导+尘粒 4 | 基本一致；环缺 `render_order` |
+| 渲染顺序 | 星云 → 远半环 → 地球 → 外晕 → 极光 → 近半环 → 尘粒/轨道 → 暗角 | 外大气 0 / 云 2 / 国界 3 / 内大气 3 / 极光 4 / 环+引导+尘粒 4 | 一致 |
 
 ## 3. 像素确认（实测）
 
@@ -54,7 +54,9 @@
 | 行星环 rings | 96 910 | 正常 |
 | 国界/海岸 borders | 62 927 | 正常 |
 | 星场 stars | 302（近景天空占比小） | 正常（默认视角 1 608） |
-| 尘粒 dust | **0** | **未出图** |
+| 尘粒 dust（`dustQa` 默认视角，仅地球+尘粒） | **1 113**（bbox 184,221–1317,831） | 已出图（原 0） |
+
+> 收口复测：`dustQa` 下 `dust=1/0` 差异 1113 px、最大差分 168；`meteorQa` 下 `meteors=1/0` 差异 115 px（见 §3.4）。
 
 ### 3.2 行星环亮度与参考一致
 
@@ -80,6 +82,8 @@
 ### 3.4 流星：实现正确，但在 6 组预设视锥内不可见
 
 按参考世界坐标 + 默认相机（fov 40°、dist 3.68/3.05/2.38）逐时间步计算，4 条流星在整个周期内与视轴夹角全部 >32°，即 **6 组预设中任何时刻都不在画面内**；参考项目在同参数下同样不可见（同一套坐标与相机）。因此「流星不可见」不是本实现缺陷，QA 需要专用相机位姿另外出帧。
+
+QA 位姿（`meteorQa`，`tools/globe-presets.mjs`）：相机放在流星 #0 对侧、距轴 17°、`dist=6.2`（产品上限），`lat=-7.7506, lon=278.1629`，`time=10.518`（u≈0.45，`env²≈0.99`）。实测 `meteors=1` 与 `meteors=0` 差异 **115 px**、最大差分 215、bbox 447,274–504,302，整帧可见一条斜向细拖尾（宽约 1 px，与参考四边形 0.032 宽一致）。
 
 ### 3.5 全圆盘原始指标（未做 ROI 掩码，仅供参考）
 
@@ -127,24 +131,27 @@
 
 两次都导致整场景加载失败（首帧永不到来）。已修，并把“材质参数名必须与 `.fmat` 声明一致”记为后续改材质的检查项。
 
-## 5. 未完成项（B3 收口前必须处理）
+## 5. B3 收口结果
 
-| 项 | 现状 | 下一步 |
-|---|---|---|
-| 尘粒不出图 | `BillboardGeometry` 路径同样 0 像素（组件已挂载、720 实例、材质参数齐备、无报错） | 用「预烘 720 个小面片 `Mesh` + 顶点色」绕开 scene3d 的点/实例图元路径（行星环的 `Mesh` 路径已证实可绘制）；或在 `FLUTTER_SCENE_PROFILE` 下比对 draw call 定位 |
-| 流星无 QA 帧 | 6 组预设视锥覆盖率 0（参考同样） | 增加专用 QA 相机位姿（朝流星方向），补 1 帧验证形态 |
-| 行星环 `render_order` | 未显式声明（默认） | 与参考 `renderOrder 4` 对齐，避免与极光/引导线的绘制顺序竞争 |
-| 冷启动首帧 105s | 每次新 Chrome 进程约 100–115s 才出首帧（profile 目录不缓存）；同进程第二页 1.6–3.4s | B6：定位 shader 编译/CanvasKit 初始化；当前用预热页吸收 |
-| 国界仍亮 11% | 带宽四边形 vs 1px 硬件线 | B4/B6 视觉微调；或改用 `LineSegmentsGeometry` 宽度 = 1px 等效 |
+| 项 | 结果 |
+|---|---|
+| 尘粒不出图 | **已修**：改用星场同款 `InstancedMesh` + `dust.fmat` 的 `instance_attributes`（`center`/`size`）+ 顶点阶段相机广告牌；`pixel_scale` 由 `setViewport` 同步给 dust。`dustQa` 开关差异 1113 px，720 实例正常绘制 |
+| 流星无 QA 帧 | **已补**：新增 `meteorQa` 预设（见 §3.4）；开关差异 115 px，形态为细长拖尾。6 组产品预设中仍不可见（与参考一致） |
+| 行星环 `render_order` | **已补**：`ring.fmat` 声明 `render_order: 4`；L0 契约测试断言环=4、国界=3 |
+| 冷启动首帧 | V0 已定位：资源/场景构建 <1 s，全场景首帧 91.6–104.2 s 在管线编译；`dustQa`/`meteorQa` 只开少量层，持久 profile 下首帧约 1.3–1.6 s。B6 再攻编译 |
+| 国界仍亮 11% | **未改**：带宽四边形 vs 1px 硬件线，留 B4/B6 视觉微调或改 1px 等效 |
 
 ## 6. 性能与耗时（本批）
 
 | 项 | 数值 |
 |---|---|
 | Web release 构建 | 157–248s（4 次） |
+| 收口构建（含尘粒新路径） | 182.7s |
 | 预热页首帧（新 Chrome 进程） | 105 244 / 111 503 / 115 348 ms |
 | 同进程第二页加载 → 首帧 | 3 419 ms → 1 629–2 294 ms |
 | 32 帧批量截图（2 视口 × 6 预设 + 16 张逐层帧） | 32.8s |
+| `dustQa` 首帧（全新临时 profile / 持久 profile） | 12 577 ms / 1 592 ms；3 帧截图约 3.0s |
+| `meteorQa` 首帧/1 帧截图（持久 profile） | 1 272–1 579 ms / 0.6s |
 | 帧时间 | 本批未重测（B2 桌面 rAF avg 17.36ms / 移动视口 p95 16.76ms）；B3 新增环/星/国界线均为单 draw call，待 B4 一并复测 |
 
 ## 7. 复现命令
@@ -170,13 +177,26 @@ node tools/globe_compare_metrics.mjs --ref docs/globe-baseline/b0/ref/default_de
   --cur docs/globe-baseline/b3/cur/default_desktop_1440x900.png \
   --viewport desktop --state default --dist 3.68 \
   --json-out docs/globe-baseline/b3/metrics/default_desktop.json
+
+# B3 收口：尘粒 A/B（只开地球+尘粒）
+node tools/capture-globe-batch.mjs --url http://127.0.0.1:8899/ \
+  --out docs/globe-baseline/b3/cur --states dustQa \
+  --viewports desktop_1440x900 --diag-state dustQa --diag-layers dust \
+  --no-warmup --profile D:/Temp/globe-chrome-profile
+
+# B3 收口：流星 QA（只开地球+流星）
+node tools/capture-globe-batch.mjs --url http://127.0.0.1:8899/ \
+  --out docs/globe-baseline/b3/cur --states meteorQa \
+  --viewports desktop_1440x900 --diag-state meteorQa --diag-layers meteors \
+  --meteor-time 10.518 --no-warmup --profile D:/Temp/globe-chrome-profile
 ```
 
 ## 8. 验证
 
-- `flutter analyze lib/features/explore/globe lib/dev/globe_scene_poc_main.dart test/features/explore/globe_b3_layers_test.dart`：0 issue。
-- `flutter test test/features/explore/globe_b3_layers_test.dart`：5/5 通过。
+- `flutter analyze lib/features/explore/globe test/features/explore/globe_parity_contract_test.dart`：0 issue。
+- `flutter test test/features/explore/globe_parity_contract_test.dart test/features/explore/globe_b3_layers_test.dart test/features/explore/globe_camera_test.dart test/features/explore/globe_borders_test.dart`：19/19 通过。
 - `node --check tools/capture-globe-batch.mjs`：通过。
 - 12 帧全部非空（295 KB–1.05 MB），`[globe-timing] ready:true` 正常，无黑屏（预热后）。
+- 收口帧：`dustQa` 开关差异 1113 px；`meteorQa` 开关差异 115 px；环 `render_order=4` 契约通过。
 - 全量 `--skip-builds`/golden 交给 GitHub Actions（本机低内存）。
 - Android/iOS 未验证。

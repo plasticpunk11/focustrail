@@ -9,10 +9,12 @@
 |---|---|---|---|
 | `earth_day_4k.webp` / `earth_day_2k.webp` | 地球昼面纹理（高/中档） | Natural Earth II Shaded Relief（z4 瓦片拼接重投影） | CC0（Natural Earth） |
 | `earth_night_4k.jpg` / `earth_night_2k.jpg` | 夜面灯光纹理 | NASA Black Marble（经 three-globe 示例包分发） | NASA 公共领域 |
-| `earth_dark_2k.jpg` | 暗色底图 | NASA Dark Earth（经 three-globe 示例包分发） | NASA 公共领域 |
-| `earth_normal_2k.png` | 法线/地形 | 由 NASA `earth-topology.png` 离线计算 | NASA 公共领域 |
-| `earth_data_2k.png` | 数据贴图（水陆/地形） | 由 NASA `earth-topology.png` + `earth-water.png` 离线计算 | NASA 公共领域 |
+| `earth_dark_2k.jpg` / `earth_dark_1k.jpg` | 暗色底图（高/中低档） | NASA Dark Earth（经 three-globe 示例包分发）；1K 由 2K 降采样 | NASA 公共领域 |
+| `earth_normal_2k.png` / `earth_normal_1k.png` | 法线/地形（高/中低档） | 由 NASA `earth-topology.png` 离线计算；1K 由 2K 降采样并重归一化 | NASA 公共领域 |
+| `earth_data_2k.png` / `earth_data_1k.png` | 数据贴图（水陆/地形，高/中低档） | 由 NASA `earth-topology.png` + `earth-water.png` 离线计算；1K 由 2K 降采样 | NASA 公共领域 |
 | `cloud_2k.png` | 云层 | 本项目离线烘焙（`tools/bake_globe_cloud.py`） | 本项目自有 |
+| `cloud_field_2k.png` | 云层查表（性能计划 2.2；R=cumulus / G=cirrus，2048×1024，线性数据，约 403 KB） | 本项目离线烘焙（`tools/bake_globe_cloud_field.py`，复算 `cloud.fmat`/`earth.fmat` 原程序化噪声） | 本项目自有 |
+| `space_field_1k.png` | 深空静态色场（性能计划 2.1；星云带 + 银河 + 核球，1024×512，sRGB 编码的线性色 ×16，约 180 KB） | 本项目离线烘焙（`tools/bake_globe_space_field.py`，复算 `space.fmat` 原程序化噪声，太阳项仍动态） | 本项目自有 |
 | `noise_1k.png` | 噪声 | 本项目离线烘焙 | 本项目自有 |
 | `starfield.json` | 星场（4200 星） | 本项目离线烘焙（`tools/bake_globe_starfield.py`） | 本项目自有 |
 | `star_atlas.png` / `star_atlas.json` | 星点图集 | 本项目离线烘焙（`focustrail_flutter/tools/bake_globe_stars.py`） | 本项目自有 |
@@ -22,7 +24,8 @@
 ## 2. 纹理分档与内存
 
 - 高/中/低档位按设备选择（见 `lib/features/explore/globe/` 与 `docs/architecture.md`）；审计实测 high ≈ 105 MiB / medium ≈ 33 MiB / low ≈ 10 MiB。
-- 4K 纹理仅高档加载；中低档使用 2K 版本。
+- 4K day/night 仅高档加载；中低档使用 2K day/night。B6 起辅助贴图（normal/data/dark）中低档改取 1K，中等档首屏少传约 1.1 MB。
+- B6 起 Web 自动分档封顶 medium（桌面浏览器也不再因 1440×900 自动升 high），原生桌面仍可走 high；显式 `tier` 覆盖不受影响。
 
 ## 3. 烘焙与校验
 
@@ -31,7 +34,10 @@
 python tools/bake_globe_assets.py
 python tools/bake_globe_borders.py
 python tools/bake_globe_cloud.py
+python tools/bake_globe_cloud_field.py
+python tools/bake_globe_space_field.py
 python tools/bake_globe_starfield.py
+python tools/downsample_globe_aux.py
 node tools/export_cinematic_globe.mjs
 ```
 

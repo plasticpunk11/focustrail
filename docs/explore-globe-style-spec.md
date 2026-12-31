@@ -244,3 +244,22 @@
 - 平面替身（过渡期）或未来平面样张与球面摆在一起不违和；交接不被察觉为两套风格硬切。
 
 > AI生成
+
+---
+
+## 8. 性能计划的视觉近似项（cinematic 3D 地球，2026-12-31）
+
+> 适用于 `flutter_scene` 写实地球（`lib/features/explore/globe/`）；水彩插画地球不在本节范围。
+> 来源：[explore-globe-performance-first-principles-plan.md](explore-globe-performance-first-principles-plan.md) §12.5/§12.6/§12.9，
+> 数据：[globe-baseline/b7/report.md](globe-baseline/b7/report.md) §9–§11。原则：**最终像素等价**，近似项逐层给出 A/B 证据且可开关回退。
+
+| 近似项 | 做法 | 视觉证据（同构建 A/B） | 回退开关 |
+|---|---|---|---|
+| 云层查表（2.2） | `cloud.fmat` / `earth.fmat` 的 `sampleClouds`/`sampleCirrus` 离线烘成 `cloud_field_2k.png`（R=cumulus / G=cirrus），地球云影与云层共用同一张图 | 整帧 mean\|Δ\| 0.065/255（default），变化像素 6.67%，差分只剩云边界细线；polarNight 变化 0.55%、max 24；离线 2 万方向 \|Δ\| mean 0.00016 / p95 0.00112（cumulus） | `EXPLORE_GLOBE_CLOUD_MAP=false`（POC `?cloudmap=0`） |
+| 深空烘焙（2.1） | 静态星云/银河/核球烘成 `space_field_1k.png`（sRGB×16），太阳日冕/圆盘仍解析叠加 | 整帧 mean\|Δ\| 0.060–0.092/255（default/sunrise/polarNight），>1/255 像素 0.019–0.313%，max 22–45（零散单像素）；离线 \|Δ\| mean 0.000027 / max 0.000463 | `EXPLORE_GLOBE_SPACE_MAP=false`（POC `?spacemap=0`） |
+| 早 Z 排序（2.3） | `space.fmat` `render_order: 1`，地球先画写深度、深空被 early-Z 剔除 | 无视觉变化（同参数渲染，只改绘制顺序）；DPR2 程序化路径 p95 50.7→67.7 实证顺序生效 | 无（材质 `render_order`） |
+| 呈现路径（2.5） | Web 默认 `ScenePresentation.domCanvas` | 同参数截图/对拍与 `flutterCanvas` 无可见差（B6 实测 0.3 ms/帧） | `EXPLORE_GLOBE_PRESENTATION=flutter` |
+| 像素预算 / 交互期比例（3.1/3.2） | 3D 内部渲染目标按 `min(1, sqrt(2.6 MP / physicalPixels))` 缩放；交互期 ×0.75、停手 200 ms 恢复 | DPR1 恒为 1.0（无变化）；DPR2/1.5/4K 超预算才轻微降采样，松手恢复稳态；标签/Pin 仍按设备 DPR 绘制 | `EXPLORE_GLOBE_PIXEL_BUDGET=0`、`EXPLORE_GLOBE_INTERACTION_SCALE=false` |
+| 自适应质量（3.3） | 滑动窗口帧时间迟滞降级：FXAA → renderScale → 非核心层 → low 纹理档 → 2D | 极端设备兜底；**已知问题**：真实壳层 DPR1/DPR2 会误触发并降到 low 档/2D（见 b7/report.md §11.3），当前建议关闭或等下一批修复 | `EXPLORE_GLOBE_ADAPTIVE_QUALITY=false` |
+
+- 里程碑 12 帧 + 逐层 A/B + 10 秒序列复跑（Phase 4）无视觉回归：vs B6（性能计划前）default mean\|Δ\| 0.136/255、polarNight 0.065/255。

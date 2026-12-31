@@ -107,7 +107,7 @@ graph TD
 
 已知债务（详见审计报告 §3.2 / §6；排期见 [execution-plan-phase3.md](execution-plan-phase3.md)）：
 - 已收口（B4）：`core→domain = 0`，`domain→core = 1`（`AppLocalePref`）；`tool/core_domain_allowlist.txt` 已删除（见 [ADR-0005](decisions/0005-core-domain-layer-migration.md)）。
-- 已收口（B3）：`data/providers.dart ↔ derived_providers.dart` 循环已通过 `providers_platform.dart` 拆分消除；`main.dart` 只 import `app/`（globe POC 移至 `lib/dev/globe_poc_main.dart`，音频预热移至 `app/bootstrap.dart`）。
+- 已收口（B3）：`data/providers.dart ↔ derived_providers.dart` 循环已通过 `providers_platform.dart` 拆分消除；`main.dart` 只 import `app/`（globe POC 入口在 `lib/dev/globe_scene_poc_main.dart`，音频预热移至 `app/bootstrap.dart`）。
 
 ## 5. 启动、主链路与数据流
 

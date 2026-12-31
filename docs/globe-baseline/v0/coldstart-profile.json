@@ -1,0 +1,76 @@
+{
+  "generatedAt": "2026-12-29T18:44:20.986Z",
+  "url": "http://127.0.0.1:8899/",
+  "runs": [
+    {
+      "run": 1,
+      "profile": "D:/Temp/globe-cold-profile",
+      "wallMs": 95795,
+      "error": null,
+      "stages": {
+        "nav-to-main": {
+          "ms": 2360
+        },
+        "static-resources": {
+          "ms": 154,
+          "totalMs": 239
+        },
+        "materials": {
+          "ms": 532,
+          "totalMs": 617
+        },
+        "assets": {
+          "ms": 533,
+          "totalMs": 618
+        },
+        "vignette": {
+          "ms": 843,
+          "totalMs": 927
+        },
+        "scene-build": {
+          "ms": 845,
+          "totalMs": 929
+        },
+        "first-frame": {
+          "ms": 91577,
+          "at": 1798569761811
+        }
+      }
+    },
+    {
+      "run": 2,
+      "profile": "D:/Temp/globe-cold-profile",
+      "wallMs": 98423,
+      "error": null,
+      "stages": {
+        "nav-to-main": {
+          "ms": 1719
+        },
+        "static-resources": {
+          "ms": 131,
+          "totalMs": 202
+        },
+        "materials": {
+          "ms": 435,
+          "totalMs": 507
+        },
+        "assets": {
+          "ms": 438,
+          "totalMs": 509
+        },
+        "vignette": {
+          "ms": 701,
+          "totalMs": 772
+        },
+        "scene-build": {
+          "ms": 703,
+          "totalMs": 775
+        },
+        "first-frame": {
+          "ms": 95747,
+          "at": 1798569860811
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-12-29T20:17:58.078Z",
+  "url": "http://127.0.0.1:8899/",
+  "warmup": true,
+  "profile": "D:/Temp/globe-chrome-profile",
+  "viewportReloads": 0,
+  "loadMs": 3903,
+  "captureMs": 5953,
+  "frames": [
+    {
+      "frame": "default_desktop_1440x900.png",
+      "kind": "preset",
+      "state": "default",
+      "viewport": "desktop_1440x900",
+      "ms": 2794,
+      "bytes": 722993
+    },
+    {
+      "frame": "default_desktop_1440x900_noborders.png",
+      "kind": "diag",
+      "state": "default",
+      "viewport": "desktop_1440x900",
+      "layerOff": "borders",
+      "ms": 1331,
+      "bytes": 699493
+    },
+    {
+      "frame": "default_desktop_1440x900_meteor-on.png",
+      "kind": "diag",
+      "state": "default",
+      "viewport": "desktop_1440x900",
+      "meteorTime": 10,
+      "ms": 1828,
+      "bytes": 723426
+    }
+  ]
+}

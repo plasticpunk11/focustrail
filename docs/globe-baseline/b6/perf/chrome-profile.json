@@ -1,0 +1,111 @@
+{
+  "generatedAt": "2026-12-29T23:15:06.293Z",
+  "url": "http://127.0.0.1:8899/",
+  "query": "lat=26&lon=74&dist=3.68&sun=34&sunLat=16&lighting=fusion&clouds=1&aurora=1&rings=1&borders=1&labels=1&bloom=1&stars=1&meteors=1&dust=1&space=1",
+  "seconds": 5,
+  "profile": "D:/Temp/globe-chrome-profile",
+  "viewports": {
+    "desktop_1440x900": {
+      "viewport": {
+        "tag": "desktop_1440x900",
+        "width": 1440,
+        "height": 900,
+        "isMobile": false
+      },
+      "readyMs": 4398,
+      "firstFrameMs": 1184,
+      "info": {
+        "webgl2": true,
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "devicePixelRatio": 1,
+        "canvas": [],
+        "resources": {
+          "count": 69,
+          "transferBytes": 10200,
+          "decodedBytes": 66807874,
+          "byType": {
+            "js": 600,
+            "json": 3000,
+            "wasm": 0,
+            "png": 0,
+            "otf": 0,
+            "ttf": 0,
+            "woff2": 0,
+            "bin": 0,
+            "other": 5700,
+            "fstex": 900
+          },
+          "largest": [
+            {
+              "name": "127.0.0.1:8899/flutter_bootstrap.js",
+              "transfer": 300
+            },
+            {
+              "name": "127.0.0.1:8899/main.dart.js",
+              "transfer": 300
+            },
+            {
+              "name": "assets/FontManifest.json",
+              "transfer": 300
+            },
+            {
+              "name": "assets/AssetManifest.bin.json",
+              "transfer": 300
+            },
+            {
+              "name": "flutter_scene_generated/manifest.json",
+              "transfer": 300
+            },
+            {
+              "name": "flutter_scene_generated/manifest.json",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/shaderbundle.base.783fa99e.shaderbundle",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/material.materials.ede3ce21.index.json",
+              "transfer": 300
+            },
+            {
+              "name": "flutter_scene_generated/texture.earth_normal_1k.ac51824d.fstex",
+              "transfer": 300
+            },
+            {
+              "name": "flutter_scene_generated/texture.earth_data_1k.8211ece5.fstex",
+              "transfer": 300
+            },
+            {
+              "name": "flutter_scene_generated/texture.earth_dark_1k.d8b7f101.fstex",
+              "transfer": 300
+            },
+            {
+              "name": "opengl_es/material.physical.52ae8481.index.json",
+              "transfer": 300
+            }
+          ]
+        }
+      },
+      "variants": {
+        "default": {
+          "raf": {
+            "count": 281,
+            "avgMs": 17.7932384341637,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.20000000000073,
+            "p99Ms": 33.5,
+            "maxMs": 33.5,
+            "over16_7": 115,
+            "over33_3": 14
+          },
+          "memory": {
+            "usedJSHeapSize": 100720884,
+            "totalJSHeapSize": 130202032,
+            "jsHeapSizeLimit": 3807379456
+          }
+        }
+      }
+    }
+  }
+}

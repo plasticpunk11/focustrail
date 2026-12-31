@@ -1,0 +1,24 @@
+{
+  "on": "docs/globe-baseline/b4/cur4k/polarNight_desktop_1440x900_tier4k.png",
+  "off": "docs/globe-baseline/b4/cur4k/polarNight_desktop_1440x900_nobloom_tier4k.png",
+  "on2": null,
+  "off2": null,
+  "metrics": {
+    "width": 1440,
+    "height": 900,
+    "peak_px": [
+      998,
+      775
+    ],
+    "mean_excess": 3.383374132681638e-05,
+    "peak": 0.10167765617370605,
+    "half_width_px": 1.0,
+    "r50_px": 786.9243928103893,
+    "r90_px": 1018.9077485228975,
+    "tail30_over_peak": 4.443672789375958e-05,
+    "tail60_over_peak": 0.00018296464051768658,
+    "disc_mean": 2.96005564450752e-05,
+    "bright_excess": 0.00018810326582752168,
+    "bright_pixels": 29514
+  }
+}

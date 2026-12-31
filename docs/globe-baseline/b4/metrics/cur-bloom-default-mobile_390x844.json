@@ -1,0 +1,24 @@
+{
+  "on": "docs/globe-baseline/b4/cur/default_mobile_390x844.png",
+  "off": "docs/globe-baseline/b4/cur/default_mobile_390x844_nobloom.png",
+  "on2": null,
+  "off2": null,
+  "metrics": {
+    "width": 390,
+    "height": 844,
+    "peak_px": [
+      53,
+      422
+    ],
+    "mean_excess": 0.002952008740976453,
+    "peak": 0.10764151811599731,
+    "half_width_px": 1.0,
+    "r50_px": 140.0071426749364,
+    "r90_px": 327.438543852125,
+    "tail30_over_peak": 0.11868600059526281,
+    "tail60_over_peak": 0.1070204067859961,
+    "disc_mean": 0.0037067632656544447,
+    "bright_excess": 0.004380162339657545,
+    "bright_pixels": 127432
+  }
+}

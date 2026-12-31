@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "measuredAt": "2026-12-31",
+  "environment": "Windows 11 / HeadlessChrome 159 / ANGLE D3D11 / AMD Radeon Vega 8 / 8 线程 / release（POC 入口 lib/dev/globe_scene_poc_main.dart）",
+  "notes": "阈值 = Phase 4 复跑实测值 + 抖动余量（POC p95 实测 16.79–17.02 → 上限 20；p99 实测 ≤33.44 → 上限 40；冷启动首帧实测 5827 ms，目标 ≤5000、底线 ≤10000）。只覆盖稳定可重复的 POC 口径（冷启动 + 交互矩阵）；产品壳层矩阵受自适应质量降级/重建过渡影响不稳定，未纳入自动阈值（见 docs/globe-baseline/b7/report.md §12）。换机器或无 GPU 的 runner 上数字不可比，用 --advisory。",
+  "coldstart": {
+    "firstFrameMs": { "max": 10000, "target": 5000 }
+  },
+  "pocInteraction": {
+    "desktop_1440x900@1": {
+      "idle": { "p95Ms": 20, "p99Ms": 40 },
+      "drag": { "p95Ms": 20, "p99Ms": 40 },
+      "wheel": { "p95Ms": 20, "p99Ms": 40 }
+    },
+    "desktop_1440x900@2": {
+      "idle": { "p95Ms": 20, "p99Ms": 40 },
+      "drag": { "p95Ms": 20, "p99Ms": 40 },
+      "wheel": { "p95Ms": 20, "p99Ms": 40 }
+    },
+    "desktop_1920x1080@1.5": {
+      "idle": { "p95Ms": 20, "p99Ms": 40 },
+      "drag": { "p95Ms": 20, "p99Ms": 40 },
+      "wheel": { "p95Ms": 20, "p99Ms": 40 }
+    },
+    "mobile_390x844@3": {
+      "idle": { "p95Ms": 20, "p99Ms": 40 },
+      "drag": { "p95Ms": 20, "p99Ms": 40 },
+      "wheel": { "p95Ms": 20, "p99Ms": 40 }
+    }
+  }
+}

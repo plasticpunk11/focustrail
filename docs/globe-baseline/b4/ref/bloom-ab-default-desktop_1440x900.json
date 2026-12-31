@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-12-29T20:04:53.566Z",
+  "url": "http://127.0.0.1:3100/",
+  "state": "default",
+  "preset": {
+    "label": "默认",
+    "lat": 26,
+    "lon": 74,
+    "dist": 3.68,
+    "sun": 34,
+    "sunLat": 16,
+    "lighting": "fusion",
+    "clouds": 1,
+    "aurora": 1,
+    "rings": 1,
+    "borders": 1,
+    "labels": 1,
+    "bloom": 1,
+    "time": 0,
+    "refKey": "1",
+    "refSun": 34
+  },
+  "viewport": "desktop_1440x900",
+  "frames": [
+    {
+      "name": "bloomOn",
+      "file": "docs/globe-baseline/b4/ref/bloomOn_default_desktop_1440x900.png",
+      "bytes": 671546
+    },
+    {
+      "name": "bloomOff",
+      "file": "docs/globe-baseline/b4/ref/bloomOff_default_desktop_1440x900.png",
+      "bytes": 671396
+    },
+    {
+      "name": "bloomOn2",
+      "file": "docs/globe-baseline/b4/ref/bloomOn2_default_desktop_1440x900.png",
+      "bytes": 671352
+    },
+    {
+      "name": "bloomOff2",
+      "file": "docs/globe-baseline/b4/ref/bloomOff2_default_desktop_1440x900.png",
+      "bytes": 671113
+    }
+  ],
+  "renderer": "ANGLE (AMD, AMD Radeon(TM) Vega 8 Graphics (0x000015DD) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "sliderOk": true,
+  "bloomState": {
+    "enabled": false,
+    "strength": 0.17,
+    "threshold": 0.9,
+    "radius": 0.58
+  }
+}

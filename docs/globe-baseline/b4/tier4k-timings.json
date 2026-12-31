@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-12-29T20:23:00.471Z",
+  "url": "http://127.0.0.1:8899/?tier=4k",
+  "warmup": true,
+  "profile": "D:/Temp/globe-chrome-profile",
+  "viewportReloads": 0,
+  "loadMs": 3358,
+  "captureMs": 4701,
+  "frames": [
+    {
+      "frame": "polarNight_desktop_1440x900_tier4k.png",
+      "kind": "preset",
+      "state": "polarNight",
+      "viewport": "desktop_1440x900",
+      "ms": 1678,
+      "bytes": 1058113
+    },
+    {
+      "frame": "polarNight_desktop_1440x900_nobloom_tier4k.png",
+      "kind": "diag",
+      "state": "polarNight",
+      "viewport": "desktop_1440x900",
+      "layerOff": "bloom",
+      "ms": 1510,
+      "bytes": 1057905
+    },
+    {
+      "frame": "polarNight_desktop_1440x900_meteor-on_tier4k.png",
+      "kind": "diag",
+      "state": "polarNight",
+      "viewport": "desktop_1440x900",
+      "meteorTime": 10,
+      "ms": 1513,
+      "bytes": 1053388
+    }
+  ]
+}

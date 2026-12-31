@@ -1,0 +1,215 @@
+{
+  "generatedAt": "2026-12-29T20:14:53.891Z",
+  "url": "http://127.0.0.1:8899/",
+  "warmup": true,
+  "profile": "D:/Temp/globe-chrome-profile",
+  "viewportReloads": 5,
+  "loadMs": 3399,
+  "captureMs": 31344,
+  "frames": [
+    {
+      "frame": "default_desktop_1440x900.png",
+      "kind": "preset",
+      "state": "default",
+      "viewport": "desktop_1440x900",
+      "ms": 1848,
+      "bytes": 722993
+    },
+    {
+      "frame": "sunrise_desktop_1440x900.png",
+      "kind": "preset",
+      "state": "sunrise",
+      "viewport": "desktop_1440x900",
+      "ms": 1578,
+      "bytes": 891640
+    },
+    {
+      "frame": "sunset_desktop_1440x900.png",
+      "kind": "preset",
+      "state": "sunset",
+      "viewport": "desktop_1440x900",
+      "ms": 1755,
+      "bytes": 886423
+    },
+    {
+      "frame": "noon_desktop_1440x900.png",
+      "kind": "preset",
+      "state": "noon",
+      "viewport": "desktop_1440x900",
+      "ms": 1465,
+      "bytes": 721953
+    },
+    {
+      "frame": "polarNight_desktop_1440x900.png",
+      "kind": "preset",
+      "state": "polarNight",
+      "viewport": "desktop_1440x900",
+      "ms": 1973,
+      "bytes": 990280
+    },
+    {
+      "frame": "auroraCloseup_desktop_1440x900.png",
+      "kind": "preset",
+      "state": "auroraCloseup",
+      "viewport": "desktop_1440x900",
+      "ms": 1811,
+      "bytes": 1000926
+    },
+    {
+      "frame": "default_mobile_390x844.png",
+      "kind": "preset",
+      "state": "default",
+      "viewport": "mobile_390x844",
+      "ms": 1032,
+      "bytes": 365584
+    },
+    {
+      "frame": "sunrise_mobile_390x844.png",
+      "kind": "preset",
+      "state": "sunrise",
+      "viewport": "mobile_390x844",
+      "ms": 1095,
+      "bytes": 440027
+    },
+    {
+      "frame": "sunset_mobile_390x844.png",
+      "kind": "preset",
+      "state": "sunset",
+      "viewport": "mobile_390x844",
+      "ms": 798,
+      "bytes": 439453
+    },
+    {
+      "frame": "noon_mobile_390x844.png",
+      "kind": "preset",
+      "state": "noon",
+      "viewport": "mobile_390x844",
+      "ms": 841,
+      "bytes": 356253
+    },
+    {
+      "frame": "polarNight_mobile_390x844.png",
+      "kind": "preset",
+      "state": "polarNight",
+      "viewport": "mobile_390x844",
+      "ms": 856,
+      "bytes": 298152
+    },
+    {
+      "frame": "auroraCloseup_mobile_390x844.png",
+      "kind": "preset",
+      "state": "auroraCloseup",
+      "viewport": "mobile_390x844",
+      "ms": 908,
+      "bytes": 296090
+    },
+    {
+      "frame": "default_desktop_1440x900_nobloom.png",
+      "kind": "diag",
+      "state": "default",
+      "viewport": "desktop_1440x900",
+      "layerOff": "bloom",
+      "ms": 1443,
+      "bytes": 717859
+    },
+    {
+      "frame": "default_desktop_1440x900_novignette.png",
+      "kind": "diag",
+      "state": "default",
+      "viewport": "desktop_1440x900",
+      "layerOff": "vignette",
+      "ms": 1298,
+      "bytes": 723284
+    },
+    {
+      "frame": "default_desktop_1440x900_meteor-on.png",
+      "kind": "diag",
+      "state": "default",
+      "viewport": "desktop_1440x900",
+      "meteorTime": 10,
+      "ms": 1558,
+      "bytes": 724459
+    },
+    {
+      "frame": "default_mobile_390x844_nobloom.png",
+      "kind": "diag",
+      "state": "default",
+      "viewport": "mobile_390x844",
+      "layerOff": "bloom",
+      "ms": 913,
+      "bytes": 366965
+    },
+    {
+      "frame": "default_mobile_390x844_novignette.png",
+      "kind": "diag",
+      "state": "default",
+      "viewport": "mobile_390x844",
+      "layerOff": "vignette",
+      "ms": 849,
+      "bytes": 365518
+    },
+    {
+      "frame": "default_mobile_390x844_meteor-on.png",
+      "kind": "diag",
+      "state": "default",
+      "viewport": "mobile_390x844",
+      "meteorTime": 10,
+      "ms": 943,
+      "bytes": 366494
+    },
+    {
+      "frame": "polarNight_desktop_1440x900_nobloom.png",
+      "kind": "diag",
+      "state": "polarNight",
+      "viewport": "desktop_1440x900",
+      "layerOff": "bloom",
+      "ms": 1902,
+      "bytes": 990421
+    },
+    {
+      "frame": "polarNight_desktop_1440x900_novignette.png",
+      "kind": "diag",
+      "state": "polarNight",
+      "viewport": "desktop_1440x900",
+      "layerOff": "vignette",
+      "ms": 1857,
+      "bytes": 992243
+    },
+    {
+      "frame": "polarNight_desktop_1440x900_meteor-on.png",
+      "kind": "diag",
+      "state": "polarNight",
+      "viewport": "desktop_1440x900",
+      "meteorTime": 10,
+      "ms": 1890,
+      "bytes": 990165
+    },
+    {
+      "frame": "polarNight_mobile_390x844_nobloom.png",
+      "kind": "diag",
+      "state": "polarNight",
+      "viewport": "mobile_390x844",
+      "layerOff": "bloom",
+      "ms": 929,
+      "bytes": 298190
+    },
+    {
+      "frame": "polarNight_mobile_390x844_novignette.png",
+      "kind": "diag",
+      "state": "polarNight",
+      "viewport": "mobile_390x844",
+      "layerOff": "vignette",
+      "ms": 942,
+      "bytes": 298489
+    },
+    {
+      "frame": "polarNight_mobile_390x844_meteor-on.png",
+      "kind": "diag",
+      "state": "polarNight",
+      "viewport": "mobile_390x844",
+      "meteorTime": 10,
+      "ms": 860,
+      "bytes": 303193
+    }
+  ]
+}
