@@ -7,6 +7,7 @@
 | `earth_normal_2k.png` / `earth_data_2k.png` | 由 NASA `earth-topology.png`（ETOPO/SRTM）与 `earth-water.png` 离线计算 | NASA 公共领域（原始 credits 待 B5 逐张复核） |
 | `earth_dark_2k.jpg` | NASA Dark Earth（经 three-globe 示例包 `earth-dark.jpg` 分发） | NASA 公共领域（原始 credits 待 B5 逐张复核） |
 | `cloud_2k.png` / `noise_1k.png` / `starfield.json` | 本项目离线程序烘焙（固定种子） | 本项目自有 |
+| `cloud_field_2k.png` | 本项目离线程序烘焙（`tools/bake_globe_cloud_field.py`：复算 `cloud.fmat` 的 `sampleClouds` / `sampleCirrus` 程序化噪声为等距柱状图，R=cumulus / G=cirrus） | 本项目自有 |
 | `star_atlas.png` / `star_atlas.json` | 本项目离线程序烘焙（参考点精灵 PSF 公式；`tools/bake_globe_stars.py`） | 本项目自有 |
 | `borders_ne50m.bin` | Natural Earth 1:50m 国界/海岸线（`world-atlas@2/countries-50m.json` TopoJSON 转球面折线；`tools/bake_globe_borders.py`） | Natural Earth 公有领域；world-atlas（ISC）。烘焙时 TW 并入 CN，台湾仅作海岸线，不单独描国界 |
 

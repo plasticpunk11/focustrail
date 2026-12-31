@@ -1,0 +1,160 @@
+material {
+  name: "CloudCinematicProcedural",
+  shading_model: unlit,
+  blending: alpha,
+  culling: back,
+  depth_write: false,
+  depth_test: less_equal,
+  render_order: 2,
+  parameters: [
+    { name: "sun_dir", type: vec3, default: [0.0, 0.0, 1.0] },
+    { name: "time", type: float, default: 0.0 },
+    { name: "opacity", type: float, default: 0.25 },
+    { name: "cloud_density", type: float, default: 1.0 },
+    { name: "layer_fade", type: float, default: 1.0 },
+    { name: "aurora_enabled", type: float, default: 1.0 },
+    { name: "terminator_enabled", type: float, default: 1.0 },
+    { name: "night_weight", type: float, default: 0.0 },
+    { name: "city_boost", type: float, default: 1.0 },
+    { name: "focus_dir", type: vec3, default: [0.0, 1.0, 0.0] },
+    { name: "focus_weight", type: float, default: 0.0 },
+    { name: "cloud_day", type: vec3, default: [1.0, 1.0, 1.0] },
+    { name: "cloud_shadow", type: vec3, default: [0.58, 0.67, 0.77] },
+    { name: "cloud_twilight", type: vec3, default: [0.91, 0.33, 0.15] },
+    { name: "twilight_rose", type: vec3, default: [0.58, 0.10, 0.17] },
+    { name: "cloud_night", type: vec3, default: [0.004, 0.009, 0.023] },
+    { name: "city_warm", type: vec3, default: [0.87, 0.32, 0.05] },
+    { name: "aurora_low", type: vec3, default: [0.016, 0.87, 0.42] },
+    { name: "night_map", type: sampler2D, hint: default_white },
+  ],
+}
+
+fragment {
+  precision highp float;
+
+  float hash31(vec3 p) {
+    p = fract(p * 0.1031);
+    p += dot(p, p.zyx + 31.32);
+    return fract((p.x + p.y) * p.z);
+  }
+
+  float vnoise3(vec3 p) {
+    vec3 i = floor(p);
+    vec3 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float n000 = hash31(i + vec3(0.0, 0.0, 0.0));
+    float n100 = hash31(i + vec3(1.0, 0.0, 0.0));
+    float n010 = hash31(i + vec3(0.0, 1.0, 0.0));
+    float n110 = hash31(i + vec3(1.0, 1.0, 0.0));
+    float n001 = hash31(i + vec3(0.0, 0.0, 1.0));
+    float n101 = hash31(i + vec3(1.0, 0.0, 1.0));
+    float n011 = hash31(i + vec3(0.0, 1.0, 1.0));
+    float n111 = hash31(i + vec3(1.0, 1.0, 1.0));
+    return mix(
+        mix(mix(n000, n100, f.x), mix(n010, n110, f.x), f.y),
+        mix(mix(n001, n101, f.x), mix(n011, n111, f.x), f.y),
+        f.z);
+  }
+
+  float fbm3(vec3 p) {
+    float v = 0.0;
+    float a = 0.52;
+    mat3 m = mat3(
+       0.00,  0.80,  0.60,
+      -0.80,  0.36, -0.48,
+      -0.60, -0.48,  0.64
+    );
+    for (int i = 0; i < 4; i++) {
+      v += a * vnoise3(p);
+      p = m * p * 2.06;
+      a *= 0.49;
+    }
+    return v;
+  }
+
+  float sampleClouds(vec3 dir, float t) {
+    vec3 drift = vec3(t * 0.011, 0.0, t * 0.0042);
+    vec3 p = vec3(dir.x * 2.7, dir.y * 3.5, dir.z * 2.7) + drift;
+    vec3 q = vec3(
+      fbm3(p + vec3(1.7, 9.2, 3.1)),
+      fbm3(p + vec3(8.3, 2.8, 5.4)),
+      fbm3(p + vec3(4.1, 6.5, 1.2))
+    );
+    float c = fbm3(p + q * 1.45);
+    float latBand = 0.86 + 0.22 * sin(abs(dir.y) * 5.6) + 0.08 * exp(-dir.y * dir.y * 28.0);
+    return smoothstep(0.50, 0.80, c * latBand);
+  }
+
+  float sampleCirrus(vec3 dir, float t) {
+    vec3 drift = vec3(t * 0.018, 0.0, -t * 0.006);
+    vec3 p = vec3(dir.x * 4.4, dir.y * 9.5, dir.z * 4.4) + drift;
+    float swirl = fbm3(dir * 2.2 + vec3(t * 0.008, 3.4, -t * 0.005));
+    float wisp = fbm3(p + vec3(swirl * 2.1, 0.0, swirl * 1.4));
+    return smoothstep(0.56, 0.84, wisp) * (0.45 + 0.55 * abs(dir.y));
+  }
+
+  // 参考项目 src/globe/shaders.ts createCloudMaterial（逐项移植）。
+  void Surface(inout MaterialInputs material) {
+    vec3 P = GetWorldPosition();
+    vec3 localDir = normalize(P);
+    vec3 N = normalize(P);
+    vec3 V = normalize(GetViewDirection());
+    vec3 L = normalize(material_params.sun_dir);
+    float uTime = material_params.time;
+
+    float cumulus = sampleClouds(localDir, uTime);
+    float cirrus = sampleCirrus(localDir, uTime) * 0.42;
+    float cloud = clamp(cumulus + cirrus * (1.0 - cumulus * 0.65), 0.0, 1.0);
+    if (cloud < 0.02) {
+      material.base_color = vec4(0.0);
+      return;
+    }
+
+    float angDist = acos(clamp(dot(normalize(localDir), normalize(material_params.focus_dir)), -1.0, 1.0));
+    float focusClear = mix(1.0, smoothstep(0.08, 0.28, angDist), material_params.focus_weight);
+
+    float cloudTowardSun = sampleClouds(normalize(localDir + L * 0.032), uTime);
+    float puffRelief = clamp(0.65 + (cumulus - cloudTowardSun) * 0.85, 0.25, 1.25);
+
+    vec3 T = cross(vec3(0.0, 1.0, 0.0), N);
+    float tLen = length(T);
+    T = tLen > 0.001 ? T / tLen : vec3(1.0, 0.0, 0.0);
+    float sunriseW = smoothstep(-0.32, 0.32, dot(T, L) * smoothstep(0.05, 0.35, tLen));
+
+    vec3 cloudRiseGold = mix(material_params.cloud_twilight, vec3(1.0, 0.84, 0.68), 0.48);
+    vec3 cloudSetFire  = mix(material_params.cloud_twilight, vec3(0.98, 0.48, 0.28), 0.48);
+    vec3 twiCloudWarm  = mix(cloudSetFire, cloudRiseGold, sunriseW);
+    vec3 twiCloudRose  = mix(mix(material_params.twilight_rose, vec3(0.84, 0.28, 0.44), 0.42), material_params.twilight_rose, sunriseW);
+
+    float ndl = dot(N, L);
+    float dayLit = mix(mix(1.0, smoothstep(-0.20, 0.30, ndl), material_params.terminator_enabled), 0.0, material_params.night_weight);
+    float twiGold = exp(-pow((ndl - 0.025) * 5.6, 2.0)) * material_params.terminator_enabled * (1.0 - material_params.night_weight);
+    float twiRose = exp(-pow((ndl + 0.065) * 6.2, 2.0)) * material_params.terminator_enabled * (1.0 - material_params.night_weight);
+    float thinEdge = mix(1.0, 1.38, smoothstep(0.65, 0.12, cloud) * twiGold);
+
+    vec3 storyCloud = mix(material_params.cloud_shadow, material_params.cloud_day, clamp(puffRelief * 0.85, 0.0, 1.0));
+    float absLat = abs(localDir.y);
+    float polBounce = exp(-pow((absLat - 0.90) / 0.12, 2.0)) * material_params.aurora_enabled * 0.30;
+    vec2 eqUv = GetUV0();
+    // 参考的 uNightMap 经 Three.js sRGB 解码为线性，再 pow(1/2.2) 回到感知空间；
+    // .fstex 按原始 sRGB 采样，直接取值即等价（与 earth.fmat 的城市灯口径一致）。
+    vec3 cRaw = max(texture(night_map, eqUv).rgb, vec3(0.0));
+    float cCity = max(dot(cRaw, vec3(0.30, 0.52, 0.18)) - 0.18, 0.0) / 0.82;
+    vec3 cityUnderGlow = material_params.city_warm * pow(smoothstep(0.06, 0.85, cCity), 1.45) * 0.34 * material_params.city_boost * (0.45 + 0.55 * cloud);
+    vec3 nightCloud = material_params.cloud_night * (0.82 + 0.32 * cirrus) + material_params.aurora_low * polBounce * (1.0 - dayLit) + cityUnderGlow * (1.0 - dayLit);
+
+    vec3 col = mix(nightCloud, storyCloud, dayLit);
+    float sunsetBoost = mix(1.22, 0.92, sunriseW);
+    col = mix(col, twiCloudWarm * 1.16 * thinEdge, twiGold * 0.72 * sunsetBoost);
+    col = mix(col, twiCloudRose * 1.06, twiRose * 0.48 * sunsetBoost);
+
+    float limb = 0.84 + 0.34 * pow(1.0 - max(dot(N, V), 0.0), 2.4);
+    float alpha = pow(cloud, 0.88) * focusClear * material_params.opacity * material_params.cloud_density * material_params.layer_fade * mix(0.30, 1.0, dayLit * 0.82 + twiGold * 0.58) * limb;
+    alpha = min(alpha, 0.58);
+    if (alpha < 0.01) {
+      material.base_color = vec4(0.0);
+      return;
+    }
+    material.base_color = vec4(max(col, vec3(0.0)), alpha);
+  }
+}

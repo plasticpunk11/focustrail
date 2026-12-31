@@ -5,6 +5,7 @@ material {
   culling: none,
   depth_write: false,
   depth_test: less_equal,
+  render_order: 4,
   parameters: [
     { name: "sun_dir", type: vec3, default: [0.0, 0.0, 1.0] },
     { name: "time", type: float, default: 0.0 },

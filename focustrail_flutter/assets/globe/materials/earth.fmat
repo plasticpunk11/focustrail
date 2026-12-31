@@ -47,6 +47,7 @@ material {
     { name: "normal_map", type: sampler2D, hint: default_normal },
     { name: "data_map", type: sampler2D, hint: default_white },
     { name: "dark_map", type: sampler2D, hint: default_white },
+    { name: "cloud_map", type: sampler2D, hint: default_black },
   ],
 }
 
@@ -98,17 +99,15 @@ fragment {
     return v;
   }
 
+  // 2.2：云密度改读烘焙云图（tools/bake_globe_cloud_field.py，R=cumulus），与
+  // cloud.fmat 共用同一张图；经度滚动漂移常数与 cloud.fmat 保持一致。
+  const float CUMULUS_UV_DRIFT = 0.00070;
+
   float sampleClouds(vec3 dir, float t) {
-    vec3 drift = vec3(t * 0.011, 0.0, t * 0.0042);
-    vec3 p = vec3(dir.x * 2.7, dir.y * 3.5, dir.z * 2.7) + drift;
-    vec3 q = vec3(
-      fbm3(p + vec3(1.7, 9.2, 3.1)),
-      fbm3(p + vec3(8.3, 2.8, 5.4)),
-      fbm3(p + vec3(4.1, 6.5, 1.2))
-    );
-    float c = fbm3(p + q * 1.45);
-    float latBand = 0.86 + 0.22 * sin(abs(dir.y) * 5.6) + 0.08 * exp(-dir.y * dir.y * 28.0);
-    return smoothstep(0.50, 0.80, c * latBand);
+    float lat = asin(clamp(dir.y, -1.0, 1.0));
+    float lon = atan(-dir.z, dir.x);
+    vec2 uv = vec2(wrapU((lon + PI) / (2.0 * PI) - t * CUMULUS_UV_DRIFT), 0.5 - lat / PI);
+    return texture(cloud_map, uv).r;
   }
 
   void Surface(inout MaterialInputs material) {
@@ -202,10 +201,15 @@ fragment {
     float sunsetW = 1.0 - sunriseW;
     float ndlAlpen = ndlGeom + elev * land * 0.075;
 
-    float cloudClear = 1.0 - smoothstep(0.04, 0.16, acos(clamp(dot(normalize(Ngeom), material_params.focus_dir), -1.0, 1.0))) * material_params.focus_weight;
-    float cloudOver = sampleClouds(Ngeom, uTime) * uCloudsEnabled * cloudClear;
-    vec3 shadowDir = normalize(Ngeom + L * 0.026);
-    float cShadow = sampleClouds(shadowDir, uTime) * uCloudsEnabled * cloudClear * 0.18;
+    // 2.2：关云时整段跳过（原来两次 sampleClouds 无条件执行再乘 0）。
+    float cloudOver = 0.0;
+    float cShadow = 0.0;
+    if (uCloudsEnabled > 0.5) {
+      float cloudClear = 1.0 - smoothstep(0.04, 0.16, acos(clamp(dot(normalize(Ngeom), material_params.focus_dir), -1.0, 1.0))) * material_params.focus_weight;
+      cloudOver = sampleClouds(Ngeom, uTime) * cloudClear;
+      vec3 shadowDir = normalize(Ngeom + L * 0.026);
+      cShadow = sampleClouds(shadowDir, uTime) * cloudClear * 0.18;
+    }
 
     vec3 sunRiseWarm = mix(material_params.twilight_warm, vec3(0.98, 0.78, 0.62), 0.45);
     vec3 sunSetWarm = mix(material_params.twilight_warm, vec3(0.96, 0.46, 0.24), 0.48);
