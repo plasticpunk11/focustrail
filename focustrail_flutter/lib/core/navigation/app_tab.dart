@@ -29,12 +29,15 @@ enum AppTab {
     AppTab.archive => l10n.tabArchive,
   };
 
-  /// 与 design-demo 底部导航语义一致的 Kubai Two-tone 图标（底栏区域统一风格）。
-  KubaiDuotoneIconData get icon => switch (this) {
-    AppTab.home => KubaiDuotoneIcons.compass,
-    AppTab.explore => KubaiDuotoneIcons.search,
-    AppTab.schedule => KubaiDuotoneIcons.calendar,
-    AppTab.journal => KubaiDuotoneIcons.home,
-    AppTab.archive => KubaiDuotoneIcons.route,
+  /// 底部导航统一使用 Kubai Line 图标；选中态由底部导航组件叠加墨点。
+  ///
+  /// 语义与 Tab 目的地一一对应：旅程 compass、探索 telescope、日程
+  /// calendar-days、旅记 notebook-pen、足迹 route。
+  KubaiLineIconData get icon => switch (this) {
+    AppTab.home => KubaiLineIcons.compass,
+    AppTab.explore => KubaiLineIcons.telescope,
+    AppTab.schedule => KubaiLineIcons.calendarDays,
+    AppTab.journal => KubaiLineIcons.notebookPen,
+    AppTab.archive => KubaiLineIcons.route,
   };
 }
