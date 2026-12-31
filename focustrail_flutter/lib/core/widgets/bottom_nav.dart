@@ -24,6 +24,10 @@ import 'bottom_nav_math.dart';
 ///
 /// 选中项的 flex 比例仍是 1.4（对齐 design-demo `flex-grow:1.4`），
 /// 只是把"跳档"换成了亚像素连续值。
+///
+/// 图标统一为 Kubai Line（纯线）：未选中 2.0 线宽，选中 2.25 线宽；选中项在
+/// 图标下方叠加一枚 4dp 墨点，随选中存在感淡入淡出。托盘、选中胶囊、文字揭示
+/// 与动效时间线保持不变。
 class BottomNav extends StatelessWidget {
   const BottomNav({
     super.key,
@@ -353,7 +357,8 @@ class _NavItemState extends State<_NavItem> {
   final FocusNode _focusNode = FocusNode();
   bool _pressed = false;
   bool _hovered = false;
-  KubaiDuotoneIcon? _icon;
+  KubaiLineIcon? _activeIcon;
+  KubaiLineIcon? _inactiveIcon;
 
   @override
   void initState() {
@@ -361,18 +366,21 @@ class _NavItemState extends State<_NavItem> {
     _focusNode.addListener(_handleFocusChange);
   }
 
-  KubaiDuotoneIcon _buildIcon() {
-    // 图标只构建一次（per tab）：过渡期间每帧重建的是胶囊与文字几何，不是图标。
+  KubaiLineIcon _buildIcon({required bool active}) {
+    // 图标按选中态缓存（per tab）：过渡期间每帧重建的是胶囊与文字几何，不是图标。
     // 默认 interactive=true，配合外层 KubaiMotionArea 在点击/悬停/键盘聚焦时播放动效。
-    return KubaiDuotoneIcon(
+    return KubaiLineIcon(
       widget.tab.icon,
       key: ValueKey<String>('nav-icon-${widget.tab.id}'),
       size: BottomNav._iconSize,
       color: BottomNav._ink,
-      // 托盘恒为浅色玻璃：浅色主体固定取浅色 token，避免深色主题下双色同时变暗。
-      lightColor: DesignTokens.light.bgElevated,
+      strokeWidth: active ? 2.25 : 2.0,
     );
   }
+
+  KubaiLineIcon _iconFor({required bool active}) => active
+      ? (_activeIcon ??= _buildIcon(active: true))
+      : (_inactiveIcon ??= _buildIcon(active: false));
 
   @override
   void dispose() {
@@ -464,8 +472,30 @@ class _NavItemState extends State<_NavItem> {
                             opacity: iconOpacity,
                             child: Stack(
                               clipBehavior: Clip.none,
+                              alignment: Alignment.center,
                               children: <Widget>[
-                                _icon ??= _buildIcon(),
+                                _iconFor(active: widget.active),
+                                Positioned(
+                                  left: 0,
+                                  right: 0,
+                                  bottom: -7,
+                                  child: Center(
+                                    child: Opacity(
+                                      key: ValueKey<String>(
+                                        'nav-active-dot-${widget.tab.id}',
+                                      ),
+                                      opacity: presence,
+                                      child: Container(
+                                        width: 4,
+                                        height: 4,
+                                        decoration: const BoxDecoration(
+                                          color: BottomNav._ink,
+                                          shape: BoxShape.circle,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
                                 if (widget.badgeCount > 0)
                                   Positioned(
                                     right: -8,

@@ -92,6 +92,14 @@ FadeTransition _labelFade(WidgetTester tester, String label) {
 }
 
 void main() {
+  test('AppTab 底栏图标使用 Line 语义映射', () {
+    expect(AppTab.home.icon, KubaiLineIcons.compass);
+    expect(AppTab.explore.icon, KubaiLineIcons.telescope);
+    expect(AppTab.schedule.icon, KubaiLineIcons.calendarDays);
+    expect(AppTab.journal.icon, KubaiLineIcons.notebookPen);
+    expect(AppTab.archive.icon, KubaiLineIcons.route);
+  });
+
   final List<({double width, double dpr})> alignmentCases =
       <({double width, double dpr})>[
         for (final double width in <double>[430, 390, 375, 320])
@@ -309,7 +317,7 @@ void main() {
     );
   });
 
-  testWidgets('深浅主题下选中底与图标都随 token 切换', (WidgetTester tester) async {
+  testWidgets('深浅主题下选中底随 token 切换，底栏图标为纯线 + 选中墨点', (WidgetTester tester) async {
     for (final Brightness brightness in Brightness.values) {
       await _pumpNav(
         tester,
@@ -336,11 +344,36 @@ void main() {
       expect(pillRect.left, closeTo(slotRect.left, 0.5));
       expect(pillRect.width, closeTo(slotRect.width, 0.5));
 
-      final KubaiDuotoneIcon icon = tester.widget<KubaiDuotoneIcon>(
+      final KubaiLineIcon activeIcon = tester.widget<KubaiLineIcon>(
         _iconKey(AppTab.home.id),
       );
-      expect(icon.icon, AppTab.home.icon);
-      expect(icon.size, 24);
+      expect(activeIcon.icon, AppTab.home.icon);
+      expect(activeIcon.size, 24);
+      expect(activeIcon.strokeWidth, 2.25);
+      expect(activeIcon.color, const Color(0xFF0B0B0C));
+
+      final KubaiLineIcon inactiveIcon = tester.widget<KubaiLineIcon>(
+        _iconKey(AppTab.explore.id),
+      );
+      expect(inactiveIcon.icon, AppTab.explore.icon);
+      expect(inactiveIcon.strokeWidth, 2.0);
+
+      expect(
+        tester
+            .widget<Opacity>(
+              find.byKey(const ValueKey<String>('nav-active-dot-home')),
+            )
+            .opacity,
+        1,
+      );
+      expect(
+        tester
+            .widget<Opacity>(
+              find.byKey(const ValueKey<String>('nav-active-dot-explore')),
+            )
+            .opacity,
+        0,
+      );
     }
   });
 

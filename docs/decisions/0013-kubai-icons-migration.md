@@ -16,9 +16,10 @@ FocusTrail 兼具**工具效率**（高频返回、关闭、加号、勾选、�
 ## 决策
 
 1. 以 `kubai_icons: 0.35.2`（精确锁定，零传递依赖、纯 `CustomPaint` 原生绘制）替换业务代码中的 `lucide_icons_flutter` 与 `flutter_svg`，单一入口 `package:kubai_icons/kubai_icons.dart`。
-2. 按语义层级混用两种风格，遵守官网 *keep one style per area*：
+2. 按语义层级混用风格，遵守官网 *keep one style per area*：
    - **功能控件与仅 Line 可用的对象图标**用 Line：全部 `arrow*` / `chevron*` / `plus` / `check` / `x` / `filter` / `search` / `share` 等，以及 `footprints` / `stamp` / `palette` / `brush` / `frame` 等；
-   - **对象与叙事图标**用 Two-tone：48 个已验证存在的清单（含底栏 5 tab 统一），共 44 个实际使用、74 处调用点；
+   - **底栏 5 Tab**用 Line + 选中墨点：选中 2.25、未选中 2.0 线宽，选中项在图标下方叠加 4dp 墨点（2026-12-31 调整，原为 Two-tone）；图标语义为 `compass` / `telescope` / `calendar-days` / `notebook-pen` / `route`；
+   - **对象与叙事图标**用 Two-tone：48 个已验证存在的清单，共 44 个实际使用、74 处调用点；
    - **Layered** 暂不启用，仅在成就护照主徽章等高光位置另行评估。
 3. 参数收口到 `lib/core/widgets/app_icon.dart`：Line 按视觉尺寸派生 `strokeWidth`（≤16 → 2.25、18–20 → 2.0、≥24 → 1.75），`variant` 默认 `outline`（选中态可用 `solidTint` / `lineDuo`），`background` 随主题取 `tokens.bgSurface`（浅）/`tokens.bgCanvas`（深）；Two-tone 的 `color` 回落到 `tokens.inkPrimary`、`lightColor` 取 `tokens.bgElevated`。**禁止** Kubai 官网默认 `kubaiBlue` / `kubaiIndigo` 及彩色色板。所有 `active` / `trigger` / `progress` / `interactive` / `semanticLabel` 等调用点参数完整保留。
 4. 点击/悬停/键盘聚焦动效由 `KubaiMotionArea`（`AppIconButton`、`AppButton`、`AppPressable`、`BottomNav`）与图标自身 `PointerWatcher` 触发，不做常驻表演；持续状态用 `active`、一次性事件用 `trigger`，减弱动效时自动静止。
@@ -45,3 +46,4 @@ FocusTrail 兼具**工具效率**（高频返回、关闭、加号、勾选、�
 | 日期 | 变更 | 说明 |
 |---|---|---|
 | 2026-12-28 | 创建并落地 B0–B4 代码/文档 | 依据 [kubai-icons-migration-plan.md](../kubai-icons-migration-plan.md)；golden 基准与 CI 全量构建按仓库轻量本地策略另行收口 |
+| 2026-12-31 | 底栏 5 Tab 改为纯线 + 选中墨点 | 底栏从 Two-tone 改为 Kubai Line：选中 2.25 / 未选中 2.0 线宽，选中项图标下方叠加 4dp 墨点；图标语义更新为 `compass` / `telescope` / `calendar-days` / `notebook-pen` / `route`；玻璃托盘、选中胶囊、文字揭示与动效时间线不变，其余对象/叙事 Two-tone 分层不变 |
