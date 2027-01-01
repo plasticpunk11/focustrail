@@ -49,8 +49,9 @@ class SettingsStepper extends StatelessWidget {
                   : MotionTokens.valueRoll,
               switchInCurve: MotionTokens.easeOutStrong,
               transitionBuilder: (Widget child, Animation<double> animation) {
-                if (reduced)
+                if (reduced) {
                   return FadeTransition(opacity: animation, child: child);
+                }
                 return FadeTransition(
                   opacity: animation,
                   child: SlideTransition(
