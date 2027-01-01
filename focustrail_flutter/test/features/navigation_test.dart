@@ -269,4 +269,63 @@ void main() {
     expect(tester.getSize(find.byType(BottomNav)).width, 430);
     await _unmountApp(tester);
   });
+
+  testWidgets('覆盖层打开时底层 Tab 与底栏 inert（不可点 / 不可聚焦 / 无读屏）', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(_buildApp());
+    await tester.pumpAndSettle();
+
+    final ProviderContainer container = ProviderScope.containerOf(
+      tester.element(find.byType(AppShell)),
+    );
+    container
+        .read(overlayControllerProvider.notifier)
+        .open(const SettingsOverlay());
+    await tester.pumpAndSettle();
+
+    final Iterable<ExcludeFocus> focusExclusions = tester
+        .widgetList<ExcludeFocus>(
+          find.ancestor(
+            of: find.byType(BottomNav),
+            matching: find.byType(ExcludeFocus),
+          ),
+        );
+    expect(focusExclusions.any((ExcludeFocus e) => e.excluding), isTrue);
+    final Iterable<ExcludeSemantics> semanticsExclusions = tester
+        .widgetList<ExcludeSemantics>(
+          find.ancestor(
+            of: find.byType(BottomNav),
+            matching: find.byType(ExcludeSemantics),
+          ),
+        );
+    expect(
+      semanticsExclusions.any((ExcludeSemantics e) => e.excluding),
+      isTrue,
+    );
+    final Iterable<IgnorePointer> ignorePointers = tester
+        .widgetList<IgnorePointer>(
+          find.ancestor(
+            of: find.byType(BottomNav),
+            matching: find.byType(IgnorePointer),
+          ),
+        );
+    expect(ignorePointers.any((IgnorePointer p) => p.ignoring), isTrue);
+
+    container.read(overlayControllerProvider.notifier).closeTop();
+    await tester.pumpAndSettle();
+    final Iterable<ExcludeFocus> restoredFocus = tester
+        .widgetList<ExcludeFocus>(
+          find.ancestor(
+            of: find.byType(BottomNav),
+            matching: find.byType(ExcludeFocus),
+          ),
+        );
+    expect(restoredFocus.any((ExcludeFocus e) => e.excluding), isFalse);
+    await _unmountApp(tester);
+  });
 }

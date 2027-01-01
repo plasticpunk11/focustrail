@@ -120,7 +120,7 @@
 - TalkBack / VoiceOver 实机走查与 iOS 边缘右滑真机手感留 B20 / B22；当前仅 widget 测试验证进度跟手与阈值。
 - `lowEndDeviceProvider` 目前默认 false，低端机自动判定与设置页「减弱透明度」开关在 B16 / B21 接入。
 - en 200% 下底栏选中标签在 390dp 窄槽内仍会视觉截断（E6 已登记：图标 + 完整语义标签可用）；如 G2 认为不可接受，可在 B7/B18 进一步改为高缩放仅显示图标。
-- G2 人工走查清单（[ui-ux-pilot-2027-01.md](ui-ux-pilot-2027-01.md) §7）仍待用户复核；如 G2 返工 B4/B5，应在进入 B7 前修复。
+- G2 人工走查清单（[ui-ux-pilot-2027-01.md](ui-ux-pilot-2027-01.md) §7）已于 2027-01-01 由用户签收；B5 已合并 PR #21。
 - 本机低内存环境未跑全量非 golden 测试 / analyze，由推送后的 GitHub Actions `flutter-ci.yml` 兜底；本地已验证改动相关测试、golden 全量与 manual 截图。
 
 ---
@@ -128,3 +128,15 @@
 ## 6. 回滚
 
 - 单批提交 / PR；回滚即恢复 `bottom_nav.dart`、`app_sheet.dart`、`toast.dart`、`app_confirm.dart`、`tab_branch_container.dart`、`overlay_stage.dart`、`app.dart` 等壳层改动，并恢复 `schedule_editor.png` 与删除 `shell_nav_*` golden / 截图 / 测试；不影响 B4/B5 与各 feature。
+
+---
+
+## 7. B6 壳层补充（PR #22）
+
+在 PR #23 的 B6 实现之上补充覆盖层/引导的焦点与返回一致性：
+
+- `lib/app/app_shell.dart`：覆盖层或引导可见时，底层 Tab 壳与底栏同时 `IgnorePointer` / `ExcludeSemantics` / `ExcludeFocus`（inert），并隐藏底栏；`OverlayPresentationScope.isEmpty` 计入引导显示状态；新增 `CallbackShortcuts` 处理 Esc：有覆盖层时关闭最顶层，无覆盖层且课表全屏时退出全屏。
+- `lib/app/onboarding_host.dart`：不可见时 `ExcludeSemantics` / `ExcludeFocus`，避免退场淡出期间读屏或焦点落到引导内容。
+- `test/features/navigation_test.dart`：新增「覆盖层打开时底层 Tab 与底栏 inert（不可点 / 不可聚焦 / 无读屏）」回归，关闭后焦点排除恢复。
+
+验证：`test/features/navigation_test.dart` 6/6 通过；`flutter analyze --no-pub` 0 issue；`dart run tool/check_layers.dart` 通过；`node tools/check_docs_links.mjs` 通过；`node tool/run_gates.mjs --smoke` 通过。该补充不改变 PR #23 的底栏 / Sheet / Toast / Tab 转场实现与既有 golden。
