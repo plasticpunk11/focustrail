@@ -36,7 +36,6 @@ class SettingsDataSection extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return SettingsSection(
       label: l10n.settingsSectionData,
-      meta: 'DATA',
       tokens: tokens,
       child: SettingsCard(
         tokens: tokens,

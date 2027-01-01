@@ -24,7 +24,6 @@ class SettingsDangerSection extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return SettingsSection(
       label: l10n.settingsSectionDanger,
-      meta: 'DEMO ONLY',
       tokens: tokens,
       child: SettingsCard(
         tokens: tokens,

@@ -36,6 +36,8 @@ class AppSemanticTokens {
     required this.statePressed,
     required this.stateSelected,
     required this.overlayBadge,
+    required this.photoFrame,
+    required this.photoScrim,
   });
 
   /// 由当前主题的 legacy token 派生语义 token（light / dark 两套）。
@@ -49,6 +51,8 @@ class AppSemanticTokens {
   static const Color _onMedia = Color(0xFFF5F5F3);
   static const Color _lightOnDestructive = Color(0xFFF8F8F6);
   static const Color _darkOnDestructive = Color(0xFF0A0A0B);
+  static const Color _photoFrame = Color(0xFFF5F5F3);
+  static const Color _photoScrim = Color(0xFF000000);
 
   static const AppSemanticTokens light = AppSemanticTokens(
     surfaceCanvas: Color(0xFFF6F6F4),
@@ -78,6 +82,8 @@ class AppSemanticTokens {
     statePressed: Color(0xFFF0F0F1),
     stateSelected: Color(0xFFECECE8),
     overlayBadge: _lightDestructive,
+    photoFrame: Color(0xFFFFFFFF),
+    photoScrim: _photoScrim,
   );
 
   static const AppSemanticTokens dark = AppSemanticTokens(
@@ -108,6 +114,8 @@ class AppSemanticTokens {
     statePressed: Color(0xFF252527),
     stateSelected: Color(0xFF1C1C20),
     overlayBadge: _darkDestructive,
+    photoFrame: _photoFrame,
+    photoScrim: _photoScrim,
   );
 
   final Color surfaceCanvas;
@@ -137,6 +145,12 @@ class AppSemanticTokens {
   final Color statePressed;
   final Color stateSelected;
   final Color overlayBadge;
+
+  /// 内容摄影暖白画框（§3.7.2）：light `#FFFFFF`，dark 保持 `#F5F5F3`。
+  final Color photoFrame;
+
+  /// 照片文字保护遮罩基色（§3.3.1）：配 44 / 66 / 84% 渐变，底部 ≥65%。
+  final Color photoScrim;
 
   static AppSemanticTokens of(BuildContext context) =>
       fromDesignTokens(DesignTokens.of(context));
@@ -171,7 +185,9 @@ class AppSemanticTokens {
           borderFocus == other.borderFocus &&
           statePressed == other.statePressed &&
           stateSelected == other.stateSelected &&
-          overlayBadge == other.overlayBadge;
+          overlayBadge == other.overlayBadge &&
+          photoFrame == other.photoFrame &&
+          photoScrim == other.photoScrim;
 
   @override
   int get hashCode => Object.hashAll(<Object>[
@@ -202,6 +218,8 @@ class AppSemanticTokens {
     statePressed,
     stateSelected,
     overlayBadge,
+    photoFrame,
+    photoScrim,
   ]);
 }
 
@@ -236,4 +254,6 @@ extension DesignTokensSemantics on DesignTokens {
   Color get statePressed => semantic.statePressed;
   Color get stateSelected => semantic.stateSelected;
   Color get overlayBadge => semantic.overlayBadge;
+  Color get photoFrame => semantic.photoFrame;
+  Color get photoScrim => semantic.photoScrim;
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart' hide Route;
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/roam_session_spec.dart';
 import '../../../../domain/models/route.dart';
@@ -16,10 +17,12 @@ import 'focus_session_presentation.dart';
 import 'focus_session_sheet.dart';
 import 'focus_session_top_strip.dart';
 
-/// 专注会话场景层：原生 TrailMap 地图 + 暂停遮罩 + 顶部状态与底部 HUD。
+/// 专注会话场景层：原生 TrailMap 地图 + 玻璃路线胶囊 + 计时卡 + 玻璃控制坞。
 ///
 /// 地图统一走 [TrailMap] 的 `focus` 模式（与探索页同引擎），不再有 WebView
-/// 真 3D 与原生两条路径（2026-12-21 架构收敛）。
+/// 真 3D 与原生两条路径（2026-12-21 架构收敛）。B5 试点把 HUD 改为
+/// `docs/design.md` §3.5 / §3.6 的玻璃与计时卡规格：顶栏 regular + 底部
+/// thick（同屏 2 层），计时卡 / 暂停卡 / 混音 Sheet 实心表面。
 class FocusSessionScene extends StatelessWidget {
   const FocusSessionScene({
     super.key,
@@ -69,6 +72,16 @@ class FocusSessionScene extends StatelessWidget {
     final String placeName = isRoam
         ? roamPlaceCopy(l10n, roamSpec!.place).name
         : route.name;
+    final String phaseLabel = isRoam
+        ? l10n.roamFocusTitle
+        : state.pomodoroBreak
+        ? l10n.focusSessionPhaseShortBreak
+        : l10n.focusSessionPhaseFocus;
+    final String? nextStopLabel = isRoam
+        ? null
+        : presentation.nextMilestone == null
+        ? l10n.focusSessionSprintFinish
+        : l10n.focusSessionNextStop(presentation.nextMilestone!.name);
     return Stack(
       children: <Widget>[
         Positioned.fill(
@@ -87,23 +100,14 @@ class FocusSessionScene extends StatelessWidget {
                 : null,
           ),
         ),
-        if (state.isPaused)
-          Positioned.fill(
-            child: FocusSessionPauseMask(tokens: tokens, roam: isRoam),
-          ),
+        if (state.isPaused) FocusSessionPauseMask(tokens: tokens),
         Positioned.fill(
           child: SafeArea(
             bottom: false,
             child: Column(
               children: <Widget>[
                 FocusSessionTopStatusStrip(
-                  title: isRoam
-                      ? l10n.roamFocusTitle
-                      : presentation.nextMilestone == null
-                      ? l10n.focusSessionSprintFinish
-                      : l10n.focusSessionNextStop(
-                          presentation.nextMilestone!.name,
-                        ),
+                  title: phaseLabel,
                   feeling: isRoam ? null : feeling,
                   sublabel: placeName,
                   speedMultiplier: state.speedMultiplier,
@@ -111,28 +115,67 @@ class FocusSessionScene extends StatelessWidget {
                   onToggleSpeed: onToggleSpeed,
                   onOpenMixer: onOpenMixer,
                   onOpenMore: onOpenMore,
+                  onBack: onEnd,
                   tokens: tokens,
                 ),
-                const Spacer(),
-                FocusSessionSheet(
-                  taskLine: presentation.taskLine,
-                  timerText: presentation.timerText,
-                  whisper: null,
-                  progressPct: presentation.progressPct,
-                  sessionMeters: presentation.sessionMeters,
-                  remainingMeters: presentation.remainingMeters,
-                  paused: state.isPaused,
-                  onTogglePause: onTogglePause,
-                  onEnd: onEnd,
-                  bottomInset: bottomInset,
-                  tokens: tokens,
-                  partyPanel: partyPanel,
-                  roam: isRoam,
+                Expanded(
+                  child: Center(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.page,
+                        vertical: AppSpacing.s4,
+                      ),
+                      child: FocusSessionTimerCard(
+                        timerText: presentation.timerText,
+                        modeCopy: presentation.modeCopy,
+                        nextStopLabel: nextStopLabel,
+                        whisper: null,
+                        progressPct: presentation.progressPct,
+                        sessionMeters: presentation.sessionMeters,
+                        remainingMeters: presentation.remainingMeters,
+                        paused: state.isPaused,
+                        tokens: tokens,
+                        roam: isRoam,
+                      ),
+                    ),
+                  ),
+                ),
+                if (partyPanel != null)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.page,
+                      0,
+                      AppSpacing.page,
+                      AppSpacing.s2,
+                    ),
+                    child: partyPanel!,
+                  ),
+                Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    AppSpacing.page,
+                    0,
+                    AppSpacing.page,
+                    AppSpacing.s4 + bottomInset,
+                  ),
+                  child: FocusSessionControlDock(
+                    paused: state.isPaused,
+                    onTogglePause: onTogglePause,
+                    onEnd: onEnd,
+                    tokens: tokens,
+                  ),
                 ),
               ],
             ),
           ),
         ),
+        if (state.isPaused)
+          Positioned.fill(
+            child: FocusSessionPauseCard(
+              tokens: tokens,
+              roam: isRoam,
+              onResume: onTogglePause,
+            ),
+          ),
       ],
     );
   }

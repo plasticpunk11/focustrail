@@ -20,7 +20,7 @@ class HomeAchievementsRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: <Widget>[
           HomeAchieveCell(
@@ -28,13 +28,13 @@ class HomeAchievementsRow extends StatelessWidget {
             unit: 'km',
             label: l10n.homeTotalMileage,
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: 8),
           HomeAchieveCell(
             value: '$finishedCount',
             unit: l10n.homeJourneyCountUnit,
             label: l10n.homeFinishedJourneys,
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: 8),
           HomeAchieveCell(
             value: '$routeCount',
             unit: l10n.homeRouteCountUnit,

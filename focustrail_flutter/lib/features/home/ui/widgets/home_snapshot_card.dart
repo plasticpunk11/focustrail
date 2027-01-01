@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart' hide Route;
 
 import '../../../../core/overlay/app_confirm.dart';
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../domain/models/active_focus_snapshot.dart';
@@ -34,44 +35,41 @@ class HomeSnapshotCard extends StatelessWidget {
         .max(1, (snapshot.effectiveSeconds / 60).round())
         .toInt();
     return Container(
-      decoration: homeCardDecoration(tokens, radius: 16),
-      padding: const EdgeInsets.all(16),
-      child: Row(
+      decoration: homeCardDecoration(tokens, radius: AppRadii.md),
+      padding: const EdgeInsets.all(AppSpacing.s4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  l10n.homePendingFocusDetected(route.name),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.sans(
-                    size: 12,
-                    weight: FontWeight.w600,
-                    color: tokens.inkPrimary,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  l10n.homePendingFocusMinutes(minutes),
-                  style: AppTextStyles.mono(size: 11, color: tokens.textMuted),
-                ),
-              ],
-            ),
+          Text(
+            l10n.homePendingFocusDetected(route.name),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.label(color: tokens.textPrimary),
           ),
-          const SizedBox(width: 10),
-          AppButton(
-            label: l10n.homeDiscard,
-            variant: AppButtonVariant.ghost,
-            height: 32,
-            semanticsLabel: l10n.homeDiscardPendingSemantics,
-            onPressed: () => _confirmDiscard(context, minutes),
+          const SizedBox(height: AppSpacing.s1),
+          Text(
+            l10n.homePendingFocusMinutes(minutes),
+            style: AppTextStyles.caption(color: tokens.textMuted),
           ),
-          AppButton(
-            label: l10n.homeResumeTimer,
-            height: 32,
-            onPressed: onResume,
+          const SizedBox(height: AppSpacing.s3),
+          Wrap(
+            alignment: WrapAlignment.end,
+            spacing: AppSpacing.s2,
+            runSpacing: AppSpacing.s2,
+            children: <Widget>[
+              AppButton(
+                label: l10n.homeDiscard,
+                variant: AppButtonVariant.ghost,
+                height: 44,
+                semanticsLabel: l10n.homeDiscardPendingSemantics,
+                onPressed: () => _confirmDiscard(context, minutes),
+              ),
+              AppButton(
+                label: l10n.homeResumeTimer,
+                height: 44,
+                onPressed: onResume,
+              ),
+            ],
           ),
         ],
       ),

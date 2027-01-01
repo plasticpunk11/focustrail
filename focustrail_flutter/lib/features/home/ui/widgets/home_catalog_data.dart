@@ -7,11 +7,15 @@ import '../../../../l10n/generated/app_localizations.dart';
 
 class HomeSeasonPick {
   const HomeSeasonPick({
+    required this.season,
     required this.kicker,
     required this.title,
     required this.desc,
     required this.routeId,
   });
+
+  /// 卡片左上角季节短标签（demo `homeSeasonNSeason`）。
+  final String season;
   final String kicker;
   final String title;
   final String desc;
@@ -33,24 +37,28 @@ class HomePick {
 List<HomeSeasonPick> homeSeasonalPicks(AppLocalizations l10n) =>
     <HomeSeasonPick>[
       HomeSeasonPick(
+        season: l10n.homeSeason1Season,
         kicker: l10n.homeSeason1Kicker,
         title: l10n.homeSeason1Title,
         desc: l10n.homeSeason1Desc,
         routeId: 'everest-ebc',
       ),
       HomeSeasonPick(
+        season: l10n.homeSeason2Season,
         kicker: l10n.homeSeason2Kicker,
         title: l10n.homeSeason2Title,
         desc: l10n.homeSeason2Desc,
         routeId: 'xiangshan-loop',
       ),
       HomeSeasonPick(
+        season: l10n.homeSeason3Season,
         kicker: l10n.homeSeason3Kicker,
         title: l10n.homeSeason3Title,
         desc: l10n.homeSeason3Desc,
         routeId: 'wugongshan-classic',
       ),
       HomeSeasonPick(
+        season: l10n.homeSeason4Season,
         kicker: l10n.homeSeason4Kicker,
         title: l10n.homeSeason4Title,
         desc: l10n.homeSeason4Desc,

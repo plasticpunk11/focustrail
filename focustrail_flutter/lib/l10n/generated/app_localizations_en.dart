@@ -488,7 +488,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exploreFocusTotalLabel => 'Total focus';
 
   @override
-  String exploreHikeProgressSemantics(String percent) {
+  String exploreHikeProgressSemantics(Object percent) {
     return 'Hike progress $percent%';
   }
 
@@ -567,10 +567,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeSwipeMore => 'Swipe ›';
 
   @override
-  String get homeEditorsPicks => 'Editor’s picks · World routes';
+  String get homeEditorsPicks => 'Editor’s picks';
 
   @override
-  String get homeAllMore => 'All ›';
+  String get homeAllMore => 'All';
 
   @override
   String get homeByMood => 'Pick by mood';
@@ -641,7 +641,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeViewSchedule => 'View schedule ›';
+  String get homeViewSchedule => 'View schedule';
 
   @override
   String homeCurrentTrek(String region) {
@@ -703,6 +703,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeSeason1Kicker => 'In season · Early winter';
+
+  @override
+  String get homeSeason1Season => 'Early winter';
+
+  @override
+  String get homeSeason2Season => 'Late autumn';
+
+  @override
+  String get homeSeason3Season => 'Spring';
+
+  @override
+  String get homeSeason4Season => 'Summer';
 
   @override
   String get homeSeason1Title => 'See the first snowline of winter';
@@ -1082,12 +1094,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get focusSessionEnd => 'End focus';
 
   @override
-  String focusSessionProgressStats(
-    String walked,
-    String percent,
-    String remaining,
-  ) {
-    return 'This walk +$walked · $percent% complete · $remaining left';
+  String focusSessionProgressStats(String walked, String remaining) {
+    return 'This walk +$walked · $remaining left';
   }
 
   @override
@@ -1268,7 +1276,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settlementCumulativeProgress => 'Overall progress';
 
   @override
-  String settlementProgressSemantics(String percent) {
+  String settlementProgressSemantics(Object percent) {
     return 'Overall progress $percent%';
   }
 
@@ -2012,15 +2020,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String settingsAccountDemoConnected(String time) {
-    return 'Demo account connected · Last synced $time';
+    return 'Connected · Last synced $time';
   }
 
   @override
   String get settingsAccountJustNow => 'just now';
 
   @override
-  String get settingsAccountLocalOnly =>
-      'Local mode · Data stays on this device';
+  String get settingsAccountLocalOnly => 'Data stays on this device';
 
   @override
   String get settingsSectionFocus => 'Focus';
@@ -2086,7 +2093,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsReminderSubtitle =>
-      'A soft nudge at start time; muted while focusing or after you set off today';
+      'A soft nudge at start time; muted while focusing';
 
   @override
   String get settingsThemeTitle => 'Theme';

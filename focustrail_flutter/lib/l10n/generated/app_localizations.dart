@@ -898,7 +898,7 @@ abstract class AppLocalizations {
   ///
   /// In zh, this message translates to:
   /// **'徒步进度 {percent}%'**
-  String exploreHikeProgressSemantics(String percent);
+  String exploreHikeProgressSemantics(Object percent);
 
   /// No description provided for @exploreRemainingDistance.
   ///
@@ -1017,13 +1017,13 @@ abstract class AppLocalizations {
   /// No description provided for @homeEditorsPicks.
   ///
   /// In zh, this message translates to:
-  /// **'编辑精选 · 世界路线'**
+  /// **'编辑精选'**
   String get homeEditorsPicks;
 
   /// No description provided for @homeAllMore.
   ///
   /// In zh, this message translates to:
-  /// **'全部 ›'**
+  /// **'全部'**
   String get homeAllMore;
 
   /// No description provided for @homeByMood.
@@ -1131,7 +1131,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeViewSchedule.
   ///
   /// In zh, this message translates to:
-  /// **'查看日程 ›'**
+  /// **'查看日程'**
   String get homeViewSchedule;
 
   /// No description provided for @homeCurrentTrek.
@@ -1235,6 +1235,30 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'时令策展 · 立冬'**
   String get homeSeason1Kicker;
+
+  /// No description provided for @homeSeason1Season.
+  ///
+  /// In zh, this message translates to:
+  /// **'立冬'**
+  String get homeSeason1Season;
+
+  /// No description provided for @homeSeason2Season.
+  ///
+  /// In zh, this message translates to:
+  /// **'深秋'**
+  String get homeSeason2Season;
+
+  /// No description provided for @homeSeason3Season.
+  ///
+  /// In zh, this message translates to:
+  /// **'春日'**
+  String get homeSeason3Season;
+
+  /// No description provided for @homeSeason4Season.
+  ///
+  /// In zh, this message translates to:
+  /// **'夏日'**
+  String get homeSeason4Season;
 
   /// No description provided for @homeSeason1Title.
   ///
@@ -1887,12 +1911,8 @@ abstract class AppLocalizations {
   /// No description provided for @focusSessionProgressStats.
   ///
   /// In zh, this message translates to:
-  /// **'已走 +{walked} · 已行 {percent}% · 剩余 {remaining}'**
-  String focusSessionProgressStats(
-    String walked,
-    String percent,
-    String remaining,
-  );
+  /// **'已走 +{walked} · 剩余 {remaining}'**
+  String focusSessionProgressStats(String walked, String remaining);
 
   /// No description provided for @focusSessionMixerTitle.
   ///
@@ -2161,7 +2181,7 @@ abstract class AppLocalizations {
   ///
   /// In zh, this message translates to:
   /// **'累计进度 {percent}%'**
-  String settlementProgressSemantics(String percent);
+  String settlementProgressSemantics(Object percent);
 
   /// No description provided for @settlementWalkedKm.
   ///
@@ -3299,7 +3319,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAccountDemoConnected.
   ///
   /// In zh, this message translates to:
-  /// **'演示账号已连接 · 上次同步 {time}'**
+  /// **'已连接 · 上次同步 {time}'**
   String settingsAccountDemoConnected(String time);
 
   /// No description provided for @settingsAccountJustNow.
@@ -3311,7 +3331,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAccountLocalOnly.
   ///
   /// In zh, this message translates to:
-  /// **'本地模式 · 数据仅保存在此设备'**
+  /// **'数据仅保存在此设备'**
   String get settingsAccountLocalOnly;
 
   /// No description provided for @settingsSectionFocus.
@@ -3371,7 +3391,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsGraceSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'超过等待时间后记为一次分心'**
+  /// **'超过此时长记为分心'**
   String get settingsGraceSubtitle;
 
   /// No description provided for @settingsGraceSeconds.
@@ -3425,7 +3445,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsReminderSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'到点轻提醒；专注中 / 当天已出发不打扰'**
+  /// **'到点轻提醒；专注中不打扰'**
   String get settingsReminderSubtitle;
 
   /// No description provided for @settingsThemeTitle.

@@ -2,11 +2,12 @@ import 'package:flutter/widgets.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_icon_button.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 
-/// 顶部标题区：返回圆钮 + kicker/大标题 + 「本地优先」徽章。
+/// 顶部标题区：返回圆钮 + 28/700 大标题 + 「本地优先」徽章（B5 删除 kicker）。
 class SettingsHeader extends StatelessWidget {
   const SettingsHeader({super.key, required this.tokens, required this.onBack});
 
@@ -16,47 +17,55 @@ class SettingsHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
+    final double textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+    final bool stacked = textScale > 1.3;
+    final Widget back = AppIconButton(
+      key: const Key('settings-back'),
+      icon: const KubaiLineIcon(KubaiLineIcons.arrowLeft),
+      label: l10n.commonBack,
+      variant: AppIconButtonVariant.outline,
+      onPressed: onBack,
+    );
+    final Widget title = Text(
+      l10n.settingsTitle,
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: AppTextStyles.headline(color: tokens.textPrimary),
+    );
+    final Widget badge = SettingsLocalFirstBadge(tokens: tokens);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-      child: Row(
-        children: <Widget>[
-          AppIconButton(
-            key: const Key('settings-back'),
-            icon: const KubaiLineIcon(KubaiLineIcons.chevronLeft),
-            label: l10n.commonBack,
-            variant: AppIconButtonVariant.outline,
-            onPressed: onBack,
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.page,
+        AppSpacing.s2,
+        AppSpacing.page,
+        AppSpacing.s3,
+      ),
+      child: stacked
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                Text(
-                  l10n.settingsHeaderKicker,
-                  style: AppTextStyles.sans(
-                    size: 12,
-                    weight: FontWeight.w500,
-                    color: tokens.inkSecondary,
-                  ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: <Widget>[
+                    back,
+                    const SizedBox(width: AppSpacing.s3),
+                    Expanded(child: title),
+                  ],
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  l10n.settingsTitle,
-                  style: AppTextStyles.sans(
-                    size: 30,
-                    weight: FontWeight.w700,
-                    height: 1.12,
-                    letterSpacing: -1,
-                    color: tokens.inkPrimary,
-                  ),
-                ),
+                const SizedBox(height: AppSpacing.s2),
+                Align(alignment: Alignment.centerRight, child: badge),
+              ],
+            )
+          : Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+                back,
+                const SizedBox(width: AppSpacing.s3),
+                Expanded(child: title),
+                const SizedBox(width: AppSpacing.s2),
+                badge,
               ],
             ),
-          ),
-          SettingsLocalFirstBadge(tokens: tokens),
-        ],
-      ),
     );
   }
 }
@@ -69,28 +78,26 @@ class SettingsLocalFirstBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 30,
-      padding: const EdgeInsets.symmetric(horizontal: 10),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.s3,
+        vertical: 5,
+      ),
       decoration: BoxDecoration(
-        color: tokens.bgElevated.withValues(alpha: 0.7),
-        borderRadius: BorderRadius.circular(999),
+        color: tokens.surfaceRaised,
+        borderRadius: BorderRadius.circular(AppRadii.pill),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           KubaiLineIcon(
             KubaiLineIcons.shieldCheck,
-            size: 13,
-            color: tokens.inkPrimary,
+            size: 14,
+            color: tokens.textSecondary,
           ),
-          const SizedBox(width: 5),
+          const SizedBox(width: AppSpacing.s1),
           Text(
             AppLocalizations.of(context).settingsLocalFirst,
-            style: AppTextStyles.sans(
-              size: 11,
-              weight: FontWeight.w600,
-              color: tokens.inkPrimary,
-            ),
+            style: AppTextStyles.label(size: 12, color: tokens.textSecondary),
           ),
         ],
       ),

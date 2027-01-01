@@ -2,9 +2,9 @@ import 'package:flutter/widgets.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/widgets/app_switch.dart';
 import '../../../../domain/models/user_settings.dart';
 import '../../../../l10n/generated/app_localizations.dart';
-import 'settings_controls.dart';
 import 'settings_rows.dart';
 import 'settings_section_card.dart';
 
@@ -26,7 +26,6 @@ class SettingsScheduleSection extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return SettingsSection(
       label: l10n.settingsSectionSchedule,
-      meta: 'SCHEDULE',
       tokens: tokens,
       child: SettingsCard(
         tokens: tokens,
@@ -36,9 +35,9 @@ class SettingsScheduleSection extends StatelessWidget {
             icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.calendar),
             title: l10n.settingsReminderTitle,
             subtitle: l10n.settingsReminderSubtitle,
-            trailing: SettingsSwitch(
-              tokens: tokens,
+            trailing: AppSwitch(
               label: l10n.settingsReminderTitle,
+              showLabel: false,
               value: settings.scheduleEnabled,
               onChanged: (bool value) {
                 onScheduleChanged(value);

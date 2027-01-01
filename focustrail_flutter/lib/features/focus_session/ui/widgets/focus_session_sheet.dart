@@ -1,201 +1,241 @@
-import 'dart:ui' as ui;
-
 import 'package:flutter/widgets.dart';
 import 'package:focustrail_flutter/core/widgets/app_icon.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/glass_tokens.dart';
+import '../../../../core/theme/layout.dart';
+import '../../../../core/theme/motion_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_button.dart';
+import '../../../../core/widgets/glass_surface.dart';
 import '../../../../domain/support/format.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 
-/// A 版底部磨砂浮层卡：任务行 + 大计时 + 行走进度 + 本次已走 + 暂停/结束。
-class FocusSessionSheet extends StatelessWidget {
-  const FocusSessionSheet({
+/// 专注会话计时卡（不透明 `surface.default`，`docs/design.md` §3.5.2）。
+///
+/// 计时 64/800 Allo tabular（E8：200% 上限 104px），模式 + 下一站一行，
+/// 山径线 + 已走/剩余 + 百分比；漫游隐藏进度与剩余，只显示已漫游里程。
+class FocusSessionTimerCard extends StatelessWidget {
+  const FocusSessionTimerCard({
     super.key,
-    required this.taskLine,
     required this.timerText,
+    required this.modeCopy,
+    required this.nextStopLabel,
     required this.whisper,
     required this.progressPct,
     required this.sessionMeters,
     required this.remainingMeters,
     required this.paused,
-    required this.onTogglePause,
-    required this.onEnd,
-    required this.bottomInset,
     required this.tokens,
-    this.partyPanel,
     this.roam = false,
   });
 
-  final String taskLine;
   final String timerText;
+  final String modeCopy;
+  final String? nextStopLabel;
   final String? whisper;
   final double progressPct;
   final double sessionMeters;
   final double remainingMeters;
   final bool paused;
-  final VoidCallback onTogglePause;
-  final VoidCallback onEnd;
-  final double bottomInset;
   final DesignTokens tokens;
 
   /// 漫游模式：隐藏进度条与剩余里程，只显示「已漫游 X」。
   final bool roam;
 
-  /// 结伴模式下插入的队伍信息条 + 目标进度（单人模式为 null）。
-  final Widget? partyPanel;
-
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    final double factor = (progressPct / 100).clamp(0.0, 1.0);
-    return ClipRRect(
-      borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
-      child: BackdropFilter(
-        filter: ui.ImageFilter.blur(sigmaX: 26, sigmaY: 26),
-        child: Container(
-          padding: EdgeInsets.fromLTRB(24, 14, 24, 24 + bottomInset),
-          decoration: BoxDecoration(
-            color: tokens.bgSurface.withValues(alpha: 0.86),
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
-            border: Border(
-              top: BorderSide(color: tokens.bgSurface.withValues(alpha: 0.8)),
-            ),
-            boxShadow: <BoxShadow>[
-              BoxShadow(
-                color: const Color(0xFF000000).withValues(alpha: 0.1),
-                blurRadius: 36,
-                offset: const Offset(0, -8),
-              ),
-            ],
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: tokens.inkPrimary.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(99),
-                ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                taskLine,
+    final double ratio = (progressPct / 100).clamp(0.0, 1.0).toDouble();
+    final Duration motion = MotionTokens.adaptive(
+      context,
+      MotionTokens.pagePush,
+      reduced: Duration.zero,
+    );
+    return AnimatedOpacity(
+      opacity: paused ? 0.25 : 1,
+      duration: MotionTokens.adaptive(context, MotionTokens.scrim),
+      child: Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: tokens.surfaceDefault,
+          borderRadius: BorderRadius.circular(AppRadii.lg),
+          border: Border.all(color: tokens.borderHairline),
+          boxShadow: AppShadows.md(tokens),
+        ),
+        padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            MediaQuery.withClampedTextScaling(
+              maxScaleFactor: 104 / 64,
+              child: Text(
+                timerText,
                 maxLines: 1,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.numericTimer(color: tokens.textPrimary),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.s1),
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 6,
+              runSpacing: 2,
+              children: <Widget>[
+                Text(
+                  modeCopy,
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.caption(color: tokens.textMuted),
+                ),
+                if (nextStopLabel != null) ...<Widget>[
+                  Text(
+                    '·',
+                    style: AppTextStyles.caption(
+                      color: tokens.textMuted.withValues(alpha: 0.6),
+                    ),
+                  ),
+                  Text(
+                    nextStopLabel!,
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.caption(color: tokens.textMuted),
+                  ),
+                ],
+              ],
+            ),
+            if (whisper != null && whisper!.isNotEmpty) ...<Widget>[
+              const SizedBox(height: AppSpacing.s1),
+              Text(
+                whisper!,
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.sans(
-                  size: 12.5,
-                  color: tokens.inkSecondary,
-                ),
-              ),
-              const SizedBox(height: 8),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  timerText,
-                  maxLines: 1,
-                  style: AppTextStyles.mono(
-                    // L3：60→52px，给地图多留空间；计时器仍是核心承诺。
-                    size: 52,
-                    weight: FontWeight.w600,
-                    height: 0.95,
-                    letterSpacing: -2.0,
-                    color: tokens.inkPrimary,
-                  ),
-                ),
-              ),
-              if (whisper != null && whisper!.isNotEmpty) ...<Widget>[
-                const SizedBox(height: 8),
-                Text(
-                  whisper!,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
-                ),
-              ],
-              const SizedBox(height: 16),
-              if (roam)
-                Text(
-                  l10n.roamWalkedKm(formatDistance(sessionMeters)),
-                  key: const Key('roam-walked-distance'),
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.mono(
-                    size: 12.5,
-                    weight: FontWeight.w600,
-                    color: tokens.inkSecondary,
-                  ),
-                )
-              else ...<Widget>[
-                SizedBox(
-                  height: 8,
-                  child: Stack(
-                    children: <Widget>[
-                      Positioned.fill(
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            color: tokens.inkPrimary.withValues(alpha: 0.08),
-                            borderRadius: BorderRadius.circular(99),
-                          ),
-                        ),
-                      ),
-                      Positioned.fill(
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: FractionallySizedBox(
-                            widthFactor: factor,
-                            heightFactor: 1,
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
-                                color: tokens.inkPrimary,
-                                borderRadius: BorderRadius.circular(99),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  l10n.focusSessionProgressStats(
-                    formatDistance(sessionMeters),
-                    progressPct.toStringAsFixed(0),
-                    formatDistance(remainingMeters),
-                  ),
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.mono(
-                    size: 11.5,
-                    color: tokens.inkSecondary,
-                  ),
-                ),
-              ],
-              const SizedBox(height: 16),
-              if (partyPanel != null) ...<Widget>[
-                partyPanel!,
-                const SizedBox(height: 14),
-              ],
-              FocusSessionPrimaryActions(
-                paused: paused,
-                onTogglePause: onTogglePause,
-                onEnd: onEnd,
-                tokens: tokens,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.caption(color: tokens.textMuted),
               ),
             ],
-          ),
+            const SizedBox(height: AppSpacing.s4),
+            if (roam)
+              Text(
+                l10n.roamWalkedKm(formatDistance(sessionMeters)),
+                key: const Key('roam-walked-distance'),
+                textAlign: TextAlign.center,
+                style: AppTextStyles.numericMd(color: tokens.textSecondary),
+              )
+            else ...<Widget>[
+              TweenAnimationBuilder<double>(
+                tween: Tween<double>(begin: 0, end: ratio),
+                duration: motion,
+                curve: MotionTokens.easeOutStrong,
+                builder: (BuildContext context, double value, Widget? child) =>
+                    _TimerTrail(tokens: tokens, ratio: value),
+              ),
+              const SizedBox(height: AppSpacing.s2),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Expanded(
+                    child: Text(
+                      l10n.focusSessionProgressStats(
+                        formatDistance(sessionMeters),
+                        formatDistance(remainingMeters),
+                      ),
+                      style: AppTextStyles.caption(color: tokens.textMuted),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.s2),
+                  Text(
+                    '${progressPct.toStringAsFixed(1)}%',
+                    style: AppTextStyles.numericSm(color: tokens.textMuted),
+                  ),
+                ],
+              ),
+            ],
+          ],
         ),
       ),
     );
   }
 }
 
-class FocusSessionPrimaryActions extends StatelessWidget {
-  const FocusSessionPrimaryActions({
+/// 山径线：4dp 轨道 + 墨线 + 10dp 琥珀点。
+class _TimerTrail extends StatelessWidget {
+  const _TimerTrail({required this.tokens, required this.ratio});
+
+  final DesignTokens tokens;
+  final double ratio;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 10,
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints constraints) {
+          final double width = constraints.maxWidth;
+          final double filled = (width * ratio.clamp(0.0, 1.0)).clamp(
+            0.0,
+            width,
+          );
+          final double dotLeft = (filled - 5).clamp(
+            0.0,
+            width > 10 ? width - 10 : 0,
+          );
+          return Stack(
+            clipBehavior: Clip.none,
+            children: <Widget>[
+              Positioned(
+                left: 0,
+                right: 0,
+                top: 3,
+                height: 4,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: tokens.surfaceRaised,
+                    borderRadius: BorderRadius.circular(AppRadii.pill),
+                  ),
+                ),
+              ),
+              if (filled > 0)
+                Positioned(
+                  left: 0,
+                  top: 3,
+                  width: filled,
+                  height: 4,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: tokens.actionPrimary,
+                      borderRadius: BorderRadius.circular(AppRadii.pill),
+                    ),
+                  ),
+                ),
+              if (ratio > 0)
+                Positioned(
+                  left: dotLeft,
+                  top: 0,
+                  width: 10,
+                  height: 10,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: tokens.statusWarning,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: tokens.surfaceDefault,
+                        width: 2,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// 底部玻璃控制坞（`glass.thick`）：暂停 / 结束专注。
+class FocusSessionControlDock extends StatelessWidget {
+  const FocusSessionControlDock({
     super.key,
     required this.paused,
     required this.onTogglePause,
@@ -211,51 +251,57 @@ class FocusSessionPrimaryActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Row(
-        children: <Widget>[
-          Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: ColoredBox(
-                color: tokens.bgElevated,
+    final bool reduced = MotionTokens.reducedMotionOf(context);
+    return IgnorePointer(
+      ignoring: paused,
+      child: AnimatedOpacity(
+        opacity: paused ? 0.35 : 1,
+        duration: reduced ? Duration.zero : MotionTokens.scrim,
+        child: GlassSurface(
+          variant: GlassVariant.thick,
+          borderRadius: BorderRadius.circular(AppRadii.lg),
+          showShadow: true,
+          padding: const EdgeInsets.all(10),
+          child: Row(
+            children: <Widget>[
+              Expanded(
                 child: AppButton(
-                  key: const Key('focus-toggle-pause'),
+                  key: paused ? null : const Key('focus-toggle-pause'),
                   label: paused
                       ? l10n.focusSessionResume
                       : l10n.focusSessionPause,
-                  variant: AppButtonVariant.ghost,
-                  labelColor: tokens.inkPrimary,
+                  variant: AppButtonVariant.outline,
+                  height: 48,
                   icon: AppIcon(
                     paused
                         ? const KubaiLineIcon(KubaiLineIcons.play)
                         : const KubaiLineIcon(KubaiLineIcons.pause),
-                    size: 15,
-                    color: tokens.inkPrimary,
+                    size: 18,
+                    color: tokens.textPrimary,
                   ),
                   expand: true,
                   onPressed: onTogglePause,
                 ),
               ),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: AppButton(
-              key: const Key('focus-end'),
-              label: l10n.focusSessionEnd,
-              labelColor: tokens.ctaInk,
-              icon: KubaiLineIcon(
-                KubaiLineIcons.square,
-                size: 14,
-                color: tokens.ctaInk,
+              const SizedBox(width: AppSpacing.s2),
+              Expanded(
+                child: AppButton(
+                  key: const Key('focus-end'),
+                  label: l10n.focusSessionEnd,
+                  variant: AppButtonVariant.destructive,
+                  height: 48,
+                  icon: AppIcon(
+                    const KubaiLineIcon(KubaiLineIcons.square),
+                    size: 18,
+                    color: tokens.actionDestructiveInk,
+                  ),
+                  expand: true,
+                  onPressed: onEnd,
+                ),
               ),
-              expand: true,
-              onPressed: onEnd,
-            ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

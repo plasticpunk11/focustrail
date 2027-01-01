@@ -1,6 +1,6 @@
 # FocusTrail 设计规范（design.md）
 
-> 状态：**v1.0 冻结（2027-01-01：G1 已确认——B1 方向、B2 设计系统、B3 v5 样张通过；定稿决策：UI 拉丁 Allo + 数字 / 计时 Allo 700/800 tabular、JetBrains Mono 仅工作台技术元信息；内容照片暖白画框按 1A 深色保持暖白 `#F5F5F3`、2A 均匀画框、3A 覆盖全部内容照片（不含全幅专注背景与地图）；Kubai 图标、毛玻璃、MotionTokens、精简文案、E1–E8 随规范冻结。P2 待启动）**——P1 阶段编写：B1 填写 §1–§2 方向与原则；B2 填写 §3–§5 设计系统；B3 v4/v5 按用户反馈更新字体 / 摄影 / 动效 / 文案规范与样张；G1 已确认并冻结为 v1.0，P2 按本规范执行 Flutter 落地（尚未启动）
+> 状态：**v1.2（2027-01-01：v1.0 G1 冻结基线 + B4 v1.1 / B5 v1.2 兼容新增实现记录——B4 字体/token 与共享组件落地，B5 首页 / 专注会话 / 设置三屏试点对拍完成，新增 `photo.frame` token 实现与试点验证证据）**——P1 阶段编写：B1 填写 §1–§2 方向与原则；B2 填写 §3–§5 设计系统；B3 v4/v5 按用户反馈更新字体 / 摄影 / 动效 / 文案规范与样张；G1 已确认并冻结为 v1.0；P2 按本规范执行 Flutter 落地：B4 完成字体定稿 + 主题/tokens，B5 完成三屏试点与 G2 验收材料
 > 范围：`focustrail_flutter/`（iOS / Android 同一套设计 + Flutter Web 预览）；根目录 `web/` 暂不适用
 > 关联：[UI/UX 改版执行计划](ui-ux-redesign-execution-plan.md)、[B0 基线报告](review/ui-ux-baseline-2027-01.md)、[AGENTS.md](../AGENTS.md)、[architecture.md](architecture.md)、[testing.md](testing.md)、[agent-workflow.md](agent-workflow.md)
 > 变更规则：任何 token / 字体 / 材质 / 组件 / 动效的改动先改本文档并在 §6 记录，再改代码；G1 前可自由修改，G1 冻结后变更需说明影响范围与受影响 golden。
@@ -477,6 +477,8 @@
 | `text.onCta` | `#F8F8F6` | `#0A0A0B` | `ctaInk`；主按钮 / 主 CTA 前景 |
 | **`text.onDestructive`** | **`#F8F8F6`** | **`#0A0A0B`** | **新增**：危险按钮前景（B0 A1） |
 | `text.onMedia` | `#F5F5F3` | `#F5F5F3` | 照片 / 媒体上的文字；配 ≥65% 黑遮罩（对比 6.39:1） |
+| **`photo.frame`** | **`#FFFFFF`** | **`#F5F5F3`** | **新增（B5 落地 v1.2）**：内容摄影暖白画框（1A / 2A / 3A）；全幅专注背景与地图不加框 |
+| **`photo.scrim`** | **`#000000`** | **`#000000`** | **新增（B5 落地 v1.2）**：照片文字保护遮罩基色；配 44 / 66 / 84% 渐变，底部 ≥65%，文字用 `text.onMedia` |
 | `text.disabled` | `text.muted` @ 0.40 | `text.muted` @ 0.40 | 仅禁用态（WCAG 豁免）；不用于启用内容 |
 | `action.primary` | `#141416` | `#F5F5F3` | `ctaBg` |
 | `action.primaryInk` | `#F8F8F6` | `#0A0A0B` | `ctaInk` |
@@ -1147,13 +1149,14 @@
 | **v1.2 草案** | 2027-01-01 | 按用户 B3 v5 反馈：数字 / 计时从 JetBrains Mono 改为 Allo 700/800 + tabular figures（计时 800 / 64px / 104px 上限，今日专注与统计 24px / 800，次级数字 700），JetBrains Mono 降为工作台 / 技术元信息；内容照片新增暖白画框（大图 5dp、缩略图 3dp + hairline + 柔和阴影，`photo.frame` light `#FFFFFF` / dark `#F5F5F3`，全幅专注背景与地图不加框）；季节眉标从 mono 改为 Allo 700，产品 UI 不再使用 mono；新增白框深色 / 拍立得 / 范围待确认项 | B3 v5 反馈迭代 |
 | **v1.0 冻结** | 2027-01-01 | G1 确认 B3 v5 样张与规范并冻结：Allo 承担 UI 拉丁 + 数字 / 计时（4A：Allo 800/700 + tabular），JetBrains Mono 仅工作台技术元信息；内容照片白框（1A 深色保持暖白 `#F5F5F3`、2A 均匀画框、3A 覆盖全部内容照片，不含全幅专注与地图）；E1–E8（含 E8 计时 200% 上限 104px）随规范确认；P2 待启动 | G1 |
 | **v1.1** | 2027-01-01 | B4 实现记录（兼容新增，不改规范值）：`assets/fonts/AlloVariable.ttf` 651,940 B（完整 2,461,008 B 固定 `ROND=50` + 437 码位子集，保留 `wght`/`opsz` 轴）+ `OFL-Allo.txt`；新增 `AppSemanticTokens`（`semantic_tokens.dart`，`DesignTokens` 9 项与 web CSS 1:1 不变，见 [ADR-0015](decisions/0015-design-tokens-semantic-layer.md)）、`GlassTokens` / `GlassQualityScope` / `GlassSurface`、`AppSpacing` / `AppRadii` / `AppShadows` / `AppBorders`、`MotionTokens` 全量 token 与 `adaptive`；`AppTextStyles` 七级语义字阶；共享组件 B4 规格与 B0 A1/A2 修复落地 | B4 |
+| **v1.2** | 2027-01-01 | B5 试点实现记录（兼容新增，不改规范值）：新增 `AppSemanticTokens.photoFrame`（`photo.frame` light `#FFFFFF` / dark `#F5F5F3`）与 `photoScrim`（`photo.scrim` `#000000` 基色，首页时令卡 44/66/84% 渐变），首页时令大卡 5dp / 路线与缩略图 3dp 白框落地；首页今日卡 / 旅程卡 / 时令与编辑精选、专注玻璃路线胶囊 / 64px 800 tabular 计时卡 / 底部玻璃 dock / 暂停卡 / 混音 Sheet、设置 header / 账号卡 / 共享分段与开关 / 44dp 步进 / 主题预览按 §3–§5 对拍；ARB 4 语言精简与季节短标签；`pilot_screens_golden_test` 6 张 light/dark golden + `ui_ux_pilot_screenshots_test` 截图工具；地图离线 chip 10→11px（探索页 3 张既有 golden 随之更新）；4 语言 × 1.3×/2.0× 溢出巡检通过；详见 [ui-ux-pilot-2027-01.md](review/ui-ux-pilot-2027-01.md) | B5 |
 
 ## 7. 相关文档与产出
 
 - 执行计划：[ui-ux-redesign-execution-plan.md](ui-ux-redesign-execution-plan.md)
 - 基线报告：[ui-ux-baseline-2027-01.md](review/ui-ux-baseline-2027-01.md)（B0，含截图目录 `review/assets/ui-ux-baseline-2027-01/`）
 - HTML 风格确认样张（v5，G1 已确认）：`design-demo/ui-ux-direction-demo.html`（含 `design-demo/assets/fonts/AlloVariableFriendly.woff2` + `OFL-Allo.txt`、Figtree 候选 + OFL）
-- 评审记录：`docs/review/ui-ux-direction-demo-review-2027-01.md`（v5，含 G1 确认记录）；待产出：`docs/review/ui-ux-qa-report.md`
+- 评审记录：`docs/review/ui-ux-direction-demo-review-2027-01.md`（v5，含 G1 确认记录）；试点对拍：[ui-ux-pilot-2027-01.md](review/ui-ux-pilot-2027-01.md)（B5，含 G2 走查清单与截图目录）；待产出：`docs/review/ui-ux-qa-report.md`
 - 先例：[journal-notebook-demo-review-2026-12-28.md](review/journal-notebook-demo-review-2026-12-28.md)
 - 字体 / 资产：[assets-optimization.md](assets-optimization.md)
 - 产品与品牌依据：[PRD-Flutter.md](PRD-Flutter.md)、[travel-journal-design.md](travel-journal-design.md)、[achievement-design.md](achievement-design.md)、[onboarding-redesign.md](onboarding-redesign.md)、[schedule-plan-design.md](schedule-plan-design.md)、[explore-map-ia-redesign.md](explore-map-ia-redesign.md)、[party-trek-focus-design.md](party-trek-focus-design.md)、[page-transition-motion-design.md](page-transition-motion-design.md)、[achievement-passport-redesign-execution-plan.md](achievement-passport-redesign-execution-plan.md)

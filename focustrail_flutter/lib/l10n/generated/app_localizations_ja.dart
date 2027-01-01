@@ -465,7 +465,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get exploreFocusTotalLabel => '累計集中';
 
   @override
-  String exploreHikeProgressSemantics(String percent) {
+  String exploreHikeProgressSemantics(Object percent) {
     return 'ハイク進捗 $percent%';
   }
 
@@ -544,10 +544,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeSwipeMore => '横にスワイプ ›';
 
   @override
-  String get homeEditorsPicks => '編集部セレクト · 世界のルート';
+  String get homeEditorsPicks => '編集部セレクト';
 
   @override
-  String get homeAllMore => 'すべて ›';
+  String get homeAllMore => 'すべて';
 
   @override
   String get homeByMood => '気分から選ぶ';
@@ -617,7 +617,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get homeViewSchedule => '予定を見る ›';
+  String get homeViewSchedule => '予定を見る';
 
   @override
   String homeCurrentTrek(String region) {
@@ -679,6 +679,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get homeSeason1Kicker => '季節の特集 · 立冬';
+
+  @override
+  String get homeSeason1Season => '立冬';
+
+  @override
+  String get homeSeason2Season => '深秋';
+
+  @override
+  String get homeSeason3Season => '春';
+
+  @override
+  String get homeSeason4Season => '夏';
 
   @override
   String get homeSeason1Title => '今年最初の雪線を見に行こう';
@@ -1040,12 +1052,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get focusSessionEnd => '集中を終了';
 
   @override
-  String focusSessionProgressStats(
-    String walked,
-    String percent,
-    String remaining,
-  ) {
-    return '今回 +$walked · 進捗 $percent% · 残り $remaining';
+  String focusSessionProgressStats(String walked, String remaining) {
+    return '今回 +$walked · 残り $remaining';
   }
 
   @override
@@ -1225,7 +1233,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settlementCumulativeProgress => '累計進捗';
 
   @override
-  String settlementProgressSemantics(String percent) {
+  String settlementProgressSemantics(Object percent) {
     return '累計進捗 $percent%';
   }
 
@@ -1949,14 +1957,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String settingsAccountDemoConnected(String time) {
-    return 'デモアカウント接続中 · 最終同期 $time';
+    return '接続中 · 最終同期 $time';
   }
 
   @override
   String get settingsAccountJustNow => 'たった今';
 
   @override
-  String get settingsAccountLocalOnly => 'ローカルモード · データはこの端末にのみ保存';
+  String get settingsAccountLocalOnly => 'データはこの端末にのみ保存';
 
   @override
   String get settingsSectionFocus => '集中';
@@ -1988,7 +1996,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsGraceTitle => '切り替え猶予';
 
   @override
-  String get settingsGraceSubtitle => 'これを超えると 1 回の逸脱として記録';
+  String get settingsGraceSubtitle => 'これを超えると分心として記録';
 
   @override
   String settingsGraceSeconds(int seconds) {
@@ -2018,7 +2026,7 @@ class AppLocalizationsJa extends AppLocalizations {
       '通知の許可がないため、リマインダーを配信できません。システム設定で通知を許可してください。';
 
   @override
-  String get settingsReminderSubtitle => '開始時刻にやさしく通知。集中中や当日出発済みなら通知しません';
+  String get settingsReminderSubtitle => '開始時刻にやさしく通知。集中中は通知しません';
 
   @override
   String get settingsThemeTitle => 'テーマ';

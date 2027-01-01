@@ -115,6 +115,9 @@ abstract final class MotionTokens {
   static const Duration mapCamera = Duration(milliseconds: 550);
   static const Duration mapFocus = Duration(milliseconds: 750);
 
+  /// 线性淡入淡出（减弱动效 / 透明度变化）。
+  static const Curve linear = Curves.linear;
+
   /// 强 ease-out：位移、形变（胶囊、模态、页内滑动）。
   static const Curve easeOutStrong = Cubic(0.23, 1, 0.32, 1);
 

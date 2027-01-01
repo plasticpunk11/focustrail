@@ -1,10 +1,14 @@
 import 'package:flutter/widgets.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
+import '../../../../core/widgets/app_button.dart';
+import '../../../../core/widgets/app_icon.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 
-/// 用户资料卡：头像 + 昵称 + 账号状态 + 连接同步。
+/// 用户资料卡：山野图标头像 + 昵称 + 账号状态 + 连接同步（B5 试点）。
 class SettingsProfileCard extends StatelessWidget {
   const SettingsProfileCard({
     super.key,
@@ -23,118 +27,77 @@ class SettingsProfileCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String initial = nickname.characters.first;
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: tokens.bgSurface,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: tokens.hairline),
-        boxShadow: <BoxShadow>[
-          BoxShadow(
-            color: const Color(0xFF0B0B0C).withValues(alpha: 0.025),
-            blurRadius: 18,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Row(
-        children: <Widget>[
-          Container(
-            width: 48,
-            height: 48,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: tokens.bgElevated,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Text(
-              initial,
-              style: AppTextStyles.sans(
-                size: 18,
-                weight: FontWeight.w700,
-                color: tokens.inkPrimary,
-              ),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  nickname,
-                  style: AppTextStyles.sans(
-                    size: 15,
-                    weight: FontWeight.w600,
-                    color: tokens.inkPrimary,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  accountText,
-                  style: AppTextStyles.sans(
-                    size: 12,
-                    height: 1.45,
-                    color: tokens.textMuted,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 8),
-          SettingsSyncButton(
-            tokens: tokens,
-            connected: cloudConnected,
-            onTap: onSync,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class SettingsSyncButton extends StatelessWidget {
-  const SettingsSyncButton({
-    super.key,
-    required this.tokens,
-    required this.connected,
-    required this.onTap,
-  });
-
-  final DesignTokens tokens;
-  final bool connected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final String label = connected
-        ? AppLocalizations.of(context).settingsSyncDisconnect
-        : AppLocalizations.of(context).settingsSyncConnect;
-    return Semantics(
-      button: true,
-      label: label,
-      child: GestureDetector(
-        onTap: onTap,
-        behavior: HitTestBehavior.opaque,
-        child: Container(
-          height: 34,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+    final double textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+    final bool stacked = textScale > 1.3;
+    final Widget identity = Row(
+      children: <Widget>[
+        Container(
+          width: 52,
+          height: 52,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            border: Border.all(color: tokens.hairline),
-            borderRadius: BorderRadius.circular(999),
+            color: tokens.surfaceRaised,
+            borderRadius: BorderRadius.circular(AppRadii.sm),
           ),
-          child: Text(
-            label,
-            style: AppTextStyles.sans(
-              size: 12,
-              weight: FontWeight.w600,
-              color: tokens.inkPrimary,
-            ),
+          child: AppIcon(
+            const KubaiDuotoneIcon(KubaiDuotoneIcons.mountain),
+            size: 24,
+            color: tokens.textPrimary,
           ),
         ),
+        const SizedBox(width: AppSpacing.s3),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                nickname,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.label(color: tokens.textPrimary),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                accountText,
+                style: AppTextStyles.caption(color: tokens.textMuted),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+    final Widget sync = AppButton(
+      label: cloudConnected
+          ? AppLocalizations.of(context).settingsSyncDisconnect
+          : AppLocalizations.of(context).settingsSyncConnect,
+      variant: AppButtonVariant.outline,
+      height: 44,
+      onPressed: onSync,
+    );
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.s3),
+      decoration: BoxDecoration(
+        color: tokens.surfaceDefault,
+        borderRadius: BorderRadius.circular(AppRadii.md),
+        border: Border.all(color: tokens.borderHairline),
+        boxShadow: AppShadows.sm(tokens),
       ),
+      child: stacked
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                identity,
+                const SizedBox(height: AppSpacing.s3),
+                Align(alignment: Alignment.centerRight, child: sync),
+              ],
+            )
+          : Row(
+              children: <Widget>[
+                Expanded(child: identity),
+                const SizedBox(width: AppSpacing.s2),
+                sync,
+              ],
+            ),
     );
   }
 }

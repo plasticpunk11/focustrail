@@ -32,7 +32,7 @@ void main() {
     expect(
       find.descendant(
         of: find.byKey(const Key('home-today-bar')),
-        matching: find.text(en.tabSchedule),
+        matching: find.text(en.homeViewSchedule),
       ),
       findsOneWidget,
     );

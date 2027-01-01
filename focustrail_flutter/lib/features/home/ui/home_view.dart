@@ -7,6 +7,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/navigation/app_tab.dart';
 import '../../../core/theme/design_tokens.dart';
+import '../../../core/theme/layout.dart';
+import '../../../core/theme/motion_tokens.dart';
 import '../../../core/widgets/app_page.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/active_focus_snapshot.dart';
@@ -64,7 +66,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
     _quoteOrder = List<int>.generate(_quoteCount, (int i) => i)
       ..shuffle(math.Random());
     _quoteTimer = Timer.periodic(const Duration(milliseconds: 3600), (Timer _) {
-      if (!mounted) return;
+      if (!mounted || MotionTokens.reducedMotionOf(context)) return;
       _quoteIndex.value = (_quoteIndex.value + 1) % _quoteOrder.length;
     });
   }
@@ -129,7 +131,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
       child: SafeArea(
         bottom: false,
         child: AppPage(
-          padding: const EdgeInsets.fromLTRB(0, 16, 0, 120),
+          padding: const EdgeInsets.fromLTRB(0, 8, 0, 120),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
@@ -150,7 +152,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
                             PartyCreateOverlay(routeId: data.partyRoute!.id),
                           ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSpacing.s3),
               _gutter(
                 HomeTodayBar(
                   tokens: tokens,
@@ -161,7 +163,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
                 ),
               ),
               if (snapshot != null && snapshotRoute != null) ...<Widget>[
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSpacing.s3),
                 HomeSnapshotEntry(
                   snapshot: snapshot,
                   route: snapshotRoute,
@@ -188,7 +190,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
               ],
               if (data.activeTrek != null &&
                   data.activeRoute != null) ...<Widget>[
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSpacing.s3),
                 HomeJourneyEntry(
                   activeTrek: data.activeTrek!,
                   activeRoute: data.activeRoute!,
@@ -211,7 +213,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
                       HomeQuoteBlock(quote: quotes[index], index: index),
                 ),
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: AppSpacing.s6),
               HomeAchievementsRow(
                 totalWalkedKm: data.totalWalkedKm,
                 finishedCount: data.finishedCount,
@@ -225,7 +227,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
   }
 
   Widget _gutter(Widget child) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 20),
+    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
     child: child,
   );
 }
