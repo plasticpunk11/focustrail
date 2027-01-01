@@ -28,7 +28,7 @@ class HomeJourneyEntry extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: HomeCurrentStrip(
         trek: activeTrek,
         route: activeRoute,

@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
+import '../../../../core/theme/motion_tokens.dart';
 import '../../../../core/widgets/app_spinner.dart';
 import '../../../../domain/models/departure_config.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -10,7 +12,7 @@ import 'focus_session_dialogs.dart';
 import 'focus_session_journey.dart';
 import 'focus_session_mixer.dart';
 
-/// 专注会话浮层：混音器、提醒/达标横幅、错误条、结束确认与放弃抽屉。
+/// 专注会话浮层：混音 Sheet、提醒/达标横幅、错误条、结束确认与放弃抽屉。
 class FocusSessionOverlays extends StatelessWidget {
   const FocusSessionOverlays({
     super.key,
@@ -60,29 +62,99 @@ class FocusSessionOverlays extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
+    final bool reduced = MotionTokens.reducedMotionOf(context);
+    final Duration scrimIn = MotionTokens.adaptive(
+      context,
+      MotionTokens.scrim,
+      reduced: MotionTokens.reducedFade,
+    );
+    final Duration sheetIn = MotionTokens.adaptive(
+      context,
+      MotionTokens.sheetIn,
+      reduced: MotionTokens.reducedFadeSlow,
+    );
+    final Duration sheetOut = MotionTokens.adaptive(
+      context,
+      MotionTokens.sheetOut,
+      reduced: MotionTokens.reducedFade,
+    );
+    final Duration scrimOut = MotionTokens.adaptive(
+      context,
+      MotionTokens.scrimOut,
+      reduced: MotionTokens.reducedFade,
+    );
     return Stack(
       children: <Widget>[
-        if (showMixer)
-          Positioned(
-            top: 56,
-            left: 16,
-            right: 16,
-            child: FocusSessionMixerPopover(
-              mix: state.ambientMix,
-              muted: state.soundMuted,
-              onToggleMute: onToggleMute,
-              onChanged: onMixerChanged,
-              onDone: onCloseMixer,
-              tokens: tokens,
-            ),
+        Positioned.fill(
+          child: AnimatedSwitcher(
+            duration: scrimIn,
+            reverseDuration: scrimOut,
+            child: showMixer
+                ? GestureDetector(
+                    key: const ValueKey<String>('mixer-scrim'),
+                    behavior: HitTestBehavior.opaque,
+                    onTap: onCloseMixer,
+                    child: ColoredBox(color: tokens.surfaceScrim),
+                  )
+                : const SizedBox.shrink(
+                    key: ValueKey<String>('mixer-scrim-empty'),
+                  ),
           ),
+        ),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          child: AnimatedSwitcher(
+            duration: sheetIn,
+            reverseDuration: sheetOut,
+            transitionBuilder: (Widget child, Animation<double> animation) {
+              if (child.key == const ValueKey<String>('mixer-sheet-empty')) {
+                return const SizedBox.shrink();
+              }
+              if (reduced) {
+                return FadeTransition(opacity: animation, child: child);
+              }
+              return FadeTransition(
+                opacity: animation,
+                child: SlideTransition(
+                  position:
+                      Tween<Offset>(
+                        begin: const Offset(0, 1),
+                        end: Offset.zero,
+                      ).animate(
+                        CurvedAnimation(
+                          parent: animation,
+                          curve: MotionTokens.easeDrawer,
+                          reverseCurve: MotionTokens.easeOutStrong,
+                        ),
+                      ),
+                  child: child,
+                ),
+              );
+            },
+            child: showMixer
+                ? FocusSessionMixerPopover(
+                    key: const ValueKey<String>('mixer-sheet'),
+                    mix: state.ambientMix,
+                    muted: state.soundMuted,
+                    onToggleMute: onToggleMute,
+                    onChanged: onMixerChanged,
+                    onDone: onCloseMixer,
+                    tokens: tokens,
+                  )
+                : const SizedBox.shrink(
+                    key: ValueKey<String>('mixer-sheet-empty'),
+                  ),
+          ),
+        ),
         if (state.awayNotice != null ||
             state.encounterToastTitle != null ||
             state.targetPromptVisible)
           Positioned(
-            top: 56,
-            left: 16,
-            right: 16,
+            top: 96,
+            left: AppSpacing.page,
+            right: AppSpacing.page,
             child: Column(
               children: <Widget>[
                 if (state.awayNotice != null)
@@ -111,9 +183,9 @@ class FocusSessionOverlays extends StatelessWidget {
           ),
         if (state.errorMessage != null)
           Positioned(
-            left: 16,
-            right: 16,
-            bottom: 340,
+            left: AppSpacing.page,
+            right: AppSpacing.page,
+            bottom: 120,
             child: FocusSessionErrorBanner(
               message: state.errorMessage!,
               tokens: tokens,
@@ -138,10 +210,10 @@ class FocusSessionOverlays extends StatelessWidget {
             tokens: tokens,
           ),
         if (state.settling)
-          const Positioned.fill(
+          Positioned.fill(
             child: ColoredBox(
-              color: Color(0x99000000),
-              child: Center(child: AppSpinner(size: 22)),
+              color: tokens.surfaceScrim,
+              child: const Center(child: AppSpinner(size: 22)),
             ),
           ),
       ],

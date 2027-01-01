@@ -2,24 +2,55 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../shared/overlay/overlay_controller.dart';
 
 /// 旅程页卡片统一容器装饰（圆角 + 描边 + 柔和投影）。
-BoxDecoration homeCardDecoration(DesignTokens tokens, {double radius = 22}) {
+BoxDecoration homeCardDecoration(DesignTokens tokens, {double radius = 16}) {
   return BoxDecoration(
-    color: tokens.bgSurface,
+    color: tokens.surfaceDefault,
     borderRadius: BorderRadius.circular(radius),
-    border: Border.all(color: tokens.hairline),
-    boxShadow: <BoxShadow>[
-      BoxShadow(
-        color: Color.fromRGBO(0, 0, 0, tokens.isDark ? 0.32 : 0.06),
-        blurRadius: 24,
-        offset: const Offset(0, 10),
-      ),
-    ],
+    border: Border.all(color: tokens.borderHairline),
+    boxShadow: AppShadows.sm(tokens),
   );
+}
+
+/// 内容摄影暖白画框（`docs/design.md` §3.7.2）：大图 5dp / 缩略图 3dp +
+/// 1dp hairline + 柔和阴影；全幅专注背景与地图不加框。
+class HomePhotoFrame extends StatelessWidget {
+  const HomePhotoFrame({
+    super.key,
+    required this.child,
+    this.frame = 3,
+    this.radius = AppRadii.md,
+    this.shadow = true,
+  });
+
+  final Widget child;
+  final double frame;
+  final double radius;
+  final bool shadow;
+
+  @override
+  Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
+    final double innerRadius = radius - frame;
+    return Container(
+      decoration: BoxDecoration(
+        color: tokens.photoFrame,
+        borderRadius: BorderRadius.circular(radius),
+        border: Border.all(color: tokens.borderHairline),
+        boxShadow: shadow ? AppShadows.sm(tokens) : null,
+      ),
+      padding: EdgeInsets.all(frame),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(innerRadius < 0 ? 0 : innerRadius),
+        child: child,
+      ),
+    );
+  }
 }
 
 Widget homeDiffBadge(
@@ -30,16 +61,14 @@ Widget homeDiffBadge(
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
     decoration: BoxDecoration(
-      color: const Color(0x66000000),
-      borderRadius: BorderRadius.circular(999),
+      color: tokens.surfaceDefault,
+      borderRadius: BorderRadius.circular(AppRadii.pill),
+      border: Border.all(color: tokens.borderHairline),
+      boxShadow: AppShadows.sm(tokens),
     ),
     child: Text(
       l10n.homeDifficultyShort(difficulty),
-      style: AppTextStyles.sans(
-        size: 10,
-        weight: FontWeight.w600,
-        color: const Color(0xFFFFFFFF),
-      ),
+      style: AppTextStyles.badge(color: tokens.textPrimary),
     ),
   );
 }
@@ -48,15 +77,15 @@ Widget homeTagChip(DesignTokens tokens, String text, {bool onImage = false}) {
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
     decoration: BoxDecoration(
-      color: onImage ? const Color(0x33FFFFFF) : tokens.bgElevated,
-      borderRadius: BorderRadius.circular(999),
+      color: onImage ? tokens.surfaceDefault : tokens.surfaceRaised,
+      borderRadius: BorderRadius.circular(AppRadii.pill),
+      border: Border.all(color: tokens.borderHairline),
+      boxShadow: onImage ? AppShadows.sm(tokens) : null,
     ),
     child: Text(
       text,
-      style: AppTextStyles.sans(
-        size: 10.5,
-        weight: FontWeight.w600,
-        color: onImage ? const Color(0xFFFFFFFF) : tokens.inkSecondary,
+      style: AppTextStyles.badge(
+        color: onImage ? tokens.textPrimary : tokens.textSecondary,
       ),
     ),
   );
@@ -64,18 +93,18 @@ Widget homeTagChip(DesignTokens tokens, String text, {bool onImage = false}) {
 
 Widget homeMiniBar(DesignTokens tokens, double value) {
   return ClipRRect(
-    borderRadius: BorderRadius.circular(999),
+    borderRadius: BorderRadius.circular(AppRadii.pill),
     child: SizedBox(
-      height: 4,
+      height: 3,
       child: Stack(
         children: <Widget>[
-          Positioned.fill(child: ColoredBox(color: tokens.bgElevated)),
+          Positioned.fill(child: ColoredBox(color: tokens.surfaceRaised)),
           Align(
             alignment: Alignment.centerLeft,
             child: FractionallySizedBox(
               widthFactor: value.clamp(0.0, 1.0).toDouble(),
               heightFactor: 1,
-              child: ColoredBox(color: tokens.inkPrimary),
+              child: ColoredBox(color: tokens.actionPrimary),
             ),
           ),
         ],

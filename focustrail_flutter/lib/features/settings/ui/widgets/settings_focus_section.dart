@@ -2,6 +2,9 @@ import 'package:flutter/widgets.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/text_styles.dart';
+import '../../../../core/widgets/app_segmented_control.dart';
+import '../../../../core/widgets/app_switch.dart';
 import '../../../../domain/models/user_settings.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import 'settings_controls.dart';
@@ -26,7 +29,6 @@ class SettingsFocusSection extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return SettingsSection(
       label: l10n.settingsSectionFocus,
-      meta: 'FOCUS',
       tokens: tokens,
       child: SettingsCard(
         tokens: tokens,
@@ -35,7 +37,6 @@ class SettingsFocusSection extends StatelessWidget {
             tokens: tokens,
             icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.target),
             title: l10n.settingsDailyGoalTitle,
-            subtitle: l10n.settingsDailyGoalSubtitle,
             trailing: SettingsStepper(
               tokens: tokens,
               value: l10n.settingsDailyGoalValue(settings.dailyGoalMinutes),
@@ -61,15 +62,39 @@ class SettingsFocusSection extends StatelessWidget {
                     ),
             ),
           ),
-          SettingsRow(
-            tokens: tokens,
-            icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.timer),
-            title: l10n.settingsGraceTitle,
-            subtitle: l10n.settingsGraceSubtitle,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                SettingsRowIcon(
+                  tokens: tokens,
+                  icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.timer),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        l10n.settingsGraceTitle,
+                        style: AppTextStyles.label(color: tokens.textPrimary),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        l10n.settingsGraceSubtitle,
+                        style: AppTextStyles.caption(color: tokens.textMuted),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
           SettingsSubBlock(
-            child: SettingsSegmented<int>(
-              tokens: tokens,
+            child: AppSegmentedControl<int>(
+              label: l10n.settingsGraceTitle,
+              expand: true,
               value: settings.graceSeconds,
               onChanged: (int seconds) => onUpdate(
                 (UserSettings c) => c.copyWith(graceSeconds: seconds),
@@ -84,12 +109,11 @@ class SettingsFocusSection extends StatelessWidget {
           ),
           SettingsRow(
             tokens: tokens,
-            icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.shield),
+            icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.eyeOff),
             title: l10n.settingsDistractionTitle,
-            subtitle: l10n.settingsDistractionSubtitle,
-            trailing: SettingsSwitch(
-              tokens: tokens,
+            trailing: AppSwitch(
               label: l10n.settingsDistractionTitle,
+              showLabel: false,
               value: settings.focusModeSync,
               onChanged: (bool v) =>
                   onUpdate((UserSettings c) => c.copyWith(focusModeSync: v)),
@@ -97,12 +121,11 @@ class SettingsFocusSection extends StatelessWidget {
           ),
           SettingsRow(
             tokens: tokens,
-            icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.smartphone),
+            icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.sun),
             title: l10n.settingsScreenOnTitle,
-            subtitle: l10n.settingsScreenOnSubtitle,
-            trailing: SettingsSwitch(
-              tokens: tokens,
+            trailing: AppSwitch(
               label: l10n.settingsScreenOnTitle,
+              showLabel: false,
               value: settings.screenAlwaysOn,
               onChanged: (bool v) =>
                   onUpdate((UserSettings c) => c.copyWith(screenAlwaysOn: v)),

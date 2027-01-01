@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../domain/models/party.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -49,7 +50,7 @@ class FocusSessionPartyTeamStrip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         color: tokens.bgElevated,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadii.md),
         border: Border.all(color: tokens.hairline),
       ),
       child: Row(
@@ -63,19 +64,12 @@ class FocusSessionPartyTeamStrip extends StatelessWidget {
               children: <Widget>[
                 Text(
                   l10n.focusSessionPartyOnline(online),
-                  style: AppTextStyles.sans(
-                    size: 11,
-                    weight: FontWeight.w600,
-                    color: tokens.inkPrimary,
-                  ),
+                  style: AppTextStyles.label(color: tokens.textPrimary),
                 ),
                 const SizedBox(height: 1),
                 Text(
                   l10n.focusSessionPartyWalked(km, goalTail),
-                  style: AppTextStyles.sans(
-                    size: 11,
-                    color: tokens.inkSecondary,
-                  ),
+                  style: AppTextStyles.caption(color: tokens.textSecondary),
                 ),
               ],
             ),
@@ -169,12 +163,12 @@ class FocusSessionPartyGoalStrip extends StatelessWidget {
           children: <Widget>[
             Text(
               goalLabel,
-              style: AppTextStyles.sans(size: 10.5, color: tokens.textMuted),
+              style: AppTextStyles.caption(color: tokens.textMuted),
             ),
             const Spacer(),
             Text(
               doneLabel,
-              style: AppTextStyles.mono(size: 10.5, color: tokens.inkSecondary),
+              style: AppTextStyles.caption(color: tokens.textSecondary),
             ),
           ],
         ),

@@ -465,7 +465,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exploreFocusTotalLabel => '累计专注';
 
   @override
-  String exploreHikeProgressSemantics(String percent) {
+  String exploreHikeProgressSemantics(Object percent) {
     return '徒步进度 $percent%';
   }
 
@@ -544,10 +544,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeSwipeMore => '左右滑动 ›';
 
   @override
-  String get homeEditorsPicks => '编辑精选 · 世界路线';
+  String get homeEditorsPicks => '编辑精选';
 
   @override
-  String get homeAllMore => '全部 ›';
+  String get homeAllMore => '全部';
 
   @override
   String get homeByMood => '按心境挑选';
@@ -617,7 +617,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get homeViewSchedule => '查看日程 ›';
+  String get homeViewSchedule => '查看日程';
 
   @override
   String homeCurrentTrek(String region) {
@@ -679,6 +679,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get homeSeason1Kicker => '时令策展 · 立冬';
+
+  @override
+  String get homeSeason1Season => '立冬';
+
+  @override
+  String get homeSeason2Season => '深秋';
+
+  @override
+  String get homeSeason3Season => '春日';
+
+  @override
+  String get homeSeason4Season => '夏日';
 
   @override
   String get homeSeason1Title => '去看今冬第一场雪线';
@@ -1039,12 +1051,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get focusSessionEnd => '结束专注';
 
   @override
-  String focusSessionProgressStats(
-    String walked,
-    String percent,
-    String remaining,
-  ) {
-    return '已走 +$walked · 已行 $percent% · 剩余 $remaining';
+  String focusSessionProgressStats(String walked, String remaining) {
+    return '已走 +$walked · 剩余 $remaining';
   }
 
   @override
@@ -1222,7 +1230,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settlementCumulativeProgress => '累计进度';
 
   @override
-  String settlementProgressSemantics(String percent) {
+  String settlementProgressSemantics(Object percent) {
     return '累计进度 $percent%';
   }
 
@@ -1944,14 +1952,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String settingsAccountDemoConnected(String time) {
-    return '演示账号已连接 · 上次同步 $time';
+    return '已连接 · 上次同步 $time';
   }
 
   @override
   String get settingsAccountJustNow => '刚刚';
 
   @override
-  String get settingsAccountLocalOnly => '本地模式 · 数据仅保存在此设备';
+  String get settingsAccountLocalOnly => '数据仅保存在此设备';
 
   @override
   String get settingsSectionFocus => '专注';
@@ -1983,7 +1991,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsGraceTitle => '切出宽限期';
 
   @override
-  String get settingsGraceSubtitle => '超过等待时间后记为一次分心';
+  String get settingsGraceSubtitle => '超过此时长记为分心';
 
   @override
   String settingsGraceSeconds(int seconds) {
@@ -2012,7 +2020,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsReminderPermissionDenied => '未获得通知权限，提醒无法送达。请到系统设置中允许通知。';
 
   @override
-  String get settingsReminderSubtitle => '到点轻提醒；专注中 / 当天已出发不打扰';
+  String get settingsReminderSubtitle => '到点轻提醒；专注中不打扰';
 
   @override
   String get settingsThemeTitle => '主题';
@@ -5107,7 +5115,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get exploreFocusTotalLabel => '累計專注';
 
   @override
-  String exploreHikeProgressSemantics(String percent) {
+  String exploreHikeProgressSemantics(Object percent) {
     return '徒步進度 $percent%';
   }
 
@@ -5186,10 +5194,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get homeSwipeMore => '左右滑動 ›';
 
   @override
-  String get homeEditorsPicks => '編輯精選 · 世界路線';
+  String get homeEditorsPicks => '編輯精選';
 
   @override
-  String get homeAllMore => '全部 ›';
+  String get homeAllMore => '全部';
 
   @override
   String get homeByMood => '按心境挑選';
@@ -5259,7 +5267,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get homeViewSchedule => '查看日程 ›';
+  String get homeViewSchedule => '查看日程';
 
   @override
   String homeCurrentTrek(String region) {
@@ -5321,6 +5329,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get homeSeason1Kicker => '時令策展 · 立冬';
+
+  @override
+  String get homeSeason1Season => '立冬';
+
+  @override
+  String get homeSeason2Season => '深秋';
+
+  @override
+  String get homeSeason3Season => '春日';
+
+  @override
+  String get homeSeason4Season => '夏日';
 
   @override
   String get homeSeason1Title => '去看今冬第一場雪線';
@@ -5681,12 +5701,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get focusSessionEnd => '結束專注';
 
   @override
-  String focusSessionProgressStats(
-    String walked,
-    String percent,
-    String remaining,
-  ) {
-    return '已走 +$walked · 已行 $percent% · 剩餘 $remaining';
+  String focusSessionProgressStats(String walked, String remaining) {
+    return '已走 +$walked · 剩餘 $remaining';
   }
 
   @override
@@ -5864,7 +5880,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settlementCumulativeProgress => '累計進度';
 
   @override
-  String settlementProgressSemantics(String percent) {
+  String settlementProgressSemantics(Object percent) {
     return '累計進度 $percent%';
   }
 
@@ -6586,14 +6602,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String settingsAccountDemoConnected(String time) {
-    return '示範帳號已連線 · 上次同步 $time';
+    return '已連線 · 上次同步 $time';
   }
 
   @override
   String get settingsAccountJustNow => '剛剛';
 
   @override
-  String get settingsAccountLocalOnly => '本機模式 · 資料僅儲存在此裝置';
+  String get settingsAccountLocalOnly => '資料僅儲存在此裝置';
 
   @override
   String get settingsSectionFocus => '專注';
@@ -6625,7 +6641,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settingsGraceTitle => '切出寬限期';
 
   @override
-  String get settingsGraceSubtitle => '超過等待時間後記為一次分心';
+  String get settingsGraceSubtitle => '超過此時長記為分心';
 
   @override
   String settingsGraceSeconds(int seconds) {
@@ -6654,7 +6670,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settingsReminderPermissionDenied => '未取得通知權限，提醒無法送達。請到系統設定中允許通知。';
 
   @override
-  String get settingsReminderSubtitle => '到點輕提醒；專注中／當天已出發不打擾';
+  String get settingsReminderSubtitle => '到點輕提醒；專注中不打擾';
 
   @override
   String get settingsThemeTitle => '主題';
@@ -9749,7 +9765,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get exploreFocusTotalLabel => '⟦累计专注·⟧';
 
   @override
-  String exploreHikeProgressSemantics(String percent) {
+  String exploreHikeProgressSemantics(Object percent) {
     return '⟦徒步进度 $percent%·····⟧';
   }
 
@@ -9828,10 +9844,10 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get homeSwipeMore => '⟦左右滑动 ›··⟧';
 
   @override
-  String get homeEditorsPicks => '⟦编辑精选 · 世界路线····⟧';
+  String get homeEditorsPicks => '⟦编辑精选·⟧';
 
   @override
-  String get homeAllMore => '⟦全部 ›·⟧';
+  String get homeAllMore => '⟦全部·⟧';
 
   @override
   String get homeByMood => '⟦按心境挑选··⟧';
@@ -9901,7 +9917,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   }
 
   @override
-  String get homeViewSchedule => '⟦查看日程 ›··⟧';
+  String get homeViewSchedule => '⟦查看日程·⟧';
 
   @override
   String homeCurrentTrek(String region) {
@@ -9963,6 +9979,18 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String get homeSeason1Kicker => '⟦时令策展 · 立冬···⟧';
+
+  @override
+  String get homeSeason1Season => '⟦立冬·⟧';
+
+  @override
+  String get homeSeason2Season => '⟦深秋·⟧';
+
+  @override
+  String get homeSeason3Season => '⟦春日·⟧';
+
+  @override
+  String get homeSeason4Season => '⟦夏日·⟧';
 
   @override
   String get homeSeason1Title => '⟦去看今冬第一场雪线···⟧';
@@ -10324,12 +10352,8 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get focusSessionEnd => '⟦结束专注·⟧';
 
   @override
-  String focusSessionProgressStats(
-    String walked,
-    String percent,
-    String remaining,
-  ) {
-    return '⟦已走 +$walked · 已行 $percent% · 剩余 $remaining················⟧';
+  String focusSessionProgressStats(String walked, String remaining) {
+    return '⟦已走 +$walked · 剩余 $remaining··········⟧';
   }
 
   @override
@@ -10509,7 +10533,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get settlementCumulativeProgress => '⟦累计进度·⟧';
 
   @override
-  String settlementProgressSemantics(String percent) {
+  String settlementProgressSemantics(Object percent) {
     return '⟦累计进度 $percent%·····⟧';
   }
 
@@ -11233,14 +11257,14 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String settingsAccountDemoConnected(String time) {
-    return '⟦演示账号已连接 · 上次同步 $time·······⟧';
+    return '⟦已连接 · 上次同步 $time······⟧';
   }
 
   @override
   String get settingsAccountJustNow => '⟦刚刚·⟧';
 
   @override
-  String get settingsAccountLocalOnly => '⟦本地模式 · 数据仅保存在此设备······⟧';
+  String get settingsAccountLocalOnly => '⟦数据仅保存在此设备···⟧';
 
   @override
   String get settingsSectionFocus => '⟦专注·⟧';
@@ -11272,7 +11296,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get settingsGraceTitle => '⟦切出宽限期··⟧';
 
   @override
-  String get settingsGraceSubtitle => '⟦超过等待时间后记为一次分心·····⟧';
+  String get settingsGraceSubtitle => '⟦超过此时长记为分心···⟧';
 
   @override
   String settingsGraceSeconds(int seconds) {
@@ -11302,7 +11326,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
       '⟦未获得通知权限，提醒无法送达。请到系统设置中允许通知。·········⟧';
 
   @override
-  String get settingsReminderSubtitle => '⟦到点轻提醒；专注中 / 当天已出发不打扰·······⟧';
+  String get settingsReminderSubtitle => '⟦到点轻提醒；专注中不打扰····⟧';
 
   @override
   String get settingsThemeTitle => '⟦主题·⟧';

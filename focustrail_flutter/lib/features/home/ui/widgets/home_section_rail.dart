@@ -1,18 +1,15 @@
 import 'package:flutter/widgets.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
 
-/// 内容区小节标题：eyebrow mono + editorial 标题 + 右侧 more。
+/// 内容区小节标题：20/600 标题 + 右侧「全部」链接（B5 删除英文眉标）。
 class HomeSectionHead extends StatelessWidget {
-  const HomeSectionHead({
-    super.key,
-    required this.eyebrow,
-    required this.title,
-    this.more,
-  });
+  const HomeSectionHead({super.key, required this.title, this.more});
 
-  final String eyebrow;
   final String title;
   final String? more;
 
@@ -20,41 +17,39 @@ class HomeSectionHead extends StatelessWidget {
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 2),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.page,
+        AppSpacing.s6,
+        AppSpacing.page,
+        AppSpacing.s1,
+      ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  eyebrow,
-                  style: AppTextStyles.sans(
-                    size: 10,
-                    weight: FontWeight.w600,
-                    letterSpacing: 1.6,
-                    color: tokens.textMuted,
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  title,
-                  style: AppTextStyles.editorial(
-                    size: 19,
-                    weight: FontWeight.w600,
-                    letterSpacing: -0.3,
-                    color: tokens.inkPrimary,
-                  ),
-                ),
-              ],
+            child: Semantics(
+              header: true,
+              child: Text(
+                title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.title(color: tokens.textPrimary),
+              ),
             ),
           ),
-          if (more != null)
+          if (more != null) ...<Widget>[
+            const SizedBox(width: AppSpacing.s2),
             Text(
               more!,
-              style: AppTextStyles.mono(size: 10, color: tokens.textMuted),
+              style: AppTextStyles.label(size: 12, color: tokens.textSecondary),
             ),
+            const SizedBox(width: AppSpacing.s1),
+            AppIcon(
+              const KubaiLineIcon(KubaiLineIcons.chevronRight),
+              size: 14,
+              color: tokens.textSecondary,
+            ),
+          ],
         ],
       ),
     );
@@ -72,12 +67,17 @@ class HomeRail extends StatelessWidget {
     if (children.isEmpty) return const SizedBox(height: 8);
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.page,
+        AppSpacing.s3,
+        AppSpacing.page,
+        AppSpacing.s1,
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           for (int i = 0; i < children.length; i++) ...<Widget>[
-            if (i > 0) const SizedBox(width: 12),
+            if (i > 0) const SizedBox(width: AppSpacing.s3),
             children[i],
           ],
         ],

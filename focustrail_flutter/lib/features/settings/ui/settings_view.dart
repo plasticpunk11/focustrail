@@ -82,7 +82,7 @@ class _SettingsViewState extends ConsumerState<SettingsView> {
                 Expanded(
                   child: ListView(
                     key: const Key('settings-scroll'),
-                    padding: const EdgeInsets.fromLTRB(18, 2, 18, 40),
+                    padding: const EdgeInsets.fromLTRB(16, 2, 16, 40),
                     children: <Widget>[
                       SettingsProfileCard(
                         tokens: tokens,

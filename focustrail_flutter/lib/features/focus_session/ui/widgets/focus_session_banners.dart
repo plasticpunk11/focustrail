@@ -1,7 +1,9 @@
 import 'package:flutter/widgets.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -24,31 +26,33 @@ class FocusSessionNoticeBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 6),
+      margin: const EdgeInsets.only(bottom: AppSpacing.s2),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: tokens.bgSurface.withValues(alpha: 0.96),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: tokens.hairline),
+        color: tokens.surfaceDefault,
+        borderRadius: BorderRadius.circular(AppRadii.md),
+        border: Border.all(color: tokens.borderHairline),
+        boxShadow: AppShadows.sm(tokens),
       ),
       child: Row(
         children: <Widget>[
-          KubaiLineIcon(
-            KubaiLineIcons.triangleAlert,
-            size: 16,
-            color: tokens.inkPrimary,
+          AppIcon(
+            const KubaiLineIcon(KubaiLineIcons.triangleAlert),
+            size: 18,
+            color: tokens.statusWarning,
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSpacing.s2),
           Expanded(
             child: Text(
               title,
-              style: AppTextStyles.sans(size: 12, color: tokens.inkPrimary),
+              style: AppTextStyles.body(color: tokens.textPrimary),
             ),
           ),
+          const SizedBox(width: AppSpacing.s2),
           AppButton(
             label: actionLabel,
             variant: AppButtonVariant.ghost,
-            height: 32,
+            height: 44,
             onPressed: onAction,
           ),
         ],
@@ -57,7 +61,7 @@ class FocusSessionNoticeBanner extends StatelessWidget {
   }
 }
 
-/// 遇见提示 toast（cta 底色）。
+/// 遇见提示 toast（主色底）。
 class FocusSessionEncounterToast extends StatelessWidget {
   const FocusSessionEncounterToast({
     super.key,
@@ -72,38 +76,35 @@ class FocusSessionEncounterToast extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Color fg = tokens.actionPrimaryInk;
     return Container(
-      margin: const EdgeInsets.only(bottom: 6),
+      margin: const EdgeInsets.only(bottom: AppSpacing.s2),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: tokens.ctaBg,
-        borderRadius: BorderRadius.circular(16),
+        color: tokens.actionPrimary,
+        borderRadius: BorderRadius.circular(AppRadii.md),
       ),
       child: Row(
         children: <Widget>[
-          KubaiLineIcon(KubaiLineIcons.eye, size: 16, color: tokens.ctaInk),
-          const SizedBox(width: 10),
+          AppIcon(const KubaiLineIcon(KubaiLineIcons.eye), size: 18, color: fg),
+          const SizedBox(width: AppSpacing.s3),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
                   title,
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.sans(
-                    size: 12,
-                    weight: FontWeight.w600,
-                    color: tokens.ctaInk,
-                  ),
+                  style: AppTextStyles.label(color: fg),
                 ),
+                const SizedBox(height: 2),
                 Text(
                   subtitle,
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.sans(
-                    size: 11,
-                    color: tokens.ctaInk.withValues(alpha: 0.8),
+                  style: AppTextStyles.caption(
+                    color: fg.withValues(alpha: 0.85),
                   ),
                 ),
               ],
@@ -138,12 +139,13 @@ class FocusSessionTargetPrompt extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return Container(
-      margin: const EdgeInsets.only(bottom: 6),
+      margin: const EdgeInsets.only(bottom: AppSpacing.s2),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: tokens.bgSurface.withValues(alpha: 0.96),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: tokens.inkPrimary.withValues(alpha: 0.4)),
+        color: tokens.surfaceDefault,
+        borderRadius: BorderRadius.circular(AppRadii.md),
+        border: Border.all(color: tokens.borderHairline),
+        boxShadow: AppShadows.md(tokens),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -152,22 +154,14 @@ class FocusSessionTargetPrompt extends StatelessWidget {
             roam
                 ? l10n.roamTargetReached(minutes)
                 : l10n.focusSessionTargetReached(minutes),
-            style: AppTextStyles.sans(
-              size: 12,
-              weight: FontWeight.w600,
-              color: tokens.inkPrimary,
-            ),
+            style: AppTextStyles.label(color: tokens.textPrimary),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpacing.s1),
           Text(
             roam ? l10n.roamTargetPrompt : l10n.focusSessionTargetPrompt,
-            style: AppTextStyles.sans(
-              size: 11,
-              height: 1.5,
-              color: tokens.textMuted,
-            ),
+            style: AppTextStyles.body(color: tokens.textSecondary),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSpacing.s3),
           Row(
             children: <Widget>[
               Expanded(
@@ -176,19 +170,19 @@ class FocusSessionTargetPrompt extends StatelessWidget {
                       ? l10n.roamContinue
                       : l10n.focusSessionContinueOvertime,
                   variant: AppButtonVariant.outline,
-                  height: 36,
+                  height: 48,
                   expand: true,
                   onPressed: onContinue,
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: AppSpacing.s2),
               Expanded(
                 child: AppButton(
                   key: const Key('focus-settle'),
                   label: roam
                       ? l10n.roamEndConfirm
                       : l10n.focusSessionCampAndSettle,
-                  height: 36,
+                  height: 48,
                   expand: true,
                   onPressed: onSettle,
                 ),
@@ -201,7 +195,7 @@ class FocusSessionTargetPrompt extends StatelessWidget {
   }
 }
 
-/// 错误横幅（深红底）。
+/// 错误横幅（状态色 soft 底 + 图标，不只靠颜色）。
 class FocusSessionErrorBanner extends StatelessWidget {
   const FocusSessionErrorBanner({
     super.key,
@@ -217,12 +211,26 @@ class FocusSessionErrorBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: const Color(0xFF3A1414),
-        borderRadius: BorderRadius.circular(12),
+        color: tokens.statusDangerSoft,
+        borderRadius: BorderRadius.circular(AppRadii.sm),
+        border: Border.all(color: tokens.statusDanger.withValues(alpha: 0.3)),
       ),
-      child: Text(
-        message,
-        style: AppTextStyles.sans(size: 12, color: const Color(0xFFFFFFFF)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          AppIcon(
+            const KubaiLineIcon(KubaiLineIcons.triangleAlert),
+            size: 18,
+            color: tokens.statusDanger,
+          ),
+          const SizedBox(width: AppSpacing.s2),
+          Expanded(
+            child: Text(
+              message,
+              style: AppTextStyles.label(color: tokens.statusDanger),
+            ),
+          ),
+        ],
       ),
     );
   }

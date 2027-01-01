@@ -1,15 +1,20 @@
-import 'dart:ui' as ui;
-
 import 'package:flutter/widgets.dart';
 import 'package:focustrail_flutter/core/widgets/app_icon.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/glass_tokens.dart';
+import '../../../../core/theme/layout.dart';
+import '../../../../core/theme/motion_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_icon_button.dart';
+import '../../../../core/widgets/app_pressable.dart';
+import '../../../../core/widgets/glass_surface.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 
-/// A 版顶部浮标：磨砂"线路卡"（下一站 + 路线名）+ 倍速胶囊 + 更多菜单。
+/// 专注会话顶部玻璃路线胶囊（`glass.regular`）：返回 + 路线名/阶段 + 混音。
+///
+/// 右侧保留 demo 倍速胶囊（纯色表面，避免同屏第三层模糊）与更多菜单。
 class FocusSessionTopStatusStrip extends StatelessWidget {
   const FocusSessionTopStatusStrip({
     super.key,
@@ -21,135 +26,148 @@ class FocusSessionTopStatusStrip extends StatelessWidget {
     required this.onToggleSpeed,
     required this.onOpenMixer,
     required this.onOpenMore,
+    required this.onBack,
     required this.tokens,
   });
 
+  /// 阶段文案（行军 / 漫游中 / 番茄阶段）。
   final String title;
 
-  /// §3.9 跨段感受（「天气 · 短地名」）：非空时短暂替代主标，
-  /// 轻字重、淡入淡出，不抢导航信息的视觉权重。
+  /// §3.9 跨段感受（「天气 · 短地名」）：非空时短暂替代阶段行。
   final String? feeling;
+
+  /// 路线 / 地点名。
   final String sublabel;
   final int speedMultiplier;
   final bool muted;
   final VoidCallback onToggleSpeed;
   final VoidCallback onOpenMixer;
   final VoidCallback onOpenMore;
+  final VoidCallback onBack;
   final DesignTokens tokens;
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
+    final bool reduced = MotionTokens.reducedMotionOf(context);
+    final Duration switchDuration = reduced
+        ? MotionTokens.reducedFade
+        : MotionTokens.viewIn;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.page,
+        AppSpacing.s3,
+        AppSpacing.page,
+        0,
+      ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(16),
-              child: BackdropFilter(
-                filter: ui.ImageFilter.blur(sigmaX: 16, sigmaY: 16),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 9,
+            child: GlassSurface(
+              variant: GlassVariant.regular,
+              borderRadius: BorderRadius.circular(AppRadii.pill),
+              showShadow: true,
+              padding: const EdgeInsets.all(6),
+              child: Row(
+                children: <Widget>[
+                  AppIconButton(
+                    key: const Key('focus-back'),
+                    icon: const KubaiLineIcon(KubaiLineIcons.arrowLeft),
+                    label: l10n.commonBack,
+                    size: 18,
+                    onPressed: onBack,
                   ),
-                  decoration: BoxDecoration(
-                    color: tokens.bgSurface.withValues(alpha: 0.8),
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: tokens.bgSurface.withValues(alpha: 0.7),
-                    ),
-                  ),
-                  child: Row(
-                    children: <Widget>[
-                      Container(
-                        width: 30,
-                        height: 30,
-                        decoration: BoxDecoration(
-                          color: tokens.inkPrimary.withValues(alpha: 0.06),
-                          borderRadius: BorderRadius.circular(9),
+                  const SizedBox(width: AppSpacing.s1),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Text(
+                          sublabel,
+                          maxLines: 4,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTextStyles.label(color: tokens.textPrimary),
                         ),
-                        child: AppIcon(
-                          const KubaiDuotoneIcon(KubaiDuotoneIcons.mapPin),
-                          size: 16,
-                          color: tokens.inkPrimary,
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Column(
+                        const SizedBox(height: 2),
+                        Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
                           children: <Widget>[
-                            Text(
-                              sublabel,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTextStyles.mono(
-                                size: 9.5,
-                                letterSpacing: 0.6,
-                                color: tokens.textMuted,
+                            Padding(
+                              padding: const EdgeInsets.only(top: 6),
+                              child: Container(
+                                width: 6,
+                                height: 6,
+                                decoration: BoxDecoration(
+                                  color: tokens.statusSuccess,
+                                  shape: BoxShape.circle,
+                                ),
                               ),
                             ),
-                            const SizedBox(height: 1),
-                            AnimatedSwitcher(
-                              duration: const Duration(milliseconds: 400),
-                              child: feeling != null
-                                  ? Text(
-                                      feeling!,
-                                      key: const ValueKey<String>('feeling'),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: AppTextStyles.sans(
-                                        size: 12.5,
-                                        weight: FontWeight.w400,
-                                        color: tokens.inkSecondary,
+                            const SizedBox(width: 5),
+                            Expanded(
+                              child: AnimatedSwitcher(
+                                duration: switchDuration,
+                                reverseDuration: reduced
+                                    ? MotionTokens.reducedFade
+                                    : MotionTokens.viewOut,
+                                child: feeling != null
+                                    ? Text(
+                                        feeling!,
+                                        key: const ValueKey<String>('feeling'),
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: AppTextStyles.caption(
+                                          color: tokens.textPrimary.withValues(
+                                            alpha: 0.80,
+                                          ),
+                                        ),
+                                      )
+                                    : Text(
+                                        title,
+                                        key: const ValueKey<String>('phase'),
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: AppTextStyles.caption(
+                                          color: tokens.textPrimary.withValues(
+                                            alpha: 0.80,
+                                          ),
+                                        ),
                                       ),
-                                    )
-                                  : Text(
-                                      title,
-                                      key: const ValueKey<String>('title'),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: AppTextStyles.sans(
-                                        size: 12.5,
-                                        weight: FontWeight.w600,
-                                        color: tokens.inkPrimary,
-                                      ),
-                                    ),
+                              ),
                             ),
                           ],
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
+                  AppIconButton(
+                    key: const Key('focus-mixer-toggle'),
+                    icon: muted
+                        ? const KubaiLineIcon(KubaiLineIcons.volumeX)
+                        : const KubaiLineIcon(KubaiLineIcons.volume2),
+                    label: l10n.focusSessionMixer,
+                    size: 18,
+                    onPressed: onOpenMixer,
+                  ),
+                ],
               ),
             ),
           ),
-          const SizedBox(width: 8),
-          AppIconButton(
-            key: const Key('focus-mixer-toggle'),
-            icon: muted
-                ? const KubaiLineIcon(KubaiLineIcons.volumeX)
-                : const KubaiLineIcon(KubaiLineIcons.volume2),
-            size: 18,
-            label: l10n.focusSessionMixer,
-            onPressed: onOpenMixer,
-          ),
-          const SizedBox(width: 2),
+          const SizedBox(width: AppSpacing.s2),
           FocusSessionSpeedPill(
             multiplier: speedMultiplier,
             onTap: onToggleSpeed,
             tokens: tokens,
           ),
-          const SizedBox(width: 2),
+          const SizedBox(width: AppSpacing.s1),
           AppIconButton(
             key: const Key('focus-more-toggle'),
             icon: const KubaiLineIcon(KubaiLineIcons.moreHorizontal),
-            size: 18,
             label: l10n.focusSessionMoreOptions,
+            size: 18,
+            variant: AppIconButtonVariant.outline,
             onPressed: onOpenMore,
           ),
         ],
@@ -158,7 +176,7 @@ class FocusSessionTopStatusStrip extends StatelessWidget {
   }
 }
 
-/// Demo 倍速切换胶囊：紧凑自定义视觉，键盘 Enter/Space 与语义可达。
+/// Demo 倍速切换胶囊：纯色表面（不叠加第三层模糊），键盘可达。
 class FocusSessionSpeedPill extends StatelessWidget {
   const FocusSessionSpeedPill({
     super.key,
@@ -174,48 +192,38 @@ class FocusSessionSpeedPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool active = multiplier == 60;
-    return Semantics(
-      button: true,
-      label: AppLocalizations.of(
+    final Color fg = active ? tokens.actionPrimaryInk : tokens.textPrimary;
+    return AppPressable(
+      key: const Key('focus-speed-pill'),
+      onTap: onTap,
+      semanticsLabel: AppLocalizations.of(
         context,
       ).focusSessionSpeedSemantics(multiplier),
-      child: GestureDetector(
-        key: const Key('focus-speed-pill'),
-        onTap: onTap,
-        behavior: HitTestBehavior.opaque,
-        child: Container(
-          height: 44,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          decoration: BoxDecoration(
-            color: active
-                ? tokens.ctaBg
-                : tokens.bgSurface.withValues(alpha: 0.8),
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(
-              color: active
-                  ? const Color(0x00000000)
-                  : tokens.bgSurface.withValues(alpha: 0.7),
+      excludeChildSemantics: true,
+      pressedScale: 0.96,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s3),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: active ? tokens.actionPrimary : tokens.surfaceDefault,
+          borderRadius: BorderRadius.circular(AppRadii.pill),
+          border: Border.all(
+            color: active ? tokens.actionPrimary : tokens.borderHairline,
+          ),
+          boxShadow: active ? null : AppShadows.sm(tokens),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            AppIcon(
+              const KubaiDuotoneIcon(KubaiDuotoneIcons.zap),
+              size: 16,
+              color: fg,
             ),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              AppIcon(
-                const KubaiDuotoneIcon(KubaiDuotoneIcons.zap),
-                size: 13,
-                color: active ? tokens.ctaInk : tokens.inkPrimary,
-              ),
-              const SizedBox(width: 4),
-              Text(
-                '$multiplier×',
-                style: AppTextStyles.mono(
-                  size: 12,
-                  weight: FontWeight.w600,
-                  color: active ? tokens.ctaInk : tokens.inkPrimary,
-                ),
-              ),
-            ],
-          ),
+            const SizedBox(width: AppSpacing.s1),
+            Text('$multiplier×', style: AppTextStyles.numericSm(color: fg)),
+          ],
         ),
       ),
     );

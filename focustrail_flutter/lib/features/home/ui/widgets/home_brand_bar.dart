@@ -30,7 +30,7 @@ class HomeBrandBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool showParty = partyLabel != null && onOpenParty != null;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: <Widget>[
           // 大字号下品牌字随可用宽度等比缩小，避免 Row 横向溢出。

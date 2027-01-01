@@ -1,12 +1,13 @@
 import 'package:flutter/widgets.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/view_swap.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import 'home_card_parts.dart';
 
-/// 编辑手记引用块：左侧竖线 + ViewSwap 轮换句子。
+/// 编辑手记引用块：左侧墨线 + ViewSwap 轮换句子。
 class HomeQuoteBlock extends StatelessWidget {
   const HomeQuoteBlock({super.key, required this.quote, required this.index});
 
@@ -18,9 +19,9 @@ class HomeQuoteBlock extends StatelessWidget {
     final DesignTokens tokens = context.tokens;
     final AppLocalizations l10n = AppLocalizations.of(context);
     return Container(
-      padding: const EdgeInsets.only(left: 16),
+      padding: const EdgeInsets.only(left: AppSpacing.s4),
       decoration: BoxDecoration(
-        border: Border(left: BorderSide(color: tokens.inkPrimary, width: 3)),
+        border: Border(left: BorderSide(color: tokens.actionPrimary, width: 3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -32,19 +33,15 @@ class HomeQuoteBlock extends StatelessWidget {
               style: AppTextStyles.editorial(
                 size: 22,
                 weight: FontWeight.w600,
-                height: 1.3,
-                color: tokens.inkPrimary,
+                height: AppFonts.isCjkLocale ? 1.5 : 1.3,
+                color: tokens.textPrimary,
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.s3),
           Text(
             l10n.homeEditorsNote,
-            style: AppTextStyles.mono(
-              size: 10,
-              letterSpacing: 1.6,
-              color: tokens.textMuted,
-            ),
+            style: AppTextStyles.caption(color: tokens.textMuted),
           ),
         ],
       ),
@@ -70,41 +67,33 @@ class HomeAchieveCell extends StatelessWidget {
     final DesignTokens tokens = context.tokens;
     return Expanded(
       child: Container(
-        decoration: homeCardDecoration(tokens, radius: 15),
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 13),
+        decoration: homeCardDecoration(tokens, radius: AppRadii.md),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
         child: Column(
           children: <Widget>[
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: <Widget>[
-                  Text(
-                    value,
-                    style: AppTextStyles.mono(
-                      size: 18,
-                      weight: FontWeight.w600,
-                      color: tokens.inkPrimary,
-                    ),
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.end,
+              spacing: 2,
+              children: <Widget>[
+                Text(
+                  value,
+                  style: AppTextStyles.numericLg(color: tokens.textPrimary),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 2),
+                  child: Text(
+                    unit,
+                    style: AppTextStyles.caption(color: tokens.textMuted),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 2, bottom: 1),
-                    child: Text(
-                      unit,
-                      style: AppTextStyles.sans(
-                        size: 10,
-                        color: tokens.textMuted,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
-            const SizedBox(height: 3),
+            const SizedBox(height: AppSpacing.s1),
             Text(
               label,
-              style: AppTextStyles.sans(size: 9.5, color: tokens.textMuted),
+              textAlign: TextAlign.center,
+              style: AppTextStyles.caption(color: tokens.textMuted),
             ),
           ],
         ),

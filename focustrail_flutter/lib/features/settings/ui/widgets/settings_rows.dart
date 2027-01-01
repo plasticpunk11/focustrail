@@ -2,10 +2,12 @@ import 'package:flutter/widgets.dart';
 import 'package:focustrail_flutter/core/widgets/app_icon.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
+import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/app_spinner.dart';
 
-/// 展示行：圆角图标块 + 标题/副标题 + 右侧 trailing。
+/// 展示行：36 圆角图标块 + 标题/副标题 + 右侧 trailing（最小高 56）。
 class SettingsRow extends StatelessWidget {
   const SettingsRow({
     super.key,
@@ -24,53 +26,64 @@ class SettingsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final double textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+    final bool stacked = textScale > 1.3 && trailing != null;
+    final Widget leading = Row(
+      children: <Widget>[
+        SettingsRowIcon(tokens: tokens, icon: icon),
+        const SizedBox(width: AppSpacing.s3),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                title,
+                style: AppTextStyles.label(color: tokens.textPrimary),
+              ),
+              if (subtitle != null) ...<Widget>[
+                const SizedBox(height: 2),
+                Text(
+                  subtitle!,
+                  style: AppTextStyles.caption(color: tokens.textMuted),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
     return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 66),
+      constraints: const BoxConstraints(minHeight: 56),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-        child: Row(
-          children: <Widget>[
-            SettingsRowIcon(tokens: tokens, icon: icon),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.s4,
+          vertical: AppSpacing.s3,
+        ),
+        child: stacked
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  Text(
-                    title,
-                    style: AppTextStyles.sans(
-                      size: 14,
-                      weight: FontWeight.w600,
-                      color: tokens.inkPrimary,
-                    ),
-                  ),
-                  if (subtitle != null) ...<Widget>[
-                    const SizedBox(height: 3),
-                    Text(
-                      subtitle!,
-                      style: AppTextStyles.sans(
-                        size: 12,
-                        height: 1.4,
-                        color: tokens.textMuted,
-                      ),
-                    ),
+                  leading,
+                  const SizedBox(height: AppSpacing.s3),
+                  Align(alignment: Alignment.centerRight, child: trailing!),
+                ],
+              )
+            : Row(
+                children: <Widget>[
+                  Expanded(child: leading),
+                  if (trailing != null) ...<Widget>[
+                    const SizedBox(width: AppSpacing.s2),
+                    trailing!,
                   ],
                 ],
               ),
-            ),
-            if (trailing != null) ...<Widget>[
-              const SizedBox(width: 8),
-              trailing!,
-            ],
-          ],
-        ),
       ),
     );
   }
 }
 
 /// 可点击行：展示 + 点击反馈 + 键盘回车。
-class SettingsActionRow extends StatefulWidget {
+class SettingsActionRow extends StatelessWidget {
   const SettingsActionRow({
     super.key,
     required this.tokens,
@@ -93,83 +106,84 @@ class SettingsActionRow extends StatefulWidget {
   final VoidCallback? onTap;
 
   @override
-  State<SettingsActionRow> createState() => _SettingsActionRowState();
-}
-
-class _SettingsActionRowState extends State<SettingsActionRow> {
-  bool _pressed = false;
-
-  @override
   Widget build(BuildContext context) {
-    final DesignTokens tokens = widget.tokens;
-    final Color titleColor = widget.destructive
-        ? const Color(0xFFC42B32)
-        : tokens.inkPrimary;
-    final bool actionable = widget.onTap != null;
+    final Color titleColor = destructive
+        ? tokens.statusDanger
+        : tokens.textPrimary;
+    final bool actionable = onTap != null && !busy;
+    final double textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+    final bool stacked = textScale > 1.3 && !busy && trailingLabel != null;
 
-    final Widget content = AnimatedContainer(
-      duration: const Duration(milliseconds: 120),
-      color: _pressed && actionable ? tokens.hairline : const Color(0x00000000),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 60),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-          child: Row(
+    final Widget leading = Row(
+      children: <Widget>[
+        SettingsRowIcon(tokens: tokens, icon: icon),
+        const SizedBox(width: AppSpacing.s3),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              SettingsRowIcon(tokens: tokens, icon: widget.icon),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      widget.title,
-                      style: AppTextStyles.sans(
-                        size: 13.5,
-                        weight: FontWeight.w600,
-                        color: titleColor,
-                      ),
-                    ),
-                    if (widget.subtitle != null) ...<Widget>[
-                      const SizedBox(height: 3),
-                      Text(
-                        widget.subtitle!,
-                        style: AppTextStyles.sans(
-                          size: 11.5,
-                          height: 1.4,
-                          color: tokens.textMuted,
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              if (widget.busy)
-                const AppSpinner(size: 14)
-              else if (widget.trailingLabel != null)
+              Text(title, style: AppTextStyles.label(color: titleColor)),
+              if (subtitle != null) ...<Widget>[
+                const SizedBox(height: 2),
                 Text(
-                  widget.trailingLabel!,
-                  style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
+                  subtitle!,
+                  style: AppTextStyles.caption(color: tokens.textMuted),
                 ),
+              ],
             ],
           ),
         ),
+      ],
+    );
+    final Widget? label = trailingLabel == null
+        ? null
+        : Text(
+            trailingLabel!,
+            textAlign: TextAlign.right,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.caption(color: tokens.textSecondary),
+          );
+
+    final Widget content = ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 56),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.s4,
+          vertical: AppSpacing.s3,
+        ),
+        child: stacked
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  leading,
+                  const SizedBox(height: AppSpacing.s2),
+                  Align(alignment: Alignment.centerRight, child: label),
+                ],
+              )
+            : Row(
+                children: <Widget>[
+                  Expanded(child: leading),
+                  if (busy)
+                    const Padding(
+                      padding: EdgeInsets.only(left: AppSpacing.s2),
+                      child: AppSpinner(size: 16),
+                    )
+                  else if (label != null) ...<Widget>[
+                    const SizedBox(width: AppSpacing.s2),
+                    Flexible(child: label),
+                  ],
+                ],
+              ),
       ),
     );
 
-    if (!actionable) {
-      return Semantics(enabled: false, child: content);
-    }
-    return Semantics(
-      button: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: widget.onTap,
-        onTapDown: (_) => setState(() => _pressed = true),
-        onTapUp: (_) => setState(() => _pressed = false),
-        onTapCancel: () => setState(() => _pressed = false),
-        child: content,
-      ),
+    return AppPressable(
+      onTap: actionable ? onTap : null,
+      enabled: actionable,
+      pressedScale: 1,
+      pressedColor: tokens.statePressed,
+      child: content,
     );
   }
 }
@@ -185,11 +199,12 @@ class SettingsRowIcon extends StatelessWidget {
     return Container(
       width: 36,
       height: 36,
+      alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: tokens.bgElevated,
-        borderRadius: BorderRadius.circular(11),
+        color: tokens.surfaceRaised,
+        borderRadius: BorderRadius.circular(AppRadii.sm),
       ),
-      child: AppIcon(icon, size: 18, color: tokens.inkPrimary),
+      child: AppIcon(icon, size: 18, color: tokens.textPrimary),
     );
   }
 }
@@ -203,7 +218,12 @@ class SettingsSubBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.s4,
+        0,
+        AppSpacing.s4,
+        AppSpacing.s4,
+      ),
       child: child,
     );
   }

@@ -883,7 +883,7 @@ class _Chip extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: AppTextStyles.sans(size: 10, color: tokens.textMuted),
+        style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
       ),
     );
   }

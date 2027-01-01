@@ -14,15 +14,11 @@ class SettingsFooter extends StatelessWidget {
     return RichText(
       textAlign: TextAlign.center,
       text: TextSpan(
-        style: AppTextStyles.sans(size: 10, color: tokens.textMuted),
+        style: AppTextStyles.caption(color: tokens.textMuted),
         children: <InlineSpan>[
           TextSpan(
             text: 'FocusTrail Demo v1.2  ',
-            style: AppTextStyles.sans(
-              size: 10,
-              weight: FontWeight.w600,
-              color: tokens.inkSecondary,
-            ),
+            style: AppTextStyles.label(size: 12, color: tokens.textSecondary),
           ),
           TextSpan(text: AppLocalizations.of(context).settingsFooterTagline),
         ],

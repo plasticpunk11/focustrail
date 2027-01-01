@@ -2,21 +2,47 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
+import '../../../../core/theme/motion_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
+import '../../../../core/widgets/app_button.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 
-/// 暂停态（§5 L2）：地图去饱和而非黑遮罩——空间感保留，只把颜色抽走，
-/// 中央放一张小型状态卡。用户仍能看清「在哪 / 朝哪 / 还差多少」。
+/// 暂停态地图去饱和遮罩（§5 L2）：保留空间感，只把颜色抽走。
 class FocusSessionPauseMask extends StatelessWidget {
-  const FocusSessionPauseMask({
+  const FocusSessionPauseMask({super.key, required this.tokens});
+
+  final DesignTokens tokens;
+
+  @override
+  Widget build(BuildContext context) {
+    return Positioned.fill(
+      child: BackdropFilter(
+        filter: ui.ImageFilter.matrix(
+          _kDesaturateMatrix,
+          filterQuality: ui.FilterQuality.low,
+        ),
+        child: const SizedBox.expand(),
+      ),
+    );
+  }
+}
+
+/// 暂停卡：不透明 `surface.default` + 24 圆角 + 标题 + 继续主按钮。
+class FocusSessionPauseCard extends StatelessWidget {
+  const FocusSessionPauseCard({
     super.key,
     required this.tokens,
+    required this.onResume,
     this.roam = false,
   });
 
   final DesignTokens tokens;
+  final VoidCallback onResume;
 
   /// 漫游模式：使用漫游暂停文案。
   final bool roam;
@@ -24,62 +50,56 @@ class FocusSessionPauseMask extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    return Stack(
-      children: <Widget>[
-        // 去饱和：时间停了，地图退成灰纸（保留亮度/明暗层次），
-        // 地形与轨迹轮廓仍在——只是「褪色」，不是被黑幕盖掉。
-        Positioned.fill(
-          child: BackdropFilter(
-            filter: ui.ImageFilter.matrix(
-              _kDesaturateMatrix,
-              filterQuality: ui.FilterQuality.low,
-            ),
-            child: const SizedBox.expand(),
-          ),
+    final bool reduced = MotionTokens.reducedMotionOf(context);
+    final Widget card = Center(
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: AppSpacing.s4),
+        padding: const EdgeInsets.fromLTRB(18, 20, 18, 18),
+        decoration: BoxDecoration(
+          color: tokens.surfaceDefault,
+          borderRadius: BorderRadius.circular(AppRadii.lg),
+          border: Border.all(color: tokens.borderHairline),
+          boxShadow: AppShadows.md(tokens),
         ),
-        Center(
-          child: Container(
-            margin: const EdgeInsets.symmetric(horizontal: 40),
-            padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
-            decoration: BoxDecoration(
-              color: tokens.bgSurface.withValues(alpha: 0.92),
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(
-                color: tokens.bgSurface.withValues(alpha: 0.8),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Text(
+              roam ? l10n.roamPaused : l10n.focusSessionPausedTitle,
+              textAlign: TextAlign.center,
+              style: AppTextStyles.title(color: tokens.textPrimary),
+            ),
+            const SizedBox(height: AppSpacing.s3),
+            AppButton(
+              key: const Key('focus-toggle-pause'),
+              label: l10n.focusSessionResume,
+              height: 48,
+              icon: AppIcon(
+                const KubaiLineIcon(KubaiLineIcons.play),
+                size: 18,
+                color: tokens.textOnCta,
               ),
-              boxShadow: <BoxShadow>[
-                BoxShadow(
-                  color: const Color(0xFF000000).withValues(alpha: 0.14),
-                  blurRadius: 24,
-                  offset: const Offset(0, 6),
-                ),
-              ],
+              expand: true,
+              onPressed: onResume,
             ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Text(
-                  roam ? l10n.roamPaused : l10n.focusSessionPausedTitle,
-                  style: AppTextStyles.editorial(
-                    size: 17,
-                    weight: FontWeight.w600,
-                    color: tokens.inkPrimary,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  roam ? l10n.roamPausedHint : l10n.focusSessionPausedHint,
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.sans(
-                    size: 12,
-                    color: tokens.inkSecondary,
-                  ),
-                ),
-              ],
-            ),
-          ),
+          ],
         ),
-      ],
+      ),
+    );
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(begin: 0, end: 1),
+      duration: reduced ? MotionTokens.reducedFade : MotionTokens.release,
+      curve: reduced ? MotionTokens.linear : MotionTokens.easeSpring,
+      builder: (BuildContext context, double value, Widget? child) {
+        return Opacity(
+          opacity: value.clamp(0.0, 1.0),
+          child: Transform.scale(
+            scale: reduced ? 1 : 0.96 + 0.04 * value,
+            child: child,
+          ),
+        );
+      },
+      child: card,
     );
   }
 }

@@ -1,6 +1,6 @@
 # FocusTrail UI/UX 系统化改版 · 工作流与执行计划
 
-> 状态：**v1.12（2027-01-01：G0 已签收；B1–B3 完成；G1 已确认并冻结 `docs/design.md` v1.0；**P2 已启动，B4 字体定稿 + Flutter 主题/tokens 实现完成**（Allo 子集 + OFL、`AppSemanticTokens` / `GlassTokens` + `GlassSurface`、七级语义字阶、全量 `MotionTokens`、B0 A1/A2 P0 修复与回归测试、golden 预期更新）；下一步 B5 三屏试点 → G2）**
+> 状态：**v1.13（2027-01-01：G0 已签收；B1–B3 完成；G1 已确认并冻结 `docs/design.md` v1.0；**P2 进行中：B4 字体/tokens 完成，B5 首页 / 专注会话 / 设置三屏试点对拍完成**（`photo.frame` / `photo.scrim` 语义 token、三屏新组件与 ARB 4 语言精简、6 张 pilot golden、11 张前后/200% 截图、4 语言 × 1.3×/2.0× 溢出巡检、B0 试点相关 P0/P1 关闭；见 [ui-ux-pilot-2027-01.md](review/ui-ux-pilot-2027-01.md)）；下一步 **G2 人工签收** → B6）**
 > 前序：v1.11（2027-01-01：G0/B1/B2/B3/G1 完成，49 项自动化审计 0 问题，`docs/design.md` 冻结 v1.0）；v1.8（2027-01-01：B3 HTML 风格确认 demo 完成并迭代 3 版，自动化检查通过）；v1.7（2027-01-01：B2 设计系统定义完成）；v1.6（2027-01-01：B1 方向与设计原则完成）；v1.5（2027-01-01：B0 基线完成；按专业领域视角重审；Skills 收敛为 Apple Design（dickwu）+ Emil 两套；明确所有人工审核/测试/检查由用户一人完成；新增门禁 G0–G3、设计系统治理、验收指标/测试矩阵、风险与发布策略、待确认问题）
 > 日期：2027-01-01
 > 范围：`focustrail_flutter/`（Android / iOS 真源 + Flutter Web 预览）；根目录 `web/`、`server/` 本轮不动
@@ -129,7 +129,7 @@ P1 设计系统规范（B2 规范；只写文档与 token 草案，不改 Flutte
       ↓
 B3 HTML 风格确认 demo → G1 风格确认门禁（已确认 2027-01-01 → 冻结 design.md v1.0）
       ↓
-P2 Flutter 落地与铺开（待启动；按用户要求先不执行：B4 字体/token 实现 → B5 三屏试点 → G2 试点验收 → B6 壳层 → B7–B19 逐屏）
+P2 Flutter 落地与铺开（进行中：B4 字体/token 实现 → B5 三屏试点 → G2 试点验收 → B6 壳层 → B7–B19 逐屏）
       ↓
 P3 交互与动效专项（B20–B21；规则已在 B2 定义、B5 试点，此处做全量审计/收口）
       ↓
@@ -501,8 +501,8 @@ P5 固化与防回归（B24）→ 发布/观察（§9）
 | B3 HTML 风格确认 demo | **已完成 v5，G1 已确认** | 2027-01-01 | [design-demo/ui-ux-direction-demo.html](../design-demo/ui-ux-direction-demo.html)（3 屏 430px：首页可交互 5 Tab / 专注会话 / 设置；light/dark、4 语言、Allo 默认 + Figtree/Jakarta 对比、Allo Numeric 700/800 tabular（数字 / 计时）、内容照片暖白画框、Kubai Line 真实图标 44 symbol、毛玻璃 regular/thick/clear + 纯色回退、200% 字号、减弱动效/透明度；可交互 Tab 胶囊、页面推入/返回、按钮按压、分段滑块、开关、暂停卡、混音 Sheet、数值滚动；37 张截图在 `docs/review/assets/ui-ux-direction-demo-2027-01/`）；评审记录 [docs/review/ui-ux-direction-demo-review-2027-01.md](review/ui-ux-direction-demo-review-2027-01.md)：v5 迭代、对比度 14 组（13 PASS + legacy 弃用）、apple-design `contrast.mjs` 交叉校验 6 组、49 项状态审计 0 溢出 / 0 触控失败 / 0 控制台错误、减弱动效 transform none、Allo tabular 等宽实测；未改 `lib/`/golden/`web/`/`server/`；`docs/design.md` 已冻结 v1.0；`check_docs_links` 通过 |
 | G1 风格确认门禁 | **已通过** | 2027-01-01 | 用户确认 B3 v5 与 `docs/design.md` 定稿：① 深色白框选 1A（保持暖白 `#F5F5F3`）；② 2A 均匀画框；③ 3A 覆盖全部内容照片（不含全幅专注与地图）；④ 4A Allo 800/700 当前数字方案；Allo（含数字）、Kubai、毛玻璃、动效、精简文案与 E1–E8 随规范冻结；`docs/design.md` 冻结 v1.0；P2 待用户发令启动 |
 | B4 字体定稿 + Flutter 主题/tokens | **已完成** | 2027-01-01 | 字体：`assets/fonts/AlloVariable.ttf` 651,940 B（完整 2,461,008 B，固定 `ROND=50` + 437 码位子集，保留 `wght`/`opsz` 轴）+ `OFL-Allo.txt`，`pubspec.yaml` 保留 Plus Jakarta Sans 一键回退；`AppFonts.sans/numeric = Allo`，`AppTextStyles` 七级语义字阶（display/headline/title/body/label/caption/numeric + badge/长文）。Token：`AppSemanticTokens`（`tokens.textMuted` 等扩展 getter，9 个 legacy `DesignTokens` 与 web CSS 1:1 不变，[ADR-0015](decisions/0015-design-tokens-semantic-layer.md)）；`AppSpacing/AppRadii/AppShadows/AppBorders`；`GlassTokens/GlassQualityScope` + 共享 `GlassSurface`（full/solid/highContrast/reduceTransparency）；`MotionTokens` 全量时长曲线 + `adaptive`/`reducedMotionOf`；`AppShadTheme` 动态按 locale fallback 生成并映射语义色/输入/开关/滑块/按钮主题。P0 修复：A1 `AppButton` 按 variant 取 `text.onCta` / `text.onDestructive` / `text.primary`，移除 `FittedBox.scaleDown`，48dp minHeight + 200% 换行增高；A2 全库 91 个文件 `tokens.inkMuted` → `tokens.textMuted`，Passport `inkMuted`/`lockedInk` 与 Onboarding muted 修正；共享组件 B4 规格（AppPressable 100/220ms + reduced、AppActionRow 56/body/caption、AppSegmentedControl 44/pill/语义色、AppSwitch 52×32/热区 44、AppSlider 热区 44、AppInput 48/border.control）。测试：新增 `contrast_matrix_test`（§3.3.2 + §3.5.3 全矩阵）、`app_button_test`（A1 对比度 + 200%）、`glass_surface_test`、`motion_tokens_test`、`component_specs_test`（AppSwitch 52×32/热区 44、分段 44、ActionRow 56、Input 48、Slider 热区 44）；主题 demo 增加语义色/按钮/玻璃/字阶；`node tool/run_gates.mjs --smoke` 通过、`dart run tool/check_layers.dart` ok、`flutter analyze` 0 issue；受影响非 golden 测试通过；20 张 golden（locale/schedule/visual/passport/globe flat）按预期更新（字体迁移 + text.muted + 共享组件规格）；`check_docs_links` 通过；`web/`、`server/` 未动 |
-| B5 试点屏对拍 | 待开始 | — | — |
-| G2 试点验收 | 待开始 | — | B5 完成后、B6 铺开前签收 |
+| B5 试点屏对拍 | **已完成，待 G2** | 2027-01-01 | [ui-ux-pilot-2027-01.md](review/ui-ux-pilot-2027-01.md) + 11 张截图（`docs/review/assets/ui-ux-pilot-2027-01/`）+ 6 张 pilot golden（`pilot_{home,settings,focus}_{light,dark}.png`）；首页今日卡/旅程卡/时令与编辑精选白框摄影、专注 2 层玻璃 + 64/800 计时卡 + 暂停卡 + 混音 Sheet、设置 header/账号卡/共享分段开关/44dp 步进/主题预览；新增 `photo.frame` / `photo.scrim` token、`MotionTokens.linear`、ARB 4 语言精简与季节短标签；4 语言 × 1.3×/2.0× 溢出 8/8、试点 UI 断言 4/4、对比度矩阵、`roam_session_controller_test`、pilot golden 6/6、manual 截图 9/9 通过；3 张探索页既有 golden 随地图离线 chip 10→11px 更新并复验；关闭 B0 试点相关 P0 A1/A2/I1 与 P1 T1/T2/M1/M2/Q1/L2（V3 部分）；`web/`、`server/` 未动 |
+| G2 试点验收 | 待用户签收 | — | B5 已完成；用户按 [ui-ux-pilot-2027-01.md](review/ui-ux-pilot-2027-01.md) §7 清单逐项走查后签收，再进入 B6 铺开 |
 | B6 全局壳层 | 待开始 | — | — |
 | B7 首页 | 待开始 | — | — |
 | B8 专注会话 | 待开始 | — | — |

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_slider.dart';
@@ -45,17 +46,18 @@ class FocusSessionEndConfirmDialog extends StatelessWidget {
       child: GestureDetector(
         onTap: onCancel,
         child: ColoredBox(
-          color: const Color(0xFF000000).withValues(alpha: 0.65),
+          color: tokens.surfaceScrim,
           child: Center(
             child: GestureDetector(
               onTap: () {},
               child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 24),
-                padding: const EdgeInsets.all(20),
+                margin: const EdgeInsets.symmetric(horizontal: AppSpacing.s6),
+                padding: const EdgeInsets.all(AppSpacing.s5),
                 decoration: BoxDecoration(
-                  color: tokens.bgSurface,
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: tokens.hairline),
+                  color: tokens.surfaceDefault,
+                  borderRadius: BorderRadius.circular(AppRadii.lg),
+                  border: Border.all(color: tokens.borderHairline),
+                  boxShadow: AppShadows.md(tokens),
                 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -65,13 +67,9 @@ class FocusSessionEndConfirmDialog extends StatelessWidget {
                       roam
                           ? l10n.roamEndConfirmTitle
                           : l10n.focusSessionEndTitle,
-                      style: AppTextStyles.editorial(
-                        size: 18,
-                        weight: FontWeight.w600,
-                        color: tokens.inkPrimary,
-                      ),
+                      style: AppTextStyles.title(color: tokens.textPrimary),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: AppSpacing.s2),
                     Text(
                       roam
                           ? l10n.roamEndConfirmMessage(
@@ -84,23 +82,18 @@ class FocusSessionEndConfirmDialog extends StatelessWidget {
                               formatTimerMmSs(effectiveSeconds),
                               formatDistance(sessionMeters),
                             ),
-                      style: AppTextStyles.sans(
-                        size: 12,
-                        height: 1.6,
-                        color: tokens.inkSecondary,
-                      ),
+                      style: AppTextStyles.body(color: tokens.textSecondary),
                     ),
                     if (journeyEntries.isNotEmpty) ...<Widget>[
-                      const SizedBox(height: 14),
+                      const SizedBox(height: AppSpacing.s4),
                       Text(
                         l10n.journalToolTrip,
-                        style: AppTextStyles.sans(
-                          size: 11,
-                          weight: FontWeight.w600,
+                        style: AppTextStyles.label(
+                          size: 12,
                           color: tokens.textMuted,
                         ),
                       ),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: AppSpacing.s2),
                       ConstrainedBox(
                         constraints: const BoxConstraints(maxHeight: 168),
                         child: SingleChildScrollView(
@@ -109,21 +102,23 @@ class FocusSessionEndConfirmDialog extends StatelessWidget {
                             children: <Widget>[
                               for (final JourneyEntry entry in journeyEntries)
                                 Padding(
-                                  padding: const EdgeInsets.only(bottom: 10),
+                                  padding: const EdgeInsets.only(
+                                    bottom: AppSpacing.s3,
+                                  ),
                                   child: Row(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: <Widget>[
                                       SizedBox(
-                                        width: 38,
+                                        width: 44,
                                         child: Text(
                                           entry.timeLabel,
-                                          style: AppTextStyles.mono(
-                                            size: 10,
+                                          style: AppTextStyles.numericSm(
                                             color: tokens.textMuted,
                                           ),
                                         ),
                                       ),
+                                      const SizedBox(width: AppSpacing.s2),
                                       Expanded(
                                         child: Column(
                                           crossAxisAlignment:
@@ -131,21 +126,17 @@ class FocusSessionEndConfirmDialog extends StatelessWidget {
                                           children: <Widget>[
                                             Text(
                                               '${entry.weatherPlace} · ${formatDistance(entry.walkedMeters)}',
-                                              style: AppTextStyles.sans(
-                                                size: 11,
-                                                weight: FontWeight.w600,
-                                                color: tokens.inkPrimary,
+                                              style: AppTextStyles.label(
+                                                color: tokens.textPrimary,
                                               ),
                                             ),
                                             const SizedBox(height: 2),
                                             Text(
                                               entry.feeling,
-                                              maxLines: 2,
+                                              maxLines: 3,
                                               overflow: TextOverflow.ellipsis,
-                                              style: AppTextStyles.sans(
-                                                size: 10.5,
-                                                height: 1.4,
-                                                color: tokens.inkSecondary,
+                                              style: AppTextStyles.caption(
+                                                color: tokens.textSecondary,
                                               ),
                                             ),
                                           ],
@@ -159,7 +150,7 @@ class FocusSessionEndConfirmDialog extends StatelessWidget {
                         ),
                       ),
                     ],
-                    const SizedBox(height: 16),
+                    const SizedBox(height: AppSpacing.s4),
                     Row(
                       children: <Widget>[
                         Expanded(
@@ -168,19 +159,19 @@ class FocusSessionEndConfirmDialog extends StatelessWidget {
                                 ? l10n.roamContinue
                                 : l10n.focusSessionContinueFocus,
                             variant: AppButtonVariant.outline,
-                            height: 44,
+                            height: 48,
                             expand: true,
                             onPressed: onCancel,
                           ),
                         ),
-                        const SizedBox(width: 10),
+                        const SizedBox(width: AppSpacing.s2),
                         Expanded(
                           child: AppButton(
                             key: const Key('focus-settle-confirm'),
                             label: roam
                                 ? l10n.roamEndConfirm
                                 : l10n.focusSessionConfirmCamp,
-                            height: 44,
+                            height: 48,
                             expand: true,
                             onPressed: onConfirm,
                           ),
@@ -220,24 +211,24 @@ class FocusSessionMoreMenu extends StatelessWidget {
       child: GestureDetector(
         onTap: onClose,
         child: ColoredBox(
-          color: const Color(0xFF000000).withValues(alpha: 0.65),
+          color: tokens.surfaceScrim,
           child: Align(
             alignment: Alignment.bottomCenter,
             child: GestureDetector(
               onTap: () {},
               child: Container(
                 padding: EdgeInsets.fromLTRB(
-                  20,
-                  16,
-                  20,
-                  24 + MediaQuery.paddingOf(context).bottom,
+                  AppSpacing.s5,
+                  AppSpacing.s4,
+                  AppSpacing.s5,
+                  AppSpacing.s6 + MediaQuery.paddingOf(context).bottom,
                 ),
                 decoration: BoxDecoration(
-                  color: tokens.bgSurface,
+                  color: tokens.surfaceDefault,
                   borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(24),
+                    top: Radius.circular(AppRadii.lg),
                   ),
-                  border: Border(top: BorderSide(color: tokens.hairline)),
+                  boxShadow: AppShadows.glass(tokens),
                 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -245,47 +236,39 @@ class FocusSessionMoreMenu extends StatelessWidget {
                   children: <Widget>[
                     Center(
                       child: Container(
-                        width: 40,
+                        width: 36,
                         height: 4,
                         decoration: BoxDecoration(
-                          color: tokens.hairline,
-                          borderRadius: BorderRadius.circular(999),
+                          color: tokens.borderHairline,
+                          borderRadius: BorderRadius.circular(AppRadii.pill),
                         ),
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: AppSpacing.s4),
                     Text(
                       l10n.focusSessionAbandonTitle,
-                      style: AppTextStyles.editorial(
-                        size: 18,
-                        weight: FontWeight.w600,
-                        color: tokens.inkPrimary,
-                      ),
+                      style: AppTextStyles.title(color: tokens.textPrimary),
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: AppSpacing.s2),
                     Text(
                       l10n.focusSessionAbandonMessage,
-                      style: AppTextStyles.sans(
-                        size: 12,
-                        height: 1.6,
-                        color: tokens.textMuted,
-                      ),
+                      style: AppTextStyles.body(color: tokens.textMuted),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: AppSpacing.s4),
                     Row(
                       children: <Widget>[
-                        Text(
-                          l10n.focusSessionSlideToCamp,
-                          style: AppTextStyles.sans(
-                            size: 11,
-                            color: tokens.textMuted,
+                        Expanded(
+                          child: Text(
+                            l10n.focusSessionSlideToCamp,
+                            style: AppTextStyles.caption(
+                              color: tokens.textMuted,
+                            ),
                           ),
                         ),
-                        const Spacer(),
+                        const SizedBox(width: AppSpacing.s2),
                         Text(
                           '${slide.round()}%',
-                          style: AppTextStyles.mono(
-                            size: 11,
+                          style: AppTextStyles.numericSm(
                             color: tokens.textMuted,
                           ),
                         ),
@@ -299,11 +282,11 @@ class FocusSessionMoreMenu extends StatelessWidget {
                       semanticsLabel: l10n.focusSessionCampProgressSemantics,
                       onChanged: onSlide,
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: AppSpacing.s2),
                     AppButton(
                       label: l10n.focusSessionBackToFocus,
                       variant: AppButtonVariant.outline,
-                      height: 44,
+                      height: 48,
                       expand: true,
                       onPressed: onClose,
                     ),

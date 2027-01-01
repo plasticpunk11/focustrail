@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart' hide Route;
 
+import '../../../../core/theme/layout.dart';
 import '../../../../domain/models/catalog.dart';
 import '../../../../domain/models/route.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -43,11 +44,7 @@ class HomeDiscoverSections extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        HomeSectionHead(
-          eyebrow: 'SEASONAL',
-          title: l10n.homeSeasonal,
-          more: l10n.homeSwipeMore,
-        ),
+        HomeSectionHead(title: l10n.homeSeasonal, more: l10n.homeAllMore),
         HomeRail(
           children: <Widget>[
             for (final HomeSeasonPick pick in homeSeasonalPicks(l10n))
@@ -59,22 +56,14 @@ class HomeDiscoverSections extends StatelessWidget {
                 ),
           ],
         ),
-        HomeSectionHead(
-          eyebrow: 'EDITOR’S PICKS',
-          title: l10n.homeEditorsPicks,
-          more: l10n.homeAllMore,
-        ),
+        HomeSectionHead(title: l10n.homeEditorsPicks, more: l10n.homeAllMore),
         if (editorial.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
             child: HomeEditorialCollage(picks: editorial),
           ),
-        if (editorial.isEmpty) const SizedBox(height: 8),
-        HomeSectionHead(
-          eyebrow: 'COLLECTIONS',
-          title: l10n.homeByMood,
-          more: l10n.homeSwipeMore,
-        ),
+        if (editorial.isEmpty) const SizedBox(height: AppSpacing.s2),
+        HomeSectionHead(title: l10n.homeByMood, more: l10n.homeAllMore),
         HomeRail(
           children: <Widget>[
             for (final HomeMood mood in homeMoods(l10n))
@@ -86,11 +75,7 @@ class HomeDiscoverSections extends StatelessWidget {
                 ),
           ],
         ),
-        HomeSectionHead(
-          eyebrow: 'WORLD ROUTES',
-          title: l10n.homeWorldRoutes,
-          more: l10n.homeSwipeMore,
-        ),
+        HomeSectionHead(title: l10n.homeWorldRoutes, more: l10n.homeAllMore),
         HomeRail(
           children: <Widget>[
             for (final HomePick pick in shelf)

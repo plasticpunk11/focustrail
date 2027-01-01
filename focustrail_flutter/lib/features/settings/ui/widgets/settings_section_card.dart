@@ -1,56 +1,37 @@
 import 'package:flutter/widgets.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
 
-/// 分组：标题 + 右侧 mono meta + 卡片内容。
+/// 分组：12/600 分组标题 + 卡片内容（B5 试点，删除英文眉标）。
 class SettingsSection extends StatelessWidget {
   const SettingsSection({
     super.key,
     required this.label,
-    required this.meta,
     required this.child,
     required this.tokens,
   });
 
   final String label;
-  final String meta;
   final Widget child;
   final DesignTokens tokens;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top: 22),
+      padding: const EdgeInsets.only(top: AppSpacing.s5),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           Padding(
-            padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
-            child: Row(
-              children: <Widget>[
-                Expanded(
-                  child: Semantics(
-                    header: true,
-                    child: Text(
-                      label,
-                      style: AppTextStyles.sans(
-                        size: 12,
-                        weight: FontWeight.w600,
-                        color: tokens.inkSecondary,
-                      ),
-                    ),
-                  ),
-                ),
-                Text(
-                  meta,
-                  style: AppTextStyles.mono(
-                    size: 10,
-                    letterSpacing: 1.2,
-                    color: tokens.textMuted,
-                  ),
-                ),
-              ],
+            padding: const EdgeInsets.fromLTRB(2, 0, 2, AppSpacing.s2),
+            child: Semantics(
+              header: true,
+              child: Text(
+                label,
+                style: AppTextStyles.label(size: 12, color: tokens.textMuted),
+              ),
             ),
           ),
           child,
@@ -60,7 +41,7 @@ class SettingsSection extends StatelessWidget {
   }
 }
 
-/// 卡片容器：圆角 + 描边；子项之间自动插入分隔线。
+/// 卡片容器：16 圆角 + hairline + `shadow.sm`；子项之间自动插入分隔线。
 class SettingsCard extends StatelessWidget {
   const SettingsCard({
     super.key,
@@ -79,18 +60,19 @@ class SettingsCard extends StatelessWidget {
     for (int i = 0; i < children.length; i += 1) {
       rows.add(children[i]);
       if (i != children.length - 1) {
-        rows.add(Container(height: 1, color: tokens.hairline));
+        rows.add(Container(height: 1, color: tokens.borderHairline));
       }
     }
     return Container(
       decoration: BoxDecoration(
-        color: tokens.bgSurface,
-        borderRadius: BorderRadius.circular(20),
+        color: tokens.surfaceDefault,
+        borderRadius: BorderRadius.circular(AppRadii.md),
         border: Border.all(
           color: danger
-              ? const Color(0xFFC42B32).withValues(alpha: 0.22)
-              : tokens.hairline,
+              ? tokens.actionDestructive.withValues(alpha: 0.22)
+              : tokens.borderHairline,
         ),
+        boxShadow: AppShadows.sm(tokens),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(children: rows),

@@ -3,6 +3,7 @@ import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
+import '../../../../core/widgets/app_switch.dart';
 import '../../../../domain/models/enums.dart';
 import '../../../../domain/models/user_settings.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -34,46 +35,50 @@ class SettingsAppearanceSection extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return SettingsSection(
       label: l10n.settingsSectionAppearance,
-      meta: 'APPEARANCE',
       tokens: tokens,
       child: SettingsCard(
         tokens: tokens,
         children: <Widget>[
           SettingsActionRow(
             tokens: tokens,
-            icon: const KubaiLineIcon(KubaiLineIcons.languages),
+            icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.globe),
             title: l10n.settingsLanguage,
-            subtitle: l10n.settingsLanguageSubtitle,
             trailingLabel: languageLabel,
             onTap: onPickLanguage,
           ),
-          SettingsRow(
-            tokens: tokens,
-            icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.sun),
-            title: l10n.settingsThemeTitle,
-            subtitle: l10n.settingsThemeSubtitle,
-          ),
-          SettingsSubBlock(
-            child: Row(
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                Expanded(
-                  child: SettingsThemeCard(
-                    tokens: tokens,
-                    label: l10n.settingsThemeLight,
-                    dark: false,
-                    selected: settings.theme == AppThemeMode.light,
-                    onTap: () => onThemeSelected(AppThemeMode.light),
-                  ),
+                Text(
+                  l10n.settingsThemeTitle,
+                  style: AppTextStyles.label(color: tokens.textPrimary),
                 ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: SettingsThemeCard(
-                    tokens: tokens,
-                    label: l10n.settingsThemeDark,
-                    dark: true,
-                    selected: settings.theme == AppThemeMode.dark,
-                    onTap: () => onThemeSelected(AppThemeMode.dark),
-                  ),
+                const SizedBox(height: 10),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Expanded(
+                      child: SettingsThemeCard(
+                        tokens: tokens,
+                        label: l10n.settingsThemeLight,
+                        dark: false,
+                        selected: settings.theme == AppThemeMode.light,
+                        onTap: () => onThemeSelected(AppThemeMode.light),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: SettingsThemeCard(
+                        tokens: tokens,
+                        label: l10n.settingsThemeDark,
+                        dark: true,
+                        selected: settings.theme == AppThemeMode.dark,
+                        onTap: () => onThemeSelected(AppThemeMode.dark),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -85,17 +90,16 @@ class SettingsAppearanceSection extends StatelessWidget {
             subtitle: l10n.settingsMapSubtitle,
             trailing: Text(
               l10n.settingsMapFollowTheme,
-              style: AppTextStyles.sans(size: 12, color: tokens.textMuted),
+              style: AppTextStyles.caption(color: tokens.textMuted),
             ),
           ),
           SettingsRow(
             tokens: tokens,
             icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.sparkles),
             title: l10n.settingsAnimationTitle,
-            subtitle: l10n.settingsAnimationSubtitle,
-            trailing: SettingsSwitch(
-              tokens: tokens,
+            trailing: AppSwitch(
               label: l10n.settingsAnimationTitle,
+              showLabel: false,
               value: settings.animationQuality == AnimationQuality.high,
               onChanged: (bool v) => onUpdate(
                 (UserSettings c) => c.copyWith(

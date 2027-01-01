@@ -272,6 +272,10 @@ void main() {
       expect(light.statusDanger, DesignTokens.light.danger);
       expect(light.surfaceCanvas, DesignTokens.light.bgCanvas);
       expect(dark.surfaceDefault, DesignTokens.dark.bgSurface);
+      expect(light.photoFrame, const Color(0xFFFFFFFF));
+      expect(dark.photoFrame, const Color(0xFFF5F5F3));
+      expect(light.photoScrim, const Color(0xFF000000));
+      expect(dark.photoScrim, const Color(0xFF000000));
     });
   });
 }
