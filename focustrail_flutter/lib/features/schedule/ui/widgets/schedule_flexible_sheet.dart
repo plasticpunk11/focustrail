@@ -70,7 +70,7 @@ class ScheduleFlexibleSheet extends ConsumerWidget {
             date,
             scheduleWeekdayLabel(l10n, date.weekday),
           ),
-          style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+          style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
         ),
         const SizedBox(height: 2),
         Text(
@@ -78,7 +78,7 @@ class ScheduleFlexibleSheet extends ConsumerWidget {
             flexible.where((PlanOccurrence o) => o.isCompleted).length,
             flexible.length,
           ),
-          style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+          style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
         ),
         const SizedBox(height: 12),
         if (flexible.isEmpty)
@@ -94,13 +94,16 @@ class ScheduleFlexibleSheet extends ConsumerWidget {
                 KubaiDuotoneIcon(
                   KubaiDuotoneIcons.inbox,
                   size: 18,
-                  color: tokens.inkMuted,
+                  color: tokens.textMuted,
                 ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
                     l10n.scheduleFlexibleEmpty,
-                    style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
+                    style: AppTextStyles.sans(
+                      size: 12,
+                      color: tokens.textMuted,
+                    ),
                   ),
                 ),
               ],
@@ -267,18 +270,21 @@ class _FlexibleRow extends StatelessWidget {
               ),
               Text(
                 tag?.name ?? l10n.scheduleFlexibleFallbackTag,
-                style: AppTextStyles.sans(size: 10.5, color: tokens.inkMuted),
+                style: AppTextStyles.sans(size: 10.5, color: tokens.textMuted),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
                 child: Text(
                   '·',
-                  style: AppTextStyles.sans(size: 10.5, color: tokens.inkMuted),
+                  style: AppTextStyles.sans(
+                    size: 10.5,
+                    color: tokens.textMuted,
+                  ),
                 ),
               ),
               Text(
                 scheduleDurationShort(l10n, occurrence.durationMinutes),
-                style: AppTextStyles.mono(size: 9.5, color: tokens.inkMuted),
+                style: AppTextStyles.mono(size: 9.5, color: tokens.textMuted),
               ),
             ],
           ),

@@ -98,11 +98,11 @@ class _ExploreViewState extends ConsumerState<ExploreView> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                AppSpinner(size: 22, color: tokens.inkMuted),
+                AppSpinner(size: 22, color: tokens.textMuted),
                 const SizedBox(height: 12),
                 Text(
                   AppLocalizations.of(context).exploreLoadingRoutes,
-                  style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
+                  style: AppTextStyles.sans(size: 12, color: tokens.textMuted),
                 ),
               ],
             ),

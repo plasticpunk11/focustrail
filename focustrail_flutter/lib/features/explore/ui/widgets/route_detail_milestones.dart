@@ -161,7 +161,7 @@ class RouteDetailMilestoneRow extends StatelessWidget {
                     size: reached ? 12 : 11,
                     color: reached
                         ? tokens.ctaInk
-                        : (isNext ? tokens.inkPrimary : tokens.inkMuted),
+                        : (isNext ? tokens.inkPrimary : tokens.textMuted),
                   ),
                 ),
               ),
@@ -189,7 +189,7 @@ class RouteDetailMilestoneRow extends StatelessWidget {
                         distanceLabel,
                         style: AppTextStyles.mono(
                           size: 12,
-                          color: tokens.inkMuted,
+                          color: tokens.textMuted,
                         ),
                       ),
                       const SizedBox(width: 4),
@@ -197,7 +197,7 @@ class RouteDetailMilestoneRow extends StatelessWidget {
                       AppIcon(
                         const KubaiDuotoneIcon(KubaiDuotoneIcons.mapPin),
                         size: 12,
-                        color: tokens.inkMuted,
+                        color: tokens.textMuted,
                       ),
                     ],
                   ),
@@ -225,7 +225,7 @@ class RouteDetailMilestoneRow extends StatelessWidget {
                               weight: FontWeight.w600,
                               color: isNext && !reached
                                   ? tokens.ctaInk
-                                  : tokens.inkMuted,
+                                  : tokens.textMuted,
                             ),
                           ),
                         ),

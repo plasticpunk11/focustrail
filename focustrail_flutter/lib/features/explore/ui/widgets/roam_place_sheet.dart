@@ -180,12 +180,12 @@ class _RoamPlaceSheetState extends ConsumerState<RoamPlaceSheet> {
             KubaiLineIcon(
               KubaiLineIcons.sunMedium,
               size: 13,
-              color: tokens.inkMuted,
+              color: tokens.textMuted,
             ),
             const SizedBox(width: 5),
             Text(
               l10n.roamPlaceBestTime(copy.bestTime),
-              style: AppTextStyles.sans(size: 11.5, color: tokens.inkMuted),
+              style: AppTextStyles.sans(size: 11.5, color: tokens.textMuted),
             ),
           ],
         ),
@@ -237,7 +237,7 @@ class _RoamPlaceSheetState extends ConsumerState<RoamPlaceSheet> {
         Text(
           _timerHint(l10n),
           key: const Key('roam-place-timer-hint'),
-          style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+          style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
         ),
         const SizedBox(height: 8),
         if (_timerMode == TimerMode.countdown)
@@ -289,7 +289,7 @@ class _RoamPlaceSheetState extends ConsumerState<RoamPlaceSheet> {
           const SizedBox(height: 6),
           Text(
             l10n.focusSessionPomoPerRound(_pomoPeriod),
-            style: AppTextStyles.mono(size: 11, color: tokens.inkMuted),
+            style: AppTextStyles.mono(size: 11, color: tokens.textMuted),
           ),
         ],
         const SizedBox(height: 12),
@@ -314,7 +314,7 @@ class _RoamPlaceSheetState extends ConsumerState<RoamPlaceSheet> {
             ),
             Text(
               l10n.roamNoDestinationHint,
-              style: AppTextStyles.sans(size: 10.5, color: tokens.inkMuted),
+              style: AppTextStyles.sans(size: 10.5, color: tokens.textMuted),
             ),
           ],
         ),

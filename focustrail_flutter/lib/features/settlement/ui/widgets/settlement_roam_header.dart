@@ -45,7 +45,7 @@ class SettlementRoamHeader extends StatelessWidget {
           style: AppTextStyles.sans(
             size: 11,
             letterSpacing: 1.2,
-            color: tokens.inkMuted,
+            color: tokens.textMuted,
           ),
         ),
         const SizedBox(height: 6),

@@ -169,12 +169,12 @@ class ExploreFilterSheet extends ConsumerWidget {
               _LegendItem(
                 tokens: tokens,
                 label: l10n.exploreLegendPending,
-                child: _DashedLegendLine(color: tokens.inkMuted),
+                child: _DashedLegendLine(color: tokens.textMuted),
               ),
               const Spacer(),
               Text(
                 l10n.exploreLegendStartFinish,
-                style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+                style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
               ),
             ],
           ),
@@ -311,7 +311,7 @@ class _LegendItem extends StatelessWidget {
         const SizedBox(width: 6),
         Text(
           label,
-          style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+          style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
         ),
       ],
     );

@@ -29,7 +29,7 @@ Future<void> _loadAppFonts() async {
     await loader.load();
   }
 
-  await load('PlusJakartaSans', 'assets/fonts/PlusJakartaSans-Variable.ttf');
+  await load('Allo', 'assets/fonts/AlloVariable.ttf');
   await load('NotoSansSC', 'assets/fonts/NotoSansSC-Subset.ttf');
   await load('NotoSansTC', 'assets/fonts/NotoSansTC-Subset.ttf');
   await load('NotoSansJP', 'assets/fonts/NotoSansJP-Subset.ttf');

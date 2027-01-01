@@ -41,7 +41,7 @@ class RouteDetailUnavailable extends StatelessWidget {
                           l10n.exploreRouteNotFound(routeId),
                           style: AppTextStyles.sans(
                             size: 12,
-                            color: tokens.inkMuted,
+                            color: tokens.textMuted,
                           ),
                         ),
                 ),

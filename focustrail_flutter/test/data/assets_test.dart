@@ -5,8 +5,9 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('打包资产', () {
-    test('9 款字体与 66 张图片均可从 asset bundle 读取', () async {
+    test('10 款字体与 66 张图片均可从 asset bundle 读取', () async {
       const List<String> fonts = <String>[
+        'assets/fonts/AlloVariable.ttf',
         'assets/fonts/PlusJakartaSans-Variable.ttf',
         'assets/fonts/PlayfairDisplay-Variable.ttf',
         'assets/fonts/PlayfairDisplay-Italic-Variable.ttf',

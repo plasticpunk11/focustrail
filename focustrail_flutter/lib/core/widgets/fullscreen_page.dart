@@ -77,7 +77,7 @@ class FullscreenPage extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: AppTextStyles.sans(
                               size: 11,
-                              color: tokens.inkMuted,
+                              color: tokens.textMuted,
                             ),
                           ),
                       ],

@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../../core/theme/text_styles.dart';
+
 /// 成就页专属暖色板。
 ///
 /// 刻意不复用全局 `DesignTokens`：成就页是「实体手帐」观感，
@@ -8,7 +10,7 @@ abstract final class PassportPalette {
   static const Color canvas = Color(0xFFF7F5F0);
   static const Color ink = Color(0xFF1F2924);
   static const Color inkSecondary = Color(0xFF55544D);
-  static const Color inkMuted = Color(0xFF7A7469);
+  static const Color inkMuted = Color(0xFF6A6459);
   static const Color accent = Color(0xFFC83E37);
   static const Color hairline = Color(0xFFD7D1C3);
   static const Color paperSurface = Color(0xFFFCFBF7);
@@ -25,7 +27,7 @@ abstract final class PassportPalette {
   static const Color scrim = Color(0x73181B18);
 
   /// 锁定文字。
-  static const Color lockedInk = Color(0xFF7E7B73);
+  static const Color lockedInk = Color(0xFF6C6961);
 }
 
 /// 成就页纸张纹理（6 种，均不含深色变体）。
@@ -42,7 +44,7 @@ enum PassportPaperStyle {
 abstract final class PassportFonts {
   static const String literary = 'PlayfairDisplay';
   static const String handwriting = 'MaShanZheng';
-  static const String sans = 'PlusJakartaSans';
+  static const String sans = AppFonts.sans;
 }
 
 /// 纸张绘制参数：底色的点阵/网格/渐变按 CSS 真源换算成 Flutter 像素值。

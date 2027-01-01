@@ -101,7 +101,7 @@ class ArchiveHeatmapCard extends StatelessWidget {
                                       weekdays[index],
                                       style: AppTextStyles.sans(
                                         size: 10,
-                                        color: tokens.inkMuted,
+                                        color: tokens.textMuted,
                                       ),
                                     ),
                                   ),
@@ -141,7 +141,7 @@ class ArchiveHeatmapCard extends StatelessWidget {
                                         maxLines: 1,
                                         style: AppTextStyles.sans(
                                           size: 10,
-                                          color: tokens.inkMuted,
+                                          color: tokens.textMuted,
                                         ),
                                       ),
                                     ),
@@ -208,7 +208,10 @@ class ArchiveHeatmapCard extends StatelessWidget {
                 children: <Widget>[
                   Text(
                     l10n.archiveLess,
-                    style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+                    style: AppTextStyles.sans(
+                      size: 11,
+                      color: tokens.textMuted,
+                    ),
                   ),
                   const SizedBox(width: 4),
                   for (int level = 0; level <= 4; level += 1) ...<Widget>[
@@ -225,7 +228,10 @@ class ArchiveHeatmapCard extends StatelessWidget {
                   const SizedBox(width: 4),
                   Text(
                     l10n.archiveMore,
-                    style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+                    style: AppTextStyles.sans(
+                      size: 11,
+                      color: tokens.textMuted,
+                    ),
                   ),
                 ],
               ),

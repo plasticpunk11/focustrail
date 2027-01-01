@@ -43,7 +43,7 @@ class ArchiveTagCard extends StatelessWidget {
               style: AppTextStyles.sans(
                 size: 12,
                 height: 1.5,
-                color: tokens.inkMuted,
+                color: tokens.textMuted,
               ),
             )
           else

@@ -90,7 +90,7 @@ class RouteDetailAchievementCard extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: 2),
                 child: Text(
                   formatDistance(trek.walkedMeters),
-                  style: AppTextStyles.mono(size: 12, color: tokens.inkMuted),
+                  style: AppTextStyles.mono(size: 12, color: tokens.textMuted),
                 ),
               ),
             ],
@@ -200,7 +200,7 @@ class RouteDetailProgressCard extends StatelessWidget {
               const Spacer(),
               Text(
                 l10n.exploreTotalDistance(route.distanceKm.toStringAsFixed(2)),
-                style: AppTextStyles.mono(size: 12, color: tokens.inkMuted),
+                style: AppTextStyles.mono(size: 12, color: tokens.textMuted),
               ),
             ],
           ),

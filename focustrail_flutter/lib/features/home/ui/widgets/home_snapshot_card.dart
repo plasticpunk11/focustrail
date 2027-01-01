@@ -55,7 +55,7 @@ class HomeSnapshotCard extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   l10n.homePendingFocusMinutes(minutes),
-                  style: AppTextStyles.mono(size: 11, color: tokens.inkMuted),
+                  style: AppTextStyles.mono(size: 11, color: tokens.textMuted),
                 ),
               ],
             ),

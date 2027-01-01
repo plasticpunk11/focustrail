@@ -61,7 +61,7 @@ class SettlementMilestoneCard extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   result.newlyHitMilestones.last.note,
-                  style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+                  style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
                 ),
               ],
             ),

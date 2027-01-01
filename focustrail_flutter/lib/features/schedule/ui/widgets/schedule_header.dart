@@ -173,7 +173,7 @@ class _TitleButton extends StatelessWidget {
               KubaiLineIcon(
                 KubaiLineIcons.chevronDown,
                 size: 13,
-                color: tokens.inkMuted,
+                color: tokens.textMuted,
               ),
             ],
           ),
@@ -379,7 +379,7 @@ class _HeaderMenuSheet extends ConsumerWidget {
           isDay
               ? l10n.scheduleMenuDayView
               : l10n.scheduleMenuDaysView(dates.length),
-          style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+          style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
         ),
         const SizedBox(height: 12),
         if (!viewingToday)
@@ -485,12 +485,12 @@ class _MenuRow extends StatelessWidget {
               if (trailing != null)
                 Text(
                   trailing!,
-                  style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+                  style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
                 ),
               KubaiLineIcon(
                 KubaiLineIcons.chevronRight,
                 size: 14,
-                color: tokens.inkMuted,
+                color: tokens.textMuted,
               ),
             ],
           ),

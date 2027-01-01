@@ -104,7 +104,10 @@ flutter:
   # - 装饰体 MaShanZheng/ZCOOLKuaiLe/ZCOOLXiaoWei 仅 journal 画布手写/活泼/复古样式，
   #   不参与 UI fallback；用系统字体回退会在 iOS/Android 出现字形差异，故随包。
   fonts:
-    - family: PlusJakartaSans # UI sans（拉丁 + 数字），fallback → NotoSans* CJK
+    - family: Allo # UI 拉丁 + 数字/计时（B4；ROND=50 子集，fallback → NotoSans* CJK）
+      fonts:
+        - asset: assets/fonts/AlloVariable.ttf
+    - family: PlusJakartaSans # 回退字体（G2 前保留，改 AppFonts.sans 即可一键回退）
       fonts:
         - asset: assets/fonts/PlusJakartaSans-Variable.ttf
     - family: NotoSansSC # UI 正文简体；locale 默认/sh_Hans 优先

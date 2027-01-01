@@ -170,7 +170,7 @@ class FocusSessionMixRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: <Widget>[
-        AppIcon(icon, size: 14, color: tokens.inkMuted),
+        AppIcon(icon, size: 14, color: tokens.textMuted),
         const SizedBox(width: 6),
         SizedBox(
           width: 32,
@@ -196,7 +196,7 @@ class FocusSessionMixRow extends StatelessWidget {
           child: Text(
             '${(level * 100).round()}%',
             textAlign: TextAlign.right,
-            style: AppTextStyles.mono(size: 11, color: tokens.inkMuted),
+            style: AppTextStyles.mono(size: 11, color: tokens.textMuted),
           ),
         ),
       ],

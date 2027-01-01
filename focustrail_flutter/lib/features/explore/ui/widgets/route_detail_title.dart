@@ -66,7 +66,7 @@ class RouteDetailTitleBlock extends StatelessWidget {
             style: AppTextStyles.sans(
               size: 12,
               letterSpacing: 0.2,
-              color: tokens.inkMuted,
+              color: tokens.textMuted,
             ),
           ),
           const SizedBox(height: 10),
@@ -87,7 +87,7 @@ class RouteDetailTitleBlock extends StatelessWidget {
                 child: AppIcon(
                   const KubaiDuotoneIcon(KubaiDuotoneIcons.calendar),
                   size: 12,
-                  color: tokens.inkMuted,
+                  color: tokens.textMuted,
                 ),
               ),
               const SizedBox(width: 6),
@@ -97,7 +97,7 @@ class RouteDetailTitleBlock extends StatelessWidget {
                   style: AppTextStyles.sans(
                     size: 12,
                     height: 1.5,
-                    color: tokens.inkMuted,
+                    color: tokens.textMuted,
                   ),
                 ),
               ),

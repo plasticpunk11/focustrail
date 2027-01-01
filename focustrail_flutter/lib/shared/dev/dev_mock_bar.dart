@@ -79,7 +79,7 @@ class DevMockBar extends StatelessWidget {
             style: AppTextStyles.sans(
               size: 11.5,
               height: 1.4,
-              color: tokens.inkMuted,
+              color: tokens.textMuted,
             ),
           ),
           const SizedBox(height: 8),

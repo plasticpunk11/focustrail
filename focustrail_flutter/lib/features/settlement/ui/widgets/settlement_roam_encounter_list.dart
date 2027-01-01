@@ -82,7 +82,7 @@ class SettlementRoamEncounterList extends StatelessWidget {
               const Spacer(),
               Text(
                 l10n.roamSettlementEncounterCount(encounters.length),
-                style: AppTextStyles.mono(size: 11, color: tokens.inkMuted),
+                style: AppTextStyles.mono(size: 11, color: tokens.textMuted),
               ),
             ],
           ),
@@ -164,7 +164,10 @@ class _EncounterRow extends StatelessWidget {
                   const SizedBox(width: 8),
                   Text(
                     roamCategoryLabel(l10n, encounter.category),
-                    style: AppTextStyles.sans(size: 10, color: tokens.inkMuted),
+                    style: AppTextStyles.sans(
+                      size: 10,
+                      color: tokens.textMuted,
+                    ),
                   ),
                 ],
               ),

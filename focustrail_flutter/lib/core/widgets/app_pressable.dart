@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 
+import '../theme/motion_tokens.dart';
+
 /// 「激活」键：Enter / Space / 小键盘 Enter / Select（与 shadcn 对齐）。
 ///
 /// 所有可交互表面共用这一份判断，避免同一页里不同控件对键盘的反应不一致。
@@ -90,10 +92,17 @@ class _AppPressableState extends State<AppPressable> {
 
   @override
   Widget build(BuildContext context) {
+    final bool reduced = MotionTokens.reducedMotionOf(context);
+    final Duration duration = reduced
+        ? Duration.zero
+        : _pressed
+        ? MotionTokens.press
+        : MotionTokens.release;
     Widget surface = widget.child;
     if (widget.pressedColor != null) {
       surface = AnimatedContainer(
-        duration: const Duration(milliseconds: 120),
+        duration: duration,
+        curve: MotionTokens.easePress,
         color: _pressed && _actionable
             ? widget.pressedColor
             : const Color(0x00000000),
@@ -103,7 +112,8 @@ class _AppPressableState extends State<AppPressable> {
     if (widget.pressedScale != 1) {
       surface = AnimatedScale(
         scale: _pressed && _actionable ? widget.pressedScale : 1,
-        duration: const Duration(milliseconds: 120),
+        duration: duration,
+        curve: MotionTokens.easeSpring,
         child: surface,
       );
     }

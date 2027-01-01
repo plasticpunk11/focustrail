@@ -259,9 +259,7 @@ Future<void> _loadAppFonts() async {
     await loader.load();
   }
 
-  await load('PlusJakartaSans', <String>[
-    'assets/fonts/PlusJakartaSans-Variable.ttf',
-  ]);
+  await load('Allo', <String>['assets/fonts/AlloVariable.ttf']);
   await load('NotoSansSC', <String>['assets/fonts/NotoSansSC-Subset.ttf']);
   await load('PlayfairDisplay', <String>[
     'assets/fonts/PlayfairDisplay-Variable.ttf',

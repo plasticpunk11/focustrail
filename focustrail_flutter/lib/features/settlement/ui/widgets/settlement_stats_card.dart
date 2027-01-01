@@ -55,7 +55,7 @@ class SettlementStatsCard extends StatelessWidget {
             children: <Widget>[
               Text(
                 l10n.settlementCumulativeProgress,
-                style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
+                style: AppTextStyles.sans(size: 12, color: tokens.textMuted),
               ),
               const Spacer(),
               Text(
@@ -83,14 +83,14 @@ class SettlementStatsCard extends StatelessWidget {
                 l10n.settlementWalkedKm(
                   (result.newWalkedMeters / 1000).toStringAsFixed(2),
                 ),
-                style: AppTextStyles.mono(size: 11, color: tokens.inkMuted),
+                style: AppTextStyles.mono(size: 11, color: tokens.textMuted),
               ),
               const Spacer(),
               Text(
                 l10n.settlementTotalKm(
                   result.route.distanceKm.toStringAsFixed(1),
                 ),
-                style: AppTextStyles.mono(size: 11, color: tokens.inkMuted),
+                style: AppTextStyles.mono(size: 11, color: tokens.textMuted),
               ),
             ],
           ),
@@ -111,7 +111,7 @@ class SettlementStatsCard extends StatelessWidget {
             Text(
               l10n.settlementOverflow(formatDistance(result.overflowMeters)),
               textAlign: TextAlign.center,
-              style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+              style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
             ),
           ],
         ],
@@ -138,7 +138,7 @@ class SettlementStat extends StatelessWidget {
       children: <Widget>[
         Text(
           label,
-          style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+          style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
         ),
         const SizedBox(height: 4),
         FittedBox(

@@ -275,7 +275,7 @@ class _Metric extends StatelessWidget {
                     style: AppTextStyles.sans(
                       size: 11,
                       weight: FontWeight.w500,
-                      color: tokens.inkMuted,
+                      color: tokens.textMuted,
                     ),
                   ),
               ],
@@ -288,7 +288,7 @@ class _Metric extends StatelessWidget {
           label,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
+          style: AppTextStyles.sans(size: 12, color: tokens.textMuted),
         ),
       ],
     );

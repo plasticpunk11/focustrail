@@ -99,7 +99,7 @@ class _StatItem extends StatelessWidget {
           const SizedBox(height: 3),
           Text(
             label,
-            style: AppTextStyles.sans(size: 10, color: tokens.inkMuted),
+            style: AppTextStyles.sans(size: 10, color: tokens.textMuted),
           ),
         ],
       ),
@@ -160,7 +160,7 @@ class _ProgressStrip extends StatelessWidget {
           children: <Widget>[
             Text(
               leftLabel,
-              style: AppTextStyles.sans(size: 10.5, color: tokens.inkMuted),
+              style: AppTextStyles.sans(size: 10.5, color: tokens.textMuted),
             ),
             const Spacer(),
             Text(

@@ -111,7 +111,7 @@ Future<void> _loadFonts() async {
     'NotoSerifJP': <String>['assets/fonts/NotoSerifJP-Subset.ttf'],
     'NotoSansSC': <String>['assets/fonts/NotoSansSC-Subset.ttf'],
     'PlayfairDisplay': <String>['assets/fonts/PlayfairDisplay-Variable.ttf'],
-    'PlusJakartaSans': <String>['assets/fonts/PlusJakartaSans-Variable.ttf'],
+    'Allo': <String>['assets/fonts/AlloVariable.ttf'],
   };
   for (final MapEntry<String, List<String>> entry in families.entries) {
     final FontLoader loader = FontLoader(entry.key);

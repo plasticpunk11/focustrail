@@ -381,7 +381,7 @@ class _Legend extends StatelessWidget {
       size: 9.5,
       weight: FontWeight.w500,
       height: 1.2,
-      color: tokens.inkMuted,
+      color: tokens.textMuted,
     );
     final TextStyle strong = AppTextStyles.mono(
       size: 9.5,

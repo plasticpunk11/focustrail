@@ -106,7 +106,7 @@ class DiaryLogCard extends StatelessWidget {
                               size: 12.5,
                               height: 1.74,
                               color: entry.isFactOnly
-                                  ? tokens.inkMuted
+                                  ? tokens.textMuted
                                   : tokens.inkSecondary,
                             ),
                           ),

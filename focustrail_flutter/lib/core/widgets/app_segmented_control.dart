@@ -2,32 +2,23 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:focustrail_flutter/core/widgets/app_icon.dart';
 import 'package:kubai_icons/kubai_icons.dart';
-import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../theme/design_tokens.dart';
+import '../theme/layout.dart';
 import '../theme/motion_tokens.dart';
+import '../theme/text_styles.dart';
 import 'app_pressable.dart';
 
-/// 短选项分段控件：纯 Flutter 实现。
+/// 短选项分段控件：纯 Flutter 实现（`docs/design.md` §3.6.3）。
 ///
-/// 历史上是 shadcn `ShadToggleGroup` 的薄封装，但 shadcn 0.61.2 的按钮
-/// 内部用 `Row(mainAxisSize: min)` 排布内容，而 Flutter 的 Flex 协议
-/// 会给**非 flex 子项无界主轴约束**；`FittedBox(fit: scaleDown)` 只有
-/// 拿到**有界**约束时才会缩小内容。两者叠加的后果：一旦外部把分段项
-/// 宽度掐死（expand 模式按可用宽度均分），较长文案（如英文
-/// "Countdown"）必然溢出，且在子项层面无解——约束信息在 shadcn 内部
-/// Row 处已被丢弃，子项拿不到「可用宽度」就无法自我收缩。
+/// B4 规格：整体高 ≥44（原 36）、`radius.pill` 轨道 `surface.raised`、选中项
+/// `surface.default` + `shadow.sm` + `text.primary`、未选 `text.muted`；
+/// 选中态不只靠颜色（底色 + 字重）。去掉 `FittedBox.scaleDown`，200% 字号下
+/// 允许换行 / 增高而不是缩小用户字号。
 ///
-/// 纯实现把约束传递握在自己手里：
-/// - expand 模式：每段 `Expanded` 拿到有界宽度，内容 Row 里用
-///   `Flexible(FittedBox)` 让文字自动缩放，任何语言都不会溢出；
-/// - 紧凑模式：按内容自然宽度排布（与原行为一致）。
-///
-/// 视觉对齐 shadcn 默认 primary toggle：高度 36、水平内边距 12、
-/// 圆角取主题 radius、选中 accent/accentForeground、悬停 muted/
-/// mutedForeground、禁用 0.4 透明度；保留组语义、方向键导航与
-/// Enter/Space 激活。图标统一为 Kubai（由调用方传入 [icons]），选中项以
-/// `KubaiLineVariant.solidTint` 表达状态，不靠换图标表达选中。
+/// 保留组语义、方向键导航与 Enter/Space 激活。图标统一为 Kubai（由调用方
+/// 传入 [icons]），选中项以 `KubaiLineVariant.solidTint` 表达状态。
 class AppSegmentedControl<T extends Object> extends StatefulWidget {
   const AppSegmentedControl({
     super.key,
@@ -61,12 +52,12 @@ class AppSegmentedControl<T extends Object> extends StatefulWidget {
 
 class _AppSegmentedControlState<T extends Object>
     extends State<AppSegmentedControl<T>> {
-  /// shadcn 默认 toggle 尺寸（regular）：高度 36、水平内边距 12。
-  static const double _itemHeight = 36;
-  static const EdgeInsets _itemPadding = EdgeInsets.symmetric(horizontal: 12);
-
-  /// 紧凑模式下每段的最小宽度（shadcn 默认 minWidth = 高度）。
-  static const double _compactMinWidth = _itemHeight;
+  static const double _itemMinHeight = 44;
+  static const double _itemMinWidth = 44;
+  static const EdgeInsets _itemPadding = EdgeInsets.symmetric(
+    horizontal: 12,
+    vertical: 6,
+  );
 
   List<FocusNode> _focusNodes = <FocusNode>[];
 
@@ -131,70 +122,54 @@ class _AppSegmentedControlState<T extends Object>
 
   @override
   Widget build(BuildContext context) {
-    final ShadThemeData theme = ShadTheme.of(context);
-    final ShadColorScheme scheme = theme.colorScheme;
+    final DesignTokens tokens = context.tokens;
     final List<T> keys = _keys;
 
     final Widget group = widget.expand
         ? Row(
             children: <Widget>[
               for (int i = 0; i < keys.length; i++)
-                Expanded(child: _buildSegment(theme, scheme, i)),
+                Expanded(child: _buildSegment(tokens, i)),
             ],
           )
         : Row(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              for (int i = 0; i < keys.length; i++)
-                _buildSegment(theme, scheme, i),
+              for (int i = 0; i < keys.length; i++) _buildSegment(tokens, i),
             ],
           );
 
     return Semantics(
       label: widget.label ?? AppLocalizations.of(context).commonOptions,
       enabled: widget.enabled,
-      child: group,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: tokens.surfaceRaised,
+          borderRadius: BorderRadius.circular(AppRadii.pill),
+        ),
+        child: group,
+      ),
     );
   }
 
-  /// shadcn ToggleGroup 的「joined 圆角」：组只圆外侧角——首项圆左、
-  /// 末项圆右、中间项全直角、单项全圆（对齐 toggle_group.dart 的
-  /// `_joinedDecoration`，水平 LTR）。
-  BorderRadius _joinedRadius(BorderRadius radius, int index, int count) {
-    if (count == 1) return radius;
-    const Radius zero = Radius.zero;
-    if (index == 0) {
-      return BorderRadius.only(
-        topLeft: radius.topLeft,
-        bottomLeft: radius.bottomLeft,
-        topRight: zero,
-        bottomRight: zero,
-      );
-    }
-    if (index == count - 1) {
-      return BorderRadius.only(
-        topRight: radius.topRight,
-        bottomRight: radius.bottomRight,
-        topLeft: zero,
-        bottomLeft: zero,
-      );
-    }
-    return BorderRadius.zero;
-  }
-
-  Widget _buildSegment(ShadThemeData theme, ShadColorScheme scheme, int i) {
+  Widget _buildSegment(DesignTokens tokens, int i) {
     final T key = _keys[i];
     final String text = widget.options[key]!;
     final Widget? icon = widget.icons?[key];
     final bool selected = widget.value == key;
-
-    // expand 模式下内容 Row 拿到有界宽度，可用 Flexible 让 FittedBox
-    // 缩放文字；紧凑模式 Row 拿到无界约束（按内容自然撑开），
-    // 直接用 FittedBox 度量自然尺寸即可。
-    final Widget textContent = FittedBox(
-      fit: BoxFit.scaleDown,
-      child: Text(text, maxLines: 1, softWrap: false),
+    final TextStyle baseStyle = AppTextStyles.label(
+      size: 14,
+      color: selected ? tokens.textPrimary : tokens.textMuted,
     );
+    final TextStyle textStyle = selected
+        ? baseStyle
+        : baseStyle.copyWith(
+            fontWeight: FontWeight.w500,
+            fontVariations: const <FontVariation>[
+              FontVariation('wght', 500),
+              FontVariation('opsz', 14),
+            ],
+          );
 
     final Widget content = Row(
       mainAxisSize: MainAxisSize.min,
@@ -202,14 +177,24 @@ class _AppSegmentedControlState<T extends Object>
         if (icon != null) ...<Widget>[
           AppIcon(
             icon,
-            size: 14,
+            size: 16,
             variant: selected
                 ? KubaiLineVariant.solidTint
                 : KubaiLineVariant.outline,
           ),
           const SizedBox(width: 4),
         ],
-        if (widget.expand) Expanded(child: textContent) else textContent,
+        if (widget.expand)
+          Expanded(
+            child: Text(
+              text,
+              maxLines: 2,
+              softWrap: true,
+              textAlign: TextAlign.center,
+            ),
+          )
+        else
+          Text(text, softWrap: true),
       ],
     );
 
@@ -220,29 +205,24 @@ class _AppSegmentedControlState<T extends Object>
       onKeyEvent: (FocusNode node, KeyEvent event) =>
           _handleKey(node, event, i),
       onTap: () => _select(key),
-      height: _itemHeight,
       padding: _itemPadding,
-      constraints: widget.expand
-          ? null
-          : const BoxConstraints(minWidth: _compactMinWidth),
-      radius: _joinedRadius(
-        theme.radius.resolve(Directionality.of(context)),
-        i,
-        widget.options.length,
+      constraints: const BoxConstraints(
+        minHeight: _itemMinHeight,
+        minWidth: _itemMinWidth,
       ),
-      textStyle: theme.textTheme.small,
-      foreground: scheme.foreground,
-      mutedForeground: scheme.mutedForeground,
-      accent: scheme.accent,
-      accentForeground: scheme.accentForeground,
-      muted: scheme.muted,
-      ring: scheme.ring,
+      textStyle: textStyle,
+      foreground: tokens.textPrimary,
+      mutedForeground: tokens.textMuted,
+      surface: tokens.surfaceDefault,
+      hover: tokens.statePressed,
+      ring: tokens.borderFocus,
+      tokens: tokens,
       child: content,
     );
   }
 }
 
-/// 单个分段 chip：悬停/选中/禁用三态 + 键盘焦点（对齐 shadcn 视觉）。
+/// 单个分段 chip：悬停/选中/禁用三态 + 键盘焦点。
 class _SegmentChip extends StatefulWidget {
   const _SegmentChip({
     required this.selected,
@@ -250,17 +230,15 @@ class _SegmentChip extends StatefulWidget {
     required this.focusNode,
     required this.onKeyEvent,
     required this.onTap,
-    required this.height,
     required this.padding,
     required this.constraints,
-    required this.radius,
     required this.textStyle,
     required this.foreground,
     required this.mutedForeground,
-    required this.accent,
-    required this.accentForeground,
-    required this.muted,
+    required this.surface,
+    required this.hover,
     required this.ring,
+    required this.tokens,
     required this.child,
   });
 
@@ -269,17 +247,15 @@ class _SegmentChip extends StatefulWidget {
   final FocusNode focusNode;
   final KeyEventResult Function(FocusNode, KeyEvent) onKeyEvent;
   final VoidCallback onTap;
-  final double height;
   final EdgeInsetsGeometry padding;
-  final BoxConstraints? constraints;
-  final BorderRadiusGeometry radius;
+  final BoxConstraints constraints;
   final TextStyle textStyle;
   final Color foreground;
   final Color mutedForeground;
-  final Color accent;
-  final Color accentForeground;
-  final Color muted;
+  final Color surface;
+  final Color hover;
   final Color ring;
+  final DesignTokens tokens;
   final Widget child;
 
   @override
@@ -294,15 +270,17 @@ class _SegmentChipState extends State<_SegmentChip> {
   Widget build(BuildContext context) {
     final bool hovered = _hovered && widget.enabled;
     final Color background = widget.selected
-        ? widget.accent
+        ? widget.surface
         : hovered
-        ? widget.muted
+        ? widget.hover
         : const Color(0x00000000);
     final Color foreground = widget.selected
-        ? widget.accentForeground
+        ? widget.foreground
         : hovered
-        ? widget.mutedForeground
-        : widget.foreground;
+        ? widget.foreground
+        : widget.mutedForeground;
+    final bool reduced = MotionTokens.reducedMotionOf(context);
+    final BorderRadius pill = BorderRadius.circular(AppRadii.pill);
 
     return MouseRegion(
       cursor: widget.enabled ? SystemMouseCursors.click : MouseCursor.defer,
@@ -328,21 +306,20 @@ class _SegmentChipState extends State<_SegmentChip> {
             child: GestureDetector(
               onTap: widget.enabled ? widget.onTap : null,
               child: AnimatedContainer(
-                duration: MediaQuery.disableAnimationsOf(context)
-                    ? Duration.zero
-                    : MotionTokens.segment,
-                height: widget.height,
-                padding: widget.padding,
+                duration: reduced ? Duration.zero : MotionTokens.segment,
+                curve: MotionTokens.easeOutStrong,
                 constraints: widget.constraints,
+                padding: widget.padding,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: background,
-                  borderRadius: widget.radius,
-                  // 键盘焦点环：对齐 shadcn 焦点态的可见反馈。
-                  // 始终提供 Border（而非 null↔Border 切换）保证插值安全。
+                  borderRadius: pill,
+                  boxShadow: widget.selected
+                      ? AppShadows.sm(widget.tokens)
+                      : null,
                   border: Border.all(
                     color: _focused ? widget.ring : const Color(0x00000000),
-                    width: _focused ? 2 : 0,
+                    width: _focused ? AppBorders.focus : 0,
                   ),
                 ),
                 child: IconTheme.merge(

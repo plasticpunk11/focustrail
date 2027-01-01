@@ -51,7 +51,7 @@ class SettingsRow extends StatelessWidget {
                       style: AppTextStyles.sans(
                         size: 12,
                         height: 1.4,
-                        color: tokens.inkMuted,
+                        color: tokens.textMuted,
                       ),
                     ),
                   ],
@@ -137,7 +137,7 @@ class _SettingsActionRowState extends State<SettingsActionRow> {
                         style: AppTextStyles.sans(
                           size: 11.5,
                           height: 1.4,
-                          color: tokens.inkMuted,
+                          color: tokens.textMuted,
                         ),
                       ),
                     ],
@@ -149,7 +149,7 @@ class _SettingsActionRowState extends State<SettingsActionRow> {
               else if (widget.trailingLabel != null)
                 Text(
                   widget.trailingLabel!,
-                  style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+                  style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
                 ),
             ],
           ),

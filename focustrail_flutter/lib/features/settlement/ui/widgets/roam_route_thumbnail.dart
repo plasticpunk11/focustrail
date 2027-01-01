@@ -31,7 +31,7 @@ class RoamRouteThumbnail extends StatelessWidget {
           ? Center(
               child: Text(
                 '—',
-                style: TextStyle(color: tokens.inkMuted, fontSize: 14),
+                style: TextStyle(color: tokens.textMuted, fontSize: 14),
               ),
             )
           : CustomPaint(

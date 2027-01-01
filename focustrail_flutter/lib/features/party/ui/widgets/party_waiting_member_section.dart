@@ -107,7 +107,10 @@ class _MemberCard extends StatelessWidget {
                 const SizedBox(height: 1),
                 Text(
                   statusLine,
-                  style: AppTextStyles.sans(size: 10.5, color: tokens.inkMuted),
+                  style: AppTextStyles.sans(
+                    size: 10.5,
+                    color: tokens.textMuted,
+                  ),
                 ),
               ],
             ),
@@ -154,7 +157,7 @@ class _EmptyMemberCard extends StatelessWidget {
                 child: KubaiLineIcon(
                   KubaiLineIcons.plus,
                   size: 18,
-                  color: tokens.inkMuted,
+                  color: tokens.textMuted,
                 ),
               ),
               const SizedBox(width: 10),
@@ -168,7 +171,7 @@ class _EmptyMemberCard extends StatelessWidget {
                       style: AppTextStyles.sans(
                         size: 12.5,
                         weight: FontWeight.w500,
-                        color: tokens.inkMuted,
+                        color: tokens.textMuted,
                       ),
                     ),
                     const SizedBox(height: 1),
@@ -176,7 +179,7 @@ class _EmptyMemberCard extends StatelessWidget {
                       l10n.partyWaitingTapToInvite,
                       style: AppTextStyles.sans(
                         size: 10.5,
-                        color: tokens.inkMuted,
+                        color: tokens.textMuted,
                       ),
                     ),
                   ],
@@ -251,7 +254,7 @@ class PartyPlanCard extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   l10n.partyWaitingPlanMeta(_goalText(l10n)),
-                  style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+                  style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
                 ),
               ],
             ),

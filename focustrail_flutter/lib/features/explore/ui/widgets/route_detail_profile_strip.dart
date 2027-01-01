@@ -59,7 +59,7 @@ class RouteDetailProfileStrip extends StatelessWidget {
           children: <Widget>[
             Text(
               '${maxEle.round()} m',
-              style: AppTextStyles.mono(size: 11.5, color: tokens.inkMuted),
+              style: AppTextStyles.mono(size: 11.5, color: tokens.textMuted),
             ),
             const SizedBox(height: 2),
             LayoutBuilder(
@@ -80,7 +80,7 @@ class RouteDetailProfileStrip extends StatelessWidget {
                             lineColor: tokens.ctaBg,
                             surfaceColor: tokens.bgSurface,
                             height: _chartHeight,
-                            unwalkedColor: tokens.inkMuted,
+                            unwalkedColor: tokens.textMuted,
                             unwalkedAlpha: 0.4,
                             fillTopAlpha: 0.10,
                           ),
@@ -115,12 +115,18 @@ class RouteDetailProfileStrip extends StatelessWidget {
               children: <Widget>[
                 Text(
                   '0 km',
-                  style: AppTextStyles.mono(size: 11.5, color: tokens.inkMuted),
+                  style: AppTextStyles.mono(
+                    size: 11.5,
+                    color: tokens.textMuted,
+                  ),
                 ),
                 const Spacer(),
                 Text(
                   '${formatRouteKm(route.distanceKm)} km',
-                  style: AppTextStyles.mono(size: 11.5, color: tokens.inkMuted),
+                  style: AppTextStyles.mono(
+                    size: 11.5,
+                    color: tokens.textMuted,
+                  ),
                 ),
               ],
             ),

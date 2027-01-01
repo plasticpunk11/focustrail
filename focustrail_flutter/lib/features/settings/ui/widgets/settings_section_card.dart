@@ -47,7 +47,7 @@ class SettingsSection extends StatelessWidget {
                   style: AppTextStyles.mono(
                     size: 10,
                     letterSpacing: 1.2,
-                    color: tokens.inkMuted,
+                    color: tokens.textMuted,
                   ),
                 ),
               ],

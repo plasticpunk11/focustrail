@@ -87,7 +87,7 @@ class ScheduleOverlapSheet extends ConsumerWidget {
         const SizedBox(height: 4),
         Text(
           l10n.scheduleOverlapSubtitle(date),
-          style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+          style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
         ),
         const SizedBox(height: 12),
         for (final PlanOccurrence occurrence in rows)
@@ -240,7 +240,7 @@ class _OverlapRow extends StatelessWidget {
                     time,
                     style: AppTextStyles.mono(
                       size: 9.5,
-                      color: tokens.inkMuted,
+                      color: tokens.textMuted,
                     ),
                   ),
                 ],
@@ -249,7 +249,7 @@ class _OverlapRow extends StatelessWidget {
             KubaiLineIcon(
               KubaiLineIcons.pencil,
               size: 14,
-              color: tokens.inkMuted,
+              color: tokens.textMuted,
             ),
           ],
         ),

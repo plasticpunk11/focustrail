@@ -104,7 +104,7 @@ class _SheetGrabber extends StatelessWidget {
       width: 36,
       height: 4,
       decoration: BoxDecoration(
-        color: context.tokens.inkMuted.withValues(alpha: 0.45),
+        color: context.tokens.textMuted.withValues(alpha: 0.45),
         borderRadius: BorderRadius.circular(999),
       ),
     );

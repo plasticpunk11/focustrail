@@ -76,7 +76,7 @@ class HomeTodayBar extends StatelessWidget {
                               l10n.homeTodayFocus,
                               style: AppTextStyles.sans(
                                 size: 11,
-                                color: tokens.inkMuted,
+                                color: tokens.textMuted,
                               ),
                             ),
                             Text(
@@ -97,7 +97,7 @@ class HomeTodayBar extends StatelessWidget {
                               l10n.homeStreakDays(streakDays),
                               style: AppTextStyles.sans(
                                 size: 11,
-                                color: tokens.inkMuted,
+                                color: tokens.textMuted,
                               ),
                             ),
                           ],

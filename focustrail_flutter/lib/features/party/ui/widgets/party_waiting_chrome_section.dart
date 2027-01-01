@@ -49,7 +49,7 @@ class PartyWaitingTopBar extends StatelessWidget {
                   style: AppTextStyles.mono(
                     size: 8.5,
                     letterSpacing: 2,
-                    color: tokens.inkMuted,
+                    color: tokens.textMuted,
                   ),
                 ),
               ],

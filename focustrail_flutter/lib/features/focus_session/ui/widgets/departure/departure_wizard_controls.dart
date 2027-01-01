@@ -32,7 +32,7 @@ class DepartureWizardDots extends StatelessWidget {
             decoration: BoxDecoration(
               color: i == index
                   ? tokens.inkPrimary
-                  : tokens.inkMuted.withValues(alpha: 0.28),
+                  : tokens.textMuted.withValues(alpha: 0.28),
               borderRadius: BorderRadius.circular(999),
             ),
           ),

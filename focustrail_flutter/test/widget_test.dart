@@ -62,7 +62,14 @@ void main() {
     expect(serif.style?.fontFamily, AppFonts.serif);
     expect(serif.style?.fontFamilyFallback, contains(AppFonts.serifSc));
 
-    final Text mono = tester.widget<Text>(find.text('48:32'));
+    final Text numeric = tester.widget<Text>(find.text('48:32'));
+    expect(numeric.style?.fontFamily, AppFonts.numeric);
+    expect(
+      numeric.style?.fontFeatures,
+      contains(const FontFeature.tabularFigures()),
+    );
+
+    final Text mono = tester.widget<Text>(find.text('FOCUSTRAIL · mono 技术元信息'));
     expect(mono.style?.fontFamily, AppFonts.mono);
     expect(
       mono.style?.fontFeatures,

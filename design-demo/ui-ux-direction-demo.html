@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh" data-ui-font="allo" data-textscale="100" data-reduce-transparency="false" data-reduce-motion="false">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<title>FocusTrail · UI/UX 方向与设计系统样张 · B3 v5</title>
+<style>
+/* ---------- fonts: local repo assets; Allo candidate in design-demo/assets/fonts ---------- */
+@font-face{font-family:"Allo";src:url("assets/fonts/AlloVariableFriendly.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url("../focustrail_flutter/assets/fonts/PlusJakartaSans-Variable.ttf") format("truetype");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Figtree";src:url("assets/fonts/Figtree-400.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Figtree";src:url("assets/fonts/Figtree-500.ttf") format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Figtree";src:url("assets/fonts/Figtree-600.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Figtree";src:url("assets/fonts/Figtree-700.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Noto Sans SC";src:url("../focustrail_flutter/assets/fonts/NotoSansSC-Subset.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Noto Sans TC";src:url("../focustrail_flutter/assets/fonts/NotoSansTC-Subset.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Noto Sans JP";src:url("../focustrail_flutter/assets/fonts/NotoSansJP-Subset.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("../focustrail_flutter/assets/fonts/PlayfairDisplay-Variable.ttf") format("truetype");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("../focustrail_flutter/assets/fonts/PlayfairDisplay-Italic-Variable.ttf") format("truetype");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Noto Serif SC";src:url("../focustrail_flutter/assets/journal/fonts/NotoSerifSC.ttf") format("truetype");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Noto Serif TC";src:url("../focustrail_flutter/assets/fonts/NotoSerifTC-Subset.ttf") format("truetype");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Noto Serif JP";src:url("../focustrail_flutter/assets/fonts/NotoSerifJP-Subset.ttf") format("truetype");font-weight:200 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("../focustrail_flutter/assets/fonts/JetBrainsMono-Variable.ttf") format("truetype");font-weight:100 800;font-display:swap}
+
+/* ---------- design tokens (docs/design.md v1.1 draft §3.3–3.8) ---------- */
+:root{
+  --font-allo:"Allo";
+  --font-jakarta:"Plus Jakarta Sans";
+  --font-figtree:"Figtree";
+  --font-ui:var(--font-allo);
+  --font-cjk:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-serif-cjk:"Noto Serif SC","Songti SC","SimSun",serif;
+  --font-editorial:"Playfair Display",var(--font-serif-cjk);
+  --font-mono:"JetBrains Mono",var(--font-cjk);
+  --font-sans:var(--font-ui),var(--font-cjk);
+  --font-numeric:var(--font-sans);
+  --photo-frame:#FFFFFF;
+
+  --fs-display:34px;--fs-headline:28px;--fs-title:20px;--fs-body:15px;--fs-label:14px;--fs-caption:12px;--fs-numeric:15px;--fs-badge:11px;--fs-timer:64px;
+  --ts:1;--ts-nav:1;
+
+  --canvas:#F6F6F4;--surface:#FFFFFF;--elevated:#ECECE8;
+  --ink:#111112;--ink-2:#5C5C62;--ink-3:#66666E;
+  --hairline:rgba(17,17,18,.10);--hairline-strong:rgba(17,17,18,.18);
+  --cta-bg:#141416;--cta-ink:#F8F8F6;
+  --success:#3F6B52;--warning:#806037;--danger:#9B463D;
+  --destructive:#C42B32;--destructive-ink:#F8F8F6;
+  --border-control:#66666E;
+  --glass-regular:rgba(255,255,255,.72);--glass-thick:rgba(255,255,255,.94);--glass-clear:rgba(10,10,11,.44);
+  --glass-border:rgba(17,17,18,.08);--glass-highlight:rgba(255,255,255,.80);--glass-fallback:#FFFFFF;
+  --glass-clear-border:rgba(255,255,255,.20);--glass-clear-highlight:rgba(255,255,255,.24);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.04);--shadow-md:0 8px 24px rgba(0,0,0,.06);--shadow-glass:0 12px 34px rgba(0,0,0,.08);
+  --scrim:rgba(0,0,0,.32);--focus:#111112;--page:#EFEFEC;--page-line:rgba(17,17,18,.05);
+  --radius-xs:8px;--radius-sm:12px;--radius-md:16px;--radius-lg:24px;--radius-pill:999px;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-7:32px;
+
+  /* motion tokens (single source: docs/design.md §3.8) */
+  --dur-press:100ms;--dur-release:220ms;--dur-segment:160ms;--dur-switch:180ms;
+  --dur-tab:220ms;--dur-tab-content:180ms;--dur-page-in:320ms;--dur-page-out:260ms;
+  --dur-sheet-in:320ms;--dur-sheet-out:220ms;--dur-fade:120ms;
+  --ease-out-strong:cubic-bezier(.23,1,.32,1);
+  --ease-in-out-strong:cubic-bezier(.77,0,.175,1);
+  --ease-drawer:cubic-bezier(.32,.72,0,1);
+  --ease-page:cubic-bezier(.2,.8,.2,1);
+  --ease-spring:cubic-bezier(.34,1.32,.64,1);
+  --ease-press:cubic-bezier(.3,0,.2,1);
+}
+html[data-theme="dark"]{
+  --canvas:#0A0A0B;--surface:#131315;--elevated:#1C1C20;
+  --ink:#F5F5F3;--ink-2:#A1A1A8;--ink-3:#8E8E96;
+  --hairline:rgba(255,255,255,.10);--hairline-strong:rgba(255,255,255,.20);
+  --cta-bg:#F5F5F3;--cta-ink:#0A0A0B;
+  --success:#9BC7A9;--warning:#D6B783;--danger:#E0A198;
+  --destructive:#E5484D;--destructive-ink:#0A0A0B;
+  --border-control:#8E8E96;
+  --glass-regular:rgba(19,19,21,.72);--glass-thick:rgba(19,19,21,.94);
+  --glass-border:rgba(255,255,255,.12);--glass-highlight:rgba(255,255,255,.18);--glass-fallback:#131315;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.24);--shadow-md:0 8px 24px rgba(0,0,0,.36);--shadow-glass:0 12px 34px rgba(0,0,0,.42);
+  --scrim:rgba(0,0,0,.62);--focus:#F5F5F3;--page:#070708;--page-line:rgba(255,255,255,.045);
+  --photo-frame:#F5F5F3;
+}
+html[data-ui-font="figtree"]{--font-ui:var(--font-figtree)}
+html[data-ui-font="jakarta"]{--font-ui:var(--font-jakarta)}
+html[data-lang="ja"]{--font-cjk:"Noto Sans JP","Noto Sans SC","Hiragino Sans",sans-serif;--font-serif-cjk:"Noto Serif JP","Noto Serif SC",serif}
+html[data-lang="zh_Hant"]{--font-cjk:"Noto Sans TC","Noto Sans SC","PingFang TC",sans-serif;--font-serif-cjk:"Noto Serif TC","Noto Serif SC",serif}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);color:var(--ink);background:var(--page);line-height:1.45;min-height:100vh;font-optical-sizing:auto;
+  background-image:linear-gradient(var(--page-line) 1px,transparent 1px),linear-gradient(90deg,var(--page-line) 1px,transparent 1px);background-size:32px 32px}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+svg.ic{width:24px;height:24px;display:block;flex:0 0 auto}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.num{font-family:var(--font-sans);font-weight:700;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;letter-spacing:-.1px}
+.num-heavy{font-weight:800;letter-spacing:-.3px}
+
+/* ---------- workbench top bar ---------- */
+.topbar{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 24px;
+  background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
+  border-bottom:1px solid var(--hairline)}
+.topbar .brand{display:flex;align-items:baseline;gap:10px;margin-right:auto}
+.topbar .brand b{font-family:var(--font-editorial);font-size:20px;font-weight:600;letter-spacing:-.3px}
+.topbar .brand span{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.ctrl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ctrl>label{font-size:10px;font-family:var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin-right:2px}
+.seg{display:inline-flex;padding:3px;gap:2px;border-radius:999px;background:var(--elevated);border:1px solid var(--hairline)}
+.seg button{padding:5px 10px;border-radius:999px;font-size:11px;font-weight:600;color:var(--ink-2);transition:background .16s var(--ease-out-strong),color .16s ease}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+.seg button:focus-visible,.toggle:focus-visible,.pill-btn:focus-visible,.icon-btn:focus-visible,.switch:focus-visible,.text-link:focus-visible,.filter-chip:focus-visible,.day-pill:focus-visible,.check-btn:focus-visible,.theme-option:focus-visible,.stepper .icon-btn:focus-visible,.segmented button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.toggle{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--hairline);font-size:11px;font-weight:600;color:var(--ink-2);background:var(--surface)}
+.toggle[aria-pressed="true"]{background:var(--ink);color:var(--canvas);border-color:var(--ink)}
+.toggle .dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.4}
+.toggle[aria-pressed="true"] .dot{opacity:1}
+
+/* ---------- intro & panels ---------- */
+main{max-width:1500px;margin:0 auto;padding:22px 24px 56px}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:18px}
+.intro .kicker{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);margin-bottom:6px}
+.intro h1{font-family:var(--font-editorial);font-weight:600;font-size:32px;line-height:1.25;letter-spacing:-.4px;max-width:760px}
+.intro p{max-width:620px;font-size:13px;color:var(--ink-2);line-height:1.65}
+.intro .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--hairline);font-size:11px;color:var(--ink-2);background:var(--surface)}
+.chip b{color:var(--ink);font-weight:600}
+
+.phones{display:grid;grid-template-columns:repeat(3,430px);gap:28px;justify-content:center;align-items:start;margin:8px 0 40px}
+@media(max-width:1430px){.phones{grid-template-columns:repeat(auto-fit,430px)}}
+.phone-col{display:flex;flex-direction:column;align-items:center;gap:10px}
+.phone-label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink-2)}
+.phone-label>span:first-child{font-family:var(--font-mono);font-size:10px;color:var(--ink-3)}
+.label-action{font-size:10px;font-weight:600;color:var(--ink-2);padding:3px 8px;border-radius:999px;border:1px solid var(--hairline);background:var(--surface);transition:transform var(--dur-release) var(--ease-spring),background .14s ease}
+.label-action:active{transform:scale(.94)}
+
+.phone{--ts:1;--ts-nav:1;position:relative;width:430px;height:932px;border-radius:52px;background:var(--canvas);overflow:hidden;isolation:isolate;
+  box-shadow:0 0 0 10px var(--surface),0 0 0 12px var(--hairline),0 34px 80px rgba(0,0,0,.16);color:var(--ink);flex:0 0 auto}
+html[data-theme="dark"] .phone{box-shadow:0 0 0 10px #1A1A1D,0 0 0 12px rgba(255,255,255,.12),0 34px 90px rgba(0,0,0,.55)}
+html[data-textscale="200"] .phone{--ts:2;--ts-nav:1.3}
+.statusbar{position:absolute;top:0;left:0;right:0;height:54px;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:0 30px;font-size:14px;font-weight:600;pointer-events:none}
+.statusbar .island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:112px;height:30px;border-radius:999px;background:#050506}
+.statusbar .right{display:flex;align-items:center;gap:6px}
+.sig{display:flex;align-items:flex-end;gap:2px;height:11px}
+.sig i{width:3px;border-radius:1px;background:currentColor;display:block}
+.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}.sig i:nth-child(3){height:8px}.sig i:nth-child(4){height:11px}
+.batt{width:24px;height:12px;border:1.5px solid currentColor;border-radius:4px;position:relative}
+.batt::before{content:"";position:absolute;inset:2px;width:68%;border-radius:2px;background:currentColor}
+.batt::after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:6px;border-radius:1px;background:currentColor}
+
+/* typography inside phone (7-level semantic scale) */
+.t-display{font-family:var(--font-editorial);font-size:calc(var(--fs-display)*var(--ts));font-weight:600;line-height:1.3;letter-spacing:-.4px}
+html[data-lang="zh"] .t-display,html[data-lang="ja"] .t-display,html[data-lang="zh_Hant"] .t-display{line-height:1.5;letter-spacing:0}
+.t-headline{font-family:var(--font-sans);font-size:calc(var(--fs-headline)*var(--ts));font-weight:700;line-height:1.3;letter-spacing:-.3px}
+html[data-lang="zh"] .t-headline,html[data-lang="ja"] .t-headline,html[data-lang="zh_Hant"] .t-headline{line-height:1.5;letter-spacing:0}
+.t-title{font-family:var(--font-sans);font-size:calc(var(--fs-title)*var(--ts));font-weight:600;line-height:1.3;letter-spacing:-.2px}
+html[data-lang="zh"] .t-title,html[data-lang="ja"] .t-title,html[data-lang="zh_Hant"] .t-title{line-height:1.5;letter-spacing:0}
+.t-body{font-family:var(--font-sans);font-size:calc(var(--fs-body)*var(--ts));font-weight:400;line-height:1.4}
+html[data-lang="zh"] .t-body,html[data-lang="ja"] .t-body,html[data-lang="zh_Hant"] .t-body{line-height:1.6}
+.t-label{font-family:var(--font-sans);font-size:calc(var(--fs-label)*var(--ts));font-weight:600;line-height:1.3;letter-spacing:.1px}
+.t-caption{font-family:var(--font-sans);font-size:calc(var(--fs-caption)*var(--ts));font-weight:500;line-height:1.4;letter-spacing:.2px;color:var(--ink-3)}
+.t-numeric{font-family:var(--font-sans);font-size:calc(var(--fs-numeric)*var(--ts));font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;letter-spacing:-.1px}
+.t-badge{font-family:var(--font-sans);font-size:calc(var(--fs-badge)*var(--ts));font-weight:600;line-height:1.2}
+.t-timer{font-family:var(--font-sans);font-size:min(calc(var(--fs-timer)*var(--ts)),104px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;letter-spacing:-1.6px}
+
+/* surfaces & controls */
+.card{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-md);box-shadow:var(--shadow-sm)}
+.pill-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:999px;font-family:var(--font-sans);font-size:calc(var(--fs-label)*var(--ts));font-weight:600;line-height:1.3;text-align:center;
+  transition:transform var(--dur-release) var(--ease-spring),background-color .14s ease,color .14s ease,border-color .14s ease,opacity .14s ease,box-shadow .14s ease}
+.pill-btn:active,.pill-btn.is-pressed{transform:scale(.96);transition-duration:var(--dur-press);transition-timing-function:var(--ease-press)}
+.pill-btn svg.ic{transition:transform var(--dur-release) var(--ease-spring)}
+.pill-btn:active svg.ic,.pill-btn.is-pressed svg.ic{transform:translateX(2px) scale(.92);transition-duration:var(--dur-press);transition-timing-function:var(--ease-press)}
+.pill-btn.primary{background:var(--cta-bg);color:var(--cta-ink);box-shadow:var(--shadow-sm)}
+.pill-btn.outline{background:transparent;color:var(--ink);border:1px solid var(--hairline-strong)}
+.pill-btn.destructive{background:var(--destructive);color:var(--destructive-ink)}
+.pill-btn.ghost{color:var(--ink);min-height:44px;padding:8px 12px}
+.icon-btn{width:44px;height:44px;min-width:44px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;
+  transition:transform var(--dur-release) var(--ease-spring),background-color .14s ease,color .14s ease,border-color .14s ease,opacity .14s ease}
+.icon-btn:active{transform:scale(.9);transition-duration:var(--dur-press);transition-timing-function:var(--ease-press)}
+.icon-btn svg.ic{width:20px;height:20px;transition:transform var(--dur-release) var(--ease-spring)}
+.icon-btn:active svg.ic{transform:scale(.88);transition-duration:var(--dur-press)}
+.icon-btn.outline{border:1px solid var(--hairline-strong);color:var(--ink);background:var(--surface)}
+.icon-btn.plain{color:var(--ink)}
+.icon-btn.clear{color:#F5F5F3;background:var(--glass-clear);border:1px solid var(--glass-clear-border);backdrop-filter:blur(12px) saturate(1.25);-webkit-backdrop-filter:blur(12px) saturate(1.25);box-shadow:inset 0 1px 0 var(--glass-clear-highlight)}
+.text-link{display:inline-flex;align-items:center;justify-content:flex-end;gap:1px;min-height:44px;min-width:44px;padding:0 2px;font-size:calc(var(--fs-caption)*var(--ts));font-weight:600;color:var(--ink-2);white-space:nowrap;
+  transition:transform var(--dur-release) var(--ease-spring),color .14s ease}
+.text-link svg.ic{width:14px;height:14px;transition:transform var(--dur-release) var(--ease-spring)}
+.text-link:active{transform:scale(.95)}
+.text-link:active svg.ic{transform:translateX(2px)}
+
+/* glass */
+.glass-regular,.glass-thick,.glass-clear{border:1px solid var(--glass-border);box-shadow:var(--shadow-glass),inset 0 1px 0 var(--glass-highlight)}
+.glass-regular{background:var(--glass-regular);backdrop-filter:blur(24px) saturate(1.35);-webkit-backdrop-filter:blur(24px) saturate(1.35)}
+.glass-thick{background:var(--glass-thick);backdrop-filter:blur(24px) saturate(1.35);-webkit-backdrop-filter:blur(24px) saturate(1.35)}
+.glass-clear{background:var(--glass-clear);border-color:var(--glass-clear-border);box-shadow:inset 0 1px 0 var(--glass-clear-highlight);backdrop-filter:blur(12px) saturate(1.25);-webkit-backdrop-filter:blur(12px) saturate(1.25);color:#F5F5F3}
+body[data-reduce-transparency="true"] .glass-regular,body[data-reduce-transparency="true"] .glass-thick{background:var(--glass-fallback);border-color:var(--hairline);box-shadow:var(--shadow-sm);backdrop-filter:none;-webkit-backdrop-filter:none}
+body[data-reduce-transparency="true"] .glass-clear{background:#0A0A0B;border-color:rgba(255,255,255,.12);box-shadow:var(--shadow-sm);backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* ---------- home shell: tab stage + sliding nav capsule + page overlay ---------- */
+.screen{position:absolute;inset:0;padding-top:54px;display:flex;flex-direction:column}
+.home-shell .tab-stage{position:relative;flex:1;min-height:0;transition:transform var(--dur-page-out) var(--ease-out-strong),opacity var(--dur-page-out) linear}
+.home-shell.has-page .tab-stage{transform:scale(.985);opacity:.5;pointer-events:none;transition:transform var(--dur-page-in) var(--ease-out-strong),opacity var(--dur-page-in) linear}
+.home-shell .bottom-nav{transition:transform var(--dur-page-out) var(--ease-out-strong),opacity var(--dur-page-out) linear}
+.home-shell.has-page .bottom-nav{transform:scale(.97) translateY(6px);opacity:0;pointer-events:none;transition:transform var(--dur-page-in) var(--ease-out-strong),opacity var(--dur-page-in) linear}
+.tab-panel{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:4px 16px 118px;scrollbar-width:none;
+  opacity:0;transform:translateY(8px);visibility:hidden;pointer-events:none;
+  transition:opacity var(--dur-tab-content) linear,transform var(--dur-tab) var(--ease-out-strong),visibility 0s linear var(--dur-tab)}
+.tab-panel::-webkit-scrollbar{display:none}
+.tab-panel.active{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:opacity var(--dur-tab-content) linear,transform var(--dur-tab) var(--ease-out-strong),visibility 0s}
+
+.bottom-nav{position:absolute;left:14px;right:14px;bottom:14px;z-index:20;height:70px;border-radius:999px;display:flex;align-items:center;padding:0 7px}
+.nav-capsule{position:absolute;top:6px;left:0;height:56px;width:56px;border-radius:999px;background:var(--elevated);z-index:0;pointer-events:none;will-change:transform,width;
+  transition:transform var(--dur-tab) var(--ease-out-strong),width var(--dur-tab) var(--ease-out-strong)}
+.nav-item{flex:1;min-width:0;height:56px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;z-index:1;color:var(--ink);opacity:.80;background:transparent;
+  transition:opacity .16s linear,transform var(--dur-release) var(--ease-spring)}
+.nav-item:active{transform:scale(.94);transition-duration:var(--dur-press)}
+.nav-item svg.ic{width:22px;height:22px;transition:transform var(--dur-release) var(--ease-spring)}
+.nav-item.active{opacity:1}
+.nav-item.active svg.ic{animation:navIconPop 280ms var(--ease-spring)}
+@keyframes navIconPop{0%{transform:scale(.84)}62%{transform:scale(1.1)}100%{transform:scale(1)}}
+.nav-label{font-size:calc(11px*var(--ts-nav));font-weight:600;line-height:1.1;max-width:80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-item::after{content:"";position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:0;transform:scale(.3);
+  transition:opacity .14s linear,transform var(--dur-tab) var(--ease-spring)}
+.nav-item.active::after{opacity:1;transform:scale(1)}
+.nav-badge{position:absolute;top:7px;right:16px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--destructive);color:var(--destructive-ink);font-size:calc(var(--fs-badge)*var(--ts-nav));font-weight:600;display:flex;align-items:center;justify-content:center;line-height:1}
+
+.page-overlay{position:absolute;inset:0;z-index:40;background:var(--canvas);overflow:hidden;visibility:hidden;pointer-events:none;opacity:0;transform:translate3d(28px,0,0) scale(.985);
+  transition:opacity var(--dur-page-out) linear,transform var(--dur-page-out) var(--ease-out-strong),visibility 0s linear var(--dur-page-out)}
+.page-overlay.is-focus{background:#0B0B0C;transform:translate3d(0,28px,0) scale(.98)}
+.page-overlay.is-open{visibility:visible;pointer-events:auto;opacity:1;transform:none;
+  transition:opacity var(--dur-page-in) linear,transform var(--dur-page-in) var(--ease-out-strong),visibility 0s}
+
+/* ---------- home panel ---------- */
+.home-brand{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 14px}
+.wordmark{font-family:var(--font-editorial);font-size:calc(20px*var(--ts));font-weight:600;letter-spacing:-.3px;white-space:nowrap}
+.brand-actions{display:flex;gap:8px}
+.home-section{margin-top:22px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.section-head .text-link{margin-right:0}
+.today-card{padding:12px 16px 8px}
+.today-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.today-main{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.today-label{font-size:calc(var(--fs-label)*var(--ts));font-weight:600}
+.today-num{font-size:calc(24px*var(--ts));font-weight:800;font-family:var(--font-sans);font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.today-goal{font-size:calc(var(--fs-caption)*var(--ts));color:var(--ink-3)}
+.today-streak{display:inline-flex;align-items:center;gap:4px;font-size:calc(var(--fs-caption)*var(--ts));color:var(--ink-3)}
+.today-streak svg.ic{width:14px;height:14px;color:var(--warning)}
+.trail-track{position:relative;height:3px;border-radius:999px;background:var(--elevated);margin:12px 0 4px;overflow:visible}
+.trail-fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--ink);transition:width var(--dur-page-in) var(--ease-out-strong)}
+.trail-dot{position:absolute;top:50%;width:8px;height:8px;border-radius:50%;background:var(--ink);border:2px solid var(--surface);transform:translate(-50%,-50%);transition:left var(--dur-page-in) var(--ease-out-strong)}
+.today-foot{display:flex;justify-content:space-between;align-items:center;font-size:calc(var(--fs-caption)*var(--ts));color:var(--ink-3);min-height:44px}
+.today-foot .text-link{margin-right:0}
+.trek-card{display:flex;align-items:center;gap:12px;padding:10px;margin-top:10px;width:100%;text-align:left;
+  transition:transform var(--dur-release) var(--ease-spring),box-shadow .16s ease}
+.trek-card:active{transform:scale(.98);transition-duration:var(--dur-press);transition-timing-function:var(--ease-press)}
+.trek-thumb{width:64px;height:64px;border-radius:14px;object-fit:cover;flex:0 0 auto;background:var(--elevated);border:3px solid var(--photo-frame);box-shadow:0 0 0 1px var(--hairline),var(--shadow-sm)}
+.trek-info{flex:1;min-width:0}
+.trek-region{font-size:calc(var(--fs-caption)*var(--ts));color:var(--ink-3);line-height:1.35}
+.trek-name{font-size:calc(var(--fs-title)*var(--ts));font-weight:600;line-height:1.35;margin-top:1px;overflow-wrap:anywhere}
+.trek-side{text-align:right;flex:0 0 auto}
+.trek-pct{font-family:var(--font-sans);font-size:calc(16px*var(--ts));font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.trek-bar{width:64px;height:3px;border-radius:999px;background:var(--elevated);margin-top:6px;overflow:hidden}
+.trek-bar i{display:block;height:100%;width:37.8%;border-radius:999px;background:var(--ink)}
+.trek-go{width:16px;height:16px;color:var(--ink-3)}
+.start-cta{margin-top:12px}
+.pill-btn.cta{width:100%;justify-content:space-between;padding:12px 20px;min-height:52px}
+.pill-btn.cta svg.ic{width:20px;height:20px}
+.season-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:214px;border-radius:var(--radius-lg);overflow:hidden;background:#222;border:5px solid var(--photo-frame);box-shadow:var(--shadow-md),0 0 0 1px var(--hairline)}
+.season-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.season-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.44) 0%,rgba(0,0,0,.66) 55%,rgba(0,0,0,.84) 100%)}
+.season-content{position:relative;z-index:2;padding:16px;color:#F5F5F3}
+.season-kicker{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);font-family:var(--font-sans);font-weight:700;font-size:calc(var(--fs-badge)*var(--ts));letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.season-title{font-family:var(--font-editorial);font-size:calc(24px*var(--ts));font-weight:600;line-height:1.25;color:#F5F5F3;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+html[data-lang="zh"] .season-title,html[data-lang="ja"] .season-title,html[data-lang="zh_Hant"] .season-title{line-height:1.4}
+.season-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.season-tag{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:calc(var(--fs-badge)*var(--ts));font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--hairline);box-shadow:var(--shadow-sm)}
+.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.route-card{border-radius:var(--radius-md);overflow:hidden;background:var(--surface);border:1px solid var(--hairline);box-shadow:var(--shadow-sm);padding:4px}
+.route-card img{width:100%;height:116px;object-fit:cover;display:block;background:var(--elevated);border:3px solid var(--photo-frame);border-radius:12px;box-shadow:0 0 0 1px var(--hairline)}
+.route-card .route-meta{padding:7px 5px 5px}
+.route-region{font-size:calc(var(--fs-caption)*var(--ts));color:var(--ink-3);line-height:1.3}
+.route-name{font-size:calc(var(--fs-label)*var(--ts));font-weight:600;line-height:1.35;margin-top:2px}
+.route-pill{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:2px 8px;border-radius:999px;background:var(--elevated);font-size:calc(var(--fs-badge)*var(--ts));color:var(--ink-2);font-weight:600}
+
+/* ---------- explore panel ---------- */
+.panel-head-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 12px}
+.search-pill{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border-radius:999px;background:var(--surface);border:1px solid var(--hairline);color:var(--ink-3);margin-bottom:12px}
+.search-pill:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.search-pill svg.ic{width:18px;height:18px}
+.search-pill input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:calc(var(--fs-body)*var(--ts));color:var(--ink);height:46px}
+.search-pill input::placeholder{color:var(--ink-3);opacity:1}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filter-chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--hairline);background:var(--surface);font-size:calc(13px*var(--ts));font-weight:600;color:var(--ink-2);
+  transition:transform var(--dur-release) var(--ease-spring),background-color .14s ease,color .14s ease,border-color .14s ease}
+.filter-chip:active{transform:scale(.95);transition-duration:var(--dur-press)}
+.filter-chip.selected{background:var(--ink);color:var(--canvas);border-color:var(--ink)}
+.explore-map{position:relative;height:164px;border-radius:var(--radius-md);overflow:hidden;background:var(--surface);border:1px solid var(--hairline);box-shadow:var(--shadow-sm)}
+.explore-map svg.map-lines{position:absolute;inset:0;width:100%;height:100%}
+.map-pin{position:absolute;width:34px;height:34px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--canvas);box-shadow:0 6px 16px rgba(0,0,0,.18);transform:translate(-50%,-50%)}
+.map-pin svg.ic{width:16px;height:16px}
+.map-pin.alt{background:var(--surface);color:var(--ink);border:1px solid var(--hairline-strong)}
+.map-caption{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--hairline);box-shadow:var(--shadow-sm);font-size:calc(var(--fs-caption)*var(--ts));font-weight:600;max-width:calc(100% - 20px)}
+.map-caption .num{color:var(--ink-3);font-weight:700}
+.route-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.route-row{display:flex;align-items:center;gap:12px;padding:10px;width:100%;text-align:left;
+  transition:transform var(--dur-release) var(--ease-spring)}
+.route-row:active{transform:scale(.98);transition-duration:var(--dur-press)}
+.route-row img{width:66px;height:66px;border-radius:14px;object-fit:cover;flex:0 0 auto;background:var(--elevated);border:3px solid var(--photo-frame);box-shadow:0 0 0 1px var(--hairline),var(--shadow-sm)}
+.route-row-info{flex:1;min-width:0}
+.route-row-info .route-name{margin-top:2px;font-size:calc(var(--fs-body)*var(--ts))}
+.route-row-info .route-pill{margin-top:4px}
+.route-row>svg.ic{width:16px;height:16px;color:var(--ink-3)}
+
+/* ---------- schedule panel ---------- */
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.day-pill{flex:1 1 46px;min-width:44px;min-height:64px;border-radius:var(--radius-md);border:1px solid var(--hairline);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink);
+  transition:transform var(--dur-release) var(--ease-spring),background-color .14s ease,color .14s ease,border-color .14s ease}
+.day-pill:active{transform:scale(.94);transition-duration:var(--dur-press)}
+.day-pill .day-name{font-size:calc(var(--fs-caption)*var(--ts));color:var(--ink-3);line-height:1.2}
+.day-pill .day-num{font-family:var(--font-sans);font-size:calc(16px*var(--ts));font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.day-pill.selected{background:var(--ink);border-color:var(--ink);color:var(--canvas)}
+.day-pill.selected .day-name{color:var(--canvas);opacity:.72}
+.sched-card{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:8px}
+.sched-time{display:flex;flex-direction:column;flex:0 0 auto;line-height:1.3}
+.sched-time .num{font-size:calc(var(--fs-numeric)*var(--ts));font-weight:700}
+.sched-dur{font-size:calc(var(--fs-caption)*var(--ts));color:var(--ink-3)}
+.sched-info{flex:1;min-width:0}
+.sched-title{font-size:calc(var(--fs-body)*var(--ts));font-weight:600;line-height:1.35}
+.sched-route{font-size:calc(var(--fs-caption)*var(--ts));color:var(--ink-3);line-height:1.4;margin-top:1px;overflow-wrap:anywhere}
+.check-btn{width:44px;height:44px;min-width:44px;border-radius:999px;border:1px solid var(--hairline-strong);background:transparent;color:var(--ink-2);display:flex;align-items:center;justify-content:center;
+  transition:transform var(--dur-release) var(--ease-spring),background-color .16s ease,color .16s ease,border-color .16s ease}
+.check-btn:active{transform:scale(.9);transition-duration:var(--dur-press)}
+.check-btn svg.ic{width:18px;height:18px}
+.check-btn.done{background:var(--ink);border-color:var(--ink);color:var(--canvas)}
+.check-btn.done svg.ic{animation:checkPop 240ms var(--ease-spring)}
+@keyframes checkPop{0%{transform:scale(.6)}65%{transform:scale(1.16)}100%{transform:scale(1)}}
+.sched-new{width:100%;margin-top:4px}
+
+/* ---------- journal panel ---------- */
+.journal-feature{position:relative;min-height:220px;border-radius:var(--radius-lg);overflow:hidden;display:flex;align-items:flex-end;background:#222;border:5px solid var(--photo-frame);box-shadow:var(--shadow-md),0 0 0 1px var(--hairline)}
+.journal-feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.journal-feature::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,.58) 58%,rgba(0,0,0,.86) 100%)}
+.journal-feature-body{position:relative;z-index:2;padding:16px;color:#F5F5F3;width:100%}
+.journal-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:calc(var(--fs-caption)*var(--ts));color:var(--ink-3);line-height:1.4}
+.journal-feature .journal-meta{color:#F5F5F3;opacity:.86}
+.journal-feature .t-title{margin-top:4px;color:#F5F5F3;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.journal-row{display:flex;align-items:center;gap:12px;padding:10px;margin-top:10px}
+.journal-row img{width:70px;height:70px;border-radius:14px;object-fit:cover;flex:0 0 auto;background:var(--elevated);border:3px solid var(--photo-frame);box-shadow:0 0 0 1px var(--hairline),var(--shadow-sm)}
+.journal-row-info{flex:1;min-width:0}
+.journal-row-title{font-size:calc(var(--fs-body)*var(--ts));font-weight:600;line-height:1.35;margin-top:2px}
+
+/* ---------- archive panel ---------- */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(104px * var(--ts)),1fr));gap:10px}
+.stat-card{padding:12px;display:flex;flex-direction:column;gap:4px}
+.stat-val{font-family:var(--font-sans);font-size:calc(24px*var(--ts));font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.4px;overflow-wrap:anywhere}
+.stat-unit{font-family:var(--font-sans);font-size:calc(var(--fs-caption)*var(--ts));font-weight:500;color:var(--ink-3);margin-left:2px}
+.stat-label{font-size:calc(var(--fs-caption)*var(--ts));color:var(--ink-3);line-height:1.35}
+.heatmap-card{padding:14px}
+.heatmap{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px}
+.heatmap i{display:block;aspect-ratio:1;border-radius:4px;background:var(--elevated)}
+.heatmap i.l1{background:color-mix(in srgb,var(--ink) 18%,var(--elevated))}
+.heatmap i.l2{background:color-mix(in srgb,var(--ink) 36%,var(--elevated))}
+.heatmap i.l3{background:color-mix(in srgb,var(--ink) 58%,var(--elevated))}
+.heatmap i.l4{background:var(--ink)}
+.archive-route{display:flex;align-items:center;gap:12px;padding:10px;margin-top:8px}
+.archive-route img{width:54px;height:54px;border-radius:13px;object-fit:cover;flex:0 0 auto;background:var(--elevated);border:3px solid var(--photo-frame);box-shadow:0 0 0 1px var(--hairline),var(--shadow-sm)}
+.archive-route-info{flex:1;min-width:0}
+.archive-route-name{font-size:calc(var(--fs-label)*var(--ts));font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.archive-route-meta{font-size:calc(var(--fs-caption)*var(--ts));color:var(--ink-3);line-height:1.4;margin-top:1px}
+.archive-route-pct{font-family:var(--font-sans);font-size:calc(16px*var(--ts));font-weight:700;flex:0 0 auto;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+
+/* ---------- focus session ---------- */
+.focus-screen{position:absolute;inset:0;overflow:hidden;background:#0B0B0C}
+.focus-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.72)}
+.focus-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.26) 34%,rgba(0,0,0,.58) 72%,rgba(0,0,0,.82) 100%)}
+.contours{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.focus-ui{position:absolute;inset:54px 0 0 0;z-index:2;display:flex;flex-direction:column;padding:10px 14px 14px}
+.focus-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.focus-route-pill{display:flex;align-items:center;gap:8px;min-height:56px;padding:6px;border-radius:999px;min-width:0;flex:1}
+.focus-route-pill .icon-btn{width:44px;height:44px;min-width:44px}
+.focus-route-text{min-width:0;flex:1}
+.focus-route-name{font-size:calc(var(--fs-label)*var(--ts));font-weight:600;color:var(--ink);line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+.focus-phase{display:flex;align-items:center;gap:5px;font-size:calc(var(--fs-badge)*var(--ts));color:var(--ink-2);line-height:1.2;margin-top:2px}
+.focus-phase i{width:6px;height:6px;border-radius:50%;background:var(--success);display:block}
+.focus-center{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;padding:6px 8px;overflow-y:auto;scrollbar-width:none}
+.focus-center::-webkit-scrollbar{display:none}
+.focus-center::before,.focus-center::after{content:"";flex:1 0 0}
+.timer-card{width:100%;border-radius:var(--radius-lg);padding:20px 16px 16px;text-align:center;color:var(--ink);background:var(--surface);border:1px solid var(--hairline);box-shadow:var(--shadow-md)}
+.timer-card .t-timer{display:block}
+.timer-sub{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px;font-size:calc(var(--fs-caption)*var(--ts));color:var(--ink-3);margin-top:4px;line-height:1.5}
+.timer-sub .dot-sep{opacity:.6}
+.timer-trail{position:relative;height:4px;border-radius:999px;background:var(--elevated);margin:16px 0 10px}
+.timer-trail i{position:absolute;left:0;top:0;bottom:0;width:37.8%;border-radius:999px;background:var(--ink)}
+.timer-trail b{position:absolute;left:37.8%;top:50%;width:10px;height:10px;border-radius:50%;background:var(--warning);border:2px solid var(--surface);transform:translate(-50%,-50%)}
+.timer-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:calc(var(--fs-caption)*var(--ts));color:var(--ink-3);text-align:left;line-height:1.45}
+.timer-foot .num{font-weight:700;font-size:calc(13px*var(--ts))}
+.today-foot .num{font-weight:700;font-size:calc(13px*var(--ts))}
+.journal-meta .num{font-weight:700;font-size:calc(13px*var(--ts))}
+.focus-dock{display:flex;gap:8px;padding:10px;border-radius:24px;flex:0 0 auto;color:var(--ink)}
+.focus-dock .pill-btn{flex:1;min-width:0;padding:10px 12px}
+.pause-card{position:absolute;left:16px;right:16px;top:50%;z-index:6;border-radius:var(--radius-lg);padding:20px 18px 18px;text-align:center;color:var(--ink);background:var(--surface);border:1px solid var(--hairline);box-shadow:var(--shadow-md);
+  transform:translateY(-50%) scale(.96);opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity 180ms linear,transform 240ms var(--ease-spring),visibility 0s linear 240ms}
+.focus-screen.paused .pause-card{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(-50%) scale(1);transition:opacity 180ms linear,transform 240ms var(--ease-spring),visibility 0s}
+.focus-screen.paused .focus-center{opacity:.25}
+.focus-screen.paused .focus-dock{opacity:.35;pointer-events:none}
+.focus-center,.focus-dock{transition:opacity .2s linear}
+.pause-card h3{font-size:calc(var(--fs-title)*var(--ts));font-weight:600;line-height:1.35;margin-bottom:14px}
+.pause-card .pill-btn{width:100%}
+
+.mixer-scrim{position:absolute;inset:0;z-index:8;background:var(--scrim);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s linear,visibility 0s linear .2s}
+.mixer-sheet{position:absolute;left:0;right:0;bottom:0;z-index:9;background:var(--surface);color:var(--ink);border-radius:24px 24px 0 0;padding:14px 18px 24px;box-shadow:0 -12px 40px rgba(0,0,0,.28);transform:translateY(105%);visibility:hidden;transition:transform var(--dur-sheet-in) var(--ease-drawer),visibility 0s linear var(--dur-sheet-in)}
+.focus-screen.mixer-open .mixer-scrim{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .2s linear,visibility 0s}
+.focus-screen.mixer-open .mixer-sheet{transform:translateY(0);visibility:visible;transition:transform var(--dur-sheet-in) var(--ease-drawer),visibility 0s}
+.mixer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.mixer-row{display:flex;align-items:center;gap:12px;min-height:52px}
+.mixer-label{display:flex;align-items:center;gap:8px;flex:0 0 auto;min-width:84px;font-size:calc(var(--fs-label)*var(--ts));font-weight:600}
+.mixer-label svg.ic{width:18px;height:18px;color:var(--ink-2)}
+.mixer-row input[type="range"]{flex:1;min-width:0;height:44px;accent-color:var(--ink);background:transparent}
+.mixer-row input[type="range"]:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* ---------- settings screen ---------- */
+.settings-scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:2px 16px 36px;scrollbar-width:none}
+.settings-scroll::-webkit-scrollbar{display:none}
+.settings-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:4px 0 14px}
+.settings-title-wrap{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}
+.settings-local{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:var(--elevated);font-size:calc(var(--fs-caption)*var(--ts));font-weight:600;color:var(--ink-2);white-space:nowrap;flex:0 0 auto}
+.settings-local svg.ic{width:14px;height:14px}
+.account-card{display:flex;align-items:center;gap:12px;padding:12px;flex-wrap:wrap}
+.avatar{width:52px;height:52px;border-radius:var(--radius-md);background:var(--elevated);display:flex;align-items:center;justify-content:center;color:var(--ink);flex:0 0 auto}
+.avatar svg.ic{width:24px;height:24px}
+.account-info{flex:1 1 140px;min-width:0;overflow-wrap:anywhere}
+.account-name{font-size:calc(var(--fs-label)*var(--ts));font-weight:600;line-height:1.35}
+.account-sub{font-size:calc(var(--fs-caption)*var(--ts));color:var(--ink-3);line-height:1.4;margin-top:2px;overflow-wrap:anywhere}
+.account-card .pill-btn{min-height:44px;padding:8px 14px;flex:0 0 auto;margin-left:auto}
+.set-section{margin-top:20px}
+.set-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 8px;font-size:calc(var(--fs-caption)*var(--ts));font-weight:600;color:var(--ink-3)}
+.set-card{overflow:hidden}
+.set-row{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:56px}
+.set-row + .set-row,.set-block + .set-row,.set-row + .set-block{border-top:1px solid var(--hairline)}
+.set-icon{width:36px;height:36px;border-radius:var(--radius-sm);background:var(--elevated);display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:var(--ink)}
+.set-icon svg.ic{width:18px;height:18px}
+.set-text{flex:1;min-width:0}
+.set-title{font-size:calc(var(--fs-label)*var(--ts));font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.set-sub{font-size:calc(var(--fs-caption)*var(--ts));color:var(--ink-3);line-height:1.4;margin-top:1px;overflow-wrap:anywhere}
+.set-control{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.stepper{display:flex;align-items:center;gap:2px}
+.stepper .icon-btn{width:44px;height:44px;min-width:44px;border:1px solid var(--hairline-strong);background:var(--surface)}
+.stepper-val{min-width:4.2em;text-align:center;font-family:var(--font-sans);font-size:calc(16px*var(--ts));font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.1px;display:inline-block}
+.set-block{padding:12px 14px 14px}
+.set-block-head{display:flex;align-items:flex-start;gap:12px}
+.set-block .set-text{flex:1}
+.segmented{position:relative;display:flex;flex-wrap:wrap;gap:4px;padding:4px;margin-top:10px;border-radius:999px;background:var(--elevated);min-height:44px;align-items:center;isolation:isolate}
+.seg-thumb{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;background:var(--surface);box-shadow:var(--shadow-sm);z-index:0;pointer-events:none;
+  transition:left var(--dur-segment) var(--ease-out-strong),top var(--dur-segment) var(--ease-out-strong),width var(--dur-segment) var(--ease-out-strong),height var(--dur-segment) var(--ease-out-strong)}
+.segmented button{position:relative;z-index:1;flex:1;min-width:60px;min-height:44px;padding:6px 8px;border-radius:999px;font-size:calc(var(--fs-caption)*var(--ts));font-weight:600;color:var(--ink-3);line-height:1.2;white-space:nowrap;background:transparent;
+  transition:color .14s linear,transform var(--dur-release) var(--ease-spring)}
+.segmented button:active{transform:scale(.95);transition-duration:var(--dur-press)}
+.segmented button.selected{color:var(--ink)}
+.segmented:not(.has-thumb) button.selected{background:var(--surface);box-shadow:var(--shadow-sm)}
+.switch{width:52px;height:44px;min-width:52px;background:transparent;border:0;position:relative;flex:0 0 auto;display:block}
+.switch::before{content:"";position:absolute;left:0;right:0;top:6px;height:32px;border-radius:999px;background:var(--elevated);border:1px solid var(--border-control);transition:background .14s ease,border-color .14s ease}
+.switch::after{content:"";position:absolute;top:9px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--surface);box-shadow:var(--shadow-sm);
+  transition:transform var(--dur-switch) var(--ease-spring),background-color .14s ease}
+.switch[aria-checked="true"]::before{background:var(--cta-bg);border-color:var(--cta-bg)}
+.switch[aria-checked="true"]::after{transform:translateX(20px);background:var(--cta-ink)}
+.switch-hit{display:inline-flex;align-items:center;justify-content:center;width:52px;height:44px;min-width:52px;min-height:44px}
+.theme-preview{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.theme-option{border-radius:var(--radius-md);border:2px solid transparent;padding:8px;background:var(--elevated);text-align:left;min-height:44px;
+  transition:transform var(--dur-release) var(--ease-spring),border-color .16s ease}
+.theme-option:active{transform:scale(.97);transition-duration:var(--dur-press)}
+.theme-option[aria-pressed="true"]{border-color:var(--ink)}
+.theme-swatch{height:44px;border-radius:var(--radius-sm);padding:8px;display:flex;align-items:flex-end;gap:4px;margin-bottom:6px;border:1px solid var(--hairline)}
+.theme-swatch.light{background:#F6F6F4}
+.theme-swatch.dark{background:#0A0A0B}
+.theme-swatch i{width:10px;height:10px;border-radius:50%;display:block}
+.theme-option span{font-size:calc(var(--fs-caption)*var(--ts));font-weight:600;color:var(--ink)}
+
+/* ---------- workbench panels ---------- */
+.panel{margin-top:24px;background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden}
+.panel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:18px 24px 0}
+.panel-head .kicker{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+.panel-head h2{font-family:var(--font-editorial);font-size:24px;font-weight:600;line-height:1.3;letter-spacing:-.2px}
+.panel-head p{max-width:680px;font-size:12px;color:var(--ink-2);line-height:1.6}
+.panel-head code{font-family:var(--font-mono);font-size:11px;background:var(--elevated);padding:1px 5px;border-radius:5px}
+.panel-body{padding:16px 24px 22px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.grid-3{grid-template-columns:1fr}}
+@media(max-width:900px){.grid-2{grid-template-columns:1fr}}
+.subcard{border:1px solid var(--hairline);border-radius:var(--radius-md);padding:16px;background:var(--canvas)}
+.subcard h3{font-size:13px;font-weight:600;margin-bottom:2px}
+.subcard .meta{font-family:var(--font-mono);font-size:10px;color:var(--ink-3);letter-spacing:.03em;margin-bottom:12px;line-height:1.5}
+.tag-note{font-family:var(--font-sans);font-size:10px;font-weight:600;color:var(--ink-3);margin-left:4px}
+.font-card.is-default{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.font-sample .line-display{font-family:var(--font-editorial);font-size:24px;font-weight:600;line-height:1.35;letter-spacing:-.2px}
+.font-sample .line-headline{font-family:var(--font-sans);font-size:21px;font-weight:700;line-height:1.3;margin-top:8px}
+.font-sample .line-body{font-size:13px;line-height:1.6;color:var(--ink-2);margin-top:8px}
+.font-sample .line-label{display:inline-flex;margin-top:10px;padding:8px 14px;border-radius:999px;background:var(--cta-bg);color:var(--cta-ink);font-size:13px;font-weight:600}
+.font-sample .line-caption{font-size:12px;color:var(--ink-3);margin-top:8px}
+.font-sample .line-num{font-family:var(--font-sans);font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:8px}
+.font-allo{font-family:"Allo",var(--font-cjk);font-optical-sizing:auto}
+.font-jakarta{font-family:"Plus Jakarta Sans",var(--font-cjk)} .font-figtree{font-family:"Figtree",var(--font-cjk)}
+.font-noto{font-family:var(--font-cjk)} .font-playfair{font-family:var(--font-editorial)} .font-mono{font-family:var(--font-mono),var(--font-cjk)}
+.typo-card{border:1px solid var(--hairline);border-radius:var(--radius-md);padding:14px 16px;background:var(--canvas);display:flex;flex-direction:column;gap:6px}
+.typo-card .name{font-size:12px;font-weight:600}
+.typo-card .meta{font-family:var(--font-mono);font-size:10px;color:var(--ink-3);line-height:1.5}
+.typo-card .sample{font-size:17px;line-height:1.5;margin-top:6px}
+.scale-row{display:flex;align-items:baseline;gap:14px;padding:8px 0;border-bottom:1px dashed var(--hairline)}
+.scale-row:last-child{border-bottom:0}
+.scale-tag{width:110px;flex:0 0 auto;font-family:var(--font-mono);font-size:10px;color:var(--ink-3);letter-spacing:.03em}
+.scale-sample{flex:1;min-width:0}
+.scale-val{font-family:var(--font-mono);font-size:10px;color:var(--ink-3);white-space:nowrap}
+
+.icon-sizes{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+.icon-size-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--hairline);border-radius:var(--radius-md);background:var(--canvas)}
+.icon-size-label{font-family:var(--font-mono);font-size:10px;color:var(--ink-3);width:20px}
+.icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.icon-cell{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border:1px solid var(--hairline);border-radius:var(--radius-sm);background:var(--canvas);color:var(--ink)}
+.icon-cell svg.ic{width:24px;height:24px}
+.icon-cell span{font-family:var(--font-mono);font-size:9px;color:var(--ink-3);text-align:center;line-height:1.25;word-break:break-word}
+
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.swatch{border:1px solid var(--hairline);border-radius:var(--radius-sm);overflow:hidden;background:var(--canvas)}
+.swatch .chip-color{height:44px;border-bottom:1px solid var(--hairline)}
+.swatch .chip-meta{padding:7px 9px}
+.swatch .chip-name{font-size:11px;font-weight:600;line-height:1.3}
+.swatch .chip-hex{font-family:var(--font-mono);font-size:10px;color:var(--ink-3);margin-top:1px}
+.table-wrap{overflow-x:auto;border:1px solid var(--hairline);border-radius:var(--radius-md)}
+table.contrast{width:100%;border-collapse:collapse;font-size:12px;min-width:640px}
+table.contrast th,table.contrast td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--hairline);white-space:nowrap}
+table.contrast th{font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);background:var(--canvas);font-weight:500}
+table.contrast tr:last-child td{border-bottom:0}
+table.contrast td.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-weight:600}
+.badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:600;letter-spacing:.02em}
+.badge.pass{background:color-mix(in srgb,var(--success) 14%,transparent);color:var(--success)}
+.badge.fail{background:color-mix(in srgb,var(--danger) 14%,transparent);color:var(--danger)}
+.badge.dep{background:var(--elevated);color:var(--ink-2)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:11px;color:var(--ink-3)}
+.legend b{color:var(--ink-2);font-weight:600}
+
+.glass-stage{position:relative;border-radius:var(--radius-lg);overflow:hidden;min-height:300px;padding:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:center;
+  background:linear-gradient(90deg,#FFFFFF 0%,#E8E8E4 28%,#2E3A44 50%,#0B0B0C 72%,#0B0B0C 100%)}
+.glass-stage::before{content:"";position:absolute;inset:0;background:url("../focustrail_flutter/assets/images/route_alpine_snow_1795256401267.jpg") center/cover;opacity:.55;filter:saturate(.9) brightness(.95)}
+.glass-stage>*{position:relative;z-index:2}
+.glass-demo{border-radius:var(--radius-lg);padding:16px;min-height:176px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.glass-demo .gd-kicker{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.glass-demo h4{font-size:17px;font-weight:600;line-height:1.3}
+.glass-demo p{font-size:12px;line-height:1.55}
+.glass-demo .gd-sub{opacity:.86}
+.glass-demo .gd-muted{font-size:11px}
+.glass-demo.dark-ink{color:#111112}
+.glass-demo.light-ink{color:#F5F5F3}
+.glass-demo .gd-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--font-mono);font-size:10px}
+.glass-demo .gd-icon{width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+@media(max-width:900px){.glass-stage{grid-template-columns:1fr}}
+
+.motion-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+@media(max-width:1000px){.motion-grid{grid-template-columns:1fr}}
+.motion-lab{border:1px solid var(--hairline);border-radius:var(--radius-md);padding:16px;background:var(--canvas)}
+.motion-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.motion-track{position:relative;height:8px;border-radius:999px;background:var(--elevated);margin:16px 0 12px;overflow:visible}
+.motion-fill{position:absolute;left:0;top:0;bottom:0;width:8%;border-radius:999px;background:var(--ink);transition:width 1600ms var(--ease-out-strong)}
+.motion-dot{position:absolute;top:50%;left:8%;width:16px;height:16px;border-radius:50%;background:var(--warning);border:3px solid var(--surface);transform:translate(-50%,-50%);transition:left 1600ms var(--ease-out-strong)}
+.press-lab{margin-top:14px;padding-top:14px;border-top:1px solid var(--hairline)}
+.press-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.press-row .pill-btn{min-height:44px;padding:8px 14px;font-size:13px}
+.press-row .pill-btn svg.ic{width:16px;height:16px}
+.motion-tokens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+@media(max-width:700px){.motion-tokens{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mt{border:1px solid var(--hairline);border-radius:10px;padding:8px 10px;background:var(--surface)}
+.mt b{display:block;font-family:var(--font-mono);font-size:11px;font-weight:600}
+.mt span{font-size:10px;color:var(--ink-3);line-height:1.35;display:block;margin-top:2px}
+.motion-side{display:flex;flex-direction:column;gap:12px}
+.motion-side .subcard{background:var(--canvas)}
+.spec-list{display:flex;flex-direction:column;gap:8px}
+.spec-list>div{display:flex;flex-direction:column;gap:2px;padding-bottom:8px;border-bottom:1px dashed var(--hairline)}
+.spec-list>div:last-child{border-bottom:0;padding-bottom:0}
+.spec-list b{font-family:var(--font-mono);font-size:11px;font-weight:600}
+.spec-list span{font-size:11px;color:var(--ink-3);line-height:1.45}
+.status-line{font-family:var(--font-mono);font-size:10px;color:var(--ink-3);line-height:1.5}
+.note{font-size:11px;color:var(--ink-3);line-height:1.55;margin-top:10px}
+.note b{color:var(--ink-2);font-weight:600}
+
+.a11y-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+@media(max-width:900px){.a11y-grid{grid-template-columns:1fr}}
+.touch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.touch-card{border:1px solid var(--hairline);border-radius:var(--radius-md);padding:14px;background:var(--canvas);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.touch-box{width:44px;height:44px;border-radius:12px;border:1.5px dashed var(--ink-2);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;color:var(--ink-2);position:relative}
+.touch-box.cta{width:120px;height:48px;border-radius:999px;border-style:solid;background:var(--cta-bg);color:var(--cta-ink);border-color:var(--cta-bg);font-family:var(--font-sans);font-size:12px;font-weight:600}
+.touch-card .tc-title{font-size:12px;font-weight:600}
+.touch-card .tc-sub{font-size:11px;color:var(--ink-3);line-height:1.4}
+footer{margin-top:24px;padding:16px 4px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;color:var(--ink-3);border-top:1px solid var(--hairline)}
+footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--hairline-strong)}
+
+/* ---------- reduced motion: fades only, no transform/spring/loop ---------- */
+body[data-reduce-motion="true"] *,
+body[data-reduce-motion="true"] *::before,
+body[data-reduce-motion="true"] *::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;scroll-behavior:auto !important}
+body[data-reduce-motion="true"] .pill-btn,
+body[data-reduce-motion="true"] .icon-btn,
+body[data-reduce-motion="true"] .text-link,
+body[data-reduce-motion="true"] .trek-card,
+body[data-reduce-motion="true"] .route-row,
+body[data-reduce-motion="true"] .filter-chip,
+body[data-reduce-motion="true"] .day-pill,
+body[data-reduce-motion="true"] .check-btn,
+body[data-reduce-motion="true"] .theme-option,
+body[data-reduce-motion="true"] .nav-item,
+body[data-reduce-motion="true"] .segmented button,
+body[data-reduce-motion="true"] .label-action{transition:opacity var(--dur-fade) linear,background-color var(--dur-fade) linear,color var(--dur-fade) linear,border-color var(--dur-fade) linear !important}
+body[data-reduce-motion="true"] .pill-btn:active,
+body[data-reduce-motion="true"] .pill-btn.is-pressed,
+body[data-reduce-motion="true"] .icon-btn:active,
+body[data-reduce-motion="true"] .text-link:active,
+body[data-reduce-motion="true"] .trek-card:active,
+body[data-reduce-motion="true"] .route-row:active,
+body[data-reduce-motion="true"] .filter-chip:active,
+body[data-reduce-motion="true"] .day-pill:active,
+body[data-reduce-motion="true"] .check-btn:active,
+body[data-reduce-motion="true"] .theme-option:active,
+body[data-reduce-motion="true"] .nav-item:active,
+body[data-reduce-motion="true"] .segmented button:active{transform:none !important}
+body[data-reduce-motion="true"] .pill-btn svg.ic,
+body[data-reduce-motion="true"] .icon-btn svg.ic,
+body[data-reduce-motion="true"] .text-link svg.ic,
+body[data-reduce-motion="true"] .nav-item svg.ic,
+body[data-reduce-motion="true"] .pill-btn:active svg.ic,
+body[data-reduce-motion="true"] .pill-btn.is-pressed svg.ic,
+body[data-reduce-motion="true"] .icon-btn:active svg.ic,
+body[data-reduce-motion="true"] .text-link:active svg.ic{transform:none !important;animation:none !important;transition:none !important}
+body[data-reduce-motion="true"] .tab-panel{transform:none !important;transition:opacity var(--dur-fade) linear,visibility 0s linear var(--dur-fade) !important}
+body[data-reduce-motion="true"] .tab-panel.active{transition:opacity var(--dur-fade) linear,visibility 0s !important}
+body[data-reduce-motion="true"] .page-overlay,
+body[data-reduce-motion="true"] .page-overlay.is-focus{transform:none !important;transition:opacity var(--dur-fade) linear,visibility 0s linear var(--dur-fade) !important}
+body[data-reduce-motion="true"] .page-overlay.is-open{transition:opacity var(--dur-fade) linear,visibility 0s !important}
+body[data-reduce-motion="true"] .home-shell .tab-stage,
+body[data-reduce-motion="true"] .home-shell .bottom-nav,
+body[data-reduce-motion="true"] .home-shell.has-page .tab-stage,
+body[data-reduce-motion="true"] .home-shell.has-page .bottom-nav{transform:none !important;transition:opacity var(--dur-fade) linear !important}
+body[data-reduce-motion="true"] .nav-capsule{transition:none !important}
+body[data-reduce-motion="true"] .nav-item::after{transition:none !important}
+body[data-reduce-motion="true"] .switch::after,
+body[data-reduce-motion="true"] .seg-thumb,
+body[data-reduce-motion="true"] .trail-fill,
+body[data-reduce-motion="true"] .trail-dot{transition:none !important}
+body[data-reduce-motion="true"] .focus-screen.paused .pause-card,
+body[data-reduce-motion="true"] .pause-card{transform:translateY(-50%) !important;transition:opacity var(--dur-fade) linear,visibility 0s linear var(--dur-fade) !important}
+body[data-reduce-motion="true"] .focus-screen.paused .pause-card{transition:opacity var(--dur-fade) linear,visibility 0s !important}
+body[data-reduce-motion="true"] .mixer-sheet{transform:none !important;transition:opacity var(--dur-fade) linear,visibility 0s linear var(--dur-fade) !important}
+body[data-reduce-motion="true"] .focus-screen.mixer-open .mixer-sheet{transform:none !important;transition:opacity var(--dur-fade) linear,visibility 0s !important}
+body[data-reduce-motion="true"] .mixer-scrim{transition:opacity var(--dur-fade) linear,visibility 0s linear var(--dur-fade) !important}
+body[data-reduce-motion="true"] .focus-center,
+body[data-reduce-motion="true"] .focus-dock{transition:opacity var(--dur-fade) linear !important}
+body[data-reduce-motion="true"] .motion-fill,
+body[data-reduce-motion="true"] .motion-dot{transition:opacity var(--dur-fade) linear !important}
+
+</style>
+</head>
+<body>
+<!-- icon sprite (Kubai Icons 0.35.2 · svg-line; generated inline, no hand-drawn paths) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-compass" viewBox="0 0 24 24"><path d="M2 12A10 10 0 1 1 22 12A10 10 0 1 1 2 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.905 8.817C13.057 7.849 13.593 7.399 14.119 7.655C14.645 7.912 14.62 8.611 14.566 10.115L14.479 12.559C14.47 12.823 14.463 13.013 14.389 13.165C14.314 13.318 14.169 13.44 13.967 13.61L12.095 15.183C10.943 16.151 10.407 16.601 9.881 16.345C9.355 16.088 9.38 15.389 9.434 13.885L9.521 11.441C9.53 11.177 9.537 10.987 9.611 10.835C9.686 10.682 9.831 10.56 10.033 10.39Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-telescope" viewBox="0 0 24 24"><path d="M14.558 10.099L7 21M14.558 10.099L17 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.29 13.683C3.142 13.425 3.048 13.262 3.09 13.102C3.133 12.942 3.297 12.848 3.554 12.699L5.165 11.769C5.422 11.62 5.585 11.526 5.745 11.569C5.905 11.612 6 11.775 6.148 12.033L6.428 12.517C6.577 12.775 6.671 12.938 6.628 13.098C6.585 13.258 6.422 13.352 6.165 13.501L4.554 14.431C4.297 14.58 4.133 14.674 3.973 14.631C3.813 14.588 3.719 14.425 3.57 14.167Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.613 11.106C5.428 10.784 5.31 10.58 5.363 10.38C5.417 10.18 5.621 10.062 5.943 9.876L17.807 3.026C18.129 2.841 18.333 2.723 18.533 2.776C18.733 2.83 18.851 3.034 19.037 3.356L20.387 5.694C20.572 6.016 20.69 6.22 20.637 6.42C20.583 6.62 20.379 6.738 20.057 6.924L8.193 13.774C7.871 13.959 7.667 14.077 7.467 14.024C7.267 13.97 7.149 13.766 6.963 13.444Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M3 10.2C3 7.228 3 5.343 4.172 4.172C5.343 3 7.228 3 10.2 3L13.8 3C16.772 3 18.657 3 19.828 4.172C21 5.343 21 7.228 21 10.2L21 13.8C21 16.772 21 18.657 19.828 19.828C18.657 21 16.772 21 13.8 21L10.2 21C7.228 21 5.343 21 4.172 19.828C3 18.657 3 16.772 3 13.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 8L20 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11.9C6 11.528 6 11.293 6.146 11.146C6.293 11 6.529 11 6.9 11L7.1 11C7.471 11 7.707 11 7.854 11.146C8 11.293 8 11.528 8 11.9L8 12.1C8 12.472 8 12.707 7.854 12.854C7.707 13 7.471 13 7.1 13L6.9 13C6.529 13 6.293 13 6.146 12.854C6 12.707 6 12.472 6 12.1Z" fill="currentColor"/><path d="M11 11.9C11 11.528 11 11.293 11.146 11.146C11.293 11 11.528 11 11.9 11L12.1 11C12.472 11 12.707 11 12.854 11.146C13 11.293 13 11.528 13 11.9L13 12.1C13 12.472 13 12.707 12.854 12.854C12.707 13 12.472 13 12.1 13L11.9 13C11.528 13 11.293 13 11.146 12.854C11 12.707 11 12.472 11 12.1Z" fill="currentColor"/><path d="M16 11.9C16 11.528 16 11.293 16.146 11.146C16.293 11 16.529 11 16.9 11L17.1 11C17.471 11 17.707 11 17.854 11.146C18 11.293 18 11.528 18 11.9L18 12.1C18 12.472 18 12.707 17.854 12.854C17.707 13 17.471 13 17.1 13L16.9 13C16.529 13 16.293 13 16.146 12.854C16 12.707 16 12.472 16 12.1Z" fill="currentColor"/><path d="M6 15.9C6 15.528 6 15.293 6.146 15.146C6.293 15 6.529 15 6.9 15L7.1 15C7.471 15 7.707 15 7.854 15.146C8 15.293 8 15.528 8 15.9L8 16.1C8 16.471 8 16.707 7.854 16.854C7.707 17 7.471 17 7.1 17L6.9 17C6.529 17 6.293 17 6.146 16.854C6 16.707 6 16.471 6 16.1Z" fill="currentColor"/><path d="M11 15.9C11 15.528 11 15.293 11.146 15.146C11.293 15 11.528 15 11.9 15L12.1 15C12.472 15 12.707 15 12.854 15.146C13 15.293 13 15.528 13 15.9L13 16.1C13 16.471 13 16.707 12.854 16.854C12.707 17 12.472 17 12.1 17L11.9 17C11.528 17 11.293 17 11.146 16.854C11 16.707 11 16.471 11 16.1Z" fill="currentColor"/><path d="M16 15.9C16 15.528 16 15.293 16.146 15.146C16.293 15 16.529 15 16.9 15L17.1 15C17.471 15 17.707 15 17.854 15.146C18 15.293 18 15.528 18 15.9L18 16.1C18 16.471 18 16.707 17.854 16.854C17.707 17 17.471 17 17.1 17L16.9 17C16.529 17 16.293 17 16.146 16.854C16 16.707 16 16.471 16 16.1Z" fill="currentColor"/></symbol>
+  <symbol id="i-notebook" viewBox="0 0 24 24"><defs><mask id="i-notebook-l-m0" maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><path d="M9.223 15.877L11.309 7.286L24.213 -5.619L30.719 0.887L17.814 13.791Z" fill="#000"/></mask><mask id="i-notebook-l-m1" maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><path d="M9.223 15.877L11.309 7.286L24.213 -5.619L30.719 0.887L17.814 13.791Z" fill="#000"/></mask></defs><g mask="url(#i-notebook-l-m0)"><path d="M7 6.95C7 4.907 7 3.611 7.805 2.805C8.611 2 9.907 2 11.95 2L15.05 2C17.093 2 18.389 2 19.195 2.805C20 3.611 20 4.907 20 6.95L20 17.05C20 19.093 20 20.389 19.195 21.195C18.389 22 17.093 22 15.05 22L11.95 22C9.907 22 8.611 22 7.805 21.195C7 20.389 7 19.093 7 17.05Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g mask="url(#i-notebook-l-m1)"><path d="M4 6L7 6M4 12L7 12M4 18L7 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M15.017 12.194C13.545 12.795 12.878 13.067 12.456 12.644C12.033 12.222 12.305 11.555 12.906 10.083L13.253 9.231L16.789 5.695C16.789 5.695 17.351 5.132 18.097 5.132C18.842 5.132 19.405 5.695 19.405 5.695L19.405 5.695C19.405 5.695 19.968 6.258 19.968 7.003C19.968 7.749 19.405 8.311 19.405 8.311L15.869 11.847Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><path d="M3 6A3 3 0 1 1 9 6A3 3 0 1 1 3 6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 18A3 3 0 1 1 21 18A3 3 0 1 1 15 18Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 6H15.5A3 3 0 0 1 15.5 12H8.5A3 3 0 0 0 8.5 18H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><defs><mask id="i-users-l-m0" maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><path d="M4.9 7.75A3.5999999999999996 3.5999999999999996 0 1 1 12.1 7.75A3.5999999999999996 3.5999999999999996 0 1 1 4.9 7.75Z" fill="#000" stroke="#000" stroke-width="5.5" stroke-linejoin="round"/><path d="M2 18.913C2 16.752 3.752 15 5.913 15L11.087 15C13.248 15 15 16.752 15 18.913L15 18.913C15 19.513 14.513 20 13.913 20L3.087 20C2.487 20 2 19.513 2 18.913Z" fill="#000" stroke="#000" stroke-width="5.5" stroke-linejoin="round"/></mask><mask id="i-users-l-m1" maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><path d="M4.9 7.75A3.5999999999999996 3.5999999999999996 0 1 1 12.1 7.75A3.5999999999999996 3.5999999999999996 0 1 1 4.9 7.75Z" fill="#000" stroke="#000" stroke-width="5.5" stroke-linejoin="round"/><path d="M2 18.913C2 16.752 3.752 15 5.913 15L11.087 15C13.248 15 15 16.752 15 18.913L15 18.913C15 19.513 14.513 20 13.913 20L3.087 20C2.487 20 2 19.513 2 18.913Z" fill="#000" stroke="#000" stroke-width="5.5" stroke-linejoin="round"/></mask><mask id="i-users-l-m2" maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><path d="M2 18.913C2 16.752 3.752 15 5.913 15L11.087 15C13.248 15 15 16.752 15 18.913L15 18.913C15 19.513 14.513 20 13.913 20L3.087 20C2.487 20 2 19.513 2 18.913Z" fill="#000" stroke="#000" stroke-width="5.5" stroke-linejoin="round"/></mask></defs><g mask="url(#i-users-l-m0)"><path d="M14.25 7.25A3 3 0 1 1 20.25 7.25A3 3 0 1 1 14.25 7.25Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g mask="url(#i-users-l-m1)"><path d="M15 18.5C15 16.567 16.567 15 18.5 15L18.5 15C20.433 15 22 16.567 22 18.5L22 18.684C22 18.684 22 19.268 21.634 19.634C21.268 20 20.684 20 20.684 20L16.316 20C16.316 20 15.732 20 15.366 19.634C15 19.268 15 18.684 15 18.684Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g mask="url(#i-users-l-m2)"><path d="M4.9 7.75A3.5999999999999996 3.5999999999999996 0 1 1 12.1 7.75A3.5999999999999996 3.5999999999999996 0 1 1 4.9 7.75Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M2 18.913C2 16.752 3.752 15 5.913 15L11.087 15C13.248 15 15 16.752 15 18.913L15 18.913C15 19.513 14.513 20 13.913 20L3.087 20C2.487 20 2 19.513 2 18.913Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.191 5.218C9.063 5.271 8.933 5.146 8.981 5.016L9.716 3.034C9.819 2.758 9.954 2.394 10.237 2.197C10.52 2 10.909 2 11.203 2L12.797 2C13.091 2 13.48 2 13.763 2.197C14.046 2.394 14.181 2.758 14.284 3.034L15.019 5.016C15.067 5.146 14.937 5.271 14.809 5.218L14.809 5.218C14.681 5.165 14.678 4.985 14.804 4.927L16.725 4.045C16.992 3.923 17.346 3.761 17.685 3.822C18.025 3.883 18.3 4.157 18.507 4.365L19.635 5.493C19.843 5.7 20.117 5.975 20.178 6.315C20.239 6.654 20.077 7.008 19.955 7.275L19.073 9.196C19.015 9.322 18.835 9.319 18.782 9.191L18.782 9.191C18.729 9.063 18.854 8.933 18.984 8.981L20.966 9.716C21.242 9.819 21.606 9.954 21.803 10.237C22 10.52 22 10.909 22 11.203L22 12.797C22 13.091 22 13.48 21.803 13.763C21.606 14.046 21.242 14.181 20.966 14.284L18.984 15.019C18.854 15.067 18.729 14.937 18.782 14.809L18.782 14.809C18.835 14.681 19.015 14.678 19.073 14.804L19.955 16.725C20.077 16.992 20.239 17.346 20.178 17.685C20.117 18.025 19.843 18.3 19.635 18.507L18.507 19.635C18.3 19.843 18.025 20.117 17.685 20.178C17.346 20.239 16.992 20.077 16.725 19.955L14.804 19.073C14.678 19.015 14.681 18.835 14.809 18.782L14.809 18.782C14.937 18.729 15.067 18.854 15.019 18.984L14.284 20.966C14.181 21.242 14.046 21.606 13.763 21.803C13.48 22 13.091 22 12.797 22L11.203 22C10.909 22 10.52 22 10.237 21.803C9.954 21.606 9.819 21.242 9.716 20.966L8.981 18.984C8.933 18.854 9.063 18.729 9.191 18.782L9.191 18.782C9.319 18.835 9.322 19.015 9.196 19.073L7.275 19.955C7.008 20.077 6.654 20.239 6.315 20.178C5.975 20.117 5.7 19.843 5.493 19.635L4.365 18.507C4.157 18.3 3.883 18.025 3.822 17.685C3.761 17.346 3.923 16.992 4.045 16.725L4.927 14.804C4.985 14.678 5.165 14.681 5.218 14.809L5.218 14.809C5.271 14.937 5.146 15.067 5.016 15.019L3.034 14.284C2.758 14.181 2.394 14.046 2.197 13.763C2 13.48 2 13.091 2 12.797L2 11.203C2 10.909 2 10.52 2.197 10.237C2.394 9.954 2.758 9.819 3.034 9.716L5.016 8.981C5.146 8.933 5.271 9.063 5.218 9.191L5.218 9.191C5.165 9.319 4.985 9.322 4.927 9.196L4.045 7.275C3.923 7.008 3.761 6.654 3.822 6.315C3.883 5.975 4.157 5.7 4.365 5.493L5.493 4.365C5.7 4.157 5.975 3.883 6.315 3.822C6.654 3.761 7.008 3.923 7.275 4.045L9.196 4.927C9.322 4.985 9.319 5.165 9.191 5.218Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.125 12A2.875 2.875 0 1 1 14.875 12A2.875 2.875 0 1 1 9.125 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M3.3 12L19.3 12M11.8 4.5L19.3 12L11.8 19.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20.7 12L4.7 12M12.2 19.5L4.7 12L12.2 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M8 20L16 12L8 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M4 8L12 16L20 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M3 12L21 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 3L12 21M3 12L21 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><path d="M2 12A10 10 0 1 1 22 12A10 10 0 1 1 2 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 12A5 5 0 1 1 17 12A5 5 0 1 1 7 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.08 12A1.92 1.92 0 1 1 13.92 12A1.92 1.92 0 1 1 10.08 12Z" fill="currentColor"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M2 12A10 10 0 1 1 22 12A10 10 0 1 1 2 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12L12 6.25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12L16.5 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><defs><mask id="i-eye-off-l-m0" maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><path d="M4.119 2.881L21.119 19.881" fill="none" stroke="#000" stroke-width="3.75" stroke-linecap="round"/></mask><mask id="i-eye-off-l-m1" maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><path d="M4.119 2.881L21.119 19.881" fill="none" stroke="#000" stroke-width="3.75" stroke-linecap="round"/></mask></defs><g mask="url(#i-eye-off-l-m0)"><path d="M2 12A10.522 10.522 0 0 1 22 12A10.522 10.522 0 0 1 2 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g mask="url(#i-eye-off-l-m1)"><path d="M13.591 13.591A2.25 2.25 0 0 1 10.409 10.409" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M4.207 4.207L19.793 19.793" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M7.25 12A4.75 4.75 0 1 1 16.75 12A4.75 4.75 0 1 1 7.25 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.3 12L22 12M18.576 18.576L19.071 19.071M12 21.3L12 22M5.424 18.576L4.929 19.071M2.7 12L2 12M5.424 5.424L4.929 4.929M12 2.7L12 2M18.576 5.424L19.071 4.929" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M4 5.25L4 5.25C4 3.455 5.455 2 7.25 2L16.75 2C17.612 2 18.439 2.342 19.048 2.952C19.658 3.561 20 4.388 20 5.25L20 12A10.25 10.25 0 0 1 12 22A10.25 10.25 0 0 1 4 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><defs><mask id="i-sliders-l-m0" maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><path d="M13.5 6A3 3 0 1 1 19.5 6A3 3 0 1 1 13.5 6Z" fill="#000" stroke="#000" stroke-width="5.5" stroke-linejoin="round"/><path d="M4.5 18A3 3 0 1 1 10.5 18A3 3 0 1 1 4.5 18Z" fill="#000" stroke="#000" stroke-width="5.5" stroke-linejoin="round"/></mask><mask id="i-sliders-l-m1" maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><path d="M13.5 6A3 3 0 1 1 19.5 6A3 3 0 1 1 13.5 6Z" fill="#000" stroke="#000" stroke-width="5.5" stroke-linejoin="round"/><path d="M4.5 18A3 3 0 1 1 10.5 18A3 3 0 1 1 4.5 18Z" fill="#000" stroke="#000" stroke-width="5.5" stroke-linejoin="round"/></mask><mask id="i-sliders-l-m2" maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><path d="M4.5 18A3 3 0 1 1 10.5 18A3 3 0 1 1 4.5 18Z" fill="#000" stroke="#000" stroke-width="5.5" stroke-linejoin="round"/></mask></defs><g mask="url(#i-sliders-l-m0)"><path d="M3 6L21 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g mask="url(#i-sliders-l-m1)"><path d="M3 18L21 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g mask="url(#i-sliders-l-m2)"><path d="M13.5 6A3 3 0 1 1 19.5 6A3 3 0 1 1 13.5 6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M4.5 18A3 3 0 1 1 10.5 18A3 3 0 1 1 4.5 18Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M4 5.5C4 4.85 4 4.025 4.513 3.513C5.025 3 5.85 3 6.5 3L6.5 3C7.15 3 7.975 3 8.487 3.513C9 4.025 9 4.85 9 5.5L9 18.5C9 19.15 9 19.975 8.487 20.487C7.975 21 7.15 21 6.5 21L6.5 21C5.85 21 5.025 21 4.513 20.487C4 19.975 4 19.15 4 18.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 5.5C15 4.85 15 4.025 15.513 3.513C16.025 3 16.85 3 17.5 3L17.5 3C18.15 3 18.975 3 19.487 3.513C20 4.025 20 4.85 20 5.5L20 18.5C20 19.15 20 19.975 19.487 20.487C18.975 21 18.15 21 17.5 21L17.5 21C16.85 21 16.025 21 15.513 20.487C15 19.975 15 19.15 15 18.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 9.331C5 5.686 5 3.795 6.405 3.007C7.811 2.219 9.424 3.206 12.533 5.108L16.897 7.777C19.746 9.52 21.28 10.458 21.28 12C21.28 13.542 19.746 14.48 16.897 16.223L12.533 18.892C9.424 20.794 7.811 21.781 6.405 20.993C5 20.205 5 18.314 5 14.669Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path d="M4 8.95C4 6.907 4 5.611 4.805 4.805C5.611 4 6.907 4 8.95 4L15.05 4C17.093 4 18.389 4 19.195 4.805C20 5.611 20 6.907 20 8.95L20 15.05C20 17.093 20 18.389 19.195 19.195C18.389 20 17.093 20 15.05 20L8.95 20C6.907 20 5.611 20 4.805 19.195C4 18.389 4 17.093 4 15.05Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M2.991 11.784L9.316 18.11L20.991 5.29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4L20 20M20 4L4 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><path d="M2 12A10 10 0 1 1 22 12A10 10 0 1 1 2 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2A4.95 10 0 0 0 12 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2A4.95 10 0 0 1 12 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.25 12L21.75 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M2.5 11A8.5 8.5 0 1 1 19.5 11A8.5 8.5 0 1 1 2.5 11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.01 17.01L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M12 21.9L6.092 15.245A7.9 7.9 0 1 1 17.908 15.245Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.15 10A3.8499999999999996 3.8499999999999996 0 1 1 15.85 10A3.8499999999999996 3.8499999999999996 0 1 1 8.15 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M3.758 20C2.888 20 2.399 20 2.16 19.651C1.922 19.303 2.1 18.847 2.416 18.036L6.779 6.86C7.489 5.04 7.824 4.181 8.595 4.138C9.365 4.095 9.794 4.911 10.703 6.64L12.466 9.994C12.728 10.492 12.873 10.768 13.141 10.795C13.408 10.821 13.605 10.579 13.96 10.143L14.368 9.642C15.289 8.51 15.785 7.901 16.452 7.992C17.119 8.082 17.434 8.801 18.021 10.138L21.464 17.981C21.83 18.815 22.032 19.275 21.795 19.637C21.558 20 21.055 20 20.145 20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 3L4 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 3H21A5.781 5.781 0 0 0 21 14H4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><path d="M16.226 2.937A10 10 0 1 1 7.774 2.937" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2.25L12 5.25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12L7.757 7.757" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M5.5 15.5A6.5 6.5 0 0 0 18.5 15.5A16.857 16.857 0 0 0 12 2.2A16.857 16.857 0 0 0 5.5 15.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 16A2 2 0 0 0 14 16A5.623 5.623 0 0 0 12 11.7A5.623 5.623 0 0 0 10 16Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.344 7.244C9.986 5.021 10.223 4.2 10.9 4.2C11.577 4.2 11.814 5.021 12.456 7.244L13.282 10.103C13.339 10.3 13.379 10.439 13.47 10.53C13.561 10.621 13.7 10.661 13.897 10.718L16.756 11.544C18.979 12.186 19.8 12.423 19.8 13.1C19.8 13.777 18.979 14.014 16.756 14.656L13.897 15.482C13.7 15.539 13.561 15.579 13.47 15.67C13.379 15.761 13.339 15.9 13.282 16.097L12.456 18.956C11.814 21.179 11.577 22 10.9 22C10.223 22 9.986 21.179 9.344 18.956L8.518 16.097C8.461 15.9 8.421 15.761 8.33 15.67C8.239 15.579 8.1 15.539 7.903 15.482L5.044 14.656C2.821 14.014 2 13.777 2 13.1C2 12.423 2.821 12.186 5.044 11.544L7.903 10.718C8.1 10.661 8.239 10.621 8.33 10.53C8.421 10.439 8.461 10.3 8.518 10.103Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.098 2.104C19.347 1.307 19.442 1 19.7 1C19.958 1 20.053 1.307 20.302 2.104L20.624 3.139C20.647 3.214 20.663 3.267 20.698 3.302C20.733 3.337 20.786 3.353 20.861 3.376L21.896 3.698C22.693 3.947 23 4.042 23 4.3C23 4.558 22.693 4.653 21.896 4.902L20.861 5.224C20.786 5.247 20.733 5.263 20.698 5.298C20.663 5.333 20.647 5.386 20.624 5.461L20.302 6.496C20.053 7.293 19.958 7.6 19.7 7.6C19.442 7.6 19.347 7.293 19.098 6.496L18.776 5.461C18.753 5.386 18.737 5.333 18.702 5.298C18.667 5.263 18.614 5.247 18.539 5.224L17.504 4.902C16.707 4.653 16.4 4.558 16.4 4.3C16.4 4.042 16.707 3.947 17.504 3.698L18.539 3.376C18.614 3.353 18.667 3.337 18.702 3.302C18.737 3.267 18.753 3.214 18.776 3.139Z" fill="currentColor"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 10C5 6.134 8.134 3 12 3L12 3C15.866 3 19 6.134 19 10L19 16L5 16Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 16L21 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 19.6C10 19.529 10 19.293 10.146 19.146C10.293 19 10.528 19 10.6 19L13.4 19C13.472 19 13.707 19 13.854 19.146C14 19.293 14 19.529 14 19.6L14 20C14 21.105 13.105 22 12 22L12 22C10.895 22 10 21.105 10 20Z" fill="currentColor"/></symbol>
+  <symbol id="i-circle-check" viewBox="0 0 24 24"><path d="M2 12A10 10 0 1 1 22 12A10 10 0 1 1 2 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.2 12.4L10.57 15.77L16.79 8.94" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cloud-rain" viewBox="0 0 24 24"><path d="M15.896 13H9.857A5.429 5.429 0 1 1 15.053 6H15.896A3.5 3.5 0 0 1 15.896 13Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 17.5L6.5 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 17.5L11 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 17.5L15.5 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 7H11A2 2 0 1 0 9 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12H18.25A2.75 2.75 0 1 0 15.5 9.25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 17H15A2 2 0 1 1 13 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M9 5C9 3.343 10.343 2 12 2L12 2C13.657 2 15 3.343 15 5L15 11C15 12.657 13.657 14 12 14L12 14C10.343 14 9 12.657 9 11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 11A7.5 7.5 0 0 1 4.5 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 18.5L12 22M9 22L15 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M8 9V6A4 4 0 0 1 16 6V9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 14.85C4 12.435 4 10.904 4.952 9.952C5.904 9 7.435 9 9.85 9L14.15 9C16.565 9 18.096 9 19.048 9.952C20 10.904 20 12.435 20 14.85L20 16.15C20 18.565 20 20.096 19.048 21.048C18.096 22 16.565 22 14.15 22L9.85 22C7.435 22 5.904 22 4.952 21.048C4 20.096 4 18.565 4 16.15Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 13.9L12 17.175" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-backpack" viewBox="0 0 24 24"><path d="M9 7L9 4C9 3.47 9.211 2.961 9.586 2.586C9.961 2.211 10.47 2 11 2L13 2C13.53 2 14.039 2.211 14.414 2.586C14.789 2.961 15 3.47 15 4L15 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15C4 11.757 4 9.636 5.318 8.318C6.636 7 8.757 7 12 7L12 7C15.243 7 17.364 7 18.682 8.318C20 9.636 20 11.757 20 15L20 16.6C20 18.829 20 20.243 19.121 21.121C18.243 22 16.829 22 14.6 22L9.4 22C7.171 22 5.757 22 4.879 21.121C4 20.243 4 18.829 4 16.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12L15 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 22L8 18.5C8 17.837 8.263 17.201 8.732 16.732C9.201 16.263 9.837 16 10.5 16L13.5 16C14.163 16 14.799 16.263 15.268 16.732C15.737 17.201 16 17.837 16 18.5L16 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 9.9C4 9.528 4 9.293 4.146 9.146C4.293 9 4.529 9 4.9 9L15.1 9C15.472 9 15.707 9 15.854 9.146C16 9.293 16 9.528 16 9.9L16 11.6C16 13.829 16 15.243 15.121 16.121C14.243 17 12.829 17 10.6 17L9.4 17C7.171 17 5.757 17 4.879 16.121C4 15.243 4 13.829 4 11.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 10L18 10C19.657 10 21 11.343 21 13L21 13C21 14.657 19.657 16 18 16L16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 21L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 3L8 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 3L12 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-book-open" viewBox="0 0 24 24"><defs><mask id="i-book-open-l-m0" maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/></mask><mask id="i-book-open-l-m1" maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/></mask><mask id="i-book-open-l-m2" maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/></mask></defs><g mask="url(#i-book-open-l-m0)"><path d="M12 8A3 3 0 0 1 15 5L20.25 5C20.714 5 21.159 5.184 21.487 5.513C21.816 5.841 22 6.286 22 6.75L22 16.25C22 16.714 21.816 17.159 21.487 17.487C21.159 17.816 20.714 18 20.25 18L15 18A3 3 0 0 0 12 21A3 3 0 0 0 9 18L3.75 18C3.286 18 2.841 17.816 2.513 17.487C2.184 17.159 2 16.714 2 16.25L2 6.75C2 6.286 2.184 5.841 2.513 5.513C2.841 5.184 3.286 5 3.75 5L9 5A3 3 0 0 1 12 8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g mask="url(#i-book-open-l-m1)"><path d="M12 8L12 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g mask="url(#i-book-open-l-m2)"></g></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M9.511 4.745C10.539 2.981 11.08 2.051 12 2.051C12.92 2.051 13.461 2.981 14.489 4.745L15.464 6.42C15.613 6.675 15.719 6.858 15.873 6.97C16.026 7.081 16.233 7.126 16.521 7.188L18.416 7.599C20.411 8.031 21.463 8.258 21.747 9.133C22.031 10.008 21.314 10.81 19.954 12.332L18.663 13.778C18.466 13.998 18.325 14.156 18.266 14.336C18.208 14.516 18.229 14.727 18.259 15.02L18.454 16.949C18.66 18.98 18.768 20.051 18.024 20.591C17.28 21.132 16.295 20.698 14.427 19.875L12.653 19.093C12.384 18.974 12.19 18.889 12 18.889C11.81 18.889 11.616 18.974 11.347 19.093L9.573 19.875C7.705 20.698 6.72 21.132 5.976 20.591C5.232 20.051 5.34 18.98 5.546 16.949L5.741 15.02C5.771 14.727 5.792 14.516 5.734 14.336C5.675 14.156 5.534 13.998 5.337 13.778L4.046 12.332C2.686 10.81 1.969 10.008 2.253 9.133C2.537 8.258 3.589 8.031 5.584 7.599L7.479 7.188C7.767 7.126 7.974 7.081 8.127 6.97C8.281 6.858 8.387 6.675 8.536 6.42Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 4H5.5A2.5 2.5 0 0 0 5.5 9H6.804M18 4H18.5A2.5 2.5 0 0 1 18.5 9H17.196" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 13L12 21M7 21L17 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 4C6 3.793 6 3.439 6.22 3.22C6.439 3 6.793 3 7 3L17 3C17.207 3 17.561 3 17.78 3.22C18 3.439 18 3.793 18 4L18 6C18 9.314 15.314 12 12 12L12 12C8.686 12 6 9.314 6 6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><path d="M8.086 14.803L6.5 22L12 20L17.5 22L15.914 14.803" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 9A7 7 0 1 1 19 9A7 7 0 1 1 5 9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+
+<header class="topbar">
+  <div class="brand"><b>FocusTrail.</b><span>B3 · Direction Demo v5</span></div>
+  <div class="ctrl">
+    <label>Theme</label>
+    <div class="seg" id="segTheme" role="group" aria-label="主题">
+      <button type="button" data-theme-set="light" aria-pressed="true">浅色素纸</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">深色山夜</button>
+    </div>
+  </div>
+  <div class="ctrl">
+    <label>Lang</label>
+    <div class="seg" id="segLang" role="group" aria-label="语言">
+      <button type="button" data-lang-set="zh" aria-pressed="true">中文</button>
+      <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang-set="ja" aria-pressed="false">日本語</button>
+      <button type="button" data-lang-set="zh_Hant" aria-pressed="false">繁體</button>
+    </div>
+  </div>
+  <div class="ctrl">
+    <label>Latin</label>
+    <div class="seg" id="segFont" role="group" aria-label="UI 拉丁字体">
+      <button type="button" data-font-set="allo" aria-pressed="true">Allo</button>
+      <button type="button" data-font-set="figtree" aria-pressed="false">Figtree</button>
+      <button type="button" data-font-set="jakarta" aria-pressed="false">Jakarta</button>
+    </div>
+  </div>
+  <div class="ctrl">
+    <label>Text</label>
+    <div class="seg" id="segScale" role="group" aria-label="文本缩放">
+      <button type="button" data-scale-set="100" aria-pressed="true">100%</button>
+      <button type="button" data-scale-set="200" aria-pressed="false">200%</button>
+    </div>
+  </div>
+  <div class="ctrl">
+    <button type="button" class="toggle" id="btnReduceTransparency" aria-pressed="false"><span class="dot"></span>减弱透明度</button>
+    <button type="button" class="toggle" id="btnReduceMotion" aria-pressed="false"><span class="dot"></span>减弱动效</button>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div>
+      <div class="kicker">FocusTrail · B3 v5 · Allo Numeric + 白框摄影 + Kubai + Motion · docs/design.md v1.0 frozen</div>
+      <h1>极简骨架 · 清透材质 · 活泼细节</h1>
+      <p>首页手机可直接体验：底栏切换、设置与专注页转场、按钮按压、暂停与混音 Sheet。文案取自现有 ARB 与路线数据；规范以 <code>docs/design.md</code> 为准。</p>
+    </div>
+    <div class="chips">
+      <span class="chip">拉丁字体 <b>Allo</b></span>
+      <span class="chip">图标 <b>Kubai Line</b></span>
+      <span class="chip">玻璃 <b>≤2 层</b></span>
+      <span class="chip">触控 <b>≥44dp</b></span>
+      <span class="chip">字阶 <b>7 级 · 最小 11</b></span>
+    </div>
+  </section>
+
+  <section class="phones" aria-label="三个代表屏">
+    <!-- ============ HOME (interactive) ============ -->
+    <div class="phone-col">
+      <div class="phone-label"><span>01</span> 首页 · 可交互 <button type="button" class="label-action" data-action="reset-flow">重置</button></div>
+      <div class="phone" id="phone-home">
+        <div class="statusbar">
+          <span>09:41</span><span class="island"></span>
+          <span class="right"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span>
+        </div>
+        <div class="screen home-shell">
+          <div class="tab-stage">
+
+            <!-- HOME -->
+            <section class="tab-panel active" data-panel="home" aria-label="home">
+              <header class="home-brand">
+                <div class="wordmark">FocusTrail.</div>
+                <div class="brand-actions">
+                  <button type="button" class="icon-btn outline" data-i18n-aria="homePartySemantics" aria-label="结伴徒步，发起组队"><svg class="ic"><use href="#i-users"/></svg></button>
+                  <button type="button" class="icon-btn outline" data-action="open-settings" data-i18n-aria="homeOpenSettings" aria-label="打开设置"><svg class="ic"><use href="#i-settings"/></svg></button>
+                </div>
+              </header>
+
+              <section class="card today-card" aria-label="today focus">
+                <div class="today-row">
+                  <div class="today-main">
+                    <span class="today-label" data-i18n="homeTodayFocus"></span>
+                    <span class="today-num num-heavy">25</span>
+                    <span class="today-goal" data-i18n="homeGoalMinutes" data-goal="60"></span>
+                  </div>
+                  <div class="today-streak"><svg class="ic"><use href="#i-flame"/></svg><span data-i18n="homeStreakDays" data-days="5"></span></div>
+                </div>
+                <div class="trail-track"><div class="trail-fill" style="width:41.7%"></div><div class="trail-dot" style="left:41.7%"></div></div>
+                <div class="today-foot">
+                  <span class="num" data-role="today-pct">41.7%</span>
+                  <button type="button" class="text-link" data-tab="schedule"><span data-i18n="homeViewSchedule"></span><svg class="ic"><use href="#i-chevron-right"/></svg></button>
+                </div>
+              </section>
+
+              <button type="button" class="card trek-card" data-action="open-focus" aria-label="current trek">
+                <img class="trek-thumb" src="../focustrail_flutter/assets/images/route_cover_wugongshan-classic.jpg" alt="" />
+                <div class="trek-info">
+                  <div class="trek-region" data-i18n="homeCurrentTrek" data-region-route="wugong"></div>
+                  <div class="trek-name" data-route="wugong" data-field="name"></div>
+                </div>
+                <div class="trek-side">
+                  <div class="trek-pct">37.8%</div>
+                  <div class="trek-bar"><i></i></div>
+                </div>
+                <svg class="ic trek-go"><use href="#i-chevron-right"/></svg>
+              </button>
+
+              <div class="start-cta">
+                <button type="button" class="pill-btn primary cta" data-action="open-focus">
+                  <span data-i18n="homeStartJourney"></span>
+                  <svg class="ic"><use href="#i-arrow-right"/></svg>
+                </button>
+              </div>
+
+              <section class="home-section">
+                <div class="section-head">
+                  <div class="t-title" data-i18n="homeSeasonal"></div>
+                  <button type="button" class="text-link" data-tab="explore"><span data-i18n="homeAllMore"></span><svg class="ic"><use href="#i-chevron-right"/></svg></button>
+                </div>
+                <article class="season-card">
+                  <img src="../focustrail_flutter/assets/images/route_alpine_snow_1795256401267.jpg" alt="" />
+                  <div class="season-content">
+                    <div class="season-kicker" data-i18n="homeSeason1Season"></div>
+                    <div class="season-title" data-i18n="homeSeason1Title"></div>
+                    <div class="season-tags">
+                      <span class="season-tag" data-i18n="homeMoodCloudSea"></span>
+                      <span class="season-tag" data-i18n="homeMoodSnowline"></span>
+                    </div>
+                  </div>
+                </article>
+              </section>
+
+              <section class="home-section">
+                <div class="section-head">
+                  <div class="t-title" data-i18n="homeEditorsPicks"></div>
+                  <button type="button" class="text-link" data-tab="explore"><span data-i18n="homeAllMore"></span><svg class="ic"><use href="#i-chevron-right"/></svg></button>
+                </div>
+                <div class="editor-grid">
+                  <article class="route-card">
+                    <img src="../focustrail_flutter/assets/images/route_cover_fuji-yoshida.jpg" alt="" />
+                    <div class="route-meta">
+                      <div class="route-region" data-route="fuji" data-field="region"></div>
+                      <div class="route-name" data-route="fuji" data-field="name"></div>
+                      <span class="route-pill" data-i18n="homeDifficultyShort" data-difficulty="5"></span>
+                    </div>
+                  </article>
+                  <article class="route-card">
+                    <img src="../focustrail_flutter/assets/images/route_cover_tour-du-mont-blanc.jpg" alt="" />
+                    <div class="route-meta">
+                      <div class="route-region" data-route="tmb" data-field="region"></div>
+                      <div class="route-name" data-route="tmb" data-field="name"></div>
+                      <span class="route-pill" data-i18n="homeDifficultyShort" data-difficulty="4"></span>
+                    </div>
+                  </article>
+                </div>
+              </section>
+            </section>
+
+            <!-- EXPLORE -->
+            <section class="tab-panel" data-panel="explore" aria-label="explore">
+              <div class="panel-head-row">
+                <div class="t-headline" data-i18n="tabExplore"></div>
+                <button type="button" class="icon-btn outline" data-i18n-aria="exploreFilter" aria-label="筛选"><svg class="ic"><use href="#i-sliders"/></svg></button>
+              </div>
+              <label class="search-pill">
+                <svg class="ic"><use href="#i-search"/></svg>
+                <input type="search" data-i18n-placeholder="exploreSearchHint" data-i18n-aria="exploreSearchHint" placeholder="搜索路线、山脉或地区..." />
+              </label>
+              <div class="chip-row" role="group" aria-label="region">
+                <button type="button" class="filter-chip selected" data-chip="all" aria-pressed="true" data-i18n="exploreRegionAll"></button>
+                <button type="button" class="filter-chip" data-chip="cn" aria-pressed="false" data-i18n="exploreRegionChina"></button>
+                <button type="button" class="filter-chip" data-chip="intl" aria-pressed="false" data-i18n="exploreRegionIntl"></button>
+              </div>
+              <div class="explore-map" aria-hidden="true">
+                <svg class="map-lines" viewBox="0 0 398 164" preserveAspectRatio="none">
+                  <g fill="none" stroke="var(--hairline-strong)" stroke-width="1">
+                    <path d="M-20 36 C 60 10, 110 62, 190 34 S 330 8, 420 40"/>
+                    <path d="M-20 58 C 66 30, 116 84, 196 56 S 336 30, 420 62"/>
+                    <path d="M-20 124 C 70 96, 130 144, 214 116 S 350 92, 420 126"/>
+                    <path d="M-20 146 C 76 118, 136 160, 220 134 S 356 112, 420 148"/>
+                  </g>
+                  <path d="M 58 126 C 106 108, 112 74, 166 78 S 238 102, 282 64 S 326 48, 344 40" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>
+                  <circle cx="58" cy="126" r="4.5" fill="var(--ink)"/>
+                  <circle cx="344" cy="40" r="4.5" fill="var(--warning)"/>
+                </svg>
+                <span class="map-pin alt" style="left:344px;top:40px"><svg class="ic"><use href="#i-mountain"/></svg></span>
+                <div class="map-caption"><span data-route="wugong" data-field="name"></span><span class="num">37.8%</span></div>
+              </div>
+              <div class="section-head" style="margin-top:18px">
+                <div class="t-title" data-i18n="exploreNearbyRoutes"></div>
+              </div>
+              <div class="route-list">
+                <button type="button" class="card route-row" data-action="open-focus">
+                  <img src="../focustrail_flutter/assets/images/route_cover_fuji-yoshida.jpg" alt="" />
+                  <div class="route-row-info">
+                    <div class="route-region" data-route="fuji" data-field="region"></div>
+                    <div class="route-name" data-route="fuji" data-field="name"></div>
+                    <span class="route-pill" data-i18n="homeDifficultyShort" data-difficulty="5"></span>
+                  </div>
+                  <svg class="ic"><use href="#i-chevron-right"/></svg>
+                </button>
+                <button type="button" class="card route-row" data-action="open-focus">
+                  <img src="../focustrail_flutter/assets/images/route_cover_tour-du-mont-blanc.jpg" alt="" />
+                  <div class="route-row-info">
+                    <div class="route-region" data-route="tmb" data-field="region"></div>
+                    <div class="route-name" data-route="tmb" data-field="name"></div>
+                    <span class="route-pill" data-i18n="homeDifficultyShort" data-difficulty="4"></span>
+                  </div>
+                  <svg class="ic"><use href="#i-chevron-right"/></svg>
+                </button>
+              </div>
+            </section>
+
+            <!-- SCHEDULE -->
+            <section class="tab-panel" data-panel="schedule" aria-label="schedule">
+              <div class="panel-head-row">
+                <div class="t-headline" data-i18n="tabSchedule"></div>
+                <button type="button" class="icon-btn outline" data-action="new-schedule" data-i18n-aria="scheduleNew" aria-label="新建日程"><svg class="ic"><use href="#i-plus"/></svg></button>
+              </div>
+              <div class="week-strip" role="group" aria-label="week">
+                <button type="button" class="day-pill" data-day="mon" aria-pressed="false"><span class="day-name" data-i18n="scheduleWeekdayMon"></span><span class="day-num">28</span></button>
+                <button type="button" class="day-pill" data-day="tue" aria-pressed="false"><span class="day-name" data-i18n="scheduleWeekdayTue"></span><span class="day-num">29</span></button>
+                <button type="button" class="day-pill" data-day="wed" aria-pressed="false"><span class="day-name" data-i18n="scheduleWeekdayWed"></span><span class="day-num">30</span></button>
+                <button type="button" class="day-pill" data-day="thu" aria-pressed="false"><span class="day-name" data-i18n="scheduleWeekdayThu"></span><span class="day-num">31</span></button>
+                <button type="button" class="day-pill selected" data-day="fri" aria-pressed="true"><span class="day-name" data-i18n="scheduleWeekdayFri"></span><span class="day-num">1</span></button>
+                <button type="button" class="day-pill" data-day="sat" aria-pressed="false"><span class="day-name" data-i18n="scheduleWeekdaySat"></span><span class="day-num">2</span></button>
+                <button type="button" class="day-pill" data-day="sun" aria-pressed="false"><span class="day-name" data-i18n="scheduleWeekdaySun"></span><span class="day-num">3</span></button>
+              </div>
+              <div class="sched-card card">
+                <div class="sched-time"><span class="num">08:00</span><span class="sched-dur" data-i18n="focusSessionDurationMinutes" data-minutes="25"></span></div>
+                <div class="sched-info">
+                  <div class="sched-title" data-i18n="focusSessionDefaultTag"></div>
+                  <div class="sched-route" data-route="wugong" data-field="name"></div>
+                </div>
+                <button type="button" class="check-btn" data-check aria-pressed="false" data-i18n-aria="scheduleMarkDone" aria-label="标记完成"><svg class="ic"><use href="#i-check"/></svg></button>
+              </div>
+              <div class="sched-card card">
+                <div class="sched-time"><span class="num">09:00</span><span class="sched-dur" data-i18n="focusSessionDurationMinutes" data-minutes="50"></span></div>
+                <div class="sched-info">
+                  <div class="sched-title" data-i18n="schedSampleRead"></div>
+                  <div class="sched-route" data-route="fuji" data-field="name"></div>
+                </div>
+                <button type="button" class="check-btn" data-check aria-pressed="false" data-i18n-aria="scheduleMarkDone" aria-label="标记完成"><svg class="ic"><use href="#i-check"/></svg></button>
+              </div>
+              <button type="button" class="pill-btn outline sched-new" data-action="new-schedule">
+                <svg class="ic" style="width:18px;height:18px"><use href="#i-plus"/></svg>
+                <span data-i18n="scheduleNew"></span>
+              </button>
+            </section>
+
+            <!-- JOURNAL -->
+            <section class="tab-panel" data-panel="journal" aria-label="journal">
+              <div class="panel-head-row">
+                <div class="t-headline" data-i18n="tabJournal"></div>
+                <button type="button" class="icon-btn outline" data-action="new-journal" data-i18n-aria="journalNew" aria-label="写一篇"><svg class="ic"><use href="#i-notebook"/></svg></button>
+              </div>
+              <article class="journal-feature">
+                <img src="../focustrail_flutter/assets/images/route_cover_wugongshan-classic.jpg" alt="" />
+                <div class="journal-feature-body">
+                  <div class="journal-meta"><span class="num">2027.01.01</span><span data-route="wugong" data-field="name"></span></div>
+                  <div class="t-title" data-i18n="journalSampleTitle1"></div>
+                </div>
+              </article>
+              <article class="card journal-row">
+                <img src="../focustrail_flutter/assets/images/route_cover_fuji-yoshida.jpg" alt="" />
+                <div class="journal-row-info">
+                  <div class="journal-meta"><span class="num">2026.12.28</span><span data-route="fuji" data-field="name"></span></div>
+                  <div class="journal-row-title" data-i18n="homeMoodCloudSea"></div>
+                </div>
+              </article>
+            </section>
+
+            <!-- ARCHIVE -->
+            <section class="tab-panel" data-panel="archive" aria-label="archive">
+              <div class="panel-head-row">
+                <div class="t-headline" data-i18n="tabArchive"></div>
+              </div>
+              <div class="stat-grid">
+                <div class="card stat-card"><div class="stat-val">126.4<span class="stat-unit">km</span></div><div class="stat-label" data-i18n="homeTotalMileage"></div></div>
+                <div class="card stat-card"><div class="stat-val">8</div><div class="stat-label" data-i18n="homeFinishedJourneys"></div></div>
+                <div class="card stat-card"><div class="stat-val">42</div><div class="stat-label" data-i18n="archiveSessionCount"></div></div>
+              </div>
+              <section class="home-section">
+                <div class="section-head"><div class="t-title" data-i18n="archiveHeatmapTitle"></div></div>
+                <div class="card heatmap-card">
+                  <div class="heatmap" aria-hidden="true">
+                    <i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l4"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i></i><i class="l1"></i><i class="l2"></i><i class="l4"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i>
+                    <i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l4"></i><i class="l3"></i><i class="l2"></i><i class="l4"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l4"></i><i class="l3"></i><i class="l2"></i>
+                  </div>
+                </div>
+              </section>
+              <section class="home-section">
+                <div class="section-head"><div class="t-title" data-i18n="archiveRecentRoutes"></div></div>
+                <div class="card archive-route">
+                  <img src="../focustrail_flutter/assets/images/route_cover_wugongshan-classic.jpg" alt="" />
+                  <div class="archive-route-info">
+                    <div class="archive-route-name" data-route="wugong" data-field="name"></div>
+                    <div class="archive-route-meta" data-route="wugong" data-field="region"></div>
+                  </div>
+                  <div class="archive-route-pct">37.8%</div>
+                </div>
+                <div class="card archive-route">
+                  <img src="../focustrail_flutter/assets/images/route_cover_fuji-yoshida.jpg" alt="" />
+                  <div class="archive-route-info">
+                    <div class="archive-route-name" data-route="fuji" data-field="name"></div>
+                    <div class="archive-route-meta" data-route="fuji" data-field="region"></div>
+                  </div>
+                  <div class="archive-route-pct">64.0%</div>
+                </div>
+              </section>
+            </section>
+          </div>
+
+          <nav class="bottom-nav glass-regular" aria-label="主导航">
+            <div class="nav-capsule" aria-hidden="true"></div>
+            <button type="button" class="nav-item active" data-tab="home" aria-current="page"><svg class="ic"><use href="#i-compass"/></svg><span class="nav-label" data-i18n="tabHome"></span></button>
+            <button type="button" class="nav-item" data-tab="explore"><svg class="ic"><use href="#i-telescope"/></svg><span class="nav-label" data-i18n="tabExplore"></span></button>
+            <button type="button" class="nav-item" data-tab="schedule"><svg class="ic"><use href="#i-calendar"/></svg><span class="nav-label" data-i18n="tabSchedule"></span></button>
+            <button type="button" class="nav-item" data-tab="journal"><svg class="ic"><use href="#i-notebook"/></svg><span class="nav-label" data-i18n="tabJournal"></span><span class="nav-badge">2</span></button>
+            <button type="button" class="nav-item" data-tab="archive"><svg class="ic"><use href="#i-route"/></svg><span class="nav-label" data-i18n="tabArchive"></span></button>
+          </nav>
+          <div class="page-overlay" id="homeOverlay" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ FOCUS SESSION ============ -->
+    <div class="phone-col">
+      <div class="phone-label"><span>02</span> 专注会话 · Focus</div>
+      <div class="phone" id="phone-focus">
+        <div class="statusbar" style="color:#F5F5F3">
+          <span>09:41</span><span class="island"></span>
+          <span class="right"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span>
+        </div>
+        <div class="focus-screen">
+          <img class="focus-bg" src="../focustrail_flutter/assets/images/route_cover_wugongshan-classic.jpg" alt="" />
+          <div class="focus-shade"></div>
+          <svg class="contours" viewBox="0 0 430 932" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="none" stroke="rgba(255,255,255,.15)" stroke-width="1">
+              <path d="M-20 170 C 70 110, 160 205, 250 145 S 400 115, 460 170"/>
+              <path d="M-20 205 C 75 150, 165 240, 255 180 S 405 150, 460 205"/>
+              <path d="M-20 245 C 85 190, 170 280, 265 220 S 410 190, 460 245"/>
+              <path d="M-20 560 C 70 510, 150 600, 240 545 S 390 510, 460 560"/>
+              <path d="M-20 600 C 75 550, 155 640, 245 585 S 395 550, 460 600"/>
+              <path d="M-20 640 C 80 590, 160 680, 250 625 S 400 590, 460 640"/>
+              <path d="M-20 740 C 70 700, 150 780, 240 730 S 390 700, 460 740"/>
+            </g>
+            <path d="M 52 800 C 90 710, 128 740, 170 610 S 275 470, 306 365 S 352 255, 392 205" fill="none" stroke="#F5F5F3" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="52" cy="800" r="5" fill="#F5F5F3"/>
+            <circle cx="392" cy="205" r="8" fill="#D6B783"/>
+            <circle cx="392" cy="205" r="16" fill="none" stroke="rgba(214,183,131,.55)" stroke-width="1.5"/>
+          </svg>
+          <div class="focus-ui">
+            <div class="focus-top">
+              <div class="focus-route-pill glass-regular">
+                <button type="button" class="icon-btn plain" data-action="back" data-i18n-aria="focusSessionBack" aria-label="返回"><svg class="ic"><use href="#i-arrow-left"/></svg></button>
+                <div class="focus-route-text">
+                  <div class="focus-route-name" data-route="wugong" data-field="name"></div>
+                  <div class="focus-phase"><i></i><span data-i18n="focusSessionPhaseFocus"></span></div>
+                </div>
+                <button type="button" class="icon-btn plain" data-action="mixer" data-i18n-aria="focusSessionMixer" aria-label="环境音混音"><svg class="ic"><use href="#i-sliders"/></svg></button>
+              </div>
+            </div>
+
+            <div class="focus-center">
+              <div class="card timer-card">
+                <span class="t-timer">25:00</span>
+                <div class="timer-sub">
+                  <span data-i18n="focusSessionTargetMode" data-minutes="25"></span>
+                  <span class="dot-sep">·</span>
+                  <span data-i18n="focusSessionNextStop" data-stop="1"></span>
+                </div>
+                <div class="timer-trail"><i></i><b></b></div>
+                <div class="timer-foot">
+                  <span data-i18n="focusSessionProgressStats" data-walked="1.2 km" data-remaining="16.1 km"></span>
+                  <span class="num">37.8%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="focus-dock glass-thick">
+              <button type="button" class="pill-btn outline" data-action="pause"><svg class="ic" style="width:18px;height:18px"><use href="#i-pause"/></svg><span data-i18n="focusSessionPause"></span></button>
+              <button type="button" class="pill-btn destructive"><svg class="ic" style="width:18px;height:18px"><use href="#i-stop"/></svg><span data-i18n="focusSessionEnd"></span></button>
+            </div>
+
+            <div class="card pause-card" role="dialog" aria-modal="true">
+              <h3 data-i18n="focusSessionPausedTitle"></h3>
+              <button type="button" class="pill-btn primary" data-action="resume"><svg class="ic" style="width:18px;height:18px"><use href="#i-play"/></svg><span data-i18n="focusSessionResume"></span></button>
+            </div>
+
+            <div class="mixer-scrim" data-mixer-close></div>
+            <div class="mixer-sheet" role="dialog" aria-modal="true">
+              <div class="mixer-head">
+                <div class="t-title" data-i18n="focusSessionMixerTitle"></div>
+                <button type="button" class="icon-btn plain" data-mixer-close data-i18n-aria="mixerClose" aria-label="关闭"><svg class="ic"><use href="#i-x"/></svg></button>
+              </div>
+              <div class="mixer-row">
+                <div class="mixer-label"><svg class="ic"><use href="#i-cloud-rain"/></svg><span data-i18n="focusSessionSoundRain"></span></div>
+                <input type="range" min="0" max="100" value="35" data-i18n-aria="focusSessionSoundRain" aria-label="细雨" />
+              </div>
+              <div class="mixer-row">
+                <div class="mixer-label"><svg class="ic"><use href="#i-wind"/></svg><span data-i18n="focusSessionSoundWind"></span></div>
+                <input type="range" min="0" max="100" value="55" data-i18n-aria="focusSessionSoundWind" aria-label="山风" />
+              </div>
+              <div class="mixer-row">
+                <div class="mixer-label"><svg class="ic"><use href="#i-flame"/></svg><span data-i18n="focusSessionSoundCampfire"></span></div>
+                <input type="range" min="0" max="100" value="20" data-i18n-aria="focusSessionSoundCampfire" aria-label="营火" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ SETTINGS ============ -->
+    <div class="phone-col">
+      <div class="phone-label"><span>03</span> 设置 · Settings</div>
+      <div class="phone" id="phone-settings">
+        <div class="statusbar">
+          <span>09:41</span><span class="island"></span>
+          <span class="right"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span>
+        </div>
+        <div class="screen">
+          <div class="settings-scroll">
+            <header class="settings-head">
+              <div class="settings-title-wrap">
+                <button type="button" class="icon-btn outline" data-action="back" data-i18n-aria="settingsBack" aria-label="返回"><svg class="ic"><use href="#i-arrow-left"/></svg></button>
+                <div class="t-headline" data-i18n="settingsTitle"></div>
+              </div>
+              <span class="settings-local"><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="settingsLocalFirst"></span></span>
+            </header>
+
+            <section class="card account-card">
+              <div class="avatar"><svg class="ic"><use href="#i-mountain"/></svg></div>
+              <div class="account-info">
+                <div class="account-name" data-i18n="settingsDefaultNickname"></div>
+                <div class="account-sub" data-i18n="settingsAccountLocalOnly"></div>
+              </div>
+              <button type="button" class="pill-btn outline" data-i18n="settingsSyncConnect"></button>
+            </section>
+
+            <section class="set-section">
+              <div class="set-section-title"><span data-i18n="settingsSectionFocus"></span></div>
+              <div class="card set-card">
+                <div class="set-row">
+                  <div class="set-icon"><svg class="ic"><use href="#i-target"/></svg></div>
+                  <div class="set-text"><div class="set-title" data-i18n="settingsDailyGoalTitle"></div></div>
+                  <div class="stepper">
+                    <button type="button" class="icon-btn plain" data-action="goal-minus" data-i18n-aria="settingsDecrease" aria-label="减少"><svg class="ic" style="width:18px;height:18px"><use href="#i-minus"/></svg></button>
+                    <span class="stepper-val" data-role="goal-value" data-i18n="settingsDailyGoalValue" data-minutes="60"></span>
+                    <button type="button" class="icon-btn plain" data-action="goal-plus" data-i18n-aria="settingsIncrease" aria-label="增加"><svg class="ic" style="width:18px;height:18px"><use href="#i-plus"/></svg></button>
+                  </div>
+                </div>
+
+                <div class="set-block">
+                  <div class="set-block-head">
+                    <div class="set-icon"><svg class="ic"><use href="#i-clock"/></svg></div>
+                    <div class="set-text">
+                      <div class="set-title" data-i18n="settingsGraceTitle"></div>
+                      <div class="set-sub" data-i18n="settingsGraceSubtitle"></div>
+                    </div>
+                  </div>
+                  <div class="segmented" data-segmented role="group" data-i18n-aria="settingsGraceTitle" aria-label="切出宽限期">
+                    <div class="seg-thumb" aria-hidden="true"></div>
+                    <button type="button" data-grace="10" aria-pressed="false" data-i18n="settingsGraceSeconds" data-seconds="10"></button>
+                    <button type="button" data-grace="20" aria-pressed="true" class="selected" data-i18n="settingsGraceSeconds" data-seconds="20"></button>
+                    <button type="button" data-grace="60" aria-pressed="false" data-i18n="settingsGraceSeconds" data-seconds="60"></button>
+                    <button type="button" data-grace="off" aria-pressed="false" data-i18n="settingsGraceOff"></button>
+                  </div>
+                </div>
+
+                <div class="set-row">
+                  <div class="set-icon"><svg class="ic"><use href="#i-eye-off"/></svg></div>
+                  <div class="set-text"><div class="set-title" data-i18n="settingsDistractionTitle"></div></div>
+                  <span class="switch-hit"><button type="button" class="switch" role="switch" aria-checked="true" data-i18n-aria="settingsDistractionTitle" aria-label="分心监测"></button></span>
+                </div>
+
+                <div class="set-row">
+                  <div class="set-icon"><svg class="ic"><use href="#i-sun"/></svg></div>
+                  <div class="set-text"><div class="set-title" data-i18n="settingsScreenOnTitle"></div></div>
+                  <span class="switch-hit"><button type="button" class="switch" role="switch" aria-checked="true" data-i18n-aria="settingsScreenOnTitle" aria-label="专注时屏幕常亮"></button></span>
+                </div>
+              </div>
+            </section>
+
+            <section class="set-section">
+              <div class="set-section-title"><span data-i18n="settingsSectionSchedule"></span></div>
+              <div class="card set-card">
+                <div class="set-row">
+                  <div class="set-icon"><svg class="ic"><use href="#i-bell"/></svg></div>
+                  <div class="set-text">
+                    <div class="set-title" data-i18n="settingsReminderTitle"></div>
+                    <div class="set-sub" data-i18n="settingsReminderSubtitle"></div>
+                  </div>
+                  <span class="switch-hit"><button type="button" class="switch" role="switch" aria-checked="false" data-i18n-aria="settingsReminderTitle" aria-label="课表提醒"></button></span>
+                </div>
+              </div>
+            </section>
+
+            <section class="set-section">
+              <div class="set-section-title"><span data-i18n="settingsSectionAppearance"></span></div>
+              <div class="card set-card">
+                <div class="set-row">
+                  <div class="set-icon"><svg class="ic"><use href="#i-globe"/></svg></div>
+                  <div class="set-text"><div class="set-title" data-i18n="settingsLanguage"></div></div>
+                  <span class="t-caption" style="color:var(--ink-2)" data-role="current-language"></span>
+                </div>
+                <div class="set-block">
+                  <div class="set-title" data-i18n="settingsThemeTitle"></div>
+                  <div class="theme-preview">
+                    <button type="button" class="theme-option" data-theme-set="light" aria-pressed="true">
+                      <div class="theme-swatch light"><i style="background:#111112"></i><i style="background:#C42B32"></i><i style="background:#3F6B52"></i></div>
+                      <span data-i18n="settingsThemeLight"></span>
+                    </button>
+                    <button type="button" class="theme-option" data-theme-set="dark" aria-pressed="false">
+                      <div class="theme-swatch dark"><i style="background:#F5F5F3"></i><i style="background:#E5484D"></i><i style="background:#9BC7A9"></i></div>
+                      <span data-i18n="settingsThemeDark"></span>
+                    </button>
+                  </div>
+                </div>
+                <div class="set-row">
+                  <div class="set-icon"><svg class="ic"><use href="#i-sparkles"/></svg></div>
+                  <div class="set-text"><div class="set-title" data-i18n="settingsAnimationTitle"></div></div>
+                  <span class="switch-hit"><button type="button" class="switch" role="switch" aria-checked="true" data-i18n-aria="settingsAnimationTitle" aria-label="基地微动画"></button></span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TYPOGRAPHY ============ -->
+  <section class="panel" id="typography">
+    <div class="panel-head">
+      <div>
+        <div class="kicker">Typography · §3.1–3.2</div>
+        <h2>字体与字阶</h2>
+      </div>
+      <p>UI 拉丁与数字统一用 <b>Allo</b>（700 / 800 + tabular）；展示保留 Playfair + Noto Serif；CJK 走 Noto 子集；JetBrains Mono 仅用于工作台技术标签。顶部 <b>Latin</b> 可切换对比。</p>
+    </div>
+    <div class="panel-body">
+      <div class="grid-3" style="margin-bottom:14px">
+        <div class="subcard font-card is-default">
+          <h3>Allo <span class="tag-note">默认 · Josh Puckett</span></h3>
+          <div class="meta">Variable wght 100–900 · ROND 50 · opsz 9–32 · WOFF2 376 KB · OFL 1.1</div>
+          <div class="font-sample font-allo" id="specimenAllo"></div>
+        </div>
+        <div class="subcard font-card">
+          <h3>Figtree <span class="tag-note">候选</span></h3>
+          <div class="meta">400 / 500 / 600 / 700 · 4 × ~36 KB · OFL</div>
+          <div class="font-sample font-figtree" id="specimenFigtree"></div>
+        </div>
+        <div class="subcard font-card">
+          <h3>Plus Jakarta Sans <span class="tag-note">原默认</span></h3>
+          <div class="meta">Variable wght 200–800 · 176 KB · OFL</div>
+          <div class="font-sample font-jakarta" id="specimenJakarta"></div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:14px">
+        <div class="typo-card">
+          <div class="name">Noto Sans CJK</div>
+          <div class="meta">SC 1.9 MB · TC 820 KB · JP 764 KB · 子集 · OFL</div>
+          <div class="sample font-noto" id="specimenNoto"></div>
+        </div>
+        <div class="typo-card">
+          <div class="name">Playfair Display + Noto Serif</div>
+          <div class="meta">展示 / 引文 / 旅记 · OFL</div>
+          <div class="sample font-playfair" style="font-size:22px;font-weight:600" id="specimenSerif"></div>
+        </div>
+        <div class="typo-card">
+          <div class="name">Allo Numeric · 数字 / 计时</div>
+          <div class="meta">Allo 700 / 800 · tabular figures · OFL · 与 UI 同源，圆润活泼</div>
+          <div class="sample font-allo" style="font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.4px">25:00<br><span style="font-size:15px;color:var(--ink-2);font-weight:700">37.8% · +1.2 km · 60 min</span></div>
+        </div>
+      </div>
+
+      <div class="subcard">
+        <h3>语义字阶 · 7 级 + 徽标组件 11</h3>
+        <div class="meta">display 34 / headline 28 / title 20 / body 15 / label 14 / caption 12 / numeric 15 · badge 11 · CJK 行高 1.6 / 标题 1.5</div>
+        <div id="scaleList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ICONS ============ -->
+  <section class="panel" id="icons">
+    <div class="panel-head">
+      <div>
+        <div class="kicker">Iconography · §3.7</div>
+        <h2>Kubai Icons</h2>
+      </div>
+      <p>全部图标内联自 <code>kubai-icons-static 0.35.2</code> 的 <code>svg-line</code>（生产使用 <code>kubai_icons 0.35.2</code>）；0 自绘、0 混用。功能控件用 Line，24dp 线宽 2.0。</p>
+    </div>
+    <div class="panel-body">
+      <div class="icon-sizes">
+        <div class="icon-size-row"><span class="icon-size-label">16</span><svg class="ic" style="width:16px;height:16px"><use href="#i-search"/></svg><svg class="ic" style="width:16px;height:16px"><use href="#i-chevron-right"/></svg><svg class="ic" style="width:16px;height:16px"><use href="#i-flame"/></svg></div>
+        <div class="icon-size-row"><span class="icon-size-label">20</span><svg class="ic" style="width:20px;height:20px"><use href="#i-settings"/></svg><svg class="ic" style="width:20px;height:20px"><use href="#i-arrow-left"/></svg><svg class="ic" style="width:20px;height:20px"><use href="#i-sliders"/></svg></div>
+        <div class="icon-size-row"><span class="icon-size-label">24</span><svg class="ic" style="width:24px;height:24px"><use href="#i-compass"/></svg><svg class="ic" style="width:24px;height:24px"><use href="#i-mountain"/></svg><svg class="ic" style="width:24px;height:24px"><use href="#i-route"/></svg></div>
+        <div class="icon-size-row"><span class="icon-size-label">28</span><svg class="ic" style="width:28px;height:28px"><use href="#i-telescope"/></svg><svg class="ic" style="width:28px;height:28px"><use href="#i-target"/></svg><svg class="ic" style="width:28px;height:28px"><use href="#i-sparkles"/></svg></div>
+      </div>
+      <div class="icon-grid">
+        <div class="icon-cell"><svg class="ic"><use href="#i-compass"/></svg><span>compass</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-telescope"/></svg><span>telescope</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-calendar"/></svg><span>calendar-days</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-notebook"/></svg><span>notebook-pen</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-route"/></svg><span>route</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-users"/></svg><span>users</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-settings"/></svg><span>settings</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-search"/></svg><span>search</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-map-pin"/></svg><span>map-pin</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-mountain"/></svg><span>mountain</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-target"/></svg><span>target</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-timer"/></svg><span>timer</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-flag"/></svg><span>flag</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-flame"/></svg><span>flame</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-cloud-rain"/></svg><span>cloud-rain</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-wind"/></svg><span>wind</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-sun"/></svg><span>sun</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-shield"/></svg><span>shield</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-globe"/></svg><span>globe</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-sliders"/></svg><span>sliders</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-bell"/></svg><span>bell</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-sparkles"/></svg><span>sparkles</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-pause"/></svg><span>pause</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-play"/></svg><span>play</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-stop"/></svg><span>stop</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-check"/></svg><span>check</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-x"/></svg><span>x</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-arrow-left"/></svg><span>arrow-left</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-arrow-right"/></svg><span>arrow-right</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-chevron-right"/></svg><span>chevron-right</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-plus"/></svg><span>plus</span></div>
+        <div class="icon-cell"><svg class="ic"><use href="#i-minus"/></svg><span>minus</span></div>
+      </div>
+      <div class="legend">
+        <span><b>导航</b> compass · telescope · calendar-days · notebook-pen · route</span>
+        <span><b>操作</b> arrow-left · arrow-right · chevron-right · plus · minus · check · x · sliders · search</span>
+        <span><b>对象</b> mountain · map-pin · flag · timer · flame · cloud-rain · wind · sparkles</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COLOR & CONTRAST ============ -->
+  <section class="panel" id="color">
+    <div class="panel-head">
+      <div>
+        <div class="kicker">Color &amp; Contrast · §3.3</div>
+        <h2>语义色与对比度</h2>
+      </div>
+      <p>保留 9 个 legacy token；<code>text.muted</code> light <code>#66666E</code> / dark <code>#8E8E96</code>。WCAG 2.1 实时计算；玻璃按最坏背景合成。</p>
+    </div>
+    <div class="panel-body">
+      <div class="swatches" id="swatchGrid"></div>
+      <div class="table-wrap">
+        <table class="contrast">
+          <thead><tr><th>组合</th><th>Light</th><th>Dark</th><th>阈值</th><th>判定</th></tr></thead>
+          <tbody id="contrastRows"></tbody>
+        </table>
+      </div>
+      <div class="legend">
+        <span><b>PASS</b> 普通文本 ≥4.5:1</span>
+        <span><b>FAIL</b> legacy <code>inkMuted</code> 仅保留给 web 契约，禁止用于启用文字</span>
+        <span><b>玻璃</b> 按最坏背景合成，不依赖模糊</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GLASS LAB ============ -->
+  <section class="panel" id="glass">
+    <div class="panel-head">
+      <div>
+        <div class="kicker">Materials · §3.5</div>
+        <h2>毛玻璃实验室</h2>
+      </div>
+      <p>三档材质并列在最坏背景上（对照样张，非同一屏）。手机内层数：首页 1（底栏）、专注 2（顶栏 + 控制坞）、设置 0；顶部 <b>减弱透明度</b> 切换纯色回退。</p>
+    </div>
+    <div class="panel-body">
+      <div class="glass-stage">
+        <div class="glass-demo glass-regular dark-ink">
+          <div>
+            <div class="gd-kicker">glass.regular · σ24 · fill .72</div>
+            <h4>仅主文字</h4>
+            <p class="gd-sub">底部导航 / 搜索胶囊 / 短标签控件</p>
+          </div>
+          <div class="gd-foot"><span>主文字 9.47 / 6.81:1</span><span>worst-case</span></div>
+        </div>
+        <div class="glass-demo glass-thick dark-ink">
+          <div>
+            <div class="gd-kicker">glass.thick · σ24 · fill .94</div>
+            <h4>可放辅助文字</h4>
+            <p class="gd-sub">Sheet 顶部 / 地图信息卡 / Toast / 确认浮层</p>
+            <p class="gd-muted">muted 4.98 / 4.94:1 · secondary 5.81 / 6.25:1</p>
+          </div>
+          <div class="gd-foot"><span>primary 16.52 / 14.70:1</span><span>worst-case</span></div>
+        </div>
+        <div class="glass-demo glass-clear light-ink">
+          <div>
+            <div class="gd-kicker">glass.clear · σ12 · fill .44</div>
+            <h4 style="display:flex;align-items:center;gap:8px"><span class="gd-icon" style="background:rgba(255,255,255,.12)"><svg class="ic" style="width:20px;height:20px"><use href="#i-sliders"/></svg></span>仅图标 / 短标签</h4>
+            <p class="gd-sub">照片 / 地图上的媒体控件；亮背景叠 35% 黑遮罩</p>
+          </div>
+          <div class="gd-foot"><span>onMedia 5.65 / 18.73:1</span><span>worst-case</span></div>
+        </div>
+      </div>
+      <div class="legend">
+        <span><b>当前状态：</b><span id="glassState">full（首页 1 层 · 专注 2 层 · 设置 0 层）</span></span>
+        <span><b>回退：</b>纯色 <code>surface.default</code> + hairline，无模糊</span>
+        <span><b>触发：</b>减弱透明度 / highContrast / Web 预览 / 低端机 / 帧预算超限</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MOTION ============ -->
+  <section class="panel" id="motion">
+    <div class="panel-head">
+      <div>
+        <div class="kicker">Motion &amp; Interaction · §3.8–3.9</div>
+        <h2>动效与交互</h2>
+      </div>
+      <p>首页手机可直接体验：底栏 Tab 切换（滑动胶囊 + 图标 pop + 内容交叉淡入）、打开设置 / 开始旅程（页面推入 / 返回）、按钮按压回弹、专注暂停与混音 Sheet。所有时长与曲线来自 <code>MotionTokens</code>。</p>
+    </div>
+    <div class="panel-body">
+      <div class="motion-grid">
+        <div class="motion-lab">
+          <div class="motion-actions">
+            <button type="button" class="pill-btn primary" id="playMotion" style="min-height:44px;padding:8px 16px"><svg class="ic" style="width:16px;height:16px"><use href="#i-play"/></svg><span>播放山径线</span></button>
+            <span class="status-line" id="motionState">正常动效 · grow 1600ms · easeOutStrong</span>
+          </div>
+          <div class="motion-track"><div class="motion-fill" id="motionFill"></div><div class="motion-dot" id="motionDot"></div></div>
+          <div class="press-lab">
+            <div class="press-row">
+              <button type="button" class="pill-btn primary" data-press-demo><span>开始一段旅程</span><svg class="ic"><use href="#i-arrow-right"/></svg></button>
+              <button type="button" class="pill-btn outline" data-press-demo><svg class="ic"><use href="#i-pause"/></svg><span>暂停</span></button>
+              <button type="button" class="pill-btn destructive" data-press-demo><svg class="ic"><use href="#i-stop"/></svg><span>结束专注</span></button>
+            </div>
+            <div class="status-line" id="pressState">按住任意按钮：press 100ms 下压 0.96 → 释放 spring 220ms 回弹；图标随按压轻推。</div>
+          </div>
+          <div class="motion-tokens">
+            <div class="mt"><b>press · 100ms</b><span>按压下压 0.96 / 图标轻推</span></div>
+            <div class="mt"><b>release · 220ms</b><span>spring 回弹 / 可打断</span></div>
+            <div class="mt"><b>tabCapsule · 220ms</b><span>底栏单胶囊滑动 + 图标 pop</span></div>
+            <div class="mt"><b>tabContent · 180ms</b><span>Tab 内容交叉淡入 8px</span></div>
+            <div class="mt"><b>pagePush · 320ms</b><span>页面推入 24px + 0.98 缩放</span></div>
+            <div class="mt"><b>pagePop · 260ms</b><span>返回反向 / 可中断</span></div>
+            <div class="mt"><b>sheetIn · 320ms</b><span>混音 Sheet / easeDrawer</span></div>
+            <div class="mt"><b>segment · 160ms</b><span>分段滑块 / 开关 180ms</span></div>
+            <div class="mt"><b>grow · 1600ms</b><span>山径线生长 / easeOutStrong</span></div>
+          </div>
+          <div class="note"><b>曲线：</b>easeOutStrong <code>(0.23,1,0.32,1)</code> · easeDrawer <code>(0.32,0.72,0,1)</code> · easeSpring <code>(0.34,1.32,0.64,1)</code> · 淡入用 linear。</div>
+        </div>
+        <div class="motion-side">
+          <div class="subcard">
+            <h3>交互编排</h3>
+            <div class="meta">MotionTokens</div>
+            <div class="spec-list">
+              <div><b>press / release</b><span>100ms 下压 0.96；释放 220ms spring 回弹；图标轻推 2px；不改变布局。</span></div>
+              <div><b>tabCapsule / tabContent</b><span>单胶囊 220ms easeOutStrong 滑动；图标 pop 280ms；内容 180ms 交叉淡入 + 8px 上移。</span></div>
+              <div><b>pagePush / pagePop</b><span>320 / 260ms：进入 24px 位移 + 0.98 缩放 + 淡入；底层页面轻缩放让位；返回反向。</span></div>
+              <div><b>sheetIn / scrim</b><span>320ms easeDrawer 自底升起；遮罩 200ms 淡入；关闭 220ms。</span></div>
+              <div><b>segment / switch / value</b><span>160 / 180ms 滑块与开关弹簧；步进数值 180ms 上滚淡入；山径线 320ms 跟随。</span></div>
+              <div><b>haptics</b><span>selectionClick：Tab / 分段 / 开关；lightImpact：按钮；mediumImpact：暂停 / 完成；不滥用。</span></div>
+            </div>
+          </div>
+          <div class="subcard">
+            <h3>减弱动效</h3>
+            <div class="meta">disableAnimations</div>
+            <p class="note" style="margin:0">位移 / 缩放 / 回弹 / 循环全部移除，仅保留 120ms 淡入与终态；数字直接显示终值；顶部「减弱动效」可切换验证。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACCESSIBILITY ============ -->
+  <section class="panel" id="a11y">
+    <div class="panel-head">
+      <div>
+        <div class="kicker">Accessibility · §5</div>
+        <h2>触控与文本缩放</h2>
+      </div>
+      <p>顶部 <b>200%</b> 放大三个手机屏；<b>减弱动效</b> 把位移 / 循环降级为淡入 / 终态；焦点环 2dp + 2dp offset。</p>
+    </div>
+    <div class="panel-body">
+      <div class="a11y-grid">
+        <div>
+          <div class="touch-grid">
+            <div class="touch-card"><div class="touch-box">44</div><div><div class="tc-title">图标按钮 / 热区</div><div class="tc-sub">44×44dp 最小</div></div></div>
+            <div class="touch-card"><div class="touch-box cta">开始一段旅程</div><div><div class="tc-title">主 CTA</div><div class="tc-sub">高 ≥48dp · 胶囊</div></div></div>
+            <div class="touch-card"><div class="touch-box">44</div><div><div class="tc-title">步进 / 分段 / 开关</div><div class="tc-sub">44dp 热区</div></div></div>
+            <div class="touch-card"><div class="touch-box" style="border-radius:999px">56</div><div><div class="tc-title">列表行</div><div class="tc-sub">AppActionRow ≥56dp</div></div></div>
+          </div>
+          <div class="note"><b>200% 文本：</b>固定高度改 minHeight，按钮换行 / 增高；底栏标签 E6 上限 1.3×；计时数字上限 104px（E8）。<br><b>状态：</b>颜色不是唯一载体（胶囊 / 墨点 / 图标 / 文字）；所有功能图标带语义标签。</div>
+        </div>
+        <div class="subcard">
+          <h3>本轮精简与升级</h3>
+          <div class="meta">v5 · 2027-01-01</div>
+          <div class="spec-list">
+            <div><b>字体</b><span>UI 拉丁切到 Allo（OFL）；保留 Figtree / Jakarta 同屏对比。</span></div>
+            <div><b>图标</b><span>全部替换为 Kubai Line 真实路径；底栏 / 控件 / 对象 32 个图标。</span></div>
+            <div><b>文案</b><span>删除首页副标题 / 季节说明 / 专注重复标签与提示 / 设置 6 条副标题与分区英文眉标。</span></div>
+            <div><b>动效</b><span>新增 Tab 胶囊滑动、页面推入 / 返回、按钮回弹、混音 Sheet、暂停卡与数值滚动。</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>FocusTrail · B3 HTML 风格确认样张 v5 · 文案取自现有 ARB 与路线数据 · 规范唯一真源：<a href="../docs/design.md">docs/design.md</a> v1.0 冻结</span>
+    <span>评审记录：docs/review/ui-ux-direction-demo-review-2027-01.md · 字体候选 Allo / Figtree（OFL，design-demo/assets/fonts/）</span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var html = document.documentElement;
+  var reduceQuery = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ---------- ARB strings (existing app copy) + localized demo route data ---------- */
+  var I18N = {
+    zh: {
+      tabHome:"旅程", tabExplore:"探索", tabSchedule:"日程", tabJournal:"旅记", tabArchive:"足迹",
+      homeTodayFocus:"今日专注", homeStreakDays:"连续 {days} 天", homeGoalMinutes:"/ {goal} 分", homeViewSchedule:"查看日程",
+      homeCurrentTrek:"正在进行 · {region}", homeStartJourney:"开始一段旅程",
+      homeSeasonal:"时令策展", homeAllMore:"全部", homeEditorsPicks:"编辑精选", homeDifficultyShort:"难度 {difficulty}",
+      homeSeason1Season:"立冬", homeSeason1Title:"去看今冬第一场雪线",
+      homeMoodCloudSea:"云海之上", homeMoodSnowline:"雪线挑战", homeOpenSettings:"打开设置", homePartySemantics:"结伴徒步，发起组队",
+      exploreFilter:"筛选", exploreSearchHint:"搜索路线、山脉或地区...", exploreRegionAll:"全部地区", exploreRegionChina:"中国境内", exploreRegionIntl:"海外经典", exploreNearbyRoutes:"附近路线",
+      scheduleNew:"新建日程", scheduleWeekdayMon:"一", scheduleWeekdayTue:"二", scheduleWeekdayWed:"三", scheduleWeekdayThu:"四", scheduleWeekdayFri:"五", scheduleWeekdaySat:"六", scheduleWeekdaySun:"日",
+      scheduleMarkDone:"标记完成", schedSampleRead:"阅读", focusSessionDurationMinutes:"{minutes} 分钟",
+      journalNew:"写一篇", journalSampleTitle1:"雪线初行",
+      archiveRecentRoutes:"最近路线", archiveHeatmapTitle:"坚持日历", archiveSessionCount:"专注次数",
+      homeTotalMileage:"累计里程", homeFinishedJourneys:"完成旅程",
+      focusSessionDefaultTag:"深度工作", focusSessionBack:"返回", focusSessionPhaseFocus:"行军", focusSessionTargetMode:"目标 {minutes} 分钟",
+      focusSessionNextStop:"下一站 {name}", focusSessionProgressStats:"已走 +{walked} · 剩余 {remaining}",
+      focusSessionPause:"暂停", focusSessionEnd:"结束专注", focusSessionMixer:"环境音混音", focusSessionMixerTitle:"环境音混音台", mixerClose:"关闭",
+      focusSessionSoundRain:"细雨", focusSessionSoundWind:"山风", focusSessionSoundCampfire:"营火",
+      focusSessionPausedTitle:"已暂停行进", focusSessionResume:"继续行进",
+      settingsTitle:"设置", settingsBack:"返回", settingsLocalFirst:"本地优先", settingsDefaultNickname:"山行者",
+      settingsAccountLocalOnly:"数据仅保存在此设备", settingsSyncConnect:"连接同步",
+      settingsSectionFocus:"专注", settingsSectionSchedule:"课表与提醒", settingsSectionAppearance:"外观与体验",
+      settingsDailyGoalTitle:"每日专注目标", settingsDailyGoalSubtitle:"", settingsDailyGoalValue:"{minutes} 分",
+      settingsDecrease:"减少", settingsIncrease:"增加", settingsGraceTitle:"切出宽限期", settingsGraceSubtitle:"超过此时长记为分心",
+      settingsGraceSeconds:"{seconds} 秒", settingsGraceOff:"关闭", settingsDistractionTitle:"分心监测", settingsDistractionSubtitle:"",
+      settingsScreenOnTitle:"专注时屏幕常亮", settingsScreenOnSubtitle:"",
+      settingsReminderTitle:"课表提醒", settingsReminderSubtitle:"到点轻提醒；专注中不打扰",
+      settingsThemeTitle:"主题", settingsThemeLight:"浅色素纸", settingsThemeDark:"深色山夜",
+      settingsAnimationTitle:"基地微动画", settingsLanguage:"语言"
+    },
+    en: {
+      tabHome:"Journey", tabExplore:"Explore", tabSchedule:"Schedule", tabJournal:"Journal", tabArchive:"Footprints",
+      homeTodayFocus:"Focus today", homeStreakDays:"{days}-day streak", homeGoalMinutes:"/ {goal} min", homeViewSchedule:"View schedule",
+      homeCurrentTrek:"In progress · {region}", homeStartJourney:"Begin a journey",
+      homeSeasonal:"In season now", homeAllMore:"All", homeEditorsPicks:"Editor’s picks", homeDifficultyShort:"Difficulty {difficulty}",
+      homeSeason1Season:"Early winter", homeSeason1Title:"See the first snowline of winter",
+      homeMoodCloudSea:"Above the clouds", homeMoodSnowline:"Snowline challenge", homeOpenSettings:"Open settings", homePartySemantics:"Group trek, create a party",
+      exploreFilter:"Filters", exploreSearchHint:"Search routes, mountains, or regions...", exploreRegionAll:"All regions", exploreRegionChina:"Within China", exploreRegionIntl:"International", exploreNearbyRoutes:"Nearby routes",
+      scheduleNew:"New schedule", scheduleWeekdayMon:"Mon", scheduleWeekdayTue:"Tue", scheduleWeekdayWed:"Wed", scheduleWeekdayThu:"Thu", scheduleWeekdayFri:"Fri", scheduleWeekdaySat:"Sat", scheduleWeekdaySun:"Sun",
+      scheduleMarkDone:"Mark done", schedSampleRead:"Reading", focusSessionDurationMinutes:"{minutes} min",
+      journalNew:"New entry", journalSampleTitle1:"First snowline",
+      archiveRecentRoutes:"Recent routes", archiveHeatmapTitle:"Activity calendar", archiveSessionCount:"Sessions",
+      homeTotalMileage:"Distance walked", homeFinishedJourneys:"Journeys finished",
+      focusSessionDefaultTag:"Deep work", focusSessionBack:"Back", focusSessionPhaseFocus:"Move", focusSessionTargetMode:"Target {minutes} min",
+      focusSessionNextStop:"Next: {name}", focusSessionProgressStats:"Walked +{walked} · {remaining} left",
+      focusSessionPause:"Pause", focusSessionEnd:"End focus", focusSessionMixer:"Ambient sound mixer", focusSessionMixerTitle:"Ambient mixer", mixerClose:"Close",
+      focusSessionSoundRain:"Rain", focusSessionSoundWind:"Wind", focusSessionSoundCampfire:"Campfire",
+      focusSessionPausedTitle:"Movement paused", focusSessionResume:"Resume",
+      settingsTitle:"Settings", settingsBack:"Back", settingsLocalFirst:"Local-first", settingsDefaultNickname:"Wayfarer",
+      settingsAccountLocalOnly:"Data stays on this device", settingsSyncConnect:"Connect sync",
+      settingsSectionFocus:"Focus", settingsSectionSchedule:"Schedule & reminders", settingsSectionAppearance:"Appearance",
+      settingsDailyGoalTitle:"Daily focus goal", settingsDailyGoalSubtitle:"", settingsDailyGoalValue:"{minutes} min",
+      settingsDecrease:"Decrease", settingsIncrease:"Increase", settingsGraceTitle:"Grace period", settingsGraceSubtitle:"Longer absences count as a distraction",
+      settingsGraceSeconds:"{seconds}s", settingsGraceOff:"Off", settingsDistractionTitle:"Distraction alerts", settingsDistractionSubtitle:"",
+      settingsScreenOnTitle:"Keep screen awake", settingsScreenOnSubtitle:"",
+      settingsReminderTitle:"Schedule reminders", settingsReminderSubtitle:"A soft nudge; quiet while focusing",
+      settingsThemeTitle:"Theme", settingsThemeLight:"Paper light", settingsThemeDark:"Mountain night",
+      settingsAnimationTitle:"Base animations", settingsLanguage:"Language"
+    },
+    ja: {
+      tabHome:"旅", tabExplore:"探索", tabSchedule:"予定", tabJournal:"旅ノート", tabArchive:"軌跡",
+      homeTodayFocus:"今日の集中", homeStreakDays:"{days} 日連続", homeGoalMinutes:"/ {goal} 分", homeViewSchedule:"予定を見る",
+      homeCurrentTrek:"進行中 · {region}", homeStartJourney:"旅を始める",
+      homeSeasonal:"今の季節の特集", homeAllMore:"すべて", homeEditorsPicks:"編集部セレクト", homeDifficultyShort:"難易度 {difficulty}",
+      homeSeason1Season:"立冬", homeSeason1Title:"今年最初の雪線を見に行こう",
+      homeMoodCloudSea:"雲海の上", homeMoodSnowline:"雪線チャレンジ", homeOpenSettings:"設定を開く", homePartySemantics:"仲間とハイク、グループを作成",
+      exploreFilter:"絞り込み", exploreSearchHint:"ルート、山、地域を検索...", exploreRegionAll:"すべての地域", exploreRegionChina:"中国国内", exploreRegionIntl:"海外の定番", exploreNearbyRoutes:"近くのルート",
+      scheduleNew:"予定を作成", scheduleWeekdayMon:"月", scheduleWeekdayTue:"火", scheduleWeekdayWed:"水", scheduleWeekdayThu:"木", scheduleWeekdayFri:"金", scheduleWeekdaySat:"土", scheduleWeekdaySun:"日",
+      scheduleMarkDone:"完了にする", schedSampleRead:"読書", focusSessionDurationMinutes:"{minutes} 分",
+      journalNew:"書く", journalSampleTitle1:"初雪の雪線",
+      archiveRecentRoutes:"最近のルート", archiveHeatmapTitle:"継続カレンダー", archiveSessionCount:"集中回数",
+      homeTotalMileage:"累計歩行距離", homeFinishedJourneys:"完了した旅",
+      focusSessionDefaultTag:"深い集中", focusSessionBack:"戻る", focusSessionPhaseFocus:"歩行", focusSessionTargetMode:"目標 {minutes} 分",
+      focusSessionNextStop:"次の地点：{name}", focusSessionProgressStats:"歩行 +{walked} · 残り {remaining}",
+      focusSessionPause:"一時停止", focusSessionEnd:"集中を終了", focusSessionMixer:"環境音ミキサー", focusSessionMixerTitle:"環境音ミキサー", mixerClose:"閉じる",
+      focusSessionSoundRain:"小雨", focusSessionSoundWind:"山風", focusSessionSoundCampfire:"焚き火",
+      focusSessionPausedTitle:"移動を一時停止中", focusSessionResume:"再開",
+      settingsTitle:"設定", settingsBack:"戻る", settingsLocalFirst:"ローカル優先", settingsDefaultNickname:"山の旅人",
+      settingsAccountLocalOnly:"データはこの端末にのみ保存", settingsSyncConnect:"同期を接続",
+      settingsSectionFocus:"集中", settingsSectionSchedule:"スケジュールと通知", settingsSectionAppearance:"外観と操作感",
+      settingsDailyGoalTitle:"1 日の集中目標", settingsDailyGoalSubtitle:"", settingsDailyGoalValue:"{minutes} 分",
+      settingsDecrease:"減らす", settingsIncrease:"増やす", settingsGraceTitle:"切り替え猶予", settingsGraceSubtitle:"これを超えると 1 回の逸脱",
+      settingsGraceSeconds:"{seconds} 秒", settingsGraceOff:"オフ", settingsDistractionTitle:"逸脱モニタリング", settingsDistractionSubtitle:"",
+      settingsScreenOnTitle:"集中中は画面を点灯", settingsScreenOnSubtitle:"",
+      settingsReminderTitle:"スケジュール通知", settingsReminderSubtitle:"開始時刻に通知。集中中は通知しません",
+      settingsThemeTitle:"テーマ", settingsThemeLight:"ペーパーライト", settingsThemeDark:"マウンテンナイト",
+      settingsAnimationTitle:"拠点のマイクロアニメーション", settingsLanguage:"言語"
+    },
+    zh_Hant: {
+      tabHome:"旅程", tabExplore:"探索", tabSchedule:"日程", tabJournal:"旅記", tabArchive:"足跡",
+      homeTodayFocus:"今日專注", homeStreakDays:"連續 {days} 天", homeGoalMinutes:"/ {goal} 分", homeViewSchedule:"查看日程",
+      homeCurrentTrek:"進行中 · {region}", homeStartJourney:"開始一段旅程",
+      homeSeasonal:"時令策展", homeAllMore:"全部", homeEditorsPicks:"編輯精選", homeDifficultyShort:"難度 {difficulty}",
+      homeSeason1Season:"立冬", homeSeason1Title:"去看今冬第一場雪線",
+      homeMoodCloudSea:"雲海之上", homeMoodSnowline:"雪線挑戰", homeOpenSettings:"開啟設定", homePartySemantics:"結伴徒步，發起組隊",
+      exploreFilter:"篩選", exploreSearchHint:"搜尋路線、山脈或地區...", exploreRegionAll:"全部地區", exploreRegionChina:"中國境內", exploreRegionIntl:"海外經典", exploreNearbyRoutes:"附近路線",
+      scheduleNew:"新增日程", scheduleWeekdayMon:"一", scheduleWeekdayTue:"二", scheduleWeekdayWed:"三", scheduleWeekdayThu:"四", scheduleWeekdayFri:"五", scheduleWeekdaySat:"六", scheduleWeekdaySun:"日",
+      scheduleMarkDone:"標記完成", schedSampleRead:"閱讀", focusSessionDurationMinutes:"{minutes} 分鐘",
+      journalNew:"寫一篇", journalSampleTitle1:"初雪雪線",
+      archiveRecentRoutes:"最近路線", archiveHeatmapTitle:"堅持日曆", archiveSessionCount:"專注次數",
+      homeTotalMileage:"累計里程", homeFinishedJourneys:"完成旅程",
+      focusSessionDefaultTag:"深度工作", focusSessionBack:"返回", focusSessionPhaseFocus:"行軍", focusSessionTargetMode:"目標 {minutes} 分鐘",
+      focusSessionNextStop:"下一站 {name}", focusSessionProgressStats:"已走 +{walked} · 剩餘 {remaining}",
+      focusSessionPause:"暫停", focusSessionEnd:"結束專注", focusSessionMixer:"環境音混音", focusSessionMixerTitle:"環境音混音台", mixerClose:"關閉",
+      focusSessionSoundRain:"細雨", focusSessionSoundWind:"山風", focusSessionSoundCampfire:"營火",
+      focusSessionPausedTitle:"已暫停行進", focusSessionResume:"繼續行進",
+      settingsTitle:"設定", settingsBack:"返回", settingsLocalFirst:"本機優先", settingsDefaultNickname:"山行者",
+      settingsAccountLocalOnly:"資料僅儲存在此裝置", settingsSyncConnect:"連接同步",
+      settingsSectionFocus:"專注", settingsSectionSchedule:"課表與提醒", settingsSectionAppearance:"外觀與體驗",
+      settingsDailyGoalTitle:"每日專注目標", settingsDailyGoalSubtitle:"", settingsDailyGoalValue:"{minutes} 分",
+      settingsDecrease:"減少", settingsIncrease:"增加", settingsGraceTitle:"切出寬限期", settingsGraceSubtitle:"超過此時長記為分心",
+      settingsGraceSeconds:"{seconds} 秒", settingsGraceOff:"關閉", settingsDistractionTitle:"分心監測", settingsDistractionSubtitle:"",
+      settingsScreenOnTitle:"專注時螢幕恆亮", settingsScreenOnSubtitle:"",
+      settingsReminderTitle:"課表提醒", settingsReminderSubtitle:"到點輕提醒；專注中不打擾",
+      settingsThemeTitle:"主題", settingsThemeLight:"淺色素紙", settingsThemeDark:"深色山夜",
+      settingsAnimationTitle:"基地微動畫", settingsLanguage:"語言"
+    }
+  };
+
+  var LANG_NAME = { zh:"简体中文", en:"English", ja:"日本語", zh_Hant:"繁體中文" };
+
+  var ROUTES = {
+    zh: { wugong:{name:"武功山经典穿越",region:"中国·江西·萍乡"}, fuji:{name:"富士山吉田线",region:"日本·山梨县"}, tmb:{name:"环勃朗峰大环线 TMB",region:"法国/意大利/瑞士"} },
+    en: { wugong:{name:"Wugong Mountain Classic Traverse",region:"Jiangxi · Pingxiang"}, fuji:{name:"Mount Fuji Yoshida Trail",region:"Yamanashi, Japan"}, tmb:{name:"Tour du Mont Blanc (TMB)",region:"France / Italy / Switzerland"} },
+    ja: { wugong:{name:"武功山クラシック縦走",region:"江西・萍郷"}, fuji:{name:"富士山吉田ルート",region:"日本・山梨県"}, tmb:{name:"モンブラン一周（TMB）",region:"フランス／イタリア／スイス"} },
+    zh_Hant: { wugong:{name:"武功山經典穿越",region:"中國·江西·萍鄉"}, fuji:{name:"富士山吉田線",region:"日本·山梨縣"}, tmb:{name:"環勃朗峰大環線 TMB",region:"法國／義大利／瑞士"} }
+  };
+  var STOP = { zh:"发云界", en:"Fayunjie", ja:"発雲界", zh_Hant:"發雲界" };
+
+  var state = { lang:"zh", theme:"light", font:"allo", scale:"100", reduceTransparency:false, reduceMotion:false, goal:60, tab:"home", overlay:null };
+  if (reduceQuery && reduceQuery.matches) state.reduceMotion = true;
+  var overlayTimer = null;
+
+  function interp(str, params){
+    return String(str).replace(/\{(\w+)\}/g, function(_, k){ return params && params[k] !== undefined ? params[k] : "{" + k + "}"; });
+  }
+  function paramsFrom(el){
+    var p = {};
+    Object.keys(el.dataset).forEach(function(k){
+      if (k === "i18n" || k === "i18nAria" || k === "i18nPlaceholder") return;
+      if (k === "regionRoute") p.region = ROUTES[state.lang][el.dataset.regionRoute].region;
+      else if (k === "nameRoute") p.name = ROUTES[state.lang][el.dataset.nameRoute].name;
+      else if (k === "stop") p.name = STOP[state.lang];
+      else p[k] = el.dataset[k];
+    });
+    return p;
+  }
+
+  function applyLanguage(){
+    var lang = state.lang;
+    html.lang = lang === "zh" ? "zh-CN" : (lang === "zh_Hant" ? "zh-Hant" : (lang === "en" ? "en" : "ja"));
+    html.dataset.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var key = el.dataset.i18n;
+      var tpl = (I18N[lang] && I18N[lang][key] !== undefined) ? I18N[lang][key] : (I18N.zh[key] !== undefined ? I18N.zh[key] : key);
+      if (tpl === "") { el.textContent = ""; return; }
+      el.textContent = interp(tpl, paramsFrom(el));
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+      var key = el.dataset.i18nAria;
+      var tpl = (I18N[lang] && I18N[lang][key] !== undefined) ? I18N[lang][key] : (I18N.zh[key] !== undefined ? I18N.zh[key] : key);
+      el.setAttribute("aria-label", interp(tpl, paramsFrom(el)));
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function(el){
+      var key = el.dataset.i18nPlaceholder;
+      var tpl = (I18N[lang] && I18N[lang][key] !== undefined) ? I18N[lang][key] : (I18N.zh[key] !== undefined ? I18N.zh[key] : key);
+      el.setAttribute("placeholder", interp(tpl, paramsFrom(el)));
+    });
+    document.querySelectorAll("[data-route]").forEach(function(el){
+      var r = ROUTES[lang][el.dataset.route];
+      if (r) el.textContent = r[el.dataset.field];
+    });
+    document.querySelectorAll('[data-role="current-language"]').forEach(function(el){ el.textContent = LANG_NAME[lang] || lang; });
+    document.querySelectorAll("#segLang button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.langSet === lang ? "true" : "false"); });
+    updateGoalUI(false);
+    renderSpecimens();
+    requestAnimationFrame(function(){ positionNavCapsule(false); positionAllSeg(document, false); });
+  }
+
+  function applyTheme(){
+    html.dataset.theme = state.theme;
+    document.querySelectorAll("[data-theme-set]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.themeSet === state.theme ? "true" : "false"); });
+    renderSwatches();
+  }
+  function applyFont(){
+    html.dataset.uiFont = state.font;
+    document.querySelectorAll("#segFont button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.fontSet === state.font ? "true" : "false"); });
+    requestAnimationFrame(function(){ positionNavCapsule(false); positionAllSeg(document, false); });
+  }
+  function applyScale(){
+    html.dataset.textscale = state.scale;
+    document.querySelectorAll("#segScale button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.scaleSet === state.scale ? "true" : "false"); });
+    requestAnimationFrame(function(){ positionNavCapsule(false); positionAllSeg(document, false); });
+  }
+  function applyTransparency(){
+    html.dataset.reduceTransparency = state.reduceTransparency ? "true" : "false";
+    document.body.dataset.reduceTransparency = state.reduceTransparency ? "true" : "false";
+    var btn = document.getElementById("btnReduceTransparency");
+    btn.setAttribute("aria-pressed", state.reduceTransparency ? "true" : "false");
+    document.getElementById("glassState").textContent = state.reduceTransparency
+      ? "solid 回退（无模糊、纯色表面 + hairline，布局不变）"
+      : "full（首页 1 层 · 专注 2 层 · 设置 0 层）";
+  }
+  function applyMotion(){
+    html.dataset.reduceMotion = state.reduceMotion ? "true" : "false";
+    document.body.dataset.reduceMotion = state.reduceMotion ? "true" : "false";
+    var btn = document.getElementById("btnReduceMotion");
+    btn.setAttribute("aria-pressed", state.reduceMotion ? "true" : "false");
+    document.getElementById("motionState").textContent = state.reduceMotion
+      ? "减弱动效 · 淡入 120ms / 终态（无位移、无循环）"
+      : "正常动效 · grow 1600ms · easeOutStrong";
+  }
+
+  /* ---------- tab bar + page transitions ---------- */
+  function positionNavCapsule(animate){
+    var phone = document.getElementById("phone-home");
+    if (!phone) return;
+    var nav = phone.querySelector(".bottom-nav");
+    var capsule = phone.querySelector(".nav-capsule");
+    var active = phone.querySelector(".bottom-nav .nav-item.active");
+    if (!nav || !capsule || !active) return;
+    if (!animate) capsule.style.transition = "none";
+    capsule.style.width = active.offsetWidth + "px";
+    capsule.style.transform = "translateX(" + active.offsetLeft + "px)";
+    if (!animate) { void capsule.offsetWidth; capsule.style.transition = ""; }
+  }
+  function switchTab(tab, animate){
+    if (!tab) return;
+    state.tab = tab;
+    var phone = document.getElementById("phone-home");
+    if (!phone) return;
+    phone.querySelectorAll(".tab-panel").forEach(function(p){
+      var on = p.dataset.panel === tab;
+      p.classList.toggle("active", on);
+      p.setAttribute("aria-hidden", on ? "false" : "true");
+      if (on && animate) p.scrollTop = 0;
+    });
+    phone.querySelectorAll(".bottom-nav .nav-item").forEach(function(b){
+      var on = b.dataset.tab === tab;
+      b.classList.toggle("active", on);
+      if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    positionNavCapsule(!!animate);
+  }
+  function openOverlay(type){
+    if (state.overlay) return;
+    var source = type === "settings" ? document.getElementById("phone-settings") : document.getElementById("phone-focus");
+    var overlay = document.getElementById("homeOverlay");
+    if (!source || !overlay) return;
+    clearTimeout(overlayTimer);
+    overlay.innerHTML = "";
+    Array.prototype.forEach.call(source.children, function(child){
+      overlay.appendChild(child.cloneNode(true));
+    });
+    overlay.classList.toggle("is-focus", type === "focus");
+    overlay.querySelectorAll(".focus-screen").forEach(function(fs){ fs.classList.remove("paused", "mixer-open"); });
+    overlay.setAttribute("aria-hidden", "false");
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    void overlay.offsetWidth;
+    overlay.classList.add("is-open");
+    var shell = document.querySelector(".home-shell");
+    shell.classList.add("has-page");
+    shell.querySelector(".tab-stage").inert = true;
+    shell.querySelector(".bottom-nav").inert = true;
+    state.overlay = type;
+    initSegmented(overlay);
+    positionAllSeg(overlay, false);
+    requestAnimationFrame(function(){ positionAllSeg(overlay, false); });
+  }
+  function closeOverlay(){
+    if (!state.overlay) return;
+    var overlay = document.getElementById("homeOverlay");
+    overlay.classList.remove("is-open");
+    overlay.setAttribute("aria-hidden", "true");
+    overlay.removeAttribute("role");
+    overlay.removeAttribute("aria-modal");
+    var shell = document.querySelector(".home-shell");
+    shell.classList.remove("has-page");
+    shell.querySelector(".tab-stage").inert = false;
+    shell.querySelector(".bottom-nav").inert = false;
+    state.overlay = null;
+    clearTimeout(overlayTimer);
+    overlayTimer = setTimeout(function(){
+      if (!state.overlay) overlay.innerHTML = "";
+    }, state.reduceMotion ? 160 : 300);
+  }
+
+  /* ---------- segmented sliding thumb ---------- */
+  function initSegmented(root){
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll(".segmented").forEach(function(seg){
+      if (!seg.querySelector(".seg-thumb")) {
+        var t = document.createElement("div");
+        t.className = "seg-thumb";
+        t.setAttribute("aria-hidden", "true");
+        seg.insertBefore(t, seg.firstChild);
+      }
+      seg.classList.add("has-thumb");
+    });
+  }
+  function positionSeg(seg, animate){
+    var thumb = seg.querySelector(".seg-thumb");
+    if (!thumb) return;
+    var btn = seg.querySelector("button.selected") || seg.querySelector('button[aria-pressed="true"]');
+    if (!btn) return;
+    var sr = seg.getBoundingClientRect();
+    var br = btn.getBoundingClientRect();
+    if (!animate) thumb.style.transition = "none";
+    thumb.style.left = (br.left - sr.left - seg.clientLeft) + "px";
+    thumb.style.top = (br.top - sr.top - seg.clientTop) + "px";
+    thumb.style.width = br.width + "px";
+    thumb.style.height = br.height + "px";
+    if (!animate) { void thumb.offsetWidth; thumb.style.transition = ""; }
+  }
+  function positionAllSeg(root, animate){
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll(".segmented").forEach(function(seg){ positionSeg(seg, animate); });
+  }
+
+  /* ---------- settings interactions ---------- */
+  function updateGoalUI(animate){
+    var goalText = interp(I18N[state.lang].settingsDailyGoalValue, {minutes: state.goal});
+    document.querySelectorAll('[data-role="goal-value"]').forEach(function(el){
+      el.dataset.minutes = String(state.goal);
+      if (el.textContent !== goalText) {
+        el.textContent = goalText;
+        if (animate && !state.reduceMotion && el.animate) {
+          el.animate([{transform:"translateY(5px)",opacity:.35},{transform:"none",opacity:1}], {duration:180, easing:"cubic-bezier(.23,1,.32,1)"});
+        }
+      }
+    });
+    var pct = Math.min(100, 25 / state.goal * 100);
+    var pctStr = pct.toFixed(1) + "%";
+    document.querySelectorAll('#phone-home [data-i18n="homeGoalMinutes"]').forEach(function(el){
+      el.dataset.goal = String(state.goal);
+      el.textContent = interp(I18N[state.lang].homeGoalMinutes, {goal: state.goal});
+    });
+    var fill = document.querySelector("#phone-home .trail-fill");
+    if (fill) fill.style.width = pctStr;
+    var dot = document.querySelector("#phone-home .trail-dot");
+    if (dot) dot.style.left = pctStr;
+    var pctEl = document.querySelector('#phone-home [data-role="today-pct"]');
+    if (pctEl) pctEl.textContent = pctStr;
+  }
+  function changeGoal(delta){
+    state.goal = Math.max(10, Math.min(240, state.goal + delta));
+    updateGoalUI(true);
+  }
+
+  function handleAction(action, el){
+    if (action === "reset-flow") { closeOverlay(); switchTab("home", true); return; }
+    if (action === "open-settings") { openOverlay("settings"); return; }
+    if (action === "open-focus") { openOverlay("focus"); return; }
+    if (action === "back") { if (el.closest(".page-overlay")) closeOverlay(); return; }
+    if (action === "pause") { var fs = el.closest(".focus-screen"); if (fs) fs.classList.add("paused"); return; }
+    if (action === "resume") { var fs2 = el.closest(".focus-screen"); if (fs2) fs2.classList.remove("paused"); return; }
+    if (action === "mixer") { var fs3 = el.closest(".focus-screen"); if (fs3) fs3.classList.add("mixer-open"); return; }
+    if (action === "goal-minus") { changeGoal(-5); return; }
+    if (action === "goal-plus") { changeGoal(5); return; }
+  }
+
+  /* ---------- delegated events ---------- */
+  document.addEventListener("click", function(e){
+    var target = e.target;
+    if (!target || !target.closest) return;
+
+    var themeBtn = target.closest("[data-theme-set]");
+    if (themeBtn) { state.theme = themeBtn.dataset.themeSet; applyTheme(); return; }
+    var langBtn = target.closest("[data-lang-set]");
+    if (langBtn) { state.lang = langBtn.dataset.langSet; applyLanguage(); return; }
+    var fontBtn = target.closest("[data-font-set]");
+    if (fontBtn) { state.font = fontBtn.dataset.fontSet; applyFont(); return; }
+    var scaleBtn = target.closest("[data-scale-set]");
+    if (scaleBtn) { state.scale = scaleBtn.dataset.scaleSet; applyScale(); return; }
+
+    var mixerClose = target.closest("[data-mixer-close]");
+    if (mixerClose) { var fs = mixerClose.closest(".focus-screen"); if (fs) fs.classList.remove("mixer-open"); return; }
+
+    var tabBtn = target.closest("[data-tab]");
+    if (tabBtn) { switchTab(tabBtn.dataset.tab, true); return; }
+
+    var actionBtn = target.closest("[data-action]");
+    if (actionBtn) { handleAction(actionBtn.dataset.action, actionBtn); return; }
+
+    var graceBtn = target.closest("[data-grace]");
+    if (graceBtn) {
+      var seg = graceBtn.closest(".segmented");
+      if (seg) {
+        seg.querySelectorAll("button").forEach(function(b){ b.classList.remove("selected"); b.setAttribute("aria-pressed", "false"); });
+        graceBtn.classList.add("selected");
+        graceBtn.setAttribute("aria-pressed", "true");
+        positionSeg(seg, true);
+      }
+      return;
+    }
+
+    var sw = target.closest(".switch");
+    if (sw) { sw.setAttribute("aria-checked", sw.getAttribute("aria-checked") === "true" ? "false" : "true"); return; }
+
+    var checkBtn = target.closest("[data-check]");
+    if (checkBtn) {
+      var done = checkBtn.classList.toggle("done");
+      checkBtn.setAttribute("aria-pressed", done ? "true" : "false");
+      return;
+    }
+
+    var dayBtn = target.closest("[data-day]");
+    if (dayBtn) {
+      var strip = dayBtn.closest(".week-strip");
+      if (strip) {
+        strip.querySelectorAll("[data-day]").forEach(function(b){ b.classList.remove("selected"); b.setAttribute("aria-pressed", "false"); });
+        dayBtn.classList.add("selected");
+        dayBtn.setAttribute("aria-pressed", "true");
+      }
+      return;
+    }
+
+    var chipBtn = target.closest("[data-chip]");
+    if (chipBtn) {
+      var row = chipBtn.closest(".chip-row");
+      if (row) {
+        row.querySelectorAll("[data-chip]").forEach(function(b){ b.classList.remove("selected"); b.setAttribute("aria-pressed", "false"); });
+        chipBtn.classList.add("selected");
+        chipBtn.setAttribute("aria-pressed", "true");
+      }
+      return;
+    }
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape") return;
+    var openMixer = document.querySelector(".focus-screen.mixer-open");
+    if (openMixer) { openMixer.classList.remove("mixer-open"); return; }
+    if (state.overlay) closeOverlay();
+  });
+
+  document.getElementById("btnReduceTransparency").addEventListener("click", function(){ state.reduceTransparency = !state.reduceTransparency; applyTransparency(); });
+  document.getElementById("btnReduceMotion").addEventListener("click", function(){ state.reduceMotion = !state.reduceMotion; applyMotion(); });
+
+  /* ---------- press lab ---------- */
+  var pressState = document.getElementById("pressState");
+  document.querySelectorAll("[data-press-demo]").forEach(function(btn){
+    var down = function(){
+      btn.classList.add("is-pressed");
+      if (pressState) pressState.textContent = "按下 · press 100ms · scale 0.96";
+    };
+    var up = function(){
+      if (!btn.classList.contains("is-pressed")) return;
+      btn.classList.remove("is-pressed");
+      if (pressState) pressState.textContent = "释放 · release 220ms · spring 回弹";
+      setTimeout(function(){
+        if (pressState && !document.querySelector(".is-pressed")) pressState.textContent = "按住任意按钮：press 100ms 下压 0.96 → 释放 spring 220ms 回弹；图标随按压轻推。";
+      }, 900);
+    };
+    btn.addEventListener("pointerdown", down);
+    btn.addEventListener("pointerup", up);
+    btn.addEventListener("pointercancel", up);
+    btn.addEventListener("pointerleave", up);
+  });
+
+  /* ---------- motion lab ---------- */
+  var motionFill = document.getElementById("motionFill");
+  var motionDot = document.getElementById("motionDot");
+  function resetMotion(){
+    motionFill.style.width = "8%"; motionDot.style.left = "8%"; motionFill.style.opacity = "1"; motionDot.style.opacity = "1";
+  }
+  document.getElementById("playMotion").addEventListener("click", function(){
+    resetMotion();
+    requestAnimationFrame(function(){
+      if (state.reduceMotion) {
+        motionFill.style.opacity = "0.35"; motionDot.style.opacity = "0";
+        setTimeout(function(){ motionFill.style.width = "68%"; motionDot.style.left = "68%"; motionFill.style.opacity = "1"; }, 120);
+      } else {
+        setTimeout(function(){ motionFill.style.width = "68%"; motionDot.style.left = "68%"; }, 20);
+      }
+    });
+  });
+
+  /* ---------- typography specimens ---------- */
+  var SPECIMEN = {
+    zh: { display:"去看今冬第一场雪线", headline:"设置", body:"冷空气南下，雪线正悄悄降低。挑选一条世界路线，马上出发。", label:"开始一段旅程", caption:"已走 +1.2 km · 剩余 16.1 km", num:"25:00 · 37.8% · +1.2 km", noto:"山行者 · 武功山经典穿越 · 专注 25 分钟", serif:"去看今冬第一场雪线" },
+    en: { display:"See the first snowline of winter", headline:"Settings", body:"Cold air moves south and the snowline quietly descends. Pick a world route and set out now.", label:"Begin a journey", caption:"Walked +1.2 km · 16.1 km left", num:"25:00 · 37.8% · +1.2 km", noto:"Wayfarer · Wugong Mountain Classic Traverse", serif:"See the first snowline of winter" },
+    ja: { display:"今年最初の雪線を見に行こう", headline:"設定", body:"寒気が南下し、雪線はそっと下がり始めています。世界のルートを選んで、今すぐ出発。", label:"旅を始める", caption:"歩行 +1.2 km · 残り 16.1 km", num:"25:00 · 37.8% · +1.2 km", noto:"山の旅人 · 武功山クラシック縦走", serif:"今年最初の雪線を見に行こう" },
+    zh_Hant: { display:"去看今冬第一場雪線", headline:"設定", body:"冷空氣南下，雪線正悄悄降低。挑選一條世界路線，馬上出發。", label:"開始一段旅程", caption:"已走 +1.2 km · 剩餘 16.1 km", num:"25:00 · 37.8% · +1.2 km", noto:"山行者 · 武功山經典穿越", serif:"去看今冬第一場雪線" }
+  };
+  function specimenHtml(s){
+    return '<div class="line-display">' + s.display + '</div>' +
+      '<div class="line-headline">' + s.headline + '</div>' +
+      '<div class="line-body">' + s.body + '</div>' +
+      '<div><span class="line-label">' + s.label + '</span></div>' +
+      '<div class="line-caption">' + s.caption + '</div>' +
+      '<div class="line-num">' + s.num + '</div>';
+  }
+  function renderSpecimens(){
+    var s = SPECIMEN[state.lang] || SPECIMEN.zh;
+    var latin = SPECIMEN.en;
+    document.getElementById("specimenAllo").innerHTML = specimenHtml(latin);
+    document.getElementById("specimenFigtree").innerHTML = specimenHtml(latin);
+    document.getElementById("specimenJakarta").innerHTML = specimenHtml(latin);
+    document.getElementById("specimenNoto").textContent = s.noto;
+    document.getElementById("specimenSerif").textContent = s.serif;
+    renderScale(s);
+  }
+  function renderScale(s){
+    var rows = [
+      ["display · 34 / 600", '<span class="t-display" style="--ts:1">' + s.display + '</span>', "editorial · 1.5 / 1.3"],
+      ["headline · 28 / 700", '<span class="t-headline" style="--ts:1">' + s.headline + '</span>', "sans · 1.5 / 1.3"],
+      ["title · 20 / 600", '<span class="t-title" style="--ts:1">' + (ROUTES[state.lang].wugong.name) + '</span>', "sans · 1.5 / 1.3"],
+      ["body · 15 / 400", '<span class="t-body" style="--ts:1">' + s.body + '</span>', "sans · 1.6 / 1.4"],
+      ["label · 14 / 600", '<span class="t-label" style="--ts:1">' + s.label + '</span>', "sans · 1.3"],
+      ["caption · 12 / 500", '<span class="t-caption" style="--ts:1">' + s.caption + '</span>', "sans · 1.4"],
+      ["numeric · 15 / 700", '<span class="t-numeric" style="--ts:1">' + s.num + '</span>', "Allo 700 · tabular · 1.2"],
+      ["badge · 11 / 600", '<span class="t-badge" style="--ts:1;display:inline-flex;padding:2px 7px;border-radius:999px;background:var(--destructive);color:var(--destructive-ink)">2</span>', "组件级 · 仅角标"]
+    ];
+    document.getElementById("scaleList").innerHTML = rows.map(function(r){
+      return '<div class="scale-row"><span class="scale-tag">' + r[0] + '</span><span class="scale-sample">' + r[1] + '</span><span class="scale-val">' + r[2] + '</span></div>';
+    }).join("");
+  }
+
+  /* ---------- contrast computation (WCAG 2.1 relative luminance) ---------- */
+  function parseColor(c){
+    if (Array.isArray(c)) return c;
+    c = String(c).trim();
+    var m = c.match(/^#([0-9a-f]{6})$/i);
+    if (m) { var v = parseInt(m[1],16); return [ (v>>16)&255, (v>>8)&255, v&255, 1 ]; }
+    m = c.match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+))?\s*\)$/i);
+    if (m) return [ +m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4] ];
+    throw new Error("bad color " + c);
+  }
+  function composite(fg, alpha, bg){
+    var f = parseColor(fg), b = parseColor(bg), a = alpha === undefined ? f[3] : alpha;
+    return [ f[0]*a + b[0]*(1-a), f[1]*a + b[1]*(1-a), f[2]*a + b[2]*(1-a), 1 ];
+  }
+  function lin(c){ c = c/255; return c <= 0.04045 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4); }
+  function lum(rgb){ return 0.2126*lin(rgb[0]) + 0.7152*lin(rgb[1]) + 0.0722*lin(rgb[2]); }
+  function ratio(a, b){
+    var l1 = lum(typeof a === "string" ? parseColor(a) : a), l2 = lum(typeof b === "string" ? parseColor(b) : b);
+    return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);
+  }
+  function fmt(x){ return x.toFixed(2); }
+
+  var GLASS_WORST = {
+    regular: {
+      light: { bg: composite("#FFFFFF", 0.72, "#000000"), fg: "#111112" },
+      dark:  { bg: composite("#131315", 0.72, "#FFFFFF"), fg: "#F5F5F3" }
+    },
+    thick: {
+      light: { bg: composite("#FFFFFF", 0.94, "#000000"), fg: "#66666E" },
+      dark:  { bg: composite("#131315", 0.94, "#FFFFFF"), fg: "#8E8E96" }
+    },
+    clear: {
+      light: { bg: composite("#0A0A0B", 0.44, composite("#000000", 0.35, "#FFFFFF")), fg: "#F5F5F3" },
+      dark:  { bg: composite("#0A0A0B", 0.44, composite("#000000", 0.35, "#FFFFFF")), fg: "#F5F5F3" }
+    }
+  };
+
+  var CONTRAST_ROWS = [
+    { label:"text.primary on surface.default", light:["#111112","#FFFFFF"], dark:["#F5F5F3","#131315"], min:4.5 },
+    { label:"text.secondary on surface.default", light:["#5C5C62","#FFFFFF"], dark:["#A1A1A8","#131315"], min:4.5 },
+    { label:"text.muted on surface.default", light:["#66666E","#FFFFFF"], dark:["#8E8E96","#131315"], min:4.5 },
+    { label:"text.muted on surface.raised", light:["#66666E","#ECECE8"], dark:["#8E8E96","#1C1C20"], min:4.5 },
+    { label:"legacy inkMuted on surface.raised（弃用）", light:["#6E6E76","#ECECE8"], dark:["#6E6E76","#1C1C20"], min:4.5, legacy:true },
+    { label:"status.success on surface.default", light:["#3F6B52","#FFFFFF"], dark:["#9BC7A9","#131315"], min:4.5 },
+    { label:"status.warning on surface.default", light:["#806037","#FFFFFF"], dark:["#D6B783","#131315"], min:4.5 },
+    { label:"status.danger on surface.default", light:["#9B463D","#FFFFFF"], dark:["#E0A198","#131315"], min:4.5 },
+    { label:"text.onCta on action.primary（主按钮）", light:["#F8F8F6","#141416"], dark:["#0A0A0B","#F5F5F3"], min:4.5 },
+    { label:"text.onDestructive on action.destructive（危险按钮）", light:["#F8F8F6","#C42B32"], dark:["#0A0A0B","#E5484D"], min:4.5 },
+    { label:"border.control on surface.default（非文本）", light:["#66666E","#FFFFFF"], dark:["#8E8E96","#131315"], min:3 },
+    { label:"glass.regular + text.primary（最坏背景）", glass:"regular", lightFg:"#111112", darkFg:"#F5F5F3", min:4.5 },
+    { label:"glass.thick + text.muted（最坏背景）", glass:"thick", lightFg:"#66666E", darkFg:"#8E8E96", min:4.5 },
+    { label:"glass.clear + text.onMedia（35% 黑遮罩）", glass:"clear", lightFg:"#F5F5F3", darkFg:"#F5F5F3", min:4.5 }
+  ];
+
+  function computeRow(row){
+    var l, d;
+    if (row.glass) {
+      l = ratio(row.lightFg, GLASS_WORST[row.glass].light.bg);
+      d = ratio(row.darkFg, GLASS_WORST[row.glass].dark.bg);
+    } else {
+      l = ratio(row.light[0], row.light[1]);
+      d = ratio(row.dark[0], row.dark[1]);
+    }
+    return { light:l, dark:d };
+  }
+  function renderContrast(){
+    var htmlRows = CONTRAST_ROWS.map(function(row){
+      var c = computeRow(row);
+      var pass = c.light >= row.min && c.dark >= row.min;
+      var badge = row.legacy
+        ? '<span class="badge dep">弃用 · 禁止用于启用文字</span>'
+        : (pass ? '<span class="badge pass">PASS ≥ ' + row.min + ':1</span>' : '<span class="badge fail">FAIL</span>');
+      return '<tr><td>' + row.label + '</td><td class="num">' + fmt(c.light) + ':1</td><td class="num">' + fmt(c.dark) + ':1</td><td class="num">≥ ' + row.min + ':1</td><td>' + badge + '</td></tr>';
+    }).join("");
+    document.getElementById("contrastRows").innerHTML = htmlRows;
+  }
+
+  var TOKENS = {
+    light: [
+      ["surface.canvas","#F6F6F4"],["surface.default","#FFFFFF"],["surface.raised","#ECECE8"],["text.primary","#111112"],["text.secondary","#5C5C62"],["text.muted","#66666E"],
+      ["action.primary","#141416"],["action.destructive","#C42B32"],["status.success","#3F6B52"],["status.warning","#806037"],["status.danger","#9B463D"],
+      ["glass.regular","rgba(255,255,255,.72)"],["glass.thick","rgba(255,255,255,.94)"],["glass.clear","rgba(10,10,11,.44)"]
+    ],
+    dark: [
+      ["surface.canvas","#0A0A0B"],["surface.default","#131315"],["surface.raised","#1C1C20"],["text.primary","#F5F5F3"],["text.secondary","#A1A1A8"],["text.muted","#8E8E96"],
+      ["action.primary","#F5F5F3"],["action.destructive","#E5484D"],["status.success","#9BC7A9"],["status.warning","#D6B783"],["status.danger","#E0A198"],
+      ["glass.regular","rgba(19,19,21,.72)"],["glass.thick","rgba(19,19,21,.94)"],["glass.clear","rgba(10,10,11,.44)"]
+    ]
+  };
+  function renderSwatches(){
+    var list = TOKENS[state.theme] || TOKENS.light;
+    document.getElementById("swatchGrid").innerHTML = list.map(function(t){
+      var color = t[1];
+      return '<div class="swatch"><div class="chip-color" style="background:' + color + '"></div><div class="chip-meta"><div class="chip-name">' + t[0] + '</div><div class="chip-hex">' + color + '</div></div></div>';
+    }).join("");
+  }
+
+  /* ---------- init ---------- */
+  initSegmented(document);
+  applyTheme();
+  applyFont();
+  applyScale();
+  applyTransparency();
+  applyMotion();
+  applyLanguage();
+  renderContrast();
+  resetMotion();
+  positionNavCapsule(false);
+  positionAllSeg(document, false);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function(){
+      positionNavCapsule(false);
+      positionAllSeg(document, false);
+    });
+  }
+  window.addEventListener("resize", function(){ positionNavCapsule(false); positionAllSeg(document, false); });
+
+  /* expose for automated checks (B3 review) */
+  window.__demo = {
+    state: state,
+    ratio: ratio,
+    computeRow: computeRow,
+    setTheme: function(t){ state.theme = t; applyTheme(); },
+    setLang: function(l){ state.lang = l; applyLanguage(); },
+    setFont: function(f){ state.font = f; applyFont(); },
+    setScale: function(s){ state.scale = String(s); applyScale(); },
+    setReduceTransparency: function(v){ state.reduceTransparency = !!v; applyTransparency(); },
+    setReduceMotion: function(v){ state.reduceMotion = !!v; applyMotion(); },
+    switchTab: function(t){ switchTab(t, true); },
+    getActiveTab: function(){ return state.tab; },
+    openOverlay: function(t){ openOverlay(t); },
+    closeOverlay: function(){ closeOverlay(); },
+    getOverlay: function(){ return state.overlay; },
+    setGoal: function(n){ state.goal = Math.max(10, Math.min(240, n)); updateGoalUI(true); }
+  };
+})();
+
+</script>
+</body>
+</html>

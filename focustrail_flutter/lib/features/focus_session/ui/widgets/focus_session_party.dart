@@ -169,7 +169,7 @@ class FocusSessionPartyGoalStrip extends StatelessWidget {
           children: <Widget>[
             Text(
               goalLabel,
-              style: AppTextStyles.sans(size: 10.5, color: tokens.inkMuted),
+              style: AppTextStyles.sans(size: 10.5, color: tokens.textMuted),
             ),
             const Spacer(),
             Text(

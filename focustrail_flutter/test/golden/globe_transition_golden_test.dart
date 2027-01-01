@@ -17,8 +17,8 @@ import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
 /// 这里只固定「平面态外壳 + 控件」这一状态机分支，地球分支视觉由 Web 同参截图回归覆盖。
 /// 地图在无 GPU 测试里走 `TrailMap` 的离线示意图（无平台视图），结果确定可复现。
 Future<void> _loadAppFonts() async {
-  final FontLoader loader = FontLoader('PlusJakartaSans');
-  loader.addFont(rootBundle.load('assets/fonts/PlusJakartaSans-Variable.ttf'));
+  final FontLoader loader = FontLoader('Allo');
+  loader.addFont(rootBundle.load('assets/fonts/AlloVariable.ttf'));
   await loader.load();
 }
 

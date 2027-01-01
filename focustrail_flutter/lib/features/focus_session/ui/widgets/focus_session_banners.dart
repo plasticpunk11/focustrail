@@ -164,7 +164,7 @@ class FocusSessionTargetPrompt extends StatelessWidget {
             style: AppTextStyles.sans(
               size: 11,
               height: 1.5,
-              color: tokens.inkMuted,
+              color: tokens.textMuted,
             ),
           ),
           const SizedBox(height: 10),

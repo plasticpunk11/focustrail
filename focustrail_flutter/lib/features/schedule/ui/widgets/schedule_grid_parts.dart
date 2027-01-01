@@ -108,7 +108,7 @@ class _GhostSlotCard extends StatelessWidget {
                 style: AppTextStyles.sans(
                   size: 10,
                   weight: FontWeight.w500,
-                  color: tokens.inkMuted,
+                  color: tokens.textMuted,
                   height: 1.15,
                 ),
               ),
@@ -214,7 +214,7 @@ class _ClusterCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.mono(
                         size: 9,
-                        color: tokens.inkMuted,
+                        color: tokens.textMuted,
                       ),
                     ),
                   ],
@@ -281,7 +281,7 @@ class _Axis extends StatelessWidget {
     final TextStyle labelStyle = AppTextStyles.mono(
       size: 9.5,
       weight: FontWeight.w500,
-      color: tokens.inkMuted,
+      color: tokens.textMuted,
     );
     return SizedBox(
       height: layout.totalHeight,
@@ -384,7 +384,7 @@ class _DateHeaderCell extends StatelessWidget {
                 style: AppTextStyles.sans(
                   size: dense ? 10 : 10.5,
                   weight: FontWeight.w500,
-                  color: tokens.inkMuted,
+                  color: tokens.textMuted,
                 ),
               ),
               const SizedBox(width: 3),
@@ -410,7 +410,7 @@ class _DateHeaderCell extends StatelessWidget {
                   style: AppTextStyles.mono(
                     size: 9,
                     weight: FontWeight.w500,
-                    color: tokens.inkMuted,
+                    color: tokens.textMuted,
                   ),
                 ),
             ],
@@ -528,7 +528,7 @@ class _CollapsedBar extends StatelessWidget {
     padding: const EdgeInsets.symmetric(horizontal: 5),
     child: Text(
       '·',
-      style: AppTextStyles.sans(size: 10.5, color: tokens.inkMuted),
+      style: AppTextStyles.sans(size: 10.5, color: tokens.textMuted),
     ),
   );
 }
@@ -677,7 +677,7 @@ class _GapCard extends StatelessWidget {
             style: AppTextStyles.mono(
               size: 9.5,
               weight: FontWeight.w500,
-              color: tokens.inkMuted,
+              color: tokens.textMuted,
             ),
           ),
         ),

@@ -457,7 +457,7 @@ class _DiaryDetailBody extends StatelessWidget {
             style: AppTextStyles.sans(
               size: 11.5,
               height: 1.7,
-              color: tokens.inkMuted,
+              color: tokens.textMuted,
             ),
           ),
         ),

@@ -14,7 +14,7 @@ class SettingsFooter extends StatelessWidget {
     return RichText(
       textAlign: TextAlign.center,
       text: TextSpan(
-        style: AppTextStyles.sans(size: 10, color: tokens.inkMuted),
+        style: AppTextStyles.sans(size: 10, color: tokens.textMuted),
         children: <InlineSpan>[
           TextSpan(
             text: 'FocusTrail Demo v1.2  ',

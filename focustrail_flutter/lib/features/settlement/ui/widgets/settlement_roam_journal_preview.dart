@@ -75,7 +75,7 @@ class SettlementRoamJournalPreview extends StatelessWidget {
               style: AppTextStyles.sans(
                 size: 12,
                 height: 1.55,
-                color: tokens.inkMuted,
+                color: tokens.textMuted,
               ),
             ),
           ],

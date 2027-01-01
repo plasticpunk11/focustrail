@@ -372,7 +372,10 @@ class HomeMoodCard extends StatelessWidget {
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.mono(size: 10, color: tokens.inkMuted),
+                    style: AppTextStyles.mono(
+                      size: 10,
+                      color: tokens.textMuted,
+                    ),
                   ),
                 ],
               ),
@@ -435,7 +438,7 @@ class HomeWorldCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.mono(
                       size: 9.5,
-                      color: tokens.inkMuted,
+                      color: tokens.textMuted,
                     ),
                   ),
                   const SizedBox(height: 2),
@@ -477,7 +480,7 @@ class HomeWorldCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.mono(
                       size: 9.5,
-                      color: tokens.inkMuted,
+                      color: tokens.textMuted,
                     ),
                   ),
                 ],

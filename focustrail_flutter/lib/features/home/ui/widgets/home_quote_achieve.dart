@@ -43,7 +43,7 @@ class HomeQuoteBlock extends StatelessWidget {
             style: AppTextStyles.mono(
               size: 10,
               letterSpacing: 1.6,
-              color: tokens.inkMuted,
+              color: tokens.textMuted,
             ),
           ),
         ],
@@ -94,7 +94,7 @@ class HomeAchieveCell extends StatelessWidget {
                       unit,
                       style: AppTextStyles.sans(
                         size: 10,
-                        color: tokens.inkMuted,
+                        color: tokens.textMuted,
                       ),
                     ),
                   ),
@@ -104,7 +104,7 @@ class HomeAchieveCell extends StatelessWidget {
             const SizedBox(height: 3),
             Text(
               label,
-              style: AppTextStyles.sans(size: 9.5, color: tokens.inkMuted),
+              style: AppTextStyles.sans(size: 9.5, color: tokens.textMuted),
             ),
           ],
         ),

@@ -19,6 +19,7 @@
 | [0012](0012-incremental-gate-strategy.md) | 分层门禁与确定性增量选测（本地快循环，CI 仍全量） | 已接受 |
 | [0013](0013-kubai-icons-migration.md) | 图标库迁移至 Kubai Icons，Line 控件 + Two-tone 对象按语义分层 | 已接受 |
 | [0014](0014-dev-web-preview-globe-webview.md) | 开发期 Flutter Web 预览用 iframe 嵌入参考地球（仅 debug web） | 已接受 |
+| [0015](0015-design-tokens-semantic-layer.md) | 保留 9 个 DesignTokens 契约，新增语义 token 层 | 已接受 |
 
 ## 维护规则
 
