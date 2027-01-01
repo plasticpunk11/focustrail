@@ -104,7 +104,7 @@ class ArchiveHourlyCard extends StatelessWidget {
               for (final int hour in const <int>[0, 6, 12, 18, 23])
                 Text(
                   l10n.archiveHourLabel(hour),
-                  style: AppTextStyles.mono(size: 10, color: tokens.inkMuted),
+                  style: AppTextStyles.mono(size: 10, color: tokens.textMuted),
                 ),
             ],
           ),

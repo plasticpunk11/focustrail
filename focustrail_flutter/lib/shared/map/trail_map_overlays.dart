@@ -801,7 +801,7 @@ class _TeammateMarker extends StatelessWidget {
                 shape: BoxShape.circle,
                 color: isSelf ? tokens.ctaBg : tokens.bgSurface,
                 border: Border.all(
-                  color: resting ? tokens.inkMuted : tokens.inkPrimary,
+                  color: resting ? tokens.textMuted : tokens.inkPrimary,
                   width: 1.6,
                 ),
                 boxShadow: <BoxShadow>[
@@ -883,7 +883,7 @@ class _Chip extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: AppTextStyles.sans(size: 10, color: tokens.inkMuted),
+        style: AppTextStyles.sans(size: 10, color: tokens.textMuted),
       ),
     );
   }

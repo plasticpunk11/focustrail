@@ -43,7 +43,7 @@ class StorePaidRoutesSection extends StatelessWidget {
             size: 12,
             weight: FontWeight.w500,
             letterSpacing: 0.4,
-            color: tokens.inkMuted,
+            color: tokens.textMuted,
           ),
         ),
         const SizedBox(height: 10),
@@ -94,7 +94,7 @@ class StoreFreeRoutesSection extends StatelessWidget {
             size: 12,
             weight: FontWeight.w500,
             letterSpacing: 0.4,
-            color: tokens.inkMuted,
+            color: tokens.textMuted,
           ),
         ),
         const SizedBox(height: 10),
@@ -132,7 +132,7 @@ class StoreFreeRoutesSection extends StatelessWidget {
                           ),
                           style: AppTextStyles.mono(
                             size: 11,
-                            color: tokens.inkMuted,
+                            color: tokens.textMuted,
                           ),
                         ),
                       ],
@@ -195,7 +195,10 @@ class _PaidRouteRow extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     '${route.region} · ${route.distanceKm.toStringAsFixed(1)} km',
-                    style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+                    style: AppTextStyles.sans(
+                      size: 11,
+                      color: tokens.textMuted,
+                    ),
                   ),
                 ],
               ),
@@ -208,12 +211,12 @@ class _PaidRouteRow extends StatelessWidget {
                 KubaiLineIcon(
                   KubaiLineIcons.check,
                   size: 14,
-                  color: tokens.inkMuted,
+                  color: tokens.textMuted,
                 ),
                 const SizedBox(width: 3),
                 Text(
                   l10n.storeUnlocked,
-                  style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
+                  style: AppTextStyles.sans(size: 12, color: tokens.textMuted),
                 ),
               ],
             )

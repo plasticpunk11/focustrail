@@ -142,7 +142,7 @@ class RouteDetailDifficultyMetric extends StatelessWidget {
                     size: 12,
                     color: i < difficulty
                         ? tokens.ctaBg
-                        : tokens.inkMuted.withValues(alpha: 0.2),
+                        : tokens.textMuted.withValues(alpha: 0.2),
                   ),
                 ),
             ],

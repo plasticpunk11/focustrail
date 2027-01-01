@@ -37,7 +37,7 @@ class RouteDetailDisclaimer extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          KubaiLineIcon(KubaiLineIcons.info, size: 14, color: tokens.inkMuted),
+          KubaiLineIcon(KubaiLineIcons.info, size: 14, color: tokens.textMuted),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -45,7 +45,7 @@ class RouteDetailDisclaimer extends StatelessWidget {
               style: AppTextStyles.sans(
                 size: 12,
                 height: 1.6,
-                color: tokens.inkMuted,
+                color: tokens.textMuted,
               ),
             ),
           ),

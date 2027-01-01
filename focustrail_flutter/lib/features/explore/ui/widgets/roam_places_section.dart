@@ -76,7 +76,7 @@ class RoamPlacesSection extends ConsumerWidget {
               const SizedBox(width: 6),
               Text(
                 l10n.roamPlaceCount(places.length),
-                style: AppTextStyles.mono(size: 10.5, color: tokens.inkMuted),
+                style: AppTextStyles.mono(size: 10.5, color: tokens.textMuted),
               ),
             ],
           ),
@@ -168,7 +168,7 @@ class _RoamPlaceCard extends ConsumerWidget {
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.mono(
                       size: 9.5,
-                      color: tokens.inkMuted,
+                      color: tokens.textMuted,
                     ),
                   ),
                 ],
@@ -178,7 +178,7 @@ class _RoamPlaceCard extends ConsumerWidget {
                 copy.region,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.sans(size: 10.5, color: tokens.inkMuted),
+                style: AppTextStyles.sans(size: 10.5, color: tokens.textMuted),
               ),
               const SizedBox(height: 6),
               Expanded(
@@ -203,7 +203,7 @@ class _RoamPlaceCard extends ConsumerWidget {
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.sans(
                         size: 10,
-                        color: tokens.inkMuted,
+                        color: tokens.textMuted,
                       ),
                     ),
                   ),
@@ -215,7 +215,7 @@ class _RoamPlaceCard extends ConsumerWidget {
                     maxLines: 1,
                     style: AppTextStyles.mono(
                       size: 9.5,
-                      color: tokens.inkMuted,
+                      color: tokens.textMuted,
                     ),
                   ),
                 ],

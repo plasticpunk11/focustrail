@@ -1,7 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
-/// 标准滑块：shadcn ShadSlider 的薄封装。
+/// 标准滑块（`docs/design.md` §3.6.3）：shadcn ShadSlider 的薄封装。
+///
+/// B4 对齐：热区 ≥44dp（外层 44 高可点击区 + 轨道 / 滑块按主题 token 绘制），
+/// 轨道 4、滑块 20，`action.primary` / `surface.raised`。
 ///
 /// [value] 为受控值：内部持有 [ShadSliderController]，拖动时由 shadcn
 /// 更新内部值并回调 [onChanged]；外部值变化（如预设按钮、重置）通过
@@ -35,6 +38,8 @@ class AppSlider extends StatefulWidget {
 }
 
 class _AppSliderState extends State<AppSlider> {
+  static const double _hitHeight = 44;
+
   late final ShadSliderController _controller = ShadSliderController(
     initialValue: widget.value,
   );
@@ -55,20 +60,51 @@ class _AppSliderState extends State<AppSlider> {
     super.dispose();
   }
 
+  void _tapAt(double dx, double width) {
+    if (!widget.enabled || width <= 0) return;
+    final double ratio = (dx / width).clamp(0.0, 1.0);
+    double next = widget.min + ratio * (widget.max - widget.min);
+    if (widget.divisions != null && widget.divisions! > 0) {
+      final double step = (widget.max - widget.min) / widget.divisions!;
+      next = (widget.min + ((next - widget.min) / step).round() * step).clamp(
+        widget.min,
+        widget.max,
+      );
+    }
+    widget.onChanged(next);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return ShadSlider(
-      controller: _controller,
-      min: widget.min,
-      max: widget.max,
-      divisions: widget.divisions,
-      label: widget.label,
-      enabled: widget.enabled,
-      semanticFormatterCallback: widget.semanticsLabel == null
-          ? null
-          : (double v) => '${widget.semanticsLabel} ${v.round()}',
-      onChanged: (double? v) {
-        if (v != null) widget.onChanged(v);
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final double width = constraints.maxWidth.isFinite
+            ? constraints.maxWidth
+            : 0;
+        return GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTapUp: (TapUpDetails details) =>
+              _tapAt(details.localPosition.dx, width),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: _hitHeight),
+            child: Center(
+              child: ShadSlider(
+                controller: _controller,
+                min: widget.min,
+                max: widget.max,
+                divisions: widget.divisions,
+                label: widget.label,
+                enabled: widget.enabled,
+                semanticFormatterCallback: widget.semanticsLabel == null
+                    ? null
+                    : (double v) => '${widget.semanticsLabel} ${v.round()}',
+                onChanged: (double? v) {
+                  if (v != null) widget.onChanged(v);
+                },
+              ),
+            ),
+          ),
+        );
       },
     );
   }

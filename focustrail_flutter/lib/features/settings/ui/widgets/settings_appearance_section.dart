@@ -85,7 +85,7 @@ class SettingsAppearanceSection extends StatelessWidget {
             subtitle: l10n.settingsMapSubtitle,
             trailing: Text(
               l10n.settingsMapFollowTheme,
-              style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
+              style: AppTextStyles.sans(size: 12, color: tokens.textMuted),
             ),
           ),
           SettingsRow(

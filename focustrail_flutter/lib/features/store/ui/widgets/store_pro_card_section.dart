@@ -47,7 +47,7 @@ class StoreProCardSection extends StatelessWidget {
                       style: AppTextStyles.sans(
                         size: 11,
                         letterSpacing: 1.5,
-                        color: tokens.inkMuted,
+                        color: tokens.textMuted,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -140,7 +140,7 @@ class StoreProCardSection extends StatelessWidget {
           Text(
             l10n.storeTrialDisclaimer,
             textAlign: TextAlign.center,
-            style: AppTextStyles.sans(size: 10, color: tokens.inkMuted),
+            style: AppTextStyles.sans(size: 10, color: tokens.textMuted),
           ),
         ],
       ),
@@ -191,7 +191,7 @@ class _BillingOption extends StatelessWidget {
             const SizedBox(height: 2),
             Text(
               hint,
-              style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+              style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
             ),
           ],
         ),

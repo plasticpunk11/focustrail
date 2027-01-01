@@ -53,7 +53,7 @@ class DepartureDeveloperSection extends StatelessWidget {
                     ? const KubaiLineIcon(KubaiLineIcons.chevronUp)
                     : const KubaiLineIcon(KubaiLineIcons.chevronDown),
                 size: 16,
-                color: tokens.inkMuted,
+                color: tokens.textMuted,
               ),
             ],
           ),
@@ -123,7 +123,7 @@ class _ConfigSwitchRow extends StatelessWidget {
                   subtitle,
                   style: AppTextStyles.sans(
                     size: 11,
-                    color: context.tokens.inkMuted,
+                    color: context.tokens.textMuted,
                   ),
                 ),
               ],
@@ -185,7 +185,7 @@ class _SpeedRow extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   l10n.focusSessionDemoSpeedDescription,
-                  style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+                  style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
                 ),
               ],
             ),

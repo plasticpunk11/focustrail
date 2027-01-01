@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+export 'semantic_tokens.dart' show DesignTokensSemantics;
+
 /// 设计 token：与 Web 端 `src/index.css` 的 9 个 CSS 变量逐项对应。
 ///
 /// 变量名映射：

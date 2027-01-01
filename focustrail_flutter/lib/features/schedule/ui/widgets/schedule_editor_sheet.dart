@@ -329,7 +329,7 @@ class _ScheduleEditorSheetState extends ConsumerState<ScheduleEditorSheet> {
         return scheduleTagTheme(context, tag.colorKey).dot;
       }
     }
-    return tokens.inkMuted.withValues(alpha: 0.4);
+    return tokens.textMuted.withValues(alpha: 0.4);
   }
 
   String _overlapLabel(
@@ -566,7 +566,7 @@ class _SectionLabel extends StatelessWidget {
         style: AppTextStyles.sans(
           size: 11,
           weight: FontWeight.w600,
-          color: tokens.inkMuted,
+          color: tokens.textMuted,
         ),
       ),
     );
@@ -710,7 +710,7 @@ class _DateStrip extends StatelessWidget {
                     style: AppTextStyles.sans(
                       size: 9.5,
                       weight: FontWeight.w500,
-                      color: active ? tokens.ctaInk : tokens.inkMuted,
+                      color: active ? tokens.ctaInk : tokens.textMuted,
                     ),
                   ),
                   const SizedBox(height: 3),
@@ -918,7 +918,7 @@ class _TimeRow extends StatelessWidget {
                       ? const KubaiLineIcon(KubaiLineIcons.chevronUp)
                       : const KubaiLineIcon(KubaiLineIcons.chevronDown),
                   size: 13,
-                  color: tokens.inkMuted,
+                  color: tokens.textMuted,
                 ),
               ],
             ),
@@ -1166,7 +1166,7 @@ class _DayRuler extends StatelessWidget {
                       height: 28,
                       child: Container(
                         decoration: BoxDecoration(
-                          color: tokens.inkMuted.withValues(alpha: 0.22),
+                          color: tokens.textMuted.withValues(alpha: 0.22),
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -1223,7 +1223,7 @@ class _MoreSection extends StatelessWidget {
                 style: AppTextStyles.sans(
                   size: 11,
                   weight: FontWeight.w600,
-                  color: tokens.inkMuted,
+                  color: tokens.textMuted,
                 ),
               ),
               const SizedBox(width: 4),
@@ -1232,7 +1232,7 @@ class _MoreSection extends StatelessWidget {
                     ? const KubaiLineIcon(KubaiLineIcons.chevronUp)
                     : const KubaiLineIcon(KubaiLineIcons.chevronDown),
                 size: 13,
-                color: tokens.inkMuted,
+                color: tokens.textMuted,
               ),
             ],
           ),
@@ -1346,7 +1346,7 @@ class _ScopePicker extends StatelessWidget {
                             size: 10.5,
                             color: scope == value
                                 ? tokens.ctaInk.withValues(alpha: 0.72)
-                                : tokens.inkMuted,
+                                : tokens.textMuted,
                           ),
                         ),
                       ],

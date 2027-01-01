@@ -115,7 +115,7 @@ class RoamDepartureTimerStep extends StatelessWidget {
         Text(
           _roamTimerHint(l10n, mode),
           key: const Key('roam-departure-timer-hint'),
-          style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+          style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
         ),
         const SizedBox(height: 8),
         if (mode == TimerMode.countdown)
@@ -139,7 +139,7 @@ class RoamDepartureTimerStep extends StatelessWidget {
               style: AppTextStyles.sans(
                 size: 12,
                 height: 1.6,
-                color: tokens.inkMuted,
+                color: tokens.textMuted,
               ),
             ),
           )
@@ -222,7 +222,7 @@ class _RoamPlaceRecap extends StatelessWidget {
             Expanded(
               child: Text(
                 copy.region,
-                style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+                style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
               ),
             ),
           ],
@@ -279,17 +279,17 @@ class _RoamPomoRhythm extends StatelessWidget {
               KubaiLineIcon(
                 KubaiLineIcons.chevronRight,
                 size: 14,
-                color: tokens.inkMuted,
+                color: tokens.textMuted,
               ),
               _rhythmChip(tokens, l10n.focusSessionPomoBreak(breakMinutes)),
               Text(
                 l10n.focusSessionPomoRounds(4),
-                style: AppTextStyles.mono(size: 10.5, color: tokens.inkMuted),
+                style: AppTextStyles.mono(size: 10.5, color: tokens.textMuted),
               ),
               KubaiLineIcon(
                 KubaiLineIcons.chevronRight,
                 size: 14,
-                color: tokens.inkMuted,
+                color: tokens.textMuted,
               ),
               _rhythmChip(
                 tokens,
@@ -304,7 +304,7 @@ class _RoamPomoRhythm extends StatelessWidget {
             style: AppTextStyles.sans(
               size: 11,
               height: 1.5,
-              color: tokens.inkMuted,
+              color: tokens.textMuted,
             ),
           ),
         ],

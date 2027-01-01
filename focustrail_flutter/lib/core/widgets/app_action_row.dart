@@ -36,7 +36,9 @@ class AppActionRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
     // 危险色统一走主题 token（浅色 0xFF9B463D / 深色 0xFFE0A198）。
-    final Color textColor = destructive ? tokens.danger : tokens.inkPrimary;
+    final Color textColor = destructive
+        ? tokens.statusDanger
+        : tokens.textPrimary;
     final bool actionable = enabled && onTap != null;
     final AppLocalizations l10n = AppLocalizations.of(context);
     final String semanticsLabel = destructive
@@ -50,24 +52,18 @@ class AppActionRow extends StatelessWidget {
         child: Row(
           children: <Widget>[
             if (leadingIcon != null) ...<Widget>[
-              AppIcon(leadingIcon!, size: 20, color: tokens.inkSecondary),
+              AppIcon(leadingIcon!, size: 20, color: tokens.textSecondary),
               const SizedBox(width: 12),
             ],
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text(
-                    label,
-                    style: AppTextStyles.sans(size: 14, color: textColor),
-                  ),
+                  Text(label, style: AppTextStyles.body(color: textColor)),
                   if (subtitle != null)
                     Text(
                       subtitle!,
-                      style: AppTextStyles.sans(
-                        size: 12,
-                        color: tokens.inkMuted,
-                      ),
+                      style: AppTextStyles.caption(color: tokens.textMuted),
                     ),
                 ],
               ),
@@ -77,7 +73,7 @@ class AppActionRow extends StatelessWidget {
               KubaiLineIcon(
                 KubaiLineIcons.chevronRight,
                 size: 18,
-                color: tokens.inkMuted,
+                color: tokens.textMuted,
               ),
           ],
         ),

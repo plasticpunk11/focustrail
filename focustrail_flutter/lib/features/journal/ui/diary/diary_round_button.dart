@@ -37,7 +37,7 @@ class DiaryRoundButton extends StatelessWidget {
     final bool enabled = onPressed != null;
     final Color fg = enabled
         ? (foregroundColor ?? tokens.inkPrimary)
-        : tokens.inkMuted;
+        : tokens.textMuted;
     return Semantics(
       button: true,
       enabled: enabled,

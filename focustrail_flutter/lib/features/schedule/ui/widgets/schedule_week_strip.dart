@@ -107,7 +107,7 @@ class _DayCell extends StatelessWidget {
     final String load = _loadLabel(occurrences);
     final Color weekdayColor = selected
         ? tokens.ctaInk.withValues(alpha: 0.62)
-        : tokens.inkMuted;
+        : tokens.textMuted;
     final Color dayColor = selected
         ? tokens.ctaInk
         : isToday
@@ -115,7 +115,7 @@ class _DayCell extends StatelessWidget {
         : tokens.inkSecondary;
     final Color loadColor = selected
         ? tokens.ctaInk.withValues(alpha: 0.72)
-        : tokens.inkMuted;
+        : tokens.textMuted;
 
     return Semantics(
       button: true,

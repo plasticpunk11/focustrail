@@ -160,7 +160,7 @@ class _AppScrubberState extends State<AppScrubber> {
                 padding: const EdgeInsets.only(left: 8),
                 child: Text(
                   suffix,
-                  style: AppTextStyles.mono(size: 16, color: tokens.inkMuted),
+                  style: AppTextStyles.mono(size: 16, color: tokens.textMuted),
                 ),
               ),
             if (widget.unitLabel != null)
@@ -168,7 +168,10 @@ class _AppScrubberState extends State<AppScrubber> {
                 padding: const EdgeInsets.only(left: 6),
                 child: Text(
                   widget.unitLabel!,
-                  style: AppTextStyles.sans(size: 10.5, color: tokens.inkMuted),
+                  style: AppTextStyles.sans(
+                    size: 10.5,
+                    color: tokens.textMuted,
+                  ),
                 ),
               ),
           ],
@@ -223,7 +226,7 @@ class _AppScrubberState extends State<AppScrubber> {
                                             _format(m),
                                             style: AppTextStyles.mono(
                                               size: 10,
-                                              color: tokens.inkMuted,
+                                              color: tokens.textMuted,
                                             ),
                                           ),
                                         )

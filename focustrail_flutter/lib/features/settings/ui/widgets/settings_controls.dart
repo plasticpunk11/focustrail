@@ -97,7 +97,7 @@ class SettingsStepperButton extends StatelessWidget {
             size: 15,
             color: enabled
                 ? tokens.inkPrimary
-                : tokens.inkMuted.withValues(alpha: 0.35),
+                : tokens.textMuted.withValues(alpha: 0.35),
           ),
         ),
       ),
@@ -190,7 +190,7 @@ class SettingsSegmentedItem extends StatelessWidget {
             style: AppTextStyles.sans(
               size: 12,
               weight: selected ? FontWeight.w600 : FontWeight.w500,
-              color: selected ? tokens.inkPrimary : tokens.inkMuted,
+              color: selected ? tokens.inkPrimary : tokens.textMuted,
             ),
           ),
         ),

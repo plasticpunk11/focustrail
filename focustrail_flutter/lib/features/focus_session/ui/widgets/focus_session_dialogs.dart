@@ -97,7 +97,7 @@ class FocusSessionEndConfirmDialog extends StatelessWidget {
                         style: AppTextStyles.sans(
                           size: 11,
                           weight: FontWeight.w600,
-                          color: tokens.inkMuted,
+                          color: tokens.textMuted,
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -120,7 +120,7 @@ class FocusSessionEndConfirmDialog extends StatelessWidget {
                                           entry.timeLabel,
                                           style: AppTextStyles.mono(
                                             size: 10,
-                                            color: tokens.inkMuted,
+                                            color: tokens.textMuted,
                                           ),
                                         ),
                                       ),
@@ -268,7 +268,7 @@ class FocusSessionMoreMenu extends StatelessWidget {
                       style: AppTextStyles.sans(
                         size: 12,
                         height: 1.6,
-                        color: tokens.inkMuted,
+                        color: tokens.textMuted,
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -278,7 +278,7 @@ class FocusSessionMoreMenu extends StatelessWidget {
                           l10n.focusSessionSlideToCamp,
                           style: AppTextStyles.sans(
                             size: 11,
-                            color: tokens.inkMuted,
+                            color: tokens.textMuted,
                           ),
                         ),
                         const Spacer(),
@@ -286,7 +286,7 @@ class FocusSessionMoreMenu extends StatelessWidget {
                           '${slide.round()}%',
                           style: AppTextStyles.mono(
                             size: 11,
-                            color: tokens.inkMuted,
+                            color: tokens.textMuted,
                           ),
                         ),
                       ],

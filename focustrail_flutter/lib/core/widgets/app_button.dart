@@ -2,6 +2,9 @@ import 'package:flutter/widgets.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
+import '../theme/design_tokens.dart';
+import '../theme/layout.dart';
+import '../theme/semantic_tokens.dart';
 import '../theme/text_styles.dart';
 import 'app_spinner.dart';
 
@@ -10,9 +13,13 @@ enum AppButtonVariant { primary, outline, ghost, destructive, link }
 
 /// FocusTrail 标准按钮：shadcn ShadButton 的薄封装。
 ///
-/// 只处理项目默认值（48dp 主 CTA、loading 防重复、expand）与语义，
+/// 只处理项目默认值（48dp 最小 CTA、loading 防重复、expand）与语义，
 /// 不复制 shadcn 绘制实现。feature 不直接使用 raw ShadButton。
-/// 字体与配色由 AppShadTheme（P2）统一注入 ShadTheme。
+///
+/// B4（B0 A1 修复）：按 variant 取前景色——primary → `text.onCta`、
+/// destructive → `text.onDestructive`、outline/ghost/link → `text.primary`；
+/// `labelColor` 仅作显式覆盖。同时移除 `FittedBox.scaleDown`，标签在
+/// 200% 字号下换行 / 增高而不是被缩小或截断。
 class AppButton extends StatelessWidget {
   const AppButton({
     super.key,
@@ -38,8 +45,7 @@ class AppButton extends StatelessWidget {
   final String? semanticsLabel;
   final bool autofocus;
 
-  /// 可选：覆盖按钮文字颜色（如深色主按钮上需要白色文字）。
-  /// 为 null 时沿用主题 `textTheme.p` 的颜色。
+  /// 可选：显式覆盖按钮文字颜色；默认按 variant 取语义 token。
   final Color? labelColor;
 
   bool get _enabled => onPressed != null && !isBusy;
@@ -55,22 +61,15 @@ class AppButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ShadThemeData theme = ShadTheme.of(context);
-    // 语言切换后必须使用「当前 locale」的 CJK fallback 链：主题是 static final，
-    // 其中捕获的 fallback 顺序停留在首次构建时的语言，直接在按钮上复用会出现
-    // 日文/繁体字形缺失（tofu）。这里按构建时的 AppFonts 状态覆盖 fallback。
-    final TextStyle labelStyle = theme.textTheme.p.copyWith(
-      fontFamilyFallback: AppFonts.sansCjkFallback,
-      color: labelColor ?? theme.textTheme.p.color,
-    );
+    final DesignTokens tokens = context.tokens;
+    final AppSemanticTokens sem = tokens.semantic;
+    final Color foreground = labelColor ?? _defaultForeground(sem);
+    // 语言切换后必须使用「当前 locale」的 CJK fallback 链：主题文本样式
+    // 也随构建生成，这里再显式覆盖一次，避免任何缓存路径漏掉字形。
+    final TextStyle labelStyle = AppTextStyles.label(
+      color: foreground,
+    ).copyWith(fontFamilyFallback: AppFonts.sansCjkFallback);
 
-    // 约束修正：shadcn 0.61.2 的按钮内部用 `Row(mainAxisSize: min)`
-    // 排布内容，Flutter 的 Flex 协议给非 flex 子项**无界主轴约束**，
-    // 文字拿不到「可用宽度」就不会收缩——一旦父级把按钮宽度掐死
-    // （如 Row 内 Expanded / 固定宽容器），较长文案（en）必然溢出。
-    // 对策：在约束进入 shadcn 之前用 LayoutBuilder 捕获可用宽度，
-    // 仅当文字自然宽度确实超出预算时，用 SizedBox 把有界预算
-    // 强行注入内部 Row（SizedBox 不受无界约束影响），再由
-    // FittedBox 等比缩小文字。父级未掐宽度时不干预，紧凑布局不变。
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         final double? textBudget = _resolveTextBudget(
@@ -78,32 +77,38 @@ class AppButton extends StatelessWidget {
           theme,
           constraints,
         );
+        final Widget text = Text(
+          label,
+          style: labelStyle,
+          textAlign: TextAlign.center,
+          softWrap: true,
+        );
         final Widget labelWidget = textBudget == null
-            ? Text(label, style: labelStyle)
-            : SizedBox(
-                width: textBudget,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(label, style: labelStyle, maxLines: 1),
-                ),
-              );
+            ? text
+            : Flexible(child: text);
 
+        final Widget row = Row(
+          mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            if (icon != null) ...<Widget>[
+              icon!,
+              const SizedBox(width: AppSpacing.s2),
+            ],
+            labelWidget,
+          ],
+        );
         final Widget content = Semantics(
           button: true,
           enabled: _enabled,
           label: semanticsLabel ?? label,
           child: isBusy
               ? const AppSpinner(size: 18)
-              : Row(
-                  mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    if (icon != null) ...<Widget>[
-                      icon!,
-                      const SizedBox(width: 8),
-                    ],
-                    labelWidget,
-                  ],
+              : textBudget == null
+              ? row
+              : ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: textBudget),
+                  child: row,
                 ),
         );
 
@@ -111,6 +116,14 @@ class AppButton extends StatelessWidget {
       },
     );
   }
+
+  Color _defaultForeground(AppSemanticTokens sem) => switch (variant) {
+    AppButtonVariant.primary => sem.textOnCta,
+    AppButtonVariant.destructive => sem.textOnDestructive,
+    AppButtonVariant.outline ||
+    AppButtonVariant.ghost ||
+    AppButtonVariant.link => sem.textPrimary,
+  };
 
   /// 计算文字可用预算；返回 null 表示无需干预（父级未掐宽度或文字放得下）。
   double? _resolveTextBudget(
@@ -124,25 +137,13 @@ class AppButton extends StatelessWidget {
         (theme.buttonSizesTheme.regular?.padding ?? _fallbackPadding).resolve(
           TextDirection.ltr,
         );
-    double budget = constraints.maxWidth - resolved.horizontal;
+    // ShadButton 内部 Row / 边框可能再占用 1–2dp，预留安全余量避免
+    // 文字换行预算比实际可用宽度多出几像素导致 RenderFlex overflow。
+    double budget = constraints.maxWidth - resolved.horizontal - 4;
     if (icon != null) budget -= _iconAllowance;
     if (budget <= 0) return null;
 
-    final TextScaler scaler =
-        MediaQuery.maybeTextScalerOf(context) ?? TextScaler.noScaling;
-    final TextPainter painter = TextPainter(
-      text: TextSpan(
-        text: label,
-        style: theme.textTheme.p.copyWith(
-          fontFamilyFallback: AppFonts.sansCjkFallback,
-          color: labelColor ?? theme.textTheme.p.color,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-      maxLines: 1,
-      textScaler: scaler,
-    )..layout();
-    if (painter.width <= budget) return null;
+    // 只要父级宽度有限，就返回预算：文本在预算内自然换行，不缩小字号。
     return budget;
   }
 
@@ -160,39 +161,41 @@ class AppButton extends StatelessWidget {
         variant == AppButtonVariant.link || variant == AppButtonVariant.ghost;
 
     final double? width = expand ? double.infinity : null;
+    // height: 0 让 ShadButton 放弃固定高度，由外层 ConstrainedBox 的
+    // minHeight 保证 48dp，同时允许 200% 字号下随内容增高。
     final Widget button = switch (variant) {
       AppButtonVariant.primary => ShadButton(
         onPressed: action,
         width: width,
-        height: height,
+        height: 0,
         autofocus: autofocus,
         child: content,
       ),
       AppButtonVariant.outline => ShadButton.outline(
         onPressed: action,
         width: width,
-        height: height,
+        height: 0,
         autofocus: autofocus,
         child: content,
       ),
       AppButtonVariant.ghost => ShadButton.ghost(
         onPressed: action,
         width: width,
-        height: height,
+        height: 0,
         autofocus: autofocus,
         child: content,
       ),
       AppButtonVariant.destructive => ShadButton.destructive(
         onPressed: action,
         width: width,
-        height: height,
+        height: 0,
         autofocus: autofocus,
         child: content,
       ),
       AppButtonVariant.link => ShadButton.link(
         onPressed: action,
         width: width,
-        height: height,
+        height: 0,
         autofocus: autofocus,
         child: content,
       ),

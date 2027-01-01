@@ -387,7 +387,7 @@ class _MonthHeader extends StatelessWidget {
                 size: 18,
                 color: canPrev
                     ? tokens.inkPrimary
-                    : tokens.inkMuted.withValues(alpha: 0.4),
+                    : tokens.textMuted.withValues(alpha: 0.4),
               ),
             ),
           ),
@@ -421,7 +421,7 @@ class _MonthHeader extends StatelessWidget {
                 size: 18,
                 color: canNext
                     ? tokens.inkPrimary
-                    : tokens.inkMuted.withValues(alpha: 0.4),
+                    : tokens.textMuted.withValues(alpha: 0.4),
               ),
             ),
           ),
@@ -455,7 +455,7 @@ class _WeekdayRow extends StatelessWidget {
             child: Center(
               child: Text(
                 label,
-                style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+                style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
               ),
             ),
           ),
@@ -615,7 +615,7 @@ class _CalendarGrid extends StatelessWidget {
               size: 13,
               weight: FontWeight.w500,
               color: disabled
-                  ? tokens.inkMuted.withValues(alpha: 0.35)
+                  ? tokens.textMuted.withValues(alpha: 0.35)
                   : (solid ? tokens.bgSurface : tokens.inkPrimary),
             ),
           ),
@@ -729,7 +729,7 @@ class _MonthBody extends StatelessWidget {
                 size: 13,
                 weight: FontWeight.w500,
                 color: disabled
-                    ? tokens.inkMuted.withValues(alpha: 0.35)
+                    ? tokens.textMuted.withValues(alpha: 0.35)
                     : (isSelected ? tokens.bgSurface : tokens.inkPrimary),
               ),
             ),
@@ -893,7 +893,7 @@ class _Footer extends StatelessWidget {
                 style: AppTextStyles.sans(
                   size: 14,
                   weight: FontWeight.w600,
-                  color: canConfirm ? tokens.ctaInk : tokens.inkMuted,
+                  color: canConfirm ? tokens.ctaInk : tokens.textMuted,
                 ),
               ),
             ),

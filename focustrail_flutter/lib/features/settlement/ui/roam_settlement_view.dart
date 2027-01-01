@@ -144,7 +144,7 @@ class _RoamSettlementViewState extends ConsumerState<RoamSettlementView> {
                       textAlign: TextAlign.center,
                       style: AppTextStyles.mono(
                         size: 12,
-                        color: tokens.inkMuted,
+                        color: tokens.textMuted,
                       ),
                     ),
                   ],

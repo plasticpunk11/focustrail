@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart' hide Route;
 
+import '../../core/theme/text_styles.dart';
 import '../../domain/models/route.dart';
 import '../../domain/support/format.dart';
 
@@ -76,7 +77,7 @@ Future<Uint8List> renderPartyPosterPng({
     double size = 20,
     FontWeight weight = FontWeight.w400,
     Color color = const Color(0xFFF5F5F3),
-    String family = 'PlusJakartaSans',
+    String family = AppFonts.sans,
     double maxWidth = 600,
   }) {
     final TextPainter painter = TextPainter(

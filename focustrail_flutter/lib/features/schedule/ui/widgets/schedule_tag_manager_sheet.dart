@@ -63,7 +63,7 @@ class _ScheduleTagManagerSheetState
         const SizedBox(height: 4),
         Text(
           l10n.scheduleTagManagerSubtitle,
-          style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+          style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
         ),
         const SizedBox(height: 14),
         for (final FocusTag tag in tags) ...<Widget>[
@@ -171,7 +171,7 @@ class _ScheduleTagManagerSheetState
                 style: AppTextStyles.sans(
                   size: 11,
                   weight: FontWeight.w600,
-                  color: tokens.inkMuted,
+                  color: tokens.textMuted,
                 ),
               ),
               const SizedBox(height: 6),
@@ -299,7 +299,7 @@ class _TagRow extends StatelessWidget {
                 child: AppIcon(
                   const KubaiLineIcon(KubaiLineIcons.trash),
                   size: 14,
-                  color: tokens.inkMuted,
+                  color: tokens.textMuted,
                 ),
               ),
             ),

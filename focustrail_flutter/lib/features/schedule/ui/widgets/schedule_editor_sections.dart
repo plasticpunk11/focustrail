@@ -140,7 +140,7 @@ class _BasicsSection extends StatelessWidget {
             padding: const EdgeInsets.only(top: 6),
             child: Text(
               singleScopeNotice!,
-              style: AppTextStyles.sans(size: 10.5, color: tokens.inkMuted),
+              style: AppTextStyles.sans(size: 10.5, color: tokens.textMuted),
             ),
           ),
       ],
@@ -225,7 +225,7 @@ class _ScheduleSection extends StatelessWidget {
                 style: AppTextStyles.sans(
                   size: 11,
                   weight: FontWeight.w600,
-                  color: tokens.inkMuted,
+                  color: tokens.textMuted,
                 ),
               ),
               const Spacer(),
@@ -233,7 +233,7 @@ class _ScheduleSection extends StatelessWidget {
                 flexible
                     ? l10n.scheduleEditorFlexibleHint
                     : l10n.scheduleEditorFixedHint,
-                style: AppTextStyles.sans(size: 10, color: tokens.inkMuted),
+                style: AppTextStyles.sans(size: 10, color: tokens.textMuted),
               ),
             ],
           ),

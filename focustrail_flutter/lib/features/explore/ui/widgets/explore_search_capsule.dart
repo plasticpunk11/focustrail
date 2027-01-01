@@ -59,7 +59,7 @@ class ExploreSearchCapsule extends StatelessWidget {
                     AppIcon(
                       const KubaiDuotoneIcon(KubaiDuotoneIcons.search),
                       size: 16,
-                      color: tokens.inkMuted,
+                      color: tokens.textMuted,
                     ),
                     const SizedBox(width: 8),
                     Expanded(
@@ -72,7 +72,7 @@ class ExploreSearchCapsule extends StatelessWidget {
                         style: AppTextStyles.sans(
                           size: 12,
                           color: query.isEmpty
-                              ? tokens.inkMuted
+                              ? tokens.textMuted
                               : tokens.inkPrimary,
                         ),
                       ),

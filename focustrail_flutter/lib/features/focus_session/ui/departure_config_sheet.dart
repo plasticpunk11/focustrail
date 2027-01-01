@@ -258,7 +258,7 @@ class _DepartureConfigSheetState extends ConsumerState<DepartureConfigSheet> {
                       width: 40,
                       height: 4,
                       decoration: BoxDecoration(
-                        color: tokens.inkMuted.withValues(alpha: 0.45),
+                        color: tokens.textMuted.withValues(alpha: 0.45),
                         borderRadius: BorderRadius.circular(999),
                       ),
                     ),

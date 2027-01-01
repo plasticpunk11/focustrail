@@ -227,7 +227,7 @@ class _FullBody extends StatelessWidget {
                     style: AppTextStyles.mono(
                       size: dense ? 9.5 : 10.5,
                       weight: FontWeight.w500,
-                      color: tokens.inkMuted,
+                      color: tokens.textMuted,
                     ),
                   ),
                 ),
@@ -237,7 +237,7 @@ class _FullBody extends StatelessWidget {
                     child: AppIcon(
                       const KubaiLineIcon(KubaiLineIcons.repeat),
                       size: 10,
-                      color: tokens.inkMuted,
+                      color: tokens.textMuted,
                     ),
                   ),
               ],
@@ -250,7 +250,7 @@ class _FullBody extends StatelessWidget {
                 occurrence.notes!,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.sans(size: 10.5, color: tokens.inkMuted),
+                style: AppTextStyles.sans(size: 10.5, color: tokens.textMuted),
               ),
             ],
           ],
@@ -268,7 +268,7 @@ class _FullBody extends StatelessWidget {
       weight: FontWeight.w600,
       height: 1.2,
       letterSpacing: -0.1,
-      color: completed ? tokens.inkMuted : tokens.inkPrimary,
+      color: completed ? tokens.textMuted : tokens.inkPrimary,
       decoration: completed ? TextDecoration.lineThrough : null,
     ),
   );
@@ -320,7 +320,7 @@ class _CompactBody extends StatelessWidget {
             size: 12,
             weight: FontWeight.w600,
             height: 1.2,
-            color: completed ? tokens.inkMuted : tokens.inkPrimary,
+            color: completed ? tokens.textMuted : tokens.inkPrimary,
             decoration: completed ? TextDecoration.lineThrough : null,
           ),
         ),
@@ -332,7 +332,7 @@ class _CompactBody extends StatelessWidget {
           style: AppTextStyles.mono(
             size: 9.5,
             weight: FontWeight.w500,
-            color: tokens.inkMuted,
+            color: tokens.textMuted,
           ),
         ),
       ],

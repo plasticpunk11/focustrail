@@ -69,7 +69,7 @@ Future<Uint8List> renderSharePosterPng({
     double size = 20,
     FontWeight weight = FontWeight.w400,
     Color color = const Color(0xFFF5F5F3),
-    String family = 'PlusJakartaSans',
+    String family = AppFonts.sans,
     double maxWidth = 600,
   }) {
     final TextPainter painter = TextPainter(

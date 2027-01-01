@@ -123,7 +123,7 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
                       width: 40,
                       height: 4,
                       decoration: BoxDecoration(
-                        color: tokens.inkMuted.withValues(alpha: 0.45),
+                        color: tokens.textMuted.withValues(alpha: 0.45),
                         borderRadius: BorderRadius.circular(999),
                       ),
                     ),
@@ -141,7 +141,7 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
                                 style: AppTextStyles.mono(
                                   size: 9.5,
                                   letterSpacing: 2,
-                                  color: tokens.inkMuted,
+                                  color: tokens.textMuted,
                                 ),
                               ),
                               const SizedBox(height: 2),
@@ -184,7 +184,7 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
                                   l10n.partyCreateGoalOptional,
                                   style: AppTextStyles.sans(
                                     size: 11,
-                                    color: tokens.inkMuted,
+                                    color: tokens.textMuted,
                                   ),
                                 ),
                               ),
@@ -219,7 +219,7 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
                                 style: AppTextStyles.sans(
                                   size: 11,
                                   height: 1.5,
-                                  color: tokens.inkMuted,
+                                  color: tokens.textMuted,
                                 ),
                               ),
                               const SizedBox(height: 22),
@@ -242,7 +242,7 @@ class _PartyCreateSheetState extends ConsumerState<PartyCreateSheet> {
                                 l10n.partyCreateCapacityHint(_size, _size - 1),
                                 style: AppTextStyles.sans(
                                   size: 11,
-                                  color: tokens.inkMuted,
+                                  color: tokens.textMuted,
                                 ),
                               ),
                               const SizedBox(height: 18),
@@ -297,7 +297,7 @@ class _RouteRecap extends StatelessWidget {
       children: <Widget>[
         Text(
           route.region,
-          style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+          style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
         ),
         const SizedBox(height: 4),
         Text(
@@ -342,7 +342,7 @@ class _GoalValue extends StatelessWidget {
         children: <Widget>[
           Text(
             label,
-            style: AppTextStyles.sans(size: 11.5, color: tokens.inkMuted),
+            style: AppTextStyles.sans(size: 11.5, color: tokens.textMuted),
           ),
           Text(
             value,

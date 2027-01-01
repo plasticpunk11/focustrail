@@ -106,7 +106,7 @@ class _ExploreSearchPanelState extends ConsumerState<ExploreSearchPanel> {
                           child: AppIcon(
                             const KubaiLineIcon(KubaiLineIcons.x),
                             size: 14,
-                            color: tokens.inkMuted,
+                            color: tokens.textMuted,
                           ),
                         ),
                       ),
@@ -182,7 +182,7 @@ class _ExploreSearchPanelState extends ConsumerState<ExploreSearchPanel> {
                     style: AppTextStyles.sans(
                       size: 11,
                       weight: FontWeight.w500,
-                      color: tokens.inkMuted,
+                      color: tokens.textMuted,
                     ),
                   ),
                   const Spacer(),
@@ -221,7 +221,7 @@ class _ExploreSearchPanelState extends ConsumerState<ExploreSearchPanel> {
                         l10n.exploreNoResults,
                         style: AppTextStyles.sans(
                           size: 11,
-                          color: tokens.inkMuted,
+                          color: tokens.textMuted,
                         ),
                       ),
                     )
@@ -310,7 +310,7 @@ class _RouteResultRow extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.mono(
                         size: 10,
-                        color: tokens.inkMuted,
+                        color: tokens.textMuted,
                       ),
                     ),
                   ],
@@ -319,7 +319,7 @@ class _RouteResultRow extends StatelessWidget {
               KubaiLineIcon(
                 KubaiLineIcons.chevronRight,
                 size: 16,
-                color: tokens.inkMuted,
+                color: tokens.textMuted,
               ),
             ],
           ),

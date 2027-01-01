@@ -219,7 +219,7 @@ class _TagChip extends StatelessWidget {
                     size: 13,
                     color: selected
                         ? tokens.ctaInk.withValues(alpha: 0.65)
-                        : tokens.inkMuted,
+                        : tokens.textMuted,
                   ),
                 ),
               ),

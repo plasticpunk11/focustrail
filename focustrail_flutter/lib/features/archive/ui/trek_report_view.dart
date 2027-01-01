@@ -250,7 +250,7 @@ class _TrekReportViewState extends ConsumerState<TrekReportView> {
           if (reportSessions.isEmpty)
             Text(
               l10n.archiveNoSegments,
-              style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
+              style: AppTextStyles.sans(size: 12, color: tokens.textMuted),
             )
           else
             Container(
@@ -438,7 +438,7 @@ class _Metric extends StatelessWidget {
           children: <Widget>[
             Text(
               label,
-              style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+              style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
             ),
             const SizedBox(height: 4),
             Text(
@@ -498,7 +498,7 @@ class _SessionRow extends StatelessWidget {
                     math.max(1, (session.effectiveSeconds / 60).round()),
                     session.distractCount,
                   ),
-                  style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+                  style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
                 ),
               ],
             ),

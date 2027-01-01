@@ -89,7 +89,7 @@ class FocusSessionTopStatusStrip extends StatelessWidget {
                               style: AppTextStyles.mono(
                                 size: 9.5,
                                 letterSpacing: 0.6,
-                                color: tokens.inkMuted,
+                                color: tokens.textMuted,
                               ),
                             ),
                             const SizedBox(height: 1),

@@ -91,12 +91,12 @@ class _StoreViewState extends ConsumerState<StoreView> {
             KubaiLineIcon(
               KubaiLineIcons.rotateCcw,
               size: 12,
-              color: tokens.inkMuted,
+              color: tokens.textMuted,
             ),
             const SizedBox(width: 3),
             Text(
               l10n.storeRestorePurchases,
-              style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
+              style: AppTextStyles.sans(size: 12, color: tokens.textMuted),
             ),
           ],
         ),

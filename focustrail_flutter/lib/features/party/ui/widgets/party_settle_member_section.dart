@@ -55,7 +55,7 @@ class PartySettleMemberSection extends StatelessWidget {
                           rows[i].subtitle,
                           style: AppTextStyles.sans(
                             size: 10.5,
-                            color: tokens.inkMuted,
+                            color: tokens.textMuted,
                           ),
                         ),
                       ],

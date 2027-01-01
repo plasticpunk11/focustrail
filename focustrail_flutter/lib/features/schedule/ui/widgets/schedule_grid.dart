@@ -231,7 +231,7 @@ class _ScheduleGridState extends State<ScheduleGrid> {
                               style: AppTextStyles.sans(
                                 size: 10,
                                 weight: FontWeight.w500,
-                                color: tokens.inkMuted,
+                                color: tokens.textMuted,
                               ),
                             ),
                           ),
@@ -682,7 +682,7 @@ class _ScheduleGridState extends State<ScheduleGrid> {
                           height: 2.5,
                           margin: const EdgeInsets.only(bottom: 4),
                           decoration: BoxDecoration(
-                            color: tokens.inkMuted.withValues(alpha: 0.5),
+                            color: tokens.textMuted.withValues(alpha: 0.5),
                             borderRadius: BorderRadius.circular(99),
                           ),
                         ),

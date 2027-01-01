@@ -270,7 +270,7 @@ class _InfoPanel extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               '${layerIds.take(14).join(' · ')}${layerIds.length > 14 ? ' …' : ''}',
-              style: AppTextStyles.mono(size: 10, color: tokens.inkMuted),
+              style: AppTextStyles.mono(size: 10, color: tokens.textMuted),
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
             ),

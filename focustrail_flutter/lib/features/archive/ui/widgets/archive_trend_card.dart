@@ -294,7 +294,9 @@ class _TrendBar extends StatelessWidget {
                         style: AppTextStyles.sans(
                           size: 10,
                           height: 1,
-                          color: selected ? tokens.inkPrimary : tokens.inkMuted,
+                          color: selected
+                              ? tokens.inkPrimary
+                              : tokens.textMuted,
                         ),
                       ),
                     ),

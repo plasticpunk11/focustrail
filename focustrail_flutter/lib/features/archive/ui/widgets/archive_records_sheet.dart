@@ -135,7 +135,7 @@ class ArchiveRecordsSheet extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(0, 18, 0, 8),
             child: Text(
               l10n.archiveRecordsEmpty,
-              style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
+              style: AppTextStyles.sans(size: 12, color: tokens.textMuted),
             ),
           )
         else
@@ -285,7 +285,7 @@ class _RecordRow extends StatelessWidget {
                     formatHmRange(started, ended),
                     session.distractCount,
                   ),
-                  style: AppTextStyles.sans(size: 12, color: tokens.inkMuted),
+                  style: AppTextStyles.sans(size: 12, color: tokens.textMuted),
                 ),
               ],
             ),

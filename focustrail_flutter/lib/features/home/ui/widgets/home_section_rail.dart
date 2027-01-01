@@ -34,7 +34,7 @@ class HomeSectionHead extends StatelessWidget {
                     size: 10,
                     weight: FontWeight.w600,
                     letterSpacing: 1.6,
-                    color: tokens.inkMuted,
+                    color: tokens.textMuted,
                   ),
                 ),
                 const SizedBox(height: 3),
@@ -53,7 +53,7 @@ class HomeSectionHead extends StatelessWidget {
           if (more != null)
             Text(
               more!,
-              style: AppTextStyles.mono(size: 10, color: tokens.inkMuted),
+              style: AppTextStyles.mono(size: 10, color: tokens.textMuted),
             ),
         ],
       ),

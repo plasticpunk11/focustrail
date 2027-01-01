@@ -121,7 +121,7 @@ class _SettlementViewState extends ConsumerState<SettlementView> {
                       textAlign: TextAlign.center,
                       style: AppTextStyles.mono(
                         size: 12,
-                        color: tokens.inkMuted,
+                        color: tokens.textMuted,
                       ),
                     ),
                   ],

@@ -59,7 +59,10 @@ class HomeCurrentStrip extends StatelessWidget {
                     l10n.homeCurrentTrek(route.region),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.sans(size: 10, color: tokens.inkMuted),
+                    style: AppTextStyles.sans(
+                      size: 10,
+                      color: tokens.textMuted,
+                    ),
                   ),
                   const SizedBox(height: 2),
                   Text(

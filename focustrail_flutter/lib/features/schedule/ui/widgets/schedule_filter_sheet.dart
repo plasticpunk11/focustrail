@@ -94,7 +94,7 @@ class _ScheduleFilterSheetState extends ConsumerState<ScheduleFilterSheet> {
             KubaiDuotoneIcon(
               KubaiDuotoneIcons.search,
               size: 15,
-              color: tokens.inkMuted,
+              color: tokens.textMuted,
             ),
             const SizedBox(width: 8),
             Expanded(
@@ -118,7 +118,7 @@ class _ScheduleFilterSheetState extends ConsumerState<ScheduleFilterSheet> {
               style: AppTextStyles.sans(
                 size: 11,
                 weight: FontWeight.w600,
-                color: tokens.inkMuted,
+                color: tokens.textMuted,
               ),
             ),
             const Spacer(),
@@ -243,7 +243,7 @@ class _StatsCard extends StatelessWidget {
               ),
               Text(
                 ' / ${stats.total}',
-                style: AppTextStyles.mono(size: 10.5, color: tokens.inkMuted),
+                style: AppTextStyles.mono(size: 10.5, color: tokens.textMuted),
               ),
               const Spacer(),
               Text(

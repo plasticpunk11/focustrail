@@ -203,7 +203,7 @@ class _PartyWaitingViewState extends ConsumerState<PartyWaitingView> {
                                 ),
                                 style: AppTextStyles.sans(
                                   size: 11,
-                                  color: tokens.inkMuted,
+                                  color: tokens.textMuted,
                                 ),
                               ),
                             ),

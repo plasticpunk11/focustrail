@@ -76,7 +76,7 @@ class SettingsProfileCard extends StatelessWidget {
                   style: AppTextStyles.sans(
                     size: 12,
                     height: 1.45,
-                    color: tokens.inkMuted,
+                    color: tokens.textMuted,
                   ),
                 ),
               ],

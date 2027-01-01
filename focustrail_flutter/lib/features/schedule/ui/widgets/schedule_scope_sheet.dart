@@ -146,7 +146,7 @@ class _ScopeOption extends StatelessWidget {
                     style: AppTextStyles.sans(
                       size: 11,
                       weight: FontWeight.w500,
-                      color: tokens.inkMuted,
+                      color: tokens.textMuted,
                       height: 1.35,
                     ),
                   ),
@@ -156,7 +156,7 @@ class _ScopeOption extends StatelessWidget {
             KubaiLineIcon(
               KubaiLineIcons.chevronRight,
               size: 16,
-              color: tokens.inkMuted,
+              color: tokens.textMuted,
             ),
           ],
         ),

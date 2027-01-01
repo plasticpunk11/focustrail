@@ -99,7 +99,7 @@ class DepartureTimerStep extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           _timerModeHint(l10n, mode),
-          style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+          style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
         ),
         const SizedBox(height: 8),
         if (mode == TimerMode.countdown)
@@ -118,7 +118,7 @@ class DepartureTimerStep extends StatelessWidget {
               style: AppTextStyles.sans(
                 size: 12,
                 height: 1.6,
-                color: tokens.inkMuted,
+                color: tokens.textMuted,
               ),
             ),
           )
@@ -157,7 +157,7 @@ class _RouteRecap extends StatelessWidget {
       children: <Widget>[
         Text(
           route.region,
-          style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+          style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
         ),
         const SizedBox(height: 4),
         Text(
@@ -196,7 +196,7 @@ class _PartyInviteRow extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       child: DashedRoundedBox(
         radius: 14,
-        color: tokens.inkMuted.withValues(alpha: 0.5),
+        color: tokens.textMuted.withValues(alpha: 0.5),
         fill: tokens.bgElevated.withValues(alpha: 0.35),
         padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
         child: Row(
@@ -232,7 +232,10 @@ class _PartyInviteRow extends StatelessWidget {
                   const SizedBox(height: 1),
                   Text(
                     l10n.focusSessionInviteSubtitle,
-                    style: AppTextStyles.sans(size: 11, color: tokens.inkMuted),
+                    style: AppTextStyles.sans(
+                      size: 11,
+                      color: tokens.textMuted,
+                    ),
                   ),
                 ],
               ),
@@ -285,17 +288,17 @@ class _PomoRhythm extends StatelessWidget {
               KubaiLineIcon(
                 KubaiLineIcons.chevronRight,
                 size: 14,
-                color: tokens.inkMuted,
+                color: tokens.textMuted,
               ),
               _rhythmChip(tokens, l10n.focusSessionPomoBreak(breakMinutes)),
               Text(
                 l10n.focusSessionPomoRounds(4),
-                style: AppTextStyles.mono(size: 10.5, color: tokens.inkMuted),
+                style: AppTextStyles.mono(size: 10.5, color: tokens.textMuted),
               ),
               KubaiLineIcon(
                 KubaiLineIcons.chevronRight,
                 size: 14,
-                color: tokens.inkMuted,
+                color: tokens.textMuted,
               ),
               _rhythmChip(
                 tokens,
@@ -310,7 +313,7 @@ class _PomoRhythm extends StatelessWidget {
             style: AppTextStyles.sans(
               size: 11,
               height: 1.5,
-              color: tokens.inkMuted,
+              color: tokens.textMuted,
             ),
           ),
         ],

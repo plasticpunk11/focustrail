@@ -242,7 +242,7 @@ class _DiaryFocusCalendarSheetState extends State<_DiaryFocusCalendarSheet> {
                           size: 9.5,
                           weight: FontWeight.w500,
                           height: 1.2,
-                          color: tokens.inkMuted,
+                          color: tokens.textMuted,
                         ),
                       ),
                     ),
@@ -395,7 +395,7 @@ class _LegendItem extends StatelessWidget {
           style: AppTextStyles.sans(
             size: 10.5,
             height: 1.4,
-            color: tokens.inkMuted,
+            color: tokens.textMuted,
           ),
         ),
       ],

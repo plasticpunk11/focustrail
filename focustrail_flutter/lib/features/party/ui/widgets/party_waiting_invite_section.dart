@@ -44,7 +44,7 @@ class PartyInviteCodeCard extends StatelessWidget {
             style: AppTextStyles.mono(
               size: 9.5,
               letterSpacing: 2,
-              color: tokens.inkMuted,
+              color: tokens.textMuted,
             ),
           ),
           const SizedBox(height: 8),
@@ -63,7 +63,7 @@ class PartyInviteCodeCard extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             l10n.partyWaitingCodeHint,
-            style: AppTextStyles.sans(size: 11.5, color: tokens.inkMuted),
+            style: AppTextStyles.sans(size: 11.5, color: tokens.textMuted),
           ),
           const SizedBox(height: 14),
           Row(
@@ -148,7 +148,7 @@ class PartyInviteTools extends StatelessWidget {
                   style: AppTextStyles.sans(
                     size: 11,
                     height: 1.45,
-                    color: tokens.inkMuted,
+                    color: tokens.textMuted,
                   ),
                 ),
               ],

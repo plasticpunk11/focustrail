@@ -2,50 +2,52 @@ import 'package:flutter/widgets.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../../core/theme/design_tokens.dart';
+import '../../core/theme/semantic_tokens.dart';
 
 /// 把 FocusTrail 的 9 个颜色 token 映射为 shadcn 语义色。
 ///
-
 /// 扩展语义（focusRing / scrim / destructive / success 等）通过
 /// [ShadColorScheme.custom] 承载，不新增 DesignTokens 字段——
 /// 后者必须保持 9 项以维持 Web CSS 对齐与 golden 测试。
+/// B4 起 `destructive` / `success` / `mutedForeground` 统一走
+/// [AppSemanticTokens]，不再保留两套红 / 绿。
 abstract final class ShadColorSchemeMapper {
   static ShadColorScheme fromTokens(
     DesignTokens t, {
     required Brightness brightness,
   }) {
-    final bool dark = brightness == Brightness.dark;
+    final AppSemanticTokens sem = t.semantic;
     return ShadColorScheme(
-      background: t.bgCanvas,
-      foreground: t.inkPrimary,
-      card: t.bgSurface,
-      cardForeground: t.inkPrimary,
-      popover: t.bgElevated,
-      popoverForeground: t.inkPrimary,
-      primary: t.ctaBg,
-      primaryForeground: t.ctaInk,
-      secondary: t.bgElevated,
-      secondaryForeground: t.inkSecondary,
-      muted: t.bgElevated,
-      mutedForeground: t.inkMuted,
-      accent: t.bgElevated,
-      accentForeground: t.inkPrimary,
-      // 危险操作：深色下用暖红提亮，浅色下用深红，都不依赖单一红色表达语义。
-      destructive: dark ? const Color(0xFFE5484D) : const Color(0xFFC42B32),
-      destructiveForeground: dark ? t.inkPrimary : t.ctaInk,
-      border: t.hairline,
-      input: t.hairline,
-      ring: t.inkPrimary,
-      selection: t.inkPrimary.withValues(alpha: 0.18),
+      background: sem.surfaceCanvas,
+      foreground: sem.textPrimary,
+      card: sem.surfaceDefault,
+      cardForeground: sem.textPrimary,
+      popover: sem.surfaceRaised,
+      popoverForeground: sem.textPrimary,
+      primary: sem.actionPrimary,
+      primaryForeground: sem.actionPrimaryInk,
+      secondary: sem.surfaceRaised,
+      secondaryForeground: sem.textSecondary,
+      muted: sem.surfaceRaised,
+      mutedForeground: sem.textMuted,
+      accent: sem.surfaceRaised,
+      accentForeground: sem.textPrimary,
+      destructive: sem.actionDestructive,
+      destructiveForeground: sem.actionDestructiveInk,
+      border: sem.borderHairline,
+      input: sem.borderControl,
+      ring: sem.borderFocus,
+      selection: sem.textPrimary.withValues(alpha: 0.18),
       custom: <String, Color>{
-        'focusRing': t.inkPrimary,
-        'scrim': const Color(0xFF000000).withValues(alpha: dark ? 0.62 : 0.32),
-        'hover': t.bgElevated,
-        'pressed': t.hairline,
-        'selected': t.bgElevated,
-        'success': dark ? const Color(0xFF3FB950) : const Color(0xFF1A7F37),
-        'successForeground': t.ctaInk,
-        'inkMuted': t.inkMuted,
+        'focusRing': sem.borderFocus,
+        'scrim': sem.surfaceScrim,
+        'hover': sem.surfaceRaised,
+        'pressed': sem.statePressed,
+        'selected': sem.stateSelected,
+        'success': sem.statusSuccess,
+        'successForeground': sem.textOnCta,
+        'textMuted': sem.textMuted,
+        'inkMuted': sem.textMuted,
       },
     );
   }
