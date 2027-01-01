@@ -80,7 +80,7 @@ void main() {
         tester.getSize(find.byType(AppSegmentedControl<String>)).height,
         greaterThanOrEqualTo(44),
       );
-      final DesignTokens tokens = DesignTokens.light;
+      const DesignTokens tokens = DesignTokens.light;
       final Color selectedColor = DefaultTextStyle.of(
         tester.element(find.text('日')),
       ).style.color!;
