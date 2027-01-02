@@ -258,6 +258,12 @@
   "@homeCurrentTrek": {"placeholders": {"region": {"type": "String"}}},
   "homeStartJourney": "开始一段旅程",
   "homeStartJourneySubtitle": "挑选一条世界路线，马上出发",
+  "homeContinueJourney": "继续旅程",
+  "homeLoadErrorTitle": "首页暂时没能加载",
+  "homeLoadErrorBody": "路线或旅程数据读取失败，请稍后重试。",
+  "homeEmptyTitle": "还没有可探索的路线",
+  "homeEmptyBody": "路线库暂时为空，稍后再试，或去探索页看看。",
+  "homeExploreCta": "去探索",
   "homePartySemantics": "结伴徒步，发起组队",
   "homePartyTitle": "结伴徒步",
   "homePartySubtitle": "拉上好友，一起走一段路 · 最多 4 人",
@@ -266,6 +272,11 @@
   "@homeRouteMeta": {
     "placeholders": {"km": {"type": "String"}, "difficulty": {"type": "int"}}
   },
+  "homeWorldMeta": "{season} · {km} km",
+  "@homeWorldMeta": {
+    "placeholders": {"season": {"type": "String"}, "km": {"type": "String"}}
+  },
+  "homeDistanceUnit": "km",
   "homeEditorsNote": "—— 编辑手记",
   "homePendingFocusDetected": "检测到未结算专注：{route}",
   "@homePendingFocusDetected": {"placeholders": {"route": {"type": "String"}}},

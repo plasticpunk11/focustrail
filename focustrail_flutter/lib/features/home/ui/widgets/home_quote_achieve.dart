@@ -68,7 +68,10 @@ class HomeAchieveCell extends StatelessWidget {
     return Expanded(
       child: Container(
         decoration: homeCardDecoration(tokens, radius: AppRadii.md),
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.s2,
+          vertical: AppSpacing.s3,
+        ),
         child: Column(
           children: <Widget>[
             Wrap(
@@ -81,7 +84,7 @@ class HomeAchieveCell extends StatelessWidget {
                   style: AppTextStyles.numericLg(color: tokens.textPrimary),
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 2),
+                  padding: const EdgeInsets.only(bottom: AppSpacing.s1),
                   child: Text(
                     unit,
                     style: AppTextStyles.caption(color: tokens.textMuted),

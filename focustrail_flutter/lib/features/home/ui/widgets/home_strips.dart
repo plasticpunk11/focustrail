@@ -44,7 +44,7 @@ class HomeCurrentStrip extends StatelessWidget {
       excludeChildSemantics: true,
       child: Container(
         decoration: homeCardDecoration(tokens, radius: AppRadii.md),
-        padding: const EdgeInsets.all(10),
+        padding: const EdgeInsets.all(AppSpacing.s3),
         child: Row(
           children: <Widget>[
             HomePhotoFrame(
@@ -91,7 +91,7 @@ class HomeCurrentStrip extends StatelessWidget {
                     color: tokens.textPrimary,
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: AppSpacing.s2),
                 SizedBox(
                   width: 64,
                   child: homeMiniBar(tokens, progressPct / 100),

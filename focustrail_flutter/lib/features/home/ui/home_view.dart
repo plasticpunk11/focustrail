@@ -29,21 +29,18 @@ import 'widgets/home_brand_bar.dart';
 import 'widgets/home_catalog_data.dart';
 import 'widgets/home_discover_sections.dart';
 import 'widgets/home_journey_entry.dart';
+import 'widgets/home_primary_cta.dart';
 import 'widgets/home_quote_achieve.dart';
 import 'widgets/home_snapshot_entry.dart';
+import 'widgets/home_state_views.dart';
 import 'widgets/home_today_bar.dart';
 
 /// 旅程 Tab（A 版：编辑精选画册）。
 ///
 /// 自上而下：品牌栏（结伴徒步入口 + 设置）→ 今日专注一行条 →
-/// （未结算恢复卡）→（进行中旅程条）→ 时令策展横滑 → 编辑精选错落拼贴 →
-/// 按心境挑选横滑 → 世界路线大卡横滑 → 编辑手记（多句轮换）→ 成就三格。
-///
-/// 无进行中旅程时不再渲染独立的「开始一段旅程」卡，首屏直接进入线路。
-/// 各区块已拆到 `ui/widgets/`（HomeTodayBar / CurrentStrip / SnapshotCard /
-/// RouteCards / QuoteBlock 等）；配色/字体全部走
-/// [DesignTokens] 与 [AppTextStyles]，与全站主题一致；
-/// 路线点击统一打开 [RouteDetailOverlay]。
+/// （未结算恢复卡）→（进行中旅程条）→ 首屏唯一主 CTA → 时令策展横滑 →
+/// 编辑精选错落拼贴 → 按心境挑选横滑 → 世界路线大卡横滑 → 编辑手记 →
+/// 成就三格。加载 / 错误 / 空态在首屏直接给出骨架、重试或去探索入口。
 class HomeView extends ConsumerStatefulWidget {
   const HomeView({super.key});
 
@@ -82,10 +79,15 @@ class _HomeViewState extends ConsumerState<HomeView> {
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
     final AppLocalizations l10n = AppLocalizations.of(context);
-    final List<String> quotes = homeEditorialQuotes(l10n);
-    final TrailCatalog? catalog = ref.watch(catalogProvider).valueOrNull;
-    final List<Trek> treks =
-        ref.watch(treksProvider).valueOrNull ?? const <Trek>[];
+    final AsyncValue<TrailCatalog> catalogAsync = ref.watch(catalogProvider);
+    final AsyncValue<List<Trek>> treksAsync = ref.watch(treksProvider);
+    final Object? error = !catalogAsync.hasValue
+        ? catalogAsync.error
+        : (!treksAsync.hasValue ? treksAsync.error : null);
+    final bool loading =
+        error == null && (!catalogAsync.hasValue || !treksAsync.hasValue);
+    final TrailCatalog? catalog = catalogAsync.valueOrNull;
+    final List<Trek> treks = treksAsync.valueOrNull ?? const <Trek>[];
     final AppStateData? appState = ref.watch(appStateProvider).valueOrNull;
     final UserSettings settings =
         ref.watch(settingsProvider).valueOrNull ?? UserSettings.defaults();
@@ -96,6 +98,8 @@ class _HomeViewState extends ConsumerState<HomeView> {
       appState: appState,
       settings: settings,
     );
+    final Route? partyRoute = loading || error != null ? null : data.partyRoute;
+    final List<String> quotes = homeEditorialQuotes(l10n);
     final ActiveFocusSnapshot? snapshot = appState?.activeFocusSnapshot;
     // 漫游快照走 RoamRouteResolver + RoamSessionRestorer 重建合成路线；
     // 普通路线仍查 catalog.routeById。
@@ -125,13 +129,14 @@ class _HomeViewState extends ConsumerState<HomeView> {
     void openDetail(String routeId) => ref
         .read(overlayControllerProvider.notifier)
         .open(RouteDetailOverlay(routeId: routeId));
+    void openExplore() => context.go(AppTab.explore.path);
 
     return ColoredBox(
       color: tokens.bgCanvas,
       child: SafeArea(
         bottom: false,
         child: AppPage(
-          padding: const EdgeInsets.fromLTRB(0, 8, 0, 120),
+          padding: const EdgeInsets.fromLTRB(0, AppSpacing.s2, 0, 120),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
@@ -141,84 +146,139 @@ class _HomeViewState extends ConsumerState<HomeView> {
                 onOpenSettings: () => ref
                     .read(overlayControllerProvider.notifier)
                     .open(const SettingsOverlay()),
-                partyLabel: data.partyRoute == null
-                    ? null
-                    : l10n.homePartySemantics,
-                onOpenParty: data.partyRoute == null
+                partyLabel: partyRoute == null ? null : l10n.homePartySemantics,
+                onOpenParty: partyRoute == null
                     ? null
                     : () => ref
                           .read(overlayControllerProvider.notifier)
-                          .open(
-                            PartyCreateOverlay(routeId: data.partyRoute!.id),
-                          ),
+                          .open(PartyCreateOverlay(routeId: partyRoute.id)),
               ),
               const SizedBox(height: AppSpacing.s3),
-              _gutter(
-                HomeTodayBar(
-                  tokens: tokens,
-                  todayMinutes: todayMinutes,
-                  dailyGoal: data.dailyGoal,
-                  streakDays: data.streakDays,
-                  onOpenSchedule: () => context.go(AppTab.schedule.path),
+              if (loading)
+                HomeLoadingSkeleton(label: l10n.commonLoading)
+              else if (error != null)
+                HomeErrorState(
+                  onRetry: () {
+                    ref.invalidate(catalogProvider);
+                    ref.invalidate(treksProvider);
+                  },
+                )
+              else if (catalog == null || catalog.routes.isEmpty) ...<Widget>[
+                _gutter(
+                  HomeTodayBar(
+                    tokens: tokens,
+                    todayMinutes: todayMinutes,
+                    dailyGoal: data.dailyGoal,
+                    streakDays: data.streakDays,
+                    onOpenSchedule: () => context.go(AppTab.schedule.path),
+                  ),
                 ),
-              ),
-              if (snapshot != null && snapshotRoute != null) ...<Widget>[
                 const SizedBox(height: AppSpacing.s3),
-                HomeSnapshotEntry(
-                  snapshot: snapshot,
-                  route: snapshotRoute,
-                  onDiscard: () {
-                    unawaited(ref.read(focusStoreProvider).clearSnapshot());
-                  },
-                  onResume: () {
-                    final OverlayController overlay = ref.read(
-                      overlayControllerProvider.notifier,
-                    );
-                    if (roamSnapshotSpec != null) {
-                      overlay.open(RoamSessionOverlay(spec: roamSnapshotSpec));
-                      return;
-                    }
-                    overlay.open(
-                      FocusSessionOverlay(
-                        routeId: snapshot.routeId,
-                        config: snapshot.config,
-                        restoredSnapshot: snapshot,
-                      ),
-                    );
-                  },
+                HomeEmptyState(onExplore: openExplore),
+                const SizedBox(height: AppSpacing.s6),
+                _gutter(
+                  ValueListenableBuilder<int>(
+                    valueListenable: _quoteIndex,
+                    builder: (BuildContext context, int index, Widget? child) =>
+                        HomeQuoteBlock(quote: quotes[index], index: index),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.s6),
+                HomeAchievementsRow(
+                  totalWalkedKm: data.totalWalkedKm,
+                  finishedCount: data.finishedCount,
+                  routeCount: data.routeCount,
+                ),
+              ] else ...<Widget>[
+                _gutter(
+                  HomeTodayBar(
+                    tokens: tokens,
+                    todayMinutes: todayMinutes,
+                    dailyGoal: data.dailyGoal,
+                    streakDays: data.streakDays,
+                    onOpenSchedule: () => context.go(AppTab.schedule.path),
+                  ),
+                ),
+                if (snapshot != null && snapshotRoute != null) ...<Widget>[
+                  const SizedBox(height: AppSpacing.s3),
+                  HomeSnapshotEntry(
+                    snapshot: snapshot,
+                    route: snapshotRoute,
+                    onDiscard: () {
+                      unawaited(ref.read(focusStoreProvider).clearSnapshot());
+                    },
+                    onResume: () {
+                      final OverlayController overlay = ref.read(
+                        overlayControllerProvider.notifier,
+                      );
+                      if (roamSnapshotSpec != null) {
+                        overlay.open(
+                          RoamSessionOverlay(spec: roamSnapshotSpec),
+                        );
+                        return;
+                      }
+                      overlay.open(
+                        FocusSessionOverlay(
+                          routeId: snapshot.routeId,
+                          config: snapshot.config,
+                          restoredSnapshot: snapshot,
+                        ),
+                      );
+                    },
+                  ),
+                ],
+                if (data.activeTrek != null &&
+                    data.activeRoute != null) ...<Widget>[
+                  const SizedBox(height: AppSpacing.s3),
+                  HomeJourneyEntry(
+                    activeTrek: data.activeTrek!,
+                    activeRoute: data.activeRoute!,
+                    nextMilestone: data.nextMilestone,
+                    progressPct: data.progressPct,
+                    onOpenActive: () => openDetail(data.activeRoute!.id),
+                  ),
+                ],
+                if (snapshot == null) ...<Widget>[
+                  const SizedBox(height: AppSpacing.s3),
+                  HomePrimaryCta(
+                    hasActiveJourney: data.activeRoute != null,
+                    onPressed: () {
+                      if (data.activeRoute != null) {
+                        ref
+                            .read(overlayControllerProvider.notifier)
+                            .open(
+                              DepartureConfigOverlay(
+                                routeId: data.activeRoute!.id,
+                              ),
+                            );
+                        return;
+                      }
+                      openExplore();
+                    },
+                  ),
+                ],
+                HomeDiscoverSections(
+                  catalog: catalog,
+                  quotes: quotes,
+                  quoteOrder: _quoteOrder,
+                  onOpenDetail: openDetail,
+                  onOpenExplore: openExplore,
+                ),
+                const SizedBox(height: AppSpacing.s2),
+                _gutter(
+                  ValueListenableBuilder<int>(
+                    valueListenable: _quoteIndex,
+                    builder: (BuildContext context, int index, Widget? child) =>
+                        HomeQuoteBlock(quote: quotes[index], index: index),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.s6),
+                HomeAchievementsRow(
+                  totalWalkedKm: data.totalWalkedKm,
+                  finishedCount: data.finishedCount,
+                  routeCount: data.routeCount,
                 ),
               ],
-              if (data.activeTrek != null &&
-                  data.activeRoute != null) ...<Widget>[
-                const SizedBox(height: AppSpacing.s3),
-                HomeJourneyEntry(
-                  activeTrek: data.activeTrek!,
-                  activeRoute: data.activeRoute!,
-                  nextMilestone: data.nextMilestone,
-                  progressPct: data.progressPct,
-                  onOpenActive: () => openDetail(data.activeRoute!.id),
-                ),
-              ],
-              HomeDiscoverSections(
-                catalog: catalog,
-                quotes: quotes,
-                quoteOrder: _quoteOrder,
-                onOpenDetail: openDetail,
-              ),
-              const SizedBox(height: 8),
-              _gutter(
-                ValueListenableBuilder<int>(
-                  valueListenable: _quoteIndex,
-                  builder: (BuildContext context, int index, Widget? child) =>
-                      HomeQuoteBlock(quote: quotes[index], index: index),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.s6),
-              HomeAchievementsRow(
-                totalWalkedKm: data.totalWalkedKm,
-                finishedCount: data.finishedCount,
-                routeCount: data.routeCount,
-              ),
             ],
           ),
         ),

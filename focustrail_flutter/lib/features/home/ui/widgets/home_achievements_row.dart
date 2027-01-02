@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../../core/theme/layout.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import 'home_quote_achieve.dart';
 
@@ -20,21 +21,21 @@ class HomeAchievementsRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
       child: Row(
         children: <Widget>[
           HomeAchieveCell(
             value: totalWalkedKm.toStringAsFixed(1),
-            unit: 'km',
+            unit: l10n.homeDistanceUnit,
             label: l10n.homeTotalMileage,
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSpacing.s2),
           HomeAchieveCell(
             value: '$finishedCount',
             unit: l10n.homeJourneyCountUnit,
             label: l10n.homeFinishedJourneys,
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSpacing.s2),
           HomeAchieveCell(
             value: '$routeCount',
             unit: l10n.homeRouteCountUnit,

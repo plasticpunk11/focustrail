@@ -36,80 +36,82 @@ class HomeSeasonCard extends StatelessWidget {
         radius: AppRadii.lg,
         child: SizedBox(
           width: 300,
-          height: 214,
           child: Stack(
-            fit: StackFit.expand,
             children: <Widget>[
-              InvertedImage(
-                assetPath: route.coverImage,
-                cacheWidth: 720,
-                invertInDark: false,
+              Positioned.fill(
+                child: InvertedImage(
+                  assetPath: route.coverImage,
+                  cacheWidth: 720,
+                  invertInDark: false,
+                ),
               ),
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: <Color>[
-                      tokens.photoScrim.withValues(alpha: 0.44),
-                      tokens.photoScrim.withValues(alpha: 0.66),
-                      tokens.photoScrim.withValues(alpha: 0.84),
-                    ],
-                    stops: <double>[0.0, 0.55, 1.0],
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: <Color>[
+                        tokens.photoScrim.withValues(alpha: 0.44),
+                        tokens.photoScrim.withValues(alpha: 0.66),
+                        tokens.photoScrim.withValues(alpha: 0.84),
+                      ],
+                      stops: <double>[0.0, 0.55, 1.0],
+                    ),
                   ),
                 ),
               ),
-              Positioned(
-                left: AppSpacing.s4,
-                right: AppSpacing.s4,
-                bottom: AppSpacing.s4,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.s2,
-                        vertical: 3,
-                      ),
-                      decoration: BoxDecoration(
-                        color: tokens.textOnMedia.withValues(alpha: 0.14),
-                        borderRadius: BorderRadius.circular(AppRadii.pill),
-                        border: Border.all(
-                          color: tokens.textOnMedia.withValues(alpha: 0.18),
+              ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 214),
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.s4),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.s2,
+                          vertical: AppSpacing.s1,
+                        ),
+                        decoration: BoxDecoration(
+                          color: tokens.textOnMedia.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(AppRadii.pill),
+                          border: Border.all(
+                            color: tokens.textOnMedia.withValues(alpha: 0.18),
+                          ),
+                        ),
+                        child: Text(
+                          pick.season,
+                          style: AppTextStyles.badge(color: tokens.textOnMedia)
+                              .copyWith(
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 0.08,
+                              ),
                         ),
                       ),
-                      child: Text(
-                        pick.season,
-                        style: AppTextStyles.badge(color: tokens.textOnMedia)
-                            .copyWith(
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.08,
-                            ),
+                      const SizedBox(height: AppSpacing.s2),
+                      Text(
+                        pick.title,
+                        style: AppTextStyles.editorial(
+                          size: 24,
+                          weight: FontWeight.w600,
+                          height: AppFonts.isCjkLocale ? 1.4 : 1.25,
+                          color: tokens.textOnMedia,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: AppSpacing.s2),
-                    Text(
-                      pick.title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.editorial(
-                        size: 24,
-                        weight: FontWeight.w600,
-                        height: AppFonts.isCjkLocale ? 1.4 : 1.25,
-                        color: tokens.textOnMedia,
+                      const SizedBox(height: AppSpacing.s3),
+                      Wrap(
+                        spacing: AppSpacing.s2,
+                        runSpacing: AppSpacing.s1,
+                        children: <Widget>[
+                          for (final String theme in route.themes.take(2))
+                            homeTagChip(tokens, theme, onImage: true),
+                        ],
                       ),
-                    ),
-                    const SizedBox(height: AppSpacing.s3),
-                    Wrap(
-                      spacing: AppSpacing.s2,
-                      runSpacing: AppSpacing.s1,
-                      children: <Widget>[
-                        for (final String theme in route.themes.take(2))
-                          homeTagChip(tokens, theme, onImage: true),
-                      ],
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -167,7 +169,7 @@ class HomePickCard extends StatelessWidget {
       excludeChildSemantics: true,
       child: Container(
         decoration: homeCardDecoration(tokens, radius: AppRadii.md),
-        padding: const EdgeInsets.all(4),
+        padding: const EdgeInsets.all(AppSpacing.s1),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
@@ -185,7 +187,12 @@ class HomePickCard extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(8, 8, 8, 6),
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.s2,
+                AppSpacing.s2,
+                AppSpacing.s2,
+                AppSpacing.s1,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
@@ -195,10 +202,10 @@ class HomePickCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.caption(color: tokens.textMuted),
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: AppSpacing.s1),
                   Text(
                     route.name,
-                    maxLines: 2,
+                    maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.label(color: tokens.textPrimary),
                   ),
@@ -253,7 +260,7 @@ class HomeMoodCard extends StatelessWidget {
         width: 168,
         decoration: homeCardDecoration(tokens, radius: AppRadii.md),
         clipBehavior: Clip.antiAlias,
-        padding: const EdgeInsets.all(4),
+        padding: const EdgeInsets.all(AppSpacing.s1),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
@@ -272,17 +279,17 @@ class HomeMoodCard extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+              padding: const EdgeInsets.all(AppSpacing.s2),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text(
                     title,
-                    maxLines: 2,
+                    maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.label(color: tokens.textPrimary),
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: AppSpacing.s1),
                   Text(
                     l10n.homeRouteMeta(
                       route.distanceKm.toStringAsFixed(1),
@@ -322,7 +329,7 @@ class HomeWorldCard extends StatelessWidget {
       child: Container(
         width: 214,
         decoration: homeCardDecoration(tokens, radius: AppRadii.md),
-        padding: const EdgeInsets.all(4),
+        padding: const EdgeInsets.all(AppSpacing.s1),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
@@ -351,7 +358,7 @@ class HomeWorldCard extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(8, 10, 8, 10),
+              padding: const EdgeInsets.all(AppSpacing.s3),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
@@ -361,17 +368,17 @@ class HomeWorldCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.caption(color: tokens.textMuted),
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: AppSpacing.s1),
                   Text(
                     route.name,
-                    maxLines: 2,
+                    maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.label(color: tokens.textPrimary),
                   ),
                   const SizedBox(height: AppSpacing.s1),
                   Text(
                     pick.quote,
-                    maxLines: 2,
+                    maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.editorial(
                       size: 12,
@@ -391,7 +398,10 @@ class HomeWorldCard extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.s2),
                   Text(
-                    '${route.bestSeason} · ${route.distanceKm.toStringAsFixed(1)} km',
+                    l10n.homeWorldMeta(
+                      route.bestSeason,
+                      route.distanceKm.toStringAsFixed(1),
+                    ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.caption(color: tokens.textMuted),

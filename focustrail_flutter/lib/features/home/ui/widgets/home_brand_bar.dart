@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_icon_button.dart';
 
@@ -30,7 +31,7 @@ class HomeBrandBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool showParty = partyLabel != null && onOpenParty != null;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
       child: Row(
         children: <Widget>[
           // 大字号下品牌字随可用宽度等比缩小，避免 Row 横向溢出。
@@ -59,7 +60,7 @@ class HomeBrandBar extends StatelessWidget {
               variant: AppIconButtonVariant.outline,
               onPressed: onOpenParty,
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppSpacing.s2),
           ],
           AppIconButton(
             key: const Key('home-settings-entry'),

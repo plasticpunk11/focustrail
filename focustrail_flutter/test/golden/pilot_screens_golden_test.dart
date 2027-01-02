@@ -77,13 +77,13 @@ Future<void> _precacheHomePhotos(
     'kailash-kora',
     'yubeng-trek',
     'everest-ebc',
-    'camino-sarria',
+    'camino-frances',
   ]) {
     add(id, 520);
   }
   for (final String id in <String>[
     'wugongshan-classic',
-    'camino-sarria',
+    'camino-frances',
     'everest-ebc',
     'xiangshan-loop',
   ]) {

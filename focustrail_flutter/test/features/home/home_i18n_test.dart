@@ -36,6 +36,9 @@ void main() {
       ),
       findsOneWidget,
     );
+    // B7 主 CTA 与距离单位也走 ARB。
+    expect(find.text(en.homeContinueJourney), findsOneWidget);
+    expect(find.text(en.homeDistanceUnit), findsOneWidget);
     final AppIconButton party = tester.widget<AppIconButton>(
       find.byKey(const Key('home-party-entry')),
     );

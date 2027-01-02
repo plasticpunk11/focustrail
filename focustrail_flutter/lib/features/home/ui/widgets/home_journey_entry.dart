@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart' hide Route;
 
+import '../../../../core/theme/layout.dart';
 import '../../../../domain/models/milestone.dart';
 import '../../../../domain/models/route.dart';
 import '../../../../domain/models/trek.dart';
@@ -28,7 +29,7 @@ class HomeJourneyEntry extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
       child: HomeCurrentStrip(
         trek: activeTrek,
         route: activeRoute,

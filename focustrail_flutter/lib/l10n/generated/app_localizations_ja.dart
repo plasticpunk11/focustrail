@@ -631,6 +631,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeStartJourneySubtitle => '世界のルートを選んで、今すぐ出発';
 
   @override
+  String get homeContinueJourney => '旅を続ける';
+
+  @override
+  String get homeLoadErrorTitle => 'ホームを読み込めませんでした';
+
+  @override
+  String get homeLoadErrorBody => 'ルートまたは旅のデータを読み込めませんでした。もう一度お試しください。';
+
+  @override
+  String get homeEmptyTitle => '探索できるルートがまだありません';
+
+  @override
+  String get homeEmptyBody => 'ルートライブラリが空です。後でもう一度お試しください、または探索ページへ。';
+
+  @override
+  String get homeExploreCta => '探索する';
+
+  @override
   String get homePartySemantics => '仲間とハイク、グループを作成';
 
   @override
@@ -646,6 +664,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String homeRouteMeta(String km, int difficulty) {
     return '$km km · 難易度 $difficulty';
   }
+
+  @override
+  String homeWorldMeta(String season, String km) {
+    return '$season · $km km';
+  }
+
+  @override
+  String get homeDistanceUnit => 'km';
 
   @override
   String get homeEditorsNote => '—— 編集部のひとこと';

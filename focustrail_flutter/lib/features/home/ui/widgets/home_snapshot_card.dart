@@ -42,8 +42,6 @@ class HomeSnapshotCard extends StatelessWidget {
         children: <Widget>[
           Text(
             l10n.homePendingFocusDetected(route.name),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
             style: AppTextStyles.label(color: tokens.textPrimary),
           ),
           const SizedBox(height: AppSpacing.s1),
@@ -66,7 +64,7 @@ class HomeSnapshotCard extends StatelessWidget {
               ),
               AppButton(
                 label: l10n.homeResumeTimer,
-                height: 44,
+                height: 48,
                 onPressed: onResume,
               ),
             ],
