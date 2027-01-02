@@ -43,142 +43,155 @@ class FocusSessionEndConfirmDialog extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final int minutes = math.max(1, (effectiveSeconds / 60).round()).toInt();
     return Positioned.fill(
-      child: GestureDetector(
-        onTap: onCancel,
-        child: ColoredBox(
-          color: tokens.surfaceScrim,
-          child: Center(
-            child: GestureDetector(
-              onTap: () {},
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: AppSpacing.s6),
-                padding: const EdgeInsets.all(AppSpacing.s5),
-                decoration: BoxDecoration(
-                  color: tokens.surfaceDefault,
-                  borderRadius: BorderRadius.circular(AppRadii.lg),
-                  border: Border.all(color: tokens.borderHairline),
-                  boxShadow: AppShadows.md(tokens),
+      child: FocusScope(
+        autofocus: true,
+        child: GestureDetector(
+          onTap: onCancel,
+          child: ColoredBox(
+            color: tokens.surfaceScrim,
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.s6,
+                  vertical: AppSpacing.s6,
                 ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      roam
-                          ? l10n.roamEndConfirmTitle
-                          : l10n.focusSessionEndTitle,
-                      style: AppTextStyles.title(color: tokens.textPrimary),
+                child: GestureDetector(
+                  onTap: () {},
+                  child: Container(
+                    padding: const EdgeInsets.all(AppSpacing.s5),
+                    decoration: BoxDecoration(
+                      color: tokens.surfaceDefault,
+                      borderRadius: BorderRadius.circular(AppRadii.lg),
+                      border: Border.all(color: tokens.borderHairline),
+                      boxShadow: AppShadows.md(tokens),
                     ),
-                    const SizedBox(height: AppSpacing.s2),
-                    Text(
-                      roam
-                          ? l10n.roamEndConfirmMessage(
-                              minutes,
-                              formatDistance(sessionMeters),
-                            )
-                          : l10n.focusSessionEndMessage(
-                              tagName,
-                              minutes,
-                              formatTimerMmSs(effectiveSeconds),
-                              formatDistance(sessionMeters),
-                            ),
-                      style: AppTextStyles.body(color: tokens.textSecondary),
-                    ),
-                    if (journeyEntries.isNotEmpty) ...<Widget>[
-                      const SizedBox(height: AppSpacing.s4),
-                      Text(
-                        l10n.journalToolTrip,
-                        style: AppTextStyles.label(
-                          size: 12,
-                          color: tokens.textMuted,
-                        ),
-                      ),
-                      const SizedBox(height: AppSpacing.s2),
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(maxHeight: 168),
-                        child: SingleChildScrollView(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              for (final JourneyEntry entry in journeyEntries)
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                    bottom: AppSpacing.s3,
-                                  ),
-                                  child: Row(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: <Widget>[
-                                      SizedBox(
-                                        width: 44,
-                                        child: Text(
-                                          entry.timeLabel,
-                                          style: AppTextStyles.numericSm(
-                                            color: tokens.textMuted,
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(width: AppSpacing.s2),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: <Widget>[
-                                            Text(
-                                              '${entry.weatherPlace} · ${formatDistance(entry.walkedMeters)}',
-                                              style: AppTextStyles.label(
-                                                color: tokens.textPrimary,
-                                              ),
-                                            ),
-                                            const SizedBox(height: 2),
-                                            Text(
-                                              entry.feeling,
-                                              maxLines: 3,
-                                              overflow: TextOverflow.ellipsis,
-                                              style: AppTextStyles.caption(
-                                                color: tokens.textSecondary,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                    const SizedBox(height: AppSpacing.s4),
-                    Row(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        Expanded(
-                          child: AppButton(
-                            label: roam
-                                ? l10n.roamContinue
-                                : l10n.focusSessionContinueFocus,
-                            variant: AppButtonVariant.outline,
-                            height: 48,
-                            expand: true,
-                            onPressed: onCancel,
+                        Text(
+                          roam
+                              ? l10n.roamEndConfirmTitle
+                              : l10n.focusSessionEndTitle,
+                          style: AppTextStyles.title(color: tokens.textPrimary),
+                        ),
+                        const SizedBox(height: AppSpacing.s2),
+                        Text(
+                          roam
+                              ? l10n.roamEndConfirmMessage(
+                                  minutes,
+                                  formatDistance(sessionMeters),
+                                )
+                              : l10n.focusSessionEndMessage(
+                                  tagName,
+                                  minutes,
+                                  formatTimerMmSs(effectiveSeconds),
+                                  formatDistance(sessionMeters),
+                                ),
+                          style: AppTextStyles.body(
+                            color: tokens.textSecondary,
                           ),
                         ),
-                        const SizedBox(width: AppSpacing.s2),
-                        Expanded(
-                          child: AppButton(
-                            key: const Key('focus-settle-confirm'),
-                            label: roam
-                                ? l10n.roamEndConfirm
-                                : l10n.focusSessionConfirmCamp,
-                            height: 48,
-                            expand: true,
-                            onPressed: onConfirm,
+                        if (journeyEntries.isNotEmpty) ...<Widget>[
+                          const SizedBox(height: AppSpacing.s4),
+                          Text(
+                            l10n.journalToolTrip,
+                            style: AppTextStyles.label(
+                              size: 12,
+                              color: tokens.textMuted,
+                            ),
                           ),
+                          const SizedBox(height: AppSpacing.s2),
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxHeight: 168),
+                            child: SingleChildScrollView(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: <Widget>[
+                                  for (final JourneyEntry entry
+                                      in journeyEntries)
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                        bottom: AppSpacing.s3,
+                                      ),
+                                      child: Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: <Widget>[
+                                          SizedBox(
+                                            width: 44,
+                                            child: Text(
+                                              entry.timeLabel,
+                                              style: AppTextStyles.numericSm(
+                                                color: tokens.textMuted,
+                                              ),
+                                            ),
+                                          ),
+                                          const SizedBox(width: AppSpacing.s2),
+                                          Expanded(
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: <Widget>[
+                                                Text(
+                                                  '${entry.weatherPlace} · ${formatDistance(entry.walkedMeters)}',
+                                                  style: AppTextStyles.label(
+                                                    color: tokens.textPrimary,
+                                                  ),
+                                                ),
+                                                const SizedBox(height: 2),
+                                                Text(
+                                                  entry.feeling,
+                                                  maxLines: 3,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                  style: AppTextStyles.caption(
+                                                    color: tokens.textSecondary,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: AppSpacing.s4),
+                        Row(
+                          children: <Widget>[
+                            Expanded(
+                              child: AppButton(
+                                label: roam
+                                    ? l10n.roamContinue
+                                    : l10n.focusSessionContinueFocus,
+                                variant: AppButtonVariant.outline,
+                                height: 48,
+                                expand: true,
+                                autofocus: true,
+                                onPressed: onCancel,
+                              ),
+                            ),
+                            const SizedBox(width: AppSpacing.s2),
+                            Expanded(
+                              child: AppButton(
+                                key: const Key('focus-settle-confirm'),
+                                label: roam
+                                    ? l10n.roamEndConfirm
+                                    : l10n.focusSessionConfirmCamp,
+                                height: 48,
+                                expand: true,
+                                onPressed: onConfirm,
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -208,89 +221,107 @@ class FocusSessionMoreMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return Positioned.fill(
-      child: GestureDetector(
-        onTap: onClose,
-        child: ColoredBox(
-          color: tokens.surfaceScrim,
-          child: Align(
-            alignment: Alignment.bottomCenter,
-            child: GestureDetector(
-              onTap: () {},
-              child: Container(
-                padding: EdgeInsets.fromLTRB(
-                  AppSpacing.s5,
-                  AppSpacing.s4,
-                  AppSpacing.s5,
-                  AppSpacing.s6 + MediaQuery.paddingOf(context).bottom,
-                ),
-                decoration: BoxDecoration(
-                  color: tokens.surfaceDefault,
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(AppRadii.lg),
+      child: FocusScope(
+        autofocus: true,
+        child: GestureDetector(
+          onTap: onClose,
+          child: ColoredBox(
+            color: tokens.surfaceScrim,
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: GestureDetector(
+                onTap: () {},
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight: MediaQuery.sizeOf(context).height * 0.9,
                   ),
-                  boxShadow: AppShadows.glass(tokens),
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Center(
-                      child: Container(
-                        width: 36,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: tokens.borderHairline,
-                          borderRadius: BorderRadius.circular(AppRadii.pill),
-                        ),
+                  child: Container(
+                    padding: EdgeInsets.fromLTRB(
+                      AppSpacing.s5,
+                      AppSpacing.s4,
+                      AppSpacing.s5,
+                      AppSpacing.s6 + MediaQuery.paddingOf(context).bottom,
+                    ),
+                    decoration: BoxDecoration(
+                      color: tokens.surfaceDefault,
+                      borderRadius: const BorderRadius.vertical(
+                        top: Radius.circular(AppRadii.lg),
                       ),
+                      boxShadow: AppShadows.glass(tokens),
                     ),
-                    const SizedBox(height: AppSpacing.s4),
-                    Text(
-                      l10n.focusSessionAbandonTitle,
-                      style: AppTextStyles.title(color: tokens.textPrimary),
-                    ),
-                    const SizedBox(height: AppSpacing.s2),
-                    Text(
-                      l10n.focusSessionAbandonMessage,
-                      style: AppTextStyles.body(color: tokens.textMuted),
-                    ),
-                    const SizedBox(height: AppSpacing.s4),
-                    Row(
-                      children: <Widget>[
-                        Expanded(
-                          child: Text(
-                            l10n.focusSessionSlideToCamp,
-                            style: AppTextStyles.caption(
-                              color: tokens.textMuted,
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Center(
+                            child: Container(
+                              width: 36,
+                              height: 4,
+                              decoration: BoxDecoration(
+                                color: tokens.textMuted.withValues(alpha: 0.45),
+                                borderRadius: BorderRadius.circular(
+                                  AppRadii.pill,
+                                ),
+                              ),
                             ),
                           ),
-                        ),
-                        const SizedBox(width: AppSpacing.s2),
-                        Text(
-                          '${slide.round()}%',
-                          style: AppTextStyles.numericSm(
-                            color: tokens.textMuted,
+                          const SizedBox(height: AppSpacing.s4),
+                          Text(
+                            l10n.focusSessionAbandonTitle,
+                            style: AppTextStyles.title(
+                              color: tokens.textPrimary,
+                            ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: AppSpacing.s2),
+                          Text(
+                            l10n.focusSessionAbandonMessage,
+                            style: AppTextStyles.body(
+                              color: tokens.textSecondary,
+                            ),
+                          ),
+                          const SizedBox(height: AppSpacing.s4),
+                          Row(
+                            children: <Widget>[
+                              Expanded(
+                                child: Text(
+                                  l10n.focusSessionSlideToCamp,
+                                  style: AppTextStyles.caption(
+                                    color: tokens.textMuted,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: AppSpacing.s2),
+                              Text(
+                                '${slide.round()}%',
+                                style: AppTextStyles.numericSm(
+                                  color: tokens.textMuted,
+                                ),
+                              ),
+                            ],
+                          ),
+                          AppSlider(
+                            key: const Key('abandon-slide'),
+                            value: slide,
+                            min: 0,
+                            max: 100,
+                            semanticsLabel:
+                                l10n.focusSessionCampProgressSemantics,
+                            onChanged: onSlide,
+                          ),
+                          const SizedBox(height: AppSpacing.s2),
+                          AppButton(
+                            label: l10n.focusSessionBackToFocus,
+                            variant: AppButtonVariant.outline,
+                            height: 48,
+                            expand: true,
+                            autofocus: true,
+                            onPressed: onClose,
+                          ),
+                        ],
+                      ),
                     ),
-                    AppSlider(
-                      key: const Key('abandon-slide'),
-                      value: slide,
-                      min: 0,
-                      max: 100,
-                      semanticsLabel: l10n.focusSessionCampProgressSemantics,
-                      onChanged: onSlide,
-                    ),
-                    const SizedBox(height: AppSpacing.s2),
-                    AppButton(
-                      label: l10n.focusSessionBackToFocus,
-                      variant: AppButtonVariant.outline,
-                      height: 48,
-                      expand: true,
-                      onPressed: onClose,
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),

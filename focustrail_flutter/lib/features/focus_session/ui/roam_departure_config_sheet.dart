@@ -5,10 +5,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../core/theme/design_tokens.dart';
+import '../../../core/theme/glass_tokens.dart';
 import '../../../core/theme/layout.dart';
 import '../../../core/theme/text_styles.dart';
 import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/app_spinner.dart';
+import '../../../core/widgets/glass_surface.dart';
 import '../../../core/widgets/view_swap.dart';
 import '../../../data/providers.dart';
 import '../../../domain/models/departure_config.dart';
@@ -240,9 +242,10 @@ class _RoamDepartureConfigSheetState
     final RoamPlace? place = roamCatalog?.placeById(widget.placeId);
 
     if (roamState.isLoading) {
-      return const ColoredBox(
-        color: Color(0x00000000),
-        child: Center(child: AppSpinner(size: 22)),
+      return Semantics(
+        label: l10n.commonLoading,
+        liveRegion: true,
+        child: const Center(child: AppSpinner(size: 22)),
       );
     }
     if (place == null) {
@@ -261,111 +264,106 @@ class _RoamDepartureConfigSheetState
           alignment: Alignment.bottomCenter,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: kAppMaxWidth),
-            child: Container(
+            child: SizedBox(
               height: panelHeight,
-              decoration: BoxDecoration(
-                color: tokens.bgSurface,
+              child: GlassSurface(
+                variant: GlassVariant.thick,
                 borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(26),
+                  top: Radius.circular(AppRadii.lg),
                 ),
-                boxShadow: const <BoxShadow>[
-                  BoxShadow(
-                    color: Color(0x2E000000),
-                    blurRadius: 40,
-                    offset: Offset(0, -12),
-                  ),
-                ],
-              ),
-              child: Column(
-                children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.only(top: 9, bottom: 5),
-                    child: Container(
-                      width: 40,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: tokens.textMuted.withValues(alpha: 0.45),
-                        borderRadius: BorderRadius.circular(999),
+                showShadow: true,
+                child: Column(
+                  children: <Widget>[
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8, bottom: 6),
+                      child: Container(
+                        width: 36,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: tokens.textMuted.withValues(alpha: 0.45),
+                          borderRadius: BorderRadius.circular(AppRadii.pill),
+                        ),
                       ),
                     ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 2, 12, 2),
-                    child: Row(
-                      children: <Widget>[
-                        const SizedBox(width: 34),
-                        Expanded(
-                          child: Center(
-                            child: DepartureWizardDots(
-                              tokens: tokens,
-                              count: 2,
-                              index: _step,
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 2, 12, 2),
+                      child: Row(
+                        children: <Widget>[
+                          const SizedBox(width: 44),
+                          Expanded(
+                            child: Center(
+                              child: DepartureWizardDots(
+                                tokens: tokens,
+                                count: 2,
+                                index: _step,
+                              ),
                             ),
                           ),
-                        ),
-                        AppIconButton(
-                          key: const Key('roam-departure-close'),
-                          icon: const KubaiLineIcon(KubaiLineIcons.arrowLeft),
-                          label: l10n.focusSessionCloseDeparture,
-                          size: 20,
-                          onPressed: _close,
-                        ),
-                      ],
-                    ),
-                  ),
-                  Expanded(
-                    child: DirectionalViewSwap(
-                      direction: _stepDirection,
-                      child: KeyedSubtree(
-                        key: ValueKey<int>(_step),
-                        child: _step == 0
-                            ? RoamDepartureTimerStep(
-                                place: place,
-                                mode: _mode,
-                                durationMinutes: _durationMinutes,
-                                pomoPeriod: _pomoPeriod,
-                                onTimerModeChanged: _selectTimerMode,
-                                onDurationChanged: (int minutes) =>
-                                    setState(() => _durationMinutes = minutes),
-                                onPomoPeriodChanged: (int minutes) =>
-                                    setState(() => _pomoPeriod = minutes),
-                              )
-                            : DepartureTagStep(
-                                tags: tags,
-                                selectedTagId: selectedTagId,
-                                addingTag: _addingTag,
-                                newTagController: _newTagController,
-                                devExpanded: _devExpanded,
-                                graceSeconds: _settings.graceSeconds,
-                                focusModeSync: _sync,
-                                speedMultiplier: _speedMultiplier,
-                                onToggleAddingTag: () =>
-                                    setState(() => _addingTag = !_addingTag),
-                                onCreateTag: _createTag,
-                                onSelectTag: (FocusTag tag) =>
-                                    setState(() => _tagId = tag.id),
-                                onDeleteTag: _deleteTag,
-                                onToggleDevExpanded: () => setState(
-                                  () => _devExpanded = !_devExpanded,
-                                ),
-                                onFocusModeSyncChanged: (bool value) =>
-                                    setState(() => _focusModeSync = value),
-                                onSpeedMultiplierChanged: (int value) =>
-                                    setState(() => _speedMultiplier = value),
-                              ),
+                          AppIconButton(
+                            key: const Key('roam-departure-close'),
+                            icon: const KubaiLineIcon(KubaiLineIcons.arrowLeft),
+                            label: l10n.focusSessionCloseDeparture,
+                            size: 20,
+                            onPressed: _close,
+                          ),
+                        ],
                       ),
                     ),
-                  ),
-                  SafeArea(
-                    top: false,
-                    child: DepartureWizardBottomBar(
-                      step: _step,
-                      onNext: _goNext,
-                      onBack: _goBack,
-                      onLaunch: _startCountdown,
+                    Expanded(
+                      child: DirectionalViewSwap(
+                        direction: _stepDirection,
+                        child: KeyedSubtree(
+                          key: ValueKey<int>(_step),
+                          child: _step == 0
+                              ? RoamDepartureTimerStep(
+                                  place: place,
+                                  mode: _mode,
+                                  durationMinutes: _durationMinutes,
+                                  pomoPeriod: _pomoPeriod,
+                                  onTimerModeChanged: _selectTimerMode,
+                                  onDurationChanged: (int minutes) => setState(
+                                    () => _durationMinutes = minutes,
+                                  ),
+                                  onPomoPeriodChanged: (int minutes) =>
+                                      setState(() => _pomoPeriod = minutes),
+                                )
+                              : DepartureTagStep(
+                                  tags: tags,
+                                  selectedTagId: selectedTagId,
+                                  addingTag: _addingTag,
+                                  newTagController: _newTagController,
+                                  devExpanded: _devExpanded,
+                                  graceSeconds: _settings.graceSeconds,
+                                  focusModeSync: _sync,
+                                  speedMultiplier: _speedMultiplier,
+                                  onToggleAddingTag: () =>
+                                      setState(() => _addingTag = !_addingTag),
+                                  onCreateTag: _createTag,
+                                  onSelectTag: (FocusTag tag) =>
+                                      setState(() => _tagId = tag.id),
+                                  onDeleteTag: _deleteTag,
+                                  onToggleDevExpanded: () => setState(
+                                    () => _devExpanded = !_devExpanded,
+                                  ),
+                                  onFocusModeSyncChanged: (bool value) =>
+                                      setState(() => _focusModeSync = value),
+                                  onSpeedMultiplierChanged: (int value) =>
+                                      setState(() => _speedMultiplier = value),
+                                ),
+                        ),
+                      ),
                     ),
-                  ),
-                ],
+                    SafeArea(
+                      top: false,
+                      child: DepartureWizardBottomBar(
+                        step: _step,
+                        onNext: _goNext,
+                        onBack: _goBack,
+                        onLaunch: _startCountdown,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -373,37 +371,40 @@ class _RoamDepartureConfigSheetState
         if (_countdown != null)
           Positioned.fill(
             child: ColoredBox(
-              color: const Color(0xEB0A0A0B),
+              color: tokens.photoScrim.withValues(alpha: 0.92),
               child: Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Text(
-                      l10n.roamReady,
-                      style: AppTextStyles.sans(
-                        size: 12,
-                        letterSpacing: 2.4,
-                        color: const Color(0x99FFFFFF),
+                child: Semantics(
+                  liveRegion: true,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Text(
+                        l10n.roamReady,
+                        style: AppTextStyles.label(
+                          size: 12,
+                          letterSpacing: 2.4,
+                          color: tokens.textOnMedia.withValues(alpha: 0.6),
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      '${_countdown ?? 0}',
-                      style: AppTextStyles.mono(
-                        size: 72,
-                        weight: FontWeight.w600,
-                        color: const Color(0xFFFFFFFF),
+                      const SizedBox(height: AppSpacing.s4),
+                      Text(
+                        '${_countdown ?? 0}',
+                        style: AppTextStyles.numeric(
+                          size: 72,
+                          weight: FontWeight.w800,
+                          color: tokens.textOnMedia,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      copy.name,
-                      style: AppTextStyles.editorial(
-                        size: 18,
-                        color: const Color(0xD9FFFFFF),
+                      const SizedBox(height: AppSpacing.s2),
+                      Text(
+                        copy.name,
+                        style: AppTextStyles.editorial(
+                          size: 18,
+                          color: tokens.textOnMedia.withValues(alpha: 0.85),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),

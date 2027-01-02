@@ -92,70 +92,75 @@ class FocusSessionMixerPopover extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final double bottomInset = MediaQuery.viewPaddingOf(context).bottom;
     final double maxHeight = MediaQuery.sizeOf(context).height * 0.78;
-    return Container(
-      key: const Key('focus-mixer-sheet'),
-      constraints: BoxConstraints(maxHeight: maxHeight),
-      padding: EdgeInsets.fromLTRB(18, 14, 18, 24 + bottomInset),
-      decoration: BoxDecoration(
-        color: tokens.surfaceDefault,
-        borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(AppRadii.lg),
+    return FocusScope(
+      autofocus: true,
+      child: Container(
+        key: const Key('focus-mixer-sheet'),
+        constraints: BoxConstraints(maxHeight: maxHeight),
+        padding: EdgeInsets.fromLTRB(18, 14, 18, 24 + bottomInset),
+        decoration: BoxDecoration(
+          color: tokens.surfaceDefault,
+          borderRadius: const BorderRadius.vertical(
+            top: Radius.circular(AppRadii.lg),
+          ),
+          boxShadow: AppShadows.glass(tokens),
         ),
-        boxShadow: AppShadows.glass(tokens),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: Text(
-                  l10n.focusSessionMixerTitle,
-                  style: AppTextStyles.title(color: tokens.textPrimary),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: Text(
+                    l10n.focusSessionMixerTitle,
+                    style: AppTextStyles.title(color: tokens.textPrimary),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.s2),
+                AppIconButton(
+                  key: const Key('mixer-done'),
+                  icon: const KubaiLineIcon(KubaiLineIcons.x),
+                  label: l10n.commonClose,
+                  size: 20,
+                  onPressed: onDone,
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.s1),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: AppButton(
+                key: const Key('mixer-toggle-mute'),
+                label: muted
+                    ? l10n.focusSessionUnmute
+                    : l10n.focusSessionMuteAll,
+                variant: AppButtonVariant.ghost,
+                height: 44,
+                onPressed: onToggleMute,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.s2),
+            Flexible(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: <Widget>[
+                    for (final ({AmbientSoundChannel channel, Widget icon}) c
+                        in focusSessionSoundChannels)
+                      FocusSessionMixRow(
+                        label: focusSessionSoundChannelLabel(l10n, c.channel),
+                        icon: c.icon,
+                        level: mix.levelFor(c.channel),
+                        onChanged: (double value) =>
+                            onChanged(mix.withChannel(c.channel, value)),
+                        tokens: tokens,
+                      ),
+                  ],
                 ),
               ),
-              const SizedBox(width: AppSpacing.s2),
-              AppIconButton(
-                key: const Key('mixer-done'),
-                icon: const KubaiLineIcon(KubaiLineIcons.x),
-                label: l10n.commonClose,
-                size: 20,
-                onPressed: onDone,
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.s1),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: AppButton(
-              key: const Key('mixer-toggle-mute'),
-              label: muted ? l10n.focusSessionUnmute : l10n.focusSessionMuteAll,
-              variant: AppButtonVariant.ghost,
-              height: 44,
-              onPressed: onToggleMute,
             ),
-          ),
-          const SizedBox(height: AppSpacing.s2),
-          Flexible(
-            child: SingleChildScrollView(
-              child: Column(
-                children: <Widget>[
-                  for (final ({AmbientSoundChannel channel, Widget icon}) c
-                      in focusSessionSoundChannels)
-                    FocusSessionMixRow(
-                      label: focusSessionSoundChannelLabel(l10n, c.channel),
-                      icon: c.icon,
-                      level: mix.levelFor(c.channel),
-                      onChanged: (double value) =>
-                          onChanged(mix.withChannel(c.channel, value)),
-                      tokens: tokens,
-                    ),
-                ],
-              ),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

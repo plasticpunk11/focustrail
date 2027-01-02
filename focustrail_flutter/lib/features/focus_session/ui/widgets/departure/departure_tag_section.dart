@@ -4,10 +4,11 @@ import 'package:focustrail_flutter/core/widgets/app_icon.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../../core/theme/design_tokens.dart';
+import '../../../../../core/theme/layout.dart';
 import '../../../../../core/theme/text_styles.dart';
-import '../../../../../core/widgets/app_action_surface.dart';
 import '../../../../../core/widgets/app_button.dart';
 import '../../../../../core/widgets/app_input.dart';
+import '../../../../../core/widgets/app_pressable.dart';
 import '../../../../../domain/models/focus_tag.dart';
 import '../../../../../l10n/generated/app_localizations.dart';
 import 'departure_developer_section.dart';
@@ -65,7 +66,7 @@ class DepartureTagStep extends StatelessWidget {
           onSelectTag: onSelectTag,
           onDeleteTag: onDeleteTag,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: AppSpacing.s5),
         DepartureDeveloperSection(
           devExpanded: devExpanded,
           graceSeconds: graceSeconds,
@@ -109,27 +110,30 @@ class DepartureTagSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Row(
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: AppSpacing.s2,
+          runSpacing: AppSpacing.s1,
           children: <Widget>[
             DepartureSectionLabel(
               icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.tag),
               label: l10n.focusSessionTagsSection,
             ),
-            const Spacer(),
             AppButton(
               key: const Key('departure-toggle-add-tag'),
               label: addingTag ? l10n.commonCancel : l10n.focusSessionNewTag,
               variant: AppButtonVariant.ghost,
-              height: 32,
+              height: 44,
               icon: addingTag
-                  ? const KubaiLineIcon(KubaiLineIcons.x, size: 13)
-                  : const KubaiLineIcon(KubaiLineIcons.plus, size: 13),
+                  ? const KubaiLineIcon(KubaiLineIcons.x, size: 14)
+                  : const KubaiLineIcon(KubaiLineIcons.plus, size: 14),
               onPressed: onToggleAddingTag,
             ),
           ],
         ),
         if (addingTag) ...<Widget>[
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.s2),
           Row(
             children: <Widget>[
               Expanded(
@@ -142,17 +146,17 @@ class DepartureTagSection extends StatelessWidget {
                   placeholder: l10n.focusSessionTagPlaceholder,
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: AppSpacing.s2),
               AppButton(
                 key: const Key('departure-add-tag'),
                 label: l10n.commonAdd,
-                height: 40,
+                height: 44,
                 onPressed: onCreateTag,
               ),
             ],
           ),
         ],
-        const SizedBox(height: 10),
+        const SizedBox(height: AppSpacing.s2),
         _TagSelector(
           tags: tags,
           selectedTagId: selectedTagId,
@@ -181,49 +185,85 @@ class _TagChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
     final AppLocalizations l10n = AppLocalizations.of(context);
-    return AppActionSurface(
-      onTap: onTap,
-      radius: 12,
-      semanticsLabel: selected
-          ? l10n.focusSessionTagSelected(tag.name)
-          : tag.name,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 38),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: BoxDecoration(
-          color: selected ? tokens.ctaBg : tokens.bgSurface,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: selected ? const Color(0x00000000) : tokens.hairline,
-          ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Text(
-              tag.name,
-              style: AppTextStyles.sans(
-                size: 12,
-                weight: FontWeight.w600,
-                color: selected ? tokens.ctaInk : tokens.inkSecondary,
-              ),
-            ),
-            if (onDelete != null)
-              GestureDetector(
-                key: Key('departure-tag-delete-${tag.id}'),
-                onTap: onDelete,
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 4),
-                  child: AppIcon(
-                    const KubaiLineIcon(KubaiLineIcons.x),
-                    size: 13,
-                    color: selected
-                        ? tokens.ctaInk.withValues(alpha: 0.65)
-                        : tokens.textMuted,
+    final Color foreground = selected
+        ? tokens.actionPrimaryInk
+        : tokens.textPrimary;
+    return Container(
+      constraints: const BoxConstraints(minHeight: 44),
+      decoration: BoxDecoration(
+        color: selected ? tokens.actionPrimary : tokens.surfaceDefault,
+        borderRadius: BorderRadius.circular(AppRadii.sm),
+        border: selected ? null : Border.all(color: tokens.borderHairline),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          AppPressable(
+            onTap: onTap,
+            semanticsLabel: selected
+                ? l10n.focusSessionTagSelected(tag.name)
+                : tag.name,
+            semanticsSelected: selected,
+            excludeChildSemantics: true,
+            pressedScale: 0.98,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 44),
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: AppSpacing.s3,
+                  right: onDelete == null ? AppSpacing.s3 : 0,
+                ),
+                child: Align(
+                  widthFactor: 1,
+                  child: Text(
+                    tag.name,
+                    style: AppTextStyles.label(size: 12, color: foreground),
                   ),
                 ),
               ),
-          ],
+            ),
+          ),
+          if (onDelete != null)
+            _TagDeleteButton(
+              key: Key('departure-tag-delete-${tag.id}'),
+              label: '${l10n.commonDelete} ${tag.name}',
+              color: foreground.withValues(alpha: 0.72),
+              onTap: onDelete!,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TagDeleteButton extends StatelessWidget {
+  const _TagDeleteButton({
+    super.key,
+    required this.label,
+    required this.color,
+    required this.onTap,
+  });
+
+  final String label;
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return AppPressable(
+      onTap: onTap,
+      semanticsLabel: label,
+      excludeChildSemantics: true,
+      pressedScale: 0.94,
+      child: SizedBox(
+        width: 44,
+        height: 44,
+        child: Center(
+          child: AppIcon(
+            const KubaiLineIcon(KubaiLineIcons.x),
+            size: 14,
+            color: color,
+          ),
         ),
       ),
     );
@@ -264,14 +304,14 @@ class _TagSelectorState extends State<_TagSelector> {
 
   double _chipWidth(FocusTag tag) => _measure(
     tag.name,
-    AppTextStyles.sans(size: 12, weight: FontWeight.w600),
-    extra: 24 + (tag.isCustom ? 17 : 0),
+    AppTextStyles.label(size: 12),
+    extra: tag.isCustom ? AppSpacing.s3 + 44 : AppSpacing.s3 * 2,
   );
 
   double _moreWidth(AppLocalizations l10n, int rest) => _measure(
     l10n.focusSessionMoreTags(rest),
-    AppTextStyles.sans(size: 12, weight: FontWeight.w600),
-    extra: 24,
+    AppTextStyles.label(size: 12),
+    extra: AppSpacing.s3 * 2,
   );
 
   int _rowsFor(List<double> widths, double maxWidth) {
@@ -367,26 +407,23 @@ class _MoreChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
-    return AppActionSurface(
+    return AppPressable(
       onTap: onTap,
-      radius: 12,
       semanticsLabel: label,
+      excludeChildSemantics: true,
+      pressedScale: 0.98,
       child: Container(
-        constraints: const BoxConstraints(minHeight: 38),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        constraints: const BoxConstraints(minHeight: 44),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s3),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: tokens.bgElevated,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: tokens.hairline),
+          color: tokens.surfaceRaised,
+          borderRadius: BorderRadius.circular(AppRadii.sm),
+          border: Border.all(color: tokens.borderHairline),
         ),
         child: Text(
           label,
-          style: AppTextStyles.sans(
-            size: 12,
-            weight: FontWeight.w600,
-            color: tokens.inkSecondary,
-          ),
+          style: AppTextStyles.label(size: 12, color: tokens.textSecondary),
         ),
       ),
     );

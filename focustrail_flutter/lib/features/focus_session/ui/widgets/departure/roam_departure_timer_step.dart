@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../../core/theme/design_tokens.dart';
+import '../../../../../core/theme/layout.dart';
 import '../../../../../core/theme/text_styles.dart';
 import '../../../../../core/widgets/app_scrubber.dart';
 import '../../../../../core/widgets/app_segmented_control.dart';
@@ -58,47 +59,44 @@ class RoamDepartureTimerStep extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
       children: <Widget>[
         _RoamPlaceRecap(place: place, copy: copy),
-        const SizedBox(height: 20),
-        Row(
+        const SizedBox(height: AppSpacing.s5),
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: AppSpacing.s2,
+          runSpacing: AppSpacing.s1,
           children: <Widget>[
             DepartureSectionLabel(
               icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.timer),
               label: l10n.focusSessionTimerMode,
             ),
-            const Spacer(),
             if (mode == TimerMode.countdown)
               Text(
                 l10n.roamDurationMinutes(plannedMinutes),
                 key: const Key('roam-departure-duration-label'),
-                style: AppTextStyles.mono(
+                style: AppTextStyles.numeric(
                   size: 14,
-                  weight: FontWeight.w600,
-                  color: tokens.inkPrimary,
+                  color: tokens.textPrimary,
                 ),
               )
             else if (mode == TimerMode.pomodoro)
               Text(
                 l10n.focusSessionPomoPerRound(pomoPeriod),
                 key: const Key('roam-departure-pomo-label'),
-                style: AppTextStyles.mono(
+                style: AppTextStyles.numeric(
                   size: 13,
-                  weight: FontWeight.w600,
-                  color: tokens.inkPrimary,
+                  color: tokens.textPrimary,
                 ),
               )
             else
               Text(
                 l10n.roamCountupCap,
                 key: const Key('roam-departure-countup-label'),
-                style: AppTextStyles.mono(
-                  size: 12,
-                  weight: FontWeight.w600,
-                  color: tokens.inkPrimary,
-                ),
+                style: AppTextStyles.label(size: 12, color: tokens.textPrimary),
               ),
           ],
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: AppSpacing.s2),
         AppSegmentedControl<TimerMode>(
           key: const Key('roam-departure-timer-mode'),
           value: mode,
@@ -111,13 +109,13 @@ class RoamDepartureTimerStep extends StatelessWidget {
           },
           label: l10n.focusSessionTimerMode,
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSpacing.s2),
         Text(
           _roamTimerHint(l10n, mode),
           key: const Key('roam-departure-timer-hint'),
-          style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
+          style: AppTextStyles.caption(color: tokens.textMuted),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSpacing.s2),
         if (mode == TimerMode.countdown)
           AppScrubber(
             key: const Key('roam-departure-duration-scrubber'),
@@ -136,8 +134,7 @@ class RoamDepartureTimerStep extends StatelessWidget {
             key: const Key('roam-departure-countup-panel'),
             child: Text(
               l10n.roamTimerHintCountup,
-              style: AppTextStyles.sans(
-                size: 12,
+              style: AppTextStyles.caption(
                 height: 1.6,
                 color: tokens.textMuted,
               ),
@@ -156,29 +153,29 @@ class RoamDepartureTimerStep extends StatelessWidget {
             valueKey: const Key('roam-departure-pomo-value'),
             rulerKey: const Key('roam-departure-pomo-ruler'),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.s3),
           _RoamPomoRhythm(
             tokens: tokens,
             focusMinutes: pomoPeriod,
             breakMinutes: pomoBreakMinutes(pomoPeriod),
           ),
         ],
-        const SizedBox(height: 12),
+        const SizedBox(height: AppSpacing.s3),
         Row(
           children: <Widget>[
             KubaiLineIcon(
               KubaiLineIcons.footprints,
               size: 14,
-              color: tokens.inkSecondary,
+              color: tokens.textSecondary,
             ),
             const SizedBox(width: 6),
-            Text(
-              l10n.roamTargetDistance((targetMeters / 1000).toStringAsFixed(1)),
-              key: const Key('roam-departure-target-distance'),
-              style: AppTextStyles.sans(
-                size: 12,
-                weight: FontWeight.w600,
-                color: tokens.inkPrimary,
+            Expanded(
+              child: Text(
+                l10n.roamTargetDistance(
+                  (targetMeters / 1000).toStringAsFixed(1),
+                ),
+                key: const Key('roam-departure-target-distance'),
+                style: AppTextStyles.label(size: 12, color: tokens.textPrimary),
               ),
             ),
           ],
@@ -207,22 +204,22 @@ class _RoamPlaceRecap extends StatelessWidget {
               width: 10,
               height: 10,
               decoration: BoxDecoration(
-                color: const Color(0xFFF59E0B),
+                color: tokens.statusWarning,
                 shape: BoxShape.circle,
                 boxShadow: <BoxShadow>[
                   BoxShadow(
-                    color: const Color(0xFFFFB020).withValues(alpha: 0.5),
+                    color: tokens.statusWarning.withValues(alpha: 0.5),
                     blurRadius: 10,
                     spreadRadius: 1,
                   ),
                 ],
               ),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppSpacing.s2),
             Expanded(
               child: Text(
                 copy.region,
-                style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
+                style: AppTextStyles.caption(color: tokens.textMuted),
               ),
             ),
           ],
@@ -234,18 +231,14 @@ class _RoamPlaceRecap extends StatelessWidget {
           style: AppTextStyles.editorial(
             size: 24,
             weight: FontWeight.w600,
-            color: tokens.inkPrimary,
+            color: tokens.textPrimary,
           ),
         ),
         const SizedBox(height: 4),
         Text(
           l10n.roamNoDestinationHint,
           key: const Key('roam-departure-no-destination'),
-          style: AppTextStyles.sans(
-            size: 12,
-            weight: FontWeight.w500,
-            color: tokens.inkSecondary,
-          ),
+          style: AppTextStyles.caption(color: tokens.textSecondary),
         ),
       ],
     );
@@ -284,7 +277,7 @@ class _RoamPomoRhythm extends StatelessWidget {
               _rhythmChip(tokens, l10n.focusSessionPomoBreak(breakMinutes)),
               Text(
                 l10n.focusSessionPomoRounds(4),
-                style: AppTextStyles.mono(size: 10.5, color: tokens.textMuted),
+                style: AppTextStyles.numeric(size: 12, color: tokens.textMuted),
               ),
               KubaiLineIcon(
                 KubaiLineIcons.chevronRight,
@@ -298,14 +291,10 @@ class _RoamPomoRhythm extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSpacing.s2),
           Text(
             l10n.focusSessionPomoExplanation,
-            style: AppTextStyles.sans(
-              size: 11,
-              height: 1.5,
-              color: tokens.textMuted,
-            ),
+            style: AppTextStyles.caption(height: 1.5, color: tokens.textMuted),
           ),
         ],
       ),
@@ -316,16 +305,15 @@ class _RoamPomoRhythm extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: accent ? tokens.ctaBg : tokens.bgElevated,
-        borderRadius: BorderRadius.circular(10),
-        border: accent ? null : Border.all(color: tokens.hairline),
+        color: accent ? tokens.actionPrimary : tokens.surfaceRaised,
+        borderRadius: BorderRadius.circular(AppRadii.sm),
+        border: accent ? null : Border.all(color: tokens.borderHairline),
       ),
       child: Text(
         text,
-        style: AppTextStyles.mono(
-          size: 11.5,
-          weight: FontWeight.w600,
-          color: accent ? tokens.ctaInk : tokens.inkPrimary,
+        style: AppTextStyles.label(
+          size: 12,
+          color: accent ? tokens.actionPrimaryInk : tokens.textPrimary,
         ),
       ),
     );

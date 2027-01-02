@@ -83,6 +83,7 @@ class FocusSessionOverlays extends StatelessWidget {
       MotionTokens.scrimOut,
       reduced: MotionTokens.reducedFade,
     );
+    final bool modalOpen = showMixer || showEndConfirm || showMoreMenu;
     return Stack(
       children: <Widget>[
         Positioned.fill(
@@ -152,43 +153,55 @@ class FocusSessionOverlays extends StatelessWidget {
             state.encounterToastTitle != null ||
             state.targetPromptVisible)
           Positioned(
-            top: 96,
+            top: MediaQuery.paddingOf(context).top + 84,
             left: AppSpacing.page,
             right: AppSpacing.page,
-            child: Column(
-              children: <Widget>[
-                if (state.awayNotice != null)
-                  FocusSessionNoticeBanner(
-                    title: state.awayNotice!,
-                    actionLabel: l10n.commonGotIt,
-                    onAction: onDismissAwayNotice,
-                    tokens: tokens,
-                  ),
-                if (state.encounterToastTitle != null)
-                  FocusSessionEncounterToast(
-                    title: state.encounterToastTitle!,
-                    subtitle: state.encounterToastSubtitle ?? '',
-                    tokens: tokens,
-                  ),
-                if (state.targetPromptVisible)
-                  FocusSessionTargetPrompt(
-                    minutes: durationMinutes,
-                    onContinue: onAcceptOvertime,
-                    onSettle: onSettle,
-                    tokens: tokens,
-                    roam: roam,
-                  ),
-              ],
+            child: ExcludeFocus(
+              excluding: modalOpen,
+              child: ExcludeSemantics(
+                excluding: modalOpen,
+                child: Column(
+                  children: <Widget>[
+                    if (state.awayNotice != null)
+                      FocusSessionNoticeBanner(
+                        title: state.awayNotice!,
+                        actionLabel: l10n.commonGotIt,
+                        onAction: onDismissAwayNotice,
+                        tokens: tokens,
+                      ),
+                    if (state.encounterToastTitle != null)
+                      FocusSessionEncounterToast(
+                        title: state.encounterToastTitle!,
+                        subtitle: state.encounterToastSubtitle ?? '',
+                        tokens: tokens,
+                      ),
+                    if (state.targetPromptVisible)
+                      FocusSessionTargetPrompt(
+                        minutes: durationMinutes,
+                        onContinue: onAcceptOvertime,
+                        onSettle: onSettle,
+                        tokens: tokens,
+                        roam: roam,
+                      ),
+                  ],
+                ),
+              ),
             ),
           ),
         if (state.errorMessage != null)
           Positioned(
             left: AppSpacing.page,
             right: AppSpacing.page,
-            bottom: 120,
-            child: FocusSessionErrorBanner(
-              message: state.errorMessage!,
-              tokens: tokens,
+            bottom: 120 + MediaQuery.paddingOf(context).bottom,
+            child: ExcludeFocus(
+              excluding: modalOpen,
+              child: ExcludeSemantics(
+                excluding: modalOpen,
+                child: FocusSessionErrorBanner(
+                  message: state.errorMessage!,
+                  tokens: tokens,
+                ),
+              ),
             ),
           ),
         if (showEndConfirm)
@@ -213,7 +226,11 @@ class FocusSessionOverlays extends StatelessWidget {
           Positioned.fill(
             child: ColoredBox(
               color: tokens.surfaceScrim,
-              child: const Center(child: AppSpinner(size: 22)),
+              child: Semantics(
+                label: l10n.commonLoading,
+                liveRegion: true,
+                child: const Center(child: AppSpinner(size: 22)),
+              ),
             ),
           ),
       ],

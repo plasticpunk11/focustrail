@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../../core/theme/design_tokens.dart';
+import '../../core/theme/motion_tokens.dart';
 import '../../core/theme/text_styles.dart';
 
 /// 通用横向标尺（time-scrubber 视觉，参考 bencho.dev；只取视觉、不引库）。
@@ -118,10 +119,14 @@ class _AppScrubberState extends State<AppScrubber> {
         .clamp(0.0, _controller.position.maxScrollExtent)
         .toDouble();
     if ((_controller.offset - target).abs() > 0.5) {
+      if (MotionTokens.reducedMotionOf(context)) {
+        _controller.jumpTo(target);
+        return;
+      }
       await _controller.animateTo(
         target,
-        duration: const Duration(milliseconds: 200),
-        curve: Curves.easeOutCubic,
+        duration: MotionTokens.viewIn,
+        curve: MotionTokens.easeOutStrong,
       );
     }
   }
@@ -141,38 +146,36 @@ class _AppScrubberState extends State<AppScrubber> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.baseline,
-          textBaseline: TextBaseline.alphabetic,
+        Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.end,
+          spacing: 6,
+          runSpacing: 2,
           children: <Widget>[
             Text(
               _format(current),
               key: widget.valueKey,
-              style: AppTextStyles.mono(
+              style: AppTextStyles.numeric(
                 size: widget.valueFontSize,
-                weight: FontWeight.w600,
-                color: tokens.inkPrimary,
+                weight: FontWeight.w700,
+                color: tokens.textPrimary,
               ),
             ),
             if (suffix != null)
               Padding(
-                padding: const EdgeInsets.only(left: 8),
+                padding: const EdgeInsets.only(left: 2),
                 child: Text(
                   suffix,
-                  style: AppTextStyles.mono(size: 16, color: tokens.textMuted),
-                ),
-              ),
-            if (widget.unitLabel != null)
-              Padding(
-                padding: const EdgeInsets.only(left: 6),
-                child: Text(
-                  widget.unitLabel!,
-                  style: AppTextStyles.sans(
-                    size: 10.5,
+                  style: AppTextStyles.numeric(
+                    size: 16,
                     color: tokens.textMuted,
                   ),
                 ),
+              ),
+            if (widget.unitLabel != null)
+              Text(
+                widget.unitLabel!,
+                style: AppTextStyles.caption(color: tokens.textMuted),
               ),
           ],
         ),
@@ -213,19 +216,19 @@ class _AppScrubberState extends State<AppScrubber> {
                                   width: major ? 1.5 : 1,
                                   height: major ? 22 : 10,
                                   color: major
-                                      ? tokens.inkSecondary
-                                      : tokens.hairline,
+                                      ? tokens.textSecondary
+                                      : tokens.borderHairline,
                                 ),
                                 const SizedBox(height: 4),
                                 SizedBox(
-                                  height: 14,
+                                  height: 16,
                                   child: major
                                       ? OverflowBox(
                                           maxWidth: 72,
                                           child: Text(
                                             _format(m),
-                                            style: AppTextStyles.mono(
-                                              size: 10,
+                                            style: AppTextStyles.numeric(
+                                              size: 11,
                                               color: tokens.textMuted,
                                             ),
                                           ),
@@ -248,7 +251,7 @@ class _AppScrubberState extends State<AppScrubber> {
                         width: 2,
                         height: 48,
                         decoration: BoxDecoration(
-                          color: tokens.inkPrimary,
+                          color: tokens.textPrimary,
                           borderRadius: BorderRadius.circular(2),
                         ),
                       ),

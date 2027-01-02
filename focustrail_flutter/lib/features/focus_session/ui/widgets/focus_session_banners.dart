@@ -103,9 +103,7 @@ class FocusSessionEncounterToast extends StatelessWidget {
                   subtitle,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.caption(
-                    color: fg.withValues(alpha: 0.85),
-                  ),
+                  style: AppTextStyles.caption(color: fg),
                 ),
               ],
             ),

@@ -3,7 +3,9 @@ import 'package:focustrail_flutter/core/widgets/app_icon.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../../core/theme/design_tokens.dart';
+import '../../../../../core/theme/layout.dart';
 import '../../../../../core/theme/text_styles.dart';
+import '../../../../../core/widgets/app_pressable.dart';
 import '../../../../../core/widgets/app_scrubber.dart';
 import '../../../../../core/widgets/app_segmented_control.dart';
 import '../../../../../core/widgets/dashed_rounded_box.dart';
@@ -49,42 +51,43 @@ class DepartureTimerStep extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
       children: <Widget>[
         _RouteRecap(route: route),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppSpacing.s3),
         _PartyInviteRow(
           key: const Key('departure-party-invite'),
           onTap: onPartyInvite,
         ),
-        const SizedBox(height: 20),
-        Row(
+        const SizedBox(height: AppSpacing.s5),
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: AppSpacing.s2,
+          runSpacing: AppSpacing.s1,
           children: <Widget>[
             DepartureSectionLabel(
               icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.timer),
               label: l10n.focusSessionTimerMode,
             ),
-            const Spacer(),
             if (mode == TimerMode.countdown)
               Text(
                 l10n.focusSessionDurationMinutes(durationMinutes),
                 key: const Key('departure-duration-label'),
-                style: AppTextStyles.mono(
+                style: AppTextStyles.numeric(
                   size: 14,
-                  weight: FontWeight.w600,
-                  color: tokens.inkPrimary,
+                  color: tokens.textPrimary,
                 ),
               )
             else if (mode == TimerMode.pomodoro)
               Text(
                 l10n.focusSessionPomoPerRound(pomoPeriod),
                 key: const Key('departure-pomo-label'),
-                style: AppTextStyles.mono(
+                style: AppTextStyles.numeric(
                   size: 13,
-                  weight: FontWeight.w600,
-                  color: tokens.inkPrimary,
+                  color: tokens.textPrimary,
                 ),
               ),
           ],
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: AppSpacing.s2),
         AppSegmentedControl<TimerMode>(
           value: mode,
           onChanged: onTimerModeChanged,
@@ -96,12 +99,12 @@ class DepartureTimerStep extends StatelessWidget {
           },
           label: l10n.focusSessionTimerMode,
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSpacing.s2),
         Text(
           _timerModeHint(l10n, mode),
-          style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
+          style: AppTextStyles.caption(color: tokens.textMuted),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSpacing.s2),
         if (mode == TimerMode.countdown)
           _DurationScrubber(
             key: const Key('duration-scrubber'),
@@ -115,8 +118,7 @@ class DepartureTimerStep extends StatelessWidget {
           DeparturePanel(
             child: Text(
               l10n.focusSessionCountupDescription,
-              style: AppTextStyles.sans(
-                size: 12,
+              style: AppTextStyles.caption(
                 height: 1.6,
                 color: tokens.textMuted,
               ),
@@ -131,7 +133,7 @@ class DepartureTimerStep extends StatelessWidget {
             value: pomoPeriod,
             onChanged: onPomoPeriodChanged,
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.s3),
           _PomoRhythm(
             tokens: tokens,
             focusMinutes: pomoPeriod,
@@ -157,7 +159,7 @@ class _RouteRecap extends StatelessWidget {
       children: <Widget>[
         Text(
           route.region,
-          style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
+          style: AppTextStyles.caption(color: tokens.textMuted),
         ),
         const SizedBox(height: 4),
         Text(
@@ -165,7 +167,7 @@ class _RouteRecap extends StatelessWidget {
           style: AppTextStyles.editorial(
             size: 24,
             weight: FontWeight.w600,
-            color: tokens.inkPrimary,
+            color: tokens.textPrimary,
           ),
         ),
         const SizedBox(height: 4),
@@ -175,7 +177,7 @@ class _RouteRecap extends StatelessWidget {
             route.difficulty,
             route.daysSuggested,
           ),
-          style: AppTextStyles.sans(size: 12, color: tokens.inkSecondary),
+          style: AppTextStyles.caption(color: tokens.textSecondary),
         ),
       ],
     );
@@ -191,70 +193,69 @@ class _PartyInviteRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
     final AppLocalizations l10n = AppLocalizations.of(context);
-    return GestureDetector(
+    return AppPressable(
       onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: DashedRoundedBox(
-        radius: 14,
-        color: tokens.textMuted.withValues(alpha: 0.5),
-        fill: tokens.bgElevated.withValues(alpha: 0.35),
-        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
-        child: Row(
-          children: <Widget>[
-            Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: tokens.bgSurface,
-                shape: BoxShape.circle,
-                border: Border.all(color: tokens.hairline),
+      semanticsLabel:
+          '${l10n.focusSessionInviteTitle} · ${l10n.focusSessionInvite}',
+      excludeChildSemantics: true,
+      pressedScale: 0.98,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 44),
+        child: DashedRoundedBox(
+          radius: AppRadii.sm,
+          color: tokens.borderControl,
+          fill: tokens.surfaceRaised.withValues(alpha: 0.35),
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
+          child: Row(
+            children: <Widget>[
+              Container(
+                width: 32,
+                height: 32,
+                decoration: BoxDecoration(
+                  color: tokens.surfaceDefault,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: tokens.borderHairline),
+                ),
+                child: AppIcon(
+                  const KubaiLineIcon(KubaiLineIcons.userPlus),
+                  size: 16,
+                  color: tokens.textPrimary,
+                ),
               ),
-              child: AppIcon(
-                const KubaiLineIcon(KubaiLineIcons.userPlus),
-                size: 16,
-                color: tokens.inkPrimary,
-              ),
-            ),
-            const SizedBox(width: 11),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Text(
-                    l10n.focusSessionInviteTitle,
-                    style: AppTextStyles.sans(
-                      size: 12.5,
-                      weight: FontWeight.w600,
-                      color: tokens.inkPrimary,
+              const SizedBox(width: AppSpacing.s3),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Text(
+                      l10n.focusSessionInviteTitle,
+                      style: AppTextStyles.label(color: tokens.textPrimary),
                     ),
-                  ),
-                  const SizedBox(height: 1),
-                  Text(
-                    l10n.focusSessionInviteSubtitle,
-                    style: AppTextStyles.sans(
-                      size: 11,
-                      color: tokens.textMuted,
+                    const SizedBox(height: 1),
+                    Text(
+                      l10n.focusSessionInviteSubtitle,
+                      style: AppTextStyles.caption(color: tokens.textMuted),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            Text(
-              l10n.focusSessionInvite,
-              style: AppTextStyles.sans(
-                size: 11.5,
-                weight: FontWeight.w600,
-                color: tokens.inkSecondary,
+              const SizedBox(width: AppSpacing.s2),
+              Text(
+                l10n.focusSessionInvite,
+                style: AppTextStyles.label(
+                  size: 12,
+                  color: tokens.textSecondary,
+                ),
               ),
-            ),
-            const SizedBox(width: 2),
-            AppIcon(
-              const KubaiLineIcon(KubaiLineIcons.chevronRight),
-              size: 13,
-              color: tokens.inkSecondary,
-            ),
-          ],
+              const SizedBox(width: 2),
+              AppIcon(
+                const KubaiLineIcon(KubaiLineIcons.chevronRight),
+                size: 14,
+                color: tokens.textSecondary,
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -293,7 +294,7 @@ class _PomoRhythm extends StatelessWidget {
               _rhythmChip(tokens, l10n.focusSessionPomoBreak(breakMinutes)),
               Text(
                 l10n.focusSessionPomoRounds(4),
-                style: AppTextStyles.mono(size: 10.5, color: tokens.textMuted),
+                style: AppTextStyles.numeric(size: 12, color: tokens.textMuted),
               ),
               KubaiLineIcon(
                 KubaiLineIcons.chevronRight,
@@ -307,14 +308,10 @@ class _PomoRhythm extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSpacing.s2),
           Text(
             l10n.focusSessionPomoExplanation,
-            style: AppTextStyles.sans(
-              size: 11,
-              height: 1.5,
-              color: tokens.textMuted,
-            ),
+            style: AppTextStyles.caption(height: 1.5, color: tokens.textMuted),
           ),
         ],
       ),
@@ -325,16 +322,15 @@ class _PomoRhythm extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: accent ? tokens.ctaBg : tokens.bgElevated,
-        borderRadius: BorderRadius.circular(10),
-        border: accent ? null : Border.all(color: tokens.hairline),
+        color: accent ? tokens.actionPrimary : tokens.surfaceRaised,
+        borderRadius: BorderRadius.circular(AppRadii.sm),
+        border: accent ? null : Border.all(color: tokens.borderHairline),
       ),
       child: Text(
         text,
-        style: AppTextStyles.mono(
-          size: 11.5,
-          weight: FontWeight.w600,
-          color: accent ? tokens.ctaInk : tokens.inkPrimary,
+        style: AppTextStyles.label(
+          size: 12,
+          color: accent ? tokens.actionPrimaryInk : tokens.textPrimary,
         ),
       ),
     );
