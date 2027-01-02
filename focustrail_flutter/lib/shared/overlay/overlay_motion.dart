@@ -79,6 +79,12 @@ bool get useFadeForwardsDrill =>
 double drillDirectionSign(TextDirection direction) =>
     direction == TextDirection.rtl ? -1 : 1;
 
+/// iOS 全屏覆盖层 / 详情页的左边缘右滑返回手势（`docs/design.md` §3.9.1）。
+///
+/// 仅 iOS 原生启用；Web 预览与 Android 交给系统返回键 / 预测性返回。
+bool get enableEdgeSwipeBack =>
+    !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+
 /// 下钻时下层（Tab 壳或栈内上一层）的位移 / 透明度样式。
 ///
 /// - iOS / Cupertino：视差 `translateX −sign × 0.30 × progress`，不压暗。

@@ -23,9 +23,12 @@ double bottomNavPresence(int index, double pos) =>
 double bottomNavReveal(double presence) =>
     bottomNavRevealInterval.transform(presence.clamp(0.0, 1.0));
 
-/// 图标不透明度：静息 0.64（交互态 0.85），选中时过渡到 1。
+/// 图标不透明度：静息 0.80（交互态 0.92），选中时过渡到 1。
+///
+/// `docs/design.md` §3.5.3：`glass.regular` 上非激活项须 ≥0.80 不透明度
+/// （最坏背景 6.40 / 5.06:1）。
 double bottomNavIconOpacity(double presence, {bool interacting = false}) {
-  final double rest = interacting ? 0.85 : 0.64;
+  final double rest = interacting ? 0.92 : 0.80;
   return rest + (1 - rest) * presence.clamp(0.0, 1.0);
 }
 

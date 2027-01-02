@@ -39,154 +39,146 @@ class ExploreFilterSheet extends ConsumerWidget {
         ? const <Route>[]
         : filterRoutes(catalog.routes, state, searchIndex: searchIndex);
 
-    return AppSheet(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Row(
-            children: <Widget>[
-              Text(
-                l10n.exploreFilterTitle,
-                style: AppTextStyles.editorial(
-                  size: 18,
-                  weight: FontWeight.w600,
-                  color: tokens.inkPrimary,
-                ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Row(
+          children: <Widget>[
+            Text(
+              l10n.exploreFilterTitle,
+              style: AppTextStyles.editorial(
+                size: 18,
+                weight: FontWeight.w600,
+                color: tokens.inkPrimary,
               ),
-              const Spacer(),
-              AppButton(
-                label: l10n.commonReset,
-                variant: AppButtonVariant.ghost,
-                height: 36,
-                onPressed: controller.resetFilters,
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          _FilterGroup(
-            title: l10n.exploreRegion,
-            tokens: tokens,
-            children: <Widget>[
-              _OptionChip(
-                label: l10n.exploreRegionAll,
-                selected: state.regionFilter == RegionFilter.all,
-                tokens: tokens,
-                onTap: () => controller.setRegionFilter(RegionFilter.all),
-              ),
-              _OptionChip(
-                label: l10n.exploreRegionChina,
-                selected: state.regionFilter == RegionFilter.china,
-                tokens: tokens,
-                onTap: () => controller.setRegionFilter(RegionFilter.china),
-              ),
-              _OptionChip(
-                label: l10n.exploreRegionIntl,
-                selected: state.regionFilter == RegionFilter.intl,
-                tokens: tokens,
-                onTap: () => controller.setRegionFilter(RegionFilter.intl),
-              ),
-            ],
-          ),
+            ),
+            const Spacer(),
+            AppButton(
+              label: l10n.commonReset,
+              variant: AppButtonVariant.ghost,
+              height: 36,
+              onPressed: controller.resetFilters,
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        _FilterGroup(
+          title: l10n.exploreRegion,
+          tokens: tokens,
+          children: <Widget>[
+            _OptionChip(
+              label: l10n.exploreRegionAll,
+              selected: state.regionFilter == RegionFilter.all,
+              tokens: tokens,
+              onTap: () => controller.setRegionFilter(RegionFilter.all),
+            ),
+            _OptionChip(
+              label: l10n.exploreRegionChina,
+              selected: state.regionFilter == RegionFilter.china,
+              tokens: tokens,
+              onTap: () => controller.setRegionFilter(RegionFilter.china),
+            ),
+            _OptionChip(
+              label: l10n.exploreRegionIntl,
+              selected: state.regionFilter == RegionFilter.intl,
+              tokens: tokens,
+              onTap: () => controller.setRegionFilter(RegionFilter.intl),
+            ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        _FilterGroup(
+          title: l10n.exploreDifficulty,
+          tokens: tokens,
+          wrap: true,
+          children: <Widget>[
+            _OptionChip(
+              label: l10n.commonAll,
+              selected: state.difficultyFilter == DifficultyFilter.all,
+              tokens: tokens,
+              onTap: () => controller.setDifficultyFilter(DifficultyFilter.all),
+            ),
+            _OptionChip(
+              label: l10n.exploreDifficultyEasy,
+              selected: state.difficultyFilter == DifficultyFilter.easy,
+              tokens: tokens,
+              onTap: () =>
+                  controller.setDifficultyFilter(DifficultyFilter.easy),
+            ),
+            _OptionChip(
+              label: l10n.exploreDifficultyMid,
+              selected: state.difficultyFilter == DifficultyFilter.mid,
+              tokens: tokens,
+              onTap: () => controller.setDifficultyFilter(DifficultyFilter.mid),
+            ),
+            _OptionChip(
+              label: l10n.exploreDifficultyHard,
+              selected: state.difficultyFilter == DifficultyFilter.hard,
+              tokens: tokens,
+              onTap: () =>
+                  controller.setDifficultyFilter(DifficultyFilter.hard),
+            ),
+          ],
+        ),
+        // 明确免费策略下全部路线免费开放，不再展示解锁方式筛选（ADR-0011）。
+        if (kIapEnabled) ...<Widget>[
           const SizedBox(height: 14),
           _FilterGroup(
-            title: l10n.exploreDifficulty,
+            title: l10n.exploreAccess,
             tokens: tokens,
-            wrap: true,
             children: <Widget>[
               _OptionChip(
                 label: l10n.commonAll,
-                selected: state.difficultyFilter == DifficultyFilter.all,
+                selected: state.priceFilter == PriceFilter.all,
                 tokens: tokens,
-                onTap: () =>
-                    controller.setDifficultyFilter(DifficultyFilter.all),
+                onTap: () => controller.setPriceFilter(PriceFilter.all),
               ),
               _OptionChip(
-                label: l10n.exploreDifficultyEasy,
-                selected: state.difficultyFilter == DifficultyFilter.easy,
+                label: l10n.explorePriceFree,
+                selected: state.priceFilter == PriceFilter.free,
                 tokens: tokens,
-                onTap: () =>
-                    controller.setDifficultyFilter(DifficultyFilter.easy),
+                onTap: () => controller.setPriceFilter(PriceFilter.free),
               ),
               _OptionChip(
-                label: l10n.exploreDifficultyMid,
-                selected: state.difficultyFilter == DifficultyFilter.mid,
+                label: l10n.explorePricePaid,
+                selected: state.priceFilter == PriceFilter.paid,
                 tokens: tokens,
-                onTap: () =>
-                    controller.setDifficultyFilter(DifficultyFilter.mid),
-              ),
-              _OptionChip(
-                label: l10n.exploreDifficultyHard,
-                selected: state.difficultyFilter == DifficultyFilter.hard,
-                tokens: tokens,
-                onTap: () =>
-                    controller.setDifficultyFilter(DifficultyFilter.hard),
+                onTap: () => controller.setPriceFilter(PriceFilter.paid),
               ),
             ],
-          ),
-          // 明确免费策略下全部路线免费开放，不再展示解锁方式筛选（ADR-0011）。
-          if (kIapEnabled) ...<Widget>[
-            const SizedBox(height: 14),
-            _FilterGroup(
-              title: l10n.exploreAccess,
-              tokens: tokens,
-              children: <Widget>[
-                _OptionChip(
-                  label: l10n.commonAll,
-                  selected: state.priceFilter == PriceFilter.all,
-                  tokens: tokens,
-                  onTap: () => controller.setPriceFilter(PriceFilter.all),
-                ),
-                _OptionChip(
-                  label: l10n.explorePriceFree,
-                  selected: state.priceFilter == PriceFilter.free,
-                  tokens: tokens,
-                  onTap: () => controller.setPriceFilter(PriceFilter.free),
-                ),
-                _OptionChip(
-                  label: l10n.explorePricePaid,
-                  selected: state.priceFilter == PriceFilter.paid,
-                  tokens: tokens,
-                  onTap: () => controller.setPriceFilter(PriceFilter.paid),
-                ),
-              ],
-            ),
-          ],
-          const SizedBox(height: 16),
-          const AppSeparator(),
-          const SizedBox(height: 14),
-          Row(
-            children: <Widget>[
-              _LegendItem(
-                tokens: tokens,
-                label: l10n.exploreLegendCompleted,
-                child: Container(
-                  width: 16,
-                  height: 2,
-                  color: tokens.inkPrimary,
-                ),
-              ),
-              const SizedBox(width: 14),
-              _LegendItem(
-                tokens: tokens,
-                label: l10n.exploreLegendPending,
-                child: _DashedLegendLine(color: tokens.textMuted),
-              ),
-              const Spacer(),
-              Text(
-                l10n.exploreLegendStartFinish,
-                style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          AppButton(
-            label: l10n.exploreViewRoutesCount(filtered.length),
-            variant: AppButtonVariant.primary,
-            expand: true,
-            onPressed: () => Navigator.of(context).pop(),
           ),
         ],
-      ),
+        const SizedBox(height: 16),
+        const AppSeparator(),
+        const SizedBox(height: 14),
+        Row(
+          children: <Widget>[
+            _LegendItem(
+              tokens: tokens,
+              label: l10n.exploreLegendCompleted,
+              child: Container(width: 16, height: 2, color: tokens.inkPrimary),
+            ),
+            const SizedBox(width: 14),
+            _LegendItem(
+              tokens: tokens,
+              label: l10n.exploreLegendPending,
+              child: _DashedLegendLine(color: tokens.textMuted),
+            ),
+            const Spacer(),
+            Text(
+              l10n.exploreLegendStartFinish,
+              style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        AppButton(
+          label: l10n.exploreViewRoutesCount(filtered.length),
+          variant: AppButtonVariant.primary,
+          expand: true,
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+      ],
     );
   }
 }

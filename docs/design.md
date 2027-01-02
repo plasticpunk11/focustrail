@@ -1,6 +1,6 @@
 # FocusTrail 设计规范（design.md）
 
-> 状态：**v1.2（2027-01-01：v1.0 G1 冻结基线 + B4 v1.1 / B5 v1.2 兼容新增实现记录——B4 字体/token 与共享组件落地，B5 首页 / 专注会话 / 设置三屏试点对拍完成，新增 `photo.frame` token 实现与试点验证证据）**——P1 阶段编写：B1 填写 §1–§2 方向与原则；B2 填写 §3–§5 设计系统；B3 v4/v5 按用户反馈更新字体 / 摄影 / 动效 / 文案规范与样张；G1 已确认并冻结为 v1.0；P2 按本规范执行 Flutter 落地：B4 完成字体定稿 + 主题/tokens，B5 完成三屏试点与 G2 验收材料
+> 状态：**v1.3（2027-01-02：v1.0 G1 冻结基线 + B4 v1.1 / B5 v1.2 / B6 v1.3 兼容新增实现记录——B4 字体/token 与共享组件落地，B5 首页 / 专注会话 / 设置三屏试点对拍完成，B6 全局壳层（底栏玻璃 / Sheet / Confirm / Toast / Tab 转场 / 根级玻璃回退 / iOS 边缘返回）统一落地）**——P1 阶段编写：B1 填写 §1–§2 方向与原则；B2 填写 §3–§5 设计系统；B3 v4/v5 按用户反馈更新字体 / 摄影 / 动效 / 文案规范与样张；G1 已确认并冻结为 v1.0；P2 按本规范执行 Flutter 落地：B4 完成字体定稿 + 主题/tokens，B5 完成三屏试点与 G2 验收材料，B6 完成全局壳层
 > 范围：`focustrail_flutter/`（iOS / Android 同一套设计 + Flutter Web 预览）；根目录 `web/` 暂不适用
 > 关联：[UI/UX 改版执行计划](ui-ux-redesign-execution-plan.md)、[B0 基线报告](review/ui-ux-baseline-2027-01.md)、[AGENTS.md](../AGENTS.md)、[architecture.md](architecture.md)、[testing.md](testing.md)、[agent-workflow.md](agent-workflow.md)
 > 变更规则：任何 token / 字体 / 材质 / 组件 / 动效的改动先改本文档并在 §6 记录，再改代码；G1 前可自由修改，G1 冻结后变更需说明影响范围与受影响 golden。
@@ -711,7 +711,7 @@
 
 #### 3.5.4 回退与性能预算
 - **回退触发**（任一满足即切 `solid`）：
-  1. 系统增强对比度（`MediaQuery.highContrastOf(context)`）或应用内「减弱透明度」设置（B16 增加，默认跟随系统无法读取时的关闭状态）；
+  1. 系统增强对比度（`MediaQuery.highContrastOf(context)`）或应用内「减弱透明度」设置（B6 已挂根级 `reduceTransparencyProvider` / `lowEndDeviceProvider`，B16 接设置页开关，默认关闭）；
   2. Flutter Web 预览（`kIsWeb`）；
   3. 低端机判定（B4/B6 定义：低内存 / 低端 GPU / 帧预算超限）或页面处于持续动画 / 地球 / 地图快速交互；
   4. B21 实测 p95 帧时间超过预算（60fps > 16.7ms；120Hz > 8.3ms）。
@@ -855,8 +855,8 @@
 | 微交互 | `toggle`（120→180） | 180ms | `easeSpring` | 开关滑块（替代 160/180ms 字面量） | 直接终态 |
 | 微交互 | `valueRoll`（新增） | 180ms | `easeOutStrong` | 步进数值上滚淡入 / 数值变更 | 直接终态 |
 | 导航 | `tabOut` | 180ms | `linear` | Tab 切换旧页淡出 | 淡入 120ms |
-| 导航 | `tabContent`（新增） | 180ms | `linear`（位移 `easeOutStrong`） | Tab 内容交叉淡入 + 8dp 上移 | 淡入 120ms |
-| 导航 | `capsule`（180→220） | 220ms | `easeOutStrong` | 底栏单胶囊滑动 / 槽位（图标 pop 280ms `easeSpring`） | 直接终态 |
+| 导航 | `tabContent`（新增） | 180ms | `linear`（位移 `easeOutStrong`） | Tab 内容交叉淡入 + 8dp 上移（`tabRise 8dp`） | 淡入 120ms |
+| 导航 | `capsule`（180→220） | 220ms | `easeOutStrong` | 底栏单胶囊滑动 / 槽位（图标 pop `iconPop` 280ms `easeSpring`） | 直接终态 |
 | 导航 | `label` | 180ms | `linear` | 选中项文字透明度 | 直接终态 |
 | 导航 | `chrome` | 200ms | `easeOutStrong` | 底栏让位（拖地图 / 搜索 / 全屏课表） | 直接终态 |
 | 页内 | `viewOut` / `viewIn` | 100 / 160ms | `linear` / `easeOutStrong` | 同容器内容切换；位移 `viewShift 12`、`viewShiftOut 4` | 淡入 120ms |
@@ -1150,6 +1150,7 @@
 | **v1.0 冻结** | 2027-01-01 | G1 确认 B3 v5 样张与规范并冻结：Allo 承担 UI 拉丁 + 数字 / 计时（4A：Allo 800/700 + tabular），JetBrains Mono 仅工作台技术元信息；内容照片白框（1A 深色保持暖白 `#F5F5F3`、2A 均匀画框、3A 覆盖全部内容照片，不含全幅专注与地图）；E1–E8（含 E8 计时 200% 上限 104px）随规范确认；P2 待启动 | G1 |
 | **v1.1** | 2027-01-01 | B4 实现记录（兼容新增，不改规范值）：`assets/fonts/AlloVariable.ttf` 651,940 B（完整 2,461,008 B 固定 `ROND=50` + 437 码位子集，保留 `wght`/`opsz` 轴）+ `OFL-Allo.txt`；新增 `AppSemanticTokens`（`semantic_tokens.dart`，`DesignTokens` 9 项与 web CSS 1:1 不变，见 [ADR-0015](decisions/0015-design-tokens-semantic-layer.md)）、`GlassTokens` / `GlassQualityScope` / `GlassSurface`、`AppSpacing` / `AppRadii` / `AppShadows` / `AppBorders`、`MotionTokens` 全量 token 与 `adaptive`；`AppTextStyles` 七级语义字阶；共享组件 B4 规格与 B0 A1/A2 修复落地 | B4 |
 | **v1.2** | 2027-01-01 | B5 试点实现记录（兼容新增，不改规范值）：新增 `AppSemanticTokens.photoFrame`（`photo.frame` light `#FFFFFF` / dark `#F5F5F3`）与 `photoScrim`（`photo.scrim` `#000000` 基色，首页时令卡 44/66/84% 渐变），首页时令大卡 5dp / 路线与缩略图 3dp 白框落地；首页今日卡 / 旅程卡 / 时令与编辑精选、专注玻璃路线胶囊 / 64px 800 tabular 计时卡 / 底部玻璃 dock / 暂停卡 / 混音 Sheet、设置 header / 账号卡 / 共享分段与开关 / 44dp 步进 / 主题预览按 §3–§5 对拍；ARB 4 语言精简与季节短标签；`pilot_screens_golden_test` 6 张 light/dark golden + `ui_ux_pilot_screenshots_test` 截图工具；地图离线 chip 10→11px（探索页 3 张既有 golden 随之更新）；4 语言 × 1.3×/2.0× 溢出巡检通过；详见 [ui-ux-pilot-2027-01.md](review/ui-ux-pilot-2027-01.md) | B5 |
+| **v1.3** | 2027-01-02 | B6 全局壳层实现记录（兼容新增，不改规范值）：`BottomNav` 统一 `GlassSurface(glass.regular)`（light / dark token 派生 + `solid` 回退），选中胶囊 `state.selected`、图标 / 文字 `text.primary`、非激活 ≥0.80、角标 11px `overlay.badge` / `action.destructiveInk` 且数量并入语义标签、标签按 E6 钳制 1.3×；新增 `MotionTokens.tabRise`（8dp）与 `iconPop`（280ms），Tab 切换改为新页上层 180ms 交叉淡入 + 8dp 上移（旧页置底不透明，完成后 `Offstage` 保留状态）；`AppSheet` 顶部 `glass.thick` + 顶部圆角 24 + grabber 36×4 + 底部安全区；`AppConfirm` 统一 `surface.default` / `radius.lg` / `surface.scrim` / `title` + `body`；Toast 改为根级 `AppToastHost`（`glass.thick`、最大宽 360、2.8s、`liveRegion`、destructive 图标、底栏上方定位）；根级挂载 `GlassQualityScope` 与 `reduceTransparencyProvider` / `lowEndDeviceProvider`；覆盖层遮罩改语义 `surface.scrim`，iOS `drill` 覆盖层新增左边缘右滑返回；`schedule_editor.png` 随 Sheet 玻璃表面更新，新增 `shell_nav_{light,dark}.png`；详见 [ui-ux-shell-2027-01.md](review/ui-ux-shell-2027-01.md) | B6 |
 
 ## 7. 相关文档与产出
 

@@ -28,8 +28,14 @@ abstract final class MotionTokens {
   /// Tab 内容交叉淡入 + 8dp 上移。
   static const Duration tabContent = Duration(milliseconds: 180);
 
+  /// Tab 内容入场位移（逻辑像素）：自 +8dp 上移到 0。
+  static const double tabRise = 8;
+
   /// 底栏单胶囊滑动 / 槽位宽度。
   static const Duration capsule = Duration(milliseconds: 220);
+
+  /// 底栏选中图标 pop（easeSpring，仅一次回弹）。
+  static const Duration iconPop = Duration(milliseconds: 280);
 
   /// 分段控件的选中底色（B3 v5：120 → 160）。
   static const Duration segment = Duration(milliseconds: 160);
