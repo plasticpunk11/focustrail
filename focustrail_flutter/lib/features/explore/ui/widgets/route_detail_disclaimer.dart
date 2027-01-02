@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart' hide Route;
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../domain/models/route.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -31,21 +32,27 @@ class RouteDetailDisclaimer extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: tokens.bgElevated.withValues(alpha: 0.45),
-        borderRadius: BorderRadius.circular(16),
+        color: tokens.surfaceRaised,
+        borderRadius: BorderRadius.circular(AppRadii.md),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          KubaiLineIcon(KubaiLineIcons.info, size: 14, color: tokens.textMuted),
-          const SizedBox(width: 8),
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: KubaiLineIcon(
+              KubaiLineIcons.info,
+              size: 16,
+              color: tokens.textMuted,
+            ),
+          ),
+          const SizedBox(width: AppSpacing.s2),
           Expanded(
             child: Text(
               l10n.explorePreTripNotice(notice),
-              style: AppTextStyles.sans(
-                size: 12,
-                height: 1.6,
+              style: AppTextStyles.caption(
                 color: tokens.textMuted,
+                height: 1.6,
               ),
             ),
           ),

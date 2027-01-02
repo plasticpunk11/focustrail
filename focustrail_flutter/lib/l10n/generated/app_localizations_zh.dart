@@ -295,12 +295,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exploreFilter => '筛选';
 
   @override
+  String exploreRouteRowSemantics(String name, String region, String distance) {
+    return '查看路线 $name，$region，$distance';
+  }
+
+  @override
   String exploreFilterWithCount(int count) {
     return '筛选 ($count)';
   }
 
   @override
   String get exploreNoResults => '没有符合条件的路线，试试调整筛选或搜索词。';
+
+  @override
+  String get exploreEmptyTitle => '没有找到路线';
+
+  @override
+  String get exploreEmptyAction => '清除搜索与筛选';
 
   @override
   String get exploreFilterTitle => '筛选与图例';
@@ -358,6 +369,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get exploreRouteNotFoundTitle => '这条路线暂时不可用';
+
+  @override
   String exploreRouteNotFound(String routeId) {
     return '未找到路线 $routeId';
   }
@@ -395,7 +409,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String exploreGainAndMax(int max) {
-    return '累计爬升 · 最高 $max m';
+    return '累计爬升 · 最高 $max m';
   }
 
   @override
@@ -4971,12 +4985,23 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get exploreFilter => '篩選';
 
   @override
+  String exploreRouteRowSemantics(String name, String region, String distance) {
+    return '查看路線 $name，$region，$distance';
+  }
+
+  @override
   String exploreFilterWithCount(int count) {
     return '篩選 ($count)';
   }
 
   @override
   String get exploreNoResults => '沒有符合條件的路線，試試調整篩選或搜尋詞。';
+
+  @override
+  String get exploreEmptyTitle => '找不到路線';
+
+  @override
+  String get exploreEmptyAction => '清除搜尋與篩選';
 
   @override
   String get exploreFilterTitle => '篩選與圖例';
@@ -5034,6 +5059,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get exploreRouteNotFoundTitle => '這條路線暫時無法使用';
+
+  @override
   String exploreRouteNotFound(String routeId) {
     return '找不到路線 $routeId';
   }
@@ -5071,7 +5099,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String exploreGainAndMax(int max) {
-    return '累計爬升 · 最高 $max m';
+    return '累計爬升 · 最高 $max m';
   }
 
   @override
@@ -9647,12 +9675,23 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get exploreFilter => '⟦筛选·⟧';
 
   @override
+  String exploreRouteRowSemantics(String name, String region, String distance) {
+    return '⟦查看路线 $name，$region，$distance···········⟧';
+  }
+
+  @override
   String exploreFilterWithCount(int count) {
     return '⟦筛选 ($count)····⟧';
   }
 
   @override
   String get exploreNoResults => '⟦没有符合条件的路线，试试调整筛选或搜索词。·······⟧';
+
+  @override
+  String get exploreEmptyTitle => '⟦没有找到路线··⟧';
+
+  @override
+  String get exploreEmptyAction => '⟦清除搜索与筛选··⟧';
 
   @override
   String get exploreFilterTitle => '⟦筛选与图例··⟧';
@@ -9710,6 +9749,9 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   }
 
   @override
+  String get exploreRouteNotFoundTitle => '⟦这条路线暂时不可用···⟧';
+
+  @override
   String exploreRouteNotFound(String routeId) {
     return '⟦未找到路线 $routeId·····⟧';
   }
@@ -9747,7 +9789,7 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
 
   @override
   String exploreGainAndMax(int max) {
-    return '⟦累计爬升 · 最高 $max m······⟧';
+    return '⟦累计爬升 · 最高 $max m······⟧';
   }
 
   @override

@@ -2,7 +2,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
+import '../../../../core/widgets/app_pressable.dart';
 import '../../../../data/providers.dart';
 import '../../../../domain/models/roam_place.dart';
 import '../../../../domain/support/roam_policy.dart';
@@ -45,53 +47,58 @@ class RoamPlacesSection extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Padding(
-          padding: const EdgeInsets.fromLTRB(18, 16, 16, 8),
-          child: Row(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.page,
+            AppSpacing.s4,
+            AppSpacing.page,
+            AppSpacing.s2,
+          ),
+          child: Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacing.s2,
+            runSpacing: AppSpacing.s1,
             children: <Widget>[
-              Container(
-                width: 8,
-                height: 8,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF59E0B),
-                  shape: BoxShape.circle,
-                  boxShadow: <BoxShadow>[
-                    BoxShadow(
-                      color: const Color(0xFFFFB020).withValues(alpha: 0.5),
-                      blurRadius: 8,
-                      spreadRadius: 1,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      color: tokens.statusWarning,
+                      shape: BoxShape.circle,
                     ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(width: AppSpacing.s2),
+                  Text(
+                    l10n.roamPlacesSection,
+                    key: const Key('roam-places-section-title'),
+                    style: AppTextStyles.label(
+                      size: 13,
+                      color: tokens.textPrimary,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(width: 6),
-              Text(
-                l10n.roamPlacesSection,
-                key: const Key('roam-places-section-title'),
-                style: AppTextStyles.sans(
-                  size: 12,
-                  weight: FontWeight.w600,
-                  color: tokens.inkPrimary,
-                ),
-              ),
-              const SizedBox(width: 6),
               Text(
                 l10n.roamPlaceCount(places.length),
-                style: AppTextStyles.mono(size: 10.5, color: tokens.textMuted),
+                style: AppTextStyles.caption(color: tokens.textMuted),
               ),
             ],
           ),
         ),
-        SizedBox(
-          height: 136,
-          child: ListView.separated(
-            key: const Key('roam-places-list'),
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            itemCount: places.length,
-            separatorBuilder: (BuildContext context, int index) =>
-                const SizedBox(width: 10),
-            itemBuilder: (BuildContext context, int index) =>
-                _RoamPlaceCard(place: places[index]),
+        SingleChildScrollView(
+          key: const Key('roam-places-list'),
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              for (int i = 0; i < places.length; i += 1) ...<Widget>[
+                if (i > 0) const SizedBox(width: AppSpacing.s3),
+                _RoamPlaceCard(place: places[i]),
+              ],
+            ],
           ),
         ),
       ],
@@ -109,119 +116,99 @@ class _RoamPlaceCard extends ConsumerWidget {
     final DesignTokens tokens = context.tokens;
     final AppLocalizations l10n = AppLocalizations.of(context);
     final RoamPlaceCopy copy = roamPlaceCopy(l10n, place);
-    return Semantics(
-      button: true,
-      label: l10n.roamPlaceCardSemantics(copy.name, copy.region),
-      child: GestureDetector(
-        key: Key('roam-place-card-${place.id}'),
-        behavior: HitTestBehavior.opaque,
-        onTap: () {
-          ref.read(exploreControllerProvider.notifier).selectRoamPlace(place);
-          RoamPlaceSheet.show(context, place: place);
-        },
-        child: Container(
-          width: 236,
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: tokens.bgSurface,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: const Color(0xFFF59E0B).withValues(alpha: 0.35),
-            ),
-            boxShadow: <BoxShadow>[
-              BoxShadow(
-                color: const Color(0xFFF59E0B).withValues(alpha: 0.12),
-                blurRadius: 14,
-                offset: const Offset(0, 4),
-              ),
-            ],
+    return AppPressable(
+      key: Key('roam-place-card-${place.id}'),
+      onTap: () {
+        ref.read(exploreControllerProvider.notifier).selectRoamPlace(place);
+        RoamPlaceSheet.show(context, place: place);
+      },
+      semanticsLabel: l10n.roamPlaceCardSemantics(copy.name, copy.region),
+      excludeChildSemantics: true,
+      pressedScale: 0.98,
+      child: Container(
+        width: 236,
+        padding: const EdgeInsets.all(AppSpacing.s3),
+        decoration: BoxDecoration(
+          color: tokens.surfaceDefault,
+          borderRadius: BorderRadius.circular(AppRadii.md),
+          border: Border.all(
+            color: tokens.statusWarning.withValues(alpha: 0.35),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Row(
-                children: <Widget>[
-                  Container(
-                    width: 9,
-                    height: 9,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFF59E0B),
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(
-                      copy.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.editorial(
-                        size: 15,
-                        weight: FontWeight.w600,
-                        color: tokens.inkPrimary,
-                      ),
-                    ),
-                  ),
-                  Text(
-                    copy.englishName,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.mono(
-                      size: 9.5,
-                      color: tokens.textMuted,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 2),
-              Text(
-                copy.region,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.sans(size: 10.5, color: tokens.textMuted),
-              ),
-              const SizedBox(height: 6),
-              Expanded(
-                child: Text(
-                  copy.blurb,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.sans(
-                    size: 11,
-                    height: 1.45,
-                    color: tokens.inkSecondary,
+          boxShadow: AppShadows.sm(tokens),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Container(
+                  margin: const EdgeInsets.only(top: 6),
+                  width: 8,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    color: tokens.statusWarning,
+                    shape: BoxShape.circle,
                   ),
                 ),
-              ),
-              const SizedBox(height: 4),
-              Row(
-                children: <Widget>[
-                  Expanded(
-                    child: Text(
-                      l10n.roamPlaceBestTime(copy.bestTime),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.sans(
-                        size: 10,
-                        color: tokens.textMuted,
-                      ),
+                const SizedBox(width: AppSpacing.s2),
+                Expanded(
+                  child: Text(
+                    copy.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.editorial(
+                      size: 16,
+                      weight: FontWeight.w600,
+                      color: tokens.textPrimary,
                     ),
                   ),
-                  Text(
-                    l10n.roamPlaceDurationRange(
-                      kRoamMinMinutes,
-                      kRoamMaxMinutes,
-                    ),
-                    maxLines: 1,
-                    style: AppTextStyles.mono(
-                      size: 9.5,
-                      color: tokens.textMuted,
-                    ),
-                  ),
-                ],
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.s1),
+            Text(
+              copy.englishName,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyles.caption(color: tokens.textMuted),
+            ),
+            const SizedBox(height: AppSpacing.s1),
+            Text(
+              copy.region,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyles.caption(color: tokens.textMuted),
+            ),
+            const SizedBox(height: AppSpacing.s2),
+            Text(
+              copy.blurb,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyles.body(
+                size: 14,
+                height: 1.5,
+                color: tokens.textSecondary,
               ),
-            ],
-          ),
+            ),
+            const SizedBox(height: AppSpacing.s2),
+            Wrap(
+              spacing: AppSpacing.s2,
+              runSpacing: AppSpacing.s1,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: <Widget>[
+                Text(
+                  l10n.roamPlaceBestTime(copy.bestTime),
+                  style: AppTextStyles.caption(color: tokens.textMuted),
+                ),
+                Text(
+                  l10n.roamPlaceDurationRange(kRoamMinMinutes, kRoamMaxMinutes),
+                  style: AppTextStyles.caption(color: tokens.textMuted),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );

@@ -295,12 +295,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String get exploreFilter => '絞り込み';
 
   @override
+  String exploreRouteRowSemantics(String name, String region, String distance) {
+    return 'ルート $name、$region、$distance を表示';
+  }
+
+  @override
   String exploreFilterWithCount(int count) {
     return '絞り込み ($count)';
   }
 
   @override
   String get exploreNoResults => '条件に合うルートがありません。絞り込みや検索語を調整してください。';
+
+  @override
+  String get exploreEmptyTitle => 'ルートが見つかりません';
+
+  @override
+  String get exploreEmptyAction => '検索と絞り込みをクリア';
 
   @override
   String get exploreFilterTitle => '絞り込みと凡例';
@@ -358,6 +369,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get exploreRouteNotFoundTitle => 'このルートは利用できません';
+
+  @override
   String exploreRouteNotFound(String routeId) {
     return 'ルートが見つかりません：$routeId';
   }
@@ -395,7 +409,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String exploreGainAndMax(int max) {
-    return '累積標高 · 最高 $max m';
+    return '累積標高 · 最高 $max m';
   }
 
   @override

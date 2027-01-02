@@ -1,10 +1,11 @@
-import 'package:flutter/services.dart' show KeyDownEvent, LogicalKeyboardKey;
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_button.dart';
+import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/app_separator.dart';
 import '../../../../core/widgets/app_sheet.dart';
 import '../../../../data/providers.dart';
@@ -43,25 +44,26 @@ class ExploreFilterSheet extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: <Widget>[
-            Text(
-              l10n.exploreFilterTitle,
-              style: AppTextStyles.editorial(
-                size: 18,
-                weight: FontWeight.w600,
-                color: tokens.inkPrimary,
+            Expanded(
+              child: Semantics(
+                header: true,
+                child: Text(
+                  l10n.exploreFilterTitle,
+                  style: AppTextStyles.title(color: tokens.textPrimary),
+                ),
               ),
             ),
-            const Spacer(),
             AppButton(
               label: l10n.commonReset,
               variant: AppButtonVariant.ghost,
-              height: 36,
+              height: 44,
               onPressed: controller.resetFilters,
             ),
           ],
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: AppSpacing.s3),
         _FilterGroup(
           title: l10n.exploreRegion,
           tokens: tokens,
@@ -86,11 +88,10 @@ class ExploreFilterSheet extends ConsumerWidget {
             ),
           ],
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: AppSpacing.s4),
         _FilterGroup(
           title: l10n.exploreDifficulty,
           tokens: tokens,
-          wrap: true,
           children: <Widget>[
             _OptionChip(
               label: l10n.commonAll,
@@ -122,7 +123,7 @@ class ExploreFilterSheet extends ConsumerWidget {
         ),
         // 明确免费策略下全部路线免费开放，不再展示解锁方式筛选（ADR-0011）。
         if (kIapEnabled) ...<Widget>[
-          const SizedBox(height: 14),
+          const SizedBox(height: AppSpacing.s4),
           _FilterGroup(
             title: l10n.exploreAccess,
             tokens: tokens,
@@ -148,30 +149,35 @@ class ExploreFilterSheet extends ConsumerWidget {
             ],
           ),
         ],
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSpacing.s4),
         const AppSeparator(),
-        const SizedBox(height: 14),
-        Row(
+        const SizedBox(height: AppSpacing.s4),
+        Wrap(
+          spacing: AppSpacing.s3,
+          runSpacing: AppSpacing.s2,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: <Widget>[
             _LegendItem(
               tokens: tokens,
               label: l10n.exploreLegendCompleted,
-              child: Container(width: 16, height: 2, color: tokens.inkPrimary),
+              child: Container(
+                width: 16,
+                height: 2,
+                color: tokens.actionPrimary,
+              ),
             ),
-            const SizedBox(width: 14),
             _LegendItem(
               tokens: tokens,
               label: l10n.exploreLegendPending,
               child: _DashedLegendLine(color: tokens.textMuted),
             ),
-            const Spacer(),
             Text(
               l10n.exploreLegendStartFinish,
-              style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
+              style: AppTextStyles.caption(color: tokens.textMuted),
             ),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSpacing.s4),
         AppButton(
           label: l10n.exploreViewRoutesCount(filtered.length),
           variant: AppButtonVariant.primary,
@@ -188,13 +194,11 @@ class _FilterGroup extends StatelessWidget {
     required this.title,
     required this.children,
     required this.tokens,
-    this.wrap = false,
   });
 
   final String title;
   final List<Widget> children;
   final DesignTokens tokens;
-  final bool wrap;
 
   @override
   Widget build(BuildContext context) {
@@ -203,31 +207,20 @@ class _FilterGroup extends StatelessWidget {
       children: <Widget>[
         Text(
           title,
-          style: AppTextStyles.sans(
-            size: 12,
-            weight: FontWeight.w500,
-            color: tokens.inkSecondary,
-          ),
+          style: AppTextStyles.label(size: 13, color: tokens.textSecondary),
         ),
-        const SizedBox(height: 8),
-        if (wrap)
-          Wrap(spacing: 8, runSpacing: 8, children: children)
-        else
-          Row(
-            children: <Widget>[
-              for (int i = 0; i < children.length; i += 1) ...<Widget>[
-                if (i > 0) const SizedBox(width: 8),
-                children[i],
-              ],
-            ],
-          ),
+        const SizedBox(height: AppSpacing.s2),
+        Wrap(
+          spacing: AppSpacing.s2,
+          runSpacing: AppSpacing.s2,
+          children: children,
+        ),
       ],
     );
   }
 }
 
-/// 筛选选项 chip：公共层暂无对应标准控件（§5.5），由 Semantics + Focus +
-/// GestureDetector 组合提供选中语义与键盘可达；样式仍来自 token。
+/// 筛选选项 chip：统一 44dp 热区、选中语义与键盘可达；样式来自语义 token。
 class _OptionChip extends StatelessWidget {
   const _OptionChip({
     required this.label,
@@ -243,39 +236,28 @@ class _OptionChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      selected: selected,
-      label: label,
-      child: Focus(
-        onKeyEvent: (FocusNode node, KeyEvent event) {
-          if (event is KeyDownEvent &&
-              (event.logicalKey == LogicalKeyboardKey.enter ||
-                  event.logicalKey == LogicalKeyboardKey.space)) {
-            onTap();
-            return KeyEventResult.handled;
-          }
-          return KeyEventResult.ignored;
-        },
-        child: GestureDetector(
-          onTap: onTap,
-          behavior: HitTestBehavior.opaque,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(
-              color: selected ? tokens.ctaBg : const Color(0x00000000),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: selected ? const Color(0x00000000) : tokens.hairline,
-              ),
-            ),
-            child: Text(
-              label,
-              style: AppTextStyles.sans(
-                size: 12,
-                color: selected ? tokens.ctaInk : tokens.inkSecondary,
-              ),
-            ),
+    return AppPressable(
+      onTap: onTap,
+      semanticsLabel: label,
+      semanticsSelected: selected,
+      excludeChildSemantics: true,
+      pressedScale: 0.98,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
+        alignment: Alignment.center,
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s3),
+        decoration: BoxDecoration(
+          color: selected ? tokens.actionPrimary : tokens.surfaceDefault,
+          borderRadius: BorderRadius.circular(AppRadii.sm),
+          border: Border.all(
+            color: selected ? tokens.actionPrimary : tokens.borderHairline,
+          ),
+        ),
+        child: Text(
+          label,
+          style: AppTextStyles.label(
+            size: 13,
+            color: selected ? tokens.actionPrimaryInk : tokens.textSecondary,
           ),
         ),
       ),
@@ -300,10 +282,12 @@ class _LegendItem extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         child,
-        const SizedBox(width: 6),
-        Text(
-          label,
-          style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
+        const SizedBox(width: AppSpacing.s2),
+        Flexible(
+          child: Text(
+            label,
+            style: AppTextStyles.caption(color: tokens.textMuted),
+          ),
         ),
       ],
     );

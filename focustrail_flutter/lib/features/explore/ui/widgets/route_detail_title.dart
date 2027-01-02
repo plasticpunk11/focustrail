@@ -3,6 +3,7 @@ import 'package:focustrail_flutter/core/widgets/app_icon.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../domain/models/enums.dart';
 import '../../../../domain/models/route.dart';
@@ -41,44 +42,37 @@ class RouteDetailTitleBlock extends StatelessWidget {
         children: <Widget>[
           Text(
             '${route.region} · ${route.themes.join(' · ')}',
-            maxLines: 2,
+            maxLines: 3,
             overflow: TextOverflow.ellipsis,
-            style: AppTextStyles.sans(size: 12, color: tokens.inkSecondary),
+            style: AppTextStyles.caption(color: tokens.textSecondary),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppSpacing.s2),
           Text(
             route.name,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: AppTextStyles.editorial(
-              size: 28,
-              weight: FontWeight.w600,
+            style: AppTextStyles.display(
+              size: 30,
               height: 1.15,
               letterSpacing: -0.2,
-              color: tokens.inkPrimary,
+              color: tokens.textPrimary,
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpacing.s1),
           Text(
             route.englishName,
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: AppTextStyles.sans(
-              size: 12,
-              letterSpacing: 0.2,
-              color: tokens.textMuted,
-            ),
+            style: AppTextStyles.caption(color: tokens.textMuted),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSpacing.s3),
           Text(
             route.intro,
-            style: AppTextStyles.sans(
-              size: 14,
+            style: AppTextStyles.body(
+              size: 15,
               height: 1.7,
-              color: tokens.inkSecondary,
+              color: tokens.textSecondary,
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSpacing.s3),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -86,19 +80,15 @@ class RouteDetailTitleBlock extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 2),
                 child: AppIcon(
                   const KubaiDuotoneIcon(KubaiDuotoneIcons.calendar),
-                  size: 12,
+                  size: 16,
                   color: tokens.textMuted,
                 ),
               ),
-              const SizedBox(width: 6),
+              const SizedBox(width: AppSpacing.s2),
               Expanded(
                 child: Text(
                   l10n.exploreBestSeason(route.bestSeason),
-                  style: AppTextStyles.sans(
-                    size: 12,
-                    height: 1.5,
-                    color: tokens.textMuted,
-                  ),
+                  style: AppTextStyles.caption(color: tokens.textMuted),
                 ),
               ),
             ],
@@ -124,32 +114,23 @@ class RouteDetailPaceExplainer extends StatelessWidget {
           padding: const EdgeInsets.only(top: 2),
           child: KubaiDuotoneIcon(
             KubaiDuotoneIcons.timer,
-            size: 14,
-            color: tokens.inkSecondary,
+            size: 16,
+            color: tokens.textSecondary,
           ),
         ),
-        const SizedBox(width: 8),
+        const SizedBox(width: AppSpacing.s2),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Text(
                 l10n.explorePaceMain(kMetersPerFocusMinute),
-                style: AppTextStyles.sans(
-                  size: 12.5,
-                  weight: FontWeight.w500,
-                  height: 1.4,
-                  color: tokens.inkPrimary,
-                ),
+                style: AppTextStyles.label(size: 14, color: tokens.textPrimary),
               ),
               const SizedBox(height: 2),
               Text(
                 l10n.explorePaceSub,
-                style: AppTextStyles.sans(
-                  size: 12,
-                  height: 1.4,
-                  color: tokens.inkSecondary,
-                ),
+                style: AppTextStyles.caption(color: tokens.textSecondary),
               ),
             ],
           ),

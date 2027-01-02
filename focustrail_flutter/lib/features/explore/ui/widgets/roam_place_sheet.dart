@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_icon_button.dart';
@@ -89,22 +90,15 @@ class _RoamPlaceSheetState extends ConsumerState<RoamPlaceSheet> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Container(
-              margin: const EdgeInsets.only(top: 6),
+              margin: const EdgeInsets.only(top: 8),
               width: 12,
               height: 12,
               decoration: BoxDecoration(
-                color: const Color(0xFFF59E0B),
+                color: tokens.statusWarning,
                 shape: BoxShape.circle,
-                boxShadow: <BoxShadow>[
-                  BoxShadow(
-                    color: const Color(0xFFFFB020).withValues(alpha: 0.5),
-                    blurRadius: 10,
-                    spreadRadius: 1,
-                  ),
-                ],
               ),
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: AppSpacing.s3),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -112,19 +106,15 @@ class _RoamPlaceSheetState extends ConsumerState<RoamPlaceSheet> {
                   Text(
                     copy.name,
                     key: const Key('roam-place-sheet-name'),
-                    style: AppTextStyles.editorial(
+                    style: AppTextStyles.display(
                       size: 24,
-                      weight: FontWeight.w600,
-                      color: tokens.inkPrimary,
+                      color: tokens.textPrimary,
                     ),
                   ),
-                  const SizedBox(height: 3),
+                  const SizedBox(height: AppSpacing.s1),
                   Text(
                     '${copy.englishName} · ${copy.region}',
-                    style: AppTextStyles.sans(
-                      size: 12,
-                      color: tokens.inkSecondary,
-                    ),
+                    style: AppTextStyles.caption(color: tokens.textSecondary),
                   ),
                 ],
               ),
@@ -138,89 +128,83 @@ class _RoamPlaceSheetState extends ConsumerState<RoamPlaceSheet> {
             ),
           ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppSpacing.s3),
         Text(
           copy.blurb,
-          style: AppTextStyles.sans(
-            size: 13,
-            height: 1.6,
-            color: tokens.inkSecondary,
-          ),
+          style: AppTextStyles.body(size: 14, color: tokens.textSecondary),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppSpacing.s3),
         Wrap(
-          spacing: 6,
-          runSpacing: 6,
+          spacing: AppSpacing.s2,
+          runSpacing: AppSpacing.s2,
           children: <Widget>[
             for (final String tag in copy.tags)
               Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 5,
+                  horizontal: AppSpacing.s3,
+                  vertical: AppSpacing.s1,
                 ),
                 decoration: BoxDecoration(
-                  color: tokens.bgElevated,
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: tokens.hairline),
+                  color: tokens.surfaceRaised,
+                  borderRadius: BorderRadius.circular(AppRadii.pill),
+                  border: Border.all(color: tokens.borderHairline),
                 ),
                 child: Text(
                   tag,
-                  style: AppTextStyles.sans(
-                    size: 11,
-                    weight: FontWeight.w500,
-                    color: tokens.inkSecondary,
-                  ),
+                  style: AppTextStyles.caption(color: tokens.textSecondary),
                 ),
               ),
           ],
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: AppSpacing.s3),
         Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            KubaiLineIcon(
-              KubaiLineIcons.sunMedium,
-              size: 13,
-              color: tokens.textMuted,
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: KubaiLineIcon(
+                KubaiLineIcons.sunMedium,
+                size: 16,
+                color: tokens.textMuted,
+              ),
             ),
-            const SizedBox(width: 5),
-            Text(
-              l10n.roamPlaceBestTime(copy.bestTime),
-              style: AppTextStyles.sans(size: 11.5, color: tokens.textMuted),
+            const SizedBox(width: AppSpacing.s2),
+            Expanded(
+              child: Text(
+                l10n.roamPlaceBestTime(copy.bestTime),
+                style: AppTextStyles.caption(color: tokens.textMuted),
+              ),
             ),
           ],
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: AppSpacing.s3),
         const AppSeparator(),
-        const SizedBox(height: 14),
+        const SizedBox(height: AppSpacing.s3),
         Row(
           children: <Widget>[
             KubaiDuotoneIcon(
               KubaiDuotoneIcons.timer,
-              size: 14,
-              color: tokens.inkSecondary,
+              size: 16,
+              color: tokens.textSecondary,
             ),
-            const SizedBox(width: 6),
-            Text(
-              l10n.focusSessionTimerMode,
-              style: AppTextStyles.sans(
-                size: 12,
-                weight: FontWeight.w600,
-                color: tokens.inkSecondary,
+            const SizedBox(width: AppSpacing.s2),
+            Expanded(
+              child: Text(
+                l10n.focusSessionTimerMode,
+                style: AppTextStyles.label(
+                  size: 13,
+                  color: tokens.textSecondary,
+                ),
               ),
             ),
-            const Spacer(),
             Text(
               l10n.roamDurationMinutes(_plannedMinutes),
               key: const Key('roam-place-duration-label'),
-              style: AppTextStyles.mono(
-                size: 13,
-                weight: FontWeight.w600,
-                color: tokens.inkPrimary,
-              ),
+              style: AppTextStyles.numeric(size: 15, color: tokens.textPrimary),
             ),
           ],
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: AppSpacing.s3),
         AppSegmentedControl<TimerMode>(
           key: const Key('roam-place-timer-mode'),
           value: _timerMode,
@@ -233,13 +217,13 @@ class _RoamPlaceSheetState extends ConsumerState<RoamPlaceSheet> {
           },
           label: l10n.focusSessionTimerMode,
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSpacing.s2),
         Text(
           _timerHint(l10n),
           key: const Key('roam-place-timer-hint'),
-          style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
+          style: AppTextStyles.caption(color: tokens.textMuted),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSpacing.s2),
         if (_timerMode == TimerMode.countdown)
           AppScrubber(
             key: const Key('roam-duration-scrubber'),
@@ -258,18 +242,18 @@ class _RoamPlaceSheetState extends ConsumerState<RoamPlaceSheet> {
           Container(
             key: const Key('roam-countup-cap'),
             width: double.infinity,
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.all(AppSpacing.s3),
             decoration: BoxDecoration(
-              color: tokens.bgSurface,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: tokens.hairline),
+              color: tokens.surfaceDefault,
+              borderRadius: BorderRadius.circular(AppRadii.md),
+              border: Border.all(color: tokens.borderHairline),
             ),
             child: Text(
               l10n.roamCountupCap,
-              style: AppTextStyles.sans(
-                size: 12,
+              style: AppTextStyles.body(
+                size: 14,
                 height: 1.5,
-                color: tokens.inkSecondary,
+                color: tokens.textSecondary,
               ),
             ),
           )
@@ -286,39 +270,35 @@ class _RoamPlaceSheetState extends ConsumerState<RoamPlaceSheet> {
             valueKey: const Key('roam-pomo-value'),
             rulerKey: const Key('roam-pomo-ruler'),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppSpacing.s2),
           Text(
             l10n.focusSessionPomoPerRound(_pomoPeriod),
-            style: AppTextStyles.mono(size: 11, color: tokens.textMuted),
+            style: AppTextStyles.caption(color: tokens.textMuted),
           ),
         ],
-        const SizedBox(height: 12),
-        Row(
+        const SizedBox(height: AppSpacing.s3),
+        Wrap(
+          spacing: AppSpacing.s2,
+          runSpacing: AppSpacing.s1,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: <Widget>[
             KubaiLineIcon(
               KubaiLineIcons.footprints,
-              size: 14,
-              color: tokens.inkSecondary,
+              size: 16,
+              color: tokens.textSecondary,
             ),
-            const SizedBox(width: 6),
-            Expanded(
-              child: Text(
-                l10n.roamTargetDistance(km),
-                key: const Key('roam-place-target-distance'),
-                style: AppTextStyles.sans(
-                  size: 12,
-                  weight: FontWeight.w600,
-                  color: tokens.inkPrimary,
-                ),
-              ),
+            Text(
+              l10n.roamTargetDistance(km),
+              key: const Key('roam-place-target-distance'),
+              style: AppTextStyles.label(size: 13, color: tokens.textPrimary),
             ),
             Text(
               l10n.roamNoDestinationHint,
-              style: AppTextStyles.sans(size: 10.5, color: tokens.textMuted),
+              style: AppTextStyles.caption(color: tokens.textMuted),
             ),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSpacing.s4),
         AppButton(
           key: const Key('roam-place-start'),
           label: l10n.roamStart,

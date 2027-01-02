@@ -165,7 +165,7 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet>
     );
 
     return ColoredBox(
-      color: tokens.bgCanvas,
+      color: tokens.surfaceCanvas,
       child: AnnotatedRegion<SystemUiOverlayStyle>(
         value: _collapsed
             ? (tokens.isDark
@@ -257,8 +257,8 @@ class _RouteDetailSheetState extends ConsumerState<RouteDetailSheet>
     if (mapContext != null) {
       await Scrollable.ensureVisible(
         mapContext,
-        duration: const Duration(milliseconds: 240),
-        curve: Curves.easeOut,
+        duration: MotionTokens.adaptive(context, MotionTokens.viewIn),
+        curve: MotionTokens.easeOutStrong,
         alignment: 0.12,
       );
     }

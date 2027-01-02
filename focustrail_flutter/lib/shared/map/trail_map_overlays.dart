@@ -41,7 +41,7 @@ class _ClusterMarker extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: AppTextStyles.mono(
+        style: AppTextStyles.numeric(
           size: 11,
           weight: FontWeight.w600,
           color: foreground,
@@ -114,9 +114,8 @@ class _RoamLabel extends StatelessWidget {
       child: Text(
         label,
         maxLines: 1,
-        style: AppTextStyles.sans(
+        style: AppTextStyles.label(
           size: 11,
-          weight: FontWeight.w600,
           height: 1.15,
           color: highlighted ? const Color(0xFFFFFFFF) : _ink,
         ),
@@ -171,12 +170,7 @@ class _RoamClusterCapsule extends StatelessWidget {
           const SizedBox(width: 6),
           Text(
             label,
-            style: AppTextStyles.sans(
-              size: 12,
-              weight: FontWeight.w600,
-              height: 1.1,
-              color: _ink,
-            ),
+            style: AppTextStyles.label(size: 12, height: 1.1, color: _ink),
           ),
           if (count > 1) ...<Widget>[
             const SizedBox(width: 6),
@@ -188,8 +182,8 @@ class _RoamClusterCapsule extends StatelessWidget {
               ),
               child: Text(
                 '$count',
-                style: AppTextStyles.mono(
-                  size: 10.5,
+                style: AppTextStyles.numeric(
+                  size: 11,
                   height: 1.2,
                   color: const Color(0xFFFFFFFF),
                 ),
@@ -523,12 +517,7 @@ class _RegionCapsule extends StatelessWidget {
         children: <Widget>[
           Text(
             name,
-            style: AppTextStyles.sans(
-              size: 12.5,
-              weight: FontWeight.w600,
-              height: 1.1,
-              color: ink,
-            ),
+            style: AppTextStyles.label(size: 13, height: 1.1, color: ink),
           ),
           const SizedBox(width: 6),
           Container(
@@ -539,7 +528,7 @@ class _RegionCapsule extends StatelessWidget {
             ),
             child: Text(
               '$count',
-              style: AppTextStyles.mono(size: 10.5, height: 1.2, color: halo),
+              style: AppTextStyles.numeric(size: 11, height: 1.2, color: halo),
             ),
           ),
         ],
@@ -597,8 +586,8 @@ class _LabelBadge extends StatelessWidget {
           if (glyph != null) ...<Widget>[
             Text(
               glyph!,
-              style: AppTextStyles.sans(
-                size: 9,
+              style: AppTextStyles.label(
+                size: 11,
                 height: 1.2,
                 color: highlighted ? textColor : glyphColor,
               ),
@@ -608,19 +597,14 @@ class _LabelBadge extends StatelessWidget {
           Text(
             label,
             maxLines: 1,
-            style: AppTextStyles.sans(
-              size: 10,
-              weight: FontWeight.w600,
-              height: 1.2,
-              color: textColor,
-            ),
+            style: AppTextStyles.label(size: 11, height: 1.2, color: textColor),
           ),
           if (meta != null) ...<Widget>[
             const SizedBox(width: 4),
             Text(
               meta!,
-              style: AppTextStyles.mono(
-                size: 9,
+              style: AppTextStyles.caption(
+                size: 11,
                 height: 1.2,
                 color: textColor.withValues(alpha: 0.7),
               ),
@@ -854,9 +838,8 @@ class _TeammateMarker extends StatelessWidget {
           ),
           child: Text(
             name,
-            style: AppTextStyles.sans(
-              size: 9.5,
-              weight: FontWeight.w600,
+            style: AppTextStyles.label(
+              size: 11,
               color: isSelf ? tokens.ctaInk : tokens.inkPrimary,
             ),
           ),
@@ -883,7 +866,7 @@ class _Chip extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
+        style: AppTextStyles.caption(size: 11, color: tokens.textMuted),
       ),
     );
   }
@@ -1004,8 +987,8 @@ class _AttributionBadge extends StatelessWidget {
               ),
               child: Text(
                 text,
-                style: AppTextStyles.sans(
-                  size: 10,
+                style: AppTextStyles.caption(
+                  size: 11,
                   height: 1.45,
                   color: surface.inkMuted,
                 ),
@@ -1025,11 +1008,7 @@ class _AttributionBadge extends StatelessWidget {
               ),
               child: Text(
                 'i',
-                style: AppTextStyles.sans(
-                  size: 11,
-                  weight: FontWeight.w600,
-                  color: surface.inkMuted,
-                ),
+                style: AppTextStyles.label(size: 11, color: surface.inkMuted),
               ),
             ),
           ),

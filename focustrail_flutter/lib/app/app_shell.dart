@@ -84,6 +84,7 @@ class _AppShellState extends ConsumerState<AppShell> {
     );
     final bool onSchedule =
         navigationShell.currentIndex == AppTab.schedule.index;
+    final bool onExplore = navigationShell.currentIndex == AppTab.explore.index;
 
     bool handleOverlayBack() {
       final OverlayBackHandler? handler = ref
@@ -98,17 +99,22 @@ class _AppShellState extends ConsumerState<AppShell> {
         ref.read(overlayControllerProvider.notifier).closeTop();
         return;
       }
+      if (onExplore && exploreSearchOpen) {
+        ref.read(exploreControllerProvider.notifier).closeSearch();
+        return;
+      }
       if (onSchedule && scheduleFullscreen) {
         ref.read(scheduleViewProvider.notifier).setFullscreen(false);
       }
     }
 
     return PopScope(
-      // 全屏课表不是路由：返回键先收起展开，再轮到 Tab / 覆盖层。
+      // 全屏课表 / 探索搜索不是路由：返回键先收起展开，再轮到 Tab / 覆盖层。
       canPop:
           overlay.isEmpty &&
           !showOnboarding &&
-          !(onSchedule && scheduleFullscreen),
+          !(onSchedule && scheduleFullscreen) &&
+          !(onExplore && exploreSearchOpen),
       onPopInvokedWithResult: (bool didPop, Object? result) {
         if (didPop) {
           return;
@@ -116,6 +122,10 @@ class _AppShellState extends ConsumerState<AppShell> {
         if (overlay.isNotEmpty) {
           if (handleOverlayBack()) return;
           ref.read(overlayControllerProvider.notifier).closeTop();
+          return;
+        }
+        if (onExplore && exploreSearchOpen) {
+          ref.read(exploreControllerProvider.notifier).closeSearch();
           return;
         }
         if (onSchedule && scheduleFullscreen) {

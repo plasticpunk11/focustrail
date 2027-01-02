@@ -205,10 +205,16 @@ extension _TrailMapMarkers on _TrailMapState {
       case TrailMarkerKind.pinCard:
         final int count = spec.clusterCount ?? 1;
         final String name = spec.label ?? '';
-        // 卡片最宽 104（半宽 52）：贴边时把锚点推进视口，避免卡片被裁掉一半。
-        final double maxX = math.max(54.0, _mapSize.width - 54.0);
+        // 卡片宽度随字号放宽（B9）：贴边时按实际最大半宽推进锚点。
+        final double halfWidth =
+            MapPinCard.maxCardWidthFor(
+                  MediaQuery.maybeTextScalerOf(context)?.scale(1) ?? 1,
+                ) /
+                2 +
+            2;
+        final double maxX = math.max(halfWidth, _mapSize.width - halfWidth);
         return Positioned(
-          left: offset.dx.clamp(54.0, maxX),
+          left: offset.dx.clamp(halfWidth, maxX),
           top: offset.dy,
           child: FractionalTranslation(
             translation: const Offset(-0.5, -1),

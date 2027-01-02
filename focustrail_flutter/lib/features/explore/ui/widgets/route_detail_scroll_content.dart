@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart' hide Route;
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_separator.dart';
 import '../../../../domain/models/catalog.dart';
@@ -54,8 +55,15 @@ class RouteDetailScrollContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
+    final double textScale = MediaQuery.textScalerOf(context).scale(1);
+    final double ctaAllowance = 96 + (textScale - 1).clamp(0.0, 1.0) * 48;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.pageWide,
+        AppSpacing.s5,
+        AppSpacing.pageWide,
+        0,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
@@ -64,16 +72,16 @@ class RouteDetailScrollContent extends StatelessWidget {
             tokens: tokens,
             reveal: titleReveal,
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.s5),
           RouteDetailMetricsRow(
             route: route,
             tokens: tokens,
             maxEle: data.maxEle,
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.s3),
           const RouteDetailPaceExplainer(),
           if (data.existingTrek != null) ...<Widget>[
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSpacing.s5),
             if (data.isCompleted)
               RouteDetailAchievementCard(
                 trek: data.existingTrek!,
@@ -88,12 +96,12 @@ class RouteDetailScrollContent extends StatelessWidget {
                 tokens: tokens,
               ),
           ],
-          const SizedBox(height: 28),
+          const SizedBox(height: AppSpacing.s7),
           RouteDetailSectionHeader(
             title: l10n.exploreTrailPreview,
             tokens: tokens,
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSpacing.s3),
           RouteDetailMapCard(
             key: mapCardKey,
             route: route,
@@ -106,7 +114,7 @@ class RouteDetailScrollContent extends StatelessWidget {
             onUnlock: onUnlock,
           ),
           if (data.unlocked) ...<Widget>[
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.s2),
             RouteDetailProfileStrip(
               route: route,
               walkedMeters: data.walkedMeters,
@@ -114,38 +122,34 @@ class RouteDetailScrollContent extends StatelessWidget {
               tokens: tokens,
             ),
           ],
-          const SizedBox(height: 28),
+          const SizedBox(height: AppSpacing.s7),
           RouteDetailSectionHeader(
             title: l10n.exploreMilestonesCount(route.milestones.length),
             tokens: tokens,
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSpacing.s3),
           RouteDetailMilestoneTimeline(
             route: route,
             walkedMeters: data.walkedMeters,
             tokens: tokens,
             onTap: onMilestoneTap,
           ),
-          const SizedBox(height: 28),
+          const SizedBox(height: AppSpacing.s7),
           RouteDetailDisclaimer(
             route: route,
             tokens: tokens,
             maxEle: data.maxEle,
           ),
           if (data.credit != null) ...<Widget>[
-            const SizedBox(height: 18),
+            const SizedBox(height: AppSpacing.s5),
             const AppSeparator(),
-            const SizedBox(height: 10),
+            const SizedBox(height: AppSpacing.s3),
             Text(
               l10n.exploreCoverCredit(data.credit!.displaySummary),
-              style: AppTextStyles.sans(
-                size: 11.5,
-                height: 1.4,
-                color: tokens.textMuted,
-              ),
+              style: AppTextStyles.caption(color: tokens.textMuted),
             ),
           ],
-          SizedBox(height: 96 + bottomInset),
+          SizedBox(height: ctaAllowance + bottomInset),
         ],
       ),
     );

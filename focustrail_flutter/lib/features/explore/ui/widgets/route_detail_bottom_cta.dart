@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart' hide Route;
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_pressable.dart';
@@ -51,9 +52,9 @@ class RouteDetailBottomCta extends StatelessWidget {
 
     return Container(
       padding: EdgeInsets.fromLTRB(
-        16,
-        24,
-        16,
+        AppSpacing.page,
+        AppSpacing.s6,
+        AppSpacing.page,
         safeBottom < 20 ? 20 : safeBottom,
       ),
       decoration: BoxDecoration(
@@ -61,9 +62,9 @@ class RouteDetailBottomCta extends StatelessWidget {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: <Color>[
-            tokens.bgCanvas.withValues(alpha: 0),
-            tokens.bgCanvas,
-            tokens.bgCanvas,
+            tokens.surfaceCanvas.withValues(alpha: 0),
+            tokens.surfaceCanvas,
+            tokens.surfaceCanvas,
           ],
         ),
       ),
@@ -72,40 +73,47 @@ class RouteDetailBottomCta extends StatelessWidget {
         children: <Widget>[
           if (limitNotice != null) ...<Widget>[
             Container(
-              margin: const EdgeInsets.only(bottom: 10),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              margin: const EdgeInsets.only(bottom: AppSpacing.s2),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.s3,
+                vertical: AppSpacing.s1,
+              ),
               decoration: BoxDecoration(
-                color: tokens.bgSurface,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: tokens.hairline),
+                color: tokens.surfaceDefault,
+                borderRadius: BorderRadius.circular(AppRadii.sm),
+                border: Border.all(color: tokens.borderHairline),
               ),
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: <Widget>[
                   Expanded(
                     child: Text(
                       limitNotice!,
-                      style: AppTextStyles.sans(
-                        size: 11.5,
+                      style: AppTextStyles.caption(
+                        color: tokens.textPrimary,
                         height: 1.4,
-                        color: tokens.inkPrimary,
                       ),
                     ),
                   ),
-                  // ≥44px 命中区（原裸文本链接），行为不变：打开 StoreOverlay。
                   AppPressable(
                     onTap: onUpgrade,
                     semanticsLabel: l10n.exploreUpgradePro,
+                    excludeChildSemantics: true,
                     pressedScale: 0.96,
                     child: Container(
-                      constraints: const BoxConstraints(minHeight: 44),
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      constraints: const BoxConstraints(
+                        minHeight: 44,
+                        minWidth: 44,
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.s2,
+                      ),
                       alignment: Alignment.center,
                       child: Text(
                         l10n.exploreUpgradePro,
-                        style: AppTextStyles.sans(
-                          size: 11.5,
-                          weight: FontWeight.w500,
-                          color: tokens.inkPrimary,
+                        style: AppTextStyles.label(
+                          size: 13,
+                          color: tokens.textPrimary,
                         ).copyWith(decoration: TextDecoration.underline),
                       ),
                     ),
@@ -121,7 +129,7 @@ class RouteDetailBottomCta extends StatelessWidget {
             expand: true,
             isBusy: starting,
             icon: !unlocked
-                ? const KubaiDuotoneIcon(KubaiDuotoneIcons.lock, size: 15)
+                ? const KubaiDuotoneIcon(KubaiDuotoneIcons.lock, size: 16)
                 : null,
             onPressed: starting ? null : onStart,
           ),

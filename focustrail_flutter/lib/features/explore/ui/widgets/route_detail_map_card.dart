@@ -3,6 +3,7 @@ import 'package:focustrail_flutter/core/widgets/app_icon.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../domain/models/catalog.dart';
@@ -37,10 +38,32 @@ class RouteDetailMapCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final bool largeText = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final Widget lockHint = Text(
+      l10n.exploreLockedMapHint,
+      style: AppTextStyles.caption(color: tokens.textOnMedia),
+    );
+    final Widget unlockAction = AppPressable(
+      onTap: onUnlock,
+      semanticsLabel: l10n.exploreGoUnlock,
+      excludeChildSemantics: true,
+      pressedScale: 0.96,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s2),
+        alignment: Alignment.center,
+        child: Text(
+          l10n.exploreGoUnlock,
+          textAlign: TextAlign.center,
+          style: AppTextStyles.label(size: 13, color: tokens.textOnMedia),
+        ),
+      ),
+    );
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: tokens.hairline),
+        borderRadius: BorderRadius.circular(AppRadii.md),
+        border: Border.all(color: tokens.borderHairline),
       ),
       clipBehavior: Clip.antiAlias,
       child: SizedBox(
@@ -66,55 +89,50 @@ class RouteDetailMapCard extends StatelessWidget {
                 top: 10,
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 44),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.s3,
+                    vertical: AppSpacing.s1,
+                  ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF000000).withValues(alpha: 0.75),
-                    borderRadius: BorderRadius.circular(12),
+                    color: tokens.photoScrim.withValues(alpha: 0.75),
+                    borderRadius: BorderRadius.circular(AppRadii.sm),
                   ),
-                  child: Row(
-                    children: <Widget>[
-                      const AppIcon(
-                        KubaiDuotoneIcon(KubaiDuotoneIcons.lock),
-                        size: 14,
-                        color: Color(0xFFFFFFFF),
-                      ),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: Text(
-                          AppLocalizations.of(context).exploreLockedMapHint,
-                          maxLines: 2,
-                          style: AppTextStyles.sans(
-                            size: 12,
-                            height: 1.35,
-                            color: const Color(0xFFFFFFFF),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                      // P0：≥44px 命中区的 chip 按钮（原 11px 裸文本链接）。
-                      // 行为不变：打开 StoreOverlay。
-                      AppPressable(
-                        onTap: onUnlock,
-                        semanticsLabel: AppLocalizations.of(
-                          context,
-                        ).exploreGoUnlock,
-                        pressedScale: 0.96,
-                        child: Container(
-                          constraints: const BoxConstraints(minHeight: 44),
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
-                          alignment: Alignment.center,
-                          child: Text(
-                            AppLocalizations.of(context).exploreGoUnlock,
-                            style: AppTextStyles.sans(
-                              size: 12,
-                              weight: FontWeight.w600,
-                              color: const Color(0xFFFFFFFF),
+                  child: largeText
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: <Widget>[
+                                AppIcon(
+                                  const KubaiDuotoneIcon(
+                                    KubaiDuotoneIcons.lock,
+                                  ),
+                                  size: 16,
+                                  color: tokens.textOnMedia,
+                                ),
+                                const SizedBox(width: AppSpacing.s2),
+                                Expanded(child: lockHint),
+                              ],
                             ),
-                          ),
+                            unlockAction,
+                          ],
+                        )
+                      : Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: <Widget>[
+                            AppIcon(
+                              const KubaiDuotoneIcon(KubaiDuotoneIcons.lock),
+                              size: 16,
+                              color: tokens.textOnMedia,
+                            ),
+                            const SizedBox(width: AppSpacing.s2),
+                            Expanded(child: lockHint),
+                            const SizedBox(width: AppSpacing.s1),
+                            unlockAction,
+                          ],
                         ),
-                      ),
-                    ],
-                  ),
                 ),
               ),
           ],

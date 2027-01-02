@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../../core/theme/text_styles.dart';
+import 'style_registry.dart';
 
 /// 探索页 Polaroid 照片 Pin 卡（2D 平面与 3D 地球共用一套版式）。
 ///
@@ -8,11 +9,14 @@ import '../../core/theme/text_styles.dart';
 /// - 白色相纸 `padding 3`、圆角 9、1px 边框；
 /// - 照片默认 46×46、选中 54×54、圆角 6，兜底渐变 `#83c8dc → #84c561 → #ebe3ba`；
 /// - 选中描边 `#fbbf24`（amber-400/95）+ 更深阴影；
-/// - 10px semibold 短名 + 9px 右侧 meta；底部 9×9 菱形指针；
+/// - 11px semibold 短名 + 11px 右侧 meta；底部 9×9 菱形指针；
 /// - 多条路线时右上叠一张 `rotate(4deg)` 的 `#f3f0e5` 底卡，并显示 `N 条`。
 ///
 /// 与参考的差异（已记录在 A7）：卡片宽度按 2–4 字短名放宽到 66（参考
 /// `max-w-[38px]`），因为中文路线短名放不进 38px。
+///
+/// B9（B0 A3）：去掉 1.3× 文本缩放钳制；200% 字号下短名与 meta 改为上下排布，
+/// 卡宽随字号放宽，保证地图浮层文字可读且不破版。
 class MapPinCard extends StatelessWidget {
   const MapPinCard({
     super.key,
@@ -47,20 +51,18 @@ class MapPinCard extends StatelessWidget {
   final VoidCallback? onTap;
 
   static const double _cardWidth = 66;
-  static const double _maxCardWidth = 104;
-  static const Color _ink = Color(0xFF1E293B);
-  static const Color _inkMuted = Color(0xFF94A3B8);
-  static const Color _amber = Color(0xFFFBBF24);
-  static const Color _paperBack = Color(0xFFF3F0E5);
+  static const double _baseMaxCardWidth = 104;
+  static const MapSurfaceTokens _surface = MapSurfaceTokens.storybook;
+
+  /// 给定文本缩放下的最大卡宽（供 2D / 3D 贴边钳制复用）。
+  static double maxCardWidthFor(double textScale) =>
+      textScale > 1.3 ? _baseMaxCardWidth * textScale : _baseMaxCardWidth;
 
   @override
   Widget build(BuildContext context) {
     final double dpr = MediaQuery.maybeDevicePixelRatioOf(context) ?? 1.0;
     final double photo = selected ? 54 : 46;
-    final Widget card = MediaQuery.withClampedTextScaling(
-      maxScaleFactor: 1.3,
-      child: _card(context, photo: photo, dpr: dpr),
-    );
+    final Widget card = _card(context, photo: photo, dpr: dpr);
     final Widget faded = opacity >= 0.999
         ? card
         : Opacity(opacity: opacity.clamp(0.0, 1.0), child: card);
@@ -68,6 +70,7 @@ class MapPinCard extends StatelessWidget {
       button: true,
       selected: selected,
       label: semanticsLabel,
+      excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
@@ -98,9 +101,9 @@ class MapPinCard extends StatelessWidget {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: <Color>[
-                    Color(0xFF83C8DC),
-                    Color(0xFF84C561),
-                    Color(0xFFEBE3BA),
+                    StorybookMapPalette.pinFallbackTop,
+                    StorybookMapPalette.pinFallbackMid,
+                    StorybookMapPalette.pinFallbackBottom,
                   ],
                 ),
               ),
@@ -110,55 +113,107 @@ class MapPinCard extends StatelessWidget {
       ),
     );
 
-    final TextStyle labelStyle = AppTextStyles.sans(
-      size: 10,
-      weight: FontWeight.w600,
-      color: _ink,
+    final TextStyle labelStyle = AppTextStyles.label(
+      size: 11,
+      height: 1.15,
+      color: _surface.ink,
     );
-    final TextStyle metaStyle = AppTextStyles.sans(
-      size: 9,
-      weight: FontWeight.w500,
-      color: _inkMuted,
+    final TextStyle metaStyle = AppTextStyles.caption(
+      size: 11,
+      height: 1.15,
+      color: _surface.inkMuted,
     );
-    // 卡宽随「短名 + meta」自适应（66–104）：中文短名 3–4 字 + `12.4 km`
-    // 在固定 66 宽下会被截断成「拉拉…」「57」，这里按实测文本宽度放宽。
     final TextScaler scaler =
-        MediaQuery.maybeTextScalerOf(context)?.clamp(maxScaleFactor: 1.3) ??
-        TextScaler.noScaling;
+        MediaQuery.maybeTextScalerOf(context) ?? TextScaler.noScaling;
+    final double textScale = scaler.scale(1);
+    final bool stacked = textScale > 1.3;
     final double labelW = _measure(label, labelStyle, scaler);
-    final double metaW = meta.isEmpty
-        ? 0
-        : 2 + _measure(meta, metaStyle, scaler);
-    final double textWidth = labelW + metaW;
-    final double cardWidth = (textWidth + 12).clamp(_cardWidth, _maxCardWidth);
-    // 文字区宽 = 卡宽 - 8（留 2px 抗舍入）。未触顶时 labelW + metaW 一定放得下；
-    // 只有触顶 104 才会按比例压缩并出现省略号。
+    final double metaW = meta.isEmpty ? 0 : _measure(meta, metaStyle, scaler);
+    final double maxCardWidth = maxCardWidthFor(textScale);
+    final double textWidth = stacked
+        ? (labelW > metaW ? labelW : metaW)
+        : labelW + (meta.isEmpty ? 0 : 2 + metaW);
+    final double cardWidth = (textWidth + 12).clamp(_cardWidth, maxCardWidth);
     final double avail = cardWidth - 8;
-    final double shrink = textWidth > avail ? avail / textWidth : 1.0;
+
+    final Widget textBlock;
+    if (stacked) {
+      textBlock = SizedBox(
+        width: avail,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              label,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: labelStyle,
+            ),
+            if (meta.isNotEmpty) ...<Widget>[
+              const SizedBox(height: 1),
+              Text(
+                meta,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: metaStyle,
+              ),
+            ],
+          ],
+        ),
+      );
+    } else {
+      final double shrink = textWidth > avail ? avail / textWidth : 1.0;
+      textBlock = SizedBox(
+        width: avail,
+        child: Row(
+          children: <Widget>[
+            SizedBox(
+              width: labelW * shrink,
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                softWrap: false,
+                style: labelStyle,
+              ),
+            ),
+            if (meta.isNotEmpty)
+              SizedBox(
+                width: metaW * shrink,
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 2),
+                  child: Text(
+                    meta,
+                    maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.end,
+                    style: metaStyle,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      );
+    }
 
     final Widget polaroid = Container(
       width: cardWidth,
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFFFF),
+        color: _surface.surface,
         borderRadius: BorderRadius.circular(9),
         border: Border.all(
-          color: selected ? _amber : const Color(0x1F1E3040),
+          color: selected ? _surface.accent : _surface.hairline,
           width: selected ? 1.5 : 1,
         ),
         boxShadow: <BoxShadow>[
-          if (selected)
-            const BoxShadow(
-              color: Color(0x73081220),
-              blurRadius: 28,
-              offset: Offset(0, 10),
-            )
-          else
-            const BoxShadow(
-              color: Color(0x331E3040),
-              blurRadius: 16,
-              offset: Offset(0, 6),
-            ),
+          BoxShadow(
+            color: _surface.shadow.withValues(alpha: selected ? 0.45 : 0.18),
+            blurRadius: selected ? 28 : 16,
+            offset: Offset(0, selected ? 10 : 6),
+          ),
         ],
       ),
       child: Column(
@@ -166,40 +221,7 @@ class MapPinCard extends StatelessWidget {
         children: <Widget>[
           photoBox,
           const SizedBox(height: 2),
-          SizedBox(
-            width: cardWidth - 6,
-            // 按实测文本宽度分配（不再用 3:2 flex，那会把「冈仁波齐」压成
-            // 「冈仁…」）。Row 总宽固定为 avail，两段宽度之和恰好不溢出。
-            child: Row(
-              children: <Widget>[
-                SizedBox(
-                  width: labelW * shrink,
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    softWrap: false,
-                    style: labelStyle,
-                  ),
-                ),
-                if (meta.isNotEmpty)
-                  SizedBox(
-                    width: metaW * shrink,
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 2),
-                      child: Text(
-                        meta,
-                        maxLines: 1,
-                        softWrap: false,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.end,
-                        style: metaStyle,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
+          SizedBox(width: cardWidth - 6, child: textBlock),
         ],
       ),
     );
@@ -215,9 +237,9 @@ class MapPinCard extends StatelessWidget {
               width: cardWidth,
               height: photo + 20,
               decoration: BoxDecoration(
-                color: _paperBack,
+                color: _surface.surfaceStrong,
                 borderRadius: BorderRadius.circular(9),
-                border: Border.all(color: const Color(0x1A1E3040)),
+                border: Border.all(color: _surface.hairline),
               ),
             ),
           ),
@@ -229,17 +251,13 @@ class MapPinCard extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
               decoration: BoxDecoration(
-                color: const Color(0xFFFFFFFF),
+                color: _surface.surface,
                 borderRadius: BorderRadius.circular(999),
-                border: Border.all(color: const Color(0x1F1E3040)),
+                border: Border.all(color: _surface.hairline),
               ),
               child: Text(
                 countLabel ?? meta,
-                style: AppTextStyles.sans(
-                  size: 9,
-                  weight: FontWeight.w600,
-                  color: _ink,
-                ),
+                style: AppTextStyles.badge(color: _surface.ink),
               ),
             ),
           ),
@@ -259,15 +277,15 @@ class MapPinCard extends StatelessWidget {
               width: 9,
               height: 9,
               decoration: BoxDecoration(
-                color: const Color(0xFFFFFFFF),
+                color: _surface.surface,
                 border: Border.all(
-                  color: selected ? _amber : const Color(0x1F1E3040),
+                  color: selected ? _surface.accent : _surface.hairline,
                 ),
-                boxShadow: const <BoxShadow>[
+                boxShadow: <BoxShadow>[
                   BoxShadow(
-                    color: Color(0x261E3040),
+                    color: _surface.shadow,
                     blurRadius: 4,
-                    offset: Offset(0, 2),
+                    offset: const Offset(0, 2),
                   ),
                 ],
               ),

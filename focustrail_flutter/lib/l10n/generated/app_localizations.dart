@@ -630,6 +630,12 @@ abstract class AppLocalizations {
   /// **'筛选'**
   String get exploreFilter;
 
+  /// No description provided for @exploreRouteRowSemantics.
+  ///
+  /// In zh, this message translates to:
+  /// **'查看路线 {name}，{region}，{distance}'**
+  String exploreRouteRowSemantics(String name, String region, String distance);
+
   /// No description provided for @exploreFilterWithCount.
   ///
   /// In zh, this message translates to:
@@ -641,6 +647,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'没有符合条件的路线，试试调整筛选或搜索词。'**
   String get exploreNoResults;
+
+  /// No description provided for @exploreEmptyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有找到路线'**
+  String get exploreEmptyTitle;
+
+  /// No description provided for @exploreEmptyAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'清除搜索与筛选'**
+  String get exploreEmptyAction;
 
   /// No description provided for @exploreFilterTitle.
   ///
@@ -738,6 +756,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, other{查看 {count} 条路线}}'**
   String exploreViewRoutesCount(int count);
 
+  /// No description provided for @exploreRouteNotFoundTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'这条路线暂时不可用'**
+  String get exploreRouteNotFoundTitle;
+
   /// No description provided for @exploreRouteNotFound.
   ///
   /// In zh, this message translates to:
@@ -789,7 +813,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreGainAndMax.
   ///
   /// In zh, this message translates to:
-  /// **'累计爬升 · 最高 {max} m'**
+  /// **'累计爬升 · 最高 {max} m'**
   String exploreGainAndMax(int max);
 
   /// No description provided for @exploreDifficultySemantics.
