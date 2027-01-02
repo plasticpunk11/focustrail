@@ -105,7 +105,13 @@ class _OnboardingHostState extends State<OnboardingHost>
     if (!_show) return const SizedBox.shrink();
     return IgnorePointer(
       ignoring: !widget.visible,
-      child: FadeTransition(opacity: _fade, child: widget.child),
+      child: ExcludeSemantics(
+        excluding: !widget.visible,
+        child: ExcludeFocus(
+          excluding: !widget.visible,
+          child: FadeTransition(opacity: _fade, child: widget.child),
+        ),
+      ),
     );
   }
 }

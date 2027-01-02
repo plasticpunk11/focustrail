@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -84,6 +85,16 @@ class _AppShellState extends ConsumerState<AppShell> {
     final bool onSchedule =
         navigationShell.currentIndex == AppTab.schedule.index;
 
+    void handleEscape() {
+      if (overlay.isNotEmpty) {
+        ref.read(overlayControllerProvider.notifier).closeTop();
+        return;
+      }
+      if (onSchedule && scheduleFullscreen) {
+        ref.read(scheduleViewProvider.notifier).setFullscreen(false);
+      }
+    }
+
     return PopScope(
       // 全屏课表不是路由：返回键先收起展开，再轮到 Tab / 覆盖层。
       canPop:
@@ -128,6 +139,8 @@ class _AppShellState extends ConsumerState<AppShell> {
                           currentIndex: navigationShell.currentIndex,
                           onSelect: (int index) => _onSelect(ref, index),
                           hidden:
+                              overlay.isNotEmpty ||
+                              showOnboarding ||
                               (navigationShell.currentIndex ==
                                       AppTab.explore.index &&
                                   (chromeHidden || exploreSearchOpen)) ||
@@ -139,50 +152,69 @@ class _AppShellState extends ConsumerState<AppShell> {
               ),
             ],
           );
-          return AppScaffold(
-            body: Stack(
-              children: <Widget>[
-                Positioned.fill(
-                  child: AnimatedBuilder(
-                    animation: Listenable.merge(<Listenable>[
-                      _drillProgress,
-                      _presentedEmpty,
-                    ]),
-                    child: RepaintBoundary(child: shell),
-                    builder: (BuildContext context, Widget? child) {
-                      final double progress = _drillProgress.value;
-                      final DrillLowerStyle style = DrillLowerStyle.at(
-                        progress,
-                        fadeForwards: useFadeForwardsDrill,
-                        direction: Directionality.of(context),
-                      );
-                      return OverlayPresentationScope(
-                        isEmpty: _presentedEmpty.value,
-                        child: Transform.translate(
-                          offset: Offset(
-                            style.translationFraction * shellWidth,
-                            0,
+          return CallbackShortcuts(
+            bindings: <ShortcutActivator, VoidCallback>{
+              const SingleActivator(LogicalKeyboardKey.escape): handleEscape,
+            },
+            child: AppScaffold(
+              body: Stack(
+                children: <Widget>[
+                  Positioned.fill(
+                    child: AnimatedBuilder(
+                      animation: Listenable.merge(<Listenable>[
+                        _drillProgress,
+                        _presentedEmpty,
+                      ]),
+                      child: RepaintBoundary(child: shell),
+                      builder: (BuildContext context, Widget? child) {
+                        final double progress = _drillProgress.value;
+                        final DrillLowerStyle style = DrillLowerStyle.at(
+                          progress,
+                          fadeForwards: useFadeForwardsDrill,
+                          direction: Directionality.of(context),
+                        );
+                        final bool shellInert =
+                            !_presentedEmpty.value || showOnboarding;
+                        return OverlayPresentationScope(
+                          isEmpty: _presentedEmpty.value && !showOnboarding,
+                          child: IgnorePointer(
+                            ignoring: shellInert,
+                            child: ExcludeSemantics(
+                              excluding: shellInert,
+                              child: ExcludeFocus(
+                                excluding: shellInert,
+                                child: Transform.translate(
+                                  offset: Offset(
+                                    style.translationFraction * shellWidth,
+                                    0,
+                                  ),
+                                  child: Opacity(
+                                    opacity: style.opacity,
+                                    child: child,
+                                  ),
+                                ),
+                              ),
+                            ),
                           ),
-                          child: Opacity(opacity: style.opacity, child: child),
-                        ),
-                      );
-                    },
+                        );
+                      },
+                    ),
                   ),
-                ),
-                Positioned.fill(
-                  child: OverlayHost(
-                    drillProgress: _drillProgress,
-                    presentedEmpty: _presentedEmpty,
+                  Positioned.fill(
+                    child: OverlayHost(
+                      drillProgress: _drillProgress,
+                      presentedEmpty: _presentedEmpty,
+                    ),
                   ),
-                ),
-                Positioned.fill(
-                  child: OnboardingHost(
-                    visible: showOnboarding,
-                    animateIn: _animateOnboardingIn,
-                    child: const OnboardingFlow(),
+                  Positioned.fill(
+                    child: OnboardingHost(
+                      visible: showOnboarding,
+                      animateIn: _animateOnboardingIn,
+                      child: const OnboardingFlow(),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           );
         },
