@@ -59,7 +59,10 @@ Widget homeDiffBadge(
   int difficulty,
 ) {
   return Container(
-    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+    padding: const EdgeInsets.symmetric(
+      horizontal: AppSpacing.s2,
+      vertical: AppSpacing.s1,
+    ),
     decoration: BoxDecoration(
       color: tokens.surfaceDefault,
       borderRadius: BorderRadius.circular(AppRadii.pill),
@@ -75,7 +78,10 @@ Widget homeDiffBadge(
 
 Widget homeTagChip(DesignTokens tokens, String text, {bool onImage = false}) {
   return Container(
-    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+    padding: const EdgeInsets.symmetric(
+      horizontal: AppSpacing.s2,
+      vertical: AppSpacing.s1,
+    ),
     decoration: BoxDecoration(
       color: onImage ? tokens.surfaceDefault : tokens.surfaceRaised,
       borderRadius: BorderRadius.circular(AppRadii.pill),

@@ -27,7 +27,14 @@ void main() {
       findsOneWidget,
     );
 
-    // 首屏收减后不再有独立「开始旅程」卡与旧版多层今日卡。
+    // B7：首屏唯一主 CTA 为「继续旅程」（演示数据有进行中旅程）；
+    // 旧版多层今日卡与旧「开始一段旅程」独立卡不再出现。
+    final Finder cta = find.byKey(const Key('home-primary-cta'));
+    expect(cta, findsOneWidget);
+    expect(
+      find.descendant(of: cta, matching: find.text('继续旅程')),
+      findsOneWidget,
+    );
     expect(find.text('开始一段旅程'), findsNothing);
     expect(find.textContaining('今日日程 ·'), findsNothing);
     expect(find.text('查看日程 ›'), findsNothing);
@@ -50,11 +57,13 @@ void main() {
     final double barHeight = tester.getSize(bar).height;
     expect(barHeight, greaterThanOrEqualTo(100));
     expect(barHeight, lessThanOrEqualTo(150));
-    // 演示数据有进行中旅程：当前旅程卡排在时令策展之前，但首张线路卡
-    // 仍完整落在浮动底栏（底 86dp）之上。
+    // 演示数据有进行中旅程：今日卡 → 当前旅程卡 → 主 CTA → 时令策展，
+    // 首张线路卡仍完整落在浮动底栏（底 86dp）之上。
+    final Finder cta = find.byKey(const Key('home-primary-cta'));
+    expect(cta, findsOneWidget);
     final double cardTop = tester.getTopLeft(firstRouteCard).dy;
     final double cardBottom = tester.getBottomLeft(firstRouteCard).dy;
-    expect(cardTop, lessThan(430));
+    expect(cardTop, lessThan(480));
     expect(cardTop, greaterThan(tester.getBottomLeft(bar).dy));
     expect(cardBottom, lessThanOrEqualTo(844 - 86));
   });

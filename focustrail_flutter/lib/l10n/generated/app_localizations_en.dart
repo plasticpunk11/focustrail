@@ -655,6 +655,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeStartJourneySubtitle => 'Pick a world route and set out now';
 
   @override
+  String get homeContinueJourney => 'Continue journey';
+
+  @override
+  String get homeLoadErrorTitle => 'Couldn’t load your home';
+
+  @override
+  String get homeLoadErrorBody =>
+      'Route or journey data couldn’t be read. Please try again.';
+
+  @override
+  String get homeEmptyTitle => 'No routes to explore yet';
+
+  @override
+  String get homeEmptyBody =>
+      'The route library is empty for now. Try again later or head to Explore.';
+
+  @override
+  String get homeExploreCta => 'Explore';
+
+  @override
   String get homePartySemantics => 'Group trek, create a party';
 
   @override
@@ -670,6 +690,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String homeRouteMeta(String km, int difficulty) {
     return '$km km · Difficulty $difficulty';
   }
+
+  @override
+  String homeWorldMeta(String season, String km) {
+    return '$season · $km km';
+  }
+
+  @override
+  String get homeDistanceUnit => 'km';
 
   @override
   String get homeEditorsNote => '—— Editor’s note';

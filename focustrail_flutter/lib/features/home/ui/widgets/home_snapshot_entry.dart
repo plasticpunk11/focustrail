@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart' hide Route;
 
+import '../../../../core/theme/layout.dart';
 import '../../../../domain/models/active_focus_snapshot.dart';
 import '../../../../domain/models/route.dart';
 import 'home_snapshot_card.dart';
@@ -22,7 +23,7 @@ class HomeSnapshotEntry extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
       child: HomeSnapshotCard(
         snapshot: snapshot,
         route: route,

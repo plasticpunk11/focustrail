@@ -57,7 +57,12 @@ class HomeTodayBar extends StatelessWidget {
           border: Border.all(color: tokens.borderHairline),
           boxShadow: AppShadows.sm(tokens),
         ),
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.s4,
+          AppSpacing.s3,
+          AppSpacing.s4,
+          AppSpacing.s2,
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -68,8 +73,8 @@ class HomeTodayBar extends StatelessWidget {
                 Expanded(
                   child: Wrap(
                     crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: 6,
-                    runSpacing: 2,
+                    spacing: AppSpacing.s2,
+                    runSpacing: AppSpacing.s1,
                     children: <Widget>[
                       Text(
                         l10n.homeTodayFocus,
@@ -90,7 +95,7 @@ class HomeTodayBar extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSpacing.s2),
                 Padding(
-                  padding: const EdgeInsets.only(top: 2),
+                  padding: const EdgeInsets.only(top: AppSpacing.s1),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: <Widget>[

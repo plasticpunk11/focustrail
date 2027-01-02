@@ -68,7 +68,7 @@ List<HomeSeasonPick> homeSeasonalPicks(AppLocalizations l10n) =>
 
 List<HomeMood> homeMoods(AppLocalizations l10n) => <HomeMood>[
   HomeMood(l10n.homeMoodCloudSea, 'wugongshan-classic'),
-  HomeMood(l10n.homeMoodPilgrimage, 'camino-sarria'),
+  HomeMood(l10n.homeMoodPilgrimage, 'camino-frances'),
   HomeMood(l10n.homeMoodSnowline, 'everest-ebc'),
   HomeMood(l10n.homeMoodDayHike, 'xiangshan-loop'),
 ];
@@ -83,7 +83,7 @@ const List<String> homeWorldShelfIds = <String>[
   'yubeng-trek',
   'tour-du-mont-blanc',
   'everest-ebc',
-  'camino-sarria',
+  'camino-frances',
   'fuji-yoshida',
   'kailash-kora',
 ];

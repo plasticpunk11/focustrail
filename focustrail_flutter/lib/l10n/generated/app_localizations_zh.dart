@@ -631,6 +631,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeStartJourneySubtitle => '挑选一条世界路线，马上出发';
 
   @override
+  String get homeContinueJourney => '继续旅程';
+
+  @override
+  String get homeLoadErrorTitle => '首页暂时没能加载';
+
+  @override
+  String get homeLoadErrorBody => '路线或旅程数据读取失败，请稍后重试。';
+
+  @override
+  String get homeEmptyTitle => '还没有可探索的路线';
+
+  @override
+  String get homeEmptyBody => '路线库暂时为空，稍后再试，或去探索页看看。';
+
+  @override
+  String get homeExploreCta => '去探索';
+
+  @override
   String get homePartySemantics => '结伴徒步，发起组队';
 
   @override
@@ -646,6 +664,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String homeRouteMeta(String km, int difficulty) {
     return '$km km · 难度 $difficulty';
   }
+
+  @override
+  String homeWorldMeta(String season, String km) {
+    return '$season · $km km';
+  }
+
+  @override
+  String get homeDistanceUnit => 'km';
 
   @override
   String get homeEditorsNote => '—— 编辑手记';
@@ -5281,6 +5307,24 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get homeStartJourneySubtitle => '挑選一條世界路線，馬上出發';
 
   @override
+  String get homeContinueJourney => '繼續旅程';
+
+  @override
+  String get homeLoadErrorTitle => '首頁暫時無法載入';
+
+  @override
+  String get homeLoadErrorBody => '路線或旅程資料讀取失敗，請稍後重試。';
+
+  @override
+  String get homeEmptyTitle => '還沒有可探索的路線';
+
+  @override
+  String get homeEmptyBody => '路線庫暫時為空，稍後再試，或前往探索頁看看。';
+
+  @override
+  String get homeExploreCta => '去探索';
+
+  @override
   String get homePartySemantics => '結伴徒步，發起組隊';
 
   @override
@@ -5296,6 +5340,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String homeRouteMeta(String km, int difficulty) {
     return '$km km · 難度 $difficulty';
   }
+
+  @override
+  String homeWorldMeta(String season, String km) {
+    return '$season · $km km';
+  }
+
+  @override
+  String get homeDistanceUnit => 'km';
 
   @override
   String get homeEditorsNote => '—— 編輯手記';
@@ -9931,6 +9983,24 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String get homeStartJourneySubtitle => '⟦挑选一条世界路线，马上出发·····⟧';
 
   @override
+  String get homeContinueJourney => '⟦继续旅程·⟧';
+
+  @override
+  String get homeLoadErrorTitle => '⟦首页暂时没能加载···⟧';
+
+  @override
+  String get homeLoadErrorBody => '⟦路线或旅程数据读取失败，请稍后重试。······⟧';
+
+  @override
+  String get homeEmptyTitle => '⟦还没有可探索的路线···⟧';
+
+  @override
+  String get homeEmptyBody => '⟦路线库暂时为空，稍后再试，或去探索页看看。·······⟧';
+
+  @override
+  String get homeExploreCta => '⟦去探索·⟧';
+
+  @override
   String get homePartySemantics => '⟦结伴徒步，发起组队···⟧';
 
   @override
@@ -9946,6 +10016,14 @@ class AppLocalizationsZhXa extends AppLocalizationsZh {
   String homeRouteMeta(String km, int difficulty) {
     return '⟦$km km · 难度 $difficulty·········⟧';
   }
+
+  @override
+  String homeWorldMeta(String season, String km) {
+    return '⟦$season · $km km······⟧';
+  }
+
+  @override
+  String get homeDistanceUnit => '⟦km·⟧';
 
   @override
   String get homeEditorsNote => '⟦—— 编辑手记··⟧';

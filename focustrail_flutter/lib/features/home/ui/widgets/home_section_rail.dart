@@ -1,21 +1,29 @@
 import 'package:flutter/widgets.dart';
-import 'package:focustrail_flutter/core/widgets/app_icon.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
+import '../../../../core/widgets/app_icon.dart';
+import '../../../../core/widgets/app_pressable.dart';
 
-/// 内容区小节标题：20/600 标题 + 右侧「全部」链接（B5 删除英文眉标）。
+/// 内容区小节标题：20/600 标题 + 右侧「全部」入口（≥44dp 热区）。
 class HomeSectionHead extends StatelessWidget {
-  const HomeSectionHead({super.key, required this.title, this.more});
+  const HomeSectionHead({
+    super.key,
+    required this.title,
+    this.more,
+    this.onMore,
+  });
 
   final String title;
   final String? more;
+  final VoidCallback? onMore;
 
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final String? moreLabel = more;
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.page,
@@ -37,18 +45,63 @@ class HomeSectionHead extends StatelessWidget {
               ),
             ),
           ),
-          if (more != null) ...<Widget>[
+          if (moreLabel != null) ...<Widget>[
             const SizedBox(width: AppSpacing.s2),
-            Text(
-              more!,
-              style: AppTextStyles.label(size: 12, color: tokens.textSecondary),
-            ),
-            const SizedBox(width: AppSpacing.s1),
-            AppIcon(
-              const KubaiLineIcon(KubaiLineIcons.chevronRight),
-              size: 14,
-              color: tokens.textSecondary,
-            ),
+            if (onMore != null)
+              AppPressable(
+                onTap: onMore!,
+                semanticsLabel: '$moreLabel · $title',
+                excludeChildSemantics: true,
+                pressedScale: 0.96,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minHeight: 44,
+                    minWidth: 44,
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.s2,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Text(
+                          moreLabel,
+                          style: AppTextStyles.label(
+                            size: 12,
+                            color: tokens.textSecondary,
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.s1),
+                        AppIcon(
+                          const KubaiLineIcon(KubaiLineIcons.chevronRight),
+                          size: 14,
+                          color: tokens.textSecondary,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              )
+            else
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Text(
+                    moreLabel,
+                    style: AppTextStyles.label(
+                      size: 12,
+                      color: tokens.textSecondary,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.s1),
+                  AppIcon(
+                    const KubaiLineIcon(KubaiLineIcons.chevronRight),
+                    size: 14,
+                    color: tokens.textSecondary,
+                  ),
+                ],
+              ),
           ],
         ],
       ),

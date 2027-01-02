@@ -1152,6 +1152,42 @@ abstract class AppLocalizations {
   /// **'挑选一条世界路线，马上出发'**
   String get homeStartJourneySubtitle;
 
+  /// No description provided for @homeContinueJourney.
+  ///
+  /// In zh, this message translates to:
+  /// **'继续旅程'**
+  String get homeContinueJourney;
+
+  /// No description provided for @homeLoadErrorTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'首页暂时没能加载'**
+  String get homeLoadErrorTitle;
+
+  /// No description provided for @homeLoadErrorBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'路线或旅程数据读取失败，请稍后重试。'**
+  String get homeLoadErrorBody;
+
+  /// No description provided for @homeEmptyTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有可探索的路线'**
+  String get homeEmptyTitle;
+
+  /// No description provided for @homeEmptyBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'路线库暂时为空，稍后再试，或去探索页看看。'**
+  String get homeEmptyBody;
+
+  /// No description provided for @homeExploreCta.
+  ///
+  /// In zh, this message translates to:
+  /// **'去探索'**
+  String get homeExploreCta;
+
   /// No description provided for @homePartySemantics.
   ///
   /// In zh, this message translates to:
@@ -1181,6 +1217,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'{km} km · 难度 {difficulty}'**
   String homeRouteMeta(String km, int difficulty);
+
+  /// No description provided for @homeWorldMeta.
+  ///
+  /// In zh, this message translates to:
+  /// **'{season} · {km} km'**
+  String homeWorldMeta(String season, String km);
+
+  /// No description provided for @homeDistanceUnit.
+  ///
+  /// In zh, this message translates to:
+  /// **'km'**
+  String get homeDistanceUnit;
 
   /// No description provided for @homeEditorsNote.
   ///
