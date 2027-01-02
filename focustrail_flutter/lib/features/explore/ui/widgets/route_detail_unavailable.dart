@@ -1,12 +1,14 @@
 import 'package:flutter/widgets.dart';
+import 'package:focustrail_flutter/core/widgets/app_icon.dart';
+import 'package:focustrail_flutter/core/widgets/app_spinner.dart';
+import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
-import '../../../../core/widgets/app_spinner.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 
-/// 路线详情不可用态：目录加载中显示 spinner，路线不存在显示文案。
+/// 路线详情不可用态：目录加载中显示 spinner，路线不存在显示空态。
 class RouteDetailUnavailable extends StatelessWidget {
   const RouteDetailUnavailable({
     super.key,
@@ -27,7 +29,7 @@ class RouteDetailUnavailable extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return ColoredBox(
-      color: tokens.bgCanvas,
+      color: tokens.surfaceCanvas,
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: kAppMaxWidth),
@@ -36,12 +38,40 @@ class RouteDetailUnavailable extends StatelessWidget {
               children: <Widget>[
                 Center(
                   child: catalogLoading
-                      ? const AppSpinner(size: 22)
-                      : Text(
-                          l10n.exploreRouteNotFound(routeId),
-                          style: AppTextStyles.sans(
-                            size: 12,
-                            color: tokens.textMuted,
+                      ? Semantics(
+                          label: l10n.commonLoading,
+                          liveRegion: true,
+                          child: AppSpinner(size: 22, color: tokens.textMuted),
+                        )
+                      : Padding(
+                          padding: const EdgeInsets.all(AppSpacing.s6),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              AppIcon(
+                                const KubaiLineIcon(KubaiLineIcons.compass),
+                                size: 28,
+                                color: tokens.textMuted,
+                              ),
+                              const SizedBox(height: AppSpacing.s3),
+                              Text(
+                                l10n.exploreRouteNotFoundTitle,
+                                textAlign: TextAlign.center,
+                                style: AppTextStyles.title(
+                                  size: 18,
+                                  color: tokens.textPrimary,
+                                ),
+                              ),
+                              const SizedBox(height: AppSpacing.s2),
+                              Text(
+                                l10n.exploreRouteNotFound(routeId),
+                                textAlign: TextAlign.center,
+                                style: AppTextStyles.body(
+                                  size: 14,
+                                  color: tokens.textSecondary,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                 ),

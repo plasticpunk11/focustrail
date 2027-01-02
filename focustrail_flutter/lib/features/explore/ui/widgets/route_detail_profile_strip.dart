@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart' hide Route;
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../domain/models/route.dart';
 import '../../../../domain/support/format.dart';
@@ -12,8 +13,8 @@ import 'route_detail_metrics.dart';
 
 /// 紧凑海拔剖面条（仅已解锁显示；规格 §3.2D）。
 ///
-/// 复用 [ElevationProfileGeometry] 与现有 painter：已走段 ctaBg 填充 10%，
-/// 未走段 inkMuted 40% 虚线；进行中显示「你在这里」旗标标签。
+/// 复用 [ElevationProfileGeometry] 与现有 painter：已走段 actionPrimary 填充 10%，
+/// 未走段 textMuted 40% 虚线；进行中显示「你在这里」旗标标签。
 class RouteDetailProfileStrip extends StatelessWidget {
   const RouteDetailProfileStrip({
     super.key,
@@ -48,18 +49,27 @@ class RouteDetailProfileStrip extends StatelessWidget {
       container: true,
       excludeSemantics: true,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.s3,
+          AppSpacing.s3,
+          AppSpacing.s3,
+          AppSpacing.s2,
+        ),
         decoration: BoxDecoration(
-          color: tokens.bgSurface,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: tokens.hairline),
+          color: tokens.surfaceDefault,
+          borderRadius: BorderRadius.circular(AppRadii.md),
+          border: Border.all(color: tokens.borderHairline),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Text(
               '${maxEle.round()} m',
-              style: AppTextStyles.mono(size: 11.5, color: tokens.textMuted),
+              style: AppTextStyles.numeric(
+                size: 12,
+                weight: FontWeight.w600,
+                color: tokens.textMuted,
+              ),
             ),
             const SizedBox(height: 2),
             LayoutBuilder(
@@ -77,8 +87,8 @@ class RouteDetailProfileStrip extends StatelessWidget {
                         child: CustomPaint(
                           painter: ElevationProfilePainter(
                             geometry: geometry,
-                            lineColor: tokens.ctaBg,
-                            surfaceColor: tokens.bgSurface,
+                            lineColor: tokens.actionPrimary,
+                            surfaceColor: tokens.surfaceDefault,
                             height: _chartHeight,
                             unwalkedColor: tokens.textMuted,
                             unwalkedAlpha: 0.4,
@@ -98,9 +108,8 @@ class RouteDetailProfileStrip extends StatelessWidget {
                             child: Text(
                               l10n.exploreYouAreHere,
                               textAlign: TextAlign.center,
-                              style: AppTextStyles.sans(
-                                size: 11.5,
-                                color: tokens.inkSecondary,
+                              style: AppTextStyles.caption(
+                                color: tokens.textSecondary,
                               ),
                             ),
                           ),
@@ -114,17 +123,19 @@ class RouteDetailProfileStrip extends StatelessWidget {
             Row(
               children: <Widget>[
                 Text(
-                  '0 km',
-                  style: AppTextStyles.mono(
-                    size: 11.5,
+                  l10n.mapPinDistance('0'),
+                  style: AppTextStyles.numeric(
+                    size: 12,
+                    weight: FontWeight.w500,
                     color: tokens.textMuted,
                   ),
                 ),
                 const Spacer(),
                 Text(
-                  '${formatRouteKm(route.distanceKm)} km',
-                  style: AppTextStyles.mono(
-                    size: 11.5,
+                  l10n.mapPinDistance(formatRouteKm(route.distanceKm)),
+                  style: AppTextStyles.numeric(
+                    size: 12,
+                    weight: FontWeight.w500,
                     color: tokens.textMuted,
                   ),
                 ),

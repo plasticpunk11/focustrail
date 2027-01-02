@@ -15,6 +15,14 @@
   - `roam_place_sheet.dart`：漫游地点卡底部抽屉（简介/标签/最佳时段、时长 5–90 分钟 5 步进、计时模式、目标里程、开始漫游）；开始后关闭抽屉并打开 `RoamDepartureConfigOverlay`。
 - `controller/explore_controller.dart`：瞬态筛选/选中/视野状态 + 纯函数筛选；漫游选中态 `selectedRoamPlaceId` / `roamHighlightVisible`（默认 true），`selectRoamPlace` 清路线选中并飞往地点中心（zoom 12.5），`clearRoamSelection` / `setRoamHighlightVisible`；路线选中/清除/预设跳转同时清漫游选中（互斥）。
 
+## B9 交互与可读性（2027-01）
+
+- 搜索胶囊高 48dp，搜索 / 筛选热区 ≥44dp；搜索面板为固定搜索行 + 可滚动 `CustomScrollView`，区域预设横向滚动，结果行 72dp + 48px 白框缩略图，空态含「清除搜索与筛选」；搜索展开时 `AppShell` 的 Esc / Android 返回先 `closeSearch()`。
+- 筛选抽屉 chip / 重置按钮均 ≥44dp，chip 组与图例用 `Wrap`（图例文本 `Flexible` 换行）；漫游地点卡使用语义色（无硬编码琥珀 / 发光），卡片与地点抽屉支持 200% 滚动。
+- 路线详情全量语义字阶与语义 token，返回 44dp / 底部 CTA 48dp；200% 下标题、指标、进度/成就卡与锁定提示可换行；缺失路线显示图标 + 标题 + 说明空态。
+- `resolveExploreBubbleLayout` 使用实际气泡宽高避让；`MapPinCard` 不再钳制文本缩放（>1.3× 短名与 meta 上下排布，`maxCardWidthFor` 供 2D/3D 贴边钳制复用）；地图标签 / 漫游标签 / 聚合 / 队友名 / 离线 chip 统一 ≥11px 语义字阶。
+- 证据与 200% 检查见 [ui-ux-explore-2027-01.md](../../../../docs/review/ui-ux-explore-2027-01.md)。
+
 ## 漫游入口（M2）
 
 - 2D 地图：`ExploreMapSection` / `ExploreMapShell` 把 `roamPlaces`、`roamPlaceLabels`、`selectedRoamPlaceId`、`onSelectRoamPlace` 透传给 `TrailMap`；探索模式在 `kRoamPlaceNameMinZoom` 以上显示琥珀光晕 + 地点名，远缩放按 120px 聚合为胶囊簇；离线示意用 `Key('roam-marker-<id>')` 渲染可点击标记。

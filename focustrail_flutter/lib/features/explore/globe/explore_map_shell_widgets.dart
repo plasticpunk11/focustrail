@@ -115,9 +115,10 @@ class _GlobePinLayerState extends State<_GlobePinLayer> {
     _ensureMidpoints();
     final double dpr = MediaQuery.maybeDevicePixelRatioOf(context) ?? 1.0;
     final TextScaler scaler =
-        MediaQuery.maybeTextScalerOf(context)?.clamp(maxScaleFactor: 1.3) ??
-        TextScaler.noScaling;
+        MediaQuery.maybeTextScalerOf(context) ?? TextScaler.noScaling;
     final String styleKey = '$dpr|${scaler.scale(10)}';
+    final double halfWidth =
+        MapPinCard.maxCardWidthFor(scaler.scale(1)) / 2 + 2;
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         final Size size = Size(
@@ -127,13 +128,18 @@ class _GlobePinLayerState extends State<_GlobePinLayer> {
         return ValueListenableBuilder<GlobeCamera>(
           valueListenable: widget.controller.pose,
           builder: (BuildContext context, GlobeCamera camera, Widget? child) =>
-              _buildClusters(camera, size, styleKey),
+              _buildClusters(camera, size, styleKey, halfWidth),
         );
       },
     );
   }
 
-  Widget _buildClusters(GlobeCamera camera, Size size, String styleKey) {
+  Widget _buildClusters(
+    GlobeCamera camera,
+    Size size,
+    String styleKey,
+    double halfWidth,
+  ) {
     final GlobeProjection projection = GlobeProjection(
       camera: camera,
       size: size,
@@ -177,7 +183,7 @@ class _GlobePinLayerState extends State<_GlobePinLayer> {
       children: <Widget>[
         // 低优先级先画，选中项最后画（置顶）。
         for (final MapPinCluster cluster in clusters.reversed)
-          _buildCluster(cluster, byId, hasSelection, size, styleKey),
+          _buildCluster(cluster, byId, hasSelection, size, styleKey, halfWidth),
       ],
     );
   }
@@ -188,6 +194,7 @@ class _GlobePinLayerState extends State<_GlobePinLayer> {
     bool hasSelection,
     Size size,
     String styleKey,
+    double halfWidth,
   ) {
     final MapPinItem lead = cluster.lead;
     final Route? route = byId[lead.routeId];
@@ -239,11 +246,11 @@ class _GlobePinLayerState extends State<_GlobePinLayer> {
     if (quantized < 0.999) {
       inner = Opacity(opacity: quantized, child: inner);
     }
-    // 卡片最宽 104（半宽 52）：贴边时推进视口，避免被裁掉一半。
-    final double maxX = math.max(54.0, size.width - 54.0);
+    // 卡片宽度随字号放宽（B9）：贴边时按实际最大半宽推进视口。
+    final double maxX = math.max(halfWidth, size.width - halfWidth);
     return Positioned(
       key: ValueKey<String>('globe-pin-$routeId'),
-      left: cluster.position.dx.clamp(54.0, maxX),
+      left: cluster.position.dx.clamp(halfWidth, maxX),
       top: cluster.position.dy - (selected ? 10 : 7),
       child: FractionalTranslation(
         translation: const Offset(-0.5, -1),

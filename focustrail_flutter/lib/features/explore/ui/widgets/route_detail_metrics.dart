@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart' hide Route;
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../domain/models/enums.dart';
 import '../../../../domain/models/route.dart';
@@ -35,15 +36,16 @@ class RouteDetailMetricsRow extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 4),
       decoration: BoxDecoration(
-        color: tokens.bgSurface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: tokens.hairline),
+        color: tokens.surfaceDefault,
+        borderRadius: BorderRadius.circular(AppRadii.md),
+        border: Border.all(color: tokens.borderHairline),
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Expanded(
             child: RouteDetailMetricCell(
-              value: '${formatRouteKm(route.distanceKm)} km',
+              value: l10n.mapPinDistance(formatRouteKm(route.distanceKm)),
               label: l10n.exploreFocusCost(formatDurationCompact(focusSeconds)),
               tokens: tokens,
             ),
@@ -86,28 +88,16 @@ class RouteDetailMetricCell extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            value,
-            maxLines: 1,
-            style: AppTextStyles.mono(
-              size: 22,
-              weight: FontWeight.w600,
-              color: tokens.inkPrimary,
-            ),
-          ),
+        Text(
+          value,
+          textAlign: TextAlign.center,
+          style: AppTextStyles.numeric(size: 22, color: tokens.textPrimary),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: AppSpacing.s1),
         Text(
           label,
-          maxLines: 2,
           textAlign: TextAlign.center,
-          style: AppTextStyles.sans(
-            size: 12,
-            height: 1.35,
-            color: tokens.inkSecondary,
-          ),
+          style: AppTextStyles.caption(color: tokens.textSecondary),
         ),
       ],
     );
@@ -141,23 +131,18 @@ class RouteDetailDifficultyMetric extends StatelessWidget {
                   child: RouteDetailSolidStar(
                     size: 12,
                     color: i < difficulty
-                        ? tokens.ctaBg
-                        : tokens.textMuted.withValues(alpha: 0.2),
+                        ? tokens.actionPrimary
+                        : tokens.borderControl.withValues(alpha: 0.4),
                   ),
                 ),
             ],
           ),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: AppSpacing.s1),
         Text(
           l10n.exploreDifficultyValue(_difficultyLabel(l10n, difficulty)),
-          maxLines: 2,
           textAlign: TextAlign.center,
-          style: AppTextStyles.sans(
-            size: 12,
-            height: 1.35,
-            color: tokens.inkSecondary,
-          ),
+          style: AppTextStyles.caption(color: tokens.textSecondary),
         ),
       ],
     );
@@ -171,7 +156,7 @@ class RouteDetailMetricDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(width: 1, height: 32, color: tokens.hairline);
+    return Container(width: 1, height: 32, color: tokens.borderHairline);
   }
 }
 
@@ -188,27 +173,35 @@ class RouteDetailSectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: <Widget>[
-        Container(
-          width: 3,
-          height: 14,
-          decoration: BoxDecoration(
-            color: tokens.ctaBg,
-            borderRadius: BorderRadius.circular(2),
+    return Semantics(
+      header: true,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Container(
+              width: 3,
+              height: 14,
+              decoration: BoxDecoration(
+                color: tokens.actionPrimary,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
           ),
-        ),
-        const SizedBox(width: 8),
-        Text(
-          title,
-          style: AppTextStyles.sans(
-            size: 15,
-            weight: FontWeight.w600,
-            letterSpacing: 0.2,
-            color: tokens.inkPrimary,
+          const SizedBox(width: AppSpacing.s2),
+          Expanded(
+            child: Text(
+              title,
+              style: AppTextStyles.title(
+                size: 18,
+                letterSpacing: 0.2,
+                color: tokens.textPrimary,
+              ),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

@@ -313,6 +313,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exploreFilter => 'Filters';
 
   @override
+  String exploreRouteRowSemantics(String name, String region, String distance) {
+    return 'View route $name, $region, $distance';
+  }
+
+  @override
   String exploreFilterWithCount(int count) {
     return 'Filters ($count)';
   }
@@ -320,6 +325,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get exploreNoResults =>
       'No routes match. Try adjusting your filters or search.';
+
+  @override
+  String get exploreEmptyTitle => 'No routes found';
+
+  @override
+  String get exploreEmptyAction => 'Clear search and filters';
 
   @override
   String get exploreFilterTitle => 'Filters & legend';
@@ -379,6 +390,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get exploreRouteNotFoundTitle => 'This route isn\'t available';
+
+  @override
   String exploreRouteNotFound(String routeId) {
     return 'Route not found: $routeId';
   }
@@ -417,7 +431,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String exploreGainAndMax(int max) {
-    return 'Total ascent · max $max m';
+    return 'Total ascent · max $max m';
   }
 
   @override

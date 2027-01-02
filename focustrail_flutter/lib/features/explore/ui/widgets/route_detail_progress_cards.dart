@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart' hide Route;
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_progress.dart';
 import '../../../../domain/models/enums.dart';
@@ -31,66 +32,77 @@ class RouteDetailAchievementCard extends StatelessWidget {
         : DateTime.tryParse(trek.finishedAt!);
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.s4),
       decoration: BoxDecoration(
-        color: tokens.bgSurface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: tokens.hairline),
+        color: tokens.surfaceDefault,
+        borderRadius: BorderRadius.circular(AppRadii.md),
+        border: Border.all(color: tokens.borderHairline),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               KubaiLineIcon(
                 KubaiLineIcons.circleCheck,
-                size: 16,
-                color: tokens.ctaBg,
+                size: 18,
+                color: tokens.actionPrimary,
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: AppSpacing.s2),
               Expanded(
                 child: Text(
                   finishedAt != null
                       ? l10n.exploreFinishedOn(finishedAt)
                       : l10n.exploreFinished,
-                  style: AppTextStyles.sans(
+                  style: AppTextStyles.label(
                     size: 14,
-                    weight: FontWeight.w600,
-                    color: tokens.inkPrimary,
+                    color: tokens.textPrimary,
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.s3),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: <Widget>[
-              Text(
-                formatDurationCompact(trek.focusSecondsTotal),
-                style: AppTextStyles.mono(
-                  size: 20,
-                  weight: FontWeight.w600,
-                  color: tokens.inkPrimary,
+              Expanded(
+                child: Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.end,
+                  spacing: AppSpacing.s2,
+                  runSpacing: AppSpacing.s1,
+                  children: <Widget>[
+                    Text(
+                      formatDurationCompact(trek.focusSecondsTotal),
+                      style: AppTextStyles.numeric(
+                        size: 22,
+                        weight: FontWeight.w800,
+                        color: tokens.textPrimary,
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 2),
+                      child: Text(
+                        l10n.exploreFocusTotalLabel,
+                        style: AppTextStyles.caption(
+                          color: tokens.textSecondary,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(width: 8),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 2),
-                child: Text(
-                  l10n.exploreFocusTotalLabel,
-                  style: AppTextStyles.sans(
-                    size: 12,
-                    color: tokens.inkSecondary,
-                  ),
-                ),
-              ),
-              const Spacer(),
+              const SizedBox(width: AppSpacing.s2),
               Padding(
                 padding: const EdgeInsets.only(bottom: 2),
                 child: Text(
                   formatDistance(trek.walkedMeters),
-                  style: AppTextStyles.mono(size: 12, color: tokens.textMuted),
+                  style: AppTextStyles.numeric(
+                    size: 12,
+                    weight: FontWeight.w600,
+                    color: tokens.textMuted,
+                  ),
                 ),
               ),
             ],
@@ -138,38 +150,43 @@ class RouteDetailProgressCard extends StatelessWidget {
           );
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.s4),
       decoration: BoxDecoration(
-        color: tokens.bgSurface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: tokens.hairline),
+        color: tokens.surfaceDefault,
+        borderRadius: BorderRadius.circular(AppRadii.md),
+        border: Border.all(color: tokens.borderHairline),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text(
-                l10n.exploreYourJourney,
-                style: AppTextStyles.sans(
-                  size: 14,
-                  weight: FontWeight.w600,
-                  color: tokens.inkPrimary,
+              Expanded(
+                child: Text(
+                  l10n.exploreYourJourney,
+                  style: AppTextStyles.label(
+                    size: 14,
+                    color: tokens.textPrimary,
+                  ),
                 ),
               ),
-              const Spacer(),
-              Text(
-                '${formatDistance(walkedMeters)} '
-                '(${progressPct.toStringAsFixed(1)}%)',
-                style: AppTextStyles.mono(
-                  size: 12,
-                  weight: FontWeight.w600,
-                  color: tokens.inkPrimary,
+              const SizedBox(width: AppSpacing.s2),
+              Flexible(
+                child: Text(
+                  '${formatDistance(walkedMeters)} '
+                  '(${progressPct.toStringAsFixed(1)}%)',
+                  textAlign: TextAlign.end,
+                  style: AppTextStyles.numeric(
+                    size: 12,
+                    weight: FontWeight.w600,
+                    color: tokens.textPrimary,
+                  ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSpacing.s3),
           AppProgress(
             value: progressPct / 100,
             height: 4,
@@ -178,40 +195,46 @@ class RouteDetailProgressCard extends StatelessWidget {
             ),
           ),
           if (nextLine != null) ...<Widget>[
-            const SizedBox(height: 10),
+            const SizedBox(height: AppSpacing.s3),
             Text(
               nextLine,
-              style: AppTextStyles.sans(
-                size: 14,
-                weight: FontWeight.w500,
-                color: tokens.inkPrimary,
-              ),
+              style: AppTextStyles.label(size: 14, color: tokens.textPrimary),
             ),
           ],
-          const SizedBox(height: 8),
-          Row(
+          const SizedBox(height: AppSpacing.s2),
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            spacing: AppSpacing.s2,
+            runSpacing: AppSpacing.s1,
             children: <Widget>[
               Text(
                 l10n.exploreRemainingDistance(
                   formatDistance(route.totalMeters - walkedMeters),
                 ),
-                style: AppTextStyles.mono(size: 12, color: tokens.inkSecondary),
+                style: AppTextStyles.numeric(
+                  size: 12,
+                  weight: FontWeight.w500,
+                  color: tokens.textSecondary,
+                ),
               ),
-              const Spacer(),
               Text(
                 l10n.exploreTotalDistance(route.distanceKm.toStringAsFixed(2)),
-                style: AppTextStyles.mono(size: 12, color: tokens.textMuted),
+                style: AppTextStyles.numeric(
+                  size: 12,
+                  weight: FontWeight.w500,
+                  color: tokens.textMuted,
+                ),
               ),
             ],
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppSpacing.s2),
           Text(
             l10n.exploreSessionStats(
               formatDurationCompact(trek.focusSecondsTotal),
               trek.distractionCount,
               trek.abandonCount,
             ),
-            style: AppTextStyles.mono(size: 12, color: tokens.inkSecondary),
+            style: AppTextStyles.caption(color: tokens.textSecondary),
           ),
         ],
       ),

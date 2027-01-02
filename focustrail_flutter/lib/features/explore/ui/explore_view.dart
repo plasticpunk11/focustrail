@@ -91,20 +91,24 @@ class _ExploreViewState extends ConsumerState<ExploreView> {
 
     if (catalog == null) {
       return ColoredBox(
-        color: tokens.bgCanvas,
+        color: tokens.surfaceCanvas,
         child: SafeArea(
           bottom: false,
           child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                AppSpinner(size: 22, color: tokens.textMuted),
-                const SizedBox(height: 12),
-                Text(
-                  AppLocalizations.of(context).exploreLoadingRoutes,
-                  style: AppTextStyles.sans(size: 12, color: tokens.textMuted),
-                ),
-              ],
+            child: Semantics(
+              label: AppLocalizations.of(context).commonLoading,
+              liveRegion: true,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  AppSpinner(size: 22, color: tokens.textMuted),
+                  const SizedBox(height: 12),
+                  Text(
+                    AppLocalizations.of(context).exploreLoadingRoutes,
+                    style: AppTextStyles.caption(color: tokens.textMuted),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -135,7 +139,7 @@ class _ExploreViewState extends ConsumerState<ExploreView> {
     final double safeBottom = MediaQuery.paddingOf(context).bottom;
 
     return ColoredBox(
-      color: tokens.bgCanvas,
+      color: tokens.surfaceCanvas,
       child: SafeArea(
         bottom: false,
         child: LayoutBuilder(

@@ -116,11 +116,15 @@
     "placeholders": {"count": {"type": "int"}}
   },
   "exploreFilter": "筛选",
+  "exploreRouteRowSemantics": "查看路线 {name}，{region}，{distance}",
+  "@exploreRouteRowSemantics": {"placeholders": {"name": {"type": "String"}, "region": {"type": "String"}, "distance": {"type": "String"}}},
   "exploreFilterWithCount": "筛选 ({count})",
   "@exploreFilterWithCount": {
     "placeholders": {"count": {"type": "int"}}
   },
   "exploreNoResults": "没有符合条件的路线，试试调整筛选或搜索词。",
+  "exploreEmptyTitle": "没有找到路线",
+  "exploreEmptyAction": "清除搜索与筛选",
   "exploreFilterTitle": "筛选与图例",
   "exploreRegion": "地区",
   "exploreRegionAll": "全部地区",
@@ -140,6 +144,7 @@
   "@exploreViewRoutesCount": {
     "placeholders": {"count": {"type": "int"}}
   },
+  "exploreRouteNotFoundTitle": "这条路线暂时不可用",
   "exploreRouteNotFound": "未找到路线 {routeId}",
   "@exploreRouteNotFound": {"placeholders": {"routeId": {"type": "String"}}},
   "explorePaceMain": "专注 1 分钟，前进 {meters} 米",
@@ -154,7 +159,7 @@
   "@exploreCoverCredit": {"placeholders": {"credit": {"type": "String"}}},
   "exploreFocusCost": "需专注 {duration}",
   "@exploreFocusCost": {"placeholders": {"duration": {"type": "String"}}},
-  "exploreGainAndMax": "累计爬升 · 最高 {max} m",
+  "exploreGainAndMax": "累计爬升 · 最高 {max} m",
   "@exploreGainAndMax": {"placeholders": {"max": {"type": "int"}}},
   "exploreDifficultySemantics": "难度 {difficulty} / 5",
   "@exploreDifficultySemantics": {"placeholders": {"difficulty": {"type": "int"}}},

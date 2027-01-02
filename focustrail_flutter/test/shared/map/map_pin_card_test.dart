@@ -93,4 +93,26 @@ void main() {
     );
     expect(opacity.opacity, closeTo(0.26, 1e-9));
   });
+
+  testWidgets('B9 200% 字号：不钳制缩放、上下排布且不溢出', (WidgetTester tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpWidget(
+      _host(
+        const MapPinCard(
+          label: 'Mont Blanc',
+          meta: '12 km',
+          imageAsset: 'assets/images/__missing__.png',
+          semanticsLabel: '查看 Mont Blanc 的 1 条徒步路线',
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    final Text label = tester.widget<Text>(find.text('Mont Blanc'));
+    expect(label.style?.fontSize, greaterThanOrEqualTo(11));
+    final Size card = tester.getSize(find.byType(MapPinCard));
+    expect(card.width, greaterThan(104));
+    expect(card.height, greaterThan(90));
+  });
 }

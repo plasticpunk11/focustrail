@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart' hide Route;
 
+import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/widgets/inverted_image.dart';
 import '../../../../domain/models/route.dart';
 
@@ -19,6 +20,7 @@ class RouteDetailCoverPhoto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
     return ClipRect(
       child: AnimatedBuilder(
         animation: scale,
@@ -46,8 +48,8 @@ class RouteDetailCoverPhoto extends StatelessWidget {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: <Color>[
-                      const Color(0xFF000000).withValues(alpha: 0.35),
-                      const Color(0x00000000),
+                      tokens.photoScrim.withValues(alpha: 0.35),
+                      tokens.photoScrim.withValues(alpha: 0),
                     ],
                   ),
                 ),

@@ -150,6 +150,11 @@ abstract final class StorybookMapPalette {
 
   // 交互强调（选中/hover）
   static const Color accent = Color(0xFFFBBF24);
+
+  // Pin 卡照片加载失败时的兜底渐变（与参考 DestinationPinCard 一致）
+  static const Color pinFallbackTop = Color(0xFF83C8DC);
+  static const Color pinFallbackMid = Color(0xFF84C561);
+  static const Color pinFallbackBottom = Color(0xFFEBE3BA);
 }
 
 /// 地图内浮层表面 token：按「浮层所在背景」选择，而不是跟随 App 主题。

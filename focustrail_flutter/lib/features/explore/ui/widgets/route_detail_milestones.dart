@@ -3,6 +3,7 @@ import 'package:focustrail_flutter/core/widgets/app_icon.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/text_styles.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../domain/models/enums.dart';
@@ -44,9 +45,9 @@ class RouteDetailMilestoneTimeline extends StatelessWidget {
     }
     return Container(
       decoration: BoxDecoration(
-        color: tokens.bgSurface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: tokens.hairline),
+        color: tokens.surfaceDefault,
+        borderRadius: BorderRadius.circular(AppRadii.md),
+        border: Border.all(color: tokens.borderHairline),
       ),
       clipBehavior: Clip.antiAlias,
       child: Stack(
@@ -55,7 +56,7 @@ class RouteDetailMilestoneTimeline extends StatelessWidget {
             left: 27,
             top: 30,
             bottom: 30,
-            child: Container(width: 1, color: tokens.hairline),
+            child: Container(width: 1, color: tokens.borderHairline),
           ),
           Column(
             children: <Widget>[
@@ -114,7 +115,7 @@ class RouteDetailMilestoneRow extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final String distanceLabel = milestone.km <= 0
         ? l10n.exploreMilestoneStart
-        : '${milestone.km.toStringAsFixed(1)} km';
+        : l10n.mapPinDistance(milestone.km.toStringAsFixed(1));
     final String? badge = isNext
         ? (milestone.isFinish
               ? l10n.exploreMilestoneFinish
@@ -128,9 +129,12 @@ class RouteDetailMilestoneRow extends StatelessWidget {
       ),
       excludeChildSemantics: true,
       pressedScale: 1,
-      pressedColor: tokens.bgElevated.withValues(alpha: 0.6),
+      pressedColor: tokens.statePressed,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: AppSpacing.s3,
+        ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
@@ -143,14 +147,16 @@ class RouteDetailMilestoneRow extends StatelessWidget {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: reached
-                        ? tokens.ctaBg
+                        ? tokens.actionPrimary
                         : (isNext
-                              ? tokens.ctaBg.withValues(alpha: 0.12)
-                              : tokens.bgSurface),
+                              ? tokens.actionPrimary.withValues(alpha: 0.12)
+                              : tokens.surfaceDefault),
                     border: Border.all(
                       color: reached
-                          ? const Color(0x00000000)
-                          : (isNext ? tokens.ctaBg : tokens.hairline),
+                          ? tokens.actionPrimary.withValues(alpha: 0)
+                          : (isNext
+                                ? tokens.actionPrimary
+                                : tokens.borderHairline),
                       width: isNext ? 1.6 : 1,
                     ),
                   ),
@@ -160,43 +166,45 @@ class RouteDetailMilestoneRow extends StatelessWidget {
                         : _milestoneIcon(milestone),
                     size: reached ? 12 : 11,
                     color: reached
-                        ? tokens.ctaInk
-                        : (isNext ? tokens.inkPrimary : tokens.textMuted),
+                        ? tokens.actionPrimaryInk
+                        : (isNext ? tokens.textPrimary : tokens.textMuted),
                   ),
                 ),
               ),
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: AppSpacing.s3),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Expanded(
                         child: Text(
                           milestone.name,
-                          maxLines: 2,
+                          maxLines: 3,
                           overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.sans(
+                          style: AppTextStyles.label(
                             size: 14,
-                            weight: FontWeight.w500,
-                            color: tokens.inkPrimary,
+                            color: tokens.textPrimary,
                           ),
                         ),
                       ),
+                      const SizedBox(width: AppSpacing.s2),
                       Text(
                         distanceLabel,
-                        style: AppTextStyles.mono(
+                        style: AppTextStyles.numeric(
                           size: 12,
+                          weight: FontWeight.w500,
                           color: tokens.textMuted,
                         ),
                       ),
-                      const SizedBox(width: 4),
+                      const SizedBox(width: AppSpacing.s1),
                       // P0：行内「可定位」affordance，替代「点节点定位」黑话。
                       AppIcon(
                         const KubaiDuotoneIcon(KubaiDuotoneIcons.mapPin),
-                        size: 12,
+                        size: 14,
                         color: tokens.textMuted,
                       ),
                     ],
@@ -214,42 +222,40 @@ class RouteDetailMilestoneRow extends StatelessWidget {
                           ),
                           decoration: BoxDecoration(
                             color: isNext && !reached
-                                ? tokens.ctaBg
-                                : tokens.bgElevated.withValues(alpha: 0.6),
-                            borderRadius: BorderRadius.circular(999),
+                                ? tokens.actionPrimary
+                                : tokens.surfaceRaised,
+                            borderRadius: BorderRadius.circular(AppRadii.pill),
                           ),
                           child: Text(
                             badge,
-                            style: AppTextStyles.sans(
-                              size: 11.5,
-                              weight: FontWeight.w600,
+                            style: AppTextStyles.badge(
                               color: isNext && !reached
-                                  ? tokens.ctaInk
+                                  ? tokens.actionPrimaryInk
                                   : tokens.textMuted,
                             ),
                           ),
                         ),
-                        const SizedBox(width: 6),
+                        const SizedBox(width: AppSpacing.s2),
                       ],
                       Expanded(
                         child: Text(
                           noteText,
-                          style: AppTextStyles.sans(
-                            size: 12.5,
+                          style: AppTextStyles.caption(
+                            color: tokens.textSecondary,
                             height: 1.55,
-                            color: tokens.inkSecondary,
                           ),
                         ),
                       ),
                     ],
                   ),
                   if (focusRemaining != null) ...<Widget>[
-                    const SizedBox(height: 4),
+                    const SizedBox(height: AppSpacing.s1),
                     Text(
                       focusRemaining!,
-                      style: AppTextStyles.mono(
-                        size: 11.5,
-                        color: tokens.inkSecondary,
+                      style: AppTextStyles.numeric(
+                        size: 12,
+                        weight: FontWeight.w500,
+                        color: tokens.textSecondary,
                       ),
                     ),
                   ],

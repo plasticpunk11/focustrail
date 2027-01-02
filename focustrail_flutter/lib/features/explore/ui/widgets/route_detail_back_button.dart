@@ -1,12 +1,13 @@
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:focustrail_flutter/core/widgets/app_icon.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/motion_tokens.dart';
+import '../../../../core/widgets/app_pressable.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 
-/// 返回按钮：圆形玻璃底（未收起时），焦点可达、Enter/Space 触发。
+/// 返回按钮：圆形表面（未收起时），焦点可达、Enter/Space 触发。
 class RouteDetailBackButton extends StatelessWidget {
   const RouteDetailBackButton({
     super.key,
@@ -21,39 +22,27 @@ class RouteDetailBackButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      label: AppLocalizations.of(context).commonBack,
-      child: Focus(
-        onKeyEvent: (FocusNode node, KeyEvent event) {
-          if (event is KeyDownEvent &&
-              (event.logicalKey == LogicalKeyboardKey.enter ||
-                  event.logicalKey == LogicalKeyboardKey.space)) {
-            onTap();
-            return KeyEventResult.handled;
-          }
-          return KeyEventResult.ignored;
-        },
-        child: GestureDetector(
-          onTap: onTap,
-          behavior: HitTestBehavior.opaque,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 160),
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: collapsed
-                  ? const Color(0x00000000)
-                  : tokens.bgCanvas.withValues(alpha: 0.8),
-              border: collapsed ? null : Border.all(color: tokens.hairline),
-            ),
-            child: AppIcon(
-              const KubaiLineIcon(KubaiLineIcons.chevronLeft),
-              size: 17,
-              color: tokens.inkPrimary,
-            ),
+    return AppPressable(
+      onTap: onTap,
+      semanticsLabel: AppLocalizations.of(context).commonBack,
+      excludeChildSemantics: true,
+      pressedScale: 0.96,
+      child: AnimatedContainer(
+        duration: MotionTokens.adaptive(context, MotionTokens.viewIn),
+        curve: MotionTokens.easeOutStrong,
+        width: 44,
+        height: 44,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: tokens.surfaceDefault.withValues(alpha: collapsed ? 0 : 0.8),
+          border: Border.all(
+            color: tokens.borderHairline.withValues(alpha: collapsed ? 0 : 1),
           ),
+        ),
+        child: AppIcon(
+          const KubaiLineIcon(KubaiLineIcons.chevronLeft),
+          size: 18,
+          color: tokens.textPrimary,
         ),
       ),
     );

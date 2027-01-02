@@ -5,7 +5,9 @@ import 'package:focustrail_flutter/core/widgets/app_icon.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/text_styles.dart';
+import '../../../../core/widgets/app_pressable.dart';
 import '../../../../domain/models/route.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../shared/map/style_registry.dart';
 
 /// 地图内联气泡：选中路线的最小信息（名称 / 地区·里程·难度），点击进详情。
@@ -30,93 +32,92 @@ class RouteBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final Color paper = surface.surface;
-    return Semantics(
-      button: true,
-      label: route.name,
-      child: GestureDetector(
-        key: Key('route-bubble-${route.id}'),
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: <Widget>[
-            Container(
-              padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
-              decoration: BoxDecoration(
-                color: paper,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: surface.hairline),
-                boxShadow: <BoxShadow>[
-                  BoxShadow(
-                    color: surface.shadow,
-                    blurRadius: 20,
-                    offset: const Offset(0, 6),
-                  ),
-                ],
-              ),
-              child: Row(
-                children: <Widget>[
-                  Expanded(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Text(
-                          route.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.editorial(
-                            size: 13,
-                            weight: FontWeight.w600,
-                            color: surface.ink,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          '${route.region} · '
-                          '${route.distanceKm.toStringAsFixed(1)} km · '
-                          '${'★' * route.difficulty}',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.mono(
-                            size: 10,
-                            color: surface.inkMuted,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  AppIcon(
-                    const KubaiLineIcon(KubaiLineIcons.chevronRight),
-                    size: 16,
-                    color: surface.inkMuted,
-                  ),
-                ],
-              ),
+    final String distance = l10n.mapPinDistance(
+      route.distanceKm.toStringAsFixed(1),
+    );
+    return AppPressable(
+      key: Key('route-bubble-${route.id}'),
+      onTap: onTap,
+      semanticsLabel: route.name,
+      excludeChildSemantics: true,
+      pressedScale: 0.98,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: <Widget>[
+          Container(
+            constraints: const BoxConstraints(minHeight: 48),
+            padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
+            decoration: BoxDecoration(
+              color: paper,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: surface.hairline),
+              boxShadow: <BoxShadow>[
+                BoxShadow(
+                  color: surface.shadow,
+                  blurRadius: 20,
+                  offset: const Offset(0, 6),
+                ),
+              ],
             ),
-            Positioned(
-              left: 0,
-              right: 0,
-              top: tailAbove ? -5 : null,
-              bottom: tailAbove ? null : -5,
-              child: Center(
-                child: Transform.rotate(
-                  angle: math.pi / 4,
-                  child: Container(
-                    width: 9,
-                    height: 9,
-                    decoration: BoxDecoration(
-                      color: paper,
-                      borderRadius: BorderRadius.circular(2),
-                    ),
+            child: Row(
+              children: <Widget>[
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        route.name,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.editorial(
+                          size: 15,
+                          weight: FontWeight.w600,
+                          color: surface.ink,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        '${route.region} · $distance · '
+                        '${'★' * route.difficulty}',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.caption(color: surface.inkMuted),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 4),
+                AppIcon(
+                  const KubaiLineIcon(KubaiLineIcons.chevronRight),
+                  size: 18,
+                  color: surface.inkMuted,
+                ),
+              ],
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            top: tailAbove ? -5 : null,
+            bottom: tailAbove ? null : -5,
+            child: Center(
+              child: Transform.rotate(
+                angle: math.pi / 4,
+                child: Container(
+                  width: 9,
+                  height: 9,
+                  decoration: BoxDecoration(
+                    color: paper,
+                    borderRadius: BorderRadius.circular(2),
                   ),
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
