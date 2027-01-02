@@ -682,6 +682,60 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  _stageTest('iOS 左边缘右滑返回：跟手、未达阈值回弹、超过阈值关闭', (WidgetTester tester) async {
+    final _StageHarnessState harness = await _pumpStage(tester);
+    const RouteDetailOverlay detail = RouteDetailOverlay(routeId: 'a');
+    harness.setLayers(<AppOverlay>[detail]);
+    await tester.pumpAndSettle();
+
+    final Finder edge = find.byKey(const ValueKey<String>('overlay-edge-back'));
+    expect(edge, findsOneWidget);
+
+    // 短距离拖动：进度跟手（转场随手指右移），松手未达阈值回弹。
+    final TestGesture shortDrag = await tester.startGesture(
+      const Offset(8, 400),
+    );
+    await shortDrag.moveBy(const Offset(40, 0));
+    await tester.pump();
+    final double draggedDx = _slideOf(
+      tester,
+      RouteDetailOverlay,
+    ).translation.dx;
+    expect(draggedDx, inExclusiveRange(0, 1));
+    await shortDrag.up();
+    await tester.pumpAndSettle();
+    expect(harness.dismissed, isNull);
+    expect(
+      _slideOf(tester, RouteDetailOverlay).translation.dx,
+      closeTo(0, 1e-6),
+    );
+
+    // 超过 1/3 行程：松手触发关闭（宿主关闭该层）。
+    final TestGesture longDrag = await tester.startGesture(
+      const Offset(8, 400),
+    );
+    await longDrag.moveBy(const Offset(200, 0));
+    await tester.pump();
+    expect(
+      _slideOf(tester, RouteDetailOverlay).translation.dx,
+      greaterThan(draggedDx),
+    );
+    await longDrag.up();
+    await tester.pump();
+    expect(harness.dismissed, same(detail));
+    expect(tester.takeException(), isNull);
+  });
+
+  _stageTest('Android 不启用 iOS 边缘右滑（交给系统返回键）', (WidgetTester tester) async {
+    final _StageHarnessState harness = await _pumpStage(tester);
+    harness.setLayers(<AppOverlay>[const RouteDetailOverlay(routeId: 'a')]);
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey<String>('overlay-edge-back')),
+      findsNothing,
+    );
+  }, platform: TargetPlatform.android);
+
   _stageTest('新层标 scopesRoute / namesRoute；关闭后焦点回到触发元素', (
     WidgetTester tester,
   ) async {

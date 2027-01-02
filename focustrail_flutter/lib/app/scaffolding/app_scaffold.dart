@@ -23,7 +23,7 @@ class AppScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
     return ColoredBox(
-      color: backgroundColor ?? tokens.bgCanvas,
+      color: backgroundColor ?? tokens.semantic.surfaceCanvas,
       child: Padding(
         padding: EdgeInsets.only(
           bottom: resizeToAvoidBottomInset

@@ -35,9 +35,10 @@ class FullscreenPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final sem = tokens.semantic;
 
     return ColoredBox(
-      color: backgroundColor ?? tokens.bgCanvas,
+      color: backgroundColor ?? sem.surfaceCanvas,
       child: SafeArea(
         bottom: false,
         child: Column(
@@ -67,7 +68,7 @@ class FullscreenPage extends StatelessWidget {
                           style: AppTextStyles.sans(
                             size: 16,
                             weight: FontWeight.w600,
-                            color: tokens.inkPrimary,
+                            color: sem.textPrimary,
                           ),
                         ),
                         if (subtitle != null)
@@ -77,7 +78,7 @@ class FullscreenPage extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: AppTextStyles.sans(
                               size: 11,
-                              color: tokens.textMuted,
+                              color: sem.textMuted,
                             ),
                           ),
                       ],

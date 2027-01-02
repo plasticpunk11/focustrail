@@ -152,7 +152,12 @@ void main() {
 
     expect(find.byType(FocusSessionView), findsOneWidget);
     final List<GlassSurface> glass = tester
-        .widgetList<GlassSurface>(find.byType(GlassSurface))
+        .widgetList<GlassSurface>(
+          find.descendant(
+            of: find.byType(FocusSessionView),
+            matching: find.byType(GlassSurface),
+          ),
+        )
         .toList();
     expect(glass, hasLength(2));
     expect(glass.map((GlassSurface g) => g.variant).toSet(), <GlassVariant>{

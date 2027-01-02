@@ -2,6 +2,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
 import '../core/theme/design_tokens.dart';
+import '../core/theme/layout.dart';
 import '../core/theme/motion_tokens.dart';
 import '../shared/overlay/overlay_controller.dart';
 import '../shared/overlay/overlay_motion.dart';
@@ -489,7 +490,8 @@ class _OverlayStageState extends State<OverlayStage>
                     i + 1 < _frames.length ? _frames[i + 1] : null,
                   ),
                   onDismiss:
-                      _frames[i].motion == OverlayMotion.panel &&
+                      (_frames[i].motion == OverlayMotion.panel ||
+                              _frames[i].motion == OverlayMotion.drill) &&
                           widget.onDismissOverlay != null
                       ? () => widget.onDismissOverlay!(_frames[i].overlay)
                       : null,
@@ -545,6 +547,18 @@ class _OverlayFrameView extends StatelessWidget {
             _buildTransition(context, child!),
       ),
     );
+    if (topLive &&
+        frame.motion == OverlayMotion.drill &&
+        enableEdgeSwipeBack &&
+        onDismiss != null) {
+      content = _EdgeSwipeBack(
+        controller: frame.controller,
+        directionSign: drillDirectionSign(textDirection),
+        stageWidth: stageWidth,
+        onDismiss: onDismiss!,
+        child: content,
+      );
+    }
     content = OverlayFrameScope(isTop: topLive, child: content);
     if (topLive && semanticLabel != null) {
       content = Semantics(
@@ -591,7 +605,7 @@ class _OverlayFrameView extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: <Widget>[
-              const ColoredBox(color: DesignTokens.scrim),
+              ColoredBox(color: context.tokens.semantic.surfaceScrim),
               child,
             ],
           ),
@@ -637,7 +651,9 @@ class _OverlayFrameView extends StatelessWidget {
                 onTap: onDismiss,
                 child: Opacity(
                   opacity: scrimOpacity,
-                  child: const ColoredBox(color: DesignTokens.scrim),
+                  child: ColoredBox(
+                    color: context.tokens.semantic.surfaceScrim,
+                  ),
                 ),
               ),
             ),
@@ -682,6 +698,98 @@ class _OverlayFrameView extends StatelessWidget {
         offset: Offset(style.translationFraction * stageWidth, 0),
         child: Opacity(opacity: style.opacity, child: body),
       ),
+    );
+  }
+}
+
+/// iOS 左边缘右滑返回：手势进度直接驱动该层转场控制器（跟手、可取消）。
+///
+/// 仅覆盖屏幕边缘 [AppSpacing.s6]（24dp）的窄条，不拦截页面内部横向手势；
+/// 松手超过 1/3 行程或速度 ≥700dp/s 触发关闭，否则弹回终态。
+class _EdgeSwipeBack extends StatefulWidget {
+  const _EdgeSwipeBack({
+    required this.controller,
+    required this.directionSign,
+    required this.stageWidth,
+    required this.onDismiss,
+    required this.child,
+  });
+
+  final AnimationController controller;
+  final double directionSign;
+  final double stageWidth;
+  final VoidCallback onDismiss;
+  final Widget child;
+
+  @override
+  State<_EdgeSwipeBack> createState() => _EdgeSwipeBackState();
+}
+
+class _EdgeSwipeBackState extends State<_EdgeSwipeBack> {
+  static const double _dismissProgress = 0.33;
+  static const double _dismissVelocity = 700;
+
+  double _startValue = 1;
+  double _travelled = 0;
+  bool _dragging = false;
+
+  void _handleStart(DragStartDetails details) {
+    _startValue = widget.controller.value;
+    _travelled = 0;
+    _dragging = true;
+  }
+
+  void _handleUpdate(DragUpdateDetails details) {
+    if (!_dragging || widget.stageWidth <= 0) return;
+    _travelled +=
+        (details.primaryDelta ?? 0) * widget.directionSign / widget.stageWidth;
+    final double next = (_startValue - _travelled).clamp(0.0, 1.0);
+    widget.controller.value = next;
+  }
+
+  void _handleEnd(DragEndDetails details) {
+    if (!_dragging) return;
+    _dragging = false;
+    final double progress = 1 - widget.controller.value;
+    final double velocity =
+        details.velocity.pixelsPerSecond.dx * widget.directionSign;
+    if (progress >= _dismissProgress || velocity >= _dismissVelocity) {
+      widget.onDismiss();
+    } else {
+      widget.controller.forward();
+    }
+  }
+
+  void _handleCancel() {
+    if (!_dragging) return;
+    _dragging = false;
+    widget.controller.forward();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bool fromLeft = widget.directionSign > 0;
+    return Stack(
+      fit: StackFit.expand,
+      children: <Widget>[
+        widget.child,
+        Positioned(
+          left: fromLeft ? 0 : null,
+          right: fromLeft ? null : 0,
+          top: 0,
+          bottom: 0,
+          width: AppSpacing.s6,
+          child: GestureDetector(
+            key: const ValueKey<String>('overlay-edge-back'),
+            behavior: HitTestBehavior.translucent,
+            onHorizontalDragStart: _handleStart,
+            onHorizontalDragUpdate: _handleUpdate,
+            onHorizontalDragEnd: _handleEnd,
+            onHorizontalDragCancel: _handleCancel,
+            child: const SizedBox.expand(),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -97,9 +97,9 @@ void main() {
       expect(bottomNavReveal(0.5), lessThan(1));
     });
 
-    test('图标不透明度随选中存在感与交互态变化', () {
-      expect(bottomNavIconOpacity(0), closeTo(0.64, 1e-9));
-      expect(bottomNavIconOpacity(0, interacting: true), closeTo(0.85, 1e-9));
+    test('图标不透明度随选中存在感与交互态变化（非激活 ≥0.80）', () {
+      expect(bottomNavIconOpacity(0), closeTo(0.80, 1e-9));
+      expect(bottomNavIconOpacity(0, interacting: true), closeTo(0.92, 1e-9));
       expect(bottomNavIconOpacity(1), closeTo(1, 1e-9));
       expect(bottomNavIconOpacity(1, interacting: true), closeTo(1, 1e-9));
     });

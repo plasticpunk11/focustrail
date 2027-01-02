@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:focustrail_flutter/core/navigation/app_tab.dart';
 import 'package:focustrail_flutter/core/theme/design_tokens.dart';
+import 'package:focustrail_flutter/core/theme/layout.dart';
 import 'package:focustrail_flutter/core/widgets/bottom_nav.dart';
 import 'package:focustrail_flutter/l10n/generated/app_localizations.dart';
 import 'package:kubai_icons/kubai_icons.dart';
@@ -296,10 +297,12 @@ void main() {
     await _pumpNav(tester, hidden: true);
 
     final IgnorePointer ignorePointer = tester.widget<IgnorePointer>(
-      find.descendant(
-        of: find.byType(BottomNav),
-        matching: find.byType(IgnorePointer),
-      ),
+      find
+          .ancestor(
+            of: find.byKey(const ValueKey<String>('nav-glass-tray')),
+            matching: find.byType(IgnorePointer),
+          )
+          .first,
     );
     expect(ignorePointer.ignoring, isTrue);
     expect(
@@ -335,8 +338,8 @@ void main() {
       final DesignTokens tokens = brightness == Brightness.dark
           ? DesignTokens.dark
           : DesignTokens.light;
-      expect(decoration.color, tokens.inkPrimary.withValues(alpha: 0.07));
-      expect(decoration.borderRadius, BorderRadius.circular(28));
+      expect(decoration.color, tokens.semantic.stateSelected);
+      expect(decoration.borderRadius, BorderRadius.circular(AppRadii.pill));
 
       // 胶囊是唯一的选中底：静止时必须精确盖住当前槽位。
       final Rect pillRect = tester.getRect(pillFinder);
@@ -350,7 +353,7 @@ void main() {
       expect(activeIcon.icon, AppTab.home.icon);
       expect(activeIcon.size, 24);
       expect(activeIcon.strokeWidth, 2.25);
-      expect(activeIcon.color, const Color(0xFF0B0B0C));
+      expect(activeIcon.color, tokens.semantic.textPrimary);
 
       final KubaiLineIcon inactiveIcon = tester.widget<KubaiLineIcon>(
         _iconKey(AppTab.explore.id),

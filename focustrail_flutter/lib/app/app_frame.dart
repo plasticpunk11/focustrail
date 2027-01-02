@@ -14,9 +14,10 @@ class AppFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DesignTokens tokens = context.tokens;
+    final sem = tokens.semantic;
 
     return ColoredBox(
-      color: tokens.bgCanvas,
+      color: sem.surfaceCanvas,
       child: LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {
           final bool wide = constraints.maxWidth > kAppMaxWidth;
@@ -30,8 +31,8 @@ class AppFrame extends StatelessWidget {
                 decoration: BoxDecoration(
                   border: wide
                       ? Border(
-                          left: BorderSide(color: tokens.hairline),
-                          right: BorderSide(color: tokens.hairline),
+                          left: BorderSide(color: sem.borderHairline),
+                          right: BorderSide(color: sem.borderHairline),
                         )
                       : null,
                 ),

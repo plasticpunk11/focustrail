@@ -5,9 +5,11 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart' as mui;
 import 'package:shadcn_ui/shadcn_ui.dart';
 
+import '../core/feedback/toast.dart';
 import '../core/l10n/app_locale.dart';
 import '../core/l10n/app_locale_pref.dart';
 import '../core/theme/design_tokens.dart';
+import '../core/theme/glass_tokens.dart';
 import '../core/theme/text_styles.dart';
 import '../data/providers.dart';
 import '../domain/models/enums.dart';
@@ -27,6 +29,16 @@ final Provider<AppThemeMode> appThemeModeProvider = Provider<AppThemeMode>((
   return settings?.theme ?? AppThemeMode.light;
 });
 
+/// 根级「减弱透明度」信号（B6 挂到根；B16 接设置页开关）。
+///
+/// 为 true 时所有 [GlassSurface] 走 `solid` 回退（`surface.default`）。
+final Provider<bool> reduceTransparencyProvider = Provider<bool>(
+  (ref) => false,
+);
+
+/// 根级低端机 / 低性能回退信号（B6 挂到根；B21/B23 实测后按设备或页面降级）。
+final Provider<bool> lowEndDeviceProvider = Provider<bool>((ref) => false);
+
 class FocusTrailApp extends ConsumerWidget {
   const FocusTrailApp({super.key});
 
@@ -36,6 +48,8 @@ class FocusTrailApp extends ConsumerWidget {
     final GoRouter router = ref.watch(routerProvider);
     final AppLocalePref localePref =
         ref.watch(settingsProvider).valueOrNull?.locale ?? AppLocalePref.system;
+    final bool reduceTransparency = ref.watch(reduceTransparencyProvider);
+    final bool lowEndDevice = ref.watch(lowEndDeviceProvider);
 
     // P2 根集成：ShadApp.router 共享现有 GoRouter routerConfig。
     //
@@ -85,9 +99,15 @@ class FocusTrailApp extends ConsumerWidget {
           tokens: mode == AppThemeMode.dark
               ? DesignTokens.dark
               : DesignTokens.light,
-          child: NotificationBootstrap(
-            child: JournalFeedbackHost(
-              child: AppFrame(child: child ?? const SizedBox.shrink()),
+          child: GlassQualityScope(
+            reduceTransparency: reduceTransparency,
+            lowEndDevice: lowEndDevice,
+            child: NotificationBootstrap(
+              child: JournalFeedbackHost(
+                child: AppToastHost(
+                  child: AppFrame(child: child ?? const SizedBox.shrink()),
+                ),
+              ),
             ),
           ),
         );

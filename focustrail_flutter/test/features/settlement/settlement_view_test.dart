@@ -59,7 +59,7 @@ void main() {
       findsOneWidget,
     );
 
-    // 同一文案连点只保留一条；Toast 挂在根级 Sonner，关闭覆盖层后仍可见。
+    // 同一文案连点只保留一条；Toast 挂在根级 AppToastHost，关闭覆盖层后仍可见。
     final BuildContext context = tester.element(find.byType(SettlementView));
     showAppToast(context, message: '结算提示已出现');
     showAppToast(context, message: '结算提示已出现');
@@ -71,7 +71,7 @@ void main() {
     expect(find.byType(SettlementView), findsNothing);
     expect(find.text('结算提示已出现'), findsOneWidget);
 
-    // 清理 ShadToast 自动隐藏计时器，避免测试结束时有挂起 Timer。
+    // 清理 Toast 自动隐藏计时器，避免测试结束时有挂起 Timer。
     await tester.pump(const Duration(seconds: 6));
     await tester.pumpAndSettle();
   });

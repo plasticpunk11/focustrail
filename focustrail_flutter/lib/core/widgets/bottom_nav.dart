@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:kubai_icons/kubai_icons.dart';
@@ -7,27 +5,24 @@ import 'package:kubai_icons/kubai_icons.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../navigation/app_tab.dart';
 import '../theme/design_tokens.dart';
+import '../theme/glass_tokens.dart';
+import '../theme/layout.dart';
 import '../theme/motion_tokens.dart';
 import '../theme/text_styles.dart';
 import 'bottom_nav_math.dart';
+import 'glass_surface.dart';
 
-/// 底部导航：白色胶囊玻璃托盘承托五个 Tab。
+/// 底部导航：玻璃托盘承托五个 Tab（`docs/design.md` §3.5 / §3.6）。
 ///
-/// 视觉与 design-demo 的 `.bottomnav` / `.navitem` 对齐（玻璃托盘、选中项
-/// 1.4 倍权重加宽、展开文字），但动效按「一个手势」重写：
-/// - 整栏只由一个 [AnimationController] 驱动，胶囊、槽位宽度、文字揭示共用
-///   同一条时间线，读数来自同一次插值 —— 不会再出现三条动画互相追赶；
-/// - 选中底色不再是每个 Tab 各自淡入，而是**一个胶囊**从旧槽滑到新槽
-///   （一个元素在移动，而不是两个背景互相交叉淡入）；
-/// - 槽位宽度按权重连续插值（1.0 → 1.4），不再量化成 10 档；
-/// - 文字用裁剪揭示，布局不重排；透明度只负责收尾。
-///
-/// 选中项的 flex 比例仍是 1.4（对齐 design-demo `flex-grow:1.4`），
-/// 只是把"跳档"换成了亚像素连续值。
-///
-/// 图标统一为 Kubai Line（纯线）：未选中 2.0 线宽，选中 2.25 线宽；选中项在
-/// 图标下方叠加一枚 4dp 墨点，随选中存在感淡入淡出。托盘、选中胶囊、文字揭示
-/// 与动效时间线保持不变。
+/// - 托盘统一走共享 [GlassSurface]（`glass.regular`）：light / dark 两套 token
+///   派生填充、描边与高光，`solid` 回退自动切 `surface.default`；暗色不再复用
+///   浅色玻璃（关闭 B0 V1），模糊 sigma / 回退由 `GlassTokens` 统一（V7 / M5）。
+/// - 动效按「一个手势」驱动：整栏只由一个 [AnimationController] 驱动胶囊、
+///   槽位宽度与文字揭示；选中底色是**一个胶囊**从旧槽滑到新槽，可中途重定向。
+/// - 图标 Kubai Line 2.0 / 2.25 + 选中墨点；图标 pop 走 `MotionTokens.iconPop`
+///   与 `easeSpring`；文字 `text.primary`，非激活图标 ≥0.80 不透明度。
+/// - 角标 11px `overlay.badge` / `action.destructiveInk`，数量并入 Tab 语义标签；
+///   标签文本缩放按例外 E6 上限 1.3×。
 class BottomNav extends StatelessWidget {
   const BottomNav({
     super.key,
@@ -41,20 +36,17 @@ class BottomNav extends StatelessWidget {
   final ValueChanged<int> onSelect;
   final int journalClaimableCount;
 
-  /// 探索页拖动地图 / 搜索面板展开时让位（不可见且不可点击）。
+  /// 探索页拖动地图 / 搜索面板展开 / 全屏课表时让位（不可见、不可点击、不可聚焦）。
   final bool hidden;
 
   static const double _barHeight = 70;
   static const double _barInset = 14;
   static const double _barPaddingH = 7;
   static const double _itemHeight = 56;
-  static const double _barRadius = 35;
-  static const double _itemRadius = 28;
   static const double _iconSize = 24;
   static const double _labelMaxWidth = 80;
   static const double _itemPaddingH = 6;
-
-  static const Color _ink = Color(0xFF0B0B0C);
+  static const double _maxLabelTextScale = 1.3;
 
   /// BottomNav 实际占位：70dp 托盘 + 底部安全区（至少 16dp）。
   static double reservedHeight(BuildContext context) =>
@@ -70,25 +62,34 @@ class BottomNav extends StatelessWidget {
     return SafeArea(
       top: false,
       minimum: const EdgeInsets.only(bottom: 16),
-      child: AnimatedSlide(
-        offset: hidden ? const Offset(0, 1.3) : Offset.zero,
-        duration: reduceMotion ? Duration.zero : MotionTokens.chrome,
-        curve: MotionTokens.easeOutStrong,
-        child: AnimatedOpacity(
-          opacity: hidden ? 0 : 1,
-          duration: reduceMotion ? Duration.zero : MotionTokens.chrome,
-          curve: MotionTokens.easeOutStrong,
-          child: IgnorePointer(
-            ignoring: hidden,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: _barInset),
-              child: SizedBox(
-                height: _barHeight,
-                child: _GlassTray(
-                  currentIndex: currentIndex,
-                  onSelect: onSelect,
-                  reduceMotion: reduceMotion,
-                  journalClaimableCount: journalClaimableCount,
+      child: ExcludeFocus(
+        excluding: hidden,
+        child: ExcludeSemantics(
+          excluding: hidden,
+          child: AnimatedSlide(
+            offset: hidden ? const Offset(0, 1.3) : Offset.zero,
+            duration: reduceMotion ? Duration.zero : MotionTokens.chrome,
+            curve: MotionTokens.easeOutStrong,
+            child: AnimatedOpacity(
+              opacity: hidden ? 0 : 1,
+              duration: reduceMotion ? Duration.zero : MotionTokens.chrome,
+              curve: MotionTokens.easeOutStrong,
+              child: IgnorePointer(
+                ignoring: hidden,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: _barInset),
+                  child: SizedBox(
+                    height: _barHeight,
+                    child: MediaQuery.withClampedTextScaling(
+                      maxScaleFactor: _maxLabelTextScale,
+                      child: _GlassTray(
+                        currentIndex: currentIndex,
+                        onSelect: onSelect,
+                        reduceMotion: reduceMotion,
+                        journalClaimableCount: journalClaimableCount,
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -114,63 +115,22 @@ class _GlassTray extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(BottomNav._barRadius),
-        boxShadow: const <BoxShadow>[
-          BoxShadow(
-            color: Color(0x1C000000),
-            blurRadius: 34,
-            offset: Offset(0, 12),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(BottomNav._barRadius),
-        child: BackdropFilter(
-          filter: ui.ImageFilter.blur(sigmaX: 28, sigmaY: 28),
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(BottomNav._barRadius),
-              color: const Color(0xBDFFFFFF),
-              border: Border.all(color: const Color(0x0F000000)),
-            ),
-            child: Stack(
-              alignment: Alignment.center,
-              children: <Widget>[
-                Positioned(
-                  top: 0,
-                  left: BottomNav._barRadius,
-                  right: BottomNav._barRadius,
-                  child: Container(
-                    height: 1,
-                    decoration: const BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: <Color>[
-                          Color(0x00FFFFFF),
-                          Color(0xB3FFFFFF),
-                          Color(0x00FFFFFF),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: BottomNav._barPaddingH,
-                    vertical:
-                        (BottomNav._barHeight - BottomNav._itemHeight) / 2,
-                  ),
-                  child: _NavBar(
-                    currentIndex: currentIndex,
-                    onSelect: onSelect,
-                    reduceMotion: reduceMotion,
-                    journalClaimableCount: journalClaimableCount,
-                  ),
-                ),
-              ],
-            ),
-          ),
+    final BorderRadius radius = BorderRadius.circular(AppRadii.pill);
+    return GlassSurface(
+      key: const ValueKey<String>('nav-glass-tray'),
+      variant: GlassVariant.regular,
+      borderRadius: radius,
+      showShadow: true,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: BottomNav._barPaddingH,
+          vertical: (BottomNav._barHeight - BottomNav._itemHeight) / 2,
+        ),
+        child: _NavBar(
+          currentIndex: currentIndex,
+          onSelect: onSelect,
+          reduceMotion: reduceMotion,
+          journalClaimableCount: journalClaimableCount,
         ),
       ),
     );
@@ -178,7 +138,7 @@ class _GlassTray extends StatelessWidget {
 }
 
 /// 五等分（选中项 1.4 倍）的托盘内容：一条时间线同时决定槽位宽度、选中胶囊
-/// 的位置和文字的揭示进度。
+/// 的位置和文字的揭示进度；图标 pop 另走 280ms `easeSpring` 时间线。
 class _NavBar extends StatefulWidget {
   const _NavBar({
     required this.currentIndex,
@@ -196,8 +156,9 @@ class _NavBar extends StatefulWidget {
   State<_NavBar> createState() => _NavBarState();
 }
 
-class _NavBarState extends State<_NavBar> with SingleTickerProviderStateMixin {
+class _NavBarState extends State<_NavBar> with TickerProviderStateMixin {
   late final AnimationController _controller;
+  late final AnimationController _popController;
 
   /// 连续的"选中位置"（Tab 索引的小数值）。用小数而不是整数 from/to，
   /// 是为了让中途再次点击时能从**当前视觉位置**继续，而不是先跳回上一个
@@ -219,6 +180,11 @@ class _NavBarState extends State<_NavBar> with SingleTickerProviderStateMixin {
       duration: MotionTokens.capsule,
       value: 1,
     );
+    _popController = AnimationController(
+      vsync: this,
+      duration: MotionTokens.iconPop,
+      value: 1,
+    );
   }
 
   @override
@@ -228,6 +194,7 @@ class _NavBarState extends State<_NavBar> with SingleTickerProviderStateMixin {
       if (widget.reduceMotion) {
         // 中途开启"减弱动效"：不等当前动画跑完，直接落到终态。
         _controller.value = 1;
+        _popController.value = 1;
       }
       return;
     }
@@ -238,26 +205,30 @@ class _NavBarState extends State<_NavBar> with SingleTickerProviderStateMixin {
     _posTo = widget.currentIndex.toDouble();
     if (widget.reduceMotion) {
       _controller.value = 1;
+      _popController.value = 1;
     } else {
       _controller.forward(from: 0);
+      _popController.forward(from: 0);
     }
   }
 
   @override
   void dispose() {
     _controller.dispose();
+    _popController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final DesignTokens tokens = context.tokens;
-
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         final double available = constraints.maxWidth;
         return AnimatedBuilder(
-          animation: _controller,
+          animation: Listenable.merge(<Listenable>[
+            _controller,
+            _popController,
+          ]),
           builder: (BuildContext context, Widget? _) {
             // 曲线只在这里取一次，槽位宽、胶囊、文字全部读同一个位置。
             final double pos = _posAt(_controller.value);
@@ -270,6 +241,10 @@ class _NavBarState extends State<_NavBar> with SingleTickerProviderStateMixin {
             final List<double> widths = metrics.widths;
             final double pillLeft = metrics.pillLeft;
             final double pillWidth = metrics.pillWidth;
+            final double popCurve = widget.reduceMotion
+                ? 1
+                : MotionTokens.easeSpring.transform(_popController.value);
+            final int popTarget = _posTo.round();
 
             return Stack(
               clipBehavior: Clip.none,
@@ -282,10 +257,8 @@ class _NavBarState extends State<_NavBar> with SingleTickerProviderStateMixin {
                   height: BottomNav._itemHeight,
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(
-                        BottomNav._itemRadius,
-                      ),
-                      color: tokens.inkPrimary.withValues(alpha: 0.07),
+                      borderRadius: BorderRadius.circular(AppRadii.pill),
+                      color: context.tokens.semantic.stateSelected,
                     ),
                   ),
                 ),
@@ -298,7 +271,7 @@ class _NavBarState extends State<_NavBar> with SingleTickerProviderStateMixin {
                         child: _NavItem(
                           tab: AppTab.values[index],
                           presence: metrics.presences[index],
-                          active: index == _posTo.round(),
+                          active: index == popTarget,
                           labelMaxWidth: bottomNavLabelMaxWidth(
                             widths[index],
                             iconSize: BottomNav._iconSize,
@@ -306,6 +279,7 @@ class _NavBarState extends State<_NavBar> with SingleTickerProviderStateMixin {
                             labelMaxWidth: BottomNav._labelMaxWidth,
                           ),
                           reduceMotion: widget.reduceMotion,
+                          pop: index == popTarget ? popCurve : 1,
                           badgeCount: AppTab.values[index] == AppTab.journal
                               ? widget.journalClaimableCount
                               : 0,
@@ -335,6 +309,7 @@ class _NavItem extends StatefulWidget {
     required this.active,
     required this.labelMaxWidth,
     required this.reduceMotion,
+    required this.pop,
     required this.onTap,
     this.badgeCount = 0,
   });
@@ -346,6 +321,9 @@ class _NavItem extends StatefulWidget {
   final bool active;
   final double labelMaxWidth;
   final bool reduceMotion;
+
+  /// 图标 pop 曲线值（easeSpring，0→1，可过冲）；非目标 Tab 恒为 1。
+  final double pop;
   final int badgeCount;
   final VoidCallback onTap;
 
@@ -357,6 +335,7 @@ class _NavItemState extends State<_NavItem> {
   final FocusNode _focusNode = FocusNode();
   bool _pressed = false;
   bool _hovered = false;
+  Color? _iconColor;
   KubaiLineIcon? _activeIcon;
   KubaiLineIcon? _inactiveIcon;
 
@@ -366,21 +345,24 @@ class _NavItemState extends State<_NavItem> {
     _focusNode.addListener(_handleFocusChange);
   }
 
-  KubaiLineIcon _buildIcon({required bool active}) {
-    // 图标按选中态缓存（per tab）：过渡期间每帧重建的是胶囊与文字几何，不是图标。
-    // 默认 interactive=true，配合外层 KubaiMotionArea 在点击/悬停/键盘聚焦时播放动效。
+  KubaiLineIcon _buildIcon({required bool active, required Color color}) {
     return KubaiLineIcon(
       widget.tab.icon,
       key: ValueKey<String>('nav-icon-${widget.tab.id}'),
       size: BottomNav._iconSize,
-      color: BottomNav._ink,
+      color: color,
       strokeWidth: active ? 2.25 : 2.0,
     );
   }
 
-  KubaiLineIcon _iconFor({required bool active}) => active
-      ? (_activeIcon ??= _buildIcon(active: true))
-      : (_inactiveIcon ??= _buildIcon(active: false));
+  KubaiLineIcon _iconFor({required bool active, required Color color}) {
+    if (_iconColor != color) {
+      _iconColor = color;
+      _activeIcon = _buildIcon(active: true, color: color);
+      _inactiveIcon = _buildIcon(active: false, color: color);
+    }
+    return active ? _activeIcon! : _inactiveIcon!;
+  }
 
   @override
   void dispose() {
@@ -405,8 +387,16 @@ class _NavItemState extends State<_NavItem> {
 
   @override
   Widget build(BuildContext context) {
-    final String tabLabel = widget.tab.label(AppLocalizations.of(context));
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final DesignTokens tokens = context.tokens;
+    final sem = tokens.semantic;
+    final String tabLabel = widget.tab.label(l10n);
+    final String? badgeLabel = widget.badgeCount > 0
+        ? l10n.journalPassportFilterClaimable(widget.badgeCount)
+        : null;
+    final String semanticsLabel = badgeLabel == null
+        ? tabLabel
+        : '$tabLabel $badgeLabel';
     final bool animate = !widget.reduceMotion;
     final double presence = widget.presence.clamp(0.0, 1.0);
     final bool showInteraction = _hovered || _focusNode.hasFocus;
@@ -417,12 +407,13 @@ class _NavItemState extends State<_NavItem> {
       presence,
       interacting: showInteraction,
     );
+    final double popFactor = 0.92 + 0.08 * widget.pop;
 
     return Semantics(
       key: ValueKey<String>('nav-tab-${widget.tab.id}'),
       button: true,
       selected: widget.active,
-      label: tabLabel,
+      label: semanticsLabel,
       excludeSemantics: true,
       child: KubaiMotionArea(
         child: Focus(
@@ -449,10 +440,11 @@ class _NavItemState extends State<_NavItem> {
               child: DecoratedBox(
                 decoration: _focusNode.hasFocus
                     ? BoxDecoration(
-                        borderRadius: BorderRadius.circular(
-                          BottomNav._itemRadius,
+                        borderRadius: BorderRadius.circular(AppRadii.pill),
+                        border: Border.all(
+                          color: sem.borderFocus,
+                          width: AppBorders.focus,
                         ),
-                        border: Border.all(color: tokens.ctaBg, width: 2),
                       )
                     : const BoxDecoration(),
                 child: AnimatedScale(
@@ -467,14 +459,19 @@ class _NavItemState extends State<_NavItem> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: <Widget>[
                         Transform.scale(
-                          scale: bottomNavIconScale(presence),
+                          scale:
+                              bottomNavIconScale(presence) *
+                              (widget.active ? popFactor : 1),
                           child: Opacity(
                             opacity: iconOpacity,
                             child: Stack(
                               clipBehavior: Clip.none,
                               alignment: Alignment.center,
                               children: <Widget>[
-                                _iconFor(active: widget.active),
+                                _iconFor(
+                                  active: widget.active,
+                                  color: sem.textPrimary,
+                                ),
                                 Positioned(
                                   left: 0,
                                   right: 0,
@@ -488,8 +485,8 @@ class _NavItemState extends State<_NavItem> {
                                       child: Container(
                                         width: 4,
                                         height: 4,
-                                        decoration: const BoxDecoration(
-                                          color: BottomNav._ink,
+                                        decoration: BoxDecoration(
+                                          color: sem.textPrimary,
                                           shape: BoxShape.circle,
                                         ),
                                       ),
@@ -533,11 +530,8 @@ class _NavItemState extends State<_NavItem> {
                                       maxLines: 1,
                                       softWrap: false,
                                       overflow: TextOverflow.visible,
-                                      style: AppTextStyles.sans(
-                                        size: 14,
-                                        weight: FontWeight.w600,
-                                        height: 1,
-                                        color: BottomNav._ink,
+                                      style: AppTextStyles.label(
+                                        color: sem.textPrimary,
                                       ),
                                     ),
                                   ),
@@ -566,24 +560,20 @@ class _ClaimableBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final sem = context.tokens.semantic;
     return Container(
       key: const ValueKey<String>('journal-claimable-badge'),
-      constraints: const BoxConstraints(minWidth: 15, minHeight: 15),
+      constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
       padding: const EdgeInsets.symmetric(horizontal: 4),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: const Color(0xFF9B463D),
-        borderRadius: BorderRadius.circular(99),
-        border: Border.all(color: const Color(0xFFFFFFFF), width: 1.5),
+        color: sem.overlayBadge,
+        borderRadius: BorderRadius.circular(AppRadii.pill),
+        border: Border.all(color: sem.surfaceDefault, width: 1.5),
       ),
       child: Text(
         '${count > 99 ? '99+' : count}',
-        style: const TextStyle(
-          fontSize: 8,
-          height: 1.1,
-          color: Color(0xFFFFFFFF),
-          fontWeight: FontWeight.w700,
-        ),
+        style: AppTextStyles.badge(color: sem.actionDestructiveInk),
       ),
     );
   }

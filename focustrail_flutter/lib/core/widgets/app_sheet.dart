@@ -2,14 +2,18 @@ import 'package:flutter/widgets.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../theme/design_tokens.dart';
+import '../theme/glass_tokens.dart';
 import '../theme/layout.dart';
 import '../theme/motion_tokens.dart';
+import 'glass_surface.dart';
 
 /// 标准底部 Sheet 入口：shadcn `showShadSheet` 的薄封装
 /// （迁移计划 §6：`showModalBottomSheet / AppBottomSheet` → `AppSheet`）。
 ///
-/// 统一贴底、顶部圆角 24、最大宽度 [kAppMaxWidth]（窄屏占满）、背景与 barrier
-/// 来自 DesignTokens；拖动关闭、barrier 点击、返回键由 ShadSheet 提供。
+/// B6 统一玻璃：Sheet 顶部表面走共享 [GlassSurface]（`glass.thick`，含
+/// `solid` 回退）；内部列表 / 表单 / 卡片保持不透明表面，不叠第二层玻璃。
+/// 统一贴底、顶部圆角 24、最大宽度 [kAppMaxWidth]（窄屏占满）；遮罩
+/// `surface.scrim`；拖动关闭、barrier 点击、返回键由 ShadSheet 提供。
 /// feature 不直接调用 `showShadSheet`。
 Future<T?> showAppSheet<T>(
   BuildContext context, {
@@ -50,18 +54,24 @@ Future<T?> showAppSheetFrame<T>(
   );
 }
 
-/// 两个入口共用的 `showShadSheet` 参数（圆角 / barrier / 宽度约束 / 拖动条 padding）。
+/// 两个入口共用的 `showShadSheet` 参数（圆角 / barrier / 宽度约束 / 玻璃表面）。
 Future<T?> _showShadSheet<T>(
   BuildContext context, {
   required double heightRatio,
   required WidgetBuilder builder,
 }) {
   final double width = MediaQuery.sizeOf(context).width;
+  final sem = context.tokens.semantic;
+  const BorderRadius topRadius = BorderRadius.vertical(
+    top: Radius.circular(AppRadii.lg),
+  );
   return showShadSheet<T>(
     context: context,
     useRootNavigator: true,
-    backgroundColor: context.tokens.bgSurface,
-    barrierColor: DesignTokens.scrim,
+    // 表面由内部 GlassSurface 绘制（含阴影 / 高光 / 回退），ShadSheet 只保留
+    // 尺寸、拖动与路由行为；透明底避免在玻璃下再垫一层纯色。
+    backgroundColor: const Color(0x00000000),
+    barrierColor: sem.surfaceScrim,
     animateIn: const [
       SlideEffect(
         begin: Offset(0, 1),
@@ -84,28 +94,38 @@ Future<T?> _showShadSheet<T>(
         maxWidth: kAppMaxWidth,
         maxHeight: MediaQuery.sizeOf(sheetContext).height * heightRatio,
       ),
-      radius: const BorderRadius.vertical(top: Radius.circular(24)),
+      radius: topRadius,
+      // 安全区由 AppSheet / AppSheetFrame 内部处理，让玻璃背景延伸至屏幕底边，
+      // 不在 Home Indicator 下露出遮罩缝隙。
+      useSafeArea: false,
       // 旧 AppBottomSheet 由 AppSheet 自己负责 padding；ShadSheet 默认
       // padding 会叠加导致 kAppMaxWidth 内内容溢出，故清零交给内容容器。
       padding: EdgeInsets.zero,
       closeIcon: const SizedBox.shrink(),
-      child: builder(sheetContext),
+      child: GlassSurface(
+        key: const ValueKey<String>('app-sheet-surface'),
+        variant: GlassVariant.thick,
+        borderRadius: topRadius,
+        showShadow: true,
+        child: builder(sheetContext),
+      ),
     ),
   );
 }
 
-/// 顶部拖动指示条（两个内容容器共用一份尺寸/颜色）。
+/// 顶部拖动指示条（两个内容容器共用一份尺寸/颜色：36×4）。
 class _SheetGrabber extends StatelessWidget {
   const _SheetGrabber();
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      key: const ValueKey<String>('app-sheet-grabber'),
       width: 36,
       height: 4,
       decoration: BoxDecoration(
-        color: context.tokens.textMuted.withValues(alpha: 0.45),
-        borderRadius: BorderRadius.circular(999),
+        color: context.tokens.semantic.textMuted.withValues(alpha: 0.45),
+        borderRadius: BorderRadius.circular(AppRadii.pill),
       ),
     );
   }
@@ -124,6 +144,11 @@ class AppSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final EdgeInsets resolved = padding.resolve(Directionality.of(context));
+    final double safeBottom = MediaQuery.paddingOf(context).bottom;
+    final double bottom = resolved.bottom > safeBottom + AppSpacing.s4
+        ? resolved.bottom
+        : safeBottom + AppSpacing.s4;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
@@ -132,7 +157,10 @@ class AppSheet extends StatelessWidget {
           child: _SheetGrabber(),
         ),
         Flexible(
-          child: SingleChildScrollView(padding: padding, child: child),
+          child: SingleChildScrollView(
+            padding: resolved.copyWith(bottom: bottom),
+            child: child,
+          ),
         ),
       ],
     );
@@ -154,7 +182,7 @@ class AppSheetFrame extends StatelessWidget {
           padding: EdgeInsets.only(top: 8, bottom: 6),
           child: _SheetGrabber(),
         ),
-        Expanded(child: child),
+        Expanded(child: SafeArea(top: false, child: child)),
       ],
     );
   }
