@@ -85,8 +85,16 @@ class _AppShellState extends ConsumerState<AppShell> {
     final bool onSchedule =
         navigationShell.currentIndex == AppTab.schedule.index;
 
+    bool handleOverlayBack() {
+      final OverlayBackHandler? handler = ref
+          .read(overlayControllerProvider.notifier)
+          .backHandler;
+      return handler != null && handler();
+    }
+
     void handleEscape() {
       if (overlay.isNotEmpty) {
+        if (handleOverlayBack()) return;
         ref.read(overlayControllerProvider.notifier).closeTop();
         return;
       }
@@ -106,6 +114,7 @@ class _AppShellState extends ConsumerState<AppShell> {
           return;
         }
         if (overlay.isNotEmpty) {
+          if (handleOverlayBack()) return;
           ref.read(overlayControllerProvider.notifier).closeTop();
           return;
         }

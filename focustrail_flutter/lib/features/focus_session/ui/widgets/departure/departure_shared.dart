@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:focustrail_flutter/core/widgets/app_icon.dart';
 
 import '../../../../../core/theme/design_tokens.dart';
+import '../../../../../core/theme/layout.dart';
 import '../../../../../core/theme/text_styles.dart';
 
 /// 番茄周期 → 短歇分钟（对齐 design demo：15→3 / 25→5 / 50→10）。
@@ -28,9 +29,9 @@ class DeparturePanel extends StatelessWidget {
       width: double.infinity,
       padding: padding,
       decoration: BoxDecoration(
-        color: tokens.bgSurface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: tokens.hairline),
+        color: tokens.surfaceDefault,
+        borderRadius: BorderRadius.circular(AppRadii.md),
+        border: Border.all(color: tokens.borderHairline),
       ),
       child: child,
     );
@@ -54,15 +55,11 @@ class DepartureSectionLabel extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        AppIcon(icon, size: 14, color: tokens.inkSecondary),
+        AppIcon(icon, size: 14, color: tokens.textSecondary),
         const SizedBox(width: 6),
         Text(
           label,
-          style: AppTextStyles.sans(
-            size: 12,
-            weight: FontWeight.w600,
-            color: tokens.inkSecondary,
-          ),
+          style: AppTextStyles.label(size: 12, color: tokens.textSecondary),
         ),
       ],
     );

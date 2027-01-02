@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 import '../../../../../core/theme/design_tokens.dart';
+import '../../../../../core/theme/layout.dart';
+import '../../../../../core/theme/motion_tokens.dart';
 import '../../../../../core/theme/text_styles.dart';
 import '../../../../../core/widgets/app_button.dart';
 import '../../../../../l10n/generated/app_localizations.dart';
@@ -19,24 +21,28 @@ class DepartureWizardDots extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        for (int i = 0; i < count; i++)
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 220),
-            curve: Curves.easeOut,
-            margin: const EdgeInsets.symmetric(horizontal: 3),
-            width: i == index ? 18 : 6,
-            height: 6,
-            decoration: BoxDecoration(
-              color: i == index
-                  ? tokens.inkPrimary
-                  : tokens.textMuted.withValues(alpha: 0.28),
-              borderRadius: BorderRadius.circular(999),
+    final bool reduced = MotionTokens.reducedMotionOf(context);
+    final Duration duration = reduced ? Duration.zero : MotionTokens.segment;
+    return ExcludeSemantics(
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          for (int i = 0; i < count; i++)
+            AnimatedContainer(
+              duration: duration,
+              curve: MotionTokens.easeOutStrong,
+              margin: const EdgeInsets.symmetric(horizontal: 3),
+              width: i == index ? 18 : 6,
+              height: 6,
+              decoration: BoxDecoration(
+                color: i == index
+                    ? tokens.textPrimary
+                    : tokens.textMuted.withValues(alpha: 0.28),
+                borderRadius: BorderRadius.circular(AppRadii.pill),
+              ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -66,9 +72,9 @@ class DepartureWizardBottomBar extends StatelessWidget {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: <Color>[
-            tokens.bgSurface.withValues(alpha: 0),
-            tokens.bgSurface,
-            tokens.bgSurface,
+            tokens.surfaceDefault.withValues(alpha: 0),
+            tokens.surfaceDefault,
+            tokens.surfaceDefault,
           ],
         ),
       ),
@@ -89,7 +95,7 @@ class DepartureWizardBottomBar extends StatelessWidget {
                     onPressed: onBack,
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: AppSpacing.s2),
                 Expanded(
                   flex: 2,
                   child: AppButton(
@@ -115,16 +121,16 @@ class DepartureMissingRoute extends StatelessWidget {
     final DesignTokens tokens = context.tokens;
     final AppLocalizations l10n = AppLocalizations.of(context);
     return ColoredBox(
-      color: tokens.bgCanvas,
+      color: tokens.surfaceCanvas,
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Text(
               l10n.focusSessionRouteMissing,
-              style: AppTextStyles.sans(size: 14, color: tokens.inkSecondary),
+              style: AppTextStyles.body(color: tokens.textSecondary),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.s3),
             AppButton(
               key: const Key('departure-missing-back'),
               label: l10n.commonBack,

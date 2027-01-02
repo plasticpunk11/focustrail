@@ -6,6 +6,7 @@ import 'package:focustrail_flutter/core/widgets/app_icon.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../core/theme/design_tokens.dart';
+import '../../../../core/theme/glass_tokens.dart';
 import '../../../../core/theme/layout.dart';
 import '../../../../core/theme/motion_tokens.dart';
 import '../../../../core/theme/text_styles.dart';
@@ -20,15 +21,18 @@ class FocusSessionPauseMask extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Positioned.fill(
-      child: BackdropFilter(
-        filter: ui.ImageFilter.matrix(
-          _kDesaturateMatrix,
-          filterQuality: ui.FilterQuality.low,
-        ),
-        child: const SizedBox.expand(),
-      ),
-    );
+    final bool solid =
+        GlassTokens.resolveQuality(context) == GlassQuality.solid;
+    final Widget child = solid
+        ? ColoredBox(color: tokens.surfaceScrim)
+        : BackdropFilter(
+            filter: ui.ImageFilter.matrix(
+              _kDesaturateMatrix,
+              filterQuality: ui.FilterQuality.low,
+            ),
+            child: const SizedBox.expand(),
+          );
+    return Positioned.fill(child: ExcludeSemantics(child: child));
   }
 }
 
@@ -74,6 +78,7 @@ class FocusSessionPauseCard extends StatelessWidget {
               key: const Key('focus-toggle-pause'),
               label: l10n.focusSessionResume,
               height: 48,
+              autofocus: true,
               icon: AppIcon(
                 const KubaiLineIcon(KubaiLineIcons.play),
                 size: 18,

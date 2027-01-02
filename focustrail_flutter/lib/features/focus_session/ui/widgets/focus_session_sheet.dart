@@ -254,52 +254,58 @@ class FocusSessionControlDock extends StatelessWidget {
     final bool reduced = MotionTokens.reducedMotionOf(context);
     return IgnorePointer(
       ignoring: paused,
-      child: AnimatedOpacity(
-        opacity: paused ? 0.35 : 1,
-        duration: reduced ? Duration.zero : MotionTokens.scrim,
-        child: GlassSurface(
-          variant: GlassVariant.thick,
-          borderRadius: BorderRadius.circular(AppRadii.lg),
-          showShadow: true,
-          padding: const EdgeInsets.all(10),
-          child: Row(
-            children: <Widget>[
-              Expanded(
-                child: AppButton(
-                  key: paused ? null : const Key('focus-toggle-pause'),
-                  label: paused
-                      ? l10n.focusSessionResume
-                      : l10n.focusSessionPause,
-                  variant: AppButtonVariant.outline,
-                  height: 48,
-                  icon: AppIcon(
-                    paused
-                        ? const KubaiLineIcon(KubaiLineIcons.play)
-                        : const KubaiLineIcon(KubaiLineIcons.pause),
-                    size: 18,
-                    color: tokens.textPrimary,
+      child: ExcludeFocus(
+        excluding: paused,
+        child: ExcludeSemantics(
+          excluding: paused,
+          child: AnimatedOpacity(
+            opacity: paused ? 0.35 : 1,
+            duration: reduced ? Duration.zero : MotionTokens.scrim,
+            child: GlassSurface(
+              variant: GlassVariant.thick,
+              borderRadius: BorderRadius.circular(AppRadii.lg),
+              showShadow: true,
+              padding: const EdgeInsets.all(10),
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    child: AppButton(
+                      key: paused ? null : const Key('focus-toggle-pause'),
+                      label: paused
+                          ? l10n.focusSessionResume
+                          : l10n.focusSessionPause,
+                      variant: AppButtonVariant.outline,
+                      height: 48,
+                      icon: AppIcon(
+                        paused
+                            ? const KubaiLineIcon(KubaiLineIcons.play)
+                            : const KubaiLineIcon(KubaiLineIcons.pause),
+                        size: 18,
+                        color: tokens.textPrimary,
+                      ),
+                      expand: true,
+                      onPressed: onTogglePause,
+                    ),
                   ),
-                  expand: true,
-                  onPressed: onTogglePause,
-                ),
-              ),
-              const SizedBox(width: AppSpacing.s2),
-              Expanded(
-                child: AppButton(
-                  key: const Key('focus-end'),
-                  label: l10n.focusSessionEnd,
-                  variant: AppButtonVariant.destructive,
-                  height: 48,
-                  icon: AppIcon(
-                    const KubaiLineIcon(KubaiLineIcons.square),
-                    size: 18,
-                    color: tokens.actionDestructiveInk,
+                  const SizedBox(width: AppSpacing.s2),
+                  Expanded(
+                    child: AppButton(
+                      key: const Key('focus-end'),
+                      label: l10n.focusSessionEnd,
+                      variant: AppButtonVariant.destructive,
+                      height: 48,
+                      icon: AppIcon(
+                        const KubaiLineIcon(KubaiLineIcons.square),
+                        size: 18,
+                        color: tokens.actionDestructiveInk,
+                      ),
+                      expand: true,
+                      onPressed: onEnd,
+                    ),
                   ),
-                  expand: true,
-                  onPressed: onEnd,
-                ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),

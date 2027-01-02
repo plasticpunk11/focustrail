@@ -419,6 +419,7 @@ class FocusSessionController
     } else {
       _engine.pause(now);
     }
+    unawaited(HapticFeedback.lightImpact());
     state = _snapshot();
   }
 
@@ -530,6 +531,7 @@ class FocusSessionController
   Future<void> finish({required bool abandoned}) async {
     if (_finished || _settling) return;
     _settling = true;
+    if (!abandoned) unawaited(HapticFeedback.mediumImpact());
     state = _snapshot();
     _ticker?.cancel();
     _toastTimer?.cancel();

@@ -3,7 +3,9 @@ import 'package:focustrail_flutter/core/widgets/app_icon.dart';
 import 'package:kubai_icons/kubai_icons.dart';
 
 import '../../../../../core/theme/design_tokens.dart';
+import '../../../../../core/theme/layout.dart';
 import '../../../../../core/theme/text_styles.dart';
+import '../../../../../core/widgets/app_pressable.dart';
 import '../../../../../core/widgets/app_segmented_control.dart';
 import '../../../../../core/widgets/app_separator.dart';
 import '../../../../../core/widgets/app_switch.dart';
@@ -38,28 +40,51 @@ class DepartureDeveloperSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        GestureDetector(
-          behavior: HitTestBehavior.opaque,
+        AppPressable(
+          key: const Key('departure-toggle-dev'),
           onTap: onToggleExpanded,
-          child: Row(
-            children: <Widget>[
-              DepartureSectionLabel(
-                icon: const KubaiDuotoneIcon(KubaiDuotoneIcons.blocks),
-                label: l10n.focusSessionDeveloperOptions,
-              ),
-              const Spacer(),
-              AppIcon(
-                devExpanded
-                    ? const KubaiLineIcon(KubaiLineIcons.chevronUp)
-                    : const KubaiLineIcon(KubaiLineIcons.chevronDown),
-                size: 16,
-                color: tokens.textMuted,
-              ),
-            ],
+          semanticsLabel: l10n.focusSessionDeveloperOptions,
+          excludeChildSemantics: true,
+          pressedScale: 0.98,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Row(
+              children: <Widget>[
+                Expanded(
+                  child: Row(
+                    children: <Widget>[
+                      AppIcon(
+                        const KubaiDuotoneIcon(KubaiDuotoneIcons.blocks),
+                        size: 14,
+                        color: tokens.textSecondary,
+                      ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          l10n.focusSessionDeveloperOptions,
+                          style: AppTextStyles.label(
+                            size: 12,
+                            color: tokens.textSecondary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.s2),
+                AppIcon(
+                  devExpanded
+                      ? const KubaiLineIcon(KubaiLineIcons.chevronUp)
+                      : const KubaiLineIcon(KubaiLineIcons.chevronDown),
+                  size: 16,
+                  color: tokens.textMuted,
+                ),
+              ],
+            ),
           ),
         ),
         if (devExpanded) ...<Widget>[
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSpacing.s2),
           DeparturePanel(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Column(
@@ -102,8 +127,9 @@ class _ConfigSwitchRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final DesignTokens tokens = context.tokens;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 14),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.s3),
       child: Row(
         children: <Widget>[
           Expanded(
@@ -112,24 +138,17 @@ class _ConfigSwitchRow extends StatelessWidget {
               children: <Widget>[
                 Text(
                   title,
-                  style: AppTextStyles.sans(
-                    size: 12,
-                    weight: FontWeight.w600,
-                    color: context.tokens.inkPrimary,
-                  ),
+                  style: AppTextStyles.label(color: tokens.textPrimary),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   subtitle,
-                  style: AppTextStyles.sans(
-                    size: 11,
-                    color: context.tokens.textMuted,
-                  ),
+                  style: AppTextStyles.caption(color: tokens.textMuted),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSpacing.s3),
           AppSwitch(
             label: title,
             value: value,
@@ -157,7 +176,7 @@ class _SpeedRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 14),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.s3),
       child: Row(
         children: <Widget>[
           Expanded(
@@ -169,15 +188,13 @@ class _SpeedRow extends StatelessWidget {
                     KubaiDuotoneIcon(
                       KubaiDuotoneIcons.zap,
                       size: 14,
-                      color: tokens.inkPrimary,
+                      color: tokens.textPrimary,
                     ),
                     const SizedBox(width: 4),
-                    Text(
-                      l10n.focusSessionDemoSpeedTitle,
-                      style: AppTextStyles.sans(
-                        size: 12,
-                        weight: FontWeight.w600,
-                        color: tokens.inkPrimary,
+                    Expanded(
+                      child: Text(
+                        l10n.focusSessionDemoSpeedTitle,
+                        style: AppTextStyles.label(color: tokens.textPrimary),
                       ),
                     ),
                   ],
@@ -185,12 +202,12 @@ class _SpeedRow extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   l10n.focusSessionDemoSpeedDescription,
-                  style: AppTextStyles.sans(size: 11, color: tokens.textMuted),
+                  style: AppTextStyles.caption(color: tokens.textMuted),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSpacing.s3),
           AppSegmentedControl<int>(
             value: value,
             onChanged: onChanged,

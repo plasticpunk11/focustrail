@@ -157,6 +157,10 @@ class AppOverlayState {
 }
 
 class OverlayController extends Notifier<AppOverlayState> {
+  /// 顶层覆盖层内部的模态返回拦截器（如专注会话的结束确认 / 混音 Sheet）。
+  /// 返回 `true` 表示已消费返回键 / Esc，外壳不再关闭该覆盖层。
+  OverlayBackHandler? backHandler;
+
   @override
   AppOverlayState build() => AppOverlayState.empty;
 
@@ -215,3 +219,9 @@ class OverlayController extends Notifier<AppOverlayState> {
 final NotifierProvider<OverlayController, AppOverlayState>
 overlayControllerProvider =
     NotifierProvider<OverlayController, AppOverlayState>(OverlayController.new);
+
+/// 顶层覆盖层内部的模态返回拦截器（如专注会话的结束确认 / 混音 Sheet）。
+///
+/// 返回 `true` 表示已消费返回键 / Esc，外壳不再关闭该覆盖层；返回
+/// `false` 时保持原有 `closeTop()` 行为。
+typedef OverlayBackHandler = bool Function();

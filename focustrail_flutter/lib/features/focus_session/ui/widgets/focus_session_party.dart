@@ -37,7 +37,7 @@ class FocusSessionPartyTeamStrip extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(1.5),
                 decoration: BoxDecoration(
-                  color: tokens.bgSurface,
+                  color: tokens.surfaceDefault,
                   shape: BoxShape.circle,
                 ),
                 child: PartyAvatar(avatarId: members[i].avatarId, size: 25),
@@ -49,9 +49,9 @@ class FocusSessionPartyTeamStrip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: tokens.bgElevated,
+        color: tokens.surfaceRaised,
         borderRadius: BorderRadius.circular(AppRadii.md),
-        border: Border.all(color: tokens.hairline),
+        border: Border.all(color: tokens.borderHairline),
       ),
       child: Row(
         children: <Widget>[
@@ -135,8 +135,8 @@ class FocusSessionPartyGoalStrip extends StatelessWidget {
               Positioned.fill(
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: tokens.inkPrimary.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(99),
+                    color: tokens.textPrimary.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(AppRadii.pill),
                   ),
                 ),
               ),
@@ -148,8 +148,8 @@ class FocusSessionPartyGoalStrip extends StatelessWidget {
                     heightFactor: 1,
                     child: DecoratedBox(
                       decoration: BoxDecoration(
-                        color: tokens.inkPrimary,
-                        borderRadius: BorderRadius.circular(99),
+                        color: tokens.textPrimary,
+                        borderRadius: BorderRadius.circular(AppRadii.pill),
                       ),
                     ),
                   ),

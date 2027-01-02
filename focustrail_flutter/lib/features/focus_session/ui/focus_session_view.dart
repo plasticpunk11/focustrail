@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' hide Route;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -20,6 +21,7 @@ import '../../../domain/models/user_settings.dart';
 import '../../../domain/services/roam_route_resolver.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/map/trail_layers.dart';
+import '../../../shared/overlay/overlay_controller.dart';
 import '../../../shared/party/party_controller.dart';
 import '../controller/focus_session_controller.dart';
 import 'widgets/focus_session_journey.dart';
@@ -86,10 +88,30 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
   ActiveFocusSnapshot? _roamRestoredSnapshot;
   bool _roamRestoredResolved = false;
 
+  late final OverlayBackHandler _backHandler = _handleBack;
+  late final OverlayController _overlayController;
+
+  @override
+  void initState() {
+    super.initState();
+    _overlayController = ref.read(overlayControllerProvider.notifier);
+    _overlayController.backHandler = _backHandler;
+  }
+
   @override
   void dispose() {
     _feelingTimer?.cancel();
+    if (identical(_overlayController.backHandler, _backHandler)) {
+      _overlayController.backHandler = null;
+    }
     super.dispose();
+  }
+
+  bool _handleBack() {
+    if (!mounted) return false;
+    if (!_showMixer && !_showEndConfirm && !_showMoreMenu) return false;
+    _dismissModal();
+    return true;
   }
 
   /// 依里程变化检测跨段：闪现「天气·短地名」约 4 秒后淡回，并记一条日志。
@@ -117,7 +139,7 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
     final DesignTokens tokens = context.tokens;
     final AsyncValue<TrailCatalog> catalogState = ref.watch(catalogProvider);
 
-    if (catalogState.isLoading) return _loadingView(tokens);
+    if (catalogState.isLoading) return _loadingView(tokens, l10n);
 
     final TrailCatalog? catalog = catalogState.valueOrNull;
     final RoamSessionSpec? roamSpec = widget.roamSpec;
@@ -229,71 +251,104 @@ class _FocusSessionViewState extends ConsumerState<FocusSessionView> {
       );
     }
 
-    return ColoredBox(
-      color: tokens.bgCanvas,
-      child: Stack(
-        children: <Widget>[
-          Positioned.fill(
-            child: FocusSessionScene(
-              route: activeRoute,
-              catalog: catalog,
-              settings: settings,
-              state: state,
-              presentation: presentation,
-              feeling: _feeling,
-              partyTeammates: partyTeammates,
-              partyPanel: partyPanel,
-              bottomInset: bottomInset,
-              tokens: tokens,
-              roamSpec: roamSpec,
-              onTogglePause: controller.togglePause,
-              onToggleSpeed: () => controller.setSpeedMultiplier(
-                state.speedMultiplier == 1 ? 60 : 1,
+    final bool modalOpen = _showMixer || _showEndConfirm || _showMoreMenu;
+
+    return CallbackShortcuts(
+      bindings: <ShortcutActivator, VoidCallback>{
+        if (modalOpen)
+          const SingleActivator(LogicalKeyboardKey.escape): _dismissModal,
+      },
+      child: Focus(
+        autofocus: true,
+        child: ColoredBox(
+          color: tokens.surfaceCanvas,
+          child: Stack(
+            children: <Widget>[
+              Positioned.fill(
+                child: ExcludeFocus(
+                  excluding: modalOpen,
+                  child: ExcludeSemantics(
+                    excluding: modalOpen,
+                    child: FocusSessionScene(
+                      route: activeRoute,
+                      catalog: catalog,
+                      settings: settings,
+                      state: state,
+                      presentation: presentation,
+                      feeling: _feeling,
+                      partyTeammates: partyTeammates,
+                      partyPanel: partyPanel,
+                      bottomInset: bottomInset,
+                      tokens: tokens,
+                      roamSpec: roamSpec,
+                      onTogglePause: controller.togglePause,
+                      onToggleSpeed: () => controller.setSpeedMultiplier(
+                        state.speedMultiplier == 1 ? 60 : 1,
+                      ),
+                      onOpenMixer: () =>
+                          setState(() => _showMixer = !_showMixer),
+                      onOpenMore: () => setState(() => _showMoreMenu = true),
+                      onEnd: () => setState(() => _showEndConfirm = true),
+                    ),
+                  ),
+                ),
               ),
-              onOpenMixer: () => setState(() => _showMixer = !_showMixer),
-              onOpenMore: () => setState(() => _showMoreMenu = true),
-              onEnd: () => setState(() => _showEndConfirm = true),
-            ),
+              Positioned.fill(
+                child: FocusSessionOverlays(
+                  state: state,
+                  durationMinutes: widget.config.durationMinutes,
+                  tokens: tokens,
+                  showMixer: _showMixer,
+                  showEndConfirm: _showEndConfirm,
+                  journeyEntries: _journey?.entries ?? const <JourneyEntry>[],
+                  showMoreMenu: _showMoreMenu,
+                  abandonSlide: _abandonSlide,
+                  onToggleMute: controller.toggleMute,
+                  onMixerChanged: controller.setAmbientMix,
+                  onCloseMixer: () => setState(() => _showMixer = false),
+                  onDismissAwayNotice: controller.dismissAwayNotice,
+                  onAcceptOvertime: controller.acceptOvertime,
+                  onSettle: () =>
+                      unawaited(controller.finish(abandoned: false)),
+                  onCancelEnd: () => setState(() => _showEndConfirm = false),
+                  onConfirmEnd: () => _confirmEnd(controller, state, party),
+                  onSlide: (double value) =>
+                      _handleAbandonSlide(value, controller),
+                  onCloseMore: _closeMoreMenu,
+                  roam: isRoam,
+                ),
+              ),
+            ],
           ),
-          Positioned.fill(
-            child: FocusSessionOverlays(
-              state: state,
-              durationMinutes: widget.config.durationMinutes,
-              tokens: tokens,
-              showMixer: _showMixer,
-              showEndConfirm: _showEndConfirm,
-              journeyEntries: _journey?.entries ?? const <JourneyEntry>[],
-              showMoreMenu: _showMoreMenu,
-              abandonSlide: _abandonSlide,
-              onToggleMute: controller.toggleMute,
-              onMixerChanged: controller.setAmbientMix,
-              onCloseMixer: () => setState(() => _showMixer = false),
-              onDismissAwayNotice: controller.dismissAwayNotice,
-              onAcceptOvertime: controller.acceptOvertime,
-              onSettle: () => unawaited(controller.finish(abandoned: false)),
-              onCancelEnd: () => setState(() => _showEndConfirm = false),
-              onConfirmEnd: () => _confirmEnd(controller, state, party),
-              onSlide: (double value) => _handleAbandonSlide(value, controller),
-              onCloseMore: _closeMoreMenu,
-              roam: isRoam,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
 
-  Widget _loadingView(DesignTokens tokens) => ColoredBox(
-    color: tokens.bgCanvas,
-    child: const Center(child: AppSpinner(size: 22)),
+  void _dismissModal() {
+    setState(() {
+      _showMixer = false;
+      _showEndConfirm = false;
+      _showMoreMenu = false;
+      _abandonSlide = 0;
+    });
+  }
+
+  Widget _loadingView(DesignTokens tokens, AppLocalizations l10n) => ColoredBox(
+    color: tokens.surfaceCanvas,
+    child: Semantics(
+      label: l10n.commonLoading,
+      liveRegion: true,
+      child: const Center(child: AppSpinner(size: 22)),
+    ),
   );
 
   Widget _missingView(DesignTokens tokens, AppLocalizations l10n) => ColoredBox(
-    color: tokens.bgCanvas,
+    color: tokens.surfaceCanvas,
     child: Center(
       child: Text(
         l10n.focusSessionRouteMissing,
-        style: AppTextStyles.sans(size: 14, color: tokens.inkSecondary),
+        style: AppTextStyles.body(color: tokens.textSecondary),
       ),
     ),
   );
